@@ -149,42 +149,6 @@ tx "$T" "bots answer <item-id> yes --scope once" "pbots answer ${ITEM:-<item-id>
 tx "$T" "bots drain" "pbots drain"
 rmworld
 
-# ── RECIPE 4: A CONVERSATION THAT LEARNS ────────────────────────────
-read -r -d '' WRITER_MEMORY_BOT <<'BOT' || true
----
-id: writer
-trigger: {kind: manual}
-runtime: {kind: cli-codex}
-isolation: shared
-delivery: local-only
-memory: true
----
-Draft the text you are asked for. When you learn a lasting fact about the team, print it on one line as [REMEMBER] <type> <fact>, where the type is user, general, feedback or reference.
-BOT
-
-mkworld
-T="$TX/recipe-4.txt"
-tx_begin "$T"
-txs "$T" "a three-line stand-in executor prints one [REMEMBER] line, because the shipped stub prints none"
-txo "$T" "cat > \"$W/fakebin/codex\" <<'SH'
-#!/bin/sh
-cat > /dev/null
-printf \"[REMEMBER] reference The release notes ship on Friday.\\n\"
-SH"
-txo "$T" "chmod 755 \"$W/fakebin/codex\""
-write_bot "$T" writer "$WRITER_MEMORY_BOT"
-txs "$T" "the definition is approved first, because a chat message queues a run and a queued run uses only an approved definition"
-txo "$T" "pbots enable writer"
-tx "$T" 'bots chat writer --message "Draft the Friday update."' 'pbots chat writer --message "Draft the Friday update."'
-tx "$T" 'bots chat writer --message "Make it shorter."' 'pbots chat writer --message "Make it shorter."'
-tx "$T" 'bots remember "The Friday update goes to the whole team." --bot writer' \
-  'pbots remember "The Friday update goes to the whole team." --bot writer'
-tx "$T" "bots remember --list --bot writer" "pbots remember --list --bot writer"
-tx "$T" "bots inbox" "pbots inbox"
-ITEM="$(first_item)"
-tx "$T" "bots answer <item-id> confirm" "pbots answer ${ITEM:-<item-id>} confirm"
-rmworld
-
 # ── RECIPE 5: TWO BOTS IN A ROW, CHAINED BY YOUR SCRIPT ─────────────
 read -r -d '' COLLECT_BOT <<'BOT' || true
 ---

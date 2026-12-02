@@ -46,16 +46,17 @@
       ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/scenario-inventory.md",
-      "evidence/flag-exclusions.md",
+      ".skilled/commands/bots/create.md",
       "scratch/delta.md",
       "scratch/runs/pairs.sh",
+      "evidence/flag-exclusions.md",
       "evidence/example-runs.md",
+      "scratch/runs/user-8.sh",
+      "scratch/runs/fixes-user.sh",
+      "evidence/voice.md",
       "scratch/delta-user-4-5.md",
       "scratch/delta-user-7.md",
-      "scratch/delta-user-9-11.md",
-      "scratch/world.sh",
-      ".skilled/bin/bots.cjs",
-      "scratch/surface.md"
+      "scratch/delta-user-9-11.md"
     ],
     "entities": [
       {
@@ -113,9 +114,9 @@
         "source": "derived"
       },
       {
-        "name": "flag-exclusions.md",
+        "name": "create.md",
         "kind": "doc",
-        "path": "evidence/flag-exclusions.md",
+        "path": ".skilled/commands/bots/create.md",
         "source": "derived"
       },
       {
@@ -131,9 +132,33 @@
         "source": "derived"
       },
       {
+        "name": "flag-exclusions.md",
+        "kind": "doc",
+        "path": "evidence/flag-exclusions.md",
+        "source": "derived"
+      },
+      {
         "name": "example-runs.md",
         "kind": "doc",
         "path": "evidence/example-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "user-8.sh",
+        "kind": "script",
+        "path": "scratch/runs/user-8.sh",
+        "source": "derived"
+      },
+      {
+        "name": "fixes-user.sh",
+        "kind": "script",
+        "path": "scratch/runs/fixes-user.sh",
+        "source": "derived"
+      },
+      {
+        "name": "voice.md",
+        "kind": "doc",
+        "path": "evidence/voice.md",
         "source": "derived"
       },
       {
@@ -152,24 +177,6 @@
         "name": "delta-user-9-11.md",
         "kind": "doc",
         "path": "scratch/delta-user-9-11.md",
-        "source": "derived"
-      },
-      {
-        "name": "world.sh",
-        "kind": "script",
-        "path": "scratch/world.sh",
-        "source": "derived"
-      },
-      {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "surface.md",
-        "kind": "doc",
-        "path": "scratch/surface.md",
         "source": "derived"
       },
       {
@@ -195,17 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Both guides must describe what 018 built, and today they do not",
     "created_at": "2026-11-29T18:41:11Z",
-    "last_save_at": "2026-12-02T18:51:41.959Z",
+    "last_save_at": "2026-12-02T19:47:26.913Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:be63ba426185a08331d0d704eccbed7a145597cec300ba9a3ba7cfd0ab19bda8",
+    "source_fingerprint": "sha256:b4e2b620795f4b0febbf826e75344f6da40e5b381dd76157004a5dfd44cf140d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "fcd51155de15464c23848d85ba0dc6ef8625c16bedbb359300a5975cb11a9d1e",
-      "plan.md": "ced66208418f0609c4d2db49be5fa8acf6e0630d19b50bef246dc104633a1bed",
-      "tasks.md": "56cdb47e065d1c73736dc1b45618d0cacade523b400ef960fe7718c2e8ba4126",
-      "implementation-summary.md": "8d1c8ffc7bc7097ea597f88b740b4a06ec7750e832aed029b3d8ad9646e1725e"
+      "spec.md": "9080ac6e97d2c273bd4bdab754e2f5b01b2474ed68ffbff88975a11d63ebb839",
+      "plan.md": "a788552efc1a4d65a933c55abce003cfca4b5b7ee46ff1c66f47b16dbce7d876",
+      "tasks.md": "a01e852ec63a23ee7c1109e717f111f24a8e871315527d64a0ec645cdd1cf4cb",
+      "implementation-summary.md": "a9226e4ec7148c3b4eb4769466b2e38dbbc5e3c0e820eb078882ace8bfd2c9af"
     },
     "last_active_at": null
   }

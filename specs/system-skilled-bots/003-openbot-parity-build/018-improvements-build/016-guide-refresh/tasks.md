@@ -70,7 +70,7 @@ F=$N/016-guide-refresh
   node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',E='specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/evidence/',t=f.readFileSync(E+'example-runs.md','utf8');let bad=0,ran=0,skip=0;for(const [p,n] of [['I','INSTALL-GUIDE.md'],['U','USER-GUIDE.md']]){const k=(f.readFileSync(S+n,'utf8').match(/^\x60\x60\x60bash$/gm)||[]).length;for(let i=1;i<=k;i++){const id=p+'-'+String(i).padStart(2,'0'),m=t.match(new RegExp('^\\\\| '+id+' \\\\| ([^|]+) \\\\| (ran|not-run) \\\\| ([^|]+) \\\\| ([^|]+) \\\\|','m'));if(!m){bad++;continue}if(m[2]==='ran'){ran++;if(m[3].trim()==='-'||!f.existsSync(E+m[4].trim()))bad++}else{skip++;if(m[1].trim()!=='MESSAGING CLIENTS')bad++}}}console.log(bad,ran>=30,skip<=12)"
   ```
 - [ ] T008 [W4] [P] The Fable medium pass per guide (`$F/evidence/claim-review.md`, `$F/evidence/voice.md`). Verify: REQ-008, `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2`.
-- [ ] T009 [W5] Fixes, one worker per guide, rerunning any changed block (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Verify: REQ-004, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`. REQ-006, 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0`. REQ-009, `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1`.
+- [ ] T009 [W5] Fixes, one worker per guide, rerunning any changed block (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Verify: REQ-004, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`. REQ-006, 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'`, `S+'scripts/recipe-instantiate.cjs'` and `.skilled/commands/bots/create.md` added to its code list, prints a third number of `0`. REQ-009, `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1`.
 - [ ] T010 [W4] [P] The Fable medium pass over the architecture map against the merged code (`$F/evidence/claim-review.md`), with a row for `ARCHITECTURE.md`. Verify: REQ-012, V-012 prints nothing.
 <!-- /ANCHOR:phase-2 -->
 
@@ -192,7 +192,7 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 ## FIX ADDENDUM: FIX COMPLETENESS
 
 - [ ] CHK-030 [P0] Every finding from the Fable pass is fixed, one worker per guide: REQ-008's check prints `2`
-- [ ] CHK-031 [P0] A changed block is run again after its fix: `ls $F/evidence/transcripts/*.txt | rg -c .` prints at least `49`
+- [x] CHK-031 [P0] A changed block is run again after its fix: `ls $F/evidence/transcripts/*.txt | rg -c .` prints at least `49`
 - [ ] CHK-032 [P1] One Fable medium pass per guide is recorded (D9): `rg -c -e '^\| INSTALL-GUIDE\.md \|' -e '^\| USER-GUIDE\.md \|' $F/evidence/claim-review.md` prints `2`
 <!-- /ANCHOR:fix-completeness -->
 
@@ -224,7 +224,7 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-060 [P1] The child writes only the two guides, the inventory file and its own folder (D1): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path
+- [ ] CHK-060 [P1] The child writes only the two guides, the inventory file and its own folder (D1): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path, apart from the carve-out `ARCHITECTURE.md` and `assets/architecture-map.html`, which the coordinator changed on this branch in `a1994ed2cc4` and `0a65d361b25`. D1 binds the unit, and the shared-file table of the parent spec gives those two files to each child that changes a connection
 - [x] CHK-061 [P1] The `mktemp -d` world and the surface and delta notes live in `$F/scratch/`: `ls $F/scratch/` lists `world.sh`, `surface.md` and `delta.md`
 - [ ] CHK-062 [P1] The transcripts, the example runs, the voice scan and the claim review live in `$F/evidence/`: `ls $F/evidence/` lists `example-runs.md`, `voice.md`, `claim-review.md` and `transcripts/`
 <!-- /ANCHOR:file-org -->

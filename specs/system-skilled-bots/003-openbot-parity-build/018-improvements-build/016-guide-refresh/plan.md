@@ -126,7 +126,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-003 | Guides | `$SK/USER-GUIDE.md` | `validate_document.py --type readme` exits 0, and the H2 count prints `12` | `python3`, `rg` |
 | REQ-004 | Guides | `$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md` and `$F/evidence/voice.md` | `hvr_scan.py` exits 0, and the publish count prints `2` | `python3`, `rg` |
 | REQ-005 | Guides | Both guides | The eight-surface loop prints nothing | `bash`, `rg` |
-| REQ-006 | Guides | Both guides and the merged code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0` | `bash`, `rg` |
+| REQ-006 | Guides | Both guides and the merged code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'`, `S+'scripts/recipe-instantiate.cjs'` and `.skilled/commands/bots/create.md` added to its code list, prints a third number of `0` | `bash`, `rg` |
 | REQ-007 | Guides | `$F/evidence/example-runs.md` | 017's V-007 command with `E` set to this folder's `evidence/` prints `0 true true` | `node` |
 | REQ-008 | Guides | `$F/evidence/claim-review.md` | The two Fable medium rows print `2` | `rg` |
 | REQ-009 | WF-20 | `$F/evidence/transcripts/tunnel-up.txt` and `tunnel-down.txt` | Each prints its one `exit=` line, and the user guide names `/healthz` | `rg` |

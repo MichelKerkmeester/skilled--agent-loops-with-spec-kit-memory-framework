@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.0.0
+version: 1.2.1.0
 ---
 
 # Skilled Bots User Guide
@@ -74,7 +74,7 @@ The exit is 0 only when every step is settled, so a fresh checkout exits 1.
 
 `bots setup` runs the steps. It prints the commands a yes would run, then asks `Type yes to run them:`, and only the word `yes` goes on. Every write after that asks the same question about its own command. It writes `bots/config.json`, adds a first bot from a recipe, installs the drain job and enables it, then offers the screen build and each messaging channel, one question at a time. The state root is the tool's own folder, so it is created with no question.
 
-The bot step prints `bots: recipes:` and one line per recipe, `  <name> (default): <summary>`, then asks `Recipe [nightly-report]:`. `nightly-report` is the default.
+The bot step prints `bots: recipes:` and one line per recipe, `  <name>: <summary>`, with ` (default)` after the name of the default one, then asks `Recipe [nightly-report]:`. `nightly-report` is the default.
 
 A run with no terminal prints the plan and stops with `bots: setup-needs-tty: nothing changed`, exit 4, so a piped or scheduled run never leaves a repository half set up.
 
@@ -186,7 +186,7 @@ FAIL: definition.unknown-key: bots/digest/BOT.md: unknown-key (maxTokens)
 
 This section takes the decisions one at a time and names the refusal you meet when a key is wrong. Every refusal below is quoted as the checker or the CLI prints it, so run the checker after each change. Four keys sit outside the decisions in 3.1 to 3.7:
 
-- `enabled` defaults to `true`. `false` makes `bots enable` refuse `bots: definition-disabled: digest's BOT.md says enabled: false`. A hand-typed `bots run` still runs.
+- `enabled` defaults to `true`. With `false` and an installed schedule, `bots enable` refuses `bots: definition-disabled: digest's BOT.md says enabled: false` and exits 4. With no installed schedule, `bots enable` still approves the definition and clears the `disabled` switch. A hand-typed `bots run` still runs.
 - `cursor` is covered in 3.8.
 - `spec_folder` holds a non-empty string, refused `FAIL: definition.spec_folder-invalid: bots/digest/BOT.md: spec_folder-invalid (expected a non-empty string)`. The child reads `Bound spec folder: <path>. Treat it as the answer to the spec folder question.`, or `Bound spec folder: none. Write no spec documents.` when the key is absent.
 - `version` holds `X.Y.Z.W`, refused `FAIL: definition.version-invalid: bots/digest/BOT.md: version-invalid (expected X.Y.Z.W)`. It describes the file and not the bot, so it is checked and dropped.
@@ -717,7 +717,7 @@ Each refusal below prints one line and exits 4:
 | `bots: grant-expiry-required` | `--expires` is missing, below 1 or not a whole number |
 | `bots: grant-expiry-over-cap: <hours>` | the hours pass 24 |
 | `bots: grant-kind-too-wide: other` | the question names no kind, so a grant would approve every question the word lists cannot place |
-| `bots: grant-item-unsupported: <detail>` | the item is a review item (`kind <kind>`), the fatigue question (`fatigue`), a question with options (`options`) or an item already settled (`answered`) |
+| `bots: grant-item-unsupported: <detail>` | the item is a review item (`kind <kind>`), the fatigue question (`fatigue`), a question with options (`options`), an item already settled (`answered`) or an item with no grant of its own whose question the action classifier refuses (`kind`) |
 | `bots: grant-answer-is-no: <text>` | the answer is a NO, because a grant approves and a standing denial is not stored |
 | `bots: grant-unwritten: <detail>` | the grant file could not be written |
 
@@ -725,7 +725,7 @@ Each refusal below prints one line and exits 4:
 
 `bots inbox --json` names where each answer came from. The `answer` object carries `surface`, which reads `terminal` for an answer typed at the CLI and `channel:<name>` for one given in a chat, such as `channel:telegram`. The terminal transport's own answers read `channel:terminal`. The field is absent on an answer stored before answers named a surface, and the text row never shows it.
 
-Three items are reviews rather than questions. A memory proposal and a skill proposal accept `confirm` or `reject`. A failure notice takes `dismiss` alone. Any other text is refused `bots: review-answer-invalid: <text>` with exit 4. A review settles in place and queues no run, so its line names the kind that settled it. A confirmed skill proposal adds a second line:
+Three items are reviews rather than questions. A memory proposal and a skill proposal accept `confirm`, or one of `reject`, `deny`, `no` and `n`, each of which rejects the proposal. A failure notice takes `dismiss` alone. Any other text is refused `bots: review-answer-invalid: <text>` with exit 4. A review settles in place and queues no run, so its line names the kind that settled it. A confirmed skill proposal adds a second line:
 
 ```text
 bots: item <item-id> answered; skill-proposal review recorded
@@ -961,7 +961,7 @@ bots: removed <label>
 bots: run folders and run records were left in place
 ```
 
-The step table names the two steps: `bootout` unloads the job and `delete` removes its file. The two `bots:` lines say what went and what stayed. The removed line joins every label it removed with `, `, so a bot with several cron starts prints one line. Run folders and run records stay, so `bots status` still shows the bot's last run.
+The step table names the two steps: `bootout` unloads the job and `delete` removes its file. The two `bots:` lines say what went and what stayed. The removed line joins every label it removed with `, `. A bot with several cron starts is one job with one label, so it prints one label. Run folders and run records stay, so `bots status` still shows the bot's last run.
 
 Two more lines can appear. A schedule this repository left behind is swept in the same pass and named on `bots: swept orphaned <label>`. A label the scheduler still lists as disabled is named on `bots: <label> stays in the scheduler's disabled list (harmless with no job file)`.
 
@@ -1060,7 +1060,7 @@ The screen draws the same status, activity, inbox and routines reads the CLI pri
 
 The screen is optional, and you build it once: `INSTALL-GUIDE.md` section 3.7 holds the build command and the version check.
 
-At a terminal, `bots ui` offers the build when the binary is missing. It prints the command a yes would run, then asks on stderr:
+At a terminal, with `cargo` on `PATH`, `bots ui` offers the build when the binary is missing. With no `cargo` on `PATH` it offers nothing and goes straight to the refusal below. It prints the command a yes would run, then asks on stderr:
 
 ```text
   cargo build --release --locked --manifest-path <path>/.skilled/crates/bots-tui/Cargo.toml
@@ -1077,7 +1077,7 @@ bots ui
 bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
 ```
 
-The refusal exits 4 and starts nothing. The offer is skipped inside a bot run and with no terminal, so a script or a bot child sees that line and exit 4. A typed `yes` runs the build and then starts the screen, so the verb exits with the screen's own code.
+The refusal exits 4 and starts nothing. The offer is skipped inside a bot run, with no terminal and with no `cargo` on `PATH`, so a script or a bot child sees that line and exit 4. A typed `yes` runs the build and then starts the screen, so the verb exits with the screen's own code.
 
 Once the build has written the binary, `bots ui` finds it, checks that it speaks the same payload contract and hands over the terminal you ran the command from.
 
@@ -1503,7 +1503,7 @@ The flags:
 
 The exit codes are 0 for done, 1 for failed, 4 for a run that needs a tty and 5 for a run that is waiting on you. A run with no tty prints the commands a yes would run, one per line with two spaces in front, then `bots: setup-needs-tty: nothing changed`, and exits 4. A run that stops on a step prints `bots: setup-step-failed: <step>: <detail>` and exits 1, or `bots: setup-waiting: <step>: <detail>` and exits 5. A run that finishes prints `bots: <channel> setup done`.
 
-A malformed `--hostname` is refused before any step with `bots: hostname-invalid: --hostname takes a host name such as bots.example.com, nothing changed`, and exits 4.
+A malformed `--hostname` is refused before any step with `bots: hostname-invalid: --hostname takes a host name such as bots.example.com, nothing changed`. With `--check`, or with no tty, that line is all and the exit is 4. At a terminal the run adds `bots: setup-step-failed: hostname: hostname-invalid` and exits 1.
 
 The `link` step prints `bots: send this code to the bot within five minutes: <code>`. Telegram also prints `bots: open https://t.me/<handle>`. An expired code prints `bots: the code expired, run this again for a new one` and leaves the step waiting, so the run exits 5.
 
@@ -1954,9 +1954,9 @@ bots: removed <label>
 bots: run folders and run records were left in place
 ```
 
-**Stops when:** `until_check` exits 0, or prints `[SILENT]`. The run that meets it records the outcome, and every later run is refused `routine-completed` until you enable the bot again. A check that exits non-zero, times out or cannot start writes nothing, so a missing report never switches the bot off.
+**Stops when:** `until_check` exits 0. Only the exit code decides, and what the check prints does not matter. The run that meets it records the outcome, and every later run is refused `routine-completed` until you enable the bot again. A check that exits non-zero, times out or cannot start writes nothing, so a missing report never switches the bot off.
 
-The other stop is failure. Ten failed runs in a row switch the bot off and raise one item that asks `This bot failed 10 runs in a row. Enable it again?`, or `This bot failed 10 runs in a row, most often <reason>. Enable it again?` when one reason repeats. Ten is the default of `fatigueThreshold` in `bots/config.json`, which takes a positive integer. A refused run is not a failure, so it never adds to the ten, and a completed run clears the streak. Run `bots enable digest` and the bot is enabled again. The enable also answers the item.
+The other stop is failure. Ten failed runs in a row switch the bot off and raise one item that asks `This bot failed 10 runs in a row. Enable it again?`, or `This bot failed 10 runs in a row, most often <reason>. Enable it again?` when the runtime can name the reason that occurs most often. A tie goes to the newest reason. Ten is the default of `fatigueThreshold` in `bots/config.json`, which takes a positive integer. A refused run is not a failure, so it never adds to the ten, and a completed run clears the streak. Run `bots enable digest` and the bot is enabled again. The enable also answers the item.
 
 ### Recipe 2: A queue worker fed by a script or CI
 
@@ -2095,6 +2095,7 @@ Draft the text you are asked for. When you learn a lasting fact about the team, 
 **Commands:**
 
 ```bash
+bots enable writer
 bots chat writer --message "Draft the Friday update."
 bots chat writer --message "Make it shorter."
 bots remember "The Friday update goes to the whole team." --bot writer
@@ -2104,6 +2105,13 @@ bots answer <item-id> confirm
 ```
 
 **What you see:**
+
+```text
+bots: warning: no installed schedule found for writer; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: writer no longer disabled
+```
+
+The enable comes first because a chat message queues a run, and a queued run uses only an approved definition. `bots run writer` approves it too. Without an approval the first message prints `writer › failed: definition-unapproved` and exits 1. The warning is expected here, because a manual bot has no schedule.
 
 ```text
 · writer · working…
@@ -2426,9 +2434,9 @@ A fact is collapsed to one line before it is measured, so a run of whitespace co
 
 The rest of the verb:
 
-- `--type` takes `user`, `general`, `feedback` or `reference`, and defaults to `general`. A `--type` outside the four prints `bots: memory-entry-invalid: type` and exits 4.
-- `--forget <entry-id>` removes the entry whose id `--list` printed. The id is eight lowercase hex characters, and anything else prints `bots: memory-entry-unknown: <entry-id>` and exits 2. A forget that works prints `bots: entry <id> forgotten from <path> (<n> of 60 entries, <n> of 3600 bytes)`.
-- `--as <name>` records who wrote the fact. Without it the entry carries your OS user. A name the actor grammar refuses prints `bots: actor-invalid: --as takes a name` and exits 2.
+- `--type` takes `user`, `general`, `feedback` or `reference`, and defaults to `general`. A `--type` outside the four prints `bots: --type takes user, general, feedback or reference`, then the usage text, and exits 2.
+- `--forget <entry-id>` removes the entry whose id `--list` printed. The id is eight lowercase hex characters. Anything else prints `bots: --forget takes an entry id`, then the usage text, and exits 2. A well-formed id the file does not hold prints `bots: memory-entry-unknown: <entry-id>` and exits 2. A forget that works prints `bots: entry <id> forgotten from <path> (<n> of 60 entries, <n> of 3600 bytes)`.
+- `--as <name>` records who wrote the fact. Without it the entry carries your OS user. A name the actor grammar refuses prints `bots: --as takes a name`, then the usage text, and exits 2.
 - `--list` on a file that does not exist prints `bots: no memory in <path>` and exits 0. A line that does not parse is skipped and counted, and the header adds `, 1 line skipped` or `, <n> lines skipped`.
 - A fact that holds a stored secret is refused `bots: memory-secret: <name>` and exits 4, because a memory file reaches a prompt. The check reads every stored value first, and a vault that does not read refuses the write with `bots: secret-store-unreadable: <detail>` and exits 4.
 - A fact whose last ` | ` part would read back as a run id is refused `bots: memory-entry-invalid: text` and exits 4, so a fact cannot forge a run field.
@@ -2537,10 +2545,10 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: <id> refused before dispatch (definition-malformed)` | the file parsed but its `id` is not the folder name, or the frontmatter did not parse | `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
 | `bots: <id> refused before dispatch (definition-unapproved)` | no approval is recorded for the bot, so an unattended run has nothing to trust, and the detail names the three fixes | `bots enable <id>`, reinstall its schedule, or `bots run <id>` once by hand |
 | `bots: <id> refused before dispatch (definition-drifted)` | `bots/<id>/BOT.md` or `bots/config.json` changed since the approval, and the detail names the file, the approval and its instant | `bots enable <id>`, or `bots run <id>` by hand |
-| `bots: <id> refused before dispatch (identity-unknown)` | the repository has no identity, so no state root could be resolved | set `"identity": "owner/name"` in `bots/config.json`, or add an origin remote |
+| `bots: <id> refused before dispatch (identity-unknown)` | the repository has no identity, so no state root could be resolved | set `"identity": "owner/name"` in `bots/config.json`, set `GITHUB_REPOSITORY` to `owner/name` in the environment, or add an origin remote |
 | `bots: <id> refused before dispatch (run-folder-refused)` | the run folder could not be resolved, and the detail reads `skilled-tree-is-worktree` or `run-folder-not-ignored` | point `--skilled-tree` at the main checkout, or add the ignore line |
 | `bots: <id> refused before dispatch (disabled)` | `bots disable <id>` was run, so the run-layer switch is set | `bots enable <id>` |
-| `bots: definition-disabled: <id>'s BOT.md says enabled: false` | the definition itself says `enabled: false`, which holds the launchd job and refuses `bots enable <id>` | set `enabled: true` in the `BOT.md`, then `bots enable <id>` |
+| `bots: definition-disabled: <id>'s BOT.md says enabled: false` | the definition itself says `enabled: false`, which holds the launchd job and refuses `bots enable <id>` while the bot has an installed schedule | set `enabled: true` in the `BOT.md`, then `bots enable <id>` |
 | `bots: <id> refused before dispatch (routine-fatigued)` | the failure streak reached the threshold and switched the bot off. Ten failed runs in a row is the default, and `fatigueThreshold` in `bots/config.json` replaces it | `bots enable <id>`, which also answers the item |
 | `bots: <id> refused before dispatch (routine-completed)` | the routine's `until_check` exited 0 and recorded the outcome | `bots enable <id>` |
 | `bots: <id> refused before dispatch (awaiting-decision-hold)` | an open item holds every later run of the bot, and the detail names the item | `bots answer <item-id> <text>` |
@@ -2583,7 +2591,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `WhatsApp window closed since <time>: the chat has not written in 24 hours` | the chat has not written in 24 hours, so the provider takes no free text, and the send ends before any secret is read or any call is made. `bots channel drain` prints the message in brackets after the entry's state, and the run record's delivery row carries it too | wait for the chat to write, then send again |
 | `{"ok":false,"reason":"intake-signature-invalid"}` with status 401 | the post's signature does not match the stored secret, so the event is refused before any bot is read | check the secret the provider signs with |
 | `{"ok":false,"reason":"intake-body-too-large"}` with status 413 | the post is over the provider's body bound | send the event the provider sends, not a larger body |
-| `{"ok":false,"reason":"intake-body-invalid"}` or `{"ok":false,"reason":"intake-event-invalid"}` with status 400 | the body is not JSON, or the event it names is not one the bot declares | check the provider's payload |
+| `{"ok":false,"reason":"intake-body-invalid"}` or `{"ok":false,"reason":"intake-event-invalid"}` with status 400 | the body is not JSON (`intake-body-invalid`), or the post carries no event name or event id the intake can read (`intake-event-invalid`). An event no bot declares is no error: it answers 200 with `"bots":[]` | check the provider's payload |
 | `{"ok":false,"reason":"intake-enqueue-failed"}` with status 500 | the request could not be queued | check the state root's `requests` folder |
 | `{"ok":false,"reason":"intake-method-not-allowed"}` with status 405, or `{"ok":false,"reason":"intake-not-found"}` with status 404 | the method or the path is not one the listener serves | post the event to `/` |
 | `bots: intake-listen-failed: <code>` | the listener could not bind, and the detail is the errno code, `EADDRINUSE` when another process holds the port | `bots intake listen <provider> --port <n>` |
@@ -2624,7 +2632,7 @@ Exit 5 means the run parked on a question instead of finishing, and the line it 
 
 Each refusal names itself. `bots: answer-not-approver: <name>` means the roster does not name you, `bots: item-expired: expired at <time>` means the item lapsed, and `bots: item-answered-differently: answered at <time>` means the item already holds another text or another scope. `bots: answer-secret: the answer holds a literal of <kind> <name>` means your text holds a stored secret, so remove the value and answer again.
 
-A review item takes only its own words. A skill proposal takes `confirm` or `reject`, a memory proposal takes `confirm` or a no, and a failure notice takes `dismiss`. Anything else prints `bots: review-answer-invalid: <text>`. `bots: item-unanswered: <item-id>` means a skill proposal was installed before its item held an answer.
+A review item takes only its own words. A skill proposal and a memory proposal take `confirm`, or one of `reject`, `deny`, `no` and `n`. A failure notice takes `dismiss`. Anything else prints `bots: review-answer-invalid: <text>`. `bots: item-unanswered: <item-id>` means a skill proposal was installed before its item held an answer.
 
 ### 11.5 Why is a fact I stored not in the prompt?
 
@@ -2655,11 +2663,11 @@ The steps run in this order: `state`, `config`, `bot`, `checker`, `job:drain`, `
 - The state root, with `bots: the state root stays at <state-root>; remove it by hand if you no longer need it`.
 - A file that changed since setup wrote it, with `bots: kept <path>: it changed since setup wrote it`.
 - A path outside the checkout, with `bots: kept <path>: it is not a file setup writes inside this checkout`.
-- Each channel, with `bots: <channel> stays set up; bots channel setup <channel> --remove undoes it`.
+- Each channel the setup run itself finished, with `bots: <channel> stays set up; bots channel setup <channel> --remove undoes it`. A channel you set up with `bots channel setup` gets no line and stays too.
 - A cargo uninstall you decline, with `bots: kept <formula>`.
 - The provider accounts, which no command here can remove.
 
-It prints `bots: setup removed`, or `bots: nothing to remove for this repository` when the record holds no first-run scope, or `bots: nothing changed` when you decline the plan. `bots channel setup <channel> --remove` prints `bots: <channel> removed`.
+It prints `bots: setup removed` and exits 0. When the record holds no first-run scope it prints `bots: nothing to remove for this repository` first. A declined plan prints `bots: nothing changed` and exits 5. `bots channel setup <channel> --remove` prints `bots: <channel> removed`.
 
 ---
 
