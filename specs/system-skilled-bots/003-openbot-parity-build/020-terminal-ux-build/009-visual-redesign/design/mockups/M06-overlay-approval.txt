@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                4 bots · index 6d ago 
+─────────────────────━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Inbox  2 open · 1 expired                                                                                                                  
+                                                                                                                                            
+ ❯ ! hello            6d ago   Ship the release?                                                                                            
+   ! digest           6d ago   Which channel?                                                                                               
+     archive          6d ago   Delete the old runs? · expired                                                                               
+                                                                                                                                            
+   Expired items stay listed and cannot be answered.                                                                                        
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+ ╭─ Approval ───────────────────────────────────────────────────────────────────────────────────────╮                                       
+ │ hello · open · 6d ago                                                                            │                                       
+ │                                                                                                  │                                       
+ │ Ship the release?                                                                                │                                       
+ │                                                                                                  │                                       
+ │   1. Approve once                                                                                │                                       
+ │   2. Deny                                                                                        │                                       
+ │   3. Type an answer…                                                                             │                                       
+ │                                                                                                  │                                       
+ │ status   ready                                                                                   │                                       
+ ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯                                       
+                                                                                                                                            
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close                                                                          
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit                                                                                   
+cursor 0 0 0

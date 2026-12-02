@@ -1,0 +1,9 @@
+ 1 Activity  2  3  4    
+─━━━━━━━━━━─────────────
+ Activity               
+                        
+ ❯ ! hello      6d ago  
+    ! 2 pending · Alt+2 
+ Alt+1..4 tabs          
+ ? help · Ctrl+D exit   
+cursor 0 0 0

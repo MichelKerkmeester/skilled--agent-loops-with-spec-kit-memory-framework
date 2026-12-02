@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "visual redesign",
+      "phase 20 visual redesign",
+      "bots ui look redesign",
+      "visual redesign plan",
+      "phase 20 visual redesign plan",
+      "visual redesign tasks",
+      "phase 20 visual redesign tasks",
+      "visual redesign acceptance criteria",
+      "phase 20 visual redesign criteria",
+      "visual redesign goal",
+      "phase 20 visual redesign approval",
+      "bots ui redesign goal"
+    ],
+    "key_topics": [
+      "visual",
+      "redesign",
+      "phase",
+      "bots",
+      "look",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "approval",
+      "operator"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "design/visual-spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
+      ".skilled/crates/bots-tui/src/theme.rs",
+      ".skilled/crates/bots-tui/tests/panes.rs",
+      ".skilled/crates/bots-tui/design/mockups.md",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+      "design/mockups/frames.md",
+      "design/mockups/compare.html",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "visual-spec.md",
+        "kind": "doc",
+        "path": "design/visual-spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "frames.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
+        "source": "derived"
+      },
+      {
+        "name": "theme.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/theme.rs",
+        "source": "derived"
+      },
+      {
+        "name": "panes.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/panes.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        "source": "derived"
+      },
+      {
+        "name": "compare.html",
+        "kind": "file",
+        "path": "design/mockups/compare.html",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "For Phase",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
+    "created_at": "2026-12-02T12:26:06Z",
+    "last_save_at": "2026-12-02T14:22:51.636Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:be58f2a50551e22ed01d7b0c13b4ab117519ee161c1df7fd5c7db159d163097e",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "759f18344314ec1c5d3f52417267d14222c38918cebf02e5e967aceac22bd327",
+      "plan.md": "4b3f2af033f4a16cf95c35a4fdbf723360247d9d69c95d18ae986065bf34a539",
+      "tasks.md": "a0ce10ba0d9f3f501d6bb6647ea0ccb53726633be87b8dfc358c18f8694616c9",
+      "implementation-summary.md": "f85e65143ba18be012ad7cbf41ad7cdfa4ac7c92e541f4e7907eda260ab17495"
+    },
+    "last_active_at": null
+  }
+}

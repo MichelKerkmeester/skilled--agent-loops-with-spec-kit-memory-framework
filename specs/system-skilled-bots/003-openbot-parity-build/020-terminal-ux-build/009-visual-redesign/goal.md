@@ -1,0 +1,94 @@
+---
+title: "Goal: Phase 9: visual-redesign"
+description: "This goal states what the visual redesign of phase 20 must deliver, the decisions it freezes and the checks that decide when the operator's approval and the build close it."
+trigger_phrases:
+  - "visual redesign goal"
+  - "phase 20 visual redesign approval"
+  - "bots ui redesign goal"
+importance_tier: "important"
+contextType: "planning"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign"
+    last_updated_at: "2026-12-02T13:00:00Z"
+    last_updated_by: "020-009-design"
+    recent_action: "Authored the durable directive"
+    next_safe_action: "Execute against the completion criteria"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "020-009-goal"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: goal | v2.2 -->
+# Goal: Phase 9: visual-redesign
+
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+<!-- GOAL_AUTHORING: .skilled/skills/sk-doc/sk-create-goal/SKILL.md -->
+
+---
+
+<!-- ANCHOR:directive -->
+## 1. DURABLE DIRECTIVE
+
+**Objective:** Redesign the look of the bots-ui terminal app in the four areas the operator named, approved from rendered mockups before any build, so the screen reads clean, calm and clear without changing a key, as child 009 of phase 20.
+
+### Decisions
+
+Frozen choices. Changing one is an amendment.
+
+| ID | Decision |
+|----|----------|
+| D1 | The redesign covers the four areas the operator named (Q076) and nothing else, as `design/visual-spec.md` states them. |
+| D2 | No key change: `src/keys.rs` is not edited, and every footer label keeps its text, line and priority. |
+| D3 | Crate order: after 019.003 closes as a whole unit or is released by an escape clause of PD-15, and before 020.002 (Q077), which the 020 parent's PD-1 states once Phase 1b lands. |
+| D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file, with fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
+| D5 | One Fable 5.2 medium review of the design before the approval handoff, one of the build diff before merge, and a narrow Fable re-review per fix commit, with no Opus stand-in, so a Fable usage limit stops the review and is reported. |
+| D6 | Each build row has a test named `vr_NN_` in the crate's `tests/`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
+| D7 | No change lets a bot start, queue, schedule or answer another bot, and no Anthropic branding, logo or wording enters the product. |
+| D8 | Phase 3 opens only when the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|`, which only the coordinator sets after the operator approves the mockups through AskUserQuestion. |
+
+<!-- /ANCHOR:directive -->
+
+---
+
+
+<!-- ANCHOR:completion -->
+## 3. COMPLETION CRITERIA
+
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign --strict` prints `RESULT: PASSED`.
+- [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` prints `| **Approved** | Met |`.
+- [ ] `rg -c 'class="pair"' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html` prints `18`.
+- [ ] `for n in 01 02 03 04 05 06 07 08 09 10; do rg -q "fn vr_${n}_" .skilled/crates/bots-tui/tests || echo "no test vr_$n"; done` prints nothing.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`.
+- [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/emulated/*.png | wc -l` prints `87`.
+- [ ] `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md` prints nothing.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:log -->
+## 4. LOG
+
+Everything below is VOLATILE. It is not part of the directive, it is not copied
+into the objective, and it is expected to grow. Progress, evidence, deviations
+and findings belong here.
+
+### Progress
+
+| Item | State | Evidence |
+|------|-------|----------|
+| Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign` prints `RESULT: PASSED` |
+| Design (Phase 1a) | In Progress | `design/visual-spec.md` and `design/mockups/` written at `ce58a78e8d9` |
+| Build (Phase 3) | Pending | Waits for the approval line `Met` |
+
+### Deviations and findings
+
+| Item | Note |
+|------|------|
+| Every design choice is the orchestrator's | DV-01 to DV-18 in `design/visual-spec.md`, revisable by the operator at the approval |
+<!-- /ANCHOR:log -->

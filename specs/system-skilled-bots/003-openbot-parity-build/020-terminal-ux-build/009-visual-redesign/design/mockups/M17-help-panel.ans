@@ -1,0 +1,40 @@
+ [1mbots[0m   [2m1[0m[1m Activity[0m   [2m2 Inbox[0m[33m (2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                [2m4 bots · index 6d ago[0m 
+[2m────────[0m[36m━━━━━━━━━━[0m[2m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+ [2mActivity[0m  [2m7 groups · 10 rows[0m                                                                [2m╭─[0m[1m [0m[2mhello[0m[1m [0m[2m────────────────────────────────────╮[0m 
+                                                                                             [2m│[0m [2mstate     needs[0m[33m [0m[2myou[0m                        [2m│[0m 
+ [2mNeeds[0m[1m [0m[2myou[0m  [2m2[0m                                                                                [2m│[0m [2mwhen      2026-11-25T21:12:04Z[0m             [2m│[0m 
+ [2m❯[0m [2m![0m [2mhello[0m[1m               [0m[2m6d ago[0m                                                              [2m│[0m [2mactor     ada[0m                              [2m│[0m 
+   [2m![0m [2mdigest[0m              [2m6d ago[0m                                                              [2m│[0m [2midentity  skilled-scratch/hello[0m            [2m│[0m 
+ [2mWorking[0m  [2m1[0m                                                                                  [2m│[0m [2mrun       20261125T211204Z-7c1e9a40[0m        [2m│[0m 
+   [2m·[0m [2mnightly-report[0m      [2mnow[0m                                                                 [2m╰────────────────────────────────────────────╯[0m 
+ [2mScheduled[0m  [2m2[0m                                                                                                                               
+   [2m○[0m [2mdigest[0m              [2m6d ago[0m                                                                                                             
+   [2m○[0m [2mnightly-report[0m      [2m6d ago[0m                                                                                                             
+ [2mDone[0m  [2m1[0m                                                                                                                                    
+   [2m✓[0m [2mhello[0m               [2m6d ago[0m                                                                                                             
+ [2mStopped[0m  [2m1[0m                                                                                                                                 
+   [2m–[0m [2marchive[0m             [2m6d ago[0m                                                                                                             
+ [2mFailed[0m  [2m1[0m                                                                                                                                  
+   [2m✗[0m [2mnightly-report[0m      [2m6d ago[0m                                                                                                             
+ [2mRecurring[0m  [2m2[0m                                                                                                                               
+   [2m↻[0m [2mdigest[0m              [2mevery 6h[0m                                                                                                           
+   [2m↻[0m [2mnightly-report[0m      [2mdaily 02:00[0m                                                                                                        
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+ [36m╭─[0m[1;36m Keys [0m[36m───────────────────────────────────────────────────────────────────────────────────────────╮[0m                                       
+ [36m│[0m [1mActivity tab[0m                                                                                     [36m│[0m                                       
+ [36m│[0m   Alt+1..4[2m tabs[0m           [ ][2m cycle[0m               ↑↓ jk[2m select[0m                                   [36m│[0m                                       
+ [36m│[0m   PgUp/PgDn[2m page[0m          /[2m commands[0m              ?[2m help[0m                                         [36m│[0m                                       
+ [36m│[0m   Ctrl+C[2m exit[0m             Ctrl+D[2m exit[0m             Ctrl+P[2m commands[0m                                [36m│[0m                                       
+ [36m│[0m   r[2m refresh[0m               Ctrl+L[2m redraw[0m           Ctrl+Z[2m suspend[0m                                 [36m│[0m                                       
+ [36m│[0m   Enter[2m open[0m                                                                                     [36m│[0m                                       
+ [36m│[0m                                                                                                  [36m│[0m                                       
+ [36m│[0m [1mCommand menu[0m                                                                                     [36m│[0m                                       
+ [36m│[0m   ↑↓[2m select[0m               type[2m to filter[0m          Bksp[2m delete[0m                                    [36m│[0m                                       
+ [36m│[0m   Enter[2m select[0m            Esc[2m close[0m               Enter[2m confirm[0m                                  [36m│[0m                                       
+ [36m│[0m   Esc[2m back[0m                Ctrl+C[2m close[0m            y[2m run[0m                                          [36m│[0m                                       
+ [36m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m                                       
+ [2m1 working · read 0s ago[0m                                                                              [33m! 2 pending approvals · Alt+2 → inbox[0m 
+ ↑↓[2m scroll · [0mPgUp/PgDn[2m page · [0mEsc/?[2m close[0m                                                                                                   
+ [2mCtrl+C close · Ctrl+D exit[0m                                                                                                                 

@@ -1,0 +1,108 @@
+---
+title: "Acceptance Criteria: Phase 9: visual-redesign"
+description: "The criteria this packet must satisfy before it may be closed, one row per requirement of the visual redesign, each met, waived by a decision record, or superseded by one."
+trigger_phrases:
+  - "visual redesign acceptance criteria"
+  - "phase 20 visual redesign criteria"
+importance_tier: "important"
+contextType: "implementation"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign"
+    last_updated_at: "2026-12-02T13:00:00Z"
+    last_updated_by: "020-009-design"
+    recent_action: "Authored the acceptance criteria for this packet"
+    next_safe_action: "Meet, waive or supersede the open criteria"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "020-009-ac"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: acceptance-criteria | v2.4 -->
+# Acceptance Criteria: Phase 9: visual-redesign
+
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+
+> This document decides whether the packet may close. A packet is closeable when
+> every row below is `Met`, `Waived` or `Superseded`. A `Waived` or `Superseded`
+> row MUST name an ADR that exists in `decision-record.md`.
+
+---
+
+<!-- ANCHOR:metadata -->
+## 1. METADATA
+
+**Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign`
+**Level:** 2
+**Status:** Draft
+**Date:** 2026-12-02
+<!-- /ANCHOR:metadata -->
+
+---
+
+<!-- ANCHOR:criteria -->
+## 2. CRITERIA
+
+One row per criterion. `AC-ID` is stable once written: supersede a criterion, never renumber it. A new row takes the highest AC-ID plus one.
+
+Every command runs from the repository root and needs no tty. Paste the helper block once, then run any Verification cell as written:
+
+```bash
+P=specs/system-skilled-bots/003-openbot-parity-build; N=$P/020-terminal-ux-build
+SK=.skilled/skills/system-skilled-bots; CR=.skilled/crates/bots-tui; B=.skilled/bin/bots.cjs
+TS=$SK/skilled-bot-status/references/terminal-screen.md; UG=$SK/USER-GUIDE.md; TP=$SK/THIRD_PARTY_NOTICES.md
+L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh
+ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed'; }
+F=$N/009-visual-redesign
+```
+
+| AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
+|-------|-----|---------------------|--------------|--------|--------|
+| AC-001 | REQ-001 | Given `design/visual-spec.md`, When it is checked, Then it covers the four areas, each with a Current, a Target and a Change section | `rg -c '^## [6-9]\. (LAYOUT AND EMPTY SPACE\|HEADER AND TAB BAR\|FOOTER AND KEY HINTS\|COLOUR, BORDERS AND FRAMING)$' $F/design/visual-spec.md` prints `4` and `rg -c '^### (Current\|Target\|Change)$' $F/design/visual-spec.md` prints `12` | Unmet | - |
+| AC-002 | REQ-002 | Given the colour roles of `design/visual-spec.md`, When they are checked, Then each is a named role mapped to a 16-colour, a 256-colour and a truecolor value | `rg -c '^[\|] (text\|muted\|accent\|attention\|working\|done\|error) [\|]' $F/design/visual-spec.md` prints `7` | Unmet | - |
+| AC-003 | REQ-003 | Given the mockups folder, When it is checked, Then the 18 mockups exist as ANSI files and are rendered to PNG with 020.008's `render.py` | `ls $F/design/mockups/M*.ans \| wc -l` and `ls $F/design/mockups/M*.png \| wc -l` each print `18` | Unmet | - |
+| AC-004 | REQ-004 | Given `compare.html`, When it is checked, Then each target sits beside its before shot with the before on the left | `rg -c 'class="pair"' $F/design/mockups/compare.html` prints `18`, and `rg -o 'src="[^"]+"' $F/design/mockups/compare.html \| sed 's/^src="//;s/"$//' \| while read p; do test -f "$F/design/mockups/$p" \|\| echo "missing $p"; done` prints nothing | Unmet | - |
+| AC-005 | REQ-005 | Given `spec.md`, When its build rows are checked, Then VR-01 to VR-13 are listed, each naming its files and a test | `rg -c '^[\|] VR-[0-9]{2} [\|]' $F/spec.md` prints `13` | Unmet | - |
+| AC-006 | REQ-006 | Given the approval record of `design/visual-spec.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|` only after the operator approves through AskUserQuestion, with the answer as a Q row | `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Unmet | - |
+| AC-007 | REQ-007 | Given `evidence/review.md`, When its rows are checked, Then a Fable 5.2 medium review of the design and one of the build record a pass and no open fail | `rg -c '[\|] fable [\|] medium [\|] pass [\|]$' $F/evidence/review.md` prints at least `2` and `rg -c '[\|] fail [\|]$' $F/evidence/review.md` prints nothing | Unmet | - |
+| AC-008 | REQ-008 | Given the crate's tests, When each build row is checked, Then VR-01 to VR-10 each have their passing `vr_NN_` test | `for n in 01 02 03 04 05 06 07 08 09 10; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Unmet | - |
+| AC-009 | REQ-009 | Given the build diff from the build base, When `src/keys.rs` and `Cargo.toml` are checked, Then no key change and no new dependency appear | `BB=$(sed -n 's/^Build base: //p' $F/implementation-summary.md); test -n "$BB" && git diff "$BB" -- $CR/src/keys.rs $CR/Cargo.toml` prints nothing | Unmet | - |
+| AC-010 | REQ-010 | Given `NO_COLOR` and `--ascii`, When the screen is drawn, Then every meaning still draws | `ct mono_` and `ct ascii_` each print at least `1`, and `vr_03_` checks the active tab under Mono | Unmet | - |
+| AC-011 | REQ-011 | Given the crate's two frame documents, When each is diffed against its packet copy, Then they match | `diff $CR/design/mockups.md $P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `diff $CR/design/chat-mockups.md $P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` print nothing | Unmet | - |
+| AC-012 | REQ-012 | Given the crate, When its gate runs, Then `cargo fmt --check`, `cargo clippy` with `-D warnings` and the full `cargo test` all exit 0 | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and the full `cargo test --locked` through `suite-lock.sh` all exit 0 | Unmet | - |
+| AC-013 | REQ-013 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
+| AC-014 | REQ-014 | Given 020.008's harness, When the after set is taken, Then 87 emulated PNGs exist | `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Unmet | - |
+| AC-015 | REQ-015 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '[\|] Unmet [\|]' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+
+### Status values
+
+| Value | Meaning |
+|-------|---------|
+| `Met` | Verified. The Verification cell names evidence that was actually observed. |
+| `Unmet` | Not yet satisfied. Blocks closure. |
+| `Waived` | Deliberately not pursued. Requires an ADR in the Waiver cell. |
+| `Superseded` | Replaced by a different criterion or decision. Requires an ADR in the Waiver cell. |
+
+### Waiver cell
+
+Write `-` when the row is `Met` or `Unmet`. Write `ADR-NNN` when the row is
+`Waived` or `Superseded`, naming a decision record that exists in
+`decision-record.md`. A waiver naming an ADR that is not there fails validation:
+the point of a waiver is that someone recorded the reasoning, so an unbacked
+waiver is treated as an unmet criterion rather than as a pass.
+<!-- /ANCHOR:criteria -->
+
+---
+
+<!-- ANCHOR:closure -->
+## 3. CLOSURE STATEMENT
+
+**Closeable:** No
+
+Every row is Unmet. Phase 1a writes the design and stops at the operator's approval, and the build has not started.
+<!-- /ANCHOR:closure -->

@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                4 bots · index 6d ago 
+─────────────────────━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Inbox  2 open · 1 expired                                                                   ╭─ hello ────────────────────────────────────╮ 
+                                                                                             │ question  Ship the release?                │ 
+ ❯ ! hello            6d ago   Ship the release?                                             │ kind      decision                         │ 
+   ! digest           6d ago   Which channel?                                                │ state     open                             │ 
+     archive          6d ago   Delete the old runs? · expired                                │ asked     2026-11-25T21:12:04Z             │ 
+                                                                                             │ expires   2026-11-26T21:12:04Z             │ 
+   Expired items stay listed and cannot be answered.                                         │ options   none                             │ 
+                                                                                             │ item      20261125T211204Z-7c1e9a40        │ 
+                                                                                             │                                            │ 
+                                                                                             │ Enter answers it                           │ 
+                                                                                             ╰────────────────────────────────────────────╯ 
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open                                                                     
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                                                            
+cursor 0 0 0

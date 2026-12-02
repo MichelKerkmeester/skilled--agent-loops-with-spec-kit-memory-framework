@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bots-ui redesign: before and after</title>
+<style>
+body { background: #111; color: #ddd; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 24px; }
+h1 { font-size: 20px; }
+h2 { font-size: 15px; }
+.note { color: #999; }
+.row { display: flex; flex-direction: row; gap: 16px; }
+figure { flex: 1; margin: 0; }
+img { width: 100%; border: 1px solid #333; }
+section { margin-bottom: 40px; }
+figcaption { color: #999; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>bots-ui redesign: before and after</h1>
+<p>Left: the 020.008 before shot taken at 40bcf40eb75. Right: the 020.009 target frame. Each pair shows the same screen at the same size. The target frames render with the same renderer as the before set.</p>
+<section class="pair" id="M01">
+<h2>M01 · activity-rows · 140x40</h2>
+<p class="note">Activity with rows at 140x40: one top bar with the active tab underlined, group headings with counts, the detail card sized to its fields and the notice on the status row.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M01-activity-rows.png" alt="After: M01 activity-rows"><figcaption>After · M01</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M02">
+<h2>M02 · inbox-rows · 140x40</h2>
+<p class="note">Inbox with rows at 140x40: the question beside the bot, the expired row muted and a card that says what Enter does.</p>
+<div class="row">
+<figure><img src="before/10-inbox-rows.png" alt="Before: 10-inbox-rows"><figcaption>Before · 10-inbox-rows</figcaption></figure>
+<figure><img src="M02-inbox-rows.png" alt="After: M02 inbox-rows"><figcaption>After · M02</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M03">
+<h2>M03 · inbox-detail · 140x40</h2>
+<p class="note">Inbox detail at 140x40: the selection moved to the choice item so the card shows its options. The before shot has the first item selected.</p>
+<div class="row">
+<figure><img src="before/59-detail-wide.png" alt="Before: 59-detail-wide"><figcaption>Before · 59-detail-wide</figcaption></figure>
+<figure><img src="M03-inbox-detail.png" alt="After: M03 inbox-detail"><figcaption>After · M03</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M04">
+<h2>M04 · routines-rows · 140x40</h2>
+<p class="note">Routines with rows at 140x40: muted labels, the failed outcome in the error colour and the routine card.</p>
+<div class="row">
+<figure><img src="before/15-routines-rows.png" alt="Before: 15-routines-rows"><figcaption>Before · 15-routines-rows</figcaption></figure>
+<figure><img src="M04-routines-rows.png" alt="After: M04 routines-rows"><figcaption>After · M04</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M05">
+<h2>M05 · chat-reply · 140x40</h2>
+<p class="note">Chat with a reply at 140x40: message headers with the name in bold and the composer as a rounded box at rest.</p>
+<div class="row">
+<figure><img src="before/27-chat-rows.png" alt="Before: 27-chat-rows"><figcaption>Before · 27-chat-rows</figcaption></figure>
+<figure><img src="M05-chat-reply.png" alt="After: M05 chat-reply"><figcaption>After · M05</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M06">
+<h2>M06 · overlay-approval · 140x40</h2>
+<p class="note">Approval overlay at 140x40: a docked card as tall as its content, with the inbox kept in view behind it, muted.</p>
+<div class="row">
+<figure><img src="before/40-overlay-approval.png" alt="Before: 40-overlay-approval"><figcaption>Before · 40-overlay-approval</figcaption></figure>
+<figure><img src="M06-overlay-approval.png" alt="After: M06 overlay-approval"><figcaption>After · M06</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M07">
+<h2>M07 · first-run · 140x40</h2>
+<p class="note">First-run page at 140x40: a card that names the next command to run.</p>
+<div class="row">
+<figure><img src="before/16-first-run.png" alt="Before: 16-first-run"><figcaption>Before · 16-first-run</figcaption></figure>
+<figure><img src="M07-first-run.png" alt="After: M07 first-run"><figcaption>After · M07</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M08">
+<h2>M08 · activity-empty · 140x40</h2>
+<p class="note">Empty Activity at 140x40: the empty state with no detail card and no full-height rule.</p>
+<div class="row">
+<figure><img src="before/04-activity-empty.png" alt="Before: 04-activity-empty"><figcaption>Before · 04-activity-empty</figcaption></figure>
+<figure><img src="M08-activity-empty.png" alt="After: M08 activity-empty"><figcaption>After · M08</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M09">
+<h2>M09 · narrow-100 · 100x30</h2>
+<p class="note">Activity at 100x30: no detail card below 120 columns, everything else as at 140.</p>
+<div class="row">
+<figure><img src="before/74-narrow.png" alt="Before: 74-narrow"><figcaption>Before · 74-narrow</figcaption></figure>
+<figure><img src="M09-narrow-100.png" alt="After: M09 narrow-100"><figcaption>After · M09</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M10">
+<h2>M10 · floor-24x8 · 24x8</h2>
+<p class="note">The 24x8 floor: the tab bar collapses to digits and one list row now shows.</p>
+<div class="row">
+<figure><img src="before/77-tight-activity.png" alt="Before: 77-tight-activity"><figcaption>Before · 77-tight-activity</figcaption></figure>
+<figure><img src="M10-floor-24x8.png" alt="After: M10 floor-24x8"><figcaption>After · M10</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M11">
+<h2>M11 · inbox-empty · 140x40</h2>
+<p class="note">Empty Inbox at 140x40: no count on the tab and no detail column.</p>
+<div class="row">
+<figure><img src="before/09-inbox-empty.png" alt="Before: 09-inbox-empty"><figcaption>Before · 09-inbox-empty</figcaption></figure>
+<figure><img src="M11-inbox-empty.png" alt="After: M11 inbox-empty"><figcaption>After · M11</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M12">
+<h2>M12 · chat-typing · 140x40</h2>
+<p class="note">Chat while typing at 140x40: the composer border and prompt in the accent, with the caret.</p>
+<div class="row">
+<figure><img src="before/32-chat-typing.png" alt="Before: 32-chat-typing"><figcaption>Before · 32-chat-typing</figcaption></figure>
+<figure><img src="M12-chat-typing.png" alt="After: M12 chat-typing"><figcaption>After · M12</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M13">
+<h2>M13 · command-menu · 140x40</h2>
+<p class="note">Command menu at 140x40: docked and sized to its one entry.</p>
+<div class="row">
+<figure><img src="before/53-palette-filter.png" alt="Before: 53-palette-filter"><figcaption>Before · 53-palette-filter</figcaption></figure>
+<figure><img src="M13-command-menu.png" alt="After: M13 command-menu"><figcaption>After · M13</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M14">
+<h2>M14 · no-color · 140x40</h2>
+<p class="note">NO_COLOR at 140x40: every meaning still reads by glyph and weight.</p>
+<div class="row">
+<figure><img src="before/81-no-color.png" alt="Before: 81-no-color"><figcaption>Before · 81-no-color</figcaption></figure>
+<figure><img src="M14-no-color.png" alt="After: M14 no-color"><figcaption>After · M14</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M15">
+<h2>M15 · ascii · 140x40</h2>
+<p class="note">The --ascii frame at 140x40: a stand-in for every glyph.</p>
+<div class="row">
+<figure><img src="before/83-ascii-activity.png" alt="Before: 83-ascii-activity"><figcaption>Before · 83-ascii-activity</figcaption></figure>
+<figure><img src="M15-ascii.png" alt="After: M15 ascii"><figcaption>After · M15</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M16">
+<h2>M16 · floor-24x8-chat · 24x8</h2>
+<p class="note">Chat at the 24x8 floor: the caption, the newest line and the bare composer row.</p>
+<div class="row">
+<figure><img src="before/80-tight-chat.png" alt="Before: 80-tight-chat"><figcaption>Before · 80-tight-chat</figcaption></figure>
+<figure><img src="M16-floor-24x8-chat.png" alt="After: M16 floor-24x8-chat"><figcaption>After · M16</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M17">
+<h2>M17 · help-panel · 140x40</h2>
+<p class="note">Help panel at 140x40: sized to its rows, with keys in text and verbs muted.</p>
+<div class="row">
+<figure><img src="before/56-help-panel.png" alt="Before: 56-help-panel"><figcaption>Before · 56-help-panel</figcaption></figure>
+<figure><img src="M17-help-panel.png" alt="After: M17 help-panel"><figcaption>After · M17</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M18">
+<h2>M18 · light-terminal · 140x40</h2>
+<p class="note">M01 on a light terminal with the default 16 colours, the worst case. The before shot is the dark one.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M18-light-terminal.png" alt="After: M18 light-terminal"><figcaption>After · M18</figcaption></figure>
+</div>
+</section>
+</body>
+</html>
