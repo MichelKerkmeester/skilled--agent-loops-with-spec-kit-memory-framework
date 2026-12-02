@@ -1,0 +1,17 @@
+NN	chat-loading	140	40	chat-transcript=slow	-	-	no	Loading…  bots chat hello --transcript --json	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; nosettle
+NN	chat-error	140	40	chat-transcript=fail	-	-	no	No messages yet. The last read failed.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	chat-stale	140	40	-	-	-	no	Messages from the last successful read stay on screen.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; scenario chat-transcript=fail ; key r ; wait Messages from the last successful read stay on screen.
+NN	chat-empty	140	40	chat-transcript=chat-empty	-	-	no	Press Enter, type a line and press Enter to send it to hello.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	chat-rows	140	40	-	-	-	yes	what changed on main since yesterday?	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	chat-no-bots	140	40	status=empty	-	-	no	No bots installed.	key M-4
+NN	chat-no-bot	140	40	-	-	-	no	No bot chosen. Press b to choose one.	key M-4 ; wait Chat · choose a bot ; key Escape
+NN	chat-picker-bots	140	40	-	-	-	no	› archive	key M-4 ; wait Chat · choose a bot
+NN	chat-picker-conversations	140	40	-	-	-	no	standup	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup
+NN	chat-typing	140	40	-	-	-	no	> Enter sends	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter
+NN	chat-sending	140	40	chat-transcript=file:chat-sending.json chat-message=chat-slow	-	-	no	sending…	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type hi ; key Enter ; nosettle
+NN	chat-working	140	40	chat-transcript=file:chat-sending.json chat-message=chat-slow	-	-	no	· hello · working…	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type hi ; key Enter ; nosettle
+NN	chat-unanswered	140	40	chat-transcript=file:chat-unanswered.json	-	-	no	no reply yet	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	chat-parked	140	40	chat-transcript=file:chat-parked.json	-	-	no	needs you: Ship the release?	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	chat-failed	140	40	chat-transcript=file:chat-failed.json	-	-	no	failed: executor exited 1	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	chat-redacted	140	40	chat-transcript=file:chat-redacted.json	-	-	no	[redacted: release-token]	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+NN	chat-earlier-newer	140	40	-	-	-	no	↑ 3 earlier messages · PgUp	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type one ; key Enter ; wait 6 messages ; type two ; key Enter ; wait 8 messages ; type three ; key Enter ; wait 10 messages ; type four ; key Enter ; wait 12 messages ; key Escape ; key Up

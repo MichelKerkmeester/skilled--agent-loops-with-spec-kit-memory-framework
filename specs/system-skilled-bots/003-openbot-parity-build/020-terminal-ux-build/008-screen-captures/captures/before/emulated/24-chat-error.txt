@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity   2 Inbox   3 Routines  [4 Chat]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Chat · hello                                                                                │Detail
+                                                                                            │
+  bots: chat --transcript --json exited 1: index locked                                     │conversation  hello
+                                                                                            │default bot   hello
+  No messages yet. The last read failed.                                                    │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+! 2 pending approvals · Alt+2 → inbox
+bots: chat --transcript --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 140 37 0

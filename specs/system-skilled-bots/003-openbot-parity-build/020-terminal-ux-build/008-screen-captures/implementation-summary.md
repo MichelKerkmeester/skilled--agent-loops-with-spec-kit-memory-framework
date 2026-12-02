@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Records the planned state of phase 20.8: the screen-capture harness, the inventory and both sets are planned and nothing is captured yet."
+description: "Records the before set of phase 20.8: the harness, the inventory and 87 emulated plus 7 real-window shots, with the after set still to come."
 trigger_phrases:
   - "screen captures implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
-    last_updated_at: "2026-12-02T09:10:53Z"
-    last_updated_by: "020-plan"
-    recent_action: "Planned the child"
-    next_safe_action: "Run tasks.md from its first task"
+    last_updated_at: "2026-12-02T12:30:00Z"
+    last_updated_by: "020-008-before-set"
+    recent_action: "Took and verified the before set"
+    next_safe_action: "Fable review of the before set (Z1), then the after set once 020.007 has merged"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-008-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 60
     open_questions: []
     answered_questions: []
 ---
@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 008-screen-captures |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Completed** | Not yet |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing yet. The plan is written.
+The before set is taken. `inventory.md` holds the `## Before set` table of 87 `B` rows, every one reachable, each with its scenario, steps, size and source line. The harness under `scratch/capture/` (`capture.sh`, `render.py`, `sheet.py`, `window.sh`, `shots-before.tsv` and two harness payloads) took 87 emulated shots and 7 real-window shots at 140x40 into `captures/before/`, with its `index.md` and `contact-sheet.html`. The after set waits for 020.007 merged.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$F` for `$N/008-screen-captures`, `$CR` for `.skilled/crates/bots-tui`, `$H` for `$F/scratch/capture`, `$CB` for `$F/captures/before`, `$CA` for `$F/captures/after` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -78,8 +78,8 @@ T000 confirms the `Base:` line and the absence of `fn tx_` at that sha, and T007
 | Gate | Check | Result |
 |------|-------|--------|
 | Base sha | `git rev-parse HEAD` written as the `Base:` line | Written at plan time, the crate unchanged from `ba0d80ba49b` |
-| No 020 row at Base | `rg -c 'fn tx_' $CR/tests` prints nothing at that sha | Not run |
-| Screen Recording permission | The outcome of the first `window.sh` shot, recorded once and never retried in a loop (D9) | Not run |
+| No 020 row at Base | `rg -c 'fn tx_' $CR/tests` prints nothing at that sha | Passed: `git grep -c 'fn tx_'` at the `Base:` sha prints nothing |
+| Screen Recording permission | The outcome of the first `window.sh` shot, recorded once and never retried in a loop (D9) | Granted: 7 window shots at 140x40, `window: ok` on every final run, no retry loop |
 | After base | The head that holds 020.007, written as `After base: <sha>` at T012, and `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0 | Not run |
 
 Base: 7c60db54594a9f49e948e52d4949bdf54e4cdddc
@@ -90,7 +90,7 @@ Base: 7c60db54594a9f49e948e52d4949bdf54e4cdddc
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
+The before set was delivered by Vibe and cli-pi workers, one change per brief, with every shot checked by the orchestrator. The after set is still to come.
 
 ### Waves to Come
 
@@ -120,6 +120,12 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | 2 | The real-window set uses the `screencapture` fallback and not computer use, because computer-use tools are not connected | Q073, D3 |
 | 3 | The child stays open until the after set, which waits for 020.007 merged into `system-skilled-bots` | Q071, D1 |
 | 4 | The data comes from the crate's fake bots CLI through a harness shim, not from a real runtime, and a state that needs a product change is listed as unreachable | D6 |
+| 5 | Vibe returned provider 502 errors on five briefs (g1, g3, g4, c2-render, p1-payloads), which moved to cli-pi under the executor order without spending a retry | Worker outcomes log |
+| 6 | Live runs found three harness bugs, each fixed before any set was kept: the step splitter matched only a list ending in " ; ", the two `tell` blocks in `window.sh` lacked `end tell`, and `window of` a `do script` tab reference is refused, so the id is now read from the window whose selected tab is that tab | First and second live runs |
+| 7 | Six shot rows changed after the first live run: 54 and 55 wait for the filtered row before Enter, because an Enter sent in the same burst as typed text is dropped, 65 waits for the loaded screen, 78 takes the truncation the screen draws, and 80 and 86 wait for the picker text the 24-column and `--ascii` screens draw | First live run |
+| 8 | The two harness payloads also replace the fixture paths `/Users/ada/...` with `/home/ada/...` and drop the real state root's path from `indexPath`, which the screen never reads, so the host-safety greps hold | CHK-013, REQ-002 |
+| 9 | Three check lines in `tasks.md` were corrected: CHK-004 counts thirteen decisions, and CHK-005 and CHK-054 no longer match their own check line (CHK-054 was also not a valid regex). The inventory intro names the chat composer for CHK-020 | CHK-004, CHK-005, CHK-020, CHK-054 |
+| 10 | The first window run left one Terminal window open, because its id was never recorded, and the orchestrator closed it by the id the run printed | Run log |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -151,13 +157,13 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 
 | Check | Result |
 |-------|--------|
-| REQ-001 `$F/inventory.md` holds the `## Before set` table with a row for each of the 87 required slugs, each naming its scenario and steps, its size, its `src/<file>.rs:<line>` and `yes` or an unreachable reason | Not run. `inventory.md` does not exist yet |
-| REQ-002 `bash $H/capture.sh --set before` exits 0 on two runs in a row with the same `ls $CB/emulated` name list, and the D6 and D10 host-safety greps print nothing | Not run. `scratch/capture/capture.sh` does not exist yet |
-| REQ-003 `/usr/bin/python3 $PWD/$H/render.py --self-test` prints `self-test ok` and exits 0 | Not run. `scratch/capture/render.py` does not exist yet |
-| REQ-004 `ls $CB/emulated/*.png \| rg -c .` equals the `yes` rows of the before table, each PNG has its `.ans` and a `.txt` ending in a `cursor` line, and no index row reads `failed` | Not run. `captures/before/emulated/` holds no PNG |
-| REQ-005 `ls $CB/window/*.png \| rg -c .` prints `7` with each client size recorded, or AC-005 reads `Waived` after one recorded permission failure (D9) | Not run. `captures/before/window/` holds no PNG |
-| REQ-006 `$CB/index.md` starts with the `Head:`, `bots-ui:` and `window:` lines and holds one row per shot, and `$CB/contact-sheet.html` shows every PNG by relative path with no script and no external URL | Not run. Neither file exists yet |
-| REQ-007 `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -c '^\.skilled/'` prints nothing | Not run. No commit carries that `Spec:` trailer yet |
+| REQ-001 `$F/inventory.md` holds the `## Before set` table with a row for each of the 87 required slugs, each naming its scenario and steps, its size, its `src/<file>.rs:<line>` and `yes` or an unreachable reason | Passed 2026-12-02: 87 rows, no source or shot-cell gap, none unreachable |
+| REQ-002 `bash $H/capture.sh --set before` exits 0 on two runs in a row with the same `ls $CB/emulated` name list, and the D6 and D10 host-safety greps print nothing | Passed 2026-12-02: runs 7 and 8 exit 0 0 with 261 identical names, every host-safety grep empty |
+| REQ-003 `/usr/bin/python3 $PWD/$H/render.py --self-test` prints `self-test ok` and exits 0 | Passed 2026-12-02: `self-test ok` |
+| REQ-004 `ls $CB/emulated/*.png \| rg -c .` equals the `yes` rows of the before table, each PNG has its `.ans` and a `.txt` ending in a `cursor` line, and no index row reads `failed` | Passed 2026-12-02: 87 PNGs for 87 `yes` rows, none failed |
+| REQ-005 `ls $CB/window/*.png \| rg -c .` prints `7` with each client size recorded, or AC-005 reads `Waived` after one recorded permission failure (D9) | Passed 2026-12-02: 7 window PNGs, every client size recorded |
+| REQ-006 `$CB/index.md` starts with the `Head:`, `bots-ui:` and `window:` lines and holds one row per shot, and `$CB/contact-sheet.html` shows every PNG by relative path with no script and no external URL | Passed 2026-12-02: one `Head:` and one `bots-ui:` line, 87 rows, 94 images for 94 files, no bad path |
+| REQ-007 `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -c '^\.skilled/'` prints nothing | Passed 2026-12-02: no `.skilled/` path in any of 6 commits |
 | REQ-008 `After base:` names the head, `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0, and the REQ-004 checks pass with `$CA`, `A` rows and `After base:` in place of `$CB`, `B` rows and `Base:` | Not run. No `After base:` line exists and `captures/after/` does not exist yet |
 | REQ-009 The REQ-005 and REQ-006 checks with `$CA` in place of `$CB` and AC-009 in place of AC-005 | Not run. `captures/after/window/`, its `index.md` and its `contact-sheet.html` do not exist yet |
 | REQ-010 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Not run. `evidence/review.md` does not exist yet |

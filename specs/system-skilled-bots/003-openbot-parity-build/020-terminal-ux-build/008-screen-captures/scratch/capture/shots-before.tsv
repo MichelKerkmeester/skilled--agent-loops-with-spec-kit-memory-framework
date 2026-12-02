@@ -1,0 +1,87 @@
+01	activity-loading	140	40	activity=slow	-	-	no	Loading…  bots activity --json	nosettle
+02	activity-error	140	40	activity=fail	-	-	no	bots: activity --json exited 1: index locked	-
+03	activity-stale	140	40	-	-	-	no	Activity · stale	wait Needs you ; scenario activity=fail ; key r ; wait stale
+04	activity-empty	140	40	activity=empty	-	-	no	No activity yet.	-
+05	activity-rows	140	40	-	-	-	yes	Activity · 7 groups · 10 rows	-
+06	inbox-loading	140	40	inbox=slow	-	-	no	Loading…  bots inbox --json	key M-2 ; nosettle
+07	inbox-error	140	40	inbox=fail	-	-	no	bots: inbox --json exited 1: index locked	key M-2
+08	inbox-stale	140	40	-	-	-	no	Inbox · stale	key M-2 ; wait Ship the release? ; scenario inbox=fail ; key r ; wait stale
+09	inbox-empty	140	40	inbox=empty	-	-	no	No open or expired items.	key M-2
+10	inbox-rows	140	40	-	-	-	yes	Inbox · 2 open · 1 expired	key M-2
+11	routines-loading	140	40	routines=slow	-	-	no	Loading…  bots routines --json	key M-3 ; nosettle
+12	routines-error	140	40	routines=fail	-	-	no	bots: routines --json exited 1: index locked	key M-3
+13	routines-stale	140	40	-	-	-	no	Routines · stale	key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale
+14	routines-empty	140	40	routines=empty	-	-	no	No routine yet.	key M-3
+15	routines-rows	140	40	-	-	-	yes	Routines · 2 routines	key M-3
+16	first-run	140	40	status=empty	-	-	yes	First run · no bot in this repository yet	-
+17	header	140	40	-	-	-	no	bots · 4 bots · index	-
+18	header-status-failed	140	40	status=fail	-	-	no	status failed	-
+19	header-stale	140	40	status=file:status-stale.json	-	-	no	stale	-
+20	header-listener-down	140	40	status=file:status-listener-down.json	-	-	no	listener down	-
+21	tabs-bar	140	40	-	-	-	no	[1 Activity]  2 Inbox   3 Routines   4 Chat	-
+22	banner	140	40	-	-	-	no	! 2 pending approvals · Alt+2 → inbox	-
+23	chat-loading	140	40	chat-transcript=slow	-	-	no	Loading…  bots chat hello --transcript --json	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; nosettle
+24	chat-error	140	40	chat-transcript=fail	-	-	no	No messages yet. The last read failed.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+25	chat-stale	140	40	-	-	-	no	Messages from the last successful read stay on screen.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; scenario chat-transcript=fail ; key r ; wait Messages from the last successful read stay on screen.
+26	chat-empty	140	40	chat-transcript=chat-empty	-	-	no	Press Enter, type a line and press Enter to send it to hello.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+27	chat-rows	140	40	-	-	-	yes	what changed on main since yesterday?	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+28	chat-no-bots	140	40	status=empty	-	-	no	No bots installed.	key M-4
+29	chat-no-bot	140	40	-	-	-	no	No bot chosen. Press b to choose one.	key M-4 ; wait Chat · choose a bot ; key Escape
+30	chat-picker-bots	140	40	-	-	-	no	› archive	key M-4 ; wait Chat · choose a bot
+31	chat-picker-conversations	140	40	-	-	-	no	standup	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup
+32	chat-typing	140	40	-	-	-	no	> Enter sends	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter
+33	chat-sending	140	40	chat-transcript=file:chat-sending.json chat-message=chat-slow	-	-	no	sending…	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type hi ; key Enter ; nosettle
+34	chat-working	140	40	chat-transcript=file:chat-sending.json chat-message=chat-slow	-	-	no	· hello · working…	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type hi ; key Enter ; nosettle
+35	chat-unanswered	140	40	chat-transcript=file:chat-unanswered.json	-	-	no	no reply yet	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+36	chat-parked	140	40	chat-transcript=file:chat-parked.json	-	-	no	needs you: Ship the release?	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+37	chat-failed	140	40	chat-transcript=file:chat-failed.json	-	-	no	failed: executor exited 1	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+38	chat-redacted	140	40	chat-transcript=file:chat-redacted.json	-	-	no	[redacted: release-token]	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+39	chat-earlier-newer	140	40	-	-	-	no	↑ 3 earlier messages · PgUp	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type one ; key Enter ; wait 6 messages ; type two ; key Enter ; wait 8 messages ; type three ; key Enter ; wait 10 messages ; type four ; key Enter ; wait 12 messages ; key Escape ; key Up
+40	overlay-approval	140	40	-	-	-	yes	Approve once	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once
+41	overlay-question	140	40	-	-	-	no	Question	key M-2 ; wait Ship the release? ; key Down ; wait Which channel? ; key Enter ; wait Question
+42	overlay-typing	140	40	-	-	-	yes	typing · single-key shortcuts paused	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key t ; wait type answer ; type ship it
+43	overlay-sending	140	40	answer=hold-answer	-	-	no	keys locked	key M-2 ; wait Ship the release? ; key Enter ; wait y approve once ; key y ; wait keys locked
+44	overlay-refused	140	40	answer=refuse-not-approved	-	-	no	not-approved	key M-2 ; wait Ship the release? ; key Enter ; wait y approve once ; key y ; wait not-approved
+45	overlay-gone	140	40	-	-	-	no	This item is no longer open. Esc closes.	key M-2 ; wait Ship the release? ; key Down ; key Down ; wait Delete the old runs? ; key Enter ; wait This item is no longer open.
+46	overlay-grant-row	140	40	inbox=file:inbox.grant.json	-	-	no	Approve and stop asking for post from hello until	key M-2 ; wait Ship the release? ; key Enter ; wait Approve and stop asking for post
+47	overlay-grant-confirm	140	40	inbox=file:inbox.grant.json	-	-	no	waiting for Enter · nothing is written yet	key M-2 ; wait Ship the release? ; key Enter ; wait Approve and stop asking for post ; key 2 ; wait waiting for Enter
+48	inbox-approved	140	40	-	-	-	no	approved	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key y ; wait approved ; nosettle
+49	inbox-denied	140	40	-	-	-	no	denied	key M-2 ; wait Ship the release? ; key Enter ; wait n deny ; key n ; wait denied ; nosettle
+50	inbox-answered	140	40	-	-	-	no	answered	key M-2 ; wait Ship the release? ; key Enter ; wait t type ; key t ; wait type answer ; type yes please ; key Enter ; wait answered ; nosettle
+51	inbox-expired-note	140	40	-	-	-	no	Expired items stay listed and cannot be answered.	key M-2 ; wait Ship the release? ; wait Expired items stay listed
+52	palette	140	40	-	-	-	no	Commands	key / ; wait Commands
+53	palette-filter	140	40	-	-	-	no	/run	key / ; wait Commands ; type run ; wait /run
+54	palette-confirm-panel	140	40	-	-	-	no	confirm  Send bots run -- hello?	key / ; wait Commands ; type run ; wait › run ; key Enter ; wait Send bots run
+55	palette-confirm-compact	140	12	-	-	-	no	Send bots run -- hello? Nothing is sent before Enter or y.	key / ; wait Commands ; type run ; wait › run ; key Enter ; wait Send bots run
+56	help-panel	140	40	-	-	-	no	Keys · Activity tab	key ? ; wait Keys · Activity tab
+57	row-filter	140	40	-	-	-	no	filter hello	key M-2 ; wait Ship the release? ; key / ; wait Commands ; type filter hello ; key Enter
+58	row-filter-miss	140	40	-	-	-	no	Nothing matches zzz.	key M-2 ; wait Ship the release? ; key / ; wait Commands ; type filter zzz ; key Enter
+59	detail-wide	140	40	-	-	-	no	Enter opens the overlay.	key M-2 ; wait Ship the release?
+60	no-row-selected	140	40	activity=empty	-	-	no	No row selected.	-
+61	status-working	140	40	-	-	-	no	1 working · read	-
+62	status-failure-line	140	40	status=fail	-	-	no	bots: status --json exited 1: index locked	-
+63	status-rerun	260	40	answer=hang	-	-	no	landed Re-run:	key M-2 ; wait Ship the release? ; key Enter ; wait y approve once ; key y ; wait landed Re-run: 40
+64	status-notice	140	40	-	-	-	no	Removed 1 hidden character before sending.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; key Enter ; type hi​ ; key Enter
+65	status-exit-hint	140	40	-	-	-	no	Second Ctrl+C quits	wait Needs you ; key C-c ; nosettle
+66	footer-main	140	40	-	-	-	no	Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
+67	footer-inbox	140	40	-	-	-	no	Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open	key M-2
+68	footer-list	140	40	-	-	-	no	Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page	-
+69	footer-overlay	140	40	-	-	-	no	↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close	key M-2 ; wait Ship the release? ; key Enter
+70	footer-palette	140	40	-	-	-	no	↑↓ select · type to filter · Bksp delete · Enter select · Esc close	key /
+71	footer-too-small	24	7	-	-	-	no	Too small · Ctrl+D exit	-
+72	footer-chat	140	40	-	-	-	no	type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; key Enter
+73	footer-help	140	40	-	-	-	no	↑↓ scroll · PgUp/PgDn page · Esc/? close	key ?
+74	narrow	100	30	-	-	-	no	Activity · 7 groups · 10 rows	-
+75	wide	140	40	-	-	-	no	skilled-scratch/hello	-
+76	floor-too-small	23	8	-	-	-	no	Too small · Ctrl+D exit	-
+77	tight-activity	24	8	-	-	-	no	Activity · 7 groups · 1…	-
+78	tight-inbox	24	8	-	-	-	no	Inbox · 2 open · 1 expi…	key M-2
+79	tight-routines	24	8	-	-	-	no	? help · Ctrl+D exit	key M-3
+80	tight-chat	24	8	-	-	-	no	[hello] > (Enter to typ…	key M-4 ; wait › archive ; key Down ; key Down ; key Enter
+81	no-color	140	40	-	NO_COLOR=1	-	no	bots · 4 bots · index	-
+82	term-dumb	140	40	-	TERM=dumb	-	no	bots · 4 bots · index	-
+83	ascii-activity	140	40	-	-	--ascii	no	Activity - 7 groups - 10 rows	-
+84	ascii-inbox	140	40	-	-	--ascii	no	Inbox - 2 open - 1 expired	key M-2
+85	ascii-routines	140	40	-	-	--ascii	no	Routines - 2 routines	key M-3
+86	ascii-chat	140	40	-	-	--ascii	no	Chat - hello - 4 messages	key M-4 ; wait Chat - choose a bot ; key Down ; key Down ; key Enter
+87	ascii-overlay	140	40	-	-	--ascii	no	Type an answer.	key M-2 ; wait Ship the release? ; key Enter

@@ -21,7 +21,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Created** | 2026-12-02 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |

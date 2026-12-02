@@ -37,7 +37,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -45,7 +45,16 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/bin/bots.cjs"
+      "scratch/capture/capture.sh",
+      "scratch/capture/shots-before.tsv",
+      "scratch/capture/render.py",
+      "scratch/capture/selftest/sample.ans",
+      "scratch/capture/window.sh",
+      "scratch/capture/sheet.py",
+      "evidence/review.md",
+      ".skilled/bin/bots.cjs",
+      "captures/before/index.md",
+      "captures/before/contact-sheet.html"
     ],
     "entities": [
       {
@@ -85,13 +94,73 @@
         "source": "derived"
       },
       {
+        "name": "capture.sh",
+        "kind": "script",
+        "path": "scratch/capture/capture.sh",
+        "source": "derived"
+      },
+      {
+        "name": "shots-before.tsv",
+        "kind": "file",
+        "path": "scratch/capture/shots-before.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "render.py",
+        "kind": "file",
+        "path": "scratch/capture/render.py",
+        "source": "derived"
+      },
+      {
+        "name": "sample.ans",
+        "kind": "file",
+        "path": "scratch/capture/selftest/sample.ans",
+        "source": "derived"
+      },
+      {
+        "name": "window.sh",
+        "kind": "script",
+        "path": "scratch/capture/window.sh",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.py",
+        "kind": "file",
+        "path": "scratch/capture/sheet.py",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
+        "name": "index.md",
+        "kind": "doc",
+        "path": "captures/before/index.md",
+        "source": "derived"
+      },
+      {
+        "name": "contact-sheet.html",
+        "kind": "file",
+        "path": "captures/before/contact-sheet.html",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -121,12 +190,6 @@
         "source": "derived"
       },
       {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -137,65 +200,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview The",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Current Role",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "East Asian",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Apple Symbols",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Screen Recording",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The operator asked on 2026-12-02: \"Also we need to make screenshots of every single screen and ui ux part of the custom terminal app we made, do this through computer use or emulation\"",
     "created_at": "2026-12-02T09:10:52Z",
-    "last_save_at": "2026-12-02T10:51:19.553Z",
+    "last_save_at": "2026-12-02T12:12:12.346Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,13 +215,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:09957a765285c0098f30bf84a4c7b302e4d65a3a893dd3b4198d2a289c29a532",
+    "source_fingerprint": "sha256:b681f78c4bca3ec614d0e655f88be77be011a5f14c06dcafbd391a9056de8a21",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f85ec1da3179b373c1955d303487f1fa9d2364ade300e047262d14d1963fb753",
+      "spec.md": "be3ca6283c0edbb3151178d575047c0cb2bc2fae168938c68f134539217c409d",
       "plan.md": "201c954caa55aa753295837f9f76db6c9addf20f03665ba90b909b465fcc6ca8",
-      "tasks.md": "b14c256b022bbc95aba02710c90921ca0d4b61262e2fa81be165cdcb86efe7de",
-      "implementation-summary.md": "1cae8a387bcc741864b4eca19ba2326b8464b89fbe866ca9bf9b58fb4717363d"
+      "tasks.md": "fc920dc732acadd9024b1abdf4117d12d24e1e7615375ffc4d26a856911fddf4",
+      "implementation-summary.md": "789c2c28ed180bbb9dac0dc28fa29b079a0c5cbb8f2fcee20fd2ef2ab8323f9f"
     },
     "last_active_at": null
   }
