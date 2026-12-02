@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-02T15:05:02.198Z",
+    "last_save_at": "2026-12-02T15:07:55.786Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:041a3ae1967dda323605e786e22e39f3594850e044ef37c0841374af3f99aaf4",
+    "source_fingerprint": "sha256:b0189d84c66cd2c3409d33246c1bbd15de69ebc3578f66a22fc60c8e80a5cfc0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "8f67e3fe25a52f23242068da79a89b1e9551d6a2ffb14a3dd2ed63091a23514d",
+      "spec.md": "f947e7371e6e1d83a6bd8a3ffe3b204da613c5925b048248db8821385aac3e59",
       "plan.md": "0f7170ef2e1a878bfbad68b9995b2c5b179547d370c8308fecc3a2b0a4ace845",
-      "tasks.md": "298e8d5fe7d8a9916a9bf74a54f782757fc1a457223a7e6aad270cd7577b2b28",
-      "implementation-summary.md": "c799c24660530b3b5c8c3e312477de4b922ab4ba764961fb119e7d16cd5f2b38"
+      "tasks.md": "20d9910e4e0599cad9b4b2570db4c102f9d579fde1029b47e039507b1482c226",
+      "implementation-summary.md": "2ad70d378a11483248d853768eca511b2105a6e1b06c84de71a94e2ed237bd8e"
     },
     "last_active_at": null
   }

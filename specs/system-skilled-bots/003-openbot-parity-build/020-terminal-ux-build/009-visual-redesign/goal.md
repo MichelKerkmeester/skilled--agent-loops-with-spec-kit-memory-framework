@@ -64,7 +64,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` prints `| **Approved** | Met |`.
 - [ ] `rg -c 'class="pair"' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html` prints `24`.
 - [ ] `for n in 01 02 03 04 05 06 07 08 09 10; do rg -q "fn vr_${n}_" .skilled/crates/bots-tui/src .skilled/crates/bots-tui/tests || echo "no test vr_$n"; done` prints nothing.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`, and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`.
 - [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/emulated/*.png | wc -l` prints `87`.
 - [ ] `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->

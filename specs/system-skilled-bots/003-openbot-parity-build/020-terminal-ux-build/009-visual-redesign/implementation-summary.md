@@ -119,7 +119,7 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 | C2, REQ-006: `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Not run. The line reads `\| **Approved** \| Pending \|` until the operator answers. |
 | C3, REQ-004: `rg -c 'class="pair"' $F/design/mockups/compare.html` prints `24` | Not run. The gate runs at Z4. |
 | C4, REQ-008: the `vr_` loop over `01` to `10` prints nothing | Not run. No `vr_` test exists, because Phase 3 has not opened. |
-| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` | Not run. The review is sent at Z2. |
+| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Not run. The design review rows read `pass`, and no build review exists before Phase 3. |
 | C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Not run. The after set is taken at VR-13. |
 | C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` today. |
 | The crate gate this child found: `cargo fmt --check` and `cargo clippy -D warnings` | Not run. Phase 1a writes no product file, so it leaves the gate it found. |
