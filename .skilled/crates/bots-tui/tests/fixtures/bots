@@ -18,8 +18,8 @@
 #   ok                answer normally, the default
 #   slow              sleep two seconds then answer normally
 #   run-slow          run sleeps three seconds then prints "bots: run done"
-#   hold-answer       answer logs how its stdout and stderr are open, sleeps two seconds, then answers
-#   slow-hold-answer  reads sleep two seconds first, answer as in hold-answer
+#   hold-answer       answer logs how its stdout and stderr are open, waits for release-answer, then answers
+#   slow-hold-answer  a read waits while hold-reads exists, answer as in hold-answer
 #   fail-VERB         exit 1 with "bots: index locked" for that one verb
 #   refuse-REASON     exit 4 with "bots: REASON" when the verb is answer
 #   verb-refuse-REASON  exit 4 with "bots: REASON" when the verb is run, pause, resume, enable or disable
@@ -98,6 +98,13 @@ ok_answer() {
 }
 
 if [ "$SCENARIO" = "hold-answer" ] || [ "$SCENARIO" = "slow-hold-answer" ]; then
+  # The markers sit beside the log, so a test writes one file to hold a call and
+  # another to let it go. A call with no log has no folder to watch, so it answers
+  # at once.
+  HOLD_DIR=""
+  if [ -n "$LOG" ]; then
+    HOLD_DIR="$(dirname "$LOG")"
+  fi
   if [ "$VERB" = "answer" ]; then
     # Tested on the fd itself, never inside a command substitution, which would
     # make stdout a pipe of its own.
@@ -107,15 +114,28 @@ if [ "$SCENARIO" = "hold-answer" ] || [ "$SCENARIO" = "slow-hold-answer" ]; then
       printf 'fixture-fds stdout=%s stderr=%s\n' "$OUT_FD" "$ERR_FD" >> "$LOG"
       printf 'fixture-answer-started\n' >> "$LOG"
     fi
-    sleep 2
+    # The answer waits for the test to write release-answer, so a test that holds
+    # it open costs no fixed sleep. The bound stops a test that never writes it.
+    WAITED=0
+    while [ -n "$HOLD_DIR" ] && [ ! -e "$HOLD_DIR/release-answer" ] && [ "$WAITED" -lt 200 ]; do
+      sleep 0.05
+      WAITED=$((WAITED + 1))
+    done
     if [ -n "$LOG" ]; then
       printf 'fixture-answer-done\n' >> "$LOG"
     fi
     printf 'bots: answered\n'
     exit 0
   fi
-  if [ "$SCENARIO" = "slow-hold-answer" ]; then
-    sleep 2
+  # A read waits only while the test holds hold-reads, so the reads before it are
+  # answered at once. The bound stops a test that never removes it.
+  if [ "$SCENARIO" = "slow-hold-answer" ] && [ -n "$HOLD_DIR" ] && [ -e "$HOLD_DIR/hold-reads" ]; then
+    printf 'fixture-read-held\n' >> "$LOG"
+    HELD=0
+    while [ -e "$HOLD_DIR/hold-reads" ] && [ "$HELD" -lt 200 ]; do
+      sleep 0.05
+      HELD=$((HELD + 1))
+    done
   fi
   SCENARIO="ok"
 fi

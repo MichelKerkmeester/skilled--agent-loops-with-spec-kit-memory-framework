@@ -44,9 +44,10 @@ Both flags are read before the verb and only before it. The loop stops at the fi
 | Line | Written when |
 |---|---|
 | `<verb> <args>` | Every call, first. |
-| `fixture-fds stdout=open stderr=open` | `hold-answer` or `slow-hold-answer` on `answer`, before the sleep. Each field reads `open` or `null`. |
-| `fixture-answer-started` | The same scenarios, before the sleep. |
-| `fixture-answer-done` | The same scenarios, after the sleep. |
+| `fixture-fds stdout=open stderr=open` | `hold-answer` or `slow-hold-answer` on `answer`, before the wait. Each field reads `open` or `null`. |
+| `fixture-answer-started` | The same scenarios, before the wait. |
+| `fixture-answer-done` | The same scenarios, once `release-answer` exists beside the log or after 10 s. |
+| `fixture-read-held` | `slow-hold-answer` on a read while `hold-reads` exists beside the log, before it waits. |
 | `fixture-chat-pgid <pgid> <pid>` | `chat --message`, before the stdin read. |
 | `fixture-chat-fds stdout=open` | `chat --message`, before the stdin read. The field reads `open` or `null`. |
 | `fixture-chat-stdin <text>` | `chat --message`, after the stdin read. |
@@ -66,8 +67,8 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 |---|---|
 | `ok` | Answers normally. This is the default. |
 | `slow` | Sleeps two seconds, then answers normally. |
-| `hold-answer` | On `answer`, logs how its stdout and stderr are open, sleeps two seconds, then answers. |
-| `slow-hold-answer` | The `answer` verb holds as in `hold-answer`, with no first sleep. Every other verb sleeps two seconds, then answers as `ok`. |
+| `hold-answer` | On `answer`, logs how its stdout and stderr are open, waits until `release-answer` exists beside the log, at most 10 s, then answers. |
+| `slow-hold-answer` | The `answer` verb holds as in `hold-answer`. Every other verb waits while `hold-reads` exists beside the log, at most 10 s, then answers as `ok`. |
 | `fail-VERB` | Exits 1 with `bots: index locked` for that one verb. |
 | `refuse-REASON` | Exits 4 with `bots: REASON` when the verb is `answer`. |
 | `empty` | The read verbs print empty payloads. |
