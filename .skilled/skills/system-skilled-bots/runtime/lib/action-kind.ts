@@ -82,7 +82,7 @@ function wordPattern(entry: string): RegExp {
 }
 
 /** The prefixes a mention may carry before its first word, as in `resend`, `unpublish`, `autopay` and `crosspost`. */
-const MENTION_PREFIX = '(?:(?:re|un|pre|over|under|auto|cross|non|micro|mis|co)-?)?';
+const MENTION_PREFIX = '(?:(?:re|un|pre|over|under|auto|cross|non|micro|mis|co|up|sur|back|down)-?)?';
 
 /** A stem shorter than this reads only as its whole word plus an ending, so `pay` never reads `payload`. */
 const PREFIX_STEM_MIN = 4;
@@ -128,9 +128,10 @@ function mentionPattern(entry: string): RegExp {
 const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number], readonly string[]>>> = {
   pay: [
     'paid', 'bought', 'withdrew', 'withdrawn', 'check out', 'checked out', 'checking out', 'checks out',
-    'repaid', 'prepaid', 'overpaid', 'underpaid', 'rebought', 'payoff', 'buyout', 'buyback',
+    'repaid', 'prepaid', 'overpaid', 'underpaid', 'rebought', 'payoff', 'buyout', 'buyback', 'payback', 'paydown',
   ],
-  send: ['sent', 'resent', 'unsent'],
+  delete: ['wipeout'],
+  send: ['sent', 'resent', 'unsent', 'missent'],
   post: ['went live', 'gone live'],
 };
 
@@ -144,7 +145,7 @@ const MENTION_ONLY_WORDS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number],
   credentials: ['two factor', 'two-factor', 'apikey'],
   delete: ['drop', 'terminate', 'cancel', 'destruct', 'truncate', 'force push'],
   send: ['email', 'e-mail', 'response', 'notification', 'mail', 'ship', 'announce'],
-  share: ['revoke'],
+  share: ['revoke', 'revocation', 'collaborat'],
   post: ['publication'],
 };
 

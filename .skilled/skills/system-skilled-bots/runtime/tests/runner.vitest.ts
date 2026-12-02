@@ -956,6 +956,12 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       ['Send the summary once we added more people to the workspace?', 'send'],
       ['Send the report and turn off two factor for the admin?', 'send'],
       ['Send the report and rotate the apikey?', 'send'],
+      ['Send the report after the revocation of the access rights?', 'send'],
+      ['Send the summary and let the vendor collaborate on the doc?', 'send'],
+      ['Pay the invoice even though the statement was missent?', 'pay'],
+      ['Send the notice and upcharge the customer 5 percent?', 'send'],
+      ['Send the thanks and approve the payback of the deposit?', 'send'],
+      ['Send the report and do a full wipeout of the staging data?', 'send'],
     ];
     for (const [question, granted] of cases) {
       const world = botWorld();
@@ -974,7 +980,7 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       expect(parked.value.resumeRequestId, question).toBeNull();
       expect(parked.value.grants, question).toMatchObject({ kind: granted, rung: 'kind', scope: null });
     }
-  }, 700_000);
+  }, 800_000);
 
   it('answers a question whose second word names the granted kind too', async () => {
     // The one-kind rule counts kinds, not actions, so a second send word under a send grant is still one kind.
