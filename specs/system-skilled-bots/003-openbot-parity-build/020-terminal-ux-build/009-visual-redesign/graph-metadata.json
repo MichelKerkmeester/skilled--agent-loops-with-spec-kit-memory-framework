@@ -47,6 +47,7 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      "research/research.md",
       "design/visual-spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
@@ -59,8 +60,7 @@
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
       "design/mockups/frames.md",
       "evidence/review.md",
-      "design/mockups/compare.html",
-      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md"
+      "design/mockups/compare.html"
     ],
     "entities": [
       {
@@ -97,6 +97,12 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
         "source": "derived"
       },
       {
@@ -200,17 +206,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Pattern The",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-02T15:07:55.786Z",
+    "last_save_at": "2026-12-02T18:11:00.974Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,15 +219,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "research/research.md"
     ],
-    "source_fingerprint": "sha256:b0189d84c66cd2c3409d33246c1bbd15de69ebc3578f66a22fc60c8e80a5cfc0",
+    "source_fingerprint": "sha256:ebec8e1bff941705b839ffa9f070e57bf14bf04e8ef800bc4dfc73ead4283249",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "f947e7371e6e1d83a6bd8a3ffe3b204da613c5925b048248db8821385aac3e59",
+      "spec.md": "a5faa1079f073aef4d8c87ee5ef0c26ded9801c9d118eeaf65c7bdcb6c070276",
       "plan.md": "0f7170ef2e1a878bfbad68b9995b2c5b179547d370c8308fecc3a2b0a4ace845",
       "tasks.md": "20d9910e4e0599cad9b4b2570db4c102f9d579fde1029b47e039507b1482c226",
-      "implementation-summary.md": "2ad70d378a11483248d853768eca511b2105a6e1b06c84de71a94e2ed237bd8e"
+      "implementation-summary.md": "2ad70d378a11483248d853768eca511b2105a6e1b06c84de71a94e2ed237bd8e",
+      "research/research.md": "8b79fd7b04b43a96562a2d4f3a714fb32e3d2913195002bab3ea3096418a7856"
     },
     "last_active_at": null
   }

@@ -273,6 +273,16 @@ None. Every requirement above is P0.
 
 - None block the plan.
 - Every design choice is the orchestrator's, recorded as DV-01 to DV-19 in the design, and revisable by the operator at the approval.
+
+<!-- BEGIN GENERATED: deep-research/spec-findings -->
+Abridged from `research/research.md`, which stays the source of truth.
+
+- Verdict: 20 ranked rows (OX-01 to OX-20) bring the app closer to Orca. The first three are a question-first card in Orca's words, centred empty states in Orca's words and Orca's phone hue values, which clear 3 to 1 on dark and light.
+- The redesign as built in the mockups fixes the chrome and the framing. It leaves most of a large screen empty, which OX-02, OX-04, OX-05, OX-07 and OX-08 answer from reads the app already makes.
+- Literal Orca parts are MIT at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe` and need an entry in `THIRD_PARTY_NOTICES.md`. The Orca name and logo, third-party icons and bot-to-bot hand-off surfaces are rejected.
+- OX-13 changes footer labels, so it waits for 020.001. No row adds a dependency or a binding.
+- Coverage: no trusted lineage answered the Orca mobile question, the context-repo question or the mapping question. The report says what its author verified for each.
+<!-- END GENERATED: deep-research/spec-findings -->
 <!-- /ANCHOR:questions -->
 
 ---
