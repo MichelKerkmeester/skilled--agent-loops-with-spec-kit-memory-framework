@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.59.0
+version: 1.0.60.0
 ---
 
 # Architecture: system-skilled-bots
@@ -345,7 +345,7 @@ A run folder is the one piece of bot state inside the Skilled tree: `.skilled/sk
 | `requests/` and its six folders | `request-queue.ts` | `runtime/lib/state-root.ts:57`, `runtime/lib/request-queue.ts:155` |
 | `leases/<key>` | `runner.ts`, through the deep-loop loop lock | `runtime/lib/runner.ts:385` |
 | `switches/` | `switches.ts` | `runtime/lib/switches.ts:59` |
-| `needs-you/<id>.json` | `needs-you.ts` writes the item and owns the item lock, `<id>.lock` beside it. `answer.ts` writes the answer under that lock, and a standing grant's answer takes the same lock | `runtime/lib/needs-you.ts:333`, `runtime/lib/answer.ts:399`, `runtime/lib/needs-you.ts:616`, `runtime/lib/needs-you.ts:752` |
+| `needs-you/<id>.json` | `needs-you.ts` writes the item and owns the item lock, `<id>.lock` beside it. `answer.ts` writes the answer under that lock, and a standing grant's answer takes the same lock | `runtime/lib/needs-you.ts:333`, `runtime/lib/answer.ts:372`, `runtime/lib/needs-you.ts:616`, `runtime/lib/needs-you.ts:752` |
 | `records/<run id>.json` | `run-record.ts`, called by `runner.ts` | `runtime/lib/run-record.ts:503` |
 | `installs/` | `installer.ts` | `runtime/lib/state-root.ts:529` |
 | `approvals/<bot>.json` | `approval.ts` | `runtime/lib/approval.ts:96` |
@@ -785,7 +785,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 **Bar changes added later.**
 
 - `bots setup` uses the same pre-parse check (`.skilled/bin/bots.cjs:1829`) `[built: first-run-setup]`.
-- `bots workflow approve` is in the refused set, refused before its arguments are parsed `[built: declared-chain]`. `bots intake` is in the set, refused before its arguments are parsed `[built: event-intake]`.
+- `bots workflow approve` is refused by its own bar before its arguments are parsed `[built: declared-chain]`. `bots intake` is in the set, refused before its arguments are parsed `[built: event-intake]`.
 - `bots grants` is refused in every form before its arguments are parsed, and the standing answer is a form of `bots answer`, which is already refused `[built: grants-and-skills]`.
 - The screen's new run, pause, resume, enable and disable commands go through the CLI, so the eleven-verb check already covers them `[built: screen-commands]`.
 - A workflow chain does not weaken the rule. The drain process queues the next step, and the drain is not a bot's child `[built: declared-chain]`.

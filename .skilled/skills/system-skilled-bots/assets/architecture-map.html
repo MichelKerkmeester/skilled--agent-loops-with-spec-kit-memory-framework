@@ -482,7 +482,7 @@
     <div class="diagram-container">
 <svg viewBox="0 2400 1000 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-launchd-title map-launchd-desc">
 <title id="map-launchd-title">The launchd jobs</title>
-<desc id="map-launchd-desc">The installer writes six kinds of job: one schedule job per schedule of a bot, one drain job per repository, one kept-alive listener job per channel, a Signal daemon job, a WhatsApp tunnel job and one kept-alive event intake job per provider, each drawn with the process it starts.</desc>
+<desc id="map-launchd-desc">The installer writes six kinds of job: one schedule job per schedule of a bot, one drain job per repository, one kept-alive listener job per channel, a Signal daemon job, a WhatsApp tunnel job and one kept-alive event intake job per provider. The listener, daemon, tunnel and intake jobs are drawn with the process they start.</desc>
 <defs>
 <pattern id="map-launchd-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 <marker id="map-launchd-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
@@ -859,7 +859,7 @@
         <h3>Added by later changes</h3>
         <ul>
           <li><code>bots setup</code> uses the same pre-parse check <span class="tag">[built: first-run-setup]</span>.</li>
-          <li><code>bots workflow approve</code> is in the refused set <span class="tag">[built: declared-chain]</span>, and <code>bots grants</code> joins it, refused in every form before its arguments are parsed <span class="tag">[built: grants-and-skills]</span>.</li>
+          <li><code>bots workflow approve</code> is refused by its own bar before its arguments are parsed <span class="tag">[built: declared-chain]</span>, and <code>bots grants</code> is refused by another in every form <span class="tag">[built: grants-and-skills]</span>.</li>
           <li><code>bots intake</code> is in the refused set, refused before its arguments are parsed <span class="tag">[built: event-intake]</span>.</li>
         </ul>
       </section>
