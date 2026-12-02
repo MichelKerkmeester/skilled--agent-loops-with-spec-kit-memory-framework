@@ -2,15 +2,25 @@
 // MODULE: CLI Setup Verb Tests
 // ───────────────────────────────────────────────────────────────────
 //
-// The bots setup verb and the routes that reach it. Every assertion reads a
+// The bots setup verb and the routes that reach it. The FS-11 cases read a
 // shipped doctor asset or route manifest as text, so a route that drifts back
-// to a writing form fails here without running setup on this machine.
+// to a writing form fails here without running setup on this machine. The
+// FS-01 and FS-09 cases drive the verb in process over a temp checkout, a temp
+// state root and fake host, job and checker seams, so no case installs, builds,
+// reaches launchd or the network, or writes the real state root.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, relative } from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
+
+import { BOTS_CLI } from './runner-support.js';
+import { cleanupTemp, isolatedEnv, tempDir, tempRepo } from './support.js';
+
+afterEach(cleanupTemp);
 
 const DOCTOR = join(import.meta.dirname, '..', '..', '..', '..', 'commands', 'doctor');
 
@@ -28,6 +38,258 @@ interface DoctorRoute {
 function doctorFile(relative: string): string {
   return readFileSync(join(DOCTOR, relative), 'utf8');
 }
+
+/**
+ * The verb body this suite drives, loaded once from the CLI.
+ *
+ * A spawned CLI takes its tty and its seams from the process, so every case
+ * calls the verb here and hands it both.
+ */
+const cli = createRequire(import.meta.url)(BOTS_CLI) as {
+  runSetupVerb(argv: string[], io: Record<string, unknown>): Promise<number>;
+};
+
+/** A stream the verb prints on, kept so a case reads what an operator would see. */
+interface Sink {
+  text: string;
+  write(chunk: string): boolean;
+}
+
+/** A fresh stream for one run, so a case compares what each run printed. */
+function sink(): Sink {
+  return {
+    text: '',
+    write(chunk: string): boolean {
+      this.text += chunk;
+      return true;
+    },
+  };
+}
+
+/** One temp world a setup case runs in: a checkout, a state root and a tree with no crate. */
+interface SetupWorld {
+  checkout: string;
+  state: string;
+  env: NodeJS.ProcessEnv;
+  tree: string;
+}
+
+/**
+ * A temp checkout, a temp state root and a temp Skilled tree.
+ *
+ * The tree holds no crate, so the cargo and screen steps read skipped or
+ * unavailable and no case can start a build.
+ */
+function setupWorld(): SetupWorld {
+  const checkout = tempRepo();
+  const state = tempDir('bots-xdg-');
+  return { checkout, state, env: isolatedEnv(state), tree: tempDir('bots-tree-') };
+}
+
+/** Every file under a folder, walked through its subfolders. */
+function filesBelow(folder: string): string[] {
+  const found: string[] = [];
+  for (const entry of readdirSync(folder, { withFileTypes: true })) {
+    const path = join(folder, entry.name);
+    if (entry.isDirectory()) found.push(...filesBelow(path));
+    else found.push(path);
+  }
+  return found;
+}
+
+/**
+ * Every file under a root as its relative path and the sha256 of its bytes.
+ *
+ * A case compares the whole checkout before and after a run, so it proves a
+ * run that only prints a plan wrote no file at all.
+ */
+function snapshot(root: string): string[] {
+  const rows = filesBelow(root).map(
+    (path) => `${relative(root, path)}:${createHash('sha256').update(readFileSync(path)).digest('hex')}`,
+  );
+  return rows.sort();
+}
+
+/** Every path under a root, relative to it and sorted, so a case compares a whole state root. */
+function pathsBelow(root: string): string[] {
+  return filesBelow(root)
+    .map((path) => relative(root, path))
+    .sort();
+}
+
+/** One step of the `--check --json` document. */
+interface CheckStep {
+  id: string;
+  state: string;
+  by: string | null;
+  detail: string | null;
+}
+
+/** The document `setup --check --json` prints. */
+interface CheckDocument {
+  version: number;
+  scope: string;
+  steps: CheckStep[];
+  next: string | null;
+}
+
+describe('FS-01 no tty prints every pending command and changes nothing', () => {
+  it('setup without a tty prints the plan and exits 4', async () => {
+    const world = setupWorld();
+    const before = snapshot(world.checkout);
+    const stateBefore = pathsBelow(world.state);
+    const stdout = sink();
+    const stderr = sink();
+
+    const exit = await cli.runSetupVerb(['setup', '--repo', world.checkout, '--skilled-tree', world.tree], {
+      env: world.env,
+      stdout,
+      stderr,
+      tty: false,
+    });
+
+    expect(exit).toBe(4);
+    expect(stderr.text).toContain('bots: setup-needs-tty: nothing changed');
+    const lines = stdout.text.split('\n').filter((line) => line !== '');
+    expect(lines.length).toBeGreaterThan(0);
+    for (const line of lines) expect(line.startsWith('  ')).toBe(true);
+    expect(lines).toContain('  write bots/config.json');
+    expect(lines).toContain('  bots schedule install drain');
+    expect(lines).toContain('  bots enable drain');
+    expect(lines).toContain('  bots channel setup telegram');
+    expect(snapshot(world.checkout)).toEqual(before);
+    expect(pathsBelow(world.state)).toEqual(stateBefore);
+  }, 120_000);
+
+  it('remove without a tty exits 4 and prints no command', async () => {
+    const world = setupWorld();
+    const before = snapshot(world.checkout);
+    const stateBefore = pathsBelow(world.state);
+    const stdout = sink();
+    const stderr = sink();
+
+    const exit = await cli.runSetupVerb(
+      ['setup', '--remove', '--repo', world.checkout, '--skilled-tree', world.tree],
+      { env: world.env, stdout, stderr, tty: false },
+    );
+
+    expect(exit).toBe(4);
+    expect(stdout.text).toBe('');
+    expect(stderr.text).toContain('bots: setup-needs-tty: nothing changed');
+    expect(snapshot(world.checkout)).toEqual(before);
+    expect(pathsBelow(world.state)).toEqual(stateBefore);
+  }, 120_000);
+});
+
+describe('FS-09 the check document lists every step and names one next command', () => {
+  it('a fresh repository reads every step and names bots setup', async () => {
+    const world = setupWorld();
+    const stateBefore = pathsBelow(world.state);
+    const stdout = sink();
+    const stderr = sink();
+
+    const exit = await cli.runSetupVerb(
+      ['setup', '--check', '--json', '--repo', world.checkout, '--skilled-tree', world.tree],
+      { env: world.env, stdout, stderr, tty: false },
+    );
+
+    expect(exit).toBe(1);
+    const doc = JSON.parse(stdout.text.trim()) as CheckDocument;
+    expect(doc.version).toBe(1);
+    expect(doc.scope).toBe('first-run');
+    expect(doc.next).toBe('bots setup');
+    expect(doc.steps.map((step) => step.id)).toEqual([
+      'state',
+      'config',
+      'bot',
+      'checker',
+      'job:drain',
+      'commit-trigger',
+      'tool:cargo',
+      'screen',
+      'channel:telegram',
+      'channel:slack',
+      'channel:signal',
+      'channel:whatsapp',
+    ]);
+    for (const step of doc.steps) expect(Object.keys(step).sort()).toEqual(['by', 'detail', 'id', 'state']);
+    // A check writes nothing, so the state root reads the same after it.
+    expect(pathsBelow(world.state)).toEqual(stateBefore);
+  }, 120_000);
+
+  it('a full fake setup exits 0 and its check reads next null', async () => {
+    const world = setupWorld();
+    const installed = new Set<string>();
+    const runs: string[][] = [];
+    const jobs = {
+      installed: (id: string): boolean => installed.has(id),
+      install: () => ({ ok: true, value: null }),
+      enable: (id: string) => {
+        installed.add(id);
+        return { ok: true, value: null };
+      },
+      uninstall: (id: string) => {
+        installed.delete(id);
+        return { ok: true, value: null };
+      },
+    };
+    const host = {
+      env: { PATH: tempDir('bots-bin-'), HOME: tempDir('bots-home-') },
+      run: (argv: string[]) => {
+        runs.push(argv);
+        return { status: 0, stdout: '', stderr: '' };
+      },
+      now: () => new Date('2026-12-01T10:00:00Z'),
+      sleep: async () => {},
+      randomHex: (bytes: number) => '0'.repeat(bytes * 2),
+      fetch: async () => {
+        throw new Error('no network in tests');
+      },
+    };
+    const checker = () => ({ exitCode: 0, lines: ['PASS: fake: checked'] });
+
+    const stdout = sink();
+    const stderr = sink();
+    let asked = 0;
+    // Every question is answered from the prompt the run last wrote, so a case
+    // proves the shipped prompts rather than a script of its own.
+    const readLine = (): string => {
+      asked += 1;
+      if (asked > 50) throw new Error('setup asked more than 50 questions');
+      if (stderr.text.endsWith('Type yes to run them: ')) return 'yes';
+      if (stderr.text.endsWith('yes, no or later [later]: ')) return 'no';
+      return '';
+    };
+
+    const setupExit = await cli.runSetupVerb(['setup', '--repo', world.checkout, '--skilled-tree', world.tree], {
+      env: world.env,
+      stdout,
+      stderr,
+      tty: true,
+      readLine,
+      host,
+      jobs,
+      checker,
+    });
+
+    expect(setupExit, stderr.text).toBe(0);
+    expect(stdout.text).toContain('bots: setup done; next:');
+    // The fake host was never asked to run brew or cargo.
+    expect(runs).toEqual([]);
+
+    const checkStdout = sink();
+    const checkStderr = sink();
+    const checkExit = await cli.runSetupVerb(
+      ['setup', '--check', '--json', '--repo', world.checkout, '--skilled-tree', world.tree],
+      { env: world.env, stdout: checkStdout, stderr: checkStderr, tty: false, host, jobs, checker },
+    );
+
+    expect(checkExit, checkStderr.text).toBe(0);
+    const doc = JSON.parse(checkStdout.text.trim()) as CheckDocument;
+    expect(doc.next).toBeNull();
+    for (const step of doc.steps) expect(['done', 'skipped', 'unavailable']).toContain(step.state);
+  }, 120_000);
+});
 
 describe('FS-11 the doctor routes reach bots setup and never run it', () => {
   it('the install checklist prints step 6 with a why line', () => {

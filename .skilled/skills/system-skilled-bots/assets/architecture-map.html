@@ -67,7 +67,7 @@
   </header>
   <div class="how">
     <div><strong>Solid means built</strong>A solid box or arrow is in the code today. The written document cites the file and line for each one.</div>
-    <div><strong>Dashed means planned</strong>A grey dashed box or arrow does not exist yet. An orange dashed mark is the child-write bar, which is built. Its label names the planned change that adds it, for example <span class="tag">[planned: first-run-setup]</span>.</div>
+    <div><strong>Dashed means planned</strong>A grey dashed box or arrow does not exist yet. An orange dashed mark is the child-write bar, which is built. Its label names the planned change that adds it, for example <span class="tag">[planned: guide-refresh]</span>.</div>
     <div><strong>One rule runs through all of it</strong>No bot may start, queue, schedule or answer a run of any bot. Figure 6 shows where that is enforced.</div>
   </div>
   <ul class="contents">
@@ -212,13 +212,13 @@
           <li>A bot run that calls a write verb of the CLI is refused with exit 2. Figure 6 shows where.</li>
           <li>The terminal app reads four JSON payloads and a transcript, and writes only through <code>bots answer</code> and <code>bots chat</code>.</li>
           <li>The terminal app's command menu lists <code>filter</code>, the read commands <code>open</code> and <code>bot</code> and the five verbs <code>run</code>, <code>pause</code>, <code>resume</code>, <code>enable</code> and <code>disable</code>. Each verb sends only after a confirm line <span class="tag">[built: screen-commands]</span>.</li>
-          <li><code>bots channel setup &lt;channel&gt;</code> takes one channel from nothing to a linked chat. It is a sub of the <code>channel</code> verb, so the CLI has 22 verbs, the intake verb among them <span class="tag">[built: channel-setup]</span>.</li>
+          <li><code>bots channel setup &lt;channel&gt;</code> takes one channel from nothing to a linked chat. It is a sub of the <code>channel</code> verb, so the CLI has 24 verbs, the intake and setup verbs among them <span class="tag">[built: channel-setup]</span>.</li>
         </ul>
       </section>
       <section class="planned">
         <h3>Planned</h3>
         <ul>
-          <li>One more verb enters the front door: <code>bots setup</code> <span class="tag">[planned: first-run-setup]</span>. Figure 7 shows it.</li>
+          <li><code>bots setup</code> enters the front door <span class="tag">[built: first-run-setup]</span>. Figure 7 shows it.</li>
         </ul>
       </section>
     </div>
@@ -861,7 +861,7 @@
       <section class="planned">
         <h3>Planned</h3>
         <ul>
-          <li><code>bots setup</code> uses the same pre-parse check <span class="tag">[planned: first-run-setup]</span>.</li>
+          <li><code>bots setup</code> uses the same pre-parse check <span class="tag">[built: first-run-setup]</span>.</li>
           <li><code>bots workflow approve</code> is in the refused set <span class="tag">[built: declared-chain]</span>, and <code>bots grants</code> joins it, refused in every form before its arguments are parsed <span class="tag">[built: grants-and-skills]</span>.</li>
           <li><code>bots intake</code> is in the refused set, refused before its arguments are parsed <span class="tag">[built: event-intake]</span>.</li>
         </ul>
@@ -871,23 +871,23 @@
   <section class="figure" id="map-setup">
     <p class="eyebrow">Figure 7</p>
     <h2>Setup</h2>
-    <p class="lede">Half of setup is built. <code>bots channel setup</code> takes one channel from nothing to a linked chat, and each step checks, applies and undoes itself, so a rerun resumes and a finished setup changes nothing. The first run, <code>bots setup</code>, is planned.</p>
+    <p class="lede">Both halves of setup are built. <code>bots channel setup</code> takes one channel from nothing to a linked chat, and each step checks, applies and undoes itself, so a rerun resumes and a finished setup changes nothing. The first run, <code>bots setup</code>, is built as well.</p>
     <div class="diagram-container">
 <svg viewBox="0 4800 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-setup-title map-setup-desc">
 <title id="map-setup-title">Setup</title>
-<desc id="map-setup-desc">The channel setup half of this figure is built and the first-run half is planned. Doctor commands lead to bots setup, and the first-run page of the terminal app names the commands that build the status index and write the first bot. Stage one runs before the runtime loads, stage two runs the setup engine, which writes setup.json, reuses runtime modules and reaches outside tools only after consent.</desc>
+<desc id="map-setup-desc">Both halves of this figure are built. Doctor commands lead to bots setup, and the first-run page of the terminal app names the commands that build the status index and write the first bot. Stage one runs before the runtime loads, stage two runs the setup engine, which writes setup.json, reuses runtime modules and reaches outside tools only after consent.</desc>
 <defs>
 <pattern id="map-setup-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
 <marker id="map-setup-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
 </defs>
 <rect x="0" y="4800" width="1000" height="560" fill="#f5f5f5"/>
 <rect x="0" y="4800" width="1000" height="560" fill="url(#map-setup-dots)" opacity="0.55"/>
-<path class="connector planned" d="M 216,4896 H 412" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-setup-arrow)"/>
-<path class="connector planned" d="M 784,4896 H 588" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-setup-arrow)"/>
-<path class="connector planned" d="M 460,4928 V 4960 Q 460,4968 452,4968 H 136 Q 128,4968 128,4976 V 5008" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-setup-arrow)"/>
-<path class="connector planned" d="M 216,5040 H 412" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 216,4896 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 784,4896 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 460,4928 V 4960 Q 460,4968 452,4968 H 136 Q 128,4968 128,4976 V 5008" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 216,5040 H 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
 <path class="connector" d="M 784,5040 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
-<path class="connector planned" d="M 540,4928 V 4960 Q 540,4968 548,4968 H 864 Q 872,4968 872,4976 V 5008" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-setup-arrow)"/>
+<path class="connector" d="M 540,4928 V 4960 Q 540,4968 548,4968 H 864 Q 872,4968 872,4976 V 5008" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
 <path class="connector" d="M 500,5072 V 5152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
 <path class="connector planned" d="M 460,5072 V 5104 Q 460,5112 452,5112 H 168 Q 160,5112 160,5120 V 5152" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#map-setup-arrow)"/>
 <path class="connector" d="M 540,5072 V 5104 Q 540,5112 548,5112 H 864 Q 872,5112 872,5120 V 5152" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#map-setup-arrow)"/>
@@ -916,11 +916,11 @@
 <text x="128.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">/doctor:install</text>
 <text x="128.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">then /doctor:bots</text>
 <rect x="412" y="4864" width="176" height="64" rx="6" fill="#f5f5f5"/>
-<rect x="412" y="4864" width="176" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-<rect x="420" y="4872" width="72" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
-<text x="456.0" y="4881" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PLANNED VERB</text>
+<rect x="412" y="4864" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="420" y="4872" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="440.0" y="4881" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VERB</text>
 <text x="500.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">bots setup</text>
-<text x="500.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[planned: first-run-setup]</text>
+<text x="500.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: first-run-setup]</text>
 <rect x="784" y="4864" width="176" height="64" rx="6" fill="#f5f5f5"/>
 <rect x="784" y="4864" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
 <rect x="792" y="4872" width="40" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
@@ -928,11 +928,11 @@
 <text x="872.0" y="4902" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">First-run page</text>
 <text x="872.0" y="4918" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: screen-commands]</text>
 <rect x="40" y="5008" width="176" height="64" rx="6" fill="#f5f5f5"/>
-<rect x="40" y="5008" width="176" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-<rect x="48" y="5016" width="56" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.22)" stroke-width="0.8"/>
-<text x="76.0" y="5025" fill="#4f5d75" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STAGE ONE</text>
+<rect x="40" y="5008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<rect x="48" y="5016" width="56" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+<text x="76.0" y="5025" fill="#2d3142" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STAGE ONE</text>
 <text x="128.0" y="5046" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">setup-bootstrap.cjs</text>
-<text x="128.0" y="5062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[planned: first-run-setup]</text>
+<text x="128.0" y="5062" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">[built: first-run-setup]</text>
 <rect x="412" y="5008" width="176" height="64" rx="6" fill="#f5f5f5"/>
 <rect x="412" y="5008" width="176" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
 <rect x="420" y="5016" width="48" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
@@ -989,10 +989,10 @@
       <section class="planned">
         <h3>Planned</h3>
         <ul>
-          <li><code>bots setup</code> starts in two stages: a script with no dependency first, then the runtime <span class="tag">[planned: first-run-setup]</span>.</li>
-          <li>The engine in <code>setup-steps.ts</code> takes a second step table, <code>first-run-setup.ts</code>, and records its scope in <code>setup.json</code> <span class="tag">[planned: first-run-setup]</span>.</li>
-          <li><code>npm</code> and <code>cargo</code> join the consent function, and <code>brew</code> installs <code>rust</code>, with the first run <span class="tag">[planned: first-run-setup]</span>.</li>
-          <li>The doctor chain and the first-run page only read and name the command. An AI session has no tty, so it can check a setup and cannot run one <span class="tag">[planned: first-run-setup]</span>.</li>
+          <li><code>bots setup</code> starts in two stages: a script with no dependency first, then the runtime <span class="tag">[built: first-run-setup]</span>.</li>
+          <li>The engine in <code>setup-steps.ts</code> takes a second step table, <code>first-run-setup.ts</code>, and records its scope in <code>setup.json</code> <span class="tag">[built: first-run-setup]</span>.</li>
+          <li><code>npm</code> and <code>cargo</code> join the consent function, and <code>brew</code> installs <code>rust</code>, with the first run <span class="tag">[built: first-run-setup]</span>.</li>
+          <li>The doctor chain and the first-run page only read and name the command. An AI session has no tty, so it can check a setup and cannot run one <span class="tag">[built: first-run-setup]</span>.</li>
           <li>A first bot can come from a ready recipe: <code>/bots:create --recipe</code> copies one <span class="tag">[built: recipe-gallery]</span>.</li>
         </ul>
       </section>
@@ -1110,7 +1110,7 @@
         <ul>
           <li>The create mode has its folder <code>skilled-bot-creation/</code> and its command <code>/bots:create</code> <span class="tag">[built: create-mode-rename]</span>.</li>
           <li><code>/bots:create</code> takes a recipe option, <code>--recipe</code> <span class="tag">[built: recipe-gallery]</span>.</li>
-          <li>Setup adds no mode and no slash command <span class="tag">[planned: first-run-setup]</span>.</li>
+          <li>Setup adds no mode and no slash command <span class="tag">[built: first-run-setup]</span>.</li>
         </ul>
       </section>
     </div>
@@ -1186,7 +1186,7 @@
         <tr><td><span class="tag">[built: create-mode-rename]</span></td><td>The mode, its folder and its command took the name create</td><td>8</td></tr>
         <tr><td><span class="tag">[planned: guide-refresh]</span></td><td>The two guides take up every change above</td><td>None</td></tr>
         <tr><td><span class="tag">[built: channel-setup]</span></td><td>Guided setup of one channel, its record, its jobs and the pre-parse bar check</td><td>1, 4, 5, 6, 7</td></tr>
-        <tr><td><span class="tag">[planned: first-run-setup]</span></td><td>First-run setup in two stages and the doctor check chain</td><td>1, 6, 7, 8</td></tr>
+        <tr><td><span class="tag">[built: first-run-setup]</span></td><td>First-run setup in two stages and the doctor check chain</td><td>1, 6, 7, 8</td></tr>
       </tbody></table></div>
     </div>
   </section>

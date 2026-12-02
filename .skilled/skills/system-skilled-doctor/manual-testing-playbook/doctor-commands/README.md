@@ -2,7 +2,7 @@
 id: doctor-commands-readme
 expected_workflow_mode: UNKNOWN
 expected_leaf_resources: []
-version: 2.4.2.0
+version: 2.4.3.0
 ---
 
 # Doctor Commands
@@ -39,7 +39,7 @@ A scenario is run as written. Its verdict is `PASS`, `FAIL` or `SKIP`, and a `SK
 | `/doctor:env` | 3 | DOC-354, DOC-355, DOC-356 | Inspecting switches, saving a preference behind a yes, and switches that are never saved |
 | `/doctor:git` | 9 | DOC-369 to DOC-374, DOC-384, DOC-407, DOC-408 | Listing gate state, switching one gate, copying the rules once, changing one, refusing an invalid one, the menu, the setup check, and the two conversation companions |
 | `/doctor:helper` | 2 | DOC-400, DOC-401 | A read-only pick run in place, and a writing pick handed back with the fallback |
-| `/doctor:install` | 1 | DOC-399 | The five ordered steps from `list`, and a guided run that prints the checklist without writing |
+| `/doctor:install` | 1 | DOC-399 | The six ordered steps from `list`, and a guided run that prints the checklist without writing |
 | `/doctor:mcp` | 5 | DOC-375 to DOC-378, DOC-380 | Install with an approval per write, a read-only debug, a debug with `--fix`, the menu, and flag refusals |
 | `/doctor:overlay` | 0 | none in this folder | Its scenarios, `SKD-003` to `SKD-013`, sit in the sibling `overlays/` category of this playbook |
 | `/doctor:runtime-mirrors` | 2 | DOC-352, DOC-353 | Every mirror in sync, and one drifted mirror |

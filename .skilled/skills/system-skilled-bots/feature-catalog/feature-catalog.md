@@ -9,7 +9,7 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.20.0
+version: 1.0.21.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -488,7 +488,7 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 
 #### Current Reality
 
-`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. The header carries one flag on the right, `status failed`, then the stale label, then `listener down: <channels>` in the error colour, and it draws no listener flag while every listener is up. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. The Routines tab's state line reads `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed`. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
+`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. At a terminal and outside a bot run, a missing binary is first offered a `cargo build --release --locked` that only a typed `yes` runs. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. The header carries one flag on the right, `status failed`, then the stale label, then `listener down: <channels>` in the error colour, and it draws no listener flag while every listener is up. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. The Routines tab's state line reads `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed`. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
 
 #### Source Files
 
