@@ -5,7 +5,7 @@ Round one is a Fable 5.2 medium review of the design at `32612d71bcf`. It return
 | Finding | Fix in round 2 | Model | Effort | Verdict |
 |---------|----------------|-------|--------|---------|
 | r1-1 P1: the margin drops a label at 80 columns | Footer rows keep a left margin only, so the 79-column typing line fits 80 columns (section 5, DV-16, M19) | fable | medium | revise |
-| r1-2 P1: the crate gate is red from VR-01 to VR-10 | Each row updates the fixtures and tests it breaks in its own commit, VR-02 to VR-04 are one wave in one commit, VR-11 holds the packet copies and a final sweep (D6, plan.md section 5, VR-11) | fable | medium | revise |
+| r1-2 P1: the crate gate is red from VR-01 to VR-10 | Each row updates the fixtures with their packet copies and the tests it breaks in its own commit, VR-02 to VR-04 are one wave in one commit, VR-11 is a final sweep with no copy work (D6, plan.md section 5, VR-11) | fable | medium | revise |
 | r1-3 P1: the files table omits the real test files | The files table and each VR row name the real test files | fable | medium | revise |
 | r1-4 P1: VR-01 cannot pass on its files | VR-01 asserts the theme values in `src/theme.rs` only, the drawn style moved to VR-06 | fable | medium | revise |
 | r1-5 P1: words in hue fall under 3:1 on a light terminal | Hue only on glyphs, markers, rules and borders, every word at least 3:1 on both backgrounds (section 3, DV-19) | fable | medium | revise |

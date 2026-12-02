@@ -123,7 +123,7 @@ Phase 3 builds in VR order, one row per commit:
 - VR-08 Empty, loading, error, stale and filter bodies and the first-run card of visual-spec.md section 10
 - VR-09 Chat headers and the composer box of visual-spec.md section 10
 - VR-10 Docked panels of visual-spec.md sections 6, 9 and 10: overlay, command menu, help
-- VR-11 Packet copies and a final sweep: each crate frame document is copied over its packet copy, and the whole crate gate runs once more
+- VR-11 Final sweep: confirm every frame document and packet copy pair is identical and run the whole crate gate once more. No copy work, because each row updates its packet copies in its own commit (PD-11)
 - VR-12 Docs: the glyph table, the colour roles, the `NO_COLOR` line, the five bands, the top bar and the status row
 - VR-13 The after set: 020.008's harness takes all 87 shots into `F/captures/after/` and `compare.html` gains the after shot as a third column
 
@@ -135,7 +135,7 @@ Z5, the architecture map, does not run, because this child changes no connection
 <!-- ANCHOR:testing -->
 ## 5. TESTING STRATEGY
 
-Each VR row adds one `vr_NN_` test that fails before the row and passes after it. The crate frame documents, snapshots and tests a row breaks are updated in that row's commit, per the Breaks column of `spec.md`, and the full crate suite runs through `suite-lock.sh` after each commit (one commit for the wave of VR-02 to VR-04) and once more at VR-11.
+Each VR row adds one `vr_NN_` test that fails before the row and passes after it. The crate frame documents with their packet copies (PD-11), snapshots and tests a row breaks are updated in that row's commit, per the Breaks column of `spec.md`, and the full crate suite runs through `suite-lock.sh` after each commit (one commit for the wave of VR-02 to VR-04) and once more at VR-11.
 
 | REQ | Test file | Test name | Check |
 |-----|-----------|-----------|-------|

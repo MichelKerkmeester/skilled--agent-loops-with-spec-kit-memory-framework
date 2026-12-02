@@ -48,7 +48,7 @@ Frozen choices. Changing one is an amendment.
 | D3 | Crate order: after 019.003 closes as a whole unit or is released by an escape clause of PD-15, and before 020.002 (Q077), which the 020 parent's PD-1 states once Phase 1b lands. |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file, with fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D5 | One Fable 5.2 medium review of the design before the approval handoff, one of the build diff before merge, and a narrow Fable re-review per fix commit, with no Opus stand-in, so a Fable usage limit stops the review and is reported. |
-| D6 | Each build row VR-01 to VR-10 has a test named `vr_NN_`, each row updates in its own commit exactly the fixtures and tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 holds only the packet copies and a final sweep, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
+| D6 | Each build row VR-01 to VR-10 has a test named `vr_NN_`, each row updates in its own commit exactly the fixtures with their packet copies (PD-11) and the tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 is a final sweep with no copy work, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
 | D7 | No change lets a bot start, queue, schedule or answer another bot, and no Anthropic branding, logo or wording enters the product. |
 | D8 | Phase 3 opens only when the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|`, which only the coordinator sets after the operator approves the mockups through AskUserQuestion. |
 
@@ -92,5 +92,5 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Every design choice is the orchestrator's | DV-01 to DV-19 in `design/visual-spec.md`, revisable by the operator at the approval |
-| The packet copies lag the crate frame documents until VR-11, while PD-11 asks for the same commit | The coordinator decided it on 2026-12-02, and settles the PD-11 wording in Phase 1b |
+| Correction: PD-11 stands, a packet copy changes in the same commit as its fixture | The coordinator withdrew the round 1 ruling that VR-11 holds the packet copies. VR-01 to VR-10 update theirs, and VR-11 is a final sweep |
 <!-- /ANCHOR:log -->
