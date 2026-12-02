@@ -32,6 +32,7 @@ import { mayStartFromChat, pairChat, resolveLink } from './channel-link.js';
 import { enqueueChannel, failDeliveredEntry, listQueueEntries, replyKey, writeSentRecord } from './channel-queue.js';
 import { CAPABILITY_MATRIX, CHANNEL_DESCRIPTORS, checkDeclared, readSeenRecord, recordLastInbound, redactToken, REPLIES, RUN_RECEIPT_REPLY, whatsappWindow, writeSeenRecord } from './channel.js';
 import { botDefined, CHAT_SOURCE, cleanMessageText, renderChannelBlock } from './conversation.js';
+import { WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { enqueueFromCheckout } from './request-queue.js';
 import { resolveSecret } from './secrets.js';
 
@@ -57,8 +58,9 @@ import type {
 /** The host the listener binds. Loopback only, because the operator's tunnel is the public side. */
 export const WHATSAPP_LISTEN_HOST = '127.0.0.1';
 
-/** The port the listener binds when its caller names none. */
-export const WHATSAPP_LISTEN_PORT = 8787;
+// The port is named beside the local URL the tunnel forwards to, so the installer can read it
+// without loading this transport. It stays exported here for the callers that read it from here.
+export { WHATSAPP_LISTEN_PORT };
 
 /** The most bytes one webhook body may carry, counted as they arrive because a declared length is not trusted. */
 export const WHATSAPP_MAX_BODY_BYTES = 2 * 1024 * 1024;

@@ -672,11 +672,15 @@ function runtimeModule(name) {
   return import(pathToFileURL(path.join(RUNTIME, 'lib', `${name}.ts`)).href);
 }
 
-async function loadRuntimeOnce() {
-  // A global loader, not a namespaced import: the runtime requires the deep-loop
-  // CommonJS scripts, which a namespaced loader cannot resolve.
+// A global loader, not a namespaced import: the runtime requires the deep-loop
+// CommonJS scripts, which a namespaced loader cannot resolve.
+function registerLoader() {
   const { register } = require(require.resolve('tsx/esm/api', { paths: [RUNTIME] }));
   register();
+}
+
+async function loadRuntimeOnce() {
+  registerLoader();
   const load = runtimeModule;
   const [runner, switches, needsYou, queue, drain, answer, installer, memory, actor, dispatch, repoConfig, stateRoot, identity, secrets, skillProposal, conversation] = await Promise.all([
     load('runner'),
@@ -706,12 +710,35 @@ function loadRuntime() {
   return runtimeLoad;
 }
 
+// The verbs that only read a state root. Each names the extra module it needs beyond the context,
+// the repository config and the installer, so a read never loads the runner, its dispatch or its
+// delivery.
+const LIGHT_VERBS = new Map([
+  ['status', []],
+  ['activity', []],
+  ['runs', []],
+  ['routines', []],
+  ['inbox', [['needsYou', 'needs-you']]],
+]);
+
+// The same shape loadRuntime answers, filled from the modules a read verb uses. `runner` is the
+// context module, which holds the exit codes, the refusal causes and the context resolver.
+async function loadLight(names) {
+  registerLoader();
+  const [runner, repoConfig, installer] = await Promise.all([runtimeModule('run-context'), runtimeModule('repo-config'), runtimeModule('installer')]);
+  const extra = await Promise.all(names.map(([, module]) => runtimeModule(module)));
+  const rt = { runner, repoConfig, installer };
+  names.forEach(([key], index) => {
+    rt[key] = extra[index];
+  });
+  return rt;
+}
+
 // The payload contract the screen binary must speak. It is read from the runtime
 // module rather than repeated here, so the verb and the binary cannot drift apart
 // on a number this file would have to remember.
 async function readPayloadContract() {
-  const { register } = require(require.resolve('tsx/esm/api', { paths: [RUNTIME] }));
-  register();
+  registerLoader();
   const contract = await runtimeModule('contract');
   return contract.PAYLOAD_CONTRACT;
 }
@@ -3181,7 +3208,7 @@ async function main(argv) {
     return usageExit('--full-access needs a tty');
   }
 
-  const rt = await loadRuntime();
+  const rt = LIGHT_VERBS.has(parsed.verb) ? await loadLight(LIGHT_VERBS.get(parsed.verb)) : await loadRuntime();
   const { runner, switches, needsYou } = rt;
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   const skilledTree = skilledTreeFor(rt, parsed, checkoutRoot);

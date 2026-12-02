@@ -87,6 +87,7 @@ No new edge closes a cycle. The edges that come closest, checked by hand:
 - `definition` imports `routine`, and `routine` imports `definition` for types only, which the compiler erases.
 - `status` imports `routine` for `describeStart`, and `routine` imports neither `status` nor `activity`.
 - `runner` imports `request-queue` to queue the resume of a question a standing grant answered [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:84]. `request-queue` once imported `runner` for `definitionPath`, which closed a cycle, so the path now lives in `definition` and `request-queue` imports it from there [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:29] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:437]. `runner` still re-exports it for its older callers, and `definition` imports neither `runner` nor `request-queue`. The case `the runtime library imports form no cycle` in `request-queue.vitest.ts` fails on any value-import cycle.
+- The read verbs load `run-context`, which holds the exit codes, the refusal causes and the context `runner` used to hold, so `status`, `activity`, `runs`, `routines` and `inbox` never load `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:1]. `installer` and `event-intake` import `definitionPath` from `definition`, so neither reaches `runner` for it [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/import-closure.vitest.ts:111].
 
 ---
 
