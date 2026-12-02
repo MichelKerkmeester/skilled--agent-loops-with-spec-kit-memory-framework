@@ -81,8 +81,8 @@ function wordPattern(entry: string): RegExp {
   return new RegExp(`(?<![a-z])${body}(?![a-z])`);
 }
 
-/** The prefixes a mention may carry before its first word, as in `resend`, `repay` and `unpublish`. */
-const MENTION_PREFIX = '(?:(?:re|un|pre|over|under)-?)?';
+/** The prefixes a mention may carry before its first word, as in `resend`, `unpublish`, `autopay` and `crosspost`. */
+const MENTION_PREFIX = '(?:(?:re|un|pre|over|under|auto|cross|non|micro|mis|co)-?)?';
 
 /** A stem shorter than this reads only as its whole word plus an ending, so `pay` never reads `payload`. */
 const PREFIX_STEM_MIN = 4;
@@ -122,9 +122,12 @@ function mentionPattern(entry: string): RegExp {
  * toward the kinds a question mentions, never toward its class.
  */
 const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number], readonly string[]>>> = {
-  pay: ['paid', 'bought', 'withdrew', 'withdrawn', 'check out', 'checked out', 'checking out', 'checks out'],
-  send: ['sent'],
-  post: ['went live'],
+  pay: [
+    'paid', 'bought', 'withdrew', 'withdrawn', 'check out', 'checked out', 'checking out', 'checks out',
+    'repaid', 'prepaid', 'overpaid', 'underpaid', 'rebought', 'payoff', 'buyout', 'buyback',
+  ],
+  send: ['sent', 'resent', 'unsent'],
+  post: ['went live', 'gone live'],
 };
 
 /**
@@ -134,7 +137,7 @@ const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number],
  */
 const MENTION_ONLY_WORDS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number], readonly string[]>>> = {
   pay: ['wire'],
-  delete: ['drop', 'terminate', 'cancel', 'destruction'],
+  delete: ['drop', 'terminate', 'cancel', 'destruct'],
   send: ['email', 'e-mail', 'response', 'notification'],
   post: ['publication'],
 };

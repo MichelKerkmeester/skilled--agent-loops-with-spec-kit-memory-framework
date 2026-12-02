@@ -940,6 +940,11 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       ['Send the announcement once the page went live?', 'send'],
       ['Send the report after we drop the users table?', 'send'],
       ['Pay the invoice and e-mail the vendor?', 'pay'],
+      ['Send the receipt once the vendor is repaid in full?', 'send'],
+      ['Send the announcement once the page has gone live?', 'send'],
+      ['Send the reminder and enable autopay on the account?', 'send'],
+      ['Send the notice and approve the loan payoff?', 'send'],
+      ['Send the report and run the destructive migration?', 'send'],
     ];
     for (const [question, granted] of cases) {
       const world = botWorld();
@@ -958,7 +963,7 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       expect(parked.value.resumeRequestId, question).toBeNull();
       expect(parked.value.grants, question).toMatchObject({ kind: granted, rung: 'kind', scope: null });
     }
-  }, 400_000);
+  }, 500_000);
 
   it('leaves a question open whose second declaration names another kind', async () => {
     const world = botWorld();
