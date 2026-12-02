@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity   2 Inbox   3 Routines  [4 Chat]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Chat · choose a bot                                                                         │Detail
+                                                                                            │
+› archive                                                                                   │bot           archive
+  digest                                                                                    │conversation  archive
+  hello                                                                                     │
+  nightly-report                                                                            │
+                                                                                            │
+  The bot you pick is the default bot of its own conversation.                              │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+! 2 pending approvals · Alt+2 → inbox
+
+↑↓ select · Enter choose · Esc close
+Ctrl+C close · Ctrl+D exit
+cursor 140 36 0

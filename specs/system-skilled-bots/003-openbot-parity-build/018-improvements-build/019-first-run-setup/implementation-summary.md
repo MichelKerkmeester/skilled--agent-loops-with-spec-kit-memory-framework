@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 19: nothing is built yet."
+description: "One guided command, its check form, its undo and its reach from the doctor routes, built and reviewed."
 trigger_phrases:
   - "first run setup implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/019-first-run-setup"
-    last_updated_at: "2026-11-29T20:36:28Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once Depends on has merged"
+    last_updated_at: "2026-12-02T12:00:00Z"
+    last_updated_by: "018-019-orchestrator"
+    recent_action: "Closed the unit after the round two review passed"
+    next_safe_action: "Merge the unit"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-019-first-run-setup"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 019-first-run-setup |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-02 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+`bots setup` runs two stages. `setup-bootstrap.cjs` checks Node, npm and the runtime dependencies with no dependency of its own. `first-run-setup.ts` then walks the state root, the repo config, a first bot, the checker, the drain job, the commit trigger, the screen and the channels on the shared setup engine. `--check` reads local state only and `--remove` reverses only what setup did.
 
 ### Phase 19: first-run-setup
 
@@ -56,11 +56,15 @@ One guided command puts skilled bots to work in a repo, from dependencies and st
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts`, `.skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts`, `first-run-setup.vitest.ts`, `cli-setup.vitest.ts` | Planned | The dependency-free stage, the step engine and one named test per row |
-| `.skilled/bin/bots.cjs`, `.skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts`, `setup-steps.ts`, `.skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs`, `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts`, `.skilled/skills/system-skilled-bots/runtime/lib/README.md` | Planned | The verb, the `ui` build offer, the `cargo` row, the `first-run` scope and the module index |
-| `.skilled/crates/bots-tui/src/view/mod.rs` and its test, the mockup and its packet copy | Planned | The first-run page that names `bots setup` |
-| `.skilled/commands/doctor/bots.md`, `install.md`, `_routes.yaml`, `assets/doctor-bots-auto.yaml`, `doctor-bots-confirm.yaml`, `doctor-bots-presentation.txt`, `doctor-install.yaml`, `doctor-install-presentation.txt`, `doctor-setup-presentation.txt`, `scripts/tests/doctor-install-contract.test.cjs` and the runtime mirrors | Planned | Step 6 of the install checklist, the read-only check leg and its contract test |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`, `cli-json.md`, `records.md` | Planned | The refusal, the check document and the `first-run` scope |
+| `.skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs`, `runtime/lib/first-run-setup.ts` | Created | The dependency-free stage and the first-run steps |
+| `.skilled/bin/bots.cjs`, `runtime/lib/setup-steps.ts`, `host-tools.ts`, `channel-setup.ts`, `runtime/lib/README.md` | Modified | The verb, the `ui` build offer, the `first-run` scope and its inner shape rule, the `cargo` row, the held-job reading and the module index |
+| `runtime/tests/setup-bootstrap.vitest.ts`, `first-run-setup.vitest.ts`, `cli-setup.vitest.ts` | Created | The named row tests |
+| `runtime/tests/cli-ui.vitest.ts`, `setup-steps.vitest.ts`, `installer.vitest.ts` | Modified | The `ui` offer, the shape rule and the held job |
+| `.skilled/crates/bots-tui/src/view/panes.rs`, `tests/panes/first_run.rs` and two crate README files | Modified | The first-run page that names `bots setup` and its `fs_09_` test |
+| `.skilled/commands/doctor/bots.md`, `install.md`, `_routes.yaml`, `assets/doctor-bots-auto.yaml`, `doctor-bots-confirm.yaml`, `doctor-bots-presentation.txt`, `doctor-install.yaml`, `doctor-install-presentation.txt`, `doctor-setup-presentation.txt` and `scripts/tests/doctor-install-contract.test.cjs` | Modified | Step 6 of the install checklist, the read-only check leg and its contract test. No runtime mirror file changed |
+| `feature-catalog/foundations/first-run-setup.md` | Created | The catalog page of the verb |
+| `SKILL.md`, `README.md`, `ARCHITECTURE.md`, `assets/architecture-map.html`, the feature catalog index, two reference pages and the doctor skill's playbook pages | Modified | The pages that name the verb, the architecture edges and the moved citations |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md`, `cli-json.md`, `records.md`, `answer-seam.md`, `versioning.md` | Modified | The refusals, the check document, the `first-run` scope and moved citations |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -68,7 +72,11 @@ One guided command puts skilled bots to work in a repo, from dependencies and st
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+Vibe workers wrote the code, the tests and the pages, at most four at once and never two on one file. The orchestrator made two one-line hand edits, the `answers: ['yes']` list of one test and one clause in `refusals.md`, and four corrections to the closing docs. The unit took the main line by three merges, `6ea1189a742`, `811950ffaf9` and `ce58a78e8d9`. The round one review of `4a3d927be12` returned revise with 1 P1 and 5 P2, and the round two review of `d3da5446e3d` returned pass with one P2 for this document. Both ran on Fable 5.2 medium. No host action ran for real at any point: every `brew`, `launchctl`, network and keychain call sits behind a seam that tests replace.
+
+Base: 7df3d5a1474c38c53c4bfea4ccdb417a2f9d6645
+
+T000 confirmed on that base that 017, 002, 005, 006, 009, 015 and 018 read `Complete` in the 018 phase map, and re-ran the Measured Behavior checks: `setup` is still an unknown verb, the child-write loop prints `2`, neither doctor line exists and `setup-bootstrap.cjs` is absent. One line reads differently from the capture: `setup --check` now prints `bots: unknown verb: setup` where it printed `bots: unknown option: --check`, so the gap still shows.
 
 ### Deviations
 
@@ -81,6 +89,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 3 | Acceptance checks that need a shell pipe sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe |
 | 4 | Measured behavior was captured at `d90d0bcfd1f`, after 017 merged | The plan's failing output was run at `ba5e43cfd1b`. Each line reads the same at both |
 | 5 | The REQ-015 and REQ-016 checks join the playbook criterion | A child goal holds three to seven criteria, and S1 to S7 already make seven |
+| 6 | A declined screen build, a declined `brew install rust` or a host with neither cargo nor brew skips the screen and the run goes on | The spec is silent. Coordinator ruling, ADR-002 in `plan.md` |
+| 7 | The setup record's `undo` rule accepts `null` or an object with a string `kind`, where the round one decision said a string or `null` | `undo` is an object in the record, so a string rule would refuse every valid record |
+| 8 | The crate line and its test changed `src/view/panes.rs` and `tests/panes/first_run.rs`, where the plan named `src/view/mod.rs` | The first-run page is drawn in `panes.rs`. Commit `107514fc927` |
+| 9 | The setup record, not the job file, decides whether setup owns a held drain job | The spec is silent on a run killed between the install and the enable. Coordinator ruling, ADR-003 in `plan.md`. Commit `ce0d96d705f` |
+| 10 | Commit `31406d572b0` carries two compiled-route manifests the turn did not stage | Inferred, the commit hook regenerated them. Accepted by the coordinator |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -115,7 +128,17 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| Acceptance rows and goal criteria | All 24 rows read `Met` and all seven goal criteria hold |
+| `suite-lock.sh <runtime> npm test` | Exit 0 on `d3da5446e3d`, 71 files and 1573 tests. The base had 64 files and 1167 tests, and the merges added part of the difference |
+| `npm run typecheck` | Exit 0 |
+| `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked` through `suite-lock.sh` | Exit 0 each, 10 suites and 467 tests |
+| Row tests `FS-01` to `FS-11` | `rows_tested` prints nothing, 127 tests pass and `ct fs_09_` prints `1` |
+| Child bar loops | `4` and `4` |
+| `node --test .skilled/commands/doctor/scripts/tests/doctor-install-contract.test.cjs` | Exit 0 |
+| `validate-playbook-package.cjs --package system-skilled-bots` | Exit 0, `PASS` with `scenarios=58` and `violations=0` |
+| Pre-review fixes | The pre-review, run on Fable at medium effort, found 3 P1 and 5 P2, each fixed in its own commit. Every code or test fix fails its test when the change is reverted, except the routine clause in the git-hook check, which repeats the trigger check because a routine holds one start |
+| Review round one and two | `evidence/review.md` holds the rows, each fix pinned to its commit |
+| `validate.sh <unit> --strict` | `RESULT: PASSED`, 0 errors and 0 warnings |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -123,8 +146,10 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
-2. **The W33 bound of 4 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+1. **A kill between the drain install and the record write leaves a held job setup does not own.** When `SIGKILL` lands after the job install returns and before the record entry is written, the rerun reads `job:drain` as done by `found` with the row text `installed, not enabled`, prints `setup done` and leaves the drain not loaded, and `--remove` leaves the job file. `bots enable drain` finishes it. Read from code, not run. Accepted: the window is two synchronous calls in one process and the outcome is the safe side, since nothing of the operator's is removed and nothing is enabled without a yes. An intent entry written before the install would only move the window, because a kill after it and before the install, followed by an operator's own install, would make setup adopt and later uninstall a job it never wrote.
+2. **No host action has run for real.** `brew`, `launchctl`, network and keychain calls are covered by fakes only, so a first run on an operator's machine is the first real proof.
+3. **The Level 3 sizing was inferred and the diff is larger than it.** The plan's row estimates were about 90, 300 and 800 lines with tests. The unit's diff outside `specs/` is 40 files with 5793 added and 166 removed lines, of which 3369 added lines are tests, so Level 3 stands.
+4. **The bound of four Vibe workers at once was never measured.** The unit did not record the elapsed time of a wave, so the plan's allocation holds as a rule, not as a result.
 <!-- /ANCHOR:limitations -->
 
 ---

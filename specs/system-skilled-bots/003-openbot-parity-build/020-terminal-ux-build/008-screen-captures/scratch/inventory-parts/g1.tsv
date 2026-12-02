@@ -1,0 +1,22 @@
+NN	activity-loading	140	40	activity=slow	-	-	no	Loading…  bots activity --json	nosettle
+NN	activity-error	140	40	activity=fail	-	-	no	bots: activity --json exited 1: index locked	-
+NN	activity-stale	140	40	-	-	-	no	Activity · stale	wait Needs you ; scenario activity=fail ; key r ; wait stale
+NN	activity-empty	140	40	activity=empty	-	-	no	No activity yet.	-
+NN	activity-rows	140	40	-	-	-	yes	Activity · 7 groups · 10 rows	-
+NN	inbox-loading	140	40	inbox=slow	-	-	no	Loading…  bots inbox --json	key M-2 ; nosettle
+NN	inbox-error	140	40	inbox=fail	-	-	no	bots: inbox --json exited 1: index locked	key M-2
+NN	inbox-stale	140	40	-	-	-	no	Inbox · stale	key M-2 ; wait Ship the release? ; scenario inbox=fail ; key r ; wait stale
+NN	inbox-empty	140	40	inbox=empty	-	-	no	No open or expired items.	key M-2
+NN	inbox-rows	140	40	-	-	-	yes	Inbox · 2 open · 1 expired	key M-2
+NN	routines-loading	140	40	routines=slow	-	-	no	Loading…  bots routines --json	key M-3 ; nosettle
+NN	routines-error	140	40	routines=fail	-	-	no	bots: routines --json exited 1: index locked	key M-3
+NN	routines-stale	140	40	-	-	-	no	Routines · stale	key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale
+NN	routines-empty	140	40	routines=empty	-	-	no	No routine yet.	key M-3
+NN	routines-rows	140	40	-	-	-	yes	Routines · 2 routines	key M-3
+NN	first-run	140	40	status=empty	-	-	yes	First run · no bot in this repository yet	-
+NN	header	140	40	-	-	-	no	bots · 4 bots · index	-
+NN	header-status-failed	140	40	status=fail	-	-	no	status failed	-
+NN	header-stale	140	40	status=file:status-stale.json	-	-	no	stale	-
+NN	header-listener-down	140	40	status=file:status-listener-down.json	-	-	no	listener down	-
+NN	tabs-bar	140	40	-	-	-	no	[1 Activity]  2 Inbox   3 Routines   4 Chat	-
+NN	banner	140	40	-	-	-	no	! 2 pending approvals · Alt+2 → inbox	-

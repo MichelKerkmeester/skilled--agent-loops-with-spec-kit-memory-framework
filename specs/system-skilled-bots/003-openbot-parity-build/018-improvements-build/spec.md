@@ -128,7 +128,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | 16 | 016-guide-refresh/ | Both guides describe what 018 built. Rows WF-20 and IO-36 | Pending |
 | 17 | 017-architecture-map/ | The whole system and how its parts connect, as built and as planned, in `ARCHITECTURE.md` and one HTML map. It builds first. Rows MAP-01 and MAP-02 | Complete |
 | 18 | 018-channel-setup/ | A guided `bots channel setup <channel>` that installs tools after a typed yes, ships the app configs, walks the secrets, the probe and the link, and installs the listener, daemon and tunnel jobs. Rows CS-01 to CS-11 | Complete |
-| 19 | 019-first-run-setup/ | A guided `bots setup` that puts skilled bots to work in a repo, with `--check`, `--remove` and a pointer from `/doctor:install`. Rows FS-01 to FS-11 | Pending |
+| 19 | 019-first-run-setup/ | A guided `bots setup` that puts skilled bots to work in a repo, with `--check`, `--remove` and a pointer from `/doctor:install`. Rows FS-01 to FS-11 | Complete |
 
 ### Phase Transition Rules
 

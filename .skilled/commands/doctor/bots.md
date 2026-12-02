@@ -7,7 +7,7 @@ allowed-tools: Read, Bash, Grep, Glob
 
 # /doctor:bots Router
 
-This command is a thin router. It runs the bot definition checker once over a repository's `bots/` folder, then loads its workflow YAML and the presentation contract.
+This command is a thin router. It runs the bot definition checker once over a repository's `bots/` folder and the read-only setup check, then loads its workflow YAML and the presentation contract.
 
 ## 0. OPTIONAL INPUT
 
@@ -31,6 +31,7 @@ Load the presentation contract before showing the setup display, the check repor
 | Auto workflow | `.skilled/commands/doctor/assets/doctor-bots-auto.yaml` |
 | Confirm workflow | `.skilled/commands/doctor/assets/doctor-bots-confirm.yaml` |
 | Definition checker | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` |
+| Setup check | `.skilled/bin/bots.cjs`, the `setup --check --json` form only |
 
 ---
 
@@ -68,6 +69,7 @@ The argument failure wording, the setup dashboard, the check report, result temp
 
 The bound workflow YAML runs `bot-check.cjs` once on the repository, shows every finding line as printed with its invariant id, and maps the exit status to a result: 0 passes, 1 names the failed invariants, 2 means the audit could not finish.
 Lines whose invariant id is `workflow`, `workflow-steps` or starts with `workflow.` report the declared workflow files beside the bot folders, and the presentation contract shows them in their own block beside the bot findings.
+After the checker, the workflow runs `node .skilled/bin/bots.cjs setup --check --json` once and shows each setup step with its state and the next command. That leg reads local state only, never runs setup and never changes the status, and it names `node .skilled/bin/bots.cjs setup` when a step is left.
 `:auto` executes autonomously.
 `:confirm` stops once, before the checker runs.
 The route writes nothing.

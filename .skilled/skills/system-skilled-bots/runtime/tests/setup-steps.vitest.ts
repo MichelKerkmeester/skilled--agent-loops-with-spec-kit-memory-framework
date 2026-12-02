@@ -321,6 +321,23 @@ describe('CS-02 the setup record and resume', () => {
     expect(laterCalls).toEqual([]);
   });
 
+  it.each([
+    '{"schemaVersion":1,"scopes":{"first-run":{}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"state":null}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"state":{"files":"x"}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"state":{"files":[{"path":1,"sha256":"a"}]}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":"job"}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":{"id":"drain"}}}}}}',
+  ])('refuses an inner shape it cannot read as malformed: %s', (text) => {
+    const stateRoot = tempDir('bots-setup-');
+    const path = setupFile(stateRoot, IDENTITY);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, text);
+
+    expect(readSetupRecord(stateRoot, IDENTITY)).toEqual({ ok: false, reason: 'setup-record-malformed', detail: path });
+  });
+
   it(
     'refuses with setup-busy while another setup holds the lock, and writes nothing',
     () => {

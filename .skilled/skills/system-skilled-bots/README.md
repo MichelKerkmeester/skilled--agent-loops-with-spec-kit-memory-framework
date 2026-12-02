@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.15.0
+version: 1.0.16.0
 ---
 
 # system-skilled-bots
@@ -42,7 +42,7 @@ The runtime ships more than the four verbs the modes are named for. Each surface
 - **Run** writes memory with `bots remember`, one fact at a time to the shared file or to a bot's own.
 - **Run** turns a finished run into a skill proposal with `bots skill propose`, a draft `SKILL.md` the operator confirms or rejects through one needs-you item.
 - **Run** keeps a conversation with `bots chat`, one append-only file per thread, where each message is one run.
-- **Run** links a chat with `bots channel` on Telegram, Slack, Signal or WhatsApp, so a needs-you item is answered from the chat where it was asked. `bots channel setup <channel>` runs every step of that setup, and `bots channel listen` also runs a terminal transport, which answers items without a link.
+- **Run** links a chat with `bots channel` on Telegram, Slack, Signal or WhatsApp, so a needs-you item is answered from the chat where it was asked. `bots channel setup <channel>` runs every step of that setup, and `bots channel listen` also runs a terminal transport, which answers items without a link. `bots setup` is the command to run first: it takes a whole repository from nothing to a first bot and the drain job, then offers the terminal screen and each channel, every change after a typed yes.
 - **Schedule** keeps a channel's listener alive with `bots schedule install listen:<channel>`, a job held disabled until `bots enable listen:<channel>`. `daemon:signal` and `tunnel:whatsapp` install the Signal daemon and the WhatsApp tunnel the same way.
 - **Create** declares per-bot apps in the `apps` field, so a run reaches only the connector servers the bot names.
 - **Create** names skill folders in the `skills` field, and each one's `SKILL.md` reaches the bot prompt whole, inside its own labelled block.

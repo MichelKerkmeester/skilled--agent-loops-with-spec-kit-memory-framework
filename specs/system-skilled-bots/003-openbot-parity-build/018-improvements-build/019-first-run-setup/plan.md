@@ -38,19 +38,19 @@ One guided command puts skilled bots to work in a repo: dependencies, state, con
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
-- [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
-- [ ] `Base: <sha>` is written in `implementation-summary.md`
+- [x] Every unit this child waits for by behaviour has merged into `system-skilled-bots`, and each file-order unit has merged before the task that writes its file
+- [x] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
+- [x] `Base: <sha>` is written in `implementation-summary.md`
 
 ### Definition of Done
-- [ ] Every one of the eleven rows has a named test, the runtime row tests pass and the screen's `fs_09_` test passes
-- [ ] The runtime tests and the type check pass
-- [ ] The screen crate's format check, lint and tests pass
-- [ ] All four setup shapes are refused `child-write-refused` inside a bot run
-- [ ] The manual testing playbook still passes with 58 scenarios and no violation, and the doctor install and bots routes carry step 6 and the check leg
-- [ ] One Fable medium review records a pass and no open failure
-- [ ] Strict validation passes and no acceptance row reads `Unmet`
-- [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
+- [x] Every one of the eleven rows has a named test, the runtime row tests pass and the screen's `fs_09_` test passes
+- [x] The runtime tests and the type check pass
+- [x] The screen crate's format check, lint and tests pass
+- [x] All four setup shapes are refused `child-write-refused` inside a bot run
+- [x] The manual testing playbook still passes with 58 scenarios and no violation, and the doctor install and bots routes carry step 6 and the check leg
+- [x] One Fable medium review records a pass and no open failure
+- [x] Strict validation passes and no acceptance row reads `Unmet`
+- [x] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
 ---
@@ -316,5 +316,36 @@ W1 T001 ──► W2 T002-T004 ──► W3 T005-T007 ──► W4 T008-T010, Z1
 
 **Alternatives Rejected**:
 - None recorded in the 018 plan.
+
+### ADR-002: The terminal screen is optional in a first run
+
+**Status**: Accepted by the coordinator on 2026-12-02, after the round one review. The spec is silent on a declined screen.
+
+**Context**: Any answer but `yes` to the screen build, a declined `brew install rust` or a host with neither cargo nor brew stopped the run, so the channel questions of D11 were never asked and the check named `bots setup` for good.
+
+**Decision**: Each of the three records the step `skipped` with its reason, and the run goes on to the channel questions. A rerun and `--check` honour the recorded skip, which counts as settled like `unavailable`, and the screen row still names the one command that builds it later.
+
+**Consequences**:
+- A brew install that succeeds and leaves no cargo on `PATH` still fails the screen step, because nobody declined it.
+- A recorded skip stays until the binary exists, so an operator builds the screen later with the printed command or through `bots ui`.
+
+**Alternatives Rejected**:
+- A typed `no` skips and any other answer waits: the build asks one yes, and every other answer is already a no.
+
+### ADR-003: The setup record decides who owns a held drain job
+
+**Status**: Accepted by the coordinator on 2026-12-02, after the round one review. The spec is silent on a run killed between the drain install and its enable.
+
+**Context**: A first install is held disabled, so a run killed after the install and before the enable left a held job. The fix for the review's observation read every held job as the operator's own, so the rerun reported it found and never enabled it, and `--remove` left it.
+
+**Decision**: The step writes its record entry, with `by: setup` and the job undo, after the install and before the enable. A held job belongs to setup only when an entry of that shape exists and is not finished. A held job with no entry is the operator's and reads found. A refused enable that takes the install back clears the undo, and a record that cannot be written takes the install back.
+
+**Consequences**:
+- The rerun enables a job setup installed and never finished, with only the enable call planned and after its own yes.
+- A drain the operator disabled after setup finished stays disabled.
+- A kill in the gap between the install and the record write leaves a held job with no entry, and the rerun reads it as found. Accepted as a documented limit.
+
+**Alternatives Rejected**:
+- An intent entry written before the install: a kill after it and before the install, followed by an operator's own install, would make setup adopt and later uninstall a job it never wrote.
 
 ---

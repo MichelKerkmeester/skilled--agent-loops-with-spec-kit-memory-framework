@@ -71,5 +71,5 @@ The argument failure wording, the build check, the install prompt, the accepted 
 
 1. Check the two builds the runtimes load in this checkout, and carry the README's build commands into step 0 when one is missing.
 2. Bind `--root` and `--runtimes`, then ask for every answer still missing in one prompt: the target repo, the runtimes, the link shape and the instruction file.
-3. Run `symlink-engine.cjs check` once, in place and read-only, render its entry lines, then print the ordered steps with each command's class and one line of why.
+3. Run `symlink-engine.cjs check` once, in place and read-only, render its entry lines, then print the ordered steps with each command's class and one line of why, ending with `/doctor:bots --root <dir>`, which lists what `bots setup` still has to do in that repo.
 4. Close on the fixed caveat line and the result summary. Every writing step is printed for the operator to run, and this command stops there.

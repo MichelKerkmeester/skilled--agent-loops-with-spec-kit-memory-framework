@@ -213,17 +213,17 @@
     ],
     "causal_summary": "The 016 research ranked 57 improvement rows across the CLI, the screen, routines, channels, records, approvals, recipes and event-driven workflows, and none of them is built",
     "created_at": "2026-11-29T18:40:07Z",
-    "last_save_at": "2026-12-02T11:38:31.165Z",
+    "last_save_at": "2026-12-02T15:38:42.277Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:f65f372c15e4df5f3758112222b470d75f19f751fc97f516c170db45b06d6928",
+    "source_fingerprint": "sha256:7eab51b39523a5b2186a84425d3bdb6a9c7a6823476f551e3a564f732cddabf2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "aafee5e95b9ca76cbf006742b0e70e4c2bbe3ef582243d4fe5dd6f703089229b"
+      "spec.md": "abd325be158338df32cad0abc9e8adcdede8f2c7617927964dd136e8f164b9b7"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build/015-create-mode-rename",
     "last_active_at": "2026-12-01T12:45:40.578Z"

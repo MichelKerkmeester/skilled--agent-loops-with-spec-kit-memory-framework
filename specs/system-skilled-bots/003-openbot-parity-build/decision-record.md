@@ -103,6 +103,11 @@ _memory:
 | Q067 | The eight finished worktrees are removed after their gitignored worker runs and research working files are archived in the coordinator's state folder. Their branches stay. | All eight were merged and clean, and the ignored files held the only copy of the worker transcripts. The operator chose "Archive, then remove (Recommended)" on 2026-12-02. | None | The merged worktree heads `407263db4c6`, `45cfc0534e6`, `860fe9c448c`, `0b9b8be6877`, `8a0ae6095f9`, `3abf4b3be87`, `301fedb30be` and `28e866b5f69` |
 | Q068 | The untracked leftover of the old advisor folder in the integration worktree is deleted. | The advisor moved to its new name, so nothing tracked reads the old folder's build output or database. The operator chose "Delete it (Recommended)" on 2026-12-02. | None | Commit `fb6136c9311`, the move to the new advisor name |
 | Q069 | The three items carried for the guide refresh that fall outside 018.016's D1 are fixed by the coordinator on the integration branch: the Carried by referents in this record, 013's review notes for rounds 4 to 8, and the `cli-ui.vitest.ts` isolation defect once 018.019 merges. | 018.016's D1 limits it to the two guides, the inventory file and its own folder. The operator chose "Coordinator fixes on 549" on 2026-12-02. | None | `018-improvements-build/013-grants-and-skills/evidence/review.md` and the Q013 to Q060 rows of this record |
+| Q070 | The screen-capture work is child 008 of phase 020, `020-terminal-ux-build/008-screen-captures`, not a new top-level packet and not an 018 child. | A new top-level phase would break the parent goal's count of 20 phases and an 018 child its count of 19. The operator chose "C) Child 008 of 020" on 2026-12-02 over the recommended new packet 004. | New packet 004 | `020-terminal-ux-build/008-screen-captures/spec.md` D1 and the 020 `spec.md` phase map row 8 |
+| Q071 | The screens are captured twice: a before set now, before any 020 crate change, and an after set once 020.007 has merged. | The 020 build changes the key map and adds a help overlay, markdown replies and history search, so one set alone would lose one of the two states. The operator chose "Now, and again after 020 (Recommended)" on 2026-12-02. | None | `020-terminal-ux-build/008-screen-captures/spec.md` D1 and its waits |
+| Q072 | The screens are captured both ways: emulation runs the real `bots-ui` binary in tmux on fixture data in a temporary state root and renders each frame to PNG, and a real Terminal window is shot as well. | The operator asked for screenshots "through computer use or emulation" and chose "Both" on 2026-12-02 over the recommended emulation alone. | Emulation via tmux alone | `020-terminal-ux-build/008-screen-captures/spec.md` D3 |
+| Q073 | The real-window part uses the `screencapture` fallback: one Terminal.app window attached to the same tmux session and shot by its window id, with keys sent through tmux. | Computer-use tools were not connected in the session. The operator chose "screencapture fallback (Recommended)" on 2026-12-02. | Computer use for the real-window part | `020-terminal-ux-build/008-screen-captures/spec.md` D3 and D9 |
+| Q074 | The 020.008 work runs in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work. The operator chose "A) Create a git worktree (Recommended)" on 2026-12-02. | Work on current branch | `020-terminal-ux-build/008-screen-captures`, built in worktree 638 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1486,6 +1491,96 @@ Separate small follow-up (Recommended) | Amend 018.016's goal | Coordinator fixe
 Answer:
 ```text
 Coordinator fixes on 549
+```
+
+### Q070
+<!-- source: AskUserQuestion answer of 2026-12-02 on the screen-capture spec folder. 008 spec.md D1 carries it -->
+
+Question:
+```text
+Where should the screenshot work be documented? Adding a top-level phase to 003-openbot-parity-build would break the goal's count of 20 phases, and adding a child to 018 would break its count of 19.
+```
+
+Options:
+```text
+B) New packet 004 (Recommended) | C) Child 008 of 020 | A) Existing 003-terminal-screen | D) Skip docs
+```
+
+Answer:
+```text
+C) Child 008 of 020
+```
+
+### Q071
+<!-- source: AskUserQuestion answer of 2026-12-02 on the capture timing. 008 spec.md D1 carries it -->
+
+Question:
+```text
+The 020 build will change the screen: its key map, a help overlay, markdown replies and history search. When should the screenshots be taken?
+```
+
+Options:
+```text
+Now, and again after 020 (Recommended) | Now only | After 020 only
+```
+
+Answer:
+```text
+Now, and again after 020 (Recommended)
+```
+
+### Q072
+<!-- source: AskUserQuestion answer of 2026-12-02 on the capture method. 008 spec.md D3 carries it -->
+
+Question:
+```text
+How should the screens be captured? Computer use drives a real Terminal window on your desktop. Emulation runs the real `bots-ui` binary in a headless terminal (tmux) on fixture data in a temporary state root, then renders each screen to PNG.
+```
+
+Options:
+```text
+Emulation via tmux (Recommended) | Computer use | Both
+```
+
+Answer:
+```text
+Both
+```
+
+### Q073
+<!-- source: AskUserQuestion answer of 2026-12-02 on the real-window method. 008 spec.md D3 and D9 carry it -->
+
+Question:
+```text
+Computer-use tools are not connected in this Claude Code session. For the real-window part of "Both", which should I do?
+```
+
+Options:
+```text
+screencapture fallback (Recommended) | Emulation only for now | I'll enable computer use
+```
+
+Answer:
+```text
+screencapture fallback (Recommended)
+```
+
+### Q074
+<!-- source: AskUserQuestion answer of 2026-12-02 on the 020.008 workspace. Worktree 638 carries it -->
+
+Question:
+```text
+The 020.008 screen-captures child needs a git workspace: a plan amendment to 020 (a new child folder, phase map and orchestration row), then the capture script and the before set. Where should that work happen?
+```
+
+Options:
+```text
+A) Create a git worktree (Recommended) | B) Work on current branch
+```
+
+Answer:
+```text
+A) Create a git worktree (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

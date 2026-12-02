@@ -1,0 +1,30 @@
+bots · 4 bots · index 6d ago
+ [7m[1 Activity][0m  2 Inbox   3 Routines   4 Chat
+[38;5;8m────────────────────────────────────────────────────────────────────────────────────────────────────
+[39mActivity · 7 groups · 10 rows
+
+Needs you
+[7m› [38;5;3m![39m hello            needs_you   6d ago[0m
+  [38;5;3m![39m digest           needs_you   6d ago
+Working
+  [38;5;6m·[39m nightly-report   working     now
+Scheduled
+  [38;5;4m○[39m digest           scheduled   6d ago
+  [38;5;4m○[39m nightly-report   scheduled   6d ago
+Done
+  [38;5;2m✓[39m hello            done        6d ago
+Stopped
+  [38;5;8m–[39m archive          stopped     6d ago
+Failed
+  [38;5;1m✗[39m nightly-report   failed      6d ago
+Recurring
+  [38;5;5m↻[39m digest           recurring   every 6h
+  [38;5;5m↻[39m nightly-report   recurring   daily 02:00
+
+
+
+
+[38;5;3m! 2 pending approvals · Alt+2 → inbox
+[39m1 working · read 0s ago
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit

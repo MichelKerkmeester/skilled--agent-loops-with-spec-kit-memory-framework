@@ -90,6 +90,12 @@ const CHECKLIST_STEPS = [
     target: 'setup',
     mutating: 'read-only',
   },
+  {
+    command: '/doctor:bots --root <dir>',
+    owner: '/doctor:bots',
+    target: 'bots-check',
+    mutating: 'read-only',
+  },
 ];
 
 function checklistOwner(step) {

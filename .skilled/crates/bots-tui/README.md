@@ -90,7 +90,7 @@ The usual way is the bots verb, from inside a checkout:
 node .skilled/bin/bots.cjs ui
 ```
 
-The verb refuses with `ui-unavailable` when the crate folder is missing and `ui-not-built` when the binary is missing. It passes `--mono` when `NO_COLOR` is set, `--ascii` when you run `node .skilled/bin/bots.cjs ui --ascii` and `--bell` when you run `bots ui --bell`.
+The verb refuses with `ui-unavailable` when the crate folder is missing and `ui-not-built` when the binary is missing. At a terminal and outside a bot run, a missing binary first offers `cargo build --release --locked`, and only a typed `yes` runs it. It passes `--mono` when `NO_COLOR` is set, `--ascii` when you run `node .skilled/bin/bots.cjs ui --ascii` and `--bell` when you run `bots ui --bell`.
 
 The binary also runs directly:
 

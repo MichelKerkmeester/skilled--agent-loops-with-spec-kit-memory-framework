@@ -1,0 +1,21 @@
+NN	overlay-approval	140	40	-	-	-	yes	Approve once	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once
+NN	overlay-question	140	40	-	-	-	no	Question	key M-2 ; wait Ship the release? ; key Down ; wait Which channel? ; key Enter ; wait Question
+NN	overlay-typing	140	40	-	-	-	yes	typing · single-key shortcuts paused	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key t ; wait type answer ; type ship it
+NN	overlay-sending	140	40	answer=hold-answer	-	-	no	keys locked	key M-2 ; wait Ship the release? ; key Enter ; wait y approve once ; key y ; wait keys locked
+NN	overlay-refused	140	40	answer=refuse-not-approved	-	-	no	not-approved	key M-2 ; wait Ship the release? ; key Enter ; wait y approve once ; key y ; wait not-approved
+NN	overlay-gone	140	40	-	-	-	no	This item is no longer open. Esc closes.	key M-2 ; wait Ship the release? ; key Down ; key Down ; wait Delete the old runs? ; key Enter ; wait This item is no longer open.
+NN	overlay-grant-row	140	40	inbox=file:inbox.grant.json	-	-	no	Approve and stop asking for post from hello until	key M-2 ; wait Ship the release? ; key Enter ; wait Approve and stop asking for post
+NN	overlay-grant-confirm	140	40	inbox=file:inbox.grant.json	-	-	no	waiting for Enter · nothing is written yet	key M-2 ; wait Ship the release? ; key Enter ; wait Approve and stop asking for post ; key 2 ; wait waiting for Enter
+NN	inbox-approved	140	40	-	-	-	no	approved	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key y ; wait approved ; nosettle
+NN	inbox-denied	140	40	-	-	-	no	denied	key M-2 ; wait Ship the release? ; key Enter ; wait n deny ; key n ; wait denied ; nosettle
+NN	inbox-answered	140	40	-	-	-	no	answered	key M-2 ; wait Ship the release? ; key Enter ; wait t type ; key t ; wait type answer ; type yes please ; key Enter ; wait answered ; nosettle
+NN	inbox-expired-note	140	40	-	-	-	no	Expired items stay listed and cannot be answered.	key M-2 ; wait Ship the release? ; wait Expired items stay listed
+NN	palette	140	40	-	-	-	no	Commands	key / ; wait Commands
+NN	palette-filter	140	40	-	-	-	no	/run	key / ; wait Commands ; type run ; wait /run
+NN	palette-confirm-panel	140	40	-	-	-	no	confirm  Send bots run -- hello?	key / ; wait Commands ; type run ; key Enter ; wait Send bots run
+NN	palette-confirm-compact	140	12	-	-	-	no	Send bots run -- hello? Nothing is sent before Enter or y.	key / ; wait Commands ; type run ; key Enter ; wait Send bots run
+NN	help-panel	140	40	-	-	-	no	Keys · Activity tab	key ? ; wait Keys · Activity tab
+NN	row-filter	140	40	-	-	-	no	filter hello	key M-2 ; wait Ship the release? ; key / ; wait Commands ; type filter hello ; key Enter
+NN	row-filter-miss	140	40	-	-	-	no	Nothing matches zzz.	key M-2 ; wait Ship the release? ; key / ; wait Commands ; type filter zzz ; key Enter
+NN	detail-wide	140	40	-	-	-	no	Enter opens the overlay.	key M-2 ; wait Ship the release?
+NN	no-row-selected	140	40	activity=empty	-	-	no	No row selected.	-

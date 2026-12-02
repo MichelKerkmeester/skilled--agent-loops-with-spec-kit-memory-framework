@@ -585,8 +585,8 @@ fn activity_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
     }
 }
 
-/// The body the three list panes draw while no bot is installed, naming what answered and what
-/// is still missing.
+/// The body the three list panes draw while no bot is installed, naming the setup command, what
+/// answered and what is still missing.
 fn first_run_body(state: &State, theme: &Theme, area: Rect) -> Body {
     let g = geometry(area);
     let ok = theme.marker(&RunState::Done);
@@ -602,6 +602,7 @@ fn first_run_body(state: &State, theme: &Theme, area: Rect) -> Body {
         index,
         format!("  {miss} bot            none installed: /bots:create writes the first one"),
         String::new(),
+        "  bots setup sets up this repository and its first bot.".to_string(),
         "  The tabs fill in once a bot is installed.".to_string(),
     ];
     let lines = text

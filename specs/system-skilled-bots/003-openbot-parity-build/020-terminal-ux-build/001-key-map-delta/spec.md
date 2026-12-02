@@ -26,7 +26,7 @@ contextType: "general"
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
 | **Parent Packet** | `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build` |
-| **Phase** | 1 of 7 |
+| **Phase** | 1 of 8 |
 | **Predecessor** | None in 020. The parent's predecessor is `019-performance-audit` |
 | **Successor** | `002-status-signals` |
 | **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, the last line of `design/key-map.md` reads `\| **Approved** \| Met \|` with the operator's answer recorded as a Q row, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
@@ -37,7 +37,7 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 20.1** of the OpenBot parity build: the first of seven children of phase 20, and the only one that builds no product file.
+This is **Phase 20.1** of the OpenBot parity build: the first of eight children of phase 20, and the only one that builds no product file.
 
 **Scope Boundary**: It writes `design/key-map.md`, `evidence/review.md` and this folder's docs. It changes no product file, so no crate source file, no crate test, no CLI file and no skill doc moves.
 

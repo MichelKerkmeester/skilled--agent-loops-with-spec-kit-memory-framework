@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 20: terminal-ux-build"
-description: "A phase parent for the terminal UX build: the 28 reviewed TX rows of the 016.006 research built in seven children, the key-map delta for the 16 key-changing rows first and approved by the operator, one crate unit at a time behind 019.003."
+description: "A phase parent for the terminal UX build: the 28 reviewed TX rows of the 016.006 research built in children 001 to 007, the key-map delta for the 16 key-changing rows first and approved by the operator, one crate unit at a time behind 019.003, and an eighth child that captures every screen before and after the build."
 trigger_phrases:
   - "terminal ux build"
   - "phase 20 terminal ux build"
@@ -10,9 +10,9 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build"
-    last_updated_at: "2026-12-02T08:00:00Z"
-    last_updated_by: "020-plan"
-    recent_action: "Planned the phase parent and its seven children"
+    last_updated_at: "2026-12-02T10:30:00Z"
+    last_updated_by: "020-008-plan"
+    recent_action: "Added child 008, the screen captures (Q070 to Q074)"
     next_safe_action: "Run child 001 from its tasks.md T000 once D2 holds"
     blockers: []
     key_files: []
@@ -55,7 +55,7 @@ _memory:
 | **Phase** | 20 of 20 |
 | **Predecessor** | `019-performance-audit` |
 | **Successor** | None |
-| **Handoff Criteria** | Child 001 closes with `design/key-map.md` reading `\| **Approved** \| Met \|` and every acceptance row Met. Children 002 to 007 close with no Unmet row and merged into `system-skilled-bots` in crate order, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED` for this folder and every child. |
+| **Handoff Criteria** | Child 001 closes with `design/key-map.md` reading `\| **Approved** \| Met \|` and every acceptance row Met. Children 002 to 007 close with no Unmet row and merged into `system-skilled-bots` in crate order, child 008 closes with no Unmet row after its after set, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED` for this folder and every child. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -67,9 +67,9 @@ _memory:
 The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`. The research merged in commit `31e19203852` and none of the 28 rows is built: `rg -c 'fn tx_' .skilled/crates/bots-tui` finds nothing at that head (exit 1), so no row has a test yet. The operator asked on 2026-12-01 for a build phase, decision Q058 in `../decision-record.md`.
 
 ### Purpose
-Build the 28 reviewed TX rows in seven children, the key-map delta first and approved by the operator, so the terminal app works closer to Claude Code.
+Build the 28 reviewed TX rows in children 001 to 007, the key-map delta first and approved by the operator, so the terminal app works closer to Claude Code. Child 008 captures every screen and UI state of the terminal app as PNG before and after that build (Q070 to Q074).
 
-> **Phase-parent note:** This `spec.md` and `goal.md` are the only authored documents at the parent level. The plan, tasks, acceptance criteria and continuity of each work stream live in the seven child folders listed in the Phase Documentation Map below.
+> **Phase-parent note:** This `spec.md` and `goal.md` are the only authored documents at the parent level. The plan, tasks, acceptance criteria and continuity of each work stream live in the eight child folders listed in the Phase Documentation Map below.
 <!-- /ANCHOR:problem -->
 
 ---
@@ -78,13 +78,14 @@ Build the 28 reviewed TX rows in seven children, the key-map delta first and app
 ## 3. SCOPE
 
 ### In Scope
-- The 28 `TX-` rows the 016.006 review passed, built in seven children, each row in exactly one child's Rows table and none from the research's Rejected table (AUTO-DECISION 2)
+- The 28 `TX-` rows the 016.006 review passed, built in children 001 to 007, each row in exactly one child's Rows table and none from the research's Rejected table (AUTO-DECISION 2)
 - The key-map delta for the 16 key-changing rows first, in child 001, stopped at the operator's approval before any child with a key-changing row builds (AUTO-DECISION 3)
 - The three lifted Codex modules, each an adapted port pinned to Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, with its Apache-2.0 header, its NOTICE lines and a `THIRD_PARTY_NOTICES.md` entry naming its source path and that commit, and no new dependency (AUTO-DECISION 6, PD-2, PD-14)
 - The two in-crate renderers, the markdown subset renderer and the code tokenizer, with no new dependency in `Cargo.toml` (PD-3)
 - A pty or snapshot test in `.skilled/crates/bots-tui/tests/` for every behaviour a row changes, named `tx_NN_`, with the crate gate green through `suite-lock.sh` (AUTO-DECISION 7, PD-12)
 - One crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 (PD-1)
 - The manual testing playbook at 58 scenarios, where a row that changes visible behaviour updates an existing scenario or records the gap under Known Limitations in its child's `implementation-summary.md` and in the closing `### Playbook gaps` note of this file (AUTO-DECISION 7, PD-13)
+- Screen captures of every screen and UI state of the terminal app in child 008, a before set now and an after set once 007 has merged, through tmux emulation and a real Terminal window, with a harness that writes no file under `.skilled/` (Q070 to Q074)
 
 ### Out of Scope
 - Any row the research's Rejected table lists (AUTO-DECISION 2)
@@ -126,7 +127,7 @@ The coordinator's plan decisions, revisable like the AUTO-DECISIONs (Q058). Ever
 | PD-22 | Fable only. Every 020 review check accepts only `\| fable \| medium \| pass \|`. No Opus row counts. |
 
 ### Files to Change
-Every write lands under the seven children's own folders, except the product files the rows change. Each child's `spec.md` section 3 lists its own files. One row per file group, with the children that own it.
+Every write lands under the eight children's own folders, except the product files the rows change. Each child's `spec.md` section 3 lists its own files. One row per file group, with the children that own it.
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
@@ -144,7 +145,8 @@ Every write lands under the seven children's own folders, except the product fil
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | 002 to 007, only when a frame changes | A frame fixture changes only when a row requires it, and its packet copy changes in the same commit (PD-11) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | 002 to 007, only when a row changes how parts connect | The architecture map, kept current |
 | `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | 002 to 007, only by updating an existing scenario | The count stays 58 (AUTO-DECISION 7) |
-| Each child's own `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md`, `implementation-summary.md` and `evidence/review.md` | Create | 001 to 007 | The child's plan, tasks, criteria, goal, close and review rows |
+| `008-screen-captures/scratch/capture/`, `008-screen-captures/inventory.md` and `008-screen-captures/captures/` | Create | 008 | The capture harness, the inventory of every screen and UI state and the before and after shots with their index and contact sheet (Q070 to Q074) |
+| Each child's own `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md`, `implementation-summary.md` and `evidence/review.md` | Create | 001 to 008 | The child's plan, tasks, criteria, goal, close and review rows |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -163,6 +165,7 @@ Every write lands under the seven children's own folders, except the product fil
 | 5 | `005-rendering-and-theme/` | TX-04, TX-17 and TX-19: markdown replies, themes and code highlight | Pending |
 | 6 | `006-history-and-search/` | TX-05, TX-12, TX-16, TX-18, TX-22 and TX-25: reverse history search, transcript jumps, transcript search, the transcript viewer, the sticky header and print to scrollback | Pending |
 | 7 | `007-composer-extras/` | TX-06, TX-15 and TX-28: queue a line during a send, the external editor and the at-sign file list | Pending |
+| 8 | `008-screen-captures/` | Screen captures of every screen and UI state of the terminal app as PNG, a before set now and an after set once 007 has merged, through tmux emulation and a real Terminal window. It builds no row and writes no product file (Q070 to Q074) | Pending |
 
 ### Phase Transition Rules
 
@@ -173,6 +176,7 @@ Every write lands under the seven children's own folders, except the product fil
 - 001 opens on D2 alone: 016 with its child 006 merged and every 018 code unit merged (018.013, 018.014, 018.019, 018.016 and their follow-ups). It writes no product file, so no crate order holds it
 - 002 opens on D2, on the 019.003 wait of PD-15 and on 019.001 merged for the TX-07 idle check and the TX-21 task. The TX-21 task also waits for 019.003 closed in every case (PD-16). It does not wait for 001, because none of its rows changes a key
 - 003 to 007 open on D2, on 001's `design/key-map.md` reading `| **Approved** | Met |`, on the 019.003 wait of PD-15 and on the previous crate child merged. A row the operator struck from the delta does not build (PD-17)
+- 008's before set opens now with no wait (Q071) and its after set waits for 007 merged. It writes no crate file, so no crate order holds it and it holds no shared file
 - The crate order is one unit at a time: 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002, 020.003, 020.004, 020.005, 020.006 and 020.007 (PD-1). Inside a child the rows run one after another in one crate worker slot, and the doc files run in parallel slots after the code
 - The 019.003 wait (PD-15): each crate child waits for 019.003 closed as a whole unit, merged with no `Unmet` row in its `acceptance-criteria.md`. Two escape clauses: 019.002's `research/research.md` reads `Approved rows: none`, or 019.003's Phase 2 tasks name no `bots-tui` path. In either case the child waits only for 019.002's `Approved rows:` line
 - Every full `cargo test` runs through `suite-lock.sh`, and the crate gate (`cargo test --locked`, `cargo fmt --check`, `cargo clippy -D warnings`) stays green
@@ -204,10 +208,11 @@ A file two or more children write, or that 019.003 and a 020 child could both wr
 | 004-navigation-and-help | 005-rendering-and-theme | No Unmet row and merged into `system-skilled-bots` (crate order) | `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/acceptance-criteria.md` prints nothing |
 | 005-rendering-and-theme | 006-history-and-search | No Unmet row and merged into `system-skilled-bots` (crate order) | `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/acceptance-criteria.md` prints nothing |
 | 006-history-and-search | 007-composer-extras | No Unmet row and merged into `system-skilled-bots` (crate order) | `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search/acceptance-criteria.md` prints nothing |
+| 007-composer-extras | 008-screen-captures | 007 has no Unmet row and has merged into `system-skilled-bots`, so the after set can run. The before set does not wait | `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras/acceptance-criteria.md` prints nothing |
 
 ### Playbook gaps
 
-Empty until 007 closes. The coordinator then copies here every playbook gap the seven children recorded under Known Limitations, for the operator (PD-13).
+Empty until 007 closes. The coordinator then copies here every playbook gap children 001 to 007 recorded under Known Limitations, for the operator (PD-13).
 <!-- /ANCHOR:phase-map -->
 
 ---
@@ -219,15 +224,16 @@ Empty until 007 closes. The coordinator then copies here every playbook gap the 
 - The seven AUTO-DECISIONs the coordinator took while the operator was asleep are the coordinator's, not the operator's, and are revisable (Q058).
 - The twenty-two plan decisions of the Plan decisions table are the coordinator's too, and revisable (Q058). PD-14 to PD-22 settle the twelve findings of the round 1 plan review.
 - The key-map delta's approval is the operator's step, and no worker can take it (AUTO-DECISION 3).
+- The operator answered the five screen-capture questions, Q070 to Q074, so child 008 holds no open choice.
 <!-- /ANCHOR:questions -->
 
 ---
 
 ## RELATED DOCUMENTS
 
-- **Phase children**: the seven `[0-9][0-9][0-9]-*/` folders beside this file
+- **Phase children**: the eight `[0-9][0-9][0-9]-*/` folders beside this file
 - **Parent Spec**: `../spec.md`
 - **Parent Goal**: `../goal.md`, whose row for this phase binds this folder's `goal.md`
-- **Decisions**: Q057 and Q058 in `../decision-record.md`
+- **Decisions**: Q057, Q058 and Q070 to Q074 in `../decision-record.md`
 - **Research**: `../016-improvement-research/006-terminal-ux-research/research/research.md` and its `review.md`
 - **Key map**: `../016-improvement-research/004-claude-code-ui-parity/design/key-map.md`
