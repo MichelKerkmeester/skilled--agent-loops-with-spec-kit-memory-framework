@@ -18,6 +18,7 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { listenLeaseFile, writeChannelConfig } from '../lib/channel.js';
+import { previewCronStarts } from '../lib/cron-translator.js';
 import { identityKey } from '../lib/identity.js';
 import { detectSkilledTree } from '../lib/installer.js';
 import { buildDaemonLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel } from '../lib/label.js';
@@ -765,6 +766,42 @@ describe('IO-11 routine next fire', () => {
     expect(next.getTime()).toBeGreaterThan(now.getTime());
     expect(next.getHours()).toBe(9);
     expect(next.getMinutes()).toBe(0);
+  });
+
+  it('names the earliest merged fire of a bot with two cron starts', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const file = installFile(world.stateRoot, 'acme/tool', 'tick');
+    const record = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    record.hold = null;
+    record.schedule = { expression: '0 9 * * *', expressions: ['0 9 * * *', '0 18 * * *'], scheduleIndex: 0 };
+    writeFileSync(file, JSON.stringify(record));
+    const now = new Date(2026, 10, 20, 12, 0);
+    const next = routineNextFire(world.stateRoot, 'acme/tool', 'tick', now);
+    if (next === null) throw new Error('expected a next fire');
+    const preview = previewCronStarts(['0 9 * * *', '0 18 * * *'], now, 1);
+    if (!preview.ok) throw new Error(preview.reason);
+    const [first] = preview.value.slots;
+    if (first === undefined) throw new Error('expected a preview slot');
+    expect(next.getTime()).toBe(first.getTime());
+    expect(next.getHours()).toBe(18);
+  });
+
+  it('names the 9am of the next day for a record with no expressions', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    fakeInstall(world, 'acme/tool', 'tick', checkout);
+    const file = installFile(world.stateRoot, 'acme/tool', 'tick');
+    const record = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+    record.hold = null;
+    record.schedule = { expression: '0 9 * * *', scheduleIndex: 0 };
+    writeFileSync(file, JSON.stringify(record));
+    const now = new Date(2026, 10, 20, 12, 0);
+    const next = routineNextFire(world.stateRoot, 'acme/tool', 'tick', now);
+    if (next === null) throw new Error('expected a next fire');
+    expect(next.getHours()).toBe(9);
+    expect(next.getDate()).toBe(21);
   });
 
   it('reads null for a bot with no install record', () => {

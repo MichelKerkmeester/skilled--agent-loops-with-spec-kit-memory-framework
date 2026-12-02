@@ -2229,7 +2229,7 @@ describe('IO-37 two cron starts install as one job', () => {
     const report = mustInstall(world);
     expect(report.plistPaths).toHaveLength(1);
     expect(plistJson(report.plistPaths[0] as string).StartCalendarInterval).toEqual([{ Hour: 9, Minute: 0 }, { Hour: 17, Minute: 30 }]);
-    expect(report.record.schedule).toEqual({ expression: '0 9 * * *', scheduleIndex: 0 });
+    expect(report.record.schedule).toEqual({ expression: '0 9 * * *', expressions: ['0 9 * * *', '30 17 * * *'], scheduleIndex: 0 });
   });
 
   it('refuses two starts whose merged slots come closer than 15 minutes and writes no job', () => {

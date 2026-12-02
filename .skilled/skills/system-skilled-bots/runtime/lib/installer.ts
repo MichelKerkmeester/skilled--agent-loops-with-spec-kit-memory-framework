@@ -346,7 +346,13 @@ export interface InstallRecord {
   port?: number;
   /** The ClickUp team an intake:clickup job polls. Absent on every other record and on an intake that polls nothing. */
   team?: string;
-  schedule: { expression: string; scheduleIndex: number } | null;
+  /**
+   * The bot's cron schedule, or null for a job that fires on no calendar.
+   * `expressions` holds every cron start of the bot in start order, which the
+   * job fires on merged. Absent on a record written before the field, which
+   * then reads as the one `expression`.
+   */
+  schedule: { expression: string; expressions?: string[]; scheduleIndex: number } | null;
   hold: Hold | null;
   installedAt: string;
   enabledAt: string | null;
@@ -1469,7 +1475,7 @@ export function installSchedule(input: InstallInput): Result<InstallReport> {
     ...(pre.agent === 'tunnel' ? { tunnel: tunnel as TunnelSpec } : {}),
     ...(pre.agent === 'intake' ? { port } : {}),
     ...(pre.agent === 'intake' && team !== undefined ? { team } : {}),
-    schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, scheduleIndex: 0 } : null,
+    schedule: pre.definition !== null && pre.definition.trigger.kind === 'cron' ? { expression: pre.definition.trigger.expression, expressions: cronExpressions(pre.definition.routine, pre.definition.trigger), scheduleIndex: 0 } : null,
     hold,
     installedAt: now.toISOString(),
     enabledAt: previous?.enabledAt ?? null,
