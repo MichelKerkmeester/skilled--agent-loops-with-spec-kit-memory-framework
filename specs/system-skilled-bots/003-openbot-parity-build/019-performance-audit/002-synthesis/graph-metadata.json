@@ -180,13 +180,13 @@
         "source": "derived"
       },
       {
-        "name": "How It Was Delivered",
+        "name": "The Opus",
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
       },
       {
-        "name": "Completion Criteria",
+        "name": "How It Was Delivered",
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
@@ -194,7 +194,7 @@
     ],
     "causal_summary": "001 measures on the head of 2026-12-01, while 018's last code units still change the runtime and the screen",
     "created_at": "2026-12-01T13:38:57Z",
-    "last_save_at": "2026-12-02T16:05:48.678Z",
+    "last_save_at": "2026-12-02T17:58:56.192Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,14 +206,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c21b0150eb22fcb01123e0beefb07dc26cbc482c94c16b6ce8f3e084fe7ba885",
+    "source_fingerprint": "sha256:c30a9ab24766803d950ab0aa8900436e67f4195e2c131f0b5503e71c36a181c8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6f8530577699fb503f39c7adf4e976606288f36778137e79ffecff2c3d03f74f",
-      "plan.md": "b002820e2522b231e83df17816fea6309021d94fac869116bd661acd157d475e",
-      "tasks.md": "9335af9beae376b1f5c4bb460732ba09953068d2e681df67a3bfed5d497323b0",
-      "decision-record.md": "184bd97a90b16cf0aed6a9752ad4aa378baf700a409b60d5285aba0ee77a6803",
-      "implementation-summary.md": "dff08c2173148735a987bac54864c6f363baff1a82e912a6cc6ea39961bebf13"
+      "spec.md": "3329d62a7707ee679004834620f4ebaffeff3285c9d0add0ecff4deccedb4c0b",
+      "plan.md": "40d00be03e6658d86cb2d0f7813037cdf3f564aa223a7e7fade2f0acc2d38c31",
+      "tasks.md": "4630df9df9323e194aca53f289263072f635b65505dff21d0cae8645317bdb60",
+      "decision-record.md": "805a731548d580a7347541575febd2cf11c02df14a8040bac12e9a6da40dd279",
+      "implementation-summary.md": "79fac7d09ebf13c9ac9bd51f1024cabc3505e5ac51d0c93a7f43d1a31f98ea56"
     },
     "last_active_at": null
   }

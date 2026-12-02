@@ -79,7 +79,7 @@ One measured baseline and one evidence-ranked list of RAM and CPU improvements a
 
 ### In Scope
 - A measurement harness and a baseline over the four surfaces, the runtime and CLI, the long-lived launchd jobs, the `bots-ui` screen and the npm and cargo suites. Every run takes a temp checkout through `--repo` and a temp state root through `SKILLED_BOTS_STATE_ROOT`, never a real job [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:44]. Then one `/deep:research:auto` fan-out, `vibe` on `cli-mistral-vibe` with `deepseek-flash` at max for 12 iterations beside `fable` on `cli-claude-code` with `claude-fable-5-2` at `high` for 1 (child 001)
-- A re-measure on the head 003 builds from, a Fable 5.2 high synthesis that ranks the findings by value and cost with evidence and a plan seed, a fresh Fable 5.2 medium peer review and the operator's approval (child 002)
+- A re-measure on the head 003 builds from, an Opus 5.5 medium synthesis that ranks the findings by value and cost with evidence and a plan seed, a fresh Fable 5.2 medium peer review and the operator's approval (child 002)
 - The build of the approved rows, each shown better than 002's re-measure past the noise margin with the same harness case, with 001's baseline kept beside it (child 003)
 
 ### Out of Scope
@@ -111,7 +111,7 @@ Every write lands under the three children's own folders, except the product fil
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
 | 1 | 001-measure-and-audit/ | A measurement harness and a baseline over the runtime, the long-lived jobs, the screen and the suites, then 13 research iterations, Vibe x12 beside Fable 5.2 high x1, ids `PF-01` upward | Pending |
-| 2 | 002-synthesis/ | A re-measure on the head 003 builds from, a Fable 5.2 high ranking by value and cost, a fresh Fable 5.2 medium review and the operator's approval | Pending |
+| 2 | 002-synthesis/ | A re-measure on the head 003 builds from, an Opus 5.5 medium ranking by value and cost, a fresh Fable 5.2 medium review and the operator's approval | Pending |
 | 3 | 003-improvements-build/ | The approved `PF-` rows, built by Vibe workers and each shown better than 002's re-measure past the noise margin with the same harness case, with 001's baseline kept beside it | Pending |
 
 ### Phase Transition Rules
