@@ -47,7 +47,7 @@ BASE_COLOURS = (
     (205, 0, 0),
     (0, 205, 0),
     (205, 205, 0),
-    (0, 0, 238),
+    (59, 142, 234),
     (205, 0, 205),
     (0, 205, 205),
     (229, 229, 229),
@@ -85,6 +85,17 @@ GLYPHS = (
     '\u2500 \u2502 \u250c \u2510 \u2514 \u00b7 \u2026 \u2191 \u2193 \u2192 \u2190 '
     '\u203a \u276f \u2713 \u2717 \u25cb \u21bb \u2013'
 )
+
+# The six box-drawing characters a terminal joins across cell edges, as the half of each axis each
+# one draws. A font glyph leaves a gap between rows, so these are drawn as lines instead.
+BOX_LINES = {
+    '\u2500': ('full', None),
+    '\u2502': (None, 'full'),
+    '\u250c': ('right', 'lower'),
+    '\u2510': ('left', 'lower'),
+    '\u2514': ('right', 'upper'),
+    '\u2518': ('left', 'upper'),
+}
 
 # One braille frame, which the primary font lacks and the fallback font holds.
 BRAILLE = '\u280b'
@@ -413,6 +424,22 @@ def fallback_stamp(text, font, box_w, box_h, colour):
     return stamp
 
 
+def draw_box_lines(draw, left, top, cell_w, cell_h, halves, colour, bold):
+    """Draws one box-drawing character as lines that reach the cell edges it joins."""
+    horizontal, vertical = halves
+    thick = 2 if bold else 1
+    mid_x = left + cell_w // 2
+    mid_y = top + cell_h // 2
+    if horizontal is not None:
+        start = left if horizontal in ('full', 'left') else mid_x
+        end = left + cell_w - 1 if horizontal in ('full', 'right') else mid_x
+        draw.rectangle([start, mid_y, end, mid_y + thick - 1], fill=colour)
+    if vertical is not None:
+        start = top if vertical in ('full', 'upper') else mid_y
+        end = top + cell_h - 1 if vertical in ('full', 'lower') else mid_y
+        draw.rectangle([mid_x, start, mid_x + thick - 1, end], fill=colour)
+
+
 def draw_cell(image, draw, column, row, cell, caret_reverse, metrics):
     """Fills one cell and draws its glyph, kept inside the columns the cell spans."""
     box_w = metrics.cell_w * cell.width
@@ -422,6 +449,10 @@ def draw_cell(image, draw, column, row, cell, caret_reverse, metrics):
     if bg != DEFAULT_BG:
         draw.rectangle([left, top, left + box_w - 1, top + metrics.cell_h - 1], fill=bg)
     if not cell.text.strip():
+        return
+    halves = BOX_LINES.get(cell.text)
+    if halves is not None:
+        draw_box_lines(draw, left, top, metrics.cell_w, metrics.cell_h, halves, fg, cell.bold)
         return
     font, is_fallback = metrics.font_for(cell.text)
     if is_fallback:
@@ -486,7 +517,7 @@ FG_PROBES = (
     ('31 red', '\x1b[31m', (205, 0, 0)),
     ('32 green', '\x1b[32m', (0, 205, 0)),
     ('33 yellow', '\x1b[33m', (205, 205, 0)),
-    ('34 blue', '\x1b[34m', (0, 0, 238)),
+    ('34 blue', '\x1b[34m', (59, 142, 234)),
     ('35 magenta', '\x1b[35m', (205, 0, 205)),
     ('36 cyan', '\x1b[36m', (0, 205, 205)),
     ('37 white', '\x1b[37m', (229, 229, 229)),
@@ -512,7 +543,7 @@ BG_PROBES = (
     ('41 red', '\x1b[41m', (205, 0, 0)),
     ('42 green', '\x1b[42m', (0, 205, 0)),
     ('43 yellow', '\x1b[43m', (205, 205, 0)),
-    ('44 blue', '\x1b[44m', (0, 0, 238)),
+    ('44 blue', '\x1b[44m', (59, 142, 234)),
     ('45 magenta', '\x1b[45m', (205, 0, 205)),
     ('46 cyan', '\x1b[46m', (0, 205, 205)),
     ('47 white', '\x1b[47m', (229, 229, 229)),
@@ -541,7 +572,8 @@ RESET_PROBES = (
 
 
 def build_synthetic():
-    """Builds a synthetic capture holding every SGR kind, the glyph set, a braille frame and a caret."""
+    """Builds a synthetic capture holding every SGR kind, the glyph set, a braille frame, two rows
+    of a vertical rule and a caret."""
     rows = []
     checks = []
 
@@ -561,6 +593,10 @@ def build_synthetic():
     checks.append((add([('', GLYPHS)]), 0, 'ink', None))
     braille_row = add([('', BRAILLE + '  ' + 'braille frame')])
     checks.append((braille_row, 1, 'cell', DEFAULT_BG))
+    # Two rows of the same vertical rule, so a gap between them shows as a missing pixel row.
+    vline_row = add([('', '\u2502')])
+    add([('', '\u2502')])
+    checks.append((vline_row, 0, 'vline', DEFAULT_FG))
     caret_row = add([('', 'X')])
     checks.append((caret_row, 0, 'bg', DEFAULT_FG))
     checks.append((caret_row, 0, 'fg', DEFAULT_BG))
@@ -572,7 +608,8 @@ def build_synthetic():
 
 
 def verify_checks(image, checks, metrics):
-    """Checks one pixel per colour kind, the caret cell and the cell after the braille frame."""
+    """Checks one pixel per colour kind, the caret cell, the cell after the braille frame and the
+    unbroken vertical rule. A 'vline' check spans the cell at its row and the one below it."""
     pixels = image.load()
     for row, column, kind, colour in checks:
         left = column * metrics.cell_w
@@ -596,6 +633,12 @@ def verify_checks(image, checks, metrics):
                        for x in range(left, right)):
                 raise RenderError(
                     'self-test: row %d column %d: no pixel of %s' % (row, column, colour))
+        elif kind == 'vline':
+            for y in range(top, bottom + metrics.cell_h):
+                if not any(pixels[x, y] == colour for x in range(left, right)):
+                    raise RenderError(
+                        'self-test: row %d column %d: no pixel of %s at y %d'
+                        % (row, column, colour, y))
         else:
             for y in range(top, bottom):
                 for x in range(left, right):

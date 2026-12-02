@@ -18,7 +18,7 @@ bots · 4 bots · index 6d ago
                                                                                 │   2. Deny                                                                                        │
                                                                                 │   3. Type an answer…                                                                             │
                                                                                 │                                                                                                  │
-                                                                                │ Re-run: bots answer --scope once --repo /tmp/bc.EOSvhg/repo -- 20261125T211204Z-7c1e9a40 approve │
+                                                                                │ Re-run: bots answer --scope once --repo /tmp/bc.IVvCIV/repo -- 20261125T211204Z-7c1e9a40 approve │
                                                                                 │                                                                                                  │
                                                                                 │                                                                                                  │
                                                                                 │                                                                                                  │
@@ -35,6 +35,6 @@ bots · 4 bots · index 6d ago
 
 
 
-[38;5;1mbots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.EOSvhg/repo -- 20261125T211204Z-7c1e9a40 approve
+[38;5;1mbots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.IVvCIV/repo -- 20261125T211204Z-7c1e9a40 approve
 [39m↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit

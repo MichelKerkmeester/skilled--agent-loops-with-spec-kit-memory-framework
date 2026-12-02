@@ -8,9 +8,9 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
-    last_updated_at: "2026-12-02T12:30:00Z"
+    last_updated_at: "2026-12-02T13:40:00Z"
     last_updated_by: "020-008-before-set"
-    recent_action: "Took and verified the before set"
+    recent_action: "Fixed the before-set review findings and retook the set"
     next_safe_action: "Fable review of the before set (Z1), then the after set once 020.007 has merged"
     blockers: []
     key_files: []
@@ -121,11 +121,13 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | 3 | The child stays open until the after set, which waits for 020.007 merged into `system-skilled-bots` | Q071, D1 |
 | 4 | The data comes from the crate's fake bots CLI through a harness shim, not from a real runtime, and a state that needs a product change is listed as unreachable | D6 |
 | 5 | Vibe returned provider 502 errors on five briefs (g1, g3, g4, c2-render, p1-payloads), which moved to cli-pi under the executor order without spending a retry | Worker outcomes log |
-| 6 | Live runs found three harness bugs, each fixed before any set was kept: the step splitter matched only a list ending in " ; ", the two `tell` blocks in `window.sh` lacked `end tell`, and `window of` a `do script` tab reference is refused, so the id is now read from the window whose selected tab is that tab | First and second live runs |
+| 6 | Live runs found three harness bugs, each fixed before any set was kept: the step splitter matched only a list ending in " ; ", the two `tell` blocks in `window.sh` lacked `end tell`, and `window of` a `do script` tab reference is refused, so the window is now opened from a launcher file and found by its unique title (see row 12) | First and second live runs |
 | 7 | Six shot rows changed after the first live run: 54 and 55 wait for the filtered row before Enter, because an Enter sent in the same burst as typed text is dropped, 65 waits for the loaded screen, 78 takes the truncation the screen draws, and 80 and 86 wait for the picker text the 24-column and `--ascii` screens draw | First live run |
 | 8 | The two harness payloads also replace the fixture paths `/Users/ada/...` with `/home/ada/...` and drop the real state root's path from `indexPath`, which the screen never reads, so the host-safety greps hold | CHK-013, REQ-002 |
 | 9 | Three check lines in `tasks.md` were corrected: CHK-004 counts thirteen decisions, and CHK-005 and CHK-054 no longer match their own check line (CHK-054 was also not a valid regex). The inventory intro names the chat composer for CHK-020 | CHK-004, CHK-005, CHK-020, CHK-054 |
 | 10 | The first window run left one Terminal window open, because its id was never recorded, and the orchestrator closed it by the id the run printed | Run log |
+| 11 | A probe of the window lookup left one Terminal window object (id 24296) behind with no process in it. It was invisible until a later run brought Terminal forward, and the orchestrator then closed it by its id and confirmed it gone. The harness never quits Terminal and never closes a window it did not open | Probe and the second review fix run |
+| 12 | The first Fable review of the before set (revise, 1 P1, 6 P2) was fixed in one pass: first-run and no-bots read every list empty, the three Loading rows wait for the loaded header, tight-routines expects `[3 Routines]`, the renderer draws box lines across the whole cell and a lighter blue for colour 4, and `window.sh` opens a launcher file titled with the shot's socket, so nothing is typed into a shell, finds the window by that title and clears `window.id` only once Terminal reports the window closed | `evidence/review.md` |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -158,7 +160,7 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | Check | Result |
 |-------|--------|
 | REQ-001 `$F/inventory.md` holds the `## Before set` table with a row for each of the 87 required slugs, each naming its scenario and steps, its size, its `src/<file>.rs:<line>` and `yes` or an unreachable reason | Passed 2026-12-02: 87 rows, no source or shot-cell gap, none unreachable |
-| REQ-002 `bash $H/capture.sh --set before` exits 0 on two runs in a row with the same `ls $CB/emulated` name list, and the D6 and D10 host-safety greps print nothing | Passed 2026-12-02: runs 7 and 8 exit 0 0 with 261 identical names, every host-safety grep empty |
+| REQ-002 `bash $H/capture.sh --set before` exits 0 on two runs in a row with the same `ls $CB/emulated` name list, and the D6 and D10 host-safety greps print nothing | Passed 2026-12-02: runs 9 and 10 exit 0 0 with 261 identical names, every host-safety grep empty |
 | REQ-003 `/usr/bin/python3 $PWD/$H/render.py --self-test` prints `self-test ok` and exits 0 | Passed 2026-12-02: `self-test ok` |
 | REQ-004 `ls $CB/emulated/*.png \| rg -c .` equals the `yes` rows of the before table, each PNG has its `.ans` and a `.txt` ending in a `cursor` line, and no index row reads `failed` | Passed 2026-12-02: 87 PNGs for 87 `yes` rows, none failed |
 | REQ-005 `ls $CB/window/*.png \| rg -c .` prints `7` with each client size recorded, or AC-005 reads `Waived` after one recorded permission failure (D9) | Passed 2026-12-02: 7 window PNGs, every client size recorded |

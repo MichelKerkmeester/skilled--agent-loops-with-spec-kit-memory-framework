@@ -11,6 +11,14 @@ Every Fable review of this child, in order. The plan rounds below ran before any
 | r3 | `edeb30dac3e` | fable | medium | revise | 2 (2 P1) | `71384e56697` |
 | r4 | `71384e56697` | fable | medium | pass | 1 (1 P2) | `7568fc6bb53` |
 
+## Before-set review rounds
+
+Each round's last cell names the commit that fixed it, so these rows are not counted by the before-set or after-set checks either.
+
+| Round | Commit reviewed | Model | Effort | Verdict | Findings | Fixed in |
+| --- | --- | --- | --- | --- | --- | --- |
+| r1 | `211659f8ff2` | fable | medium | revise | 7 (1 P1, 6 P2) | the commit that follows `211659f8ff2` |
+
 ## Before-set and after-set reviews
 
 | Commit | Finding | Model | Effort | Verdict |

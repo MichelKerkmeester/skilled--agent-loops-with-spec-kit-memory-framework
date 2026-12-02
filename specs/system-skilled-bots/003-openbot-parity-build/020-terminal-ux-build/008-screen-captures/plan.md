@@ -140,6 +140,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | W12 | 1 | Z4, one narrow Fable 5.2 medium re-review of the after set | REQ-010 |
 | W13 | 1 | Z5, close: every acceptance row `Met`, strict validation, the 020 map row for 008 set to `Done` | REQ-011 |
 
+The after-set shot list is written fresh against the crate at the 020.007 merge head, because 63 of the 87 before rows send keys or wait on labels of the current key map and footer. `capture.sh`, `render.py`, `window.sh` and `sheet.py` run unchanged on that head.
+
 W1 runs four workers on disjoint files, so no two of them touch one file. The after set opens only once 020.007 has merged into `system-skilled-bots`, which means 002 to 007 have all merged in crate order.
 <!-- /ANCHOR:phases -->
 

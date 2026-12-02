@@ -1,22 +1,22 @@
 # Captures: before
 
-Head: 7568fc6bb530dcd79096d7627aa550a07737f846
+Head: 211659f8ff2375edc31921e0c48c72d82332c9f8
 bots-ui: bots-ui 0.1.0 contract 1
 window: ok
 
 | Shot | State | Args | Env | Steps | Size | Settle | Emulated | Window |
 |---|---|---|---|---|---|---|---|---|
-| 01 | activity-loading | - | - | `nosettle` | 140x40 | nosettle | emulated/01-activity-loading.png | - |
+| 01 | activity-loading | - | - | `wait 4 bots ; nosettle` | 140x40 | nosettle | emulated/01-activity-loading.png | - |
 | 02 | activity-error | - | - | `-` | 140x40 | settled | emulated/02-activity-error.png | - |
 | 03 | activity-stale | - | - | `wait Needs you ; scenario activity=fail ; key r ; wait stale` | 140x40 | settled | emulated/03-activity-stale.png | - |
 | 04 | activity-empty | - | - | `-` | 140x40 | settled | emulated/04-activity-empty.png | - |
 | 05 | activity-rows | - | - | `-` | 140x40 | settled | emulated/05-activity-rows.png | window/05-activity-rows.png (140x40) |
-| 06 | inbox-loading | - | - | `key M-2 ; nosettle` | 140x40 | nosettle | emulated/06-inbox-loading.png | - |
+| 06 | inbox-loading | - | - | `key M-2 ; wait 4 bots ; nosettle` | 140x40 | nosettle | emulated/06-inbox-loading.png | - |
 | 07 | inbox-error | - | - | `key M-2` | 140x40 | settled | emulated/07-inbox-error.png | - |
 | 08 | inbox-stale | - | - | `key M-2 ; wait Ship the release? ; scenario inbox=fail ; key r ; wait stale` | 140x40 | settled | emulated/08-inbox-stale.png | - |
 | 09 | inbox-empty | - | - | `key M-2` | 140x40 | settled | emulated/09-inbox-empty.png | - |
 | 10 | inbox-rows | - | - | `key M-2` | 140x40 | settled | emulated/10-inbox-rows.png | window/10-inbox-rows.png (140x40) |
-| 11 | routines-loading | - | - | `key M-3 ; nosettle` | 140x40 | nosettle | emulated/11-routines-loading.png | - |
+| 11 | routines-loading | - | - | `key M-3 ; wait 4 bots ; nosettle` | 140x40 | nosettle | emulated/11-routines-loading.png | - |
 | 12 | routines-error | - | - | `key M-3` | 140x40 | settled | emulated/12-routines-error.png | - |
 | 13 | routines-stale | - | - | `key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale` | 140x40 | settled | emulated/13-routines-stale.png | - |
 | 14 | routines-empty | - | - | `key M-3` | 140x40 | settled | emulated/14-routines-empty.png | - |

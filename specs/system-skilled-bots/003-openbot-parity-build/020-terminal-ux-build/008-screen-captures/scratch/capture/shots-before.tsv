@@ -1,19 +1,19 @@
-01	activity-loading	140	40	activity=slow	-	-	no	Loading…  bots activity --json	nosettle
+01	activity-loading	140	40	activity=slow	-	-	no	Loading…  bots activity --json	wait 4 bots ; nosettle
 02	activity-error	140	40	activity=fail	-	-	no	bots: activity --json exited 1: index locked	-
 03	activity-stale	140	40	-	-	-	no	Activity · stale	wait Needs you ; scenario activity=fail ; key r ; wait stale
 04	activity-empty	140	40	activity=empty	-	-	no	No activity yet.	-
 05	activity-rows	140	40	-	-	-	yes	Activity · 7 groups · 10 rows	-
-06	inbox-loading	140	40	inbox=slow	-	-	no	Loading…  bots inbox --json	key M-2 ; nosettle
+06	inbox-loading	140	40	inbox=slow	-	-	no	Loading…  bots inbox --json	key M-2 ; wait 4 bots ; nosettle
 07	inbox-error	140	40	inbox=fail	-	-	no	bots: inbox --json exited 1: index locked	key M-2
 08	inbox-stale	140	40	-	-	-	no	Inbox · stale	key M-2 ; wait Ship the release? ; scenario inbox=fail ; key r ; wait stale
 09	inbox-empty	140	40	inbox=empty	-	-	no	No open or expired items.	key M-2
 10	inbox-rows	140	40	-	-	-	yes	Inbox · 2 open · 1 expired	key M-2
-11	routines-loading	140	40	routines=slow	-	-	no	Loading…  bots routines --json	key M-3 ; nosettle
+11	routines-loading	140	40	routines=slow	-	-	no	Loading…  bots routines --json	key M-3 ; wait 4 bots ; nosettle
 12	routines-error	140	40	routines=fail	-	-	no	bots: routines --json exited 1: index locked	key M-3
 13	routines-stale	140	40	-	-	-	no	Routines · stale	key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale
 14	routines-empty	140	40	routines=empty	-	-	no	No routine yet.	key M-3
 15	routines-rows	140	40	-	-	-	yes	Routines · 2 routines	key M-3
-16	first-run	140	40	status=empty	-	-	yes	First run · no bot in this repository yet	-
+16	first-run	140	40	status=empty activity=empty inbox=empty routines=empty	-	-	yes	First run · no bot in this repository yet	-
 17	header	140	40	-	-	-	no	bots · 4 bots · index	-
 18	header-status-failed	140	40	status=fail	-	-	no	status failed	-
 19	header-stale	140	40	status=file:status-stale.json	-	-	no	stale	-
@@ -25,7 +25,7 @@
 25	chat-stale	140	40	-	-	-	no	Messages from the last successful read stay on screen.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; scenario chat-transcript=fail ; key r ; wait Messages from the last successful read stay on screen.
 26	chat-empty	140	40	chat-transcript=chat-empty	-	-	no	Press Enter, type a line and press Enter to send it to hello.	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
 27	chat-rows	140	40	-	-	-	yes	what changed on main since yesterday?	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter
-28	chat-no-bots	140	40	status=empty	-	-	no	No bots installed.	key M-4
+28	chat-no-bots	140	40	status=empty activity=empty inbox=empty routines=empty	-	-	no	No bots installed.	key M-4
 29	chat-no-bot	140	40	-	-	-	no	No bot chosen. Press b to choose one.	key M-4 ; wait Chat · choose a bot ; key Escape
 30	chat-picker-bots	140	40	-	-	-	no	› archive	key M-4 ; wait Chat · choose a bot
 31	chat-picker-conversations	140	40	-	-	-	no	standup	key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup
@@ -76,7 +76,7 @@
 76	floor-too-small	23	8	-	-	-	no	Too small · Ctrl+D exit	-
 77	tight-activity	24	8	-	-	-	no	Activity · 7 groups · 1…	-
 78	tight-inbox	24	8	-	-	-	no	Inbox · 2 open · 1 expi…	key M-2
-79	tight-routines	24	8	-	-	-	no	? help · Ctrl+D exit	key M-3
+79	tight-routines	24	8	-	-	-	no	[3 Routines]	key M-3
 80	tight-chat	24	8	-	-	-	no	[hello] > (Enter to typ…	key M-4 ; wait › archive ; key Down ; key Down ; key Enter
 81	no-color	140	40	-	NO_COLOR=1	-	no	bots · 4 bots · index	-
 82	term-dumb	140	40	-	TERM=dumb	-	no	bots · 4 bots · index	-

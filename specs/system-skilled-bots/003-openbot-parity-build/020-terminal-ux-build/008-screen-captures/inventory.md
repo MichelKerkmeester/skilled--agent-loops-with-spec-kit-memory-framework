@@ -16,22 +16,22 @@ Every screen and UI state the bots-ui crate draws, derived from the crate source
 
 | Row | State | Reached by | Size | Source | Shot |
 | --- | --- | --- | --- | --- | --- |
-| B01 | activity-loading | scenario `activity=slow`, args `-`, env `-`, steps `nosettle`, expect `Loading…  bots activity --json` | 140x40 | src/view/panes.rs:432, src/view/panes.rs:558 | yes |
+| B01 | activity-loading | scenario `activity=slow`, args `-`, env `-`, steps `wait 4 bots ; nosettle`, expect `Loading…  bots activity --json` | 140x40 | src/view/panes.rs:432, src/view/panes.rs:558 | yes |
 | B02 | activity-error | scenario `activity=fail`, args `-`, env `-`, steps `-`, expect `bots: activity --json exited 1: index locked` | 140x40 | src/view/panes.rs:451, src/view/panes.rs:559 | yes |
 | B03 | activity-stale | scenario `-`, args `-`, env `-`, steps `wait Needs you ; scenario activity=fail ; key r ; wait stale`, expect `Activity · stale` | 140x40 | src/view/panes.rs:465, src/view/panes.rs:565 | yes |
 | B04 | activity-empty | scenario `activity=empty`, args `-`, env `-`, steps `-`, expect `No activity yet.` | 140x40 | src/view/panes.rs:95, src/view/panes.rs:561 | yes |
 | B05 | activity-rows | scenario `-`, args `-`, env `-`, steps `-`, expect `Activity · 7 groups · 10 rows` | 140x40 | src/view/panes.rs:562, src/view/panes.rs:681 | yes |
-| B06 | inbox-loading | scenario `inbox=slow`, args `-`, env `-`, steps `key M-2 ; nosettle`, expect `Loading…  bots inbox --json` | 140x40 | src/view/panes.rs:432, src/view/panes.rs:872 | yes |
+| B06 | inbox-loading | scenario `inbox=slow`, args `-`, env `-`, steps `key M-2 ; wait 4 bots ; nosettle`, expect `Loading…  bots inbox --json` | 140x40 | src/view/panes.rs:432, src/view/panes.rs:872 | yes |
 | B07 | inbox-error | scenario `inbox=fail`, args `-`, env `-`, steps `key M-2`, expect `bots: inbox --json exited 1: index locked` | 140x40 | src/view/panes.rs:451, src/view/panes.rs:873 | yes |
 | B08 | inbox-stale | scenario `-`, args `-`, env `-`, steps `key M-2 ; wait Ship the release? ; scenario inbox=fail ; key r ; wait stale`, expect `Inbox · stale` | 140x40 | src/view/panes.rs:465, src/view/panes.rs:879 | yes |
 | B09 | inbox-empty | scenario `inbox=empty`, args `-`, env `-`, steps `key M-2`, expect `No open or expired items.` | 140x40 | src/view/panes.rs:101, src/view/panes.rs:875 | yes |
 | B10 | inbox-rows | scenario `-`, args `-`, env `-`, steps `key M-2`, expect `Inbox · 2 open · 1 expired` | 140x40 | src/view/panes.rs:876, src/view/panes.rs:932 | yes |
-| B11 | routines-loading | scenario `routines=slow`, args `-`, env `-`, steps `key M-3 ; nosettle`, expect `Loading…  bots routines --json` | 140x40 | src/view/panes.rs:432, src/view/panes.rs:1170 | yes |
+| B11 | routines-loading | scenario `routines=slow`, args `-`, env `-`, steps `key M-3 ; wait 4 bots ; nosettle`, expect `Loading…  bots routines --json` | 140x40 | src/view/panes.rs:432, src/view/panes.rs:1170 | yes |
 | B12 | routines-error | scenario `routines=fail`, args `-`, env `-`, steps `key M-3`, expect `bots: routines --json exited 1: index locked` | 140x40 | src/view/panes.rs:451, src/view/panes.rs:1171 | yes |
 | B13 | routines-stale | scenario `-`, args `-`, env `-`, steps `key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale`, expect `Routines · stale` | 140x40 | src/view/panes.rs:465, src/view/panes.rs:1177 | yes |
 | B14 | routines-empty | scenario `routines=empty`, args `-`, env `-`, steps `key M-3`, expect `No routine yet.` | 140x40 | src/view/panes.rs:52, src/view/panes.rs:1173 | yes |
 | B15 | routines-rows | scenario `-`, args `-`, env `-`, steps `key M-3`, expect `Routines · 2 routines` | 140x40 | src/view/panes.rs:1174, src/view/panes.rs:1215 | yes |
-| B16 | first-run | scenario `status=empty`, args `-`, env `-`, steps `-`, expect `First run · no bot in this repository yet` | 140x40 | src/view/panes.rs:106, src/view/panes.rs:617 | yes |
+| B16 | first-run | scenario `status=empty activity=empty inbox=empty routines=empty`, args `-`, env `-`, steps `-`, expect `First run · no bot in this repository yet` | 140x40 | src/view/panes.rs:106, src/view/panes.rs:617 | yes |
 | B17 | header | scenario `-`, args `-`, env `-`, steps `-`, expect `bots · 4 bots · index` | 140x40 | src/view/header.rs:83, src/view/header.rs:124 | yes |
 | B18 | header-status-failed | scenario `status=fail`, args `-`, env `-`, steps `-`, expect `status failed` | 140x40 | src/view/header.rs:90, src/view/header.rs:134 | yes |
 | B19 | header-stale | scenario `status=file:status-stale.json`, args `-`, env `-`, steps `-`, expect `stale` | 140x40 | src/view/header.rs:96, src/view/header.rs:49 | yes |
@@ -43,7 +43,7 @@ Every screen and UI state the bots-ui crate draws, derived from the crate source
 | B25 | chat-stale | scenario `-`, args `-`, env `-`, steps `key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; scenario chat-transcript=fail ; key r ; wait Messages from the last successful read stay on screen.`, expect `Messages from the last successful read stay on screen.` | 140x40 | src/view/panes.rs:1528 | yes |
 | B26 | chat-empty | scenario `chat-transcript=chat-empty`, args `-`, env `-`, steps `key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter`, expect `Press Enter, type a line and press Enter to send it to hello.` | 140x40 | src/view/panes.rs:1941, src/view/panes.rs:1943 | yes |
 | B27 | chat-rows | scenario `-`, args `-`, env `-`, steps `key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter`, expect `what changed on main since yesterday?` | 140x40 | src/view/panes.rs:1955, src/view/panes.rs:1960 | yes |
-| B28 | chat-no-bots | scenario `status=empty`, args `-`, env `-`, steps `key M-4`, expect `No bots installed.` | 140x40 | src/view/panes.rs:1971 | yes |
+| B28 | chat-no-bots | scenario `status=empty activity=empty inbox=empty routines=empty`, args `-`, env `-`, steps `key M-4`, expect `No bots installed.` | 140x40 | src/view/panes.rs:1971 | yes |
 | B29 | chat-no-bot | scenario `-`, args `-`, env `-`, steps `key M-4 ; wait Chat · choose a bot ; key Escape`, expect `No bot chosen. Press b to choose one.` | 140x40 | src/view/panes.rs:1973 | yes |
 | B30 | chat-picker-bots | scenario `-`, args `-`, env `-`, steps `key M-4 ; wait Chat · choose a bot`, expect `› archive` | 140x40 | src/view/panes.rs:1320, src/view/panes.rs:1410 | yes |
 | B31 | chat-picker-conversations | scenario `-`, args `-`, env `-`, steps `key M-4 ; wait Chat · choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup`, expect `standup` | 140x40 | src/view/panes.rs:1338, src/view/panes.rs:1364 | yes |
@@ -94,7 +94,7 @@ Every screen and UI state the bots-ui crate draws, derived from the crate source
 | B76 | floor-too-small | scenario `-`, args `-`, env `-`, steps `-`, expect `Too small · Ctrl+D exit` | 23x8 | src/view/mod.rs:221, src/view/mod.rs:223 | yes |
 | B77 | tight-activity | scenario `-`, args `-`, env `-`, steps `-`, expect `Activity · 7 groups · 1…` | 24x8 | src/view/panes.rs:365, src/view/panes.rs:681 | yes |
 | B78 | tight-inbox | scenario `-`, args `-`, env `-`, steps `key M-2`, expect `Inbox · 2 open · 1 expi…` | 24x8 | src/view/panes.rs:365, src/view/panes.rs:891 | yes |
-| B79 | tight-routines | scenario `-`, args `-`, env `-`, steps `key M-3`, expect `? help · Ctrl+D exit` | 24x8 | src/view/footer.rs:76, src/view/footer.rs:195 | yes |
+| B79 | tight-routines | scenario `-`, args `-`, env `-`, steps `key M-3`, expect `[3 Routines]` | 24x8 | src/view/footer.rs:76, src/view/footer.rs:195 | yes |
 | B80 | tight-chat | scenario `-`, args `-`, env `-`, steps `key M-4 ; wait › archive ; key Down ; key Down ; key Enter`, expect `[hello] > (Enter to typ…` | 24x8 | src/view/panes.rs:1583, src/view/panes.rs:1586 | yes |
 | B81 | no-color | scenario `-`, args `-`, env `NO_COLOR=1`, steps `-`, expect `bots · 4 bots · index` | 140x40 | src/lib.rs:101, src/theme.rs:169 | yes |
 | B82 | term-dumb | scenario `-`, args `-`, env `TERM=dumb`, steps `-`, expect `bots · 4 bots · index` | 140x40 | src/lib.rs:103, src/theme.rs:169 | yes |
