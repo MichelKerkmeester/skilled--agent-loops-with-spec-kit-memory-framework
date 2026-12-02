@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/019-performance-audit",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "performance audit",
+      "measure and audit",
+      "ram and cpu baseline",
+      "performance research",
+      "performance audit plan",
+      "measure and audit plan",
+      "performance audit tasks",
+      "measure and audit tasks",
+      "performance audit acceptance criteria",
+      "measure and audit goal",
+      "measure and audit implementation summary"
+    ],
+    "key_topics": [
+      "performance",
+      "audit",
+      "measure",
+      "ram",
+      "cpu",
+      "baseline",
+      "research",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "scratch/harness/measure.mjs",
+      "scratch/harness/cases.json",
+      "scratch/baseline.jsonl",
+      "scratch/baseline.md",
+      "research/lineages/vibe/vibe-output/export.json",
+      "research/findings-registry.json",
+      "research/fanout-attribution.md",
+      "research/orchestration-summary.json",
+      ".vibe/config.toml",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+      "runtime/package.json",
+      ".skilled/bin/bots.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "measure.mjs",
+        "kind": "file",
+        "path": "scratch/harness/measure.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "cases.json",
+        "kind": "config",
+        "path": "scratch/harness/cases.json",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.jsonl",
+        "kind": "file",
+        "path": "scratch/baseline.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.md",
+        "kind": "doc",
+        "path": "scratch/baseline.md",
+        "source": "derived"
+      },
+      {
+        "name": "export.json",
+        "kind": "config",
+        "path": "research/lineages/vibe/vibe-output/export.json",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-attribution.md",
+        "kind": "doc",
+        "path": "research/fanout-attribution.md",
+        "source": "derived"
+      },
+      {
+        "name": "orchestration-summary.json",
+        "kind": "config",
+        "path": "research/orchestration-summary.json",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": "runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "Seven orphaned `bots-ui` processes from a review's pty tests ran at about 90% CPU each for 5.5 hours and ignored SIGTERM",
+    "created_at": "2026-12-01T13:38:56Z",
+    "last_save_at": "2026-12-02T03:57:59.318Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:e8f03bb7ce2370279c193ded7378b0b4bb35a96399a35322f818f306df776470",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "140fb03d83c9146a34352080a15ab002dea007da80f1c6597e9bd24e1916c88e",
+      "plan.md": "223beb25035d62db9fd54636cc1f5eda80dd17f69774f29911d313d2401f6f6b",
+      "tasks.md": "ff880b79ed6c8ee549da77148f39adac52ac6c43d88e2ab7bd498ddf93a43ae4",
+      "implementation-summary.md": "c68eecb782c86046207352845acfc75298d0ab668eac4307ab0a6276a96f39f7",
+      "research/research.md": "0333f9e7e3425f3d7186942465281faf047989f9902e6e642597797ac5447d46"
+    },
+    "last_active_at": null
+  }
+}

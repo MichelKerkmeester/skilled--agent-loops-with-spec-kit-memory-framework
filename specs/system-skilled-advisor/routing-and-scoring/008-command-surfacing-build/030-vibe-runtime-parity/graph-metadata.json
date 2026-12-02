@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/030-vibe-runtime-parity",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/030-vibe-runtime-parity",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "vibe runtime parity",
+      "phase 30 vibe runtime parity",
+      "mistral vibe chat automation",
+      "vibe transcript scorer tool table",
+      "vibe command document pointer",
+      "vibe runtime parity plan",
+      "vibe runtime parity tasks",
+      "vibe runtime parity acceptance criteria",
+      "vibe runtime parity implementation summary"
+    ],
+    "key_topics": [
+      "vibe",
+      "runtime",
+      "parity",
+      "phase",
+      "mistral",
+      "chat",
+      "automation",
+      "transcript",
+      "scorer",
+      "tool",
+      "table",
+      "command"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".vibe/hooks.toml",
+      ".skilled/commands/doctor/scripts/hook-wiring-check.cjs",
+      ".skilled/commands/doctor/scripts/tests/hook-wiring-check.test.cjs",
+      ".skilled/commands/doctor/assets/doctor-runtime-mirrors.yaml",
+      ".skilled/commands/doctor/_routes.yaml",
+      ".skilled/commands/doctor/scripts/tests/doctor-runtime-mirrors-contract.test.cjs",
+      ".skilled/commands/doctor/scripts/README.markdown",
+      "scratch/repro-before.txt",
+      "scratch/repro-after.txt",
+      "scratch/boundaries.txt",
+      "scratch/review/report.txt",
+      "scratch/handback.md",
+      ".vibe/prompts/doctor-setup.md",
+      ".skilled/hooks/session-lifecycle/vibe/turn-start.mjs",
+      "scratch/floor-before.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "hooks.toml",
+        "kind": "file",
+        "path": ".vibe/hooks.toml",
+        "source": "derived"
+      },
+      {
+        "name": "hook-wiring-check.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/hook-wiring-check.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "hook-wiring-check.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/hook-wiring-check.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-runtime-mirrors.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/doctor-runtime-mirrors.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "_routes.yaml",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/_routes.yaml",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-runtime-mirrors-contract.test.cjs",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/tests/doctor-runtime-mirrors-contract.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "README.markdown",
+        "kind": "file",
+        "path": ".skilled/commands/doctor/scripts/README.markdown",
+        "source": "derived"
+      },
+      {
+        "name": "repro-before.txt",
+        "kind": "file",
+        "path": "scratch/repro-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "repro-after.txt",
+        "kind": "file",
+        "path": "scratch/repro-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "boundaries.txt",
+        "kind": "file",
+        "path": "scratch/boundaries.txt",
+        "source": "derived"
+      },
+      {
+        "name": "report.txt",
+        "kind": "file",
+        "path": "scratch/review/report.txt",
+        "source": "derived"
+      },
+      {
+        "name": "handback.md",
+        "kind": "doc",
+        "path": "scratch/handback.md",
+        "source": "derived"
+      },
+      {
+        "name": "doctor-setup.md",
+        "kind": "doc",
+        "path": ".vibe/prompts/doctor-setup.md",
+        "source": "derived"
+      },
+      {
+        "name": "turn-start.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/session-lifecycle/vibe/turn-start.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "floor-before.txt",
+        "kind": "file",
+        "path": "scratch/floor-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Mistral Vibe",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A Vibe user already gets the advisor brief, but the measures and checks this packet built read Vibe as if it were not there",
+    "created_at": "2026-11-15T10:20:11Z",
+    "last_save_at": "2026-11-29T20:03:34.347Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d366621bbc8d2971a5f9bc7c05cb2b329cbedc296d6767be5121f92ae1810fb9",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "460404aa8a2f729a029cacc86f20be8bf695f2fb2d708229e8adf21ae21cafb0",
+      "plan.md": "d8b666f0c8b3b4625929a4bc4002b4233a8f5f09a827afc2e5e4a1cf242a9d4a",
+      "tasks.md": "2a9a0444d77a16ec71846e8c2a99094d37d12863307b8a2fd3730d30c74876d2",
+      "implementation-summary.md": "59597e837bd460410d4c7562de3bc72daac086e226db7a6a868fae372b05d6c3"
+    },
+    "last_active_at": null
+  }
+}

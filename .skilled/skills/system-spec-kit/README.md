@@ -9,7 +9,7 @@ trigger_phrases:
   - "documentation levels"
   - "memory save"
   - "spec folder workflow"
-version: 2.7.49.0
+version: 2.7.51.0
 ---
 
 # System Spec Kit
@@ -41,7 +41,7 @@ Each capability has one job. Together they cover what a packet holds and how a l
 |---|---|
 | **Documentation levels** | Four levels, from the Level 1 baseline to the Level 3+ governance set, each with its own template contract |
 | **Phase parents** | A lean parent folder holding `spec.md`, `description.json`, `graph-metadata.json` and an optional `decision-record.md`, with numbered child folders that carry the working docs |
-| **Validation** | The 42-rule registry in `runtime/cli/lib/validator-registry.json`, run over a packet by `validate.sh` |
+| **Validation** | The 43-rule registry in `runtime/cli/lib/validator-registry.json`, run over a packet by `validate.sh` |
 | **Continuity** | The packet's own `handover.md` and `_memory.continuity` state, maintained through `/speckit:save` and read back by `/speckit:resume` |
 | **Retrieval** | A committed trigger index over declared `trigger_phrases`, plus literal ripgrep recipes over the working tree |
 
@@ -149,7 +149,7 @@ System Spec Kit owns the spec folder and the continuity writer behind it. Valida
 | [`sk-code`](../sk-code/SKILL.md) | Receives the implementation work that a packet plans |
 | [`sk-git`](../sk-git/SKILL.md) | Owns the branch, worktree and pull request around a packet |
 | [`sk-doc`](../sk-doc/SKILL.md) | Checks the authored documents a packet holds |
-| [`system-skill-advisor`](../system-skill-advisor/SKILL.md) | Routes a prompt to this skill through the advisor hook |
+| [`system-skilled-advisor`](../system-skilled-advisor/SKILL.md) | Routes a prompt to this skill through the advisor hook |
 | [`system-deep-loop`](../system-deep-loop/SKILL.md) | Anchors research and review loops in a packet |
 
 ---
@@ -186,7 +186,7 @@ System Spec Kit owns the spec folder and the continuity writer behind it. Valida
 | [`runtime/README.md`](./runtime/README.md) | Engine reference: the API surface and the build commands |
 | [`references/workflows/quick-reference.md`](./references/workflows/quick-reference.md) | Command map and level shortcuts |
 | [`references/workflows/spec-authoring-card.md`](./references/workflows/spec-authoring-card.md) | The short card each writing intent loads first |
-| [`references/validation/validation-rules.md`](./references/validation/validation-rules.md) | Rule reference behind the 42-rule registry |
+| [`references/validation/validation-rules.md`](./references/validation/validation-rules.md) | Rule reference behind the 43-rule registry |
 | [`references/structure/folder-structure.md`](./references/structure/folder-structure.md) | Folder naming and the files each level requires |
 | [`references/structure/phase-definitions.md`](./references/structure/phase-definitions.md) | Phase qualification and the shape of a lean parent |
 | [`references/retrieval/retrieval-conventions.md`](./references/retrieval/retrieval-conventions.md) | Trigger-index contract and the ripgrep recipes |

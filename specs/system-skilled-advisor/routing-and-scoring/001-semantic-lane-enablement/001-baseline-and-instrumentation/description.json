@@ -1,0 +1,22 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/001-semantic-lane-enablement/001-baseline-and-instrumentation",
+  "description": "Three numbers this packet is built on are either unmeasured or wrong",
+  "keywords": [
+    "three",
+    "numbers",
+    "packet",
+    "unmeasured",
+    "wrong"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.424Z",
+  "specId": "001",
+  "folderSlug": "baseline-and-instrumentation",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring",
+    "001-semantic-lane-enablement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

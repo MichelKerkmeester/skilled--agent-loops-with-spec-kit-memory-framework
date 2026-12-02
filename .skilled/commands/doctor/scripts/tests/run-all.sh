@@ -28,7 +28,7 @@ set -euo pipefail
 TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 SCRIPTS_DIR="$(cd "$TESTS_DIR/.." && pwd -P)"
 REPO_ROOT="$(cd "$SCRIPTS_DIR/../../../.." && pwd -P)"
-ADVISOR_RUNTIME="$REPO_ROOT/.skilled/skills/system-skill-advisor/runtime"
+ADVISOR_RUNTIME="$REPO_ROOT/.skilled/skills/system-skilled-advisor/runtime"
 FRESHNESS_SUITE="tests/doctor/skill-graph-freshness-panel.vitest.ts"
 
 # ───────────────────────────────────────────────────────────────

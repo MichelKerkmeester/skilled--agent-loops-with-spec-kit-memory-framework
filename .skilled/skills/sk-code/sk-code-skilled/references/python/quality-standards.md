@@ -8,7 +8,7 @@ trigger_phrases:
   - "snake case function naming"
 importance_tier: normal
 contextType: implementation
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # Python Quality Standards
@@ -52,7 +52,7 @@ Every Python script must have the standard header:
 # ───────────────────────────────────────────────────────────────
 ```
 
-**Evidence**: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py:1-4`
+**Evidence**: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py:1-4`
 
 ### Module Docstring
 
@@ -66,7 +66,7 @@ Usage: python script_name.py [arguments]
 """
 ```
 
-**Evidence**: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py:6-16`
+**Evidence**: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py:6-16`
 
 ### snake_case Functions
 
@@ -85,7 +85,7 @@ def ValidateFrontmatter(content: str) -> bool:  # PascalCase
     pass
 ```
 
-**Evidence**: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py`, `.skilled/skills/sk-doc/scripts/package_skill.py:87`
+**Evidence**: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py`, `.skilled/skills/sk-doc/scripts/package_skill.py:87`
 
 ### UPPER_SNAKE_CASE Constants
 
@@ -101,7 +101,7 @@ maxFileSize = 5000  # camelCase
 required_fields = ['name', 'description']  # snake_case (looks like variable)
 ```
 
-**Evidence**: `.skilled/skills/system-skill-advisor/runtime/scripts/skill_advisor.py:31-49`
+**Evidence**: `.skilled/skills/system-skilled-advisor/runtime/scripts/skill_advisor.py:31-49`
 
 ### No Commented-Out Code
 

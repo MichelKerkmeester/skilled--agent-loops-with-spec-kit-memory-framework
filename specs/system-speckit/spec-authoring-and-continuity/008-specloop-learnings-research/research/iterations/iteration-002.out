@@ -1,0 +1,74 @@
+
+
+
+
+State read complete: iteration 2 of 10, focus = Key Question 2 (review loop), sessionId `2026-11-30T06:48:20.616Z`, progressiveSynthesis=true. Now verifying write boundaries and starting research.
+
+
+
+Write targets verified: `iteration-002.md` and `deltas/iter-002.jsonl` don't exist yet; `research.md` doesn't exist (progressiveSynthesis=true, so I may create it). Now researching the review loop on both sides.
+
+
+
+Review-loop CLI semantics captured. Now the browser review queue (controller.ts), the owner-decision vocabulary in cli.py, and the system-spec-kit decision-record template anchors.
+
+
+
+Good — I have the full review-loop picture. Two quick confirmations: the agent-instruction block context in cli.py and the queue computation in model.ts.
+
+
+
+I have complete evidence for the review-loop comparison. Now writing the iteration narrative.
+
+
+
+Iteration narrative written. Now creating the gateway event file and the delta file.
+
+
+
+
+
+
+
+Now recording the iteration through the append gateway.
+
+
+
+Gateway accepted the record (exit 0, receipt, projection refreshed). Now creating the progressive synthesis `research.md` and verifying the state projection.
+
+
+
+All three artifacts verified. Iteration complete.
+
+## Iteration 2 Complete
+
+**Focus**: Key Question 2 — the agent-proposes / owner-decides / agent-applies review loop (CLI + browser queue) vs system-spec-kit's operator decision capture, decision-record and acceptance-criteria flow
+**Findings**: 6 (5 new, 1 partially new — finding 5 extends iteration-1 finding-1-12 to the thread mechanism)
+**newInfoRatio**: 0.92
+**Questions answered**: 1 (Key Question 2 — exact strategy text used in `answeredQuestions`)
+**Questions remaining**: 3 (Q3 nearest-spec/diff, Q4 validate.sh rules, Q5 not-to-adopt)
+**Edge cases**: none (CLI and UI agree on the decision state machine; no contradictions)
+
+**Core conclusions**:
+- specloop's loop is a machine-enforced state machine (proposal → accepted/rejected → apply, `undecided()` blocks re-proposal); system-spec-kit's capture is one-directional with no pending/decided/applied state
+- `todo` is a categorized worklist (Apply / Answer / Waiting for the owner); the system-spec-kit nudge is a bare count
+- **Adopt (ranked)**: A) read-only pending-decision worklist command (cheapest, no schema change), B) decision status on operator-decisions rows + unapplied-at-closure warning, C) rejected-options note in the verbatim-answers appendix
+- **Do NOT adopt**: the browser review queue UI + local server (739-line React controller), and two-actor in-file threads (chat substitute)
+- The real lesson: the loop is a workflow-honesty mechanism — nothing in system-spec-kit stops new work while an operator decision is unrecorded or unapplied
+
+**Files written**:
+- `research/iterations/iteration-002.md`
+- `research/deltas/iter-002.jsonl` (line 1 = canonical record; 6 findings, 1 ruled_out, 1 observation)
+- Recorded through the append gateway (receipt `event-af874281…`, sequence 7, exit 0, projection refreshed)
+- `research/research.md` created (progressiveSynthesis=true)
+
+**Verification**:
+- Iteration file exists: yes
+- Gateway receipt (exit 0) + new projection records: 1 (state log shows exactly one new `"type":"iteration"` for run 2)
+- Findings citations complete: yes (all `[SOURCE: …]`, external clone paths + repo-relative kit paths)
+- Packet boundary respected: yes (only iteration file, delta, research.md, gateway writes in-packet; event temp file in /tmp)
+- Reducer-owned files untouched: yes (strategy, registry, dashboard, state log only via gateway)
+
+**Status**: complete
+
+**Recommended next focus**: Key Question 3 — nearest-spec resolution and git-revision diff (cli.py:590-620 `relative_spec`/`revision_text`, cli.py:257-268 `locate`, `top_of`/`ROOT` resolution) vs folder-structure routing, trigger-index lookup, and the continuity writer.

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "sk-git/live-sync-and-publishing/007-operator-decision-waits",
+  "spec_folder": "sk-git/live-sync-and-publishing/007-operator-decision-waits",
+  "parent_id": "sk-git/live-sync-and-publishing",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "operator decision waits",
+      "finish choice wait",
+      "handoff note operator answer",
+      "command-pattern advisory rule",
+      "operator decisions section",
+      "operator decision waits plan",
+      "operator decision waits tasks",
+      "operator decision waits acceptance criteria",
+      "operator decision waits implementation summary"
+    ],
+    "key_topics": [
+      "operator",
+      "decision",
+      "waits",
+      "finish",
+      "choice",
+      "wait",
+      "handoff",
+      "note",
+      "answer",
+      "command-pattern",
+      "advisory",
+      "rule"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      ".skilled/commands/doctor/assets/agents-md-manifest.json",
+      ".skilled/commands/speckit/handoff.md",
+      ".skilled/hooks/session-handover/lib/nudge.cjs",
+      ".skilled/hooks/session-handover/tests/nudge.test.cjs",
+      ".skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs",
+      ".skilled/skills/sk-git/scripts/lib/git-rule-checks.mjs",
+      ".skilled/skills/sk-git/scripts/lib/git-rule-checks.test.mjs",
+      ".skilled/skills/sk-git/scripts/hooks/git-preflight-advisory.mjs",
+      ".skilled/skills/sk-git/scripts/hooks/git-preflight-advisory.test.mjs",
+      ".skilled/skills/sk-git/scripts/hooks/pi/git-preflight-advisory.ts",
+      ".skilled/skills/sk-git/scripts/hooks/dsh/git-preflight-advisory.mjs",
+      ".skilled/hooks/git-preflight/tests/dsh-git-preflight-advisory.test.mjs",
+      ".opencode/plugins/sk-git-preflight-advisory.js",
+      ".skilled/skills/sk-git/hard-rules.json",
+      ".skilled/skills/sk-git/scripts/hooks/README.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "agents-md-manifest.json",
+        "kind": "config",
+        "path": ".skilled/commands/doctor/assets/agents-md-manifest.json",
+        "source": "derived"
+      },
+      {
+        "name": "handoff.md",
+        "kind": "doc",
+        "path": ".skilled/commands/speckit/handoff.md",
+        "source": "derived"
+      },
+      {
+        "name": "nudge.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/session-handover/lib/nudge.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "nudge.test.cjs",
+        "kind": "file",
+        "path": ".skilled/hooks/session-handover/tests/nudge.test.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "dispatch-rule-checks.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/cli-dispatch/lib/dispatch-rule-checks.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "git-rule-checks.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-git/scripts/lib/git-rule-checks.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "git-rule-checks.test.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-git/scripts/lib/git-rule-checks.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "git-preflight-advisory.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-git/scripts/hooks/git-preflight-advisory.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "git-preflight-advisory.test.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/sk-git/scripts/hooks/git-preflight-advisory.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "git-preflight-advisory.ts",
+        "kind": "code",
+        "path": ".skilled/skills/sk-git/scripts/hooks/pi/git-preflight-advisory.ts",
+        "source": "derived"
+      },
+      {
+        "name": "dsh-git-preflight-advisory.test.mjs",
+        "kind": "file",
+        "path": ".skilled/hooks/git-preflight/tests/dsh-git-preflight-advisory.test.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "sk-git-preflight-advisory.js",
+        "kind": "code",
+        "path": ".opencode/plugins/sk-git-preflight-advisory.js",
+        "source": "derived"
+      },
+      {
+        "name": "hard-rules.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-git/hard-rules.json",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-git/scripts/hooks/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Any",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A session opened and merged two pull requests the operator never chose",
+    "created_at": "2026-12-01T05:20:38Z",
+    "last_save_at": "2026-12-01T06:03:31.746Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:fd061999477a0000eee46c98ec4426ecb4c4cf75f9efcf4287b8fda668ec958b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "50aed6bd0d77afff26a07b7b2d95f3489d80241a6e74146180c3d50c69de8d98",
+      "plan.md": "4a27d42344d57ea7bbbb119164b34f98d6fb5ae30b8935939b056d0b4f93404b",
+      "tasks.md": "5fa457d802896018fb829654958e3b79c84ac13396dcb8d345c1682b3accd4a2",
+      "implementation-summary.md": "75fadaae878e8d88d6978a3a1d0f684b1a2a29ed438c463d569f9280c64776a1"
+    },
+    "last_active_at": null
+  }
+}

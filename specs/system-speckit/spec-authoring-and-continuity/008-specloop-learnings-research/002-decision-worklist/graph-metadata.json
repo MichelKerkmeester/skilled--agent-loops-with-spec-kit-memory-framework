@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist",
+  "spec_folder": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research/002-decision-worklist",
+  "parent_id": "system-speckit/spec-authoring-and-continuity/008-specloop-learnings-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "decision worklist",
+      "phase 2 decision worklist",
+      "operator decision worklist",
+      "list unlinked operator decisions",
+      "decision worklist plan",
+      "decision worklist tasks",
+      "002-decision-worklist operator decisions",
+      "decision worklist implementation summary"
+    ],
+    "key_topics": [
+      "decision",
+      "worklist",
+      "phase",
+      "operator",
+      "list",
+      "unlinked",
+      "decisions",
+      "plan",
+      "tasks",
+      "002-decision-worklist",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-worklist.vitest.ts",
+      ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs",
+      ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts",
+      "runtime/cli/spec/README.md",
+      "references/validation/validation-rules.md",
+      "feature-catalog/tooling-and-scripts/decision-worklist.md",
+      "feature-catalog/feature-catalog.md",
+      "manual-testing-playbook/tooling-and-scripts/decision-worklist.md",
+      "manual-testing-playbook/manual-testing-playbook.md",
+      "changelog/v2.16.0.0.md",
+      "runtime/cli/rules/check-decision-carried-by-helper.mjs",
+      "runtime/cli/spec/decision-worklist.mjs",
+      "runtime/cli/tests/decision-worklist.vitest.ts",
+      "runtime/cli/tests/decision-carried-by-rule.vitest.ts"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-worklist.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/decision-worklist.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "decision-worklist.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-worklist.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "check-decision-carried-by-helper.mjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/rules/check-decision-carried-by-helper.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "decision-carried-by-rule.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/tests/decision-carried-by-rule.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/cli/spec/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "validation-rules.md",
+        "kind": "doc",
+        "path": "references/validation/validation-rules.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-worklist.md",
+        "kind": "doc",
+        "path": "feature-catalog/tooling-and-scripts/decision-worklist.md",
+        "source": "derived"
+      },
+      {
+        "name": "feature-catalog.md",
+        "kind": "doc",
+        "path": "feature-catalog/feature-catalog.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": "manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "v2.16.0.0.md",
+        "kind": "doc",
+        "path": "changelog/v2.16.0.0.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview Add",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `DECISIONCARRIEDBY` rule warns inside one packet's validation run, so an operator who wants every decision that no task or doc carries has to loop the helper over 968 decision records by hand",
+    "created_at": "2026-11-30T07:32:16Z",
+    "last_save_at": "2026-11-30T18:52:00.540Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:dd03f6d7408dd847b424d7d3a2a3a27611d7388313d1e3b922f4e95a340d193b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "e5093807f1b50d84ff643f5ab729953340cdfb8cdc16188e08b51c6ba4cb36cd",
+      "plan.md": "a263bd5b04ef57ca8324e9e39bcc8d08130394f79633d7e723a7910cf55ced30",
+      "tasks.md": "c94f5bf53c128be004cda0c6131ee8d60f1a595843e0eb2faf3ea57b18d85848",
+      "decision-record.md": "8736eb25d78cf06c0ab93b02269cc810d70d029861f56f1bfd913ca55204d5ee",
+      "implementation-summary.md": "538d48627369c7de85e3652615a95cf58976b9c81e5c8af1338836f2deca3f7a"
+    },
+    "last_active_at": null
+  }
+}

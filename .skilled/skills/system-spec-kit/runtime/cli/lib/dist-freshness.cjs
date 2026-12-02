@@ -118,14 +118,14 @@ const DIST_PACKAGES = Object.freeze([
     sourceCandidates: ['package.json', 'tsconfig.json', 'index.ts'],
   },
   {
-    id: 'system-skill-advisor/runtime',
-    name: '@spec-kit/system-skill-advisor',
-    root: '.skilled/skills/system-skill-advisor/runtime',
+    id: 'system-skilled-advisor/runtime',
+    name: '@spec-kit/system-skilled-advisor',
+    root: '.skilled/skills/system-skilled-advisor/runtime',
     distEntries: {
       default: 'dist/runtime/advisor-server.js',
       'skill-advisor-cli': 'dist/runtime/skill-advisor-cli.js',
     },
-    rebuildCommand: 'cd .skilled/skills/system-skill-advisor/runtime && npm run build',
+    rebuildCommand: 'cd .skilled/skills/system-skilled-advisor/runtime && npm run build',
     sourceCandidates: [
       'package.json',
       'tsconfig.json',

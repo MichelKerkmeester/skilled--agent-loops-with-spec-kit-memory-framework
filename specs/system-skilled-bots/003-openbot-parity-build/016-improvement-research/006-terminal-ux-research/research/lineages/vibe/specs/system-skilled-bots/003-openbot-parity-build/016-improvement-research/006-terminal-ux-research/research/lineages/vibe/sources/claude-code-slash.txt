@@ -1,0 +1,222 @@
+> ## Documentation Index
+> 
+> Fetch the complete documentation index at: /docs/llms.txt
+> 
+> Use this file to discover all available pages before exploring further.
+
+Skip to main content
+
+Assistant
+
+Responses are generated using AI and may contain mistakes.
+
+Skills extend what Claude can do. Create a `SKILL.md` file with instructions, and Claude adds it to its toolkit. Claude uses skills when relevant, or you can invoke one directly with `/skill-name`. Create a skill when you keep pasting the same instructions, checklist, or multi-step procedure into chat, or when a section of CLAUDE.md has grown into a procedure rather than a fact. Unlike CLAUDE.md content, a skill’s body loads only when it’s used, so long reference material costs almost nothing until you need it.
+
+For built-in commands like `/help` and `/compact`, and bundled skills like `/debug` and `/code-review`, see the commands reference.**Custom commands have been merged into skills.** Your existing `.claude/commands/` files keep working. Claude can invoke them without you typing the command. Edit a command to stop Claude from invoking it on its own, or convert a command that needs more than one file to a skill:
+
+*   **Stop Claude from invoking a command on its own**: add `disable-model-invocation: true` to the command file’s frontmatter
+*   **Add supporting files such as scripts**: convert the command to a skill. For example, move `.claude/commands/deploy.md` to `.claude/skills/deploy/SKILL.md`. The folder name becomes the command, so you still type `/deploy`.
+
+Claude Code skills follow the Agent Skills open standard, which works across multiple AI tools. Claude Code extends the standard with additional features like invocation control, subagent execution, and dynamic context injection. See Using skill frontmatter outside Claude Code for which frontmatter fields are part of the standard and which are Claude Code extensions.
+
+## Bundled skills
+
+Claude Code includes a set of bundled skills, such as `/doctor`, `/code-review`, `/batch`, `/debug`, `/loop`, and `/claude-api`. Bundled skills are prompt-based: they give Claude detailed instructions and let it orchestrate the work using its tools. Most built-in commands instead execute fixed logic directly. You invoke a bundled skill by typing `/` followed by the skill name. Claude invokes some bundled skills automatically when relevant. Most bundled skills are available in every session. A few depend on a specific feature: `/workflow-authoring`, for example, is available only when dynamic workflows are enabled. To turn bundled skills off, use the `disableBundledSkills` setting.
+
+The `/doctor` setup checkup stays typable when `disableBundledSkills` is on. To hide it, set the `DISABLE_DOCTOR_COMMAND` environment variable or a `skillOverrides` entry of `"doctor": "off"`.
+
+Bundled skills are listed alongside built-in commands in the commands reference, marked **Skill** in the Purpose column.
+
+### Check your setup with `/doctor`
+
+Run `/doctor` at the Claude Code prompt for a setup checkup that diagnoses issues and can fix them. Claude reports its findings first and asks for confirmation before changing anything. The checkup covers these areas:
+
+*   **Installation health**: duplicate or leftover installs, `PATH` problems, unparseable settings files, and whether a newer version is available on your release channel
+*   **Extensions**: unused skills, MCP servers, and plugins compared with their context cost, and slow hooks
+*   **`CLAUDE.md` files**: local `CLAUDE.md` files that duplicate checked-in ones, checked-in `CLAUDE.md` content Claude could derive from the codebase, and the always-loaded guidance that remains, which Claude offers to migrate into skills and nested `CLAUDE.md` files that load on demand
+*   **Permissions**: an offer to make auto mode your default permission mode and to pre-approve read-only commands that you frequently deny
+*   **Usage**: on a Pro, Max, Ultra, Team, or Enterprise plan, the changes `/usage` recommends to lower your plan usage, measured over the last 7 days. Claude proposes the changes it can make itself and reports the rest as advice, such as a command for you to run. The usage check requires Claude Code v2.1.305 or later, and `/doctor` leaves it out while Remote Control is connected.
+
+For read-only installation diagnostics without starting a session, run `claude doctor` in your terminal instead. To audit your instructions rather than your setup, run `/doctor prompt-audit` at the Claude Code prompt. Claude checks your `CLAUDE.md` files, skills, and other configuration for outdated or conflicting instructions instead of running the checkup. The `prompt-audit` subcommand requires Claude Code v2.1.283 or later.
+
+### Run and verify your app
+
+Three bundled skills work together to launch your app and confirm changes against the running app instead of tests alone:
+
+| Skill                  | Purpose                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `/run`                 | Launch and drive your app to see a change working                                                                 |
+| `/verify`              | Build and run your app to confirm a code change does what it should, without falling back to tests or type checks |
+| `/run-skill-generator` | Teach `/run` and `/verify` how to build and launch your project                                                   |
+
+`/run` and `/verify` work without setup. They infer the launch from your project type (CLI, server, TUI, browser-driven) and from what’s in your README, `package.json`, or `Makefile`. That inference gets unreliable for projects that need anything beyond a standard launch: a database, an env file, a graphical session, a multi-step build. `/run-skill-generator` records the recipe instead. It gets your app running from a clean environment, captures what worked (the install commands, the env vars, the launch script), and commits it as a per-project skill at `.claude/skills/run-<name>/`. After that, `/run`, `/verify`, and any other agent in the repo follow the recorded recipe instead of rediscovering it. Run `/run-skill-generator` once per project, and again if the build or launch process changes. `/verify` can also record its own recipe. When it has to build and drive your app without a recorded recipe, it writes what worked to `.claude/skills/verify/SKILL.md` at the repo root, or in the touched package directory in a monorepo, so later runs and other agents follow the same steps. At the repo root, the recorded skill replaces the bundled `/verify`. Claude edits the recorded file only when it steered a run wrong, such as a command that failed or a missing step, so you can commit the file without per-session diffs.
+
+### Run your checks before each commit
+
+When a session starts with a skill named `verify` or `simplify` in place, Claude Code’s commit instructions tell Claude to run it right before each commit, except for changes to docs or tests. This requires Claude Code v2.1.286 or later. Claude gets that instruction when these conditions hold at the start of the session:
+
+*   **Location**: the skill loads from the enterprise, personal, project, or additional-directory location, or from a `.claude/commands/` file with that name. The recipe that `/verify` records at your repo root is a project skill, so it counts. The bundled `/verify` and `/simplify`, plugin skills, and skills from your claude.ai account don’t count.
+*   **Invocation**: Claude can invoke the skill. If you’ve stopped Claude from invoking it, for example with `disable-model-invocation: true`, Claude doesn’t get the instruction.
+*   **Git instructions**: you haven’t turned off `includeGitInstructions`. Turning it off removes this instruction together with the rest of the built-in commit and PR instructions.
+
+### Work on Claude API projects
+
+The bundled `/claude-api` skill loads Claude API and Managed Agents reference material for your project’s language. Claude also activates it automatically when your code imports `anthropic` or `@anthropic-ai/sdk`. To start one of the skill’s workflows, type a subcommand after the skill name at the Claude Code prompt, for example `/claude-api migrate`. The table lists what each subcommand does and the earliest Claude Code version that includes it. `migrate` and `managed-agents-onboard` predate v2.1.221, the oldest version the table tracks.
+
+| Subcommand                                 | What it does                                                                                                                                                                                                                                      | Minimum version       |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `migrate`                                  | Update your existing Claude API code to a newer model                                                                                                                                                                                             | Earlier than v2.1.221 |
+| `upgrade`                                  | Upgrade your project’s Anthropic SDK to a new major version and update your code for its breaking changes                                                                                                                                         | v2.1.236 or later     |
+| `api-version`                              | Update your Claude API code for a newer API version, then switch your requests to that version                                                                                                                                                    | v2.1.307 or later     |
+| `managed-agents-onboard`                   | Walk through creating a new Managed Agent                                                                                                                                                                                                         | Earlier than v2.1.221 |
+| `managed-agents-onboard <url>`             | Build the Managed Agent that the page at the URL describes, such as a page in the Managed Agents docs                                                                                                                                             | v2.1.290 or later     |
+| `managed-agents-onboard <quickstart-name>` | Build one of the Console’s quickstart templates, such as `deep-researcher`. If you give one word that isn’t a template name, Claude lists the valid names                                                                                         | v2.1.290 or later     |
+| `managed-agents-secure [<agent-id>]`       | Read the settings of one Managed Agent and report where they match the Secure your Managed Agents deployment guide or differ from it. Requires the `ant` CLI                                                                                      | v2.1.304 or later     |
+| `prompt-audit`                             | Flag instructions written for older models in your prompts, skills, and tool descriptions and propose fixes as a diff                                                                                                                             | v2.1.221 or later     |
+| `cost-optimize`                            | Profile where your project’s Claude API spend goes and propose savings from options such as prompt caching, trimming unneeded input and output tokens, batch processing, effort, and model choice, one change at a time                           | v2.1.247 or later     |
+| `latency-optimize`                         | Find where the time goes in your existing Claude API code and propose changes that reduce how long people wait                                                                                                                                    | v2.1.319 or later     |
+| `build-eval`                               | Build an eval set for your Claude-powered app                                                                                                                                                                                                     | v2.1.259 or later     |
+| `hillclimb`                                | Iteratively improve your app against an existing eval                                                                                                                                                                                             | v2.1.259 or later     |
+| `preserved-thinking-migration`             | Find the edits your integration makes to earlier turns, its system prompt, or its tool list that invalidate preserved thinking blocks, measure how much reasoning each one drops, and propose fixes one at a time, re-measuring after each change | v2.1.282 or later     |
+
+## Getting started
+
+### Create your first skill
+
+This example creates a skill that summarizes the uncommitted changes in your git repository and flags anything risky. It pulls the live diff into the prompt before Claude reads it, so the response is grounded in your actual working tree rather than what Claude can guess from open files. Claude loads the skill automatically when you ask about your changes, or you can invoke it directly with `/summarize-changes`.
+
+1
+
+Create the skill directory
+
+Create a directory for the skill in your personal skills folder. Personal skills are available across all your projects.
+
+```
+mkdir -p ~/.claude/skills/summarize-changes
+```
+
+2
+
+Write SKILL.md
+
+Every skill needs a `SKILL.md` file with two parts: YAML frontmatter between `---` markers that tells Claude when to use the skill, and markdown content with the instructions Claude follows when the skill runs. The directory name, or the frontmatter `name` when you set one, becomes the command you type, and the `description` helps Claude decide when to load the skill automatically.Save this to `~/.claude/skills/summarize-changes/SKILL.md`:
+
+```
+---
+description: Summarizes uncommitted changes and flags anything risky. Use when the user asks what changed, wants a commit message, or asks to review their diff.
+---
+
+## Current changes
+
+!`git diff HEAD`
+
+## Instructions
+
+Summarize the changes above in two or three bullet points, then list any risks you notice such as missing error handling, hardcoded values, or tests that need updating. If the diff is empty, say there are no uncommitted changes.
+```
+
+The ``!`git diff HEAD``` line uses dynamic context injection: Claude Code runs the command and replaces the line with its output before Claude sees the skill content, so the instructions arrive with the current diff already inlined.
+
+3
+
+Test the skill
+
+Open a git project, make a small edit to any file, and start Claude Code by running `claude`. You can test the skill two ways.**Let Claude invoke it automatically** by asking something that matches the description:
+
+```
+What did I change?
+```
+
+**Or invoke it directly** with the skill name:
+
+```
+/summarize-changes
+```
+
+Either way, Claude should respond with a short summary of your edit and a list of risks.
+
+## Choose where skills load
+
+Where you save a skill decides which sessions load it. Save it under your home directory to get it in every project, commit it to a repository to share it with everyone who works there, or distribute it through a plugin or managed settings to reach a whole team.
+
+| Location             | Path                                                                            | Loads in                                                                                                                                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Enterprise           | `.claude/skills/<skill-name>/SKILL.md` in the managed settings directory        | All users on machines where your organization deploys it                                                                                                                                                              |
+| Personal             | `~/.claude/skills/<skill-name>/SKILL.md`                                        | All your projects on this machine, but not Cowork or cloud sessions                                                                                                                                                   |
+| Project              | `.claude/skills/<skill-name>/SKILL.md`                                          | Sessions in this repository. For a project’s cloud threads, check which threads load it. Commit it so your team gets it too                                                                                           |
+| Nested               | `<subdir>/.claude/skills/<skill-name>/SKILL.md`                                 | Sessions started in or below `<subdir>`. A session started above it can load the skill once Claude works on files there. See monorepos and subdirectories. For a project’s cloud threads, check which threads load it |
+| Additional directory | `.claude/skills/<skill-name>/SKILL.md` in a directory you pass with `--add-dir` | That session. See directories outside the project                                                                                                                                                                     |
+| Plugin               | `<plugin>/skills/<skill-name>/SKILL.md`                                         | Wherever the plugin is enabled, as `/plugin-name:skill-name`                                                                                                                                                          |
+| claude.ai account    | Skills enabled for your claude.ai account                                       | Cowork sessions, cloud sessions, and terminal sessions where you sign in with that account. See Skills synced from claude.ai                                                                                          |
+
+Skill folders also follow these rules:
+
+*   **Symlinked folders**: a `<skill-name>` entry in the enterprise, personal, or project location can be a symlink to a directory elsewhere on disk. Claude Code reads `SKILL.md` from the target and loads the skill once even if several locations point at the same target. Plugin skills handle symlinks differently.
+*   **Reserved name `synced`**: don’t name a skill folder `synced`, in any capitalization. Claude Code uses `~/.claude/skills/synced/` for skills downloaded from claude.ai and skips a skill you author at that name in the enterprise, personal, and project locations.
+*   **Reserved name `anthropic-skills`**: outside a plugin, a skill folder or command file whose name is `anthropic-skills` or starts with `anthropic-skills:` doesn’t load. See Names reserved for synced skills.
+*   **Characters in the name**: outside a plugin, a skill folder doesn’t load when its name has a character such as a zero-width space or `<`. See Characters a skill name can’t hold.
+*   **Command files**: a Markdown file in `.claude/commands/` is the older format and still works. It supports the same frontmatter except `name` and `paths`. To find the name you type to invoke it, see How a skill gets its command name. Prefer a skill for new work, since skills also support supporting files.
+*   **Skill folder as a plugin**: add a `.claude-plugin/plugin.json` to a personal or project skill folder and Claude Code can load it as a plugin named `<name>@skills-dir` with its own agents, hooks, and MCP servers. In a project’s `.claude/skills/`, this requires accepting the workspace trust dialog first, and in either location it requires that your administrator hasn’t blocked skills-directory plugins.
+
+### Load skills in monorepos and subdirectories
+
+Claude Code loads project skills from `.claude/skills/` in the directory where you start it and in every parent directory up to the repository root, so starting in `packages/frontend/` still picks up skills defined at the root. When you move the session with `/cd` on v2.1.246 or later, Claude Code adds the new directory’s project skills. In a session running in a linked git worktree that you created with `--worktree` or `git worktree add`, Claude Code searches parent directories only up to the worktree root. On Claude Code v2.1.277 or later, when the worktree checkout has no `.claude/skills` directory at its root, Claude Code loads the main checkout’s project skills instead. See What worktrees share with the main checkout. Skills in a `.claude/skills/` directory below where you started don’t load at startup. They load the first time Claude reads or edits a file in that subdirectory and stay available for the rest of the session. Until then they don’t appear in the `/` menu and you can’t invoke them by name. To load them sooner, run `/add-dir` with the subdirectory’s path, which requires Claude Code v2.1.257 or later. For a worktree session that you start from the desktop app, see What worktrees share with the main checkout. When a nested skill’s directory name matches another skill’s name, both stay available. With a `deploy` skill at the repository root and another in `apps/web/.claude/skills/`:
+
+*   `/deploy` runs the root skill. Claude Code also lists the directory-qualified variants for Claude, with an instruction to invoke the one whose directory holds the files it’s working on, so the nested skill still applies to work in `apps/web/`.
+*   `/apps/web:deploy` runs the nested skill on its own. Its description names the directory it applies to.
+
+### Load skills from a directory outside the project
+
+When you add a directory with `--add-dir` or `/add-dir`, Claude Code loads the skills in that directory’s `.claude/skills/`, along with its `.claude/commands/` and `.claude/agents/`. Directories the Agent SDK adds through `additionalDirectories` in TypeScript or `add_dirs` in Python load the same way, because the SDK passes them as `--add-dir`. The `permissions.additionalDirectories` setting in `settings.json` grants file access only and loads none of these. Claude Code watches `.claude/skills/` in a directory you pass with `--add-dir` at launch, as Edit a skill during a session describes. It doesn’t watch the added directory’s `.claude/commands/` or `.claude/agents/`, so restart the session after changing a file there. These loads depend on the `project` setting source, which is on by default. A `strictPluginOnlyCustomization` policy, bare mode, and `--safe-mode` each restrict them further, as those pages describe. See Additional directories grant file access, not configuration for the full table of what an added directory loads, including `CLAUDE.md` and plugin settings.
+
+#### Run a same-named skill from an added directory
+
+An added directory’s skill gets a prefix when its folder name clashes with an enterprise, personal, or project skill, or one in a directory added earlier. To run it, type `/<prefix>:<skill-name>` at the Claude Code prompt. The `/` menu lists the skill under its prefixed name, and How a skill gets its command name describes where the prefix comes from. That name requires Claude Code v2.1.309 or later. For example, with `--add-dir ../cli` and a `verify` skill in both your project and `../cli`:
+
+*   `/verify` runs your project’s skill
+*   `/cli:verify` runs the skill from `../cli`
+
+### Resolve skills that share a name
+
+When two skills share a directory or file name, where each one came from decides which one `/name` runs. For a name set by the frontmatter `name` field, see How a skill gets its command name.
+
+| Same name in                                                                                    | Which one runs                                                                                                                                                                                                                                                  |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Two of enterprise, personal, and project                                                        | Enterprise over personal, and personal over project. With `deploy` in both `~/.claude/skills/` and the project’s `.claude/skills/`, `/deploy` runs the personal one                                                                                             |
+| Any of those locations and a bundled skill                                                      | Your skill, unless Claude Code reserves the name. A project `doctor` skill replaces `/doctor`, and the alias `/checkup` still runs the bundled skill. To confirm yours loaded in a local terminal session, look for it in `/skills`, which omits bundled skills |
+| Any of those locations and a built-in command                                                   | In a local terminal session, your skill replaces the built-in command, but not its aliases. A project `usage` skill replaces `/usage`, and the built-in alias `/cost` still runs the built-in command                                                           |
+| A skill and a file in `.claude/commands/`                                                       | The skill                                                                                                                                                                                                                                                       |
+| A skill or command of yours named `ship`, `ship-local`, or `steward`                            | Where `/ship` is available, the bundled `/ship` or `/steward`. Claude Code doesn’t load yours                                                                                                                                                                   |
+| A project-root skill and a nested skill                                                         | Both load. See monorepos and subdirectories                                                                                                                                                                                                                     |
+| An enterprise, personal, or project skill and a skill in an added directory outside the project | The enterprise, personal, or project skill, while the added directory’s skill runs under a prefixed name. See run a same-named skill from an added directory                                                                                                    |
+| Two added directories outside the project                                                       | The skill from the directory added first, in `--add-dir` or `/add-dir` order. The other runs under a prefixed name                                                                                                                                              |
+| A plugin skill and a skill at any of the locations above                                        | Both load, because plugin skills are namespaced as `/plugin-name:skill-name`                                                                                                                                                                                    |
+| Any of the above and the short name of a skill synced from your claude.ai account               | The other skill or command. The synced skill is then listed and runs only under its full name. See When a synced skill name matches another command                                                                                                             |
+
+### Use skills in Cowork and cloud sessions
+
+Cowork sessions and cloud sessions, including cloud scheduled tasks, don’t read `~/.claude/skills/` on your machine. Both interactive and scheduled Cowork sessions load the skills enabled for your claude.ai account, synced at session start. Manage those skills at claude.ai/customize/skills/yours. If a skill exists only in `~/.claude/skills/` on your machine, Claude Code reports that the skill was not found when a cloud scheduled task invokes it. This happens because each run starts as a fresh cloud session. To make a personal skill available in these sessions:
+
+*   For Cowork sessions, cloud sessions, and cloud threads in a project, enable the skill for your claude.ai account. Some sessions in a self-hosted environment don’t load your account’s skills.
+*   For cloud sessions, you can instead commit the skill to the repository’s `.claude/skills/`. For a project, check which threads load it. Plugins enabled only in your user settings don’t load in cloud sessions.
+
+Desktop scheduled tasks run locally on your machine, so they do load `~/.claude/skills/`.
+
+### Skills synced from claude.ai
+
+This section applies to you if you use Cowork or cloud sessions, or sign in to Claude Code in your terminal with a claude.ai account. In those sessions, Claude Code loads the skills enabled for your claude.ai account, with no setup on your part, as Where synced skills load describes. Those skills include the ones you create or turn on in your claude.ai settings, skills your organization provides there, and Anthropic’s built-in skills such as `pdf` and `xlsx`. Claude Code downloads a synced skill from your account rather than reading a file you wrote on the machine where the session runs, so it applies rules to synced skills that don’t apply to the skills you store in the skills locations.
+
+#### Where synced skills load
+
+In a Cowork or cloud session, Claude Code loads the skills enabled for your claude.ai account, and Skills in Cowork and cloud sessions says how to choose which skills those sessions get. In your terminal, Claude Code syncs those skills in sessions where you sign in with your claude.ai account. When the session starts, Claude Code downloads your account’s skills into `~/.claude/skills/synced/` in the background, then checks claude.ai for changes while the session runs. When a check finds that a skill was added, edited, or turned off on claude.ai, Claude Code adds, updates, or removes it in the running session without a restart. Syncing in terminal sessions requires Claude Code v2.1.273 or later. The checks run less often while the session is idle:
+
+*   **While you or Claude work in the session**: a check runs about every 10 minutes.
+*   **While the session is idle**: a check runs about every 40 minutes. When you type in the session again, Claude Code checks within a few minutes if the last check was more than 10 minutes ago.
+
+The sync never delays startup, because Claude waits for a skill’s download only when it invokes that skill. A short non-interactive run can therefore finish before a newly added skill downloads, in which case a later session downloads it. To make a non-interactive run download your skills and wait for the list before it answers the prompt, set `CLAUDE_CODE_SYNC_SKILLS` to `1`. Before v2.1.273, terminal sessions downloaded them only in a `-p` run with this variable set. To sync without `CLAUDE_CODE_SYNC_SKILLS`, a terminal session must fetch feature flags and have a claude.ai `/login`. That automatic sync is off when a profile or federation credential ranks above your login or you set `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, or `apiKeyHelper`. With or without `CLAUDE_CODE_SYNC_SKILLS`, terminal sessions that don’t sync include:
+
+*   A session with only `CLAUDE_CODE_OAUTH_TOKEN` and no account in `~/.claude.json`, or with no claude.ai credential, such as one with only an API key
+*   A Claude apps gateway session, one on a third-party provider such as Amazon Bedrock, or one where you set `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`
+*   A session in bare mode or one you start with 
+
+... [Content truncated]

@@ -71,7 +71,7 @@ Current state:
 | `symlink-engine.test.cjs` | `symlink-engine.cjs` against throwaway project roots |
 | `doctor-symlink-contract.test.cjs` | Checks the `/doctor:symlink` router, workflows and presentation against each other and the engine |
 
-The freshness panel suite lives at `.skilled/skills/system-skill-advisor/runtime/tests/doctor/skill-graph-freshness-panel.vitest.ts` because it runs on the advisor runtime's vitest.
+The freshness panel suite lives at `.skilled/skills/system-skilled-advisor/runtime/tests/doctor/skill-graph-freshness-panel.vitest.ts` because it runs on the advisor runtime's vitest.
 
 Naming decides which runner picks a file up: `*.test.cjs` runs under `node --test`, `test_*.py` under `unittest`, and `*.test.sh` under bash. Bash suites print `PASS:` and `FAIL:` lines, end with a `Results:` line and exit non-zero on any failure. They run on macOS bash 3.2 and on Linux.
 
@@ -85,7 +85,7 @@ Run from the repository root:
 bash .skilled/commands/doctor/scripts/tests/run-all.sh
 ```
 
-Expected result: `[run-all] N suite(s) passed, 0 failed` and exit `0`. Exit `2` means a required tool is missing: `node`, `python3` with PyYAML, or the advisor runtime's dependencies (`npm --prefix .skilled/skills/system-skill-advisor/runtime ci`).
+Expected result: `[run-all] N suite(s) passed, 0 failed` and exit `0`. Exit `2` means a required tool is missing: `node`, `python3` with PyYAML, or the advisor runtime's dependencies (`npm --prefix .skilled/skills/system-skilled-advisor/runtime ci`).
 
 Run one suite on its own:
 

@@ -9,7 +9,7 @@ trigger_phrases:
   - "manual save triggers"
 importance_tier: normal
 contextType: implementation
-version: 1.6.3.0
+version: 1.6.4.0
 ---
 
 # Trigger Configuration - Keywords and Manual Save Settings
@@ -369,7 +369,7 @@ Before deploying custom triggers:
 - [generate-context.ts](../../runtime/cli/continuity/generate-context.ts) - Context generation script
 
 ### Related Skills
-- `system-skill-advisor` - Skill routing over its own advisor metadata
+- `system-skilled-advisor` - Skill routing over its own advisor metadata
 
 ---
 

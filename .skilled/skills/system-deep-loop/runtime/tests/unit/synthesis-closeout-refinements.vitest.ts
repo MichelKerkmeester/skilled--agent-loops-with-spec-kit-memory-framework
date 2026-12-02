@@ -120,7 +120,7 @@ describe('synthesis-closeout refinement counting', () => {
       id: 'R1-P1-001',
       title: 'Offer handler returns before attaching the command',
       severity: 'P1',
-      file: '.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts:120',
+      file: '.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts:120',
       dimension: 'correctness',
     };
     const refinement = {
@@ -135,7 +135,7 @@ describe('synthesis-closeout refinement counting', () => {
       findingId: 'R2-P1-001',
       title: 'Subprocess cleanup loses its child process',
       severity: 'P1',
-      file: '.skilled/skills/system-skill-advisor/runtime/lib/subprocess.ts:200',
+      file: '.skilled/skills/system-skilled-advisor/runtime/lib/subprocess.ts:200',
       status: 'active',
     };
 

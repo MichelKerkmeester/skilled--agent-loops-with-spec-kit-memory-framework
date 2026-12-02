@@ -1,0 +1,616 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**26** Branches**260** Tags
+
+Open more actions menu
+
+## Latest commit
+
+T Mohan Aditya
+
+and
+
+adityajai119
+
+fix(cmd): reject label selectors with blank key or value (#4436)
+
+Open commit detailssuccess
+
+Dec 1, 2026
+
+a54dd89 · Dec 1, 2026
+
+## History
+
+2,285 Commits
+
+Open commit details
+
+2,285 Commits
+
+## Folders and files
+
+| Name              | Name              | Last commit message                                                      | Last commit date |
+| ----------------- | ----------------- | ------------------------------------------------------------------------ | ---------------- |
+| .github           | .github           | chore(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (#4429)           | Nov 28, 2026     |
+| .semaphore        | .semaphore        | init drop                                                                | Jan 25, 2019     |
+| assets            | assets            | Rel v0.50.8 (#3457)                                                      | Jul 15, 2025     |
+| change\_logs      | change\_logs      | release notes (#3767)                                                    | Jan 11, 2026     |
+| cmd               | cmd               | fix(client): report the K9s version in the Kubernetes User-Agent (#4300) | Nov 12, 2026     |
+| internal          | internal          | fix(cmd): reject label selectors with blank key or value (#4436)         | Dec 1, 2026      |
+| jumps             | jumps             | fix(jumps): implement client-side field selector for persistent volum…   | Aug 7, 2026      |
+| plugins           | plugins           | docs: fix typos in scale-daemonsets plugin comment (#4389)               | Nov 16, 2026     |
+| skins             | skins             | feat(skins): add 911 (992.2) Precision Night Cockpit skin (#4426)        | Nov 28, 2026     |
+| snap              | snap              | release notes (#3767)                                                    | Jan 11, 2026     |
+| testdata/aliases  | testdata/aliases  | Rel v0.40.9 (#3205)                                                      | Mar 15, 2025     |
+| .codebeatsettings | .codebeatsettings | clean up Makefile                                                        | Jan 11, 2020     |
+| .dockerignore     | .dockerignore     | bug fixes + maintenance items                                            | Jul 12, 2019     |
+| .gitignore        | .gitignore        | Rel v0.50.6 (#3338)                                                      | May 12, 2025     |
+| .golangci.yml     | .golangci.yml     | fix(lint): update golangci-lint version to v2.13 (#4197)                 | Sep 14, 2026     |
+| .goreleaser.yml   | .goreleaser.yml   | Rel v0.50.9 (#3461)                                                      | Jul 19, 2025     |
+| .travis.yml       | .travis.yml       | Release v0.32.6 (#2955)                                                  | Nov 10, 2024     |
+| CNAME             | CNAME             | Update CNAME                                                             | Feb 2, 2020      |
+| COPYING           | COPYING           | fix broken LICENSE file                                                  | Jan 14, 2020     |
+| Dockerfile        | Dockerfile        | chore(deps): bump golang from 1.27.3-alpine3.24 to 1.27.4-alpine3.24 (#… | Nov 28, 2026     |
+| LICENSE           | LICENSE           | fix broken LICENSE file                                                  | Jan 14, 2020     |
+| Makefile          | Makefile          | fix(docker): tag release images with both the version and latest (#4369) | Nov 8, 2026      |
+| README.md         | README.md         | docs: remove top-level noIcons from README config example (#4433)        | Dec 1, 2026      |
+| go.mod            | go.mod            | chore(deps): bump the anchore group with 2 updates (#4431)               | Nov 28, 2026     |
+| go.sum            | go.sum            | chore(deps): bump the anchore group with 2 updates (#4431)               | Nov 28, 2026     |
+| main.go           | main.go           | Rel v0.50.16 (#3633)                                                     | Oct 19, 2025     |
+|                   |                   |                                                                          |                  |
+
+## Repository files navigation
+
+## K9s - Kubernetes CLI To Manage Your Clusters In Style!
+
+K9s provides a terminal UI to interact with your Kubernetes clusters. The aim of this project is to make it easier to navigate, observe and manage your applications in the wild. K9s continually watches Kubernetes for changes and offers subsequent commands to interact with your observed resources.
+
+* * *
+
+## Note...
+
+K9s is not pimped out by a big corporation with deep pockets. It is a complex OSS project that demands a lot of my time to maintain and support. K9s will always remain OSS and therefore free! That said, if you feel k9s makes your day to day Kubernetes journey a tad brighter, saves you time and makes you more productive, please consider sponsoring us! Your donations will go a long way in keeping our servers lights on and beers in our fridge!
+
+**Thank you!**
+
+* * *
+
+* * *
+
+## Screenshots
+
+1.  Pods
+2.  Logs
+3.  Deployments
+
+* * *
+
+## Demo Videos/Recordings
+
+*   K9s v0.40.0 -Column Blow- Sneak peek
+*   K9s v0.31.0 Configs+Sneak peek
+*   K9s v0.30.0 Sneak peek
+*   Vulnerability Scans
+*   K9s v0.29.0
+*   K9s v0.21.3
+*   K9s v0.19.X
+*   K9s v0.18.0
+*   K9s v0.17.0
+*   K9s Pulses
+*   K9s v0.15.1
+*   K9s v0.13.0
+*   K9s v0.9.0
+*   K9s v0.7.0 Features
+*   K9s v0 Demo
+
+* * *
+
+## Documentation
+
+Please refer to our K9s documentation site for installation, usage, customization and tips.
+
+* * *
+
+## Slack Channel
+
+Wanna discuss K9s features with your fellow `K9sers` or simply show your support for this tool?
+
+*   Channel: K9sersSlack
+*   Invite: K9slackers Invite
+
+* * *
+
+## Installation
+
+K9s is available on Linux, macOS and Windows platforms. Binaries for Linux, Windows and Mac are available as tarballs in the release page.
+
+*   Via Homebrew for macOS or Linux
+
+    brew install derailed/k9s/k9s
+
+
+*   Via MacPorts
+
+    sudo port install k9s
+
+
+*   Via snap for Linux
+
+    snap install k9s --devmode
+
+
+*   On Arch Linux
+
+    pacman -S k9s
+
+
+*   On OpenSUSE Linux distribution
+
+    zypper install k9s
+
+
+*   On FreeBSD
+
+    pkg install k9s
+
+
+*   On Ubuntu
+
+    wget https://github.com/derailed/k9s/releases/latest/download/k9s_linux_amd64.deb && sudo apt install ./k9s_linux_amd64.deb && rm k9s_linux_amd64.deb
+
+
+*   On Fedora (42+)
+
+    dnf install k9s
+
+
+*   Via Winget for Windows
+
+    winget install k9s
+
+
+*   Via Scoop for Windows
+
+    scoop install k9s
+
+
+*   Via Chocolatey for Windows
+
+    choco install k9s
+
+
+*   Via a GO install
+
+    # NOTE: The dev version will be in effect!
+    go install github.com/derailed/k9s@latest
+
+
+*   Via Webi for Linux and macOS
+
+    curl -sS https://webinstall.dev/k9s | bash
+
+
+*   Via pkgx for Linux and macOS
+
+    pkgx k9s
+
+
+*   Via gah for Linux and macOS
+
+    gah install k9s
+
+
+*   Via Webi for Windows
+
+    curl.exe -A MS https://webinstall.dev/k9s | powershell
+
+
+*   As a Docker Desktop Extension (for the Docker Desktop built in Kubernetes Server)
+
+    docker extension install spurin/k9s-dd-extension:latest
+
+* * *
+
+## Building From Source
+
+K9s is currently using GO v1.23.X or above. In order to build K9s from source you must:
+
+1.  Clone the repo
+
+2.  Build and run the executable
+
+    make build && ./execs/k9s
+
+* * *
+
+## Running with Docker
+
+### Running the official Docker image
+
+You can run k9s as a Docker container by mounting your `KUBECONFIG`:
+
+docker run --rm -it -v $KUBECONFIG:/root/.kube/config derailed/k9s
+
+ 
+
+For default path it would be:
+
+docker run --rm -it -v ~/.kube/config:/root/.kube/config derailed/k9s
+
+ 
+
+### Building your own Docker image
+
+You can build your own Docker image of k9s from the Dockerfile with the following:
+
+docker build -t k9s-docker:v0.0.1 .
+
+ 
+
+You can get the latest stable `kubectl` version and pass it to the `docker build` command with the `--build-arg` option. You can use the `--build-arg` option to pass any valid `kubectl` version (like `v1.18.0` or `v1.19.1`).
+
+KUBECTL_VERSION=$(make kubectl-stable-version 2>/dev/null)
+docker build --build-arg KUBECTL_VERSION=${KUBECTL_VERSION} -t k9s-docker:0.1 .
+
+ 
+
+Run your container:
+
+docker run --rm -it -v ~/.kube/config:/root/.kube/config k9s-docker:0.1
+
+ 
+
+#### Building a multi-platform image
+
+The `make imgx` target builds for `linux/amd64` and `linux/arm64` via Docker buildx. Both `imgx` and `pushx` always tag the image with `latest` *and* the explicit `VERSION` in the same build, so a release can be pinned to a specific tag instead of only `latest`:
+
+make imgx
+
+ 
+
+Cross-architecture builds rely on QEMU emulation. Docker Desktop includes this out of the box. On a plain Docker Engine install, see the buildx multi-platform docs for enabling emulation.
+
+Override the defaults with `BUILD_PLATFORMS`, `IMG_NAME` and `VERSION`:
+
+make imgx BUILD_PLATFORMS=linux/amd64,linux/arm64 IMG_NAME=your-org/k9s VERSION=v0.0.1
+
+ 
+
+* * *
+
+## PreFlight Checks
+
+*   K9s uses 256 colors terminal mode. On \`Nix system make sure TERM is set accordingly.
+
+    export TERM=xterm-256color
+
+
+*   In order to issue resource edit commands make sure your EDITOR and KUBE\_EDITOR env vars are set.
+
+    # Kubectl edit command will use this env var.
+    export KUBE_EDITOR=my_fav_editor
+
+
+*   K9s prefers recent kubernetes versions ie 1.28+
+
+* * *
+
+## K8S Compatibility Matrix
+
+| k9s                | k8s client |
+| ------------------ | ---------- |
+| \>= v0.27.0        | 1.26.1     |
+| v0.26.7 - v0.26.6  | 1.25.3     |
+| v0.26.5 - v0.26.4  | 1.25.1     |
+| v0.26.3 - v0.26.1  | 1.24.3     |
+| v0.26.0 - v0.25.19 | 1.24.2     |
+| v0.25.18 - v0.25.3 | 1.22.3     |
+| v0.25.2 - v0.25.0  | 1.22.0     |
+| <= v0.24           | 1.21.3     |
+
+
+
+* * *
+
+## The Command Line
+
+# List current version
+k9s version
+
+# To get info about K9s runtime (logs, configs, etc..)
+k9s info
+
+# List all available CLI options
+k9s help
+
+# To run K9s in a given namespace
+k9s -n mycoolns
+
+# Start K9s in an existing KubeConfig context
+k9s --context coolCtx
+
+# Start K9s in readonly mode - with all cluster modification commands disabled
+k9s --readonly
+
+ 
+
+## Logs And Debug Logs
+
+Given the nature of the ui k9s does produce logs to a specific location. To view the logs and turn on debug mode, use the following commands:
+
+# Find out where the logs are stored
+k9s info
+
+ 
+
+```
+ ____  __.________
+|    |/ _/   __   \______
+|      < \____    /  ___/
+|    |  \   /    /\___ \
+|____|__ \ /____//____  >
+        \/            \/
+
+Version:           vX.Y.Z
+Config:            /Users/fernand/.config/k9s/config.yaml
+Logs:              /Users/fernand/.local/state/k9s/k9s.log
+Dumps dir:         /Users/fernand/.local/state/k9s/screen-dumps
+Benchmarks dir:    /Users/fernand/.local/state/k9s/benchmarks
+Skins dir:         /Users/fernand/.local/share/k9s/skins
+Contexts dir:      /Users/fernand/.local/share/k9s/clusters
+Custom views file: /Users/fernand/.local/share/k9s/views.yaml
+Plugins file:      /Users/fernand/.local/share/k9s/plugins.yaml
+Hotkeys file:      /Users/fernand/.local/share/k9s/hotkeys.yaml
+Alias file:        /Users/fernand/.local/share/k9s/aliases.yaml
+```
+
+ 
+
+### View K9s logs
+
+tail -f /Users/fernand/.local/data/k9s/k9s.log
+
+ 
+
+### Start K9s in debug mode
+
+k9s -l debug
+
+ 
+
+### Customize logs destination
+
+You can override the default log file destination either with the `--logFile` argument:
+
+k9s --logFile /tmp/k9s.log
+less /tmp/k9s.log
+
+ 
+
+Or through the `K9S_LOGS_DIR` environment variable:
+
+K9S_LOGS_DIR=/var/log k9s
+less /var/log/k9s.log
+
+ 
+
+## Key Bindings
+
+K9s uses aliases to navigate most K8s resources.
+
+| Action                                                                          | Command                         | Comment                                                                          |
+| ------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| Show active keyboard mnemonics and help                                         | `?`                             |                                                                                  |
+| Show all available resource alias                                               | `ctrl-a`                        |                                                                                  |
+| To bail out of K9s                                                              | `:quit`, `:q`, `ctrl-c`         |                                                                                  |
+| To go up/back to the previous view                                              | `esc`                           | If you have crumbs on, this will go to the previous one                          |
+| View a Kubernetes resource using singular/plural or short-name                  | `:`pod⏎                         | accepts singular, plural, short-name or alias ie pod or pods                     |
+| View a Kubernetes resource in a given namespace                                 | `:`pod ns-x⏎                    |                                                                                  |
+| View filtered pods (New v0.30.0!)                                               | `:`pod /fred⏎                   | View all pods filtered by fred                                                   |
+| View fuzzy-filtered pods                                                        | `:`pod ns-x -f fred⏎            | Use `-f` without `/` in command mode. Omit the namespace to use the current one. |
+| View labeled pods (New v0.30.0!)                                                | `:`pod app=fred,env=dev⏎        | View all pods with labels matching app=fred and env=dev                          |
+| View pods in a given context (New v0.30.0!)                                     | `:`pod @ctx1⏎                   | View all pods in context ctx1. Switches out your current k9s context!            |
+| Filter out a resource view given a filter                                       | `/`filter⏎                      | Regex2 supported ie \`fred                                                       |
+| Inverse regex filter                                                            | `/`! filter⏎                    | Keep everything that *doesn't* match.                                            |
+| Filter resource view by labels                                                  | `/`-l label-selector⏎           |                                                                                  |
+| Fuzzy find a resource given a filter                                            | `/`-f filter⏎                   |                                                                                  |
+| Bails out of view/command/filter mode                                           | `<esc>`                         |                                                                                  |
+| To view and switch to another Kubernetes context (Pod view)                     | `:`ctx⏎                         |                                                                                  |
+| To view and switch directly to another Kubernetes context (Last used view)      | `:`ctx context-name⏎            |                                                                                  |
+| To view and switch to another Kubernetes namespace                              | `:`ns⏎                          |                                                                                  |
+| To switch back to the last active command (like how "cd -" works)               | `-`                             | Navigation that adds breadcrumbs to the bottom are not commands                  |
+| To go back and forward through the command history                              | back: `[`, forward: `]`         | Same as above                                                                    |
+| To view all saved resources                                                     | `:`screendump or sd⏎            |                                                                                  |
+| To delete a resource (TAB and ENTER to confirm)                                 | `ctrl-d`                        |                                                                                  |
+| To kill a resource (no confirmation dialog, equivalent to kubectl delete --now) | `ctrl-k`                        |                                                                                  |
+| Launch pulses view                                                              | `:`pulses or pu⏎                |                                                                                  |
+| Launch XRay view                                                                | `:`xray RESOURCE \[NAMESPACE\]⏎ | RESOURCE can be one of po, svc, dp, rs, sts, ds, NAMESPACE is optional           |
+| Launch Popeye view                                                              | `:`popeye or pop⏎               | See popeye                                                                       |
+| Mark resource                                                                   | `space`                         |                                                                                  |
+| Mark range of resources                                                         | `ctrl-space`                    |                                                                                  |
+| Clear all marks                                                                 | `ctrl-\`                        |                                                                                  |
+| Save resources to file                                                          | `ctrl-s`                        |                                                                                  |
+| Toggle faults/error display                                                     | `ctrl-z`                        |                                                                                  |
+| Toggle wide columns                                                             | `ctrl-w`                        |                                                                                  |
+| Toggle header                                                                   | `ctrl-e`                        |                                                                                  |
+| Toggle breadcrumbs                                                              | `ctrl-g`                        |                                                                                  |
+| Move selected column left                                                       | `shift-left arrow`              |                                                                                  |
+| Move selected column right                                                      | `shift-right arrow`             |                                                                                  |
+| Sort by selected column                                                         | `shift-o`                       |                                                                                  |
+| Sort by Name                                                                    | `shift-n`                       |                                                                                  |
+| Sort by Age                                                                     | `shift-a`                       |                                                                                  |
+| Sort by Namespace                                                               | `shift-p`                       | Only when viewing all namespaces                                                 |
+| Sort by Status                                                                  | `shift-s`                       |                                                                                  |
+| Copy resource name                                                              | `c`                             |                                                                                  |
+| Copy namespace                                                                  | `n`                             |                                                                                  |
+| View YAML                                                                       | `y`                             |                                                                                  |
+| View logs                                                                       | `l`                             | Resource specific                                                                |
+| View previous logs                                                              | `p`                             | Resource specific                                                                |
+| Shell into container                                                            | `s`                             | Pods only                                                                        |
+| Attach to container                                                             | `a`                             | Pods only                                                                        |
+| Describe resource                                                               | `d`                             |                                                                                  |
+| Edit resource                                                                   | `e`                             | Not available in read-only mode                                                  |
+| Show port-forwards                                                              | `f`                             | Pods/Services/Containers                                                         |
+| Port forward                                                                    | `shift-f`                       | Pods/Services/Containers                                                         |
+| Warp to namespace                                                               | `w`                             | When namespace column is available                                               |
+| Jump to owner                                                                   | `shift-j`                       | When resource has an owner                                                       |
+| Use/switch namespace                                                            | `u`                             | Namespace view                                                                   |
+| UsedBy (show resources using this)                                              | `u`                             | ServiceAccounts/PVCs/Secrets/ConfigMaps                                          |
+| Benchmark (run/stop)                                                            | `b`                             | Services/Port-forwards                                                           |
+| Toggle text wrap                                                                | `w`                             | Log view                                                                         |
+| Toggle timestamp                                                                | `t`                             | Log view                                                                         |
+| Toggle fullscreen                                                               | `f`                             | Log/YAML/Details view                                                            |
+| Refresh/reload view                                                             | `ctrl-r`                        |                                                                                  |
+| Trigger (CronJob)                                                               | `t`                             | CronJob view                                                                     |
+| Cordon/Uncordon node                                                            | `u`                             | Node view                                                                        |
+| Drain node                                                                      | `r`                             | Node view                                                                        |
+| Restart resource                                                                | `r`                             | Deployments/DaemonSets/StatefulSets                                              |
+| Rollback resource                                                               | `ctrl-l`                        | ReplicaSets                                                                      |
+| View ReplicaSets                                                                | `z`                             | Deployment view                                                                  |
+
+
+
+* * *
+
+## K9s Configuration
+
+K9s keeps its configurations as YAML files inside of a `k9s` directory and the location depends on your operating system. K9s leverages XDG to load its various configurations files. For information on the default locations for your OS please see this link. If you are still confused a quick `k9s info` will reveal where k9s is loading its configurations from. Alternatively, you can set `K9S_CONFIG_DIR` to tell K9s the directory location to pull its configurations from.
+
+| Unix            | macOS                               | Windows              |
+| --------------- | ----------------------------------- | -------------------- |
+| `~/.config/k9s` | `~/Library/Application Support/k9s` | `%LOCALAPPDATA%\k9s` |
+
+
+
+> NOTE: This is still in flux and will change while in pre-release stage!
+
+You can now override the context portForward default address configuration by setting an env variable that can override all clusters portForward local address using `K9S_DEFAULT_PF_ADDRESS=a.b.c.d`
+
+Clipboard behavior can also be controlled via environment variables:
+
+*   `K9S_CLIPBOARD=auto|native|osc52` (default `auto`)
+
+    *   `auto`: try native clipboard utilities first, then fall back to OSC52 when available.
+    *   `native`: only use native clipboard utilities (xclip/xsel/wl-clipboard/etc).
+    *   `osc52`: force OSC52 clipboard writes.
+*   `K9S_OSC52_MAX=<encoded-bytes>` sets the maximum allowed OSC52 payload size before k9s rejects the copy operation. Default is `74994`.
+
+    # $XDG_CONFIG_HOME/k9s/config.yaml
+    k9s:
+      # Enable periodic refresh of resource browser windows. Default false
+      liveViewAutoRefresh: false
+      # !!New!! v0.50.8...
+      # Extends the list of supported GPU vendors. The key is the vendor name, the value must correspond to k8s resource driver designation.
+      # Default known GPU vendors:
+      # nvidia: nvidia.com/gpu
+        # nvidia-shared: nvidia.com/gpu.shared
+        # amd: amd.com/gpu
+        # intel: gpu.intel.com/i915
+      gpuVendors:
+        bozo: bozo/gpu  # extends the gpu vendor and add "bozo"
+      # The path to screen dump. Default: '%temp_dir%/k9s-screens-%username%' (k9s info)
+      screenDumpDir: /tmp/dumps
+      # Represents ui poll intervals in seconds. Default 2.0 secs. Minimum value is 2.0 - values below will be capped to the minimum.
+      refreshRate: 2
+      # Overrides the default k8s api server requests timeout. Defaults 120s
+      apiServerTimeout: 15s
+      # Number of retries once the connection to the api-server is lost. Default 15.
+      maxConnRetry: 5
+      # Indicates whether modification commands like delete/kill/edit are disabled. Default is false
+      readOnly: false
+      # This setting allows users to specify the default view, but it is not set by default.
+      defaultView: ""
+      # Toggles whether k9s should exit when CTRL-C is pressed. When set to true, you will need to exit k9s via the :quit command. Default is false.
+      noExitOnCtrlC: false
+      #UI settings
+      ui:
+        # Enable mouse support. Default false
+        enableMouse: false
+        # Set to true to hide K9s header. Default false
+        headless: false
+        # Set to true to hide the K9S logo Default false
+        logoless: false
+        # Set to true to hide K9s crumbs. Default false
+        crumbsless: false
+        # Set to true to suppress the K9s splash screen on start. Default false. Note that for larger clusters or higher latency connections, there may be no resources visible initially until local caches have finished populating.
+        splashless: false
+        # Toggles icons display as not all terminal support these chars. Default: true
+        noIcons: false
+        # Toggles reactive UI. This option provide for watching on disk artifacts changes and update the UI live Defaults to false.
+        reactive: false
+        # By default all contexts will use the dracula skin unless explicitly overridden in the context config file.
+        skin: dracula # => assumes the file skins/dracula.yaml is present in the  $XDG_DATA_HOME/k9s/skins directory. Can be overridden with K9S_SKIN.
+        # Replaces the K9s header logo with custom ascii art. Can be overridden per context.
+        logo: |
+          MY
+          K9S
+        # Convert dark skins to light, or vice versa, preserving hue. Default: false
+        invert: false
+        # Allows to set certain views default fullscreen mode. (yaml, helm history, describe, value_extender, details, logs) Default false
+        defaultsToFullScreen: false
+        # Show full resource GVR (Group/Version/Resource) vs just R. Default: false.
+        useFullGVRTitle: false
+      # Toggles whether k9s should check for the latest revision from the GitHub repository releases. Default is false.
+      skipLatestRevCheck: false
+      # Logs configuration
+      logger:
+        # Defines the number of lines to return. Default 100
+        tail: 200
+        # Defines the total number of log lines to allow in the view. Default 1000
+        buffer: 500
+        # Represents how far to go back in the log timeline in seconds. Setting to -1 will tail logs. Default is -1.
+        sinceSeconds: 300 # => tail the last 5 mins.
+        # Toggles log line wrap. Default false
+        textWrap: false
+        # Autoscroll in logs will be disabled. Default is false.
+        disableAutoscroll: false
+        # Enable column locking when autoscroll is enabled. Default is false.
+        columnLock: false
+        # Toggles log line timestamp info. Default false
+        showTime: false
+        # Sets the internal log channel buffer size. Increase when log lines are dropped under high throughput. Default 50
+        logBufferSize: 100
+      # Provide shell pod customization when nodeShell feature gate is enabled!
+      shellPod:
+        # The shell pod image to use.
+        image: killerAdmin
+        # The namespace to launch to shell pod into.
+        namespace: default
+        # The resource limit to set on the shell pod.
+        limits:
+          cpu: 100m
+          memory: 100Mi
+        # Enable TTY
+        tty: true
+        hostPathVolume:
+        - name: docker-socket
+          # Mount the Docker socket into the shell pod
+          mountPath: /var/run/docker.sock
+          # The path on the host to mount
+          hostPath: /var/run/docker.sock
+          readOnly: true
+
+* * *
+
+## Popeye Configuration
+
+K9s has integration with Popeye, which is a Kubernetes cluster sanitizer. Popeye itself uses a configuration called `spinach.yml`, but when integrating with K9s the cluster-specific file should be name `$XDG_CONFIG_HOME/share/k9s/clusters/clusterX/contextY/spinach.yml`. This allows you to have a different spinach config per cluster.
+
+* * *
+
+## Node Shell
+
+By enabling the nodeShell feature gate on a given cluster, K9s allows you to shell into your cluster nodes. Once enabled, you will have a new `s` for `
+
+... [Content truncated]

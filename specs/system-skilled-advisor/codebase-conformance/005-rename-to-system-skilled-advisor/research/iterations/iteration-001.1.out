@@ -1,0 +1,5 @@
+## Iteration 1 — Status: error
+
+The initial draft exists at [iteration-001.md](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-001.md). A patch then failed because its expected text did not match the file. I stopped under the repository’s **HALT** rule for patch-target mismatches.
+
+The iteration delta was not created, the append gateway was not called, and the required three-artifact contract is therefore unmet. The draft’s inventory and conclusions are unverified as a completed iteration. The dispatcher should treat this run as incomplete.

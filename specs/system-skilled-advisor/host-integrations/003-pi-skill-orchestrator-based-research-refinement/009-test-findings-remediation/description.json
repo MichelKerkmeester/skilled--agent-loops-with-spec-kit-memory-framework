@@ -1,0 +1,24 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/host-integrations/003-pi-skill-orchestrator-based-research-refinement/009-test-findings-remediation",
+  "description": "Phase 8 ran the advisor scenarios inside five CLIs",
+  "keywords": [
+    "phase",
+    "ran",
+    "advisor",
+    "scenarios",
+    "inside",
+    "five",
+    "clis"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.350Z",
+  "specId": "009",
+  "folderSlug": "test-findings-remediation",
+  "parentChain": [
+    "system-skilled-advisor",
+    "host-integrations",
+    "003-pi-skill-orchestrator-based-research-refinement"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

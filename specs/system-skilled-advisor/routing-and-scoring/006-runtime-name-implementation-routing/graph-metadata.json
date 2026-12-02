@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/006-runtime-name-implementation-routing",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/006-runtime-name-implementation-routing",
+  "parent_id": "system-skilled-advisor/routing-and-scoring",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "runtime name implementation routing",
+      "route implementation prompts that name a runtime surface",
+      "executor alias hook surface",
+      "runtime name implementation routing plan",
+      "runtime name implementation routing tasks",
+      "runtime name implementation routing acceptance criteria",
+      "034-runtime-name-implementation-routing operator decisions",
+      "runtime name implementation routing implementation summary"
+    ],
+    "key_topics": [
+      "runtime",
+      "name",
+      "implementation",
+      "routing",
+      "route",
+      "prompts",
+      "surface",
+      "executor",
+      "alias",
+      "hook",
+      "plan",
+      "tasks"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md",
+      ".skilled/skills/sk-code/SKILL.md",
+      ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+      ".skilled/skills/sk-code/sk-code-skilled/references/shared/code-organization/directory-and-test-conventions.md",
+      "templates/addons/acceptance-criteria.md.tmpl"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-code/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md.tmpl",
+        "kind": "file",
+        "path": ".skilled/skills/system-spec-kit/templates/addons/acceptance-criteria.md.tmpl",
+        "source": "derived"
+      },
+      {
+        "name": "directory-and-test-conventions.md",
+        "kind": "doc",
+        "path": ".skilled/skills/sk-code/sk-code-skilled/references/shared/code-organization/directory-and-test-conventions.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code Stop",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Post",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Stop",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Known Limitations",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The executor-delegation resolver treats any bare executor alias as a hand-off, so \"Make the Claude Code Stop hook return a block\" routes to `cli-claude-code` at confidence 0.95 and caps `sk-code` below it",
+    "created_at": "2026-11-08T16:20:14Z",
+    "last_save_at": "2026-11-29T20:03:25.733Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:fd486afebfcaf36f6284a9b9d51c99216921665e83884ac3494796a96ee043d2",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "3a7e92d5c0f9023b00022545ccfcdcdb861f5811fe0dc49f172636522ff4ffbc",
+      "plan.md": "fda2c1ac6330bb32ff97a69f76d69ca70226812aa885ca7906d56fa7802092e2",
+      "tasks.md": "3bf47ef7ad52116f206085b771c35c8ee2a42aea8b0ebb6fa8992212f1d0de4b",
+      "decision-record.md": "5494a49246dfcdd07e41a085cc4d06b14cbec76667e629d5e1f7c35cf5305008",
+      "implementation-summary.md": "9d1aa55fd9c85766b60d75706e154f6226a554ce784e44029969c4f293cd9270"
+    },
+    "last_active_at": null
+  }
+}

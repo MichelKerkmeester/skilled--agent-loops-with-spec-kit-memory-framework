@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/007-eval-hardening",
+  "spec_folder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/007-eval-hardening",
+  "parent_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning",
+  "children_ids": [],
+  "migrated": true,
+  "migration_source": "legacy",
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor eval hardening",
+      "scorer regression gate",
+      "ratcheted accuracy baseline",
+      "independent holdout gate",
+      "empirical ambiguity slice",
+      "advisor eval hardening plan",
+      "ratcheted baseline architecture",
+      "harness-regime capture",
+      "advisor eval hardening tasks",
+      "ratchet baseline task breakdown",
+      "advisor eval hardening decisions",
+      "ratcheted baseline vs floor"
+    ],
+    "key_topics": [
+      "advisor",
+      "eval",
+      "hardening",
+      "scorer",
+      "regression",
+      "gate",
+      "ratcheted",
+      "accuracy",
+      "baseline",
+      "independent",
+      "holdout",
+      "empirical"
+    ],
+    "importance_tier": "high",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Advisor Scorer Eval Hardening",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Decisions",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Critical Dependencies",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Add",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Gates Author",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Verification Confirm",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Checklist",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Execution Rules",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Breakdown",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Milestone Reference",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "sha256",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decision Record",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Ratcheted Baseline",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
+        "name": "Fixed Floor",
+        "kind": "proper_noun",
+        "path": "decision-record.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The scorer's release gate measured only aggregate top-1 accuracy over the full corpus, plus a synthetic dead-tie stability check and a holdout selected by taking every fifth row of the same 193-row training corpus",
+    "created_at": "2026-07-07T07:15:00.000Z",
+    "last_save_at": "2026-11-29T20:04:01.000Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "decision-record.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:24ed212a82ee1224f55edb113ad1bbc23e6c1eb3acb92da5414db24fc51b4850",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "d1c3d79cbb513c742e9a26dbaf0381a4a596d0c85a7ee141ea823da2a7b78460",
+      "plan.md": "ca3de7d3c709410d7f2b684c470089705328cff347dfed0a34118ce80be3abd4",
+      "tasks.md": "81801e72c802bf6ba03e2d487aac0e03e96571b8f4395b4ada3a1aece36f8d8d",
+      "decision-record.md": "a35c53d998a33bc3e8ce4d11ff3bff8d60c40437c1148aa06d812ddbb1dcf4e8",
+      "implementation-summary.md": "4cbaafd6bea102286d8205140a4d86758f6f211ee7de99211ff377396b06918f"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

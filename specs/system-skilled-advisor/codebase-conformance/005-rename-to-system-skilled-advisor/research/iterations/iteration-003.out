@@ -1,0 +1,28 @@
+## Iteration 3 Complete
+
+**Focus:** Runtime mirrors, symlinks, global instructions and linked-project setup.
+
+**Findings:** 4 findings: 2 new and 2 partially new. `newInfoRatio: 0.75`.
+
+- DSH and Vibe have direct links to the old skill folder. The changelog alias and hook README alias also target paths under it. Retarget these while keeping the short `skill-advisor` alias and changelog contents intact.
+- Claude, OpenCode and Pi link the whole skills directory, so they need no per-skill link change. The queried `.cursor/skills` and `.codex/skills` paths are absent.
+- `~/.claude/CLAUDE.md` resolves to `AGENTS.md`. Update the single old path in `AGENTS.md:64`.
+- The linked-project symlink manifest uses generic directory entries. `/doctor:install` still prints two old-root npm commands that will fail loudly after the rename. Overlay and update paths remain unverified.
+
+**Questions answered:** None fully.  
+**Questions remaining:** 5 strategy questions; the overlay and update flows remain open.  
+**Recommended next focus:** Trace those flows for skill-specific paths, then inspect self-paths inside the skill tree.
+
+**Files written:**
+
+- [Iteration narrative](</Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-003.md>)
+- [Iteration delta](</Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas/iter-003.jsonl>)
+- [Progressive synthesis](</Users/michelkerkme/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md>)
+
+**Verification:** Gateway returned exit 0 with receipt sequence 9 and refreshed the projection. Final checks confirmed one iteration-3 record, four cited findings, matching delta counts and all required artifacts. Reducer-owned files were not written.
+
+**Status:** `complete`. The overlay/update inventory remains a known gap. No tests were run.
+
+**Routing:** User directed → `deep-research`. **Repo rules loaded:** evidence-and-proof, uncertainty-and-honesty, communication and communication-handoff.
+
+**Next action for the dispatcher:** Continue the research with a focused pass over doctor overlay and update path readers.

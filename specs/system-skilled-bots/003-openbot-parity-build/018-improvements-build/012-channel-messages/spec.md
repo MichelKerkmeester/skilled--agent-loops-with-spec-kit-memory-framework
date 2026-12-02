@@ -34,7 +34,7 @@ An operator cannot see the WhatsApp customer service window per linked chat, an 
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
@@ -136,10 +136,11 @@ $ rg -n "edit: false" $RT/lib/*.ts | head -4
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts` | Modify | The prompt is rewritten on any answer (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts` | Modify | A terminal answer rewrites the prompt in place (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts` | Modify | A send outside 24 hours ends `failed` before any network call (D1) |
-| `.skilled/bin/bots.cjs` | Modify | `channel list` shows the closed window (REQ-002) |
+| `.skilled/bin/bots.cjs` | Modify | `channel list` shows the closed window (REQ-002), and the channel drain hooks pass `beforePass` so a prompt answered on the host is rewritten (D2) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-transports.vitest.ts` | Modify | `vt channel-transports.vitest.ts IO-28`, `IO-27` and `IO-38` (REQ-001, REQ-003, REQ-004) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts` | Modify | The transports agree on the edit and thread shapes (D2, D3) |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts` | Modify | `vt cli-channel.vitest.ts IO-28` (REQ-002) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/channel.vitest.ts` and `tests/channel-support.ts` | Modify | Added at build: D2 flips the Slack and Telegram `edit` rows these two pin, so the matrix check and the conformance design table and fake platform follow it (D2) |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | Section 14 records the closed-window failure (D1) |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` | Modify | The `whatsapp-window-closed` refusal (D1) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when Z5 finds a connection this child changed |

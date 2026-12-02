@@ -530,3 +530,32 @@ describe('bots channel queue', () => {
     expect(recordOf(world, runId).delivery[0]?.state).toBe('delivered');
   });
 });
+
+describe('IO-27 a rewrite hook that throws stops no send', () => {
+  it('delivers a queued entry when beforePass throws', async () => {
+    const world = botWorld();
+    const queued = enqueueChannel({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      key: 'send-io27-throw',
+      channel: 'telegram',
+      conversationId: '81234567',
+      text: 'hello',
+    });
+    if (!queued.ok) throw new Error(queued.reason);
+    const fake = fakeTransport();
+
+    // A rewrite reads the approval index, which can throw while another process holds its lock, and that must never block a send.
+    await drainQueue({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      transports: { telegram: fake },
+      hooks: { beforePass: () => { throw new Error('channel-busy'); } },
+    });
+
+    const read = readQueueEntry(world.stateRoot, IDENTITY, 'send-io27-throw');
+    if (!read.ok) throw new Error(read.reason);
+    expect(read.value.state).toBe('delivered');
+    expect(fake.calls.filter((call) => call.op === 'send')).toHaveLength(1);
+  });
+});

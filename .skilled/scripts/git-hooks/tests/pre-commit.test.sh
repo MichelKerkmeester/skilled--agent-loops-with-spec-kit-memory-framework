@@ -518,9 +518,9 @@ check "a missing mirror parity script names its restore command" 1 "$RC" "Next: 
 
 # ── 27. a staged .skilled prompt surface reaches the card-sync guard ──
 setup_gate_fixture
-mkdir -p "$TMP/.opencode/skills/system-skill-advisor/runtime/scripts"
+mkdir -p "$TMP/.opencode/skills/system-skilled-advisor/runtime/scripts"
 printf '%s\n' 'echo called >> "$1/guard-calls.log"' \
-  > "$TMP/.opencode/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
+  > "$TMP/.opencode/skills/system-skilled-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
 stage_new ".skilled/skills/cli-external-orchestration/cli-x/SKILL.md" "cli"
 SPECKIT_SKIP_CARD_SYNC=0 run_hook; RC=$?
 check "a .skilled prompt surface passes the card-sync gate" 0 "$RC"

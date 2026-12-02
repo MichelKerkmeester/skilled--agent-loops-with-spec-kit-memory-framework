@@ -26,11 +26,10 @@ import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { readDefinition } from './definition.js';
+import { definitionPath, readDefinition } from './definition.js';
 import { identityGuard } from './identity.js';
 import { readRepoConfig } from './repo-config.js';
 import { buildRequest, COMMIT_SOURCE, eventDigest, parseSeenMarker, seenMarkerText, validateRequest } from './request-record.js';
-import { definitionPath } from './runner.js';
 import { ensureIdentityState, identityStatePaths, isSafeSegment, userStateRoot } from './state-root.js';
 
 import type { RepoConfig, Result } from './repo-config.js';

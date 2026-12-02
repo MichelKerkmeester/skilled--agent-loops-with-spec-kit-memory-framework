@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation",
+  "spec_folder": "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation",
+  "parent_id": "system-skilled-advisor/z_archive/009-playbook-run-and-remediation",
+  "children_ids": [
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/001-advisor-validate-alias-matching",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/002-scorer-p0-routing-fixes",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/003-pc005-bench-doc-and-gates",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/004-semantic-shadow-doc-sync",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/005-opencode-bridge-native-route",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/006-playbook-vitest-path-fix",
+    "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/007-harness-alias-and-stale-path"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "skill advisor finding remediation",
+      "028 finding remediation",
+      "remediate skill advisor findings"
+    ],
+    "key_topics": [
+      "skill",
+      "advisor",
+      "finding",
+      "remediation",
+      "remediate",
+      "findings",
+      "playbook",
+      "run",
+      "surfaced",
+      "key",
+      "system-skill-advisor",
+      "corpus"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "research/research.md",
+      "research/resource-map.md",
+      ".opencode/bin/lib/launcher-ipc-bridge.cjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "launcher-ipc-bridge.cjs",
+        "kind": "file",
+        "path": ".opencode/bin/lib/launcher-ipc-bridge.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor Finding Remediation",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Deep Research",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "cli-codex",
+        "kind": "key_phrase",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
+        "kind": "key_phrase",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "strict",
+        "kind": "key_phrase",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "repeated",
+        "kind": "key_phrase",
+        "path": "research/research.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 028 playbook run surfaced 5 key findings in the `system-skill-advisor` skill: a corpus accuracy regression, PC-005 bench failures + doc gap, semanticshadow lane-weight doc drift, the OpenCode plugin bridge native-route fail-open, and a stale vitest path in two playbook scenarios",
+    "created_at": "2026-05-27T11:53:18.233Z",
+    "last_save_at": "2026-11-29T20:03:54.283Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:6b47484b41272ed33a70ce3ed9d26adeae854e6c8cc4cbf1cf795b3badb5e1e3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "92e86b8d0d7b6780c6d2842732bd9ff09aab393bf23c0eb0fef6326842eb9256",
+      "research/research.md": "8873c793e25906c9650889b156b80ca0ed1700ca65fb0b04c6bd3edec51e511f"
+    },
+    "last_active_child_id": "system-skilled-advisor/z_archive/009-playbook-run-and-remediation/005-finding-remediation/007-harness-alias-and-stale-path",
+    "last_active_at": null
+  }
+}

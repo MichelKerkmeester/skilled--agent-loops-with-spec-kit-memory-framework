@@ -65,7 +65,7 @@ function buttonsIntent(): ChannelOutboundIntent {
 
 describe('bots channel', () => {
   it('refuses an undeclared operation', async () => {
-    const fake = fakeTransport({ name: 'telegram', capabilities: { buttons: false, receiveText: false, groupKnown: false } });
+    const fake = fakeTransport({ name: 'telegram', capabilities: { buttons: false, receiveText: false, groupKnown: false, edit: false } });
 
     const declared = fake.declaredCapabilities();
     for (const key of CAPABILITY_KEYS) expect(declared[key]).toBe(key === 'sendText');
@@ -91,7 +91,7 @@ describe('bots channel', () => {
 
     for (const name of CHANNEL_NAMES) {
       expect(CAPABILITY_MATRIX[name].sendText).toBe(true);
-      expect(CAPABILITY_MATRIX[name].edit).toBe(false);
+      expect(CAPABILITY_MATRIX[name].edit).toBe(name === 'slack' || name === 'telegram');
       expect(CAPABILITY_MATRIX[name].react).toBe(false);
       expect(CAPABILITY_MATRIX[name].file).toBe(false);
     }

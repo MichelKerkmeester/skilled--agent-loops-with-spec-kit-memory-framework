@@ -1,0 +1,14 @@
+The lineage was already at 12/12 iterations — the prior run died on a provider 502 before synthesis. I ran `phase_synthesis` and closed the run.
+
+**What landed** (all inside `research/lineages/vibe`):
+
+- `research.md` — 73 KB, 16 sections: ranked findings, the baseline in one table, one section per surface, the ranking method, five measurement gaps, a verification plan, the Recommendations table, Eliminated Alternatives, Divergence Map, Open Questions, References, Convergence Report.
+- **Recommendations**: 15 rows, `PF-01`–`PF-15`, header exactly as specified. Every row carries an area token, a value, a cost, a `SOURCE: path:line` citation in Evidence and a plan seed naming scope, files, proving baseline case and first acceptance check. Verified by parsing all 15 rows: 7 cells each, 0 defects.
+- **Ranking shape**: `PF-01` is the screen hang-up (`ui-dead-tty`, 29980 ms CPU in 30 s, no exit, fix is a guard → High/S). Then the High/M band: per-verb lazy load, the four kept-alive jobs' ~392 MB, the per-run vault read, `runner.vitest.ts`, the per-tick child spawns. The ten-file suite split sits at `PF-12` (High/L) deliberately — largest wall figure, least urgent.
+- **State**: `synthesis_complete` recorded through the append gateway (receipt sequence 14, projection refreshed), carrying `stopReason: maxIterationsReached`. Config status flipped to `complete`. Reducer ran clean: 12 iterations, 0 corruption, registry `COMPLETE`, dashboard `COMPLETE`.
+
+**Workflow steps skipped, with the reason recorded in `research.md`**: `step_emit_resource_map` (writes `{spec_folder}/resource-map.md`), `step_writeback_spec_findings` and `step_validate_post_synthesis_spec_doc` (edit `spec.md`, run `validate.sh`), and `phase_save` (`generate-context.js`) — all outside this lineage's write surface. `step_fanout_merge` is a root step. `git status` confirms nothing outside the lineage changed.
+
+One stale artifact I did not touch: the reducer left the strategy's `## 11. NEXT FOCUS` pointing at "write the Recommendations table", which is now done. It is reducer-owned, so editing it would breach the scope lock.
+
+FANOUT_LINEAGE_COMPLETE:vibe

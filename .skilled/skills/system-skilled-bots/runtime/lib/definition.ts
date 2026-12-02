@@ -9,6 +9,7 @@
 // report every bad file instead of stopping at the first.
 
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { parse as parseYaml } from 'yaml';
 
@@ -419,6 +420,11 @@ export function parseDefinition(text: string): Result<BotDefinition> {
       body,
     },
   };
+}
+
+/** Where a bot's definition lives: one `BOT.md` per bot under `bots/<id>/`. */
+export function definitionPath(checkoutRoot: string, botId: string): string {
+  return join(checkoutRoot, 'bots', botId, 'BOT.md');
 }
 
 /**

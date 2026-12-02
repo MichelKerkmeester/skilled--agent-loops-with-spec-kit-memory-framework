@@ -6,7 +6,7 @@ trigger_phrases:
   - "skills key"
   - "bots skill propose"
   - "skill body in the prompt"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Bot skills
@@ -46,7 +46,7 @@ A body's digest is the lower-case SHA-256 hex of its bytes. The install record's
 
 ### A draft from a finished run
 
-`bots skill propose <run-id> [--name <skill-name>]` turns one finished run into a draft `SKILL.md` and a `proposal.json` under the identity's proposals folder in the state root, and raises one needs-you item to answer with confirm or reject. `--name` defaults to the run's bot id. The draft is fixed text whose four frontmatter keys and five section headings are the skill validator's requirement, and every slot is filled from the run record. The operator moves a confirmed draft into `.skilled/skills/<name>/` themselves, because unreviewed content must not land in the repository.
+`bots skill propose <run-id> [--name <skill-name>]` turns one finished run into a draft `SKILL.md` and a `proposal.json` under the identity's proposals folder in the state root, and raises one needs-you item to answer with confirm or reject. `--name` defaults to the run's bot id. The draft is fixed text whose four frontmatter keys and five section headings are the skill validator's requirement, and every slot is filled from the run record. A `confirm` on the review item installs the reviewed draft as `.skilled/skills/<name>/SKILL.md`, so the loader reads it, while unreviewed content never lands in the repository. `bots answer` then prints `bots: skill <name> installed at <path>`.
 
 Every check runs before the first write, so a refusal leaves the state root byte for byte unchanged. The draft is refused when it holds a known secret literal or a character a terminal would not show. The review item carries the reserved bot id `skill-proposals` and the kind `skill-proposal`, and its answer is pinned to the revision of the target the proposal read, so a target that changed since refuses `proposal-stale` and leaves the item open. The answer records the decision beside the proposal and queues no run, and a second settle that would write the same bytes writes nothing.
 

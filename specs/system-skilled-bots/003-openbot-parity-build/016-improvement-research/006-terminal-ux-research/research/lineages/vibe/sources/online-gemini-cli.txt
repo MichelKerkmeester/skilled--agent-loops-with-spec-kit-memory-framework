@@ -1,0 +1,477 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**1309** Branches**720** Tags
+
+Open more actions menu
+
+## Latest commit
+
+urielefrenvirtusa
+
+fix(acp): implement session/close and advertise capability (#30568)
+
+success
+
+Dec 1, 2026
+
+e98c23e · Dec 1, 2026
+
+## History
+
+6,650 Commits
+
+Open commit details
+
+6,650 Commits
+
+## Folders and files
+
+| Name                     | Name                     | Last commit message                                                         | Last commit date |
+| ------------------------ | ------------------------ | --------------------------------------------------------------------------- | ---------------- |
+| .allstar                 | .allstar                 | Downgrade branch\_protection to `log` (#2934)                               | Aug 26, 2025     |
+| .gcp                     | .gcp                     | chore(gcp): push development worker to private artifact registry (#30319    | Nov 19, 2026     |
+| .gemini                  | .gemini                  | feat(skills): add agent-tui and tui-tester skills (#27121)                  | May 18, 2026     |
+| .github                  | .github                  | ci: pre-pull triage image and clear Docker login in dedup workflows (#…     | Nov 18, 2026     |
+| .husky                   | .husky                   | fix(pre-commit): improve monorepo handling and failure messaging (#9123)    | Sep 23, 2025     |
+| .vscode                  | .vscode                  | Fix/vscode run current file ts (#22894)                                     | May 11, 2026     |
+| docs                     | docs                     | fix(core,cli): consistently support GOOGLE\_CLOUD\_PROJECT\_ID fallback (#… | Dec 1, 2026      |
+| evals                    | evals                    | fix(core): enable autonomous plan execution in non-interactive mode (#…     | Sep 29, 2026     |
+| integration-tests        | integration-tests        | fix(core): honor .git/info/exclude and core.excludesFile in shadow re…      | Oct 30, 2026     |
+| memory-tests             | memory-tests             | fix: add system PATH fallback for ripgrep resolution (#26777) (#26868)      | May 13, 2026     |
+| packages                 | packages                 | fix(acp): implement session/close and advertise capability (#30568)         | Dec 1, 2026      |
+| perf-tests               | perf-tests               | feat(test): add large conversation scenario for performance test (#25331    | Apr 15, 2026     |
+| schemas                  | schemas                  | fix(core,cli): allow overriding 60s API headers timeout across all au…      | Nov 6, 2026      |
+| scripts                  | scripts                  | fix(core,cli): allow overriding 60s API headers timeout across all au…      | Nov 6, 2026      |
+| sea                      | sea                      | Unused error variables in catch block are not allowed (#24487)              | Apr 2, 2026      |
+| third\_party/get-ripgrep | third\_party/get-ripgrep | chore(deps): pin dependencies and enforce 14-day update cooldown (#27948    | Jun 18, 2026     |
+| tools                    | tools                    | fix(caretaker): clear lock on NEEDS\_HUMAN transition (#28601)              | Aug 7, 2026      |
+| .dockerignore            | .dockerignore            | Fix: make Dockerfile self-contained with multi-stage build (#24277)         | May 4, 2026      |
+| .editorconfig            | .editorconfig            | chore: add .editorconfig (#2572)                                            | Jun 29, 2025     |
+| .geminiignore            | .geminiignore            | ci: update workflow logging and policy configurations (#27853)              | Jun 11, 2026     |
+| .gitattributes           | .gitattributes           | Adding .gitattributes (#1303)                                               | Jun 23, 2025     |
+| .gitignore               | .gitignore               | fix(vscode-ide-companion): preserve terminal focus when closing diff …      | Sep 18, 2026     |
+| .lycheeignore            | .lycheeignore            | Fix broken links in documentation (#11789)                                  | Oct 23, 2025     |
+| .npmrc                   | .npmrc                   | fix(ci): use wombat dressing room fallback in nightly release to prev…      | Jun 23, 2026     |
+| .nvmrc                   | .nvmrc                   | chore: Expand node version test matrix (#2700)                              | Jul 21, 2025     |
+| .prettierignore          | .prettierignore          | fix(vscode-ide-companion): preserve terminal focus when closing diff …      | Sep 18, 2026     |
+| .prettierrc.json         | .prettierrc.json         | cleanup(markdown): Prettier format all markdown @ 80 char width (#10714)    | Oct 9, 2025      |
+| .yamllint.yml            | .yamllint.yml            | Release Process vNext (#8152)                                               | Sep 10, 2025     |
+| CONTRIBUTING.md          | CONTRIBUTING.md          | refactor(cli): align macOS permissive Seatbelt profiles with deny-def…      | Jul 17, 2026     |
+| Dockerfile               | Dockerfile               | chore(deps): adjust workspace dependency pins and update simple-git (#…     | Nov 18, 2026     |
+| GEMINI.md                | GEMINI.md                | feat(test-utils): add CPU performance integration test harness (#24951)     | Apr 8, 2026      |
+| LICENSE                  | LICENSE                  | Revert to default LICENSE (Revert #13449) (#13876)                          | Nov 27, 2025     |
+| Makefile                 | Makefile                 | Fix duplicate help text for build targets in Makefile (#4092)               | Jul 14, 2025     |
+| README.md                | README.md                | docs(readme): clarify Gemini CLI scope, limitations, and tool landsca…      | Oct 28, 2026     |
+| ROADMAP.md               | ROADMAP.md               | Update ROADMAP.md to no longer reference outdated 2025 roadmap (#29723)     | Oct 13, 2026     |
+| SECURITY.md              | SECURITY.md              | cleanup(markdown): Prettier format all markdown @ 80 char width (#10714)    | Oct 9, 2025      |
+| esbuild.config.js        | esbuild.config.js        | fix(core): normalize proxy-agent esbuild interop for environment prox…      | Sep 21, 2026     |
+| eslint.config.js         | eslint.config.js         | fix(vscode-ide-companion): register all extension disposables in cont…      | Oct 28, 2026     |
+| package-lock.json        | package-lock.json        | chore(release): bump version to 0.73.0-nightly.20261123.gaafdfdfb5 (#…      | Nov 24, 2026     |
+| package.json             | package.json             | chore(release): bump version to 0.73.0-nightly.20261123.gaafdfdfb5 (#…      | Nov 24, 2026     |
+| tsconfig.json            | tsconfig.json            | Explict imports & exports with `type` modifier (#3774)                      | Aug 25, 2025     |
+|                          |                          |                                                                             |                  |
+
+## Repository files navigation
+
+# Gemini CLI
+
+Important
+
+**Read before installing — Gemini CLI status & tool guide**
+
+*   **Enterprise Code Assist only:** Designed for **Gemini Code Assist Standard / Enterprise** licenses and **Code Assist for GitHub** on Google Cloud (your access remains unchanged).
+*   **No free tier or Google AI plans:** Free individual access and **Google AI Pro / Ultra** (Google One) moved to Antigravity CLI on June 18, 2026 (transition post).
+*   **Not optimized for Gemini 4+:** Not tuned for the **Gemini 4** series (for example, Gemini 4 Argon) or future releases in this or later generations.
+*   **Not for model benchmarks:** Don't use Gemini CLI to benchmark Gemini models—its harness isn't tuned for Gemini 4+ and produces unrepresentative scores.
+
+**Which Google CLI do you need?**
+
+| Tool                                   | Best for                                                                                                                                                                               | Links                           |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| **Antigravity CLI** (`agy`)            | Interactive multi-agent coding terminal. Use for **Gemini 4 Argon**+, free / **Google AI Pro & Ultra** accounts, or Google Cloud.                                                      | Download · Migrate · Argon post |
+| **Gemini API CLI** (`gemini-api`)      | Stateless API CLI *(not a coding harness)*. Gives agents (`agy`, Claude Code, Codex), scripts, and CI direct commands for Gemini models, media gen, file analysis, and managed agents. | GitHub · Releases · API docs    |
+| **Gemini CLI** (`gemini`, *this repo*) | Organizations with **Gemini Code Assist Standard / Enterprise** or **Code Assist for GitHub** on Google Cloud *(plus legacy paid API / Vertex keys)*.                                  | Docs                            |
+
+Gemini CLI (`gemini`) is an open-source terminal agent maintained for enterprise Gemini Code Assist workflows on Google Cloud. Learn more in the Gemini CLI documentation.
+
+## 📦 Installation
+
+See Gemini CLI installation, execution, and releases for recommended system specifications and a detailed installation guide.
+
+### Quick Install
+
+#### Run instantly with npx
+
+# Using npx (no installation required)
+npx @google/gemini-cli
+
+ 
+
+#### Install globally with npm
+
+npm install -g @google/gemini-cli
+
+ 
+
+#### Install globally with Homebrew (macOS/Linux)
+
+brew install gemini-cli
+
+ 
+
+#### Install globally with MacPorts (macOS)
+
+sudo port install gemini-cli
+
+ 
+
+#### Install with Anaconda (for restricted environments)
+
+# Create and activate a new environment
+conda create -y -n gemini_env -c conda-forge nodejs
+conda activate gemini_env
+
+# Install Gemini CLI globally via npm (inside the environment)
+npm install -g @google/gemini-cli
+
+ 
+
+## Release Channels
+
+See Releases for more details.
+
+### Preview
+
+New preview releases will be published each week at UTC 23:59 on Tuesdays. These releases will not have been fully vetted and may contain regressions or other outstanding issues. Please help us test and install with `preview` tag.
+
+npm install -g @google/gemini-cli@preview
+
+ 
+
+### Stable
+
+*   New stable releases will be published each week at UTC 20:00 on Tuesdays, this will be the full promotion of last week's `preview` release + any bug fixes and validations. Use `latest` tag.
+
+npm install -g @google/gemini-cli@latest
+
+ 
+
+### Nightly
+
+*   New releases will be published each day at UTC 00:00. This will be all changes from the main branch as represented at time of release. It should be assumed there are pending validations and issues. Use `nightly` tag.
+
+npm install -g @google/gemini-cli@nightly
+
+ 
+
+## 📋 Key Features
+
+### Code Understanding & Generation
+
+*   Query and edit large codebases
+*   Generate new apps from PDFs, images, or sketches using multimodal capabilities
+*   Debug issues and troubleshoot with natural language
+
+### Automation & Integration
+
+*   Automate operational tasks like querying pull requests or handling complex rebases
+*   Use MCP servers to connect new capabilities, including media generation with Imagen, Veo or Lyria
+*   Run non-interactively in scripts for workflow automation
+
+## 🔐 Authentication Options
+
+Choose the authentication method that best fits your needs:
+
+### Option 1: Sign in with Google (OAuth login using your Google Account)
+
+#### When using a paid Code Assist License from your organization, remember to set the Google Cloud Project
+
+# Set your Google Cloud Project
+export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
+gemini
+
+ 
+
+### Option 2: Gemini API Key
+
+**✨ Best for:** Developers who need specific model control or paid tier access
+
+**Benefits:**
+
+*   **Model selection**: Choose specific Gemini models
+*   **Usage-based billing**: Upgrade for higher limits when needed
+
+# Get your key from https://aistudio.google.com/apikey
+export GEMINI_API_KEY="YOUR_API_KEY"
+gemini
+
+ 
+
+### Option 3: Vertex AI
+
+**✨ Best for:** Enterprise teams and production workloads
+
+**Benefits:**
+
+*   **Enterprise features**: Advanced security and compliance
+*   **Scalable**: Higher rate limits with billing account
+*   **Integration**: Works with existing Google Cloud infrastructure
+
+# Get your key from Google Cloud Console
+export GOOGLE_API_KEY="YOUR_API_KEY"
+export GOOGLE_GENAI_USE_VERTEXAI=true
+gemini
+
+ 
+
+For Google Workspace accounts and other authentication methods, see the authentication guide.
+
+## 🚀 Getting Started
+
+### Basic Usage
+
+#### Start in current directory
+
+gemini
+
+ 
+
+#### Include multiple directories
+
+gemini --include-directories ../lib,../docs
+
+ 
+
+#### Use specific model
+
+gemini -m gemini-2.5-flash
+
+ 
+
+#### Non-interactive mode for scripts
+
+Get a simple text response:
+
+gemini -p "Explain the architecture of this codebase"
+
+ 
+
+For more advanced scripting, including how to parse JSON and handle errors, use the `--output-format json` flag to get structured output:
+
+gemini -p "Explain the architecture of this codebase" --output-format json
+
+ 
+
+For real-time event streaming (useful for monitoring long-running operations), use `--output-format stream-json` to get newline-delimited JSON events:
+
+gemini -p "Run tests and deploy" --output-format stream-json
+
+ 
+
+### Quick Examples
+
+#### Start a new project
+
+cd new-project/
+gemini
+> Write me a Discord bot that answers questions using a FAQ.md file I will provide
+
+ 
+
+#### Analyze existing code
+
+git clone https://github.com/google-gemini/gemini-cli
+cd gemini-cli
+gemini
+> Give me a summary of all of the changes that went in yesterday
+
+ 
+
+## 📚 Documentation
+
+### Getting Started
+
+*   **Quickstart Guide** - Get up and running quickly.
+*   **Authentication Setup** - Detailed auth configuration.
+*   **Configuration Guide** - Settings and customization.
+*   **Keyboard Shortcuts** - Productivity tips.
+
+### Core Features
+
+*   **Commands Reference** - All slash commands (`/help`, `/chat`, etc).
+*   **Custom Commands** - Create your own reusable commands.
+*   **Context Files (GEMINI.md)** - Provide persistent context to Gemini CLI.
+*   **Checkpointing** - Save and resume conversations.
+*   **Token Caching** - Optimize token usage.
+
+### Tools & Extensions
+
+*   **Built-in Tools Overview**
+    *   File System Operations
+    *   Shell Commands
+    *   Web Fetch & Search
+*   **MCP Server Integration** - Extend with custom tools.
+*   **Custom Extensions** - Build and share your own commands.
+
+### Advanced Topics
+
+*   **Headless Mode (Scripting)** - Use Gemini CLI in automated workflows.
+*   **IDE Integration** - VS Code companion.
+*   **Sandboxing & Security** - Safe execution environments.
+*   **Trusted Folders** - Control execution policies by folder.
+*   **Enterprise Guide** - Deploy and manage in a corporate environment.
+*   **Telemetry & Monitoring** - Usage tracking.
+*   **Tools reference** - Built-in tools overview.
+*   **Local development** - Local development tooling.
+
+### Troubleshooting & Support
+
+*   **Troubleshooting Guide** - Common issues and solutions.
+*   **FAQ** - Frequently asked questions.
+*   Use `/bug` command to report issues directly from the CLI.
+
+### Using MCP Servers
+
+Configure MCP servers in `~/.gemini/settings.json` to extend Gemini CLI with custom tools:
+
+```
+> @github List my open pull requests
+> @slack Send a summary of today's commits to #dev channel
+> @database Run a query to find inactive users
+```
+
+ 
+
+See the MCP Server Integration guide for setup instructions.
+
+## 🤝 Contributing
+
+We welcome contributions! Gemini CLI is fully open source (Apache 2.0), and we encourage the community to:
+
+*   Report bugs and suggest features.
+*   Improve documentation.
+*   Submit code improvements.
+*   Share your MCP servers and extensions.
+
+See our Contributing Guide for development setup, coding standards, and how to submit pull requests.
+
+Check our Official Roadmap for planned features and priorities.
+
+## 📖 Resources
+
+*   **Free Course** - Learn the basics.
+*   **Official Roadmap** - See what's coming next.
+*   **Changelog** - See recent notable updates.
+*   **NPM Package** - Package registry.
+*   **GitHub Issues** - Report bugs or request features.
+*   **Security Advisories** - Security updates.
+
+### Uninstall
+
+See the Uninstall Guide for removal instructions.
+
+## 📄 Legal
+
+*   **License**: Apache License 2.0
+*   **Terms of Service**: Terms & Privacy
+*   **Security**: Security Policy
+
+ 
+
+* * *
+
+Built with ❤️ by Google and the open source community 
+
+## About
+
+An open-source AI agent that brings the power of Gemini directly into your terminal.
+
+geminicli.com
+
+### Topics
+
+aiai-agentscligeminigemini-apimcp-clientmcp-server
+
+### Resources
+
+Readme
+
+Apache-2.0 license
+
+### Contributing
+
+Contributing
+
+### Security policy
+
+Security policy
+
+Activity
+
+Custom properties
+
+### Stars
+
+**109.5k** stars
+
+### Watchers
+
+**580** watching
+
+### Forks
+
+**15.1k** forks
+
+Report repository
+
+## Releases702 (702)
+
+Release v0.71.1Latest
+
+Nov 24, 2026
+
+\+ 701 releases
+
+## Contributors702 (702)
+
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*   
+
+\+ 688 contributors
+
+## Languages
+
+*   TypeScript97.4%
+*   JavaScript1.5%
+*   Python0.9%
+*   Shell0.1%
+*   C#0.1%
+*   Dockerfile0%
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

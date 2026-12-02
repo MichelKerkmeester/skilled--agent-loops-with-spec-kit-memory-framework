@@ -1,0 +1,115 @@
+{
+  "iteration": 7,
+  "focus": "Frontier node F-1-001 (depth 1): the non-agent terminal applications, lazygit, gitui, k9s, btop, yazi, helix and zellij, and ratatui, read for the layout, search, help and configuration patterns each is known for.",
+  "status": "complete",
+  "newInfoRatio": 1.0,
+  "noveltyJustification": "All 14 findings are new: this is the first pass over the eight non-agent terminal applications and ratatui, and none of their patterns or licences had been recorded.",
+  "findings": [
+    {
+      "id": "f-iter007-001",
+      "label": "lazygit is MIT-licensed and filters a view with a slash, then opens the filtered row with Enter, the same two-step the crate's command menu uses for its own filter.",
+      "sources": ["https://github.com/jesseduffield/lazygit"]
+    },
+    {
+      "id": "f-iter007-002",
+      "label": "lazygit undoes the last action with z and redoes with Shift+Z, built on the git reflog for commits and branches, where bots-tui has no undo of any operator action.",
+      "sources": ["https://github.com/jesseduffield/lazygit"]
+    },
+    {
+      "id": "f-iter007-003",
+      "label": "lazygit exposes its keybindings as a user-editable file, where bots-tui's key table is compiled in.",
+      "sources": ["https://github.com/jesseduffield/lazygit"]
+    },
+    {
+      "id": "f-iter007-004",
+      "label": "gitui is MIT-licensed and states its help is designed so the operator need not memorise a large hot-key set.",
+      "sources": ["https://github.com/extrawurst/gitui"]
+    },
+    {
+      "id": "f-iter007-005",
+      "label": "gitui searches the commit log and diffs committed changes, where bots-tui has no search over any pane.",
+      "sources": ["https://github.com/extrawurst/gitui"]
+    },
+    {
+      "id": "f-iter007-006",
+      "label": "gitui ships a themes document and a theme change path, so its palette is a documented surface rather than a constant.",
+      "sources": ["https://github.com/extrawurst/gitui"]
+    },
+    {
+      "id": "f-iter007-007",
+      "label": "k9s is MIT-licensed and keeps a skins directory and an aliases file, so both the look and the navigation vocabulary are user data.",
+      "sources": ["https://github.com/derailed/k9s"]
+    },
+    {
+      "id": "f-iter007-008",
+      "label": "btop is MIT-licensed and makes every button with a highlighted key clickable, with mouse scrolling in the process list.",
+      "sources": ["https://github.com/aristocratos/btop"]
+    },
+    {
+      "id": "f-iter007-009",
+      "label": "btop has a menu for changing all config file options, so its configuration is editable inside the app.",
+      "sources": ["https://github.com/aristocratos/btop"]
+    },
+    {
+      "id": "f-iter007-010",
+      "label": "yazi is MIT-licensed and ships a which/notify component with auto-completion for directory paths.",
+      "sources": ["https://github.com/sxyazi/yazi"]
+    },
+    {
+      "id": "f-iter007-011",
+      "label": "yazi has a plugin system that can rewrite most of its UI, where bots-tui has no extension point.",
+      "sources": ["https://github.com/sxyazi/yazi"]
+    },
+    {
+      "id": "f-iter007-012",
+      "label": "helix is MIT-licensed and is a modal editor with multiple selections and tree-sitter parsing.",
+      "sources": ["https://github.com/helix-editor/helix"]
+    },
+    {
+      "id": "f-iter007-013",
+      "label": "zellij is MIT-licensed and is a terminal workspace with a WebAssembly plugin system.",
+      "sources": ["https://github.com/zellij-org/zellij"]
+    },
+    {
+      "id": "f-iter007-014",
+      "label": "ratatui, the crate bots-tui already draws with, documents widgets and layouts as its two composition primitives, so a new surface is a widget inside a layout rather than a new renderer.",
+      "sources": ["https://ratatui.rs/"]
+    }
+  ],
+  "ruledOut": [
+    "Taking helix's modal editing as a target when bots-tui's composer is a chat draft and a modal layer would change every existing key's meaning",
+    "Taking zellij's WebAssembly plugin system as a target when it is a workspace host rather than a single-screen app",
+    "Taking btop's mouse support as a target when the 004 key map is keyboard-only by design"
+  ],
+  "toolsUsed": ["WebFetch", "Bash", "Read"],
+  "sourcesQueried": [
+    "https://ratatui.rs/",
+    "https://github.com/jesseduffield/lazygit",
+    "https://github.com/extrawurst/gitui",
+    "https://github.com/derailed/k9s",
+    "https://github.com/aristocratos/btop",
+    "https://github.com/sxyazi/yazi",
+    "https://github.com/helix-editor/helix",
+    "https://github.com/zellij-org/zellij",
+    "sources/online-ratatui.txt",
+    "sources/online-lazygit.txt",
+    "sources/online-gitui.txt",
+    "sources/online-k9s.txt",
+    "sources/online-btop.txt",
+    "sources/online-yazi.txt",
+    "sources/online-helix.txt",
+    "sources/online-zellij.txt"
+  ],
+  "keyQuestions": [],
+  "answeredQuestions": [],
+  "edgeCase": "partial-success",
+  "focusTrack": "online-tui-survey",
+  "graphEvents": [
+    { "type": "node", "id": "q-non-agent-tuis", "kind": "QUESTION", "label": "Which patterns the non-agent terminal applications ship" },
+    { "type": "node", "id": "f-iter007-002", "kind": "FINDING", "label": "lazygit undo and redo on z and Shift+Z" },
+    { "type": "node", "id": "f-iter007-007", "kind": "FINDING", "label": "k9s skins and aliases as user data" },
+    { "type": "edge", "id": "e-iter007-001", "source": "f-iter007-002", "target": "q-non-agent-tuis", "relation": "ANSWERS" },
+    { "type": "edge", "id": "e-iter007-002", "source": "f-iter007-007", "target": "q-non-agent-tuis", "relation": "ANSWERS" }
+  ],
+  "frontierProposals": []
+}

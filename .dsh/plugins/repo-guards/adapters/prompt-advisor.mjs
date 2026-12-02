@@ -1,1 +1,1 @@
-../../../../.skilled/skills/system-skill-advisor/hooks/dsh/prompt-advisor.mjs
+../../../../.skilled/skills/system-skilled-advisor/hooks/dsh/prompt-advisor.mjs

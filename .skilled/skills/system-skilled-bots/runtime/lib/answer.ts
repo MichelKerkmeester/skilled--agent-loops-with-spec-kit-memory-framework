@@ -14,7 +14,9 @@
 // no-resume option records the answer, writes the request id the resume would
 // have had and queues nothing. A review item asks about a fact or a proposed
 // skill rather than the bot's work, so its answer settles it in place and
-// queues no run.
+// queues no run. A confirmed skill proposal also installs its reviewed draft
+// into its skill folder, and a draft over the budget refuses before the answer
+// is written, so an over-budget draft leaves the item open and writes nothing.
 //
 // The answer carries the name of whoever gave it and a scope of once or deny,
 // and the parked run's record is stamped with that same name so a reader of
@@ -22,15 +24,19 @@
 // the caller passes, never from a terminal, so a channel daemon or a test
 // answers with no tty in sight. The answer writes its scope, its actor and its
 // instant on the item's grant in the same write, and the no-resume option
-// drops a resume still queued for the item.
+// drops a resume still queued for the item. The scope always approves the item
+// once and also writes a standing grant for the item's bot and action kind,
+// which ends after the hours the caller names. It is refused on any item the
+// question gate did not raise, so a review item, a fatigue question or a
+// choice question never gains a grant, and the grant is written before the
+// answer, so a refused grant leaves the item open.
 //
 // The item and the queue are found under `resolveEnv` when it is given; the
 // secret check reads `env`. A library caller passes the job's environment
 // from the installer's `jobEnv` as `resolveEnv`, so the answer and its
 // request land where the scheduled jobs read them.
 
-import { randomBytes } from 'node:crypto';
-import { chmodSync, closeSync, linkSync, openSync, readFileSync, renameSync, statSync, unlinkSync, writeSync } from 'node:fs';
+import { unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { classifyAction, clipAction } from './action-kind.js';
@@ -39,19 +45,22 @@ import { decideApproval, grantScopeFor } from './approval-ladder.js';
 import { isApprover } from './channel-link.js';
 import { collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { appendMemoryEntry, botMemoryFile, checkMemoryAppend, readMemoryFile } from './memory.js';
-import { ANSWER_SCOPES, isAnswerOrigin, itemKind, needsYouState, normalizeAnswer, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
+import { acquireItemLock, ANSWER_SCOPES, isAnswerOrigin, itemKind, needsYouState, normalizeAnswer, readNeedsYouItem, releaseItemLock, writeNeedsYouItem } from './needs-you.js';
 import { ANSWER_SOURCE, buildRequest, requestIdFor } from './request-record.js';
 import { enqueueRequest, listInbox, queueContext, queueFolders } from './request-queue.js';
+import { isFatigueQuestion } from './routine-state.js';
 import { readRunRecord, writeRunRecord } from './run-record.js';
 import { writeGenerationStamp } from './runner.js';
-import { claimProposalAnswer, DEFAULT_SKILLED_TREE, settleProposalAnswer } from './skill-proposal.js';
-import { identityStatePaths, isSafeSegment } from './state-root.js';
+import { checkProposalDraft, claimProposalAnswer, DEFAULT_SKILLED_TREE, installProposalDraft, settleProposalAnswer } from './skill-proposal.js';
+import { GRANT_MAX_HOURS, identityStatePaths, isSafeSegment, writeStandingGrant } from './state-root.js';
 
 import type { KnownSecrets } from './dispatch.js';
 import type { MemoryEntryInput } from './memory.js';
 import type { AnswerOrigin, AnswerScope, NeedsYouGrant, NeedsYouItem } from './needs-you.js';
 import type { Result } from './repo-config.js';
 import type { EnqueueResult } from './request-queue.js';
+import type { InstalledSkill } from './skill-proposal.js';
+import type { StandingGrant } from './state-root.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES
@@ -62,6 +71,9 @@ export type AnswerSurface = 'terminal' | 'channel';
 
 /** Every surface an answer may name. */
 export const ANSWER_SURFACES: readonly AnswerSurface[] = ['terminal', 'channel'];
+
+/** The scope that approves the item once and gives its bot a standing grant for the item's action kind. */
+export const STANDING_SCOPE = 'always';
 
 /** The arguments one answer takes. */
 export interface AnswerInput {
@@ -84,8 +96,10 @@ export interface AnswerInput {
    * roster refuses the answer, and on terminal it refuses nothing. A present roster must name the actor on both.
    */
   surface: AnswerSurface | AnswerOrigin;
-  /** Once or deny. Absent records once, never an allow beyond this run. */
-  scope?: AnswerScope;
+  /** Once, deny or always. Absent records once, never an allow beyond this run. Always records once and writes a standing grant. */
+  scope?: AnswerScope | typeof STANDING_SCOPE;
+  /** How many hours a standing grant lasts, a whole number from 1 to `GRANT_MAX_HOURS`. Read only with the scope always. */
+  expires?: number | null;
   /** False records the answer and queues nothing. Absent or true queues the resume. */
   resume?: boolean;
   /** Replaces the queue write; only tests use it. */
@@ -100,6 +114,10 @@ export interface AnswerResult {
   itemId: string;
   /** The review kind that settled the item, such as memory-proposal. Null when no review kind did. */
   kind: string | null;
+  /** The skill a confirmed proposal installed, absent for every other answer. */
+  installedSkill?: InstalledSkill;
+  /** The standing grant an answer with the scope always wrote, absent for every other answer. */
+  grant?: StandingGrant;
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -129,7 +147,7 @@ interface ReviewKind {
   kind: string;
   claim(item: NeedsYouItem, text: string): Result<{ verdict: ReviewVerdict; scope: AnswerScope }>;
   precheck(context: ReviewContext, item: NeedsYouItem, verdict: ReviewVerdict, by: string | null, now: Date): Result<null>;
-  settle(context: ReviewContext, item: NeedsYouItem, verdict: ReviewVerdict, by: string | null, now: Date): Result<null>;
+  settle(context: ReviewContext, item: NeedsYouItem, verdict: ReviewVerdict, by: string | null, now: Date): Result<InstalledSkill | null>;
 }
 
 /**
@@ -197,7 +215,9 @@ const MEMORY_PROPOSAL_REVIEW: ReviewKind = {
  * A skill proposal: the answer records the decision beside the proposal and queues no run. The pin
  * is checked before the answer is written, so a target that changed since the proposal read it
  * refuses with the item still open. A proposal that does not read is no proposal, so the answer
- * still lands and settles nothing rather than refusing every answer on the item.
+ * still lands and settles nothing rather than refusing every answer on the item. A confirmed
+ * proposal installs its reviewed draft into its skill folder, and a draft over the budget refuses
+ * before the answer is written, so the item stays open and nothing is written.
  */
 const SKILL_PROPOSAL_REVIEW: ReviewKind = {
   kind: 'skill-proposal',
@@ -207,15 +227,23 @@ const SKILL_PROPOSAL_REVIEW: ReviewKind = {
     if (REVIEW_NO.has(t)) return { ok: true, value: { verdict: 'reject', scope: 'deny' } };
     return { ok: false, reason: 'review-answer-invalid', detail: text };
   },
-  precheck(context, item) {
+  precheck(context, item, verdict) {
     const claimed = claimProposalAnswer({ stateRoot: context.stateRoot, identity: context.identity, skilledTree: context.skilledTree, item });
     if (!claimed.ok) return claimed;
+    // A confirmed draft is size checked before the answer is written, so a refusal leaves the item open.
+    if (verdict === 'confirm') {
+      const checked = checkProposalDraft({ stateRoot: context.stateRoot, identity: context.identity, known: context.known, skilledTree: context.skilledTree, item });
+      if (!checked.ok) return checked;
+    }
     return { ok: true, value: null };
   },
   settle(context, item, verdict) {
     const settled = settleProposalAnswer({ stateRoot: context.stateRoot, identity: context.identity, item, decision: verdict });
     if (!settled.ok) return settled;
-    return { ok: true, value: null };
+    if (verdict === 'reject') return { ok: true, value: null };
+    const installed = installProposalDraft({ stateRoot: context.stateRoot, identity: context.identity, known: context.known, skilledTree: context.skilledTree, item });
+    if (!installed.ok) return installed;
+    return { ok: true, value: installed.value };
   },
 };
 
@@ -295,7 +323,12 @@ function answeredGrant(item: NeedsYouItem, scope: AnswerScope, by: string, at: s
  *   `item-unknown`, `item-busy`, `item-expired`,
  *   `item-answered-differently`, `answer-secret` (named by key, never by
  *   value), `review-answer-invalid`, `memory-full`, `memory-secret`,
- *   `proposal-stale` or a queue refusal.
+ *   `proposal-stale`, `proposal-draft-missing`, `proposal-hidden-character`,
+ *   `proposal-secret`, `skill-target-unsafe`, `skill-exists`,
+ *   `skill-too-large`, `skill-unwritten` or a queue refusal. The scope
+ *   always adds `grant-expiry-required`, `grant-expiry-over-cap`,
+ *   `grant-answer-is-no`, `grant-item-unsupported`, `grant-kind-too-wide` and
+ *   `grant-unwritten`.
  */
 export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const env = input.env ?? process.env;
@@ -304,13 +337,24 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const noResume = input.resume === false;
   if (input.text.trim() === '') return { ok: false, reason: 'answer-empty' };
 
-  if (input.scope !== undefined && !ANSWER_SCOPES.includes(input.scope)) return { ok: false, reason: 'scope-invalid', detail: String(input.scope) };
+  const standingAsked = input.scope === STANDING_SCOPE;
+  if (input.scope !== undefined && !standingAsked && !ANSWER_SCOPES.includes(input.scope as AnswerScope)) return { ok: false, reason: 'scope-invalid', detail: String(input.scope) };
+  // A standing grant always ends, so its hours are checked before anything is read or written.
+  let standing: StandingAsk | null = null;
+  if (standingAsked) {
+    const hours = input.expires;
+    if (hours === null || hours === undefined || !Number.isInteger(hours) || hours < 1) return { ok: false, reason: 'grant-expiry-required' };
+    if (hours > GRANT_MAX_HOURS) return { ok: false, reason: 'grant-expiry-over-cap', detail: String(hours) };
+    // A grant approves, so a NO given with the scope always is refused rather than stored as a standing denial.
+    if (grantScopeFor(input.text, 'once') === 'deny') return { ok: false, reason: 'grant-answer-is-no', detail: input.text.trim() };
+    standing = { hours };
+  }
   // A caller that names no surface is refused rather than read as terminal, so a chat transport cannot skip the roster by omission.
   const resolved = resolveSurface(input.surface);
   if (resolved === null) return { ok: false, reason: 'surface-invalid', detail: String(input.surface) };
   const { kind: surface, origin } = resolved;
-  // A NO records deny even when once was given, so a refusal is never recorded as an approval.
-  const scope = grantScopeFor(input.text, input.scope ?? null);
+  // A NO records deny even when once was given, so a refusal is never recorded as an approval. Always records once.
+  const scope = grantScopeFor(input.text, standingAsked ? 'once' : ((input.scope as AnswerScope | undefined) ?? null));
   const actor = resolveActor({ as: input.actor ?? null, env, scheduled: input.scheduled === true });
   if (!actor.ok) return actor;
 
@@ -328,10 +372,28 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
   const lock = acquireItemLock(stateRoot, identity, input.itemId);
   if (!lock.ok) return lock;
   try {
-    return answerLocked(input, { env, now, enqueue, noResume, scope, actor: actor.value, identity, stateRoot, origin });
+    return answerLocked(input, { env, now, enqueue, noResume, scope, actor: actor.value, identity, stateRoot, origin, standing });
   } finally {
     releaseItemLock(lock.value);
   }
+}
+
+/** A standing grant the answer asked for, with the hours it lasts. */
+interface StandingAsk {
+  hours: number;
+}
+
+/**
+ * Why an item cannot take a standing grant, or null when it can. Only a plain
+ * question the question gate raised, with no options, takes one: a review item
+ * carries a kind, the fatigue question is the runtime's own and a grant's
+ * approve is no option of a choice question.
+ */
+function standingRefusal(item: NeedsYouItem): string | null {
+  if (itemKind(item) !== 'decision') return `kind ${itemKind(item)}`;
+  if (isFatigueQuestion(item.question)) return 'fatigue';
+  if (item.options !== null && item.options.length > 0) return 'options';
+  return null;
 }
 
 /** What answerItem resolved before it took the lock, so the locked half reads it from one place. */
@@ -346,6 +408,8 @@ interface LockedContext {
   stateRoot: string;
   /** The surface the answer came from, or null when the caller named a bare channel that stores none. */
   origin: AnswerOrigin | null;
+  /** The standing grant the answer asked for, or null for every answer but the scope always. */
+  standing: StandingAsk | null;
 }
 
 /**
@@ -353,12 +417,16 @@ interface LockedContext {
  * held and two answers that both found the item open cannot both land.
  */
 function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResult> {
-  const { env, now, enqueue, noResume, scope, identity, stateRoot, origin } = ctx;
+  const { env, now, enqueue, noResume, scope, identity, stateRoot, origin, standing } = ctx;
   const read = readNeedsYouItem(stateRoot, identity, input.itemId);
   if (!read.ok) {
     return read.reason === 'item-missing' ? { ok: false, reason: 'item-unknown', detail: input.itemId } : read;
   }
   let item: NeedsYouItem = read.value;
+  if (standing !== null) {
+    const unsupported = standingRefusal(item);
+    if (unsupported !== null) return { ok: false, reason: 'grant-item-unsupported', detail: unsupported };
+  }
   const review = reviewFor(item);
   const claimed = review !== null ? review.claim(item, input.text) : null;
   // A review item's answer decides its own scope, so the duplicate check below compares the scope it will record.
@@ -366,6 +434,9 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
 
   const state = needsYouState(item, now);
   if (state === 'expired') return { ok: false, reason: 'item-expired', detail: `expired at ${item.expiresAt}` };
+  // A grant is written only beside the answer that settles an open item, so asking for one on an answered item would
+  // report success and write nothing.
+  if (standing !== null && state !== 'open') return { ok: false, reason: 'grant-item-unsupported', detail: 'answered' };
   if (state === 'answered' && item.answer !== null && !noResume) {
     const stored = normalizeAnswer(item.answer);
     // The answer's identity is its text and its scope together, so the same words under another scope are another answer.
@@ -389,7 +460,16 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
   }
 
   let changed = false;
+  let granted: StandingGrant | null = null;
   if (state === 'open') {
+    if (standing !== null) {
+      // The grant is written before the answer, so a refused grant leaves the item open and the answer can be sent again.
+      const born = answeredGrant(item, 'once', ctx.actor ?? 'unknown', now.toISOString());
+      if (born === null) return { ok: false, reason: 'grant-item-unsupported', detail: 'kind' };
+      const written = writeStandingGrant(stateRoot, identity, { botId: item.botId, kind: born.kind, grantedBy: ctx.actor ?? 'unknown', hours: standing.hours, now });
+      if (!written.ok) return written;
+      granted = written.value;
+    }
     const answeredAt = now.toISOString();
     item = {
       ...item,
@@ -416,7 +496,10 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
       changed = true;
     }
     if (changed) writeGenerationStamp(stateRoot, identity, now);
-    return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: review.kind } };
+    return {
+      ok: true,
+      value: { status: 'reviewed', requestId, itemId: item.id, kind: review.kind, ...(settled.value !== null ? { installedSkill: settled.value } : {}) },
+    };
   }
 
   if (noResume) {
@@ -439,13 +522,13 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
       changed = true;
     }
     if (changed) writeGenerationStamp(stateRoot, identity, now);
-    return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: null } };
+    return { ok: true, value: { status: 'reviewed', requestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
   }
 
   // An item that already names a resume request has had it queued, so a re-sent answer names that request instead of queueing a second one.
   if (item.resumeRequestId !== null) {
     if (changed) writeGenerationStamp(stateRoot, identity, now);
-    return { ok: true, value: { status: 'duplicate', requestId: item.resumeRequestId, itemId: item.id, kind: null } };
+    return { ok: true, value: { status: 'duplicate', requestId: item.resumeRequestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
   }
 
   const request = buildRequest({
@@ -470,202 +553,11 @@ function answerLocked(input: AnswerInput, ctx: LockedContext): Result<AnswerResu
     changed = true;
   }
   if (changed) writeGenerationStamp(stateRoot, identity, now);
-  return { ok: true, value: { status: sent.value.status, requestId: sent.value.requestId, itemId: item.id, kind: null } };
+  return { ok: true, value: { status: sent.value.status, requestId: sent.value.requestId, itemId: item.id, kind: null, ...(granted !== null ? { grant: granted } : {}) } };
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. ITEM LOCK
-// ───────────────────────────────────────────────────────────────────
-
-/** An answer holds the lock for milliseconds, so a lock older than this has no live owner. */
-const LOCK_STALE_MS = 60_000;
-
-/** How long an answer waits for a lock another answer holds before it is refused. */
-const LOCK_WAIT_MS = 2_000;
-
-/** How long a waiting answer pauses between attempts. */
-const LOCK_POLL_MS = 50;
-
-/** The lock one answer holds on one item. */
-interface ItemLock {
-  path: string;
-  nonce: string;
-}
-
-/** What a lock file holds, so a reclaimer can tell a live owner from a killed one. */
-interface LockFile {
-  pid: number;
-  nonce: string;
-  createdAt: string;
-}
-
-/** The lock file beside one item. */
-function lockPath(stateRoot: string, identity: string, itemId: string): string {
-  return join(identityStatePaths(stateRoot, identity).needsYou, `${itemId}.lock`);
-}
-
-/**
- * Whether a process is still running. The probe sends no signal, so it never touches the process.
- *
- * @returns True when the pid exists, including one this user may not signal.
- */
-function pidAlive(pid: number): boolean {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error: unknown) {
-    // A process this user may not signal still exists, so only a missing one reads as gone.
-    return (error as NodeJS.ErrnoException | null)?.code === 'EPERM';
-  }
-}
-
-/**
- * Read a lock file.
- *
- * @returns Null when the file is missing, `torn` when it exists but does not hold a lock, else its
- *   contents.
- */
-function readLock(path: string): LockFile | null | 'torn' {
-  let text: string;
-  try {
-    text = readFileSync(path, 'utf8');
-  } catch (error: unknown) {
-    if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return null;
-    throw error;
-  }
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    return 'torn';
-  }
-  if (typeof parsed !== 'object' || parsed === null) return 'torn';
-  const file = parsed as Partial<LockFile>;
-  if (typeof file.pid !== 'number' || typeof file.nonce !== 'string' || typeof file.createdAt !== 'string') return 'torn';
-  return { pid: file.pid, nonce: file.nonce, createdAt: file.createdAt };
-}
-
-/**
- * Wait without a busy loop. The wait blocks the thread and keeps answerItem synchronous, because
- * every caller depends on that.
- */
-function pause(ms: number): void {
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-}
-
-/**
- * Take the item's lock, waiting a bounded time for another answer to release it.
- *
- * The lock is created exclusively, so one answer creates it and every other answer sees it held.
- * A lock whose owner is gone or whose age is past the stale bound is reclaimed by renaming it
- * aside, so a lock a killed process left behind never blocks the next answer.
- *
- * @returns The held lock, `item-unknown` when the item's folder is gone, or `item-busy` when a live
- *   answer still holds it after the wait.
- */
-function acquireItemLock(stateRoot: string, identity: string, itemId: string): Result<ItemLock> {
-  const path = lockPath(stateRoot, identity, itemId);
-  const nonce = randomBytes(16).toString('hex');
-  const deadline = Date.now() + LOCK_WAIT_MS;
-  for (;;) {
-    let fd: number | null = null;
-    try {
-      fd = openSync(path, 'wx', 0o600);
-    } catch (error: unknown) {
-      const code = (error as NodeJS.ErrnoException | null)?.code;
-      // No needs-you folder means no item to answer.
-      if (code === 'ENOENT') return { ok: false, reason: 'item-unknown', detail: itemId };
-      if (code !== 'EEXIST') throw error;
-    }
-    if (fd !== null) {
-      const body: LockFile = { pid: process.pid, nonce, createdAt: new Date().toISOString() };
-      try {
-        writeSync(fd, JSON.stringify(body));
-      } finally {
-        closeSync(fd);
-      }
-      chmodSync(path, 0o600);
-      const mine = readLock(path);
-      if (mine !== null && mine !== 'torn' && mine.nonce === nonce) return { ok: true, value: { path, nonce } };
-      // Another process won the race, so the loop decides again from the top.
-      continue;
-    }
-
-    const held = readLock(path);
-    if (held === null) continue;
-    let stale = false;
-    let staleNonce: string | null = null;
-    let busyPid = 'unknown';
-    let busySince = 'unknown';
-    if (held === 'torn') {
-      let mtime: number;
-      try {
-        mtime = statSync(path).mtimeMs;
-      } catch (error: unknown) {
-        if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') continue;
-        throw error;
-      }
-      busySince = new Date(mtime).toISOString();
-      stale = Date.now() - mtime > LOCK_STALE_MS;
-    } else {
-      busyPid = String(held.pid);
-      busySince = held.createdAt;
-      const born = Date.parse(held.createdAt);
-      // An unparsable createdAt cannot prove a live owner, so it counts as stale.
-      stale = !pidAlive(held.pid) || Number.isNaN(born) || Date.now() - born > LOCK_STALE_MS;
-      staleNonce = held.nonce;
-    }
-
-    if (stale) {
-      const aside = `${path}.${nonce}.stale`;
-      try {
-        renameSync(path, aside);
-      } catch (error: unknown) {
-        // Another reclaimer moved it first, so the loop reads the path again.
-        if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') continue;
-        throw error;
-      }
-      // Only the process whose rename succeeded retries the create, and the re-read after the create decides who holds it.
-      const moved = readLock(aside);
-      if (moved !== null && moved !== 'torn' && moved.nonce !== staleNonce) {
-        // A fresh lock was created between the read and the rename, so it goes back where its owner expects it.
-        try {
-          linkSync(aside, path);
-        } catch (error: unknown) {
-          if ((error as NodeJS.ErrnoException | null)?.code !== 'EEXIST') throw error;
-        }
-      }
-      try {
-        unlinkSync(aside);
-      } catch (error: unknown) {
-        if ((error as NodeJS.ErrnoException | null)?.code !== 'ENOENT') throw error;
-      }
-      continue;
-    }
-
-    if (Date.now() >= deadline) return { ok: false, reason: 'item-busy', detail: `held by pid ${busyPid} since ${busySince}` };
-    pause(LOCK_POLL_MS);
-  }
-}
-
-/**
- * Release the lock, but only while it is still this answer's.
- *
- * A process whose lock was reclaimed must never delete the lock the next answer now holds, so the
- * file is read first and removed only when it still carries this lock's nonce.
- */
-function releaseItemLock(lock: ItemLock): void {
-  const held = readLock(lock.path);
-  if (held === null || held === 'torn' || held.nonce !== lock.nonce) return;
-  try {
-    unlinkSync(lock.path);
-  } catch (error: unknown) {
-    if ((error as NodeJS.ErrnoException | null)?.code !== 'ENOENT') throw error;
-  }
-}
-
-// ───────────────────────────────────────────────────────────────────
-// 5. RECORD STAMP
+// 4. RECORD STAMP
 // ───────────────────────────────────────────────────────────────────
 
 /**

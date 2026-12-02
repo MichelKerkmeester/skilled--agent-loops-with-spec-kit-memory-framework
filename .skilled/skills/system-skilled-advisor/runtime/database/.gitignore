@@ -1,0 +1,20 @@
+# Runtime skill-graph state. The tracked fallback lives at ../scripts/skill-graph.json.
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.db
+*.db-*
+skill-graph.json
+.system-skilled-advisor-launcher.json
+.system-skilled-advisor-launcher.lockdir/
+.skill-advisor-owner.json
+advisor-server.heartbeat
+
+# State the retired /doctor:rebuild orchestrator left here. Still ignored so an older
+# checkout never commits it; /doctor:skill-advisor rebuild writes none of it.
+.doctor-rebuild.*
+
+# Runtime-quarantined SQLite copies (auto-recovery output). Never commit.
+*.corrupt
+*.corrupt-shm
+*.corrupt-wal

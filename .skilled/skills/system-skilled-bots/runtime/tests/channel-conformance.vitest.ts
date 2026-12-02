@@ -94,14 +94,16 @@ async function runCase(name: string): Promise<void> {
   // R5: the receipt names its platform message ids.
   expect(result.receipt.platformMessageIds.length).toBeGreaterThan(0);
   expect(result.receipt.primaryPlatformMessageId).toBe(result.receipt.platformMessageIds[0]);
+  // An edit rewrites the message it names, so its receipt names that message and no new one.
+  if (found.operation === 'edit') expect(result.receipt.platformMessageIds).toEqual([intent.editMessageId]);
 }
 
 describe('the capability-matrix driver', () => {
   it('yields one case per transport and operation and matches each transport', async () => {
     const cases = conformanceCases();
     expect(cases).toHaveLength(25);
-    expect(cases.filter((entry) => !entry.declared)).toHaveLength(18);
-    expect(cases.filter((entry) => entry.declared)).toHaveLength(7);
+    expect(cases.filter((entry) => !entry.declared)).toHaveLength(16);
+    expect(cases.filter((entry) => entry.declared)).toHaveLength(9);
     for (const channel of CHANNEL_NAMES) {
       const world = temporaryStateRoot();
       storeConformanceSecrets(world);
@@ -119,10 +121,8 @@ describe('R2 undeclared operations return the unsupported result and reach no pl
   it('terminal edit R1 R2', () => runCase('terminal edit R1 R2'), 120_000);
   it('terminal react R1 R2', () => runCase('terminal react R1 R2'), 120_000);
   it('terminal file R1 R2', () => runCase('terminal file R1 R2'), 120_000);
-  it('telegram edit R1 R2', () => runCase('telegram edit R1 R2'), 120_000);
   it('telegram react R1 R2', () => runCase('telegram react R1 R2'), 120_000);
   it('telegram file R1 R2', () => runCase('telegram file R1 R2'), 120_000);
-  it('slack edit R1 R2', () => runCase('slack edit R1 R2'), 120_000);
   it('slack react R1 R2', () => runCase('slack react R1 R2'), 120_000);
   it('slack file R1 R2', () => runCase('slack file R1 R2'), 120_000);
   it('signal buttons R1 R2', () => runCase('signal buttons R1 R2'), 120_000);
@@ -139,8 +139,10 @@ describe('declared operations return a receipt under one key', () => {
   it('terminal sendText R3 R4 R5', () => runCase('terminal sendText R3 R4 R5'), 120_000);
   it('telegram sendText R3 R4 R5', () => runCase('telegram sendText R3 R4 R5'), 120_000);
   it('telegram buttons R3 R4 R5', () => runCase('telegram buttons R3 R4 R5'), 120_000);
+  it('telegram edit R3 R4 R5', () => runCase('telegram edit R3 R4 R5'), 120_000);
   it('slack sendText R3 R4 R5', () => runCase('slack sendText R3 R4 R5'), 120_000);
   it('slack buttons R3 R4 R5', () => runCase('slack buttons R3 R4 R5'), 120_000);
+  it('slack edit R3 R4 R5', () => runCase('slack edit R3 R4 R5'), 120_000);
   it('signal sendText R3 R4 R5', () => runCase('signal sendText R3 R4 R5'), 120_000);
   it('whatsapp sendText R3 R4 R5', () => runCase('whatsapp sendText R3 R4 R5'), 120_000);
 });
@@ -470,4 +472,31 @@ describe('IO-14 every chat transport answers on its own named surface', () => {
     expect(terminal).toContain("surface: 'channel:terminal',");
     expect(terminal).not.toContain("surface: 'channel',");
   });
+});
+
+describe('IO-38 a run thread reaches the wire on Slack alone', () => {
+  for (const channel of ['telegram', 'slack', 'signal', 'whatsapp'] as const) {
+    it(`${channel} sends a threaded text message`, async () => {
+      const world = temporaryStateRoot();
+      storeConformanceSecrets(world);
+      const found = conformanceCases().find((entry) => entry.channel === channel && entry.operation === 'sendText');
+      if (found === undefined) throw new Error(`the driver yields no sendText case for ${channel}`);
+      const platform = fakePlatform(channel);
+      const transport = keyedAdapter(conformanceTransport(world, channel, platform), platform);
+      const threadId = '1764104700.000001';
+      const result = await transport.send({ ...conformanceIntent(found), threadId });
+      expect(result.ok).toBe(true);
+
+      const messages = platform.requests.filter((request) => request.body !== '');
+      if (channel === 'slack') {
+        // Slack threads a run under its first message, and every other transport sends the message with no id on the wire.
+        const posted = messages.filter((request) => request.url.endsWith('/chat.postMessage'));
+        const first = posted[0];
+        if (first === undefined) throw new Error('the slack send reached no chat.postMessage');
+        expect((JSON.parse(first.body) as { thread_ts?: unknown }).thread_ts).toBe(threadId);
+      } else {
+        for (const request of messages) expect(request.body).not.toContain(threadId);
+      }
+    }, 120_000);
+  }
 });

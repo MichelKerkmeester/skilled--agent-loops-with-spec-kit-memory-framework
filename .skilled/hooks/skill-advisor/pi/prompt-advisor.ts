@@ -1,1 +1,1 @@
-../../../skills/system-skill-advisor/hooks/pi/prompt-advisor.ts
+../../../skills/system-skilled-advisor/hooks/pi/prompt-advisor.ts

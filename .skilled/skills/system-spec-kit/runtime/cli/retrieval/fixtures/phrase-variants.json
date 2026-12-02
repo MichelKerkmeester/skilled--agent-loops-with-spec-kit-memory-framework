@@ -1,5 +1,5 @@
 {
-  "manifestHash": "31410003a6daabd460e7fcb42bfd3c141be35ec1139b5361a41533ef6d63bc00",
+  "manifestHash": "ac4b1c5c40c997140b398010205e6ed56b856d88b9cba17c63d18108af8a96af",
   "parserVersion": "1.0.0",
   "variants": {
     "0 05 ambiguity window": [
@@ -515,6 +515,9 @@
     "002 copilot custom instructions hook parity": [
       "002-copilot-custom-instructions-hook-parity"
     ],
+    "002 decision worklist operator decisions": [
+      "002-decision-worklist operator decisions"
+    ],
     "002 deepseek harness persona probe operator decisions": [
       "002-deepseek-harness-persona-probe operator decisions"
     ],
@@ -898,6 +901,9 @@
     "003 readme cluster update tasks": [
       "003 readme cluster update tasks"
     ],
+    "003 relaunch from repo root operator decisions": [
+      "003-relaunch-from-repo-root operator decisions"
+    ],
     "003 release readiness deep review audits changelog index": [
       "003-release-readiness-deep-review-audits changelog index"
     ],
@@ -990,6 +996,9 @@
     ],
     "003 terminal screen operator decisions": [
       "003-terminal-screen operator decisions"
+    ],
+    "003 worklist signal quality operator decisions": [
+      "003-worklist-signal-quality operator decisions"
     ],
     "004": [
       "004"
@@ -1402,6 +1411,9 @@
     "005 alignment report fixes operator decisions": [
       "005-alignment-report-fixes operator decisions"
     ],
+    "005 barter overlay and cite redirect operator decisions": [
+      "005-barter-overlay-and-cite-redirect operator decisions"
+    ],
     "005 barter upstream fixes operator decisions": [
       "005-barter-upstream-fixes operator decisions"
     ],
@@ -1566,6 +1578,9 @@
     ],
     "005 q4 quantization": [
       "005 q4 quantization"
+    ],
+    "005 rename to system skilled advisor operator decisions": [
+      "005-rename-to-system-skilled-advisor operator decisions"
     ],
     "005 reply rule pruning operator decisions": [
       "005-reply-rule-pruning operator decisions"
@@ -2437,6 +2452,9 @@
     ],
     "008 spec memory playbook run": [
       "008 spec-memory playbook run"
+    ],
+    "008 specloop learnings research operator decisions": [
+      "008-specloop-learnings-research operator decisions"
     ],
     "008 summary": [
       "008 summary"
@@ -9379,11 +9397,17 @@
     "advisor daemon protocol": [
       "advisor daemon protocol"
     ],
+    "advisor daemon rebuild after rename": [
+      "advisor daemon rebuild after rename"
+    ],
     "advisor daemon research": [
       "advisor daemon research"
     ],
     "advisor daemon stress": [
       "advisor daemon stress"
+    ],
+    "advisor daemon upgrade steps": [
+      "advisor daemon upgrade steps"
     ],
     "advisor data": [
       "advisor data"
@@ -9754,6 +9778,9 @@
     "advisor lease semantics": [
       "advisor lease semantics"
     ],
+    "advisor legacy name aliases": [
+      "advisor legacy name aliases"
+    ],
     "advisor legacy regression tests": [
       "advisor legacy regression tests"
     ],
@@ -10069,6 +10096,12 @@
     ],
     "advisor regression tests": [
       "advisor regression tests"
+    ],
+    "advisor rename aliases": [
+      "advisor rename aliases"
+    ],
+    "advisor rename legacy aliases": [
+      "advisor rename legacy aliases"
     ],
     "advisor renderer fixture drift": [
       "advisor renderer fixture drift"
@@ -12764,6 +12797,12 @@
     "answer flow tasks": [
       "answer flow tasks"
     ],
+    "answer log cutoff fix": [
+      "answer log cutoff fix"
+    ],
+    "answer log table carried by fix": [
+      "answer log table carried by fix"
+    ],
     "answer queue for the next save": [
       "answer queue for the next save"
     ],
@@ -15283,6 +15322,18 @@
     "barter open items tasks": [
       "barter open items tasks"
     ],
+    "barter overlay and cite redirect": [
+      "barter overlay and cite redirect"
+    ],
+    "barter overlay and cite redirect implementation summary": [
+      "barter overlay and cite redirect implementation summary"
+    ],
+    "barter overlay and cite redirect plan": [
+      "barter overlay and cite redirect plan"
+    ],
+    "barter overlay and cite redirect tasks": [
+      "barter overlay and cite redirect tasks"
+    ],
     "barter overlay mechanics research": [
       "barter overlay mechanics research"
     ],
@@ -16999,6 +17050,9 @@
     "bot prompt section order": [
       "bot prompt section order"
     ],
+    "bot recipes": [
+      "bot recipes"
+    ],
     "bot repository identity": [
       "bot repository identity"
     ],
@@ -17124,6 +17178,9 @@
     ],
     "bots create": [
       "/bots:create"
+    ],
+    "bots create recipe": [
+      "bots create --recipe"
     ],
     "bots definition checker": [
       "bots definition checker"
@@ -18840,6 +18897,24 @@
     "cargo verification baseline": [
       "cargo verification baseline"
     ],
+    "carried by referent forms": [
+      "carried by referent forms"
+    ],
+    "carried by rule": [
+      "carried by rule"
+    ],
+    "carried by rule implementation summary": [
+      "carried by rule implementation summary"
+    ],
+    "carried by rule plan": [
+      "carried by rule plan"
+    ],
+    "carried by rule tasks": [
+      "carried by rule tasks"
+    ],
+    "carried by validator warning": [
+      "carried by validator warning"
+    ],
     "carried forward open questions": [
       "carried-forward open questions"
     ],
@@ -20091,6 +20166,9 @@
     ],
     "channel setup acceptance criteria": [
       "channel setup acceptance criteria"
+    ],
+    "channel setup decision record": [
+      "channel setup decision record"
     ],
     "channel setup goal": [
       "channel setup goal"
@@ -30498,6 +30576,9 @@
     "command parity chart diagram": [
       "command parity chart diagram"
     ],
+    "command pattern advisory rule": [
+      "command-pattern advisory rule"
+    ],
     "command presentation contract template": [
       "command presentation contract template"
     ],
@@ -34292,6 +34373,9 @@
     "cp 004": [
       "cp-004"
     ],
+    "cp 005": [
+      "cp-005"
+    ],
     "cp op au ai lc sc pc scenarios": [
       "CP OP AU AI LC SC PC scenarios"
     ],
@@ -37218,6 +37302,18 @@
     "decision capture timeline": [
       "decision capture timeline"
     ],
+    "decision carried by": [
+      "DECISION_CARRIED_BY"
+    ],
+    "decision carried by referent": [
+      "decision carried by referent"
+    ],
+    "decision carried by rule": [
+      "decision carried by rule"
+    ],
+    "decision carried by rule release": [
+      "decision carried by rule release"
+    ],
     "decision diamond exits": [
       "decision diamond exits"
     ],
@@ -37308,6 +37404,9 @@
     "decision routing vocabulary tasks": [
       "decision routing vocabulary tasks"
     ],
+    "decision row below answer log": [
+      "decision row below answer log"
+    ],
     "decision tests evidence": [
       "decision tests evidence"
     ],
@@ -37322,6 +37421,24 @@
     ],
     "decision tree vs approval loop": [
       "decision tree vs approval loop"
+    ],
+    "decision worklist": [
+      "decision worklist"
+    ],
+    "decision worklist implementation summary": [
+      "decision worklist implementation summary"
+    ],
+    "decision worklist mjs": [
+      "decision-worklist.mjs"
+    ],
+    "decision worklist plan": [
+      "decision worklist plan"
+    ],
+    "decision worklist release": [
+      "decision worklist release"
+    ],
+    "decision worklist tasks": [
+      "decision worklist tasks"
     ],
     "decisions advisor hookup": [
       "decisions advisor hookup"
@@ -50757,6 +50874,9 @@
     "event intake acceptance criteria": [
       "event intake acceptance criteria"
     ],
+    "event intake decision record": [
+      "event intake decision record"
+    ],
     "event intake goal": [
       "event intake goal"
     ],
@@ -54711,6 +54831,9 @@
     ],
     "finish and integration workflows": [
       "finish and integration workflows"
+    ],
+    "finish choice wait": [
+      "finish choice wait"
     ],
     "finish hook dedup closeout": [
       "finish hook dedup closeout"
@@ -61480,6 +61603,9 @@
     "handoff note not claimed": [
       "handoff note not claimed"
     ],
+    "handoff note operator answer": [
+      "handoff note operator answer"
+    ],
     "handoff note purpose line": [
       "handoff note purpose line"
     ],
@@ -65794,6 +65920,9 @@
     "insufficient context abort constitutional": [
       "INSUFFICIENT_CONTEXT_ABORT constitutional"
     ],
+    "intake adapter table": [
+      "intake adapter table"
+    ],
     "intake contract": [
       "intake contract"
     ],
@@ -68844,6 +68973,9 @@
     "legacy active goal migration": [
       "legacy active goal migration"
     ],
+    "legacy advisor names": [
+      "legacy advisor names"
+    ],
     "legacy advisor tool bridge": [
       "legacy advisor tool bridge"
     ],
@@ -68969,6 +69101,12 @@
     ],
     "legacy modernization before": [
       "legacy modernization before"
+    ],
+    "legacy name acceptance": [
+      "legacy name acceptance"
+    ],
+    "legacy name compatibility": [
+      "legacy name compatibility"
     ],
     "legacy node index": [
       "legacy node index"
@@ -69826,6 +69964,9 @@
     "list notion workspace users": [
       "list Notion workspace users"
     ],
+    "list open operator decisions": [
+      "list open operator decisions"
+    ],
     "list spaces": [
       "list spaces"
     ],
@@ -69849,6 +69990,9 @@
     ],
     "list tools compact names only": [
       "list-tools compact names-only"
+    ],
+    "list unlinked operator decisions": [
+      "list unlinked operator decisions"
     ],
     "list uploaded files": [
       "list uploaded files"
@@ -70165,6 +70309,39 @@
     ],
     "liveownerforservice start time": [
       "liveOwnerForService start time"
+    ],
+    "living memory": [
+      "living memory"
+    ],
+    "living memory acceptance criteria": [
+      "living memory acceptance criteria"
+    ],
+    "living memory decision rows": [
+      "living memory decision rows"
+    ],
+    "living memory goal": [
+      "living memory goal"
+    ],
+    "living memory implementation summary": [
+      "living memory implementation summary"
+    ],
+    "living memory plan": [
+      "living memory plan"
+    ],
+    "living memory recommendations": [
+      "living memory recommendations"
+    ],
+    "living memory research": [
+      "living memory research"
+    ],
+    "living memory review": [
+      "living memory review"
+    ],
+    "living memory synthesis": [
+      "living memory synthesis"
+    ],
+    "living memory tasks": [
+      "living memory tasks"
     ],
     "llama cpp 1k retrieval probe": [
       "llama-cpp 1k retrieval probe"
@@ -81578,6 +81755,9 @@
     "oklch color clustering": [
       "OKLCH color clustering"
     ],
+    "old advisor names": [
+      "old advisor names"
+    ],
     "old and new state replay fixtures": [
       "old and new state replay fixtures"
     ],
@@ -83117,8 +83297,32 @@
     "operator decision capture tests": [
       "operator decision capture tests"
     ],
+    "operator decision carried by": [
+      "operator decision carried by"
+    ],
+    "operator decision carried by check": [
+      "operator decision carried by check"
+    ],
     "operator decision verification": [
       "operator decision verification"
+    ],
+    "operator decision waits": [
+      "operator decision waits"
+    ],
+    "operator decision waits acceptance criteria": [
+      "operator decision waits acceptance criteria"
+    ],
+    "operator decision waits implementation summary": [
+      "operator decision waits implementation summary"
+    ],
+    "operator decision waits plan": [
+      "operator decision waits plan"
+    ],
+    "operator decision waits tasks": [
+      "operator decision waits tasks"
+    ],
+    "operator decision worklist": [
+      "operator decision worklist"
     ],
     "operator decisions": [
       "operator decisions"
@@ -83128,6 +83332,9 @@
     ],
     "operator decisions save": [
       "operator decisions save"
+    ],
+    "operator decisions section": [
+      "operator decisions section"
     ],
     "operator decisions taken at defaults": [
       "operator decisions taken at defaults"
@@ -83959,6 +84166,21 @@
     ],
     "outside loop handoff tasks": [
       "outside loop handoff tasks"
+    ],
+    "outside path consumers": [
+      "outside path consumers"
+    ],
+    "outside path consumers acceptance criteria": [
+      "outside path consumers acceptance criteria"
+    ],
+    "outside path consumers implementation summary": [
+      "outside path consumers implementation summary"
+    ],
+    "outside path consumers plan": [
+      "outside path consumers plan"
+    ],
+    "outside path consumers tasks": [
+      "outside path consumers tasks"
     ],
     "outside quality checklists": [
       "outside quality checklists"
@@ -86819,6 +87041,9 @@
     "phase 1 broken references": [
       "phase 1 broken references"
     ],
+    "phase 1 carried by rule": [
+      "phase 1 carried by rule"
+    ],
     "phase 1 channel ux and message map": [
       "phase 1 channel ux and message map"
     ],
@@ -86986,6 +87211,9 @@
     ],
     "phase 1 skill and tag move": [
       "phase 1 skill and tag move"
+    ],
+    "phase 1 skill folder move and identity": [
+      "phase 1 skill folder move and identity"
     ],
     "phase 1 skill readmes": [
       "phase 1 skill readmes"
@@ -88025,6 +88253,9 @@
     "phase 2 conversation runtime and chat verb": [
       "phase 2 conversation runtime and chat verb"
     ],
+    "phase 2 decision worklist": [
+      "phase 2 decision worklist"
+    ],
     "phase 2 deep ai council": [
       "phase 2 deep ai council"
     ],
@@ -88099,6 +88330,9 @@
     ],
     "phase 2 onboarding fixes": [
       "phase 2 onboarding fixes"
+    ],
+    "phase 2 outside path consumers": [
+      "phase 2 outside path consumers"
     ],
     "phase 2 overlay engine": [
       "phase 2 overlay engine"
@@ -88742,6 +88976,9 @@
     "phase 3 playbook root and stale refs": [
       "phase 3 playbook root and stale refs"
     ],
+    "phase 3 prose path citations": [
+      "phase 3 prose path citations"
+    ],
     "phase 3 quality floor rule ids": [
       "phase 3 quality floor rule ids"
     ],
@@ -88831,6 +89068,9 @@
     ],
     "phase 3 versioned placeholder gate": [
       "phase 3 versioned placeholder gate"
+    ],
+    "phase 3 worklist signal quality": [
+      "phase 3 worklist signal quality"
     ],
     "phase 30 epic deep review": [
       "phase 30 epic deep review"
@@ -89114,6 +89354,9 @@
     "phase 4 quality obsidian coverage": [
       "phase 4 quality obsidian coverage"
     ],
+    "phase 4 rebuilds and runtime verification": [
+      "phase 4 rebuilds and runtime verification"
+    ],
     "phase 4 reference evidence research": [
       "phase 4 reference evidence research"
     ],
@@ -89243,6 +89486,9 @@
     "phase 5 authoring card routing": [
       "phase 5 authoring card routing"
     ],
+    "phase 5 barter overlay and cite redirect": [
+      "phase 5 barter overlay and cite redirect"
+    ],
     "phase 5 barter parity": [
       "phase 5 barter parity"
     ],
@@ -89338,6 +89584,9 @@
     ],
     "phase 5 leak and routing verification": [
       "phase 5 leak and routing verification"
+    ],
+    "phase 5 living memory": [
+      "phase 5 living memory"
     ],
     "phase 5 mcp figma": [
       "phase 5 mcp figma"
@@ -89740,6 +89989,9 @@
     ],
     "phase 6 skilled packet fixes": [
       "phase 6 skilled packet fixes"
+    ],
+    "phase 6 spec track rename": [
+      "phase 6 spec track rename"
     ],
     "phase 6 speckit command and agent alignment": [
       "phase 6 speckit command and agent alignment"
@@ -95416,6 +95668,21 @@
     "prose option menu live test": [
       "prose option menu live test"
     ],
+    "prose path citations": [
+      "prose path citations"
+    ],
+    "prose path citations acceptance criteria": [
+      "prose path citations acceptance criteria"
+    ],
+    "prose path citations implementation summary": [
+      "prose path citations implementation summary"
+    ],
+    "prose path citations plan": [
+      "prose path citations plan"
+    ],
+    "prose path citations tasks": [
+      "prose path citations tasks"
+    ],
     "prose semicolon": [
       "prose semicolon"
     ],
@@ -98096,6 +98363,21 @@
     "rebuild sentinel corruption handling tasks": [
       "rebuild sentinel corruption handling tasks"
     ],
+    "rebuilds and runtime verification": [
+      "rebuilds and runtime verification"
+    ],
+    "rebuilds and runtime verification acceptance criteria": [
+      "rebuilds and runtime verification acceptance criteria"
+    ],
+    "rebuilds and runtime verification implementation summary": [
+      "rebuilds and runtime verification implementation summary"
+    ],
+    "rebuilds and runtime verification plan": [
+      "rebuilds and runtime verification plan"
+    ],
+    "rebuilds and runtime verification tasks": [
+      "rebuilds and runtime verification tasks"
+    ],
     "rebuttals record": [
       "rebuttals record"
     ],
@@ -99769,6 +100051,21 @@
     ],
     "relaunch evidence gaps tasks": [
       "relaunch evidence gaps tasks"
+    ],
+    "relaunch from repo root": [
+      "relaunch from repo root"
+    ],
+    "relaunch from repo root and subfolder safe claude": [
+      "relaunch from repo root and subfolder safe claude"
+    ],
+    "relaunch from repo root implementation summary": [
+      "relaunch from repo root implementation summary"
+    ],
+    "relaunch from repo root plan": [
+      "relaunch from repo root plan"
+    ],
+    "relaunch from repo root tasks": [
+      "relaunch from repo root tasks"
     ],
     "relaunch gap register": [
       "relaunch gap register"
@@ -101667,8 +101964,26 @@
     "rename surface taxonomy": [
       "rename surface taxonomy"
     ],
+    "rename system skill advisor to system skilled advisor": [
+      "rename system skill advisor to system skilled advisor"
+    ],
     "rename the lane fusion files": [
       "rename the lane fusion files"
+    ],
+    "rename the system skill advisor spec track": [
+      "rename the system-skill-advisor spec track"
+    ],
+    "rename to system skilled advisor": [
+      "rename to system skilled advisor"
+    ],
+    "rename to system skilled advisor implementation summary": [
+      "rename to system skilled advisor implementation summary"
+    ],
+    "rename to system skilled advisor plan": [
+      "rename to system skilled advisor plan"
+    ],
+    "rename to system skilled advisor tasks": [
+      "rename to system skilled advisor tasks"
     ],
     "render advisory": [
       "render advisory"
@@ -103575,6 +103890,9 @@
     ],
     "research verification checklist": [
       "research verification checklist"
+    ],
+    "research what system spec kit can learn": [
+      "research what system spec kit can learn"
     ],
     "resend reminder": [
       "resend reminder"
@@ -122559,6 +122877,21 @@
     "skill file scaffold": [
       "skill file scaffold"
     ],
+    "skill folder move and identity": [
+      "skill folder move and identity"
+    ],
+    "skill folder move and identity acceptance criteria": [
+      "skill folder move and identity acceptance criteria"
+    ],
+    "skill folder move and identity implementation summary": [
+      "skill folder move and identity implementation summary"
+    ],
+    "skill folder move and identity plan": [
+      "skill folder move and identity plan"
+    ],
+    "skill folder move and identity tasks": [
+      "skill folder move and identity tasks"
+    ],
     "skill folder placeholder examples": [
       "skill folder placeholder examples"
     ],
@@ -123398,6 +123731,9 @@
     "skilled bots lib modules": [
       "skilled bots lib modules"
     ],
+    "skilled bots living memory": [
+      "skilled bots living memory"
+    ],
     "skilled bots runtime tests": [
       "skilled bots runtime tests"
     ],
@@ -124078,6 +124414,9 @@
     ],
     "skilled v4 2 0 0": [
       "skilled v4.2.0.0"
+    ],
+    "skilled v4 3 0 0": [
+      "skilled v4.3.0.0"
     ],
     "skilled verification phase goal": [
       "skilled verification phase goal"
@@ -126612,6 +126951,21 @@
     "spec template optimizations plan": [
       "spec template optimizations plan"
     ],
+    "spec track rename": [
+      "spec track rename"
+    ],
+    "spec track rename acceptance criteria": [
+      "spec track rename acceptance criteria"
+    ],
+    "spec track rename implementation summary": [
+      "spec track rename implementation summary"
+    ],
+    "spec track rename plan": [
+      "spec track rename plan"
+    ],
+    "spec track rename tasks": [
+      "spec track rename tasks"
+    ],
     "spec trailer containment": [
       "spec trailer containment"
     ],
@@ -127317,6 +127671,18 @@
     "speckit worktreebase config": [
       "speckit worktreeBase config"
     ],
+    "specloop learnings research": [
+      "specloop learnings research"
+    ],
+    "specloop learnings research implementation summary": [
+      "specloop learnings research implementation summary"
+    ],
+    "specloop learnings research plan": [
+      "specloop learnings research plan"
+    ],
+    "specloop learnings research tasks": [
+      "specloop learnings research tasks"
+    ],
     "specs alias runbook": [
       "specs alias runbook"
     ],
@@ -127373,6 +127739,9 @@
     ],
     "specs symlink retirement": [
       "specs symlink retirement"
+    ],
+    "specs system skilled advisor track move": [
+      "specs/system-skilled-advisor track move"
     ],
     "speed loop re prepare dirty sandbox": [
       "speed loop re-prepare dirty sandbox"
@@ -131345,9 +131714,6 @@
     "system skill advisor changelogs tasks": [
       "system skill advisor changelogs tasks"
     ],
-    "system skill advisor cli trusted": [
-      "SYSTEM_SKILL_ADVISOR_CLI_TRUSTED"
-    ],
     "system skill advisor conversation plan": [
       "system skill advisor conversation plan"
     ],
@@ -131365,9 +131731,6 @@
     ],
     "system skill advisor graph id": [
       "system-skill-advisor graph id"
-    ],
-    "system skill advisor hooks claude": [
-      "system-skill-advisor hooks/claude"
     ],
     "system skill advisor implementation summary": [
       "system skill advisor implementation summary"
@@ -131387,26 +131750,11 @@
     "system skill advisor plan": [
       "system skill advisor plan"
     ],
-    "system skill advisor plugin": [
-      "system-skill-advisor plugin"
-    ],
-    "system skill advisor router": [
-      "system-skill-advisor router"
-    ],
-    "system skill advisor routing": [
-      "system-skill-advisor routing"
-    ],
     "system skill advisor runtime": [
       "system skill advisor runtime"
     ],
     "system skill advisor runtime config": [
       "system_skill_advisor runtime config"
-    ],
-    "system skill advisor runtime lib scorer lanes": [
-      "system-skill-advisor runtime/lib/scorer/lanes"
-    ],
-    "system skill advisor runtime scripts routing accuracy": [
-      "system-skill-advisor runtime/scripts/routing-accuracy"
     ],
     "system skill advisor scaffold": [
       "system-skill-advisor scaffold"
@@ -131674,6 +132022,45 @@
     ],
     "system skill advisor v2 0 5 0": [
       "system-skill-advisor v2.0.5.0"
+    ],
+    "system skilled advisor 2 1 0 0": [
+      "system-skilled-advisor 2.1.0.0"
+    ],
+    "system skilled advisor cli trusted": [
+      "SYSTEM_SKILLED_ADVISOR_CLI_TRUSTED"
+    ],
+    "system skilled advisor cutover order": [
+      "system-skilled-advisor cutover order"
+    ],
+    "system skilled advisor hooks claude": [
+      "system-skilled-advisor hooks/claude"
+    ],
+    "system skilled advisor plugin": [
+      "system-skilled-advisor plugin"
+    ],
+    "system skilled advisor rename": [
+      "system-skilled-advisor rename"
+    ],
+    "system skilled advisor rename inventory": [
+      "system-skilled-advisor rename inventory"
+    ],
+    "system skilled advisor rename plan": [
+      "system-skilled-advisor rename plan"
+    ],
+    "system skilled advisor router": [
+      "system-skilled-advisor router"
+    ],
+    "system skilled advisor routing": [
+      "system-skilled-advisor routing"
+    ],
+    "system skilled advisor runtime lib scorer lanes": [
+      "system-skilled-advisor runtime/lib/scorer/lanes"
+    ],
+    "system skilled advisor runtime scripts routing accuracy": [
+      "system-skilled-advisor runtime/scripts/routing-accuracy"
+    ],
+    "system skilled advisor v2 1 0 0": [
+      "system-skilled-advisor v2.1.0.0"
     ],
     "system skilled bots": [
       "system-skilled-bots"
@@ -132247,6 +132634,18 @@
     ],
     "system spec kit 2 14 0 0": [
       "system-spec-kit 2.14.0.0"
+    ],
+    "system spec kit 2 15 0 0": [
+      "system-spec-kit 2.15.0.0"
+    ],
+    "system spec kit 2 16 0 0": [
+      "system-spec-kit 2.16.0.0"
+    ],
+    "system spec kit 2 16 1 0": [
+      "system-spec-kit 2.16.1.0"
+    ],
+    "system spec kit 2 17 0 0": [
+      "system-spec-kit 2.17.0.0"
     ],
     "system spec kit 2 6 1 0": [
       "system-spec-kit 2.6.1.0"
@@ -132913,6 +133312,18 @@
     ],
     "system spec kit v2 14 0 0": [
       "system-spec-kit v2.14.0.0"
+    ],
+    "system spec kit v2 15 0 0": [
+      "system-spec-kit v2.15.0.0"
+    ],
+    "system spec kit v2 16 0 0": [
+      "system-spec-kit v2.16.0.0"
+    ],
+    "system spec kit v2 16 1 0": [
+      "system-spec-kit v2.16.1.0"
+    ],
+    "system spec kit v2 17 0 0": [
+      "system-spec-kit v2.17.0.0"
     ],
     "system spec kit v2 2 0 0": [
       "system-spec-kit v2.2.0.0"
@@ -137367,6 +137778,12 @@
     "unlink tasks": [
       "unlink tasks"
     ],
+    "unlinked operator decision": [
+      "unlinked operator decision"
+    ],
+    "unlinked operator decisions across packets": [
+      "unlinked operator decisions across packets"
+    ],
     "unmarked repo unique content": [
       "unmarked repo unique content"
     ],
@@ -138686,6 +139103,9 @@
     ],
     "v4 2 0 0 release notes": [
       "v4.2.0.0 release notes"
+    ],
+    "v4 3 0 0 release notes": [
+      "v4.3.0.0 release notes"
     ],
     "v4 changelog": [
       "v4 changelog"
@@ -142186,6 +142606,9 @@
     "workflow assets literal replacement": [
       "workflow assets literal replacement"
     ],
+    "workflow check json": [
+      "workflow check json"
+    ],
     "workflow concurrency": [
       "workflow concurrency"
     ],
@@ -142438,6 +142861,18 @@
     ],
     "workingplaceline builder export": [
       "workingPlaceLine builder export"
+    ],
+    "worklist signal quality": [
+      "worklist signal quality"
+    ],
+    "worklist signal quality implementation summary": [
+      "worklist signal quality implementation summary"
+    ],
+    "worklist signal quality plan": [
+      "worklist signal quality plan"
+    ],
+    "worklist signal quality tasks": [
+      "worklist signal quality tasks"
     ],
     "workspace default": [
       "workspace default"

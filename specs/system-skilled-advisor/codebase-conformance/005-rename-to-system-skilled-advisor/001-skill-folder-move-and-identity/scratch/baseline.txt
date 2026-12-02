@@ -1,0 +1,15 @@
+# Test baseline captured 2026-11-29 in worktree 592 at 1e0401c2cc3, before the move.
+# Commands mirror the CI workflows (spec-kit-check.yml, skill-advisor-stress.yml, opencode-plugin-tests.yml).
+suite: advisor-runtime  cmd: (cd .skilled/skills/system-skill-advisor/runtime && npx vitest run)  exit=0  files 194 passed; tests 3558 passed, 4 skipped
+suite: spec-kit-runtime cmd: (cd .skilled/skills/system-spec-kit/runtime && npx vitest run --config ../vitest.config.ts --project root)  exit=0  files 93 passed, 3 skipped; tests 1378 passed, 11 skipped
+suite: skilled-bin      cmd: (cd .skilled && npx vitest run --config vitest.config.bin.ts)  exit=0  files 8 passed; tests 95 passed
+suite: opencode-plugins cmd: node --test '.opencode/plugins/tests/'*.test.cjs  exit=0  tests 595 passed, 0 failed
+suite: doctor-scripts   cmd: bash .skilled/commands/doctor/scripts/tests/run-all.sh  exit=1  node:test 1723 tests: 1717 pass, 6 fail (pre-existing, before any rename edit)
+# The 6 pre-existing doctor failures:
+#   ✖ failing tests:
+#   ✖ a missing canary leaves A6 UNKNOWN, never a pass, and fails the run
+#   ✖ exit codes: 0 on this repository, 1 on a finding, 2 on a failed precondition
+#   ✖ this repository reports STATUS=OK and a pure install state
+#   ✖ A12 reports INFO outside the source repository and runs inside it
+#   ✖ derived key: --check passes and names the section and pin counts
+#   ✖ limits: a budget ceiling the canary does not state exits 1

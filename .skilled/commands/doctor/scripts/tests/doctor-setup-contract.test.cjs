@@ -71,7 +71,7 @@ test('the symlink output block maps the hook-wiring check exits to WARN and FAIL
 test('the setup mutation boundary names the socket directory outside the repository', () => {
   assert.match(
     SETUP_WORKFLOW.mutation_boundaries.invariant,
-    /\/tmp\/system-skill-advisor/,
+    /\/tmp\/system-skilled-advisor/,
   );
 });
 

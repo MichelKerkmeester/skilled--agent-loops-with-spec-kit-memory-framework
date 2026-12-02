@@ -65,19 +65,25 @@ const USAGE = [
   '                 remove a schedule and sweep this repository\'s orphaned ones',
   '  schedule preview <id>',
   '                 print a cron bot\'s next five fire times in the local zone; writes nothing',
-  '  answer <item-id> <text> [--as <name>] [--scope once|deny]',
+  '  answer <item-id> <text> [--as <name>] [--scope once|deny|always] [--expires <hours>]',
   '                 answer a needs-you item and queue the run that continues it, or',
   '                 confirm or reject a memory or skill proposal, or dismiss a failure',
   '                 notice; --as records who answered',
   '                 and needs a tty unless it is you; --scope records what the',
   '                 answer grants, once or deny, and a NO with no --scope records',
-  '                 deny; always and conversation are refused grant-scope-unsupported',
-  '                 because stored approval rules are not supported',
+  '                 deny; --scope always approves the item once and lets its bot',
+  '                 act on that kind of action without asking for --expires hours,',
+  '                 1 to 24, which it needs; conversation is refused grant-scope-unsupported',
+  '  grants list [--json]',
+  '                 list each live standing grant with its bot, kind and expiry',
+  '  grants revoke <grant-id>',
+  '                 end one standing grant now, so its bot asks again; both grant',
+  '                 verbs are refused inside a bot run',
   '  skill propose <run-id> [--name <skill-name>]',
   '                 write a draft SKILL.md and a proposal.json from one finished run',
   '                 into the state root and raise one review item to answer with',
-  '                 confirm or reject; --name defaults to the run\'s bot id, and you',
-  '                 move a confirmed draft into .skilled/skills/<name>/ yourself',
+  '                 confirm or reject; --name defaults to the run\'s bot id, and a',
+  '                 confirm installs the draft as .skilled/skills/<name>/SKILL.md',
   '  chat <id> [--message <text> | --transcript [--json] | --list [--json]] [--conversation <name>]',
   '                 talk to a bot: each message is one run, and its reply is the next',
   '                 line of the conversation file. With neither option it opens a loop',
@@ -197,6 +203,7 @@ const EMPTY_TEACHING = Object.freeze({
   status: 'A bot appears here once it has run or its schedule is installed.',
   runs: 'A run appears here once a bot has run.',
   channels: 'A channel appears here once a chat is linked with bots channel link <channel>.',
+  grants: 'A grant appears here once you answer a question with --scope always --expires <hours>.',
 });
 const ROSTER_ROLES = ['owner', 'member'];
 // The name grammar a stored secret must match, mirroring SECRET_NAME_PATTERN in the runtime's
@@ -221,7 +228,8 @@ const VERB_SPECS = {
   inbox: { ids: 0, options: ['json', 'all'] },
   enqueue: { ids: 1, options: ENQUEUE_OPTIONS },
   drain: { ids: 0, options: ['scheduled'] },
-  answer: { ids: 2, options: ['as', 'scope'] },
+  answer: { ids: 2, options: ['as', 'scope', 'expires'] },
+  grants: { ids: 2, options: ['json'] },
   chat: { ids: 1, options: ['message', 'transcript', 'list', 'conversation', 'json'] },
   remember: { ids: 1, options: REMEMBER_OPTIONS },
   channel: { ids: 0, options: ['role', 'secret', 'as', 'json', 'check', 'remove', 'tunnel', 'hostname'] },
@@ -238,7 +246,7 @@ const VERB_SPECS = {
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -250,10 +258,12 @@ const ACTOR_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const MEMORY_TYPES = ['user', 'general', 'feedback', 'reference'];
 // The operator pinned into a job at install time, the runtime's PINNED_OPERATOR_ENV.
 const PINNED_OPERATOR_ENV = 'SKILLED_BOTS_OPERATOR';
-// Scopes that would grant more than one answer, which this command cannot record.
-const UNSUPPORTED_SCOPES = new Set(['always', 'conversation']);
-// The scopes an answer may record.
-const ANSWER_SCOPES = new Set(['once', 'deny']);
+// A scope that would grant every answer in a conversation, which this command cannot record.
+const UNSUPPORTED_SCOPES = new Set(['conversation']);
+// The scopes an answer may take. always records once and writes a standing grant beside it.
+const ANSWER_SCOPES = new Set(['once', 'deny', 'always']);
+// The actions of the grants verb.
+const GRANT_ACTIONS = ['list', 'revoke'];
 // Every verb whose every form writes, which a bot child may not run. A verb with a read form gets
 // its own check beside the remember and secret ones, and a new verb joins this list unless it is a
 // pure read.
@@ -313,10 +323,12 @@ function checkActorOptions(parsed) {
   if (given && actor === '') return { message: 'option --as needs a value' };
   if (given && !ACTOR_PATTERN.test(actor)) return { message: '--as takes a name' };
   if (isAnswer && options.scope !== undefined) {
-    // The refusal stays a parse refusal at exit 2, and its detail says why a standing allow cannot be recorded.
-    if (UNSUPPORTED_SCOPES.has(options.scope)) return { message: 'grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny' };
-    if (!ANSWER_SCOPES.has(options.scope)) return { message: '--scope takes once or deny' };
+    // The refusal stays a parse refusal at exit 2, and its detail says why a conversation-wide allow cannot be recorded.
+    if (UNSUPPORTED_SCOPES.has(options.scope)) return { message: 'grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always' };
+    if (!ANSWER_SCOPES.has(options.scope)) return { message: '--scope takes once, deny or always' };
   }
+  // Only a standing grant has a length, so an expiry beside any other scope means the scope was left out.
+  if (isAnswer && options.expires !== undefined && options.scope !== 'always') return { message: '--expires needs --scope always' };
   const me = osUser();
   const tty = process.stdin.isTTY === true;
   if (given && !(me !== null && actor === me.trim()) && !tty) return { message: '--as needs a tty' };
@@ -562,6 +574,17 @@ function parseArgs(argv) {
   if (options['schedule-index'] !== undefined && !/^(?:0|[1-9]\d*)$/.test(options['schedule-index'])) {
     return { error: '--schedule-index takes a whole number' };
   }
+  if (verb === 'grants') {
+    if (ids.length === 0 || !GRANT_ACTIONS.includes(ids[0])) return { error: `grants needs ${GRANT_ACTIONS.join(' or ')}` };
+    if (ids[0] === 'list') {
+      if (ids.length > 1) return { error: `unexpected argument: ${ids[1]}` };
+      return { verb, id: undefined, args: ['list'], options };
+    }
+    if (options.json === true) return { error: 'grants revoke takes no --json' };
+    if (!ids[1]) return { error: 'grants revoke needs a grant id' };
+    if (ids.length > 2) return { error: `unexpected argument: ${ids[2]}` };
+    return { verb, id: ids[1], args: ['revoke'], options };
+  }
   if (verb === 'answer') {
     if (ids.length === 0) return { error: 'answer needs an item id and the answer text' };
     if (ids.length === 1 || ids[1].trim() === '') return { error: 'answer needs the answer text' };
@@ -791,19 +814,74 @@ function answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     actor: parsed.options.as === undefined ? undefined : parsed.options.as.trim(),
     scheduled: process.env[SCHEDULED_FIRE_ENV] === '1',
     scope: parsed.options.scope,
+    // A value that is not a whole number reaches the runtime as one, so the runtime refuses it grant-expiry-required.
+    ...(parsed.options.expires === undefined ? {} : { expires: /^[0-9]+$/.test(parsed.options.expires) ? Number(parsed.options.expires) : Number.NaN }),
   });
   if (!result.ok) {
     process.stderr.write(`${describeRefusal(result)}\n`);
     return rt.runner.EXIT_CODES.refused;
   }
   const { status, requestId, itemId } = result.value;
+  const grant = result.value.grant;
+  if (grant !== undefined) process.stdout.write(`bots: grant ${grant.grantId} lets ${grant.botId} ${grant.kind} without asking until ${grant.expiresAt}\n`);
   // A review item settles in place and queues no resume, so it reports the kind that settled it.
   if (status === 'reviewed') {
     process.stdout.write(`bots: item ${itemId} answered; ${result.value.kind ?? 'decision'} review recorded\n`);
+    // A confirmed skill proposal lands as a skill, so the line names the file the loader now reads.
+    const skill = result.value.installedSkill;
+    if (skill !== undefined) process.stdout.write(`bots: skill ${skill.name} ${skill.status} at ${skill.path}\n`);
     return 0;
   }
   const sent = status === 'duplicate' ? 'duplicate: already queued' : 'enqueued';
   process.stdout.write(`bots: item ${itemId} answered; resume request ${requestId} ${sent}\n`);
+  return 0;
+}
+
+// A grant lives under the state root the jobs read, so the list and the revoke resolve it as the answer does.
+function grantsVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+  // Under --json a refusal is the one error object on stderr, as every --json read writes it.
+  const json = parsed.options.json === true;
+  const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
+  if (!context.ok) {
+    writeRefusal(process.stderr, rt, context, json);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const { stateRoot, identity } = context.value;
+  if (parsed.args[0] === 'revoke') {
+    const revoked = rt.stateRoot.revokeStandingGrant(stateRoot, identity, parsed.id);
+    if (!revoked.ok) {
+      process.stderr.write(`${describeRefusal(revoked)}\n`);
+      return rt.runner.EXIT_CODES.refused;
+    }
+    process.stdout.write(`bots: grant ${revoked.value} revoked; its bot asks again\n`);
+    return 0;
+  }
+  const listed = rt.stateRoot.listLiveGrants(stateRoot, identity);
+  if (!listed.ok) {
+    writeRefusal(process.stderr, rt, listed, json);
+    return rt.runner.EXIT_CODES.runFailure;
+  }
+  const grants = listed.value;
+  if (json) {
+    const payload = grants.map((grant) => ({
+      grantId: grant.grantId,
+      botId: grant.botId,
+      kind: grant.kind,
+      grantedBy: grant.grantedBy,
+      grantedAt: grant.grantedAt,
+      expiresAt: grant.expiresAt,
+    }));
+    process.stdout.write(`${JSON.stringify({ version: 1, grants: payload }, null, 2)}\n`);
+    return 0;
+  }
+  if (grants.length === 0) {
+    process.stdout.write('bots: no live grants\n');
+    process.stdout.write(`${EMPTY_TEACHING.grants}\n`);
+    return 0;
+  }
+  for (const grant of grants) {
+    process.stdout.write(`${grant.grantId}\t${grant.botId}\t${grant.kind}\tuntil ${grant.expiresAt}\tby ${grant.grantedBy}\n`);
+  }
   return 0;
 }
 
@@ -1326,8 +1404,21 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     // Only an actor with a refusal on record is listed, sorted by name so two reads print the same order.
     const notApprover = index.value.index.notApprover;
     const refusedActors = Object.keys(notApprover).sort().filter((actor) => notApprover[actor].failures > 0);
+    // A WhatsApp chat takes free text only inside its window, so each linked chat shows whether a send to it would go out now.
+    const now = new Date();
+    const windows = Object.values(links.value.links)
+      .filter((record) => record.channel === 'whatsapp')
+      .map((record) => ({ chatId: record.chatId, window: channel.whatsappWindow(stateRoot, identity, record.chatId.replace(/^\+/, ''), now) }))
+      .sort((left, right) => (left.chatId < right.chatId ? -1 : left.chatId > right.chatId ? 1 : 0))
+      .map(({ chatId, window }) => ({
+        channel: 'whatsapp',
+        chatId,
+        state: window.state,
+        until: window.state === 'open' ? window.until : null,
+        since: window.state === 'closed' ? window.since : null,
+      }));
     if (parsed.options.json === true) {
-      io.stdout.write(`${JSON.stringify({ version: 1, channels: rows, notApprover: refusedActors.map((actor) => ({ actor, failures: notApprover[actor].failures, lastAttemptAt: notApprover[actor].lastAt })) })}\n`);
+      io.stdout.write(`${JSON.stringify({ version: 1, channels: rows, notApprover: refusedActors.map((actor) => ({ actor, failures: notApprover[actor].failures, lastAttemptAt: notApprover[actor].lastAt })), windows })}\n`);
       return 0;
     }
     if (rows.length === 0) {
@@ -1346,6 +1437,10 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     for (const [chatKey, count] of [...heldByChat.entries()].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))) {
       const [heldChannel, conversation] = chatKey.split('\u0000');
       io.stdout.write(`held ${heldChannel} ${conversation} ${count}\n`);
+    }
+    for (const entry of windows) {
+      const detail = entry.state === 'open' ? ` until ${entry.until}` : entry.state === 'closed' ? ` since ${entry.since}` : '';
+      io.stdout.write(`window ${entry.channel} ${entry.chatId} ${entry.state}${detail}\n`);
     }
     for (const actor of refusedActors) {
       io.stdout.write(`notApprover ${actor} ${notApprover[actor].failures}\n`);
@@ -1456,6 +1551,7 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
 }
 
 // The drain writes a prompt's approval index entry before it goes sending and removes it when the send fails, because the queue module may not import the approval module.
+// Before each pass it queues the rewrite of every prompt answered on the host, with the pass's own instant, so the same pass sends it.
 function drainHooks(approval, stateRoot, identity) {
   return {
     beforeSend: (entry) => {
@@ -1463,6 +1559,7 @@ function drainHooks(approval, stateRoot, identity) {
       return written.ok ? { ok: true, value: { choices: written.value.choices } } : written;
     },
     afterFailed: (entry) => { approval.removePromptEntry(stateRoot, identity, entry.itemId, { channel: entry.channel, conversation: entry.conversationId }); },
+    beforePass: (now) => { approval.queueAnsweredPromptEdits({ stateRoot, identity, now }); },
   };
 }
 
@@ -1563,6 +1660,8 @@ async function listenVerb(rt, ctx, io) {
         stateRoot,
         identity,
         checkoutRoot,
+        // A confirm installs a skill proposal into the tree bots skill propose read, the one this verb resolved.
+        skilledTree: io.skilledTree,
         env: io.env,
         resolveEnv,
         osUser: osUser() ?? undefined,
@@ -1593,6 +1692,7 @@ async function listenVerb(rt, ctx, io) {
         stateRoot,
         identity,
         checkoutRoot,
+        skilledTree: io.skilledTree,
         secretName,
         env: io.env,
         resolveEnv,
@@ -1758,6 +1858,22 @@ function intakeBarRefusal(argv, env) {
   if (!isBotChild(env)) return null;
   if (barWords(argv)[0] !== 'intake') return null;
   return 'bots: child-write-refused: intake runs no write inside a bot run';
+}
+
+/**
+ * The refusal a bot child gets for the grants verb, whatever form it takes.
+ *
+ * Every form is refused, the list included and with or without an action or an id, because a bot
+ * that could read or revoke the grants could learn or change what it may do without asking.
+ *
+ * @param {string[]} argv - The arguments after the script name
+ * @param {Object} env - The environment to read the bot child markers from
+ * @returns {string|null} The refusal line, or null when this is not a grants request
+ */
+function grantsBarRefusal(argv, env) {
+  if (!isBotChild(env)) return null;
+  if (barWords(argv)[0] !== 'grants') return null;
+  return 'bots: child-write-refused: grants is refused inside a bot run';
 }
 
 /**
@@ -2774,6 +2890,12 @@ async function main(argv) {
     process.stderr.write(`${workflowBar}\n`);
     return 2;
   }
+  // The grants bar runs here too, so no form of list or revoke is measured against usage first.
+  const grantsBar = grantsBarRefusal(argv, process.env);
+  if (grantsBar !== null) {
+    process.stderr.write(`${grantsBar}\n`);
+    return 2;
+  }
   const parsed = parseArgs(argv);
   if (parsed.help) {
     process.stdout.write(`${USAGE}\n`);
@@ -2854,6 +2976,7 @@ async function main(argv) {
   if (parsed.verb === 'enqueue') return enqueueVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'drain') return drainVerb(rt, checkoutRoot, skilledTree, parsed.options.scheduled === true, resolveEnv);
   if (parsed.verb === 'answer') return answerVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
+  if (parsed.verb === 'grants') return grantsVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
   if (parsed.verb === 'skill') return skillVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
   if (parsed.verb === 'remember') return rememberVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'secret') return secretVerb(rt, parsed, checkoutRoot, resolveEnv);
@@ -2938,7 +3061,8 @@ async function main(argv) {
         process.stdout.write(`${state}\t${item.id}\t${item.botId}\t${grantKind}\t${grantRung}\t${grantScope}\tcreated ${item.createdAt}\texpires ${item.expiresAt}\n`);
         process.stdout.write(`\t${item.question}\n`);
         for (const option of item.options ?? []) process.stdout.write(`\t- ${option}\n`);
-        if (state === 'answered') process.stdout.write(`\tanswered ${item.answer.answeredAt} by ${item.answer.by ?? '-'} scope ${item.answer.scope}\n`);
+        // An answer a standing grant gave names that grant, so the operator can tell it from one they typed.
+        if (state === 'answered') process.stdout.write(`\tanswered ${item.answer.answeredAt} by ${item.answer.by ?? '-'} scope ${item.answer.scope}${item.answer.grantId ? ` grant ${item.answer.grantId}` : ''}\n`);
       }
     }
     for (const id of unreadable) process.stderr.write(`bots: read failed: item ${id}\n`);
@@ -3060,4 +3184,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS };
+module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS };

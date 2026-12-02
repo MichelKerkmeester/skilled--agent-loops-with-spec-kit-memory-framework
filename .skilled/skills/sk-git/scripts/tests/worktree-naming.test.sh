@@ -681,7 +681,7 @@ expect_rc "a silent install failure under set -e reaches the summary" 0 \
 # cleanly without writing a usable database, must fail provisioning: a tree that looks
 # provisioned but cannot advise is worse than a loud failure here. A tree with no
 # advisor CLI yet has nothing to scan with, so it provisions and stays unscanned.
-GRAPH_DB_REL=".skilled/skills/system-skill-advisor/runtime/database/skill-graph.sqlite"
+GRAPH_DB_REL=".skilled/skills/system-skilled-advisor/runtime/database/skill-graph.sqlite"
 
 write_advisor_stub() { # write_advisor_stub <tree> <call-log> -- stub advisor CLI in the tree
   local tree="$1" log="$2"

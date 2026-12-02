@@ -1,0 +1,221 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**4735** Branches**1607** Tags
+
+Open more actions menu
+
+## Latest commit
+
+bc-openai
+
+and
+
+copyberry
+
+Keep TUI background work tied to its originating app server (#65108)
+
+Open commit detailspending
+
+Dec 1, 2026
+
+7b680b1 · Dec 1, 2026
+
+## History
+
+14,483 Commits
+
+Open commit details
+
+14,483 Commits
+
+## Folders and files
+
+| Name                                    | Name                                    | Last commit message                                                      | Last commit date |
+| --------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------ | ---------------- |
+| .cargo                                  | .cargo                                  | Request transparent huge pages for Cargo and eligible Bazel rustc jobs ( | Sep 24, 2026     |
+| .github                                 | .github                                 | Bundle the Statsig client key in release builds (#64016)                 | Nov 25, 2026     |
+| .vscode                                 | .vscode                                 | Recommend Bazel VSCode extension. (#25161)                               | May 29, 2026     |
+| bazel                                   | bazel                                   | Make Bazel Rust tests portable across Linux environments (#63773)        | Nov 24, 2026     |
+| codex-cli                               | codex-cli                               | Preserve the exit summary when Ctrl+C is pressed again on Windows (#6…   | Dec 1, 2026      |
+| codex-rs                                | codex-rs                                | Keep TUI background work tied to its originating app server (#65108)     | Dec 1, 2026      |
+| docs                                    | docs                                    | Clarify the external contribution policy (#39089)                        | Aug 17, 2026     |
+| patches                                 | patches                                 | Upgrade Bazel rules\_rs to 0.2.3 (#61355)                                | Nov 13, 2026     |
+| scripts                                 | scripts                                 | Fix Codex keyboard input when launching from a piped installer (#65093)  | Dec 1, 2026      |
+| sdk                                     | sdk                                     | Filter MCP server status tools by connector ID (#64527)                  | Nov 29, 2026     |
+| third\_party                            | third\_party                            | Account for macOS voice build parallelism in Bazel (#62338)              | Nov 18, 2026     |
+| tools                                   | tools                                   | Upgrade Bazel rules\_rs to 0.2.3 (#61355)                                | Nov 13, 2026     |
+| .bazelignore                            | .bazelignore                            | \[bazel\] Improve runfiles handling (#10098)                             | Jan 29, 2026     |
+| .bazelrc                                | .bazelrc                                | Use Bazel's Python runtime for MCP permission hook tests (#62061)        | Nov 17, 2026     |
+| .bazelversion                           | .bazelversion                           | Upgrade Bazel to 9.3.3 (#62820)                                          | Nov 20, 2026     |
+| .codespellignore                        | .codespellignore                        | Format all Rust sources and clean up repository checks (#57314)          | Oct 27, 2026     |
+| .codespellrc                            | .codespellrc                            | Remove js\_repl feature (#19410)                                         | Apr 25, 2026     |
+| .gitattributes                          | .gitattributes                          | Add TypeScript contracts for custom statusline providers (#62034)        | Nov 17, 2026     |
+| .gitignore                              | .gitignore                              | ci: fail jobs that dirty the worktree (#29720)                           | Jun 24, 2026     |
+| .markdownlint-cli2.yaml                 | .markdownlint-cli2.yaml                 | fix(tui): document paste-burst state machine (#9020)                     | Jan 13, 2026     |
+| .npmrc                                  | .npmrc                                  | chore: migrate to pnpm for improved monorepo management (#287)           | Apr 18, 2025     |
+| .nvmrc                                  | .nvmrc                                  | Centralize Node.js version selection on 24.22.1 (#57168)                 | Oct 26, 2026     |
+| .prettierignore                         | .prettierignore                         | Add TypeScript contracts for custom statusline providers (#62034)        | Nov 17, 2026     |
+| .prettierrc.toml                        | .prettierrc.toml                        | Initial commit                                                           | Apr 16, 2025     |
+| .worktreeinclude                        | .worktreeinclude                        | chore: use .worktreeinclude for user Bazel config (#31271)               | Jul 6, 2026      |
+| BUILD.bazel                             | BUILD.bazel                             | Build V8 from source by default in Bazel (#57832)                        | Oct 28, 2026     |
+| CHANGELOG.md                            | CHANGELOG.md                            | Emit command lifecycle events for unified exec launch failures (#47529)  | Sep 23, 2026     |
+| LICENSE                                 | LICENSE                                 | Initial commit                                                           | Apr 16, 2025     |
+| MODULE.bazel                            | MODULE.bazel                            | Update the Bazel `zstd` dependency to 1.6.0 (#64006)                     | Nov 25, 2026     |
+| MODULE.bazel.lock                       | MODULE.bazel.lock                       | Prompt before replacing an existing transcript export (#64822)           | Nov 30, 2026     |
+| NOTICE                                  | NOTICE                                  | Remove js\_repl feature (#19410)                                         | Apr 25, 2026     |
+| README.md                               | README.md                               | Prefer releases.openai.com in standalone installers (#34910)             | Jul 23, 2026     |
+| SECURITY.md                             | SECURITY.md                             | \[docs\] Restore SECURITY.md update from PR 17848 (#18004)               | Apr 15, 2026     |
+| announcement\_tip.toml                  | announcement\_tip.toml                  | Add CLI update announcement (#17942)                                     | Apr 15, 2026     |
+| defs.bzl                                | defs.bzl                                | Make Bazel Rust tests portable across Linux environments (#63773)        | Nov 24, 2026     |
+| flake.lock                              | flake.lock                              | fix(nix): update flake for newer Rust toolchain requirements (#10302)    | Jan 31, 2026     |
+| flake.nix                               | flake.nix                               | fix(nix): use correct version from Cargo.toml in flake build (#11770)    | Feb 13, 2026     |
+| justfile                                | justfile                                | Clarify Bazel lockfile verification failures (#46993)                    | Sep 21, 2026     |
+| package.json                            | package.json                            | Centralize Node.js version selection on 24.22.1 (#57168)                 | Oct 26, 2026     |
+| pnpm-lock.yaml                          | pnpm-lock.yaml                          | Bump `@modelcontextprotocol/sdk` to `1.32.0` (#56286)                    | Oct 22, 2026     |
+| pnpm-workspace.yaml                     | pnpm-workspace.yaml                     | Upgrade pnpm to 10.34.5 (#39967)                                         | Aug 21, 2026     |
+| rbe.bzl                                 | rbe.bzl                                 | build: run buildifier from just fmt (#28125)                             | Jun 14, 2026     |
+| ruff.toml                               | ruff.toml                               | Format Python scripts across the repository (#42109)                     | Sep 1, 2026      |
+| workspace\_root\_test\_launcher.bat.tpl | workspace\_root\_test\_launcher.bat.tpl | code-mode: move to hosted mode by default (#31500)                       | Jul 8, 2026      |
+| workspace\_root\_test\_launcher.sh.tpl  | workspace\_root\_test\_launcher.sh.tpl  | ci: cross-compile Windows Bazel tests (#20585)                           | May 1, 2026      |
+|                                         |                                         |                                                                          |                  |
+
+## Repository files navigation
+
+**Codex CLI** is a coding agent from OpenAI that runs locally on your computer. 
+
+  
+ If you want Codex in your code editor (VS Code, Cursor, Windsurf), install in your IDE.  
+If you want the desktop app experience, run `codex app` or visit the Codex App page.  
+If you are looking for the *cloud-based agent* from OpenAI, **Codex Web**, go to chatgpt.com/codex.
+
+* * *
+
+## Quickstart
+
+### Installing and running Codex CLI
+
+Run the following on Mac or Linux to install Codex CLI:
+
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+
+ 
+
+Run the following on Windows to install Codex CLI:
+
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+
+ 
+
+The standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):
+
+curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_INSTALLER_USE_RELEASES_OPENAI_COM=false sh
+
+ 
+
+$env:CODEX_INSTALLER_USE_RELEASES_OPENAI_COM='false'; irm https://chatgpt.com/codex/install.ps1 | iex
+
+ 
+
+Codex CLI can also be installed via the following package managers:
+
+# Install using npm
+npm install -g @openai/codex
+
+ 
+
+# Install using Homebrew
+brew install --cask codex
+
+ 
+
+Then simply run `codex` to get started.
+
+You can also go to the latest GitHub Release and download the appropriate binary for your platform.
+
+Each GitHub Release contains many executables, but in practice, you likely want one of these:
+
+*   macOS
+    *   Apple Silicon/arm64: `codex-aarch64-apple-darwin.tar.gz`
+    *   x86\_64 (older Mac hardware): `codex-x86_64-apple-darwin.tar.gz`
+*   Linux
+    *   x86\_64: `codex-x86_64-unknown-linux-musl.tar.gz`
+    *   arm64: `codex-aarch64-unknown-linux-musl.tar.gz`
+
+Each archive contains a single entry with the platform baked into the name (e.g., `codex-x86_64-unknown-linux-musl`), so you likely want to rename it to `codex` after extracting it.
+
+### Using Codex with your ChatGPT plan
+
+Run `codex` and select **Sign in with ChatGPT**. We recommend signing into your ChatGPT account to use Codex as part of your Plus, Pro, Business, Edu, or Enterprise plan. Learn more about what's included in your ChatGPT plan.
+
+You can also use Codex with an API key, but this requires additional setup.
+
+## Docs
+
+*   **Codex Documentation**
+*   **Contributing**
+*   **Installing & building**
+*   **Open source fund**
+
+This repository is licensed under the Apache-2.0 License.
+
+## About
+
+Lightweight coding agent that runs in your terminal
+
+### Resources
+
+Readme
+
+Apache-2.0 license
+
+### Contributing
+
+Contributing
+
+### Security policy
+
+Security policy
+
+Activity
+
+Custom properties
+
+### Stars
+
+**137.0k** stars
+
+### Watchers
+
+**665** watching
+
+### Forks
+
+**21.7k** forks
+
+Report repository
+
+## Releases
+
+## Packages
+
+## Used by
+
+## Contributors
+
+## Languages
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

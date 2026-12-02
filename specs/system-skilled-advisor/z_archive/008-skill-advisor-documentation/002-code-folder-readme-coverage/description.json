@@ -1,0 +1,22 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/z_archive/008-skill-advisor-documentation/002-code-folder-readme-coverage",
+  "description": "Close the gap in two parallel tracks:",
+  "keywords": [
+    "close",
+    "gap",
+    "two",
+    "parallel",
+    "tracks"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.993Z",
+  "specId": "002",
+  "folderSlug": "code-folder-readme-coverage",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "008-skill-advisor-documentation"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

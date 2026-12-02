@@ -73,6 +73,8 @@ export interface TerminalTransportOptions {
   env?: NodeJS.ProcessEnv;
   /** Passed to answerItem and enqueueFromCheckout as the resolve environment. */
   resolveEnv?: NodeJS.ProcessEnv;
+  /** The Skilled tree a confirmed skill proposal installs into, the one bots skill propose read. Absent means the tree this runtime ships in. */
+  skilledTree?: string;
   /** The actor every answer carries. Defaults to userInfo().username from node:os. */
   osUser?: string;
   /** Where lines are read from. */
@@ -222,6 +224,7 @@ export function createTerminalTransport(options: TerminalTransportOptions): Term
   const answerPrompt = (prompt: TerminalPrompt, label: string, text: string): void => {
     const result = answerItem({
       checkoutRoot: options.checkoutRoot,
+      skilledTree: options.skilledTree,
       itemId: prompt.itemId,
       text,
       env: options.env,

@@ -17,13 +17,15 @@
 
 import { randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
+import { ALL_ACTION_KINDS } from './action-kind.js';
 import { identityKey } from './identity.js';
 
+import type { ActionKind } from './action-kind.js';
 import type { RepoConfig, Result } from './repo-config.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -353,6 +355,174 @@ export function readWorkflowApproval(stateRoot: string, identity: string, workfl
   if (record.schemaVersion !== 1 || record.workflowId !== workflowId) return null;
   const digest = record.digest;
   return typeof digest === 'string' && /^sha256:[0-9a-f]{64}$/.test(digest) ? digest : null;
+}
+
+/** The longest standing grant, in hours. Every grant ends within this many hours of when it was given. */
+export const GRANT_MAX_HOURS = 24;
+
+/** One standing grant: one bot and one action kind, approved until it ends. */
+export interface StandingGrant {
+  schemaVersion: 1;
+  grantId: string;
+  botId: string;
+  kind: ActionKind;
+  grantedBy: string;
+  grantedAt: string;
+  expiresAt: string;
+}
+
+/** The folder that holds one identity's standing grants. */
+export function grantsFolder(stateRoot: string, identity: string): string {
+  return join(identityStatePaths(stateRoot, identity).base, 'grants');
+}
+
+/**
+ * The id of the one grant a bot holds for one action kind, so a new grant for
+ * the same pair replaces the old one. Throws `bot-id-invalid` on an unsafe id.
+ */
+export function grantIdFor(botId: string, kind: ActionKind): string {
+  return `${segmentOrThrow('bot-id', botId)}.${kind}`;
+}
+
+/** The file of one standing grant. Throws `grant-id-invalid` on an unsafe id. */
+export function grantFile(stateRoot: string, identity: string, grantId: string): string {
+  return join(grantsFolder(stateRoot, identity), `${segmentOrThrow('grant-id', grantId)}.json`);
+}
+
+/**
+ * Write a standing grant for one bot and one action kind. Every grant ends, so
+ * the hours must be a whole number from 1 to `GRANT_MAX_HOURS`.
+ *
+ * @returns The grant written. `grant-expiry-required` when the hours are
+ *   missing, below 1 or not a whole number, `grant-expiry-over-cap` when they
+ *   pass `GRANT_MAX_HOURS`, `grant-kind-too-wide` for the kind `other`,
+ *   `bot-id-invalid` on an unsafe bot id and `grant-unwritten` when the file
+ *   could not be written. A refusal writes nothing.
+ */
+export function writeStandingGrant(
+  stateRoot: string,
+  identity: string,
+  input: { botId: string; kind: ActionKind; grantedBy: string; hours: number | null | undefined; now?: Date },
+): Result<StandingGrant> {
+  const hours = input.hours;
+  if (hours === null || hours === undefined || !Number.isInteger(hours) || hours < 1) {
+    return { ok: false, reason: 'grant-expiry-required' };
+  }
+  if (hours > GRANT_MAX_HOURS) return { ok: false, reason: 'grant-expiry-over-cap', detail: String(hours) };
+  // The fallback kind covers every question the word lists cannot place, so a grant on it would approve them all.
+  if (input.kind === 'other') return { ok: false, reason: 'grant-kind-too-wide', detail: 'other' };
+  if (!isSafeSegment(input.botId)) return { ok: false, reason: 'bot-id-invalid', detail: input.botId };
+  const now = input.now ?? new Date();
+  const grant: StandingGrant = {
+    schemaVersion: 1,
+    grantId: grantIdFor(input.botId, input.kind),
+    botId: input.botId,
+    kind: input.kind,
+    grantedBy: input.grantedBy,
+    grantedAt: now.toISOString(),
+    expiresAt: new Date(now.getTime() + hours * 3_600_000).toISOString(),
+  };
+  try {
+    writeStateFile(grantFile(stateRoot, identity, grant.grantId), grant);
+  } catch (error) {
+    return { ok: false, reason: 'grant-unwritten', detail: error instanceof Error ? error.message : String(error) };
+  }
+  return { ok: true, value: grant };
+}
+
+/**
+ * Read the live grant one bot holds for one action kind.
+ *
+ * @returns The grant, or null when there is none or it has ended, for the kind
+ *   other, and when the file is unreadable, damaged, about another bot or kind,
+ *   or was given after now, or does not end within `GRANT_MAX_HOURS` of when it
+ *   was given, so a doubtful grant grants nothing and the bot asks.
+ */
+export function readLiveGrant(stateRoot: string, identity: string, botId: string, kind: ActionKind, now: Date = new Date()): StandingGrant | null {
+  if (kind === 'other' || !isSafeSegment(botId)) return null;
+  const grantId = grantIdFor(botId, kind);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(grantFile(stateRoot, identity, grantId), 'utf8'));
+  } catch {
+    return null;
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
+  const record = parsed as Record<string, unknown>;
+  if (record.schemaVersion !== 1 || record.grantId !== grantId || record.botId !== botId || record.kind !== kind) return null;
+  const grantedBy = record.grantedBy;
+  const grantedAt = record.grantedAt;
+  const expiresAt = record.expiresAt;
+  if (typeof grantedBy !== 'string' || grantedBy.length === 0) return null;
+  if (typeof grantedAt !== 'string' || typeof expiresAt !== 'string') return null;
+  const granted = Date.parse(grantedAt);
+  const expires = Date.parse(expiresAt);
+  if (!Number.isFinite(granted) || !Number.isFinite(expires)) return null;
+  // A grant given after now was dated by a clock that ran ahead, so it could outlive its 24 hours.
+  if (expires <= granted || granted > now.getTime()) return null;
+  if (expires - granted > GRANT_MAX_HOURS * 3_600_000) return null;
+  if (now.getTime() >= expires) return null;
+  return record as unknown as StandingGrant;
+}
+
+/**
+ * The bot and the action kind a grant id names, or null when the id is not one
+ * `grantIdFor` would write.
+ */
+function grantIdParts(grantId: string): { botId: string; kind: ActionKind } | null {
+  if (!isSafeSegment(grantId)) return null;
+  const dot = grantId.lastIndexOf('.');
+  if (dot < 1) return null;
+  const botId = grantId.slice(0, dot);
+  const kind = grantId.slice(dot + 1);
+  if (!isSafeSegment(botId) || !(ALL_ACTION_KINDS as readonly string[]).includes(kind)) return null;
+  return { botId, kind: kind as ActionKind };
+}
+
+/**
+ * List every live standing grant one identity holds, oldest grant id first.
+ * Each file is read the way the ladder reads it, so a grant that has ended, or
+ * one the ladder would not honour, is not listed.
+ *
+ * @returns The live grants, none when the folder is missing, or
+ *   `grants-unreadable` when the folder exists but cannot be listed.
+ */
+export function listLiveGrants(stateRoot: string, identity: string, now: Date = new Date()): Result<StandingGrant[]> {
+  let names: string[];
+  try {
+    names = readdirSync(grantsFolder(stateRoot, identity));
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return { ok: true, value: [] };
+    return { ok: false, reason: 'grants-unreadable', detail: error instanceof Error ? error.message : String(error) };
+  }
+  const grants: StandingGrant[] = [];
+  for (const name of [...names].sort()) {
+    if (!name.endsWith('.json')) continue;
+    const parts = grantIdParts(name.slice(0, -'.json'.length));
+    if (parts === null) continue;
+    const grant = readLiveGrant(stateRoot, identity, parts.botId, parts.kind, now);
+    if (grant !== null) grants.push(grant);
+  }
+  return { ok: true, value: grants };
+}
+
+/**
+ * Revoke one standing grant by its id, so the bot asks again from its next
+ * question. A grant that has already ended is removed the same way.
+ *
+ * @returns The revoked grant id. `grant-id-invalid` when the id is not one a
+ *   grant is written under, `grant-unknown` when no grant has that id and
+ *   `grant-unrevoked` when the file could not be removed.
+ */
+export function revokeStandingGrant(stateRoot: string, identity: string, grantId: string): Result<string> {
+  if (grantIdParts(grantId) === null) return { ok: false, reason: 'grant-id-invalid', detail: grantId };
+  try {
+    unlinkSync(grantFile(stateRoot, identity, grantId));
+  } catch (error: unknown) {
+    if ((error as NodeJS.ErrnoException | null)?.code === 'ENOENT') return { ok: false, reason: 'grant-unknown', detail: grantId };
+    return { ok: false, reason: 'grant-unrevoked', detail: error instanceof Error ? error.message : String(error) };
+  }
+  return { ok: true, value: grantId };
 }
 
 /** The install record of one bot. Throws `bot-id-invalid` on an unsafe id. */

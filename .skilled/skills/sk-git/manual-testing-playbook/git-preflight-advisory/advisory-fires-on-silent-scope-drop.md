@@ -1,7 +1,7 @@
 ---
 title: "GIT-042 -- Advisory fires on silent scope drop"
 description: "This scenario validates the sk-git preflight advisory for `GIT-042`. It focuses on the advisory firing when a directory-scoped commit would silently exclude untracked files, staying silent on an ordinary commit, and being suppressible."
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 # GIT-042 -- Advisory fires on silent scope drop
@@ -73,7 +73,7 @@ Operators run the exact prompt and command sequence for `GIT-042` and confirm th
 | `../../scripts/hooks/git-preflight-advisory.mjs` | The shared stdin hook that evaluates `Bash`, `exec`, and Cursor `Shell` payloads and emits `additionalContext` |
 | `../../scripts/lib/git-rule-checks.mjs` | The `commit-scope-drops-untracked` check and the `GIT_SHAPE` gate |
 | `../../scripts/lib/git-context.mjs` | The lazy repository-state collector the check reads |
-| `../../SKILL.md` | The manifest whose sibling `hard-rules.json` holds the 17 rules the hook reads |
+| `../../SKILL.md` | The manifest whose sibling `hard-rules.json` holds the 18 rules the hook reads |
 | `../../scripts/hooks/README.md` | Runtime matrix, suppression tiers, and fail-open guarantees |
 
 ---

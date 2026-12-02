@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/005-conflict-rerank-query-routing",
+  "spec_folder": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime/005-conflict-rerank-query-routing",
+  "parent_id": "system-skilled-advisor/z_archive/016-skill-advisor-tuning/002-skill-advisor-runtime",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor conflict rerank query routing",
+      "C1 conflicts_with post-fusion demotion",
+      "QCR query class lane weights",
+      "C6 semantic exact rerank top-K",
+      "skill advisor deferred routing refinements",
+      "advisor conflict rerank routing plan",
+      "C1 post-fusion demotion sequencing",
+      "QCR benchmark gate plan",
+      "C6 top-K rerank after RRF spine",
+      "advisor conflict rerank routing tasks",
+      "C1 QCR C6 deferred tasks",
+      "query class router tasks"
+    ],
+    "key_topics": [
+      "advisor",
+      "conflict",
+      "rerank",
+      "query",
+      "routing",
+      "post-fusion",
+      "demotion",
+      "qcr",
+      "class",
+      "lane",
+      "weights",
+      "semantic"
+    ],
+    "importance_tier": "important",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Conflict Re",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Class Routing",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Semantic Exact",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Three Skill Advisor",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Summary",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "Spec Folder",
+        "kind": "proper_noun",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The Skill Advisor fuses five lanes, `explicitauthor 0.42 / lexical 0.28 / graphcausal 0.13 / derivedgenerated 0.12 / semanticshadow 0.05` (`lane-registry.ts:8-19`), via a raw-score weighted SUM by default, with an opt-in RRF spine behind `SPECKITADVISORRRFFUSION`",
+    "created_at": "2026-06-19T06:06:27.154Z",
+    "last_save_at": "2026-11-29T20:04:00.071Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:5a58cc02ce97cf91ddb560d826e5c9aa59ae107297bbb0bae1bbe87d725eaaae",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2545265b2ca22e1e9bc4084309a0f224e70a7d64bb297234d0d6e02c49a185e3",
+      "plan.md": "58965245436ca500b430d3fc2f9e4189c97e0246b78d04161b6e36ea74b539f2",
+      "tasks.md": "bc4f4ac64e3dddb899a42de9c0183f098bb228cb037721b8d1a7b22f73a64a55",
+      "implementation-summary.md": "38b46e066f0bdeb93c210f190897a8869f99e8cad2599ac32cc4fca137db07d7"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}

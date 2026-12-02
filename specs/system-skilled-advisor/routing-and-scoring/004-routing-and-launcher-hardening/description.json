@@ -1,0 +1,26 @@
+{
+  "level": "2",
+  "specFolder": "system-skilled-advisor/routing-and-scoring/004-routing-and-launcher-hardening",
+  "description": "The doctor releases left six advisor defects open",
+  "keywords": [
+    "doctor",
+    "releases",
+    "left",
+    "six",
+    "advisor",
+    "defects",
+    "open"
+  ],
+  "lastUpdated": "2026-11-13T10:05:01.507Z",
+  "specId": "004",
+  "folderSlug": "routing-and-launcher-hardening",
+  "parentChain": [
+    "system-skilled-advisor",
+    "routing-and-scoring"
+  ],
+  "memorySequence": 2,
+  "memoryNameHistory": [
+    "17-10-26_07-18__planned-the-six-advisor-open-ends-after-verifying.md",
+    "17-10-26_11-17__all-six-advisor-open-ends-shipped-asymmetric.md"
+  ]
+}

@@ -1,0 +1,81 @@
+
+
+
+
+State read: iteration 5 of 10, lineage session `2026-11-30T06:48:20.616Z`, progressiveSynthesis=true, focus = Key Question 5 (do-not-adopt consolidation). Now reading the rest of the strategy (Next Focus section) plus prior iteration evidence to consolidate.
+
+
+
+Registry read; now reading the rest plus the four prior iteration narratives to consolidate the accumulated do-not-adopt evidence.
+
+
+
+
+
+
+
+All four prior iterations read. The do-not-adopt evidence spans iterations 1-4; the strategy directs me to verify each rejection against the collision surface it names (validate.sh clean-document expectations, seven-runtime chat capture, folder-routing authority, anchor grammar). Running targeted verification greps now.
+
+
+
+
+
+
+
+All verification evidence gathered. Now writing the iteration narrative.
+
+
+
+Iteration narrative written. Now writing the gateway record file and reading research.md for the progressive synthesis update.
+
+
+
+research.md exists and needs the iteration-5 synthesis. Updating it now.
+
+
+
+research.md updated. Now recording the iteration through the append gateway.
+
+
+
+Gateway receipt confirmed (exit 0, projection refreshed). Verifying the projection and writing the delta file.
+
+
+
+Projection shows exactly one new iteration-5 record. Writing the delta file.
+
+
+
+All artifacts written. Running final verification — JSON validity of the delta file and citation completeness check.
+
+
+
+## Iteration 5 Complete
+
+**Focus**: Key Question 5 — which specloop mechanisms should Skilled NOT adopt, and why? Consolidated the do-not-adopt evidence from iterations 1-4 (12 candidate items) and verified each against the system-spec-kit surface it would collide with.
+**Findings**: 5 findings (3 new, 2 partially new)
+**newInfoRatio**: 0.90 (includes +0.10 simplicity bonus for closing the run's last open question)
+**Questions answered**: "Which specloop mechanisms should Skilled NOT adopt, and why?" — the run's final open question; all 5 key questions are now answered
+**Questions remaining**: 0
+**Edge cases**: none — minor naming variance between the two seven-runtime lists (vibe vs hermes) recorded, not resolved (both count seven)
+
+**Key results**:
+- **Do-not-adopt catalog**: 12 mechanisms in 4 rejection classes — Class A document-contract collisions (single-file JSON format, proposal/thread state in the spec, proposal-state mixing in diffs, single-JSON diff shape), Class B surface duplication (browser queue UI/server, read-time rendering + `--test` CLI, export), Class C authority/timing conflicts (CWD-as-routing-authority, proposal-time hard blocks), Class D redundancy (testFolders indirection, withdraw).
+- **Correction**: "clean-document expectations" is not a term of art (zero grep hits) — grounded the collision to SPEC_DOC_INTEGRITY (error tier, `.md`-scoped), TEMPLATE_SOURCE, anchor grammar, and the strict-only generated-metadata rules.
+- **Verification**: seven-runtime claim grounded (session-handover-loop.md:30, changelog v2.12.22.0.md:34-35); command-surface sweep closed — all 13 specloop commands map to adopt-with-boundary, reject-with-reason, or already-equivalent.
+- **Synthesis**: every rejection shares one cause — the kit deliberately separates agreed spec from pending work, and that separation is load-bearing. Rule of thumb: *adopt the check, not the state machine; adopt the concept, not the UI.*
+
+**Files written**:
+- `research/iterations/iteration-005.md`
+- `research/deltas/iter-005.jsonl` (12 rows: iteration record + 5 findings + 5 graph edges + 1 ruled-out), recorded through the append gateway (exactly one iteration record; gateway refreshed `deep-research-state.jsonl` from the ledger)
+- `research/research.md` (progressive synthesis updated: Q5 answered, iteration-5 section, final consolidated not-to-adopt list)
+
+**Verification**:
+- Iteration file exists: yes
+- Gateway receipt (exit 0) + new projection records: 1 (sequence 16, event-d6990a3b)
+- Findings citations complete: yes (SOURCE/INFERENCE on all 5)
+- Packet boundary respected: yes
+- Reducer-owned files untouched: yes
+- Delta JSONL valid: 12/12 lines parsed; finding rows all carry `label` + `sources`; edge relations in vocabulary
+
+**Status**: complete

@@ -37,7 +37,7 @@ const GENERATED_BRIDGES = path.join(
   REPO_ROOT,
   '.skilled',
   'skills',
-  'system-skill-advisor',
+  'system-skilled-advisor',
   'runtime',
   'scripts',
   'command-bridges',

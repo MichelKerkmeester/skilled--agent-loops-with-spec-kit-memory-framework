@@ -115,7 +115,7 @@ node .skilled/skills/system-spec-kit/runtime/cli/runtime-mirrors/sync-runtime-mi
 Two lines print. The second carries `[runtime-mirror-sync] PASS`, and the command exits 0. This check reads every `dsh/` folder in the hook library, so a new adapter with no link in `adapters/` fails it.
 
 ```bash
-node --test .skilled/hooks/*/tests/dsh-*.test.mjs .skilled/skills/system-skill-advisor/hooks/tests/dsh-*.test.mjs .dsh/plugins/repo-guards/tests/
+node --test .skilled/hooks/*/tests/dsh-*.test.mjs .skilled/skills/system-skilled-advisor/hooks/tests/dsh-*.test.mjs .dsh/plugins/repo-guards/tests/
 ```
 
 The summary reports `fail 0` and the command exits 0. These suites run each adapter against a fixture plugin context, so they cover the translation and not a live model call.

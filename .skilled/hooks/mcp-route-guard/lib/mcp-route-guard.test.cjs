@@ -102,15 +102,23 @@ function testInternalServersExempt() {
     toolName: 'mcp__system_skill_advisor__code_graph_query',
     projectDir,
   });
+  // The advisor's current token is exempt too, so a daemon that registers the
+  // renamed server gets the same silence as the pre-rename one.
+  const renamedInternalServerResult = guardCore.evaluateNativeMcpCall({
+    toolName: 'mcp__system_skilled_advisor__code_graph_query',
+    projectDir,
+  });
   const sequentialResult = guardCore.evaluateNativeMcpCall({
     toolName: 'mcp__sequential_thinking__sequentialthinking',
     projectDir,
   });
   assert.equal(codeModeResult.decision, 'allow', 'code_mode is exempt');
   assert.equal(internalServerResult.decision, 'allow', 'system_skill_advisor is exempt');
+  assert.equal(renamedInternalServerResult.decision, 'allow', 'system_skilled_advisor is exempt');
   assert.equal(sequentialResult.decision, 'allow', 'sequential_thinking is exempt');
   assert.equal(codeModeResult.warnings.length, 0, 'no warning for code_mode');
   assert.equal(internalServerResult.warnings.length, 0, 'no warning for system_skill_advisor');
+  assert.equal(renamedInternalServerResult.warnings.length, 0, 'no warning for system_skilled_advisor');
 }
 
 function testNonMcpToolsAllow() {

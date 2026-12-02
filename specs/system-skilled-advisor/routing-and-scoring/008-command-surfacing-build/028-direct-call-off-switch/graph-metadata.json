@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/028-direct-call-off-switch",
+  "spec_folder": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build/028-direct-call-off-switch",
+  "parent_id": "system-skilled-advisor/routing-and-scoring/008-command-surfacing-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "direct call off switch",
+      "phase 28 direct call off switch",
+      "advisor disabled flag cli client",
+      "warm daemon ignores disable flag",
+      "direct call off switch plan",
+      "direct call off switch tasks",
+      "direct call off switch acceptance criteria",
+      "direct call off switch implementation summary"
+    ],
+    "key_topics": [
+      "direct",
+      "call",
+      "switch",
+      "phase",
+      "advisor",
+      "disabled",
+      "flag",
+      "cli",
+      "client",
+      "warm",
+      "daemon",
+      "ignores"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md",
+      "scratch/review/report.txt",
+      "scratch/repro-after.txt",
+      ".skilled/bin/skill-advisor.cjs",
+      "scratch/floor-before.txt",
+      "scratch/eval-before.txt",
+      "scratch/before.txt",
+      "scratch/repro-before.txt",
+      "scratch/timing-before.txt",
+      "scratch/planning/direct-call-matrix.sh",
+      "scratch/planning/import-closure.mjs"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "report.txt",
+        "kind": "file",
+        "path": "scratch/review/report.txt",
+        "source": "derived"
+      },
+      {
+        "name": "repro-after.txt",
+        "kind": "file",
+        "path": "scratch/repro-after.txt",
+        "source": "derived"
+      },
+      {
+        "name": "skill-advisor.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/skill-advisor.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "floor-before.txt",
+        "kind": "file",
+        "path": "scratch/floor-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "eval-before.txt",
+        "kind": "file",
+        "path": "scratch/eval-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "before.txt",
+        "kind": "file",
+        "path": "scratch/before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "repro-before.txt",
+        "kind": "file",
+        "path": "scratch/repro-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "timing-before.txt",
+        "kind": "file",
+        "path": "scratch/timing-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "direct-call-matrix.sh",
+        "kind": "script",
+        "path": "scratch/planning/direct-call-matrix.sh",
+        "source": "derived"
+      },
+      {
+        "name": "import-closure.mjs",
+        "kind": "file",
+        "path": "scratch/planning/import-closure.mjs",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Status Draft",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "A model in the behaviour arm's off arm, or a user who exports `SYSTEMSKILLADVISORHOOKDISABLED=1`, runs the Gate 2 direct call and still gets `sk-doc → /create:readme (start)` from the warm daemon, or two skill rows from the local scorer when no daemon answers",
+    "created_at": "2026-11-14T22:11:47Z",
+    "last_save_at": "2026-11-29T20:03:34.141Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:7fa21add917748c48c5d88547266e3adbf746c87a7c8493ce4942f6eb646597a",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "aa43444f451ed5b6ac653cc14b03182c313d67a28ddb075e13db55d20f0ce0b6",
+      "plan.md": "9b44460d5d006e0bed396564d7526438837f2ae597e66f35328705ea15bd5178",
+      "tasks.md": "537c402c422821b8de4412ee05d68cb8df3fd42b5ca2de33489326155da9f362",
+      "implementation-summary.md": "1329111f46e9c19cee0664e83e258537de3eb286f5917753e361e0d529e07e8d"
+    },
+    "last_active_at": null
+  }
+}

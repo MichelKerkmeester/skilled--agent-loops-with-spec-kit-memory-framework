@@ -1,0 +1,212 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**32** Branches**30** Tags
+
+Open more actions menu
+
+## Latest commit
+
+archseer
+
+fix: close completion before applying a language server's workspace edit
+
+Open commit detailssuccess
+
+Nov 30, 2026
+
+ffcec2e · Nov 30, 2026
+
+## History
+
+7,796 Commits
+
+Open commit details
+
+7,796 Commits
+
+## Folders and files
+
+| Name                | Name                | Last commit message                                                      | Last commit date |
+| ------------------- | ------------------- | ------------------------------------------------------------------------ | ---------------- |
+| .cargo              | .cargo              | Add hook/event system                                                    | Jan 23, 2024     |
+| .github             | .github             | build(deps): bump dtolnay/rust-toolchain (#15957)                        | Jul 3, 2026      |
+| book                | book                | book: fix dead tree-sitter links in the rainbow brackets guide (#16480)  | Nov 18, 2026     |
+| contrib             | contrib             | feat(contrib): add completions for `--strict` (#15830)                   | Jun 23, 2026     |
+| docs                | docs                | docs: fix contributing wording (#15452)                                  | Mar 24, 2026     |
+| helix-core          | helix-core          | fix: keep whitespace in the middle of a snippet line                     | Nov 30, 2026     |
+| helix-dap-types     | helix-dap-types     | feat: advertise DAP startDebugging support                               | Nov 20, 2026     |
+| helix-dap           | helix-dap           | feat: advertise DAP startDebugging support                               | Nov 20, 2026     |
+| helix-event         | helix-event         | fix: avoid nucleo crashes in integration tests                           | Nov 16, 2026     |
+| helix-loader        | helix-loader        | fix: respect workspace trust in hx --health                              | Nov 20, 2026     |
+| helix-lsp-types     | helix-lsp-types     | feat: advertise LSP capabilities helix already handles                   | Nov 20, 2026     |
+| helix-lsp           | helix-lsp           | fix: keep an LSP insert that follows a replacement at the same position  | Nov 20, 2026     |
+| helix-parsec        | helix-parsec        | fix(clippy): clippy 1.83 lints (#12150)                                  | Dec 2, 2024      |
+| helix-stdx          | helix-stdx          | refactor: once\_cell -> std (#16221)                                     | Sep 29, 2026     |
+| helix-term          | helix-term          | fix: close completion before applying a language server's workspace edit | Nov 30, 2026     |
+| helix-tui           | helix-tui           | fix: tui: paragraph: don't write control characters to the terminal      | Nov 20, 2026     |
+| helix-vcs           | helix-vcs           | build(deps): bump gix from 0.84.0 to 0.85.0 (#15959)                     | Jul 3, 2026      |
+| helix-view          | helix-view          | fix: don't hang on a workspace edit with many file operations            | Nov 30, 2026     |
+| runtime             | runtime             | rust: injections: add `anyhow::ensure!(e, "fmt")` as formatted strings ( | Nov 20, 2026     |
+| tests               | tests               | indent-check: Port the auto-indent tests and cover more languages        | Nov 16, 2026     |
+| xtask               | xtask               | indent-check: Write expected indents into the test cases                 | Nov 16, 2026     |
+| .envrc              | .envrc              | direnv: Watch changes to default.nix                                     | Mar 4, 2025      |
+| .gitattributes      | .gitattributes      | gitattributes: Mark highlight/indent corpuses as documentation           | Jun 20, 2026     |
+| .gitignore          | .gitignore          | fix: added .DS\_Store to gitignore                                       | Nov 20, 2024     |
+| CHANGELOG.md        | CHANGELOG.md        | Add release notes for 25.07.1                                            | Jul 18, 2025     |
+| Cargo.lock          | Cargo.lock          | fix: don't let LSP create/rename overwrite existing files                | Nov 20, 2026     |
+| Cargo.toml          | Cargo.toml          | word index: Fix out-of-order changeset applications with ghost txs       | Jun 14, 2026     |
+| LICENSE             | LICENSE             | Add the LICENSE file.                                                    | May 10, 2021     |
+| README.md           | README.md           | Remove skulpin mention from README.md (#15029)                           | Dec 27, 2025     |
+| base16\_theme.toml  | base16\_theme.toml  | base16\_default: add styles to newer unthemed features (#10858)          | Jun 23, 2024     |
+| default.nix         | default.nix         | nix: Improvements to flake and built package                             | Nov 12, 2026     |
+| flake.lock          | flake.lock          | Update flake.lock                                                        | Apr 5, 2026      |
+| flake.nix           | flake.nix           | nix: Improvements to flake and built package                             | Nov 12, 2026     |
+| grammars.nix        | grammars.nix        | nix: Improvements to flake and built package                             | Nov 12, 2026     |
+| languages.toml      | languages.toml      | Bump Haskell grammar and update queries (#16331)                         | Nov 16, 2026     |
+| logo.svg            | logo.svg            | Reduce logo sizes even more (#9211)                                      | Jan 2, 2024      |
+| logo\_dark.svg      | logo\_dark.svg      | Reduce logo sizes even more (#9211)                                      | Jan 2, 2024      |
+| logo\_light.svg     | logo\_light.svg     | Reduce logo sizes even more (#9211)                                      | Jan 2, 2024      |
+| rust-toolchain.toml | rust-toolchain.toml | chore(msrv): bump from 1.87 to 1.90 (#15537)                             | Apr 5, 2026      |
+| rustfmt.toml        | rustfmt.toml        | Add rustfmt.toml to force formatting to use rustfmt defaults             | Jul 23, 2021     |
+| screenshot.png      | screenshot.png      | update screenshot (#1879)                                                | Mar 29, 2022     |
+| shell.nix           | shell.nix           | nix: Improvements to flake and built package                             | Nov 12, 2026     |
+| theme.toml          | theme.toml          | Allow theming directory prompt completions (#12205)                      | Dec 18, 2024     |
+|                     |                     |                                                                          |                  |
+
+## Repository files navigation
+
+# 
+
+A Kakoune / Neovim inspired editor, written in Rust.
+
+The editing model is very heavily based on Kakoune; during development I found myself agreeing with most of Kakoune's design decisions.
+
+For more information, see the website or documentation.
+
+All shortcuts/keymaps can be found in the documentation on the website.
+
+Troubleshooting
+
+# Features
+
+*   Vim-like modal editing
+*   Multiple selections
+*   Built-in language server support
+*   Smart, incremental syntax highlighting and code editing via tree-sitter
+
+Although it's primarily a terminal-based editor, I am interested in exploring a custom renderer (similar to Emacs) using wgpu.
+
+Note: Only certain languages have indentation definitions at the moment. Check `runtime/queries/<lang>/` for `indents.scm`.
+
+# Installation
+
+Installation documentation.
+
+# Contributing
+
+Contributing guidelines can be found here.
+
+# Getting help
+
+Your question might already be answered on the FAQ.
+
+Discuss the project on the community Matrix Space (make sure to join `#helix-editor:matrix.org` if you're on a client that doesn't support Matrix Spaces yet).
+
+# Credits
+
+Thanks to @jakenvac for designing the logo!
+
+## About
+
+A post-modern modal text editor.
+
+helix-editor.com
+
+### Topics
+
+kakounerusttext-editorvim
+
+### Resources
+
+Readme
+
+MPL-2.0 license
+
+### Contributing
+
+Contributing
+
+Activity
+
+Custom properties
+
+### Stars
+
+**47.1k** stars
+
+### Watchers
+
+**225** watching
+
+### Forks
+
+**4.0k** forks
+
+Report repository
+
+## Releases30 (30)
+
+25.07.1Latest
+
+Jul 18, 2025
+
+\+ 29 releases
+
+## Sponsor this project
+
+*   opencollective.com/helix-editor
+
+## Contributors1,295 (1,295)
+
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*   
+
+\+ 1,281 contributors
+
+## Languages
+
+*   Rust76.8%
+*   Tree-sitter Query22.4%
+*   Handlebars0.3%
+*   Nix0.2%
+*   CSS0.1%
+*   Shell0.1%
+*   Other0.1%
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

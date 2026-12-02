@@ -1,0 +1,222 @@
+---
+title: "Tasks: Phase 1: key-map-delta"
+description: "Eight tasks that write the key-map delta for the 16 key-changing rows, review it on Fable 5.2 medium and stop at the operator's approval handoff."
+trigger_phrases:
+  - "key map delta tasks"
+  - "phase 20 key map delta tasks"
+importance_tier: "normal"
+contextType: "general"
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.4 -->
+# Tasks: Phase 1: key-map-delta
+
+<!-- SPECKIT_LEVEL: 2 -->
+
+---
+
+<!-- ANCHOR:notation -->
+## Task Notation
+
+| Prefix | Meaning |
+|--------|---------|
+| `[ ]` | Pending |
+| `[P]` | Parallelizable |
+| `[B]` | Blocked |
+
+A finished task is ticked by replacing the space inside its box with an `x`.
+
+**Task Format**: `T### [W#] [P?] Description (file paths). Verify: the command prints the expected output (REQ-00N)`
+
+Every command runs from the repository root. Paste this block once:
+
+```bash
+P=specs/system-skilled-bots/003-openbot-parity-build; N=$P/020-terminal-ux-build
+SK=.skilled/skills/system-skilled-bots; CR=.skilled/crates/bots-tui; B=.skilled/bin/bots.cjs
+TS=$SK/skilled-bot-status/references/terminal-screen.md; UG=$SK/USER-GUIDE.md; TP=$SK/THIRD_PARTY_NOTICES.md
+L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh
+ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed'; }
+F=$N/001-key-map-delta
+```
+
+`ct <prefix>` prints at least `1` when at least one test whose name holds the prefix passes, and it fails today for every `tx_` prefix, because `rg -c 'fn tx_' $CR` finds nothing at `31e19203852` (exit 1). This child writes no product file, so it runs no `ct` check and it leaves the crate gate it found as it is.
+<!-- /ANCHOR:notation -->
+
+---
+
+<!-- ANCHOR:phase-1 -->
+## Phase 1: Setup
+
+- [ ] T000 Confirm the D2 gates are open and the Measured Behavior gap still shows, then write `Base: <sha>` (the output of `git rev-parse HEAD`) and each unit's merge sha under `### Gates` in `$F/implementation-summary.md`, with the `git merge-base --is-ancestor <sha> HEAD` result beside it. It re-runs the two Measured Behavior checks of `spec.md`: the delta does not exist yet and the approved map of 016.004 still reads `| **Approved** | Met |`. If a check no longer shows the gap, stop and report. Verify: `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing, `ls $F/design/key-map.md` prints `No such file or directory` (exit 1), `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1` and `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha (REQ-007).
+<!-- /ANCHOR:phase-1 -->
+
+---
+
+<!-- ANCHOR:phase-2 -->
+## Phase 2: Implementation
+
+- [ ] T001 [W1] Vibe writes sections 1 and 2 of the delta: the frontmatter the approved map of 016.004 carries, a short intro saying the file is a delta against `$P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` which stays as it is and stays approved, the key table `| Key | Context | Action and label | Row |` with one line per changed or new key and the section naming the section 6 rulings the delta reverses with the one-meaning cases. That section also names the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11). It creates the folder (`$F/design/key-map.md`). The key lines are the `### Key rows` table of `$F/spec.md`, copied as it stands, including the split TX-16 rows and the `Up` and `Down` rows of the theme list and the file list, and no key is added. The delta numbers its four sections `## 1.` to `## 4.`, as the design sheet numbers them. Verify: `rg -o 'TX-[0-9]{2}' $F/design/key-map.md | sort -u | tr '\n' ' '` prints `TX-02 TX-03 TX-05 TX-06 TX-11 TX-12 TX-13 TX-15 TX-16 TX-17 TX-18 TX-19 TX-24 TX-26 TX-27 TX-28 ` (REQ-001), and REQ-002 is the hand check the Z2 review records.
+- [ ] T002 [W1] Vibe writes section 3 of the delta, the clash check, after T001 in the same slot: each new key against the 84 rows of the approved map in the same context, with every clash listed for the operator and none resolved by the writer (`$F/design/key-map.md`). Verify: `rg -c '^## [1-4][.] ' $F/design/key-map.md` prints `3` (REQ-004), and REQ-004's substance is the hand check the Z2 review records.
+- [ ] T003 [W1] Vibe writes section 4 of the delta, the approval record, which holds a line `Struck rows: none` until the operator answers and whose last line reads `| **Approved** | Unmet |` until then (`$F/design/key-map.md`, PD-17). Verify: `tail -n 1 $F/design/key-map.md` prints `| **Approved** | Unmet |` (REQ-006, the unmet half).
+<!-- /ANCHOR:phase-2 -->
+
+---
+
+<!-- ANCHOR:phase-3 -->
+## Phase 3: Verification
+
+- [ ] Z2 (Fable 5.2 medium, one pass) Read the delta against the eight REQ rows of `spec.md`, the build goal's D1 to D6, every D-row of this child and the section 6 rulings of the approved map. Write `$F/evidence/review.md`, creating the folder, with rows `| Finding | Where | Model | Effort | Verdict |`, one row per finding, each ending `| fable | medium | pass |` or `| fail |`. No Opus stand-in: a Fable usage limit stops the review and is reported. Verify: `ls $F/evidence/review.md` exits 0 (REQ-005).
+- [ ] Z3 (Vibe, one worker per file group) One commit per finding, revising the delta. Fable 5.2 medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing and `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` (REQ-005).
+- [ ] T004 HANDOFF (coordinator, then Vibe) The coordinator asks the operator through AskUserQuestion with the delta as the question body, and the operator approves it row by row. On approve, a Vibe worker sets the approval record and the last line to `| **Approved** | Met |` and adds the answer as a new Q row, `### Q059`, in `$P/decision-record.md`. On a partial approval a Vibe worker removes each struck row's key lines from the delta, lists the struck rows on the `Struck rows:` line, records the answer in the Q row and sets the last line to `| **Approved** | Met |`. The children skip the struck rows and close them `Waived`, and the goals that name them are amended (PD-17). On change requests, the delta is revised, re-reviewed by Z3 and asked again (`$F/design/key-map.md`, `$P/decision-record.md`). Verify: `tail -n 1 $F/design/key-map.md` prints `| **Approved** | Met |` and `rg -c '^### Q059' $P/decision-record.md` prints `1` (REQ-006).
+- [ ] Z4 (Orchestrator) Run the gates, mark each acceptance row `Met` with its evidence, write `$F/implementation-summary.md` and set the 020 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing (REQ-008).
+<!-- /ANCHOR:phase-3 -->
+
+---
+
+## Waves
+
+| Wave | Workers | Tasks | Verify |
+|---|---|---|---|
+| W1 | 1 | T001, T002 and T003, one Vibe worker in sequence in one slot, because all three write `design/key-map.md` | REQ-001 to REQ-004 |
+| W2 | 1 | Z2, one Fable 5.2 medium review of the delta, which writes `evidence/review.md` | REQ-005 |
+| W3 | 1 | Z3, one Vibe worker per finding, with a narrow Fable re-review per fix commit | REQ-002 to REQ-005 |
+| W4 | 1 | T004, the approval handoff: the coordinator asks the operator through AskUserQuestion and a Vibe worker records the answer | REQ-006 |
+| W5 | 1 | Z4, the gates and the close | REQ-007 and REQ-008 |
+
+The executor is Vibe `deepseek-flash` at max, a failed worker re-runs once on Vibe and then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, and a unit that fails both is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot. Z5 does not run, because this child changes no connection between parts.
+
+---
+
+<!-- ANCHOR:completion -->
+## Completion Criteria
+
+The criteria in goal.md decide done. In helper form they are:
+
+- [ ] `rg -o 'TX-[0-9]{2}' $F/design/key-map.md | sort -u | tr '\n' ' '` prints `TX-02 TX-03 TX-05 TX-06 TX-11 TX-12 TX-13 TX-15 TX-16 TX-17 TX-18 TX-19 TX-24 TX-26 TX-27 TX-28 `.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [ ] `tail -n 1 $F/design/key-map.md` prints `| **Approved** | Met |` and `rg -c '^### Q059' $P/decision-record.md` prints `1`.
+- [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] No product file changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- .skilled/crates/bots-tui .skilled/bin .skilled/skills` prints nothing.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:cross-refs -->
+## Cross-References
+
+- **Specification**: `spec.md` holds the problem, the 16 key-changing rows, the seven decisions, the eight REQ rows and the files.
+- **Plan**: `plan.md` holds the delta's four sections, the affected surfaces, the wave table and the testing strategy.
+- **Acceptance**: `acceptance-criteria.md` holds the eight acceptance rows that decide closure.
+- **Goal**: `goal.md` holds the durable directive, the decisions and the completion criteria that decide done.
+- **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map for the seven children and the shared files table.
+- **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map and the shared records.
+- **Approved map**: `$P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` holds the 84 approved rows the delta is written against, and it stays as it is.
+- **Research**: `$P/016-improvement-research/006-terminal-ux-research/research/research.md` holds the 28 rows, of which the 16 key-changing ones are this child's input.
+- **Decision record**: `$P/decision-record.md` holds the operator's answer as `### Q059`.
+<!-- /ANCHOR:cross-refs -->
+
+---
+
+## Verification Checklist
+
+<!-- ANCHOR:protocol -->
+## Verification Protocol
+
+| Priority | Handling | Completion Impact |
+|----------|----------|-------------------|
+| **[P0]** | HARD BLOCKER | Cannot claim done until complete |
+| **[P1]** | Required | Must complete OR get user approval |
+| **[P2]** | Optional | Can defer with documented reason |
+
+A P0 item blocks the close. A P1 item needs a recorded reason to stay open. A P2 item may defer with its reason written in `implementation-summary.md`.
+<!-- /ANCHOR:protocol -->
+
+---
+
+<!-- ANCHOR:pre-impl -->
+## Pre-Implementation
+
+- [ ] CHK-001 [P0] T000's checks passed and `Base: <sha>` is written: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
+- [ ] CHK-002 [P0] The D2 gates are open: the four 018 acceptance files and the 016.006 acceptance file hold no `Unmet` row, and each unit's merge sha is an ancestor of `HEAD`.
+- [ ] CHK-003 [P0] The Measured Behavior gap still shows before T001: `ls $F/design/key-map.md` prints `No such file or directory` (exit 1) and `rg -c '^\| \*\*Approved\*\* \| Met \|' $P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
+- [ ] CHK-004 [P1] The seven decisions are read before the first write: `rg -c '^\| D[1-7] \|' $F/spec.md` prints `7`.
+<!-- /ANCHOR:pre-impl -->
+
+---
+
+<!-- ANCHOR:code-quality -->
+## Code Quality
+
+- [ ] CHK-005 [P0] No product file changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- .skilled/crates/bots-tui .skilled/bin .skilled/skills` prints nothing.
+- [ ] CHK-006 [P0] The crate gate this child found is still green: `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0 and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0.
+- [ ] CHK-007 [P1] The delta names no row outside the 16: `rg -o 'TX-[0-9]{2}' $F/design/key-map.md | sort -u | wc -l` prints `16`.
+<!-- /ANCHOR:code-quality -->
+
+---
+
+<!-- ANCHOR:testing -->
+## Testing Checklist
+
+- [ ] CHK-008 [P0] REQ-001 passes: the sorted unique row ids print the 16 ids in order.
+- [ ] CHK-009 [P0] REQ-005 passes: a `fable` and `medium` row reads `pass` and no row reads `fail`.
+- [ ] CHK-010 [P0] REQ-006 passes: `tail -n 1 $F/design/key-map.md` prints `| **Approved** | Met |` and `rg -c '^### Q059' $P/decision-record.md` prints `1`.
+- [ ] CHK-011 [P0] REQ-007 passes: the approval line of the approved map prints `1`.
+- [ ] CHK-012 [P0] REQ-008 passes: validate strict prints `RESULT: PASSED` and no acceptance row reads `Unmet`.
+- [ ] CHK-013 [P1] REQ-002, REQ-003 and REQ-004 are hand checks, and each has a row in `$F/evidence/review.md`. REQ-003's row also names the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11).
+<!-- /ANCHOR:testing -->
+
+---
+
+<!-- ANCHOR:fix-completeness -->
+## FIX ADDENDUM: FIX COMPLETENESS
+
+N/A: this child fixes no finding of a review phase. Its own review findings close in Z3.
+
+- [ ] CHK-014 [P0] Every finding of Z2 has a row in `$F/evidence/review.md`, and no row reads `fail`: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+<!-- /ANCHOR:fix-completeness -->
+
+---
+
+<!-- ANCHOR:security -->
+## Security
+
+- [ ] CHK-015 [P0] No key or token sits in `$F`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $F` prints nothing.
+- [ ] CHK-016 [P1] No network call, no credential and no product file, so NFR-S01 holds: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- .skilled` prints nothing.
+<!-- /ANCHOR:security -->
+
+---
+
+<!-- ANCHOR:docs -->
+## Documentation
+
+- [ ] CHK-017 [P0] `spec.md`, `plan.md` and `tasks.md` name the same eight REQ ids: `rg -c '^\| REQ-00[1-8] \|' $F/spec.md` prints `8`.
+- [ ] CHK-018 [P1] The operator's answer is a new Q row in `$P/decision-record.md`, and the approval record names it.
+<!-- /ANCHOR:docs -->
+
+---
+
+<!-- ANCHOR:file-org -->
+## File Organization
+
+- [ ] CHK-019 [P1] Only the files the Files list names changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists only `$F/design/key-map.md`, `$F/evidence/review.md`, this folder's docs and `$P/decision-record.md`.
+- [ ] CHK-020 [P2] `$F/scratch/` holds only `.gitkeep`, because this child writes no working note.
+<!-- /ANCHOR:file-org -->
+
+---
+
+<!-- ANCHOR:summary -->
+## Verification Summary
+
+| Category | Total | Verified |
+|----------|-------|----------|
+| P0 Items | 13 | 0/13 |
+| P1 Items | 6 | 0/6 |
+| P2 Items | 1 | 0/1 |
+| Tasks | 8 | 0 of 8 done |
+| REQ rows | 8 | 0 of 8 done |
+| Acceptance rows | 8 | 0 of 8 done |
+
+**Verification Date**: Not yet run
+<!-- /ANCHOR:summary -->
+
+---

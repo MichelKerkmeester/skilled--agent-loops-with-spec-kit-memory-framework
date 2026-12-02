@@ -9,7 +9,7 @@ trigger_phrases:
   - "commit subject length rules"
 importance_tier: normal
 contextType: implementation
-version: 1.3.4.0
+version: 1.3.5.0
 ---
 
 # Commit Message Template - Repository-Specific Contract
@@ -234,7 +234,7 @@ Git-generated subjects listed in `passthroughSubjects` skip every rule.
     "scopePattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
     "scopeAliases": {
       "spec-kit": "system-spec-kit",
-      "skill-advisor": "system-skill-advisor",
+      "skill-advisor": "system-skilled-advisor",
       "deep-loop": "system-deep-loop",
       "rules": "repo-rules"
     },

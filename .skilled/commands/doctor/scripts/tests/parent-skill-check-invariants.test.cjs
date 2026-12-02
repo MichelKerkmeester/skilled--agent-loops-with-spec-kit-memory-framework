@@ -32,7 +32,7 @@ const { test, after } = require('node:test');
 const CHECKER_PATH = path.join(__dirname, '..', 'parent-skill-check.cjs');
 const REAL_SK_DOC_ROOT = path.join(__dirname, '..', '..', '..', '..', 'skills', 'sk-doc');
 const REAL_GENERATOR_PATH = path.join(REAL_SK_DOC_ROOT, 'sk-create-skill', 'scripts', 'generate-leaf-manifest.cjs');
-const REAL_ADVISOR_DRIFT_GUARD = '.skilled/skills/system-skill-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts';
+const REAL_ADVISOR_DRIFT_GUARD = '.skilled/skills/system-skilled-advisor/runtime/tests/routing-registry-drift-guard.vitest.ts';
 
 const MODE_A = 'demo-alpha';
 const MODE_B = 'demo-beta';

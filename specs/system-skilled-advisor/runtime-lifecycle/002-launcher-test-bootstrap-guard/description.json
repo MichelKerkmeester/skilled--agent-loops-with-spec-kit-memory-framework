@@ -1,0 +1,25 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/runtime-lifecycle/002-launcher-test-bootstrap-guard",
+  "description": "`mk-skill-advisor-launcher.cjs buildIfNeeded()` runs `npm ci` when advisor build artifacts look stale",
+  "keywords": [
+    "mk-skill-advisor-launcher",
+    "cjs",
+    "buildifneeded",
+    "runs",
+    "npm",
+    "advisor",
+    "artifacts",
+    "look",
+    "stale"
+  ],
+  "lastUpdated": "2026-11-13T10:05:02.437Z",
+  "specId": "002",
+  "folderSlug": "launcher-test-bootstrap-guard",
+  "parentChain": [
+    "system-skilled-advisor",
+    "runtime-lifecycle"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

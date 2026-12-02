@@ -74,7 +74,7 @@ const target = {
   id: 'R1-P1-001',
   severity: 'P1',
   title: 'Stuck-run complaint drops the offered command from the served head',
-  file: '.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts:120',
+  file: '.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts:120',
   dimension: 'correctness',
   claim: 'The gate returns before the offer is attached.',
 };
@@ -99,7 +99,7 @@ describe('review reducer — refinement location', () => {
     expect(original).toMatchObject({
       title: target.title,
       description: target.claim,
-      file: '.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts',
+      file: '.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts',
       line: 120,
       severity: 'P1',
     });
@@ -134,7 +134,7 @@ describe('review reducer — refinement location', () => {
       findingId: 'R1-P1-001',
       severity: 'P1',
       title: target.title,
-      file: '.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts',
+      file: '.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts',
     });
     expect(findings.find((finding) => finding.findingId === 'R3-P2-001')).toMatchObject({
       findingId: 'R3-P2-001',
@@ -168,8 +168,8 @@ describe('review reducer — refinement location', () => {
   });
 
   it.each([
-    ['an absolute path', `${join(repositoryRoot, '.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts')}:121`],
-    ['a path with dot segments', './.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts:121'],
+    ['an absolute path', `${join(repositoryRoot, '.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts')}:121`],
+    ['a path with dot segments', './.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts:121'],
   ])('folds a refinement that spells the target file as %s', (_label, file) => {
     const respelled = {
       id: 'R2-P1-003',
@@ -207,7 +207,7 @@ describe('review reducer — refinement location', () => {
       severity: 'P2',
       refines: 'R1-P1-001',
       title: 'Offer attach path has no test for the stuck-run branch',
-      file: '.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts:140',
+      file: '.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts:140',
       dimension: 'maintainability',
     };
 
@@ -223,7 +223,7 @@ describe('review reducer — refinement location', () => {
       severity: 'P0',
       refines: 'R1-P1-001',
       title: 'Stuck-run complaint drops the offered command on every typed head',
-      file: './.skilled/skills/system-skill-advisor/runtime/lib/advisor-recommend.ts:122',
+      file: './.skilled/skills/system-skilled-advisor/runtime/lib/advisor-recommend.ts:122',
       dimension: 'correctness',
       claim: 'Every typed head loses the offer, not only the first.',
     };

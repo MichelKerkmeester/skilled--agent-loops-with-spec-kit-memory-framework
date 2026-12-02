@@ -1,0 +1,19 @@
+## Iteration 4 Complete
+
+**Focus:** Doctor overlay/update manifest readers and self-paths inside the skill tree.
+
+**Findings:** 4 (3 new, 1 partially new). `newInfoRatio`: 0.875. The overlay readers use each linked tree’s manifest to supply source and destination paths. The skill’s package and leaf-routing identities require updates and regeneration; classify full identity separately from the retained `skill-advisor` CLI token.
+
+**Questions answered:** No full strategy question closed. **Questions remaining:** Actual linked-project manifest entries, exhaustive classification of machine-readable skill-tree references, and frozen-history redirect coverage.
+
+**Edge case:** No linked-project manifest was available; the repository-visible Vibe manifest is a generic test fixture.
+
+**Recommended next focus:** Enumerate the remaining skill-tree machine/config hits by file, separating live paths, generated output, prose, and frozen fixtures.
+
+**Files written:** [iteration-004.md](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/iterations/iteration-004.md), [iter-004.jsonl](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/deltas/iter-004.jsonl), and the progressive [research.md](/Users/michelkerkmeester/MEGA/Development/Skilled/specs/system-skill-advisor/codebase-conformance/005-rename-to-system-skilled-advisor/research/research.md).
+
+**Verification:** All three artifacts exist; the delta has five valid JSON lines, and all four findings have sources. The gateway returned exit 0 with receipt sequence 11; the projection now has four iteration records, one added this run. The delta’s canonical record contains all three stable IDs; the ledger scope matches its `runId` and `lineageId`. No tests were run.
+
+**Status:** `complete`. Reducer-owned files were not directly edited. The full workspace status also shows other spec artifacts and a modified parent graph metadata file, which this iteration did not write.
+
+**Skill routing:** User directed → `@deep-research`. **Artifact routing:** Spec-folder research files are exempt. **Repo rules loaded:** scope discipline, evidence and proof, uncertainty and honesty, delegation and orchestration, prevent overengineering, communication, and communication handoff. Nothing is blocked on the operator.

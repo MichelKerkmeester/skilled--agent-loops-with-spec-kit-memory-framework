@@ -50,6 +50,8 @@ _memory:
 | Q014 | Update the shipped manual testing playbook in the same pass, so its memory, vault and skills scenarios match the amended plan. | | The scenarios describe unbuilt features, and left alone they would test the old plan. | None | .skilled/skills/system-skilled-bots/manual-testing-playbook |
 | Q015 | A Slack approval with an option label over 75 characters goes out in numbered text form, and a typed number answers it. | | Otherwise that prompt could not be answered from Slack at all. | The rule that a typed Slack line is always chat | 011-messaging-channels |
 | Q016 | Every phase is dispatched to cli-mistral-vibe with deepseek-flash at its fixed max thinking, and cli-pi becomes the first fallback. No build starts. | The operator chose DeepSeek Flash at max through Vibe for the build. | The cli-pi primary rows of the executor table | spec.md EXTERNAL ORCHESTRATION and BUILD ORCHESTRATION |
+| Q017 | Keep the 16-wave build schedule rather than early starts or split integration units. | The operator chose the planned schedule over a plan rewrite. | None | spec.md BUILD ORCHESTRATION |
+| Q018 | No cap on live Vibe workers: each unit runs as many as its tasks on disjoint files allow, and no two workers write one file. | The operator wants as many Vibe workers at once as the plan allows. | The 10-worker global cap in BUILD ORCHESTRATION | spec.md BUILD ORCHESTRATION Orchestrator loop |
 | Q019 | The folder architecture phase takes number 012, and the scenario, alignment and review phases shift to 013, 014 and 015. | The operator chose the renumber over a 015 folder whose number would not match the order it runs in. | The 012, 013 and 014 numbers of the three closing phases | spec.md PHASE DOCUMENTATION MAP and BUILD ORCHESTRATION, goal.md criteria 1 to 3 |
 | Q020 | The folder architecture phase covers all of `.skilled` the build touched: the system-skilled-bots skill, `.skilled/crates/bots-tui`, `.skilled/bin/bots.cjs` and the deep-loop executor audit files. | The operator chose the widest of the three offered scopes, so the pass reaches the crate, the CLI and the audit files as well as the skill tree. | None | 012-folder-architecture spec.md In Scope, REQ-001 and REQ-004 |
 | Q021 | The parent goal is amended to fifteen phases, and the operator resets the session goal from the new chat slice. | The new phase needs its own binding row and criteria that count it, and folding it into 013 was offered and not chosen. | goal.md criteria 1 to 3 at fourteen children | goal.md binding table and criteria 1 to 3 |
@@ -84,6 +86,19 @@ _memory:
 | Q050 | 018.010's D4 is amended: the seen marker is the replay defence for ClickUp only, whose event name and id both come from the signed body. GitHub's and Linear's delivery id and event name are unsigned headers, so the GitHub marker stops an honest redelivery and nothing more, and Linear's 60-second signed timestamp bounds its window. `github` may not join `EVENT_SOURCES` until its dedupe key includes a digest of the signed body. | 018.010's pre-review found D4's claim false for GitHub: anyone holding one signed delivery could resend it under a fresh delivery id. GitHub's docs confirm an honest redelivery keeps the same `X-GitHub-Delivery`. Nothing runs today, because only `clickup` is an event source. | 018.010 D4 and ADR-001 | 018.010 `spec.md` D4 and Out of Scope, `goal.md`, `plan.md`, ADR-001 and ADR-002 |
 | Q051 | A confirmed skill proposal whose name already exists under `.skilled/skills/` is refused with `skill-exists` before anything is written. The item stays open, so a reject still settles it. Bots can only add new skills, and changing an existing skill stays a manual edit. | 018.013's pre-review reproduced a confirm overwriting `sk-code/SKILL.md` with no copy kept, while the question read only "Propose skill sk-code?". | 018.013 D1 and its install path | 018.013 `decision-record.md`, `skill-proposal.ts` `readDraft` and `answerItem`'s refusal list |
 | Q052 | Each installed event-intake job binds its own port. `bots schedule install intake:<provider> --port <n>` records `port` in the install record and passes it to `bots intake listen`; a plain reinstall keeps the recorded port and a job with none takes 47800. A port outside 1024 to 65535, or `--port` on any other id, is refused `intake-port-invalid`. A port another installed intake job holds, or the Signal daemon's 8080 or the WhatsApp listener's 8787, is refused `intake-port-taken`, naming the holder. | 018.010's Z2 review found every installed intake job bound the fixed port 47800, so a second one on the same machine failed with EADDRINUSE and launchd restarted it every 60 seconds. The operator chose 'Port per install now' over documenting the one-job limit or carrying it to 016. The reserved 8080 and 8787 refusal followed from the r2 review, which found the clash check blind to the hub's own fixed-port jobs. | 018.010's install path and its intake job kind | 018.010 `installer.ts` (`intakePortHolder`, the reserved ports), `plist-render.ts`, `bots.cjs` `--port` parsing, `contracts/records.md` `port`, `contracts/refusals.md` both refusals, `schedule-lifecycle.md` |
+| Q053 | 018.014 builds the real ClickUp poll fetcher now and wires the poll to its cron start in its T004 and surface turn, tested only against fixtures. The ClickUp token is a vault name, never in argv or a plist. WF-17 then works end to end on the ClickUp API facts P1 to P4, which stay unconfirmed because the build may not call the network. | 018.014 built the poll reconcile leg with an injected fetch, and no task in its plan built the real fetcher or the job that runs the poll on its cron schedule, so in production nothing would poll. The operator chose "Build fetcher in 014 now" over shipping the leg and carrying the fetcher, and over a separate fetcher unit that would change the build's phase count. | None | 018.014 T004 and its surface turn |
+| Q054 | Phase 019, `019-performance-audit`, joins the packet as a phase parent with three children. 001 measures a baseline over four surfaces with its own harness, then runs one two-lineage `/deep:research:auto` fan-out: Vibe `deepseek-flash` at max for 12 iterations beside Fable 5.2 (`claude-fable-5-2`) at `high` for 1 through `cli-claude-code`. 002 re-measures on the head 003 builds from and ranks the findings by value and cost, each with evidence and a plan seed. 003 builds the ranked rows the operator approves. The four surfaces are the Node runtime and CLI, the long-lived jobs, the `bots-ui` screen and the test suites. The audit and the research start now on the integration head. Two choices are the coordinator's and revisable: the 12 Vibe iterations, three per surface, and 003 opening only after every 018 code unit (012, 013, 014, 019 and the 009 follow-up) has merged. | Seven orphaned `bots-ui` processes from a review's pty tests held about 90% CPU each for 5.5 hours and pushed the load to about 15, which made the npm suite's two-drain chain case take 49 s against 28 s and its cleanup hook time out. The full npm suite takes about 180 s wall and 2300 s summed test time. No phase had measured RAM or CPU. | None | 019 `spec.md` and `goal.md` and its three children, the parent `spec.md` map, orchestration and Waits for rows, and the parent `goal.md` binding row, objective and count criterion |
+| Q055 | The `bots-ui` hang-up spin is fixed now as a post-merge amendment to 018.009, REQ-023 and AC-028, built in WT 632. The main loop in `app.rs` waits with `recv_timeout` and then checks the signal flag, so closing the terminal window or tab, or dropping an SSH session, ends the process instead of leaving it spinning. | A probe confirmed a P1 bug in the merged screen: the process kept one core at 100% after its terminal went away and ignored kill, because the main loop waited with no timeout while crossterm's read loop spun on the dead terminal. The one-function fix exited in about 0.25 s in every case the probe tried, and no open unit's scope covered the file. The operator chose "009 follow-up now (Recommended)" over folding it into 013's crate turn or recording it only. | None | 018.009 REQ-023 and AC-028, built in WT 632 |
+| Q056 | The chain two-drain test in 011's `chain.vitest.ts` is fixed now as a post-merge follow-up to 018.011 and keeps its 8 rounds. Its cleanup runs after each round, the case timeout rises to 180 s and its followers are killed when the case is aborted. | The test failed 3 of the locked npm runs of 2026-12-01. A probe found a test defect, not a product bug: one synchronous cleanup hook deleted about 2,700 temp files and took over 10 s when other processes flushed to disk. Deleting after each round passed 5 of 5 under load, but the case then took up to 108 s of its 120 s budget under heavy load, and its followers kept spinning after an abort. The operator chose "011 follow-up, keep 8 rounds (Recommended)" over cutting to 4 rounds or leaving it to 019's build. | None | 018.011's post-merge follow-up. 019.001 re-measures the case |
+| Q057 | Child 006, `016-improvement-research/006-terminal-ux-research`, joins 016 as a research-only child on bringing the terminal app's UI and UX closer to Claude Code and to the best terminal UIs in the context repos and online. It runs one `/deep:research:auto` fan-out of two lineages, Vibe `deepseek-flash` at max for 10 iterations beside Opus 5.5 (`claude-opus-5-5`) at `medium` for 5 through `cli-claude-code`, and one Fable 5.2 medium peer review that loops through fixes until `Final verdict: PASS`. Three choices are the coordinator's AUTO-DECISIONs, taken while the operator was asleep and revisable: the home as a 016 child, the 10 and 5 iteration split and the Fable review. | The operator asked on 2026-12-01 for an extra DeepSeek Flash and Opus medium research run on the terminal app's UI and UX, then said not to stop to ask. The run ranked 28 `TX-` rows and its review passed after two re-checks. | None | 016 `goal.md` criterion 5, and child 006's `spec.md` AD-1 to AD-6 |
+| Q058 | Phase 020, `020-terminal-ux-build`, joins the packet as a phase parent with seven children that build all 28 `TX-` rows of 016.006 and none of its Rejected table. 001 writes the key-map delta for the 16 key-changing rows and stops for the operator's approval, and 002 to 007 build the rows by surface. 020 waits for 016 with 006 merged and for every 018 code unit merged, and takes each crate file it shares with 019.003 after 019.003. Every choice is a coordinator AUTO-DECISION, taken while the operator was asleep and revisable in the morning: the home, the grouping, the key-map gate, the order, the executors with Fable-only reviews, the lift notices and the test proof with the playbook kept at 58 scenarios. | The operator asked on 2026-12-01 for a phase that implements the improvements the terminal UX research found, and said not to stop to ask. 016 is read-only on the product by its D1, so the build needs a phase of its own. | None | 020 `spec.md` and `goal.md` and its seven children, the parent `spec.md` map, orchestration and Waits for rows, and the parent `goal.md` binding row, objective and count criterion |
+| Q059 | The 019.001 measurement and research ran in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work, and the operator chose "Create a git worktree (Recommended)" on 2026-12-01. A separate worktree kept the heavy measurement runs off the integration checkout. | Work on current branch | `019-performance-audit/001-measure-and-audit`, built in worktree 635 |
+| Q060 | The three remote branches other than `main` and `system-skilled-bots` were deleted. They were the dependabot pi-cache-optimizer branch, which closed PR #120, `worktrees/592-rename-system-skilled-advisor` and `worktrees/599-rename-skilled-advisor-spec-track`. | All three were already in main, and the operator chose "Delete all 3 (Recommended)" on 2026-12-01. | None | None. This is repository housekeeping, not packet work |
+| Q061 | A grant on kind `other` is refused with `grant-kind-too-wide`. | Kind `other` matches any question no named kind covers, so a grant on it would answer questions nobody meant to approve. The operator chose "Refuse grants on 'other'" on 2026-12-01. | None | `018-improvements-build/013-grants-and-skills` ADR-001 |
+| Q062 | A grant answers a question only when exactly one kind matches it. | A question that matches two kinds names more than one action, and a grant for one of them must not approve the other. The operator chose "Exactly one kind (Recommended)" on 2026-12-01. | None | 013 ADR-001 |
+| Q063 | The words `order`, `transfer`, `charge`, `upgrade` and `release` still classify a question's kind but never answer it by grant. | These words can name an action with a cost or a lasting effect, so a standing grant should not approve them. The operator chose "Exclude them from grants (Recommended)" on 2026-12-01. | None | 013 ADR-001 |
+| Q064 | 013 adds noun forms, doubled consonants, y to ied and irregular pasts to its word matching, and the remaining gap is treated as a P1 that 013 must close. | A pay grant still approved a question that also asked to delete a customer account, because the word list missed "deletion". The operator chose "Fix, treat it as P1" on 2026-12-01 at about 21:20. The coordinator then ended the open-set chase with an exact "Definition of a form" in 013 ADR-001. That definition is a coordinator AUTO-DECISION, not an operator answer. | Fix, accept the rest (Recommended) and Grants: declared kind only | 013 ADR-001 |
+| Q065 | A second action named by a word outside the lists is a documented residual. It is in the USER-GUIDE grants paragraph and 013 ADR-001, and grants stay opt-in per bot and kind. | 013 passed round 8 against the exact definition of a form, and an independent implementation agreed with the code on 850,016 inputs. No word list can close the last gap. The operator chose "Accept it, documented (Recommended)" on 2026-12-02 at 06:05. | Declared kind only and Grants off by default | 013 ADR-001 and USER-GUIDE.md section 4.3 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -405,6 +420,46 @@ Only start the build with Vibe
 Answer:
 ```text
 Make Vibe primary in plan (Recommended)
+```
+
+### Q017
+<!-- source: claude:288e5251-49b6-487c-934d-a3aa36385901:toolu_01ACxPZ9uTcZUCByNuqenL6R:0 -->
+
+Question:
+```text
+How should the build get more Vibe workers running at once? Today the shared files bots.cjs (11 writers) and runner.ts (9 writers) force the runtime units into one per wave.
+```
+
+Options:
+```text
+Early start on own files (Recommended)
+Split out integration units
+Keep the schedule
+```
+
+Answer:
+```text
+Keep the schedule
+```
+
+### Q018
+<!-- source: claude:288e5251-49b6-487c-934d-a3aa36385901:toolu_01ACxPZ9uTcZUCByNuqenL6R:1 -->
+
+Question:
+```text
+What is the most Vibe workers to run at once? Vibe's rate limit above the planned 10 is unknown. A 429 or budget refusal drops that wave to cli-pi as the plan says.
+```
+
+Options:
+```text
+20 (Recommended)
+30
+As many as possible
+```
+
+Answer:
+```text
+As many as possible
 ```
 
 ### Q019
@@ -1101,6 +1156,260 @@ Document the limit (Recommended) | Port per install now | Carry it to 016
 Answer:
 ```text
 Port per install now
+```
+
+### Q053
+<!-- source: AskUserQuestion answer of 2026-12-01T11:39:18Z, session 1ed3ca5d, on 018.014's poll fetcher. 018.014 carries it -->
+
+Question:
+```text
+Unit 018.014 built the intake's poll reconcile leg (WF-17): if a ClickUp status move arrives by webhook and is later found by a poll, the two share one key, so you get one run and one duplicate. But no task in its plan builds the real ClickUp API fetcher or the job that runs the poll on its cron schedule. Today the leg takes the fetch as an injected function, so in production nothing polls yet. The ClickUp API facts it relies on (P1 to P4) are unconfirmed because the build may not call the network. What should 014 do?
+```
+
+Options:
+```text
+Ship the leg, carry fetcher (Recommended): Merge the tested reconcile leg with its injected fetch, state plainly in the docs that no poll runs yet, and record the real fetcher and its cron job as a follow-up once the ClickUp API facts are confirmed. No unverified network code ships.
+Build fetcher in 014 now: Add a real ClickUp fetcher (vault-named token, never in argv or plist) and wire the poll to its cron start in 014's T004 and surface turn, tested only against fixtures. WF-17 works end to end, but on unconfirmed API facts and with more work and review before 014 merges.
+Fetcher as its own unit: Merge 014 as is, and add a new 018 child phase for the real fetcher and poll job. Changes the build's phase count, which the goal's count criterion (19 children) would then need amending for.
+```
+
+Answer:
+```text
+Build fetcher in 014 now
+```
+
+### Q054
+<!-- source: operator request and three AskUserQuestion answers of 2026-12-01, passed in the orchestrator task message. The question below paraphrases that exchange. The request and the two chosen labels are quoted as given, and the full option lists were not passed to this record. 019-performance-audit carries it -->
+
+Question:
+```text
+Request: add a dedicated RAM and CPU performance audit, improvement and research phase. Where does it sit, when does it run and on which executors, and which surfaces does it cover?
+```
+
+Chosen (option lists not passed):
+```text
+Placement: "019 phase parent (Recommended)"
+Timing and executors: "Research now, use deepseek flash max alongside 1 fable 5.2 high iter"
+Scope: all four surfaces, the option labels not passed to this record
+```
+
+Answer:
+```text
+lets add dedicated ram, cpu perfmance auudit, improvement, research phase
+019 phase parent (Recommended)
+Research now, use deepseek flash max alongside 1 fable 5.2 high iter
+```
+
+The request came in the operator's own message, dated 2026-12-01. The answers that follow were chosen through AskUserQuestion on the same day. "019 phase parent (Recommended)" makes `019-performance-audit` a new phase parent with three children, mirroring the 016 research and 018 build pair: `001-measure-and-audit` builds a baseline measurement harness and runs one `/deep:research:auto`, `002-synthesis` ranks the findings by value and cost with evidence and a plan seed, and `003-improvements-build` builds the ranked rows the operator approves. "Research now, use deepseek flash max alongside 1 fable 5.2 high iter" starts the audit and the research on the integration head without waiting for 018, as one two-lineage fan-out of a Vibe `deepseek-flash` lineage at max thinking beside one Fable 5.2 lineage at `high` for 1 iteration through `cli-claude-code`. Every heavy measurement run goes through `suite-lock.sh`.
+
+The scope question was answered with all four surfaces. The first is the Node runtime and CLI: `bots.cjs` startup, the drain, the runner, status and the request queue. The second is the long-lived jobs: the daemon, the intake listener, tunnels and channel listeners, run against temp state roots and seams only. The third is the `bots-ui` screen: idle CPU, the 100 ms poll interval, redraw cost, memory with large inboxes and hang-up and orphan behaviour. The fourth is the test suites: the npm suite and the cargo suite. The option labels were not passed to this record, so this paragraph names the surfaces rather than quoting them.
+
+Two choices are the coordinator's, not the operator's, and both are revisable. The operator did not give the Vibe iteration count, so the coordinator set 12, three per audited surface. The build child 003 opens only after every 018 code unit has merged (012, 013, 014, 019 and the 009 follow-up), so it never shares a file with a unit in flight. That was the recommended option's build timing, and the operator's answer did not change it. Before ranking, 002 re-measures on the head 003 will build from.
+
+### Q055
+<!-- source: AskUserQuestion answer of 2026-12-01 on the bots-ui hang-up spin. 018.009 carries it as a post-merge amendment -->
+
+Question:
+```text
+A probe confirmed a P1 bug in the merged screen (bots ui). Closing the terminal window or tab, or dropping an SSH session, while it runs leaves the process spinning at 100% of a core. It then ignores kill and only kill -9 stops it. The cause is that the main loop waits with no timeout, so it never sees the hang-up signal while crossterm's read loop spins on the dead terminal. A one-function fix in app.rs (recv_timeout, then check the signal flag) exits in about 0.25 s in every case the probe tried. No open unit's scope covers this file. Where should the fix go?
+```
+
+Options:
+```text
+009 follow-up now (Recommended) | Fold into 013's crate turn | Record only, no fix
+```
+
+Answer:
+```text
+009 follow-up now (Recommended)
+```
+
+### Q056
+<!-- source: AskUserQuestion answer of 2026-12-01 on the chain two-drain test. 018.011 carries it as a post-merge follow-up -->
+
+Question:
+```text
+The chain two-drain test (011's chain.vitest.ts) failed 3 of today's locked npm runs. A probe found a test defect, not a product bug. It runs 8 rounds and deletes about 2,700 temp files in one synchronous cleanup hook, which takes over 10 s when other processes flush to disk. Deleting after each round fixes that (5 of 5 under load), but the case then takes up to 108 s of its 120 s budget under heavy load. Its followers also keep spinning when the case is aborted. How should it be fixed?
+```
+
+Options:
+```text
+011 follow-up, keep 8 rounds (Recommended) | 011 follow-up, cut to 4 rounds | Leave it to 019's build
+```
+
+Answer:
+```text
+011 follow-up, keep 8 rounds (Recommended)
+```
+
+### Q057
+<!-- source: operator request of 2026-12-01, passed in the coordinator's task message while the operator was asleep. No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request. 016-improvement-research/006-terminal-ux-research carries it -->
+
+Question:
+```text
+Request: an extra DeepSeek Flash and Opus medium research run on bringing the terminal app's UI and UX closer to Claude Code and to the best terminal UIs in the context repos and online. Where does it live, how is it split and who reviews it?
+```
+
+Answer:
+```text
+Add extra deepseek flash / opus medium research run focusing on improving yerminal app ui ix closer to Claude code and the best context repo spps tui's and online found
+```
+
+The request came in the operator's own message, dated 2026-12-01. The operator was asleep for everything after it and said not to stop to ask, so the coordinator took three AUTO-DECISIONs, each revisable. Home: a new child 006 of 016, research only like 004 and 005, so nothing is built there. Lineages: 10 iterations on Vibe `deepseek-flash` (label `vibe`) and 5 on Opus 5.5 at `medium` through `cli-claude-code` (label `opus`). Review: one Fable 5.2 medium peer review of the ranked list, per the operator's standing order "Only review with fable from here on out", with a fix pass on REVISE and a re-check until `Final verdict: PASS`. The run ranked 28 rows, and its review ended `Final verdict: PASS` after two re-checks.
+
+### Q058
+<!-- source: operator request of 2026-12-01, passed in the coordinator's task message while the operator was asleep. No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request. 020-terminal-ux-build carries it -->
+
+Question:
+```text
+Request: a phase that implements the improvements the terminal UX research of 016.006 found. Where does it live, what builds, in what order, on which executors and how is it proven?
+```
+
+Answer:
+```text
++ phase dlfor improvement implementation
+```
+
+The request came in the operator's own message, dated 2026-12-01, right after the Q057 request. It is read as: add a build phase that implements the improvements that research found. The operator was asleep and said not to stop to ask, so each choice below is a coordinator AUTO-DECISION, revisable in the morning.
+
+1. Home: a new top-level phase `020-terminal-ux-build`. 016 is read-only on the product by its D1, so the build cannot live there.
+2. What builds: every `TX-` row the review passed, all 28, and none of research.md's Rejected table. Rows are grouped into build children by the files and surface they touch, in the 018 style, seven children in all. Each child's `spec.md` lists its `TX-` ids and every row lands in exactly one child.
+3. Key map: the 16 rows marked `Key map: changes.` build only after the operator approves the key-map delta. The first child, `001-key-map-delta`, writes the updated `key-map.md` for 020, every changed or new key with its context, its action and the `TX-` row behind it, with a last row `| **Approved** | Unmet |`, and stops at an operator approval handoff. Children whose rows change no key wait for D2 alone, and children with key-map rows also wait for 001's approval.
+4. Order (D2): 020 waits for 016 with 006 merged and for every 018 code unit merged (013, 014, 019, 016 and their follow-ups), so it never shares a file with a unit in flight. 019.003 and 020 both write the `bots-tui` crate, so they take each shared file one owner at a time, in BUILD ORCHESTRATION order, 019.003 first. 020's `spec.md` names every file both could write.
+5. Executors: each build child runs on Vibe `deepseek-flash` workers with cli-pi then cli-devin as fallback, as every 018 child does. Reviews: one Fable 5.2 medium Z2 per child and narrow Fable re-reviews, the operator's standing order "Only review with fable from here on out".
+6. Lifts: every lifted file keeps its MIT or Apache-2.0 notice, and `THIRD_PARTY_NOTICES.md` names each source path (build goal D5).
+7. Proof: each child adds pty or snapshot tests in `bots-tui/tests/` for every behaviour it changes, and the crate gate (`cargo test --locked`, fmt and clippy) stays green through `suite-lock.sh`. A row that changes the terminal app's visible behaviour adds or updates a manual testing scenario only if the playbook validator still prints `scenarios=58` afterwards, and otherwise records the gap under Known Limitations in its child's `implementation-summary.md` and in a closing note of 020's parent `spec.md`, because 018.016's sweep has run before 020 starts (PD-13). The playbook count does not change.
+
+The coordinator took further choices while planning, recorded in 020's children and equally revisable. No file-disjoint grouping of four to seven children exists, because `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so the children write the crate one at a time in number order, after 019.003 on the files it names. The research left the flag names, the light palette, the lift targets and the file list source to the build plan, and 020's children fix them: `--theme` and `--mouse`, a light palette on named ANSI colours with no DarkGray, one new module per lifted file, and `git ls-files` in the start directory for the at-sign list.
+
+The Fable 5.2 medium plan review of round 1 (`44aa930a6cd`, revise) found twelve defects. The coordinator settled them as plan decisions PD-14 to PD-22, listed with PD-1 to PD-13 in the one PD table of 020's `spec.md` and equally revisable: each Codex lift is an adapted port pinned to commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` with no new dependency, TX-21's compare is a `measure.mjs` report step, 020's crate children wait for 019.003 closed as a whole unit unless the operator approves no 019 row or 019.003's approved rows name no crate file, a struck delta row does not build, Mono comes before `--theme`, the at-sign list runs `git ls-files` once per open with a two-second limit, `print` updates 004's menu test, TX-07 keeps 019.003's idle tick and every review check accepts only Fable.
+
+### Q059
+<!-- source: AskUserQuestion answer of 2026-12-01 on the 019.001 research workspace. 019-performance-audit/001-measure-and-audit carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Create a git worktree (Recommended) | Work on current branch
+```
+
+Answer:
+```text
+Create a git worktree (Recommended)
+```
+
+### Q060
+<!-- source: AskUserQuestion answer of 2026-12-01 on deleting the remote branches other than main and system-skilled-bots. Only the chosen option was preserved. No packet carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Delete all 3 (Recommended)
+```
+
+Answer:
+```text
+Delete all 3 (Recommended)
+```
+
+### Q061
+<!-- source: AskUserQuestion answer of 2026-12-01 on grants for kind other. Only the chosen option was preserved. 018-improvements-build/013-grants-and-skills ADR-001 carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Refuse grants on 'other'
+```
+
+Answer:
+```text
+Refuse grants on 'other'
+```
+
+### Q062
+<!-- source: AskUserQuestion answer of 2026-12-01 on how many kinds a granted question may match. Only the chosen option was preserved. 013 ADR-001 carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Exactly one kind (Recommended)
+```
+
+Answer:
+```text
+Exactly one kind (Recommended)
+```
+
+### Q063
+<!-- source: AskUserQuestion answer of 2026-12-01 on the words order, transfer, charge, upgrade and release. Only the chosen option was preserved. 013 ADR-001 carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Exclude them from grants (Recommended)
+```
+
+Answer:
+```text
+Exclude them from grants (Recommended)
+```
+
+### Q064
+<!-- source: AskUserQuestion answer of 2026-12-01 at about 21:20 on the grant word-form gap. 013 ADR-001 carries it -->
+
+Question:
+```text
+Grants (unit 018.013): a pay grant still approves 'Pay the invoice and proceed with deletion of the customer account?', because 'deletion' is a form the word list misses. The fix adds noun forms (deletion, removal, erasure), doubled consonants (transferring), y→ied (replied) and irregular pasts (paid, sent, bought). That narrows the gap, but any word outside the lists can still slip through. How should 013 close?
+```
+
+Options:
+```text
+Fix, accept the rest (Recommended) | Fix, treat it as P1 | Grants: declared kind only
+```
+
+Answer:
+```text
+Fix, treat it as P1
+```
+
+The coordinator then ended the open-set chase with an exact "Definition of a form" in 013 ADR-001. That definition is a coordinator AUTO-DECISION, not an operator answer.
+
+### Q065
+<!-- source: AskUserQuestion answer of 2026-12-02 at 06:05 on the last grant gap. 013 ADR-001 and USER-GUIDE.md section 4.3 carry it -->
+
+Question:
+```text
+018.013 grants passed round 8 against an exact definition of a form: 15 prefixes, the stem rule, the endings, the phrase gap and two word lists. An independent implementation agreed with the code on 850,016 inputs. One gap remains, and no word list can close it: a second action named by a word that is in no list at all. Under a send grant, these are still answered today: renew, deploy, merge, rotate the secrets, log in as, reship. You refused to accept this as a residual earlier. How should 013 close?
+```
+
+Options:
+```text
+Accept it, documented (Recommended) | Declared kind only | Grants off by default
+```
+
+Answer:
+```text
+Accept it, documented (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

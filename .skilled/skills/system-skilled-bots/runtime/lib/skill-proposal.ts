@@ -3,14 +3,15 @@
 // ───────────────────────────────────────────────────────────────────
 //
 // A finished run can be turned into a draft skill with no model call. The
-// draft and what it was built from live in the identity's proposals folder
-// under the state root and never in a checkout, because unreviewed content
-// must not land in the repository. One needs-you item reviews it, and its
-// answer is pinned to the revision of the target the proposal read, so a
-// target that changed since refuses.
+// draft and its record live in the identity's proposals folder under the
+// state root until the operator approves it, and only an approved draft is
+// installed into its skill folder in the Skilled tree, where the loader
+// reads it. One needs-you item reviews the draft, and its answer is pinned
+// to the revision of the target the proposal read, so a target that changed
+// since refuses.
 
 import { createHash, randomBytes } from 'node:crypto';
-import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,9 +21,10 @@ import { collectAllKnownSecrets, findSecretLiteral } from './dispatch.js';
 import { SKILL_PROPOSALS_BOT_ID } from './label.js';
 import { itemKind, needsYouExpiry, normalizeAnswer, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { readRunRecord } from './run-record.js';
-import { SKILL_NAME_PATTERN } from './skills.js';
+import { checkSkillSize, loadSkills, SKILL_NAME_PATTERN } from './skills.js';
 import { identityStatePaths, isSafeSegment, STATE_DIR_MODE, STATE_FILE_MODE, writeGenerationStamp, writeStateFile } from './state-root.js';
 
+import type { KnownSecrets } from './dispatch.js';
 import type { NeedsYouItem } from './needs-you.js';
 import type { Result } from './repo-config.js';
 
@@ -107,9 +109,11 @@ export function targetPathFor(name: string): string {
 // ───────────────────────────────────────────────────────────────────
 
 /**
- * The draft text, filled from one run record. The four frontmatter keys and
- * the five section headings are the skill validator's requirement, so the
- * template is fixed text and every slot is filled from the record.
+ * The draft text, filled from one run record and the steps its stream
+ * recorded. The four frontmatter keys and the five section headings are the
+ * skill validator's requirement, so the template is fixed text and every slot
+ * is filled from the record. An absent steps list reads as a run that recorded
+ * none, never as a missing section.
  */
 export function buildDraft(input: {
   name: string;
@@ -117,7 +121,17 @@ export function buildDraft(input: {
   botId: string;
   runFolder: string;
   exitReason: string;
+  steps?: readonly string[];
 }): string {
+  const steps = input.steps ?? [];
+  const howItWorks =
+    steps.length === 0
+      ? [`Read the run folder at ${input.runFolder}. The run recorded no steps.`]
+      : [
+          `Read the run folder at ${input.runFolder}. The run recorded these steps, in order:`,
+          '',
+          ...steps.map((step, index) => `${index + 1}. ${step}`),
+        ];
   const lines = [
     '---',
     `name: ${input.name}`,
@@ -140,8 +154,7 @@ export function buildDraft(input: {
     '',
     '## HOW IT WORKS',
     '',
-    `1. Read the run folder at ${input.runFolder}.`,
-    "2. Follow the steps the run's ledger records.",
+    ...howItWorks,
     '',
     '## RULES',
     '',
@@ -155,12 +168,14 @@ export function buildDraft(input: {
 }
 
 /**
- * The characters a terminal does not show: the bidi overrides and isolates,
- * the zero-width spaces and joiners, the word joiner and the byte order mark.
+ * The characters a terminal does not show: the C0 controls other than tab,
+ * line feed and carriage return, and DEL, because a terminal acts on them
+ * rather than showing them, the bidi overrides and isolates, the zero-width
+ * spaces and joiners, the word joiner and the byte order mark.
  * Variation selectors are absent on purpose, because ordinary emoji in a skill
  * file carry them.
  */
-const HIDDEN_CHARACTER = /[\u202A-\u202E\u2066-\u2069\u200B-\u200D\u2060\uFEFF]/;
+const HIDDEN_CHARACTER = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069\u200B-\u200D\u2060\uFEFF]/;
 
 /**
  * The first character a terminal would not show, with its code point and its
@@ -234,6 +249,44 @@ export function readProposal(stateRoot: string, identity: string, runId: string)
     return { ok: false, reason: 'proposal-invalid', detail: 'createdAt' };
   }
   return { ok: true, value: { schemaVersion: 1, targetPath, revisionRead, runId, botId, createdAt } };
+}
+
+/**
+ * The steps one run recorded, in the order its stream holds them. A blank
+ * line, a row that does not parse and an event that is not a name are each
+ * skipped, so a damaged stream loses one step rather than the whole list. A
+ * stream that cannot be read is a run that recorded nothing, never a refusal.
+ *
+ * @param streamPath - The run's observability stream, or null when the record names none.
+ * @returns One line per step, in file order, or an empty list for nothing to read.
+ */
+export function readRunSteps(streamPath: string | null): string[] {
+  if (streamPath === null) return [];
+  let text: string;
+  try {
+    text = readFileSync(streamPath, 'utf8');
+  } catch {
+    return [];
+  }
+  const steps: string[] = [];
+  for (const line of text.split('\n')) {
+    if (line.trim() === '') continue;
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (!isPlainObject(parsed)) continue;
+    const event = parsed.event;
+    if (typeof event !== 'string') continue;
+    const name = event.replace(/\s+/g, ' ').trim();
+    if (name === '') continue;
+    const status = parsed.status;
+    const outcome = typeof status === 'string' ? status.replace(/\s+/g, ' ').trim() : '';
+    steps.push(outcome === '' ? name : `${name} (${outcome})`);
+  }
+  return steps;
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -356,6 +409,7 @@ export function writeProposal(input: WriteProposalInput): Result<WriteProposalRe
     botId: record.identity.botId,
     runFolder: record.evidence.runFolder,
     exitReason: record.exit.reason,
+    steps: readRunSteps(record.evidence.observabilityStream),
   });
 
   const allKnown = collectAllKnownSecrets(input.env ?? process.env, input.checkoutRoot, input.stateRoot, input.identity);
@@ -498,4 +552,183 @@ export function settleProposalAnswer(input: {
     return { ok: false, reason: 'proposal-unwritten', detail: errorDetail(error) };
   }
   return { ok: true, value: 'recorded' };
+}
+
+/**
+ * The skill folder one install would write into, checked so a link can never
+ * send that write outside the tree. The skills folder is resolved with realpath
+ * so a symlinked `.skilled` keeps working, the way the loader reads it, but the
+ * skill folder and its SKILL.md must be a real folder and a real file.
+ *
+ * @returns The folder, the target SKILL.md and whether the folder already exists, or `skill-target-unsafe`.
+ */
+function skillFolderCheck(
+  skilledTree: string,
+  name: string,
+): Result<{ folder: string; target: string; folderExists: boolean }> {
+  let skills: string;
+  try {
+    skills = realpathSync(join(skilledTree, '.skilled', 'skills'));
+  } catch (error: unknown) {
+    return { ok: false, reason: 'skill-target-unsafe', detail: `${name} (${errorDetail(error)})` };
+  }
+
+  const folder = join(skills, name);
+  const target = join(folder, 'SKILL.md');
+
+  let folderExists = false;
+  try {
+    const folderStat = lstatSync(folder);
+    if (folderStat.isSymbolicLink() || !folderStat.isDirectory()) {
+      return { ok: false, reason: 'skill-target-unsafe', detail: name };
+    }
+    folderExists = true;
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code !== 'ENOENT') return { ok: false, reason: 'skill-target-unsafe', detail: `${name} (${code ?? 'unknown error'})` };
+  }
+  // A folder the install has yet to make holds no SKILL.md, so there is nothing to check there.
+  if (!folderExists) return { ok: true, value: { folder, target, folderExists } };
+
+  try {
+    const targetStat = lstatSync(target);
+    if (targetStat.isSymbolicLink() || !targetStat.isFile()) {
+      return { ok: false, reason: 'skill-target-unsafe', detail: name };
+    }
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code !== 'ENOENT') return { ok: false, reason: 'skill-target-unsafe', detail: `${name} (${code ?? 'unknown error'})` };
+  }
+  return { ok: true, value: { folder, target, folderExists: true } };
+}
+
+/**
+ * Read one proposal and its draft bytes in one place, shared by the check that
+ * runs before an answer is written and the install that runs after it, so both
+ * refuse the same body the same way. It writes nothing.
+ *
+ * @returns The proposal with its name and its draft bytes, the skill folder it would write into, null for an item that is not a proposal, or the refusal.
+ */
+function readDraft(input: {
+  stateRoot: string;
+  identity: string;
+  known: KnownSecrets;
+  skilledTree: string;
+  item: NeedsYouItem;
+}): Result<{ proposal: ProposalRecord; name: string; bytes: Buffer; folder: string; target: string; folderExists: boolean } | null> {
+  if (itemKind(input.item) !== 'skill-proposal') return { ok: true, value: null };
+  // A damaged proposal reads as no proposal, the way the answer seam reads it.
+  const read = readProposal(input.stateRoot, input.identity, input.item.runId);
+  if (!read.ok) return { ok: true, value: null };
+  const proposal = read.value;
+  const name = proposal.targetPath.split('/')[2];
+  let bytes: Buffer;
+  try {
+    bytes = readFileSync(proposalFile(input.stateRoot, input.identity, input.item.runId, 'draft'));
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') return { ok: false, reason: 'proposal-draft-missing', detail: name };
+    return { ok: false, reason: 'proposal-unreadable', detail: code ?? 'unknown error' };
+  }
+  const fits = checkSkillSize(name, bytes.length);
+  if (!fits.ok) return fits;
+  // A proposal that read an existing body would replace that skill, and its question never says so, so it refuses.
+  if (proposal.revisionRead !== null) return { ok: false, reason: 'skill-exists', detail: name };
+  // The draft file can change after the proposal was checked, so the bytes about to land are checked again.
+  const text = bytes.toString('utf8');
+  const hidden = findHiddenCharacter(text);
+  if (hidden !== null) return { ok: false, reason: 'proposal-hidden-character', detail: `${hidden.codePoint} at line ${hidden.line}` };
+  const secret = findSecretLiteral(text, input.known);
+  if (secret !== null) return { ok: false, reason: 'proposal-secret', detail: secret.name };
+  const place = skillFolderCheck(input.skilledTree, name);
+  if (!place.ok) return place;
+  const { folder, target, folderExists } = place.value;
+  return { ok: true, value: { proposal, name, bytes, folder, target, folderExists } };
+}
+
+/**
+ * The half that runs before an approval is written. An over-budget draft
+ * refuses here, and a proposal whose target already existed refuses
+ * `skill-exists`, while the item stays open and the Skilled tree stays
+ * untouched, so an approval never lands bytes the loader would refuse.
+ *
+ * @returns `fits` for a draft the installer may write, `not-a-proposal` for any other item, or the refusal.
+ */
+export function checkProposalDraft(input: {
+  stateRoot: string;
+  identity: string;
+  known: KnownSecrets;
+  skilledTree: string;
+  item: NeedsYouItem;
+}): Result<'fits' | 'not-a-proposal'> {
+  const read = readDraft(input);
+  if (!read.ok) return read;
+  if (read.value === null) return { ok: true, value: 'not-a-proposal' };
+  return { ok: true, value: 'fits' };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 7. INSTALL
+// ───────────────────────────────────────────────────────────────────
+
+/** What one install did: the bytes now at the target, under the name the loader reads them by. */
+export interface InstalledSkill {
+  status: 'installed' | 'unchanged';
+  name: string;
+  path: string;
+  bytes: number;
+}
+
+/**
+ * On approval the reviewed draft is written to its skill folder in the Skilled
+ * tree and read back by the loader, a draft over budget is refused by name
+ * before anything is written, a proposal whose target already existed refuses
+ * `skill-exists`, and installing twice writes once. A target that changed since
+ * the install refuses `proposal-stale`, so a repeat answer leaves the edited body
+ * alone.
+ *
+ * @returns What landed and whether it was written, null for an item that is not a proposal, or the first refusal.
+ */
+export function installProposalDraft(input: {
+  stateRoot: string;
+  identity: string;
+  known: KnownSecrets;
+  skilledTree: string;
+  item: NeedsYouItem;
+}): Result<InstalledSkill | null> {
+  const read = readDraft(input);
+  if (!read.ok) return read;
+  if (read.value === null) return { ok: true, value: null };
+  const { name, bytes, folder, target, folderExists } = read.value;
+  if (input.item.answer === null) return { ok: false, reason: 'item-unanswered', detail: input.item.id };
+
+  let current: Buffer | null = null;
+  try {
+    current = readFileSync(target);
+  } catch {
+    current = null;
+  }
+  // A body that differs from the draft was edited or replaced after the install, so a repeat answer leaves it alone.
+  if (current !== null && !current.equals(bytes)) return { ok: false, reason: 'proposal-stale', detail: name };
+  let status: InstalledSkill['status'] = 'unchanged';
+  if (current === null) {
+    const temp = `${target}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
+    try {
+      if (!folderExists) mkdirSync(folder, { mode: 0o755 });
+      writeFileSync(temp, bytes, { flag: 'wx', mode: 0o644 });
+      renameSync(temp, target);
+    } catch (error: unknown) {
+      try {
+        rmSync(temp, { force: true });
+      } catch {
+        // The temp is never created when its folder could not be, so a failed cleanup changes nothing.
+      }
+      return { ok: false, reason: 'skill-unwritten', detail: errorDetail(error) };
+    }
+    status = 'installed';
+  }
+
+  const loaded = loadSkills({ skilledTree: input.skilledTree, names: [name], pins: null });
+  if (!loaded.ok) return loaded;
+  return { ok: true, value: { status, name, path: target, bytes: bytes.length } };
 }

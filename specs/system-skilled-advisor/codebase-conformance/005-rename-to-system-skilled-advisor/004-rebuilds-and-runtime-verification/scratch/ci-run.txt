@@ -1,0 +1,43 @@
+CI evidence for the rename branch, draft PR #109, head 03bcf473b2b, read 2026-11-29
+
+Six workflows this phase needs (gh run list --branch worktrees/592-rename-system-skilled-advisor):
+advisory-checks.yml        pull_request run 46286349607 03bcf473b2b success
+prompt-card-sync.yml       pull_request run 46286349552 03bcf473b2b success
+routing-registry-drift.yml pull_request run 46286349459 03bcf473b2b success
+skill-advisor-stress.yml   pull_request run 46286349564 03bcf473b2b success
+skill-doc-frontmatter.yml  pull_request run 46286349674 03bcf473b2b success
+spec-kit-check.yml         pull_request run 46286349666 03bcf473b2b success
+
+Whole PR (gh pr checks 109): every check passes except three; two Dependabot jobs skip.
+
+Failing, already failing on main:
+1. Agent runtime mirrors stay in sync (run 46286349589)
+   missing skill path: orchestrate: .skilled/skills/system-spec-kit/runtime/cli/dist/continuity/generate-context.js
+   A clean `git archive 72e5fd804c5` export of main fails the same check:
+   "agent-roster: FAIL (1 problem(s))", exit 1. The dist path is gitignored, the path
+   check came in on 2026-11-14 (04eecf3d46e), and the workflow last ran 2026-11-13.
+   The rename does not touch orchestrate.md.
+2. CodeQL py/bad-tag-filter at runtime/scripts/skill_advisor.py:728. Main has alert #15
+   open on the same code at the old path, line 719, plus eight other open
+   py/bad-tag-filter alerts. It shows as new only because the file moved.
+
+Failing, timing-sensitive, not touched by the rename:
+3. Bots runtime vitest suites (run 46286349511, attempts 1 and 2)
+   race.vitest.ts: every correctness assertion passed; the final
+   coverage assertion failed, lost claim in 18 and then 15 of 50 rounds (needs > 25).
+   No commits to system-skilled-bots/runtime between the last green main run
+   (46012766788, 32 of 50) and main 72e5fd804c5; the rename changes only two lines
+   of the bots playbook doc. Local run in the worktree: Tests 1 passed (1).
+
+AC-005 needs every CI run to succeed, so it stays Unmet until the operator rules on 1-3.
+
+Operator ruling (decision-record Q011): fix the roster check in this PR; CodeQL alert #15 and the bots
+race-coverage assertion stay as recorded above. Fix commit 4e1ffdb4aee replaces the save line's built-writer
+path with /speckit:save in all seven orchestrate copies. Local: sync-agent-roster --check "agent-roster: OK"
+with and without the dist folder present; check-agent-mirror-sync --all OK; dsh, vibe and runtime mirror syncs PASS.
+
+Rerun on head 06a6a22bfb7 (gh pr checks 109): 53 pass, 1 fail, 2 skipping.
+advisory-checks 46289381391, prompt-card-sync 46289381071, routing-registry-drift 46289381212,
+skill-advisor-stress 46289381370, skill-doc-frontmatter 46289381343, spec-kit-check 46289381100: success.
+agent-mirror-sync 46289381318: success (roster fix). Bots runtime 46289381347: success (the race flake did not recur).
+CodeQL: fail, the pre-existing py/bad-tag-filter alert, accepted in Q011.

@@ -1,0 +1,80 @@
+
+
+
+
+State read: config OK (sessionId `2026-11-30T06:48:20.616Z`, progressiveSynthesis=true, 24 tool budget), state log has no iteration records yet (this is iteration 1), strategy Q1 is the assigned focus. No exhausted approaches. Write boundary verified: iteration-001.md, deltas/iter-001.jsonl, research.md, gateway.
+
+Now executing research. First batch: specloop README, docs/spec.json, and system-spec-kit folder structure reference.
+
+
+
+State and first research batch done. Reading the rest of specloop's spec.json, its CLI implementation, and locating the system-spec-kit packet templates.
+
+
+
+Spec model mapped. Now reading cli.py internals (proposal/apply/diff/link-validation) and the system-spec-kit packet templates for comparison.
+
+
+
+Reading the rest of cli.py (apply/diff mechanics), plus the system-spec-kit validation rules and tasks template for the comparison.
+
+
+
+One final quick check on validate.sh's rule surface, then I'll write the artifacts.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Research complete (19 research calls, within the 24-call budget with room for the mandatory writes). Now writing the iteration narrative and the gateway event record.
+
+
+
+Iteration narrative and event record written. Now recording through the append gateway and writing the delta file.
+
+
+
+All three artifacts are in place and the gateway receipt confirms durability (exit 0, `projectionRefreshed: true`, sequence 5). Completion report:
+
+## Iteration 1 Complete
+
+**Focus**: Map specloop's living product spec model (docs/spec.json: behaviors, guidelines, checked definitions, behavior-to-test links) and compare it with system-spec-kit's per-change packet docs.
+
+**Findings**: 6 findings (5 new, 1 partially new)
+1. specloop's `docs/spec.json` is one structured file that is at once the spec, the proposal queue and the comment threads (proposals/decisions live in-item; `apply` folds or removes them) — "one-file" guideline.
+2. Behavior-to-test links are **live-resolved**: `locate()` finds the test file and greps for the test name, printing "At file:line" or "Not found in the tree" at read time.
+3. Definition links are **machine-checked**: `check_links()` rejects a proposal linking an unknown definition id; rename rewrites all links; dangling links marked missing.
+4. system-spec-kit packet docs are per-change prose with REQ/AC/CHK ids, but spec.md.tmpl states "validate.sh does not link ids between files"; AC "Verification" cells are free text; AC_CLOSURE is the only hard cross-file check.
+5. **Adopt, ranked**: A) locate-style checked behavior-to-test references in AC Verification cells (new validate.sh rule); B) packet-level checked glossary with validated `[term](id)` links; C) machine-checkable current-state slice so a packet's post-closure truth is readable; D) one-page read-only export (lowest value).
+6. **Do NOT adopt**: single-file JSON as the packet format, in-file proposal/decision/thread state (decision-record.md separation is a strength), and the `published()` proposal-hiding split.
+
+**newInfoRatio**: 0.92
+**Questions answered**: Key Question 1 (living spec model comparison + traceability adoption)
+**Questions remaining**: 4 (review loop; nearest-spec/diff; validate.sh rules at cost; full NOT-adopt assessment)
+**Edge cases**: none
+**Recommended next focus**: Key Question 2 — the agent-proposes/owner-decides/agent-applies loop (cli.py:376-390, 537-587) vs operator decision capture and the decision-record operator-decisions table.
+
+**Files written**:
+- `specs/.../008-specloop-learnings-research/research/iterations/iteration-001.md`
+- `specs/.../008-specloop-learnings-research/research/deltas/iter-001.jsonl` (iteration record + 6 finding rows + 2 edges + 1 observation + 2 ruled-out rows)
+- Recorded through the append gateway (exit 0, ledger sequence 5, `projectionRefreshed: true`) — `deep-research-state.jsonl` refreshed from the ledger, not written directly
+- `research/research.md` **not updated**: progressiveSynthesis is enabled but the 24-call budget was exhausted by research reads; recommendation for iteration 2 is to fold findings 1-6 into research.md first, then target Key Question 2
+
+**Verification**:
+- Iteration file exists: yes (write confirmed; Focus/Findings/Sources/Assessment/Reflection/Next-Focus sections present; all findings carry SOURCE markers)
+- Gateway receipt (exit 0) + projection refresh: confirmed via receipt (`projectionRefreshed: true`, exit 0); direct reread of the projection skipped to stay inside the 24-call budget
+- Findings citations complete: yes
+- Packet boundary respected: yes (writes only in the research packet + /tmp event file)
+- Reducer-owned files untouched: yes (strategy/registry/dashboard read-only)
+
+**Status**: complete

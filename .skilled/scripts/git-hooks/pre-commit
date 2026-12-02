@@ -689,7 +689,7 @@ fi
 # sk-prompt and the cli-* executors.
 # Bypass: SPECKIT_SKIP_CARD_SYNC=1 git commit ...
 if [[ "${SPECKIT_SKIP_CARD_SYNC:-0}" != "1" ]]; then
-  CARD_GUARD="${SOURCE_ROOT}/skills/system-skill-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
+  CARD_GUARD="${SOURCE_ROOT}/skills/system-skilled-advisor/runtime/scripts/check-prompt-quality-card-sync.sh"
   if git_bounded diff --cached --name-only --diff-filter=ACM \
        | grep -Eq '^\.(opencode|skilled)/skills/(cli-external-orchestration/cli-[a-z-]+/(SKILL\.md|assets/prompt-quality-card\.md)|sk-prompt/(assets/cli-prompt-quality-card\.md|references/patterns-evaluation\.md))'; then
     if [[ ! -f "$CARD_GUARD" ]]; then

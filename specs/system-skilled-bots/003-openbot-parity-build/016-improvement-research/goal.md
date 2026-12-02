@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Give the operator peer-reviewed, ranked improvement lists for the app, bot logic, workflows, UI parity and living memory from 46 iterations.
+**Objective:** Give the operator peer-reviewed, ranked lists of app, logic, workflow, UI, memory and terminal UX improvements from 61 iterations.
 
 ### Decisions
 
@@ -45,14 +45,14 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | Read-only on the product. Each child writes in its own folder. |
-| D2 | Nothing runs until 015 merges with its registry at `0 0`. |
-| D3 | 001: Fable x5, Vibe x10. 002: Vibe x15, Fable x5. 004: Fable x5. 005: Fable x3, Devin x3. |
+| D2 | Runs wait for 015 at `0 0`. |
+| D3 | 001: Fable x5, Vibe x10. 002: Vibe x15, Fable x5. 004: Fable x5. 005: Fable x3, Devin x3. 006: Vibe x10, Opus medium x5. |
 | D4 | Every run: `--depth-mode=expansive --stop-policy=max-iterations`. |
-| D5 | A dropped Vibe lineage re-runs on Vibe, then on `cli-pi`. |
-| D6 | 003: Fable 5.2 high synthesizes, a fresh Opus high reviews. |
-| D7 | Each child cites its sources by file:line or URL. |
-| D8 | No row reopens the build goal's D1 to D6. |
-| D9 | No recommendation may let a bot start, queue, schedule or answer another bot. |
+| D5 | A dropped Vibe lineage reruns on Vibe, then `cli-pi`. |
+| D6 | 003: Fable high synthesizes, fresh Opus high reviews. |
+| D7 | Cite by file:line or URL. |
+| D8 | No row reopens build D1 to D6. |
+| D9 | No row lets a bot start, queue, schedule or answer another bot. |
 
 <!-- /ANCHOR:directive -->
 
@@ -71,6 +71,7 @@ phase and binds as if written here.
 | 003-synthesis-and-peer-review | `003-synthesis-and-peer-review/goal.md` |
 | 004-claude-code-ui-parity | `004-claude-code-ui-parity/goal.md` |
 | 005-living-memory | `005-living-memory/goal.md` |
+| 006-terminal-ux-research | `006-terminal-ux-research/goal.md` |
 
 **Precedence.** Decisions above outrank child detail. Child detail outranks any
 summary of it. Name a conflict rather than resolving it silently.
@@ -87,8 +88,8 @@ string, not these files.
 - [x] `node -e "const {P0,P1}=require('./specs/system-skilled-bots/003-openbot-parity-build/015-deep-review/review/deep-review-findings-registry.json').findingsBySeverity;console.log(P0,P1)"` prints `0 0`.
 - [x] `node -e "const g=p=>require('./specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/'+p+'/findings-registry.json').metrics.iterationsCompleted,a='001-app-and-logic-improvements/research',b='002-workflow-triggers-and-authoring/research',f='/lineages/fable';console.log(g(a),g(a+f),g(b),g(b+f))"` prints `15 5 20 5`.
 - [x] `rg -c -e '"stopPolicy": "max-iterations"' -e '"depthMode": "expansive"' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/00[12]-*/research/deep-research-config.json | rg -c ':2$'` prints `2`.
-- [x] `rg -c -e '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' -e '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review/research | rg -c ':1$'` prints `2`.
-- [x] `cd specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research && node -e "const g=p=>require('./00'+p+'/findings-registry.json').metrics.iterationsCompleted,m='5-living-memory/research',l='/lineages/';console.log(g('4-claude-code-ui-parity/research'),g(m),g(m+l+'fable'),g(m+l+'devin'))" && rg -cH '^Final verdict: PASS$' 00[45]-*/design/review.md | rg -c ':1$'` prints `5 6 3 3` and then `2`.
+- [x] `rg -c -e '^\| ID \| Opportunity \|.*\| Plan seed \|$' -e '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-*/research | rg -c ':1$'` prints `2`.
+- [x] `cd specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research && node -e "const g=p=>require('./00'+p+'/findings-registry.json').metrics.iterationsCompleted,m='5-living-memory/research',l='/lineages/';console.log(g('4-claude-code-ui-parity/research'),g(m),g(m+l+'fable'),g(m+l+'devin'),g('6-terminal-ux-research/research'))" && rg -cH '^Final verdict: PASS$' 00[456]-*/*/review.md | rg -c ':1$'` prints `5 6 3 3 15` and then `3`.
 - [x] `git status --porcelain | rg -c --include-zero -v '^.. specs/system-skilled-bots/003-openbot-parity-build/(016-[^/]+/|[^/]+[.]json$)'` prints `0`.
 - [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research --recursive --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:completion -->
@@ -112,6 +113,7 @@ and findings belong here.
 | Two-step Vibe fallback, operator answer of 2026-11-29 in Q038 | Done | Vibe's `deepseek-flash` is the same model, so a dropped Vibe lineage re-runs on Vibe first and on the LLM Gateway route through `cli-pi` only when that fails or the failure is a Mistral quota or provider error. D5 and both children's `plan.md` section 7 say so |
 | Child 004, added 2026-11-29 at the operator's request | Done | Criterion 5 prints `5` and `1`. 32 ranked UI rows, the spec passed after two revisions, and the key map is approved as an auto-decision for the operator to confirm |
 | Child 005, added 2026-11-30 at the operator's request | Done | Criterion 5 prints `5 6 3 3` and then `2`. 16 compiled rows became 13 ranked LM rows and 3 decision rows, and the review passed after one revision |
+| Child 006, added 2026-12-01 at the operator's request | Done | Ten Vibe deepseek-flash and five Opus 5.5 medium iterations on the terminal app's UI and UX, then a Fable 5.2 medium peer review. Criterion 5 printed `5 6 3 3 15` and then `3` on 2026-12-02 and the review ended `Final verdict: PASS` |
 
 ### Deviations and findings
 
@@ -130,4 +132,6 @@ and findings belong here.
 | Objective counts 46 iterations | Child 005 adds six iterations and names living memory, and D3 names its split. No other choice changed |
 | Criterion 5 repaired on 2026-11-30 | The first write cut it short after its verdict pattern, so it could not run. The full line was restored and run, and it prints `5 6 3 3` then `1` until 005's review exists |
 | More criteria shortened for the full criterion 5 | Criterion 2 names the lineage path once, criterion 6 matches any 016 child folder and any JSON file at the build parent, the objective drops one word and D2, D6 and D7 are shorter. Each changed criterion was run and still passes. No choice changed |
+| Criterion 5 reads 006 | The checker allows three to seven criteria and this goal had seven, so criterion 5 also reads 006's registry and its `research/review.md` verdict. It is unticked until 006 closes |
+| Shorter text for the 006 rows | The 006 rows would have taken the slice over 4,000 characters, so the objective, D2 and D5 to D9 are shorter and criterion 4 matches its table with a shorter header pattern and a folder glob. Criterion 4 was run and still prints `2`. No choice changed |
 <!-- /ANCHOR:log -->

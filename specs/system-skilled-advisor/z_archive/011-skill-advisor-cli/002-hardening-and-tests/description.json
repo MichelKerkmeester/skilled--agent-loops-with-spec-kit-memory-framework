@@ -1,0 +1,32 @@
+{
+  "level": "1",
+  "specFolder": "system-skilled-advisor/z_archive/011-skill-advisor-cli/002-hardening-and-tests",
+  "description": "The reconcile verdict depends on scorer parity staying true, the orphan-launcher incident class has no regression fixture, and rebuild/scan mutation",
+  "keywords": [
+    "reconcile",
+    "verdict",
+    "depends",
+    "scorer",
+    "parity",
+    "staying",
+    "true",
+    "orphan-launcher",
+    "incident",
+    "class",
+    "regression",
+    "fixture",
+    "rebuild",
+    "scan",
+    "mutation"
+  ],
+  "lastUpdated": "2026-11-13T10:05:03.111Z",
+  "specId": "002",
+  "folderSlug": "hardening-and-tests",
+  "parentChain": [
+    "system-skilled-advisor",
+    "z_archive",
+    "011-skill-advisor-cli"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": []
+}

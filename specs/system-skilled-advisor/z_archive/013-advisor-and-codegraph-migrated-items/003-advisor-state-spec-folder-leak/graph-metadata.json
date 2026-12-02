@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-advisor/z_archive/013-advisor-and-codegraph-migrated-items/003-advisor-state-spec-folder-leak",
+  "spec_folder": "system-skilled-advisor/z_archive/013-advisor-and-codegraph-migrated-items/003-advisor-state-spec-folder-leak",
+  "parent_id": "system-skilled-advisor/z_archive/013-advisor-and-codegraph-migrated-items",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "advisor state spec folder leak",
+      "stray .advisor-state directories",
+      "findAdvisorWorkspaceRoot fallback",
+      "skill-graph-generation.json in specs",
+      "workspace root hoist above specs",
+      "advisor state leak plan",
+      "workspace root hoist plan",
+      "hoistAboveSpecsTree",
+      "advisor state leak tasks",
+      "workspace root hoist tasks",
+      "advisor state leak summary",
+      "workspace root hoist summary"
+    ],
+    "key_topics": [
+      "advisor",
+      "state",
+      "spec",
+      "folder",
+      "leak",
+      "stray",
+      "advisor-state",
+      "directories",
+      "findadvisorworkspaceroot",
+      "fallback",
+      "skill-graph-generation",
+      "json"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".opencode/skills/system-spec-kit/SKILL.md",
+      "scratch/stray-advisor-state-before.txt"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "SKILL.md",
+        "kind": "doc",
+        "path": ".opencode/skills/system-spec-kit/SKILL.md",
+        "source": "derived"
+      },
+      {
+        "name": "stray-advisor-state-before.txt",
+        "kind": "file",
+        "path": "scratch/stray-advisor-state-before.txt",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose Make",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Change Type",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Pure",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Confirm Level",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Resolver Fix",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "evidence",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The skill-advisor resolves where to write its runtime state via `findAdvisorWorkspaceRoot(start)` (`lib/utils/workspace-root.ts`), which walks up parent directories looking for the canonical sentinel `.opencode/skills/system-spec-kit/SKILL.md`",
+    "created_at": "2026-06-18T18:41:11.390Z",
+    "last_save_at": "2026-11-29T20:03:58.556Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:b02b732393685fde9eb862ed07b1311735a831f27e272cc621fc1ebbaeda7180",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "a71ca56ad60c6907cdd02d824e456985cc237e3a4de7a810c4f7206ec42d598d",
+      "plan.md": "e9fbfa39be2702b3bb9a4945f0347e152832908a531bb2638f8959ecf3e48e4a",
+      "tasks.md": "cf1b39206b58c140fdc21a195828a59cab615d23440f053ca34f552e38c8730b",
+      "implementation-summary.md": "e6a0171bee43950c42e9d2711f4b51694a77e0087138eb7ee2951864128d564a"
+    },
+    "last_active_child_id": null,
+    "last_active_at": null
+  }
+}
