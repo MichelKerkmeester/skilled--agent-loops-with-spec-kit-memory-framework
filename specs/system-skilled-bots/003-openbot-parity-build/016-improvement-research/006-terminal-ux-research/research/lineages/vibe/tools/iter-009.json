@@ -1,0 +1,130 @@
+{
+  "iteration": 9,
+  "focus": "Frontier node F-1-001 (depth 1): what the crate does for colours and no-colour, narrow terminals, resize, startup, notifications, scrollback, history and search, read against what the surveyed terminal UIs do.",
+  "status": "complete",
+  "newInfoRatio": 1.0,
+  "noveltyJustification": "All 17 findings are new: this is the first pass over the crate's colour, resize, startup, notification and history surfaces and the first that records the matching patterns from turnstone, openhuman-tui, k9s, gitui, crush and Claude Code.",
+  "findings": [
+    {
+      "id": "f-iter009-001",
+      "label": "The colour decision reads exactly two inputs: NO_COLOR asks for mono when it is set to a value that is not empty, and TERM asks for it when it is dumb.",
+      "sources": [".skilled/crates/bots-tui/src/lib.rs:101"]
+    },
+    {
+      "id": "f-iter009-002",
+      "label": "No is_terminal check exists anywhere in src, so a piped or redirected run keeps its colour unless the operator sets NO_COLOR by hand.",
+      "sources": [".skilled/crates/bots-tui/src/lib.rs:101"]
+    },
+    {
+      "id": "f-iter009-003",
+      "label": "turnstone suppresses colour when NO_COLOR is set or when stdout is not a terminal, which is the two-condition rule the crate is missing its second half of.",
+      "sources": ["specs/system-skilled-bots/context/turnstone-main/turnstone/ui/colors.py:13"]
+    },
+    {
+      "id": "f-iter009-004",
+      "label": "The crate has two palettes, SYSTEM and MONO, and colors() picks between them on one boolean, so there is no third palette and no way to reach one without a code change.",
+      "sources": [".skilled/crates/bots-tui/src/theme.rs:167"]
+    },
+    {
+      "id": "f-iter009-005",
+      "label": "openhuman-tui carries four themes, System, Dark, Light and Mono, in one ALL array, so its theme list is data the UI can iterate rather than a branch.",
+      "sources": ["specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:27"]
+    },
+    {
+      "id": "f-iter009-006",
+      "label": "The narrow-terminal floor is 24 columns by 8 rows, and below it the shell draws one line, Too small with Ctrl+D exit, and nothing else.",
+      "sources": [".skilled/crates/bots-tui/src/view/mod.rs:29"]
+    },
+    {
+      "id": "f-iter009-007",
+      "label": "Resize is a first-class message, Msg::Resize with cols and rows, so a resize is handled by the same reducer as every other event rather than by a separate path.",
+      "sources": [".skilled/crates/bots-tui/src/state.rs:421"]
+    },
+    {
+      "id": "f-iter009-008",
+      "label": "Nothing is drawn until the first resize arrives, because the frame before the loop knows its size stays empty, which is the crate's one startup blank frame.",
+      "sources": [".skilled/crates/bots-tui/src/view/mod.rs:212"]
+    },
+    {
+      "id": "f-iter009-009",
+      "label": "The loop waits on its channel with a 250 ms timeout, so a read that lands between events is picked up within a quarter second rather than on the next keypress.",
+      "sources": [".skilled/crates/bots-tui/src/app.rs:308"]
+    },
+    {
+      "id": "f-iter009-010",
+      "label": "The terminal guard turns on five modes, raw input, the alternate screen, bracketed paste, the hidden cursor and the terminal title, and restores every one of them however the loop leaves.",
+      "sources": [".skilled/crates/bots-tui/src/terminal.rs:39"]
+    },
+    {
+      "id": "f-iter009-011",
+      "label": "The bell flag rings the terminal bell once when a read finds more open inbox items than the read before, and it is off by default.",
+      "sources": [".skilled/crates/bots-tui/README.md:115"]
+    },
+    {
+      "id": "f-iter009-012",
+      "label": "The bell is the only out-of-band signal the crate has: there is no OSC 9 or OSC 777 desktop notification and no terminal-title change on a new item.",
+      "sources": [".skilled/crates/bots-tui/src/app.rs:175"]
+    },
+    {
+      "id": "f-iter009-013",
+      "label": "Composer history is seeded from the conversation's own human messages, skips a repeat of the immediately previous one, has no cap and is not persisted across runs, so a restart loses it.",
+      "sources": [".skilled/crates/bots-tui/src/state.rs:1089"]
+    },
+    {
+      "id": "f-iter009-014",
+      "label": "k9s keeps its palette in a skins directory, so a colour scheme is a file the operator drops in rather than a build-time constant.",
+      "sources": ["https://github.com/derailed/k9s"]
+    },
+    {
+      "id": "f-iter009-015",
+      "label": "gitui ships a themes document alongside its theme change path, so its palette is documented as a surface.",
+      "sources": ["https://github.com/extrawurst/gitui"]
+    },
+    {
+      "id": "f-iter009-016",
+      "label": "crush previews each theme live as the operator moves through the theme list, so a theme is seen before it is taken.",
+      "sources": ["https://github.com/charmbracelet/crush"]
+    },
+    {
+      "id": "f-iter009-017",
+      "label": "Claude Code's status line is fed from a JSON payload rather than computed in the renderer, which is what lets an operator replace it without touching the app.",
+      "sources": ["https://docs.claude.com/en/docs/claude-code/statusline"]
+    }
+  ],
+  "ruledOut": [
+    "A user-editable skins directory as the target when a third and fourth built-in palette covers the same operator need first",
+    "Persisting composer history to disk inside this node when it crosses the crate's read-only-on-the-repo boundary",
+    "A desktop notification as the target when it needs an OSC sequence the terminal may ignore and the bell already covers the signal"
+  ],
+  "toolsUsed": ["Read", "Bash", "Grep"],
+  "sourcesQueried": [
+    ".skilled/crates/bots-tui/src/lib.rs:101",
+    ".skilled/crates/bots-tui/src/theme.rs:167",
+    ".skilled/crates/bots-tui/src/view/mod.rs:29",
+    ".skilled/crates/bots-tui/src/view/mod.rs:212",
+    ".skilled/crates/bots-tui/src/state.rs:421",
+    ".skilled/crates/bots-tui/src/state.rs:1089",
+    ".skilled/crates/bots-tui/src/app.rs:175",
+    ".skilled/crates/bots-tui/src/app.rs:308",
+    ".skilled/crates/bots-tui/src/terminal.rs:39",
+    ".skilled/crates/bots-tui/README.md:115",
+    "specs/system-skilled-bots/context/turnstone-main/turnstone/ui/colors.py:13",
+    "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:27",
+    "https://github.com/derailed/k9s",
+    "https://github.com/extrawurst/gitui",
+    "https://github.com/charmbracelet/crush",
+    "https://docs.claude.com/en/docs/claude-code/statusline"
+  ],
+  "keyQuestions": [],
+  "answeredQuestions": [],
+  "edgeCase": "partial-success",
+  "focusTrack": "terminal-behaviour",
+  "graphEvents": [
+    { "type": "node", "id": "q-terminal-behaviour", "kind": "QUESTION", "label": "What the crate does for colour, narrow terminals, resize, startup, notifications and history" },
+    { "type": "node", "id": "f-iter009-002", "kind": "FINDING", "label": "No tty check, so piped output keeps colour" },
+    { "type": "node", "id": "f-iter009-004", "kind": "FINDING", "label": "Two palettes chosen by one boolean" },
+    { "type": "edge", "id": "e-iter009-001", "source": "f-iter009-002", "target": "q-terminal-behaviour", "relation": "ANSWERS" },
+    { "type": "edge", "id": "e-iter009-002", "source": "f-iter009-004", "target": "q-terminal-behaviour", "relation": "ANSWERS" }
+  ],
+  "frontierProposals": []
+}

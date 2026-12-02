@@ -1,0 +1,262 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**1** Branch**34** Tags
+
+Open more actions menu
+
+## Latest commit
+
+sxyazi
+
+feat: support dynamic domains in URL completion (#4527)
+
+success
+
+Dec 1, 2026
+
+80a63dd · Dec 1, 2026
+
+## History
+
+1,578 Commits
+
+Open commit details
+
+1,578 Commits
+
+## Folders and files
+
+| Name                 | Name                 | Last commit message                                                      | Last commit date |
+| -------------------- | -------------------- | ------------------------------------------------------------------------ | ---------------- |
+| .cargo               | .cargo               | fix: delegate `lld` discovery to `rustc` (#4269)                         | Aug 21, 2026     |
+| .github              | .github              | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| assets               | assets               | feat: Windows MSI installers for stable and nightly releases (#4473)     | Nov 2, 2026      |
+| nix                  | nix                  | fix(nix): add `pkg-config` to `yazi-unwrapped` build deps (#4502)        | Nov 22, 2026     |
+| scripts              | scripts              | ci: reuse moderation workflow from `yazi-rs/.github`                     | Sep 29, 2026     |
+| snap                 | snap                 | ci: improve Snap release metadata and channel publishing                 | Aug 25, 2026     |
+| yazi-actor           | yazi-actor           | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| yazi-adapter         | yazi-adapter         | feat: make selected and yanked states indexable (#4494)                  | Nov 12, 2026     |
+| yazi-binding         | yazi-binding         | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| yazi-boot            | yazi-boot            | feat: compress files (#4477)                                             | Nov 5, 2026      |
+| yazi-build           | yazi-build           | feat: rework filesystem APIs (#4483)                                     | Nov 9, 2026      |
+| yazi-cli             | yazi-cli             | feat: rework filesystem APIs (#4483)                                     | Nov 9, 2026      |
+| yazi-codegen         | yazi-codegen         | feat: rework filesystem APIs (#4483)                                     | Nov 9, 2026      |
+| yazi-config          | yazi-config          | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-core            | yazi-core            | fix: block `paste --force`, `link --force`, and `hardlink --force` on…   | Nov 22, 2026     |
+| yazi-dds             | yazi-dds             | feat: new `symlink` and `hardlink` DDS events for link operations (#4525 | Nov 30, 2026     |
+| yazi-emulator        | yazi-emulator        | feat: make selected and yanked states indexable (#4494)                  | Nov 12, 2026     |
+| yazi-ffi             | yazi-ffi             | feat!: support copy/move/rename/create/symlink/etc. capabilities for …   | Nov 22, 2026     |
+| yazi-fm              | yazi-fm              | feat: rework filesystem APIs (#4483)                                     | Nov 9, 2026      |
+| yazi-fs              | yazi-fs              | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-headless        | yazi-headless        | feat: autocomplete VFS URLs and package IDs (#4464)                      | Nov 1, 2026      |
+| yazi-macro           | yazi-macro           | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| yazi-packing         | yazi-packing         | feat: autocomplete VFS URLs and package IDs (#4464)                      | Nov 1, 2026      |
+| yazi-parser          | yazi-parser          | fix: block `paste --force`, `link --force`, and `hardlink --force` on…   | Nov 22, 2026     |
+| yazi-plugin          | yazi-plugin          | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-proxy           | yazi-proxy           | feat: random read/write for virtual file systems (#4451)                 | Oct 28, 2026     |
+| yazi-runner          | yazi-runner          | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-scheduler       | yazi-scheduler       | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-sftp            | yazi-sftp            | fix: block `paste --force`, `link --force`, and `hardlink --force` on…   | Nov 22, 2026     |
+| yazi-shared          | yazi-shared          | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-shim            | yazi-shim            | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-term            | yazi-term            | feat: expose mouse modifiers to Lua (#4495)                              | Nov 12, 2026     |
+| yazi-tty             | yazi-tty             | feat: new `symlink` and `hardlink` DDS events for link operations (#4525 | Nov 30, 2026     |
+| yazi-tui             | yazi-tui             | feat: Windows drives view (#4412)                                        | Oct 9, 2026      |
+| yazi-version         | yazi-version         | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| yazi-vfs             | yazi-vfs             | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| yazi-watcher         | yazi-watcher         | fix: block `paste --force`, `link --force`, and `hardlink --force` on…   | Nov 22, 2026     |
+| yazi-widgets         | yazi-widgets         | feat: support dynamic domains in URL completion (#4527)                  | Dec 1, 2026      |
+| .envrc               | .envrc               | refactor(nix): add shell completion and avoid impure (#293)              | Oct 22, 2023     |
+| .gitignore           | .gitignore           | feat: autocomplete VFS URLs and package IDs (#4464)                      | Nov 1, 2026      |
+| .luarc.json          | .luarc.json          | feat!: upgrade Lua to 5.5 (#3633)                                        | Jan 28, 2026     |
+| AGENTS.md            | AGENTS.md            | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| CHANGELOG.md         | CHANGELOG.md         | feat: new `symlink` and `hardlink` DDS events for link operations (#4525 | Nov 30, 2026     |
+| CODE\_OF\_CONDUCT.md | CODE\_OF\_CONDUCT.md | fix!: eliminate the `x-` prefix in mime-types (#1927)                    | Nov 21, 2024     |
+| CONTRIBUTING.md      | CONTRIBUTING.md      | feat!: respect user locale date format (#4395)                           | Oct 2, 2026      |
+| Cargo.lock           | Cargo.lock           | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| Cargo.toml           | Cargo.toml           | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| LICENSE              | LICENSE              | fix: typo of LICENSE file (#201)                                         | Sep 21, 2023     |
+| LICENSE-ICONS        | LICENSE-ICONS        | feat!: redesign icons (#1086)                                            | May 25, 2024     |
+| README.md            | README.md            | feat: new `create` and `bulk-create` DDS events for file creations (#…   | Nov 10, 2026     |
+| cspell.json          | cspell.json          | feat: new `fs.move()` API (#4521)                                        | Nov 29, 2026     |
+| flake.lock           | flake.lock           | feat: make time formatting with valid arguments infallible (#4398)       | Oct 3, 2026      |
+| flake.nix            | flake.nix            | fix: wrong intersection check in preview and spot rendering (#3736)      | Mar 4, 2026      |
+| rustfmt.toml         | rustfmt.toml         | fix: lock directories under timeless mounts on first peek (#4306)        | Aug 30, 2026     |
+| stylua.toml          | stylua.toml          | feat: make mimetype matching more robust (#3082)                         | Aug 19, 2025     |
+|                      |                      |                                                                          |                  |
+
+## Repository files navigation
+
+Special thanks to:  
+ 
+
+| **Warp, built for coding with multiple AI agents**   Available for macOS, Linux and Windows |
+| ------------------------------------------------------------------------------------------- |
+
+ 
+
+## Yazi - ⚡️ Blazing Fast Terminal File Manager
+
+Yazi (means "duck") is a terminal file manager written in Rust, based on non-blocking async I/O. It aims to provide an efficient, user-friendly, and customizable file management experience.
+
+💡 A new article explaining its internal workings: Why is Yazi Fast?
+
+*   🚀 **Full Asynchronous Support**: All I/O operations are asynchronous, CPU tasks are spread across multiple threads, making the most of available resources.
+*   💪 **Powerful Async Task Scheduling and Management**: Provides real-time progress updates, task cancellation, and internal task priority assignment.
+*   🖼️ **Built-in Support for Multiple Image Protocols**: Also integrated with Überzug++ and Chafa, covering almost all terminals.
+*   🌟 **Built-in Code Highlighting and Image Decoding**: Combined with the pre-loading mechanism, greatly accelerates image and normal file loading.
+*   🔌 **Concurrent Plugin System**: UI plugins (rewriting most of the UI), functional plugins, custom previewer/preloader/spotter/fetcher; Just some pieces of Lua.
+*   ☁️ **Virtual Filesystem**: Remote file management, custom VFS provider, custom search engines.
+*   📡 **Data Distribution Service**: Built on a client-server architecture (no additional server process required), integrated with a Lua-based publish-subscribe model, achieving cross-instance communication and state persistence.
+*   📦 **Package Manager**: Install plugins and themes with one command, keeping them up-to-date, or pin them to a specific version.
+*   🧰 Integration with ripgrep, fd, fzf, zoxide, Rclone
+*   💫 Vim-like input/pick/confirm/which/notify component, auto-completion for cd paths
+*   🏷️ Multi-Tab Support, Cross-directory selection, Scrollable Preview (for videos, PDFs, archives, code, directories, etc.)
+*   🔄 Bulk Rename/Create, Archive Extraction, Compress Files, Visual Mode, File Chooser, Git Integration, Mount Manager
+*   🎨 Theme System, Mouse Support, Drag and Drop, Trash Bin, Custom Layouts, CSI u, OSC 52, CSI 2031
+*   ... and more!
+
+ example.mp4 
+
+ 
+
+## Project status
+
+Public beta, can be used as a daily driver.
+
+Yazi is currently in heavy development, expect breaking changes.
+
+## Documentation
+
+*   Usage: https://yazi-rs.github.io/docs/installation
+*   Features: https://yazi-rs.github.io/features
+
+## Discussion
+
+*   Discord Server (English mainly): https://discord.gg/qfADduSdJu
+*   Telegram Group (Chinese mainly): https://t.me/yazi\_rs
+
+## Image Preview
+
+| Platform                            | Protocol                   | Support                       |
+| ----------------------------------- | -------------------------- | ----------------------------- |
+| kitty (>= 0.28.0)                   | Kitty unicode placeholders | ✅ Built-in                    |
+| iTerm2                              | Inline images protocol     | ✅ Built-in                    |
+| WezTerm                             | Inline images protocol     | ✅ Built-in                    |
+| Konsole                             | Kitty old protocol         | ✅ Built-in                    |
+| foot                                | Sixel graphics format      | ✅ Built-in                    |
+| Ghostty                             | Kitty unicode placeholders | ✅ Built-in                    |
+| Windows Terminal (>= v1.22.10352.0) | Sixel graphics format      | ✅ Built-in                    |
+| st-graphics                         | Kitty unicode placeholders | ✅ Built-in                    |
+| Warp (macOS/Linux only)             | Inline images protocol     | ✅ Built-in                    |
+| Tabby                               | Inline images protocol     | ✅ Built-in                    |
+| VSCode                              | Inline images protocol     | ✅ Built-in                    |
+| Rio (>= 0.3.9)                      | Kitty unicode placeholders | ✅ Built-in                    |
+| Black Box                           | Sixel graphics format      | ✅ Built-in                    |
+| Bobcat                              | Inline images protocol     | ✅ Built-in                    |
+| X11 / Wayland                       | Window system protocol     | ☑️ Überzug++ required         |
+| Fallback                            | ASCII art (Unicode block)  | ☑️ Chafa required (>= 1.16.0) |
+
+
+
+See https://yazi-rs.github.io/docs/image-preview for details.
+
+## Special Thanks
+
+Thanks to RustRover team for providing open-source licenses to support the maintenance of Yazi.
+
+Active code contributors can contact @sxyazi to get a license (if any are still available).
+
+## License
+
+Yazi is MIT-licensed. For more information check the LICENSE file.
+
+## About
+
+💥 Blazing fast terminal file manager written in Rust, based on async I/O.
+
+yazi-rs.github.io
+
+### Topics
+
+androidasyncioclicommand-lineconcurrencycross-platformdeveloper-toolsfile-explorerfile-managerfilesystemlinuxmacosneovimproductivityrustterminaltuivimwindows
+
+### Resources
+
+Readme
+
+### Code of conduct
+
+Code of conduct
+
+### Contributing
+
+Contributing
+
+Activity
+
+### Stars
+
+**43.8k** stars
+
+### Watchers
+
+**98** watching
+
+### Forks
+
+**1.1k** forks
+
+Report repository
+
+## Releases33 (33)
+
+v26.9.1Latest
+
+Sep 1, 2026
+
+\+ 32 releases
+
+## Contributors188 (188)
+
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*   
+
+\+ 174 contributors
+
+## Languages
+
+*   Rust94.1%
+*   Lua5.3%
+*   Nix0.3%
+*   Shell0.2%
+*   PowerShell0.1%
+*   Elvish0%
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

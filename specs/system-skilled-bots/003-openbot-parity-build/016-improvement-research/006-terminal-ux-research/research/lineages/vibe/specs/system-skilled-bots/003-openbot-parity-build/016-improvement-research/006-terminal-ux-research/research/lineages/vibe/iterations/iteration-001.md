@@ -1,0 +1,1 @@
+Stray artifact: a first write of iteration 1 resolved against the lineage directory and landed here. The canonical file is iterations/iteration-001.md at the lineage root. This copy is not read by the reducer.
