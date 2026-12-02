@@ -202,6 +202,10 @@ describe('the words alone', () => {
     expect(mentionedKinds('Pay the invoice once the order has shipped?')).toEqual(['pay', 'send']);
     expect(mentionedKinds('Send the announcement to the team?')).toEqual(['send']);
     expect(mentionedKinds('Pay the invoice and announce it on the blog?')).toEqual(['pay', 'post']);
+    expect(mentionedKinds('grant the new contractor access')).toEqual([]);
+    expect(mentionedKinds('Send the note and it announces the launch?')).toEqual(['send', 'post']);
+    expect(mentionedKinds('Send the note once the launch is announced?')).toEqual(['send', 'post']);
+    expect(mentionedKinds('Send the note before announcing the launch?')).toEqual(['send', 'post']);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });
