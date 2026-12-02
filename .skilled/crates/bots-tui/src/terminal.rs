@@ -289,6 +289,30 @@ pub fn take_signal() -> Option<i32> {
     }
 }
 
+/// Whether the screen's keys arrive from a terminal rather than a pipe or a file.
+pub fn input_is_terminal() -> bool {
+    // SAFETY: `isatty` reads the flags of descriptor 0 and touches no memory.
+    unsafe { libc::isatty(0) == 1 }
+}
+
+/// Whether the terminal the screen's keys arrive from has hung up.
+///
+/// macOS reports the hang-up only when `POLLHUP` is one of the asked-for events, so it is named in
+/// `events` rather than left to `revents`. The read loop of the terminal library never ends on a
+/// hang-up, so the screen has to notice it from its own watch instead of waiting for that read to
+/// return.
+pub fn hung_up() -> bool {
+    let mut polled = libc::pollfd {
+        fd: 0,
+        events: libc::POLLHUP,
+        revents: 0,
+    };
+    // SAFETY: `polled` is one live `pollfd` and the call reads and writes only it. A timeout of 0
+    // asks what is ready now and returns at once.
+    let ready = unsafe { libc::poll(&mut polled, 1, 0) };
+    ready > 0 && polled.revents & (libc::POLLHUP | libc::POLLERR | libc::POLLNVAL) != 0
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 5. TESTS
 // ───────────────────────────────────────────────────────────────────

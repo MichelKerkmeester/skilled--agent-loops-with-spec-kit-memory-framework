@@ -95,9 +95,20 @@ impl EventSource for TerminalEvents {
         // The tick is measured on the monotonic clock, so a wall clock jump cannot stall it
         // or flood it.
         let mut last_tick = Instant::now();
+        // A screen whose keys arrive from a pipe or a file has no terminal to hang up, so the watch
+        // is asked for only when the keys come from a terminal.
+        let watched = crate::terminal::input_is_terminal();
         loop {
             if let Some(message) = signal_message() {
                 let _ = tx.send(message);
+                return;
+            }
+            // A hung-up terminal leaves the read below spinning forever, so the hang-up is
+            // reported as the signal it stands for and the loop ends before that read starts.
+            if watched && crate::terminal::hung_up() {
+                let _ = tx.send(Msg::Terminate {
+                    signal: libc::SIGHUP,
+                });
                 return;
             }
             match crossterm::event::poll(POLL_INTERVAL) {

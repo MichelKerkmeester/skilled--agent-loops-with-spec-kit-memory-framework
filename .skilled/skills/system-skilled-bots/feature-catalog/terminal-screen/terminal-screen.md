@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Terminal screen
@@ -60,7 +60,7 @@ The screen draws in a terminal of at least 24 columns and 8 rows. Below either b
 
 At 120 columns or wider the list draws beside a 47-column detail column and a `│` rule. Below 120 columns the list takes the whole width. The overlay and the palette are capped at the body's height, so neither draws past it. A panel too short to hold the confirm line under its entries gives the line the whole view, the body and the two rows under it, so the command the next key sends is read whole.
 
-A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the binary cannot parse exits 2 and a signal exits 128 plus its number.
+A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the binary cannot parse exits 2 and a signal exits 128 plus its number. A terminal that closes without a signal exits 129.
 
 ---
 

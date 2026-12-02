@@ -226,6 +226,8 @@ The command menu's five verbs call `bots <verb> --repo <checkout> -- <bot>`. The
 | `101` | A panic |
 | `128` plus N | Signal N: `129` SIGHUP, `130` SIGINT, `143` SIGTERM |
 
+A terminal that closes without a signal quits with `129`, because the screen watches its own input for the hang-up instead of waiting for a signal.
+
 The `ui` verb returns 4 when the crate folder is missing, the binary is missing or the binary speaks another payload contract, and 1 when the binary does not start. Otherwise it returns the binary's own code, with a signal turned into 128 plus N.
 
 ---
