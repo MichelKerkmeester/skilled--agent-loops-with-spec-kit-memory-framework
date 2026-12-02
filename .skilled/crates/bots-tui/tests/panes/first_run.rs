@@ -44,6 +44,20 @@ fn io_30_a_repository_with_no_bot_draws_the_check_page() {
     }
 }
 
+/// The check page names the one command that sets the repository up.
+#[test]
+fn fs_09_the_first_run_page_names_bots_setup() {
+    for tab in [Tab::Activity, Tab::Inbox, Tab::Routines] {
+        let state = first_run_state(80, 24, tab);
+        let drawn = draw_frame(&state, 80, 24, Options::default());
+        let frame = drawn.join("\n");
+        assert!(
+            frame.contains("bots setup sets up this repository and its first bot."),
+            "{tab:?}: {frame}"
+        );
+    }
+}
+
 /// A repository that lists a bot draws its own pane and never the check page.
 #[test]
 fn io_30_a_repository_with_a_bot_never_draws_it() {
