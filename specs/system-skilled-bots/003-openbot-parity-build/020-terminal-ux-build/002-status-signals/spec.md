@@ -26,7 +26,7 @@ contextType: "general"
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
 | **Parent Packet** | `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build` |
-| **Phase** | 2 of 7 |
+| **Phase** | 2 of 8 |
 | **Predecessor** | `001-key-map-delta` |
 | **Successor** | `003-composer-editing` |
 | **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, the crate gate passes through `suite-lock.sh`, the playbook still validates with 58 scenarios and this child has merged into `system-skilled-bots`. |
@@ -37,7 +37,7 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 2** of the 020 terminal UX build, a phase parent with seven themed children.
+This is **Phase 2** of the 020 terminal UX build, a phase parent with eight children, seven of them themed.
 
 **Scope Boundary**: The five status-signal rows of the 016.006 research, TX-01, TX-07, TX-08, TX-21 and TX-23, so the screen notifies on a rising open count, moves its working marker, reports a finished run and draws no colour off a terminal. No key changes, so this child does not wait for `001-key-map-delta`.
 

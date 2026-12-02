@@ -57,9 +57,9 @@
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
       ".skilled/crates/bots-tui/tests/panes.rs",
       ".skilled/crates/bots-tui/README.md",
-      ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".github/workflows/bots-runtime.yml"
+      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
+      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
+      ".skilled/crates/bots-tui/design/mockups.md"
     ],
     "entities": [
       {
@@ -159,21 +159,21 @@
         "source": "derived"
       },
       {
+        "name": "cases.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
+        "source": "derived"
+      },
+      {
+        "name": "measure.mjs",
+        "kind": "file",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
+        "source": "derived"
+      },
+      {
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "ARCHITECTURE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-        "source": "derived"
-      },
-      {
-        "name": "bots-runtime.yml",
-        "kind": "config",
-        "path": ".github/workflows/bots-runtime.yml",
         "source": "derived"
       },
       {
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-02T04:57:03.699Z",
+    "last_save_at": "2026-12-02T10:21:31.349Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,12 +220,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a54ebb5bd601d48599e00383cec798870b06bc7d4359db9f8c6d0a5cee16a9c7",
+    "source_fingerprint": "sha256:daf9ea3ebbdb6d6851823999e44354df97087734740ebcfcbfe9b824cb27ae5a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "34d173cd3e2806ece9e603b58ee4520a722055c53b7e3770c130d2b7053f2323",
+      "spec.md": "1f2c538161c59bc5bd256baf01bee3b6e6dfe7b31588237b8b7f55c0715cd6f4",
       "plan.md": "299015318d506329fd3e5e0a5e5cd19ff426833042e7bde052b048c248a65b1c",
-      "tasks.md": "6024cdd415800f820ef6fe54a58d50612de4c1176329c1deeeaa8ca8f33edc23",
+      "tasks.md": "e47692e8a263823ce9851270dcf3a5d1106e216c069d069ef1b87eadf5d0f9eb",
       "implementation-summary.md": "5909a35689590ac9d047f500fb54527f0906c79a15bc0ed5aa54c13efbf103d7"
     },
     "last_active_at": null

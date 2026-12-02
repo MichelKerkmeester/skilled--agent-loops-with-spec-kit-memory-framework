@@ -59,7 +59,8 @@
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".skilled/skills/system-skilled-bots/assets/architecture-map.html"
+      ".skilled/skills/system-skilled-bots/assets/architecture-map.html",
+      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json"
     ],
     "entities": [
       {
@@ -159,6 +160,12 @@
         "source": "derived"
       },
       {
+        "name": "cases.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -199,17 +206,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 16 rows that change or add a key, and the key map the screen follows today is an approved contract of 84 rows that binds none of them",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-02T04:57:02.360Z",
+    "last_save_at": "2026-12-02T10:21:31.345Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2f95aa88e6c8902bc148028bc2aaeb871285095669af4ee6e030a8b87de1d8fd",
+    "source_fingerprint": "sha256:a89eee7db1a9a0c2a6f46f0fef71283a21bf950c6b5bf343665bacfd49cfdb56",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "5ee829b7d0ae1d1db89000de6099daaf7f3db3eb5b230c1e3ed44d704acf43a2",
+      "spec.md": "098d928cf95d7e1a7850d642d4ba9d8c7f5ec032701d4cb59d6ee0e06bf7cc1a",
       "plan.md": "181a98023941ebc863e0a7de0bd378486de07d0c4b95c99882776c937bcafd9c",
-      "tasks.md": "4a6cc88d70cf7d9f3b79bfae2c27e157cfa2113c6bcdb24d8495355c06424b1b",
+      "tasks.md": "51ac0fd327075a15f691e0ff8498ca36533f8ef3c14a6a84b0c48c2aec6e87a4",
       "implementation-summary.md": "67fb2886757f188a85579a6849add439c72de399fa8545937d82304fdb1f645f"
     },
     "last_active_at": null
