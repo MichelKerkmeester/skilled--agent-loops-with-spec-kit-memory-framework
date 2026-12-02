@@ -69,7 +69,7 @@ F=$N/009-visual-redesign
 - [x] T017 (Orchestrator) Read Claude Code's screen shapes into research/claude-code-shapes.md and the version 2 PNGs for what reads as vibecoded (visual-spec.md section 18). Verify: `rg -c '^[|] CC-[0-9]{2} [|]' $F/research/claude-code-shapes.md` prints `18`.
 - [x] T018 (Orchestrator) Draw version 3: 55 frames in SF Mono Medium 15 at line height 1 with the unit's own renderer, and retake the before set (87 emulated and 7 window shots) in the same face. Verify: REQ-003, REQ-004 and `ls $F/captures/before/emulated/*.png | wc -l` prints `87`.
 - [x] T019 Vibe writes spec.md, plan.md, goal.md, tasks.md, acceptance-criteria.md and implementation-summary.md to match version 3. Verify: REQ-005 prints `19`.
-- [ ] T020 [VR-19] The current app's screenshots in the skill folder with the README link, in their own commit. Verify: REQ-021.
+- [x] T020 [VR-19] The current app's screenshots in the skill folder with the README link, in their own commit. Verify: REQ-021.
 - [ ] T007 [W3] After 020.008 merges, merge the integration head the coordinator names, then amend the 020 parent: phase map row 9, nine children wherever stated, PD-1's order (019.003, then 020.009, then 020.002 to 020.007), the shared-files rows for the files VR-01 to VR-17 write, the objective in `goal.md` at `packet_budget=ok`, and 020.002's Waits for line. Amend 020.001's spec scope with the three key items of visual-spec.md section 11.3 and OX-13 (fewer footer labels). Amend PD-5, so `light` keeps `needs_you` on the attention role and puts no blue on a quiet state, and PD-6 with TX-03 of 020.004, so `d` opens the chat fields as a docked panel at every width, because Chat has no side column. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED`.
 - [ ] T008 [W3] Amend the 003 parent `spec.md`: row 20 names nine children, 020.009 waits for 019.003 closed (or a PD-15 escape clause) and its approval line Met, and 020.002 waits for 020.009 merged. The 003 goal counts stay 20, 20, 20 and 19. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P --strict` prints `RESULT: PASSED`.
 - [ ] T009 [W3] Add Q075 to Q078 to `$P/decision-record.md` in the format of Q066 to Q069, with the verbatim appendix. Verify: `rg -c '^### Q07[5-8]' $P/decision-record.md` prints `4`.
@@ -246,7 +246,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 | P0 Items | 11 | 4/11 |
 | P1 Items | 2 | 0/2 |
 | P2 Items | 1 | 1/1 |
-| Tasks | 47 | 18 of 47 done |
+| Tasks | 47 | 19 of 47 done |
 | REQ rows | 21 | 0 of 21 done |
 | Acceptance rows | 21 | 0 of 21 done |
 

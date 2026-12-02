@@ -83,7 +83,7 @@ F=$N/009-visual-redesign
 | AC-018 | REQ-018 | Given the phone key rail of `design/visual-spec.md` section 11.3, When the exact bytes the Orca app sends are fed through a pseudo-terminal at 46x36, Then every needed action is reached | `ct vr_16_` prints at least `1` | Unmet | - |
 | AC-019 | REQ-019 | Given 020.008's harness, When the phone after set is taken, Then 14 PNGs exist at the phone grids | `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Unmet | - |
 | AC-020 | REQ-020 | Given `implementation-summary.md`, When the operator's phone check is read, Then one `Phone check: ` line under `### Gates` states the device, the grid and the result | `rg -c '^Phone check: ' $F/implementation-summary.md` prints `1` | Unmet | - |
-| AC-021 | REQ-021 | Given `.skilled/skills/system-skilled-bots/screenshots/terminal-screen/`, When it is checked, Then it holds real captures of the current app with its head, its binary version and its font in `index.md` | `ls .skilled/skills/system-skilled-bots/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/screenshots/terminal-screen/index.md` prints `3` | Unmet | - |
+| AC-021 | REQ-021 | Given `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/`, When it is checked, Then it holds real captures of the current app with its head, its binary version and its font in `index.md` | `ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` prints `3` | Unmet | - |
 
 ### Status values
 

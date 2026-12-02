@@ -90,7 +90,7 @@ This child changes how the screen draws and nothing else, so the surfaces here a
 | The two packet copies of those documents | Hold the same frames for their packets | update | REQ-011 |
 | The crate READMEs that VR-12 names and `terminal-screen.md` | Describe the glyphs, the colour roles and the bands | update | VR-12 |
 | `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Holds the third-party notices | update, the Orca section | REQ-016, VR-01 |
-| `.skilled/skills/system-skilled-bots/screenshots/terminal-screen/` and the one link to it in `.skilled/skills/system-skilled-bots/README.md` | Holds the current app's real captures, their index and contact sheet | create, then replace with the after set | REQ-021, VR-19 |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` and the one link to it in `.skilled/skills/system-skilled-bots/README.md` | Holds the current app's real captures, their index and contact sheet | create, then replace with the after set | REQ-021, VR-19 |
 | `src/keys.rs` and `Cargo.toml` | Own the key map and the dependency set | not a consumer | REQ-009 |
 | `F/design/visual-spec.md`, the mockups and `compare.html` | Own the design and the approval record | create | REQ-001 to REQ-006 |
 
@@ -136,7 +136,7 @@ Phase 3 builds in the order below, one row per commit, except VR-02 to VR-04 as 
 - VR-13 The after set: 020.008's harness takes all 87 shots into `F/captures/after/`, and `compare.html` gains the after shot
 - VR-17 The after set at the phone grids: 020.008's harness takes Activity, Inbox, Routines, Chat, an approval, the composer while typing and an empty state at 46x36 and at 92x12
 - VR-18 DECLINED by the operator on 2026-12-02 and not built. The number stays so no other row moves
-- VR-19 The current app's screenshots live in the skill folder: `.skilled/skills/system-skilled-bots/screenshots/terminal-screen/` holds real app captures only (`emulated/` and `window/` PNGs, `index.md`, `contact-sheet.html`), its `index.md` states head, binary version and font, and the set is replaced by the after set of VR-13, and by any later after set of 020.008's harness, in the change that takes it. The set of today is placed in Phase 1a, and the row closes with the after set
+- VR-19 The current app's screenshots live in the skill folder: `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` holds real app captures only (`emulated/` and `window/` PNGs, `index.md`, `contact-sheet.html`), its `index.md` states head, binary version and font, and the set is replaced by the after set of VR-13, and by any later after set of 020.008's harness, in the change that takes it. The set of today is placed in Phase 1a, and the row closes with the after set
 
 Z5 is the Fable 5.2 medium review of the build diff (REQ-007), and the architecture map does not run, because this child changes no connection between parts.
 <!-- /ANCHOR:phases -->
@@ -162,7 +162,7 @@ Each VR row that carries a test adds one `vr_NN_` test that fails before the row
 | REQ-018 | `tests/pty_smoke.rs` | `vr_16_phone_rail_bytes_reach_every_action` | `ct vr_16_` prints at least `1`, feeding the exact bytes the Orca app sends through a pseudo-terminal at 46x36 |
 | REQ-019 | `F/captures/after-phone/` | 020.008's harness | `ls $F/captures/after-phone/*.png \| wc -l` prints `14` |
 | REQ-020 | `implementation-summary.md` | The operator's phone check | `rg -c '^Phone check: ' $F/implementation-summary.md` prints `1`, a line under `### Gates` that states device, grid and result |
-| REQ-021 | `.skilled/skills/system-skilled-bots/screenshots/terminal-screen/` | The two VR-19 checks | `ls .skilled/skills/system-skilled-bots/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/screenshots/terminal-screen/index.md` prints `3` |
+| REQ-021 | `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` | The two VR-19 checks | `ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` prints `3` |
 
 Every command runs from the repository root with the helper block of the Task Notation section of `tasks.md`, so `ct` is the crate test wrapper and `F` is this folder.
 

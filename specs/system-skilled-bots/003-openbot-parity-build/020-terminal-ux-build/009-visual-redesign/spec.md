@@ -137,7 +137,7 @@ Every row lands in Phase 3 only, after the approval line reads Met. Each row of 
 | VR-16 | The phone key rail reaches every needed action of section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36 | None, a test only | `vr_16_phone_rail_bytes_reach_every_action` in `tests/pty_smoke.rs`: `ESC 1` to `ESC 4`, `[` and `]`, `ESC [ A` and `ESC [ B`, `CR`, `ESC`, `7f`, `ESC [5~` and `ESC [6~`, `03`, `15`, typed text as backspaces plus text and a bracketed paste | `tests/pty_smoke.rs` | None |
 | VR-17 | The after set at the phone grids: 020.008's harness takes Activity, Inbox, Routines, Chat, an approval, the composer while typing and an empty state at 46x36 and at 92x12 | `F/captures/after-phone/` | `ls F/captures/after-phone/*.png \| wc -l` prints `14` | None | All of its own |
 | VR-18 | DECLINED by the operator on 2026-12-02 and not built: one mascot beside the first-run card. The number stays so no other row moves | None | None | None | None |
-| VR-19 | The current app's screenshots live in the skill folder: `.skilled/skills/system-skilled-bots/screenshots/terminal-screen/` holds real app captures only (`emulated/` and `window/` PNGs, `index.md`, `contact-sheet.html`), its `index.md` states head, binary version and font. The set is replaced by the after set of VR-13, and by any later after set of 020.008's harness, in the change that takes it. The set of today is placed in Phase 1a, and the row closes with the after set | `.skilled/skills/system-skilled-bots/screenshots/terminal-screen/` and the one link to it in `.skilled/skills/system-skilled-bots/README.md` | `ls .skilled/skills/system-skilled-bots/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/screenshots/terminal-screen/index.md` prints `3` | None | All |
+| VR-19 | The current app's screenshots live in the skill folder: `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` holds real app captures only (`emulated/` and `window/` PNGs, `index.md`, `contact-sheet.html`), its `index.md` states head, binary version and font. The set is replaced by the after set of VR-13, and by any later after set of 020.008's harness, in the change that takes it. The set of today is placed in Phase 1a, and the row closes with the after set | `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` and the one link to it in `.skilled/skills/system-skilled-bots/README.md` | `ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` prints `3` | None | All |
 
 ### Decisions
 
@@ -175,7 +175,7 @@ Every row lands in Phase 3 only, after the approval line reads Met. Each row of 
 | `.skilled/crates/bots-tui/README.md`, `src/README.md`, `src/view/README.md`, `tests/README.md`, `tests/panes/README.md`, `tests/chat/README.md`, `tests/answer_flow/README.md`, `design/README.md` and `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | 3 | VR-12 |
 | `F/captures/after/` | Create | 3 | VR-13, the after set from 020.008's harness |
 | `F/captures/after-phone/` | Create | 3 | VR-17, the phone after set at 46x36 and 92x12 |
-| `.skilled/skills/system-skilled-bots/screenshots/terminal-screen/` and the one link to it in `.skilled/skills/system-skilled-bots/README.md` | Create, Modify | 1a, 3 | VR-19: the current app's captures, placed in Phase 1a and replaced by the after set of VR-13 in Phase 3 |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` and the one link to it in `.skilled/skills/system-skilled-bots/README.md` | Create, Modify | 1a, 3 | VR-19: the current app's captures, placed in Phase 1a and replaced by the after set of VR-13 in Phase 3 |
 | This folder's `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Modify | All | This child's docs |
 <!-- /ANCHOR:scope -->
 
@@ -210,7 +210,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-018 | The phone key rail works | `ct vr_16_` prints at least `1`, feeding the exact bytes the Orca app sends through a pseudo-terminal at 46x36 |
 | REQ-019 | The phone after set exists | `ls $F/captures/after-phone/*.png \| wc -l` prints `14` |
 | REQ-020 | The operator has checked the app on a real phone | `rg -c '^Phone check: ' $F/implementation-summary.md` prints `1`, a line under `### Gates` that states device, grid and result |
-| REQ-021 | The current app's screenshots are in the skill folder and kept current | `ls .skilled/skills/system-skilled-bots/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/screenshots/terminal-screen/index.md` prints `3` |
+| REQ-021 | The current app's screenshots are in the skill folder and kept current | `ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/emulated/*.png \| wc -l` prints `87` and `rg -c '^(Head\|bots-ui\|font): ' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` prints `3` |
 
 ### P1 - Required (complete OR user-approved deferral)
 

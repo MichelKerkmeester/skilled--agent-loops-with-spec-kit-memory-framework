@@ -73,7 +73,7 @@ T016 check, 2026-12-02 evening: the integration head `201b418b720` was merged as
 
 T018 check, version 3: every after frame was drawn by render_sfmono.py in SF Mono Medium 15 and looked at by the orchestrator, M05, M06, M12, M26, M54, the approvals, the lists, first run, the phone and the keyboard frames among them, and frames that overflowed or read as crowded were drawn again. All 55 PNGs measure columns times 18 by rows times 36 pixels. The 87 emulated shots were retaken at f34615e45da in the same face, exit 0, and the 7 real windows were retaken in Terminal with SFMono-Medium 15. The Terminal default profile read SFMono-Regular 11 before and after.
 
-T017 check: one Claude Code window was opened in a private tmux server. The keys meant to clear its input failed once, so one short message was sent by mistake. The window was ended by its pid.
+T017 check: one Claude Code window was opened in a private tmux server. The brief said to send no message. The keys meant to clear its input failed once, so the text `//model` was sent as one message by mistake and one short reply came back. The input was checked to be empty before every later key. The window was ended by its pid.
 
 ### Files Changed
 
