@@ -9,8 +9,9 @@
 // state root and fake host, job and checker seams, so no case installs, builds,
 // reaches launchd or the network, or writes the real state root.
 
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative } from 'node:path';
 
@@ -454,6 +455,130 @@ describe('FS-09 a record entry with no undo is refused by name', () => {
     expect(snapshot(world.checkout)).toEqual(before);
     // The record lives under the state root, so an unchanged state snapshot proves it was not rewritten.
     expect(snapshot(world.state)).toEqual(stateBefore);
+  }, 120_000);
+});
+
+describe('FS-03 a skilledTree the config step writes is the tree later steps use', () => {
+  it('the build and the drain install use the main checkout in the same run', async () => {
+    // A linked worktree names the main checkout in its .git file, so the config step writes that
+    // path and every later step of the same run has to read it back.
+    const main = tempRepo();
+    const committed = spawnSync('git', [
+      '-C',
+      main,
+      '-c',
+      'user.name=t',
+      '-c',
+      'user.email=t@t',
+      'commit',
+      '-q',
+      '--allow-empty',
+      '-m',
+      'init',
+    ]);
+    expect(committed.status).toBe(0);
+
+    // Both trees hold a crate, so a step that read the wrong tree would still find a manifest.
+    mkdirSync(join(main, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    writeFileSync(join(main, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
+
+    const worktree = join(tempDir('bots-wt-'), 'wt');
+    const added = spawnSync('git', ['-C', main, 'worktree', 'add', '-q', worktree, '-b', 'setup-tree-test']);
+    expect(added.status).toBe(0);
+    mkdirSync(join(worktree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+    writeFileSync(join(worktree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'), '[package]\nname = "bots-tui"\n');
+
+    // Git records real paths, so every expected path below is the real one.
+    const realMain = realpathSync(main);
+    const state = tempDir('bots-xdg-');
+    const env = isolatedEnv(state);
+
+    // A fake cargo on PATH keeps the tool step done, so the run reaches the build seam below.
+    const bin = tempDir('bots-bin-');
+    writeFileSync(join(bin, 'cargo'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+
+    const interactive: string[][] = [];
+    const runInteractive = (argvIn: string[]): number => {
+      interactive.push(argvIn);
+      return 0;
+    };
+    // The tree is recorded with each call, so a job built for the wrong tree names it here.
+    const jobCalls: string[] = [];
+    const jobsFor = (tree: string) => ({
+      installed: (id: string) => {
+        jobCalls.push(`installed ${id} ${tree}`);
+        return false;
+      },
+      present: () => false,
+      install: (id: string) => {
+        jobCalls.push(`install ${id} ${tree}`);
+        return { ok: true, value: null };
+      },
+      enable: (id: string) => {
+        jobCalls.push(`enable ${id} ${tree}`);
+        return { ok: true, value: null };
+      },
+      uninstall: (id: string) => {
+        jobCalls.push(`uninstall ${id} ${tree}`);
+        return { ok: true, value: null };
+      },
+    });
+    const host = {
+      env: { PATH: bin, HOME: tempDir('bots-home-') },
+      run: () => ({ status: 0, stdout: '', stderr: '' }),
+      now: () => new Date('2026-12-01T10:00:00Z'),
+      sleep: async () => {},
+      randomHex: (bytes: number) => '0'.repeat(bytes * 2),
+      fetch: async () => {
+        throw new Error('no network in tests');
+      },
+    };
+    const checker = () => ({ exitCode: 0, lines: ['PASS: fake: checked'] });
+
+    const stdout = sink();
+    const stderr = sink();
+    let asked = 0;
+    // Every question is answered from the prompt the run last wrote, so the case proves the
+    // shipped prompts rather than a script of its own.
+    const readLine = (): string => {
+      asked += 1;
+      if (asked > 50) throw new Error('setup asked more than 50 questions');
+      if (stderr.text.endsWith('Type yes to run them: ')) return 'yes';
+      if (stderr.text.endsWith('yes, no or later [later]: ')) return 'no';
+      return '';
+    };
+
+    // No --skilled-tree, so the tree comes from the config this run writes and nothing else.
+    const exit = await cli.runSetupVerb(['setup', '--repo', worktree], {
+      env,
+      stdout,
+      stderr,
+      tty: true,
+      readLine,
+      host,
+      jobsFor,
+      runInteractive,
+      checker,
+    });
+
+    expect(exit, stderr.text).toBe(0);
+    const written = JSON.parse(readFileSync(join(worktree, 'bots', 'config.json'), 'utf8')) as {
+      skilledTree: string;
+    };
+    expect(realpathSync(written.skilledTree)).toBe(realMain);
+    expect(interactive).toEqual([
+      [
+        join(bin, 'cargo'),
+        'build',
+        '--release',
+        '--locked',
+        '--manifest-path',
+        join(realMain, '.skilled', 'crates', 'bots-tui', 'Cargo.toml'),
+      ],
+    ]);
+    expect(jobCalls).toContain(`install drain ${realMain}`);
+    expect(jobCalls).toContain(`enable drain ${realMain}`);
+    for (const call of jobCalls) expect(call.endsWith(` ${realMain}`)).toBe(true);
   }, 120_000);
 });
 

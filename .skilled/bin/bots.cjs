@@ -2165,7 +2165,7 @@ async function runChannelVerb(argv, transports, io = {}) {
  * process with fake seams.
  *
  * @param {string[]} argv - The arguments after the script name, the setup verb first
- * @param {Object} [io] - Optional env, streams, tty and reader, plus the host, jobs, checker, channel and bootstrap seams a test fakes
+ * @param {Object} [io] - Optional env, streams, tty and reader, plus the host, jobs, jobsFor, runInteractive, checker, channel and bootstrap seams a test fakes
  * @returns {Promise<number>} The exit code
  */
 async function runSetupVerb(argv, io = {}) {
@@ -2180,9 +2180,10 @@ async function runSetupVerb(argv, io = {}) {
   const problem = parsed.error ?? (parsed.verb === 'setup' ? null : 'runSetupVerb takes the setup verb');
   if (problem) { stderr.write(`bots: ${problem}\n`); stderr.write(`${USAGE}\n`); return 2; }
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
-  // The tree a flag or the config names decides the crate a build uses and the recipes a first bot
-  // lists, the same tree bots ui starts the screen from.
-  const skilledTree = path.resolve(parsed.options['skilled-tree'] || configuredSkilledTree(checkoutRoot) || DEFAULT_SKILLED_TREE);
+  // The tree a flag or the config names decides the crate a build uses and the tree the drain job
+  // runs from, the same tree bots ui starts the screen from. It is read again at each use, because
+  // the config step may write the skilledTree key during this run.
+  const treeNow = () => path.resolve(parsed.options['skilled-tree'] || configuredSkilledTree(checkoutRoot) || DEFAULT_SKILLED_TREE);
   const tty = typeof io.tty === 'boolean' ? io.tty : process.stdin.isTTY === true;
   const json = parsed.options.json === true;
   const readLine = io.readLine ?? readTerminalLine;
@@ -2216,16 +2217,23 @@ async function runSetupVerb(argv, io = {}) {
     // writing an owner nobody answers to.
     const actor = rt.actor.resolveActor({ as: null, env, scheduled: false });
     const terminal = setupTerminal({ env, stdout, stderr, readLine });
+    // The job seam is built per call for the same reason, so a drain install reads the tree the
+    // config now names.
+    const jobsFor = io.jobsFor ?? ((tree) => channelSetup.installerJobs({ checkoutRoot, skilledTree: tree, stateRoot, identity, env }));
+    const jobsNow = () => jobsFor(treeNow());
     const options = {
       stateRoot,
       identity,
       writeIdentity: write,
       checkoutRoot,
-      skilledTree,
+      get skilledTree() {
+        return treeNow();
+      },
       configTree: firstRun.configTreeFor(checkoutRoot),
       actor: actor.ok ? actor.value : null,
       io: {
         ...terminal,
+        ...(io.runInteractive === undefined ? {} : { runInteractive: io.runInteractive }),
         // A question is answered on the line after it, with echo on, on the stream the yes prompt uses.
         ask: async (question) => {
           stderr.write(question);
@@ -2233,7 +2241,13 @@ async function runSetupVerb(argv, io = {}) {
         },
       },
       host: io.host ?? setupHostFor({ env, sleep: io.sleep, fetch: io.fetch }),
-      jobs: io.jobs ?? channelSetup.installerJobs({ checkoutRoot, skilledTree, stateRoot, identity, env }),
+      jobs: io.jobs ?? {
+        installed: (id) => jobsNow().installed(id),
+        present: (id) => jobsNow().present?.(id) === true,
+        install: (id, extra) => jobsNow().install(id, extra),
+        enable: (id) => jobsNow().enable(id),
+        uninstall: (id) => jobsNow().uninstall(id),
+      },
       checker: io.checker ?? rt.installer.defaultSeams().checker,
     };
     if (io.channels !== undefined) options.channels = io.channels;

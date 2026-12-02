@@ -162,7 +162,7 @@ export interface FirstRunOptions {
   writeIdentity: boolean;
   /** The checkout the steps write into. */
   checkoutRoot: string;
-  /** The tree whose crate a build uses and whose recipes are listed. */
+  /** The tree whose crate a build uses, read at each step so a getter can follow the key the config step writes. */
   skilledTree: string;
   /** The skilledTree value the config proposes, null when .skilled is not linked and the checkout is not a linked worktree. */
   configTree: string | null;
@@ -837,19 +837,20 @@ function recordedStep(options: FirstRunOptions, id: string): { state: StepState;
  * the run goes on and the check stops counting it.
  */
 function cargoToolStep(options: FirstRunOptions): SetupStep {
-  const manifest = join(options.skilledTree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml');
-  const absent = `no crate to build in ${options.skilledTree}`;
+  // The tree is read at each call, because the config step earlier in the same run may name another tree.
+  const manifest = (): string => join(options.skilledTree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml');
+  const absent = (): string => `no crate to build in ${options.skilledTree}`;
 
   return {
     id: 'tool:cargo',
     commands: () => {
-      if (!existsSync(manifest)) return [];
+      if (!existsSync(manifest())) return [];
       if (findOnPath('cargo', options.host.env) !== null) return [];
       const plan = installPlan(HOST_TOOLS.cargo, options.host.env);
       return plan.kind === 'install' ? [plan.command] : [];
     },
     check: async () => {
-      if (!existsSync(manifest)) return { state: 'skipped', detail: absent };
+      if (!existsSync(manifest())) return { state: 'skipped', detail: absent() };
       if (findOnPath('cargo', options.host.env) !== null) return { state: 'done', detail: null };
       const entry = recordedStep(options, 'tool:cargo');
       if (entry?.state === 'skipped' && (entry.detail === CARGO_NO || entry.detail === CARGO_NONE)) {
@@ -858,7 +859,7 @@ function cargoToolStep(options: FirstRunOptions): SetupStep {
       return { state: 'missing', detail: null };
     },
     apply: async () => {
-      if (!existsSync(manifest)) return { state: 'skipped', detail: absent };
+      if (!existsSync(manifest())) return { state: 'skipped', detail: absent() };
       if (findOnPath('cargo', options.host.env) !== null) return { state: 'done', detail: null, undo: null };
 
       const plan = installPlan(HOST_TOOLS.cargo, options.host.env);
@@ -886,17 +887,27 @@ function cargoToolStep(options: FirstRunOptions): SetupStep {
  * goes on to the channels.
  */
 function screenStep(options: FirstRunOptions): SetupStep {
-  const crate = join(options.skilledTree, '.skilled', 'crates', 'bots-tui');
-  const manifest = join(crate, 'Cargo.toml');
-  const binary = join(crate, 'target', 'release', 'bots-ui');
-  const build = `cargo build --release --locked --manifest-path ${manifest}`;
-  const argv = (cargo: string): string[] => [cargo, 'build', '--release', '--locked', '--manifest-path', manifest];
-  const absent = `no .skilled/crates/bots-tui in ${options.skilledTree}`;
+  // The tree is read at each call, because the config step earlier in the same run may name another tree.
+  const paths = (): { manifest: string; binary: string; build: string; absent: string } => {
+    const crate = join(options.skilledTree, '.skilled', 'crates', 'bots-tui');
+    const manifest = join(crate, 'Cargo.toml');
+    return {
+      manifest,
+      binary: join(crate, 'target', 'release', 'bots-ui'),
+      build: `cargo build --release --locked --manifest-path ${manifest}`,
+      absent: `no .skilled/crates/bots-tui in ${options.skilledTree}`,
+    };
+  };
+  const argv = (cargo: string, manifest: string): string[] => [cargo, 'build', '--release', '--locked', '--manifest-path', manifest];
 
   return {
     id: 'screen',
-    commands: () => (existsSync(manifest) ? [build] : []),
+    commands: () => {
+      const { manifest, build } = paths();
+      return existsSync(manifest) ? [build] : [];
+    },
     check: async () => {
+      const { manifest, binary, build, absent } = paths();
       if (!existsSync(manifest)) return { state: 'unavailable', detail: absent };
       if (existsSync(binary)) return { state: 'done', detail: null };
       const entry = recordedStep(options, 'screen');
@@ -909,6 +920,7 @@ function screenStep(options: FirstRunOptions): SetupStep {
       return { state: 'missing', detail: null };
     },
     apply: async () => {
+      const { manifest, binary, build, absent } = paths();
       if (!existsSync(manifest)) return { state: 'skipped', detail: absent };
 
       const cargo = findOnPath('cargo', options.host.env);
@@ -921,7 +933,7 @@ function screenStep(options: FirstRunOptions): SetupStep {
       }
       if (!(await options.io.confirm([build]))) return { state: 'skipped', detail: screenLater(SCREEN_NO, build) };
 
-      const status = options.io.runInteractive(argv(cargo));
+      const status = options.io.runInteractive(argv(cargo, manifest));
       if (status !== 0) return { state: 'failed', detail: `cargo build exited ${String(status)}` };
       return { state: 'done', detail: binary, undo: null };
     },
