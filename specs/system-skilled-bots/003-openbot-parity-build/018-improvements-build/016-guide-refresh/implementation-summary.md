@@ -97,6 +97,7 @@ The plan unit wrote these docs from the 018 plan, and the build recorded these d
 | 16 | A worker run of the install scripts ended on a provider 502 with nothing written | It was split into two briefs, which ran on cli-pi |
 | 17 | One phrase of the install guide's schedules row was edited by hand | `with two conditions` was dropped, because an install has more refusals than the two the row names |
 | 18 | Two more hand edits | A stray line of the brief was taken out of `evidence/voice.md`, and the commit gate required the guides' frontmatter versions to rise to 1.1.1.0 and 1.2.1.0 |
+| 19 | The round 2 fixes removed more commas than the passes named | The task asked for a script scan of both guides. 8 commas went from the install guide and 36 from the user guide, and `evidence/voice.md` states the rule used. User guide L2651 was narrowed with install guide L482, because both said setup never overwrites a key |
 
 ### Carried items
 
@@ -147,7 +148,7 @@ The plan unit wrote these docs from the 018 plan, and the build recorded these d
 | V-010 | clean, and the recipe count prints 7 |
 | V-011 | 0 |
 | Transcript count | 72 files |
-| Claim review passes | Round 1: install guide 9 wrong of 230, user guide 14 wrong of 235, all fixed. Round 2 has not run |
+| Claim review passes | Round 1: install guide 9 wrong of 230, user guide 14 wrong of 235, all fixed. Round 2: install guide 1 wrong of about 110, user guide 0 wrong of about 95, all fixed. The re-check has not run |
 <!-- /ANCHOR:verification -->
 
 ---

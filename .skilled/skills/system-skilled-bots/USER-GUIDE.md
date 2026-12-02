@@ -1,17 +1,17 @@
 ---
 title: "Skilled Bots User Guide"
-description: "Task-led help for skilled bots: write a bot, run and answer it, schedule it, use the terminal app and the messaging clients, and build loops and workflows."
+description: "Task-led help for skilled bots: write a bot, run and answer it, schedule it, use the terminal app and the messaging clients and build loops and workflows."
 trigger_phrases:
   - "skilled bots user guide"
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.1.0
+version: 1.2.2.0
 ---
 
 # Skilled Bots User Guide
 
-This guide is for anyone who has the bots runtime installed and wants to use it day to day: write a bot, run it, answer it when it asks a question, put it on a schedule, read it from the terminal screen or a chat client, and see what several bots can do together. [INSTALL-GUIDE.md](./INSTALL-GUIDE.md) sets the runtime up first, so read that one if `bots` does not answer yet.
+This guide is for anyone who has the bots runtime installed and wants to use it day to day: write a bot, run it, answer it when it asks a question, put it on a schedule, read it from the terminal screen or a chat client and see what several bots can do together. [INSTALL-GUIDE.md](./INSTALL-GUIDE.md) sets the runtime up first, so read that one if `bots` does not answer yet.
 
 Every command here runs from the root of your checkout, and `bots` is shorthand for `node .skilled/bin/bots.cjs`. Add the alias once in your shell and the commands below work as written:
 
@@ -23,7 +23,7 @@ alias bots='node .skilled/bin/bots.cjs'
 
 ## 1. OVERVIEW
 
-A bot is a folder `bots/<id>/` holding one `BOT.md`. Its frontmatter says when the bot starts and how it runs, its body holds the standing instructions every run carries, and an executor CLI on your machine does the work.
+A bot is a folder `bots/<id>/` holding one `BOT.md`. Its frontmatter says when the bot starts and how it runs. Its body holds the standing instructions every run carries. An executor CLI on your machine does the work.
 
 | I want to... | Go to |
 |---|---|
@@ -72,7 +72,7 @@ job:drain missing
 
 The exit is 0 only when every step is settled, so a fresh checkout exits 1.
 
-`bots setup` runs the steps. It prints the commands a yes would run, then asks `Type yes to run them:`, and only the word `yes` goes on. Every write after that asks the same question about its own command. It writes `bots/config.json`, adds a first bot from a recipe, installs the drain job and enables it, then offers the screen build and each messaging channel, one question at a time. The state root is the tool's own folder, so it is created with no question.
+`bots setup` runs the steps. It prints the commands a yes would run, then asks `Type yes to run them:`. Only the word `yes` goes on. Every write after that asks the same question about its own command. It writes `bots/config.json`, adds a first bot from a recipe, installs the drain job and enables it, then offers the screen build and each messaging channel, one question at a time. The state root is the tool's own folder, so it is created with no question.
 
 The bot step prints `bots: recipes:` and one line per recipe, `  <name>: <summary>`, with ` (default)` after the name of the default one, then asks `Recipe [nightly-report]:`. `nightly-report` is the default.
 
@@ -589,7 +589,7 @@ The copy keeps the recipe's origin comment, so a later change to the recipe neve
 
 ## 4. RUN AND ANSWER
 
-A run either finishes, fails or stops to ask you something. This section runs a bot by hand, answers the question it parks, and talks to it in a conversation.
+A run either finishes, fails or stops to ask you something. This section runs a bot by hand, answers the question it parks and talks to it in a conversation.
 
 ### 4.1 Run a bot by hand
 
@@ -721,7 +721,7 @@ Each refusal below prints one line and exits 4:
 | `bots: grant-answer-is-no: <text>` | the answer is a NO, because a grant approves and a standing denial is not stored |
 | `bots: grant-unwritten: <detail>` | the grant file could not be written |
 
-`--scope conversation` is refused at the command line instead: `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always`, then the usage text, and exit 2. `--expires` beside any other scope is refused `bots: --expires needs --scope always`, and any other scope `bots: --scope takes once, deny or always`, each with the usage text and exit 2.
+`--scope conversation` is refused at the command line instead: `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always` and the usage text, then exit 2. `--expires` beside any other scope is refused `bots: --expires needs --scope always`, and any other scope `bots: --scope takes once, deny or always`, each with the usage text and exit 2.
 
 `bots inbox --json` names where each answer came from. The `answer` object carries `surface`, which reads `terminal` for an answer typed at the CLI and `channel:<name>` for one given in a chat, such as `channel:telegram`. The terminal transport's own answers read `channel:terminal`. The field is absent on an answer stored before answers named a surface, and the text row never shows it.
 
@@ -942,7 +942,7 @@ bots: digest no longer paused
 
 `bots pause` holds a bot's runs after the lease, so a paused run still shows who asked. `bots resume` lifts the pause.
 
-`bots disable` stops every run of a bot until you enable it, and stops its installed schedule too. `bots enable` lifts the disable, clears the `completed` switch a routine's until check sets, and lets the schedule fire again.
+`bots disable` stops every run of a bot until you enable it, and stops its installed schedule too. `bots enable` lifts the disable, clears the `completed` switch a routine's until check sets and lets the schedule fire again.
 
 The difference is where the switch is read. Disable is read before the lease, so a disabled bot never starts. Pause is read after the lease, so the run is recorded and then held.
 
@@ -1060,7 +1060,7 @@ The screen draws the same status, activity, inbox and routines reads the CLI pri
 
 The screen is optional, and you build it once: `INSTALL-GUIDE.md` section 3.7 holds the build command and the version check.
 
-At a terminal, with `cargo` on `PATH`, `bots ui` offers the build when the binary is missing. With no `cargo` on `PATH` it offers nothing and goes straight to the refusal below. It prints the command a yes would run, then asks on stderr:
+At a terminal, with `cargo` on `PATH`, `bots ui` offers the build when the binary is missing. With no `cargo` on `PATH` it offers nothing and goes straight to the refusal below. The offer prints the command a yes would run, then asks on stderr:
 
 ```text
   cargo build --release --locked --manifest-path <path>/.skilled/crates/bots-tui/Cargo.toml
@@ -1119,7 +1119,7 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
-The header reads `bots · <n> bots · index <age>`, and `bots · 1 bot · index <age>` when the status read lists one bot. The same row carries a right-aligned flag: `status failed` when the status read failed, `stale <age>` when the index is stale, or `listener down: <channel>, <channel>` when a listener is down, each channel listed once and sorted. When the title and the flag do not both fit the row, the frame draws the flag alone. The active tab is wrapped in `[ ]`, the banner counts the items waiting on an answer and the footer holds two lines of key labels. The body holds 17 rows at this size, and the pane's title and its blank line leave 15 for the list, so the two Recurring rows sit one page-step below the `Recurring` heading. `PgDn` reaches them.
+The header reads `bots · <n> bots · index <age>`, and `bots · 1 bot · index <age>` when the status read lists one bot. The same row carries a right-aligned flag: `status failed` when the status read failed, `stale <age>` when the index is stale or `listener down: <channel>, <channel>` when a listener is down, each channel listed once and sorted. When the title and the flag do not both fit the row, the frame draws the flag alone. The active tab is wrapped in `[ ]`, the banner counts the items waiting on an answer and the footer holds two lines of key labels. The body holds 17 rows at this size, and the pane's title and its blank line leave 15 for the list, so the two Recurring rows sit one page-step below the `Recurring` heading. `PgDn` reaches them.
 
 A failed read never blanks a pane that has rows. The rows from the last good read stay on screen and the pane title reads `<Pane> · stale <age>` in place of its counts, where the age is the largest whole unit that fits: `59s`, `2m`, `3h` or `2d`.
 
@@ -1193,7 +1193,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 | `Ctrl+D` | Exit |
 
-The menu lists one entry per command, and only the commands that run where you opened it. The five operator verbs come first, `run`, `pause`, `resume`, `enable` and `disable`, each drawn with the `bots <verb> -- <bot>` line it sends, and they are offered only when the tab you opened the menu from names a bot. `open` follows on the Inbox tab while an item is selected, `bot` follows when that bot is one the status read lists, and `filter` follows on the Activity, Inbox and Routines tabs. Typing narrows the list to the commands whose name or a detail word starts with the text, then to the ones that hold it anywhere. `Enter` runs the armed row, and a filter that matches only inside a word arms none until you press an arrow. The panel takes the body's whole height and the body's width less two columns, capped at 100. Its title reads `Commands`, and its top border carries `<n> matches` while no row is armed, `<selected> of <n>` while one is, and `0 matches` when the filter matches nothing. A filter that matches nothing draws `Nothing matches <filter>.` under the blank line. Each of the five operator verbs draws a confirm line first, `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` A line the panel cannot hold whole falls back to the compact form without the `confirm  ` label, and a line that fits neither is hidden, so the next key sends nothing. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
+The menu lists one entry per command, and only the commands that run where you opened it. The five operator verbs come first, `run`, `pause`, `resume`, `enable` and `disable`, each drawn with the `bots <verb> -- <bot>` line it sends, and they are offered only when the tab you opened the menu from names a bot. `open` follows on the Inbox tab while an item is selected, `bot` follows when that bot is one the status read lists and `filter` follows on the Activity, Inbox and Routines tabs. Typing narrows the list to the commands whose name or a detail word starts with the text, then to the ones that hold it anywhere. `Enter` runs the armed row, and a filter that matches only inside a word arms none until you press an arrow. The panel takes the body's whole height and the body's width less two columns, capped at 100. Its title reads `Commands`, and its top border carries `<n> matches` while no row is armed, `<selected> of <n>` while one is and `0 matches` when the filter matches nothing. A filter that matches nothing draws `Nothing matches <filter>.` under the blank line. Each of the five operator verbs draws a confirm line first, `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` A line the panel cannot hold whole falls back to the compact form without the `confirm  ` label, and a line that fits neither is hidden, so the next key sends nothing. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
 
 **The help panel**, opened by `?`:
 
@@ -1206,7 +1206,7 @@ The menu lists one entry per command, and only the commands that run where you o
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 
-The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that tab, then a group for each mode that tab draws beside it: `Command menu` on every tab, `Answering a prompt` on the Inbox tab, and `Typing a message` and `Choosing a bot` on the Chat tab. The three ways out, `Ctrl+D exit`, `Ctrl+L redraw` and `Ctrl+Z suspend`, are named once in the first group.
+The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that tab, then a group for each mode that tab draws beside it: `Command menu` on every tab, `Answering a prompt` on the Inbox tab and `Typing a message` and `Choosing a bot` on the Chat tab. The three ways out, `Ctrl+D exit`, `Ctrl+L redraw` and `Ctrl+Z suspend`, are named once in the first group.
 
 **The Chat tab**:
 
@@ -1269,7 +1269,7 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 | `Ctrl+D` | Exit |
 
-Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and `Type an answer…`, and a choice lists each option, `Deny` and `Type an answer…`. A decision that carries a grant lists one row more, `Approve and stop asking for <kind> from <bot> until <time>`, where the time is `HH:MM UTC` within a day and `YYYY-MM-DD HH:MM UTC` beyond it. The grant lasts one hour, so the row reads `until <HH:MM UTC>`. The row is offered only when the item carries no kind of its own, its grant kind is not `other`, and the overlay is not typing. `y` binds only on a decision, and `n` and `t` bind on both.
+Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and `Type an answer…`, and a choice lists each option, `Deny` and `Type an answer…`. A decision that carries a grant lists one row more, `Approve and stop asking for <kind> from <bot> until <time>`, where the time is `HH:MM UTC` within a day and `YYYY-MM-DD HH:MM UTC` beyond it. The grant lasts one hour, so the row reads `until <HH:MM UTC>`. The row is offered only when the item carries no kind of its own, its grant kind is not `other` and the overlay is not typing. `y` binds only on a decision, and `n` and `t` bind on both.
 
 **The too-small screen**, below 24 columns or 8 rows:
 
@@ -1298,7 +1298,7 @@ An answer has a 30-second deadline and it is not a kill. The screen stops waitin
 
 `PgUp` and `PgDn` page the view by the panel's own height and drop a cursor whose row the page left behind. A digit on a row out of view moves the cursor there and sends nothing, and `Enter` on a row out of view pages toward it and sends nothing. The same holds for `Enter` on a confirm line out of view. Opening the confirm line moves the view the least it takes to show the grant row and the whole line, and where both do not fit the confirm line comes into view from its first line.
 
-The panel is capped at 100 columns and 17 rows, and it draws the question and each option as its own line. At 80 by 24 the panel is 17 rows, its inner height is 15, and the status row takes one, so 14 content lines show at once. A line break in the question is written as `?`, and text wraps at word breaks to the panel width so nothing is cut.
+The panel is capped at 100 columns and 17 rows, and it draws the question and each option as its own line. At 80 by 24 the panel is 17 rows, its inner height is 15 and the status row takes one, so 14 content lines show at once. A line break in the question is written as `?`, and text wraps at word breaks to the panel width so nothing is cut.
 
 ### 6.5 Chat from the Chat tab
 
@@ -1306,8 +1306,8 @@ You get one conversation with one bot, read and written from the screen, and the
 
 1. Press `Alt+4` to open the Chat tab. With no bot chosen the pane reads `  No bot chosen. Press b to choose one.`
 2. Press `b` to open the bot picker. Its title reads `Chat · choose a bot`. It lists every bot row of the last status read, sorted and without repeats. Under the chosen bot it lists the named conversations that hold one of its messages, read with `bots chat --list --json --repo <checkout> -- <bot>`. A bot row reads `  <bot>`, or `› <bot>` when it is marked, and a conversation row reads `    <name>`, or `  › <name>` when it is marked. Under the rows it draws `  The bot you pick is the default bot of its own conversation.` `Up` and `Down` select the bot above or below and the conversations listed under it. `Enter` chooses the bot and reads its conversation, or reads the conversation under the cursor by name. A chosen conversation adds `--conversation <name>` to the read and to the send. `Esc` closes the picker and keeps the bot chosen before.
-3. Press `Enter` to start typing. In a pane of 6 rows or more the composer sits between two rules, the top one reading `── <bot> ───`, and the draft row starts `> `. Outside typing it reads `> (Enter to type)`, an empty draft while typing shows the dim hint `Enter sends`, and the draft wraps to at most 5 rows. A smaller pane keeps the one row, `[<bot>] > (Enter to type)` in main mode and `[<bot>] > <draft>` while typing.
-4. Type the message and press `Enter` to send. `Left` and `Right` move the caret one character, `Home` and `End` move it to the start or the end of its line, and `Up` and `Down` move it between draft rows and recall a sent line from the first or the last row. `Ctrl+J` adds a line feed, `Ctrl+U` clears the draft and keeps it as the newest history line, and `Backspace` deletes the character before the caret. `Esc` or `Ctrl+C` leaves typing and keeps the draft.
+3. Press `Enter` to start typing. In a pane of 6 rows or more the composer sits between two rules, the top one reading `── <bot> ───`, and the draft row starts `> `. Outside typing it reads `> (Enter to type)`, an empty draft while typing shows the dim hint `Enter sends` and the draft wraps to at most 5 rows. A smaller pane keeps the one row, `[<bot>] > (Enter to type)` in main mode and `[<bot>] > <draft>` while typing.
+4. Type the message and press `Enter` to send. `Left` and `Right` move the caret one character. `Home` and `End` move it to the start or the end of its line. `Up` and `Down` move it between draft rows and recall a sent line from the first or the last row. `Ctrl+J` adds a line feed, `Ctrl+U` clears the draft and keeps it as the newest history line and `Backspace` deletes the character before the caret. `Esc` or `Ctrl+C` leaves typing and keeps the draft.
 
 The first visit chooses the bot for you when the status read lists one and opens the picker when it lists more.
 
@@ -1327,7 +1327,7 @@ You get a screen that reads on a terminal without colour, without Unicode glyphs
 bots ui --ascii
 ```
 
-`*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - `, the command menu and overlay borders draw `+`, `-` and `|`, and a symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
+`*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - ` and the command menu and overlay borders draw `+`, `-` and `|`. A symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
 
 `--mono` draws the screen without colour, and the binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`. `bots ui` passes `--mono` only when `NO_COLOR` is a value that is not empty, and the binary reads both variables itself, so a direct run draws mono too. In Mono all thirteen colours reset. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
 
@@ -1496,12 +1496,12 @@ The flags:
 | `--remove` | Undoes what setup did. |
 | `--secret <name>` | The base name every secret of the channel derives from. The flag wins, then the channel's own config entry, then the channel name. |
 | `--as <name>` | The operator name the first roster owner is attributed to. A name that is not a usable operator name is a usage mistake and exits 2. |
-| `--tunnel quick\|named\|own` | WhatsApp only. `named` is the default, `quick` gets a new hostname on every start, and `own` installs no tunnel job. |
+| `--tunnel quick\|named\|own` | WhatsApp only. `named` is the default, `quick` gets a new hostname on every start and `own` installs no tunnel job. |
 | `--hostname <host>` | WhatsApp only. The public host a named or own tunnel answers on. |
 
 `--check` and `--remove` are exclusive, and the run refuses both with `bots: channel setup takes --check or --remove, not both`. `--json` without `--check` is refused `bots: channel setup takes --json only with --check`. `--remove` takes no `--secret`, `--tunnel` or `--hostname`, and the run refuses one with `bots: channel setup --remove takes no --<flag>`. `--tunnel` takes `quick`, `named` or `own` and nothing else. A channel other than WhatsApp refuses `--tunnel` and `--hostname` with `bots: channel setup <channel> takes no --<flag>`. Each of those is a usage mistake and exits 2.
 
-The exit codes are 0 for done, 1 for failed, 4 for a run that needs a tty and 5 for a run that is waiting on you. A run with no tty prints the commands a yes would run, one per line with two spaces in front, then `bots: setup-needs-tty: nothing changed`, and exits 4. A run that stops on a step prints `bots: setup-step-failed: <step>: <detail>` and exits 1, or `bots: setup-waiting: <step>: <detail>` and exits 5. A run that finishes prints `bots: <channel> setup done`.
+The exit codes are 0 for done, 1 for failed, 4 for a run that needs a tty and 5 for a run that is waiting on you. A run with no tty prints the commands a yes would run, one per line with two spaces in front, then prints `bots: setup-needs-tty: nothing changed` and exits 4. A run that stops on a step prints `bots: setup-step-failed: <step>: <detail>` and exits 1, or `bots: setup-waiting: <step>: <detail>` and exits 5. A run that finishes prints `bots: <channel> setup done`.
 
 A malformed `--hostname` is refused before any step with `bots: hostname-invalid: --hostname takes a host name such as bots.example.com, nothing changed`. With `--check`, or with no tty, that line is all and the exit is 4. At a terminal the run adds `bots: setup-step-failed: hostname: hostname-invalid` and exits 1.
 
@@ -1519,7 +1519,7 @@ The bot stays, because only BotFather can delete it. The state root stays too, a
 
 **Secrets to set** One, named `telegram`, holding the bot token.
 
-**Set it up in one command** `bots channel setup telegram` walks six steps in this order: `secret:telegram`, `config`, `probe`, `roster`, `job:listen:telegram` and `link`. It prints the shipped manual steps before the first change, while any step is still open, so you can open BotFather at `https://t.me/BotFather`, send `/newbot`, give the bot a name then a username that ends in bot, and keep the token. The `link` step also prints `bots: open https://t.me/<handle>` once the probe has the bot's handle, and ends `waiting` on an expired code with `bots: the code expired, run this again for a new one`, so the run exits 5. No step ends `manual`, because Telegram needs no host tool. A run that finishes prints `bots: telegram setup done`. `bots channel setup telegram --check` prints one line per step, `<id> <state>` or `<id> <state>: <detail>`, and exits 0 only once every step settled. The states are `done`, `missing`, `manual`, `skipped`, `failed` and `unavailable`. `--check --json` prints one document with `version`, `scope`, `steps` and `next`. `bots channel setup telegram --remove` uninstalls the listener job, unlinks the chat and forgets only the secrets setup stored. It prints `bots: telegram removed` and the line it cannot undo, `bots: delete the bot with /deletebot in BotFather if you no longer need it`.
+**Set it up in one command** `bots channel setup telegram` walks six steps in this order: `secret:telegram`, `config`, `probe`, `roster`, `job:listen:telegram` and `link`. It prints the shipped manual steps before the first change, while any step is still open, so you can open BotFather at `https://t.me/BotFather`, send `/newbot`, give the bot a name then a username that ends in bot, then keep the token. The `link` step also prints `bots: open https://t.me/<handle>` once the probe has the bot's handle, and ends `waiting` on an expired code with `bots: the code expired, run this again for a new one`, so the run exits 5. No step ends `manual`, because Telegram needs no host tool. A run that finishes prints `bots: telegram setup done`. `bots channel setup telegram --check` prints one line per step, `<id> <state>` or `<id> <state>: <detail>`, and exits 0 only once every step settled. The states are `done`, `missing`, `manual`, `skipped`, `failed` and `unavailable`. `--check --json` prints one document with `version`, `scope`, `steps` and `next`. `bots channel setup telegram --remove` uninstalls the listener job, unlinks the chat and forgets only the secrets setup stored. It prints `bots: telegram removed` and the line it cannot undo, `bots: delete the bot with /deletebot in BotFather if you no longer need it`.
 
 **Start and check** `bots channel listen telegram` clears any webhook another host left, calls `getMe` once and prints `bots: telegram ready as <name>`. The name is the bot's username with the `@` in front. The transport long-polls `getUpdates`, so it needs no public URL and no open port.
 
@@ -1543,7 +1543,7 @@ Documented, not run here.
 
 **Set it up in one command** `bots channel setup slack` walks seven steps in this order: `secret:slack`, `secret:slack-bot`, `config`, `probe`, `roster`, `job:listen:slack` and `link`. It prints the shipped manual steps before the first change, while any step is still open, then one line the sheet does not hold: `bots: create the Slack app from this link: https://api.slack.com/apps?new_app=1&manifest_yaml=<encoded>`. The link carries the shipped manifest, so the app arrives with Socket Mode and interactivity already on. No step ends `manual`, because Slack needs no host tool. The `link` step ends `waiting` on an expired code. A run that finishes prints `bots: slack setup done`. `--check` and `--check --json` read the same way as Telegram's, and the `probe` step's detail on a pass is `ready as <bot user id>`. `bots channel setup slack --remove` uninstalls the listener job, unlinks the chat and forgets only the secrets setup stored. It prints `bots: slack removed` and `bots: delete the app at https://api.slack.com/apps if you no longer need it`.
 
-**Start and check** `bots channel listen slack` calls `auth.test` with the bot token, then `apps.connections.open` with the app token, and prints `bots: slack ready as <name>`. The name is the bot's user id.
+**Start and check** `bots channel listen slack` calls `auth.test` with the bot token and `apps.connections.open` with the app token, then prints `bots: slack ready as <name>`. The name is the bot's user id.
 
 **How an approval looks** A prompt arrives with one button per choice, and a press answers it. Slack caps a button label at 75 code points, so a prompt whose drawn label is longer arrives as text and takes a typed reply.
 
@@ -1618,7 +1618,7 @@ A prompt a chat is holding shows in `bots channel list` as one `held <channel> <
 
 ### 7.8 The terminal transport
 
-The terminal transport needs no account and no link, and an answer still needs a roster that names you. It prints the open items, takes `1`, `YES` or `NO` for the newest one, and sends any other line to a bot as a chat message.
+The terminal transport needs no account and no link, and an answer still needs a roster that names you. It prints the open items, takes `1`, `YES` or `NO` for the newest one and sends any other line to a bot as a chat message.
 
 ```bash
 printf '1\n' | bots channel listen terminal
@@ -1668,7 +1668,7 @@ The first line is the uncertain send. The transport could not tell whether the p
 
 The same read prints the listener's health after every channel row: `listener <name> up since <instant>` or `listener <name> down`. The state comes from the channel's listen lease, which is up only while the lease's process is alive. A lease whose process is gone reads as down and is left in place, because the next listener reclaims it. `bots status` prints the same fact as `listener <identity> <channel> up since <instant>` or `listener <identity> <channel> down`, and the terminal screen's header shows `listener down: <channels>` while any channel's listener is down.
 
-The same read prints one `held <channel> <conversation> <count>` line per chat holding a prompt, sorted by channel then conversation, one `window whatsapp <chatId> <state>` line per linked WhatsApp chat, with ` until <instant>` while the window is open and ` since <instant>` once it closed, and one `notApprover <actor> <n>` line per actor a chat refused. With nothing configured it prints `bots: no channel configured` and then `A channel appears here once a chat is linked with bots channel link <channel>.` `--json` prints one document with `channels`, `notApprover` and `windows`, where each channel row carries `held`, `listener` and `listenerSince` and each `notApprover` row carries `lastAttemptAt`.
+The same read prints one `held <channel> <conversation> <count>` line per chat holding a prompt, sorted by channel then conversation. It adds one `window whatsapp <chatId> <state>` line per linked WhatsApp chat, with ` until <instant>` while the window is open and ` since <instant>` once it closed. It also adds one `notApprover <actor> <n>` line per actor a chat refused. With nothing configured it prints `bots: no channel configured` and then `A channel appears here once a chat is linked with bots channel link <channel>.` `--json` prints one document with `channels`, `notApprover` and `windows`, where each channel row carries `held`, `listener` and `listenerSince` and each `notApprover` row carries `lastAttemptAt`.
 
 Two more refusals on this path. A send to a chat that is not linked is refused `bots: channel-unlinked: <channel>:<conversation>` and exits 4. A text that holds a stored secret is refused `bots: channel-send-secret: the text holds a literal of <kind> <name>` and exits 4. A second send of the same text to the same chat within the same UTC clock minute is the same key, so it enqueues nothing and sends nothing again.
 
@@ -1832,7 +1832,7 @@ A duplicate, a filtered event, an event no bot takes and a paused or disabled bo
 
 **The poll leg** `--team` adds a status poll beside the webhook, and only `intake:clickup` takes it. The job runs `bots intake listen clickup --port <n> --team <id>`, and the poll reads the ClickUp API with the `clickup-api` token from the vault. It runs one pass on each slot of the cron starts a bot holds beside its ClickUp event start, so a bot opts in by declaring both. A bot whose cron starts break the 15-minute floor is left out, and the listener names it once: `bots: intake clickup poll leaves out <bot-id>: <reason>`. A pass logs `bots: intake clickup poll found <n> and queued <n>`. `bots schedule install intake:clickup` refuses without `--team` when a bot holds a poll start: `bots: intake-poll-team-invalid: a bot holds a cron start beside its clickup event start, so the intake needs --team <id> to poll; nothing changed`. Documented, not run here.
 
-**GitHub and Linear** The listener serves all three providers, and a bot's event start may name `clickup` alone. So a GitHub or Linear listener starts and answers 200 with `"bots":[]` for every event, because no bot can declare that source. GitHub signs with `x-hub-signature-256` and the `sha256=` prefix, and reads the event name from `x-github-event` and the id from `x-github-delivery`. Linear signs with `linear-signature` and no prefix, signs `webhookTimestamp` in UNIX milliseconds with a 60 second tolerance, and reads the event name from the body's `type` and the id from `linear-delivery`. A stale Linear timestamp answers 401 `intake-timestamp-stale`.
+**GitHub and Linear** The listener serves all three providers, and a bot's event start may name `clickup` alone. So a GitHub or Linear listener starts and answers 200 with `"bots":[]` for every event, because no bot can declare that source. GitHub signs with `x-hub-signature-256` and the `sha256=` prefix, and reads the event name from `x-github-event` and the id from `x-github-delivery`. Linear signs with `linear-signature` and no prefix, signs `webhookTimestamp` in UNIX milliseconds with a 60 second tolerance and reads the event name from the body's `type` and the id from `linear-delivery`. A stale Linear timestamp answers 401 `intake-timestamp-stale`.
 
 ### 8.4 Reach a local listener from a hosted provider
 
@@ -2216,7 +2216,7 @@ bots: child-write-refused
 
 The bare line is for `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain` and `schedule`. `intake` is in that set too, and its own bar catches it first, so it prints the detail form. The verbs with a read form print their own detail: `bots: child-write-refused: setup runs no write inside a bot run`, `bots: child-write-refused: intake runs no write inside a bot run`, `bots: child-write-refused: grants is refused inside a bot run`, `bots: child-write-refused: workflow runs no write inside a bot run`, `bots: child-write-refused: channel runs no write inside a bot run`, `bots: child-write-refused: remember runs no write inside a bot run`, `bots: child-write-refused: chat runs no write inside a bot run`, `bots: child-write-refused: status runs no write inside a bot run` and `bots: child-write-refused: secret runs no write inside a bot run`. Every one exits 2. The read forms stay open: `bots status`, `bots status --json`, `bots status --all`, `bots inbox`, `bots remember --list`, `bots chat --transcript`, `bots chat --list`, `bots secret list`, `bots channel list` and `bots workflow check`. `bots grants list` is refused with the rest of its verb.
 
-**Stops when:** your script ends. Nothing in the runtime holds the two bots together, so the chain runs exactly as often as you run the script. Put the script on a schedule of its own, or call it from CI, and the pair becomes a loop. This script is the by-hand way to chain two bots. Recipe 7 is the declared way: one `bots/<workflow-id>.workflow.yaml` file, `bots workflow approve <workflow-id>`, and the drain queues each step itself.
+**Stops when:** your script ends. Nothing in the runtime holds the two bots together, so the chain runs exactly as often as you run the script. Put the script on a schedule of its own, or call it from CI, and the pair becomes a loop. This script is the by-hand way to chain two bots. Recipe 7 is the declared way: one `bots/<workflow-id>.workflow.yaml` file and `bots workflow approve <workflow-id>`. The drain then queues each step itself.
 
 ---
 
@@ -2434,9 +2434,9 @@ A fact is collapsed to one line before it is measured, so a run of whitespace co
 
 The rest of the verb:
 
-- `--type` takes `user`, `general`, `feedback` or `reference`, and defaults to `general`. A `--type` outside the four prints `bots: --type takes user, general, feedback or reference`, then the usage text, and exits 2.
-- `--forget <entry-id>` removes the entry whose id `--list` printed. The id is eight lowercase hex characters. Anything else prints `bots: --forget takes an entry id`, then the usage text, and exits 2. A well-formed id the file does not hold prints `bots: memory-entry-unknown: <entry-id>` and exits 2. A forget that works prints `bots: entry <id> forgotten from <path> (<n> of 60 entries, <n> of 3600 bytes)`.
-- `--as <name>` records who wrote the fact. Without it the entry carries your OS user. A name the actor grammar refuses prints `bots: --as takes a name`, then the usage text, and exits 2.
+- `--type` takes `user`, `general`, `feedback` or `reference` and defaults to `general`. A `--type` outside the four prints `bots: --type takes user, general, feedback or reference` and the usage text, then exits 2.
+- `--forget <entry-id>` removes the entry whose id `--list` printed. The id is eight lowercase hex characters. Anything else prints `bots: --forget takes an entry id` and the usage text, then exits 2. A well-formed id the file does not hold prints `bots: memory-entry-unknown: <entry-id>` and exits 2. A forget that works prints `bots: entry <id> forgotten from <path> (<n> of 60 entries, <n> of 3600 bytes)`.
+- `--as <name>` records who wrote the fact. Without it the entry carries your OS user. A name the actor grammar refuses prints `bots: --as takes a name` and the usage text, then exits 2.
 - `--list` on a file that does not exist prints `bots: no memory in <path>` and exits 0. A line that does not parse is skipped and counted, and the header adds `, 1 line skipped` or `, <n> lines skipped`.
 - A fact that holds a stored secret is refused `bots: memory-secret: <name>` and exits 4, because a memory file reaches a prompt. The check reads every stored value first, and a vault that does not read refuses the write with `bots: secret-store-unreadable: <detail>` and exits 4.
 - A fact whose last ` | ` part would read back as a run id is refused `bots: memory-entry-invalid: text` and exits 4, so a fact cannot forge a run field.
@@ -2464,7 +2464,7 @@ demo file <created> <updated>
 
 `$VALUE` holds your secret. The value never appears in any output: the set line names the name and the store, and the listing prints the name, the store, when it was created and when it last changed. Both timestamps are ISO 8601 instants.
 
-`--store` picks where the value lives. `keychain` uses the host's OS keychain, `file` writes a 0600 file under the identity's secrets folder, and with no flag the keychain is used when the host has one and the file otherwise. Without `--store`, a host with a keychain stores the value there and the set line ends `(keychain)`. A host with no keychain program refuses `--store keychain` with `bots: --store keychain: no keychain program on this host` and exits 2.
+`--store` picks where the value lives. `keychain` uses the host's OS keychain, `file` writes a 0600 file under the identity's secrets folder. With no flag the keychain is used when the host has one and the file otherwise. Without `--store`, a host with a keychain stores the value there and the set line ends `(keychain)`. A host with no keychain program refuses `--store keychain` with `bots: --store keychain: no keychain program on this host` and exits 2.
 
 The rest of the group:
 
@@ -2543,9 +2543,9 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: grant-expiry-required` | `--scope always` records a standing grant, and a standing grant always ends, so it needs `--expires` | `bots answer <item-id> yes --scope always --expires 8` |
 | `bots: <id> refused before dispatch (definition-missing)` | no `bots/<id>/BOT.md` at the path the run read, or the id is not a safe segment | create `bots/<id>/BOT.md`, or correct the id |
 | `bots: <id> refused before dispatch (definition-malformed)` | the file parsed but its `id` is not the folder name, or the frontmatter did not parse | `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
-| `bots: <id> refused before dispatch (definition-unapproved)` | no approval is recorded for the bot, so an unattended run has nothing to trust, and the detail names the three fixes | `bots enable <id>`, reinstall its schedule, or `bots run <id>` once by hand |
+| `bots: <id> refused before dispatch (definition-unapproved)` | no approval is recorded for the bot, so an unattended run has nothing to trust, and the detail names the three fixes | `bots enable <id>`, reinstall its schedule or `bots run <id>` once by hand |
 | `bots: <id> refused before dispatch (definition-drifted)` | `bots/<id>/BOT.md` or `bots/config.json` changed since the approval, and the detail names the file, the approval and its instant | `bots enable <id>`, or `bots run <id>` by hand |
-| `bots: <id> refused before dispatch (identity-unknown)` | the repository has no identity, so no state root could be resolved | set `"identity": "owner/name"` in `bots/config.json`, set `GITHUB_REPOSITORY` to `owner/name` in the environment, or add an origin remote |
+| `bots: <id> refused before dispatch (identity-unknown)` | the repository has no identity, so no state root could be resolved | set `"identity": "owner/name"` in `bots/config.json`, set `GITHUB_REPOSITORY` to `owner/name` in the environment or add an origin remote |
 | `bots: <id> refused before dispatch (run-folder-refused)` | the run folder could not be resolved, and the detail reads `skilled-tree-is-worktree` or `run-folder-not-ignored` | point `--skilled-tree` at the main checkout, or add the ignore line |
 | `bots: <id> refused before dispatch (disabled)` | `bots disable <id>` was run, so the run-layer switch is set | `bots enable <id>` |
 | `bots: definition-disabled: <id>'s BOT.md says enabled: false` | the definition itself says `enabled: false`, which holds the launchd job and refuses `bots enable <id>` while the bot has an installed schedule | set `enabled: true` in the `BOT.md`, then `bots enable <id>` |
@@ -2618,7 +2618,7 @@ No. Every verb that would start, queue, schedule or answer work is refused insid
 
 A declared chain does not change that answer. A workflow file names steps, each step listing the steps it needs, and the drain queues each ready step with source `chain`. The chain module starts and queues nothing: the drain is the only actor, and a bot run never reaches the queue. A chain run starts when the first step of a workflow completes, and its id is that run's id. One chain run starts at most 8 steps, the first step included, and a step starts at most once per chain run. The drain follows the chain only while the file's sha256 equals the digest an operator approved with `bots workflow approve <workflow-id>`, so a file edited after approval stops the chain there.
 
-Chain two bots from your own script instead, the way Recipe 5 does: one bot writes a file, the next bot's `precheck` gates on that file, and one line of shell runs both. The chain runs exactly as often as you run the script.
+Chain two bots from your own script instead, the way Recipe 5 does: one bot writes a file, the next bot's `precheck` gates on that file and one line of shell runs both. The chain runs exactly as often as you run the script.
 
 ### 11.2 Why did my scheduled bot not run after I edited it?
 
@@ -2630,7 +2630,7 @@ Exit 5 means the run parked on a question instead of finishing, and the line it 
 
 ### 11.4 Why was my answer refused?
 
-Each refusal names itself. `bots: answer-not-approver: <name>` means the roster does not name you, `bots: item-expired: expired at <time>` means the item lapsed, and `bots: item-answered-differently: answered at <time>` means the item already holds another text or another scope. `bots: answer-secret: the answer holds a literal of <kind> <name>` means your text holds a stored secret, so remove the value and answer again.
+Each refusal names itself. `bots: answer-not-approver: <name>` means the roster does not name you, `bots: item-expired: expired at <time>` means the item lapsed and `bots: item-answered-differently: answered at <time>` means the item already holds another text or another scope. `bots: answer-secret: the answer holds a literal of <kind> <name>` means your text holds a stored secret, so remove the value and answer again.
 
 A review item takes only its own words. A skill proposal and a memory proposal take `confirm`, or one of `reject`, `deny`, `no` and `n`. A failure notice takes `dismiss`. Anything else prints `bots: review-answer-invalid: <text>`. `bots: item-unanswered: <item-id>` means a skill proposal was installed before its item held an answer.
 
@@ -2640,7 +2640,7 @@ Two reasons. A `BOT.md` with `memory: false` keeps both memory files out of that
 
 ### 11.6 How do I stop a bot for good?
 
-`bots disable <id>` stops every run of the bot and its installed schedule too, and the switch is read before the lease, so a disabled bot never starts. `bots schedule uninstall <id>` removes the launchd job, the install record and the slot snapshot, and leaves the run folders and run records in place. Do both when you want the bot out of your day, because the disable stops a hand-typed run and the uninstall stops the schedule. `bots enable <id>` lifts the disable if you change your mind.
+`bots disable <id>` stops every run of the bot and its installed schedule too, and the switch is read before the lease, so a disabled bot never starts. `bots schedule uninstall <id>` removes the launchd job, the install record and the slot snapshot. It leaves the run folders and run records in place. Do both when you want the bot out of your day, because the disable stops a hand-typed run and the uninstall stops the schedule. `bots enable <id>` lifts the disable if you change your mind.
 
 ### 11.7 Why does a message from a chat not start a run at once?
 
@@ -2648,7 +2648,7 @@ A message from a linked chat queues one run request and stops there. Only the te
 
 ### 11.8 What does setup change on my machine?
 
-`bots setup` writes one file in the checkout, `bots/config.json`, and it shows you the whole file before it asks. The keys it proposes are `defaultIsolation: "worktree"`, `skilledTree` when `.skilled` is a symlink or the checkout is a linked worktree, and `identity` when the repository has none. A key the file already holds is kept and reported as `bots: kept <key> as <value>`, so setup only fills what is missing.
+`bots setup` writes one file in the checkout, `bots/config.json`, and it shows you the whole file before it asks. The keys it proposes are `defaultIsolation: "worktree"`, `skilledTree` when `.skilled` is a symlink or the checkout is a linked worktree and `identity` when the repository has none. A key the file already holds is kept and reported as `bots: kept <key> as <value>`, so the config step only fills what is missing.
 
 It also writes `bots/<bot-id>/BOT.md`, from a gallery recipe or from `assets/bot-template.txt` when the tree ships no gallery. The default recipe is `nightly-report`. When a bot has a git-hook trigger it sets `gitHookTrigger: true` in `bots/config.json`, and it never installs the hook itself: it prints `bots: run /doctor:git setup to install the post-commit hook that queues these bots`.
 
@@ -2667,7 +2667,7 @@ The steps run in this order: `state`, `config`, `bot`, `checker`, `job:drain`, `
 - A cargo uninstall you decline, with `bots: kept <formula>`.
 - The provider accounts, which no command here can remove.
 
-It prints `bots: setup removed` and exits 0. When the record holds no first-run scope it prints `bots: nothing to remove for this repository` first. A declined plan prints `bots: nothing changed` and exits 5. `bots channel setup <channel> --remove` prints `bots: <channel> removed`.
+It prints `bots: setup removed` and exits 0. When the record holds no first-run scope it prints `bots: nothing to remove for this repository` first. A declined plan prints `bots: nothing changed`, then prints `bots: setup-waiting: remove: setup-waiting` on stderr and exits 5. `bots channel setup <channel> --remove` prints `bots: <channel> removed`.
 
 ---
 

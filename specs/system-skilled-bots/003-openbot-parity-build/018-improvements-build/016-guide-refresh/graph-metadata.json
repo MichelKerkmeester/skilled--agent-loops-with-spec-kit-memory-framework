@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Both guides must describe what 018 built, and today they do not",
     "created_at": "2026-11-29T18:41:11Z",
-    "last_save_at": "2026-12-02T19:47:26.913Z",
+    "last_save_at": "2026-12-02T20:00:39.213Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b4e2b620795f4b0febbf826e75344f6da40e5b381dd76157004a5dfd44cf140d",
+    "source_fingerprint": "sha256:90f0c3041fa8227f2a3ac3afec3de570f80c99dea8b4ed20912b662553aa1c46",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9080ac6e97d2c273bd4bdab754e2f5b01b2474ed68ffbff88975a11d63ebb839",
       "plan.md": "a788552efc1a4d65a933c55abce003cfca4b5b7ee46ff1c66f47b16dbce7d876",
       "tasks.md": "a01e852ec63a23ee7c1109e717f111f24a8e871315527d64a0ec645cdd1cf4cb",
-      "implementation-summary.md": "a9226e4ec7148c3b4eb4769466b2e38dbbc5e3c0e820eb078882ace8bfd2c9af"
+      "implementation-summary.md": "7cb931d3a301458a471c4a7c895e8d69d25e43ec7dce6c717a25310754fa546a"
     },
     "last_active_at": null
   }

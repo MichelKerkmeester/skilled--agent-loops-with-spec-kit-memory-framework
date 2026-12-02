@@ -91,4 +91,32 @@ Every round 1 wrong claim and misleading line was read against the merged code b
 | User guide, Recipe 4 | transcripts/recipe-4.txt and transcripts/recipe-4-unapproved.txt | the recipe with `bots enable writer` first, and `writer › failed: definition-unapproved` with exit 1 without it |
 | User guide, memory refusals, `enabled: false` and `--hostname` | transcripts/user-refusals.txt | the three usage lines with exit 2, `memory-entry-unknown` with exit 2, the enable with and without a schedule, and exit 4 with `--check` and exit 1 at a terminal |
 
-The round 2 pass has not run.
+## Round 2
+
+The second passes read the guides at `31dbaa5befc` with model `fable` at effort `medium`. Both counts are the reviewers' own tallies. No final row is written from this round. The coordinator's re-check of the fixes comes first.
+
+- INSTALL-GUIDE.md: about 110 claims checked, 1 wrong and 1 misleading. All round 1 findings are fixed in substance.
+- USER-GUIDE.md: about 95 claims checked, 0 wrong and 2 misleading. All 14 round 1 findings and the omission are fixed in substance.
+
+### Round 2 wrong claims: INSTALL-GUIDE.md
+
+- L482: "`bots setup` writes three keys and leaves the rest": contradicted by `lib/first-run-setup.ts:828` and `:836`, where the `commit-trigger` step writes a fourth key, `gitHookTrigger`, after its own yes. Minor: outcome: fixed. The line now names the config step and the `commit-trigger` step apart. "Setup never overwrites a value you set" was narrowed to the config step on the same read, because the commit-trigger step sets `gitHookTrigger` to `true` over a held `false`.
+
+### Round 2 misleading: INSTALL-GUIDE.md
+
+- L386 with L421 and L424: the check output shows `"by":"found"` for `state`, which holds only when no `bots setup` run created the folders (`lib/setup-steps.ts:304` and `:427`): outcome: fixed. The condition is on L386, the JSON line refers to the same state and the `by` text names the `setup` reading.
+
+### Round 2 misleading: USER-GUIDE.md
+
+- L1063: "It prints the command a yes would run" read as the case with no `cargo`, which prints no command (`bin/bots.cjs:3004-3006`): outcome: fixed. The sentence now starts with "The offer prints".
+- L2670: a declined removal plan also prints `bots: setup-waiting: remove: setup-waiting` on stderr (`first-run-setup.ts:1284-1285` and `bin/bots.cjs:2290`): outcome: fixed.
+
+### Round 2 fix status
+
+Each finding was read against the merged code before its fix. Each one held. No `bash` block and no expected output changed, so no block was run again and no row of `example-runs.md` moved. One more line was fixed on the same read: USER-GUIDE.md L2651 said "setup only fills what is missing", now "the config step only fills what is missing", for the `gitHookTrigger` reason above.
+
+### Round 2 not checked
+
+- Both round 1 unverifiable lists stand, not read again.
+- No `bots` command was run by the install pass. The user pass ran three parse refusals.
+- The user pass read L2666 (how a channel step comes to be recorded `by: 'setup'`), L1506 with `--check --json` and L1512 only in part.

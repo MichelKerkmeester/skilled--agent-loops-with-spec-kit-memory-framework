@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.1.0
+version: 1.1.2.0
 ---
 
 # Skilled Bots Install Guide
@@ -58,9 +58,9 @@ By the end you have a `bots` command that runs a bot, one bot that has run and a
 | git | Any version that can report a remote. With no `identity` in `bots/config.json`, the runtime reads your identity from `GITHUB_REPOSITORY` in the environment, then from the origin remote. An installed job keeps the identity its install pinned, whatever the config says | Every run |
 | One executor CLI on `PATH` | `runtime.kind` is one of `cli-codex`, `cli-claude-code`, `cli-opencode`, `cli-cursor`, `cli-devin`, `cli-pi`, `cli-deepseek-harness` or `cli-mistral-vibe`. Only `cli-codex`, `cli-cursor` and `cli-deepseek-harness` can write, and the others need `sandbox: read-only`. `native` is refused | Every run |
 | Rust | 1.92 or newer, the crate's `rust-version` | The terminal screen only |
-| Homebrew | Optional. `bots setup` and `bots channel setup` install a host tool only through `brew install <formula>`, and only after a typed yes. The three formulas are `signal-cli`, `cloudflared` and `rust`. With no brew the step prints `install <tool> from <page>, then run this again` | The Signal and WhatsApp channels, and the screen build |
-| macOS | Schedules use launchd only. On another host the install stops at its lint step, before any `launchctl` call, and prints `bots: install-step-failed: lint exited null: nothing changed`, then exits 1 | Schedules only |
-| `signal-cli`, `cloudflared` and an HTTPS tunnel | Only for Signal and WhatsApp. Signal reads a local `signal-cli` daemon on loopback. WhatsApp binds `127.0.0.1:8787` and the `tunnel:whatsapp` job runs `cloudflared` as the public side: the named `skilled-bots` tunnel by default, or a quick tunnel on request. The intake binds `127.0.0.1:47800` by default, and `bots schedule install intake:<provider>` keeps it running | The Signal and WhatsApp channels, and the intake |
+| Homebrew | Optional. `bots setup` and `bots channel setup` install a host tool only through `brew install <formula>`, and only after a typed yes. The three formulas are `signal-cli`, `cloudflared` and `rust`. With no brew the step prints `install <tool> from <page>, then run this again` | The Signal and WhatsApp channels and the screen build |
+| macOS | Schedules use launchd only. On another host the install stops at its lint step before any `launchctl` call, prints `bots: install-step-failed: lint exited null: nothing changed` and exits 1 | Schedules only |
+| `signal-cli`, `cloudflared` and an HTTPS tunnel | Only for Signal and WhatsApp. Signal reads a local `signal-cli` daemon on loopback. WhatsApp binds `127.0.0.1:8787` and the `tunnel:whatsapp` job runs `cloudflared` as the public side: the named `skilled-bots` tunnel by default, or a quick tunnel on request. The intake binds `127.0.0.1:47800` by default, and `bots schedule install intake:<provider>` keeps it running | The Signal and WhatsApp channels and the intake |
 
 Check the two tools every install needs:
 
@@ -160,7 +160,7 @@ bots: setup done; next:
 
 One `  bots run <id>` line per bot id in the checkout, sorted, then `  bots status`.
 
-Setup never runs a bot and never enables a bot's own schedule. Nothing in your checkout, your scheduler or your installed tools changes without a typed yes. Two things are written with no question: the state folders, and the setup record under the state root. It needs a terminal: without one it prints the commands a yes would run, one per line with two leading spaces, then `bots: setup-needs-tty: nothing changed`, and exits 4.
+Setup never runs a bot and never enables a bot's own schedule. Nothing in your checkout, your scheduler or your installed tools changes without a typed yes. Two things are written with no question: the state folders, and the setup record under the state root. It needs a terminal: without one it prints the commands a yes would run, one per line with two leading spaces, then prints `bots: setup-needs-tty: nothing changed` and exits 4.
 
 When the runtime dependencies are missing, stage one runs before the twelve steps. It checks `node`, `npm` and `deps` and prints one row each. A `bots setup --check` on that machine prints only those three rows and exits 1. The run itself prints three lines before the yes:
 
@@ -345,7 +345,7 @@ The flags:
 | `--remove` | Undoes what setup did, in reverse step order |
 | `--secret <name>` | The base name every secret of the channel derives from. The channel's own config entry wins next, then the channel name |
 | `--as <name>` | The operator name the roster adds as owner. Without it the run resolves your own name |
-| `--tunnel quick\|named\|own` | WhatsApp only. `named` is the default, `quick` gets a new hostname on every start, and `own` installs no tunnel job |
+| `--tunnel quick\|named\|own` | WhatsApp only. `named` is the default, `quick` gets a new hostname on every start and `own` installs no tunnel job |
 | `--hostname <host>` | WhatsApp only. The public host a named or own tunnel answers on |
 
 The steps each channel walks, in order:
@@ -383,7 +383,7 @@ Four reads prove the install: the setup check, the status index, the activity gr
 bots setup --check
 ```
 
-After the by-hand steps 3.2 to 3.6, on a source checkout with no screen built and no `cargo` on `PATH`, it prints:
+After the by-hand steps 3.2 to 3.6 and no `bots setup` run, on a source checkout with no screen built and no `cargo` on `PATH`, it prints:
 
 ```text
 state done
@@ -413,15 +413,15 @@ Each line is `<id> <state>` or `<id> <state>: <detail>`. The twelve rows come in
 | `failed` | The step ran and did not finish |
 | `unavailable` | This host can never run the step, such as a screen build in a tree with no crate |
 
-The check exits 0 only when every row is `done`, `skipped` or `unavailable`. Any other row exits 1. A machine that is not ready yet, because a dependency root is missing, `node` is outside the range or `npm` is not on `PATH`, prints only the three stage-one rows, `node`, `npm` and `deps`, and exits 1.
+The check exits 0 only when every row is `done`, `skipped` or `unavailable`. Any other row exits 1. A machine that is not ready yet, because a dependency root is missing, `node` is outside the range or `npm` is not on `PATH`, prints only the three stage-one rows (`node`, `npm` and `deps`) and exits 1.
 
-`bots setup --check --json` prints the same report as one object:
+In the same state `bots setup --check --json` prints the same report as one object:
 
 ```json
 {"version":1,"scope":"first-run","steps":[{"id":"state","state":"done","by":"found","detail":null},{"id":"config","state":"missing","by":null,"detail":null},{"id":"bot","state":"done","by":"found","detail":"found digest"},{"id":"checker","state":"done","by":"found","detail":null},{"id":"job:drain","state":"missing","by":null,"detail":null},{"id":"commit-trigger","state":"skipped","by":null,"detail":"no bot has a git-hook trigger"},{"id":"tool:cargo","state":"missing","by":null,"detail":null},{"id":"screen","state":"missing","by":null,"detail":null},{"id":"channel:telegram","state":"missing","by":null,"detail":null},{"id":"channel:slack","state":"missing","by":null,"detail":null},{"id":"channel:signal","state":"missing","by":null,"detail":null},{"id":"channel:whatsapp","state":"missing","by":null,"detail":null}],"next":"bots setup"}
 ```
 
-`scope` is `first-run`. Each step carries `id`, `state`, `by` and `detail`. `by` names the source of the row: `setup` when a setup run did the step, `found` when a live check found it in place, and `null` when nobody did. `next` is `bots setup` while any row is left, then `null`.
+`scope` is `first-run`. Each step carries `id`, `state`, `by` and `detail`. `by` names the source of the row: `setup` when a setup run did the step, `found` when a live check found it in place with no setup run behind it and `null` when nobody did. A `bots setup` run that created the state folders makes the `state` row read `setup`. `next` is `bots setup` while any row is left, then `null`.
 
 Then the three reads:
 
@@ -479,7 +479,7 @@ The success line is the first one, which means the run finished without asking y
 
 A key the file does not name keeps its default. A key the reader does not know is refused `unknown-key` with the key's name, and a value of the wrong shape is refused `<key>-invalid` with what was expected, such as `stateRoot-invalid: expected an absolute path`. A key inside `needsYou` or `retention` is named with its block: an unknown one is refused `unknown-key` with `retention.<key>`, and a bad value is refused `retention.seenMarkerDays-invalid: expected a positive integer`.
 
-`bots setup` writes three keys and leaves the rest. It proposes `defaultIsolation: "worktree"` always. It adds `skilledTree` when `.skilled` is a link or the checkout is a linked worktree. It adds `identity` only when neither the file, `GITHUB_REPOSITORY` nor the origin remote supplies one. A key the file already holds is kept and printed as `bots: kept <key> as <json>`, so setup never overwrites a value you set. Every other key is yours to add.
+The config step of `bots setup` writes up to three keys, and the `commit-trigger` step sets `gitHookTrigger` after its own yes. The config step proposes `defaultIsolation: "worktree"` always. It adds `skilledTree` when `.skilled` is a link or the checkout is a linked worktree. It adds `identity` only when neither the file, `GITHUB_REPOSITORY` nor the origin remote supplies one. A key the file already holds is kept and printed as `bots: kept <key> as <json>`, so the config step never overwrites a value you set. Every other key is yours to add.
 
 The state root holds every piece of control state: requests, leases, switches, needs-you items, run records, install records, approvals, dispatch receipts, routine state, memory, the vault, skill proposals and conversations. It sits outside every checkout, so a run that may write its checkout cannot clear a stop switch or answer its own question. The default is `~/.local/state/system-skilled-bots`. Three things move it, and the runtime checks them in this order:
 
@@ -605,7 +605,7 @@ Each line says one thing:
 - `bots: nothing to remove for this repository` means the record held no first-run scope.
 - `bots: setup removed` is the success line for the setup record.
 
-A removal that finds work to reverse asks one yes before it changes anything. A declined yes prints `bots: nothing changed`, then `bots: setup-waiting: remove: setup-waiting` on stderr, and exits 5. Without a tty both verbs print `bots: setup-needs-tty: nothing changed` and exit 4, because nobody can answer the yes.
+A removal that finds work to reverse asks one yes before it changes anything. A declined yes prints `bots: nothing changed`, then prints `bots: setup-waiting: remove: setup-waiting` on stderr and exits 5. Without a tty both verbs print `bots: setup-needs-tty: nothing changed` and exit 4, because nobody can answer the yes.
 
 When the record held the channel, `bots channel setup <channel> --remove` also prints one provider line, because no command here can finish that half: `bots: remove the linked device skilled-bots in Signal under Settings, Linked devices`, `bots: delete the bot with /deletebot in BotFather if you no longer need it`, `bots: delete the app at https://api.slack.com/apps if you no longer need it` or `bots: remove the app in the Meta developer dashboard if you no longer need it`. A tool setup installed asks its own yes, and a declined one prints `bots: kept <tool>`.
 
