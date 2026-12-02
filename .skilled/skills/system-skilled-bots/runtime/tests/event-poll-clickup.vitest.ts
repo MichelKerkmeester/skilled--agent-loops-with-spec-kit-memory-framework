@@ -253,6 +253,23 @@ describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () =>
     expect(inbox(w)).toEqual([]);
   });
 
+  it('skips an entry entered exactly at the cursor', async () => {
+    const w = world();
+    seed(w);
+    const calls: Call[] = [];
+    const fetch = fakeFetch(
+      [listPage([['1vj37mc', T + 5_000]], true), bulk({ '1vj37mc': ['code review', T] })],
+      calls,
+    );
+
+    const result = await pollClickUp(options(w, fetch));
+
+    expect(result).toEqual({ ok: true, value: { results: [], cursor: T + 5_000 } });
+    expect(calls).toHaveLength(2);
+    expect(storedCursor(w)).toBe(T + 5_000);
+    expect(inbox(w)).toEqual([]);
+  });
+
   it('reads every page until the last one', async () => {
     const w = world();
     seed(w);
