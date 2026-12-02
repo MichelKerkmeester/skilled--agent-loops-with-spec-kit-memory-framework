@@ -122,7 +122,7 @@ Build the 016 synthesis's 57 ranked rows and a guided setup as themed phases, an
 | 10 | 010-event-intake/ | An operator-side loopback intake for ClickUp, GitHub and Linear events. Rows WF-09 and WF-18 | Complete |
 | 11 | 011-declared-chain/ | The drain follows an approved chain under a stored hash and a step cap. Row WF-10 | Complete |
 | 12 | 012-channel-messages/ | The WhatsApp window, prompts edited in place and one Slack thread per run. Rows IO-28, IO-27 and IO-38 | Complete |
-| 13 | 013-grants-and-skills/ | An approved skill lands as a skill, and a bot-plus-kind grant that always expires. Rows IO-29 and IO-31, and the parity row UI-30 | Pending |
+| 13 | 013-grants-and-skills/ | An approved skill lands as a skill, and a bot-plus-kind grant that always expires. Rows IO-29 and IO-31, and the parity row UI-30 | Complete |
 | 14 | 014-trigger-extensions/ | A poll cursor, a reconcile leg under one key and several cron starts. Rows WF-15, WF-17 and IO-37 | Pending |
 | 15 | 015-create-mode-rename/ | The author mode becomes `create` by a clean rename, and WF-06 closes `Waived`. A second pass gives each mode packet and its mode id one `skilled-bot-` name, such as `skilled-bot-creation`. Row WF-06 | Complete |
 | 16 | 016-guide-refresh/ | Both guides describe what 018 built. Rows WF-20 and IO-36 | Pending |

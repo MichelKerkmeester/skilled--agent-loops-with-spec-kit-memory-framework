@@ -97,6 +97,11 @@ impl Program {
         argv.push("answer".to_string());
         argv.push("--scope".to_string());
         argv.push(scope_word(scope).to_string());
+        // A standing grant always names its length, because the runtime refuses one that does not.
+        if let Scope::Always(hours) = scope {
+            argv.push("--expires".to_string());
+            argv.push(hours.to_string());
+        }
         argv.push("--repo".to_string());
         argv.push(self.repo.to_string_lossy().into_owned());
         argv.push("--".to_string());
@@ -202,6 +207,7 @@ fn scope_word(scope: Scope) -> &'static str {
     match scope {
         Scope::Once => "once",
         Scope::Deny => "deny",
+        Scope::Always(_) => "always",
     }
 }
 
@@ -1046,6 +1052,29 @@ mod tests {
         );
     }
 
+    /// A standing grant names its length, so the runtime never refuses the answer for a missing expiry.
+    #[test]
+    fn ui_30_answer_argv_carries_the_standing_scope_and_its_hours() {
+        let program = Program::production(Path::new("/s"), Path::new("/r"));
+        let always = program.answer_argv(&ItemId("x".into()), "approve", Scope::Always(1));
+        assert_eq!(
+            &always[always.len() - 10..],
+            strings(&[
+                "answer",
+                "--scope",
+                "always",
+                "--expires",
+                "1",
+                "--repo",
+                "/r",
+                "--",
+                "x",
+                "approve"
+            ])
+            .as_slice()
+        );
+    }
+
     #[test]
     fn child_stdin_is_null() {
         const SCRIPT: &str = r#"if [ -t 0 ]; then echo "bots: stdin is a terminal" >&2; exit 3; fi; if IFS= read -r -t 2 line; then echo "bots: stdin had data" >&2; exit 3; fi; printf '{"version":1,"rows":[]}'"#;
@@ -1073,7 +1102,7 @@ mod tests {
             let argv = program.read_argv(surface);
             assert!(!argv.iter().any(|item| item == "--as"), "{argv:?}");
         }
-        for scope in [Scope::Once, Scope::Deny] {
+        for scope in [Scope::Once, Scope::Deny, Scope::Always(1)] {
             let argv = program.answer_argv(&ItemId("x".into()), "hold", scope);
             assert!(!argv.iter().any(|item| item == "--as"), "{argv:?}");
         }

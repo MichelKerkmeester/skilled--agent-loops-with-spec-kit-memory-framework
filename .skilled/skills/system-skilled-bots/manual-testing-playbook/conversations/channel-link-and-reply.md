@@ -1,7 +1,7 @@
 ---
 title: "BOT-033 -- A link code needs a roster owner, and a terminal chat answers a prompt by number"
 description: "This scenario proves that a send to an unlinked chat is refused `channel-unlinked`, that `bots channel link telegram` refuses `channel-roster-missing` until the roster names an owner and then prints a six-digit code bound to that actor, and that a numbered reply on the terminal transport answers the parked prompt with the scope `once` and queues one resume."
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # BOT-033 -- A link code needs a roster owner, and a terminal chat answers a prompt by number
@@ -181,7 +181,7 @@ Both refusal lines with their exits, the code line with its digit count, the `co
 | `$REPO_ROOT/.skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts` | Reads stdin lines and renders the numbered prompt |
 | `.skilled/skills/system-skilled-bots/runtime/lib/answer.ts` | Records the answer and queues the resume |
 
-The link rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md:140]. The reply grammar is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md:129]. The terminal listener is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md:157]. The channel config keys are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md:461].
+The link rule is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/003-link-roster-and-answer-gate/spec.md:140]. The reply grammar is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md:129]. The terminal listener is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md:157]. The channel config keys are [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md:493].
 
 ---
 

@@ -124,6 +124,8 @@ export interface WhatsAppTransportOptions {
   secretName: string;
   env?: NodeJS.ProcessEnv;
   resolveEnv?: NodeJS.ProcessEnv;
+  /** The Skilled tree a confirmed skill proposal installs into, the one bots skill propose read. Absent means the tree this runtime ships in. */
+  skilledTree?: string;
   secretOptions?: SecretStoreOptions;
   /** The fetch the Graph send uses. It defaults to the global fetch. */
   fetch?: FetchLike;
@@ -448,6 +450,7 @@ export function createWhatsAppTransport(options: WhatsAppTransportOptions): What
       answer: ({ itemId, text }) => {
         const result = answerItem({
           checkoutRoot: options.checkoutRoot,
+          skilledTree: options.skilledTree,
           itemId,
           text,
           env: options.env,

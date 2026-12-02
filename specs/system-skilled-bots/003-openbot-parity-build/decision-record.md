@@ -92,6 +92,13 @@ _memory:
 | Q056 | The chain two-drain test in 011's `chain.vitest.ts` is fixed now as a post-merge follow-up to 018.011 and keeps its 8 rounds. Its cleanup runs after each round, the case timeout rises to 180 s and its followers are killed when the case is aborted. | The test failed 3 of the locked npm runs of 2026-12-01. A probe found a test defect, not a product bug: one synchronous cleanup hook deleted about 2,700 temp files and took over 10 s when other processes flushed to disk. Deleting after each round passed 5 of 5 under load, but the case then took up to 108 s of its 120 s budget under heavy load, and its followers kept spinning after an abort. The operator chose "011 follow-up, keep 8 rounds (Recommended)" over cutting to 4 rounds or leaving it to 019's build. | None | 018.011's post-merge follow-up. 019.001 re-measures the case |
 | Q057 | Child 006, `016-improvement-research/006-terminal-ux-research`, joins 016 as a research-only child on bringing the terminal app's UI and UX closer to Claude Code and to the best terminal UIs in the context repos and online. It runs one `/deep:research:auto` fan-out of two lineages, Vibe `deepseek-flash` at max for 10 iterations beside Opus 5.5 (`claude-opus-5-5`) at `medium` for 5 through `cli-claude-code`, and one Fable 5.2 medium peer review that loops through fixes until `Final verdict: PASS`. Three choices are the coordinator's AUTO-DECISIONs, taken while the operator was asleep and revisable: the home as a 016 child, the 10 and 5 iteration split and the Fable review. | The operator asked on 2026-12-01 for an extra DeepSeek Flash and Opus medium research run on the terminal app's UI and UX, then said not to stop to ask. The run ranked 28 `TX-` rows and its review passed after two re-checks. | None | 016 `goal.md` criterion 5, and child 006's `spec.md` AD-1 to AD-6 |
 | Q058 | Phase 020, `020-terminal-ux-build`, joins the packet as a phase parent with seven children that build all 28 `TX-` rows of 016.006 and none of its Rejected table. 001 writes the key-map delta for the 16 key-changing rows and stops for the operator's approval, and 002 to 007 build the rows by surface. 020 waits for 016 with 006 merged and for every 018 code unit merged, and takes each crate file it shares with 019.003 after 019.003. Every choice is a coordinator AUTO-DECISION, taken while the operator was asleep and revisable in the morning: the home, the grouping, the key-map gate, the order, the executors with Fable-only reviews, the lift notices and the test proof with the playbook kept at 58 scenarios. | The operator asked on 2026-12-01 for a phase that implements the improvements the terminal UX research found, and said not to stop to ask. 016 is read-only on the product by its D1, so the build needs a phase of its own. | None | 020 `spec.md` and `goal.md` and its seven children, the parent `spec.md` map, orchestration and Waits for rows, and the parent `goal.md` binding row, objective and count criterion |
+| Q059 | The 019.001 measurement and research ran in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work, and the operator chose "Create a git worktree (Recommended)" on 2026-12-01. A separate worktree kept the heavy measurement runs off the integration checkout. | Work on current branch | `019-performance-audit/001-measure-and-audit`, built in worktree 635 |
+| Q060 | The three remote branches other than `main` and `system-skilled-bots` were deleted. They were the dependabot pi-cache-optimizer branch, which closed PR #120, `worktrees/592-rename-system-skilled-advisor` and `worktrees/599-rename-skilled-advisor-spec-track`. | All three were already in main, and the operator chose "Delete all 3 (Recommended)" on 2026-12-01. | None | None. This is repository housekeeping, not packet work |
+| Q061 | A grant on kind `other` is refused with `grant-kind-too-wide`. | Kind `other` matches any question no named kind covers, so a grant on it would answer questions nobody meant to approve. The operator chose "Refuse grants on 'other'" on 2026-12-01. | None | `018-improvements-build/013-grants-and-skills` ADR-001 |
+| Q062 | A grant answers a question only when exactly one kind matches it. | A question that matches two kinds names more than one action, and a grant for one of them must not approve the other. The operator chose "Exactly one kind (Recommended)" on 2026-12-01. | None | 013 ADR-001 |
+| Q063 | The words `order`, `transfer`, `charge`, `upgrade` and `release` still classify a question's kind but never answer it by grant. | These words can name an action with a cost or a lasting effect, so a standing grant should not approve them. The operator chose "Exclude them from grants (Recommended)" on 2026-12-01. | None | 013 ADR-001 |
+| Q064 | 013 adds noun forms, doubled consonants, y to ied and irregular pasts to its word matching, and the remaining gap is treated as a P1 that 013 must close. | A pay grant still approved a question that also asked to delete a customer account, because the word list missed "deletion". The operator chose "Fix, treat it as P1" on 2026-12-01 at about 21:20. The coordinator then ended the open-set chase with an exact "Definition of a form" in 013 ADR-001. That definition is a coordinator AUTO-DECISION, not an operator answer. | Fix, accept the rest (Recommended) and Grants: declared kind only | 013 ADR-001 |
+| Q065 | A second action named by a word outside the lists is a documented residual. It is in the USER-GUIDE grants paragraph and 013 ADR-001, and grants stay opt-in per bot and kind. | 013 passed round 8 against the exact definition of a form, and an independent implementation agreed with the code on 850,016 inputs. No word list can close the last gap. The operator chose "Accept it, documented (Recommended)" on 2026-12-02 at 06:05. | Declared kind only and Grants off by default | 013 ADR-001 and USER-GUIDE.md section 4.3 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1276,5 +1283,133 @@ The request came in the operator's own message, dated 2026-12-01, right after th
 The coordinator took further choices while planning, recorded in 020's children and equally revisable. No file-disjoint grouping of four to seven children exists, because `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so the children write the crate one at a time in number order, after 019.003 on the files it names. The research left the flag names, the light palette, the lift targets and the file list source to the build plan, and 020's children fix them: `--theme` and `--mouse`, a light palette on named ANSI colours with no DarkGray, one new module per lifted file, and `git ls-files` in the start directory for the at-sign list.
 
 The Fable 5.2 medium plan review of round 1 (`44aa930a6cd`, revise) found twelve defects. The coordinator settled them as plan decisions PD-14 to PD-22, listed with PD-1 to PD-13 in the one PD table of 020's `spec.md` and equally revisable: each Codex lift is an adapted port pinned to commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` with no new dependency, TX-21's compare is a `measure.mjs` report step, 020's crate children wait for 019.003 closed as a whole unit unless the operator approves no 019 row or 019.003's approved rows name no crate file, a struck delta row does not build, Mono comes before `--theme`, the at-sign list runs `git ls-files` once per open with a two-second limit, `print` updates 004's menu test, TX-07 keeps 019.003's idle tick and every review check accepts only Fable.
+
+### Q059
+<!-- source: AskUserQuestion answer of 2026-12-01 on the 019.001 research workspace. 019-performance-audit/001-measure-and-audit carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Create a git worktree (Recommended) | Work on current branch
+```
+
+Answer:
+```text
+Create a git worktree (Recommended)
+```
+
+### Q060
+<!-- source: AskUserQuestion answer of 2026-12-01 on deleting the remote branches other than main and system-skilled-bots. Only the chosen option was preserved. No packet carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Delete all 3 (Recommended)
+```
+
+Answer:
+```text
+Delete all 3 (Recommended)
+```
+
+### Q061
+<!-- source: AskUserQuestion answer of 2026-12-01 on grants for kind other. Only the chosen option was preserved. 018-improvements-build/013-grants-and-skills ADR-001 carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Refuse grants on 'other'
+```
+
+Answer:
+```text
+Refuse grants on 'other'
+```
+
+### Q062
+<!-- source: AskUserQuestion answer of 2026-12-01 on how many kinds a granted question may match. Only the chosen option was preserved. 013 ADR-001 carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Exactly one kind (Recommended)
+```
+
+Answer:
+```text
+Exactly one kind (Recommended)
+```
+
+### Q063
+<!-- source: AskUserQuestion answer of 2026-12-01 on the words order, transfer, charge, upgrade and release. Only the chosen option was preserved. 013 ADR-001 carries it -->
+
+Question:
+```text
+Question text not preserved in this record. The answer below is verbatim, recorded in the coordinator ledger at .skilled/skills/.state/openbot-build/ledger.md.
+```
+
+Options:
+```text
+Exclude them from grants (Recommended)
+```
+
+Answer:
+```text
+Exclude them from grants (Recommended)
+```
+
+### Q064
+<!-- source: AskUserQuestion answer of 2026-12-01 at about 21:20 on the grant word-form gap. 013 ADR-001 carries it -->
+
+Question:
+```text
+Grants (unit 018.013): a pay grant still approves 'Pay the invoice and proceed with deletion of the customer account?', because 'deletion' is a form the word list misses. The fix adds noun forms (deletion, removal, erasure), doubled consonants (transferring), y→ied (replied) and irregular pasts (paid, sent, bought). That narrows the gap, but any word outside the lists can still slip through. How should 013 close?
+```
+
+Options:
+```text
+Fix, accept the rest (Recommended) | Fix, treat it as P1 | Grants: declared kind only
+```
+
+Answer:
+```text
+Fix, treat it as P1
+```
+
+The coordinator then ended the open-set chase with an exact "Definition of a form" in 013 ADR-001. That definition is a coordinator AUTO-DECISION, not an operator answer.
+
+### Q065
+<!-- source: AskUserQuestion answer of 2026-12-02 at 06:05 on the last grant gap. 013 ADR-001 and USER-GUIDE.md section 4.3 carry it -->
+
+Question:
+```text
+018.013 grants passed round 8 against an exact definition of a form: 15 prefixes, the stem rule, the endings, the phrase gap and two word lists. An independent implementation agreed with the code on 850,016 inputs. One gap remains, and no word list can close it: a second action named by a word that is in no list at all. Under a send grant, these are still answered today: renew, deploy, merge, rotate the secrets, log in as, reship. You refused to accept this as a residual earlier. How should 013 close?
+```
+
+Options:
+```text
+Accept it, documented (Recommended) | Declared kind only | Grants off by default
+```
+
+Answer:
+```text
+Accept it, documented (Recommended)
+```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

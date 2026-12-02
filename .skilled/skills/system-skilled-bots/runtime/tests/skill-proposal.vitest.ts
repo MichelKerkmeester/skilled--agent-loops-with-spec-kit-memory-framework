@@ -19,12 +19,16 @@ import { readNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { writeRunRecord } from '../lib/run-record.js';
 import {
   buildDraft,
+  checkProposalDraft,
   claimProposalAnswer,
+  installProposalDraft,
   proposalFile,
   proposalFolder,
+  readRunSteps,
   settleProposalAnswer,
   writeProposal,
 } from '../lib/skill-proposal.js';
+import { loadSkills, SKILL_MAX_BYTES } from '../lib/skills.js';
 import { needsYouFile } from '../lib/state-root.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, tempSkilledTree } from './support.js';
 
@@ -396,5 +400,159 @@ describe('the pin', () => {
       value: 'recorded',
     });
     expect(readFileSync(answerPath).equals(bytes)).toBe(true);
+  });
+});
+
+// ───────────────────────────────────────────────────────────────────
+// 4. INSTALL
+// ───────────────────────────────────────────────────────────────────
+
+describe('IO-29 an approved proposal lands as a skill', () => {
+  it('seeds the draft with the run steps and installs it where the loader reads it', () => {
+    const world = setup();
+    writeFileSync(
+      join(world.runFolder, 'events.jsonl'),
+      [
+        '{"event":"started","status":"running"}',
+        '{"event":"dispatching","status":"running"}',
+        '{"event":"terminal","status":"completed"}',
+        'not json',
+      ].join('\n'),
+    );
+    const written = writeProposal(proposalInput(world, { name: 'report' }));
+    if (!written.ok) throw new Error(written.reason);
+
+    const draft = readFileSync(written.value.draftPath);
+    const lines = draft.toString('utf8').split('\n');
+    expect(lines).toContain('1. started (running)');
+    expect(lines).toContain('2. dispatching (running)');
+    expect(lines).toContain('3. terminal (completed)');
+    expect(draft.toString('utf8')).not.toContain("Follow the steps the run's ledger records");
+
+    const item: NeedsYouItem = {
+      ...itemOf(world),
+      answer: { text: 'confirm', answeredAt: '2026-11-26T09:00:00.000Z', by: 'ada', scope: 'once' },
+    };
+    const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
+    const installed = installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item });
+    if (!installed.ok) throw new Error(installed.reason);
+    expect(installed.value).toEqual({ status: 'installed', name: 'report', path: target, bytes: draft.length });
+    expect(readFileSync(target).equals(draft)).toBe(true);
+
+    const loaded = loadSkills({ skilledTree: world.skilledTree, names: ['report'], pins: null });
+    if (!loaded.ok) throw new Error(loaded.reason);
+    expect(loaded.value).toHaveLength(1);
+    expect(loaded.value[0].bytes).toBe(draft.length);
+    expect(loaded.value[0].bytes).toBeLessThanOrEqual(SKILL_MAX_BYTES);
+
+    const again = installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item });
+    if (!again.ok) throw new Error(again.reason);
+    expect(again.value?.status).toBe('unchanged');
+    expect(readFileSync(target).equals(draft)).toBe(true);
+  });
+
+  it('says so when the run recorded no steps', () => {
+    const world = setup();
+    const written = writeProposal(proposalInput(world, { name: 'report' }));
+    if (!written.ok) throw new Error(written.reason);
+
+    expect(readFileSync(written.value.draftPath, 'utf8')).toContain('The run recorded no steps.');
+    expect(readRunSteps(null)).toEqual([]);
+  });
+
+  it('collapses the whitespace in a step and skips a blank step', () => {
+    const world = setup();
+    writeFileSync(
+      join(world.runFolder, 'events.jsonl'),
+      [
+        '{"event":"started\\n## RULES","status":"running"}',
+        '{"event":"   "}',
+        '{"event":"terminal","status":"completed"}',
+      ].join('\n'),
+    );
+
+    expect(readRunSteps(join(world.runFolder, 'events.jsonl'))).toEqual(['started ## RULES (running)', 'terminal (completed)']);
+
+    const written = writeProposal(proposalInput(world, { name: 'report' }));
+    if (!written.ok) throw new Error(written.reason);
+    const lines = readFileSync(written.value.draftPath, 'utf8').split('\n');
+    expect(lines).toContain('1. started ## RULES (running)');
+    expect(lines).toContain('2. terminal (completed)');
+    expect(lines.filter((line) => line === '## RULES')).toHaveLength(1);
+  });
+
+  it('installs nothing for an unanswered item or another kind', () => {
+    const world = setup();
+    const written = writeProposal(proposalInput(world, { name: 'report' }));
+    if (!written.ok) throw new Error(written.reason);
+    const item = itemOf(world);
+
+    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item })).toEqual({
+      ok: false,
+      reason: 'item-unanswered',
+      detail: RUN_ID,
+    });
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+
+    const answered: NeedsYouItem = {
+      ...item,
+      kind: 'decision',
+      answer: { text: 'confirm', answeredAt: '2026-11-26T09:00:00.000Z', by: 'ada', scope: 'once' },
+    };
+    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item: answered })).toEqual({
+      ok: true,
+      value: null,
+    });
+  });
+
+  it('refuses a control character in a recorded step', () => {
+    const world = setup();
+    writeFileSync(join(world.runFolder, 'events.jsonl'), '{"event":"started\\u001b[31m","status":"running"}');
+
+    const refused = writeProposal(proposalInput(world, { name: 'report' }));
+    expect(refused).toMatchObject({ ok: false, reason: 'proposal-hidden-character' });
+    if (refused.ok) throw new Error('expected a refusal');
+    expect(refused.detail).toMatch(/^U\+001B at line \d+$/);
+    expect(existsSync(proposalFile(world.stateRoot, IDENTITY, RUN_ID, 'draft'))).toBe(false);
+  });
+});
+
+describe('IO-29 budget refuses an over-budget draft by name', () => {
+  it('refuses a draft over 16 KiB and writes nothing', () => {
+    const world = setup();
+    const rows: string[] = [];
+    for (let index = 0; index < 700; index += 1) rows.push(`{"event":"step-${index}","status":"running"}`);
+    writeFileSync(join(world.runFolder, 'events.jsonl'), rows.join('\n'));
+    const written = writeProposal(proposalInput(world, { name: 'report' }));
+    if (!written.ok) throw new Error(written.reason);
+
+    const bytes = readFileSync(written.value.draftPath).length;
+    expect(bytes).toBeGreaterThan(16384);
+    const refusal = { ok: false, reason: 'skill-too-large', detail: `report is ${bytes} bytes, over 16384` };
+    const item = itemOf(world);
+    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item })).toEqual(refusal);
+
+    const answered: NeedsYouItem = {
+      ...item,
+      answer: { text: 'confirm', answeredAt: '2026-11-26T09:00:00.000Z', by: 'ada', scope: 'once' },
+    };
+    expect(installProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item: answered })).toEqual(refusal);
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  });
+
+  it('accepts a draft within the budget', () => {
+    const world = setup();
+    writeFileSync(
+      join(world.runFolder, 'events.jsonl'),
+      [
+        '{"event":"started","status":"running"}',
+        '{"event":"dispatching","status":"running"}',
+        '{"event":"terminal","status":"completed"}',
+      ].join('\n'),
+    );
+    const written = writeProposal(proposalInput(world, { name: 'report' }));
+    if (!written.ok) throw new Error(written.reason);
+
+    expect(checkProposalDraft({ stateRoot: world.stateRoot, identity: IDENTITY, known: new Map<string, string>(), skilledTree: world.skilledTree, item: itemOf(world) })).toEqual({ ok: true, value: 'fits' });
   });
 });

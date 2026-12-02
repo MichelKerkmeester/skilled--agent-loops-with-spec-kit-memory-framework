@@ -1,7 +1,7 @@
 ---
 title: "BOT-026 -- A chat message appends one human and one bot message"
 description: "This scenario proves that `bots chat --message` appends one human message, dispatches exactly one run and appends one bot message, so the conversation file holds two lines and the run record holds one."
-version: 1.0.3.0
+version: 1.0.4.0
 ---
 
 # BOT-026 -- A chat message appends one human and one bot message
@@ -138,7 +138,7 @@ The turn 1 line with its exit, the whole transcript object, the line count and t
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts` | Enqueues the request the message becomes |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:152]. The message shape is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md:430]. The envelope is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md:57].
+The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:152]. The message shape is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md:462]. The envelope is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/cli-json.md:57].
 
 ---
 

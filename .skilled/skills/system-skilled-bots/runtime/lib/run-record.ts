@@ -84,6 +84,8 @@ export interface RequestGrant {
   scope: 'once' | 'deny';
   /** Who granted it. */
   by: string;
+  /** The standing grant that answered the item. Absent, never null, when a person answered it. */
+  grantId?: string;
 }
 
 /** Links a queued request to the run it produced. */
@@ -406,7 +408,8 @@ export function validateRunRecord(raw: unknown): Result<RunRecord> {
   if (grant !== undefined && grant !== null) {
     if (
       !isPlainObject(grant)
-      || Object.keys(grant).length !== 4
+      || Object.keys(grant).length !== (grant.grantId === undefined ? 4 : 5)
+      || (grant.grantId !== undefined && !(typeof grant.grantId === 'string' && isSafeSegment(grant.grantId)))
       || typeof grant.itemId !== 'string'
       || grant.itemId === ''
       || typeof grant.kind !== 'string'

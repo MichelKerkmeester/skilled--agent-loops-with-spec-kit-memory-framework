@@ -16,7 +16,7 @@ import { appendMessage, CHAT_SOURCE, CONVERSATION_LABEL, conversationFile, human
 import { readNeedsYouItem } from '../lib/needs-you.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { setSecret } from '../lib/secrets.js';
-import { ensureIdentityState } from '../lib/state-root.js';
+import { ensureIdentityState, identityStatePaths, writeStandingGrant } from '../lib/state-root.js';
 import { drain, records } from './queue-support.js';
 import { approveBots, botWorld, BOTS_CLI, commitAll, IDENTITY, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
 import { cleanupTemp, REAL_CHECKOUT } from './support.js';
@@ -415,5 +415,32 @@ describe('IO-33 chat --list', () => {
     const named = chat(world, ['chat', 'manual-ok', '--list', '--conversation', 'standup']);
     expect(named.status).toBe(2);
     expect(named.stderr).toContain('chat --list takes no --conversation');
+  }, 120_000);
+});
+
+describe('IO-31 a grant-answered question leaves no needs-you line', () => {
+  it('appends no needs-you message when the parked item already holds an answer', async () => {
+    const world = botWorld();
+    writeBot(world, 'grant-send', '---\nid: grant-send\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\n---\nEmail the weekly notes when they are ready.\nSTUB:decide=Email the weekly notes to the team?\n');
+    const granted = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'grant-send', kind: 'send', grantedBy: 'ada', hours: 1 });
+    if (!granted.ok) throw new Error(granted.reason);
+
+    const queued = enqueueFromCheckout(
+      world.checkoutRoot,
+      { workflowId: 'grant-send', source: CHAT_SOURCE, eventId: 'msg-grant-1', prompt: 'send them', conversationId: 'grant-send' },
+      world.env,
+    );
+    if (!queued.ok) throw new Error(queued.reason);
+    // Only the chat request drains, so the resume the grant queued is still waiting when the assertions run.
+    await drain(world, { requestIds: [queued.value.requestId] });
+
+    const messages = messagesOf(world, 'grant-send');
+    expect(messages.filter((message) => message.text.startsWith('needs you: '))).toEqual([]);
+
+    const items = readdirSync(identityStatePaths(world.stateRoot, IDENTITY).needsYou);
+    expect(items).toHaveLength(1);
+    const item = readNeedsYouItem(world.stateRoot, IDENTITY, (items[0] as string).replace(/\.json$/, ''));
+    if (!item.ok) throw new Error(item.reason);
+    expect(item.value.answer).toMatchObject({ text: 'approve', by: 'ada' });
   }, 120_000);
 });

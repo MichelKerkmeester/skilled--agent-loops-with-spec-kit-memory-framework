@@ -42,6 +42,8 @@ pub struct ListLayout {
     pub rows: Vec<(usize, usize)>,
     /// The content lines the view shows at once, the inner height less the status row.
     pub room: usize,
+    /// The first line and one past the last line of the grant row's confirm line, while it is open.
+    pub confirm: Option<(usize, usize)>,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -74,6 +76,26 @@ pub fn status_text(overlay: &Overlay) -> String {
         Phase::Gone => "This item is no longer open. Esc closes.".to_string(),
     };
     field("status", &value)
+}
+
+/// The grant row's confirm line, naming the kind, the bot and the expiry, while it is open.
+///
+/// It is drawn only on an open decision item that carries a grant, so a choice item, a typed
+/// answer and a gone or sending item never show it.
+pub fn grant_confirm_text(state: &State, overlay: &Overlay) -> Option<String> {
+    if !state.overlay_view.confirm
+        || !overlay.options.is_empty()
+        || !matches!(overlay.phase, Phase::Idle | Phase::Refused(_))
+    {
+        return None;
+    }
+    let grant = overlay.item.grants.as_ref()?;
+    Some(format!(
+        "Approve this and stop asking for {} from {} until {}?",
+        theme::printable(&grant.kind),
+        theme::printable(&overlay.item.bot_id),
+        crate::model::until_label(state.now, crate::state::grant_expiry(state.now))
+    ))
 }
 
 /// The typed line as the panel draws it, with the caret's display column inside that value.
@@ -151,7 +173,7 @@ pub fn view_size(state: &State) -> (usize, usize) {
 /// Lays out the prompt's content for the state's current size.
 pub fn layout(state: &State, overlay: &Overlay) -> ListLayout {
     let (width, room) = view_size(state);
-    let (mut lines, rows) = content_rows(state, overlay, width);
+    let (mut lines, rows, confirm) = content_rows(state, overlay, width);
     let max_top = lines.len().saturating_sub(room);
     let top = state.overlay_view.top.min(max_top);
     if let Some(index) = state.overlay_view.cursor {
@@ -161,12 +183,17 @@ pub fn layout(state: &State, overlay: &Overlay) -> ListLayout {
             mark_line(&mut lines, at);
         }
     }
-    ListLayout { lines, rows, room }
+    ListLayout {
+        lines,
+        rows,
+        room,
+        confirm,
+    }
 }
 
 /// The panel lines above the status line, in the order the frame draws them.
 pub fn content(state: &State, overlay: &Overlay, width: usize) -> Vec<String> {
-    let (mut lines, rows) = content_rows(state, overlay, width);
+    let (mut lines, rows, _) = content_rows(state, overlay, width);
     if let Some(index) = state.overlay_view.cursor {
         if let Some(&(start, _)) = rows.get(index) {
             mark_line(&mut lines, start);
@@ -176,11 +203,13 @@ pub fn content(state: &State, overlay: &Overlay, width: usize) -> Vec<String> {
 }
 
 /// The panel's content lines and the line range each list row takes, before the view scrolls.
+// Both callers destructure the three parts in place, so a named type would add a hop and no field.
+#[allow(clippy::type_complexity)]
 fn content_rows(
     state: &State,
     overlay: &Overlay,
     width: usize,
-) -> (Vec<String>, Vec<(usize, usize)>) {
+) -> (Vec<String>, Vec<(usize, usize)>, Option<(usize, usize)>) {
     let item = &overlay.item;
     let mut lines: Vec<String> = Vec::new();
     lines.extend(wrap(&head(state, item), width));
@@ -197,7 +226,7 @@ fn content_rows(
         let budget = width.saturating_sub(indent).max(1);
         for (index, row) in list.iter().enumerate() {
             let start = lines.len();
-            let label = crate::state::row_label(overlay, *row);
+            let label = crate::state::row_label(overlay, *row, state.now);
             for (at, piece) in wrap(&label, budget).into_iter().enumerate() {
                 if at == 0 {
                     lines.push(format!("  {:>number_width$}. {piece}", index + 1));
@@ -230,13 +259,21 @@ fn content_rows(
         lines.push(String::new());
         lines.extend(wrap(&format!("Re-run: {rerun}"), width));
     }
+    // The confirm line sits under the grant it would give, so the operator reads both before Enter.
+    let mut confirm: Option<(usize, usize)> = None;
+    if let Some(text) = grant_confirm_text(state, overlay) {
+        lines.push(String::new());
+        let start = lines.len();
+        lines.extend(wrap(&field("confirm", &text), width));
+        confirm = Some((start, lines.len()));
+    }
     // The typed line is the last content line, so the cursor and the typing scroll both land on it.
     if overlay.phase == Phase::Typing || !overlay.buffer.is_empty() {
         lines.push(String::new());
         let (value, _) = answer_value(&overlay.buffer, overlay.caret, width);
         lines.push(field("answer", &value));
     }
-    (lines, rows)
+    (lines, rows, confirm)
 }
 
 /// The gone panel's options line: every option on one line, or the word none.
@@ -338,13 +375,20 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
         Paragraph::new(drawn).style(style),
         Rect::new(inner.x, inner.y, inner.width, rows),
     );
-    let status_style = if matches!(overlay.phase, Phase::Refused(_)) {
+    // A confirm line waits on Enter, so the status says that nothing has been written yet.
+    let confirming = grant_confirm_text(state, overlay).is_some();
+    let status = if confirming {
+        field("status", "waiting for Enter \u{b7} nothing is written yet")
+    } else {
+        status_text(overlay)
+    };
+    let status_style = if matches!(overlay.phase, Phase::Refused(_)) && !confirming {
         Style::default().fg(colors.error)
     } else {
         style
     };
     frame.render_widget(
-        Paragraph::new(panes::clip(&status_text(overlay), width, theme.ascii)).style(status_style),
+        Paragraph::new(panes::clip(&status, width, theme.ascii)).style(status_style),
         Rect::new(inner.x, inner.y.saturating_add(rows), inner.width, 1),
     );
     if overlay.phase == Phase::Typing {
@@ -710,14 +754,107 @@ mod tests {
         });
         let drawn = rows_with(&state_with(item, Phase::Idle, "", 80, 24), 80, 24);
         assert!(
-            drawn[12].starts_with(" \u{2502} grant    kind send \u{b7} rung kind"),
+            drawn[9].starts_with(
+                " \u{2502}   2. Approve and stop asking for send from hello until 22:14 UTC"
+            ),
             "{}",
-            drawn[12]
+            drawn[9]
+        );
+        assert!(
+            drawn[13].starts_with(" \u{2502} grant    kind send \u{b7} rung kind"),
+            "{}",
+            drawn[13]
         );
 
         let drawn = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
         for row in &drawn {
             assert!(!row.contains("grant"), "{row}");
+        }
+    }
+
+    /// The confirm line names the kind, the bot and the expiry, and the layout reports its range.
+    #[test]
+    fn ui_30_the_confirm_line_names_the_kind_the_bot_and_the_expiry() {
+        let mut item = hello_item();
+        item.grants = Some(Grant {
+            kind: "send".to_string(),
+            rung: "kind".to_string(),
+        });
+        let mut state = state_with(item, Phase::Idle, "", 80, 24);
+        state.overlay_view.confirm = true;
+        let drawn = rows_with(&state, 80, 24);
+        let confirm = drawn
+            .iter()
+            .filter(|row| {
+                row.starts_with(
+                    " \u{2502} confirm  Approve this and stop asking for send from hello until 22:14 UTC?",
+                )
+            })
+            .count();
+        assert_eq!(confirm, 1, "{drawn:?}");
+        let waiting = drawn
+            .iter()
+            .filter(|row| {
+                row.starts_with(
+                    " \u{2502} status   waiting for Enter \u{b7} nothing is written yet",
+                )
+            })
+            .count();
+        assert_eq!(waiting, 1, "{drawn:?}");
+
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        let layout = layout(&state, overlay);
+        let (start, end) = layout.confirm.expect("the confirm line is open");
+        assert_eq!(end, start + 1);
+        assert!(
+            layout.lines[start].starts_with("confirm  Approve this"),
+            "{:?}",
+            layout.lines[start]
+        );
+    }
+
+    /// The confirm line is drawn only on an open decision item that carries a grant.
+    #[test]
+    fn ui_30_the_confirm_line_is_drawn_only_while_it_is_open() {
+        let mut item = hello_item();
+        item.grants = Some(Grant {
+            kind: "send".to_string(),
+            rung: "kind".to_string(),
+        });
+        let closed = state_with(item.clone(), Phase::Idle, "", 80, 24);
+        let drawn = rows_with(&closed, 80, 24);
+        for row in &drawn {
+            assert!(!row.contains("confirm  "), "{row}");
+        }
+        let overlay = closed.overlay.as_ref().expect("the overlay is open");
+        assert_eq!(layout(&closed, overlay).confirm, None);
+        assert!(
+            drawn
+                .iter()
+                .any(|row| row.starts_with(" \u{2502} status   ready")),
+            "{drawn:?}"
+        );
+
+        let mut choice = digest_item();
+        choice.grants = Some(Grant {
+            kind: "send".to_string(),
+            rung: "kind".to_string(),
+        });
+        let cases = [
+            ("no grant", hello_item(), Phase::Idle),
+            ("choice", choice, Phase::Idle),
+            ("typing", item.clone(), Phase::Typing),
+            ("gone", item, Phase::Gone),
+        ];
+        for (name, item, phase) in cases {
+            let mut state = state_with(item, phase, "", 80, 24);
+            state.overlay_view.confirm = true;
+            let drawn = rows_with(&state, 80, 24);
+            for row in &drawn {
+                assert!(!row.contains("confirm  "), "{name}: {row}");
+            }
+            let overlay = state.overlay.as_ref().expect("the overlay is open");
+            assert_eq!(layout(&state, overlay).confirm, None, "{name}");
         }
     }
 

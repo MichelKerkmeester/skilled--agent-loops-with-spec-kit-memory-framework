@@ -766,13 +766,17 @@ describe('bots answer', () => {
     expect(slash.status).toBe(2);
     expect(firstLine(slash.stderr)).toBe('bots: --as takes a name');
 
-    const always = runCli(world, ['answer', item.id, 'yes', '--scope', 'always']);
-    expect(always.status).toBe(2);
-    expect(firstLine(always.stderr)).toBe('bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny');
+    const conversation = runCli(world, ['answer', item.id, 'yes', '--scope', 'conversation']);
+    expect(conversation.status).toBe(2);
+    expect(firstLine(conversation.stderr)).toBe('bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always');
 
     const sometimes = runCli(world, ['answer', item.id, 'yes', '--scope', 'sometimes']);
     expect(sometimes.status).toBe(2);
-    expect(firstLine(sometimes.stderr)).toBe('bots: --scope takes once or deny');
+    expect(firstLine(sometimes.stderr)).toBe('bots: --scope takes once, deny or always');
+
+    const loose = runCli(world, ['answer', item.id, 'yes', '--expires', '1']);
+    expect(loose.status).toBe(2);
+    expect(firstLine(loose.stderr)).toBe('bots: --expires needs --scope always');
   }, 60_000);
 
   it('refuses a write from a bot child', () => {
@@ -819,6 +823,11 @@ describe('bots answer', () => {
       [['chat', 'manual-ok', '--message', 'hi'], 'bots: child-write-refused: chat runs no write inside a bot run'],
       [['status', '--rebuild'], 'bots: child-write-refused: status runs no write inside a bot run'],
       [['status', '--unregister', IDENTITY], 'bots: child-write-refused: status runs no write inside a bot run'],
+      [['answer', 'x', 'yes', '--scope', 'always'], bare],
+      [['grants', 'list'], 'bots: child-write-refused: grants is refused inside a bot run'],
+      [['grants', 'revoke', 'manual-ok.send'], 'bots: child-write-refused: grants is refused inside a bot run'],
+      [['grants', 'revoke'], 'bots: child-write-refused: grants is refused inside a bot run'],
+      [['grants'], 'bots: child-write-refused: grants is refused inside a bot run'],
     ];
     for (const [args, line] of cases) {
       const refused = runCli(child, args);
@@ -884,7 +893,7 @@ describe('bots answer', () => {
 
     const refused = runCli(world, ['answer', item.id, 'yes', '--scope', 'conversation']);
     expect(refused.status).toBe(2);
-    expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny');
+    expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always');
     expect(refused.stdout).toBe('');
   }, 60_000);
 });
@@ -895,11 +904,11 @@ describe('bots answer --scope', () => {
     const born: NeedsYouGrant = { kind: 'post', action: 'Ship the release?', rung: 'kind', scope: null, grantedBy: null, grantedAt: null };
     const item = writeGrantedItem(world, 'manual-ok', 'Ship the release?', born);
 
-    // A standing allow needs a rule store, so both scopes are refused and the item keeps its born grant.
-    for (const scope of ['always', 'conversation']) {
+    // A conversation-wide allow has no store, so it is refused and the item keeps its born grant.
+    for (const scope of ['conversation']) {
       const refused = runCli(world, ['answer', item.id, 'yes', '--scope', scope]);
       expect(refused.status).toBe(2);
-      expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: stored approval rules are not supported, answer with --scope once or --scope deny');
+      expect(firstLine(refused.stderr)).toBe('bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always');
       const stored = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
       if (!stored.ok) throw new Error(stored.reason);
       expect(needsYouState(stored.value)).toBe('open');

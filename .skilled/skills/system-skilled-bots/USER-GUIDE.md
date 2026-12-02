@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Skilled Bots User Guide
@@ -496,6 +496,8 @@ rungs 2 to 4 are not implemented, because no store supplies them.
 Rung 1 is the only rung that decides. Rungs 2 to 4 are not implemented, because no store supplies a rule, an auto-review switch or an extra-vigilant switch. A grant names rung 1 or the `bot` fallback and nothing else.
 
 The six kinds are tested in table order over the whole question, and the first kind found wins. A payment that also deletes reads as `pay`. A question with no kind reads `other` and asks at the `bot` rung, which is where the ladder ends rather than a fifth rung.
+
+A standing grant answers a question for you only when the question's words name exactly one kind under the word lists, and that kind is the granted one. A second action named by a word outside the lists can still be answered. Under a `send` grant, `Send the report and deploy the build?` is answered, because `deploy` is in no list. Grants are opt-in, per bot and per kind, so give one only for a bot and a kind where that is acceptable.
 
 ### 4.4 Chat with a bot
 
