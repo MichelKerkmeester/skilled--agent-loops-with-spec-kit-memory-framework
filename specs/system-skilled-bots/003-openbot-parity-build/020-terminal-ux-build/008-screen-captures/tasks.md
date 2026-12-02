@@ -214,7 +214,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 - [ ] CHK-031 [P0] No harness file calls the real `security` binary: `rg -n '/usr/bin/security' $H` prints nothing (D10).
 - [ ] CHK-032 [P0] No harness file calls `launchctl` or writes a launch agent: `rg -n 'launchctl|LaunchAgents' $H` prints nothing (D10).
 - [ ] CHK-033 [P0] tmux runs only on the private socket: `rg -c 'tmux -L' $H/capture.sh` prints at least `1`, and `rg -n 'tmux (new-session|send-keys|capture-pane|kill-server)' $H` prints nothing (D10).
-- [ ] CHK-034 [P0] The harness kills only its own server and pids, never by name or pattern: `rg -n 'pkill|killall|pgrep' $H` prints nothing (D10).
+- [ ] CHK-034 [P0] The harness kills only its own tmux server and no process by pid, name or pattern: `rg -n 'pkill|killall|pgrep' $H` prints nothing (D10).
 - [ ] CHK-035 [P1] No harness file writes the real state root: `rg -n '\.local/state/system-skilled-bots' $H` prints nothing (D10).
 - [ ] CHK-036 [P0] The `EXIT` trap kills only the private tmux server: `rg -c '^trap ' $H/capture.sh` prints at least `1`, and `rg -n 'kill-server' $H/capture.sh | rg -v -c 'tmux -L'` prints nothing (D10).
 - [ ] CHK-037 [P0] The env is set on the `bots-ui` command alone and never exported: `rg -n '^\s*export (HOME|XDG_STATE_HOME|SKILLED_BOTS_STATE_ROOT|TMPDIR)\b' $H` prints nothing, and `rg -c 'env -u AI_SESSION_CHILD' $H/capture.sh` prints at least `1` (D6).

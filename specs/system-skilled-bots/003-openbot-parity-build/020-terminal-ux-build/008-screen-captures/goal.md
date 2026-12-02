@@ -46,7 +46,7 @@ Frozen choices. Changing one is an amendment.
 | D2 | No file under `.skilled/` is written. The harness lives in `scratch/capture/`, reads the crate and runs its release binary. |
 | D3 | Both methods (Q072): the real binary in tmux, each frame rendered to PNG, and one Terminal.app window shot with `screencapture -l` (Q073). Keys go through `tmux send-keys`. No computer use. |
 | D4 | Data comes only from a harness shim over the crate's fake bots CLI, never the real `bots.cjs`, with temp `HOME`, `XDG_STATE_HOME`, `SKILLED_BOTS_STATE_ROOT` and `TMPDIR` and a fake `security` first on `PATH`, all on the `bots-ui` command alone. A state the shim cannot serve is listed as unreachable with its reason. |
-| D5 | No `launchctl`, `brew`, keychain or network call. tmux runs on a private socket. Kill only the harness's own server and pids, never by name or pattern, and close only the recorded window id. |
+| D5 | No `launchctl`, `brew`, keychain or network call. tmux runs on a private socket. Kill only the harness's own tmux server, never a process by pid, name or pattern, and close only the recorded window id. |
 | D6 | A missing Screen Recording or Automation permission is recorded once, never retried in a loop, never changes the exit code and keeps the window row `Unmet` until the operator grants it or waives the row. |
 | D7 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D8 | One Fable 5.2 medium review of each set. A usage limit stops it. No Opus stand-in. |
