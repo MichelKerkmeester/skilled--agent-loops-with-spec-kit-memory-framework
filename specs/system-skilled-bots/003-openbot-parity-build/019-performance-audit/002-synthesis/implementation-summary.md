@@ -84,6 +84,17 @@ The `Head` row is the commit the harness reads at each run.
 | 018.019 | 64bb8395946 | `git merge-base --is-ancestor 64bb8395946 HEAD` exits 0 |
 | 018.009 follow-up | aada42b8ac7 | `git merge-base --is-ancestor aada42b8ac7 HEAD` exits 0 |
 
+### Dispatches
+
+| Step | Agent | Model | Effort | Returned |
+|------|-------|-------|--------|----------|
+| synthesis | opus-medium | opus | medium | `research/research.md`, thirteen ranked rows and five ruled out |
+| review | fable-medium | fable | medium | `Verdict: REVISE`, no P0, two P1 and six P2 |
+| revision | opus-medium | opus | medium | All eight findings answered in `## Revision`, PF-04 High again |
+| re-check | fable-medium | fable | medium | `Re-check verdict: PASS` and `Final verdict: PASS`, two P2 left (RC-01 and RC-02) |
+
+The first re-check agent was stopped by a session hand-over before it wrote anything. A fresh agent ran it in full. RC-01 and RC-02 stay open as P2 notes, because the plan allows one revision pass.
+
 ### Deviations
 
 The plan unit wrote these docs from the 019 plan and recorded these deviations from it, each with its evidence.

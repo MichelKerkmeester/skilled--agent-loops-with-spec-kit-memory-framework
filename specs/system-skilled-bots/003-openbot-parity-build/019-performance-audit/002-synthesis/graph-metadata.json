@@ -45,8 +45,19 @@
       "goal.md",
       "decision-record.md",
       "implementation-summary.md",
+      "research/research.md",
       "scratch/remeasure.jsonl",
-      "scratch/remeasure.md"
+      "scratch/remeasure.md",
+      "research/peer-review.md",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+      "runtime/package.json",
+      ".skilled/bin/bots.cjs",
+      "runtime/tsconfig.json",
+      ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/event.rs",
+      ".skilled/crates/bots-tui/tests/pty_smoke.rs"
     ],
     "entities": [
       {
@@ -92,6 +103,12 @@
         "source": "derived"
       },
       {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
         "name": "remeasure.jsonl",
         "kind": "file",
         "path": "scratch/remeasure.jsonl",
@@ -101,6 +118,66 @@
         "name": "remeasure.md",
         "kind": "doc",
         "path": "scratch/remeasure.md",
+        "source": "derived"
+      },
+      {
+        "name": "peer-review.md",
+        "kind": "doc",
+        "path": "research/peer-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": "runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "tsconfig.json",
+        "kind": "config",
+        "path": "runtime/tsconfig.json",
+        "source": "derived"
+      },
+      {
+        "name": "runner.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
+        "source": "derived"
+      },
+      {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
+        "name": "event.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/event.rs",
+        "source": "derived"
+      },
+      {
+        "name": "pty_smoke.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
         "source": "derived"
       },
       {
@@ -126,77 +203,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "The Agent",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview This",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Re",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Claude Code",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "001 measures on the head of 2026-12-01, while 018's last code units still change the runtime and the screen",
     "created_at": "2026-12-01T13:38:57Z",
-    "last_save_at": "2026-12-02T20:58:42.301Z",
+    "last_save_at": "2026-12-02T21:25:31.707Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,16 +217,18 @@
       "acceptance-criteria.md",
       "goal.md",
       "decision-record.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "research/research.md"
     ],
-    "source_fingerprint": "sha256:c03270f5ae27eff4210377c5ee5a8935b5fb89c6440afd64211db9e7049526e1",
+    "source_fingerprint": "sha256:836855c093fa4b178b47642adfa38988d0daf228d6e6a81e0b37efb074e59cc8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "3329d62a7707ee679004834620f4ebaffeff3285c9d0add0ecff4deccedb4c0b",
       "plan.md": "40d00be03e6658d86cb2d0f7813037cdf3f564aa223a7e7fade2f0acc2d38c31",
-      "tasks.md": "61033003c71dc21d9e4726890bde5a7985121f43eccb2a3fdb88a5a6349eb540",
+      "tasks.md": "84e076bbaf8e5b360a6ea577bf2ce8b7717887384f857a07b4faa7c820fb6c1c",
       "decision-record.md": "805a731548d580a7347541575febd2cf11c02df14a8040bac12e9a6da40dd279",
-      "implementation-summary.md": "be13bd08e63ff4844a1aba58f00c1755b7742f2c145160da3d6f98c6aca4207c"
+      "implementation-summary.md": "87d1204e399ec8280dd57cf027366cc81b3a4256c87d62b05caefc8ccbabcf2a",
+      "research/research.md": "94ac9030ed6cf27d75303c49076cb799b972959f5a2c889a787d1afdb085dcba"
     },
     "last_active_at": null
   }

@@ -53,11 +53,11 @@ Every command runs from the repository root. Export the variables once: `P=specs
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Synthesis and Review
 
-- [ ] T007 Dispatch the synthesis (`$R/research.md`) as `plan.md` section 3 Synthesis brief says, a Claude agent with `subagent_type: opus-medium` and `effort: medium`. Under `## How It Was Delivered` in `implementation-summary.md`, add a `### Dispatches` table with the header `| Step | Agent | Model | Effort | Returned |` and a `synthesis` row naming `opus-medium`, `opus` and `medium`. Verify: `ls $R/research.md` exits 0, and `rg -c '^\| synthesis \| [^|]+ \| opus \| medium \|' $C/implementation-summary.md` prints `1`.
-- [ ] T008 Check the ranked table (`$R/research.md`). Verify: `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' $R/research.md` prints `1`, `rg -c '^\| PF-[0-9]{2} \|([^|]*[^| ][^|]*\|){6}$' $R/research.md` prints the same number of at least `1` as `rg -c '^\| PF-[0-9]{2} \|' $R/research.md`, and `rg -c '^\| PF-[0-9]{2} \|[^|]+\| (runtime|jobs|screen|suites) \| [HML][a-z]+ \| [SML] \|' $R/research.md` and `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){4}[^|]*remeasure' $R/research.md` each print the row count.
-- [ ] T009 [P] Check the exclusions (`$R/research.md`). Verify: `rg -c --include-zero -i '^\| PF-[0-9]{2} \|.*(desktop app|skip list|browser computer|starts? another bot|queues? another bot|schedules? another bot|answers? another bot|bot-to-bot)' $R/research.md` prints `0`.
-- [ ] T010 Dispatch the fresh Fable 5.2 medium review (`$R/peer-review.md`) as `plan.md` section 3 Review brief says, a Claude agent with `model: fable` and `effort: medium`, and add the `review` row to `### Dispatches`, naming `fable-medium`, `fable` and `medium`. Verify: `rg -c -e '^Verdict: PASS$' -e '^Verdict: REVISE$' $R/peer-review.md` prints `1`, `rg -c '^\| review \| (opus-high \| opus \| high|fable-medium \| fable \| medium) \|' $C/implementation-summary.md` prints `1`, and on `Verdict: PASS`, `rg -c '^Final verdict: PASS$' $R/peer-review.md` prints `1`.
-- [ ] T011 On `Verdict: REVISE` only, run one revision pass by an Opus 5.5 medium agent (`subagent_type: opus-medium` and `effort: medium`) and one re-check by a fresh Fable 5.2 medium agent (`$R/research.md`, `$R/peer-review.md`), and add the `revision` and `re-check` rows to `### Dispatches`. No second revision runs without the operator. Verify: `rg -c '^Final verdict: PASS$' $R/peer-review.md` prints `1` and `rg -c '^Final verdict: ' $R/peer-review.md` prints `1`. A `Final verdict: FAIL` holds this phase for the operator.
+- [x] T007 Dispatch the synthesis (`$R/research.md`) as `plan.md` section 3 Synthesis brief says, a Claude agent with `subagent_type: opus-medium` and `effort: medium`. Under `## How It Was Delivered` in `implementation-summary.md`, add a `### Dispatches` table with the header `| Step | Agent | Model | Effort | Returned |` and a `synthesis` row naming `opus-medium`, `opus` and `medium`. Verify: `ls $R/research.md` exits 0, and `rg -c '^\| synthesis \| [^|]+ \| opus \| medium \|' $C/implementation-summary.md` prints `1`.
+- [x] T008 Check the ranked table (`$R/research.md`). Verify: `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' $R/research.md` prints `1`, `rg -c '^\| PF-[0-9]{2} \|([^|]*[^| ][^|]*\|){6}$' $R/research.md` prints the same number of at least `1` as `rg -c '^\| PF-[0-9]{2} \|' $R/research.md`, and `rg -c '^\| PF-[0-9]{2} \|[^|]+\| (runtime|jobs|screen|suites) \| [HML][a-z]+ \| [SML] \|' $R/research.md` and `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){4}[^|]*remeasure' $R/research.md` each print the row count.
+- [x] T009 [P] Check the exclusions (`$R/research.md`). Verify: `rg -c --include-zero -i '^\| PF-[0-9]{2} \|.*(desktop app|skip list|browser computer|starts? another bot|queues? another bot|schedules? another bot|answers? another bot|bot-to-bot)' $R/research.md` prints `0`.
+- [x] T010 Dispatch the fresh Fable 5.2 medium review (`$R/peer-review.md`) as `plan.md` section 3 Review brief says, a Claude agent with `model: fable` and `effort: medium`, and add the `review` row to `### Dispatches`, naming `fable-medium`, `fable` and `medium`. Verify: `rg -c -e '^Verdict: PASS$' -e '^Verdict: REVISE$' $R/peer-review.md` prints `1`, `rg -c '^\| review \| (opus-high \| opus \| high|fable-medium \| fable \| medium) \|' $C/implementation-summary.md` prints `1`, and on `Verdict: PASS`, `rg -c '^Final verdict: PASS$' $R/peer-review.md` prints `1`.
+- [x] T011 On `Verdict: REVISE` only, run one revision pass by an Opus 5.5 medium agent (`subagent_type: opus-medium` and `effort: medium`) and one re-check by a fresh Fable 5.2 medium agent (`$R/research.md`, `$R/peer-review.md`), and add the `revision` and `re-check` rows to `### Dispatches`. No second revision runs without the operator. Verify: `rg -c '^Final verdict: PASS$' $R/peer-review.md` prints `1` and `rg -c '^Final verdict: ' $R/peer-review.md` prints `1`. A `Final verdict: FAIL` holds this phase for the operator.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -115,8 +115,8 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 ## Pre-Implementation
 
 - [x] CHK-001 [P0] T001 printed `13 1` and 001's acceptance file holds no `Unmet` row
-- [ ] CHK-002 [P0] T004's checks passed before the re-measure
-- [ ] CHK-003 [P1] T002's two probes passed
+- [x] CHK-002 [P0] T004's checks passed before the re-measure
+- [x] CHK-003 [P1] T002's two probes passed
 - [x] CHK-004 [P1] T003's `ls $R` exited 1 (observed on 2026-12-02)
 <!-- /ANCHOR:pre-impl -->
 
@@ -135,11 +135,11 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 ## Testing Checklist
 
 - [ ] CHK-020 [P0] Every acceptance row reads `Met`
-- [ ] CHK-021 [P0] T006's `diff` prints nothing and its two counts are equal
-- [ ] CHK-022 [P0] T007 and T010 each found their Dispatches row
-- [ ] CHK-023 [P0] T011 printed `1` for both verdict commands
-- [ ] CHK-024 [P1] T008's counts are equal
-- [ ] CHK-025 [P1] T009 printed `0`
+- [x] CHK-021 [P0] T006's `diff` prints nothing and its two counts are equal
+- [x] CHK-022 [P0] T007 and T010 each found their Dispatches row
+- [x] CHK-023 [P0] T011 printed `1` for both verdict commands
+- [x] CHK-024 [P1] T008's counts are equal
+- [x] CHK-025 [P1] T009 printed `0`
 - [ ] CHK-026 [P0] T012 printed `2` and `1`
 <!-- /ANCHOR:testing -->
 
@@ -157,7 +157,7 @@ N/A: this phase fixes no finding.
 ## Security
 
 - [ ] CHK-030 [P0] No key or token sits in `$C`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $C` prints nothing
-- [ ] CHK-031 [P1] The reviewer wrote only `$R/peer-review.md`
+- [x] CHK-031 [P1] The reviewer wrote only `$R/peer-review.md`
 <!-- /ANCHOR:security -->
 
 ---
