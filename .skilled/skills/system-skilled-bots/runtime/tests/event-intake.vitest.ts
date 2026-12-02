@@ -859,6 +859,28 @@ describe('WF-17 poll reconcile shares one key with the webhook', () => {
     expect(inbox(w)).toHaveLength(1);
   });
 
+  it('releases the status-entry marker when the enqueue returns a refusal', () => {
+    const w = reconcileWorld();
+    const body = fixture('clickup-task-status.json');
+    const inboxDir = queueFolders(w.stateRoot, IDENTITY).inbox;
+
+    // A read-only inbox lets the temp write and both markers land, so the refusal comes from the final rename and not from a throw.
+    chmodSync(inboxDir, 0o500);
+    try {
+      const refused = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+      expect(refused).toEqual({ status: 500, body: { ok: false, reason: 'intake-enqueue-failed' } });
+    } finally {
+      chmodSync(inboxDir, 0o700);
+    }
+
+    expect(readdirSync(queueFolders(w.stateRoot, IDENTITY).seen)).toHaveLength(1);
+    expect(reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY])).toEqual({
+      ok: true,
+      value: [{ botId: 'reconcile-bot', eventId: 'status:1vj37mc:1642734631523', outcome: 'enqueued', requestId: expect.any(String) }],
+    });
+    expect(inbox(w)).toHaveLength(1);
+  });
+
   it('reconciles only a bot that declares a cron start beside its event start', () => {
     const w = eventWorld();
 
