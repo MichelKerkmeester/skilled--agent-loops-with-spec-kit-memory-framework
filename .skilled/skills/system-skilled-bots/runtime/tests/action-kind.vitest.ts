@@ -192,6 +192,8 @@ describe('the words alone', () => {
     expect(mentionedKinds('Post the announcement to the blog?')).toEqual(['post']);
     expect(mentionedKinds('Pay the shipping invoice?')).toEqual(['pay']);
     expect(mentionedKinds('Pay the invoice and ship the order?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('add 12 more people')).toEqual(['share']);
+    expect(mentionedKinds('Send the summary and grant "read" access to the vendor?')).toEqual(['send', 'share']);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });

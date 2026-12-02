@@ -87,8 +87,12 @@ const MENTION_PREFIX = '(?:(?:re|un|pre|over|under|auto|cross|non|micro|mis|co|u
 /** A stem shorter than this reads only as its whole word plus an ending, so `pay` never reads `payload`. */
 const PREFIX_STEM_MIN = 4;
 
-/** What may come between the words of a phrase entry: one space or hyphen, or up to two whole words, so `grant them access` reads as `grant access`. */
-const PHRASE_GAP = '[ -](?:[a-z]+[ -]){0,2}';
+/**
+ * What may come between the words of a phrase entry: one space or hyphen, or up
+ * to two whole words, a word being any run without a space or hyphen, so `grant
+ * them access`, `add 3 people` and `grant John's team access` read as the phrase.
+ */
+const PHRASE_GAP = '[ -](?:[^ -]+[ -]){0,2}';
 
 /**
  * Build the mention form of one word of an entry. The stem is the word less a
