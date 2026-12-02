@@ -71,6 +71,15 @@ export const CHANNEL_NO = 'operator said no';
 /** The detail an offer records when the operator said later, so this run goes on and the channel stays open. */
 export const CHANNEL_LATER = 'later';
 
+/** The detail the cargo step records when the operator said no to brew install rust, so the check stops counting it. */
+export const CARGO_NO = 'operator said no to brew install rust';
+
+/** The detail the cargo step records on a host with neither cargo nor brew, so the check stops counting it. */
+export const CARGO_NONE = 'no cargo and no brew';
+
+/** The reason the screen step records when the operator said no to the build. */
+export const SCREEN_NO = 'operator said no to the build';
+
 /**
  * The channel walk each offer hands its yes to, so a test counts the calls
  * instead of linking a chat.
@@ -795,13 +804,32 @@ function commitTriggerStep(options: FirstRunOptions): SetupStep {
 }
 
 /**
+ * The screen's skip detail: why the build was left and the one command that builds it later.
+ *
+ * @param reason - Why the screen was not built.
+ * @param build - The cargo command that builds it.
+ * @returns The detail the record and the check print.
+ */
+export function screenLater(reason: string, build: string): string {
+  return `${reason}; build it later with ${build}`;
+}
+
+/** The first-run entry the record holds for one step, else undefined when the record or the entry is absent. */
+function recordedStep(options: FirstRunOptions, id: string): { state: StepState; detail: string | null } | undefined {
+  const record = readSetupRecord(options.stateRoot, options.identity);
+  return record.ok ? record.value.scopes[FIRST_RUN_SCOPE]?.steps[id] : undefined;
+}
+
+/**
  * The cargo a screen build runs, installed on its own so the build cannot lose
  * the undo.
  *
  * The brew undo is recorded the moment brew succeeds, so a build that fails
  * afterwards cannot lose it, and a cargo that was on the machine before setup
  * records no undo, so --remove never uninstalls it. A vendored tree ships no
- * crate, so the step reads skipped there and never asks.
+ * crate, so the step reads skipped there and never asks. A declined brew
+ * install or a host with neither cargo nor brew records the step skipped, so
+ * the run goes on and the check stops counting it.
  */
 function cargoToolStep(options: FirstRunOptions): SetupStep {
   const manifest = join(options.skilledTree, '.skilled', 'crates', 'bots-tui', 'Cargo.toml');
@@ -817,9 +845,12 @@ function cargoToolStep(options: FirstRunOptions): SetupStep {
     },
     check: async () => {
       if (!existsSync(manifest)) return { state: 'skipped', detail: absent };
-      return findOnPath('cargo', options.host.env) === null
-        ? { state: 'missing', detail: null }
-        : { state: 'done', detail: null };
+      if (findOnPath('cargo', options.host.env) !== null) return { state: 'done', detail: null };
+      const entry = recordedStep(options, 'tool:cargo');
+      if (entry?.state === 'skipped' && (entry.detail === CARGO_NO || entry.detail === CARGO_NONE)) {
+        return { state: 'skipped', detail: entry.detail };
+      }
+      return { state: 'missing', detail: null };
     },
     apply: async () => {
       if (!existsSync(manifest)) return { state: 'skipped', detail: absent };
@@ -828,9 +859,9 @@ function cargoToolStep(options: FirstRunOptions): SetupStep {
       const plan = installPlan(HOST_TOOLS.cargo, options.host.env);
       if (plan.kind === 'manual') {
         options.io.out(plan.line);
-        return { state: 'manual', detail: plan.line };
+        return { state: 'skipped', detail: CARGO_NONE };
       }
-      if (!(await options.io.confirm([plan.command]))) return { state: 'waiting', detail: 'setup-waiting' };
+      if (!(await options.io.confirm([plan.command]))) return { state: 'skipped', detail: CARGO_NO };
       const run = options.host.run(plan.argv);
       if (run.status !== 0) return { state: 'failed', detail: `${plan.command} exited ${String(run.status)}` };
       return { state: 'done', detail: null, undo: { kind: 'brew', tool: 'cargo' } };
@@ -844,7 +875,10 @@ function cargoToolStep(options: FirstRunOptions): SetupStep {
  * The tool step before it brings cargo, so this step only builds. The build
  * runs attached to the terminal because it takes minutes and prints its
  * progress, so the operator watches it instead of a silent wait. A vendored
- * tree ships no crate, so the step reads unavailable there and never asks.
+ * tree ships no crate, so the step reads unavailable there and never asks. The
+ * screen is optional, so a declined build or a cargo the operator left out
+ * records the step skipped with the command that builds it later, and the run
+ * goes on to the channels.
  */
 function screenStep(options: FirstRunOptions): SetupStep {
   const crate = join(options.skilledTree, '.skilled', 'crates', 'bots-tui');
@@ -859,14 +893,28 @@ function screenStep(options: FirstRunOptions): SetupStep {
     commands: () => (existsSync(manifest) ? [build] : []),
     check: async () => {
       if (!existsSync(manifest)) return { state: 'unavailable', detail: absent };
-      return existsSync(binary) ? { state: 'done', detail: null } : { state: 'missing', detail: null };
+      if (existsSync(binary)) return { state: 'done', detail: null };
+      const entry = recordedStep(options, 'screen');
+      if (
+        entry?.state === 'skipped' &&
+        [SCREEN_NO, CARGO_NO, CARGO_NONE].some((reason) => entry.detail === screenLater(reason, build))
+      ) {
+        return { state: 'skipped', detail: entry.detail };
+      }
+      return { state: 'missing', detail: null };
     },
     apply: async () => {
       if (!existsSync(manifest)) return { state: 'skipped', detail: absent };
 
       const cargo = findOnPath('cargo', options.host.env);
-      if (cargo === null) return { state: 'failed', detail: 'cargo is not on PATH' };
-      if (!(await options.io.confirm([build]))) return { state: 'waiting', detail: 'setup-waiting' };
+      if (cargo === null) {
+        const tool = recordedStep(options, 'tool:cargo');
+        if (tool?.state === 'skipped' && (tool.detail === CARGO_NO || tool.detail === CARGO_NONE)) {
+          return { state: 'skipped', detail: screenLater(tool.detail, build) };
+        }
+        return { state: 'failed', detail: 'cargo is not on PATH' };
+      }
+      if (!(await options.io.confirm([build]))) return { state: 'skipped', detail: screenLater(SCREEN_NO, build) };
 
       const status = options.io.runInteractive(argv(cargo));
       if (status !== 0) return { state: 'failed', detail: `cargo build exited ${String(status)}` };

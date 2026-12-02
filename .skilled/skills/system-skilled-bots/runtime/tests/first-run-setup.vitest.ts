@@ -17,6 +17,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { readDefinition } from '../lib/definition.js';
 import {
+  CARGO_NO,
+  CARGO_NONE,
   CHANNEL_NO,
   CONFIG_FILE,
   checkFirstRun,
@@ -29,6 +31,8 @@ import {
   planFirstRun,
   proposedIdentity,
   removeFirstRun,
+  SCREEN_NO,
+  screenLater,
   setupFirstRun,
   sha256,
 } from '../lib/first-run-setup.js';
@@ -768,12 +772,14 @@ describe('FS-07 the screen is built from source after a yes', () => {
     expect(unsettled.map((step) => step.id)).not.toContain('screen');
   });
 
-  it.each(['no', '', 'y'])('the answer %j spawns no build', async (answer) => {
+  it.each(['no', '', 'y'])('the answer %j spawns no build and the run goes on', async (answer) => {
     const bin = binWith('cargo');
     const tree = crateTree();
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
     const run = world({
       checkoutRoot: readyRepo('{kind: manual}'),
       answers: ['yes', answer],
+      replies: ['no', 'no', 'no', 'no'],
       skilledTree: tree,
       pathDirs: [bin],
     });
@@ -781,7 +787,19 @@ describe('FS-07 the screen is built from source after a yes', () => {
     const outcome = await setupFirstRun(run.options);
 
     expect(run.interactive).toEqual([]);
-    expect(outcome).toMatchObject({ step: 'screen' });
+    expect(outcome).toEqual({ kind: 'done' });
+    expect(run.asks).toContain('Set up telegram now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up slack now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up signal now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up whatsapp now? yes, no or later [later]: ');
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps.screen).toMatchObject({
+      state: 'skipped',
+      detail: screenLater(SCREEN_NO, build),
+    });
   });
 
   it('missing cargo plans brew install rust and records its undo at once', async () => {
@@ -834,23 +852,37 @@ describe('FS-07 the screen is built from source after a yes', () => {
     expect(run.runs).toEqual([]);
   });
 
-  it('brew install rust waits for its own yes', async () => {
+  it('a declined brew install rust skips the screen and the run goes on', async () => {
     const bin = binWith('brew');
     const tree = crateTree();
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
     const run = world({
       checkoutRoot: readyRepo('{kind: manual}'),
       answers: ['yes', 'no'],
+      replies: ['no', 'no', 'no', 'no'],
       skilledTree: tree,
       pathDirs: [bin],
     });
 
     const outcome = await setupFirstRun(run.options);
 
-    // The install is its own question, so a declined brew leaves the tool step waiting rather than the build.
+    // The install is its own question, so a declined brew leaves the screen to the one command that builds it later.
     expect(run.runs).toEqual([]);
     expect(run.interactive).toEqual([]);
-    expect(outcome).toMatchObject({ kind: 'waiting', step: 'tool:cargo' });
     expect(run.confirms).toContainEqual(['brew install rust']);
+    expect(outcome).toEqual({ kind: 'done' });
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['tool:cargo']).toMatchObject({
+      state: 'skipped',
+      detail: CARGO_NO,
+    });
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps.screen).toMatchObject({
+      state: 'skipped',
+      detail: screenLater(CARGO_NO, build),
+    });
   });
 
   it('a tree with no crate leaves nothing open once the channels are answered', async () => {
@@ -872,9 +904,11 @@ describe('FS-07 the screen is built from source after a yes', () => {
 
   it('with neither cargo nor brew the tool step prints the manual line', async () => {
     const tree = crateTree();
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
     const run = world({
       checkoutRoot: readyRepo('{kind: manual}'),
       answers: ['yes'],
+      replies: ['no', 'no', 'no', 'no'],
       skilledTree: tree,
       pathDirs: [binWith()],
     });
@@ -887,7 +921,90 @@ describe('FS-07 the screen is built from source after a yes', () => {
     const record = readSetupRecord(run.options.stateRoot, run.options.identity);
     expect(record.ok).toBe(true);
     if (!record.ok) return;
-    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['tool:cargo']?.state).toBe('manual');
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['tool:cargo']).toMatchObject({
+      state: 'skipped',
+      detail: CARGO_NONE,
+    });
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps.screen).toMatchObject({
+      state: 'skipped',
+      detail: screenLater(CARGO_NONE, build),
+    });
+  });
+
+  it('a declined build still asks every channel and the check then reads exit 0', async () => {
+    const bin = binWith('cargo');
+    const tree = crateTree();
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
+    const checkout = readyRepo('{kind: manual}');
+    const run = world({
+      checkoutRoot: checkout,
+      answers: ['yes', 'no'],
+      replies: ['no', 'no', 'no', 'no'],
+      skilledTree: tree,
+      pathDirs: [bin],
+    });
+
+    await setupFirstRun(run.options);
+
+    expect(run.asks).toContain('Set up telegram now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up slack now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up signal now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up whatsapp now? yes, no or later [later]: ');
+    expect(run.interactive).toEqual([]);
+
+    const fresh = world({ checkoutRoot: checkout, stateRoot: run.options.stateRoot, skilledTree: tree, pathDirs: [bin] });
+    fresh.installed.add('drain');
+    const checked = await checkFirstRun(fresh.options);
+
+    // A declined build is the operator's answer, so the check still prints the one line that builds the screen later.
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.exit).toBe(0);
+    expect(checked.value.document.next).toBeNull();
+    expect(checked.value.document.steps.find((step) => step.id === 'screen')).toMatchObject({
+      state: 'skipped',
+      detail: screenLater(SCREEN_NO, build),
+    });
+  });
+
+  it('with neither cargo nor brew every channel is still asked and the check then reads exit 0', async () => {
+    const empty = binWith();
+    const tree = crateTree();
+    const build = `cargo build --release --locked --manifest-path ${join(tree, '.skilled/crates/bots-tui/Cargo.toml')}`;
+    const checkout = readyRepo('{kind: manual}');
+    const run = world({
+      checkoutRoot: checkout,
+      answers: ['yes'],
+      replies: ['no', 'no', 'no', 'no'],
+      skilledTree: tree,
+      pathDirs: [empty],
+    });
+
+    await setupFirstRun(run.options);
+
+    expect(run.asks).toContain('Set up telegram now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up slack now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up signal now? yes, no or later [later]: ');
+    expect(run.asks).toContain('Set up whatsapp now? yes, no or later [later]: ');
+    expect(run.runs).toEqual([]);
+
+    const fresh = world({
+      checkoutRoot: checkout,
+      stateRoot: run.options.stateRoot,
+      skilledTree: tree,
+      pathDirs: [empty],
+    });
+    fresh.installed.add('drain');
+    const checked = await checkFirstRun(fresh.options);
+
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.exit).toBe(0);
+    expect(checked.value.document.next).toBeNull();
+    expect(checked.value.document.steps.find((step) => step.id === 'screen')).toMatchObject({
+      state: 'skipped',
+      detail: screenLater(CARGO_NONE, build),
+    });
   });
 
   it('a failed brew install records no undo', async () => {
