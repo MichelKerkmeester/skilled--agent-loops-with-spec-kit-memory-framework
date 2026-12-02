@@ -2,8 +2,8 @@
 [2m────────[0m[1m━━━━━━━━━━[0m[2m─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
  [2mBots[0m  [2m4[0m                       [2m│[0m [1mActivity[0m  [2m2 need you · 1 working · 1 failed[0m       [2m╭─ [0m[1m[H] hello[0m [2m──────────────────────────────────────────╮[0m 
                                [2m│[0m                                                   [2m│[0m [1m● 1 needs you[0m                                        [2m│[0m 
- [1m[A][0m archive            [2m6d ago[0m [2m│[0m [2mNeeds you[0m  [2m2[0m                                      [2m│[0m                                                      [2m│[0m 
-     [2mIdle[0m                      [2m│[0m [1m❯[0m [1m●[0m [1mhello[0m                                 [2m6d ago[0m  [2m│[0m [2mNeeds you  1[0m                                         [2m│[0m 
+ [1m[A][0m archive                   [2m│[0m [2mNeeds you[0m  [2m2[0m                                      [2m│[0m                                                      [2m│[0m 
+     [2mLast run ended 6d ago[0m     [2m│[0m [1m❯[0m [1m●[0m [1mhello[0m                                 [2m6d ago[0m  [2m│[0m [2mNeeds you  1[0m                                         [2m│[0m 
                                [2m│[0m     [2mShip the release?[0m                             [2m│[0m [1m● Ship the release?[0m                                  [2m│[0m 
  [1m[D][0m digest             [2m6d ago[0m [2m│[0m   [1m●[0m digest                                [2m6d ago[0m  [2m│[0m   [2mWants your approval · Alt+2 → inbox[0m                [2m│[0m 
      [1m●[0m [2mWhich channel?[0m          [2m│[0m     [2mWhich channel?[0m                                [2m│[0m                                                      [2m│[0m 
@@ -11,7 +11,7 @@
 [1m▌[H][0m [1mhello[0m              [2m6d ago[0m [2m│[0m [2mWorking[0m  [2m1[0m                                        [2m│[0m [2mstate     [0mneeds you                                  [2m│[0m 
 [1m▌[0m    [1m●[0m [2mShip the release?[0m       [2m│[0m   ◑ nightly-report                           [2mnow[0m  [2m│[0m [2mwhen      [0m6d ago  [2m2026-11-25T21:12:04Z[0m               [2m│[0m 
                                [2m│[0m                                                   [2m│[0m [2mactor     [0mada                                        [2m│[0m 
- [1m[N][0m nightly-report     [2m6d ago[0m [2m│[0m [2mScheduled[0m  [2m2[0m                                      [2m│[0m [2midentity  [0mskilled-scratch/hello                      [2m│[0m 
+ [1m[N][0m nightly-report        [2mnow[0m [2m│[0m [2mScheduled[0m  [2m2[0m                                      [2m│[0m [2midentity  [0mskilled-scratch/hello                      [2m│[0m 
      ◑ [2mWorking[0m                 [2m│[0m   [2m◌[0m digest                                [2m6d ago[0m  [2m│[0m [2mrun       [0m20261125T211204Z-7c1e9a40                  [2m│[0m 
                                [2m│[0m   [2m◌[0m nightly-report                        [2m6d ago[0m  [2m│[0m                                                      [2m│[0m 
                                [2m│[0m                                                   [2m│[0m [2mActivity  1[0m                                          [2m│[0m 

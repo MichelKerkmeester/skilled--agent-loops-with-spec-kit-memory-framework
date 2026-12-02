@@ -2,8 +2,8 @@
 ─────────────────────━━━━━━━━━━┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots  4                       │ Inbox  2 need you · 1 expired                                                                              
                                │                                                                                                            
-  A  archive            6d ago │ Permission needed  1                                                                                       
-     Idle                      │ ❯ ● Ship the release?                     6d ago                                                           
+  A  archive                   │ Permission needed  1                                                                                       
+     Last run ended 6d ago     │ ❯ ● Ship the release?                     6d ago                                                           
                                │      H  hello                                                                                              
   D  digest             6d ago │                                                                                                            
      ● Which channel?          │ Waiting for you  1                                                                                         
@@ -11,8 +11,8 @@
 ▌ H  hello              6d ago │      D  digest                                                                                             
 ▌    ● Ship the release?       │                                                                                                            
                                │ Expired  1                                                                                                 
-  N  nightly-report     6d ago │     Delete the old runs?                  6d ago                                                           
-     ◑ Working                 │     archive                                                                                                
+  N  nightly-report            │     Delete the old runs?                  6d ago                                                           
+     ✗ Last run failed 6d ago  │     archive                                                                                                
                                │                                                                                                            
                                │     Expired items stay listed and cannot be                                                                
                                │     answered.                                                                                              

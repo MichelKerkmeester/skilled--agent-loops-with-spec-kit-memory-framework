@@ -11,7 +11,7 @@
  │ decision · expires 2026-11-26T21:12:04Z  │ 
  │ Enter answers it.                        │ 
  ╰──────────────────────────────────────────╯ 
- 1 working · read 0s ago                      
+ Activity read 2m ago                         
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select     
  ? help · Ctrl+C exit · Ctrl+D exit           
 cursor 0 0 0

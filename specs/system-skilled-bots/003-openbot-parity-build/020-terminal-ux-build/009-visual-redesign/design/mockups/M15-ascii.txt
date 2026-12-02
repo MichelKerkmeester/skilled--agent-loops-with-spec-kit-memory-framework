@@ -2,8 +2,8 @@
 --------==========-------------+------------------------------------------------------------------------------------------------------------
  Bots  4                       | Activity  2 need you - 1 working - 1 failed       +- [H] hello ------------------------------------------+ 
                                |                                                   | ! 1 needs you                                        | 
- [A] archive            6d ago | Needs you  2                                      |                                                      | 
-     Idle                      | > ! hello                                 6d ago  | Needs you  1                                         | 
+ [A] archive                   | Needs you  2                                      |                                                      | 
+     Last run ended 6d ago     | > ! hello                                 6d ago  | Needs you  1                                         | 
                                |     Ship the release?                             | ! Ship the release?                                  | 
  [D] digest             6d ago |   ! digest                                6d ago  |   Wants your approval - Alt+2 > inbox                | 
      ! Which channel?          |     Which channel?                                |                                                      | 
@@ -11,7 +11,7 @@
 |[H] hello              6d ago | Working  1                                        | state     needs you                                  | 
 |    ! Ship the release?       |   * nightly-report                           now  | when      6d ago  2026-11-25T21:12:04Z               | 
                                |                                                   | actor     ada                                        | 
- [N] nightly-report     6d ago | Scheduled  2                                      | identity  skilled-scratch/hello                      | 
+ [N] nightly-report        now | Scheduled  2                                      | identity  skilled-scratch/hello                      | 
      * Working                 |   o digest                                6d ago  | run       20261125T211204Z-7c1e9a40                  | 
                                |   o nightly-report                        6d ago  |                                                      | 
                                |                                                   | Activity  1                                          | 

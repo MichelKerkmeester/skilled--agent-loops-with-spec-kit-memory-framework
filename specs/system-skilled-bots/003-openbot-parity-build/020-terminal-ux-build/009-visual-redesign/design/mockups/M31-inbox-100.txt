@@ -1,31 +1,31 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                       4 bots 
 ─────────────────────━━━━━━━━━━━────────────────────────────────────────────────────────────────────
- Inbox  2 need you · 1 expired                                                                      
-                                                                                                    
- Permission needed  1                                                                               
- ❯ ● Ship the release?                                                                       6d ago 
-      H  hello                                                                                      
-                                                                                                    
- Waiting for you  1                                                                                 
-   ● Which channel?                                                                          6d ago 
-      D  digest                                                                                     
-                                                                                                    
- Expired  1                                                                                         
-     Delete the old runs?                                                                    6d ago 
+ Inbox  2 need you · 1 expired                       ╭─  H  hello ────────────────────────────────╮ 
+                                                     │ Wants your approval                        │ 
+ Permission needed  1                                │                                            │ 
+ ❯ ● Ship the release?                      6d ago   │ Ship the release?                          │ 
+      H  hello                                       │                                            │ 
+                                                     │ kind      decision                         │ 
+ Waiting for you  1                                  │ asked     6d ago  2026-11-25T21:12:04Z     │ 
+   ● Which channel?                         6d ago   │ expires   2026-11-26T21:12:04Z             │ 
+      D  digest                                      │ item      20261125T211204Z-7c1e9a40        │ 
+                                                     │                                            │ 
+ Expired  1                                          │ Enter answers it.                          │ 
+     Delete the old runs?                   6d ago   ╰────────────────────────────────────────────╯ 
      archive                                                                                        
                                                                                                     
-     Expired items stay listed and cannot be answered.                                              
+     Expired items stay listed and cannot be                                                        
+     answered.                                                                                      
                                                                                                     
- ╭─  H  hello ────────────────────────────────────────────────────────────────────────────────────╮ 
- │ Wants your approval                                                                            │ 
- │                                                                                                │ 
- │ Ship the release?                                                                              │ 
- │                                                                                                │ 
- │ asked     6d ago  2026-11-25T21:12:04Z                                                         │ 
- │ expires   2026-11-26T21:12:04Z                                                                 │ 
- │ Enter answers it.                                                                              │ 
- ╰────────────────────────────────────────────────────────────────────────────────────────────────╯ 
- 1 working · read 0s ago                                                                            
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+ Activity read 2m ago                                                                               
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open                             
  / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                    
 cursor 0 0 0

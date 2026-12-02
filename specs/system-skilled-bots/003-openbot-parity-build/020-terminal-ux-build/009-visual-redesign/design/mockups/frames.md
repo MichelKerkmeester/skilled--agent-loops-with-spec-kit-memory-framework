@@ -10,8 +10,8 @@ Orca: Sidebar bot row: picture, name and age on one line, its newest line under 
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{t| H } {b|hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {q|● }{b|1 needs you}                                        {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {t| A } archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {q|● }{b|Ship the release?}                                  {m|│}
  {t| D } digest             {m|6d ago} {m|│}   {q|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {q|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -19,7 +19,7 @@ Orca: Sidebar bot row: picture, name and age on one line, its newest line under 
 {b|▌}{t| H } {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {q|●} {m|Ship the release?}       {m|│}   {w|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {t| N } nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      {w|◑} {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -58,8 +58,8 @@ Orca: Needs you group: approvals first, then questions, a glyph and the ask on o
 {m|─────────────────────}{b|━━━━━━━━━━}{m|┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Inbox}  {m|2 need you · 1 expired}                     {m|╭─ }{t| H } {b|hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {m|Wants your approval}                                  {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Permission needed}  {m|1}                              {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {q|●} {b|Ship the release?}                     {m|6d ago}  {m|│} {b|Ship the release?}                                    {m|│}
+ {t| A } archive                   {m|│} {m|Permission needed}  {m|1}                              {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {q|●} {b|Ship the release?}                     {m|6d ago}  {m|│} {b|Ship the release?}                                    {m|│}
                                {m|│}     {t| H } {m|hello}                                     {m|│}                                                      {m|│}
  {t| D } digest             {m|6d ago} {m|│}                                                   {m|│} {m|kind      }decision                                   {m|│}
      {q|●} {m|Which channel?}          {m|│} {m|Waiting for you}  {m|1}                                {m|│} {m|asked     }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
@@ -67,8 +67,8 @@ Orca: Needs you group: approvals first, then questions, a glyph and the ask on o
 {b|▌}{t| H } {b|hello}              {m|6d ago} {m|│}     {t| D } {m|digest}                                    {m|│} {m|item      }20261125T211204Z-7c1e9a40                  {m|│}
 {b|▌}    {q|●} {m|Ship the release?}       {m|│}                                                   {m|│}                                                      {m|│}
                                {m|│} {m|Expired}  {m|1}                                        {m|│} Enter {m|answers it.}                                    {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}     {m|Delete the old runs?}                  {m|6d ago}  {m|╰──────────────────────────────────────────────────────╯}
-     {w|◑} {m|Working}                 {m|│}     {m|archive}
+ {t| N } nightly-report            {m|│}     {m|Delete the old runs?}                  {m|6d ago}  {m|╰──────────────────────────────────────────────────────╯}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}     {m|archive}
                                {m|│}
                                {m|│}     {m|Expired items stay listed and cannot be}
                                {m|│}     {m|answered.}
@@ -91,7 +91,7 @@ Orca: Needs you group: approvals first, then questions, a glyph and the ask on o
                                {m|│}
                                {m|│}
                                {m|│}
- {m|1 working · read 0s ago}
+ {m|Activity read 2m ago}   
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page · }Enter {m|open}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -106,8 +106,8 @@ Orca: Needs you group: approvals first, then questions, a glyph and the ask on o
 {m|─────────────────────}{b|━━━━━━━━━━}{m|┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Inbox}  {m|2 need you · 1 expired}                     {m|╭─ }{t| D } {b|digest} {m|─────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {m|Waiting for your answer}                              {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Permission needed}  {m|1}                              {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│}   {q|●} Ship the release?                     {m|6d ago}  {m|│} {b|Which channel?}                                       {m|│}
+ {t| A } archive                   {m|│} {m|Permission needed}  {m|1}                              {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│}   {q|●} Ship the release?                     {m|6d ago}  {m|│} {b|Which channel?}                                       {m|│}
                                {m|│}     {t| H } {m|hello}                                     {m|│}                                                      {m|│}
 {b|▌}{t| D } {b|digest}             {m|6d ago} {m|│}                                                   {m|│} {m|1 }email                                              {m|│}
 {b|▌}    {q|●} {m|Which channel?}          {m|│} {m|Waiting for you}  {m|1}                                {m|│} {m|2 }chat                                               {m|│}
@@ -115,8 +115,8 @@ Orca: Needs you group: approvals first, then questions, a glyph and the ask on o
  {t| H } hello              {m|6d ago} {m|│}     {t| D } {m|digest}                                    {m|│} {m|kind      }choice                                     {m|│}
      {q|●} {m|Ship the release?}       {m|│}                                                   {m|│} {m|asked     }6d ago  {m|2026-11-25T21:05:04Z}               {m|│}
                                {m|│} {m|Expired}  {m|1}                                        {m|│} {m|expires   }2026-11-26T21:05:04Z                       {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}     {m|Delete the old runs?}                  {m|6d ago}  {m|│} {m|item      }20261125T210504Z-3f9d2b11                  {m|│}
-     {w|◑} {m|Working}                 {m|│}     {m|archive}                                       {m|│}                                                      {m|│}
+ {t| N } nightly-report            {m|│}     {m|Delete the old runs?}                  {m|6d ago}  {m|│} {m|item      }20261125T210504Z-3f9d2b11                  {m|│}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}     {m|archive}                                       {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} Enter {m|answers it.}                                    {m|│}
                                {m|│}     {m|Expired items stay listed and cannot be}       {m|╰──────────────────────────────────────────────────────╯}
                                {m|│}     {m|answered.}
@@ -139,7 +139,7 @@ Orca: Needs you group: approvals first, then questions, a glyph and the ask on o
                                {m|│}
                                {m|│}
                                {m|│}
- {m|1 working · read 0s ago}
+ {m|Activity read 2m ago}   
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page · }Enter {m|open}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -154,8 +154,8 @@ Orca: Upcoming: failed first, then running, then soonest, one line each with the
 {m|───────────────────────────────┬───}{b|━━━━━━━━━━}{m|───────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Routines}  {m|2 routines}                              {m|╭─ }{t| D } {b|digest} {m|─────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {m|what       }the morning digest                        {m|│}
- {t| A } archive            {m|6d ago} {m|│} {b|❯} {m|✓} {b|digest}                              {m|every 6h}  {m|│} {m|starts     }every 6h                                  {m|│}
-     {m|Idle}                      {m|│}     tell {m|· until }"the digest is sent"             {m|│} {m|does       }tell                                      {m|│}
+ {t| A } archive                   {m|│} {b|❯} {m|✓} {b|digest}                              {m|every 6h}  {m|│} {m|starts     }every 6h                                  {m|│}
+     {m|Last run ended 6d ago}     {m|│}     tell {m|· until }"the digest is sent"             {m|│} {m|does       }tell                                      {m|│}
                                {m|│}     {m|next 2026-12-01T00:15:00Z}                     {m|│} {m|until      }the digest is sent                        {m|│}
 {b|▌}{t| D } {b|digest}             {m|6d ago} {m|│}     {m|enabled · streak 0 · last completed}           {m|│} {m|until met  }-                                         {m|│}
 {b|▌}    {q|●} {m|Which channel?}          {m|│}                                                   {m|│} {m|streak     }0                                         {m|│}
@@ -163,8 +163,8 @@ Orca: Upcoming: failed first, then running, then soonest, one line each with the
  {t| H } hello              {m|6d ago} {m|│}     act {m|· until }"the report is filed"             {m|│} {m|last run   }20261130T181500Z-digest                   {m|│}
      {q|●} {m|Ship the release?}       {m|│}     {m|next 2026-12-01T02:00:00Z}                     {m|│}            {m|completed}                                 {m|│}
                                {m|│}     {m|enabled · streak 1 · last }{b|failed}              {m|│} {m|last fire  }2026-11-30T18:15:00Z on-time              {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}                                                   {m|│} {m|missed     }0                                         {m|│}
-     {w|◑} {m|Working}                 {m|│}                                                   {m|│} {m|switch     }enabled                                   {m|│}
+ {t| N } nightly-report            {m|│}                                                   {m|│} {m|missed     }0                                         {m|│}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}                                                   {m|│} {m|switch     }enabled                                   {m|│}
                                {m|│}                                                   {m|╰──────────────────────────────────────────────────────╯}
                                {m|│}
                                {m|│}
@@ -187,55 +187,55 @@ Orca: Upcoming: failed first, then running, then soonest, one line each with the
                                {m|│}
                                {m|│}
                                {m|│}
- {m|1 working · read 0s ago}                                                                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                                                                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M05 chat-reply
 
-Note: Chat with a reply at 140x40: the operator message in a muted bubble at the right edge, the reply plain under its mark, the folded ask above the composer and the composer at rest.
-Orca: Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)
+Note: Chat with a reply at 140x40: the transcript starts at the top of the pane, the operator message in a muted bubble at the right edge, the reply plain under its mark, the folded ask above the composer at the bottom. The card adds the bot's open ask and its last run to the chat fields.
+Orca: Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)
 
 ```frame id=M05 name=chat-reply cols=140 rows=40 before=27-chat-rows caret=none light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox }{b|(2)}   {m|3 Routines}   {m|4 }{b|Chat}
 {m|───────────────────────────────┬────────────────}{b|━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Chat}  {m|hello · 4 messages}                                    {m|╭─ }{t| H } {b|hello} {m|────────────────────────────────╮}
-                               {m|│}                                                             {m|│} {m|conversation  }hello                        {m|│}
- {t| A } archive            {m|6d ago} {m|│}                                                             {m|│} {m|default bot   }hello                        {m|│}
-     {m|Idle}                      {m|│}                                                             {m|│} {m|messages      }4                            {m|│}
-                               {m|│}                                                             {m|│} {m|last reply    }digest · 21:04               {m|│}
- {t| D } digest             {m|6d ago} {m|│}                                                             {m|│} {m|run           }20261125T210410Z-c2a81f3e    {m|│}
-     {q|●} {m|Which channel?}          {m|│}                                                             {m|│} {m|file          }conversations/hello.jsonl    {m|│}
+                               {m|│}                                                             {m|│} {q|● }{b|1 needs you}                              {m|│}
+ {t| A } archive                   {m|│}                  {m|╭─ }{b|ada }{m|→ hello  21:02} {m|──────────────────╮}  {m|│}                                            {m|│}
+     {m|Last run ended 6d ago}     {m|│}                  {m|│} what changed on main since yesterday? {m|│}  {m|│} {m|Needs you  1}                               {m|│}
+                               {m|│}                  {m|╰───────────────────────────────────────╯}  {m|│} {q|● }{b|Ship the release?}                        {m|│}
+ {t| D } digest             {m|6d ago} {m|│}                                                             {m|│}   {m|Wants your approval · Alt+2 → inbox}      {m|│}
+     {q|●} {m|Which channel?}          {m|│} {m|✓} {b|hello}  {m|21:03}                                              {m|│}                                            {m|│}
+                               {m|│}     Three merges: the lint fix, the changelog and the CI    {m|│} {m|This chat}                                  {m|│}
+{b|▌}{t| H } {b|hello}              {m|6d ago} {m|│}     cache bump.                                             {m|│} {m|conversation  }hello                        {m|│}
+{b|▌}    {q|●} {m|Ship the release?}       {m|│}                                                             {m|│} {m|default bot   }hello                        {m|│}
+                               {m|│}              {m|╭─ }{b|ada }{m|→ digest  21:04} {m|─────────────────────╮}  {m|│} {m|messages      }4                            {m|│}
+ {t| N } nightly-report            {m|│}              {m|│} @digest summarize the open review threads {m|│}  {m|│} {m|last reply    }digest · 21:04               {m|│}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}              {m|╰───────────────────────────────────────────╯}  {m|│} {m|run           }20261125T210410Z-c2a81f3e    {m|│}
+                               {m|│}                                                             {m|│} {m|file          }conversations/hello.jsonl    {m|│}
+                               {m|│} {m|✓} {b|digest}  {m|21:04}                                             {m|│}                                            {m|│}
+                               {m|│}     Two threads wait on you: the release notes and the      {m|│} {m|Last run}                                   {m|│}
+                               {m|│}     cache key.                                              {m|│} {m|when          }6d ago  {m|2026-11-25T21:12:04Z} {m|│}
+                               {m|│}                                                             {m|│} {m|reason        }awaiting-decision            {m|│}
                                {m|│}                                                             {m|╰────────────────────────────────────────────╯}
-{b|▌}{t| H } {b|hello}              {m|6d ago} {m|│}
-{b|▌}    {q|●} {m|Ship the release?}       {m|│}
-                               {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}
-     {w|◑} {m|Working}                 {m|│}
                                {m|│}
                                {m|│}
                                {m|│}
-                               {m|│}                  {m|╭─ }{b|ada }{m|→ hello  21:02} {m|──────────────────╮}
-                               {m|│}                  {m|│} what changed on main since yesterday? {m|│}
-                               {m|│}                  {m|╰───────────────────────────────────────╯}
                                {m|│}
-                               {m|│} {m|✓} {b|hello}  {m|21:03}
-                               {m|│}     Three merges: the lint fix, the changelog and the CI
-                               {m|│}     cache bump.
                                {m|│}
-                               {m|│}              {m|╭─ }{b|ada }{m|→ digest  21:04} {m|─────────────────────╮}
-                               {m|│}              {m|│} @digest summarize the open review threads {m|│}
-                               {m|│}              {m|╰───────────────────────────────────────────╯}
                                {m|│}
-                               {m|│} {m|✓} {b|digest}  {m|21:04}
-                               {m|│}     Two threads wait on you: the release notes and the
-                               {m|│}     cache key.
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
                                {m|│} {q|● }{m|hello asks: }Ship the release? {m|· Alt+2 → inbox}
                                {m|│} {m|╭─ hello} {m|────────────────────────────────────────────────╮}
                                {m|│} {m|│} {m|❯ Enter to type}                                        {m|│}
                                {m|│} {m|╰────────────────────────────────────────────────────────╯}
- {m|1 working · read 0s ago}                                                                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                                                                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ {m|scroll · }PgUp/PgDn {m|page · }Enter {m|type}
  {m|/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -250,8 +250,8 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
 {m|─────────────────────}{b|━━━━━━━━━━}{m|┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots  4                       │ Inbox  2 need you · 1 expired}
                                {m|│}
-  {m|A  archive            6d ago │ Permission needed  1}
-     {m|Idle                      │ ❯ ● Ship the release?                     6d ago}
+  {m|A  archive                   │ Permission needed  1}
+     {m|Last run ended 6d ago     │ ❯ ● Ship the release?                     6d ago}
                                {m|│      H  hello}
   {m|D  digest             6d ago │}
      {m|● Which channel?          │ Waiting for you  1}
@@ -259,8 +259,8 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
 {m|▌ H  hello              6d ago │      D  digest}
 {m|▌    ● Ship the release?       │}
                                {m|│ Expired  1}
-  {m|N  nightly-report     6d ago │     Delete the old runs?                  6d ago}
-     {m|◑ Working                 │     archive}
+  {m|N  nightly-report            │     Delete the old runs?                  6d ago}
+     {m|✗ Last run failed 6d ago  │     archive}
                                {m|│}
                                {m|│     Expired items stay listed and cannot be}
                                {m|│     answered.}
@@ -290,24 +290,12 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
 
 ### M07 first-run
 
-Note: First run at 140x40: the card names the next two commands and the tabs wait for a bot to be installed.
-Orca: First bot card: three mascots, Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)
+Note: First run at 140x40: the card centred in the body, the two next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list.
+Orca: Landing page: the card and its list centred in the window, each action beside its key (src/renderer/src/components/onboarding/landing/Landing.tsx:254-285 and landing-layout.tsx:36-55). First bot card: Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)
 
 ```frame id=M07 name=first-run cols=140 rows=40 before=16-first-run caret=none light=no
  {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox}   {m|3 Routines}   {m|4 Chat}                                                                                   {m|0 bots}
 {m|────────}{b|━━━━━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────}
- {m|╭─ }{b|Your AI teammate} {m|───────────────────────────────────────────────────────╮}
- {m|│} {b|No bot in this repository yet.}                                           {m|│}
- {m|│}                                                                          {m|│}
- {m|│} {m|✓}  bots CLI       {m|answered the status read}                               {m|│}
- {m|│} {m|◌}  status index   {m|not built yet}                                          {m|│}
- {m|│}                   {m|run  }{b|bots status --rebuild}                             {m|│}
- {m|│} {m|◌}  bot            {m|none installed}                                         {m|│}
- {m|│}                   {m|run  }{b|/bots:create  }{m|to write the first one}              {m|│}
- {m|│}                                                                          {m|│}
- {m|│} {b|bots setup }{m|sets up this repository and its first bot.}                    {m|│}
- {m|│} {m|The tabs fill in once a bot is installed.}                                {m|│}
- {m|╰──────────────────────────────────────────────────────────────────────────╯}
 
 
 
@@ -316,12 +304,24 @@ Orca: First bot card: three mascots, Your AI teammate and one button (src/render
 
 
 
+                                {m|╭─ }{b|Your AI teammate} {m|───────────────────────────────────────────────────────╮}
+                                {m|│} {b|No bot in this repository yet.}                                           {m|│}
+                                {m|│}                                                                          {m|│}
+                                {m|│} {m|✓}  bots CLI       {m|answered the status read}                               {m|│}
+                                {m|│} {m|◌}  status index   {m|not built yet}                                          {m|│}
+                                {m|│}                   {m|run  }{b|bots status --rebuild}                             {m|│}
+                                {m|│} {m|◌}  bot            {m|none installed}                                         {m|│}
+                                {m|│}                   {m|run  }{b|/bots:create  }{m|to write the first one}              {m|│}
+                                {m|│}                                                                          {m|│}
+                                {m|│} {b|bots setup }{m|sets up this repository and its first bot.}                    {m|│}
+                                {m|╰──────────────────────────────────────────────────────────────────────────╯}
 
+                                  {m|The tabs fill in once a bot is installed.}
 
-
-
-
-
+                                  {m|1}  Activity   {m|A run appears here once a bot has run.}
+                                  {m|2}  Inbox      {m|A bot that needs an answer appears here.}
+                                  {m|3}  Routines   {m|What a bot does, when it starts and when it is done.}
+                                  {m|4}  Chat       {m|Write to a bot and read its reply.}
 
 
 
@@ -346,8 +346,8 @@ Orca: Empty list: one glyph, a title and a muted sentence, centred (src/renderer
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}
                                {m|│}
- {t| A } archive            {m|6d ago} {m|│}
-     {m|Idle}                      {m|│}
+ {t| A } archive                   {m|│}
+     {m|Last run ended 6d ago}     {m|│}
                                {m|│}
  {t| D } digest             {m|6d ago} {m|│}
      {q|●} {m|Which channel?}          {m|│}
@@ -355,8 +355,8 @@ Orca: Empty list: one glyph, a title and a muted sentence, centred (src/renderer
  {t| H } hello              {m|6d ago} {m|│}
      {q|●} {m|Ship the release?}       {m|│}
                                {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}                                                     {m|◌}
-     {f|✗} {m|Failed · error}          {m|│}
+ {t| N } nightly-report            {m|│}                                                     {m|◌}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}
                                {m|│}                                                {b|No items yet}
                                {m|│}                          {m|When a bot takes on something for you, it shows up here}
                                {m|│}                             {m|with what it is doing and what it needs from you.}
@@ -386,33 +386,33 @@ Orca: Empty list: one glyph, a title and a muted sentence, centred (src/renderer
 
 ### M09 narrow-100
 
-Note: Activity at 100x30: no sidebar, the list alone with its ages at column 64. The list and the card do not both fit, so no card draws.
+Note: Activity at 100x30: no sidebar, the list in 50 columns and the bot page of the selected row beside it in 46.
 Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)
 
 ```frame id=M09 name=narrow-100 cols=100 rows=30 before=74-narrow caret=none light=no
  {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox }{b|(2)}   {m|3 Routines}   {m|4 Chat}                                       {m|4 bots}
 {m|────────}{b|━━━━━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────}
- {b|Activity}  {m|2 need you · 1 working · 1 failed}
-
- {m|Needs you}  {m|2}
- {b|❯} {q|●} {b|hello}                                                 {m|6d ago}
-     {m|Ship the release?}
-   {q|●} digest                                                {m|6d ago}
-     {m|Which channel?}
- {m|Working}  {m|1}
-   {w|◑} nightly-report                                           {m|now}
- {m|Scheduled}  {m|2}
-   {m|◌} digest                                                {m|6d ago}
-   {m|◌} nightly-report                                        {m|6d ago}
- {m|Done}  {m|1}
-   {m|✓} hello                                                 {m|6d ago}
- {m|Stopped}  {m|1}
-   {m|⊘} archive                                               {m|6d ago}
- {m|Failed}  {m|1}
-   {f|✗} nightly-report                                        {m|6d ago}
+ {b|Activity}  {m|2 need you · 1 working · 1 failed}         {m|╭─ }{t| H } {b|hello} {m|────────────────────────────────╮}
+                                                     {m|│} {q|● }{b|1 needs you}                              {m|│}
+ {m|Needs you}  {m|2}                                        {m|│}                                            {m|│}
+ {b|❯} {q|●} {b|hello}                                  {m|6d ago}   {m|│} {m|Needs you  1}                               {m|│}
+     {m|Ship the release?}                               {m|│} {q|● }{b|Ship the release?}                        {m|│}
+   {q|●} digest                                 {m|6d ago}   {m|│}   {m|Wants your approval · Alt+2 → inbox}      {m|│}
+     {m|Which channel?}                                  {m|│}                                            {m|│}
+ {m|Working}  {m|1}                                          {m|│} {m|This run}                                   {m|│}
+   {w|◑} nightly-report                            {m|now}   {m|│} {m|state     }needs you                        {m|│}
+ {m|Scheduled}  {m|2}                                        {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}     {m|│}
+   {m|◌} digest                                 {m|6d ago}   {m|│} {m|actor     }ada                              {m|│}
+   {m|◌} nightly-report                         {m|6d ago}   {m|│} {m|identity  }skilled-scratch/hello            {m|│}
+ {m|Done}  {m|1}                                             {m|│} {m|run       }20261125T211204Z-7c1e9a40        {m|│}
+   {m|✓} hello                                  {m|6d ago}   {m|│}                                            {m|│}
+ {m|Stopped}  {m|1}                                          {m|│} {m|Activity  1}                                {m|│}
+   {m|⊘} archive                                {m|6d ago}   {m|│} {m|✓} Done                              {m|6d ago} {m|│}
+ {m|Failed}  {m|1}                                           {m|╰────────────────────────────────────────────╯}
+   {f|✗} nightly-report                         {m|6d ago}
  {m|Recurring}  {m|2}
-   {m|↻} digest                                              {m|every 6h}
-   {m|↻} nightly-report                                   {m|daily 02:00}
+   {m|↻} digest                               {m|every 6h}
+   {m|↻} nightly-report                    {m|daily 02:00}
 
 
 
@@ -440,7 +440,7 @@ Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile
 
 ### M11 inbox-empty
 
-Note: Empty Inbox at 140x40: the tab carries no count and the centred all clear line stands alone in the main pane.
+Note: Empty Inbox at 140x40: the tab carries no count and the centred all clear line stands alone in the main pane. Activity is not the open tab, so every sidebar line is a last result with its age and the status row gives the age of the Activity read.
 Orca: All clear line: Nothing needs you (src/renderer/src/components/bots/items/BotItemsAllClear.tsx:15)
 
 ```frame id=M11 name=inbox-empty cols=140 rows=40 before=09-inbox-empty caret=none light=no
@@ -448,17 +448,17 @@ Orca: All clear line: Nothing needs you (src/renderer/src/components/bots/items/
 {m|─────────────────────}{b|━━━━━━━}{m|───┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Inbox}
                                {m|│}
- {t| A } archive            {m|6d ago} {m|│}
-     {m|Idle}                      {m|│}
+ {t| A } archive                   {m|│}
+     {m|Last run ended 6d ago}     {m|│}
                                {m|│}
- {t| D } digest             {m|6d ago} {m|│}
-     {m|Idle}                      {m|│}
+ {t| D } digest                    {m|│}
+     {m|Last run ended 6d ago}     {m|│}
                                {m|│}
- {t| H } hello              {m|6d ago} {m|│}
-     {m|Idle}                      {m|│}
+ {t| H } hello                     {m|│}
+     {m|Last run ended 6d ago}     {m|│}
                                {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}                                                     {m|◌}
-     {f|✗} {m|Failed · error}          {m|│}
+ {t| N } nightly-report            {m|│}                                                     {m|◌}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}
                                {m|│}                                             {b|Nothing needs you}
                                {m|│}                                  {m|A bot that needs an answer appears here.}
                                {m|│}
@@ -481,55 +481,55 @@ Orca: All clear line: Nothing needs you (src/renderer/src/components/bots/items/
                                {m|│}
                                {m|│}
                                {m|│}
- {m|1 working · read 0s ago}
+ {m|Activity read 2m ago}   
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page · }Enter {m|open}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M12 chat-typing
 
-Note: Chat while typing at 140x40: the composer border and its title bright, the caret in the empty row and the placeholder one cell after it.
+Note: Chat while typing at 140x40: the composer border and its title bright, the caret in the empty row and the placeholder one cell after it, the transcript from the top of the pane.
 Orca: Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)
 
 ```frame id=M12 name=chat-typing cols=140 rows=40 before=32-chat-typing caret=37,35 light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox }{b|(2)}   {m|3 Routines}   {m|4 }{b|Chat}
 {m|───────────────────────────────┬────────────────}{b|━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Chat}  {m|hello · 4 messages}                                    {m|╭─ }{t| H } {b|hello} {m|────────────────────────────────╮}
-                               {m|│}                                                             {m|│} {m|conversation  }hello                        {m|│}
- {t| A } archive            {m|6d ago} {m|│}                                                             {m|│} {m|default bot   }hello                        {m|│}
-     {m|Idle}                      {m|│}                                                             {m|│} {m|messages      }4                            {m|│}
-                               {m|│}                                                             {m|│} {m|last reply    }digest · 21:04               {m|│}
- {t| D } digest             {m|6d ago} {m|│}                                                             {m|│} {m|run           }20261125T210410Z-c2a81f3e    {m|│}
-     {q|●} {m|Which channel?}          {m|│}                                                             {m|│} {m|file          }conversations/hello.jsonl    {m|│}
+                               {m|│}                                                             {m|│} {q|● }{b|1 needs you}                              {m|│}
+ {t| A } archive                   {m|│}                  {m|╭─ }{b|ada }{m|→ hello  21:02} {m|──────────────────╮}  {m|│}                                            {m|│}
+     {m|Last run ended 6d ago}     {m|│}                  {m|│} what changed on main since yesterday? {m|│}  {m|│} {m|Needs you  1}                               {m|│}
+                               {m|│}                  {m|╰───────────────────────────────────────╯}  {m|│} {q|● }{b|Ship the release?}                        {m|│}
+ {t| D } digest             {m|6d ago} {m|│}                                                             {m|│}   {m|Wants your approval · Alt+2 → inbox}      {m|│}
+     {q|●} {m|Which channel?}          {m|│} {m|✓} {b|hello}  {m|21:03}                                              {m|│}                                            {m|│}
+                               {m|│}     Three merges: the lint fix, the changelog and the CI    {m|│} {m|This chat}                                  {m|│}
+{b|▌}{t| H } {b|hello}              {m|6d ago} {m|│}     cache bump.                                             {m|│} {m|conversation  }hello                        {m|│}
+{b|▌}    {q|●} {m|Ship the release?}       {m|│}                                                             {m|│} {m|default bot   }hello                        {m|│}
+                               {m|│}              {m|╭─ }{b|ada }{m|→ digest  21:04} {m|─────────────────────╮}  {m|│} {m|messages      }4                            {m|│}
+ {t| N } nightly-report            {m|│}              {m|│} @digest summarize the open review threads {m|│}  {m|│} {m|last reply    }digest · 21:04               {m|│}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}              {m|╰───────────────────────────────────────────╯}  {m|│} {m|run           }20261125T210410Z-c2a81f3e    {m|│}
+                               {m|│}                                                             {m|│} {m|file          }conversations/hello.jsonl    {m|│}
+                               {m|│} {m|✓} {b|digest}  {m|21:04}                                             {m|│}                                            {m|│}
+                               {m|│}     Two threads wait on you: the release notes and the      {m|│} {m|Last run}                                   {m|│}
+                               {m|│}     cache key.                                              {m|│} {m|when          }6d ago  {m|2026-11-25T21:12:04Z} {m|│}
+                               {m|│}                                                             {m|│} {m|reason        }awaiting-decision            {m|│}
                                {m|│}                                                             {m|╰────────────────────────────────────────────╯}
-{b|▌}{t| H } {b|hello}              {m|6d ago} {m|│}
-{b|▌}    {q|●} {m|Ship the release?}       {m|│}
-                               {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}
-     {w|◑} {m|Working}                 {m|│}
                                {m|│}
                                {m|│}
                                {m|│}
-                               {m|│}                  {m|╭─ }{b|ada }{m|→ hello  21:02} {m|──────────────────╮}
-                               {m|│}                  {m|│} what changed on main since yesterday? {m|│}
-                               {m|│}                  {m|╰───────────────────────────────────────╯}
                                {m|│}
-                               {m|│} {m|✓} {b|hello}  {m|21:03}
-                               {m|│}     Three merges: the lint fix, the changelog and the CI
-                               {m|│}     cache bump.
                                {m|│}
-                               {m|│}              {m|╭─ }{b|ada }{m|→ digest  21:04} {m|─────────────────────╮}
-                               {m|│}              {m|│} @digest summarize the open review threads {m|│}
-                               {m|│}              {m|╰───────────────────────────────────────────╯}
                                {m|│}
-                               {m|│} {m|✓} {b|digest}  {m|21:04}
-                               {m|│}     Two threads wait on you: the release notes and the
-                               {m|│}     cache key.
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
                                {m|│} {q|● }{m|hello asks: }Ship the release? {m|· Alt+2 → inbox}
                                {m|│} {b|╭─ hello} {b|────────────────────────────────────────────────╮}
                                {m|│} {b|│} {b|❯}  {m|Enter sends}                                         {b|│}
                                {m|│} {b|╰────────────────────────────────────────────────────────╯}
- {m|1 working · read 0s ago}                                                                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                                                                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  {m|type message · }↑↓ {m|history · }Bksp {m|delete · }Esc {m|leave · }Ctrl+U {m|clear}
  Ctrl+J {m|new line · }←→ Home End {m|move · }Ctrl+C {m|leave · }Ctrl+D {m|exit}
 ```
@@ -544,8 +544,8 @@ Orca: Jump palette: a selected row with an inset ring and key hints at the foot 
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots  4                       │ Activity  2 need you · 1 working · 1 failed       ╭─  H  hello ──────────────────────────────────────────╮}
                                {m|│                                                   │ ● 1 needs you                                        │}
-  {m|A  archive            6d ago │ Needs you  2                                      │                                                      │}
-     {m|Idle                      │ ❯ ● hello                                 6d ago  │ Needs you  1                                         │}
+  {m|A  archive                   │ Needs you  2                                      │                                                      │}
+     {m|Last run ended 6d ago     │ ❯ ● hello                                 6d ago  │ Needs you  1                                         │}
                                {m|│     Ship the release?                             │ ● Ship the release?                                  │}
   {m|D  digest             6d ago │   ● digest                                6d ago  │   Wants your approval · Alt+2 → inbox                │}
      {m|● Which channel?          │     Which channel?                                │                                                      │}
@@ -553,7 +553,7 @@ Orca: Jump palette: a selected row with an inset ring and key hints at the foot 
 {m|▌ H  hello              6d ago │ Working  1                                        │ state     needs you                                  │}
 {m|▌    ● Ship the release?       │   ◑ nightly-report                           now  │ when      6d ago  2026-11-25T21:12:04Z               │}
                                {m|│                                                   │ actor     ada                                        │}
-  {m|N  nightly-report     6d ago │ Scheduled  2                                      │ identity  skilled-scratch/hello                      │}
+  {m|N  nightly-report        now │ Scheduled  2                                      │ identity  skilled-scratch/hello                      │}
      {m|◑ Working                 │   ◌ digest                                6d ago  │ run       20261125T211204Z-7c1e9a40                  │}
                                {m|│   ◌ nightly-report                        6d ago  │                                                      │}
                                {m|│                                                   │ Activity  1                                          │}
@@ -592,8 +592,8 @@ Orca: Status shapes: orange dot, half ring, dashed ring, check, slashed circle (
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{b|[H] hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {b|● 1 needs you}                                        {m|│}
- {b|[A]} archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {b|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {b|[A]} archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {b|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {b|● Ship the release?}                                  {m|│}
  {b|[D]} digest             {m|6d ago} {m|│}   {b|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {b|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -601,7 +601,7 @@ Orca: Status shapes: orange dot, half ring, dashed ring, check, slashed circle (
 {b|▌[H]} {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {b|●} {m|Ship the release?}       {m|│}   ◑ nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {b|[N]} nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {b|[N]} nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      ◑ {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -640,8 +640,8 @@ Orca: Status shapes: orange dot, half ring, dashed ring, check, slashed circle (
 {m|--------}{b|==========}{m|-------------+------------------------------------------------------------------------------------------------------------}
  {m|Bots}  {m|4}                       {m||} {b|Activity}  {m|2 need you - 1 working - 1 failed}       {m|+- }{b|[H] hello} {m|------------------------------------------+}
                                {m||}                                                   {m||} {b|! 1 needs you}                                        {m||}
- {b|[A]} archive            {m|6d ago} {m||} {m|Needs you}  {m|2}                                      {m||}                                                      {m||}
-     {m|Idle}                      {m||} {b|>} {b|!} {b|hello}                                 {m|6d ago}  {m||} {m|Needs you  1}                                         {m||}
+ {b|[A]} archive                   {m||} {m|Needs you}  {m|2}                                      {m||}                                                      {m||}
+     {m|Last run ended 6d ago}     {m||} {b|>} {b|!} {b|hello}                                 {m|6d ago}  {m||} {m|Needs you  1}                                         {m||}
                                {m||}     {m|Ship the release?}                             {m||} {b|! Ship the release?}                                  {m||}
  {b|[D]} digest             {m|6d ago} {m||}   {b|!} digest                                {m|6d ago}  {m||}   {m|Wants your approval - Alt+2 > inbox}                {m||}
      {b|!} {m|Which channel?}          {m||}     {m|Which channel?}                                {m||}                                                      {m||}
@@ -649,7 +649,7 @@ Orca: Status shapes: orange dot, half ring, dashed ring, check, slashed circle (
 {b||[H]} {b|hello}              {m|6d ago} {m||} {m|Working}  {m|1}                                        {m||} {m|state     }needs you                                  {m||}
 {b||}    {b|!} {m|Ship the release?}       {m||}   * nightly-report                           {m|now}  {m||} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m||}
                                {m||}                                                   {m||} {m|actor     }ada                                        {m||}
- {b|[N]} nightly-report     {m|6d ago} {m||} {m|Scheduled}  {m|2}                                      {m||} {m|identity  }skilled-scratch/hello                      {m||}
+ {b|[N]} nightly-report        {m|now} {m||} {m|Scheduled}  {m|2}                                      {m||} {m|identity  }skilled-scratch/hello                      {m||}
      * {m|Working}                 {m||}   {m|o} digest                                {m|6d ago}  {m||} {m|run       }20261125T211204Z-7c1e9a40                  {m||}
                                {m||}   {m|o} nightly-report                        {m|6d ago}  {m||}                                                      {m||}
                                {m||}                                                   {m||} {m|Activity  1}                                          {m||}
@@ -704,8 +704,8 @@ Orca: Jump palette: a selected row with an inset ring and key hints at the foot 
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots  4                       │ Activity  2 need you · 1 working · 1 failed       ╭─  H  hello ──────────────────────────────────────────╮}
                                {m|│                                                   │ ● 1 needs you                                        │}
-  {m|A  archive            6d ago │ Needs you  2                                      │                                                      │}
-     {m|Idle                      │ ❯ ● hello                                 6d ago  │ Needs you  1                                         │}
+  {m|A  archive                   │ Needs you  2                                      │                                                      │}
+     {m|Last run ended 6d ago     │ ❯ ● hello                                 6d ago  │ Needs you  1                                         │}
                                {m|│     Ship the release?                             │ ● Ship the release?                                  │}
   {m|D  digest             6d ago │   ● digest                                6d ago  │   Wants your approval · Alt+2 → inbox                │}
      {m|● Which channel?          │     Which channel?                                │                                                      │}
@@ -713,7 +713,7 @@ Orca: Jump palette: a selected row with an inset ring and key hints at the foot 
 {m|▌ H  hello              6d ago │ Working  1                                        │ state     needs you                                  │}
 {m|▌    ● Ship the release?       │   ◑ nightly-report                           now  │ when      6d ago  2026-11-25T21:12:04Z               │}
                                {m|│                                                   │ actor     ada                                        │}
-  {m|N  nightly-report     6d ago │ Scheduled  2                                      │ identity  skilled-scratch/hello                      │}
+  {m|N  nightly-report        now │ Scheduled  2                                      │ identity  skilled-scratch/hello                      │}
      {m|◑ Working                 │   ◌ digest                                6d ago  │ run       20261125T211204Z-7c1e9a40                  │}
                                {m|│   ◌ nightly-report                        6d ago  │                                                      │}
                                {m|│                                                   │ Activity  1                                          │}
@@ -752,8 +752,8 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{t| H } {b|hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {q|● }{b|1 needs you}                                        {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {t| A } archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {q|● }{b|Ship the release?}                                  {m|│}
  {t| D } digest             {m|6d ago} {m|│}   {q|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {q|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -761,7 +761,7 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 {b|▌}{t| H } {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {q|●} {m|Ship the release?}       {m|│}   {w|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {t| N } nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      {w|◑} {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -817,7 +817,7 @@ Orca: Chat: your own message in a bordered bubble of at most 80 percent, the rep
  {b|╭─ hello} {b|────────────────────────────────────────────────────────────────────╮}
  {b|│} {b|❯}  {m|Enter sends}                                                             {b|│}
  {b|╰────────────────────────────────────────────────────────────────────────────╯}
- {m|1 working · read 0s ago}                           {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                              {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  {m|type message · }↑↓ {m|history · }Bksp {m|delete · }Esc {m|leave · }Ctrl+U {m|clear}
  Ctrl+J {m|new line · }←→ Home End {m|move · }Ctrl+C {m|leave · }Ctrl+D {m|exit}
 ```
@@ -832,8 +832,8 @@ Orca: Load failure: a title and the error (mobile/src/bots/MobileBotActivityTab.
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{t| H } {b|hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {q|● }{b|1 needs you}                                        {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {t| A } archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {q|● }{b|Ship the release?}                                  {m|│}
  {t| D } digest             {m|6d ago} {m|│}   {q|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {q|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -841,7 +841,7 @@ Orca: Load failure: a title and the error (mobile/src/bots/MobileBotActivityTab.
 {b|▌}{t| H } {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {q|●} {m|Ship the release?}       {m|│}   {w|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {t| N } nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      {w|◑} {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -880,8 +880,8 @@ Orca: Tabs: a foreground line marks the active tab (docs/reference/plugin-theme-
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{t| H } {b|hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {q|● }{b|1 needs you}                                        {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {t| A } archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {q|● }{b|Ship the release?}                                  {m|│}
  {t| D } digest             {m|6d ago} {m|│}   {q|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {q|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -889,7 +889,7 @@ Orca: Tabs: a foreground line marks the active tab (docs/reference/plugin-theme-
 {b|▌}{t| H } {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {q|●} {m|Ship the release?}       {m|│}   {w|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {t| N } nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      {w|◑} {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -928,8 +928,8 @@ Orca: Activity section: muted heading with its count, then icon, title, age at t
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {b|stale 0s}                                {m|╭─ }{t| H } {b|hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {q|● }{b|1 needs you}                                        {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {t| A } archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {q|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {q|● }{b|Ship the release?}                                  {m|│}
  {t| D } digest             {m|6d ago} {m|│}   {q|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {q|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -937,7 +937,7 @@ Orca: Activity section: muted heading with its count, then icon, title, age at t
 {b|▌}{t| H } {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {q|●} {m|Ship the release?}       {m|│}   {w|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {t| N } nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      {w|◑} {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -968,7 +968,7 @@ Orca: Activity section: muted heading with its count, then icon, title, age at t
 
 ### M23 loading
 
-Note: Loading at 140x40: the caption alone, the loading line in text and the command muted, with no card.
+Note: Loading at 140x40: the caption alone, the loading line in text and the command muted, with no card. No Activity read has landed yet, so the status row gives no working count and the sidebar no working line.
 Orca: Loading line (mobile/src/bots/MobileBotActivityTab.tsx:114)
 
 ```frame id=M23 name=loading cols=140 rows=40 before=01-activity-loading caret=none light=no
@@ -976,8 +976,8 @@ Orca: Loading line (mobile/src/bots/MobileBotActivityTab.tsx:114)
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}
                                {m|│}
- {t| A } archive            {m|6d ago} {m|│}     Loading activity…  {m|bots activity --json}
-     {m|Idle}                      {m|│}
+ {t| A } archive                   {m|│}     Loading activity…  {m|bots activity --json}
+     {m|Last run ended 6d ago}     {m|│}
                                {m|│}
  {t| D } digest             {m|6d ago} {m|│}
      {q|●} {m|Which channel?}          {m|│}
@@ -985,8 +985,8 @@ Orca: Loading line (mobile/src/bots/MobileBotActivityTab.tsx:114)
  {t| H } hello              {m|6d ago} {m|│}
      {q|●} {m|Ship the release?}       {m|│}
                                {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}
-     {w|◑} {m|Working}                 {m|│}
+ {t| N } nightly-report            {m|│}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}
                                {m|│}
                                {m|│}
                                {m|│}
@@ -1009,7 +1009,7 @@ Orca: Loading line (mobile/src/bots/MobileBotActivityTab.tsx:114)
                                {m|│}
                                {m|│}
                                {m|│}
- {m|1 working · read 0s ago}                                                                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+                                                                                                               {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1024,8 +1024,8 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
 {m|─────────────────────}{b|━━━━━━━━━━}{m|┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots  4                       │ Inbox  2 need you · 1 expired}
                                {m|│}
-  {m|A  archive            6d ago │ Permission needed  1}
-     {m|Idle                      │   ● Ship the release?                     6d ago}
+  {m|A  archive                   │ Permission needed  1}
+     {m|Last run ended 6d ago     │   ● Ship the release?                     6d ago}
                                {m|│      H  hello}
 {m|▌ D  digest             6d ago │}
 {m|▌    ● Which channel?          │ Waiting for you  1}
@@ -1033,8 +1033,8 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
   {m|H  hello              6d ago │      D  digest}
      {m|● Ship the release?       │}
                                {m|│ Expired  1}
-  {m|N  nightly-report     6d ago │     Delete the old runs?                  6d ago}
-     {m|◑ Working                 │     archive}
+  {m|N  nightly-report            │     Delete the old runs?                  6d ago}
+     {m|✗ Last run failed 6d ago  │     archive}
                                {m|│}
                                {m|│     Expired items stay listed and cannot be}
                                {m|│     answered.}
@@ -1072,8 +1072,8 @@ Orca: Bot panel: picture, name and its now line, then Needs you, Activity and Up
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{t| D } {b|digest} {m|─────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {q|● }{b|1 needs you}                                        {m|│}
- {t| A } archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│}   {q|●} hello                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {t| A } archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│}   {q|●} hello                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {q|● }{b|Which channel?}                                     {m|│}
 {b|▌}{t| D } {b|digest}             {m|6d ago} {m|│}   {q|●} digest                                {m|6d ago}  {m|│}   {m|Waiting for your answer · Alt+2 → inbox}            {m|│}
 {b|▌}    {q|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -1081,7 +1081,7 @@ Orca: Bot panel: picture, name and its now line, then Needs you, Activity and Up
  {t| H } hello              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }scheduled                                  {m|│}
      {q|●} {m|Ship the release?}       {m|│}   {w|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago                                     {m|│}
                                {m|│}                                                   {m|│} {m|starts    }every 6h                                   {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|actor     }ada                                        {m|│}
+ {t| N } nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|actor     }ada                                        {m|│}
      {w|◑} {m|Working}                 {m|│} {b|❯} {m|◌} {b|digest}                                {m|6d ago}  {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Upcoming  1}                                          {m|│}
@@ -1112,48 +1112,48 @@ Orca: Bot panel: picture, name and its now line, then Needs you, Activity and Up
 
 ### M26 chat-working
 
-Note: Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages.
+Note: Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat's own reply is the one thing this tab knows is working.
 Orca: Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)
 
 ```frame id=M26 name=chat-working cols=140 rows=40 before=34-chat-working caret=none light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox }{b|(2)}   {m|3 Routines}   {m|4 }{b|Chat}
 {m|───────────────────────────────┬────────────────}{b|━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Chat}  {m|5 messages · working}                                  {m|╭─ }{t| H } {b|hello} {m|────────────────────────────────╮}
-                               {m|│}                                                             {m|│} {m|conversation  }hello                        {m|│}
- {t| A } archive            {m|6d ago} {m|│}                                                             {m|│} {m|default bot   }hello                        {m|│}
-     {m|Idle}                      {m|│}                                                             {m|│} {m|messages      }4                            {m|│}
-                               {m|│}                                                             {m|│} {m|last reply    }digest · 21:04               {m|│}
- {t| D } digest             {m|6d ago} {m|│}                                                             {m|│} {m|run           }20261125T210410Z-c2a81f3e    {m|│}
-     {q|●} {m|Which channel?}          {m|│}                                                             {m|│} {m|file          }conversations/hello.jsonl    {m|│}
+                               {m|│}                                                             {m|│} {q|● }{b|1 needs you}                              {m|│}
+ {t| A } archive                   {m|│}                  {m|╭─ }{b|ada }{m|→ hello  21:02} {m|──────────────────╮}  {m|│}                                            {m|│}
+     {m|Last run ended 6d ago}     {m|│}                  {m|│} what changed on main since yesterday? {m|│}  {m|│} {m|Needs you  1}                               {m|│}
+                               {m|│}                  {m|╰───────────────────────────────────────╯}  {m|│} {q|● }{b|Ship the release?}                        {m|│}
+ {t| D } digest             {m|6d ago} {m|│}                                                             {m|│}   {m|Wants your approval · Alt+2 → inbox}      {m|│}
+     {q|●} {m|Which channel?}          {m|│} {m|✓} {b|hello}  {m|21:03}                                              {m|│}                                            {m|│}
+                               {m|│}     Three merges: the lint fix, the changelog and the CI    {m|│} {m|This chat}                                  {m|│}
+{b|▌}{t| H } {b|hello}              {m|6d ago} {m|│}     cache bump.                                             {m|│} {m|conversation  }hello                        {m|│}
+{b|▌}    {q|●} {m|Ship the release?}       {m|│}                                                             {m|│} {m|default bot   }hello                        {m|│}
+                               {m|│}              {m|╭─ }{b|ada }{m|→ digest  21:04} {m|─────────────────────╮}  {m|│} {m|messages      }5                            {m|│}
+ {t| N } nightly-report            {m|│}              {m|│} @digest summarize the open review threads {m|│}  {m|│} {m|sending       }to hello, since 21:12        {m|│}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}              {m|╰───────────────────────────────────────────╯}  {m|│} {m|file          }conversations/hello.jsonl    {m|│}
+                               {m|│}                                                             {m|│}                                            {m|│}
+                               {m|│} {m|✓} {b|digest}  {m|21:04}                                             {m|│} {m|Last run}                                   {m|│}
+                               {m|│}     Two threads wait on you: the release notes and the      {m|│} {m|when          }6d ago  {m|2026-11-25T21:12:04Z} {m|│}
+                               {m|│}     cache key.                                              {m|│} {m|reason        }awaiting-decision            {m|│}
                                {m|│}                                                             {m|╰────────────────────────────────────────────╯}
-{b|▌}{t| H } {b|hello}              {m|6d ago} {m|│}
-{b|▌}    {q|●} {m|Ship the release?}       {m|│}
-                               {m|│}                  {m|╭─ }{b|ada }{m|→ hello  21:02} {m|──────────────────╮}
- {t| N } nightly-report     {m|6d ago} {m|│}                  {m|│} what changed on main since yesterday? {m|│}
-     {w|◑} {m|Working}                 {m|│}                  {m|╰───────────────────────────────────────╯}
-                               {m|│}
-                               {m|│} {m|✓} {b|hello}  {m|21:03}
-                               {m|│}     Three merges: the lint fix, the changelog and the CI
-                               {m|│}     cache bump.
-                               {m|│}
-                               {m|│}              {m|╭─ }{b|ada }{m|→ digest  21:04} {m|─────────────────────╮}
-                               {m|│}              {m|│} @digest summarize the open review threads {m|│}
-                               {m|│}              {m|╰───────────────────────────────────────────╯}
-                               {m|│}
-                               {m|│} {m|✓} {b|digest}  {m|21:04}
-                               {m|│}     Two threads wait on you: the release notes and the
-                               {m|│}     cache key.
-                               {m|│}
                                {m|│}                                  {m|╭─ }{b|ada }{m|→ hello  21:12} {m|──╮}
                                {m|│}                                  {m|│} is the release ready? {m|│}
                                {m|│}                                  {m|╰───────────────────────╯}
                                {m|│}
                                {m|│} {w|◑} {b|hello}  {m|working… 0s}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
+                               {m|│}
                                {m|│} {q|● }{m|hello asks: }Ship the release? {m|· Alt+2 → inbox}
                                {m|│} {m|╭─ hello} {m|────────────────────────────────────────────────╮}
                                {m|│} {m|│} {m|❯ Enter to type}                                        {m|│}
                                {m|│} {m|╰────────────────────────────────────────────────────────╯}
- {m|1 working · read 0s ago}                                                                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                                                                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ {m|scroll · }PgUp/PgDn {m|page · }Enter {m|type}
  {m|/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1168,8 +1168,8 @@ Orca: No matching Orca screen
 {m|───────────────────────────────┬───}{b|━━━━━━━━━━}{m|───────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Routines}
                                {m|│}
- {t| A } archive            {m|6d ago} {m|│}
-     {m|Idle}                      {m|│}
+ {t| A } archive                   {m|│}
+     {m|Last run ended 6d ago}     {m|│}
                                {m|│}
  {t| D } digest             {m|6d ago} {m|│}
      {q|●} {m|Which channel?}          {m|│}
@@ -1177,8 +1177,8 @@ Orca: No matching Orca screen
  {t| H } hello              {m|6d ago} {m|│}
      {q|●} {m|Ship the release?}       {m|│}
                                {m|│}
- {t| N } nightly-report     {m|6d ago} {m|│}                                                     {m|◌}
-     {w|◑} {m|Working}                 {m|│}
+ {t| N } nightly-report            {m|│}                                                     {m|◌}
+     {f|✗} {m|Last run failed 6d ago}  {m|│}
                                {m|│}                                               {b|No routine yet}
                                {m|│}                        {m|A routine is the four-part block in a BOT.md: what it does,}
                                {m|│}                       {m|when it starts, whether it acts or tells, and when it is done.}
@@ -1201,14 +1201,14 @@ Orca: No matching Orca screen
                                {m|│}
                                {m|│}
                                {m|│}
- {m|1 working · read 0s ago}                                                                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                                                                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M28 activity-empty-100
 
-Note: Empty Activity at 100x30: the same centred state in the narrower pane, with the compact bots block two rows under it.
+Note: Empty Activity at 100x30: the same centred state in the narrower pane, with every bot of the compact bots block under it, since all four fit.
 Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70). Avatar tile: the initial on sky blue when a bot has no picture (src/shared/bots/bot-avatar-fallback.ts:11-13 and bot-avatar-color.ts:6)
 
 ```frame id=M28 name=activity-empty-100 cols=100 rows=30 before=none caret=none light=no
@@ -1216,21 +1216,21 @@ Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile
 {m|────────}{b|━━━━━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────}
  {b|Activity}
 
+
+
+
+
                                                  {m|◌}
 
                                             {b|No items yet}
                       {m|When a bot takes on something for you, it shows up here}
                          {m|with what it is doing and what it needs from you.}
 
-                           {m|Bots  4}
-                           {t| D } digest                    {q|● }{m|Which channel?}
-                           {t| H } hello                  {q|● }{m|Ship the release?}
-                           {t| N } nightly-report            {f|✗ }{m|Failed · error}
-                           {m|1 more}
-
-
-
-
+                         {m|Bots  4}
+                         {t| A } archive                  {m|Last run ended 6d ago}
+                         {t| D } digest                        {q|● }{m|Which channel?}
+                         {t| H } hello                      {q|● }{m|Ship the release?}
+                         {t| N } nightly-report        {f|✗ }{m|Last run failed 6d ago}
 
 
 
@@ -1246,24 +1246,12 @@ Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile
 
 ### M29 first-run-mascot
 
-Note: OPTIONAL: the first-run card with the A1 mascot at its right. The operator decides on the mascot and it draws only on a truecolor terminal.
+Note: OPTIONAL: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator decides on the mascot and it draws only on a truecolor terminal.
 Orca: First bot card: three mascots, Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)
 
 ```frame id=M29 name=first-run-mascot cols=140 rows=40 before=16-first-run caret=none light=no
  {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox}   {m|3 Routines}   {m|4 Chat}                                                                                   {m|0 bots}
 {m|────────}{b|━━━━━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────}
- {m|╭─ }{b|Your AI teammate} {m|───────────────────────────────────────────────────────────────────╮}
- {m|│} {b|No bot in this repository yet.}                                                       {m|│}
- {m|│}                                                                    {#b3dbf4/#b0d8f1|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b6def6|▀}{#bee7ff/#81a1b7|▀}{#bde6ff/#4e667b|▀}{#b0d7f0/#364b61|▀}{#a7cde5/#2e4258|▀}{#abd1e9/#30445a|▀}{#b8e1f9/#3f566c|▀}{#bfe9ff/#6e8ba0|▀}{#b4ddf6/#b0d7ee|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b1d9f2|▀}{#b3dbf4/#b3dbf4|▀▀▀}  {m|│}
- {m|│} {m|✓}  bots CLI       {m|answered the status read}                         {#bde7ff/#8caec3|▀}{#9abdd4/#203348|▀}{#384d62/#1e334d|▀}{#192b43/#2f4661|▀}{#20364f/#2e4660|▀}{#283f59/#2c435d|▀}{#2a415c/#2c435d|▀}{#283f5a/#2a425c|▀}{#213752/#2a415c|▀}{#162942/#2a435e|▀}{#2f4458/#152a45|▀}{#9dc1d7/#1d3045|▀}{#bbe4fc/#a4cae2|▀}{#b1d8f2/#b7e0f8|▀}{#b3dbf4/#b2daf3|▀}{#b3dbf4/#b3dbf4|▀}  {m|│}
- {m|│} {m|◌}  status index   {m|not built yet}                                    {#203248/#223852|▀}{#223953/#223a55|▀}{#2b435d/#1e344d|▀}{#1e3754/#4c5b68|▀}{#213957/#465563|▀}{#2b425d/#1b324e|▀}{#29405b/#28405a|▀}{#283f5a/#2b415a|▀}{#283f5a/#243b57|▀}{#20364f/#3a4b5c|▀}{#b3b3a9/#fdf2d8|▀}{#b5b0a1/#fffff3|▀}{#4f6577/#82827e|▀}{#bbe5fc/#83a8c3|▀}{#b2d9f2/#bee7fe|▀}{#b3dbf4/#b1d9f2|▀}  {m|│}
- {m|│}                   {m|run  }{b|bots status --rebuild}                       {#1f3753/#0e2746|▀}{#2b3e54/#979995|▀}{#bfbdaf/#ffffec|▀}{#fff8de/#fbf4dd|▀}{#ffffe4/#c5c3b8|▀}{#a4a49c/#e6e3d0|▀}{#162d48/#abaca3|▀}{#1e3653/#4b5966|▀}{#0d2848/#57626b|▀}{#56626c/#d2cebe|▀}{#d4cfc0/#e1dcca|▀}{#536373/#1d324a|▀}{#b6b0a2/#dfdac9|▀}{#596f80/#aba99e|▀}{#bae5fd/#8eb4ce|▀}{#b1d9f2/#bce4fd|▀}  {m|│}
- {m|│} {m|◌}  bot            {m|none installed}                                   {#0b2342/#172d48|▀}{#a1a19b/#283b51|▀}{#ffffea/#ccc9b9|▀}{#fdf4db/#fffee8|▀}{#2f4258/#a3a6a1|▀}{#465667/#a2a49f|▀}{#ffffef/#fcf8e1|▀}{#e5dec9/#f8efd8|▀}{#6d7478/#f3ead4|▀}{#e1dbc9/#fff5dc|▀}{#fffce3/#fef3dc|▀}{#f2e9d4/#fef3db|▀}{#fffee5/#ffffeb|▀}{#d1c8b5/#b9b3a4|▀}{#7491a6/#7494ac|▀}{#bfe9ff/#bfe8fd|▀}  {m|│}
- {m|│}                   {m|run  }{b|/bots:create  }{m|to write the first one}        {#192d47/#192e49|▀}{#172d47/#172d48|▀}{#d9d2c0/#bfbaac|▀}{#fffbe3/#fffde1|▀}{#fffbe1/#fffbe1|▀}{#ffffe4/#fcf3db|▀}{#fef3db/#fef4dc|▀}{#fff5dd/#fef4dc|▀}{#fff6de/#fef4dc|▀}{#fef4dc/#fef4dc|▀}{#fdf3db/#fdf4dc|▀}{#fcf5de/#fdf7de|▀}{#f4efd9/#545e68|▀}{#444d54/#092341|▀}{#86a9c2/#24384d|▀}{#c2ecff/#8daec4|▀}  {m|│}
- {m|│}                                                                    {#192c46/#122945|▀}{#142a44/#1c3a5f|▀}{#213853/#1e4068|▀}{#42586d/#103663|▀}{#8e9391/#142a46|▀}{#f9f3db/#eee2ca|▀}{#fdf4dc/#fff9e0|▀}{#fdf4dc/#fff4da|▀}{#fef4dc/#fff5db|▀▀}{#fbf2db/#fcf1d9|▀}{#fefce3/#ffffe7|▀}{#656f76/#a7a69c|▀}{#0d294a/#000e27|▀}{#1b3450/#0d213a|▀}{#24384d/#06162b|▀}  {m|│}
- {m|│} {b|bots setup }{m|sets up this repository and its first bot.}              {#2f5074/#abd3ed|▀}{#315379/#abd2ec|▀}{#33557a/#abd3ed|▀}{#25466c/#aad1ea|▀}{#7e878b/#bbdff5|▀}{#f7f9e5/#b7ddf4|▀}{#f4f0dd/#b7dcf2|▀}{#f6f1de/#b7dcf3|▀▀▀}{#f3efdc/#b7dcf3|▀}{#f7fbeb/#b7ddf4|▀}{#989b96/#add3eb|▀}{#42596f/#b3dcf6|▀}{#678294/#c2ecff|▀}{#6b879c/#bfe9ff|▀}  {m|│}
- {m|│} {m|The tabs fill in once a bot is installed.}                                            {m|│}
- {m|╰──────────────────────────────────────────────────────────────────────────────────────╯}
 
 
 
@@ -1272,12 +1260,24 @@ Orca: First bot card: three mascots, Your AI teammate and one button (src/render
 
 
 
+                          {m|╭─ }{b|Your AI teammate} {m|───────────────────────────────────────────────────────────────────╮}
+                          {m|│} {b|No bot in this repository yet.}                                                       {m|│}
+                          {m|│}                                                                    {#b3dbf4/#b0d8f1|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b6def6|▀}{#bee7ff/#81a1b7|▀}{#bde6ff/#4e667b|▀}{#b0d7f0/#364b61|▀}{#a7cde5/#2e4258|▀}{#abd1e9/#30445a|▀}{#b8e1f9/#3f566c|▀}{#bfe9ff/#6e8ba0|▀}{#b4ddf6/#b0d7ee|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b1d9f2|▀}{#b3dbf4/#b3dbf4|▀▀▀}  {m|│}
+                          {m|│} {m|✓}  bots CLI       {m|answered the status read}                         {#bde7ff/#8caec3|▀}{#9abdd4/#203348|▀}{#384d62/#1e334d|▀}{#192b43/#2f4661|▀}{#20364f/#2e4660|▀}{#283f59/#2c435d|▀}{#2a415c/#2c435d|▀}{#283f5a/#2a425c|▀}{#213752/#2a415c|▀}{#162942/#2a435e|▀}{#2f4458/#152a45|▀}{#9dc1d7/#1d3045|▀}{#bbe4fc/#a4cae2|▀}{#b1d8f2/#b7e0f8|▀}{#b3dbf4/#b2daf3|▀}{#b3dbf4/#b3dbf4|▀}  {m|│}
+                          {m|│} {m|◌}  status index   {m|not built yet}                                    {#203248/#223852|▀}{#223953/#223a55|▀}{#2b435d/#1e344d|▀}{#1e3754/#4c5b68|▀}{#213957/#465563|▀}{#2b425d/#1b324e|▀}{#29405b/#28405a|▀}{#283f5a/#2b415a|▀}{#283f5a/#243b57|▀}{#20364f/#3a4b5c|▀}{#b3b3a9/#fdf2d8|▀}{#b5b0a1/#fffff3|▀}{#4f6577/#82827e|▀}{#bbe5fc/#83a8c3|▀}{#b2d9f2/#bee7fe|▀}{#b3dbf4/#b1d9f2|▀}  {m|│}
+                          {m|│}                   {m|run  }{b|bots status --rebuild}                       {#1f3753/#0e2746|▀}{#2b3e54/#979995|▀}{#bfbdaf/#ffffec|▀}{#fff8de/#fbf4dd|▀}{#ffffe4/#c5c3b8|▀}{#a4a49c/#e6e3d0|▀}{#162d48/#abaca3|▀}{#1e3653/#4b5966|▀}{#0d2848/#57626b|▀}{#56626c/#d2cebe|▀}{#d4cfc0/#e1dcca|▀}{#536373/#1d324a|▀}{#b6b0a2/#dfdac9|▀}{#596f80/#aba99e|▀}{#bae5fd/#8eb4ce|▀}{#b1d9f2/#bce4fd|▀}  {m|│}
+                          {m|│} {m|◌}  bot            {m|none installed}                                   {#0b2342/#172d48|▀}{#a1a19b/#283b51|▀}{#ffffea/#ccc9b9|▀}{#fdf4db/#fffee8|▀}{#2f4258/#a3a6a1|▀}{#465667/#a2a49f|▀}{#ffffef/#fcf8e1|▀}{#e5dec9/#f8efd8|▀}{#6d7478/#f3ead4|▀}{#e1dbc9/#fff5dc|▀}{#fffce3/#fef3dc|▀}{#f2e9d4/#fef3db|▀}{#fffee5/#ffffeb|▀}{#d1c8b5/#b9b3a4|▀}{#7491a6/#7494ac|▀}{#bfe9ff/#bfe8fd|▀}  {m|│}
+                          {m|│}                   {m|run  }{b|/bots:create  }{m|to write the first one}        {#192d47/#192e49|▀}{#172d47/#172d48|▀}{#d9d2c0/#bfbaac|▀}{#fffbe3/#fffde1|▀}{#fffbe1/#fffbe1|▀}{#ffffe4/#fcf3db|▀}{#fef3db/#fef4dc|▀}{#fff5dd/#fef4dc|▀}{#fff6de/#fef4dc|▀}{#fef4dc/#fef4dc|▀}{#fdf3db/#fdf4dc|▀}{#fcf5de/#fdf7de|▀}{#f4efd9/#545e68|▀}{#444d54/#092341|▀}{#86a9c2/#24384d|▀}{#c2ecff/#8daec4|▀}  {m|│}
+                          {m|│}                                                                    {#192c46/#122945|▀}{#142a44/#1c3a5f|▀}{#213853/#1e4068|▀}{#42586d/#103663|▀}{#8e9391/#142a46|▀}{#f9f3db/#eee2ca|▀}{#fdf4dc/#fff9e0|▀}{#fdf4dc/#fff4da|▀}{#fef4dc/#fff5db|▀▀}{#fbf2db/#fcf1d9|▀}{#fefce3/#ffffe7|▀}{#656f76/#a7a69c|▀}{#0d294a/#000e27|▀}{#1b3450/#0d213a|▀}{#24384d/#06162b|▀}  {m|│}
+                          {m|│} {b|bots setup }{m|sets up this repository and its first bot.}              {#2f5074/#abd3ed|▀}{#315379/#abd2ec|▀}{#33557a/#abd3ed|▀}{#25466c/#aad1ea|▀}{#7e878b/#bbdff5|▀}{#f7f9e5/#b7ddf4|▀}{#f4f0dd/#b7dcf2|▀}{#f6f1de/#b7dcf3|▀▀▀}{#f3efdc/#b7dcf3|▀}{#f7fbeb/#b7ddf4|▀}{#989b96/#add3eb|▀}{#42596f/#b3dcf6|▀}{#678294/#c2ecff|▀}{#6b879c/#bfe9ff|▀}  {m|│}
+                          {m|╰──────────────────────────────────────────────────────────────────────────────────────╯}
 
+                            {m|The tabs fill in once a bot is installed.}
 
-
-
-
-
+                            {m|1}  Activity   {m|A run appears here once a bot has run.}
+                            {m|2}  Inbox      {m|A bot that needs an answer appears here.}
+                            {m|3}  Routines   {m|What a bot does, when it starts and when it is done.}
+                            {m|4}  Chat       {m|Write to a bot and read its reply.}
 
 
 
@@ -1310,38 +1310,38 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
 
 ### M31 inbox-100
 
-Note: Inbox at 100x30: no sidebar, the list with the approval selected and the approval card at full width under it. The card drops its kind and item rows and one spacer to fit the body.
+Note: Inbox at 100x30: no sidebar, the list in 50 columns with the approval selected and its card beside it in 46.
 Orca: Needs you group: approvals first, then questions, a glyph and the ask on one line (src/renderer/src/components/bots/BotNeedsYouSection.tsx:1-3 and BotNeedRow.tsx:63-180)
 
 ```frame id=M31 name=inbox-100 cols=100 rows=30 before=none caret=none light=no
  {b|bots}   {m|1 Activity}   {m|2 }{b|Inbox (2)}   {m|3 Routines}   {m|4 Chat}                                       {m|4 bots}
 {m|─────────────────────}{b|━━━━━━━━━━━}{m|────────────────────────────────────────────────────────────────────}
- {b|Inbox}  {m|2 need you · 1 expired}
-
- {m|Permission needed}  {m|1}
- {b|❯} {q|●} {b|Ship the release?}                                                                       {m|6d ago}
-     {t| H } {m|hello}
-
- {m|Waiting for you}  {m|1}
-   {q|●} Which channel?                                                                          {m|6d ago}
-     {t| D } {m|digest}
-
- {m|Expired}  {m|1}
-     {m|Delete the old runs?}                                                                    {m|6d ago}
+ {b|Inbox}  {m|2 need you · 1 expired}                       {m|╭─ }{t| H } {b|hello} {m|────────────────────────────────╮}
+                                                     {m|│} {m|Wants your approval}                        {m|│}
+ {m|Permission needed}  {m|1}                                {m|│}                                            {m|│}
+ {b|❯} {q|●} {b|Ship the release?}                      {m|6d ago}   {m|│} {b|Ship the release?}                          {m|│}
+     {t| H } {m|hello}                                       {m|│}                                            {m|│}
+                                                     {m|│} {m|kind      }decision                         {m|│}
+ {m|Waiting for you}  {m|1}                                  {m|│} {m|asked     }6d ago  {m|2026-11-25T21:12:04Z}     {m|│}
+   {q|●} Which channel?                         {m|6d ago}   {m|│} {m|expires   }2026-11-26T21:12:04Z             {m|│}
+     {t| D } {m|digest}                                      {m|│} {m|item      }20261125T211204Z-7c1e9a40        {m|│}
+                                                     {m|│}                                            {m|│}
+ {m|Expired}  {m|1}                                          {m|│} Enter {m|answers it.}                          {m|│}
+     {m|Delete the old runs?}                   {m|6d ago}   {m|╰────────────────────────────────────────────╯}
      {m|archive}
 
-     {m|Expired items stay listed and cannot be answered.}
+     {m|Expired items stay listed and cannot be}
+     {m|answered.}
 
- {m|╭─ }{t| H } {b|hello} {m|────────────────────────────────────────────────────────────────────────────────────╮}
- {m|│} {m|Wants your approval}                                                                            {m|│}
- {m|│}                                                                                                {m|│}
- {m|│} {b|Ship the release?}                                                                              {m|│}
- {m|│}                                                                                                {m|│}
- {m|│} {m|asked     }6d ago  {m|2026-11-25T21:12:04Z}                                                         {m|│}
- {m|│} {m|expires   }2026-11-26T21:12:04Z                                                                 {m|│}
- {m|│} Enter {m|answers it.}                                                                              {m|│}
- {m|╰────────────────────────────────────────────────────────────────────────────────────────────────╯}
- {m|1 working · read 0s ago}
+
+
+
+
+
+
+
+
+ {m|Activity read 2m ago}   
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page · }Enter {m|open}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1356,8 +1356,8 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{t5| H } {b|hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {q5|● }{b|1 needs you}                                        {m|│}
- {t5| A } archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {q5|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {t5| A } archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {q5|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {q5|● }{b|Ship the release?}                                  {m|│}
  {t5| D } digest             {m|6d ago} {m|│}   {q5|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {q5|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -1365,7 +1365,7 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 {b|▌}{t5| H } {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {q5|●} {m|Ship the release?}       {m|│}   {w5|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {t5| N } nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {t5| N } nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      {w5|◑} {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -1452,8 +1452,8 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
 {m|─────────────────────}{b|━━━━━━━━━━}{m|┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots  4                       │ Inbox  2 need you · 1 expired}
                                {m|│}
-  {m|A  archive            6d ago │ Permission needed  1}
-     {m|Idle                      │ ❯ ● Ship the release?                     6d ago}
+  {m|A  archive                   │ Permission needed  1}
+     {m|Last run ended 6d ago     │ ❯ ● Ship the release?                     6d ago}
                                {m|│      H  hello}
   {m|D  digest             6d ago │}
      {m|● Which channel?          │ Waiting for you  1}
@@ -1461,8 +1461,8 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
 {m|▌ H  hello              6d ago │      D  digest}
 {m|▌    ● Ship the release?       │}
                                {m|│ Expired  1}
-  {m|N  nightly-report     6d ago │     Delete the old runs?                  6d ago}
-     {m|◑ Working                 │     archive}
+  {m|N  nightly-report            │     Delete the old runs?                  6d ago}
+     {m|✗ Last run failed 6d ago  │     archive}
                                {m|│}
                                {m|│     Expired items stay listed and cannot be}
                                {m|│     answered.}
@@ -1548,8 +1548,8 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 {m|────────}{b|━━━━━━━━━━}{m|─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Activity}  {m|2 need you · 1 working · 1 failed}       {m|╭─ }{b|[H] hello} {m|──────────────────────────────────────────╮}
                                {m|│}                                                   {m|│} {Y|● }{b|1 needs you}                                        {m|│}
- {b|[A]} archive            {m|6d ago} {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
-     {m|Idle}                      {m|│} {b|❯} {Y|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
+ {b|[A]} archive                   {m|│} {m|Needs you}  {m|2}                                      {m|│}                                                      {m|│}
+     {m|Last run ended 6d ago}     {m|│} {b|❯} {Y|●} {b|hello}                                 {m|6d ago}  {m|│} {m|Needs you  1}                                         {m|│}
                                {m|│}     {m|Ship the release?}                             {m|│} {Y|● }{b|Ship the release?}                                  {m|│}
  {b|[D]} digest             {m|6d ago} {m|│}   {Y|●} digest                                {m|6d ago}  {m|│}   {m|Wants your approval · Alt+2 → inbox}                {m|│}
      {Y|●} {m|Which channel?}          {m|│}     {m|Which channel?}                                {m|│}                                                      {m|│}
@@ -1557,7 +1557,7 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 {b|▌[H]} {b|hello}              {m|6d ago} {m|│} {m|Working}  {m|1}                                        {m|│} {m|state     }needs you                                  {m|│}
 {b|▌}    {Y|●} {m|Ship the release?}       {m|│}   {y|◑} nightly-report                           {m|now}  {m|│} {m|when      }6d ago  {m|2026-11-25T21:12:04Z}               {m|│}
                                {m|│}                                                   {m|│} {m|actor     }ada                                        {m|│}
- {b|[N]} nightly-report     {m|6d ago} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
+ {b|[N]} nightly-report        {m|now} {m|│} {m|Scheduled}  {m|2}                                      {m|│} {m|identity  }skilled-scratch/hello                      {m|│}
      {y|◑} {m|Working}                 {m|│}   {m|◌} digest                                {m|6d ago}  {m|│} {m|run       }20261125T211204Z-7c1e9a40                  {m|│}
                                {m|│}   {m|◌} nightly-report                        {m|6d ago}  {m|│}                                                      {m|│}
                                {m|│}                                                   {m|│} {m|Activity  1}                                          {m|│}
@@ -1669,7 +1669,7 @@ Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile
  {m|│} {m|decision · expires 2026-11-26T21:12:04Z}  {m|│}
  {m|│} Enter {m|answers it.}                        {m|│}
  {m|╰──────────────────────────────────────────╯}
- {m|1 working · read 0s ago}
+ {m|Activity read 2m ago}   
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select}
  {m|? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1885,7 +1885,7 @@ Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile
      {t| H } {m|hello}
 
  {m|Waiting for you}  {m|1}
- {m|1 working · read 0s ago}
+ {m|Activity read 2m ago}   
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page · }Enter {m|open}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1905,7 +1905,7 @@ Orca: Upcoming: failed first, then running, then soonest, one line each with the
      {m|next 2026-12-01T00:15:00Z}
      {m|enabled · streak 0 · last completed}
 
- {m|1 working · read 0s ago}                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1925,7 +1925,7 @@ Orca: Chat: your own message in a bordered bubble of at most 80 percent, the rep
    Two threads wait on you: the release notes and the cache key.
 
  {m|❯ Enter to type}
- {m|1 working · read 0s ago}                                       {q|● }{b|2 need you }{m|· Alt+2 → inbox}
+ {m|Activity read 2m ago}                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ {m|scroll · }PgUp/PgDn {m|page · }Enter {m|type}
  {m|/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -2013,7 +2013,7 @@ Orca: Phone terminal: the keyboard lifts the whole frame on the alternate screen
  {m|│} {m|decision · expires 2026-11-26T21:12:04Z}  {m|│}
  {m|│} Enter {m|answers it.}                        {m|│}
  {m|╰──────────────────────────────────────────╯}
- {m|1 working · read 0s ago}
+ {m|Activity read 2m ago}   
  Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select}
  {m|? help · Ctrl+C exit · Ctrl+D exit}
 ```

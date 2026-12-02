@@ -2,17 +2,17 @@
 ─────────────────────━━━━━━━───┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots  4                       │ Inbox                                                                                                      
                                │                                                                                                            
-  A  archive            6d ago │                                                                                                            
-     Idle                      │                                                                                                            
+  A  archive                   │                                                                                                            
+     Last run ended 6d ago     │                                                                                                            
                                │                                                                                                            
-  D  digest             6d ago │                                                                                                            
-     Idle                      │                                                                                                            
+  D  digest                    │                                                                                                            
+     Last run ended 6d ago     │                                                                                                            
                                │                                                                                                            
-  H  hello              6d ago │                                                                                                            
-     Idle                      │                                                                                                            
+  H  hello                     │                                                                                                            
+     Last run ended 6d ago     │                                                                                                            
                                │                                                                                                            
-  N  nightly-report     6d ago │                                                     ◌                                                      
-     ✗ Failed · error          │                                                                                                            
+  N  nightly-report            │                                                     ◌                                                      
+     ✗ Last run failed 6d ago  │                                                                                                            
                                │                                             Nothing needs you                                              
                                │                                  A bot that needs an answer appears here.                                  
                                │                                                                                                            
@@ -35,7 +35,7 @@
                                │                                                                                                            
                                │                                                                                                            
                                │                                                                                                            
- 1 working · read 0s ago                                                                                                                    
+ Activity read 2m ago                                                                                                                       
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open                                                                     
  / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                                                            
 cursor 0 0 0

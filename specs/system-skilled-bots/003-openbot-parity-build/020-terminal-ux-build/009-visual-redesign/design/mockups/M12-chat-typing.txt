@@ -1,41 +1,41 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                      
 ───────────────────────────────┬────────────────━━━━━━──────────────────────────────────────────────────────────────────────────────────────
  Bots  4                       │ Chat  hello · 4 messages                                    ╭─  H  hello ────────────────────────────────╮ 
-                               │                                                             │ conversation  hello                        │ 
-  A  archive            6d ago │                                                             │ default bot   hello                        │ 
-     Idle                      │                                                             │ messages      4                            │ 
-                               │                                                             │ last reply    digest · 21:04               │ 
-  D  digest             6d ago │                                                             │ run           20261125T210410Z-c2a81f3e    │ 
-     ● Which channel?          │                                                             │ file          conversations/hello.jsonl    │ 
+                               │                                                             │ ● 1 needs you                              │ 
+  A  archive                   │                  ╭─ ada → hello  21:02 ──────────────────╮  │                                            │ 
+     Last run ended 6d ago     │                  │ what changed on main since yesterday? │  │ Needs you  1                               │ 
+                               │                  ╰───────────────────────────────────────╯  │ ● Ship the release?                        │ 
+  D  digest             6d ago │                                                             │   Wants your approval · Alt+2 → inbox      │ 
+     ● Which channel?          │ ✓ hello  21:03                                              │                                            │ 
+                               │     Three merges: the lint fix, the changelog and the CI    │ This chat                                  │ 
+▌ H  hello              6d ago │     cache bump.                                             │ conversation  hello                        │ 
+▌    ● Ship the release?       │                                                             │ default bot   hello                        │ 
+                               │              ╭─ ada → digest  21:04 ─────────────────────╮  │ messages      4                            │ 
+  N  nightly-report            │              │ @digest summarize the open review threads │  │ last reply    digest · 21:04               │ 
+     ✗ Last run failed 6d ago  │              ╰───────────────────────────────────────────╯  │ run           20261125T210410Z-c2a81f3e    │ 
+                               │                                                             │ file          conversations/hello.jsonl    │ 
+                               │ ✓ digest  21:04                                             │                                            │ 
+                               │     Two threads wait on you: the release notes and the      │ Last run                                   │ 
+                               │     cache key.                                              │ when          6d ago  2026-11-25T21:12:04Z │ 
+                               │                                                             │ reason        awaiting-decision            │ 
                                │                                                             ╰────────────────────────────────────────────╯ 
-▌ H  hello              6d ago │                                                                                                            
-▌    ● Ship the release?       │                                                                                                            
-                               │                                                                                                            
-  N  nightly-report     6d ago │                                                                                                            
-     ◑ Working                 │                                                                                                            
                                │                                                                                                            
                                │                                                                                                            
                                │                                                                                                            
-                               │                  ╭─ ada → hello  21:02 ──────────────────╮                                                 
-                               │                  │ what changed on main since yesterday? │                                                 
-                               │                  ╰───────────────────────────────────────╯                                                 
                                │                                                                                                            
-                               │ ✓ hello  21:03                                                                                             
-                               │     Three merges: the lint fix, the changelog and the CI                                                   
-                               │     cache bump.                                                                                            
                                │                                                                                                            
-                               │              ╭─ ada → digest  21:04 ─────────────────────╮                                                 
-                               │              │ @digest summarize the open review threads │                                                 
-                               │              ╰───────────────────────────────────────────╯                                                 
                                │                                                                                                            
-                               │ ✓ digest  21:04                                                                                            
-                               │     Two threads wait on you: the release notes and the                                                     
-                               │     cache key.                                                                                             
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
                                │ ● hello asks: Ship the release? · Alt+2 → inbox                                                            
                                │ ╭─ hello ────────────────────────────────────────────────╮                                                 
                                │ │ ❯  Enter sends                                         │                                                 
                                │ ╰────────────────────────────────────────────────────────╯                                                 
- 1 working · read 0s ago                                                                                       ● 2 need you · Alt+2 → inbox 
+ Activity read 2m ago                                                                                          ● 2 need you · Alt+2 → inbox 
  type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear                                                                         
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit                                                                            
 cursor 37 35 1

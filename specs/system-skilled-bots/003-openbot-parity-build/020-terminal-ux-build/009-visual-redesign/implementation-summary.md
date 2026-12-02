@@ -65,6 +65,8 @@ T006 check, round 2: the orchestrator viewed all 24 rendered PNGs whole on 2026-
 
 T012 check, version 2: the orchestrator viewed the rendered PNGs named in the handoff report, and compare.html was checked by parsing it.
 
+T015 check, version 2 round 2: the review of version 2 at 96976382f69 returned REVISE with 4 P1 and 10 P2. Every one was confirmed against the code or the Orca source at the pin before its fix, and none was refuted. Every changed PNG was rendered again and looked at by the orchestrator, and every link of compare.html resolves.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -74,12 +76,14 @@ T012 check, version 2: the orchestrator viewed the rendered PNGs named in the ha
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` | Planned | The Fable 5.2 medium review rows |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md`, `goal.md` and `002-status-signals/spec.md` | Planned | Phase map row 9, nine children, PD-1 order, shared-files rows, objective, 002's wait |
 | `specs/system-skilled-bots/003-openbot-parity-build/spec.md` and `decision-record.md` | Planned | Row 20, the waits rows, Q075 to Q078 |
-| `.skilled/crates/bots-tui/src/theme.rs`, `src/state.rs`, `src/view/mod.rs`, `view/header.rs`, `view/tabs.rs`, `view/banner.rs`, `view/footer.rs`, `view/panes.rs` and `view/overlay.rs` | Planned | VR-01 to VR-10 |
+| `.skilled/crates/bots-tui/src/theme.rs`, `src/lib.rs`, `src/main.rs`, `src/model.rs`, `src/state.rs`, `src/view/mod.rs`, `view/header.rs`, `view/tabs.rs`, `view/banner.rs`, `view/footer.rs`, `view/panes.rs`, `view/overlay.rs` and `view/sidebar.rs` (new) | Planned | VR-01 to VR-18 |
+| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Planned | VR-01 and VR-18, the Orca section and the mascot path |
 | The test files of `.skilled/crates/bots-tui/tests/` that the Breaks column of `spec.md` names per row | Planned | The `vr_NN_` tests and the tests the new look breaks |
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` | Planned | The rows whose Breaks column names them |
 | The two packet copies of those documents | Planned | The same rows, in the same commit as the document (PD-11) |
 | The READMEs of the crate that VR-12 names and `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Planned | VR-12 |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/` | Planned | VR-13, the after set from 020.008's harness |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/` | Planned | VR-17, the phone after set at 46x36 and 92x12 |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Planned | This folder's own docs, filled as the child runs |
 <!-- /ANCHOR:what-built -->
 
@@ -108,7 +112,7 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 | D6: each build row VR-01 to VR-10 has a test named `vr_NN_`, VR-14 to VR-16 have tests too, each row updates in its own commit exactly the fixtures with their packet copies (PD-11) and the tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 is a final sweep with no copy work, VR-18 builds only when the operator approves M29, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | Each row's test fails before the row and passes after it, a commit is never red, and PD-3 keeps the dependency set closed |
 | D7: no change lets a bot start, queue, schedule or answer another bot. No Anthropic branding, logo or wording | The build goal's D1 to D6 stay closed, and the product carries no Anthropic branding, logo or wording |
 | D8: Phase 3 opens only when the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|`, which only the coordinator sets after the operator approves the mockups through AskUserQuestion | The operator approves the look from rendered mockups before any build, so no crate file moves on a look nobody has seen |
-| D9: A bots sidebar draws from 132 columns, takes no focus and no key, and needs no read the app does not make (visual-spec.md section 6, DV-08) | It is the shape a reader knows Orca by, and it answers which bot needs me on every tab. It fills the rows that stood empty at 140x40, from reads the app already makes |
+| D9: A bots sidebar draws from 132 columns, takes no focus and no key and needs no read the app does not make, so outside Activity its line is a last result worded in the past with its age (visual-spec.md section 6, DV-08) | It is the shape a reader knows Orca by, and it answers which bot needs me on every tab. It fills the rows that stood empty at 140x40, from reads the app already makes |
 | D10: Each row that lifts a part of Orca names its path (visual-spec.md section 16), and VR-01 writes the Orca section of THIRD_PARTY_NOTICES.md before any other lifting row. The Orca name, its logo, third-party icons and fonts and every bot-to-bot or run-from-screen surface stay out | Orca is MIT at the pin, so a lifted part carries its notice, and the name, logo and bot-to-bot surfaces stay out |
 | D11: Mouse mode stays out unless the operator approves it (visual-spec.md section 11.4), and the mascot of M29 is the operator's choice | Mouse mode costs the tap that opens the keyboard, the swipe to Orca's sidebar and text selection. Arrows and Enter already reach every row and reply in one tap each |
 <!-- /ANCHOR:decisions -->
@@ -120,18 +124,18 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 
 | Check | Result |
 |-------|--------|
-| C1, REQ-015: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` | Not run. The acceptance rows read `Unmet` until Z4 marks them. |
+| C1, REQ-015: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` | Run at each design handoff (Z1) and it passed. The closing run waits for Z4, because the acceptance rows read `Unmet` until then. |
 | C2, REQ-006: `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Not run. The line reads `\| **Approved** \| Pending \|` until the operator answers. |
 | C3, REQ-004: `rg -c 'class="pair( optional\| weighed)?"' $F/design/mockups/compare.html` prints `53` | Not run. The gate runs at Z4. |
 | C4, REQ-008: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Not run. No `vr_` test exists, because Phase 3 has not opened. |
-| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Not run. The design review rows read `pass`, and no build review exists before Phase 3. |
+| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Not run. The version 1 rows read `pass`, the version 2 rows are open until the re-check, and no build review exists before Phase 3. |
 | C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Not run. The after set is taken at VR-13. |
 | C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` today. |
 | C8, REQ-019: `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Not run. The phone after set is taken at VR-17. |
 | The crate gate this child found: `cargo fmt --check` and `cargo clippy -D warnings` | Not run. Phase 1a writes no product file, so it leaves the gate it found. |
 | No product file changed since `Base:` | Not run. `Base:` is `ce58a78e8d9`, and Phase 1a writes no crate file. |
 
-Nothing has run to a close, so every row reads Not run. Every command runs from the repository root with `F=specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign`, and `ct` is the crate test wrapper of the Task Notation section of `tasks.md`.
+Nothing has run to a close, so every row but C1 reads Not run. Every command runs from the repository root with `F=specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign`, and `ct` is the crate test wrapper of the Task Notation section of `tasks.md`.
 <!-- /ANCHOR:verification -->
 
 ---

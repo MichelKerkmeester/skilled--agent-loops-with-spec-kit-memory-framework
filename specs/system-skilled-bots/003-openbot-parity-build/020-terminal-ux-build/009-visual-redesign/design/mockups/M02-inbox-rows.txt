@@ -2,8 +2,8 @@
 ─────────────────────━━━━━━━━━━┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots  4                       │ Inbox  2 need you · 1 expired                     ╭─  H  hello ──────────────────────────────────────────╮ 
                                │                                                   │ Wants your approval                                  │ 
-  A  archive            6d ago │ Permission needed  1                              │                                                      │ 
-     Idle                      │ ❯ ● Ship the release?                     6d ago  │ Ship the release?                                    │ 
+  A  archive                   │ Permission needed  1                              │                                                      │ 
+     Last run ended 6d ago     │ ❯ ● Ship the release?                     6d ago  │ Ship the release?                                    │ 
                                │      H  hello                                     │                                                      │ 
   D  digest             6d ago │                                                   │ kind      decision                                   │ 
      ● Which channel?          │ Waiting for you  1                                │ asked     6d ago  2026-11-25T21:12:04Z               │ 
@@ -11,8 +11,8 @@
 ▌ H  hello              6d ago │      D  digest                                    │ item      20261125T211204Z-7c1e9a40                  │ 
 ▌    ● Ship the release?       │                                                   │                                                      │ 
                                │ Expired  1                                        │ Enter answers it.                                    │ 
-  N  nightly-report     6d ago │     Delete the old runs?                  6d ago  ╰──────────────────────────────────────────────────────╯ 
-     ◑ Working                 │     archive                                                                                                
+  N  nightly-report            │     Delete the old runs?                  6d ago  ╰──────────────────────────────────────────────────────╯ 
+     ✗ Last run failed 6d ago  │     archive                                                                                                
                                │                                                                                                            
                                │     Expired items stay listed and cannot be                                                                
                                │     answered.                                                                                              
@@ -35,7 +35,7 @@
                                │                                                                                                            
                                │                                                                                                            
                                │                                                                                                            
- 1 working · read 0s ago                                                                                                                    
+ Activity read 2m ago                                                                                                                       
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open                                                                     
  / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                                                            
 cursor 0 0 0

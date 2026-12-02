@@ -2,21 +2,21 @@
 [2m────────[0m[1m━━━━━━━━━━[0m[2m──────────────────────────────────────────────────────────────────────────────────[0m
  [1mActivity[0m                                                                                           
                                                                                                     
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
                                                  [2m◌[0m                                                  
                                                                                                     
                                             [1mNo items yet[0m                                            
                       [2mWhen a bot takes on something for you, it shows up here[0m                       
                          [2mwith what it is doing and what it needs from you.[0m                          
                                                                                                     
-                           [2mBots  4[0m                                                                  
-                           [1;38;2;0;0;0;48;2;179;219;244m D [0m digest                    [38;2;234;88;12m● [0m[2mWhich channel?[0m                           
-                           [1;38;2;0;0;0;48;2;179;219;244m H [0m hello                  [38;2;234;88;12m● [0m[2mShip the release?[0m                           
-                           [1;38;2;0;0;0;48;2;179;219;244m N [0m nightly-report            [38;2;228;0;20m✗ [0m[2mFailed · error[0m                           
-                           [2m1 more[0m                                                                   
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
+                         [2mBots  4[0m                                                                    
+                         [1;38;2;0;0;0;48;2;179;219;244m A [0m archive                  [2mLast run ended 6d ago[0m                         
+                         [1;38;2;0;0;0;48;2;179;219;244m D [0m digest                        [38;2;234;88;12m● [0m[2mWhich channel?[0m                         
+                         [1;38;2;0;0;0;48;2;179;219;244m H [0m hello                      [38;2;234;88;12m● [0m[2mShip the release?[0m                         
+                         [1;38;2;0;0;0;48;2;179;219;244m N [0m nightly-report        [38;2;228;0;20m✗ [0m[2mLast run failed 6d ago[0m                         
                                                                                                     
                                                                                                     
                                                                                                     

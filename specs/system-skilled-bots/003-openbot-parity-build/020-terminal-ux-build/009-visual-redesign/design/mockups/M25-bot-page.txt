@@ -2,8 +2,8 @@
 ────────━━━━━━━━━━─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots  4                       │ Activity  2 need you · 1 working · 1 failed       ╭─  D  digest ─────────────────────────────────────────╮ 
                                │                                                   │ ● 1 needs you                                        │ 
-  A  archive            6d ago │ Needs you  2                                      │                                                      │ 
-     Idle                      │   ● hello                                 6d ago  │ Needs you  1                                         │ 
+  A  archive                   │ Needs you  2                                      │                                                      │ 
+     Last run ended 6d ago     │   ● hello                                 6d ago  │ Needs you  1                                         │ 
                                │     Ship the release?                             │ ● Which channel?                                     │ 
 ▌ D  digest             6d ago │   ● digest                                6d ago  │   Waiting for your answer · Alt+2 → inbox            │ 
 ▌    ● Which channel?          │     Which channel?                                │                                                      │ 
@@ -11,7 +11,7 @@
   H  hello              6d ago │ Working  1                                        │ state     scheduled                                  │ 
      ● Ship the release?       │   ◑ nightly-report                           now  │ when      6d ago                                     │ 
                                │                                                   │ starts    every 6h                                   │ 
-  N  nightly-report     6d ago │ Scheduled  2                                      │ actor     ada                                        │ 
+  N  nightly-report        now │ Scheduled  2                                      │ actor     ada                                        │ 
      ◑ Working                 │ ❯ ◌ digest                                6d ago  │ identity  skilled-scratch/hello                      │ 
                                │   ◌ nightly-report                        6d ago  │                                                      │ 
                                │                                                   │ Upcoming  1                                          │ 

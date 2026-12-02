@@ -2,21 +2,21 @@
 ────────━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────
  Activity                                                                                           
                                                                                                     
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
                                                  ◌                                                  
                                                                                                     
                                             No items yet                                            
                       When a bot takes on something for you, it shows up here                       
                          with what it is doing and what it needs from you.                          
                                                                                                     
-                           Bots  4                                                                  
-                            D  digest                    ● Which channel?                           
-                            H  hello                  ● Ship the release?                           
-                            N  nightly-report            ✗ Failed · error                           
-                           1 more                                                                   
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
+                         Bots  4                                                                    
+                          A  archive                  Last run ended 6d ago                         
+                          D  digest                        ● Which channel?                         
+                          H  hello                      ● Ship the release?                         
+                          N  nightly-report        ✗ Last run failed 6d ago                         
                                                                                                     
                                                                                                     
                                                                                                     

@@ -2,8 +2,8 @@
 ────────━━━━━━━━━━─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots  4                       │ Activity                                                                                                   
                                │                                                                                                            
-  A  archive            6d ago │                                                                                                            
-     Idle                      │                                                                                                            
+  A  archive                   │                                                                                                            
+     Last run ended 6d ago     │                                                                                                            
                                │                                                                                                            
   D  digest             6d ago │                                                                                                            
      ● Which channel?          │                                                                                                            
@@ -11,8 +11,8 @@
   H  hello              6d ago │                                                                                                            
      ● Ship the release?       │                                                                                                            
                                │                                                                                                            
-  N  nightly-report     6d ago │                                                     ◌                                                      
-     ✗ Failed · error          │                                                                                                            
+  N  nightly-report            │                                                     ◌                                                      
+     ✗ Last run failed 6d ago  │                                                                                                            
                                │                                                No items yet                                                
                                │                          When a bot takes on something for you, it shows up here                           
                                │                             with what it is doing and what it needs from you.                              

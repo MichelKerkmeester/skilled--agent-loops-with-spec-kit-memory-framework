@@ -9,7 +9,7 @@
      [2mWhich channel?[0m                                            [2m│[0m                                                      [2m│[0m 
                                                                [2m│[0m [2mThis run[0m                                             [2m│[0m 
  [2mWorking[0m  [2m1[0m                                                    [2m│[0m [2mstate     [0mneeds you                                  [2m│[0m 
-   [38;2;161;98;7m◑[0m nightly-report                                       [2mnow[0m  [2m│[0m [2mwhen      [0m6d ago  [2m2026-11-25T21:12:04Z[0m               [2m│[0m 
+   [38;2;190;129;4m◑[0m nightly-report                                       [2mnow[0m  [2m│[0m [2mwhen      [0m6d ago  [2m2026-11-25T21:12:04Z[0m               [2m│[0m 
                                                                [2m│[0m [2mactor     [0mada                                        [2m│[0m 
  [2mScheduled[0m  [2m2[0m                                                  [2m│[0m [2midentity  [0mskilled-scratch/hello                      [2m│[0m 
    [2m◌[0m digest                                            [2m6d ago[0m  [2m│[0m [2mrun       [0m20261125T211204Z-7c1e9a40                  [2m│[0m 

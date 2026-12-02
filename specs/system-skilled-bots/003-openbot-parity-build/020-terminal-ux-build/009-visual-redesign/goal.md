@@ -51,7 +51,7 @@ Frozen choices. Changing one is an amendment.
 | D6 | Each build row VR-01 to VR-10 has a test named `vr_NN_`, and so do VR-14 to VR-16, each row updates in its own commit exactly the fixtures with their packet copies (PD-11) and the tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 is a final sweep with no copy work, VR-18 builds only when the operator approves M29, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
 | D7 | No change lets a bot start, queue, schedule or answer another bot, and no Anthropic branding, logo or wording enters the product. |
 | D8 | Phase 3 opens only when the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|`, which only the coordinator sets after the operator approves the mockups through AskUserQuestion. |
-| D9 | A bots sidebar draws from 132 columns, takes no focus and no key, and needs no read the app does not make (`visual-spec.md` section 6, DV-08). |
+| D9 | A bots sidebar draws from 132 columns, takes no focus and no key and needs no read the app does not make, so outside Activity its line is a last result in the past with its age (`visual-spec.md` section 6, DV-08). |
 | D10 | Each row that lifts a part of Orca names its path (`visual-spec.md` section 16), and VR-01 writes the Orca section of `THIRD_PARTY_NOTICES.md` before any other lifting row. The Orca name, its logo, third-party icons and fonts and every bot-to-bot or run-from-screen surface stay out. |
 | D11 | Mouse mode stays out unless the operator approves it (`visual-spec.md` section 11.4), and the mascot of M29 is the operator's choice. |
 
@@ -67,7 +67,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` prints `| **Approved** | Met |`.
 - [ ] `rg -c 'class="pair( optional| weighed)?"' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html` prints `53`.
 - [ ] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" .skilled/crates/bots-tui/src .skilled/crates/bots-tui/tests || echo "no test vr_$n"; done` prints nothing.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`, and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`.
 - [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/emulated/*.png | wc -l` prints `87`, and `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/*.png | wc -l` prints `14`.
 - [ ] `rg -c '^Phone check: ' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/implementation-summary.md` prints `1`.
 <!-- /ANCHOR:completion -->
@@ -89,6 +89,7 @@ and findings belong here.
 | Design (Phase 1a) | In Progress | `design/visual-spec.md` and `design/mockups/` written at `ce58a78e8d9` |
 | Design version 2 | Done | `design/visual-spec.md` and `design/mockups/` rewritten toward Orca and for the phone at `5642c84f779` |
 | Design review round 1 | Revise | `evidence/review.md`, 5 P1 and 8 P2, each answered in the round 2 design |
+| Design review of version 2 | Revise | `evidence/review.md`, 4 P1 and 10 P2, each answered in version 2 round 2 and waiting for the re-check |
 | Build (Phase 3) | Pending | Waits for the approval line `Met` |
 
 ### Deviations and findings

@@ -1,17 +1,5 @@
  [1mbots[0m   [2m1 [0m[1mActivity[0m   [2m2 Inbox[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                                   [2m0 bots[0m 
 [2m────────[0m[1m━━━━━━━━━━[0m[2m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
- [2m╭─ [0m[1mYour AI teammate[0m [2m───────────────────────────────────────────────────────╮[0m                                                               
- [2m│[0m [1mNo bot in this repository yet.[0m                                           [2m│[0m                                                               
- [2m│[0m                                                                          [2m│[0m                                                               
- [2m│[0m [2m✓[0m  bots CLI       [2manswered the status read[0m                               [2m│[0m                                                               
- [2m│[0m [2m◌[0m  status index   [2mnot built yet[0m                                          [2m│[0m                                                               
- [2m│[0m                   [2mrun  [0m[1mbots status --rebuild[0m                             [2m│[0m                                                               
- [2m│[0m [2m◌[0m  bot            [2mnone installed[0m                                         [2m│[0m                                                               
- [2m│[0m                   [2mrun  [0m[1m/bots:create  [0m[2mto write the first one[0m              [2m│[0m                                                               
- [2m│[0m                                                                          [2m│[0m                                                               
- [2m│[0m [1mbots setup [0m[2msets up this repository and its first bot.[0m                    [2m│[0m                                                               
- [2m│[0m [2mThe tabs fill in once a bot is installed.[0m                                [2m│[0m                                                               
- [2m╰──────────────────────────────────────────────────────────────────────────╯[0m                                                               
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             
@@ -20,12 +8,24 @@
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             
+                                [2m╭─ [0m[1mYour AI teammate[0m [2m───────────────────────────────────────────────────────╮[0m                                
+                                [2m│[0m [1mNo bot in this repository yet.[0m                                           [2m│[0m                                
+                                [2m│[0m                                                                          [2m│[0m                                
+                                [2m│[0m [2m✓[0m  bots CLI       [2manswered the status read[0m                               [2m│[0m                                
+                                [2m│[0m [2m◌[0m  status index   [2mnot built yet[0m                                          [2m│[0m                                
+                                [2m│[0m                   [2mrun  [0m[1mbots status --rebuild[0m                             [2m│[0m                                
+                                [2m│[0m [2m◌[0m  bot            [2mnone installed[0m                                         [2m│[0m                                
+                                [2m│[0m                   [2mrun  [0m[1m/bots:create  [0m[2mto write the first one[0m              [2m│[0m                                
+                                [2m│[0m                                                                          [2m│[0m                                
+                                [2m│[0m [1mbots setup [0m[2msets up this repository and its first bot.[0m                    [2m│[0m                                
+                                [2m╰──────────────────────────────────────────────────────────────────────────╯[0m                                
                                                                                                                                             
+                                  [2mThe tabs fill in once a bot is installed.[0m                                                                 
                                                                                                                                             
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
+                                  [2m1[0m  Activity   [2mA run appears here once a bot has run.[0m                                                      
+                                  [2m2[0m  Inbox      [2mA bot that needs an answer appears here.[0m                                                    
+                                  [2m3[0m  Routines   [2mWhat a bot does, when it starts and when it is done.[0m                                        
+                                  [2m4[0m  Chat       [2mWrite to a bot and read its reply.[0m                                                          
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             

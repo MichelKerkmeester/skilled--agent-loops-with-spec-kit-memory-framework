@@ -7,7 +7,7 @@
    Two threads wait on you: the release notes and the cache key.                            
                                                                                             
  ❯ Enter to type                                                                            
- 1 working · read 0s ago                                       ● 2 need you · Alt+2 → inbox 
+ Activity read 2m ago                                          ● 2 need you · Alt+2 → inbox 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type                        
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit                                    
 cursor 0 0 0

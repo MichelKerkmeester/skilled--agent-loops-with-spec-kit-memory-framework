@@ -2,8 +2,8 @@
 [2m─────────────────────[0m[1m━━━━━━━━━━[0m[2m┬────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
  [2mBots  4                       │ Inbox  2 need you · 1 expired[0m                                                                              
                                [2m│[0m                                                                                                            
-  [2mA  archive            6d ago │ Permission needed  1[0m                                                                                       
-     [2mIdle                      │   ● Ship the release?                     6d ago[0m                                                           
+  [2mA  archive                   │ Permission needed  1[0m                                                                                       
+     [2mLast run ended 6d ago     │   ● Ship the release?                     6d ago[0m                                                           
                                [2m│      H  hello[0m                                                                                              
 [2m▌ D  digest             6d ago │[0m                                                                                                            
 [2m▌    ● Which channel?          │ Waiting for you  1[0m                                                                                         
@@ -11,8 +11,8 @@
   [2mH  hello              6d ago │      D  digest[0m                                                                                             
      [2m● Ship the release?       │[0m                                                                                                            
                                [2m│ Expired  1[0m                                                                                                 
-  [2mN  nightly-report     6d ago │     Delete the old runs?                  6d ago[0m                                                           
-     [2m◑ Working                 │     archive[0m                                                                                                
+  [2mN  nightly-report            │     Delete the old runs?                  6d ago[0m                                                           
+     [2m✗ Last run failed 6d ago  │     archive[0m                                                                                                
                                [2m│[0m                                                                                                            
                                [2m│     Expired items stay listed and cannot be[0m                                                                
                                [2m│     answered.[0m                                                                                              

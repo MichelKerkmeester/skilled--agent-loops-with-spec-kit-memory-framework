@@ -58,11 +58,11 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M05">
 <h2>M05 · chat-reply · 140x40</h2>
-<p class="note">Chat with a reply at 140x40: the operator message in a muted bubble at the right edge, the reply plain under its mark, the folded ask above the composer and the composer at rest.</p>
+<p class="note">Chat with a reply at 140x40: the transcript starts at the top of the pane, the operator message in a muted bubble at the right edge, the reply plain under its mark, the folded ask above the composer at the bottom. The card adds the bot&#x27;s open ask and its last run to the chat fields.</p>
 <div class="row">
 <figure><img src="before/27-chat-rows.png" alt="Before: 27-chat-rows"><figcaption>Before · 27-chat-rows</figcaption></figure>
 <figure><img src="M05-chat-reply.png" alt="After: M05 chat-reply"><figcaption>After · M05</figcaption></figure>
-<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p></figure>
 </div>
 </section>
 <section class="pair" id="M06">
@@ -76,11 +76,11 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M07">
 <h2>M07 · first-run · 140x40</h2>
-<p class="note">First run at 140x40: the card names the next two commands and the tabs wait for a bot to be installed.</p>
+<p class="note">First run at 140x40: the card centred in the body, the two next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list.</p>
 <div class="row">
 <figure><img src="before/16-first-run.png" alt="Before: 16-first-run"><figcaption>Before · 16-first-run</figcaption></figure>
 <figure><img src="M07-first-run.png" alt="After: M07 first-run"><figcaption>After · M07</figcaption></figure>
-<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">First bot card: three mascots, Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)</p></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Landing page: the card and its list centred in the window, each action beside its key (src/renderer/src/components/onboarding/landing/Landing.tsx:254-285 and landing-layout.tsx:36-55). First bot card: Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)</p></figure>
 </div>
 </section>
 <section class="pair" id="M08">
@@ -94,7 +94,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M09">
 <h2>M09 · narrow-100 · 100x30</h2>
-<p class="note">Activity at 100x30: no sidebar, the list alone with its ages at column 64. The list and the card do not both fit, so no card draws.</p>
+<p class="note">Activity at 100x30: no sidebar, the list in 50 columns and the bot page of the selected row beside it in 46.</p>
 <div class="row">
 <figure><img src="before/74-narrow.png" alt="Before: 74-narrow"><figcaption>Before · 74-narrow</figcaption></figure>
 <figure><img src="M09-narrow-100.png" alt="After: M09 narrow-100"><figcaption>After · M09</figcaption></figure>
@@ -112,7 +112,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M11">
 <h2>M11 · inbox-empty · 140x40</h2>
-<p class="note">Empty Inbox at 140x40: the tab carries no count and the centred all clear line stands alone in the main pane.</p>
+<p class="note">Empty Inbox at 140x40: the tab carries no count and the centred all clear line stands alone in the main pane. Activity is not the open tab, so every sidebar line is a last result with its age and the status row gives the age of the Activity read.</p>
 <div class="row">
 <figure><img src="before/09-inbox-empty.png" alt="Before: 09-inbox-empty"><figcaption>Before · 09-inbox-empty</figcaption></figure>
 <figure><img src="M11-inbox-empty.png" alt="After: M11 inbox-empty"><figcaption>After · M11</figcaption></figure>
@@ -121,7 +121,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M12">
 <h2>M12 · chat-typing · 140x40</h2>
-<p class="note">Chat while typing at 140x40: the composer border and its title bright, the caret in the empty row and the placeholder one cell after it.</p>
+<p class="note">Chat while typing at 140x40: the composer border and its title bright, the caret in the empty row and the placeholder one cell after it, the transcript from the top of the pane.</p>
 <div class="row">
 <figure><img src="before/32-chat-typing.png" alt="Before: 32-chat-typing"><figcaption>Before · 32-chat-typing</figcaption></figure>
 <figure><img src="M12-chat-typing.png" alt="After: M12 chat-typing"><figcaption>After · M12</figcaption></figure>
@@ -220,7 +220,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M23">
 <h2>M23 · loading · 140x40</h2>
-<p class="note">Loading at 140x40: the caption alone, the loading line in text and the command muted, with no card.</p>
+<p class="note">Loading at 140x40: the caption alone, the loading line in text and the command muted, with no card. No Activity read has landed yet, so the status row gives no working count and the sidebar no working line.</p>
 <div class="row">
 <figure><img src="before/01-activity-loading.png" alt="Before: 01-activity-loading"><figcaption>Before · 01-activity-loading</figcaption></figure>
 <figure><img src="M23-loading.png" alt="After: M23 loading"><figcaption>After · M23</figcaption></figure>
@@ -247,7 +247,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M26">
 <h2>M26 · chat-working · 140x40</h2>
-<p class="note">Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages.</p>
+<p class="note">Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat&#x27;s own reply is the one thing this tab knows is working.</p>
 <div class="row">
 <figure><img src="before/34-chat-working.png" alt="Before: 34-chat-working"><figcaption>Before · 34-chat-working</figcaption></figure>
 <figure><img src="M26-chat-working.png" alt="After: M26 chat-working"><figcaption>After · M26</figcaption></figure>
@@ -265,7 +265,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M28">
 <h2>M28 · activity-empty-100 · 100x30</h2>
-<p class="note">Empty Activity at 100x30: the same centred state in the narrower pane, with the compact bots block two rows under it.</p>
+<p class="note">Empty Activity at 100x30: the same centred state in the narrower pane, with every bot of the compact bots block under it, since all four fit.</p>
 <div class="row">
 <figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
 <figure><img src="M28-activity-empty-100.png" alt="After: M28 activity-empty-100"><figcaption>After · M28</figcaption></figure>
@@ -274,7 +274,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair optional" id="M29">
 <h2>M29 · first-run-mascot · 140x40 · optional, the operator decides</h2>
-<p class="note">OPTIONAL: the first-run card with the A1 mascot at its right. The operator decides on the mascot and it draws only on a truecolor terminal.</p>
+<p class="note">OPTIONAL: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator decides on the mascot and it draws only on a truecolor terminal.</p>
 <div class="row">
 <figure><img src="before/16-first-run.png" alt="Before: 16-first-run"><figcaption>Before · 16-first-run</figcaption></figure>
 <figure><img src="M29-first-run-mascot.png" alt="After: M29 first-run-mascot"><figcaption>After · M29</figcaption></figure>
@@ -292,7 +292,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M31">
 <h2>M31 · inbox-100 · 100x30</h2>
-<p class="note">Inbox at 100x30: no sidebar, the list with the approval selected and the approval card at full width under it. The card drops its kind and item rows and one spacer to fit the body.</p>
+<p class="note">Inbox at 100x30: no sidebar, the list in 50 columns with the approval selected and its card beside it in 46.</p>
 <div class="row">
 <figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
 <figure><img src="M31-inbox-100.png" alt="After: M31 inbox-100"><figcaption>After · M31</figcaption></figure>
