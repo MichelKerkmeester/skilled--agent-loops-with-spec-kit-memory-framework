@@ -163,3 +163,8 @@ One line per finding of `peer-review.md`.
 - PR-06: confirmed. PF-17 now says that the `state-root.ts` site also runs in the install preflight. The ruling stands.
 - PR-07: confirmed. PF-05 cites the import at `runner.ts:48`.
 - PR-08: confirmed. PF-07 and PF-09 list the harness copy and its case table. PF-07's ratio is named as the stop rule, with a bar in D3's form for 20000 runs. PF-06, PF-08 and PF-13 add no case, so they list none. While fixing PF-07 two facts were added to its seed: the measured call builds the index and a build keeps 1000 rows per identity by default.
+
+## Operator approval
+
+Approved rows: PF-01, PF-02, PF-03, PF-04, PF-06, PF-07, PF-08, PF-09, PF-11, PF-12, PF-13, PF-15
+Decision: Q081

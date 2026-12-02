@@ -8,17 +8,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis"
-    last_updated_at: "2026-12-02T18:00:00Z"
-    last_updated_by: "019-002-orchestrator"
-    recent_action: "Amended D4 and criterion 4 to an Opus 5.5 medium writer (ADR-002)"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_at: "2026-12-02T22:15:00Z"
+    last_updated_by: "019-002-close"
+    recent_action: "Closed the child, every criterion holds"
+    next_safe_action: "Merge the child, then open 003-improvements-build"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "019-plan-002-goal"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -56,13 +56,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `node -e "const d='./specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research/';console.log(require(d+'findings-registry.json').metrics.iterationsCompleted,require(d+'lineages/fable/findings-registry.json').metrics.iterationsCompleted)"` prints `13 1`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/acceptance-criteria.md` prints nothing.
-- [ ] `for u in 012-channel-messages 013-grants-and-skills 014-trigger-extensions 019-first-run-setup; do rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, and `git merge-base --is-ancestor "$(rg -o -r '$1' '^\| 018.009 follow-up \| ([0-9a-f]{11}) \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/implementation-summary.md)" HEAD` exits 0.
-- [ ] `diff <(rg -o '^\| [a-z0-9-]+ \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md | sort -u) <(rg -o '^\| [a-z0-9-]+ \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/scratch/remeasure.md | sort -u)` prints nothing, and `rg -c '^\| [a-z0-9-]+ \| [a-z]+ \|([^|]+\|){3} [12] \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/scratch/remeasure.md` prints nothing.
-- [ ] `rg -c -e '^\| synthesis \| [^|]+ \| opus \| medium \|' -e '^\| review \| (opus-high \| opus \| high|fable-medium \| fable \| medium) \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/implementation-summary.md` prints `2`, and `rg -c '^Final verdict: ' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/peer-review.md` and `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/peer-review.md` each print `1`.
-- [ ] `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `1`, `rg -c '^\| PF-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md`, `rg -c '^\| PF-[0-9]{2} \|([^|]*[^| ][^|]*\|){6}$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md`, `rg -c '^\| PF-[0-9]{2} \|[^|]+\| (runtime|jobs|screen|suites) \| [HML][a-z]+ \| [SML] \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` and `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){4}[^|]*remeasure' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` print the same number of at least `1`, and `rg -c --include-zero -i '^\| PF-[0-9]{2} \|.*(desktop app|skip list|browser computer|another bot|bot-to-bot)' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `0`.
-- [ ] `rg -c -e '^Approved rows: (none|PF-[0-9]{2}(, PF-[0-9]{2})*)$' -e '^Decision: Q[0-9]{3}$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `2`, and `rg -c "^\| $(rg -o -r '$1' '^Decision: (Q[0-9]{3})$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md) \|" specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` prints `1`.
-- [ ] `git status --porcelain | rg -c --include-zero -v -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/decision-record[.]md$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/[a-z-]+[.]json$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/[a-z-]+[.]json$'` prints `0`, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/acceptance-criteria.md` prints nothing.
+- [x] `node -e "const d='./specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research/';console.log(require(d+'findings-registry.json').metrics.iterationsCompleted,require(d+'lineages/fable/findings-registry.json').metrics.iterationsCompleted)"` prints `13 1`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/acceptance-criteria.md` prints nothing.
+- [x] `for u in 012-channel-messages 013-grants-and-skills 014-trigger-extensions 019-first-run-setup; do rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, and `git merge-base --is-ancestor "$(rg -o -r '$1' '^\| 018.009 follow-up \| ([0-9a-f]{11}) \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/implementation-summary.md)" HEAD` exits 0.
+- [x] `diff <(rg -o '^\| [a-z0-9-]+ \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md | sort -u) <(rg -o '^\| [a-z0-9-]+ \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/scratch/remeasure.md | sort -u)` prints nothing, and `rg -c '^\| [a-z0-9-]+ \| [a-z]+ \|([^|]+\|){3} [12] \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/scratch/remeasure.md` prints nothing.
+- [x] `rg -c -e '^\| synthesis \| [^|]+ \| opus \| medium \|' -e '^\| review \| (opus-high \| opus \| high|fable-medium \| fable \| medium) \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/implementation-summary.md` prints `2`, and `rg -c '^Final verdict: ' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/peer-review.md` and `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/peer-review.md` each print `1`.
+- [x] `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `1`, `rg -c '^\| PF-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md`, `rg -c '^\| PF-[0-9]{2} \|([^|]*[^| ][^|]*\|){6}$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md`, `rg -c '^\| PF-[0-9]{2} \|[^|]+\| (runtime|jobs|screen|suites) \| [HML][a-z]+ \| [SML] \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` and `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){4}[^|]*remeasure' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` print the same number of at least `1`, and `rg -c --include-zero -i '^\| PF-[0-9]{2} \|.*(desktop app|skip list|browser computer|another bot|bot-to-bot)' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `0`.
+- [x] `rg -c -e '^Approved rows: (none|PF-[0-9]{2}(, PF-[0-9]{2})*)$' -e '^Decision: Q[0-9]{3}$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `2`, and `rg -c "^\| $(rg -o -r '$1' '^Decision: (Q[0-9]{3})$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md) \|" specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` prints `1`.
+- [x] `git status --porcelain | rg -c --include-zero -v -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/decision-record[.]md$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/[a-z-]+[.]json$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/[a-z-]+[.]json$'` prints `0`, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -79,6 +79,9 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis` prints `RESULT: PASSED` |
+| Re-measure, ranking and review | Done | `scratch/remeasure.md` holds 62 rows at `4cde0025d48`, `research/research.md` ranks thirteen rows and `research/peer-review.md` ends `Final verdict: PASS` |
+| Operator approval | Done | Q081 in `../../decision-record.md`, twelve of the thirteen rows |
+| Close | Done | All seven criteria held on 2026-12-02 and `acceptance-criteria.md` reads Met in every row |
 
 ### Deviations and findings
 

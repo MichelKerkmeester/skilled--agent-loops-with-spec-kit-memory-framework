@@ -36,7 +36,7 @@
       "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -48,6 +48,7 @@
       "research/research.md",
       "scratch/remeasure.jsonl",
       "scratch/remeasure.md",
+      "scratch/remeasure-cli-status-json.json",
       "research/peer-review.md",
       ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
@@ -56,8 +57,7 @@
       "runtime/tsconfig.json",
       ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/event.rs",
-      ".skilled/crates/bots-tui/tests/pty_smoke.rs"
+      ".skilled/crates/bots-tui/src/event.rs"
     ],
     "entities": [
       {
@@ -121,6 +121,12 @@
         "source": "derived"
       },
       {
+        "name": "remeasure-cli-status-json.json",
+        "kind": "config",
+        "path": "scratch/remeasure-cli-status-json.json",
+        "source": "derived"
+      },
+      {
         "name": "peer-review.md",
         "kind": "doc",
         "path": "research/peer-review.md",
@@ -175,12 +181,6 @@
         "source": "derived"
       },
       {
-        "name": "pty_smoke.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "001 measures on the head of 2026-12-01, while 018's last code units still change the runtime and the screen",
     "created_at": "2026-12-01T13:38:57Z",
-    "last_save_at": "2026-12-02T21:25:31.707Z",
+    "last_save_at": "2026-12-02T22:08:49.807Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,15 +220,15 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:836855c093fa4b178b47642adfa38988d0daf228d6e6a81e0b37efb074e59cc8",
+    "source_fingerprint": "sha256:309d685dd271d4cfd9d8d8b0440da0dbf20a23c4b9156352b721dbcf33399a00",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3329d62a7707ee679004834620f4ebaffeff3285c9d0add0ecff4deccedb4c0b",
-      "plan.md": "40d00be03e6658d86cb2d0f7813037cdf3f564aa223a7e7fade2f0acc2d38c31",
-      "tasks.md": "84e076bbaf8e5b360a6ea577bf2ce8b7717887384f857a07b4faa7c820fb6c1c",
-      "decision-record.md": "805a731548d580a7347541575febd2cf11c02df14a8040bac12e9a6da40dd279",
-      "implementation-summary.md": "87d1204e399ec8280dd57cf027366cc81b3a4256c87d62b05caefc8ccbabcf2a",
-      "research/research.md": "94ac9030ed6cf27d75303c49076cb799b972959f5a2c889a787d1afdb085dcba"
+      "spec.md": "793cae9b2bb169a22ce677a979f3f7479135fd31a50a8d1420c2f9801c0ab67a",
+      "plan.md": "cce0636193fa46100cc9e02ff7d64d30b05887e08b002a3e2b43c368970cb686",
+      "tasks.md": "ea0bee37a9af7d73a1e6f0a1aa4fe40b03d81c6a0c46b48399d6d674fee613f7",
+      "decision-record.md": "0cddf83e135ff6771d6bfbef4f1d3fd438c697b72b735480afb66ff2084efbce",
+      "implementation-summary.md": "870c73eef9664659a96b4d16e584cd8b9f94362e2db2600221155c56ec9e57f1",
+      "research/research.md": "e98c070c2ca5688008e343e42a1c21b7b85b22998841f047cd3aa99b2f310779"
     },
     "last_active_at": null
   }

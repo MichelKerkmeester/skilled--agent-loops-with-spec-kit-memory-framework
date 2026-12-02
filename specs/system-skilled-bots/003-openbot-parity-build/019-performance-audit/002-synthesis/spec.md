@@ -21,7 +21,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-12-01 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -219,7 +219,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
 
-- None block the plan. Which rows 003 builds is the operator's answer at the close.
+- None. The operator's answer on which rows 003 builds is Q081 in `../../decision-record.md`.
 - The Dispatches table records the model and effort exactly as passed, `opus` at `medium` for the synthesis and `fable` at `medium` for the review.
 <!-- /ANCHOR:questions -->
 

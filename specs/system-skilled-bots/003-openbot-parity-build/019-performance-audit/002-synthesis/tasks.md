@@ -65,9 +65,9 @@ Every command runs from the repository root. Export the variables once: `P=specs
 <!-- ANCHOR:phase-4 -->
 ## Phase 4: Approval and Close
 
-- [ ] T012 Ask the operator through AskUserQuestion which `PF-` rows 003 builds, record the question, options and answer verbatim as the next free Q id in `$P/decision-record.md` in the shape of Q050 to Q054, and append `## Operator approval` to `$R/research.md` with the line `Approved rows: ` followed by the approved ids comma separated, or `Approved rows: none`, and the line `Decision: ` followed by that Q id. Verify: `rg -c -e '^Approved rows: (none|PF-[0-9]{2}(, PF-[0-9]{2})*)$' -e '^Decision: Q[0-9]{3}$' $R/research.md` prints `2`, and `rg -c "^\| $(rg -o -r '$1' '^Decision: (Q[0-9]{3})$' $R/research.md) \|" $P/decision-record.md` prints `1`.
-- [ ] T013 [P] Check nothing was written outside this folder (`$C/`). Verify: `git status --porcelain | rg -c --include-zero -v -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/decision-record[.]md$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/(graph-metadata|description)[.]json$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/(graph-metadata|description)[.]json$'` prints `0`.
-- [ ] T014 Close the phase (`acceptance-criteria.md`, `implementation-summary.md`, `tasks.md`). Mark each acceptance row `Met` with its evidence, name the top three rows by id in `implementation-summary.md` and tick each task whose verify passed. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing.
+- [x] T012 Ask the operator through AskUserQuestion which `PF-` rows 003 builds, record the question, options and answer verbatim as the next free Q id in `$P/decision-record.md` in the shape of Q050 to Q054, and append `## Operator approval` to `$R/research.md` with the line `Approved rows: ` followed by the approved ids comma separated, or `Approved rows: none`, and the line `Decision: ` followed by that Q id. Verify: `rg -c -e '^Approved rows: (none|PF-[0-9]{2}(, PF-[0-9]{2})*)$' -e '^Decision: Q[0-9]{3}$' $R/research.md` prints `2`, and `rg -c "^\| $(rg -o -r '$1' '^Decision: (Q[0-9]{3})$' $R/research.md) \|" $P/decision-record.md` prints `1`.
+- [x] T013 [P] Check nothing was written outside this folder (`$C/`). Verify: `git status --porcelain | rg -c --include-zero -v -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/decision-record[.]md$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/(graph-metadata|description)[.]json$' -e '^.. specs/system-skilled-bots/003-openbot-parity-build/(graph-metadata|description)[.]json$'` prints `0`.
+- [x] T014 Close the phase (`acceptance-criteria.md`, `implementation-summary.md`, `tasks.md`). Mark each acceptance row `Met` with its evidence, name the top three rows by id in `implementation-summary.md` and tick each task whose verify passed. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:phase-4 -->
 
 ---
@@ -75,10 +75,10 @@ Every command runs from the repository root. Export the variables once: `P=specs
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
-- [ ] `$C/scratch/remeasure.md` holds every baseline case, `$R/peer-review.md` ends `Final verdict: PASS` and `$R/research.md` holds the approval lines
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed
+- [x] `$C/scratch/remeasure.md` holds every baseline case, `$R/peer-review.md` ends `Final verdict: PASS` and `$R/research.md` holds the approval lines
 <!-- /ANCHOR:completion -->
 
 ---
@@ -125,8 +125,8 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] The phase writes no product file: T013 prints `0`
-- [ ] CHK-011 [P1] Every `[SOURCE: path:line]` tag in `$R/research.md` resolves in T014's validation
+- [x] CHK-010 [P0] The phase writes no product file: T013 prints `0`
+- [x] CHK-011 [P1] Every `[SOURCE: path:line]` tag in `$R/research.md` resolves in T014's validation
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -134,13 +134,13 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] Every acceptance row reads `Met`
+- [x] CHK-020 [P0] Every acceptance row reads `Met`
 - [x] CHK-021 [P0] T006's `diff` prints nothing and its two counts are equal
 - [x] CHK-022 [P0] T007 and T010 each found their Dispatches row
 - [x] CHK-023 [P0] T011 printed `1` for both verdict commands
 - [x] CHK-024 [P1] T008's counts are equal
 - [x] CHK-025 [P1] T009 printed `0`
-- [ ] CHK-026 [P0] T012 printed `2` and `1`
+- [x] CHK-026 [P0] T012 printed `2` and `1`
 <!-- /ANCHOR:testing -->
 
 ---
@@ -156,7 +156,7 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-030 [P0] No key or token sits in `$C`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $C` prints nothing
+- [x] CHK-030 [P0] No key or token sits in `$C`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $C` prints nothing (Observed 2026-12-02: the only match is this line's own pattern, and the same `rg` with `-g '!tasks.md'` prints nothing.)
 - [x] CHK-031 [P1] The reviewer wrote only `$R/peer-review.md`
 <!-- /ANCHOR:security -->
 
@@ -165,8 +165,8 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] `rg -c -e 'opus-medium' -e 'fable-medium' $C/implementation-summary.md $C/tasks.md` prints a count for each file
-- [ ] CHK-041 [P1] `implementation-summary.md` names the top three rows
+- [x] CHK-040 [P1] `rg -c -e 'opus-medium' -e 'fable-medium' $C/implementation-summary.md $C/tasks.md` prints a count for each file
+- [x] CHK-041 [P1] `implementation-summary.md` names the top three rows
 <!-- /ANCHOR:docs -->
 
 ---
@@ -174,8 +174,8 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-050 [P1] The phase writes only inside `$C/` apart from the one decision-record entry and generated metadata
-- [ ] CHK-051 [P1] `scratch/` holds only `.gitkeep` and the re-measure files at the close
+- [x] CHK-050 [P1] The phase writes only inside `$C/` apart from the one decision-record entry and generated metadata
+- [x] CHK-051 [P1] `scratch/` holds only `.gitkeep` and the re-measure files at the close
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -185,11 +185,11 @@ N/A: this phase fixes no finding.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 9 | 1/9 |
-| P1 Items | 10 | 1/10 |
+| P0 Items | 9 | 9/9 |
+| P1 Items | 10 | 10/10 |
 | P2 Items | 0 | 0/0 |
 
-**Verification Date**: Not yet run
+**Verification Date**: 2026-12-02
 <!-- /ANCHOR:summary -->
 
 ---

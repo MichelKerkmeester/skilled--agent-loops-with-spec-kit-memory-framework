@@ -35,16 +35,16 @@ This phase re-measures, ranks, reviews and approves. The top orchestrator runs e
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] 001 has closed: `node -e "const d='specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/',g=p=>require('./'+d+p+'/findings-registry.json').metrics.iterationsCompleted;console.log(g('001-measure-and-audit/research'),g('001-measure-and-audit/research/lineages/fable'))"` prints `13 1` and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/acceptance-criteria.md` prints nothing
-- [ ] T002's two probes passed: an Agent dispatch with `subagent_type: opus-medium` and `effort: medium` and the prompt `Reply with OK` returns `OK`, and an Agent dispatch with `model: fable` and `effort: medium` and the same prompt returns `OK`
-- [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research` exits 1, so the record starts fresh
-- [ ] Re-measure ready: the head holds 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up, so `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{012-channel-messages,013-grants-and-skills,014-trigger-extensions,019-first-run-setup,009-screen-commands}/acceptance-criteria.md` prints nothing
+- [x] 001 has closed: `node -e "const d='specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/',g=p=>require('./'+d+p+'/findings-registry.json').metrics.iterationsCompleted;console.log(g('001-measure-and-audit/research'),g('001-measure-and-audit/research/lineages/fable'))"` prints `13 1` and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/acceptance-criteria.md` prints nothing
+- [x] T002's two probes passed: an Agent dispatch with `subagent_type: opus-medium` and `effort: medium` and the prompt `Reply with OK` returns `OK`, and an Agent dispatch with `model: fable` and `effort: medium` and the same prompt returns `OK`
+- [x] `ls specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research` exits 1, so the record starts fresh
+- [x] Re-measure ready: the head holds 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up, so `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{012-channel-messages,013-grants-and-skills,014-trigger-extensions,019-first-run-setup,009-screen-commands}/acceptance-criteria.md` prints nothing
 
 ### Definition of Done
-- [ ] Every row in `acceptance-criteria.md` reads `Met`
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis --strict` prints `RESULT: PASSED`
-- [ ] `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/peer-review.md` prints `1`
-- [ ] The approval lines exist: `rg -c -e '^Approved rows: ' -e '^Decision: Q' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `2`
+- [x] Every row in `acceptance-criteria.md` reads `Met`
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis --strict` prints `RESULT: PASSED`
+- [x] `rg -c '^Final verdict: PASS$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/peer-review.md` prints `1`
+- [x] The approval lines exist: `rg -c -e '^Approved rows: ' -e '^Decision: Q' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md` prints `2`
 <!-- /ANCHOR:quality-gates -->
 
 ---
