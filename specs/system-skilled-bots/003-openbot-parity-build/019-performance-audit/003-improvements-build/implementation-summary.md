@@ -60,6 +60,10 @@ Nothing is built yet. The 019 plan unit wrote this folder's docs on 2026-12-01 a
 | Slowest single crate tests alone | `quit_starts_a_queued_answer_detached` 12.56 s, `answer_jumps_queued_reads` 8.17 s, `worker_reads_go_on_while_a_send_is_out` 6.36 s |
 | `runner.vitest.ts` alone, load 8 | 129.8 s for 77 tests, the `IO-31` describe 57.8 s and one of its tests 42.5 s |
 | `installer.vitest.ts` alone | 39.0 s for 110 tests |
+| PF-02 worker cap 4, one `npm test` through the lock | wall 287 s, 72 files and 1577 tests passed, 1-minute load 5.18 before and 7.05 after |
+| PF-02 worker cap 6, one `npm test` through the lock | wall 270 s, 72 files and 1577 tests passed, 1-minute load 7.05 before and 8.03 after |
+| PF-02 worker cap 8, one `npm test` through the lock | wall 327 s, 72 files and 1577 tests passed, 1-minute load 8.03 before and 4.28 after |
+| PF-02 cap chosen | 6, the lowest wall, 5.9 percent under the wall of 4, so the 5 percent tie rule does not apply. No run failed or timed out and every load was under 10 |
 | Hang-up poll on this macOS, a C program | A closed pty gives `POLLHUP` only when `events` holds it. `isatty` still reads 1 after the hang-up |
 
 ### Phase 19.3: improvements-build
