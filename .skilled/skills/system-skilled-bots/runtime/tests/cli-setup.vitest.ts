@@ -299,6 +299,39 @@ describe('FS-09 the check document lists every step and names one next command',
     expect(pathsBelow(world.state)).toEqual(stateBefore);
   }, 120_000);
 
+  it('a held drain job reads found through the CLI job seam', async () => {
+    const world = setupWorld();
+    const stdout = sink();
+    const stderr = sink();
+    // The job seam is the only place a check learns a job exists, so a present drain job proves the
+    // wrapper forwards it rather than reading launchd itself.
+    const jobsFor = () => ({
+      installed: () => false,
+      present: (id: string) => id === 'drain',
+      // A check reads only, so a call that would change a job fails the case instead of the host.
+      install: () => {
+        throw new Error('a check must not change a job');
+      },
+      enable: () => {
+        throw new Error('a check must not change a job');
+      },
+      uninstall: () => {
+        throw new Error('a check must not change a job');
+      },
+    });
+
+    await cli.runSetupVerb(
+      ['setup', '--check', '--json', '--repo', world.checkout, '--skilled-tree', world.tree],
+      { env: world.env, stdout, stderr, tty: false, jobsFor },
+    );
+
+    const doc = JSON.parse(stdout.text.trim()) as CheckDocument;
+    expect(doc.steps.find((step) => step.id === 'job:drain')).toMatchObject({
+      state: 'done',
+      detail: 'installed, not enabled',
+    });
+  }, 120_000);
+
   it('a full fake setup exits 0 and its check reads next null', async () => {
     const world = setupWorld();
     const installed = new Set<string>();

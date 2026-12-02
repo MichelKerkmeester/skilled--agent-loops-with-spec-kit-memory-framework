@@ -50,7 +50,15 @@ import type { ChannelSetupOptions, SetupHost, SetupIo, SetupJobs } from './chann
 import type { ConfiguredChannel } from './channel.js';
 import type { Result } from './repo-config.js';
 import type { SecretBackend, SecretStoreOptions } from './secrets.js';
-import type { CheckDocument, CheckRow, RunOutcome, ScopeRecord, SetupStep, StepState } from './setup-steps.js';
+import type {
+  CheckDocument,
+  CheckRow,
+  RunOutcome,
+  ScopeRecord,
+  SetupStep,
+  StepEntry,
+  StepState,
+} from './setup-steps.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES & CONSTANTS
@@ -79,6 +87,9 @@ export const CARGO_NONE = 'no cargo and no brew';
 
 /** The reason the screen step records when the operator said no to the build. */
 export const SCREEN_NO = 'operator said no to the build';
+
+/** The detail of a drain job that is installed and not enabled. */
+export const DRAIN_HELD = 'installed, not enabled';
 
 /**
  * The channel walk each offer hands its yes to, so a test counts the calls
@@ -724,30 +735,60 @@ function checkerStep(options: FirstRunOptions): SetupStep {
  *
  * A first install is held disabled, so one yes names both commands and the job
  * is loaded in the same run. Setup never runs a bot and never installs a bot's
- * own schedule, so this is the only job the table touches. A drain job already
- * installed, enabled or not, reads as found, so --remove leaves it.
+ * own schedule, so this is the only job the table touches. A drain job the
+ * operator installed, enabled or not, reads as found, so --remove leaves it.
+ * One this setup installed and never finished enabling is its own, and the
+ * rerun enables it.
  */
 function drainStep(options: FirstRunOptions): SetupStep {
-  const planned = (): string[] => [`bots schedule install ${DRAIN_ID}`, `bots enable ${DRAIN_ID}`];
+  const install = `bots schedule install ${DRAIN_ID}`;
+  const enable = `bots enable ${DRAIN_ID}`;
+  const id = `job:${DRAIN_ID}`;
+  // Setup owns a held job only while its own entry is unfinished. A finished entry means the operator
+  // disabled the job since, and no entry means the operator installed it.
+  const ownHeld = (): boolean => {
+    if (options.jobs.installed(DRAIN_ID) || options.jobs.present?.(DRAIN_ID) !== true) return false;
+    const entry = recordedStep(options, id);
+    return entry !== undefined && entry.by === 'setup' && entry.undo?.kind === 'job' && entry.state !== 'done';
+  };
+  const planned = (): string[] => (ownHeld() ? [enable] : [install, enable]);
   return {
-    id: `job:${DRAIN_ID}`,
+    id,
     commands: planned,
     check: async () => {
       if (options.jobs.installed(DRAIN_ID)) return { state: 'done', detail: null };
+      if (ownHeld()) return { state: 'missing', detail: DRAIN_HELD };
       // A job the operator installed and never enabled is theirs, so setup reads it as found and never takes it over.
-      if (options.jobs.present?.(DRAIN_ID) === true) return { state: 'done', detail: 'installed, not enabled' };
+      if (options.jobs.present?.(DRAIN_ID) === true) return { state: 'done', detail: DRAIN_HELD };
       return { state: 'missing', detail: null };
     },
     apply: async () => {
+      const held = ownHeld();
       if (!(await options.io.confirm(planned()))) return { state: 'waiting', detail: 'setup-waiting' };
-      const installed = options.jobs.install(DRAIN_ID, {});
-      if (!installed.ok) return { state: 'failed', detail: refusalText(installed) };
+      if (!held) {
+        const installed = options.jobs.install(DRAIN_ID, {});
+        if (!installed.ok) return { state: 'failed', detail: refusalText(installed) };
+        // The entry lands before the enable, so a run killed between the two still owns its job on the rerun.
+        const at = options.host.now().toISOString();
+        const written = updateSetupScope(options.stateRoot, options.identity, FIRST_RUN_SCOPE, (current) => ({
+          startedAt: current?.startedAt ?? at,
+          updatedAt: at,
+          steps: {
+            ...(current?.steps ?? {}),
+            [id]: { state: 'missing', by: 'setup', at, detail: DRAIN_HELD, undo: { kind: 'job', id: DRAIN_ID } },
+          },
+        }));
+        if (!written.ok) {
+          options.jobs.uninstall(DRAIN_ID);
+          return { state: 'failed', detail: refusalText(written) };
+        }
+      }
       const enabled = options.jobs.enable(DRAIN_ID);
       if (!enabled.ok) {
-        // A job left in place under a refused enable would read as installed and stay unloaded,
-        // so the install is undone and the next run installs and enables the job again.
-        options.jobs.uninstall(DRAIN_ID);
-        return { state: 'failed', detail: refusalText(enabled) };
+        // A job left in place under a refused enable would stay unloaded, so the install is undone and
+        // the next run installs and enables the job again. The undo goes only with the job.
+        const removed = options.jobs.uninstall(DRAIN_ID);
+        return { state: 'failed', detail: refusalText(enabled), ...(removed.ok ? { undo: null } : {}) };
       }
       return { state: 'done', detail: null, undo: { kind: 'job', id: DRAIN_ID } };
     },
@@ -820,7 +861,7 @@ export function screenLater(reason: string, build: string): string {
 }
 
 /** The first-run entry the record holds for one step, else undefined when the record or the entry is absent. */
-function recordedStep(options: FirstRunOptions, id: string): { state: StepState; detail: string | null } | undefined {
+function recordedStep(options: FirstRunOptions, id: string): StepEntry | undefined {
   const record = readSetupRecord(options.stateRoot, options.identity);
   return record.ok ? record.value.scopes[FIRST_RUN_SCOPE]?.steps[id] : undefined;
 }

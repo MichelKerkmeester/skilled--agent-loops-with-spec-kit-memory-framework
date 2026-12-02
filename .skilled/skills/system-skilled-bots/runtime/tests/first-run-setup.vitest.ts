@@ -21,6 +21,7 @@ import {
   CARGO_NONE,
   CHANNEL_NO,
   CONFIG_FILE,
+  DRAIN_HELD,
   checkFirstRun,
   checkoutFile,
   configTreeFor,
@@ -642,6 +643,107 @@ describe('FS-05 the drain job is installed and enabled after one yes', () => {
 
     expect(run.jobCalls).toEqual(['install drain', 'enable drain', 'uninstall drain']);
     expect(outcome).toMatchObject({ kind: 'failed', step: 'job:drain' });
+
+    const record = readSetupRecord(run.options.stateRoot, run.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['job:drain']?.undo).toBeNull();
+  });
+
+  it('a run killed between install and enable is finished by the rerun, and remove uninstalls the job', async () => {
+    const checkout = readyRepo('{kind: manual}');
+    const first = world({ checkoutRoot: checkout, answers: ['yes'] });
+    first.options.jobs = {
+      ...first.options.jobs,
+      enable: (id) => {
+        first.jobCalls.push(`enable ${id}`);
+        throw new Error('killed');
+      },
+    };
+
+    await expect(setupFirstRun(first.options)).rejects.toThrow('killed');
+
+    const record = readSetupRecord(first.options.stateRoot, first.options.identity);
+    expect(record.ok).toBe(true);
+    if (!record.ok) return;
+    expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['job:drain']).toMatchObject({
+      state: 'missing',
+      by: 'setup',
+      detail: DRAIN_HELD,
+      undo: { kind: 'job', id: 'drain' },
+    });
+
+    const rerun = world({
+      checkoutRoot: checkout,
+      stateRoot: first.options.stateRoot,
+      answers: ['yes'],
+      replies: ['no', 'no', 'no', 'no'],
+    });
+    rerun.options.jobs = { ...rerun.options.jobs, present: (id) => id === 'drain' };
+
+    const checked = await checkFirstRun(rerun.options);
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'job:drain')).toMatchObject({
+      state: 'missing',
+      by: 'setup',
+      detail: DRAIN_HELD,
+      commands: ['bots enable drain'],
+    });
+
+    await setupFirstRun(rerun.options);
+
+    expect(rerun.jobCalls).toEqual(['enable drain']);
+    expect(rerun.confirms).toContainEqual(['bots enable drain']);
+
+    const after = readSetupRecord(rerun.options.stateRoot, rerun.options.identity);
+    expect(after.ok).toBe(true);
+    if (!after.ok) return;
+    expect(after.value.scopes[FIRST_RUN_SCOPE]?.steps['job:drain']).toMatchObject({
+      state: 'done',
+      by: 'setup',
+      undo: { kind: 'job', id: 'drain' },
+    });
+
+    const remove = world({ checkoutRoot: checkout, stateRoot: first.options.stateRoot, answers: ['yes'] });
+    await removeFirstRun(remove.options);
+
+    expect(remove.jobCalls).toContain('uninstall drain');
+  });
+
+  it('a drain job the operator disabled after setup finished is not enabled again', async () => {
+    const checkout = readyRepo('{kind: manual}');
+    const first = world({ checkoutRoot: checkout, answers: ['yes'], replies: ['no', 'no', 'no', 'no'] });
+    await setupFirstRun(first.options);
+
+    const second = world({
+      checkoutRoot: checkout,
+      stateRoot: first.options.stateRoot,
+      answers: ['yes'],
+      replies: ['no', 'no', 'no', 'no'],
+    });
+    second.options.jobs = { ...second.options.jobs, present: (id) => id === 'drain' };
+
+    await setupFirstRun(second.options);
+
+    expect(second.jobCalls).toEqual([]);
+  });
+
+  it('a record that cannot be written takes the install back', async () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}'), answers: ['yes'] });
+    run.options.jobs = {
+      ...run.options.jobs,
+      install: (id) => {
+        run.jobCalls.push(`install ${id}`);
+        writeFileSync(setupFile(run.options.stateRoot, run.options.identity), '{');
+        return { ok: true, value: null };
+      },
+    };
+
+    const outcome = await setupFirstRun(run.options);
+
+    expect(run.jobCalls).toEqual(['install drain', 'uninstall drain']);
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'job:drain', detail: 'setup-record-malformed' });
   });
 
   it('an installed drain job that was never enabled is found, and remove leaves it', async () => {
