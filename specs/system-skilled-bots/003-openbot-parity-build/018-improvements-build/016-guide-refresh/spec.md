@@ -23,7 +23,7 @@ last_updated_by: "018-plan-writer"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -195,7 +195,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-003 | Guides | The user guide passes its class and keeps twelve sections | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12` (a regression gate: it passes today and must still pass after the refresh) |
 | REQ-004 | Guides | Neither guide holds a hard voice blocker | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2` |
 | REQ-005 | Guides | Every built surface is named | V-005 in `acceptance-criteria.md` prints nothing |
-| REQ-006 | Guides | Every refusal name and flag in the guides exists in the code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0`. An outside-tool flag the setup sections document may join the exclusion list `x`, each with one recorded reason in `evidence/flag-exclusions.md` |
+| REQ-006 | Guides | Every refusal name and flag in the guides exists in the code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'`, `S+'scripts/recipe-instantiate.cjs'` and `.skilled/commands/bots/create.md` added to its code list, prints a third number of `0`. An outside-tool flag the setup sections document may join the exclusion list `x`, each with one recorded reason in `evidence/flag-exclusions.md` |
 | REQ-007 | Guides | Every `bash` block has a row here, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript | 017's V-007 command with `E` set to this folder's `evidence/` prints `0 true true` |
 | REQ-008 | Guides | A Fable medium pass records zero wrong claims | `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2` |
 | REQ-009 | WF-20 | The tunnel precheck exits 0 when the intake answers and 1 when it does not | `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1` |

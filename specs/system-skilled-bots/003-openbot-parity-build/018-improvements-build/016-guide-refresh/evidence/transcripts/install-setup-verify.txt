@@ -1,0 +1,27 @@
+# setup: the operator writes bots/digest from the shipped template and edits the three lines by hand
+# setup: crun mkdir -p bots/digest
+# setup: crun cp .skilled/skills/system-skilled-bots/assets/bot-template.txt bots/digest/BOT.md
+# setup: crun node -e 'const f=require("fs"),p="bots/digest/BOT.md";let s=f.readFileSync(p,"utf8");s=s.replace("id: <your-bot-id>","id: digest").replace("isolation: worktree","isolation: shared").replace("Write the standing instructions for every run here. The body must not be empty.","Summarize the commits merged since the last run.");f.writeFileSync(p,s)'
+# setup: the operator runs the bot once by hand, as the run section shows
+# setup: cbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261202T193110Z-1ddf46ec completed
+$ bots setup --check
+# ran: cbots setup --check
+state done
+config missing
+bot done: found digest
+checker done
+job:drain missing
+commit-trigger skipped: no bot has a git-hook trigger
+tool:cargo missing
+screen missing
+channel:telegram missing
+channel:slack missing
+channel:signal missing
+channel:whatsapp missing
+exit=1
+$ bots setup --check --json
+# ran: cbots setup --check --json
+{"version":1,"scope":"first-run","steps":[{"id":"state","state":"done","by":"found","detail":null},{"id":"config","state":"missing","by":null,"detail":null},{"id":"bot","state":"done","by":"found","detail":"found digest"},{"id":"checker","state":"done","by":"found","detail":null},{"id":"job:drain","state":"missing","by":null,"detail":null},{"id":"commit-trigger","state":"skipped","by":null,"detail":"no bot has a git-hook trigger"},{"id":"tool:cargo","state":"missing","by":null,"detail":null},{"id":"screen","state":"missing","by":null,"detail":null},{"id":"channel:telegram","state":"missing","by":null,"detail":null},{"id":"channel:slack","state":"missing","by":null,"detail":null},{"id":"channel:signal","state":"missing","by":null,"detail":null},{"id":"channel:whatsapp","state":"missing","by":null,"detail":null}],"next":"bots setup"}
+exit=1

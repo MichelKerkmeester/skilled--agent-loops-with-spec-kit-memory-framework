@@ -1,0 +1,4 @@
+$ curl -fsS -o /dev/null "$BOTS_INTAKE_URL/healthz" || exit 1
+# ran: BOTS_INTAKE_URL=http://127.0.0.1:65263 bash -c 'curl -fsS -o /dev/null "$BOTS_INTAKE_URL/healthz" || exit 1'
+curl: (7) Failed to connect to 127.0.0.1 port 65263 after 0 ms: Couldn't connect to server
+exit=1

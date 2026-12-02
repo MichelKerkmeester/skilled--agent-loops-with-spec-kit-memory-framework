@@ -1,0 +1,33 @@
+# setup: the last body line is a stub directive, so the stand-in executor parks the run and asks
+# setup: mkdir -p bots/reviewer
+# setup: cat > bots/reviewer/BOT.md <<'BOT'
+---
+id: reviewer
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Check the release notes in notes/release.md.
+Before you send them, ask me with a [NEEDS-DECISION] line and wait for my answer.
+STUB:park-edit=release-draft.txt
+BOT
+$ bots run reviewer
+# ran: pbots run reviewer
+[executor-audit] child stdout 64 bytes, not echoed
+bots: reviewer run 20261202T171501Z-6fc8d507 is waiting on a decision: item 20261202T171501Z-6fc8d507. See bots inbox.
+exit=5
+$ bots inbox
+# ran: pbots inbox
+open	20261202T171501Z-6fc8d507	reviewer	other	bot	-	created 2026-12-02T17:15:02.066Z	expires 2026-12-09T17:15:02.066Z
+	Keep the parked edit?
+exit=0
+$ bots answer <item-id> yes --scope once
+# ran: pbots answer 20261202T171501Z-6fc8d507 yes --scope once
+bots: item 20261202T171501Z-6fc8d507 answered; resume request rq-2b8a2fc2e38ba16b2db9054f19d4f104 enqueued
+exit=0
+$ bots drain
+# ran: pbots drain
+[executor-audit] child stdout 38 bytes, not echoed
+rq-2b8a2fc2e38ba16b2db9054f19d4f104 ran
+exit=0

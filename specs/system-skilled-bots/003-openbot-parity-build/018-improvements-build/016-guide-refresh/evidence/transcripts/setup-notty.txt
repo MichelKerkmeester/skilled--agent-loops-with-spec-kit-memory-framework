@@ -1,0 +1,12 @@
+$ bots setup
+# ran: pbots setup < /dev/null
+  write bots/config.json
+  write bots/<bot-id>/BOT.md
+  bots schedule install drain
+  bots enable drain
+  bots channel setup telegram
+  bots channel setup slack
+  bots channel setup signal
+  bots channel setup whatsapp
+bots: setup-needs-tty: nothing changed
+exit=4

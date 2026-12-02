@@ -1,0 +1,5 @@
+$ bots run digest
+# ran: pbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261202T172105Z-32e79bef completed
+exit=0

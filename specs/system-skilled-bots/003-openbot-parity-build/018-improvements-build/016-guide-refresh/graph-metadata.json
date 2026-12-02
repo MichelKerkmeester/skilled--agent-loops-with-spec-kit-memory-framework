@@ -35,7 +35,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -46,7 +46,17 @@
       ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       "specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/scenario-inventory.md",
-      ".skilled/bin/bots.cjs"
+      ".skilled/commands/bots/create.md",
+      "scratch/delta.md",
+      "scratch/runs/pairs.sh",
+      "evidence/flag-exclusions.md",
+      "evidence/example-runs.md",
+      "scratch/runs/user-8.sh",
+      "scratch/runs/fixes-user.sh",
+      "evidence/voice.md",
+      "evidence/claim-review.md",
+      "scratch/delta-user-4-5.md",
+      "scratch/delta-user-7.md"
     ],
     "entities": [
       {
@@ -104,9 +114,69 @@
         "source": "derived"
       },
       {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
+        "name": "create.md",
+        "kind": "doc",
+        "path": ".skilled/commands/bots/create.md",
+        "source": "derived"
+      },
+      {
+        "name": "delta.md",
+        "kind": "doc",
+        "path": "scratch/delta.md",
+        "source": "derived"
+      },
+      {
+        "name": "pairs.sh",
+        "kind": "script",
+        "path": "scratch/runs/pairs.sh",
+        "source": "derived"
+      },
+      {
+        "name": "flag-exclusions.md",
+        "kind": "doc",
+        "path": "evidence/flag-exclusions.md",
+        "source": "derived"
+      },
+      {
+        "name": "example-runs.md",
+        "kind": "doc",
+        "path": "evidence/example-runs.md",
+        "source": "derived"
+      },
+      {
+        "name": "user-8.sh",
+        "kind": "script",
+        "path": "scratch/runs/user-8.sh",
+        "source": "derived"
+      },
+      {
+        "name": "fixes-user.sh",
+        "kind": "script",
+        "path": "scratch/runs/fixes-user.sh",
+        "source": "derived"
+      },
+      {
+        "name": "voice.md",
+        "kind": "doc",
+        "path": "evidence/voice.md",
+        "source": "derived"
+      },
+      {
+        "name": "claim-review.md",
+        "kind": "doc",
+        "path": "evidence/claim-review.md",
+        "source": "derived"
+      },
+      {
+        "name": "delta-user-4-5.md",
+        "kind": "doc",
+        "path": "scratch/delta-user-4-5.md",
+        "source": "derived"
+      },
+      {
+        "name": "delta-user-7.md",
+        "kind": "doc",
+        "path": "scratch/delta-user-7.md",
         "source": "derived"
       },
       {
@@ -132,71 +202,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview Both",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "The Measured Behavior",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "The Fable",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Evidence",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Both guides must describe what 018 built, and today they do not",
     "created_at": "2026-11-29T18:41:11Z",
-    "last_save_at": "2026-11-30T19:03:11.988Z",
+    "last_save_at": "2026-12-02T20:08:13.005Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f7d0edab0321a7013db775ef742e7f8208cd3cfc62053f56db6afb8d0d540abe",
+    "source_fingerprint": "sha256:402bb6a5baa476d997ca0900a40314c0adbed307c629c5513a643bffaa96f36d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "fcd51155de15464c23848d85ba0dc6ef8625c16bedbb359300a5975cb11a9d1e",
-      "plan.md": "ced66208418f0609c4d2db49be5fa8acf6e0630d19b50bef246dc104633a1bed",
-      "tasks.md": "f93725eb3dbf4a224e6c885f0fd4decb5eb5a792a35252a4da1c5a4d81fffd7b",
-      "implementation-summary.md": "73b5a39838aa69d9e7b1cef937dce7cbc310ae90287770bf25fd546332770cbd"
+      "spec.md": "440322219c058aa5d3584ddabbf990fddf8ddcc46e9df3debe3a9654c1771985",
+      "plan.md": "20d87ca7fde4c3883195365834d1811eb0dabf719f106a37c44c55629a2ce619",
+      "tasks.md": "64ab92ced21ffa87268468c8030ee5f7a4ccc67209e2f054d343edc91bbd196d",
+      "implementation-summary.md": "0ad9ef865d00ae829d03162daf87b5738be97109199e29076ce9e7171783f64b"
     },
     "last_active_at": null
   }

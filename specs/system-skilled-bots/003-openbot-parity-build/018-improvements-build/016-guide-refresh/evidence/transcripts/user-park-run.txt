@@ -1,0 +1,18 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nSummarize the commits merged since the last run.\nAsk me before you send the summary to the team.\nSTUB:park-edit=summary-draft.txt\n' > bots/digest/BOT.md
+# setup: cat bots/digest/BOT.md
+---
+id: digest
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Summarize the commits merged since the last run.
+Ask me before you send the summary to the team.
+STUB:park-edit=summary-draft.txt
+$ bots run digest
+# ran: pbots run digest
+[executor-audit] child stdout 64 bytes, not echoed
+bots: digest run 20261202T172108Z-da92b6d1 is waiting on a decision: item 20261202T172108Z-da92b6d1. See bots inbox.
+exit=5

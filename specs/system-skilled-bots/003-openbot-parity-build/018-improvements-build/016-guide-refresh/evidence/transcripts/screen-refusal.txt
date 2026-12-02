@@ -1,0 +1,6 @@
+# setup: the clone's build folder is moved aside, so the screen has no binary to find
+# setup: mv "$W/clone/.skilled/crates/bots-tui/target" "$W/target-aside"
+$ bots ui
+# ran: _benv PATH="$W/fakebin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" "$NODE" "$BOTS_CLI" ui --repo "$W/checkout" --skilled-tree "$W/clone"
+bots: ui-not-built: no bots-ui binary at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Uyg2LKFDzn/clone/.skilled/crates/bots-tui/target/release/bots-ui. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
+exit=4

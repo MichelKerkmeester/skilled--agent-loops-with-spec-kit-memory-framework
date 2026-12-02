@@ -1,0 +1,9 @@
+$ bots channel setup telegram
+# ran: pbots channel setup telegram
+  bots secret set telegram
+  bots channel roster add michelkerkmeester --role owner
+  bots schedule install listen:telegram
+  bots enable listen:telegram
+  bots channel link telegram
+bots: setup-needs-tty: nothing changed
+exit=4
