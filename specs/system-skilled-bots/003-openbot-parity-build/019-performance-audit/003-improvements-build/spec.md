@@ -21,7 +21,7 @@ contextType: "implementation"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Created** | 2026-12-01 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -39,7 +39,7 @@ contextType: "implementation"
 
 This is **Phase 19.3** of the OpenBot parity build: the third and last child of phase 19. It is the only child of the phase that changes the product.
 
-**Scope Boundary**: It writes only the files each approved row's task names, the tests named after the rows, `scratch/after.jsonl` and `scratch/after.md`, `evidence/review.md` and this folder's docs.
+**Scope Boundary**: It writes only the files each approved row's task names, the tests named after the rows, the harness copy in `scratch/harness/`, the readings in `scratch/` that `plan.md` section 3 names, `evidence/review.md` and this folder's docs.
 
 **Dependencies**:
 - 002 closed with `Final verdict: PASS` and an `Approved rows:` line.
@@ -74,7 +74,7 @@ ls: specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001
 (exit 1)
 ```
 
-No baseline exists yet, so no row can be approved or built today.
+That was the state when the folder was planned. 001 and 002 have closed since and the Approved rows table below holds their numbers.
 <!-- /ANCHOR:measured-behavior -->
 
 ---
@@ -97,10 +97,24 @@ No baseline exists yet, so no row can be approved or built today.
 
 ### Approved rows
 
-T001 fills this table from the `Approved rows:` line of `../002-synthesis/research/research.md`. It holds no row until the operator approves rows. Verdict reads `better` when the after median beats the Re-measure median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups, by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. The Baseline median stays as the record of where 001 started. When the two loads differ by more than 2.0, T004 replaces the Re-measure median with the re-run median, as `plan.md` section 3 says.
+T001 fills this table from the `Approved rows:` line of `../002-synthesis/research/research.md`. Verdict reads `better` when the after median beats the Re-measure median in the metric's direction, where lower is better for time, RSS, CPU and wake-ups, by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. The Baseline median stays as the record of where 001 started. When the two loads differ by more than 2.0, T004 replaces the Re-measure median with the re-run median, as `plan.md` section 3 says.
 
 | ID | Opportunity | Harness case | Baseline median | Re-measure median | After median | Unit | Verdict |
 |----|-------------|--------------|-----------------|-------------------|--------------|------|---------|
+| PF-01 | Exit the screen when its terminal closes without a hang-up signal | `ui-dead-tty` cpu-after-close | 29980 | 30010 | - | ms | - |
+| PF-02 | Cap suite parallelism and run the process-starting files in a narrower project | `npm-suite` wall | 206114.9 | 284695.2 | - | ms | - |
+| PF-03 | Load only the modules a verb needs by cutting the import edges that pull in the runner | `cli-status-json` max-rss | 146.5 | 141 | - | MB | - |
+| PF-04 | Start kept-alive listeners with only their channel's modules | `soak-listener-idle` rss | 102.4 | 102.8 | - | MB | - |
+| PF-06 | Serve one screen refresh from one child process and skip it when nothing changed | `ui-idle` treeCpuMs | 6385.2 | 7828.5 | - | ms | - |
+| PF-07 | Bound the status read and relax the index's sync mode | `cli-status-seed-20000` wall | none | - | - | ms | - |
+| PF-08 | Exit an empty or held drain before the runtime and job environment load | `cli-drain-empty` cpu | 560 | 490 | - | ms | - |
+| PF-09 | Read the secret vault once per drain process and keep every value | `queue-drain-10-vault` wall | none | - | - | ms | - |
+| PF-11 | Split `runner.vitest.ts` into several files, since it sets the suite wall by itself | `npm-suite` wall | 206114.9 | 284695.2 | - | ms | - |
+| PF-12 | Let the screen wait on input with one timer in place of two | `ui-idle` idle-wakeups | 14.78 | 15 | - | per-s | - |
+| PF-13 | Back off the 10 ms poll that waits on a screen child | `ui-idle` idle-wakeups | 14.78 | 15 | - | per-s | - |
+| PF-15 | Replace fixed sleeps in the crate's pty tests with waits on output | `cargo-suite` wall | 32194.1 | 32684.8 | - | ms | - |
+
+Every approved id comes from Q081. `ADR-001` to `ADR-004` carry the amendments its approval needs. PF-07 and PF-09 have no baseline case, so their Baseline median reads `none` and their Re-measure median is filled by T004's reading on `4cde0025d48`.
 
 ### Files to Change
 
@@ -109,7 +123,9 @@ T001 fills this table from the `Approved rows:` line of `../002-synthesis/resear
 | The product files each approved row names | Modify | Listed in `tasks.md` Phase 2 by T002 |
 | `.skilled/skills/system-skilled-bots/runtime/tests/` and `.skilled/crates/bots-tui/` tests | Create/Modify | One test per row, named after it |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `scratch/after.jsonl` and `scratch/after.md` | Create | The after measurement |
+| `scratch/harness/` | Create | A copy of 001's harness with four new cases and the shim answer PF-06 needs |
+| `scratch/after.jsonl`, `scratch/after.md` and the interim and re-run readings beside them | Create | The measurements |
+| `decision-record.md` | Create | The amendments and the row verdicts that read `waived` |
 | `evidence/review.md` | Create | The review rows |
 | `spec.md`, `tasks.md`, `acceptance-criteria.md` and `implementation-summary.md` | Modify | The rows table, the build tasks, the Met rows and the close |
 <!-- /ANCHOR:scope -->
@@ -206,10 +222,10 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | 10/25 | Unknown until the operator approves rows |
+| Scope | 20/25 | Twelve rows across the runtime, the CLI, the crate and the suites |
 | Risk | 9/25 | A change can help one surface and cost another |
 | Research | 4/20 | The ranking and the plan seeds come from 002 |
-| **Total** | **23/70** | **Level 2** |
+| **Total** | **33/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->
 
 ---
@@ -217,7 +233,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
 
-- Which rows this phase builds is the operator's answer recorded by 002.
+- Answered: the operator approved every ranked row except PF-05 (Q081).
 - The build timing, after every 018 code unit, is the coordinator's reading of Q054.
 <!-- /ANCHOR:questions -->
 

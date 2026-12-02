@@ -18,6 +18,7 @@
       "performance improvements tasks",
       "improvements-build acceptance criteria",
       "improvements build goal",
+      "019-003 improvements build decisions",
       "improvements build implementation summary"
     ],
     "key_topics": [
@@ -32,18 +33,31 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation"
+      "decisions"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/crates/bots-tui/src/terminal.rs",
+      "tests/README.md",
+      "runtime/vitest.config.ts",
+      "runtime/README.md",
+      "runtime/tests/README.md",
+      ".skilled/bin/bots.cjs",
+      "runtime/lib/README.md",
+      "lib/README.md",
+      ".skilled/crates/bots-tui/src/event.rs",
+      ".skilled/crates/bots-tui/src/cli.rs",
+      ".skilled/commands/bots/status.md",
+      ".skilled/crates/bots-tui/tests/pty_smoke.rs"
     ],
     "entities": [
       {
@@ -77,6 +91,12 @@
         "source": "derived"
       },
       {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
@@ -89,7 +109,61 @@
         "source": "derived"
       },
       {
+        "name": "terminal.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/terminal.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": "tests/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": "runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "event.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/event.rs",
+        "source": "derived"
+      },
+      {
+        "name": "cli.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/cli.rs",
+        "source": "derived"
+      },
+      {
+        "name": "status.md",
+        "kind": "doc",
+        "path": ".skilled/commands/bots/status.md",
+        "source": "derived"
+      },
+      {
+        "name": "pty_smoke.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -119,12 +193,6 @@
         "source": "derived"
       },
       {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -135,65 +203,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview This",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Every Verdict",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Approve",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 002 ranking names RAM and CPU costs with a measured baseline and a plan seed each, and none is built",
     "created_at": "2026-12-01T13:38:58Z",
-    "last_save_at": "2026-12-01T17:19:44.992Z",
+    "last_save_at": "2026-12-02T23:02:44.834Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -202,15 +216,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:17477699456afd9b47088e97488e99783b05783d4eb69aeabb439a02ea2b86a5",
+    "source_fingerprint": "sha256:8b377f32bf0f15869da7dee586375d2d76114b64a051f4088e23fc1bfa282383",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "39e009eb9217c2664d69e6eba9a9c839ddf028d59b7ae12efc9aec833eece7c5",
-      "plan.md": "013a9e6bc053582b7f984bb04cb7d6af2b4057c548b69265515275c3d0c9493e",
-      "tasks.md": "d5a8dc9187ed84089cba15f280b517322ef1a427e8ace907c5c24555f8ab1b8e",
-      "implementation-summary.md": "4c8cefc90012c969606eb6bdd5e12a515fa411d1dc5ff410759967f61c8bfbd8"
+      "spec.md": "514e441acc1666c61f8aaef0a838d271b6c694c7b087322fbc19c518d7d5205d",
+      "plan.md": "912939c642e57bba41fd2fad26a9a7c952b2b341aca490a6c2fda27bc3e831e8",
+      "tasks.md": "fd14a4dffad9276c378f8027e7cb96ee7f9726929c968a8f575de725adce41e0",
+      "decision-record.md": "d587dac419b3ad6d782b15e2cd6db440d790acaaa2b99502178e0383ce3faffe",
+      "implementation-summary.md": "20d157345248ddad77838912146facb91b1b2de488ea32a659c39ff4eb496e39"
     },
     "last_active_at": null
   }
