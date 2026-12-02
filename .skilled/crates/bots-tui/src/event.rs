@@ -20,9 +20,6 @@ use crate::state::{EpochMs, Msg};
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// How long one poll waits for an event before the loop looks at its other work.
-const POLL_INTERVAL: Duration = Duration::from_millis(100);
-
 /// How much time passes between two ticks.
 const TICK_INTERVAL: Duration = Duration::from_secs(1);
 
@@ -45,7 +42,7 @@ pub trait Clock: Send {
 /// The production clock, read from the system time.
 pub struct SystemClock;
 
-/// The production event source, crossterm polled at a fixed interval.
+/// The production event source, crossterm polled until the next tick.
 pub struct TerminalEvents {
     clock: Box<dyn Clock>,
 }
@@ -111,7 +108,10 @@ impl EventSource for TerminalEvents {
                 });
                 return;
             }
-            match crossterm::event::poll(POLL_INTERVAL) {
+            // The wait ends at the next tick, so the tick timer is the loop's only timer. A
+            // due tick makes the wait zero and is sent in this same pass, so a zero wait never
+            // spins.
+            match crossterm::event::poll(poll_wait(last_tick.elapsed())) {
                 Ok(true) => {
                     let Ok(event) = crossterm::event::read() else {
                         let _ = tx.send(Msg::InputClosed);
@@ -141,6 +141,11 @@ impl EventSource for TerminalEvents {
             }
         }
     }
+}
+
+/// How long the poll waits for an event, so the wait ends at the next tick.
+fn poll_wait(elapsed: Duration) -> Duration {
+    TICK_INTERVAL.saturating_sub(elapsed)
 }
 
 impl ScriptedEvents {
@@ -215,6 +220,16 @@ pub fn signal_message() -> Option<Msg> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pf_12_the_wait_ends_at_the_next_tick() {
+        assert_eq!(poll_wait(Duration::ZERO), Duration::from_secs(1));
+        assert_eq!(
+            poll_wait(Duration::from_millis(700)),
+            Duration::from_millis(300)
+        );
+        assert_eq!(poll_wait(Duration::from_secs(2)), Duration::ZERO);
+    }
 
     #[test]
     fn closed_input_is_one_event() {

@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The 002 ranking names RAM and CPU costs with a measured baseline and a plan seed each, and none is built",
     "created_at": "2026-12-01T13:38:58Z",
-    "last_save_at": "2026-12-02T23:34:43.437Z",
+    "last_save_at": "2026-12-02T23:44:31.287Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,12 +219,12 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:928c7a635201ea8725ba15902f4424a4c592064fa071d1b5c5e32376c086ea46",
+    "source_fingerprint": "sha256:7ef449181fe134135b3af93a7c9c9ffdf2caac8ddd72d515af016e47f7b1f726",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "d1128c0a7d8658caa7cecad3782c4e8fa828e8883204cb8e046e56f536bfc290",
       "plan.md": "29a02970006488456a269f5765e8db0d943dad63b8d5a3f4c5860ef3d81e4b6e",
-      "tasks.md": "950460411b7f2ea4031a04bb3220b51cbbd2a76224924457ead9cfeab8bbc49f",
+      "tasks.md": "a4c1b891b915845319e43d80f14554bf48592d2541c3db9c73a56912a056e3f4",
       "decision-record.md": "d211844d78293c6a01f1d7e964a72ab15864d330be5925e2e5e24d8ea019a033",
       "implementation-summary.md": "223775057529a43aa014b1758d78107992cb493bd24989f141472d7172f7ef3e"
     },
