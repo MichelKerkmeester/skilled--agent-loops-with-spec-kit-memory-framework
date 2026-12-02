@@ -177,6 +177,14 @@ describe('IO-37 several cron starts on one routine', () => {
     expect(checkStartsFloor(['0 9 * * *', '0 18 * * *'], period)).toEqual({ ok: true, value: null });
   });
 
+  it('accepts two cron starts exactly 15 minutes apart', () => {
+    const merged = translateCronStarts(['0 9 * * *', '15 9 * * *']);
+    if (!merged.ok) throw new Error(merged.reason);
+    const period = schedulePeriodSeconds(merged.value, AROUND);
+    expect(period).toBe(900);
+    expect(checkStartsFloor(['0 9 * * *', '15 9 * * *'], period)).toEqual({ ok: true, value: null });
+  });
+
   it('takes one cron start beside one event start in either order', () => {
     for (const starts of [[CRON, EVENT], [EVENT, CRON]]) {
       const parsed = parseRoutine(block({ starts }), parseTrigger);
