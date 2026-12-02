@@ -239,12 +239,12 @@ describe('IO-05 ui reads the skilledTree key', () => {
   });
 
   it('falls back without a config file', () => {
+    const bin = stubBinary();
     const repo = tempDir('bots-repo-');
-    const run = runUi(['--repo', repo]);
-    expect(run.status).toBe(4);
-    expect(run.stderr).toMatch(/^bots: ui-(not-built|unavailable): /);
-    expect(run.stderr).not.toContain('Error');
-    expect(run.stderr).not.toContain('    at ');
+    const run = runUi(['--repo', repo], { BOTS_UI_BIN: bin });
+    expect(run.status).toBe(7);
+    expect(recordedArgv(bin)).toEqual(['--repo', repo, '--skilled-tree', join(dirname(BOTS_CLI), '..', '..')]);
+    expect(run.stderr).toBe('');
   });
 });
 
