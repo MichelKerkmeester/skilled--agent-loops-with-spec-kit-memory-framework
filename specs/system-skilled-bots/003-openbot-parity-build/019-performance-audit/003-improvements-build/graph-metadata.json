@@ -56,8 +56,7 @@
       "lib/README.md",
       ".skilled/crates/bots-tui/src/event.rs",
       ".skilled/crates/bots-tui/src/cli.rs",
-      ".skilled/commands/bots/status.md",
-      ".skilled/crates/bots-tui/tests/pty_smoke.rs"
+      ".skilled/commands/bots/status.md"
     ],
     "entities": [
       {
@@ -151,12 +150,6 @@
         "source": "derived"
       },
       {
-        "name": "pty_smoke.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -203,11 +196,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview This",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 002 ranking names RAM and CPU costs with a measured baseline and a plan seed each, and none is built",
     "created_at": "2026-12-01T13:38:58Z",
-    "last_save_at": "2026-12-02T23:02:44.834Z",
+    "last_save_at": "2026-12-02T23:09:59.258Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +218,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8b377f32bf0f15869da7dee586375d2d76114b64a051f4088e23fc1bfa282383",
+    "source_fingerprint": "sha256:99d6bbb840c45a69fc7c9a2b333edb16fde52909e361f442542e6c4828e56d17",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "514e441acc1666c61f8aaef0a838d271b6c694c7b087322fbc19c518d7d5205d",
-      "plan.md": "912939c642e57bba41fd2fad26a9a7c952b2b341aca490a6c2fda27bc3e831e8",
-      "tasks.md": "fd14a4dffad9276c378f8027e7cb96ee7f9726929c968a8f575de725adce41e0",
-      "decision-record.md": "d587dac419b3ad6d782b15e2cd6db440d790acaaa2b99502178e0383ce3faffe",
-      "implementation-summary.md": "20d157345248ddad77838912146facb91b1b2de488ea32a659c39ff4eb496e39"
+      "spec.md": "d1128c0a7d8658caa7cecad3782c4e8fa828e8883204cb8e046e56f536bfc290",
+      "plan.md": "29a02970006488456a269f5765e8db0d943dad63b8d5a3f4c5860ef3d81e4b6e",
+      "tasks.md": "0340128e04bc2813277e8005ee888d09021bbd69a5ebd8c1b6406e7e93e3c42e",
+      "decision-record.md": "d211844d78293c6a01f1d7e964a72ab15864d330be5925e2e5e24d8ea019a033",
+      "implementation-summary.md": "566c45449759e7ce3308b52934d6a51b637aaeb3ae1bee151c3cd2944bd0ed8c"
     },
     "last_active_at": null
   }

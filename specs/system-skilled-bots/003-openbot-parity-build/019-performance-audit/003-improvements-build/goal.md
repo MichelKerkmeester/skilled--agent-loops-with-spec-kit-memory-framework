@@ -94,4 +94,5 @@ and findings belong here.
 | Reviewers | T010's re-reviews run on Opus 5.5 medium by the operator rule of 2026-12-02 evening, Z2 stays Fable 5.2 medium. `ADR-004` |
 | Plan | T000 to T002 done, twelve tasks T101 to T112, seeds corrected in `plan.md` |
 | Waived verdict | The coordinator's ruling after the fourth review: a row whose loads still differ after a second attempt reads `waived`, so criterion 1 counts `(better\|waived)` |
+| PF-15 built | The coordinator's ruling of 2026-12-03 builds the row by markers. `ADR-005` |
 <!-- /ANCHOR:log -->

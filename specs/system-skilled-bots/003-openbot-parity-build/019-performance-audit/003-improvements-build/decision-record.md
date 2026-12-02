@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 19.3: improvements-build"
-description: "The amendments to the verdict rule, the PF-06 score, the further-fall bars, the reviewers and the two rows with a stop rule, each with the operator decision or rule behind it."
+description: "The amendments to the verdict rule, the PF-06 score, the further-fall bars, the reviewers, the one row with a stop rule and the row built by waiting on markers, each with the operator decision or rule behind it."
 trigger_phrases:
   - "019-003 improvements build decisions"
 importance_tier: "normal"
@@ -63,7 +63,7 @@ Neither row has a case in 001's baseline. D3 compares an after median with 002's
 
 **We chose**: a copy of 001's harness under `scratch/harness/` with four new cases, read on 002's head `4cde0025d48` and on the after head back to back.
 
-**How it works**: The copy is taken into the detached worktree D3 describes, so `head` in each line is the head it measured. The re-run is named `rerun-n` and the after run `after-n`, as T004 names them, and the two are back to back. Baseline median reads `none` for both rows. For PF-07 the stop rule of its seed is read first, on `4cde0025d48` alone: when the wall median at 20000 runs is at most 2 times the wall median at 200, the row ends, its Verdict reads `waived` against ADR-005 with the numbers and no product file changes for it.
+**How it works**: The copy is taken into the detached worktree D3 describes, so `head` in each line is the head it measured. The re-run is named `rerun-n` and the after run `after-n`, as T004 names them, and the two are back to back. Baseline median reads `none` for both rows. For PF-07 the stop rule of its seed is read first, on `4cde0025d48` alone: when the wall median at 20000 runs is at most 2 times the wall median at 200, the row ends, its Verdict reads `waived` against ADR-006 with the numbers and no product file changes for it.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
@@ -413,4 +413,100 @@ T010 and the plan named Opus 5.5 high for the re-review of each fix commit. The 
 **How to roll back**: revert the commit that carries this record.
 <!-- /ANCHOR:adr-004-impl -->
 <!-- /ANCHOR:adr-004 -->
+
+---
+
+<!-- ANCHOR:adr-005 -->
+## ADR-005: PF-15 is built by waiting on markers
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-03 |
+| **Deciders** | The coordinator (AUTO-DECISION, operator asleep), on the operator's tick in Q081 |
+
+---
+
+<!-- ANCHOR:adr-005-context -->
+### Context
+
+T112 as planned ended the row by its own stop rule, because `pty_smoke` is not the slowest binary. The operator ticked "Replaces fixed sleeps in the terminal tests with waits on output. The crate suite takes 33 s and about 80 percent of it is waiting. Tests only." The `slow-hold-answer` fixture's 2 s sleep is such a sleep, so the fixture may wait on a marker the test writes or reads. Its file is a test file and joins the row's files.
+
+### Constraints
+
+- The test still proves a hold that outlasts the first read.
+- A pinning test fails when a fixed sleep comes back.
+<!-- /ANCHOR:adr-005-context -->
+
+---
+
+<!-- ANCHOR:adr-005-decision -->
+### Decision
+
+**We chose**: the fixture waits on markers.
+
+**How it works**: In `slow-hold-answer` a read waits only while the file `hold-reads` exists beside the log. It logs `fixture-read-held` once when it starts to wait, checks every 50 ms and gives up after 10 s. In both hold scenarios the answer waits for the file `release-answer` beside the log in the same way, with the same 10 s bound, in place of its 2 s sleep. `quit.rs` writes `hold-reads` before the tick, waits for `fixture-read-held` in place of its 300 ms sleep, presses the key, asserts the quit and writes `release-answer` only after the quit assertions. `fn pf_15_fixed_sleeps_do_not_come_back` reads the fixture and `quit.rs` through `include_str!` and fails when the hold block of the fixture holds a sleep of a whole second or more, or when `quit.rs` holds a `thread::sleep` over 50 ms. `pty_smoke.rs` keeps its sleeps, since it takes 1.48 s of the run.
+<!-- /ANCHOR:adr-005-decision -->
+
+---
+
+<!-- ANCHOR:adr-005-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Waiting on markers (chosen)** | the hold lasts as long as the test needs and no longer | the fixture and the test now share two files | 8/10 |
+| End the row | no code changes | the operator ticked the row | 3/10 |
+| Shorten the sleep | one number changes | the hold may no longer outlast the read | 4/10 |
+
+**Why this one**: it follows the decision named in the metadata. The scores are the orchestrator's judgment and not the operator's.
+<!-- /ANCHOR:adr-005-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-005-consequences -->
+### Consequences
+
+**What improves**:
+- about 10 s less in `answer_flow`, inferred from the split.
+
+**What it costs**:
+- the fixture and the test now share two files. Mitigation: the pinning test fails when a fixed sleep comes back.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A hold that no longer outlasts the read | M | `pf_15` and the quit tests |
+<!-- /ANCHOR:adr-005-consequences -->
+
+---
+
+<!-- ANCHOR:adr-005-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the operator ticked the row and the fixture's sleep is the cost |
+| 2 | **Beyond Local Maxima?** | PASS | three options were weighed |
+| 3 | **Sufficient?** | PASS | no product file and no verdict margin changes |
+| 4 | **Fits Goal?** | PASS | it serves D3 and criterion 1 |
+| 5 | **Open Horizons?** | PASS | a later reading can replace it by a new record |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-005-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-005-impl -->
+### Implementation
+
+**What changes**:
+- T112 in `tasks.md` and the PF-15 rows of `plan.md`.
+
+**How to roll back**: revert the commit that carries this record.
+<!-- /ANCHOR:adr-005-impl -->
+<!-- /ANCHOR:adr-005 -->
 

@@ -114,7 +114,7 @@ T001 fills this table from the `Approved rows:` line of `../002-synthesis/resear
 | PF-13 | Back off the 10 ms poll that waits on a screen child | `ui-idle` idle-wakeups | 14.78 | 15 | - | per-s | - |
 | PF-15 | Replace fixed sleeps in the crate's pty tests with waits on output | `cargo-suite` wall | 32194.1 | 32684.8 | - | ms | - |
 
-Every approved id comes from Q081. `ADR-001` to `ADR-004` carry the amendments its approval needs. PF-07 and PF-09 have no baseline case, so their Baseline median reads `none` and their Re-measure median is filled by T004's reading on `4cde0025d48`.
+Every approved id comes from Q081. `ADR-001` to `ADR-005` carry the amendments its approval needs. PF-07 and PF-09 have no baseline case, so their Baseline median reads `none` and their Re-measure median is filled by T004's reading on `4cde0025d48`.
 
 ### Files to Change
 

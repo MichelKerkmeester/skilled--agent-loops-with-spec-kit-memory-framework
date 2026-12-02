@@ -85,7 +85,7 @@ Files are disjoint inside a wave. One crate row is live at a time, because a hal
 | W3 | PF-04, PF-09, PF-13 | `answer.ts` and `bots.cjs`, then `secrets.ts`, `dispatch.ts`, `runner.ts`, `delivery.ts`, `request-drain.ts`, then `cli.rs` | PF-04, PF-09, PF-13 |
 | W4 | PF-08 | `bots.cjs`, `installer.ts` | PF-08 |
 | W5 | PF-06, PF-07 | `bots.cjs` and the crate, then `status-index.ts` and `status.ts` | PF-06, PF-07 |
-| W6 | PF-15 | `pty_smoke.rs` | PF-15 |
+| W6 | PF-15 | `tests/fixtures/bots` and `tests/answer_flow/quit.rs` | PF-15 |
 | W7 | T014 citations | Docs only | One commit |
 
 #### Which readings are taken when
@@ -172,7 +172,7 @@ T002 filled this from the code at `b4ee6a8b259`. A line number is the head's own
 | PF-11 | `runtime/tests/runner.vitest.ts`, new `runner-grants`, `runner-parking` and `runner-context` files, new `runner-case-support.ts` | 13 doc rows name `runner.vitest.ts`. Closed phase packets hold `-t` commands for moved describes and stay as they are | `runtime/tests/README.md`, feature catalog and playbook rows that name the file | A dropped test, seen by `numTotalTests` before and after being equal plus the row's own |
 | PF-12 | `crates/bots-tui/src/event.rs` | The signal path, resize and the tick | `terminal-screen.md` thread table | A late tick or a late resize, seen by `ui-redraw` and by `pty_smoke` |
 | PF-13 | `crates/bots-tui/src/cli.rs` | `read_past_timeout_is_killed`, quit tests, `io_12` tests | `crates/bots-tui/README.md` only when it names the 10 ms wait | A kill past its bound, seen by those tests |
-| PF-15 | `crates/bots-tui/tests/pty_smoke.rs`, one test | None | None | None, since no wait changes |
+| PF-15 | `crates/bots-tui/tests/fixtures/bots`, `crates/bots-tui/tests/answer_flow/quit.rs` | The two hold tests of `answer_flow` | None | A hold that no longer outlasts the read, seen by `pf_15` and the quit tests |
 
 ### Seeds corrected on this head
 
@@ -189,7 +189,7 @@ T002 filled this from the code at `b4ee6a8b259`. A line number is the head's own
 | PF-11 | Three or four files by describe | Measured alone, 129.8 s: `IO-31` is 57.8 s and one of its tests 42.5 s | Split by measured cost, `IO-31` in its own file |
 | PF-12 | Lines `event.rs:24` and `app.rs:308` | Confirmed. The constant is `POLL_INTERVAL` | None |
 | PF-13 | Lines `cli.rs:31` and `:278` | Confirmed | None |
-| PF-15 | Fixed sleeps of 2.6 s in `pty_smoke.rs` | Confirmed, but the split ends the row: `pty_smoke` takes 1.48 s of the run. `answer_flow` takes 12.69 s, and one test of it, `quit_starts_a_queued_answer_detached`, takes 12.56 s alone because the fixture's `slow-hold-answer` sleeps 2 s in each read | The row ends by its own stop rule. `T112` records it |
+| PF-15 | Fixed sleeps of 2.6 s in `pty_smoke.rs` | Confirmed, but `pty_smoke` is not the slowest binary: it takes 1.48 s of the run. `answer_flow` takes 12.69 s, and one test of it, `quit_starts_a_queued_answer_detached`, takes 12.56 s alone because the fixture's `slow-hold-answer` sleeps 2 s in each read | The hold waits on a marker, per the ruling, and the row is built |
 <!-- /ANCHOR:affected-surfaces -->
 
 

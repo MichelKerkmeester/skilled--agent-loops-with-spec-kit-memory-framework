@@ -125,7 +125,7 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **PF-15 and PF-07 may end at their own stop rules.** Each then reads `waived` against an ADR with its numbers.
+1. **PF-07 may end at its own stop rule.** It then reads `waived` against an ADR with its numbers.
 <!-- /ANCHOR:limitations -->
 
 ---
