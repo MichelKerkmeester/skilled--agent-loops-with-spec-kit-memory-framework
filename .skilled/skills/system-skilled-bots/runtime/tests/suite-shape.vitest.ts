@@ -7,7 +7,7 @@
 // file belongs to exactly one project, and the process project never gets
 // more workers than the light one.
 
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
@@ -70,6 +70,25 @@ describe('PF-02 suite shape', () => {
     for (const file of files) {
       const owners = PROJECTS.map((entry) => entry.test).filter((entry) => entry !== undefined && matched(entry, file));
       expect(owners, file).toHaveLength(1);
+    }
+  });
+});
+
+describe('PF-11 runner suite split', () => {
+  const RUNNER_FILES = readdirSync('tests').filter((name) => /^runner.*\.vitest\.ts$/.test(name));
+
+  it('keeps every runner suite file under a thousand lines', () => {
+    expect(RUNNER_FILES.length).toBeGreaterThan(1);
+    for (const name of RUNNER_FILES) {
+      const lines = readFileSync(`tests/${name}`, 'utf8').split('\n').length;
+      expect(lines, name).toBeLessThan(1000);
+    }
+  });
+
+  it('leaves the grant, parking and context describes out of the runner suite', () => {
+    const text = readFileSync('tests/runner.vitest.ts', 'utf8');
+    for (const title of ['IO-31', 'needs-you decisions', 'memory in a run']) {
+      expect(text, title).not.toContain(`describe('${title}`);
     }
   });
 });

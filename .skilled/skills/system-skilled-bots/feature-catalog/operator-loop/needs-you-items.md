@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot needs a decision"
   - "parked bot run"
   - "NEEDS-DECISION marker"
-version: 1.0.0.3
+version: 1.0.1.0
 ---
 
 # Needs-you items
@@ -58,7 +58,7 @@ The item's own `kind` is a different vocabulary, one of `decision`, `memory-prop
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/needs-you.vitest.ts` | Vitest | Item validation, state derivation and expiry |
-| `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts` | Vitest | Parking per executor kind, the hold and its release, expired listing |
+| `.skilled/skills/system-skilled-bots/runtime/tests/runner-parking.vitest.ts` | Vitest | Parking per executor kind, the hold and its release, expired listing |
 | `.skilled/skills/system-skilled-bots/runtime/tests/runner-hardening.vitest.ts` | Vitest | Unreadable items and an unlistable folder hold the bot |
 
 ---

@@ -68,7 +68,11 @@ tests/
 
 | File | Responsibility |
 |---|---|
-| `runner.vitest.ts` | Manual runs, refusals before dispatch, a timed-out precheck ended with its whole process group, stops during dispatch, needs-you decisions and lineage cleanup. |
+| `runner.vitest.ts` | Manual runs, refusals before dispatch, a timed-out precheck ended with its whole process group, stops during dispatch and lineage cleanup. |
+| `runner-grants.vitest.ts` | A live standing grant that answers a parked question, names the operator who gave it and leaves the question open when the kind, the scope or the grant's own life does not match. |
+| `runner-parking.vitest.ts` | Needs-you decisions, the hold an open item puts on its bot, the resume an answer starts and the working place a prompt names. |
+| `runner-context.vitest.ts` | The memory files a run reads, the skill bodies it loads, the request block a queued answer arrives in and the cursor a cron bot resumes from. |
+| `runner-case-support.ts` | The builders the runner suites share: a run's record, its leases, a needs-you item and the answer that settles it, and a child that prints a fixed answer. |
 | `cli-run.vitest.ts` | `bots run --schedule-index` is a usage error unless the scheduled-fire marker is set, the job values stay out of the child and the precheck, and the run usage text names both the shared checkout and the worktree. It also runs the routines text row, the routines clock payload and `bots schedule preview` with its five slots, its fewer-than-five line and its `schedule-not-cron` exit. |
 | `runner-hardening.vitest.ts` | A run that throws or cannot record its result ends with one record and a released lease, and an unreadable needs-you item holds the bot without dispatch. |
 | `runner-kill.vitest.ts` | A run killed mid-dispatch holds its lease while alive, then is reclaimed and closed as unknown once its owner is gone. |
