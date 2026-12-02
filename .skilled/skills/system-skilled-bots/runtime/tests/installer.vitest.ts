@@ -16,7 +16,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { osActor, PINNED_OPERATOR_ENV } from '../lib/actor.js';
 import { installerJobs, setupChannel } from '../lib/channel-setup.js';
-import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildListenLabel, buildTunnelLabel, parseLabel } from '../lib/label.js';
+import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, parseLabel } from '../lib/label.js';
 import {
   accountHome,
   checkInstalls,
@@ -46,7 +46,7 @@ import {
   uninstallSchedule,
 } from '../lib/installer.js';
 import { PINNED_IDENTITY_ENV } from '../lib/identity.js';
-import { FULL_ACCESS_ENV, renderBotPlist, SCHEDULED_FIRE_ENV } from '../lib/plist-render.js';
+import { FULL_ACCESS_ENV, renderBotPlist, renderIntakePlist, SCHEDULED_FIRE_ENV } from '../lib/plist-render.js';
 import { lineageCommandBuilder } from '../lib/dispatch.js';
 import { drainQueue } from '../lib/request-drain.js';
 import { resolveBotContext } from '../lib/runner.js';
@@ -2310,5 +2310,24 @@ describe('WF-17 the clickup intake records the team it polls', () => {
     writeFileSync(path, JSON.stringify({ ...JSON.parse(readFileSync(path, 'utf8')), team: '9001 --repo /tmp' }));
 
     expect(installSchedule(world.input('intake:clickup'))).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
+  });
+
+  it('the intake job renderer refuses a team that is not digits on its own', () => {
+    const label = buildIntakeLabel(IDENTITY, 'clickup');
+    if (!label.ok) throw new Error(label.reason);
+    const input = {
+      label: label.value,
+      interpreter: process.execPath,
+      runnerPath: BOTS_CLI,
+      provider: 'clickup',
+      port: 47800,
+      checkoutRoot: tempDir('bots-intake-checkout-'),
+      skilledTree: tempDir('bots-intake-tree-'),
+      logPath: join(tempDir('bots-intake-log-'), 'intake.log'),
+      throttleSeconds: LISTEN_THROTTLE_SECONDS,
+    };
+
+    expect(renderIntakePlist({ ...input, team: '9001' }).ok).toBe(true);
+    expect(renderIntakePlist({ ...input, team: '12;x' })).toMatchObject({ ok: false, reason: 'intake-poll-team-invalid' });
   });
 });
