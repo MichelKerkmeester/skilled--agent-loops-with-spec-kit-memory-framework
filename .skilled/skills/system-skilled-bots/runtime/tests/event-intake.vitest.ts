@@ -938,6 +938,18 @@ describe('WF-17 poll reconcile shares one key with the webhook', () => {
     expect(readdirSync(queueFolders(w.stateRoot, IDENTITY).seen)).toHaveLength(1);
   });
 
+  it('answers a disabled bot without enqueueing', () => {
+    const w = reconcileWorld();
+    setSwitch(w.stateRoot, IDENTITY, 'reconcile-bot', 'disabled');
+
+    const polled = reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY]);
+    expect(polled).toEqual({
+      ok: true,
+      value: [{ botId: 'reconcile-bot', eventId: 'status:1vj37mc:1642734631523', outcome: 'disabled', requestId: null }],
+    });
+    expect(inbox(w)).toEqual([]);
+  });
+
   it('reads the API token from the vault by name and hands it only to the fetch seam', async () => {
     const TOKEN = 'planted-poll-token-7e2a';
     const w = reconcileWorld();
