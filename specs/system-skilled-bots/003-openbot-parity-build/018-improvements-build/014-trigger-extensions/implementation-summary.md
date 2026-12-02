@@ -85,6 +85,8 @@ Parked at open, by the hold table of the parent `spec.md`:
 | T005, `bot-check.cjs`, its fixtures and `bot-template.txt` | 018.011 and 018.013 merged |
 | The `records.md` brief of T007, Z1 and Z5 | The surface set |
 
+018.011 and 018.013 merged into the worktree at `0f586d11c8f`, which freed T002, T004 and T005, and the surface set reached this unit with it.
+
 ### Deviations
 
 The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
@@ -106,6 +108,15 @@ The build recorded these deviations at the surface stop, each with its evidence.
 | 8 | No task builds the concrete ClickUp fetcher or the job that runs the poll on the cron cadence | The poll leg takes the fetch as a seam and the cadence is a parsed start. The wiring needs `installer.ts` and `bots.cjs`, which T004 and the surface turn hold |
 | 9 | Real ClickUp poll fetcher and its cron wiring, operator decision (2026-12-01) | The operator answered item 8 with "Build fetcher in 014 now". T008 builds the fetcher module and its tests at once, and T009 wires the cron start into the intake job with T004 and the surface turn. The coordinator records it as Q053 in the parent decision record at the merge |
 | 10 | The orchestrator wrote the T009 brief points into `tasks.md` by hand | They were written before the coordinator's Vibe-first rule of 2026-12-01 and are seven lines. Every later doc write in this unit goes to a worker |
+| 11 | The deep-loop caller namespace in `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` admits `SKILLED_BOT_CURSOR`, a file outside the Files to Change table | D1 hands the cursor in that variable, and the gate refused every caller-named key outside `UTCP_CONFIG_FILE` and `SKILLED_BOT_SECRET_*`, so the second fire of the WF-15 test failed `runner-error` until the regex took the one key. The orchestrator made the two-line edit by hand, since a brief would take longer |
+| 12 | The bot cursor file and the ClickUp poll cursor file both carry `schemaVersion: 1`, and a file of another version reads as no cursor | `contracts/versioning.md` rule 3 asks it of every new state file |
+| 13 | The checker reads the 15-minute floor over a poll start too, the cron start beside an event start | D4 measures the floor over every cron start of a routine. A poll start under 15 minutes now fails `routine-floor-15-minutes` where it passed before |
+| 14 | `bots schedule preview` lists the merged slots of several cron starts | The semantic pair 014 with 004 in the parent spec's Review rule. `bots.cjs` is in the surface set this turn held |
+| 15 | `bots.cjs`, `plist-render.ts`, `cli-intake.vitest.ts`, `cli-run.vitest.ts`, `state-root.vitest.ts`, `slot-accounting.vitest.ts` and `definition.vitest.ts` changed beside the Files to Change table | T009's brief names the plist argv, the CLI flag and the runner's slot accounting, and each new export got its test in its own module's file |
+| 16 | `status.ts` and the activity read still take the next fire from the install record's first cron expression | `status.ts` is outside this unit's Files to Change. The record's `schedule.expression` stays the trigger's own expression, so a bot with several cron starts shows only its first start's next fire there. Left for the review to rule on |
+| 17 | `USER-GUIDE.md` line 223 still quotes the old `routine-starts-multiple-cron` detail `one start is supported` | The guide is outside Z1's page list and belongs to the guide refresh child 016 |
+| 18 | The orchestrator wrote a citation map script and a worker applied its 276 rows | Every row was checked to land on its line, and each changed contract line differs only in its line numbers |
+| 19 | A Vibe worker's run on the records contract ended `infrastructure_failure` on a provider 520 and was rerun on `cli-pi`, which spent no retry | `d1-records` export.json carries the 520 body. The `cli-pi` rerun finished 0 |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -139,6 +150,11 @@ The build recorded these deviations at the surface stop, each with its evidence.
 | ClickUp docs follow-ups | The bulk time-in-status request sends `Content-Type: application/json` (`e81d75646ab`), and a 429 waits until `X-RateLimit-Reset` when it lies ahead, capped at 60 seconds, before `Retry-After` and the 1, 2 and 4 second backoff (`1749c3fc751`) |
 | Follow-up mutants | Three of three caught: the Content-Type header dropped from the bulk request, `X-RateLimit-Reset` ignored and the 60 second cap removed |
 | Mutants at the surface stop | Eight of eight caught: the webhook marker claim, the poll key, the cron opt-in, the token hand-off, the event-start trigger, the cron beside event lift, the merged floor and the entry de-duplication |
+| Runner cursor (AC-001) | `vt runner.vitest.ts WF-15` prints `1` |
+| Checker and installer accept two cron starts (AC-004) | `vt bot-check.vitest.ts IO-37` and `vt installer.vitest.ts IO-37` each print `1` |
+| Poll wiring (T009) | `vt event-poll-clickup.vitest.ts WF-17` and `vt installer.vitest.ts WF-17` each print `1` |
+| Child-write bar (AC-008) | the V-S4 loop prints `2` |
+| Architecture tags (Z5) | `rg -c -F '[planned: trigger-extensions]'` on `ARCHITECTURE.md` and `architecture-map.html` prints nothing |
 <!-- /ANCHOR:verification -->
 
 ---

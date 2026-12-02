@@ -9,7 +9,7 @@ trigger_phrases:
   - "feature catalog"
   - "recipe gallery"
 last_updated: "2026-11-28"
-version: 1.0.19.0
+version: 1.0.20.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -452,7 +452,7 @@ Lets one block in a BOT.md say what the bot is for, when it starts, whether it a
 
 #### Current Reality
 
-A `routine` block carries five keys: `what`, `starts`, `does`, `until` and `until_check`. `starts` holds exactly one start and becomes the trigger the installer, slot accounting and status read, so a routine beside a `trigger` key is refused `routine-trigger-conflict`. `does: tell` sends nothing and maps to local-only delivery, so a `delivery` key beside it is refused `routine-tell-with-targets`. After a completed run the runner runs `until_check`, and exit 0 records `until.met` true, stamps `untilMetAt` and sets the `completed` switch, while a later run of a completed bot is refused `routine-completed` and the state file also records the last run's id, instant and outcome. A cron start may not fire more often than every 900 seconds, and the repository's `fatigueThreshold` failed runs in a row, ten by default, write one needs-you item asking `This bot failed <n> runs in a row, most often <reason>. Enable it again?`, set the `disabled` switch and refuse later runs `routine-fatigued`. `bots routines` lists every bot with a routine block, one tab-separated row each from the bot id and `what` to `streak <n>`, and `--json` prints the same rows as one document with `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
+A `routine` block carries five keys: `what`, `starts`, `does`, `until` and `until_check`. `starts` holds one start, several cron starts or one cron start beside one event start, and several cron starts merge into the one job the installer writes, with the first one the trigger and the 15-minute floor read over their merged slots, while two or more cron starts beside any other start are refused `routine-starts-multiple-cron`. A cron start beside an event start is the poll start, where the event start stays the trigger and the cron start is when the ClickUp intake polls for a status move it missed with `bots intake listen clickup --team <id>` and never runs the bot by itself, and the start that renders the trigger is the one the installer, slot accounting and status read, so a routine beside a `trigger` key is refused `routine-trigger-conflict`. `does: tell` sends nothing and maps to local-only delivery, so a `delivery` key beside it is refused `routine-tell-with-targets`. After a completed run the runner runs `until_check`, and exit 0 records `until.met` true, stamps `untilMetAt` and sets the `completed` switch, while a later run of a completed bot is refused `routine-completed` and the state file also records the last run's id, instant and outcome. A cron start may not fire more often than every 900 seconds, and the repository's `fatigueThreshold` failed runs in a row, ten by default, write one needs-you item asking `This bot failed <n> runs in a row, most often <reason>. Enable it again?`, set the `disabled` switch and refuse later runs `routine-fatigued`. `bots routines` lists every bot with a routine block, one tab-separated row each from the bot id and `what` to `streak <n>`, and `--json` prints the same rows as one document with `nextFireAt`, `lastRun`, `lastFire` and `missed` beside the row fields.
 
 #### Source Files
 
