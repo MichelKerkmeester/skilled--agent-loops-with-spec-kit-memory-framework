@@ -1,0 +1,92 @@
+{
+  "run_id": "1796182538839-6oswtp",
+  "loop_type": "research",
+  "spec_folder": "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit",
+  "base_artifact_dir": "/Users/michelkerkmeester/worktrees/public/635-openbot-019-001-perf-audit/specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research",
+  "total_cli_lineages": 1,
+  "orphaned_lineages": [],
+  "total": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "all_failed": false,
+  "completed_with_containment_advisory": 0,
+  "gauges": {
+    "lag": 0,
+    "pending": 0,
+    "failed": 0
+  },
+  "failure_classes": {
+    "timeout": 0,
+    "exit": 0,
+    "salvage_miss": 0,
+    "artifact_miss": 0,
+    "projection_refusal": 0,
+    "unattributed_state_log": 0,
+    "needs_input": 0,
+    "quota": 0
+  },
+  "lineages": [
+    {
+      "label": "vibe",
+      "status": "succeeded",
+      "failure_class": null,
+      "exit_code": 0,
+      "rerun_command": null
+    }
+  ],
+  "timestamp_anomalies": [
+    {
+      "label": "vibe",
+      "state_log": "/Users/michelkerkmeester/worktrees/public/635-openbot-019-001-perf-audit/specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research/lineages/vibe/deep-research-state.jsonl",
+      "window": {
+        "start_at_iso": "2026-12-02T03:35:38.854Z",
+        "end_at_iso": "2026-12-02T03:43:21.285Z",
+        "tolerance_ms": 120000
+      },
+      "counts": {
+        "anomalous": 13,
+        "untimestamped": 0,
+        "unparseable": 0,
+        "total": 14
+      },
+      "sample": [
+        {
+          "index": 0,
+          "reason": "before_window",
+          "timestamp": "2026-12-02T03:09:24.181Z",
+          "deltaMs": 1454673
+        },
+        {
+          "index": 1,
+          "reason": "before_window",
+          "timestamp": "2026-12-02T03:14:15.152Z",
+          "deltaMs": 1163702
+        },
+        {
+          "index": 2,
+          "reason": "before_window",
+          "timestamp": "2026-12-02T03:20:24.778Z",
+          "deltaMs": 794076
+        },
+        {
+          "index": 3,
+          "reason": "before_window",
+          "timestamp": "2026-12-02T03:21:16.357Z",
+          "deltaMs": 742497
+        },
+        {
+          "index": 4,
+          "reason": "before_window",
+          "timestamp": "2026-12-02T03:21:50.493Z",
+          "deltaMs": 708361
+        }
+      ]
+    }
+  ],
+  "provider_cost_usd": {
+    "total": null,
+    "by_lineage": {
+      "vibe": null
+    }
+  }
+}

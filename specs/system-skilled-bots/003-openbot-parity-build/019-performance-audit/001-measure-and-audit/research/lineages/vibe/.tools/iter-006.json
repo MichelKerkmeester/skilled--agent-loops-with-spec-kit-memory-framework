@@ -1,0 +1,51 @@
+{
+  "record": {
+    "type": "iteration",
+    "iteration": 6,
+    "runId": "fanout-vibe-1796180863001-988ws8",
+    "sessionId": "fanout-vibe-1796180863001-988ws8",
+    "lineageId": "fanout-vibe-1796180863001-988ws8",
+    "mode": "research",
+    "target_agent": "deep-research",
+    "agent_definition_loaded": true,
+    "resolved_route": "Resolved route: mode=research target_agent=deep-research",
+    "run": 6,
+    "status": "complete",
+    "focus": "Screen surface: redraw cost and the large inbox",
+    "findingsCount": 5,
+    "newInfoRatio": 0.9,
+    "noveltyJustification": "4 of 5 findings were fully new and 1 partially new, since the payload-size arithmetic restates two baseline rows.",
+    "keyQuestions": ["What does the bots-ui screen cost at idle, per redraw and with large inboxes, and how does it behave on hang-up and orphan?"],
+    "answeredQuestions": [],
+    "ruledOut": ["The draw as the screen's cost centre", "A leak behind ui-inbox-large's 13.8 MB"],
+    "focusTrack": "screen",
+    "edgeCase": "none",
+    "toolsUsed": ["Read", "Grep", "Bash", "WebSearch"],
+    "sourcesQueried": [
+      ".skilled/crates/bots-tui/src/view/panes.rs:858",
+      ".skilled/crates/bots-tui/src/view/panes.rs:913",
+      ".skilled/crates/bots-tui/src/app.rs:132",
+      ".skilled/crates/bots-tui/src/view/mod.rs:214",
+      "https://github.com/ratatui/ratatui/pull/2276",
+      "https://ratatui.rs/faq/",
+      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md"
+    ],
+    "graphEvents": [
+      { "type": "node", "id": "f-windowed-inbox-draw", "kind": "FINDING", "label": "The inbox pane draws only the visible window" },
+      { "type": "node", "id": "s-ratatui-diff", "kind": "SOURCE", "label": "ratatui buffer diff benchmark" },
+      { "type": "edge", "id": "e-iter006-001", "source": "f-windowed-inbox-draw", "target": "q-screen-cost", "relation": "ANSWERS" },
+      { "type": "edge", "id": "e-iter006-002", "source": "s-ratatui-diff", "target": "f-windowed-inbox-draw", "relation": "SUPPORTS" }
+    ]
+  },
+  "findings": [
+    ["f-iter006-001", "The inbox pane draws only the visible window, from start to start plus visible clamped to the item count, so 5000 items do not cost 5000 drawn rows and the 90 ms first frame is the JSON parse and the model build rather than the draw.", ["skilled/crates/bots-tui/src/view/panes.rs:913", "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md"]],
+    ["f-iter006-002", "The pane still walks every item once per frame to count the open ones, so a 5000-item inbox pays a 5000-element scan on every frame even though it draws about twenty rows, which is the one per-frame cost that scales with inbox size.", ["skilled/crates/bots-tui/src/view/panes.rs:858"]],
+    ["f-iter006-003", "A frame with no change is nearly free: ratatui renders into a cell buffer and flushes only the cells that differ, and the published benchmark for a no-change diff at 16 rows is about 2.3 microseconds, which matches ui-redraw's 0.5 ms per key.", ["https://github.com/ratatui/ratatui/pull/2276", "https://ratatui.rs/faq/", "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md"]],
+    ["f-iter006-004", "ui-inbox-large's 13.8 MB against ui-idle's 4.3 MB is the 5000-item payload held in memory, about 9.5 MB for 5000 items or roughly 1.9 KB per item, which is data rather than a leak.", ["specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md"]],
+    ["f-iter006-005", "A Redraw effect blanks both buffers before the next draw, so that one frame paints every cell, while an ordinary key does not because ratatui's diff sends only the changed cells, so the full repaint is a deliberate on-demand cost rather than a per-key one.", [".skilled/crates/bots-tui/src/app.rs:132", "https://ratatui.rs/faq/"]]
+  ],
+  "ruledOut": [
+    ["The draw as the screen's cost centre", "A no-change diff is about 2.3 microseconds and ui-redraw is 0.5 ms per key."],
+    ["A leak behind ui-inbox-large's 13.8 MB", "The figure is the 5000-item payload, and the pane draws a window of it."]
+  ]
+}

@@ -22,7 +22,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-12-01 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -230,6 +230,16 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 ### Research Context
 
 The deep-research run adds its bounded note here when it starts, and `research/research.md` stays the canonical output.
+
+<!-- BEGIN GENERATED: deep-research/spec-findings -->
+Thirteen iterations ran, twelve on `vibe` and one on `fable`, and both lineages stopped on `maxIterationsReached`. `research/research.md` ranks 18 RAM and CPU opportunities across the runtime, the jobs, the screen and the suites, 6 of them High value. The top five:
+
+- PF-01: exit the screen when its terminal closes without a hang-up signal.
+- PF-02: cap suite parallelism and run the process-starting files in a narrower project.
+- PF-03: import only the modules a verb needs.
+- PF-04: start kept-alive listeners with only their channel's modules.
+- PF-05: run the runtime from emitted JavaScript so no process registers tsx.
+<!-- END GENERATED: deep-research/spec-findings -->
 <!-- /ANCHOR:questions -->
 
 ---
