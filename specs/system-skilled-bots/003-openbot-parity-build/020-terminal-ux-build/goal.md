@@ -1,0 +1,121 @@
+---
+title: "Goal: Phase 20: terminal-ux-build"
+description: "The durable directive this packet executes against and the criteria that decide when it is done."
+trigger_phrases:
+  - "terminal ux build goal"
+  - "packet goal"
+  - "durable directive"
+  - "goal binding"
+importance_tier: "important"
+contextType: "planning"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build"
+    last_updated_at: "2026-12-02T08:00:00Z"
+    last_updated_by: "020-plan"
+    recent_action: "Authored the durable directive"
+    next_safe_action: "Run child 001 from its tasks.md T000 once D2 holds"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "020-plan-parent-goal"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+# Goal: Phase 20: terminal-ux-build
+
+<!-- SPECKIT_TEMPLATE_SOURCE: goal | v2.2 -->
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+<!-- GOAL_AUTHORING: .skilled/skills/sk-doc/sk-create-goal/SKILL.md -->
+
+---
+
+<!-- ANCHOR:directive -->
+## 1. DURABLE DIRECTIVE
+
+**Objective:** Build the 28 reviewed TX rows of the 016.006 research in seven children, the key-map delta first and operator-approved, so the terminal app works closer to Claude Code.
+
+### Decisions
+
+Frozen choices. Changing one is an amendment.
+
+| ID | Decision |
+|----|----------|
+| D1 | All 28 `TX-` rows 016.006 passed, none from its Rejected table, one child per surface. |
+| D2 | 020 waits for 016 with 006 and every 018 unit merged. |
+| D3 | Key-changing rows build only after the operator approves `001-key-map-delta/design/key-map.md` (last line Met). No-key children wait for D2 alone. A struck row is dropped by amending this goal. |
+| D4 | One crate unit at a time: 019.003 (whole, or released by an escape clause), then 020.002 to 020.007 in order. |
+| D5 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
+| D6 | One Fable 5.2 medium review per child and a narrow re-review per fix commit. A usage limit stops it. No Opus stand-in. |
+| D7 | Each lift is an adapted port of one pinned Codex commit, adds no dependency, keeps its MIT or Apache-2.0 notice and has its source path in `THIRD_PARTY_NOTICES.md`. |
+| D8 | Each changed behaviour gets a pty or snapshot test in the crate's `tests/`, the crate gate stays green through `suite-lock.sh`, and the playbook stays at 58. No row lets a bot start, queue, schedule or answer another bot. |
+
+<!-- /ANCHOR:directive -->
+
+---
+
+<!-- ANCHOR:binding -->
+## 2. BINDING
+
+**Read the child goal before working a phase.** Each is authoritative for its
+phase and binds as if written here.
+
+| Phase | Goal document |
+|-------|---------------|
+| 001-key-map-delta | `001-key-map-delta/goal.md` |
+| 002-status-signals | `002-status-signals/goal.md` |
+| 003-composer-editing | `003-composer-editing/goal.md` |
+| 004-navigation-and-help | `004-navigation-and-help/goal.md` |
+| 005-rendering-and-theme | `005-rendering-and-theme/goal.md` |
+| 006-history-and-search | `006-history-and-search/goal.md` |
+| 007-composer-extras | `007-composer-extras/goal.md` |
+
+**Precedence.** Decisions above outrank child detail. Child detail outranks any
+summary of it. Name a conflict rather than resolving it silently.
+
+**Stop.** Only the criteria below decide done. An evaluator sees the objective
+string, not these files.
+<!-- /ANCHOR:binding -->
+
+---
+
+<!-- ANCHOR:completion -->
+## 3. COMPLETION CRITERIA
+
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build --recursive --strict` prints `RESULT: PASSED`.
+- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build && ls -d [0-9][0-9][0-9]-*/ | rg -c . && cat 0*/spec.md | rg -o '^\| TX-[0-9]{2} \|' | sort | uniq -c | rg -c '^ *1 '` prints `7` then `28`.
+- [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `1`.
+- [ ] `for r in $(cat specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/0*/spec.md | rg -o -r '$1' '^\| TX-([0-9]{2}) \|' | rg -v '^21$'); do rg -q "fn tx_${r}_" .skilled/crates/bots-tui/tests || echo "no test for TX-$r"; done` prints nothing.
+- [ ] `rg -o 'codex-rs/tui/src/(notifications/osc|bottom_pane/paste_burst|external_editor)\.rs' .skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md | sort -u | rg -c .` prints `3`.
+- [ ] `rg -l '\| Unmet \|' -g acceptance-criteria.md specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build | rg -c --include-zero .` prints `0`.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:log -->
+## 4. LOG
+
+Everything below is VOLATILE. It is not part of the directive, it is not copied
+into the objective, and it is expected to grow. Progress, evidence, deviations
+and findings belong here.
+
+### Progress
+
+| Item | State | Evidence |
+|------|-------|----------|
+| Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` and `goal.cjs packet` prints `packet_budget=ok` |
+| Seven children planned | Done | Each child holds spec, plan, tasks, acceptance criteria, goal and implementation summary |
+| Build | Pending | Nothing is built at `31e19203852` |
+
+### Deviations and findings
+
+| Item | Note |
+|------|------|
+| Every decision is the coordinator's | The operator was asleep (Q058). AUTO-DECISIONs 1 to 7 and the plan decisions PD-1 to PD-22 are revisable in the morning |
+| Serial crate | No file-disjoint grouping of four to seven children exists, because `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15 (PD-1) |
+| Criterion 4 skips TX-21 | TX-21 changes no crate file. 002's own acceptance row checks its harness edit |
+| Round 1 plan review amend | The Fable 5.2 medium review of `44aa930a6cd` asked for twelve fixes. D2 and D4 now carry the whole-unit wait on 019.003 with its two escape clauses (PD-15), D3 says a struck row is dropped by amending this goal (PD-17) and D7 says each lift is an adapted port pinned to one Codex commit (PD-14). To fit 4,000 characters the objective drops "terminal UX", D1 reads "rows 016.006 passed", D3 drops "The 16", D4 drops "closed" and "number", D6 reads "stops it" and D8 names the crate's `tests/` folder. No choice was lost and no criterion was removed. The slice measures 3,999 |
+<!-- /ANCHOR:log -->

@@ -22,7 +22,8 @@
     "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
     "system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides",
     "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
-    "system-skilled-bots/003-openbot-parity-build/019-performance-audit"
+    "system-skilled-bots/003-openbot-parity-build/019-performance-audit",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build"
   ],
   "manual": {
     "depends_on": [],
@@ -224,7 +225,7 @@
     ],
     "causal_summary": "Skilled bots already holds the hard half of a bot runtime: approved definitions, an atomic file queue, exact cron, worktree isolation, needs-you decisions, run records and a status index",
     "created_at": "2026-11-25T07:13:37Z",
-    "last_save_at": "2026-12-01T17:22:51.129Z",
+    "last_save_at": "2026-12-02T04:57:37.118Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -232,11 +233,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:878b6823f8f484f97bd3b7c531e767b26b3ea025dc0fec36eb8c6c47eeed4801",
+    "source_fingerprint": "sha256:637dd36d3e9a7c2b70e7d418e06cbfb8f87793e2e1e14df9d28c1546003e818b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "534d628b8225a156cdd7c01f85b6e2ded55c6671129b8dedbec5390957bbc0ac",
-      "decision-record.md": "800b58a81749a77aaccc69eaa030a2a2094fb527ee4c2317b40137d4ce841475"
+      "spec.md": "7918b5fd54de0e9f696008e0dc0035ccfb11bf7f77f5116bb7a06cd6dcf49b04",
+      "decision-record.md": "8f772b1534f160c271f796b6be2bf20d93232edae5efd579385da7896cda3840"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
     "last_active_at": "2026-12-01T12:45:40.578Z"
