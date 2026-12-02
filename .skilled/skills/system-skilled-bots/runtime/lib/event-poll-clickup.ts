@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 
 import { writeStateAtomic } from '../../../system-deep-loop/runtime/lib/deep-loop/atomic-state.js';
 import { translateCronStarts } from './cron-translator.js';
-import { pollIntake, pollStartExpressions, STATUS_TASK_ID_PATTERN } from './event-intake.js';
+import { pollIntake, pollLeftOut, pollStartExpressions, STATUS_TASK_ID_PATTERN } from './event-intake.js';
 import { queueContext } from './request-queue.js';
 import { nextSlots } from './slot-lister.js';
 import { identityStatePaths, STATE_DIR_MODE } from './state-root.js';
@@ -453,8 +453,10 @@ export interface PollSchedule {
  *
  * The slots are the merged cron starts of every bot that holds a cron start
  * beside a ClickUp event start, so a bot with several starts polls once per
- * merged slot. A pass that fails logs its reason and the schedule arms the
- * following slot, so one bad pass never ends the schedule.
+ * merged slot. A bot the poll leaves out is named in one line when the
+ * schedule arms, so its missing reconcile leg is visible. A pass that fails
+ * logs its reason and the schedule arms the following slot, so one bad pass
+ * never ends the schedule.
  *
  * @param options - The checkout, the team, the caller's fetch, its timers and its log.
  * @returns The running schedule, which one call stops.
@@ -466,10 +468,18 @@ export function startPollSchedule(options: PollScheduleOptions): PollSchedule {
   let stopped = false;
   let handle: unknown = null;
   let lastSlot: Date | null = null;
+  const reported = new Set<string>();
 
   function arm(): void {
     if (stopped) return;
     const at = now();
+    // A bot left out of the poll is named once, so the operator sees that its reconcile leg is off.
+    for (const leftOut of pollLeftOut(options.checkoutRoot, 'clickup', at)) {
+      const key = `${leftOut.botId} ${leftOut.reason}`;
+      if (reported.has(key)) continue;
+      reported.add(key);
+      options.log(`bots: intake clickup poll leaves out ${leftOut.botId}: ${leftOut.reason}`);
+    }
     const expressions = pollStartExpressions(options.checkoutRoot, 'clickup');
     if (expressions.length === 0) {
       handle = setTimer(arm, POLL_IDLE_RECHECK_MS);

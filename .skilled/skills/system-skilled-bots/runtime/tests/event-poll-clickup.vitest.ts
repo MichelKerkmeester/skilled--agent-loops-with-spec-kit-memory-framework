@@ -642,6 +642,36 @@ describe('WF-17 the intake polls on the slots of the poll start', () => {
     expect(calls).toEqual([]);
   });
 
+  it('names a bot left out of the poll for breaking the floor, once', () => {
+    const w = world();
+    writeBot(w, 'reconcile-bot', RECONCILE_BOT.replace('*/30 * * * *', '* * * * *'));
+    const timers: Timer[] = [];
+    const lines: string[] = [];
+    const calls: Call[] = [];
+
+    const schedule = startPollSchedule({
+      checkoutRoot: w.checkoutRoot,
+      teamId: TEAM,
+      env: w.env,
+      now: () => NOW,
+      fetch: fakeFetch([], calls),
+      setTimer: (run, ms) => {
+        timers.push({ run, ms });
+        return timers.length;
+      },
+      clearTimer: () => {},
+      log: (line) => lines.push(line),
+    });
+
+    expect(lines).toEqual(['bots: intake clickup poll leaves out reconcile-bot: routine-floor-15-minutes']);
+    expect(timers.map((t) => t.ms)).toEqual([POLL_IDLE_RECHECK_MS]);
+
+    timers[0]?.run();
+    expect(lines).toHaveLength(1);
+    expect(timers).toHaveLength(2);
+    schedule.stop();
+  });
+
   it('logs a failed pass by its reason alone and keeps the schedule', async () => {
     const w = world();
     seed(w);

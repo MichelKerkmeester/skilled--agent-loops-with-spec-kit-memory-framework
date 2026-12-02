@@ -531,21 +531,36 @@ function enqueueStatusEntryOnce(
 }
 
 /**
+ * Why a bot is left out of the poll, read the same way the poll reads it.
+ *
+ * A bot with no cron start never opted into the poll, so it is not a
+ * refusal. A definition that does not read is the same, since there is
+ * nothing to check.
+ *
+ * @param checkoutRoot - The checkout whose bot is read.
+ * @param botId - The folder name of the bot, which is its id.
+ * @param now - The clock the floor is measured around.
+ * @returns Undefined when the bot holds no cron start or does not read, null when its starts translate and keep the floor, else the reason it is left out.
+ */
+function pollFloorRefusal(checkoutRoot: string, botId: string, now: Date): string | null | undefined {
+  const definition = readDefinition(definitionPath(checkoutRoot, botId));
+  if (!definition.ok) return undefined;
+  const expressions = cronExpressions(definition.value.routine, definition.value.trigger);
+  if (expressions.length === 0) return undefined;
+  const translation = translateCronStarts(expressions);
+  if (!translation.ok) return translation.reason;
+  // The floor is read here as the checker reads it, so a poll start the checker refuses never polls.
+  const floor = checkStartsFloor(expressions, schedulePeriodSeconds(translation.value, now));
+  return floor.ok ? null : floor.reason;
+}
+
+/**
  * The bots of one checkout that take this provider's events and hold a cron
  * start, which is the bot's opt-in to the poll. A bot whose cron starts break
  * the 15-minute floor is left out.
  */
 function reconcilingBots(checkoutRoot: string, provider: IntakeProvider, now: Date = new Date()): ReturnType<typeof eventBots> {
-  return eventBots(checkoutRoot, provider).filter((bot) => {
-    const definition = readDefinition(definitionPath(checkoutRoot, bot.botId));
-    if (!definition.ok) return false;
-    const expressions = cronExpressions(definition.value.routine, definition.value.trigger);
-    if (expressions.length === 0) return false;
-    const translation = translateCronStarts(expressions);
-    if (!translation.ok) return false;
-    // The floor is read here as the checker reads it, so a poll start the checker refuses never polls.
-    return checkStartsFloor(expressions, schedulePeriodSeconds(translation.value, now)).ok;
-  });
+  return eventBots(checkoutRoot, provider).filter((bot) => pollFloorRefusal(checkoutRoot, bot.botId, now) === null);
 }
 
 /**
@@ -688,4 +703,28 @@ export function pollStartExpressions(checkoutRoot: string, provider: IntakeProvi
     }
   }
   return [...expressions].sort();
+}
+
+/**
+ * The bots of one checkout that the poll leaves out, each with the reason
+ * it is left out. The skip itself is the same one the poll takes, so this
+ * reads it and never changes it.
+ *
+ * A bot whose cron starts do not translate is named by the translator's
+ * reason and a bot whose starts come under the floor is named by the floor's
+ * reason. A bot that holds no cron start is not left out, since it never
+ * opted into the poll.
+ *
+ * @param checkoutRoot - The checkout whose bots are read.
+ * @param provider - The provider the event starts name.
+ * @param now - The clock the floor is measured around, defaulting to the system one.
+ * @returns One entry per left-out bot, with its id and the reason, in the order the event bots are read.
+ */
+export function pollLeftOut(checkoutRoot: string, provider: IntakeProvider, now: Date = new Date()): Array<{ botId: string; reason: string }> {
+  const leftOut: Array<{ botId: string; reason: string }> = [];
+  for (const bot of eventBots(checkoutRoot, provider)) {
+    const refusal = pollFloorRefusal(checkoutRoot, bot.botId, now);
+    if (typeof refusal === 'string') leftOut.push({ botId: bot.botId, reason: refusal });
+  }
+  return leftOut;
 }
