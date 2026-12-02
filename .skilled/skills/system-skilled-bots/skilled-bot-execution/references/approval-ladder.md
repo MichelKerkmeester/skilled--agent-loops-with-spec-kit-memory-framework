@@ -7,7 +7,7 @@ trigger_phrases:
   - "grant scope"
 importance_tier: normal
 contextType: reference
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Bot Runs: The Approval Ladder
@@ -99,7 +99,7 @@ When more than one rule matches one action, the strictest rule wins, so a deny r
 
 ## 8. WHAT A BOT MAY DECLARE
 
-A bot may put one `[ACTION: <kind>]` token in its question, naming one of the seven kinds. The seven are the six kinds of action and `other`. The grammar is one token holding one kind, and the first token wins while the rest are ignored.
+A bot may put `[ACTION: <kind>]` tokens in its question, each naming one of the seven kinds. The seven are the six kinds of action and `other`. Every token is checked, and the strictest one is the floor.
 
 The token is a floor and never an override. The grant records the stricter of the declared kind and the kind the word lists find, where stricter means earlier in the order. `[ACTION: other]` on a question naming a delete records `delete`, so a declaration cannot lower a kind.
 
