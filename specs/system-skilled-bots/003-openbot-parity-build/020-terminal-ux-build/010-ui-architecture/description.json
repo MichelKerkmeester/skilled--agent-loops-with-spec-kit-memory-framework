@@ -1,0 +1,23 @@
+{
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture",
+  "description": "UI architecture, styling and the component library of the terminal app",
+  "keywords": [
+    "architecture",
+    "styling",
+    "component",
+    "library",
+    "terminal",
+    "app"
+  ],
+  "lastUpdated": "2026-12-02T22:28:47.588Z",
+  "specId": "010",
+  "folderSlug": "ui-architecture",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "020-terminal-ux-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}
