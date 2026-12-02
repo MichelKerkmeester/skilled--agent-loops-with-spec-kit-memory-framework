@@ -35,7 +35,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -44,19 +44,19 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs",
-      ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts",
       ".skilled/bin/bots.cjs",
-      ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
-      ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
-      ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/crates/bots-tui/src/view/mod.rs",
+      "runtime/lib/README.md",
+      ".skilled/crates/bots-tui/src/view/panes.rs",
       ".skilled/commands/doctor/bots.md",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+      "evidence/review.md",
       "lib/README.md",
-      ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
+      ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      ".skilled/crates/bots-tui/src/view/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts"
     ],
     "entities": [
       {
@@ -102,51 +102,21 @@
         "source": "derived"
       },
       {
-        "name": "first-run-setup.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
-        "source": "derived"
-      },
-      {
-        "name": "setup-bootstrap.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
-        "name": "host-tools.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
-        "source": "derived"
-      },
-      {
-        "name": "recipe-instantiate.cjs",
-        "kind": "file",
-        "path": ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
-        "source": "derived"
-      },
-      {
-        "name": "cli-ui.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "README.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+        "path": "runtime/lib/README.md",
         "source": "derived"
       },
       {
-        "name": "mod.rs",
+        "name": "panes.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
+        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
         "source": "derived"
       },
       {
@@ -162,15 +132,39 @@
         "source": "derived"
       },
       {
-        "name": "first-run-setup.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts",
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
-        "name": "cli-setup.vitest.ts",
+        "name": "first-run-setup.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        "source": "derived"
+      },
+      {
+        "name": "host-tools.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
+        "source": "derived"
+      },
+      {
+        "name": "recipe-instantiate.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "setup-bootstrap.vitest.ts",
         "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-setup.vitest.ts",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts",
         "source": "derived"
       },
       {
@@ -202,11 +196,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An operator who wants skilled bots working in a repo has no single command to run",
     "created_at": "2026-11-29T20:36:27Z",
-    "last_save_at": "2026-12-02T14:36:20.463Z",
+    "last_save_at": "2026-12-02T15:29:46.963Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0f70c8c73f9528ed56d03d0b3c41778466485c0abe315569c0af5fb3bf94c725",
+    "source_fingerprint": "sha256:f90ecd566ff685400612e2a2decdaec4946bdfb2344ce167ce23539ee1a4d09f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e82350ba01647fcd882d2c57841c35dab798af498957205079c64e11283628e3",
-      "plan.md": "51417a5f53ed7d63a8a9a49b17c99ba38b7ed69282e83b9fc33c2bb30f4a01ab",
-      "tasks.md": "e3a83d423dd2286bf1e02c5481689d46eec71e3d4595e3d1b694724beb0ab220",
-      "implementation-summary.md": "2c17e6a1337bda0e57926882661104ea9ad31d0f983a2cc1051566b5c47473c1"
+      "spec.md": "65e2501412659bfd640c08848b9fd53a7e90868acab0413859f673f5f63eda81",
+      "plan.md": "438edeb2ba8d3915da36b4821cff4b5772b313762eaffa288bfc379ad1f93627",
+      "tasks.md": "9c2dd64a347d15d166cb923b0cc5316c4a8231c2d9927bc7e440bba9b8492b0f",
+      "implementation-summary.md": "492ab5ace0628d3156c97aae915eeeeb0eaeab008154af7adfe59d46951c45e2"
     },
     "last_active_at": null
   }
