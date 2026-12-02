@@ -162,6 +162,12 @@ describe('the words alone', () => {
     expect(mentionedKinds('Drop the users table?')).toEqual(['delete']);
     expect(mentionedKinds('Pay the invoice once the vendor replies?')).toEqual(['pay', 'send']);
     expect(mentionedKinds('Pay the invoice after the invitation goes out?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Send the report and wire the deposit?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Send the report and terminate the instance?')).toEqual(['delete', 'send']);
+    expect(mentionedKinds('Send the report and cancel the plan?')).toEqual(['delete', 'send']);
+    expect(mentionedKinds('Send the report after we checked out the cart?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Send the wireless headset report?')).toEqual(['send']);
+    expect(mentionedKinds('Is the present sentence about the payload, autonomy, a nonce, the crossroads, coffee or a mister?')).toEqual([]);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });
