@@ -36,7 +36,7 @@
       "operator"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -46,18 +46,18 @@
       "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/design/records.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skills.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts"
     ],
     "entities": [
       {
@@ -109,9 +109,15 @@
         "source": "derived"
       },
       {
-        "name": "approval-ladder.ts",
+        "name": "state-root.ts",
         "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-terminal.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
         "source": "derived"
       },
       {
@@ -133,15 +139,21 @@
         "source": "derived"
       },
       {
-        "name": "approval-ladder.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "records.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
@@ -154,24 +166,6 @@
         "name": "answer.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
-        "source": "derived"
-      },
-      {
-        "name": "needs-you.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-        "source": "derived"
-      },
-      {
-        "name": "runner.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-        "source": "derived"
-      },
-      {
-        "name": "state-root.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
         "source": "derived"
       },
       {
@@ -203,11 +197,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An approved skill proposal does not land as a skill",
     "created_at": "2026-11-29T18:41:07Z",
-    "last_save_at": "2026-12-02T03:18:38.692Z",
+    "last_save_at": "2026-12-02T03:59:27.190Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:15496b912cc32416a54b96974835da90b78dceae4605a014b360ec242f10a290",
+    "source_fingerprint": "sha256:0b1d6d9e121fbc772750ac11779e177980a62d5e41fb8c657b4c4adf9c43db88",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "44ec2fe5df112e82eba796d8bfe0e560275913c2d13379236fb929de060a7622",
+      "spec.md": "a43629a59c14c1c916c6f893a1e552f2f4e298e39e5b5671ef82b85cdd5bd9a8",
       "plan.md": "57d7fa9239ca0e17abd9f8450df9e296a0000eb8665c1f6fc607d58eb8bbb96c",
-      "tasks.md": "93f6bedd15610697ee506e5fdf6b37bd7465245b7d22a875a803eb1153ac2531",
+      "tasks.md": "7ed44a2f91daf3611de5532418d30de946d0a757999a6ca1c68ba8c75c7e97e9",
       "decision-record.md": "da2fadfc8da7a9a480ea32570e9acce36637f870956cf3a5e97619f1fe82705e",
-      "implementation-summary.md": "7d427ae0abed5fd0d26449cacf71a435651b4cd48e996905d98cd11928528571"
+      "implementation-summary.md": "8a99eae483b4954d37685a645fbfe881a8247c7d5c587f27846584810d521ef9"
     },
     "last_active_at": null
   }

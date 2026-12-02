@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Partial state of phase 13: the decision record and the skill install are built."
+description: "Built state of phase 13: an approved skill lands as a skill, and a standing grant for one bot and one kind always expires."
 trigger_phrases:
   - "grants and skills implementation summary"
 importance_tier: "normal"
@@ -10,15 +10,16 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills"
     last_updated_at: "2026-11-29T18:41:07Z"
     last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017, 018.001, 018.008, 018.009 and 018.012 are merged"
-    blockers: []
+    recent_action: "Closed the unit at Z4"
+    next_safe_action: "Merge into system-skilled-bots once the operator rules on the unrated vocabulary class"
+    blockers:
+      - "ADR-001 holds the merge until the operator rules on the unrated vocabulary class"
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-013-grants-and-skills"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 013-grants-and-skills |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-02 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-T000 to T002 and the `answer.ts` brief of T003 are built from base `384f58ee723`, with the eight pre-review fixes of 2026-12-01 applied. The rest waits on its holds.
+The build is done and passed its review on 2026-12-02. An approved skill proposal lands in its skill folder within the 16 KiB budget, and an over-budget draft is refused by name and writes nothing. The operator gives one bot a standing grant for one action kind with `bots answer <item-id> <text> --scope always --expires <hours>`, lists grants with `bots grants list` and ends one with `bots grants revoke <grant-id>`. Every grant expires within 24 hours. A live grant answers a parked question only when the question has no options and its words name exactly the granted kind and no other. The screen offers the grant as row 2 of the approval prompt and opens a confirm line before it grants.
 
 ### Phase 13: grants-and-skills
 
@@ -56,14 +57,16 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts` | Built | The step-seeded draft, the shared size rule, the install a confirm runs and its refusals: `skill-too-large`, `skill-target-unsafe`, `skill-exists`, `proposal-stale`, `proposal-hidden-character`, `proposal-secret` and `skill-unwritten` |
-| `.skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts`, `needs-you.ts`, `runner.ts`, `state-root.ts` | Planned | The grant store and the ladder rung |
-| `.skilled/bin/bots.cjs` | Planned | `--scope always --expires`, `grants list` and `grants revoke` |
-| `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/cli.rs`, `src/view/overlay.rs`, `tests/answer_flow.rs` | Planned | The grant row of UI-30 and its confirm line |
-| `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts` | Built | The IO-29 tests, the pre-review cases included |
-| `.skilled/skills/system-skilled-bots/runtime/tests/approval-ladder.vitest.ts` | Planned | The IO-31 tests |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `refusals.md` | Planned | The grant record and the two expiry refusals |
-| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` | Built | The IO-31 record T001 wrote from the recorded answer, and the Q051 ruling on existing skill names |
+| `.skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts`, `skills.ts`, `answer.ts` | Modified | The step-seeded draft, the shared size rule, the install a confirm runs and its refusals, and `--scope always --expires` with `grant-expiry-required` and `grant-expiry-over-cap` |
+| `.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts`, `approval-ladder.ts`, `needs-you.ts`, `runner.ts`, `action-kind.ts`, `request-queue.ts`, `request-drain.ts`, `run-record.ts`, `definition.ts` | Modified | The grant store, the ladder rung, the grant answer with its lock, the one-kind check with its mention rule and the end of the `runner.ts` and `request-queue.ts` import cycle |
+| `.skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts`, `channel-whatsapp.ts`, `channel-signal.ts`, `channel-slack.ts`, `channel-telegram.ts` | Modified | A chat confirm installs into the tree the proposal read |
+| `.skilled/bin/bots.cjs` | Modified | `--scope always --expires`, `grants list` and `grants revoke`, each refused inside a bot run |
+| `.skilled/crates/bots-tui/src/keys.rs`, `src/state.rs`, `src/model.rs`, `src/cli.rs`, `src/view/overlay.rs`, `tests/answer_flow.rs`, `tests/render_keys.rs` | Modified | The grant row of UI-30 with its confirm line and no letter key |
+| `.skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts`, `answer.vitest.ts`, `approval-ladder.vitest.ts`, `runner.vitest.ts`, `action-kind.vitest.ts`, `request-queue.vitest.ts`, `cli-run.vitest.ts`, `cli-chat.vitest.ts` | Modified | The IO-29 and IO-31 tests and one test for each review fix |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md`, `refusals.md`, `answer-seam.md`, `cli-json.md`, `prompt-sections.md`, `runtime-architecture.md`, `versioning.md` | Modified | The grant record, the grant id, the two expiry refusals and the moved line citations |
+| `specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/design/records.md`, `design/fixtures/README.md`, `design/fixtures/action-kinds.json` | Modified | The declaration rule now takes the strictest declared kind |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `assets/architecture-map.html`, the lib README, three execution and status references, two feature catalog pages and five playbook pages | Modified | Z5 and Z1: the built connections, the quoted lines and the moved citations |
+| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md` | Built | The IO-31 record from Q040, the Q051 and Q057 rulings, the one-kind and excluded-word rulings and the definition of a form |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -71,7 +74,7 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+T000 to T007 and Z1 to Z5 are built, verified and committed. The pre-review ran in two rounds and the review in eight, and every finding is fixed in its own commit. The unit closes at `HANDOFF CLOSE`. It merges only after the operator rules on the unrated vocabulary class, as ADR-001 records, and the coordinator then merges it and sets its row in the 018 map.
 
 Base: 384f58ee72311c20d31817b734388c1efbc9a53f
 
@@ -89,6 +92,14 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 6 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
 | 7 | The run's recorded steps (D1) are read from the run's observability stream, one numbered line per row as `<event> (<status>)`, and a run with no readable stream says it recorded no steps | No run record field holds steps. The stream named by `evidence.observabilityStream` is the one ordered list of what a run did, and the old stub pointed at the ledger, which holds only dispatch failure rows |
 | 8 | The draft is installed by the answer's settle step, after a budget check in its precheck step, so an over-budget confirm refuses `skill-too-large` with the item still open | REQ-002 says an over-budget draft "writes nothing". The precheck runs before the answer is written, and the install checks the budget again before its first write. A write that fails after the answer leaves the item answered with no skill, and the same answer sent again retries the install |
+| 9 | Z4 leaves the 018 map status to the merge | The coordinator sets each unit's row in `018-improvements-build/spec.md` when it merges the unit, and this unit commits no parent file |
+| 10 | The goal's review criterion is the Q049 either form | Goal criterion 6 already accepts a Fable medium or an Opus high pass row (Q049). Every review of this unit ran on Fable 5.2 medium, so the Fable form in AC-014 and S6 holds as well |
+| 11 | The round eight P2-1 test lines differ from the review's | The review's gap question `grant the new contractor read access` holds four gap words and its `announced` question names `release`, a post word, so neither failed its mutant when run. The committed lines use a three-word gap and a `launch` question, and each fails its mutant |
+| 12 | CHK-030 and CHK-031 read `Base..HEAD` | That range also holds the units merged into this branch, and it still lists no `package.json` and no license file |
+
+### Review rounds
+
+Z2 round one ran on Fable 5.2 medium over `3e2c50b5f88...b16d2e67b29` and returned revise with 2 P1 and 5 P2. Rounds two to eight each re-read the fixes on Fable 5.2 medium. Round two passed with 4 P2. Round three passed with 2 P2, and the operator's ruling "Fix, treat it as P1" turned it into revise. Rounds four to seven each returned revise with 1 P1, as each found further forms that named a second kind beside a granted one. The coordinator settled where a form ends with three auto-decisions, the prefix match, the round five vocabulary and the definition of a form, and ADR-001 records each as a coordinator auto-decision and not an operator answer. Round eight, a full re-review of `bf64c449624`, passed with 1 P2, which `29b32cc5b08` fixed. Every row is in `evidence/review.md`.
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -103,6 +114,7 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | The decision record is written from the recorded answer, not a new question | The answer "Bot + kind, with expiry" (Q040) overrides the scope `006-approval-grants/spec.md:204` recorded as too wide |
 | One bot, one action kind and an expiry on every grant | There is no grant without an expiry, and the 24-hour cap is the orchestrator's default, so the record marks it revisable |
 | A grant store, a ladder rung, the two grant verbs and the grant row with its confirm line and no letter key. It follows the approved parity key map and interaction spec of `016.004` | The names and the refusals `grant-expiry-required` and `grant-expiry-over-cap` are the orchestrator's defaults, revisable in the record |
+| A standing grant answers only a question whose words name exactly the granted kind | The operator ruled "Exactly one kind", "Exclude them from grants" and "Refuse grants on 'other'" (Q057). The definition of a form is the coordinator's auto-decision |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -112,14 +124,15 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| T000 setup on `384f58ee723` | `node .skilled/bin/bots.cjs answer x yes --scope always 2>&1 \| head -1` still prints `bots: grant-scope-unsupported: ...`, `sed -n 204p .../006-approval-grants/spec.md` still holds "Bot plus kind is too wide", and the key map's Approved row reads `Met` (`rg -c` prints `1`). 018.017, 018.001 and 018.008 read Complete in the 018 map |
-| T001 decision record | `rg -c -i '^\| \*\*Scope\*\* \|' decision-record.md` prints `1` |
-| T002 skill install | `vt skill-proposal.vitest.ts IO-29` prints `1`, `vt skill-proposal.vitest.ts "IO-29 budget"` prints `1`, `npx vitest run tests/skill-proposal.vitest.ts tests/skills.vitest.ts` passes 25 of 25 and `npm run typecheck` exits 0. Dropping the size check or the step seeding each fails one IO-29 test |
-| T003, the `answer.ts` brief | `vt answer.vitest.ts IO-29` prints `1`, and `npx vitest run tests/answer.vitest.ts tests/skill-proposal.vitest.ts tests/cli-run.vitest.ts` passes 95 of 95. Skipping the draft check before the answer is written fails the over-budget IO-29 test. The `bots.cjs` brief waits for the surface set |
-| Runtime gate after the open tasks | `suite-lock.sh $RT npm test` exits 0 with 61 files and 1088 tests passed, against the base's 61 and 1080. `npm run typecheck` exits 0 |
-| Pre-review fixes of 2026-12-01 | One commit each, each with a test that fails when its fix is reverted: P2-4 guarded temp cleanup, P1-1 `skill-target-unsafe`, P1-2 `skill-exists` (Q051), P1-3 `proposal-stale` on a changed install, P2-5 the answer-time recheck and the C0 set, P2-7 three mutant-killing tests. P2-6, the five chat transports passing `skilledTree`, waits for the surface turn after 018.012 merges |
-| Runtime gate after the fixes | `suite-lock.sh $RT npm test` exits 0 with 61 files and 1099 tests passed, against the base's 61 and 1080. `npm run typecheck` exits 0 |
-| Goal criteria and acceptance rows | Not run yet. The build is partial: the surface set and the 018.009 and 018.011 merges hold the rest |
+| `cd .skilled/skills/system-skilled-bots/runtime && npm run typecheck` | Exit 0 |
+| `bash .skilled/skills/.state/openbot-build/suite-lock.sh <runtime> npm test` | Exit 0 at `29b32cc5b08`: 67 files and 1354 tests passed, against 61 files and 1080 tests on the base |
+| `rows_tested IO-29 IO-31 UI-30` and the filtered run of IO-29 and IO-31 | No `no test for` line, and the filtered run prints `1` with 53 tests passed in 5 files |
+| The crate's format, lint and tests | Each exits 0, with 466 tests passed. `ct io_31_` prints `1` and `ct ui_30_` prints `2` |
+| The child-write bar | S4 prints `6` and V-007 prints `4` |
+| `validate-playbook-package.cjs --package system-skilled-bots` | `PASS` with `scenarios=58` and `violations=0` |
+| The contracts and the map | `refusals.md` names both grant refusals, and no `[planned: grants-and-skills]` tag is left |
+| The review | Round eight returned pass with 1 P2. `29b32cc5b08` fixed it with four test lines, and each fails its mutant when the code is changed back. `rg -c '\| fail \|$' evidence/review.md` prints nothing |
+| `validate.sh <this folder> --strict` | `RESULT: PASSED` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -127,10 +140,11 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. The phase diff line count at Z4 would confirm or correct the level.
-2. **The grant verbs, the `--expires` flag and the 24-hour cap are the orchestrator's defaults.** The operator chose the scope, not these names, and T001 records them as revisable in `decision-record.md`. The operator's answer at Q040 would confirm the scope, and the record's own rows would confirm the names.
-3. **The two refusals are the orchestrator's defaults.** T001 records them as revisable in `decision-record.md`.
-4. **The W30 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+1. **The merge waits on the operator's vocabulary ruling.** A second action named by a word the definition of a form does not build, such as `renew`, `merge`, `deploy` or `log in as`, joins the unrated vocabulary class, and a live grant still answers such a question. The class is not accepted. ADR-001 holds the merge of this unit until the operator rules on it, and that ruling has not been given.
+2. **A mention sends some ordinary questions to the operator.** The mention check is wider than the classifier, so `Pay the cancellation fee?` or `Send the Postgres backup report to the team?` still asks under a matching grant. This is the safe direction, and the coordinator accepted it.
+3. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. At Z4 this unit's own commits outside the spec folders add 4,110 lines and remove 761: about 2,139 added in the runtime modules, `bots.cjs` and the crate sources and 1,766 in tests, which fits Level 3.
+4. **The grant verbs, the `--expires` flag, the 24-hour cap and the two refusals are the orchestrator's defaults.** The operator chose the scope at Q040, not these names, and `decision-record.md` records them as revisable.
+5. **The W30 bound of 3 Vibe workers at once is the plan's allocation.** The wave's elapsed time was not measured, so the bound is neither confirmed nor refuted.
 <!-- /ANCHOR:limitations -->
 
 ---
