@@ -194,6 +194,12 @@ describe('the words alone', () => {
     expect(mentionedKinds('Pay the invoice and ship the order?')).toEqual(['pay', 'send']);
     expect(mentionedKinds('add 12 more people')).toEqual(['share']);
     expect(mentionedKinds('Send the summary and grant "read" access to the vendor?')).toEqual(['send', 'share']);
+    expect(mentionedKinds('Send the notice and add a surcharge?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Send the receipt and backorder the part?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Send the thanks and make the downpayment?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Send the note and approve the paydown?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Pay the invoice once the vendor ships the order?')).toEqual(['pay', 'send']);
+    expect(mentionedKinds('Pay the invoice once the order has shipped?')).toEqual(['pay', 'send']);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });
