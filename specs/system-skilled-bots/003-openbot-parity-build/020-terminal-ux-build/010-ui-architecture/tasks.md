@@ -41,9 +41,9 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T002 Run the deep-research fan-out, two lineages of five iterations (`$C/research/`). Verify: the iteration count of each lineage is read from its `deep-research-state.jsonl`.
-- [ ] T003 Merge and synthesise (`$C/research/research.md`). Verify: `test -s $C/research/research.md` exits 0.
-- [ ] T004 Check the component inventory table against the crate and open every kept citation (`$C/research/research.md`). Verify: the counts kept and dropped are in `$C/implementation-summary.md`.
+- [x] T002 Run the deep-research fan-out, two lineages of five iterations (`$C/research/`). Verify: the iteration count of each lineage is read from its `deep-research-state.jsonl`.
+- [x] T003 Merge and synthesise (`$C/research/research.md`). Verify: `test -s $C/research/research.md` exits 0.
+- [x] T004 Check the component inventory table against the crate and open every kept citation (`$C/research/research.md`). Verify: the counts kept and dropped are in `$C/implementation-summary.md`.
 - [ ] T005 Stage 2: write the design with the approval line (`$C/design/ui-architecture.md`). Verify: `tail -n 1 $C/design/ui-architecture.md` prints `| **Approved** | Pending |`.
 - [ ] T006 Stage 2: rewrite the build parts of these docs from the design. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-2 -->
@@ -53,8 +53,8 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] T007 Run strict validation on this folder. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
-- [ ] T008 Run the goal check. Verify: `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $C` prints `RESULT: PASSED`.
+- [x] T007 Run strict validation on this folder. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
+- [x] T008 Run the goal check. Verify: `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $C` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -104,7 +104,7 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] No file outside this folder changed: `git diff --stat b4ee6a8b259 -- .skilled` prints nothing
+- [x] CHK-010 [P0] No file outside this folder changed: `git diff --stat b4ee6a8b259 -- .skilled` prints nothing
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -113,7 +113,7 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 ## Testing Checklist
 
 - [ ] CHK-020 [P0] All acceptance criteria met
-- [ ] CHK-021 [P0] Every kept citation opened
+- [x] CHK-021 [P0] Every kept citation opened
 <!-- /ANCHOR:testing -->
 
 ---
@@ -121,7 +121,7 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-030 [P0] No credential in any research artifact
+- [x] CHK-030 [P0] No credential in any research artifact
 <!-- /ANCHOR:security -->
 
 ---
@@ -129,7 +129,7 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] spec.md, plan.md, tasks.md and goal.md name the same stages
+- [x] CHK-040 [P1] spec.md, plan.md, tasks.md and goal.md name the same stages
 <!-- /ANCHOR:docs -->
 
 ---
@@ -137,7 +137,7 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-050 [P1] Temp files only in the session scratch folder
+- [x] CHK-050 [P1] Temp files only in the session scratch folder
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -147,10 +147,10 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 6 | 2/6 |
-| P1 Items | 2 | 0/2 |
+| P0 Items | 6 | 5/6 |
+| P1 Items | 2 | 2/2 |
 
-**Verification Date**: Not yet
+**Verification Date**: 2026-12-02, stage 1 only
 <!-- /ANCHOR:summary -->
 
 ---

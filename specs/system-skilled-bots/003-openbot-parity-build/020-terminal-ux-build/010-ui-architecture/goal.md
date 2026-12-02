@@ -78,7 +78,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` |
-| Stage 1 research | In Progress | Scaffolded at `b4ee6a8b259` |
+| Stage 1 research | Done | `research/research.md`, ten iterations, two lineages. The build waits for the design and the operator |
 
 ### Deviations and findings
 

@@ -249,6 +249,16 @@ None. Every requirement above is P0.
 ## 10. OPEN QUESTIONS
 
 - Does the operator accept the build order of AD-2? Asked at 06:00 by the coordinator. The research and the design do not wait for it.
+
+<!-- BEGIN GENERATED: deep-research/spec-findings -->
+Abridged from `research/research.md`, which stays the source of truth.
+
+- Styling: rank 1 is one Rust role sheet in `src/style/`, components name roles, and a test fails on a colour, modifier or glyph literal outside it. A JSON file with `base` and `overrides` is rank 2 and waits for the operator's word.
+- Component library: rank 1 is `src/components/`, one file per part with plain functions, a gallery test over every state from fixtures and PNG by 008's renderer.
+- Layout: rank 1 is `style`, `components`, `screens`, `state` and `keys` folders with one import direction and a test that reads the sources against an allow list. The cycles between state and view, state and keys, and state and model are cut first.
+- The frame tests read glyphs and few colours, so a whole-cell golden is taken before the first move.
+- Both lineages ran five iterations and stopped at the cap. The run did not converge by measure.
+<!-- END GENERATED: deep-research/spec-findings -->
 <!-- /ANCHOR:questions -->
 
 ---

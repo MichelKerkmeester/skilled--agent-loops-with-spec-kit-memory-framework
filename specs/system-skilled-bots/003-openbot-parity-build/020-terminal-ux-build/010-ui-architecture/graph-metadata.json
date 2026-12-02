@@ -18,7 +18,10 @@
       "ui architecture tasks",
       "ui architecture acceptance criteria",
       "ui architecture goal",
-      "ui architecture implementation summary"
+      "ui architecture implementation summary",
+      "ui architecture research",
+      "bots-ui component inventory",
+      "bots-ui style sheet options"
     ],
     "key_topics": [
       "architecture",
@@ -42,7 +45,12 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "research/research.md",
+      "research/findings-registry.json",
+      "research/lineages/vibe/research.md",
+      "research/lineages/pi/research.md",
+      "research/resource-map.md"
     ],
     "entities": [
       {
@@ -79,6 +87,18 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
         "source": "derived"
       },
       {
@@ -176,24 +196,12 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Verification Protocol",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Impact",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Changing how the terminal app looks means finding the drawing code: 13 lines in `view/panes.rs`, `view/tabs.rs` and `view/mod.rs` name a modifier or a colour beside the 31 in `theme.rs`",
     "created_at": "2026-12-02T22:28:47Z",
-    "last_save_at": "2026-12-02T22:30:40.419Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-02T22:56:26.853Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -201,15 +209,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "research/research.md"
     ],
-    "source_fingerprint": "sha256:79af1ab9996b2e6bd125b31e41824641a259a7b67df38dd94e7c2a82913b928f",
+    "source_fingerprint": "sha256:055e42cfb1844c581b89d421bab4a05f9ff7e533a2411ec92199dc23e8d3acff",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "691ba149fb235779b9d92bcf91d277d2c660f7b5e453721f5a25df1b74fa27db",
+      "spec.md": "ba637bebd78555547da1beb7a7395d0a8baf2375a1dfaa557c0f8e9e6c635406",
       "plan.md": "0bda4c1579c4ee1171569a8cb9a3e16d2de0434fd98460eb2f90b19c3ef02f0d",
-      "tasks.md": "bc06c56326b692de9bc9eadc9a4f5a68e3a657e6e0ed120d801a1f92e293dc7b",
-      "implementation-summary.md": "01e4176967d606a563816a7606f52c9e435ff313cac71ed701b3d3e67c1c8e66"
+      "tasks.md": "c267bee9cabdac47f4ebfad8c6e752dcc6d343ec9ff072ed089aae6ac313b6bb",
+      "implementation-summary.md": "93f15483f1401ad9626f5daa680ea4c0a993826c6dbbb4159d610624148fa457",
+      "research/research.md": "842acbc3f2034c548ab7244bbe23c9205874e4dcbcc2e22aa3934a9e26a33a29"
     },
     "last_active_at": null
   }

@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "State of the ui-architecture child: the research is under way and nothing is built."
+description: "State of the ui-architecture child: the research is done, the design is not written and nothing is built."
 trigger_phrases:
   - "ui architecture implementation summary"
 importance_tier: "normal"
@@ -8,12 +8,14 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
-    last_updated_at: "2026-12-02T22:28:47Z"
-    last_updated_by: "020-010-research"
-    recent_action: "Scaffolded the child"
-    next_safe_action: "Run the deep-research fan-out"
+    last_updated_at: "2026-12-02T22:56:26Z"
+    last_updated_by: "generate-context"
+    recent_action: "Deep research finished after 10 iterations"
+    next_safe_action: "Draft design/ui-architecture.md from the research synthesis"
+    packet_purpose: "Purpose: One documented place styles the app by named role, every visual part is one named component shown in a gallery, and the folders, file names and module imports follow one stated direction, with no drawn byte and no key changed."
     blockers: []
-    key_files: []
+    key_files:
+      - "research/research.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-010-ui-architecture"
@@ -46,19 +48,22 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built. Stage 1 researches how to style the terminal app from one place, hold its visual parts in a component library and lay out its files and modules.
+Nothing is built. Stage 1 answered how to style the terminal app from one place, hold its visual parts in a component library and lay out its files and modules. The answers with their ranks are in `research/research.md`. Stage 2 writes the design.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` | Created | The draft docs with the questions and the boundaries |
+| `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` | Created | The draft docs with the questions and the boundaries, then the generated research findings in `spec.md` |
+| `research/` | Created | The deep-research packet with two lineages, the merge, the resource map and `research.md` |
 
 ### Gates
 
 | Gate | Result |
 |------|--------|
 | Base: b4ee6a8b259 | Read by `git log -1` |
+| Ranked options headings | `rg -c` prints `3` |
+| Component inventory headings | `rg -c` prints `1` |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -66,7 +71,9 @@ Nothing is built. Stage 1 researches how to style the terminal app from one plac
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-The scaffold came from `create.sh --level 2 --with-goal`. The research has not run yet.
+The scaffold came from `create.sh --level 2 --with-goal`. The fan-out ran two lineages at concurrency 2 under max-iterations: vibe (cli-mistral-vibe, `deepseek-flash`) and pi (cli-pi, `llmgateway/deepseek-v4.1-flash-1017`, max). Each state file holds five complete iterations with the stop reason maxIterationsReached. Vibe answered no 402 or 429, so no lineage moved to cli-pi. The merge gave 155 key findings. The orchestrator wrote the synthesis and read every crate line it keeps.
+
+The downloaded web pages of the pi lineage (4.4 MB of third-party HTML under its `.work/web`) were moved to the session scratch folder and are not committed.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -86,7 +93,10 @@ The scaffold came from `create.sh --level 2 --with-goal`. The research has not r
 
 | Check | Result |
 |-------|--------|
-| Research | Not run |
+| Lineage citations | pi 196, vibe 213 distinct file and line pairs. 194 and 211 resolve by path |
+| Synthesis citations | All 188 file and line pairs of `research.md` outside section 14 resolve to a line with text, checked by script, and the component lines were printed and read. All 15 URLs answered 200. The four lineage pairs that did not resolve are not used |
+| Claims dropped or corrected | The 11 of `research/research.md` section 14 |
+| Unverified items | Section 15 of `research/research.md` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -94,7 +104,8 @@ The scaffold came from `create.sh --level 2 --with-goal`. The research has not r
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The build order needs the operator.** AD-2 moves this child before 020.009's build, and the coordinator names it at 06:00.
+1. **The run stopped at its cap.** The new-information ratios of the last iterations were 0.9 and 0.8, so convergence is not claimed.
+2. **The build order needs the operator.** AD-2 moves this child before 020.009's build, and the coordinator names it at 06:00.
 <!-- /ANCHOR:limitations -->
 
 ---

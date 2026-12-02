@@ -1,0 +1,110 @@
+{
+  "topic": "Research how to make the bots-ui terminal app (the Rust ratatui 0.30 crate at .skilled/crates/bots-tui) as easy to style as a web page with CSS, how to give it a proper library of named visual components with a gallery, and how to give it clear file names, folders and one direction of dependency between state, logic and drawing. The operator's words are: we need it easy to style the html / css of our terminal app, and also have proper component library of visual components used in terminal app. If html / css is not literally relevant still create dedicated phase that researches and optimizes that as much as possible also really clear file names, folder structure and component / logic architecture. There is no HTML or CSS in the app, so the same ease is what counts. Answer six questions. RQ1: the app's full component inventory. Read every file of .skilled/crates/bots-tui/src (lib.rs, main.rs, app.rs, event.rs, keys.rs, state.rs, model.rs, data.rs, cli.rs, terminal.rs, theme.rs and view/mod.rs, header.rs, tabs.rs, banner.rs, footer.rs, panes.rs, overlay.rs), its README.md, src/README.md, src/view/README.md and design documents, and the tests folder. List every visual part that is drawn (tabs, sidebar row, tile, status mark, list row, section heading, detail block, chat turn, composer, approval panel, command menu, toast, footer hint, empty state, banner and everything else you find), with the function and file and line where it is drawn today, its inputs, its states and every style decision (colour, weight, reverse, glyph, border, padding, width, truncation) with the file and line of each decision. A part that the app does not draw today is said to be absent. Also count where a style or layout number is decided outside theme.rs, and say which modules import which (state.rs, keys.rs and view import each other how, with lines). RQ2: how others organise styling, components, galleries and folders. Read in specs/system-skilled-bots/context (read only): openhuman-main/crates/openhuman-tui (a ratatui app), orca-main (docs/STYLEGUIDE.md, docs/styleguide, docs/reference/plugin-theme-tokens.md, components.json, src/renderer), OpenBot-main, OpenGhost-main, turnstone-main, hermes-muse-main, rakazo-main, buzz-main, OpenMausBot-main and tinychannels-main, and say which of them has a terminal part and where. Then online: Claude Code (only what is public about its interface and its theme and output-style settings), Textual and its TCSS, Ink, Lip Gloss and Bubbles, ratatui's own widget, component and theme guidance and its template repositories, helix, gitui, yazi, zellij, lazygit, bottom, atuin, television, and any storybook or gallery for terminal components (tui-scrollview, ratatui examples, textual dev console, Charm VHS, insta snapshots). RQ3: what carries over to ratatui 0.30 with no new dependency (the crate's Cargo.toml dependencies are fixed, the ratatui 0.30.2 source is under ~/.cargo/registry/src). Look at what ratatui and std already offer for style patching, Stylize, Style and Modifier, Block, symbol sets, Widget and StatefulWidget, TestBackend and Buffer assertions, and at which of the crate's existing dependencies already parse something (for a style file without a new parser). RQ4: ranked options for styling, each with cost, risk and what it needs from the crate: tokens in Rust only, a small style file the app reads, a per-user override file, live reload, per-component style blocks, and any combination you find better. Weigh each against the state-root rule that a file the app owns there is owner only, against child 020.005 whose TX-17 owns --theme and the four palettes system, dark, light and mono (specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/spec.md and the PD-4, PD-5 and PD-18 rows of the 020 spec.md), and against NO_COLOR, --ascii, TERM=dumb and the 16, 256 and truecolor tiers. RQ5: ranked options for the component library and a gallery that draws every component in every state from fixtures, with PNG captures in the skill folder (.skilled/skills/system-skilled-bots/assets/screenshots/components/), and a short component reference document, each with cost, risk and test strategy. Read specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures for the existing capture harness. RQ6: ranked options for the folder layout and the module graph (for example src/components, src/style, src/screens, src/state, though another layout may be better), what each module may import, a check that fails when a module breaks it, how to split src/state.rs (6400 lines), src/keys.rs (2264), src/view/panes.rs (2051) and src/cli.rs (1497) with their risks, how the files move without changing a drawn byte or a key, and which tests prove that (tests, the frame tests and pty tests of the crate, and the captured frames of child 008). Hard limits: no new dependency in Cargo.toml, no drawn byte and no key may change in the restructure, the new look belongs to 020.009 and the keys to 020.001, no option, trait or layer without a user that exists today, no Anthropic or Orca branding is copied, and nothing lets a bot start, queue, schedule or answer another bot. The research is read only: write only in your lineage folder, use no sub-agents and no other CLI, change no file under .skilled and copy no code into the crate. Web pages may be read (use curl when no fetch tool exists) and a licence is named for anything quoted or reused. Give every claim about our crate a SOURCE citation of a file and line under .skilled that you opened, every claim about a context repo a SOURCE citation of a file and line under specs/system-skilled-bots/context, and every claim about an outside project a URL that starts with https:// that you fetched. Say UNKNOWN where you could not check. In research.md give, in this order: a section Component inventory holding one table whose header row is exactly | Component | Drawn at | Inputs | States | Style decisions and where they sit | , a section Module imports today, a section How others do it holding one table whose header row is exactly | Project | Licence | Styling | Components and gallery | Folders | Evidence | , a section What ratatui 0.30 gives without a dependency, three sections Styling options, Component library options and Layout options, each holding one table whose header row is exactly | Rank | Option | Cost | Risk | Evidence | and one paragraph saying why rank 1 wins, a section Splitting state.rs, a section Test strategy, and a section Rejected holding one table whose header row is exactly | Pattern | Source | Why rejected | . Use no pipe character inside any cell.",
+  "maxIterations": 5,
+  "convergenceThreshold": 0.05,
+  "antiConvergence": {
+    "minIterations": 3,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "max-iterations"
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 3,
+  "maxDurationMinutes": 240,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": true,
+  "specFolder": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture",
+  "createdAt": "2026-12-02T22:32:40.633Z",
+  "status": "complete",
+  "executionMode": "auto",
+  "executor": {
+    "kind": "cli-pi",
+    "model": "deepseek-v4.1-flash-1017",
+    "reasoningEffort": "max",
+    "serviceTier": null,
+    "sandboxMode": "danger-full-access",
+    "timeoutSeconds": 900
+  },
+  "lineage": {
+    "sessionId": "fanout-pi-1796250711087-ks73d0",
+    "parentSessionId": "2026-12-02T22:31:50.000Z",
+    "lineageMode": "new",
+    "allowedModes": [
+      "new",
+      "resume",
+      "restart",
+      "completed-continue"
+    ],
+    "deferredModes": [
+      "fork"
+    ],
+    "generation": 1,
+    "continuedFromRun": null
+  },
+  "reducer": {
+    "enabled": true,
+    "version": "1.0",
+    "registryFile": "research/findings-registry.json",
+    "dashboardFile": "research/deep-research-dashboard.md",
+    "strategyFile": "research/deep-research-strategy.md",
+    "machineOwnedSections": [
+      "key-questions",
+      "answered-questions",
+      "what-worked",
+      "what-failed",
+      "exhausted-approaches",
+      "ruled-out-directions",
+      "divergence-frontier",
+      "next-focus"
+    ]
+  },
+  "capabilityMatrixPath": ".skilled/skills/system-deep-loop/deep-research/assets/runtime-capabilities.json",
+  "capabilityMatrixDocPath": ".skilled/skills/system-deep-loop/deep-research/references/guides/capability-matrix.md",
+  "runtimeCapabilityResolver": ".skilled/skills/system-deep-loop/deep-research/scripts/runtime-capabilities.cjs",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/deep-research/scripts/reduce-state.cjs",
+  "pauseSentinelPath": "research/.deep-research-pause",
+  "archiveRoot": "research_archive",
+  "migrationWindowDays": 28,
+  "fileProtection": {
+    "deep-research-config.json": "immutable",
+    "deep-research-state.jsonl": "append-only",
+    "deep-research-strategy.md": "mutable",
+    "deep-research-dashboard.md": "auto-generated",
+    "findings-registry.json": "auto-generated",
+    "iteration-*.md": "write-once",
+    "research/research.md": "mutable"
+  },
+  "_optimizerManaged": {
+    "description": "Fields managed by the offline loop optimizer (042.004). See optimizer-manifest.json for the canonical tunable/locked field registry.",
+    "manifestPath": ".skilled/skills/system-spec-kit/runtime/cli/optimizer/optimizer-manifest.json",
+    "tunableFields": [
+      "convergenceThreshold",
+      "stuckThreshold",
+      "maxIterations"
+    ],
+    "lockedFields": [
+      "lineage",
+      "reducer",
+      "fileProtection",
+      "sessionId",
+      "status",
+      "antiConvergence.convergenceMode",
+      "antiConvergence.depthMode",
+      "antiConvergence.stopPolicy"
+    ],
+    "promotionMode": "advisory-only"
+  },
+  "fanout_lineage_artifact_dir": "/Users/michelkerkmeester/worktrees/public/643-openbot-020-010-ui-architecture/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/research/lineages/pi",
+  "nextRunAt": null,
+  "remainingDelayMs": null
+}

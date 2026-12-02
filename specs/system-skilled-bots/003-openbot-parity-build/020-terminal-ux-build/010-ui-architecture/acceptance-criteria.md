@@ -10,8 +10,8 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
     last_updated_at: "2026-12-02T22:28:47Z"
     last_updated_by: "scaffold"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    recent_action: "Met the research criteria of stage 1"
+    next_safe_action: "Write the stage 2 design"
     blockers: []
     key_files: []
     session_dedup:
@@ -51,11 +51,11 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the fan-out finished, When `research/research.md` is read, Then each of the three parts has one ranked options table | `rg -c '^## .*Ranked options' $C/research/research.md` prints `3` | Unmet | - |
-| AC-002 | REQ-002 | Given the crate at the research head, When the inventory table is checked, Then every row's file and line resolves | The check of every row is recorded in `implementation-summary.md`, and `rg -c '^## .*Component inventory' $C/research/research.md` prints `1` | Unmet | - |
-| AC-003 | REQ-003 | Given the synthesis, When each kept citation is opened, Then it resolves or is marked unverified | The counts checked and dropped are in `implementation-summary.md` | Unmet | - |
+| AC-001 | REQ-001 | Given the fan-out finished, When `research/research.md` is read, Then each of the three parts has one ranked options table | `rg -c '^## .*Ranked options' $C/research/research.md` prints `3` | Met | - |
+| AC-002 | REQ-002 | Given the crate at the research head, When the inventory table is checked, Then every row's file and line resolves | The check of every row is recorded in `implementation-summary.md`, and `rg -c '^## .*Component inventory' $C/research/research.md` prints `1` | Met | - |
+| AC-003 | REQ-003 | Given the synthesis, When each kept citation is opened, Then it resolves or is marked unverified | The counts checked and dropped are in `implementation-summary.md` | Met | - |
 | AC-004 | REQ-004 | Given the design, When its last line is read, Then it is the approval line and reads Met only after the operator approves | `tail -n 1 $C/design/ui-architecture.md` prints `\| **Approved** \| Met \|` | Unmet | - |
-| AC-005 | REQ-005 | Given the final state, When the validator runs, Then it passes | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED` | Unmet | - |
+| AC-005 | REQ-005 | Given the final state, When the validator runs, Then it passes | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED` | Met | - |
 
 Every command runs from the repository root with `C` as this folder.
 
