@@ -1,0 +1,1345 @@
+{
+  "sessionId": "fanout-opus-1796166678565-33euwm",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 5,
+    "answeredCount": 3,
+    "totalQuestions": 3,
+    "timestamp": "2026-12-01T23:32:02.924Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-from-public-sources-only-how-does-the-claude-code-terminal-ui-handle-the-prompt-",
+      "inboxId": "F-1-002",
+      "text": "From public sources only, how does the Claude Code terminal UI handle the prompt box and multiline input, the slash menu and filtering, help, numbered approval prompts, the status line, spinners and progress text, transcript and tool-call rendering, diffs, markdown and code blocks, themes, no-colour and narrow terminals, scrollback, history and search, notifications, startup and resize, and which of these still differ from bots-tui after the 004 work, with a URL for every claim?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-2-which-interaction-patterns-of-the-open-source-agent-terminal-uis-codex-cli-openc",
+      "inboxId": "F-1-004",
+      "text": "Which interaction patterns of the open-source agent terminal UIs Codex CLI, opencode, crush, gemini-cli and aider are worth taking for bots-tui, under which licence, and how does each map to a ratatui crate?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-3-which-navigation-discoverability-help-theming-layout-scrollback-and-resize-patte",
+      "inboxId": "F-1-006",
+      "text": "Which navigation, discoverability, help, theming, layout, scrollback and resize patterns of lazygit, gitui, k9s, btop, yazi, helix, zellij and the ratatui and Textual showcase apps are worth taking for bots-tui, under which licence, and how does each map to a ratatui crate?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered",
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-from-public-sources-only-how-does-the-claude-code-terminal-ui-handle-the-prompt-",
+      "inboxId": "F-1-002",
+      "text": "From public sources only, how does the Claude Code terminal UI handle the prompt box and multiline input, the slash menu and filtering, help, numbered approval prompts, the status line, spinners and progress text, transcript and tool-call rendering, diffs, markdown and code blocks, themes, no-colour and narrow terminals, scrollback, history and search, notifications, startup and resize, and which of these still differ from bots-tui after the 004 work, with a URL for every claim?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 1,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-2-which-interaction-patterns-of-the-open-source-agent-terminal-uis-codex-cli-openc",
+      "inboxId": "F-1-004",
+      "text": "Which interaction patterns of the open-source agent terminal UIs Codex CLI, opencode, crush, gemini-cli and aider are worth taking for bots-tui, under which licence, and how does each map to a ratatui crate?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-3-which-navigation-discoverability-help-theming-layout-scrollback-and-resize-patte",
+      "inboxId": "F-1-006",
+      "text": "Which navigation, discoverability, help, theming, layout, scrollback and resize patterns of lazygit, gitui, k9s, btop, yazi, helix, zellij and the ratatui and Textual showcase apps are worth taking for bots-tui, under which licence, and how does each map to a ratatui crate?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-16-a-dim-sticky-header-is-missing-while-scrolled-up-claude-code-shows-the-most-rece",
+      "text": "A dim sticky header is missing: while scrolled up, Claude Code shows the most recent prompt that scrolled above the view in a dim header row. Ours shows a count of earlier messages at the top instead. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1485] [SOURCE: https://code.claude.com/docs/en/fullscreen#scroll-the-conversation]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-9-a-draft-cannot-be-stashed-or-queued-enter-is-unbound-while-a-send-is-out-and-no-",
+      "text": "A draft cannot be stashed or queued: Enter is unbound while a send is out, and no key stashes a draft. Claude Code queues a message typed while it works and shows queued text in gray until it is taken up, and Ctrl+S stashes and restores a draft. Queuing here would be the operator's own next line to the same bot, never a bot acting for another. [SOURCE: .skilled/crates/bots-tui/README.md:137] [SOURCE: https://code.claude.com/docs/en/interactive-mode#queue-messages-while-claude-works] [SOURCE: https://code.claude.com/docs/en/interactive-mode#general-controls]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-1-built-baseline-018-child-001-built-ui-03-ui-04-and-ui-05-and-child-009-built-ui-",
+      "text": "Built baseline: 018 child 001 built UI-03, UI-04 and UI-05 and child 009 built UI-02, UI-07, UI-09, UI-15, UI-17, UI-18, UI-19, UI-20, UI-26, UI-27 and UI-32; the code also carries the bell, the newer-messages marker, the elapsed send label, the hidden-character strip, the history seed, the terminal title, the empty-draft hint, the framed composer and the env-driven mono. UI-30 is not built (013 is Draft, \"Nothing is built yet\") and UI-31 is not built (the Activity detail still has six fields and no steps). [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/implementation-summary.md:49] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:780] [SOURCE: .skilled/crates/bots-tui/src/app.rs:175] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1537] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:273] [SOURCE: .skilled/crates/bots-tui/src/state.rs:1089]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-6-draft-editing-stops-at-caret-moves-ours-binds-left-right-home-end-backspace-and-",
+      "text": "Draft editing stops at caret moves: ours binds Left, Right, Home, End, Backspace and a Ctrl+U that clears the whole draft. Claude Code adds readline keys Ctrl+A, Ctrl+E, Ctrl+K, Ctrl+W, Ctrl+Y, Alt+B, Alt+F, Alt+D and Ctrl+_ undo, and its Ctrl+U deletes to the line start. [SOURCE: .skilled/crates/bots-tui/README.md:138] [SOURCE: .skilled/crates/bots-tui/README.md:142] [SOURCE: https://code.claude.com/docs/en/interactive-mode#text-editing]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-5-history-has-no-search-and-does-not-outlive-the-conversation-history-is-an-in-mem",
+      "text": "History has no search and does not outlive the conversation: history is an in-memory `Vec<String>` seeded from the loaded conversation's human lines. Claude Code keeps prompt history per working directory across sessions and adds Ctrl+R reverse search with a match list and preview. [SOURCE: .skilled/crates/bots-tui/src/state.rs:236] [SOURCE: .skilled/crates/bots-tui/src/state.rs:1089] [SOURCE: https://code.claude.com/docs/en/interactive-mode#reverse-search-with-ctrl-r] [SOURCE: https://code.claude.com/docs/en/interactive-mode#command-history]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-17-narrow-terminal-marker-shortening-is-already-at-parity-our-newer-marker-drops-th",
+      "text": "Narrow-terminal marker shortening is already at parity: our newer marker drops the noun, then the key, and never wraps, which matches Claude Code shortening its jump hint rather than wrapping. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1533] [SOURCE: https://code.claude.com/docs/en/fullscreen#auto-follow]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-8-newline-entry-has-one-route-ours-binds-ctrl-j-only-claude-code-also-takes-backsl",
+      "text": "Newline entry has one route: ours binds Ctrl+J only. Claude Code also takes backslash-Enter in every terminal and Shift+Enter natively where the terminal reports it (kitty keyboard protocol terminals such as iTerm2, WezTerm, Ghostty, Kitty). crossterm can ask for that report through its keyboard enhancement flags. [SOURCE: .skilled/crates/bots-tui/README.md:141] [SOURCE: https://code.claude.com/docs/en/interactive-mode#multiline-input] [SOURCE: https://docs.rs/crossterm/latest/crossterm/event/struct.PushKeyboardEnhancementFlags.html]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-7-no-external-editor-route-claude-code-opens-the-prompt-in-the-default-editor-with",
+      "text": "No external editor route: Claude Code opens the prompt in the default editor with Ctrl+G or Ctrl+X Ctrl+E; ours has no such key, so a long message is typed in the composer only. [SOURCE: .skilled/crates/bots-tui/README.md:136] [SOURCE: https://code.claude.com/docs/en/interactive-mode#general-controls]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-14-no-mouse-the-crate-has-no-mouse-capture-claude-code-s-fullscreen-renderer-scroll",
+      "text": "No mouse: the crate has no mouse capture. Claude Code's fullscreen renderer scrolls on the wheel, clicks the jump-to-bottom button and copies a selection on release, and documents how to keep native selection. [SOURCE: .skilled/crates/bots-tui/src/event.rs:190] [SOURCE: https://code.claude.com/docs/en/fullscreen#use-the-mouse]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-10-notifications-are-a-bell-only-ours-rings-bel-once-when-the-open-count-rises-behi",
+      "text": "Notifications are a bell only: ours rings BEL once when the open count rises, behind `--bell`. Claude Code sends a desktop notification in Ghostty, Kitty and iTerm2 when it detects them and a bell elsewhere. [SOURCE: .skilled/crates/bots-tui/src/app.rs:175] [SOURCE: .skilled/crates/bots-tui/README.md:115] [SOURCE: https://code.claude.com/docs/en/terminal-config#get-a-terminal-bell-or-notification]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-13-progress-is-a-static-glyph-with-a-seconds-count-on-a-one-second-tick-the-working",
+      "text": "Progress is a static glyph with a seconds count on a one-second tick: the working line draws the `·` marker and `working… 12s`. Claude Code shows an animated spinner with a tip line under it while it works. [SOURCE: .skilled/crates/bots-tui/src/event.rs:27] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:55] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1496] [SOURCE: https://code.claude.com/docs/en/settings]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-12-the-status-row-is-fixed-text-with-no-error-it-draws-n-working-read-age-claude-co",
+      "text": "The status row is fixed text: with no error it draws `<n> working · read <age>`. Claude Code's status line is a person-supplied command fed session JSON on stdin. A command-driven line would make bots-ui run a user program, which the crate's no-state-file rule does not cover; it is a rejection candidate rather than a gap to close. [SOURCE: .skilled/crates/bots-tui/src/view/footer.rs:112] [SOURCE: .skilled/crates/bots-tui/README.md:21] [SOURCE: https://code.claude.com/docs/en/statusline]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-4-there-is-no-jump-to-the-top-or-bottom-of-the-transcript-our-newer-marker-names-p",
+      "text": "There is no jump to the top or bottom of the transcript: our newer marker names PgDn only. Claude Code binds Ctrl+Home and Ctrl+End, and Ctrl+End re-enables auto-follow, with a hint that adapts to what the keyboard can send. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1537] [SOURCE: https://code.claude.com/docs/en/fullscreen#scroll-the-conversation]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-3-there-is-no-transcript-viewer-or-search-the-chat-tab-scrolls-with-up-down-pgup-a",
+      "text": "There is no transcript viewer or search: the Chat tab scrolls with Up, Down, PgUp and PgDn only. Claude Code's transcript mode (Ctrl+O) adds less-style keys: `/` search with `n`/`N`, `g`/`G` top and bottom, `{`/`}` jump between prompts, half and full page keys, and `[` writes the conversation to native scrollback while `v` opens it in `$EDITOR`. [SOURCE: .skilled/crates/bots-tui/README.md:132] [SOURCE: https://code.claude.com/docs/en/fullscreen#search-and-review-the-conversation]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-15-tool-calls-and-run-steps-are-not-shown-with-ui-31-unbuilt-a-bot-reply-s-state-is",
+      "text": "Tool calls and run steps are not shown: with UI-31 unbuilt, a bot reply's state is read from its first words and the Activity detail lists six fields. Claude Code folds each tool call to one line, expands it in transcript mode and offers a quiet `/focus` view. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1438] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:780] [SOURCE: https://code.claude.com/docs/en/fullscreen#search-and-review-the-conversation]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-2-transcript-text-is-drawn-as-plain-wrapped-text-chat-text-lines-wraps-each-line-a",
+      "text": "Transcript text is drawn as plain wrapped text: `chat_text_lines` wraps each line and the pane draws `ChatLine::Text` with `clip`, so a bot reply with markdown headings, lists, emphasis or fenced code shows its raw markup. Claude Code renders responses as markdown with syntax-highlighted code blocks, a highlight it lets the person toggle in the theme picker. [SOURCE: .skilled/crates/bots-tui/src/state.rs:3615] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1495] [SOURCE: https://code.claude.com/docs/en/interactive-mode#theme-and-display]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-11-two-palettes-only-ours-has-system-the-16-named-ansi-colours-and-mono-claude-code",
+      "text": "Two palettes only: ours has System (the 16 named ANSI colours) and Mono. Claude Code ships dark, light, daltonized and ANSI-only presets, an auto option that follows the terminal's light or dark background, and custom themes that override named colour tokens. [SOURCE: .skilled/crates/bots-tui/src/theme.rs:21] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:38] [SOURCE: https://code.claude.com/docs/en/terminal-config#match-the-color-theme]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-1-18-user-keybinding-files-are-out-of-reach-claude-code-reads-a-keybindings-json-with",
+      "text": "User keybinding files are out of reach: Claude Code reads a keybindings JSON with per-context bindings. bots-ui opens no state file of its own by design, so a keybinding file is a rejection candidate. [SOURCE: .skilled/crates/bots-tui/README.md:21] [SOURCE: https://code.claude.com/docs/en/keybindings]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/README.md, src/view/panes.rs, src/state.rs, src/theme.rs, src/view/footer.rs, src/event.rs, src/app.rs, src/lib.rs",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md and research/research.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/{001,003,009,013}/implementation-summary.md",
+        "https://code.claude.com/docs/en/interactive-mode",
+        "https://code.claude.com/docs/en/terminal-config",
+        "https://code.claude.com/docs/en/fullscreen",
+        "https://code.claude.com/docs/en/statusline",
+        "https://code.claude.com/docs/en/keybindings",
+        "https://code.claude.com/docs/en/settings"
+      ]
+    },
+    {
+      "id": "finding-2-11-aider-apache-2-0-python-prompt-toolkit-keeps-up-for-moving-inside-a-multi-line-m",
+      "text": "aider (Apache-2.0, Python prompt_toolkit) keeps Up for moving inside a multi-line message and Ctrl-P for history, Ctrl-R reverse search, Ctrl-X Ctrl-E for the editor and Meta-Enter for a newline, and offers a multiline mode that swaps Enter and Meta-Enter. It notifies when it waits on input through the OS notifier or a custom command. [SOURCE: https://aider.chat/docs/usage/commands.html] [SOURCE: https://aider.chat/docs/usage/notifications.html] [SOURCE: .skilled/crates/bots-tui/README.md:140]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-1-codex-cli-is-the-closest-structural-match-and-its-code-may-be-lifted-its-tui-is-",
+      "text": "Codex CLI is the closest structural match and its code may be lifted: its TUI is Rust on ratatui and crossterm, the same stack as bots-tui, under Apache-2.0. [SOURCE: https://github.com/openai/codex] [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/Cargo.toml] [SOURCE: .skilled/crates/bots-tui/Cargo.toml:19]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-7-codex-has-a-transcript-pager-overlay-that-shares-the-conversation-viewport-with-",
+      "text": "Codex has a transcript pager overlay that shares the conversation viewport, with scrolling, selection and search. It is the ratatui shape of Claude Code's transcript mode. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/pager_overlay.rs] [SOURCE: .skilled/crates/bots-tui/README.md:132]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-4-codex-keeps-the-busy-state-on-one-live-row-above-the-composer-with-its-own-clock",
+      "text": "Codex keeps the busy state on one live row above the composer, with its own clock, the interrupt hint and short inline context, so the layout does not churn; a shimmer module animates it. Ours puts a static working line at the end of the transcript and redraws once a second. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/status_indicator_widget.rs] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1496] [SOURCE: .skilled/crates/bots-tui/src/event.rs:27]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-8-codex-maps-each-wanted-colour-to-the-closest-one-the-terminal-s-colour-level-can",
+      "text": "Codex maps each wanted colour to the closest one the terminal's colour level can show and ships a theme picker. Ours has a fixed ANSI palette and Mono. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/terminal_palette.rs] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:21]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-6-codex-opens-the-draft-in-visual-then-editor-through-a-temp-file-seeded-with-the-",
+      "text": "Codex opens the draft in `$VISUAL` then `$EDITOR` through a temp file seeded with the draft and reads the result back. bots-tui already leaves and re-enters raw mode for Ctrl+Z, which is the same terminal hand-off an editor needs. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/external_editor.rs] [SOURCE: .skilled/crates/bots-tui/src/terminal.rs:5]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-5-codex-posts-desktop-notifications-with-osc-9-or-osc-777-picks-the-protocol-and-b",
+      "text": "Codex posts desktop notifications with OSC 9 or OSC 777, picks the protocol and body limit per detected terminal (Ghostty, iTerm2, Kitty, WezTerm), wraps the sequence for tmux and falls back to BEL. Ours writes BEL only. This is a small, liftable module for the `--bell` path. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/notifications/osc.rs] [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/notifications/mod.rs] [SOURCE: .skilled/crates/bots-tui/src/app.rs:175]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-2-codex-renders-the-transcript-as-markdown-markdown-render-rs-turns-pulldown-cmark",
+      "text": "Codex renders the transcript as markdown: `markdown_render.rs` turns `pulldown-cmark` events into styled ratatui lines with tables, task lists and wrapping, and highlights code with `syntect` and `two-face`. Ours draws `ChatLine::Text` as plain clipped text, so this is the direct pattern for markdown and code blocks in the Chat tab. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/markdown_render.rs] [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/Cargo.toml] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1495]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-3-codex-renders-unified-diffs-with-a-right-aligned-line-number-a-gutter-and-option",
+      "text": "Codex renders unified diffs with a right-aligned line number, a `+`/`-` gutter and optional syntax highlight per file change, using `diffy`. bots-tui draws no diff anywhere; a diff view would apply where a needs-you item or a run carries a file change. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/diff_render.rs] [SOURCE: .skilled/crates/bots-tui/src/view/overlay.rs:179]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-12-crush-is-under-fsl-1-1-mit-so-nothing-may-be-lifted-from-it-today-its-permission",
+      "text": "crush is under FSL-1.1-MIT, so nothing may be lifted from it today. Its permission dialog offers Allow, Allow for session and Deny with letter shortcuts, Tab and Left/Right cycling, and shows a diff split or unified by terminal width with a toggle; its themes preview live while browsing and revert on Esc. [SOURCE: https://raw.githubusercontent.com/charmbracelet/crush/main/LICENSE.md] [SOURCE: https://raw.githubusercontent.com/charmbracelet/crush/main/internal/ui/dialog/permissions.go] [SOURCE: https://raw.githubusercontent.com/charmbracelet/crush/main/README.md] [SOURCE: .skilled/crates/bots-tui/src/view/overlay.rs:283]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-10-gemini-cli-apache-2-0-typescript-names-each-action-and-gives-it-several-default-",
+      "text": "gemini-cli (Apache-2.0, TypeScript) names each action and gives it several default keys, for example newline on Ctrl+Enter, Alt+Enter, Shift+Enter and Ctrl+J, with Ctrl+R reverse search, Ctrl+G external editor, word moves and undo. It toggles markdown rendering with Alt+M, collapses a large paste into a `[Pasted Text: X lines]` placeholder that Ctrl+O expands, and ships ANSI and ANSI Light themes. [SOURCE: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/keyboard-shortcuts.md] [SOURCE: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/themes.md] [SOURCE: .skilled/crates/bots-tui/README.md:141]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-14-library-mapping-for-a-ratatui-crate-markdown-via-pulldown-cmark-mit-highlighting",
+      "text": "Library mapping for a ratatui crate: markdown via `pulldown-cmark` (MIT), highlighting via `syntect` (MIT) with `two-face` (MIT or Apache-2.0) syntaxes, diffs via `diffy` (MIT or Apache-2.0), wrapping via `textwrap` (MIT), all of which Codex already pairs with ratatui. The exact licence of each crate should be read from crates.io before adding it. [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/Cargo.toml] [INFERENCE: crate licences as commonly published; confirm on crates.io]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-9-opencode-mit-typescript-binds-a-leader-key-ctrl-x-by-default-for-two-key-chords-",
+      "text": "opencode (MIT, TypeScript) binds a leader key, Ctrl+X by default, for two-key chords such as Ctrl+X E to edit the prompt in `$EDITOR`, and its theme `system` mode follows the terminal's appearance when it can read the palette. Being TypeScript, it gives patterns, not code, to a Rust crate. [SOURCE: https://opencode.ai/docs/keybinds/] [SOURCE: https://opencode.ai/docs/tui/] [SOURCE: https://opencode.ai/docs/themes/] [SOURCE: https://github.com/anomalyco/opencode]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-2-13-the-session-scope-grant-in-crush-s-and-claude-code-s-approval-prompts-maps-onto-",
+      "text": "The session-scope grant in crush's and Claude Code's approval prompts maps onto the unbuilt UI-30 grant row, which 013 owns; it is not a new row here, and any form of it stays the operator's own grant to one bot, never one bot answering for another. [INFERENCE: based on crush permissions.go AllowForSession and 013-grants-and-skills implementation-summary.md:49]",
+      "addedAtIteration": 2,
+      "sources": [
+        "https://github.com/openai/codex and codex-rs/tui files named above",
+        "https://github.com/anomalyco/opencode, https://opencode.ai/docs/tui/, /keybinds/, /themes/",
+        "https://github.com/charmbracelet/crush LICENSE.md, README.md, internal/ui/dialog/permissions.go, internal/ui/anim/anim.go",
+        "https://github.com/google-gemini/gemini-cli docs/reference/keyboard-shortcuts.md, docs/cli/themes.md",
+        "https://aider.chat/docs/usage/commands.html, https://aider.chat/docs/usage/notifications.html",
+        ".skilled/crates/bots-tui/Cargo.toml, README.md, src/view/panes.rs, src/view/overlay.rs, src/app.rs, src/theme.rs, src/event.rs, src/terminal.rs"
+      ]
+    },
+    {
+      "id": "finding-3-6-btop-apache-2-0-c-makes-every-button-with-a-highlighted-key-clickable-and-scroll",
+      "text": "btop (Apache-2.0, C++) makes every button with a highlighted key clickable and scrolls lists and menus with the mouse wheel. bots-tui reads no mouse event at all. [SOURCE: https://raw.githubusercontent.com/aristocratos/btop/main/README.md] [SOURCE: .skilled/crates/bots-tui/src/event.rs:190]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-5-helix-mpl-2-0-so-no-code-may-be-lifted-shows-an-info-box-with-the-next-keys-afte",
+      "text": "helix (MPL-2.0, so no code may be lifted) shows an info box with the next keys after a prefix key such as Space, on by default through `auto-info`; yazi (MIT, Rust ratatui) ships the same which-key component. bots-tui binds no chord, so a which-key box only earns its place if a leader key is added for new features. [SOURCE: https://raw.githubusercontent.com/helix-editor/helix/master/book/src/keymap.md] [SOURCE: https://raw.githubusercontent.com/helix-editor/helix/master/book/src/editor.md] [SOURCE: https://raw.githubusercontent.com/sxyazi/yazi/main/README.md] [SOURCE: .skilled/crates/bots-tui/src/keys.rs:911]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-4-k9s-apache-2-0-go-navigates-by-a-command-line-with-aliases-filters-with-includin",
+      "text": "k9s (Apache-2.0, Go) navigates by a `:` command line with aliases, filters with `/` including inverse `!` and fuzzy `-f`, keeps breadcrumbs at the bottom, goes back with Esc and to the last command with `-`. Ours drills from an Activity row to the inbox or a routine's last run with no breadcrumb and no back key, and our filter matches bot ids only. [SOURCE: https://raw.githubusercontent.com/derailed/k9s/master/README.md] [SOURCE: .skilled/crates/bots-tui/README.md:153] [SOURCE: .skilled/crates/bots-tui/src/state.rs:682]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-1-lazygit-mit-go-opens-a-keybindings-menu-on-that-lists-each-key-with-its-descript",
+      "text": "lazygit (MIT, Go) opens a keybindings menu on `?` that lists each key with its description for the focused view, and its `/` searches or filters the current view by text in every panel. Our help panel is a read-only grid of key labels, and our list filter is the menu command `filter <text>`, which keeps rows whose bot id contains the text. [SOURCE: https://raw.githubusercontent.com/jesseduffield/lazygit/master/docs/keybindings/Keybindings_en.md] [SOURCE: .skilled/crates/bots-tui/src/state.rs:1543] [SOURCE: .skilled/crates/bots-tui/src/state.rs:682]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-3-lazygit-applies-darktheme-or-lighttheme-overrides-by-the-terminal-s-background-a",
+      "text": "lazygit applies `darkTheme` or `lightTheme` overrides by the terminal's background, and gitui (MIT, Rust ratatui) states it works on light and dark terminals out of the box. Ours draws one System palette whose dim colour is ANSI DarkGray on any background. [SOURCE: https://raw.githubusercontent.com/jesseduffield/lazygit/master/docs/Config.md] [SOURCE: https://raw.githubusercontent.com/gitui-org/gitui/master/README.md] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:23]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-2-lazygit-cycles-the-focused-view-through-normal-half-and-fullscreen-with-and-our-",
+      "text": "lazygit cycles the focused view through normal, half and fullscreen with `+` and `_`. Our detail band appears only from 120 columns, so on an 80-column terminal the Activity and Inbox detail is never shown beside the list and cannot be enlarged. [SOURCE: https://raw.githubusercontent.com/jesseduffield/lazygit/master/docs/keybindings/Keybindings_en.md] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:36]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-12-ratatui-crates-and-licences-for-these-patterns-tui-markdown-mit-or-apache-2-0-re",
+      "text": "Ratatui crates and licences for these patterns: `tui-markdown` (MIT OR Apache-2.0) renders markdown to ratatui text, `ratatui-textarea` (MIT) is an editor widget with emacs keys, undo and search, `tui-scrollview` (MIT OR Apache-2.0) scrolls a larger area, `pulldown-cmark` and `syntect` are MIT, `two-face` and `diffy` are MIT OR Apache-2.0, `textwrap` is MIT, and `throbber-widgets-tui` is Zlib, so a spinner should be written in-crate rather than lifted from it. [SOURCE: https://crates.io/api/v1/crates/tui-markdown] [SOURCE: https://crates.io/api/v1/crates/ratatui-textarea] [SOURCE: https://crates.io/api/v1/crates/throbber-widgets-tui] [SOURCE: https://raw.githubusercontent.com/ratatui/awesome-ratatui/main/README.md]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-11-resize-is-at-parity-our-screen-redraws-on-each-resize-message-and-drops-to-a-one",
+      "text": "Resize is at parity: our screen redraws on each resize message and drops to a one-line too-small screen below 24 by 8, the same floor-and-reflow shape the showcase apps use; nothing to take. [SOURCE: .skilled/crates/bots-tui/src/state.rs:872] [SOURCE: .skilled/crates/bots-tui/src/view/mod.rs:34]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-8-textual-mit-python-matches-palette-commands-fuzzily-letters-in-order-anywhere-in",
+      "text": "Textual (MIT, Python) matches palette commands fuzzily, letters in order anywhere in the name, and highlights the matched letters; its `notify` shows toasts with a severity and a timeout. Our menu matches word starts first and substrings after and highlights nothing, and our only transient notice is the status row line. [SOURCE: https://raw.githubusercontent.com/Textualize/textual/main/docs/guide/command_palette.md] [SOURCE: https://raw.githubusercontent.com/Textualize/textual/main/docs/widgets/toast.md] [SOURCE: .skilled/crates/bots-tui/src/state.rs:1427]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-9-the-004-design-chose-word-start-ranking-over-fuzzy-matching-so-a-typo-never-arms",
+      "text": "The 004 design chose word-start ranking over fuzzy matching so a typo never arms a close match (UI-17); fuzzy subsequence matching would reopen that rule, so only the match highlight is worth taking from Textual. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md:152] [INFERENCE: based on Textual fuzzy palette docs and UI-17]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-13-theme-presets-need-no-file-lazygit-k9s-btop-and-textual-let-a-person-pick-among-",
+      "text": "Theme presets need no file: lazygit, k9s, btop and Textual let a person pick among built-in themes. bots-tui could add built-in presets chosen on argv, which keeps the crate's rule of reading no state file of its own. [SOURCE: https://raw.githubusercontent.com/Textualize/textual/main/docs/guide/design.md] [SOURCE: https://raw.githubusercontent.com/aristocratos/btop/main/README.md] [SOURCE: .skilled/crates/bots-tui/README.md:21]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-7-yazi-runs-async-tasks-with-real-time-progress-and-cancellation-and-has-a-notify-",
+      "text": "yazi runs async tasks with real-time progress and cancellation and has a notify component. Ours shows a working row per run on Activity and nothing transient when a run finishes. [SOURCE: https://raw.githubusercontent.com/sxyazi/yazi/main/README.md] [SOURCE: .skilled/crates/bots-tui/src/view/footer.rs:99]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-3-10-zellij-mit-rust-shows-mode-dependent-key-hints-in-a-status-bar-with-a-compact-va",
+      "text": "zellij (MIT, Rust) shows mode-dependent key hints in a status bar with a compact variant, which our two footer lines with label priority already match after UI-24; this is parity, not a gap. [SOURCE: https://zellij.dev/documentation/plugins.html] [SOURCE: .skilled/crates/bots-tui/src/keys.rs:1238]",
+      "addedAtIteration": 3,
+      "sources": [
+        "https://github.com/jesseduffield/lazygit docs/keybindings/Keybindings_en.md, docs/Config.md",
+        "https://github.com/gitui-org/gitui README.md",
+        "https://github.com/derailed/k9s README.md",
+        "https://github.com/aristocratos/btop README.md",
+        "https://github.com/sxyazi/yazi README.md",
+        "https://github.com/helix-editor/helix book/src/keymap.md, book/src/editor.md",
+        "https://zellij.dev/documentation/plugins.html",
+        "https://github.com/ratatui/awesome-ratatui README.md and crates.io API for nine crates",
+        "https://github.com/Textualize/textual docs/guide/command_palette.md, docs/widgets/toast.md, docs/guide/design.md",
+        ".skilled/crates/bots-tui/src/state.rs, src/keys.rs, src/theme.rs, src/view/panes.rs, src/view/footer.rs, src/view/mod.rs, src/event.rs, README.md"
+      ]
+    },
+    {
+      "id": "finding-4-11-buzz-main-apache-2-0-ships-no-tui-it-ships-a-terminal-emulator-engine-buzz-termi",
+      "text": "buzz-main (Apache-2.0) ships no TUI; it ships a terminal emulator engine, `buzz-terminal`, that its desktop app embeds, with byte fences against hostile output and line damage tracking. Ratatui already diffs frames, and our screen already masks control characters, so neither carries over. [SOURCE: specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs:1] [SOURCE: specs/system-skilled-bots/context/buzz-main/Cargo.toml:46] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:257]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-14-hermes-muse-main-mit-ships-no-tui-it-is-a-plugin-whose-own-surface-is-dashboard-",
+      "text": "hermes-muse-main (MIT) ships no TUI; it is a plugin whose own surface is dashboard plugin pages, and the CLI and TUI it mentions are its host's user surfaces, not code it ships. [SOURCE: specs/system-skilled-bots/context/hermes-muse-main/README.md:19] [SOURCE: specs/system-skilled-bots/context/hermes-muse-main/README.md:71] [SOURCE: specs/system-skilled-bots/context/hermes-muse-main/LICENSE:1]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-10-openbot-main-mit-ships-no-tui-its-terminal-text-ui-is-a-setup-script-that-asks-f",
+      "text": "OpenBot-main (MIT) ships no TUI; its terminal text UI is a setup script that asks for a numbered project choice on readline, and its main surface is a web app. Nothing in it beats our screen. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts:87] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/LICENSE:1]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-13-openghost-main-mit-ships-no-tui-it-is-an-electron-desktop-app-whose-entry-is-des",
+      "text": "OpenGhost-main (MIT) ships no TUI; it is an Electron desktop app whose entry is `desktop/main.js`, and its approval UI is a desktop card. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/package.json:7] [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/LICENSE:1]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-1-openhuman-main-ships-openhuman-tui-a-ratatui-0-30-and-crossterm-0-29-crate-the-s",
+      "text": "openhuman-main ships `openhuman-tui`, a ratatui 0.30 and crossterm 0.29 crate, the same stack as ours, under GPL-3.0, so only patterns may be taken; bots-tui already read it as a design reference. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/Cargo.toml:78] [SOURCE: specs/system-skilled-bots/context/openhuman-main/LICENSE:1] [SOURCE: .skilled/crates/bots-tui/README.md:277]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-3-openhuman-tui-captures-the-mouse-for-wheel-scrolling-and-clicks-with-no-mouse-to",
+      "text": "openhuman-tui captures the mouse for wheel scrolling and clicks, with `--no-mouse` to keep native selection and `/mouse` to toggle it while running; ours reads no mouse event. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:59] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/terminal.rs:42] [SOURCE: .skilled/crates/bots-tui/src/event.rs:190]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-2-openhuman-tui-does-more-in-the-composer-and-transcript-than-ours-enter-steers-a-",
+      "text": "openhuman-tui does more in the composer and transcript than ours: Enter steers a running turn, Ctrl+Q queues a follow-up during a run, Shift+Enter or Ctrl+J add a newline, Tab focuses controls, a jump-to-latest control returns to the live tail and Enter or a click expands a tool or reasoning row. Ours leaves Enter unbound while a send is out, takes Ctrl+J only and shows no tool rows. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:43] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:50] [SOURCE: .skilled/crates/bots-tui/README.md:137] [SOURCE: .skilled/crates/bots-tui/README.md:141]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-6-openhuman-tui-exports-the-transcript-as-markdown-from-a-slash-command-ours-has-n",
+      "text": "openhuman-tui exports the transcript as Markdown from a slash command; ours has no way to take a conversation out of the screen. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/composer.rs:37] [SOURCE: .skilled/crates/bots-tui/README.md:132]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-4-openhuman-tui-offers-system-dark-light-and-monochrome-themes-chosen-in-process-w",
+      "text": "openhuman-tui offers System, Dark, Light and Monochrome themes chosen in-process, with `NO_COLOR` starting Monochrome; ours has System and Mono only. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:60] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:21]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-5-openhuman-tui-redraws-only-dirty-state-coalesces-live-paints-at-16-ms-keeps-the-",
+      "text": "openhuman-tui redraws only dirty state, coalesces live paints at 16 ms, keeps the transcript's scroll anchor across a resize and ships a `--bench` mode that measures the viewport and renderer offline. Ours polls every 100 ms and ticks once a second and has no benchmark target. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:114] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:128] [SOURCE: .skilled/crates/bots-tui/src/event.rs:24]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-9-openmausbot-main-ships-a-setup-wizard-apache-2-0-typescript-built-on-clack-promp",
+      "text": "OpenMausBot-main ships a setup wizard (Apache-2.0, TypeScript) built on `@clack/prompts` select, confirm, text and password prompts, falling back to plain readline when stdout is not a TTY, `TERM` is dumb or `NO_COLOR` is set. Ours draws a first-run page that names what is missing and points at `/bots:create`, with no guided step in the screen. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts:1] [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts:73] [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/package.json:15] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:590]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-12-rakazo-main-apache-2-0-ships-no-tui-its-terminal-code-is-a-pty-server-that-relay",
+      "text": "rakazo-main (Apache-2.0) ships no TUI; its terminal code is a PTY server that relays a login shell inside a per-bot computer to a web client, which sits under the frozen no-browser-computer-per-bot decision and is out of scope. [SOURCE: specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts:2] [SOURCE: specs/system-skilled-bots/context/rakazo-main/LICENSE:1]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-15-tinychannels-main-gpl-3-0-ships-no-tui-it-is-a-channel-library-whose-dependency-",
+      "text": "tinychannels-main (GPL-3.0) ships no TUI; it is a channel library whose dependency list holds no terminal crate, and its README's \"terminal\" means a command's final state. [SOURCE: specs/system-skilled-bots/context/tinychannels-main/Cargo.toml:103] [SOURCE: specs/system-skilled-bots/context/tinychannels-main/README.md:55] [SOURCE: specs/system-skilled-bots/context/tinychannels-main/LICENSE:1]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-7-turnstone-main-ships-a-readline-repl-apache-2-0-python-tab-completion-over-its-s",
+      "text": "turnstone-main ships a readline REPL (Apache-2.0, Python): tab completion over its slash commands, a 1000-line history, a line-buffered streaming markdown-to-ANSI renderer, a braille spinner and NO_COLOR plus isatty colour gating. Its markdown and spinner are the two things it does better than ours. [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py:176] [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/ui/markdown.py:25] [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/ui/spinner.py:12] [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/ui/colors.py:13] [SOURCE: specs/system-skilled-bots/context/turnstone-main/LICENSE:1] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:1495]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-4-8-turnstone-s-approval-prompt-takes-y-n-or-a-for-always-plus-an-optional-message-t",
+      "text": "turnstone's approval prompt takes `y`, `n` or `a` for always plus an optional message typed on the same line; ours has no always row while UI-30 is unbuilt, and a message with an answer is not offered. turnstone also rings the bell and rewrites the line above when a background prompt waits. [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py:433] [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py:2144] [SOURCE: .skilled/crates/bots-tui/README.md:168]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/*/ manifests and licences",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md, Cargo.toml, src/terminal.rs, src/composer.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/cli.py, ui/markdown.py, ui/spinner.py, ui/colors.py",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/cli-prompts.ts, package.json",
+        "specs/system-skilled-bots/context/OpenBot-main/scripts/setup-learning.ts",
+        "specs/system-skilled-bots/context/buzz-main/desktop/src-tauri/crates/buzz-terminal/src/lib.rs",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/node/terminal-server.ts",
+        ".skilled/crates/bots-tui/README.md, src/event.rs, src/theme.rs, src/view/panes.rs"
+      ]
+    },
+    {
+      "id": "finding-5-8-a-diff-view-has-no-data-to-show-no-status-activity-inbox-or-routines-payload-car",
+      "text": "A diff view has no data to show: no status, activity, inbox or routines payload carries a file change, so Codex's and crush's diff rendering is rejected until a payload carries one. [SOURCE: .skilled/crates/bots-tui/src/model.rs:5] [SOURCE: https://raw.githubusercontent.com/openai/codex/main/codex-rs/tui/src/diff_render.rs]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-1-below-120-columns-the-pane-geometry-builds-no-detail-rectangle-at-all-so-on-an-8",
+      "text": "Below 120 columns the pane geometry builds no detail rectangle at all, so on an 80-column terminal the Activity detail (bot, identity, state, time, actor, run id) and the Inbox detail are never on screen. This makes a detail toggle the highest-value cheap change for the common terminal width. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:283] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:36]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-5-free-keys-for-the-candidate-rows-d-and-esc-are-unbound-in-main-and-inbox-home-en",
+      "text": "Free keys for the candidate rows: `d` and `Esc` are unbound in `main` and `inbox`, `Home`, `End`, `n`, `N` and `Ctrl+F` are unbound on the Chat tab outside typing, and `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+G`, `Ctrl+R`, `Shift+Enter` and `Alt+Enter` are unbound while typing. `Enter` while a send is out is bound to nothing, so a queue row gives it a meaning without taking one away. [SOURCE: .skilled/crates/bots-tui/README.md:122] [SOURCE: .skilled/crates/bots-tui/README.md:137]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-6-guard-check-queueing-a-queued-chat-line-is-the-operator-s-own-next-message-to-th",
+      "text": "Guard check, queueing: a queued chat line is the operator's own next message to the same bot and conversation, sent by the screen after the operator's own send returns; it never lets one bot queue or start another, so it passes the topic's guard. [INFERENCE: based on the chat send path in README.md:194 and the topic's guard]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-7-guard-check-rejected-on-rule-grounds-a-user-status-line-command-a-keybinding-fil",
+      "text": "Guard check, rejected on rule grounds: a user status-line command, a keybinding file, theme files in a config directory and a persistent history file each need the crate to read a file of its own, against its \"opens no state file\" rule; fuzzy menu matching reopens UI-17; a session grant row is UI-30, owned by 013; shell mode, permission-mode cycling and steering a running turn have no contract in the bots runtime or would weaken the trust gates. [SOURCE: .skilled/crates/bots-tui/README.md:21] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md:152]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-10-liftable-code-is-limited-to-codex-cli-apache-2-0-for-the-notification-markdown-a",
+      "text": "Liftable code is limited to Codex CLI (Apache-2.0) for the notification, markdown and external-editor rows; every other row mirrors the interaction only, so its plan seed reads Licence none. A lifted file keeps its Apache-2.0 notice and the crate README's licence section names it. [SOURCE: https://github.com/openai/codex] [SOURCE: .skilled/crates/bots-tui/README.md:275]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-9-run-steps-stay-the-one-high-value-large-cost-row-ui-31-needs-the-activity-payloa",
+      "text": "Run steps stay the one High-value, Large-cost row: UI-31 needs the activity payload to carry steps, which is a contract change beyond the crate, so it ranks below the medium rows that change the crate alone. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:780] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md:166]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-2-startup-already-draws-before-data-the-binary-sets-the-title-and-draws-a-loading-",
+      "text": "Startup already draws before data: the binary sets the title and draws a loading body naming the CLI verb it waits on before the first read lands, so the first frame does not wait for Node. No public startup number exists for Claude Code, so the only fair startup row is a budget check of our own first frame, taken from openhuman's `--bench` idea. [SOURCE: .skilled/crates/bots-tui/src/app.rs:288] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:428] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:128]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-4-the-help-panel-lists-labels-only-titled-keys-tab-tab-so-a-help-row-with-a-plain-",
+      "text": "The help panel lists labels only, titled `Keys · <tab> tab`, so a help row with a plain description is an addition that changes no key. [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md:211] [SOURCE: .skilled/crates/bots-tui/src/state.rs:1543]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    },
+    {
+      "id": "finding-5-3-the-reference-and-user-guide-document-mono-as-reading-the-same-as-system-because",
+      "text": "The reference and user guide document Mono as reading the same as System because glyphs and labels carry every meaning, so any new theme preset must keep that rule and add no colour-only meaning. [SOURCE: .skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md:299] [SOURCE: .skilled/skills/system-skilled-bots/USER-GUIDE.md:924]",
+      "addedAtIteration": 5,
+      "sources": [
+        ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        ".skilled/skills/system-skilled-bots/USER-GUIDE.md section 6",
+        ".skilled/crates/bots-tui/src/view/panes.rs, src/app.rs, src/state.rs, src/model.rs, README.md",
+        "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/research/research.md",
+        "iterations 001 to 004 of this lineage"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-1611849dbe87",
+      "text": "A user status-line command and a keybinding file: both need bots-ui to run or read a person's file, against the crate's \"opens no state file\" rule.",
+      "contentHash": "1611849dbe87",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-0ea567ade5a0",
+      "text": "None this iteration.",
+      "contentHash": "0ea567ade5a0",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-6e3a22530e79",
+      "text": "GitHub code search needs authentication; module listings and raw files were read instead.",
+      "contentHash": "6e3a22530e79",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-50949437b387",
+      "text": "Lifting code from crush: FSL-1.1-MIT is not MIT or Apache-2.0 today.",
+      "contentHash": "50949437b387",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-3572776fd66b",
+      "text": "Lifting code from opencode, gemini-cli or aider into Rust: licences allow it but the languages differ, so only the patterns carry.",
+      "contentHash": "3572776fd66b",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-468beb1d548a",
+      "text": "Fuzzy subsequence matching in the command menu: reopens the UI-17 typo rule.",
+      "contentHash": "468beb1d548a",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-1fb2671e9cca",
+      "text": "Lifting code from helix (MPL-2.0) or throbber-widgets-tui (Zlib).",
+      "contentHash": "1fb2671e9cca",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-b420821a6ae7",
+      "text": "Skin or theme files read from a config directory, as k9s and btop do: the crate reads no state file of its own.",
+      "contentHash": "b420821a6ae7",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-806a0af7d486",
+      "text": "Textual's `guide/themes.md` path does not exist; the themes page is `guide/design.md`.",
+      "contentHash": "806a0af7d486",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-cd7cf1e9b277",
+      "text": "buzz's emulator fences and damage tracking: ratatui diffs frames already and our screen masks control characters.",
+      "contentHash": "cd7cf1e9b277",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-d8414534692d",
+      "text": "Lifting from openhuman-tui or tinychannels: GPL-3.0.",
+      "contentHash": "d8414534692d",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-0948b5e4f451",
+      "text": "Manifest search alone missed turnstone, whose TUI uses only the standard library readline; the source-marker search found it.",
+      "contentHash": "0948b5e4f451",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-e01505989eff",
+      "text": "rakazo's per-bot PTY terminal: frozen decision, no browser computer per bot.",
+      "contentHash": "e01505989eff",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-3705757bc4a4",
+      "text": "Diff rendering, status-line commands, keybinding and theme files, persistent history files, fuzzy menu matching, shell mode, permission-mode cycling and turn steering, for the reasons in finding 7 and 8.",
+      "contentHash": "3705757bc4a4",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-007fdb0d494f",
+      "text": "None.",
+      "contentHash": "007fdb0d494f",
+      "addedAtIteration": 5
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 5,
+    "openQuestions": 0,
+    "resolvedQuestions": 3,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 70,
+    "sourceFindings": 70,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.45,
+    "coverageBySources": {
+      "aider.chat": 2,
+      "code.claude.com": 6,
+      "crates.io": 1,
+      "github.com": 13,
+      "opencode.ai": 1,
+      "other": 31,
+      "raw.githubusercontent.com": 11,
+      "zellij.dev": 1
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-002",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "web search on the public Claude Code documentation and changelog",
+        "question": "From public sources only, how does the Claude Code terminal UI handle the prompt box and multiline input, the slash menu and filtering, help, numbered approval prompts, the status line, spinners and progress text, transcript and tool-call rendering, diffs, markdown and code blocks, themes, no-colour and narrow terminals, scrollback, history and search, notifications, startup and resize, and which of these still differ from bots-tui after the 004 work, with a URL for every claim?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 1
+      },
+      {
+        "nodeId": "F-1-004",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "web search on the Codex CLI, opencode, crush, gemini-cli and aider repositories and docs",
+        "question": "Which interaction patterns of the open-source agent terminal UIs Codex CLI, opencode, crush, gemini-cli and aider are worth taking for bots-tui, under which licence, and how does each map to a ratatui crate?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 2
+      },
+      {
+        "nodeId": "F-1-006",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "web search on the lazygit, gitui, k9s, btop, yazi, helix and zellij repositories and the ratatui and Textual showcases",
+        "question": "Which navigation, discoverability, help, theming, layout, scrollback and resize patterns of lazygit, gitui, k9s, btop, yazi, helix, zellij and the ratatui and Textual showcase apps are worth taking for bots-tui, under which licence, and how does each map to a ratatui crate?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 3
+      }
+    ],
+    "stats": {
+      "total": 3,
+      "open": 0,
+      "active": 0,
+      "answered": 3,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "activeNodeId": null,
+    "budget": {
+      "depth1": {
+        "allotted": 2.5,
+        "spent": 3
+      },
+      "depth2": {
+        "allotted": 1.75,
+        "spent": 0
+      },
+      "depth3": {
+        "allotted": 2.5,
+        "spent": 0
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/636-openbot-016-006-terminal-ux-research/specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research/research/lineages/opus/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "terminal ux research",
+      "phase 6 terminal ux research",
+      "terminal app ui ux research",
+      "bots tui claude code parity",
+      "terminal ux research plan",
+      "terminal ux research tasks",
+      "terminal ux research acceptance criteria",
+      "terminal ux research goal",
+      "terminal ux research summary"
+    ],
+    "key_topics": [
+      "terminal",
+      "research",
+      "phase",
+      "app",
+      "bots",
+      "tui",
+      "claude",
+      "code",
+      "parity",
+      "plan",
+      "tasks",
+      "acceptance"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "research/review.md",
+      ".vibe/config.toml",
+      "research/findings-registry.json",
+      "research/deep-research-config.json",
+      "research/frontier-seed.json",
+      "research/fanout-attribution.md",
+      "research/lineages/vibe/research.md",
+      "research/lineages/opus/research.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/crates/bots-tui/Cargo.toml"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "research/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "config.toml",
+        "kind": "file",
+        "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "deep-research-config.json",
+        "kind": "config",
+        "path": "research/deep-research-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "frontier-seed.json",
+        "kind": "config",
+        "path": "research/frontier-seed.json",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-attribution.md",
+        "kind": "doc",
+        "path": "research/fanout-attribution.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cargo.toml",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/Cargo.toml",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The terminal app is the ratatui crate at `.skilled/crates/bots-tui` that `bots ui` opens",
+    "created_at": "2026-12-01T22:53:15Z",
+    "last_save_at": "2026-12-02T01:32:30.584Z",
+    "save_lineage": "same_pass",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:441cf7ffeafbfb130f6dbea95d05f7c873eab71972331a251f02cd929ca987d3",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "6e34208b365e593f50fd93983d06931966bdc4ce9edfa1fa9935fa1c516f2d2c",
+      "plan.md": "bf1de880be502fe025bcc29865012114d5888f6ffc41d3f7e433236c598d135d",
+      "tasks.md": "2b863e7b5477047cb9fe7b2aad6671374b72d0809bba4d3ec0c75a778ad4dda2",
+      "implementation-summary.md": "486b8bef41223947788826c0b6389f25cbb5f3f0617e9ae7c4b7cc7d30ac5f73",
+      "research/research.md": "7bd3aa04f46d0a014713956594c7f0993605013218fb7960fdee2a97965318b1"
+    },
+    "last_active_at": null
+  }
+}

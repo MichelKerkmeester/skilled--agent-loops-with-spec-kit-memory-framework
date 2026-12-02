@@ -1,0 +1,85 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+/
+
+# tui
+
+/
+
+Copy path
+
+## Directory actions
+
+## More options
+
+More options
+
+## Directory actions
+
+## More options
+
+More options
+
+## Latest commit
+
+bc-openai
+
+and
+
+copyberry
+
+Keep TUI background work tied to its originating app server (#65108)
+
+Open commit detailsfailure
+
+Dec 1, 2026
+
+7b680b1 · Dec 1, 2026
+
+## History
+
+History
+
+Open commit details
+
+History
+
+/
+
+# tui
+
+/
+
+Copy path
+
+## Folders and files
+
+| Name                     | Name            | Last commit message                                                      | Last commit date |
+| ------------------------ | --------------- | ------------------------------------------------------------------------ | ---------------- |
+| ### parent directory  .. |                 |                                                                          |                  |
+| assets                   | assets          | Refresh terminal tips and show configured leader and agent shortcuts (#… | Nov 22, 2026     |
+| src                      | src             | Keep TUI background work tied to its originating app server (#65108)     | Dec 1, 2026      |
+| tests                    | tests           | Repair app-server daemon packages with `update --from-cli` (#65046)      | Dec 1, 2026      |
+| BUILD.bazel              | BUILD.bazel     | Make Bazel Rust tests portable across Linux environments (#63773)        | Nov 24, 2026     |
+| Cargo.toml               | Cargo.toml      | Keep the TUI responsive during WSL image paste (#65083)                  | Dec 1, 2026      |
+| OWNERS                   | OWNERS          | Add TUI review ownership and risk guidance (#61688)                      | Nov 15, 2026     |
+| TEMPEST\_REVIEW          | TEMPEST\_REVIEW | Add TUI review ownership and risk guidance (#61688)                      | Nov 15, 2026     |
+| styles.md                | styles.md       | Document how to render TUI shortcut labels (#62560)                      | Nov 19, 2026     |
+| voice.md                 | voice.md        | Stop TUI voice calls when the OS session locks (#59330)                  | Nov 4, 2026      |
+|                          |                 |                                                                          |                  |
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

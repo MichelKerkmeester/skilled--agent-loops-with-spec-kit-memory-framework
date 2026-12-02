@@ -1,0 +1,775 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**57** Branches**252** Tags
+
+Open more actions menu
+
+## Latest commit
+
+stefanhaller
+
+Show as much of a hunk as fits when navigating to it (#6257)
+
+Open commit detailssuccess
+
+Dec 1, 2026
+
+d471b5e · Dec 1, 2026
+
+## History
+
+8,948 Commits
+
+Open commit details
+
+8,948 Commits
+
+## Folders and files
+
+| Name               | Name               | Last commit message                                                   | Last commit date |
+| ------------------ | ------------------ | --------------------------------------------------------------------- | ---------------- |
+| .devcontainer      | .devcontainer      | Update devcontainer `VARIANT` to `1-trixie`                           | Jan 13, 2026     |
+| .github            | .github            | Run the race detector job with Go 1.27                                | Nov 30, 2026     |
+| .vscode            | .vscode            | Add gofumpt-tool.sh script and use it in VS Code                      | Jul 2, 2026      |
+| cmd                | cmd                | Add a tool that creates a repository of authors at the color extremes | Sep 26, 2026     |
+| demo               | demo               | Add a font with the branch drawing symbols for the demo recordings    | Oct 5, 2026      |
+| docs-master        | docs-master        | Deprecate the gui.sidePanelWidth config                               | Dec 1, 2026      |
+| docs               | docs               | Update docs and schema for release                                    | Oct 11, 2026     |
+| pkg                | pkg                | Show the line below a hunk when scrolling to it                       | Dec 1, 2026      |
+| schema-master      | schema-master      | Deprecate the gui.sidePanelWidth config                               | Dec 1, 2026      |
+| schema             | schema             | Update docs and schema for release                                    | Oct 11, 2026     |
+| scripts            | scripts            | Write all integration test coverage to LAZYGIT\_GOCOVERDIR            | Oct 17, 2026     |
+| test               | test               | Give the tests a visible inactive border colour                       | Oct 5, 2026      |
+| vendor             | vendor             | Switch to stefanhaller's tcell fork                                   | Dec 1, 2026      |
+| .editorconfig      | .editorconfig      | Refactor repo\_paths.go to use git rev-parse                          | Jan 24, 2024     |
+| .gitattributes     | .gitattributes     | Make .go files have LF line endings on Windows                        | Jun 16, 2026     |
+| .gitignore         | .gitignore         | feat(nix): add comprehensive nix flake                                | Oct 8, 2025      |
+| .golangci.yml      | .golangci.yml      | Update go to 1.26                                                     | Oct 16, 2026     |
+| .goreleaser.yml    | .goreleaser.yml    | Stop updating Jesse's homebrew tap                                    | Aug 6, 2025      |
+| AGENTS.md          | AGENTS.md          | Update AGENTS.md                                                      | Dec 1, 2026      |
+| CLAUDE.md          | CLAUDE.md          | Update AGENTS.md                                                      | Nov 29, 2026     |
+| CODE-OF-CONDUCT.md | CODE-OF-CONDUCT.md | the gods will judge me                                                | Jan 18, 2022     |
+| CONTRIBUTING.md    | CONTRIBUTING.md    | Small addition to CONTRIBUTING.md                                     | Jul 25, 2026     |
+| Dockerfile         | Dockerfile         | Update go to 1.26                                                     | Oct 16, 2026     |
+| LICENSE            | LICENSE            | Create LICENSE                                                        | Aug 5, 2018      |
+| Makefile           | Makefile           | Add a script for re-recording every demo a page embeds                | Oct 5, 2026      |
+| README.md          | README.md          | Add official Fedora package                                           | Nov 29, 2026     |
+| SECURITY.md        | SECURITY.md        | Add a security policy                                                 | Nov 8, 2026      |
+| VISION.md          | VISION.md          | Add a warning about adding new config options                         | Apr 13, 2026     |
+| default.nix        | default.nix        | feat(nix): add comprehensive nix flake                                | Oct 8, 2025      |
+| flake.lock         | flake.lock         | Update the versions pinned for the Nix build                          | Aug 6, 2026      |
+| flake.nix          | flake.nix          | Add gopls to the nix dev shell                                        | Sep 21, 2026     |
+| go.mod             | go.mod             | Switch to stefanhaller's tcell fork                                   | Dec 1, 2026      |
+| go.sum             | go.sum             | Switch to stefanhaller's tcell fork                                   | Dec 1, 2026      |
+| justfile           | justfile           | Add a script for re-recording every demo a page embeds                | Oct 5, 2026      |
+| main.go            | main.go            | refactor to ensure code doesn't depend on integration code            | Aug 13, 2022     |
+| shell.nix          | shell.nix          | feat(nix): add comprehensive nix flake                                | Oct 8, 2025      |
+|                    |                    |                                                                       |                  |
+
+## Repository files navigation
+
+Special thanks to:  
+  
+ 
+
+**I (Jesse) co-founded Subble to save your company time and money by finding unused and over-provisioned SaaS licences. Check it out!**  
+
+
+* * *
+
+A simple terminal UI for git commands  
+
+ commit\_and\_push.mp4 
+
+ 
+
+## Sponsors
+
+Maintenance of this project is made possible by all the contributors and sponsors. If you'd like to sponsor this project and have your avatar or company logo appear below click here. 💙 
+
+## Elevator Pitch
+
+Rant time: You've heard it before, git is *powerful*, but what good is that power when everything is so damn hard to do? Interactive rebasing requires you to edit a goddamn TODO file in your editor? *Are you kidding me?* To stage part of a file you need to use a command line program to step through each hunk and if a hunk can't be split down any further but contains code you don't want to stage, you have to edit an arcane patch file *by hand*? *Are you KIDDING me?!* Sometimes you get asked to stash your changes when switching branches only to realise that after you switch and unstash that there weren't even any conflicts and it would have been fine to just checkout the branch directly? *YOU HAVE GOT TO BE KIDDING ME!*
+
+If you're a mere mortal like me and you're tired of hearing how powerful git is when in your daily life it's a powerful pain in your ass, lazygit might be for you.
+
+## Table of contents
+
+*   Sponsors
+*   Elevator Pitch
+*   Table of contents
+*   Features
+    *   Stage hunks or individual lines
+    *   Interactive Rebase
+    *   Cherry-pick
+    *   Bisect
+    *   Nuke the working tree
+    *   Amend an old commit
+    *   Filter
+    *   Invoke a custom command
+    *   Worktrees
+    *   Rebase magic (custom patches)
+    *   Rebase from marked base commit
+    *   Undo
+    *   Commit graph
+    *   Compare two commits
+*   Tutorials
+*   Installation
+    *   Binary Releases
+    *   Dev container
+    *   Homebrew
+    *   MacPorts
+    *   Void Linux
+    *   Scoop (Windows)
+    *   gah (Linux and Mac OS)
+    *   Arch Linux
+    *   Fedora
+    *   RHEL Derivatives (Terra)
+    *   Solus Linux
+    *   Debian and Ubuntu
+    *   Funtoo Linux
+    *   Gentoo Linux
+    *   openSUSE
+    *   NixOS
+    *   Flox
+    *   FreeBSD
+    *   Termux
+    *   Conda
+    *   Go
+    *   Chocolatey (Windows)
+    *   Winget (Windows 10 1709 or later)
+    *   Manual
+*   Usage
+    *   Keybindings
+    *   Changing Directory On Exit
+    *   Undo/Redo
+*   Configuration
+    *   Custom Diff Renderers
+    *   Custom Commands
+    *   Git flow support
+*   Contributing
+    *   Debugging Locally
+*   Donate
+*   FAQ
+    *   What do the commit colors represent?
+*   Shameless Plug
+*   Alternatives
+
+Lazygit is not my fulltime job but it is a hefty part time job so if you want to support the project please consider sponsoring me
+
+## Features
+
+### Stage hunks or individual lines
+
+Press `0` on a changed file to focus its diff in the main view. The selection covers a whole hunk to begin with, so `<space>` stages that hunk and moves on to the next one. When you want only part of a hunk, press `a` for line-by-line selection and `v` to select a range of lines. What you staged shows up in the pane below. Press `<tab>` to move between the two panes; `<space>` unstages in the lower one. Press `c` to commit without leaving the diff.
+
+ stage\_hunks\_or\_lines.mp4 
+
+ 
+
+### Interactive Rebase
+
+Press `i` to start an interactive rebase. Then squash (`s`), fixup (`f`), drop (`d`), edit (`e`), move up (`ctrl+k`) or move down (`ctrl+j`) any of the TODO commits, before continuing the rebase by bringing up the rebase options menu with `m` and then selecting `continue`.
+
+You can also perform any of these actions as a once-off (e.g. pressing `s` on a commit to squash it) without explicitly starting a rebase.
+
+This demo also uses shift+down to select a range of commits to move and fixup.
+
+ interactive\_rebase.mp4 
+
+ 
+
+### Cherry-pick
+
+Press `shift+c` on a commit to copy it and press `shift+v` to paste (cherry-pick) it.
+
+ cherry\_pick.mp4 
+
+ 
+
+### Bisect
+
+Press `b` in the commits view to mark a commit as good/bad in order to begin a git bisect.
+
+ bisect.mp4 
+
+ 
+
+### Nuke the working tree
+
+For when you really want to just get rid of anything that shows up when you run `git status` (and yes that includes dirty submodules) kidpix style, press `shift+d` to bring up the reset options menu and then select the 'nuke' option.
+
+ nuke\_working\_tree.mp4 
+
+ 
+
+### Amend an old commit
+
+Pressing `shift+a` on any commit will amend that commit with the currently staged changes (running an interactive rebase in the background).
+
+ amend\_old\_commit.mp4 
+
+ 
+
+### Filter
+
+You can filter a view with `/`. Here we filter down our branches view and then hit `enter` to view its commits.
+
+ filter.mp4 
+
+ 
+
+### Invoke a custom command
+
+Lazygit has a very flexible custom command system. In this example a custom command is defined which emulates the built-in branch checkout action.
+
+ custom\_command.mp4 
+
+ 
+
+### Worktrees
+
+You can create worktrees to have multiple branches going at once without the need for stashing or creating WIP commits when switching between them. Press `w` in the branches view to create a worktree from the selected branch and switch to it.
+
+ worktree\_create\_from\_branches.mp4 
+
+ 
+
+### Rebase magic (custom patches)
+
+You can build a custom patch from an old commit and then remove the patch from the commit, split out a new commit, apply the patch in reverse to the index, and more.
+
+In this example an old commit contains a change that belongs in a commit of its own. We hit `0` on the commit to focus its diff. `<space>` on the hunk we want to move adds it to the custom patch, and `ctrl+p` opens the custom patch options, where we choose to move the patch into a new commit.
+
+Learn more in the Rebase magic Youtube tutorial.
+
+ custom\_patch.mp4 
+
+ 
+
+If you only want to remove a hunk from an old commit, you don't need a custom patch for that. Select the hunk in the commit's diff and press `d`. Lazygit rewrites the commit without it, running an interactive rebase in the background.
+
+ remove\_hunk\_from\_commit.mp4 
+
+ 
+
+### Rebase from marked base commit
+
+Say you're on a feature branch that was itself branched off of the develop branch, and you've decided you'd rather be branching off the master branch. You need a way to rebase only the commits from your feature branch. In this demo we check to see which was the last commit on the develop branch, then press `shift+b` to mark that commit as our base commit, then press `r` on the master branch to rebase onto it, only bringing across the commits from our feature branch. Then we push our changes with `shift+p`.
+
+ rebase\_onto.mp4 
+
+ 
+
+### Undo
+
+You can undo the last action by pressing `z` and redo with `shift+z`. Here we drop a couple of commits and then undo the actions. Undo uses the reflog which is specific to commits and branches so we can't undo changes to the working tree or stash.
+
+More info
+
+ undo.mp4 
+
+ 
+
+### Commit graph
+
+When viewing the commit graph in an enlarged window (use `+` and `_` to cycle screen modes), the commit graph is shown. Colours correspond to the commit authors, and as you navigate down the graph, the parent commits of the selected commit are highlighted.
+
+ commit\_graph.mp4 
+
+ 
+
+### Compare two commits
+
+If you press `shift+w` on a commit (or branch/ref) a menu will open that allows you to mark that commit so that any other commit you select will be diffed against it. Once you've selected the second commit, you'll see the diff in the main view and if you press `<enter>` you'll see the files of the diff. You can press `shift+w` to view the diff menu again to see options like reversing the diff direction or exiting diff mode. You can also exit diff mode by pressing `<escape>`.
+
+ diff\_commits.mp4 
+
+ 
+
+### Show GitHub pull requests
+
+In the branches panel, lazygit can show which of your branches have an associated GitHub pull request by showing a GitHub icon next to the branch name; its color shows the state of the PR (open, merged, etc.). For those that have one, you can press `shift-G` to open the PR in the browser. There is no configuration needed to enable this for github.com, but it requires the `gh` tool to be installed, and you need to do `gh auth login` once to allow lazygit to access GitHub. For GitHub Enterprise, also run `gh auth login --hostname <webDomain>` and add a `services` entry for the host with the `github` provider.
+
+## Tutorials
+
+*   15 Lazygit Features in 15 Minutes
+*   Basics Tutorial
+*   Rebase Magic Tutorial
+
+## Installation
+
+*Most of the above packages are maintained by third parties so be sure to vet them yourself and confirm that the maintainer is a trustworthy looking person who attends local sports games and gives back to their communities with barbeque fundraisers etc*
+
+### Binary Releases
+
+For Windows, Mac OS(10.12+) or Linux, you can download a binary release here.
+
+### Dev container feature
+
+If you want to use lazygit in e.g. one of your GitHub Codespaces, there is a third-party dev container feature based on the binary releases mentioned above.
+
+### Homebrew
+
+It works with Linux, too.
+
+brew install lazygit
+
+ 
+
+### MacPorts
+
+Latest version built from github releases. Tap:
+
+```
+sudo port install lazygit
+```
+
+ 
+
+### Void Linux
+
+Packages for Void Linux are available in the distro repo
+
+They follow upstream latest releases
+
+sudo xbps-install -S lazygit
+
+ 
+
+### Scoop (Windows)
+
+You can install `lazygit` using scoop. It's in the `extras` bucket:
+
+# Add the extras bucket
+scoop bucket add extras
+
+# Install lazygit
+scoop install lazygit
+
+ 
+
+### gah (Linux and Mac OS)
+
+You can install `lazygit` using gah:
+
+gah install lazygit
+
+ 
+
+### Arch Linux
+
+Packages for Arch Linux are available via pacman and AUR (Arch User Repository).
+
+There are two packages. The stable one which is built with the latest release and the git version which builds from the most recent commit.
+
+*   Stable: `sudo pacman -S lazygit`
+*   Development: https://aur.archlinux.org/packages/lazygit-git/
+
+Instruction of how to install AUR content can be found here: https://wiki.archlinux.org/index.php/Arch\_User\_Repository
+
+### Fedora
+
+sudo dnf install lazygit
+
+ 
+
+### RHEL Derivatives (Terra)
+
+Packages for RHEL derivatives are also available from the Terra Repository.
+
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+sudo dnf install lazygit
+
+ 
+
+(Install guide for Atomic/EL can be found on their README)
+
+Terra also has `lazygit-doc`, which contains the contents of the docs folder.
+
+### Solus Linux
+
+sudo eopkg install lazygit
+
+ 
+
+### Debian and Ubuntu
+
+For **Debian 13 "Trixie", Sid**, and later, or **Ubuntu 25.10 "Questing Quokka"** and later:
+
+sudo apt install lazygit
+
+ 
+
+For **Debian 12 "Bookworm", Ubuntu 25.04 "Plucky Puffin"** and earlier:
+
+LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | \grep -Po '"tag_name": *"v\K[^"]*')
+LAZYGIT_ARCH=$(uname -m | sed -e 's/aarch64/arm64/')
+curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/download/v${LAZYGIT_VERSION}/lazygit_${LAZYGIT_VERSION}_Linux_${LAZYGIT_ARCH}.tar.gz"
+tar xf lazygit.tar.gz lazygit
+sudo install lazygit -D -t /usr/local/bin/
+
+ 
+
+Verify the correct installation of lazygit:
+
+lazygit --version
+
+ 
+
+### Funtoo Linux
+
+Funtoo Linux has an autogenerated lazygit package in dev-kit:
+
+sudo emerge dev-vcs/lazygit
+
+ 
+
+### Gentoo Linux
+
+Lazygit is not (yet) in main Gentoo portage, however an ebuild is available in GURU overlay
+
+You can either add the overlay to your system and install lazygit as usual:
+
+sudo eselect repository enable guru
+sudo emaint sync -r guru
+sudo emerge dev-vcs/lazygit
+
+ 
+
+### openSUSE
+
+The lazygit package is currently built in devel:languages:go/lazygit.
+
+To install lazygit on openSUSE Tumbleweed run:
+
+sudo zypper ar https://download.opensuse.org/repositories/devel:/languages:/go/openSUSE_Factory/devel:languages:go.repo
+sudo zypper ref && sudo zypper in lazygit
+
+ 
+
+To install lazygit on openSUSE Leap run:
+
+source /etc/os-release
+sudo zypper ar https://download.opensuse.org/repositories/devel:/languages:/go/$VERSION_ID/devel:languages:go.repo
+sudo zypper ref && sudo zypper in lazygit
+
+ 
+
+### NixOS
+
+#### Using lazygit from nixpkgs
+
+On NixOS, lazygit is packaged with nix and distributed via nixpkgs. You can try lazygit without installing it with:
+
+nix-shell -p lazygit
+# or with flakes enabled
+nix run nixpkgs#lazygit
+
+ 
+
+Or you can add lazygit to your `configuration.nix` using the `environment.systemPackages` option. More details can be found via NixOS search page.
+
+#### Using the official lazygit flake
+
+This repository includes a nix flake that provides the latest development version and additional development tools:
+
+**Run lazygit directly from the repository:**
+
+nix run github:jesseduffield/lazygit
+# or from a local clone
+nix run .
+
+ 
+
+**Build lazygit from source:**
+
+nix build github:jesseduffield/lazygit
+# or from a local clone
+nix build .
+
+ 
+
+**Development environment:** For contributors, the flake provides a development shell with Go toolchain, development tools, and dependencies:
+
+nix develop github:jesseduffield/lazygit
+# or from a local clone
+nix develop
+
+ 
+
+The development shell includes:
+
+*   Go toolchain
+*   git and make
+*   Proper environment variables for development
+
+**Using in other flakes:** The flake also provides an overlay for easy integration into other flake-based projects:
+
+{
+  inputs.lazygit.url = "github:jesseduffield/lazygit";
+
+  outputs = { self, nixpkgs, lazygit }: {
+    # Use the overlay
+    nixpkgs.overlays = [ lazygit.overlays.default ];
+  };
+}
+
+ 
+
+### Flox
+
+Lazygit can be installed into a Flox environment as follows.
+
+flox install lazygit
+
+ 
+
+More details about Flox can be found on their website.
+
+### FreeBSD
+
+pkg install lazygit
+
+ 
+
+### Termux
+
+apt install lazygit
+
+ 
+
+### Conda
+
+Released versions are available for different platforms, see https://anaconda.org/conda-forge/lazygit
+
+conda install -c conda-forge lazygit
+
+ 
+
+### Go
+
+go install github.com/jesseduffield/lazygit@latest
+
+ 
+
+Please note: If you get an error claiming that lazygit cannot be found or is not defined, you may need to add `~/go/bin` to your $PATH (macOS/Linux), or `%HOME%\go\bin` (Windows). Not to be mistaken for `C:\Go\bin` (which is for Go's own binaries, not apps like lazygit).
+
+### Chocolatey (Windows)
+
+You can install `lazygit` using Chocolatey:
+
+choco install lazygit
+
+ 
+
+### Winget (Windows 10 1709 or later)
+
+You can install `lazygit` using the `winget` command in the Windows Terminal with the following command:
+
+winget install -e --id=JesseDuffield.lazygit
+
+ 
+
+### Manual
+
+You'll need to install Go
+
+```
+git clone https://github.com/jesseduffield/lazygit.git
+cd lazygit
+go install
+```
+
+ 
+
+You can also use `go run main.go` to compile and run in one go (pun definitely intended)
+
+## Usage
+
+Call `lazygit` in your terminal inside a git repository.
+
+$ lazygit
+
+ 
+
+If you want, you can also add an alias for this with `echo "alias lg='lazygit'" >> ~/.zshrc` (or whichever rc file you're using).
+
+### Keybindings
+
+You can check out the list of keybindings here.
+
+### Changing Directory On Exit
+
+If you change repos in lazygit and want your shell to change directory into that repo on exiting lazygit, add this to your `~/.zshrc` (or other rc file):
+
+```
+lg()
+{
+    export LAZYGIT_NEW_DIR_FILE=~/.lazygit/newdir
+
+    lazygit "$@"
+
+    if [ -f $LAZYGIT_NEW_DIR_FILE ]; then
+            cd "$(cat $LAZYGIT_NEW_DIR_FILE)"
+            rm -f $LAZYGIT_NEW_DIR_FILE > /dev/null
+    fi
+}
+```
+
+ 
+
+Then `source ~/.zshrc` and from now on when you call `lg` and exit you'll switch directories to whatever you were in inside lazygit. To override this behaviour you can exit using `shift+Q` rather than just `q`.
+
+### Undo/Redo
+
+See the docs
+
+## Configuration
+
+Check out the configuration docs.
+
+### Custom Diff Renderers
+
+See the docs
+
+### Custom Commands
+
+If lazygit is missing a feature, there's a good chance you can implement it yourself with a custom command!
+
+See the docs
+
+### Git flow support
+
+Lazygit supports Gitflow (or git-flow-next) if you have it installed. To understand how the Gitflow model works check out Vincent Driessen's original post explaining it. To view Gitflow options from within Lazygit, press `i` from within the branches view.
+
+## Contributing
+
+We love your input! Please check out the contributing guide. For contributor discussion about things not better discussed here in the repo, join the discord channel
+
+Check out this video walking through the creation of a small feature in lazygit if you want an idea of where to get started.
+
+### Debugging Locally
+
+Run `lazygit --debug` in one terminal tab and `lazygit --logs` in another to view the program and its log output side by side
+
+## Donate
+
+If you would like to support the development of lazygit, consider sponsoring me (github is matching all donations dollar-for-dollar for 12 months)
+
+## FAQ
+
+### What do the commit colors represent?
+
+*   Green: the commit is included in the master branch
+*   Yellow: the commit is not included in the master branch
+*   Red: the commit has not been pushed to the upstream branch
+
+## Shameless Plug
+
+If you want to see what I (Jesse) am up to in terms of development, follow me on twitter or check out my blog
+
+## Alternatives
+
+If you find that lazygit doesn't quite satisfy your requirements, these may be a better fit:
+
+*   GitUI
+*   tig
+*   GitArbor TUI
+
+## About
+
+simple terminal UI for git commands
+
+### Topics
+
+cligitterminal
+
+### Resources
+
+Readme
+
+MIT license
+
+### Code of conduct
+
+Code of conduct
+
+### Contributing
+
+Contributing
+
+### Security policy
+
+Security policy
+
+Activity
+
+### Stars
+
+**84.2k** stars
+
+### Watchers
+
+**335** watching
+
+### Forks
+
+**3.2k** forks
+
+Report repository
+
+## Releases192 (192)
+
+v0.66.3Latest
+
+Nov 7, 2026
+
+\+ 191 releases
+
+## Sponsor this project
+
+*   **jesseduffield**Jesse DuffieldSponsor @jesseduffield
+
+*   https://donorbox.org/lazygit
+
+Learn more about GitHub Sponsors
+
+## Contributors362 (362)
+
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*   
+
+\+ 348 contributors
+
+## Languages
+
+*   Go99.7%
+*   Other0.3%
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

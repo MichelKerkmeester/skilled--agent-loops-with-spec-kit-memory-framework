@@ -8,7 +8,8 @@
     "system-skilled-bots/003-openbot-parity-build/016-improvement-research/002-workflow-triggers-and-authoring",
     "system-skilled-bots/003-openbot-parity-build/016-improvement-research/003-synthesis-and-peer-review",
     "system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity",
-    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/005-living-memory"
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/005-living-memory",
+    "system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research"
   ],
   "manual": {
     "depends_on": [],
@@ -41,7 +42,7 @@
       "binding"
     ],
     "importance_tier": "important",
-    "status": "complete",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "goal.md",
@@ -49,7 +50,8 @@
       "002-workflow-triggers-and-authoring/goal.md",
       "003-synthesis-and-peer-review/goal.md",
       "004-claude-code-ui-parity/goal.md",
-      "005-living-memory/goal.md"
+      "005-living-memory/goal.md",
+      "006-terminal-ux-research/goal.md"
     ],
     "entities": [
       {
@@ -107,13 +109,19 @@
         "source": "derived"
       },
       {
-        "name": "its",
-        "kind": "key_phrase",
+        "name": "Ten Vibe",
+        "kind": "proper_noun",
         "path": "goal.md",
         "source": "derived"
       },
       {
         "name": "no",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "a",
         "kind": "key_phrase",
         "path": "goal.md",
         "source": "derived"
@@ -129,29 +137,23 @@
         "kind": "heading",
         "path": "goal.md",
         "source": "derived"
-      },
-      {
-        "name": "2. BINDING",
-        "kind": "heading",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Phases 001 to 015 build, prove, align and review the OpenBot parity surface, but none looks across the finished surface for what to improve next, and the runtime has no external-event trigger, no multi-bot workflow file and no create-workflow command, so a loop such as a ClickUp code review status loop needs hand-written glue today",
     "created_at": "2026-11-29T10:05:31Z",
-    "last_save_at": "2026-11-30T06:56:43.641Z",
+    "last_save_at": "2026-12-02T01:32:00.028Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:3c7842a2da7539172289e9050adfc91c45a46b3d007522ab3e913d61f1068ec2",
+    "source_fingerprint": "sha256:3f4cf3a8baf9022609d1bed454093aadcc47c3f7845d6b91c59c2be8ab36e967",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "998b4d5d1903e570ef5cd2194e71971899532cb8cf7fce1549b92e01cd0c353e"
+      "spec.md": "a14195cc228dc6da197a99097103babda25ce421d2f12738ff79899535a03e13"
     },
-    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/005-living-memory",
-    "last_active_at": "2026-11-30T06:11:05.415Z"
+    "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research",
+    "last_active_at": "2026-12-01T23:53:01.143Z"
   }
 }

@@ -1,0 +1,119 @@
+{
+  "iteration": 10,
+  "focus": "The ranking pass: order the collected opportunities by value to the operator against effort, fix each row's licence and key-map consequence, and record the patterns that were considered and rejected.",
+  "status": "insight",
+  "newInfoRatio": 0.67,
+  "noveltyJustification": "Five of the fifteen findings are new anchors from the key map and the interaction spec, and ten are new anchors for facts the earlier iterations had already established, so the ratio is two thirds.",
+  "findings": [
+    {
+      "id": "f-iter010-001",
+      "label": "The key map is approved at 84 rows across eight contexts, so a row that changes a key must name the keys it changes and cannot silently re-purpose one.",
+      "sources": ["specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md:265"]
+    },
+    {
+      "id": "f-iter010-002",
+      "label": "The key map's own approval line reads Approved Met, so the map is a closed contract rather than a draft that a new row may edit freely.",
+      "sources": ["specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md:266"]
+    },
+    {
+      "id": "f-iter010-003",
+      "label": "UI-30 is the only unbuilt UI row that a 018 child owns, and it waits on child 013's grant store, so it cannot be ranked as a row this crate can build alone.",
+      "sources": ["specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/interaction-spec.md:839"]
+    },
+    {
+      "id": "f-iter010-004",
+      "label": "UI-31 is deferred with no owner of the payload field it reads, so it is not a buildable row and is excluded from the ranking rather than ranked low.",
+      "sources": ["specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/interaction-spec.md:862"]
+    },
+    {
+      "id": "f-iter010-005",
+      "label": "turnstone is Apache-2.0, which makes its line-buffered markdown renderer the one surveyed artefact whose code can be lifted, with its notice.",
+      "sources": ["specs/system-skilled-bots/context/turnstone-main/pyproject.toml:10"]
+    },
+    {
+      "id": "f-iter010-006",
+      "label": "openhuman-tui is GPL-3.0, so its diff overlay is a pattern to mirror and never code to lift.",
+      "sources": ["specs/system-skilled-bots/context/openhuman-main/LICENSE:1"]
+    },
+    {
+      "id": "f-iter010-007",
+      "label": "lazygit is MIT, so its undo and filter patterns are liftable with notice, and the same holds for the other MIT terminal applications surveyed.",
+      "sources": ["https://github.com/jesseduffield/lazygit"]
+    },
+    {
+      "id": "f-iter010-008",
+      "label": "The crate depends on six crates, ratatui, crossterm, serde, serde_json, unicode-width and libc, so a markdown renderer has to be hand-written rather than pulled in as a dependency.",
+      "sources": [".skilled/crates/bots-tui/Cargo.toml:18"]
+    },
+    {
+      "id": "f-iter010-009",
+      "label": "The transcript already wraps every message line to the pane width minus four columns, so markdown rendering is a styling pass over lines that already exist rather than a new layout.",
+      "sources": [".skilled/crates/bots-tui/src/state.rs:3615"]
+    },
+    {
+      "id": "f-iter010-010",
+      "label": "The command palette already ranks a word-start match above a near match, so a palette over every action reuses the existing rank rather than adding one.",
+      "sources": [".skilled/crates/bots-tui/src/state.rs:1374"]
+    },
+    {
+      "id": "f-iter010-011",
+      "label": "The numbered approval list is already built and asserted, 1. Approve once and 2. Deny, so the approval rows are not candidates for the ranking.",
+      "sources": [".skilled/crates/bots-tui/src/view/overlay.rs:481"]
+    },
+    {
+      "id": "f-iter010-012",
+      "label": "Ctrl+L redraw and Ctrl+Z suspend are already bound, so a redraw or suspend row would collide with an approved key and is not a candidate.",
+      "sources": [".skilled/crates/bots-tui/src/keys.rs:112"]
+    },
+    {
+      "id": "f-iter010-013",
+      "label": "The Help context already exists and is fed by the same table as the footer, so a help improvement is a content change rather than a new screen.",
+      "sources": [".skilled/crates/bots-tui/src/keys.rs:348"]
+    },
+    {
+      "id": "f-iter010-014",
+      "label": "The colour decision is one four-line function, so adding the missing tty condition is a two-line change at a single site.",
+      "sources": [".skilled/crates/bots-tui/src/lib.rs:101"]
+    },
+    {
+      "id": "f-iter010-015",
+      "label": "elapsed_label already turns a millisecond span into a stable-width label, so a spinner is a glyph animation over an existing timer rather than a new timer.",
+      "sources": [".skilled/crates/bots-tui/src/state.rs:3661"]
+    }
+  ],
+  "ruledOut": [
+    "Ranking UI-30 and UI-31 as rows when both are blocked outside this crate",
+    "Ranking a redraw or suspend row when both keys are already bound",
+    "Ranking a full markdown parser when the line-buffered subset covers what a chat reply uses"
+  ],
+  "toolsUsed": ["Read", "Bash", "Grep"],
+  "sourcesQueried": [
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md:265",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md:266",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/interaction-spec.md:839",
+    "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/interaction-spec.md:862",
+    "specs/system-skilled-bots/context/turnstone-main/pyproject.toml:10",
+    "specs/system-skilled-bots/context/openhuman-main/LICENSE:1",
+    "https://github.com/jesseduffield/lazygit",
+    ".skilled/crates/bots-tui/Cargo.toml:18",
+    ".skilled/crates/bots-tui/src/state.rs:1374",
+    ".skilled/crates/bots-tui/src/state.rs:3615",
+    ".skilled/crates/bots-tui/src/state.rs:3661",
+    ".skilled/crates/bots-tui/src/view/overlay.rs:481",
+    ".skilled/crates/bots-tui/src/keys.rs:112",
+    ".skilled/crates/bots-tui/src/keys.rs:348",
+    ".skilled/crates/bots-tui/src/lib.rs:101"
+  ],
+  "keyQuestions": [],
+  "answeredQuestions": [],
+  "edgeCase": "ambiguous-input",
+  "focusTrack": "ranking",
+  "graphEvents": [
+    { "type": "node", "id": "q-ranking", "kind": "QUESTION", "label": "Which opportunities rank highest by value against effort" },
+    { "type": "node", "id": "f-iter010-001", "kind": "FINDING", "label": "The key map is a closed 84-row contract" },
+    { "type": "node", "id": "f-iter010-005", "kind": "FINDING", "label": "turnstone is the one liftable surveyed artefact" },
+    { "type": "edge", "id": "e-iter010-001", "source": "f-iter010-001", "target": "q-ranking", "relation": "ANSWERS" },
+    { "type": "edge", "id": "e-iter010-002", "source": "f-iter010-005", "target": "q-ranking", "relation": "ANSWERS" }
+  ],
+  "frontierProposals": []
+}
