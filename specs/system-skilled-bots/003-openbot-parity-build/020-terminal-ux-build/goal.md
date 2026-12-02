@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Build the 28 reviewed TX rows of 016.006 in seven children, the key-map delta first, operator-approved, and capture each screen before and after in an eighth, so the terminal app works closer to Claude Code.
+**Objective:** Build the 28 TX rows of 016.006 in seven children, the key-map delta first, operator-approved, and capture each screen before and after in an eighth, so the app works closer to Claude Code.
 
 ### Decisions
 
@@ -45,11 +45,11 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | All 28 `TX-` rows 016.006 passed, none it rejected, one child per surface. |
-| D2 | 020 waits for 016 with 006 and every 018 unit merged. |
+| D2 | 020 waits for 016 with 006 and every 018 unit merged, except 008's before set (Q071). |
 | D3 | Key-changing rows build only after the operator approves 001's key map. No-key children wait for D2 alone. A struck row is dropped by amending this goal. |
-| D4 | One crate unit at a time: 019.003 (whole, or released by an escape clause), then 020.002 to 020.007 in order. |
+| D4 | One crate unit at a time: 019.003 (whole, or released by an escape clause), then 020.002 to 020.007. |
 | D5 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
-| D6 | One Fable 5.2 medium review per child and a narrow re-review per fix commit. A usage limit stops it. No Opus stand-in. |
+| D6 | One Fable 5.2 medium review per child and a narrow re-review per fix. A usage limit stops it. No Opus stand-in. |
 | D7 | Each lift is an adapted port of one pinned Codex commit, adds no dependency, keeps its notice and has its source path in `THIRD_PARTY_NOTICES.md`. |
 | D8 | Each changed behaviour gets a pty or snapshot test, the crate gate stays green through `suite-lock.sh`, and the playbook stays at 58. No row lets a bot start, queue, schedule or answer another bot. |
 
@@ -121,4 +121,5 @@ and findings belong here.
 | Criterion 4 skips TX-21 | TX-21 changes no crate file. 002's own acceptance row checks its harness edit |
 | Round 1 plan review amend | The Fable 5.2 medium review of `44aa930a6cd` asked for twelve fixes. D2 and D4 now carry the whole-unit wait on 019.003 with its two escape clauses (PD-15), D3 says a struck row is dropped by amending this goal (PD-17) and D7 says each lift is an adapted port pinned to one Codex commit (PD-14). To fit 4,000 characters the objective drops "terminal UX", D1 reads "rows 016.006 passed", D3 drops "The 16", D4 drops "closed" and "number", D6 reads "stops it" and D8 names the crate's `tests/` folder. No choice was lost and no criterion was removed. The slice measures 3,999 |
 | Budget cuts for the 008 add | D3 names 001's key map in place of its path, D7 reads "keeps its notice", D8 drops the crate's `tests/` folder, D1 reads "none it rejected", the objective drops "them", D3 drops "(last line Met)", which criterion 3 checks, and the objective reads "first, operator-approved" and "each screen". The slice measures 4,000. No choice changed and no criterion was removed |
+| 008 carve-out in D2 | The plan review found D2 contradicted 008's before set starting now. D2 now excepts it (Q071). To hold the budget D4 drops "in order", the objective drops "terminal" and "reviewed" and D6 reads "per fix". The slice measures 3,998. No choice changed and no criterion was removed |
 <!-- /ANCHOR:log -->
