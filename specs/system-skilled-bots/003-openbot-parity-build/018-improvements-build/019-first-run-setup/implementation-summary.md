@@ -85,6 +85,8 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 3 | Acceptance checks that need a shell pipe sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe |
 | 4 | Measured behavior was captured at `d90d0bcfd1f`, after 017 merged | The plan's failing output was run at `ba5e43cfd1b`. Each line reads the same at both |
 | 5 | The REQ-015 and REQ-016 checks join the playbook criterion | A child goal holds three to seven criteria, and S1 to S7 already make seven |
+| 6 | A declined screen build, a declined `brew install rust` or a host with neither cargo nor brew skips the screen and the run goes on | The spec is silent. Coordinator ruling, ADR-002 in `plan.md` |
+| 7 | The setup record's `undo` rule accepts `null` or an object with a string `kind`, where the round one decision said a string or `null` | `undo` is an object in the record, so a string rule would refuse every valid record |
 
 <!-- /ANCHOR:how-delivered -->
 

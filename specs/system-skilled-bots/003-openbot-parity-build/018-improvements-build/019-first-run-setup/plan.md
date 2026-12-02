@@ -317,4 +317,19 @@ W1 T001 ──► W2 T002-T004 ──► W3 T005-T007 ──► W4 T008-T010, Z1
 **Alternatives Rejected**:
 - None recorded in the 018 plan.
 
+### ADR-002: The terminal screen is optional in a first run
+
+**Status**: Accepted by the coordinator on 2026-12-02, after the round one review. The spec is silent on a declined screen.
+
+**Context**: Any answer but `yes` to the screen build, a declined `brew install rust` or a host with neither cargo nor brew stopped the run, so the channel questions of D11 were never asked and the check named `bots setup` for good.
+
+**Decision**: Each of the three records the step `skipped` with its reason, and the run goes on to the channel questions. A rerun and `--check` honour the recorded skip, which counts as settled like `unavailable`, and the screen row still names the one command that builds it later.
+
+**Consequences**:
+- A brew install that succeeds and leaves no cargo on `PATH` still fails the screen step, because nobody declined it.
+- A recorded skip stays until the binary exists, so an operator builds the screen later with the printed command or through `bots ui`.
+
+**Alternatives Rejected**:
+- A typed `no` skips and any other answer waits: the build asks one yes, and every other answer is already a no.
+
 ---
