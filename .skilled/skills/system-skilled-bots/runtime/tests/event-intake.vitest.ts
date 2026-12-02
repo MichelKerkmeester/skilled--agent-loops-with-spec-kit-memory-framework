@@ -8,13 +8,13 @@
 
 import { spawnSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { adapterFor } from '../lib/event-adapters.js';
-import { defaultSecretName, handleIntakeEvent, INTAKE_HOST, startIntake } from '../lib/event-intake.js';
+import { DEFAULT_POLL_TOKEN_NAME, defaultSecretName, handleIntakeEvent, INTAKE_HOST, pollIntake, pollStartExpressions, reconcileStatusEntries, startIntake, statusEntryEventId } from '../lib/event-intake.js';
 import { installSchedule, LISTEN_THROTTLE_SECONDS, readInstallRecord, uninstallSchedule } from '../lib/installer.js';
 import { buildIntakeLabel, parseLabel } from '../lib/label.js';
 import { defaultRepoConfig } from '../lib/repo-config.js';
@@ -761,5 +761,311 @@ describe('WF-09 intake job installs kept alive and never holds the secret', () =
 
     expect(buildIntakeLabel(IDENTITY, 'gitlab')).toMatchObject({ ok: false, reason: 'intake-provider-invalid' });
     expect(installSchedule(intakeInstallWorld().input('intake:gitlab'))).toMatchObject({ ok: false, reason: 'intake-provider-invalid' });
+  });
+});
+
+describe('WF-17 poll reconcile shares one key with the webhook', () => {
+  const RECONCILE_BOT = [
+    '---',
+    'id: reconcile-bot',
+    'routine:',
+    '  what: review a task that reached code review',
+    '  starts:',
+    '    - {kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}',
+    '    - {kind: cron, expression: "*/30 * * * *"}',
+    '  does: act',
+    'runtime: {kind: cli-codex}',
+    'budget: {maxIterations: 2, timeoutSeconds: 60}',
+    'isolation: shared',
+    'delivery: local-only',
+    'version: 1.0.0.0',
+    '---',
+    'Review the task the event names and write nothing outside reviews/.',
+  ].join('\n');
+
+  /** The entry a poll finds for the same status move the recorded webhook fixture describes. */
+  const ENTRY = { taskId: '1vj37mc', status: 'code review', enteredAt: 1642734631523 };
+
+  /** A temp world whose checkout holds the one bot that opts into the poll with a cron start beside its event start. */
+  function reconcileWorld(): BotWorld {
+    const world = botWorld();
+    writeBot(world, 'reconcile-bot', RECONCILE_BOT);
+    return world;
+  }
+
+  it('webhook first then poll yields one request and one duplicate', () => {
+    const w = reconcileWorld();
+    const body = fixture('clickup-task-status.json');
+
+    const hook = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(hook.body.bots).toEqual([{ botId: 'reconcile-bot', outcome: 'enqueued', requestId: expect.any(String) }]);
+
+    const polled = reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY]);
+    expect(polled).toEqual({
+      ok: true,
+      value: [{ botId: 'reconcile-bot', eventId: 'status:1vj37mc:1642734631523', outcome: 'duplicate', requestId: expect.any(String) }],
+    });
+
+    const waiting = inbox(w);
+    expect(waiting).toHaveLength(1);
+    const stored = JSON.parse(readFileSync(join(queuePaths(w.stateRoot, IDENTITY).inbox, waiting[0]), 'utf8')) as Record<string, unknown>;
+    expect(stored.idempotencyKey).toBe('clickup:7fa3ec74-69a8-4530-a251-8a13730bd204:2800763136717140857');
+  });
+
+  it('poll first then webhook yields one request and one duplicate', () => {
+    const w = reconcileWorld();
+
+    const polled = reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY]);
+    expect(polled).toEqual({
+      ok: true,
+      value: [{ botId: 'reconcile-bot', eventId: 'status:1vj37mc:1642734631523', outcome: 'enqueued', requestId: expect.any(String) }],
+    });
+
+    const waiting = inbox(w);
+    expect(waiting).toHaveLength(1);
+    const stored = JSON.parse(readFileSync(join(queuePaths(w.stateRoot, IDENTITY).inbox, waiting[0]), 'utf8')) as Record<string, unknown>;
+    expect(stored.idempotencyKey).toBe('clickup:status:1vj37mc:1642734631523');
+    expect(stored.source).toBe('clickup');
+    expect(stored.prompt).toBe('event: taskStatusUpdated\ntask_id: 1vj37mc');
+
+    const body = fixture('clickup-task-status.json');
+    const hook = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(hook.body.bots).toEqual([{ botId: 'reconcile-bot', outcome: 'duplicate', requestId: expect.any(String) }]);
+    expect(inbox(w)).toHaveLength(1);
+  });
+
+  it('releases the status-entry marker when the enqueue fails, so the retry enqueues', () => {
+    const w = reconcileWorld();
+    const body = fixture('clickup-task-status.json');
+    const tmp = queueFolders(w.stateRoot, IDENTITY).tmp;
+
+    chmodSync(tmp, 0o500);
+    try {
+      let refused = false;
+      try {
+        const failed = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+        refused = failed.status !== 200;
+      } catch {
+        refused = true;
+      }
+      expect(refused).toBe(true);
+      expect(inbox(w)).toEqual([]);
+    } finally {
+      chmodSync(tmp, 0o700);
+    }
+
+    const hook = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(hook.body.bots).toEqual([{ botId: 'reconcile-bot', outcome: 'enqueued', requestId: expect.any(String) }]);
+    expect(inbox(w)).toHaveLength(1);
+  });
+
+  it('releases the status-entry marker when the enqueue returns a refusal', () => {
+    const w = reconcileWorld();
+    const body = fixture('clickup-task-status.json');
+    const inboxDir = queueFolders(w.stateRoot, IDENTITY).inbox;
+
+    // A read-only inbox lets the temp write and both markers land, so the refusal comes from the final rename and not from a throw.
+    chmodSync(inboxDir, 0o500);
+    try {
+      const refused = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+      expect(refused).toEqual({ status: 500, body: { ok: false, reason: 'intake-enqueue-failed' } });
+    } finally {
+      chmodSync(inboxDir, 0o700);
+    }
+
+    expect(readdirSync(queueFolders(w.stateRoot, IDENTITY).seen)).toHaveLength(1);
+    expect(reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY])).toEqual({
+      ok: true,
+      value: [{ botId: 'reconcile-bot', eventId: 'status:1vj37mc:1642734631523', outcome: 'enqueued', requestId: expect.any(String) }],
+    });
+    expect(inbox(w)).toHaveLength(1);
+  });
+
+  it('reconciles only a bot that declares a cron start beside its event start', () => {
+    const w = eventWorld();
+
+    expect(reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY])).toEqual({ ok: true, value: [] });
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('skips an entry that does not match or is out of shape', () => {
+    const w = reconcileWorld();
+
+    const polled = reconcileStatusEntries(contextFor(w, 'clickup'), [
+      { ...ENTRY, status: 'to do' },
+      { ...ENTRY, taskId: 'a/b' },
+      { ...ENTRY, enteredAt: -1 },
+      { ...ENTRY, enteredAt: 1.5 },
+    ]);
+    expect(polled).toEqual({ ok: true, value: [] });
+    expect(inbox(w)).toEqual([]);
+
+    expect(statusEntryEventId('1vj37mc', '1642734631523')).toBe('status:1vj37mc:1642734631523');
+    expect(statusEntryEventId('1vj37mc', 1642734631523)).toBe('status:1vj37mc:1642734631523');
+  });
+
+  it('answers a paused bot without enqueueing', () => {
+    const w = reconcileWorld();
+    setSwitch(w.stateRoot, IDENTITY, 'reconcile-bot', 'paused');
+
+    const polled = reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY]);
+    expect(polled).toEqual({
+      ok: true,
+      value: [{ botId: 'reconcile-bot', eventId: 'status:1vj37mc:1642734631523', outcome: 'paused', requestId: null }],
+    });
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('claims the status-entry marker for a status move', () => {
+    const w = reconcileWorld();
+    const body = fixture('clickup-task-status.json');
+
+    const answer = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(answer.body.bots).toEqual([{ botId: 'reconcile-bot', outcome: 'enqueued', requestId: expect.any(String) }]);
+    // The request's own marker and the status-entry marker, so the poll leg meets the same key.
+    expect(readdirSync(queueFolders(w.stateRoot, IDENTITY).seen)).toHaveLength(2);
+  });
+
+  it('claims no status-entry marker for a ClickUp event that is not a status move', () => {
+    const w = reconcileWorld();
+    writeBot(
+      w,
+      'any-update-bot',
+      RECONCILE_BOT.replace('id: reconcile-bot', 'id: any-update-bot').replace(
+        '    - {kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}',
+        '    - {kind: event, source: clickup, events: [taskUpdated]}',
+      ),
+    );
+    const payload = JSON.parse(fixture('clickup-task-status.json').toString('utf8')) as Record<string, unknown>;
+    payload.event = 'taskUpdated';
+    const body = Buffer.from(JSON.stringify(payload));
+
+    const answer = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(answer.body.bots).toEqual([{ botId: 'any-update-bot', outcome: 'enqueued', requestId: expect.any(String) }]);
+    // A status move is the only event that claims the shared key, so this one leaves the request's own marker alone.
+    expect(readdirSync(queueFolders(w.stateRoot, IDENTITY).seen)).toHaveLength(1);
+  });
+
+  it('claims no status-entry marker when the first history item is not the status field', () => {
+    const w = reconcileWorld();
+    const payload = JSON.parse(fixture('clickup-task-status.json').toString('utf8')) as {
+      history_items: Array<{ field: string; after: { status: string } }>;
+    };
+    payload.history_items[0].field = 'priority';
+    const body = Buffer.from(JSON.stringify(payload));
+
+    const answer = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(answer.body.bots).toEqual([{ botId: 'reconcile-bot', outcome: 'enqueued', requestId: expect.any(String) }]);
+    // The status it entered still matches the start's filter, so only the marker count separates this from a real status move.
+    expect(readdirSync(queueFolders(w.stateRoot, IDENTITY).seen)).toHaveLength(1);
+  });
+
+  it('answers a disabled bot without enqueueing', () => {
+    const w = reconcileWorld();
+    setSwitch(w.stateRoot, IDENTITY, 'reconcile-bot', 'disabled');
+
+    const polled = reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY]);
+    expect(polled).toEqual({
+      ok: true,
+      value: [{ botId: 'reconcile-bot', eventId: 'status:1vj37mc:1642734631523', outcome: 'disabled', requestId: null }],
+    });
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('reads the API token from the vault by name and hands it only to the fetch seam', async () => {
+    const TOKEN = 'planted-poll-token-7e2a';
+    const w = reconcileWorld();
+    const stored = setSecret({
+      stateRoot: w.stateRoot,
+      identity: IDENTITY,
+      name: DEFAULT_POLL_TOKEN_NAME,
+      value: TOKEN,
+      store: 'file',
+      setBy: null,
+    });
+    expect(stored.ok).toBe(true);
+
+    const tokens: string[] = [];
+    const result = await pollIntake({
+      provider: 'clickup',
+      checkoutRoot: w.checkoutRoot,
+      env: w.env,
+      now: () => NOW,
+      fetchEntries: async (token) => {
+        tokens.push(token);
+        return [ENTRY];
+      },
+    });
+    expect(result).toMatchObject({ ok: true, value: [{ botId: 'reconcile-bot', outcome: 'enqueued' }] });
+    expect(tokens).toEqual([TOKEN]);
+
+    const waiting = inbox(w);
+    expect(waiting).toHaveLength(1);
+    expect(readFileSync(join(queuePaths(w.stateRoot, IDENTITY).inbox, waiting[0]), 'utf8')).not.toContain(TOKEN);
+  });
+
+  it('refuses a poll with no token and never calls the provider', async () => {
+    const w = reconcileWorld();
+    let calls = 0;
+
+    const result = await pollIntake({
+      provider: 'clickup',
+      checkoutRoot: w.checkoutRoot,
+      env: w.env,
+      now: () => NOW,
+      fetchEntries: async () => {
+        calls += 1;
+        return [ENTRY];
+      },
+    });
+    expect(result.ok).toBe(false);
+    expect(calls).toBe(0);
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('answers a failed provider call with a bare refusal', async () => {
+    const w = reconcileWorld();
+    const stored = setSecret({
+      stateRoot: w.stateRoot,
+      identity: IDENTITY,
+      name: DEFAULT_POLL_TOKEN_NAME,
+      value: 'planted-poll-token-8b3c',
+      store: 'file',
+      setBy: null,
+    });
+    expect(stored.ok).toBe(true);
+
+    const result = await pollIntake({
+      provider: 'clickup',
+      checkoutRoot: w.checkoutRoot,
+      env: w.env,
+      now: () => NOW,
+      fetchEntries: async () => {
+        throw new Error('provider said planted-detail-31f');
+      },
+    });
+    expect(result).toEqual({ ok: false, reason: 'intake-poll-failed' });
+    expect(inbox(w)).toEqual([]);
+  });
+
+  it('lists the cron start of each bot that polls, once', () => {
+    const w = reconcileWorld();
+    expect(pollStartExpressions(w.checkoutRoot, 'clickup')).toEqual(['*/30 * * * *']);
+
+    writeBot(w, 'second-poller', RECONCILE_BOT.replace('id: reconcile-bot', 'id: second-poller').replace('*/30 * * * *', '0 * * * *'));
+    writeBot(w, 'same-cadence', RECONCILE_BOT.replace('id: reconcile-bot', 'id: same-cadence'));
+    expect(pollStartExpressions(w.checkoutRoot, 'clickup')).toEqual(['*/30 * * * *', '0 * * * *']);
+
+    // The fixture bots declare no cron start, so a world of them alone polls nothing.
+    expect(pollStartExpressions(botWorld().checkoutRoot, 'clickup')).toEqual([]);
+  });
+
+  it('leaves a bot whose poll start breaks the floor out of the poll', () => {
+    const w = botWorld();
+    writeBot(w, 'reconcile-bot', RECONCILE_BOT.replace('*/30 * * * *', '* * * * *'));
+
+    expect(pollStartExpressions(w.checkoutRoot, 'clickup')).toEqual([]);
+    expect(reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY])).toEqual({ ok: true, value: [] });
+    expect(inbox(w)).toEqual([]);
   });
 });

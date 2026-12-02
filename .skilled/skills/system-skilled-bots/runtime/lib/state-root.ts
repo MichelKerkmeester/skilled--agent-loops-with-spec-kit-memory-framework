@@ -540,6 +540,111 @@ export function slotSnapshotFile(stateRoot: string, identity: string, botId: str
   return join(identityStatePaths(stateRoot, identity).base, 'slots', `${segmentOrThrow('bot-id', botId)}.${scheduleIndex}.json`);
 }
 
+/** The line a run prints to hand its next fire a cursor: this tag, then the value. */
+export const CURSOR_TAG = '[CURSOR]';
+
+/** The longest cursor value kept. A longer value is not a cursor, so it stores nothing. */
+export const CURSOR_VALUE_MAX = 1024;
+
+/** A control character, which no cursor value may hold. */
+const CURSOR_CONTROL = /[\u0000-\u001f\u007f]/;
+
+/**
+ * The cursor file of one bot. Creates nothing.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ * @param botId - The bot whose cursor it holds.
+ * @returns The cursor file path. Throws `bot-id-invalid` on an unsafe id.
+ */
+export function cursorFile(stateRoot: string, identity: string, botId: string): string {
+  return join(identityStatePaths(stateRoot, identity).base, 'cursors', `${segmentOrThrow('bot-id', botId)}.json`);
+}
+
+/** True only for a string of 1 to `CURSOR_VALUE_MAX` characters with no control character. */
+function isCursorValue(value: unknown): value is string {
+  return typeof value === 'string' && value.length >= 1 && value.length <= CURSOR_VALUE_MAX && !CURSOR_CONTROL.test(value);
+}
+
+/**
+ * The value of the last `[CURSOR] <value>` line in a run's answer. Only the last
+ * tagged line counts, so an empty, over-long or control-holding value there
+ * stores nothing rather than an earlier one.
+ *
+ * @param text - The answer text a run printed.
+ * @returns The cursor value, or null when no tagged line carries a usable one.
+ */
+export function lastCursorLine(text: string): string | null {
+  const lines = text.split(/\r?\n/);
+  for (let index = lines.length - 1; index >= 0; index -= 1) {
+    const match = /^\[CURSOR\](?:[ \t]+(.*))?$/.exec(lines[index].trim());
+    if (match === null) continue;
+    const value = (match[1] ?? '').trim();
+    return isCursorValue(value) ? value : null;
+  }
+  return null;
+}
+
+/**
+ * The cursor a bot's last completed run stored. A missing file is no cursor,
+ * and any other file that does not read as a version 1 cursor is refused
+ * rather than read as none, so a newer or damaged file is never overwritten
+ * by an older runtime.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ * @param botId - The bot whose cursor is read.
+ * @returns The stored cursor, null when no file exists, or `cursor-unreadable` with a fixed phrase.
+ */
+export function readBotCursor(stateRoot: string, identity: string, botId: string): Result<string | null> {
+  let text: string;
+  try {
+    text = readFileSync(cursorFile(stateRoot, identity, botId), 'utf8');
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') return { ok: true, value: null };
+    return { ok: false, reason: 'cursor-unreadable', detail: code ?? 'unknown error' };
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: 'cursor-unreadable', detail: 'not json' };
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    return { ok: false, reason: 'cursor-unreadable', detail: 'not an object' };
+  }
+  const record = parsed as Record<string, unknown>;
+  if (record.schemaVersion !== 1) {
+    return { ok: false, reason: 'cursor-unreadable', detail: `schemaVersion ${String(record.schemaVersion)}` };
+  }
+  const cursor = record.cursor;
+  if (!isCursorValue(cursor)) return { ok: false, reason: 'cursor-unreadable', detail: 'no cursor value' };
+  return { ok: true, value: cursor };
+}
+
+/**
+ * Store the cursor a completed run printed, by temp file and rename, owner only.
+ *
+ * @param stateRoot - The resolved user-level state root.
+ * @param identity - An `owner/name` identity.
+ * @param botId - The bot whose cursor is stored.
+ * @param value - The cursor value the run printed.
+ * @param runId - The run that printed it.
+ * @param now - The store time. Throws `cursor-invalid` when the value is not a cursor.
+ */
+export function writeBotCursor(
+  stateRoot: string,
+  identity: string,
+  botId: string,
+  value: string,
+  runId: string,
+  now: Date = new Date(),
+): void {
+  if (!isCursorValue(value)) throw new Error('cursor-invalid');
+  writeStateFile(cursorFile(stateRoot, identity, botId), { schemaVersion: 1, cursor: value, runId, storedAt: now.toISOString() });
+}
+
 /**
  * The back-off file of the scheduled queue drain. It sits beside the request
  * folders, never inside the watched one, so writing it never wakes the drain.

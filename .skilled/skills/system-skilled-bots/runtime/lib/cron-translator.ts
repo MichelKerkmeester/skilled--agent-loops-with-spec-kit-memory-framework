@@ -367,3 +367,88 @@ export function formatSlot(at: Date): string {
   const minute = String(at.getMinutes()).padStart(2, '0');
   return `${year}-${month}-${date} ${WEEKDAY_NAMES[at.getDay()]} ${hour}:${minute}`;
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 5. SEVERAL STARTS
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Merge several cron starts of one bot into the single schedule its job runs.
+ *
+ * launchd runs one job per bot, so every cron start of the bot becomes
+ * dictionaries of that one job, and the job fires on the union of the starts'
+ * slots. An every-minute start already covers every minute of the others, so
+ * it wins over any calendar list.
+ *
+ * @param expressions - The bot's cron starts, in the order the bot declares them.
+ * @returns The merged translation, or the first refusal with the start it came from.
+ */
+export function translateCronStarts(expressions: readonly string[]): Result<Translation> {
+  if (expressions.length === 0) return refuse('cron-empty', 'no cron start to translate');
+
+  const translations: Translation[] = [];
+  for (const [index, expression] of expressions.entries()) {
+    const translated = translateCron(expression);
+    if (!translated.ok) {
+      return { ok: false, reason: translated.reason, detail: `starts[${index}]: ${translated.detail ?? expression.trim()}` };
+    }
+    translations.push(translated.value);
+  }
+
+  const [first] = translations;
+  if (translations.length === 1 && first !== undefined) return { ok: true, value: first };
+
+  if (translations.some((translation) => translation.kind === 'interval')) {
+    return { ok: true, value: { kind: 'interval', startInterval: EVERY_MINUTE_INTERVAL } };
+  }
+
+  // A missing key is its own value, so {Hour: 9} and {Hour: 9, Minute: 0} stay apart.
+  const seen = new Set<string>();
+  const entries: CalendarEntry[] = [];
+  for (const translation of translations) {
+    if (translation.kind !== 'calendar') continue;
+    for (const entry of translation.entries) {
+      const key = JSON.stringify([entry.Month ?? null, entry.Day ?? null, entry.Weekday ?? null, entry.Hour ?? null, entry.Minute ?? null]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      entries.push(entry);
+    }
+  }
+
+  if (entries.length > DICTIONARY_CAP) {
+    return refuse('cron-over-cap', `${entries.length} dictionaries across the starts exceed the cap of ${DICTIONARY_CAP}; split the schedule`);
+  }
+  return { ok: true, value: { kind: 'calendar', entries } };
+}
+
+/**
+ * Preview the next slots of the merged schedule of every cron start, so a bot
+ * with several starts previews the slots its one job fires at. A pure read, it
+ * writes nothing and loads no job.
+ *
+ * The expression reads the starts joined by ` and `.
+ *
+ * @param expressions - The bot's cron starts, in the order the bot declares them.
+ * @param after - Exclusive start, the current time by default.
+ * @param count - How many fire times to list.
+ * @returns The joined expression, the local zone and the next slots, or the
+ * first refusal met from the translator or the slot lister.
+ */
+export function previewCronStarts(
+  expressions: readonly string[],
+  after: Date = new Date(),
+  count: number = PREVIEW_SLOT_COUNT,
+): Result<SchedulePreview> {
+  const translation = translateCronStarts(expressions);
+  if (!translation.ok) return translation;
+  const listed = nextSlots(translation.value, after, count);
+  if (!listed.ok) return listed;
+  return {
+    ok: true,
+    value: {
+      expression: expressions.map((expression) => expression.trim()).join(' and '),
+      zone: localZone(),
+      slots: listed.value,
+    },
+  };
+}

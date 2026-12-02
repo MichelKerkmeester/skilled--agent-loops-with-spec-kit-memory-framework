@@ -52,13 +52,14 @@ const USAGE = [
   '  drain [--scheduled]',
   '                 claim every queued request once, run it, and route the outcome;',
   '                 --scheduled backs off after a setup fault (the drain job uses it)',
-  '  schedule install <id> [--full-access] [--port <n>]',
+  '  schedule install <id> [--full-access] [--port <n>] [--team <id>]',
   '                 install a cron bot\'s schedule, held disabled until bots enable;',
   '                 the id drain installs this repository\'s queue-drain job',
   '                 the id listen:<channel> a kept-alive listener for that channel',
   '                 and the id intake:<provider> a kept-alive webhook listener',
   '                 that binds --port, from 1024 to 65535, else the port its last install',
   '                 recorded, else 47800; a port another installed intake holds is refused',
+  '                 --team names the ClickUp team intake:clickup polls on a bot\'s poll start, kept on reinstall',
   '                 --full-access lets a definition\'s danger-full-access sandbox run',
   '                 and needs a tty',
   '  schedule uninstall <id>',
@@ -124,10 +125,11 @@ const USAGE = [
   '                 take a channel from nothing to a linked chat: store its secrets, start its jobs',
   '                 and link this terminal\'s operator, asking a typed yes before any install;',
   '                 --check reports each step and changes nothing, --remove undoes what setup did',
-  '  intake listen <provider> [--port <n>] [--secret <name>]',
+  '  intake listen <provider> [--port <n>] [--secret <name>] [--team <id>]',
   '                 run one webhook listener on 127.0.0.1 until stopped, for clickup, github',
   '                 or linear; --port defaults to 47800 and --secret names the vault secret',
   '                 that signs each event, <provider>-webhook by default',
+  '                 --team, for clickup only, polls that team on the slots of each bot\'s poll start',
   '  secret set <name> [--store keychain|file]',
   '                 store one secret in the vault, read from a prompt with echo off,',
   '                 or one piped line, and never from an argument; --store picks',
@@ -233,10 +235,10 @@ const VERB_SPECS = {
   chat: { ids: 1, options: ['message', 'transcript', 'list', 'conversation', 'json'] },
   remember: { ids: 1, options: REMEMBER_OPTIONS },
   channel: { ids: 0, options: ['role', 'secret', 'as', 'json', 'check', 'remove', 'tunnel', 'hostname'] },
-  intake: { ids: 2, options: ['port', 'secret'] },
+  intake: { ids: 2, options: ['port', 'secret', 'team'] },
   secret: { ids: 0, options: ['store'] },
   skill: { ids: 2, options: ['name'] },
-  schedule: { ids: 2, options: ['full-access', 'port'] },
+  schedule: { ids: 2, options: ['full-access', 'port', 'team'] },
   status: { ids: 0, options: STATUS_OPTIONS },
   activity: { ids: 0, options: ['json'] },
   routines: { ids: 0, options: ['json'] },
@@ -246,7 +248,7 @@ const VERB_SPECS = {
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -561,6 +563,8 @@ function parseArgs(argv) {
     if (ids[0] === 'preview' && options['full-access'] === true) return { error: 'schedule preview takes no --full-access' };
     if (options.port !== undefined && (ids[0] !== 'install' || !ids[1].startsWith('intake:'))) return { error: 'intake-port-invalid: --port is taken only by schedule install intake:<provider>' };
     if (options.port !== undefined && (!/^[1-9]\d{3,4}$/.test(options.port) || Number(options.port) < INTAKE_PORT_MIN || Number(options.port) > 65535)) return { error: 'intake-port-invalid: --port takes a whole number from 1024 to 65535' };
+    if (options.team !== undefined && (ids[0] !== 'install' || ids[1] !== 'intake:clickup')) return { error: 'intake-poll-team-invalid: --team is taken only by schedule install intake:clickup' };
+    if (options.team !== undefined && !/^[0-9]{1,20}$/.test(options.team)) return { error: 'intake-poll-team-invalid: --team takes a ClickUp team id of 1 to 20 digits' };
     return { verb, id: ids[1], args: [ids[0]], options };
   }
   if (verb === 'skill') {
@@ -602,6 +606,8 @@ function parseArgs(argv) {
     if (options.secret !== undefined && (!SECRET_NAME_PATTERN.test(options.secret) || options.secret.length > SECRET_NAME_MAX)) {
       return { error: '--secret takes a secret name' };
     }
+    if (options.team !== undefined && ids[1] !== 'clickup') return { error: 'intake-poll-team-invalid: --team is taken only by intake listen clickup' };
+    if (options.team !== undefined && !/^[0-9]{1,20}$/.test(options.team)) return { error: 'intake-poll-team-invalid: --team takes a ClickUp team id of 1 to 20 digits' };
     return { verb, id: undefined, args: ['listen', ids[1]], options };
   }
   if (verb === 'channel') return parseChannel(verb, ids, options);
@@ -2141,6 +2147,8 @@ async function runChannelVerb(argv, transports, io = {}) {
  * @param {Object} [io.stderr] - The stream the listener's lines go to
  * @param {AbortSignal} [io.signal] - Stops the listener in place of SIGINT and SIGTERM
  * @param {number} [io.port] - A port only tests pass, 0 lets the system pick
+ * @param {Function} [io.fetch] - The fetch the poll sends every request through, so a test serves recorded answers
+ * @param {Function} [io.setTimer] - Arms the poll's slot timer in place of setTimeout, so a test fires a slot by hand
  * @returns {Promise<number>} The exit code
  */
 async function runIntakeVerb(argv, io = {}) {
@@ -2171,6 +2179,22 @@ async function runIntakeVerb(argv, io = {}) {
   });
   if (!started.ok) { stderr.write(`${describeRefusal(started)}\n`); return rt.runner.EXIT_CODES.refused; }
   stderr.write(`bots: intake ${provider} listening on ${started.value.host}:${started.value.port}\n`);
+  // The poll runs inside this same intake process and only when the install named a team, so a bot never polls and
+  // the token never leaves the vault for a file, argv or log line.
+  let poller = null;
+  if (provider === 'clickup' && parsed.options.team !== undefined) {
+    const poll = await runtimeModule('event-poll-clickup');
+    poller = poll.startPollSchedule({
+      checkoutRoot,
+      teamId: parsed.options.team,
+      env: resolveEnv,
+      secretStore: { env },
+      fetch: io.fetch ?? ((url, init) => globalThis.fetch(url, init)),
+      ...(io.setTimer !== undefined ? { setTimer: io.setTimer, clearTimer: () => {} } : {}),
+      log: (line) => stderr.write(`${line}\n`),
+    });
+    stderr.write(`bots: intake clickup polls team ${parsed.options.team} on each bot's poll start\n`);
+  }
   // The listener runs until the operator stops it: a test passes a signal, and the real CLI waits
   // on the two signals a terminal sends. Whichever listeners were added come off once it stops.
   const removers = [];
@@ -2187,6 +2211,7 @@ async function runIntakeVerb(argv, io = {}) {
     removers.push(() => process.removeListener('SIGINT', stop), () => process.removeListener('SIGTERM', stop));
   });
   for (const remove of removers) remove();
+  if (poller !== null) poller.stop();
   await started.value.close();
   return 0;
 }
@@ -2401,6 +2426,7 @@ function scheduleVerb(rt, parsed, checkoutRoot, skilledTree) {
     ...input,
     fullAccess: parsed.options['full-access'] === true,
     ...(parsed.options.port === undefined ? {} : { port: Number(parsed.options.port) }),
+    ...(parsed.options.team === undefined ? {} : { team: parsed.options.team }),
   });
   if (!result.ok) return installerRefusal(rt, result);
   if (result.value.recordedOnly !== undefined) {
@@ -2450,12 +2476,14 @@ async function schedulePreviewVerb(rt, parsed, checkoutRoot) {
     process.stderr.write(`bots: schedule-not-cron: ${parsed.id} has a ${trigger.kind} start, so it has no schedule to preview\n`);
     return rt.runner.EXIT_CODES.refused;
   }
-  const preview = cronTranslator.previewCron(trigger.expression);
+  // Every cron start of a routine fires the bot's one job, so the preview lists their merged slots.
+  const expressions = routineModule.cronExpressions(read.value.routine, trigger);
+  const preview = expressions.length > 1 ? cronTranslator.previewCronStarts(expressions) : cronTranslator.previewCron(trigger.expression);
   if (!preview.ok) {
     process.stderr.write(`bots: ${preview.reason}${preview.detail ? `: ${preview.detail}` : ''}\n`);
     return rt.runner.EXIT_CODES.refused;
   }
-  const phrase = routineModule.describeStart(trigger) ?? trigger.expression.trim();
+  const phrase = expressions.map((expression) => routineModule.describeStart({ kind: 'cron', expression }) ?? expression.trim()).join(' and ');
   process.stdout.write(`bots: ${parsed.id} fires ${phrase} (${preview.value.expression}) in ${preview.value.zone}\n`);
   for (const slot of preview.value.slots) process.stdout.write(`  ${cronTranslator.formatSlot(slot)}\n`);
   if (preview.value.slots.length < cronTranslator.PREVIEW_SLOT_COUNT) {

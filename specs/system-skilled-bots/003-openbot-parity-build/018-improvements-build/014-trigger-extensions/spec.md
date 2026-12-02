@@ -34,7 +34,7 @@ A polling bot has no cursor on the cron trigger, the intake has no polling recon
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
@@ -146,6 +146,9 @@ $ rg -c 'routine-starts-multiple-cron' $RT/lib/routine.ts
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Modify | The cursor and the shared key in the record contract (D1, D2) |
 | `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/decision-record.md` | Create | The shared-key decision record T001 writes (D2, REQ-002) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when Z5 finds a connection this child changed |
+| `.skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts` | Create | The ClickUp poll fetcher behind an injected fetch, with bounded paging, a request timeout, backoff on 429 and a cursor written only after a successful pass (D3, operator decision 2026-12-01) |
+| `.skilled/skills/system-skilled-bots/runtime/tests/event-poll-clickup.vitest.ts` | Create | The fetcher's tests on recorded-shape answers, with no network call (operator decision 2026-12-01) |
+| The `intake:<provider>` job wiring in `installer.ts` or the `bots intake listen` path, `runner.ts` and `contracts/refusals.md` | Modify | The cron start beside an event start drives the poll inside the intake job, every cron expression reaches slot accounting, and `intake-poll-failed` and `intake-poll-team-invalid` get their refusal rows (operator decision 2026-12-01) |
 <!-- /ANCHOR:scope -->
 
 ---

@@ -20,16 +20,16 @@ Paths in citations are repository-relative. `L/` below means `.skilled/skills/sy
 
 ## 1. EXIT CODES THAT EXIST TODAY
 
-The runner exports six codes, and the CLI returns them. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:135-142]
+The runner exports six codes, and the CLI returns them. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:139-146]
 
 | Code | Name in `EXIT_CODES` | Meaning | Who returns it |
 |------|----------------------|---------|----------------|
-| 0 | `completed` | The run completed, or the verb did what it was asked | `exitCodeFor` for a completed run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:396-397] and every verb on success |
-| 1 | `runFailure` | A dispatched run failed, or the CLI caught a throw | `exitCodeFor` for a failed run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:403] and the top-level catch in the CLI [SOURCE: .skilled/bin/bots.cjs:3176-3179] |
-| 2 | `usage` | The command line itself is wrong: an unknown option, a missing value, a malformed request shape | `usageExit` prints `bots: <message>` then the usage text [SOURCE: .skilled/bin/bots.cjs:291-295], and the enqueue verb maps request-shape reasons to 2 [SOURCE: .skilled/bin/bots.cjs:701-707] [SOURCE: .skilled/bin/bots.cjs:765] |
-| 3 | `recursionGuard` | A failed run whose runner exit was the recursion guard | `exitCodeFor` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:403] |
-| 4 | `refused` | A run refused before dispatch, or a verb whose runtime call returned a refusal | `exitCodeFor` for a refused run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:398-399] and `describeRefusal` callers such as the answer verb [SOURCE: .skilled/bin/bots.cjs:709-715] [SOURCE: .skilled/bin/bots.cjs:820-822] |
-| 5 | `awaitingDecision` | The run parked a needs-you item and exited | `exitCodeFor` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:400-401] |
+| 0 | `completed` | The run completed, or the verb did what it was asked | `exitCodeFor` for a completed run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:404-405] and every verb on success |
+| 1 | `runFailure` | A dispatched run failed, or the CLI caught a throw | `exitCodeFor` for a failed run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:411] and the top-level catch in the CLI [SOURCE: .skilled/bin/bots.cjs:3204-3207] |
+| 2 | `usage` | The command line itself is wrong: an unknown option, a missing value, a malformed request shape | `usageExit` prints `bots: <message>` then the usage text [SOURCE: .skilled/bin/bots.cjs:293-297], and the enqueue verb maps request-shape reasons to 2 [SOURCE: .skilled/bin/bots.cjs:707-713] [SOURCE: .skilled/bin/bots.cjs:771] |
+| 3 | `recursionGuard` | A failed run whose runner exit was the recursion guard | `exitCodeFor` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:411] |
+| 4 | `refused` | A run refused before dispatch, or a verb whose runtime call returned a refusal | `exitCodeFor` for a refused run [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:406-407] and `describeRefusal` callers such as the answer verb [SOURCE: .skilled/bin/bots.cjs:715-721] [SOURCE: .skilled/bin/bots.cjs:826-828] |
+| 5 | `awaitingDecision` | The run parked a needs-you item and exited | `exitCodeFor` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:408-409] |
 
 The definition checker keeps its own codes: 0 when every invariant passes, 1 when any `FAIL:` line printed and 2 when it stopped before auditing. [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:119] [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:170] A checker invariant below therefore exits 1.
 
@@ -41,10 +41,10 @@ The answer verb's own returns, line by line, are drawn in the screen's answer co
 
 | Layer | Where it is decided | How it surfaces | Exit | Enters `REFUSAL_CAUSES` |
 |-------|---------------------|-----------------|------|-------------------------|
-| Definition parse | `parseDefinition` and the parsers it calls | At run time as the run refusal `definition-malformed` with the parse reason as its detail [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:147] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1180], and in the checker as `definition.<reason>` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-005] | 4 at run time, 1 in the checker | No. The parse reason is a detail of `definition-malformed` |
+| Definition parse | `parseDefinition` and the parsers it calls | At run time as the run refusal `definition-malformed` with the parse reason as its detail [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:151] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1188], and in the checker as `definition.<reason>` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-005] | 4 at run time, 1 in the checker | No. The parse reason is a detail of `definition-malformed` |
 | Checker invariant | `bot-check.cjs` | One `FAIL: <id>: <message>` line [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:111-114] | 1 | No |
 | Run refusal | `runBot` before dispatch | A run record whose exit names the cause, and no child started | 4 | Yes |
-| Verb refusal | `bots.cjs` or the runtime call a verb makes | `bots: <reason>` or `bots: <reason>: <detail>` on stderr [SOURCE: .skilled/bin/bots.cjs:709-715]. Under `--json` it is one JSON object on stderr instead, as [cli-json.md](cli-json.md) section 5 says [SOURCE: .skilled/bin/bots.cjs:725-727] | 2 when `bots.cjs` refuses before any runtime call, 4 when a runtime `Result` refused | No |
+| Verb refusal | `bots.cjs` or the runtime call a verb makes | `bots: <reason>` or `bots: <reason>: <detail>` on stderr [SOURCE: .skilled/bin/bots.cjs:715-721]. Under `--json` it is one JSON object on stderr instead, as [cli-json.md](cli-json.md) section 5 says [SOURCE: .skilled/bin/bots.cjs:731-733] | 2 when `bots.cjs` refuses before any runtime call, 4 when a runtime `Result` refused | No |
 | Post-run cause | `runBot` after the child exited | A named cause on the run record. The run's own outcome and exit stand | The run's own exit | No |
 
 A refusal's detail is a fixed phrase that may carry a name, a path, a count, an exit code or an errno code. It is never captured program output, because another program's output can echo part of a secret. 008's phrases are `008-vault/design/backends.md` section 6. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/design/backends.md, section "2.3 The line bound"]
@@ -55,7 +55,7 @@ The exit rule for a verb refusal is the one the CLI already follows: the parser 
 
 ## 3. REFUSALS THE PACKET ADDS
 
-Class is the failure class the run record carries, one of `author`, `operator`, `environment`, `hub` or `budget`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:52] A dash means the layer carries no class. `null` means a run refusal whose class is null, as `disabled` and `lease-held` are today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:152] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:160]
+Class is the failure class the run record carries, one of `author`, `operator`, `environment`, `hub` or `budget`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:52] A dash means the layer carries no class. `null` means a run refusal whose class is null, as `disabled` and `lease-held` are today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:156] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:164]
 
 ### 3.1 Phase 001, activity and actor
 
@@ -64,8 +64,8 @@ Class is the failure class the run record carries, one of `author`, `operator`, 
 | `bots: --as needs a tty` | Verb refusal (`answer`, `run`) | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, SC-004] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "L2: EDGE CASES"] |
 | `bots: --as takes a name` | Verb refusal | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "L2: EDGE CASES"] |
 | `bots: option --as needs a value` | Verb refusal | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "L2: EDGE CASES"] |
-| `grant-scope-unsupported` | Verb refusal (`answer`), `--scope conversation`. Until 018.013 `--scope always` was refused the same way, and from then it gives a standing grant (section 3.20) | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-010] [SOURCE: .skilled/bin/bots.cjs:327] |
-| `bots: --scope takes once, deny or always` | Verb refusal (`answer`), any other scope. 018.013 added `always` to the line | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-010] [SOURCE: .skilled/bin/bots.cjs:328] |
+| `grant-scope-unsupported` | Verb refusal (`answer`), `--scope conversation`. Until 018.013 `--scope always` was refused the same way, and from then it gives a standing grant (section 3.20) | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-010] [SOURCE: .skilled/bin/bots.cjs:329] |
+| `bots: --scope takes once, deny or always` | Verb refusal (`answer`), any other scope. 018.013 added `always` to the line | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-010] [SOURCE: .skilled/bin/bots.cjs:330] |
 | `bots: <reason>` for an index that cannot be opened | Verb refusal (`activity`) | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, section "L2: EDGE CASES"] |
 | `bots: --full-access needs a tty` | Verb refusal (`schedule install`), checked before the installer is called | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/refusals.md, section "1. THE ROWS"], R6 |
 | `bots: activity takes no id` | Verb refusal (`activity`), a positional after the verb | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/design/refusals.md, section "1. THE ROWS"], R7 |
@@ -119,11 +119,11 @@ Phase 004 adds no refusal. Its requirements add a prompt line and two record fie
 | `memory-secret` | Verb refusal (`remember`, `answer confirm`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
 | `memory-proposal-secret` | Post-run cause | - | The run's own, 0 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
 | `remember-type-invalid` | Post-run cause | - | The run's own, 0 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, section "10. OPEN QUESTIONS"] |
-| `remember-fact-too-long` | Post-run cause, the fact is longer than the memory text bound | - | The run's own, 0 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1764] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:238] |
+| `remember-fact-too-long` | Post-run cause, the fact is longer than the memory text bound | - | The run's own, 0 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1794] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:238] |
 | `review-answer-invalid` | Verb refusal (`answer`, text other than `confirm` or `reject` on a `memory-proposal` item and other than `dismiss` on a `failure-notice` item) | - | 4 | No | Named here, see section 5 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-008] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:257-258] |
 | `bot-id-invalid` | Verb refusal (`remember --bot`) | - | 2 | No | Named here, see section 5 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
 | `prompt-over-budget` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-015] |
-| `body-secret` for a memory file | Run refusal, existing cause | `author` | 4 | Already there [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:167] | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
+| `body-secret` for a memory file | Run refusal, existing cause | `author` | 4 | Already there [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:171] | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-011] |
 
 The prompt budget and its overflow rule are in [prompt-sections.md](prompt-sections.md).
 
@@ -148,23 +148,23 @@ The prompt budget and its overflow rule are in [prompt-sections.md](prompt-secti
 | `apps-refused` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-007] |
 | `apps-unenforceable` | Run refusal | `author` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, REQ-005] |
 | `utcp-config-missing`, `utcp-config-invalid` | Detail of `apps-refused` | `author` | 4 | No, they are details | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/spec.md, section "6. RISKS & DEPENDENCIES"] |
-| `utcp-config-unwritten` | Detail of `apps-refused`, the filtered copy or the tree's own file could not be written | `author` | 4 | No, it is a detail | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/apps.ts:87] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1366] |
-| `utcp-config-unrestored` | Detail of `apps-refused`, a reopened tree's own config could not be put back | `author` | 4 | No, it is a detail | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:976] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1463] |
+| `utcp-config-unwritten` | Detail of `apps-refused`, the filtered copy or the tree's own file could not be written | `author` | 4 | No, it is a detail | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/apps.ts:87] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1376] |
+| `utcp-config-unrestored` | Detail of `apps-refused`, a reopened tree's own config could not be put back | `author` | 4 | No, it is a detail | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:984] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1482] |
 
 ### 3.7 Phase 008, vault
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
 | `secret-no-input` | Verb refusal (`secret set`), in `bots.cjs` | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-001] |
-| `secret-empty` | Verb refusal (`secret set`, `intake listen`), the vault holds an empty value | - | 2 `secret set`, 4 `intake listen` | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-010] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:315] |
+| `secret-empty` | Verb refusal (`secret set`, `intake listen`), the vault holds an empty value | - | 2 `secret set`, 4 `intake listen` | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-010] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318] |
 | `secret-too-long` | Verb refusal (`secret set`), on the value read | - | 2 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, section "8. EDGE CASES"] |
-| `secret-keychain-unavailable` | Verb refusal (`secret set`), the host has no keychain program and the store named the keychain | - | 2 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:170] [SOURCE: .skilled/bin/bots.cjs:220] |
+| `secret-keychain-unavailable` | Verb refusal (`secret set`), the host has no keychain program and the store named the keychain | - | 2 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:170] [SOURCE: .skilled/bin/bots.cjs:222] |
 | `secret-write-dropped` | Verb refusal (`secret set`), the read-back found no value | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-011] |
 | `secret-name-invalid` | Definition parse, and a verb refusal on `secret set` | - | 4 run, 1 checker, 2 verb | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-005] |
 | `secret-unknown` | Run refusal | `operator` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-006] |
 | `secret-store-unreadable` | Run refusal, and a verb refusal on `secret set`, `secret list`, `secret forget` and `answer`, each printing `bots: secret-store-unreadable: <detail>` | `environment` on a run | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-017] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/design/leak-checks.md, section "2. THE KNOWN-SECRET MAP"] |
 | `secret-in-output` | Post-run cause. The line is redacted and the delivery withheld | - | The run's own | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/008-vault/spec.md, REQ-014] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"] |
-| `bots: secret forget: <name> left the index, its <backend> value was not removed (<reason>), run forget again`, no refusal name | Failure line of `secret forget` when the index entry is gone and a backend value survived. The name is already out of the index | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:2267] |
+| `bots: secret forget: <name> left the index, its <backend> value was not removed (<reason>), run forget again`, no refusal name | Failure line of `secret forget` when the index entry is gone and a backend value survived. The name is already out of the index | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:2292] |
 
 `secret-in-output` is one cause name for the `stdout.log` scan and for 010's reply scan. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/spec.md, section "Shared Records"] It is not a refusal, because the child already ran, so it stays out of `REFUSAL_CAUSES` and the run keeps the exit its outcome gives. Its field on the run record is in [records.md](records.md).
 
@@ -186,7 +186,7 @@ No refusal names a short value. A value under 8 characters is stored, but no lit
 | `skill-unreadable` | Run refusal | `environment` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, section "Reliability"] |
 | `skill-changed` | Run refusal | `operator` | 4 | Yes | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-011] |
 | `run-record-missing` | Verb refusal (`skill propose`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/plan.md, section "Waves"] |
-| `run-id-invalid` | Verb refusal (`skill propose`), a run id that is not a safe path segment. The state root and the run record raise the same name | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:389] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:746] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:333] |
+| `run-id-invalid` | Verb refusal (`skill propose`), a run id that is not a safe path segment. The state root and the run record raise the same name | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:389] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:851] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:333] |
 | `review-already-exists` | Verb refusal (`skill propose`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, section "Reliability"] |
 | `proposal-secret` | Verb refusal (`skill propose`) | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-009] |
 | `proposal-hidden-character` | Verb refusal (`skill propose`), the draft holds a hidden direction or zero-width character | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/009-skills/spec.md, REQ-013] |
@@ -199,7 +199,7 @@ The checker names are plural (`skills-unknown`) and the run names singular (`ski
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
 | `bot-unknown` | Verb refusal (`chat`), nothing is appended | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-004] |
-| `conversation-append-failed` | Verb refusal (`chat`), the append failed and the detail is the errno code | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:292] [SOURCE: .skilled/bin/bots.cjs:1150] |
+| `conversation-append-failed` | Verb refusal (`chat`), the append failed and the detail is the errno code | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/conversation.ts:292] [SOURCE: .skilled/bin/bots.cjs:1156] |
 | `body-secret` for a human message | Run refusal with the existing cause. Nothing is appended | `author` | 4 | Already there | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] |
 | `prompt-over-budget` | Run refusal, 005's cause | `author` | 4 | Yes, one entry | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-009] |
 | `secret-in-output` on the reply | Post-run cause, 008's name | - | The run's own | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-014] |
@@ -216,15 +216,15 @@ The checker names are plural (`skills-unknown`) and the run names singular (`ski
 | `channel-group-approval` | Inbound answer refusal for a group chat | - | 4 where a verb returns it | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/004-approval-index-and-send-queue/spec.md, REQ-006] |
 | `channel-signature` | Inbound refusal on the WhatsApp webhook before any parse | - | None, the webhook answers the HTTP request | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, REQ-012] |
 | `HTTP 400 on a signed body that is not JSON`, no refusal name | Inbound, on the WhatsApp webhook after the signature check | - | None, the webhook answers the HTTP request | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-whatsapp.ts:740] |
-| `channel-daemon-unreachable` | Send refusal on the Signal transport, and the start probe refusal of `channel listen` on Signal. The queue keeps the entry | - | 4 on `channel send`, `channel drain` and `channel listen` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts:232] [SOURCE: .skilled/bin/bots.cjs:1722] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, section "6. RISKS & DEPENDENCIES"] |
+| `channel-daemon-unreachable` | Send refusal on the Signal transport, and the start probe refusal of `channel listen` on Signal. The queue keeps the entry | - | 4 on `channel send`, `channel drain` and `channel listen` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-signal.ts:232] [SOURCE: .skilled/bin/bots.cjs:1728] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/006-daemon-and-webhook-transports/spec.md, section "6. RISKS & DEPENDENCIES"] |
 | `channel-listening` | Verb refusal (`channel listen`), the per-channel lease is held | - | 4 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-024] |
 | `bots: <channel> rejected the credential`, no refusal name | Failure line of `channel listen` when the provider rejects the credential on the start probe, as a `401` from Telegram's `getMe`. The lease is released | - | 1 | No | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/011-messaging-channels/005-polling-transports/spec.md, REQ-024 and REQ-025] |
-| `bots: <channel> probe failed`, no refusal name | Failure line of `channel listen` when the start probe returns a kind that is neither `secret`, `rejected` nor `unreachable`. The lease is released | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:1725] |
+| `bots: <channel> probe failed`, no refusal name | Failure line of `channel listen` when the start probe returns a kind that is neither `secret`, `rejected` nor `unreachable`. The lease is released | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:1731] |
 | `channel-config-invalid` | Verb refusal (`channel list`, `channel send`, `channel drain`, `channel listen`, `channel link`, `channel unlink`), the channel config cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:299] |
 | `channel-links-invalid` | Verb refusal (`channel list`, `channel send`, `channel link`, `channel unlink`), the link record cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:296] |
 | `channel-approvals-invalid` | Verb refusal (`channel list`), the approval index cannot be trusted | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-approval.ts:115] |
-| `channel-busy` | Verb refusal (`channel list`, `channel link`, `channel unlink`), a state lock is still held past the wait. It is thrown, so the CLI catch prints it and exits 1 | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:507] [SOURCE: .skilled/bin/bots.cjs:2129] |
-| `channel-send-secret` | Verb refusal (`channel send`), the text holds a literal of a known secret | - | 4 | No | [SOURCE: .skilled/bin/bots.cjs:1487] |
+| `channel-busy` | Verb refusal (`channel list`, `channel link`, `channel unlink`), a state lock is still held past the wait. It is thrown, so the CLI catch prints it and exits 1 | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:507] [SOURCE: .skilled/bin/bots.cjs:2135] |
+| `channel-send-secret` | Verb refusal (`channel send`), the text holds a literal of a known secret | - | 4 | No | [SOURCE: .skilled/bin/bots.cjs:1493] |
 | `queue-key-invalid` | Verb refusal (`channel send`), the idempotency key is not a safe queue key | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:318] |
 | `queue-entry-invalid` | Verb refusal (`channel send`), a queued entry under the same key is malformed | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-queue.ts:137] |
 | `surface-invalid` | Answer refusal (`answer`), the surface is neither `terminal`, `channel` nor `channel:<name>` with a known channel name | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:354] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:50-54] |
@@ -244,9 +244,9 @@ These phases test, align and review. They add no refusal. 015 narrows one existi
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:780] |
+| `checker-failed` | Verb refusal | - | 4 `bots install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:791] |
 
-`bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says. When the checker fails this bot, named as `bots/<id>/BOT.md` or by its bare id, on exactly one other invariant, that invariant's id is the reason and the text after `FAIL: <id>: ` of each of its lines, joined with `; `, is the detail. Two or more invariants on this bot, or failures that name only other bots, keep `checker-failed`. The exit stays 4 in every case. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:770-780]
+`bots install` returns `routine-floor-15-minutes` whenever the checker prints this bot's own floor line, as section 3.2 says. When the checker fails this bot, named as `bots/<id>/BOT.md` or by its bare id, on exactly one other invariant, that invariant's id is the reason and the text after `FAIL: <id>: ` of each of its lines, joined with `; `, is the detail. Two or more invariants on this bot, or failures that name only other bots, keep `checker-failed`. The exit stays 4 in every case. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:781-791]
 
 ### 3.12 The cli clarity phase of the improvements build
 
@@ -254,15 +254,15 @@ This phase adds no refusal. It names the path tried and the fix in the details o
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `skilled-tree-refused` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:706] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:712] |
-| `runner-unresolved` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:558] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:628] |
+| `skilled-tree-refused` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:717] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:723] |
+| `runner-unresolved` | Verb refusal | - | 4 `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:569] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:639] |
 
 The details read:
 
 - `skilled-tree-refused`: `<run folder reason>: <path>; pass --skilled-tree <primary checkout> or set "skilledTree" in bots/config.json`, or `skilled-tree-missing: <path>;` and the same fix when the path does not exist.
 - `runner-unresolved`: `<path> not found; run bots from a checkout that holds .skilled/bin/bots.cjs or pass --repo <checkout>`, or `<runtime folder> has no installed dependencies; run npm ci there`.
 
-The CLI resolves the tree from `--skilled-tree` first, then the `skilledTree` key in `bots/config.json`, then its default. [SOURCE: .skilled/bin/bots.cjs:641-645] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:245-250]
+The CLI resolves the tree from `--skilled-tree` first, then the `skilledTree` key in `bots/config.json`, then its default. [SOURCE: .skilled/bin/bots.cjs:647-651] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:245-250]
 
 ### 3.13 The declared workflows phase of the improvements build
 
@@ -270,9 +270,9 @@ The event start adds three definition refusals and the workflow file adds nine c
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `routine-event-source-unknown` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:189] |
-| `trigger-events-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:198] |
-| `trigger-field-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:202-210] |
+| `routine-event-source-unknown` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:192] |
+| `trigger-events-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:201] |
+| `trigger-field-invalid` | Definition parse | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:205-213] |
 | `workflow.file-invalid` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:75] |
 | `workflow.duplicate-id` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:76] |
 | `workflow.step-bot-unknown` | Checker invariant | - | 1 checker, 1 `bots workflow check` | No | [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:77] |
@@ -291,10 +291,10 @@ Both names this phase adds sit on a read or on the repository config, so neither
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `schedule-not-cron` | Verb refusal (`schedule preview`), the bot's start is not cron or the verb is given `drain` instead of a bot id | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:213] |
+| `schedule-not-cron` | Verb refusal (`schedule preview`), the bot's start is not cron or the verb is given `drain` instead of a bot id | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:216] |
 | `fatigueThreshold-invalid` | Config refusal and checker invariant: the repository config holds a `fatigueThreshold` that is not a positive integer, which every config-reading verb refuses through its `readRepoConfig` call and the checker fails as `config.fatigueThreshold-invalid` | - | 4 verb, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:230-233] [SOURCE: .skilled/skills/system-skilled-bots/scripts/bot-check.cjs:234-236] |
 
-`schedule-not-cron` is also the reason `recordScheduledFire` gives when the trigger a fire reads is no longer cron. That fire records it as the detail of the existing `schedule-stale` refusal, so the preview and the fire spell one condition one way. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:213] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1206]
+`schedule-not-cron` is also the reason `recordScheduledFire` gives when the trigger a fire reads is no longer cron. That fire records it as the detail of the existing `schedule-stale` refusal, so the preview and the fire spell one condition one way. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:216] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1216]
 
 ### 3.15 The channel health phase of the improvements build
 
@@ -302,8 +302,8 @@ Neither name is a run refusal, so neither joins `REFUSAL_CAUSES`.
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `listen-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `listen:<channel>` names a channel no listener job runs | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:157] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:742] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1685-1686] |
-| `throttle-invalid` | Render refusal, a listener or drain job given a restart throttle that is not a positive integer. The installer always passes its fixed value, so no verb reaches it today | - | 4 where a verb returns it | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:417] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:457] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1257] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1285] |
+| `listen-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `listen:<channel>` names a channel no listener job runs | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:157] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:753] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1715-1716] |
+| `throttle-invalid` | Render refusal, a listener or drain job given a restart throttle that is not a positive integer. The installer always passes its fixed value, so no verb reaches it today | - | 4 where a verb returns it | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:421] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:461] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1285] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1314] |
 
 The warning a chat link made from a group gets is a reply line beside the link reply, not a refusal, so the refusal rules do not change. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-link.ts:562]
 
@@ -313,18 +313,18 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`.
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `bots: child-write-refused: setup runs no write inside a bot run` | Verb refusal (`channel setup`), every form `--check` included, the bar reads the words before the parser does | - | 2 | No | [SOURCE: .skilled/bin/bots.cjs:1807] [SOURCE: .skilled/bin/bots.cjs:2096-2097] [SOURCE: .skilled/bin/bots.cjs:2876-2879] |
-| `bots: setup-needs-tty: nothing changed` | Verb refusal (`channel setup` without `--check`), the host has no tty, so the pending commands print and nothing is written, the setup record included | - | 4 | No | [SOURCE: .skilled/bin/bots.cjs:2056] [SOURCE: .skilled/bin/bots.cjs:2065] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:75] |
-| `bots: setup-step-failed: <step>` with `: <detail>` when the step has one | The run's stop line, when a step failed or the record refused during the run. The entry of every step the run reached stays written | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:2075] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:410-413] |
-| `bots: setup-waiting: <step>` with `: <detail>` when the step has one | The run's stop line, when a step waits for the operator: a declined yes, an empty prompt or an expired code | - | 5 | No | [SOURCE: .skilled/bin/bots.cjs:2077] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:75] |
-| `setup-record-malformed` | Verb refusal from `--check` and from the no-tty plan, and a step that stops a run: the record does not parse, its `schemaVersion` is not `1` or its `scopes` is not an object | - | 4 outside a run, 1 as a failed step | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:133] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:167] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:169] [SOURCE: .skilled/bin/bots.cjs:2036-2037] |
+| `bots: child-write-refused: setup runs no write inside a bot run` | Verb refusal (`channel setup`), every form `--check` included, the bar reads the words before the parser does | - | 2 | No | [SOURCE: .skilled/bin/bots.cjs:1813] [SOURCE: .skilled/bin/bots.cjs:2102-2103] [SOURCE: .skilled/bin/bots.cjs:2904-2907] |
+| `bots: setup-needs-tty: nothing changed` | Verb refusal (`channel setup` without `--check`), the host has no tty, so the pending commands print and nothing is written, the setup record included | - | 4 | No | [SOURCE: .skilled/bin/bots.cjs:2062] [SOURCE: .skilled/bin/bots.cjs:2071] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:75] |
+| `bots: setup-step-failed: <step>` with `: <detail>` when the step has one | The run's stop line, when a step failed or the record refused during the run. The entry of every step the run reached stays written | - | 1 | No | [SOURCE: .skilled/bin/bots.cjs:2081] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:410-413] |
+| `bots: setup-waiting: <step>` with `: <detail>` when the step has one | The run's stop line, when a step waits for the operator: a declined yes, an empty prompt or an expired code | - | 5 | No | [SOURCE: .skilled/bin/bots.cjs:2083] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:75] |
+| `setup-record-malformed` | Verb refusal from `--check` and from the no-tty plan, and a step that stops a run: the record does not parse, its `schemaVersion` is not `1` or its `scopes` is not an object | - | 4 outside a run, 1 as a failed step | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:133] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:167] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:169] [SOURCE: .skilled/bin/bots.cjs:2042-2043] |
 | `setup-busy` | Verb refusal inside a run only: another setup holds `setup.lock` past the wait, so the run stops with `setup-step-failed` | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:215] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:330] |
 | `hostname-invalid` | Verb refusal on `--check` and on the no-tty plan, a `--hostname` that is no host name a fetch can parse. A run prints the same line and stops with `setup-step-failed` | - | 4 outside a run, 1 as a failed step | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1027] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1045-1050] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1091-1092] |
-| `tool-path-invalid` | Install refusal (`schedule install daemon:<channel>` and `schedule install tunnel:<channel>`), the host tool is neither on PATH nor given as an absolute executable path. A setup job step tests PATH itself first, so it fails the step instead | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1156] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:439-440] |
-| `tunnel-kind-invalid` | Install refusal (`schedule install tunnel:<channel>`), the record holds no tunnel spec or one that is neither `quick` nor a named tunnel, and the render refusal of that spec | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1166] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:559] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1316] |
-| `tunnel-name-invalid` | Render refusal, a named tunnel whose name is not `^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$`, which only a record can carry | - | 4 through `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:560] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:52] |
-| `daemon-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `daemon:<channel>` names a channel no daemon job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:171] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:197] |
-| `tunnel-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `tunnel:<channel>` names a channel no tunnel job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:185] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:198] |
+| `tool-path-invalid` | Install refusal (`schedule install daemon:<channel>` and `schedule install tunnel:<channel>`), the host tool is neither on PATH nor given as an absolute executable path. A setup job step tests PATH itself first, so it fails the step instead | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1169] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:439-440] |
+| `tunnel-kind-invalid` | Install refusal (`schedule install tunnel:<channel>`), the record holds no tunnel spec or one that is neither `quick` nor a named tunnel, and the render refusal of that spec | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1179] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:566] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1345] |
+| `tunnel-name-invalid` | Render refusal, a named tunnel whose name is not `^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$`, which only a record can carry | - | 4 through `bots schedule install` | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:567] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:52] |
+| `daemon-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `daemon:<channel>` names a channel no daemon job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:171] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:198] |
+| `tunnel-channel-invalid` | Verb refusal (`schedule install`, `schedule uninstall`), the id `tunnel:<channel>` names a channel no tunnel job serves | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:185] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:199] |
 
 ### 3.17 The event intake phase of the improvements build
 
@@ -332,18 +332,18 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. A start refusal 
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
-| `intake-body-too-large` | HTTP answer of `bots intake listen`, status 413, a body over 1048576 bytes | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:222] |
-| `intake-signature-invalid` | HTTP answer of `bots intake listen`, status 401 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:223] |
-| `intake-timestamp-stale` | HTTP answer of `bots intake listen`, status 401, `linear`'s signed `webhookTimestamp` more than 60 seconds from now, either way, or missing | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:234] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:201] |
-| `intake-body-invalid` | HTTP answer of `bots intake listen`, status 400 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:229] |
-| `intake-event-invalid` | HTTP answer of `bots intake listen`, status 400, no readable event name or event id | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:237] |
-| `intake-not-found` | HTTP answer of `bots intake listen`, status 404 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:382] |
-| `intake-method-not-allowed` | HTTP answer of `bots intake listen`, status 405 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:350] |
-| `intake-enqueue-failed` | HTTP answer of `bots intake listen`, status 500 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:275] |
-| `intake-listen-failed` | Verb refusal (`intake listen`), the port cannot be bound | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:393] |
-| `intake-provider-invalid` | Verb refusal (`schedule install intake:<provider>`), an intake id whose provider the intake does not serve, so its label `com.skilled.bots.<slug>.intake-<provider>` is never built | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:195] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:115] |
-| `intake-port-invalid` | Verb refusal (`schedule install`), a `--port` that is not a whole number from 1024 to 65535, or `--port` on an id that is not `intake:<provider>` or on another action. The installer refuses a port read from a record the same way | - | 2 from the parser, 4 from the installer | No | [SOURCE: .skilled/bin/bots.cjs:562] [SOURCE: .skilled/bin/bots.cjs:563] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1168] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1175] |
-| `intake-port-taken` | Verb refusal (`schedule install intake:<provider>`), another installed intake job in the same state root, of any identity, already holds the port, or the port is 8080 or 8787, which the Signal daemon and the WhatsApp listener bind. The detail names the job that holds it | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:882] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1177] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1180] |
+| `intake-body-too-large` | HTTP answer of `bots intake listen`, status 413, a body over 1048576 bytes | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:225] |
+| `intake-signature-invalid` | HTTP answer of `bots intake listen`, status 401 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:226] |
+| `intake-timestamp-stale` | HTTP answer of `bots intake listen`, status 401, `linear`'s signed `webhookTimestamp` more than 60 seconds from now, either way, or missing | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:237] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:201] |
+| `intake-body-invalid` | HTTP answer of `bots intake listen`, status 400 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:232] |
+| `intake-event-invalid` | HTTP answer of `bots intake listen`, status 400, no readable event name or event id | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:240] |
+| `intake-not-found` | HTTP answer of `bots intake listen`, status 404 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:385] |
+| `intake-method-not-allowed` | HTTP answer of `bots intake listen`, status 405 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:353] |
+| `intake-enqueue-failed` | HTTP answer of `bots intake listen`, status 500 | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:278] |
+| `intake-listen-failed` | Verb refusal (`intake listen`), the port cannot be bound | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:396] |
+| `intake-provider-invalid` | Verb refusal (`schedule install intake:<provider>`), an intake id whose provider the intake does not serve, so its label `com.skilled.bots.<slug>.intake-<provider>` is never built | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/label.ts:195] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:116] |
+| `intake-port-invalid` | Verb refusal (`schedule install`), a `--port` that is not a whole number from 1024 to 65535, or `--port` on an id that is not `intake:<provider>` or on another action. The installer refuses a port read from a record the same way | - | 2 from the parser, 4 from the installer | No | [SOURCE: .skilled/bin/bots.cjs:564] [SOURCE: .skilled/bin/bots.cjs:565] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1181] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1188] |
+| `intake-port-taken` | Verb refusal (`schedule install intake:<provider>`), another installed intake job in the same state root, of any identity, already holds the port, or the port is 8080 or 8787, which the Signal daemon and the WhatsApp listener bind. The detail names the job that holds it | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:895] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1190] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1193] |
 | `seen-prune-age-invalid` | A prune refusal the listener drops as it starts, an age that is not a positive whole number | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:294] |
 
 ### 3.18 The declared chain phase of the improvements build
@@ -385,7 +385,7 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Each answer refu
 | `grant-unknown` | Verb refusal (`grants revoke`), no grant has that id | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:522] |
 | `grant-unrevoked` | Verb refusal (`grants revoke`), the grant file could not be removed | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:523] |
 | `grants-unreadable` | Verb refusal (`grants list`), the grants folder exists but cannot be listed, so the list is not read as empty | - | 1 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:496] |
-| `bots: --expires needs --scope always` | Verb refusal (`answer`), only a standing grant has a length | - | 2 | No | [SOURCE: .skilled/bin/bots.cjs:331] |
+| `bots: --expires needs --scope always` | Verb refusal (`answer`), only a standing grant has a length | - | 2 | No | [SOURCE: .skilled/bin/bots.cjs:333] |
 | `skill-exists` | Verb refusal (`answer` on a `skill-proposal` item), the proposal's name already held a skill when it was proposed, and a confirm never replaces one (Q051) | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:636] |
 | `skill-target-unsafe` | Verb refusal (`answer` on a `skill-proposal` item), the skill folder or its `SKILL.md` is a symbolic link or not a plain folder or file | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:573-600] |
 | `proposal-draft-missing` | Verb refusal (`answer` on a `skill-proposal` item), the draft file is gone | - | 4 | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts:630] |
@@ -393,11 +393,24 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Each answer refu
 
 The confirm also refuses `skill-too-large`, `proposal-hidden-character` and `proposal-secret` before the answer is written, the names section 3.8 already gives the run and the propose step. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:326-328]
 
+### 3.21 The trigger extensions phase of the improvements build
+
+Only `cursor-unreadable` is a run refusal, so it alone joins `REFUSAL_CAUSES`. Cron starts alone now merge into one job, so `routine-starts-multiple-cron` of section 3.2 names two or more cron starts beside another start. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:106-108]
+
+| Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
+|------|-------|-------|------|------------------|--------|
+| `cursor-invalid` | Definition parse, a `cursor` key that is not true or false | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:377] |
+| `cursor-needs-cron` | Definition parse, `cursor: true` on a bot whose trigger is not a cron start, a routine whose cron start sits beside an event start included | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:381] |
+| `intake-poll-team-invalid` | Verb refusal (`schedule install`, `intake listen`), a `--team` that is not 1 to 20 digits, `--team` on any id but `intake:clickup` or any provider but clickup, a team read from a record that is not digits or an `intake:clickup` install with no team while a bot holds a cron start beside its clickup event start. A poll pass refuses a bad team the same way before any request | - | 2 from the parser, 4 from the installer | No | [SOURCE: .skilled/bin/bots.cjs:566] [SOURCE: .skilled/bin/bots.cjs:609] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1196] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1207] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:359] |
+| `intake-poll-failed` | A poll pass of the intake job, a provider answer that is not a success, a 429 past three retries, a body that does not parse or has another shape or a failed request. It carries no detail, so no provider text or token reaches a log. The intake job logs `bots: intake clickup poll refused intake-poll-failed`, keeps its cursor and arms the next slot | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:677] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:534] |
+| `cursor-unreadable` | Run refusal before dispatch, a bot with `cursor: true` whose cursor file exists but is not a version 1 cursor: a read error other than a missing file, a body that is not JSON or not an object, a `schemaVersion` other than 1 or no cursor value. The fire is refused and the file is left byte for byte, so a newer or damaged file is never replaced. A missing file is no cursor | `operator` | 4 | Yes | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:606] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:622] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:174] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1395] |
+| `intake-poll-cursor-unreadable` | A poll pass of the intake job whose ClickUp cursor file exists but is not a version 1 cursor. The pass sends no request, reads no token and leaves the file byte for byte. The intake job logs `bots: intake clickup poll refused intake-poll-cursor-unreadable` and arms the next slot. A missing file is a first pass | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:147] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:376] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:531] |
+
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET
 
-`REFUSAL_CAUSES` holds 37 causes today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:145-183] The packet added the twelve below and removed none, so the registry went from 25 to 37.
+`REFUSAL_CAUSES` holds 38 causes today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:149-188] The packet added the thirteen below and removed none, so the registry went from 25 to 38.
 
 | Cause | Phase | Class |
 |-------|-------|-------|
@@ -413,8 +426,9 @@ The confirm also refuses `skill-too-large`, `proposal-hidden-character` and `pro
 | `skills-over-budget` | 009 | `author` |
 | `skill-unreadable` | 009 | `environment` |
 | `skill-changed` | 009 | `operator` |
+| `cursor-unreadable` | 018.014 | `operator` |
 
-Every entry keeps the shape `{ reason, class }` the registry already types. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:183]
+Every entry keeps the shape `{ reason, class }` the registry already types. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:188]
 
 ---
 
@@ -422,13 +436,13 @@ Every entry keeps the shape `{ reason, class }` the registry already types. [SOU
 
 | Decision | Why |
 |----------|-----|
-| `routine-fatigued` is decided at the `disabled` check: when the `disabled` switch is set and the routine state file records `fatiguedAt`, the run is refused `routine-fatigued` instead of `disabled` | Fatigue sets the `disabled` switch, and the `disabled` check refuses before anything else could name fatigue [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1216-1218] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]. Without this the name 002 requires can never be recorded |
+| `routine-fatigued` is decided at the `disabled` check: when the `disabled` switch is set and the routine state file records `fatiguedAt`, the run is refused `routine-fatigued` instead of `disabled` | Fatigue sets the `disabled` switch, and the `disabled` check refuses before anything else could name fatigue [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1226-1228] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-006]. Without this the name 002 requires can never be recorded |
 | The `completed` switch refuses as `routine-completed`, class `null`, checked beside `disabled` | 002 adds the switch and reads it before the lease but names no cause for it [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
-| Definition parse names are details of `definition-malformed`, never registry entries | The runner already folds every parse refusal into that one cause [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1180] |
-| `memory-full` exits 4, not 1 | Exit 1 means a run failure or a caught throw [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:137] [SOURCE: .skilled/bin/bots.cjs:3176-3179], and the screen classes exit 1 as a throw. A full file is a runtime refusal |
+| Definition parse names are details of `definition-malformed`, never registry entries | The runner already folds every parse refusal into that one cause [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1188] |
+| `memory-full` exits 4, not 1 | Exit 1 means a run failure or a caught throw [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:141] [SOURCE: .skilled/bin/bots.cjs:3204-3207], and the screen classes exit 1 as a throw. A full file is a runtime refusal |
 | `memory-entry-too-long` exits 2 | The length is checked on the argument before any file is read, which is the usage layer |
 | `memory-entry-unknown` keeps the phase's exit 2 | A new verb may treat an entry id that names nothing as a bad argument. It does not reach the answer verb |
-| A non-`confirm` answer on a memory proposal is refused `review-answer-invalid` with exit 4 | Every `answerItem` refusal exits 4 and the screen depends on it [SOURCE: .skilled/bin/bots.cjs:820-822]. The phase names no reason and says exit 2 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-008] |
+| A non-`confirm` answer on a memory proposal is refused `review-answer-invalid` with exit 4 | Every `answerItem` refusal exits 4 and the screen depends on it [SOURCE: .skilled/bin/bots.cjs:826-828]. The phase names no reason and says exit 2 [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-008] |
 | An unsafe `--bot` id on `remember` is `bot-id-invalid`, exit 2 | The phase says "refused by name" and names none [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
 | `memory-proposal-secret` and `remember-type-invalid` are post-run causes: the run stays `completed`, no item is written and the cause is recorded on the run record beside `secret-in-output` | The child already ran, and 005 ends a proposing run `completed` [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-007] |
 | `action-kind-invalid` ends the run failed with class `author`, exit 1 | The item is not written [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, section "L2: EDGE CASES"], so the run cannot park. The bot author wrote the bad line |

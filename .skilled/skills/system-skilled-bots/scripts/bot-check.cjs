@@ -351,20 +351,25 @@ async function runCheck(checkoutRoot, options = {}) {
       }
     }
 
-    if (bot.trigger.kind === 'cron') {
-      const translation = runtime.translator.translateCron(bot.trigger.expression);
+    // Every cron start a routine holds fires the bot's one job, a poll start beside an event start included,
+    // so each is translated and the floor is read over their merged slots.
+    const expressions = runtime.routine.cronExpressions(bot.routine, bot.trigger);
+    if (expressions.length > 0) {
+      const quoted = expressions.map((expression) => `"${expression}"`).join(' and ');
+      const translation = expressions.length > 1
+        ? runtime.translator.translateCronStarts(expressions)
+        : runtime.translator.translateCron(expressions[0]);
       if (!translation.ok) {
-        fail(translation.reason, describe(`${shown}: "${bot.trigger.expression}"`, translation));
+        fail(translation.reason, describe(`${shown}: ${quoted}`, translation));
       } else {
         const shape = translation.value.kind === 'interval'
           ? `StartInterval ${translation.value.startInterval}`
           : `${translation.value.entries.length} calendar dictionaries`;
-        pass('schedule', `${shown}: "${bot.trigger.expression}" translates to ${shape}`);
-        // The floor binds every cron trigger, with or without a routine block.
-        const floor = runtime.routine.checkRoutineFloor(bot.trigger.expression, runtime.slotAccounting.schedulePeriodSeconds(translation.value, new Date()));
-        if (floor.ok) pass('routine-floor-15-minutes', `${shown}: "${bot.trigger.expression}" fires at most every 15 minutes`);
+        pass('schedule', `${shown}: ${quoted} translates to ${shape}`);
+        const floor = runtime.routine.checkStartsFloor(expressions, runtime.slotAccounting.schedulePeriodSeconds(translation.value, new Date()));
+        if (floor.ok) pass('routine-floor-15-minutes', `${shown}: ${quoted} ${expressions.length > 1 ? 'fire' : 'fires'} at most every 15 minutes`);
         else fail(floor.reason, `${shown}: ${floor.detail}`);
-        if (identity !== null && !runtime.label.RESERVED_BOT_IDS.includes(bot.id)) {
+        if (bot.trigger.kind === 'cron' && identity !== null && !runtime.label.RESERVED_BOT_IDS.includes(bot.id)) {
           const built = runtime.label.buildBotLabel(identity, bot.id, 0);
           if (built.ok) pass('label', `${shown}: ${built.value}`);
           else fail(`label.${built.reason}`, describe(shown, built));

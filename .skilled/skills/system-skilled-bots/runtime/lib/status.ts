@@ -26,7 +26,7 @@ import { join } from 'node:path';
 import { processAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
 import { buildActivity } from './activity.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
-import { translateCron } from './cron-translator.js';
+import { translateCronStarts } from './cron-translator.js';
 import { identityGuard, identityKey } from './identity.js';
 import { checkInstalls, checkInstallsFor, defaultSeams, isBotId, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
 import { printLabel, UNKNOWN } from './launchctl-print.js';
@@ -726,6 +726,16 @@ function nextIntervalFire(snapshot: IndexSnapshot, key: string, botId: string, s
 }
 
 /**
+ * Every cron start a record's schedule holds: the recorded list when it carries
+ * one, else the single expression a record written before the list reads as.
+ */
+function recordExpressions(schedule: { expression: string; expressions?: unknown }): string[] {
+  const listed = schedule.expressions;
+  if (Array.isArray(listed) && listed.length > 0 && listed.every((entry) => typeof entry === 'string')) return listed as string[];
+  return [schedule.expression];
+}
+
+/**
  * The next fire of every installed, unheld bot schedule of one identity. A
  * record that is not a bot, holds no schedule or is held draws no row, and so
  * does a schedule the translator refuses or the lister finds no slot for. The
@@ -745,7 +755,7 @@ function scheduleFiresFor(input: ActivityInput, identity: string, key: string, s
     const record = readInstallRecord(input.stateRoot, identity, name.slice(0, -'.json'.length));
     if (record === null) continue;
     if (record.agent !== 'bot' || record.schedule === null || record.hold !== null) continue;
-    const translation = translateCron(record.schedule.expression);
+    const translation = translateCronStarts(recordExpressions(record.schedule));
     if (!translation.ok) continue;
     const nextFire = translation.value.kind === 'interval'
       ? nextIntervalFire(snapshot, key, record.botId, translation.value.startInterval, now)
@@ -766,7 +776,8 @@ function scheduleFiresFor(input: ActivityInput, identity: string, key: string, s
  * The next fire of one bot's installed schedule, for the routines view. Only an installed bot job
  * with a schedule and no hold fires, so anything else, an event or queue start among them, has
  * no next fire and reads null rather than a guess. An interval schedule steps on from the last
- * fire, or from now when it never fired, until the instant is after now.
+ * fire, or from now when it never fired, until the instant is after now. A bot with several cron
+ * starts fires on their merged slots, so the next fire is the earliest of them.
  *
  * @param lastFireAt - The last scheduled fire, or null when the bot never fired.
  * @returns The next fire, or null.
@@ -776,7 +787,7 @@ export function routineNextFire(stateRoot: string, identity: string, botId: stri
   if (record === null || record.agent !== 'bot' || record.hold !== null) return null;
   const schedule: InstallRecord['schedule'] | undefined = record.schedule;
   if (schedule === null || schedule === undefined) return null;
-  const translation = translateCron(schedule.expression);
+  const translation = translateCronStarts(recordExpressions(schedule));
   if (!translation.ok) return null;
   if (translation.value.kind === 'calendar') return nextCalendarFire(translation.value, now);
   const step = translation.value.startInterval * 1000;

@@ -389,6 +389,9 @@ describe('apps child environment', () => {
     expect(() => runAuditedExecutorCommand({ ...base, dispatchEnv: { UTCP_CONFIG_FILE: '/run/utcp.json', PATH: '/tmp' }, dispatchEnvKeys: ['UTCP_CONFIG_FILE'] })).toThrow('dispatchEnv key PATH is not allowed for cli-codex');
     expect(() => runAuditedExecutorCommand({ ...base, dispatchEnv: { BOT_HOME: '/tmp' }, dispatchEnvKeys: ['BOT_HOME'] })).toThrow('caller-named key BOT_HOME is outside the bounded caller namespace');
     expect(() => runAuditedExecutorCommand({ ...base, dispatchEnv: { SKILLED_BOT_SECRET_lower: 'x' }, dispatchEnvKeys: ['SKILLED_BOT_SECRET_lower'] })).toThrow('outside the bounded caller namespace');
+    // The caller namespace admits the cursor key by name, never the whole bot prefix, so a caller cannot set the run marker the child-write bar reads.
+    expect(() => runAuditedExecutorCommand({ ...base, dispatchEnv: { SKILLED_BOT_RUN_ID: 'x' }, dispatchEnvKeys: ['SKILLED_BOT_RUN_ID'] })).toThrow('outside the bounded caller namespace');
+    expect(() => runAuditedExecutorCommand({ ...base, dispatchEnv: { SKILLED_BOT_CURSOR_X: 'x' }, dispatchEnvKeys: ['SKILLED_BOT_CURSOR_X'] })).toThrow('outside the bounded caller namespace');
   });
 });
 

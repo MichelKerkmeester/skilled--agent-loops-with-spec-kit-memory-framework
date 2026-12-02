@@ -76,7 +76,7 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every unit this child waits for by behaviour, `018.017` and `018.010`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
+- [x] T000 Confirm every unit this child waits for by behaviour, `018.017` and `018.010`, has merged into `system-skilled-bots`, list each parked task with the unit whose merge frees it, re-run the Measured Behavior checks of spec.md on the merged code, and write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, and each Measured Behavior check still shows the gap. If a check no longer shows it, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -84,13 +84,21 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T001 [W1] [P] The shared-key decision: which ClickUp field identifies one entry into a status, and whether the poll can rebuild 010's key (`$F/decision-record.md`). Verify: `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` (REQ-002).
-- [ ] T002 [W1] [P] `definition.ts`, `state-root.ts`, `runner.ts` cursor and tests (`$RT/lib/definition.ts`, `$RT/lib/state-root.ts`, `$RT/lib/runner.ts`, `$RT/tests/runner.vitest.ts`). Verify: `vt runner.vitest.ts WF-15` prints `1` (REQ-001).
-- [ ] T003 [W2] [P] `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts` (`$RT/lib/routine.ts`, `$RT/lib/cron-translator.ts`, `$RT/lib/slot-lister.ts`, `$RT/lib/slot-accounting.ts`, `$RT/tests/routine.vitest.ts`, `$RT/tests/cron-translator.vitest.ts`). Verify: `vt routine.vitest.ts IO-37` prints `1` (REQ-005).
-- [ ] T004 [W2] [P] `installer.ts` (`$RT/lib/installer.ts`, `$RT/tests/installer.vitest.ts`). Verify: `vt installer.vitest.ts IO-37` prints `1` (REQ-004).
-- [ ] T005 [W2] [P] `bot-check.cjs`, fixtures and template (`$SK/scripts/bot-check.cjs` and its fixtures, `$SK/assets/bot-template.txt`, `$RT/tests/bot-check.vitest.ts`). Verify: `vt bot-check.vitest.ts IO-37` prints `1` (REQ-004).
-- [ ] T006 [W3] [P] The reconcile leg in `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: `vt event-intake.vitest.ts WF-17` prints `1` (REQ-003).
-- [ ] T007 [W3] [P] The reconcile leg's tests and contracts (`$RT/tests/event-intake.vitest.ts`, `$P/contracts/records.md`). Verify: `vt event-intake.vitest.ts WF-17` prints `1`, and `rg -c -i 'cursor' $P/contracts/records.md` prints at least `1`.
+- [x] T001 [W1] [P] The shared-key decision: which ClickUp field identifies one entry into a status, and whether the poll can rebuild 010's key (`$F/decision-record.md`). Verify: `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` (REQ-002).
+- [x] T002 [W1] [P] `definition.ts`, `state-root.ts`, `runner.ts` cursor and tests (`$RT/lib/definition.ts`, `$RT/lib/state-root.ts`, `$RT/lib/runner.ts`, `$RT/tests/runner.vitest.ts`). Verify: `vt runner.vitest.ts WF-15` prints `1` (REQ-001).
+- [x] T003 [W2] [P] `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts` (`$RT/lib/routine.ts`, `$RT/lib/cron-translator.ts`, `$RT/lib/slot-lister.ts`, `$RT/lib/slot-accounting.ts`, `$RT/tests/routine.vitest.ts`, `$RT/tests/cron-translator.vitest.ts`). Verify: `vt routine.vitest.ts IO-37` prints `1` (REQ-005).
+- [x] T004 [W2] [P] `installer.ts` (`$RT/lib/installer.ts`, `$RT/tests/installer.vitest.ts`). Verify: `vt installer.vitest.ts IO-37` prints `1` (REQ-004).
+- [x] T005 [W2] [P] `bot-check.cjs`, fixtures and template (`$SK/scripts/bot-check.cjs` and its fixtures, `$SK/assets/bot-template.txt`, `$RT/tests/bot-check.vitest.ts`). Verify: `vt bot-check.vitest.ts IO-37` prints `1` (REQ-004).
+- [x] T006 [W3] [P] The reconcile leg in `event-intake.ts` (`$RT/lib/event-intake.ts`). Verify: `vt event-intake.vitest.ts WF-17` prints `1` (REQ-003).
+- [x] T007 [W3] [P] The reconcile leg's tests and contracts (`$RT/tests/event-intake.vitest.ts`, `$P/contracts/records.md`). Verify: `vt event-intake.vitest.ts WF-17` prints `1`, and `rg -c -i 'cursor' $P/contracts/records.md` prints at least `1`.
+- [x] T008 [W3] The ClickUp poll fetcher and its tests, operator decision 2026-12-01 (`$RT/lib/event-poll-clickup.ts`, `$RT/tests/event-poll-clickup.vitest.ts`). It runs inside the operator-side intake, reads the token by vault name, sends every request through an injected fetch and fails closed. Verify: `vt event-poll-clickup.vitest.ts WF-17` prints `1`.
+- [x] T009 [W3] The poll's cron wiring inside the intake job, operator decision 2026-12-01. Runs with T004 and the surface turn. Its brief holds these decided points:
+  - The ClickUp team id follows the per-install port pattern (Q052). `bots schedule install intake:clickup --team <digits>` records `team` in the install record, and a plain reinstall keeps it.
+  - The plist argv passes `--team <id>` to `bots intake listen`, and the intake job's process runs `pollClickUp` on the slots of the cron start that sits beside an event start. The token stays a vault name and never reaches argv, the plist, the install record, a log line or a refusal.
+  - A clickup install with no team while a bot holds a poll start is refused `intake-poll-team-invalid` at install. `--team` on any id other than `intake:clickup` is refused.
+  - The runner passes every cron expression of a bot to slot accounting, so a fire at a second start's slot is accounted on time.
+  - `$P/contracts/refusals.md` gets rows for `intake-poll-failed` and `intake-poll-team-invalid`, and the doc sync covers `--team` and the poll.
+  Verify: `vt event-poll-clickup.vitest.ts WF-17` and `vt installer.vitest.ts WF-17` each print `1`.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -98,11 +106,11 @@ BLOCKED with its output, holds the unit and stops the wave.
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trigger-extensions]` to `[built: trigger-extensions]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: trigger-extensions]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
-- [ ] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trigger-extensions]`. Verify: `ls $F/evidence/review.md` exits 0.
-- [ ] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
-- [ ] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] Z1 Vibe, 1 worker. Surface sync. Search every changed printed line, flag and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$RT/lib/README.md`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file. Verify: the playbook validator prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] Z5 Vibe, 1 worker, before Z2. Kept current. If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, moving each such tag from `[planned: trigger-extensions]` to `[built: trigger-extensions]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: trigger-extensions]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+- [x] Z2 Fable 5.2 medium, one pass. Read `git diff <Base>..HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. It also checks that Z5 moved every connection this child built to `[built: trigger-extensions]`. Verify: `ls $F/evidence/review.md` exits 0.
+- [x] Z3 Vibe, one worker per file group. One commit per finding, each with a test that fails when the fix is reverted. Fable medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [x] Z4 Orchestrator. Run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`. The 018 map row is the coordinator's to set at the merge.
 <!-- /ANCHOR:phase-3 -->
 
 ---

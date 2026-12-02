@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { INTAKE_PROVIDERS } from '../lib/event-adapters.js';
 import { DEFAULT_INTAKE_PORT } from '../lib/event-intake.js';
@@ -41,6 +41,8 @@ const {
       stderr: { write(text: string): void };
       signal: AbortSignal;
       port: number;
+      fetch?: (url: string, init: unknown) => Promise<unknown>;
+      setTimer?: (run: () => void, ms: number) => unknown;
     },
   ) => Promise<number>;
   DEFAULT_INTAKE_PORT: number;
@@ -256,4 +258,66 @@ describe('WF-09 bots intake listen', () => {
     expect(stderr).toContain('bots: secret-unknown');
     expect(stderr).not.toContain('listening on');
   }, 120_000);
+});
+
+// The team a clickup intake polls is the operator's to name, and only the two forms that
+// reach a clickup poll take it. Every refusal here runs before the runtime loads.
+describe('WF-17 the CLI takes the team the clickup intake polls', () => {
+  it('parses --team on the clickup install and listen forms', () => {
+    expect(parseArgs(['schedule', 'install', 'intake:clickup', '--team', '9001'])).toMatchObject({ verb: 'schedule', id: 'intake:clickup', options: { team: '9001' } });
+    expect(parseArgs(['intake', 'listen', 'clickup', '--team', '9001'])).toMatchObject({ verb: 'intake', args: ['listen', 'clickup'], options: { team: '9001' } });
+  });
+
+  it('refuses --team on any other id, on another provider and when it is not digits', () => {
+    const world = temporaryStateRoot();
+    const cases: Array<[string[], string]> = [
+      [['schedule', 'install', 'intake:linear', '--team', '9001'], 'bots: intake-poll-team-invalid: --team is taken only by schedule install intake:clickup'],
+      [['schedule', 'install', 'drain', '--team', '9001'], 'bots: intake-poll-team-invalid: --team is taken only by schedule install intake:clickup'],
+      [['schedule', 'uninstall', 'intake:clickup', '--team', '9001'], 'bots: intake-poll-team-invalid: --team is taken only by schedule install intake:clickup'],
+      [['schedule', 'install', 'intake:clickup', '--team', '12ab'], 'bots: intake-poll-team-invalid: --team takes a ClickUp team id of 1 to 20 digits'],
+      [['intake', 'listen', 'linear', '--team', '9001'], 'bots: intake-poll-team-invalid: --team is taken only by intake listen clickup'],
+      [['intake', 'listen', 'clickup', '--team', 'x'], 'bots: intake-poll-team-invalid: --team takes a ClickUp team id of 1 to 20 digits'],
+    ];
+    for (const [args, line] of cases) {
+      const run = runBots(world, args);
+      expect(run.status).toBe(2);
+      expect(run.stderr).toContain(line);
+    }
+  });
+
+  it('arms the poll beside the listener when the team is named, and never calls the fetch before a slot', async () => {
+    const world = temporaryStateRoot();
+    const stored = setSecret({ stateRoot: world.stateRoot, identity: world.identity, name: 'clickup-webhook', value: 'planted-cli-secret-9a1c', store: 'file', setBy: null });
+    expect(stored.ok).toBe(true);
+
+    let stderr = '';
+    const controller = new AbortController();
+    const timers: number[] = [];
+    const fetched: string[] = [];
+    const run = runIntakeVerb(['intake', 'listen', 'clickup', '--team', '9001', '--repo', world.checkoutRoot], {
+      env: world.env,
+      stderr: {
+        write: (text: string) => {
+          stderr += text;
+        },
+      },
+      signal: controller.signal,
+      port: 0,
+      fetch: async (url: string) => {
+        fetched.push(url);
+        throw new Error('no network in tests');
+      },
+      setTimer: (_run: () => void, ms: number) => {
+        timers.push(ms);
+        return timers.length;
+      },
+    });
+
+    await listeningPort(() => stderr);
+    await vi.waitFor(() => expect(stderr).toContain("bots: intake clickup polls team 9001 on each bot's poll start"));
+    controller.abort();
+    expect(await run).toBe(0);
+    expect(timers).toHaveLength(1);
+    expect(fetched).toEqual([]);
+  }, 60_000);
 });

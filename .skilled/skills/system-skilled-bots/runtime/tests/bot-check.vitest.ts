@@ -437,3 +437,50 @@ describe('WF-08 workflow invariants', () => {
     expect(SEEN_FOLDER_ADVISORY_LIMIT).toBe(5000);
   }, 60_000);
 });
+
+describe('IO-37 the checker accepts several cron starts', () => {
+  it('passes two cron starts and names both in the schedule line', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, `${one}\n    - {kind: cron, expression: "0 9 * * *"}`));
+    const result = run(repo);
+    expect(result.status).toBe(0);
+    expect(result.lines.filter((line) => line.startsWith('FAIL:'))).toEqual([]);
+    expect(result.lines.some((line) => line.startsWith('PASS: schedule: ') && line.includes('"15 */6 * * *" and "0 9 * * *"'))).toBe(true);
+  });
+
+  it('fails two starts whose merged slots come closer than 15 minutes', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, `${one}\n    - {kind: cron, expression: "20 */6 * * *"}`));
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('FAIL: routine-floor-15-minutes: '))).toBe(true);
+  });
+
+  it('fails a poll start under the floor as the intake does', () => {
+    const repo = copyFixture('routine-clean');
+    const digest = join(repo, 'bots', 'digest', 'BOT.md');
+    const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+    const poll = '    - {kind: event, source: clickup, events: [taskStatusUpdated]}\n    - {kind: cron, expression: "* * * * *"}';
+    writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, poll));
+    const result = run(repo);
+    expect(result.status).toBe(1);
+    expect(result.lines.some((line) => line.startsWith('FAIL: routine-floor-15-minutes: '))).toBe(true);
+  });
+
+  it('fails a cron start beside an event start of a source that has no poll', () => {
+    for (const source of ['github', 'linear']) {
+      const repo = copyFixture('routine-clean');
+      const digest = join(repo, 'bots', 'digest', 'BOT.md');
+      const one = '    - {kind: cron, expression: "15 */6 * * *"}';
+      const starts = `    - {kind: event, source: ${source}, events: [push]}\n    - {kind: cron, expression: "*/30 * * * *"}`;
+      writeFileSync(digest, readFileSync(digest, 'utf8').replace(one, starts));
+      const result = run(repo);
+      expect(result.status, source).toBe(1);
+      expect(result.lines.some((line) => line.startsWith('FAIL: ') && line.includes('routine-event-source-unknown')), source).toBe(true);
+    }
+  });
+});

@@ -13,15 +13,18 @@
 // appears in a log line or an answer.
 
 import { createServer } from 'node:http';
-import { readdirSync } from 'node:fs';
+import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { translateCronStarts } from './cron-translator.js';
 import { readDefinition } from './definition.js';
 import { adapterFor, checkTimestamp, readEventId, readEventName, timestampSignedSources, verifySignature } from './event-adapters.js';
 import { enqueueRequest, pruneSeenMarkers, queueContext, queueFolders } from './request-queue.js';
-import { buildRequest, eventMatchesStart, renderEventFields } from './request-record.js';
+import { buildRequest, deriveIdempotencyKey, eventDigest, eventMatchesStart, renderEventFields, seenMarkerText } from './request-record.js';
+import { checkStartsFloor, cronExpressions } from './routine.js';
 import { definitionPath } from './runner.js';
 import { resolveSecret } from './secrets.js';
+import { schedulePeriodSeconds } from './slot-accounting.js';
 import { isSafeSegment } from './state-root.js';
 import { readSwitch } from './switches.js';
 
@@ -274,7 +277,7 @@ export function handleIntakeEvent(context: IntakeContext, rawBody: Buffer, heade
     });
     if (!request.ok) return refusal(500, 'intake-enqueue-failed');
 
-    const sent = enqueueRequest(context.stateRoot, request.value);
+    const sent = enqueueStatusEntryOnce(context, bot.botId, payload, request.value);
     if (!sent.ok) return refusal(500, 'intake-enqueue-failed');
 
     results.push({ botId: bot.botId, outcome: sent.value.status, requestId: sent.value.requestId });
@@ -413,4 +416,315 @@ export async function startIntake(options: IntakeOptions): Promise<Result<Intake
     server.requestTimeout = 30_000;
     server.listen(options.port ?? DEFAULT_INTAKE_PORT, INTAKE_HOST);
   });
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. THE POLL LEG
+// ───────────────────────────────────────────────────────────────────
+
+/** The vault name the ClickUp API token is read under unless the operator names another. */
+export const DEFAULT_POLL_TOKEN_NAME = 'clickup-api';
+
+/** A task id a status entry may carry: 1 to 64 letters, digits, underscores or hyphens. */
+export const STATUS_TASK_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
+/** One entry into a status, as a poll of the provider finds it. */
+export interface StatusEntry {
+  /** The task that moved. */
+  taskId: string;
+  /** The status it entered. */
+  status: string;
+  /** When it entered that status, in UNIX milliseconds. */
+  enteredAt: number;
+}
+
+/** What the poll leg did with one entry for one bot. */
+export interface ReconcileResult {
+  /** The bot the entry matched. */
+  botId: string;
+  /** The shared status-entry id both legs build. */
+  eventId: string;
+  /** What the intake did with the entry for this bot. */
+  outcome: IntakeOutcome;
+  /** The request the entry became, or null when the bot took nothing. */
+  requestId: string | null;
+}
+
+/**
+ * The shared id of one entry into a status. Both legs build it from the task
+ * and the time it entered the status, because a poll returns no webhook id
+ * and no history item id.
+ *
+ * @param taskId - The task that moved, which must match `STATUS_TASK_ID_PATTERN`.
+ * @param enteredAt - When it entered the status, as UNIX milliseconds or as the provider's digit string.
+ * @returns The id, or null when either part is not one this module takes.
+ */
+export function statusEntryEventId(taskId: unknown, enteredAt: unknown): string | null {
+  if (typeof taskId !== 'string' || !STATUS_TASK_ID_PATTERN.test(taskId)) return null;
+  let ms: number;
+  if (typeof enteredAt === 'string') {
+    if (!/^\d{1,16}$/.test(enteredAt)) return null;
+    ms = Number(enteredAt);
+  } else if (typeof enteredAt === 'number' && Number.isSafeInteger(enteredAt) && enteredAt >= 0) {
+    ms = enteredAt;
+  } else {
+    return null;
+  }
+  return `status:${taskId}:${ms}`;
+}
+
+/** The status-entry id a webhook body carries, so the webhook leg claims the marker the poll leg later meets. */
+function webhookStatusEntryId(payload: Record<string, unknown>): string | null {
+  if (payload.event !== 'taskStatusUpdated') return null;
+  const first = Array.isArray(payload.history_items) ? payload.history_items[0] : undefined;
+  if (!isPlainObject(first)) return null;
+  if (first.field !== 'status') return null;
+  return statusEntryEventId(payload.task_id, first.date);
+}
+
+/**
+ * Enqueue one request, claiming the status-entry marker first when the event
+ * is one entry into a status.
+ *
+ * The status-entry marker is claimed before the request is enqueued and
+ * released again when the enqueue fails, so the provider's retry enqueues it,
+ * while a crash between the two still loses the event rather than running it
+ * twice.
+ *
+ * @param context - The provider's facts, the queue and the signing secret.
+ * @param botId - The bot the event matched, whose marker names the entry.
+ * @param payload - The event as the provider sent it.
+ * @param request - The request the event became.
+ * @returns `enqueued` with the inbox path, or `duplicate` naming the request already sent.
+ */
+function enqueueStatusEntryOnce(
+  context: IntakeContext,
+  botId: string,
+  payload: Record<string, unknown>,
+  request: Parameters<typeof enqueueRequest>[1],
+): ReturnType<typeof enqueueRequest> {
+  const entryId = context.adapter.provider === 'clickup' ? webhookStatusEntryId(payload) : null;
+  if (entryId === null) return enqueueRequest(context.stateRoot, request);
+
+  const key = deriveIdempotencyKey({ source: context.adapter.provider, eventId: entryId });
+  if (!key.ok) return key;
+
+  const folders = queueFolders(context.stateRoot, context.identity);
+  const markerPath = join(folders.seen, eventDigest(botId, key.value));
+  try {
+    writeFileSync(markerPath, seenMarkerText(request), { flag: 'wx', mode: 0o600 });
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'EEXIST') return { ok: true, value: { status: 'duplicate', requestId: request.id, path: null } };
+    return { ok: false, reason: 'seen-marker-failed', detail: typeof code === 'string' ? code : 'unknown error' };
+  }
+
+  // A marker left behind by a failed enqueue would answer the provider's retry as a duplicate and lose the event.
+  try {
+    const sent = enqueueRequest(context.stateRoot, request);
+    if (!sent.ok) rmSync(markerPath, { force: true });
+    return sent;
+  } catch (error: unknown) {
+    rmSync(markerPath, { force: true });
+    throw error;
+  }
+}
+
+/**
+ * Why a bot is left out of the poll, read the same way the poll reads it.
+ *
+ * A bot with no cron start never opted into the poll, so it is not a
+ * refusal. A definition that does not read is the same, since there is
+ * nothing to check.
+ *
+ * @param checkoutRoot - The checkout whose bot is read.
+ * @param botId - The folder name of the bot, which is its id.
+ * @param now - The clock the floor is measured around.
+ * @returns Undefined when the bot holds no cron start or does not read, null when its starts translate and keep the floor, else the reason it is left out.
+ */
+function pollFloorRefusal(checkoutRoot: string, botId: string, now: Date): string | null | undefined {
+  const definition = readDefinition(definitionPath(checkoutRoot, botId));
+  if (!definition.ok) return undefined;
+  const expressions = cronExpressions(definition.value.routine, definition.value.trigger);
+  if (expressions.length === 0) return undefined;
+  const translation = translateCronStarts(expressions);
+  if (!translation.ok) return translation.reason;
+  // The floor is read here as the checker reads it, so a poll start the checker refuses never polls.
+  const floor = checkStartsFloor(expressions, schedulePeriodSeconds(translation.value, now));
+  return floor.ok ? null : floor.reason;
+}
+
+/**
+ * The bots of one checkout that take this provider's events and hold a cron
+ * start, which is the bot's opt-in to the poll. A bot whose cron starts break
+ * the 15-minute floor is left out.
+ */
+function reconcilingBots(checkoutRoot: string, provider: IntakeProvider, now: Date = new Date()): ReturnType<typeof eventBots> {
+  return eventBots(checkoutRoot, provider).filter((bot) => pollFloorRefusal(checkoutRoot, bot.botId, now) === null);
+}
+
+/**
+ * Enqueue one request per bot for each status entry a poll found.
+ *
+ * The poll leg runs inside the operator-side intake and never in a bot or a
+ * precheck. Each entry is enqueued under the shared key, so its seen marker
+ * is the status-entry marker the webhook leg claims.
+ *
+ * @param context - The provider's facts, the queue and the clock, without a signing secret.
+ * @param entries - The status entries the poll found, in the order it found them.
+ * @returns One result per bot the entries reached, or a refusal when a request could not be built or enqueued.
+ */
+export function reconcileStatusEntries(
+  context: Omit<IntakeContext, 'secret'>,
+  entries: readonly StatusEntry[],
+): Result<ReconcileResult[]> {
+  const provider = context.adapter.provider;
+  if (provider !== 'clickup') return { ok: true, value: [] };
+
+  const bots = reconcilingBots(context.checkoutRoot, provider, context.now());
+  const results: ReconcileResult[] = [];
+
+  for (const entry of entries) {
+    const eventId = statusEntryEventId(entry.taskId, entry.enteredAt);
+    if (eventId === null) continue;
+    if (typeof entry.status !== 'string') continue;
+
+    const payload: Record<string, unknown> = {
+      event: 'taskStatusUpdated',
+      task_id: entry.taskId,
+      history_items: [{ field: 'status', date: eventId.slice(eventId.lastIndexOf(':') + 1), after: { status: entry.status } }],
+    };
+
+    for (const bot of bots) {
+      if (!eventMatchesStart(bot.trigger, 'taskStatusUpdated', payload)) continue;
+      if (readSwitch(context.stateRoot, context.identity, bot.botId, 'disabled') !== null) {
+        results.push({ botId: bot.botId, eventId, outcome: 'disabled', requestId: null });
+        continue;
+      }
+      if (readSwitch(context.stateRoot, context.identity, bot.botId, 'paused') !== null) {
+        results.push({ botId: bot.botId, eventId, outcome: 'paused', requestId: null });
+        continue;
+      }
+
+      const request = buildRequest({
+        kind: 'run',
+        workflowId: bot.botId,
+        prompt: renderEventFields(payload, context.adapter.promptFields),
+        source: provider,
+        eventId,
+        origin: `intake ${provider} reconcile taskStatusUpdated`,
+        target: { identity: context.identity, path: context.checkoutRoot },
+        now: context.now(),
+      });
+      if (!request.ok) return { ok: false, reason: 'intake-enqueue-failed' };
+
+      const sent = enqueueRequest(context.stateRoot, request.value);
+      if (!sent.ok) return { ok: false, reason: 'intake-enqueue-failed' };
+
+      results.push({ botId: bot.botId, eventId, outcome: sent.value.status, requestId: sent.value.requestId });
+    }
+  }
+
+  return { ok: true, value: results };
+}
+
+/** What a caller gives to run one poll. */
+export interface PollOptions {
+  /** The provider whose status entries are polled. */
+  provider: IntakeProvider;
+  /** The checkout whose bots the entries are filtered against. */
+  checkoutRoot: string;
+  /** The vault name of the API token, defaulting to `DEFAULT_POLL_TOKEN_NAME`. */
+  tokenName?: string;
+  /** The environment identity and the state root are read from, defaulting to the process's own. */
+  env?: NodeJS.ProcessEnv;
+  /** Where the token store reads from, defaulting to that environment. */
+  secretStore?: SecretStoreOptions;
+  /** The clock, defaulting to the system one. */
+  now?: () => Date;
+  /** Reads the status entries from the provider with the token. It is the one seam a provider call goes through, so the token never reaches a file, argv or a log. */
+  fetchEntries: (token: string) => Promise<StatusEntry[]>;
+}
+
+/**
+ * Poll one provider for the status entries it holds and reconcile them into
+ * the queue.
+ *
+ * The token is read from the vault by name and handed only to the fetch seam.
+ *
+ * @param options - The provider, the checkout, the token name and the overrides.
+ * @returns One result per bot the entries reached, or a refusal for a bad config, an unknown identity, an unreadable or empty token or a failed poll.
+ */
+export async function pollIntake(options: PollOptions): Promise<Result<ReconcileResult[]>> {
+  const env = options.env ?? process.env;
+  const now = options.now ?? (() => new Date());
+
+  const queue = queueContext(options.checkoutRoot, env);
+  if (!queue.ok) return queue;
+  const { identity, stateRoot } = queue.value;
+
+  const tokenName = options.tokenName ?? DEFAULT_POLL_TOKEN_NAME;
+  const token = resolveSecret(stateRoot, identity, tokenName, options.secretStore ?? { env });
+  if (!token.ok) return token;
+  // A value file emptied outside the vault's own set reads back empty, and an empty token would poll as nobody.
+  if (token.value.trim() === '') return { ok: false, reason: 'secret-empty', detail: `${tokenName} holds no value` };
+
+  let entries: StatusEntry[];
+  try {
+    entries = await options.fetchEntries(token.value);
+  } catch {
+    // A provider's own text could hold the token, so the refusal carries no detail.
+    return { ok: false, reason: 'intake-poll-failed' };
+  }
+
+  return reconcileStatusEntries(
+    { adapter: adapterFor(options.provider), checkoutRoot: options.checkoutRoot, identity, stateRoot, now },
+    entries,
+  );
+}
+
+/**
+ * The cron expressions of every bot that holds a cron start beside an event
+ * start of this provider. Those starts are when the intake polls the
+ * provider, and they never run a bot by themselves.
+ *
+ * @param checkoutRoot - The checkout whose bots are read.
+ * @param provider - The provider the event starts name.
+ * @param now - The clock the floor is measured around, defaulting to the system one.
+ * @returns The expressions, each once, sorted, and empty when no bot polls.
+ */
+export function pollStartExpressions(checkoutRoot: string, provider: IntakeProvider, now: Date = new Date()): string[] {
+  const expressions = new Set<string>();
+  for (const bot of reconcilingBots(checkoutRoot, provider, now)) {
+    const definition = readDefinition(definitionPath(checkoutRoot, bot.botId));
+    if (!definition.ok) continue;
+    for (const start of definition.value.routine?.starts ?? []) {
+      if (start.kind === 'cron') expressions.add(start.expression);
+    }
+  }
+  return [...expressions].sort();
+}
+
+/**
+ * The bots of one checkout that the poll leaves out, each with the reason
+ * it is left out. The skip itself is the same one the poll takes, so this
+ * reads it and never changes it.
+ *
+ * A bot whose cron starts do not translate is named by the translator's
+ * reason and a bot whose starts come under the floor is named by the floor's
+ * reason. A bot that holds no cron start is not left out, since it never
+ * opted into the poll.
+ *
+ * @param checkoutRoot - The checkout whose bots are read.
+ * @param provider - The provider the event starts name.
+ * @param now - The clock the floor is measured around, defaulting to the system one.
+ * @returns One entry per left-out bot, with its id and the reason, in the order the event bots are read.
+ */
+export function pollLeftOut(checkoutRoot: string, provider: IntakeProvider, now: Date = new Date()): Array<{ botId: string; reason: string }> {
+  const leftOut: Array<{ botId: string; reason: string }> = [];
+  for (const bot of eventBots(checkoutRoot, provider)) {
+    const refusal = pollFloorRefusal(checkoutRoot, bot.botId, now);
+    if (typeof refusal === 'string') leftOut.push({ botId: bot.botId, reason: refusal });
+  }
+  return leftOut;
 }
