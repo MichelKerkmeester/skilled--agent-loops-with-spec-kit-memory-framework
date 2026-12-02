@@ -10,7 +10,8 @@
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
-    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras"
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
   ],
   "manual": {
     "depends_on": [],
@@ -55,6 +56,7 @@
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/bin/bots.cjs",
+      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
       ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
@@ -62,8 +64,7 @@
       "002-status-signals/goal.md",
       "003-composer-editing/goal.md",
       "004-navigation-and-help/goal.md",
-      "005-rendering-and-theme/goal.md",
-      "006-history-and-search/goal.md"
+      "005-rendering-and-theme/goal.md"
     ],
     "entities": [
       {
@@ -130,6 +131,12 @@
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "cases.json",
+        "kind": "config",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
         "source": "derived"
       },
       {
@@ -203,27 +210,21 @@
         "kind": "proper_noun",
         "path": "goal.md",
         "source": "derived"
-      },
-      {
-        "name": "The Fable",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-02T05:03:02.336Z",
+    "last_save_at": "2026-12-02T09:38:33.426Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:52f30370ce615c4ec771964ada0872a2d47886adf544454da0c30f5f86b2cbae",
+    "source_fingerprint": "sha256:eba478221c48cbfc46ad3ab67d7eafea8a6b17c3657e85494987c584e3610539",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "95284e06f9c216b7ecbe485b2c2823b98dc0b4d4d3cecb4e073680e7dd5eae26"
+      "spec.md": "776a83e3567efd63b3eabba2a92c6bd130fc089eb0be6747ddeccff949e9691a"
     },
     "last_active_at": null
   }
