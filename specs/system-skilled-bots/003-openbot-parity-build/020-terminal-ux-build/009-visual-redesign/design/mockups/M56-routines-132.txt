@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                              
+──────────────────────────────┬───━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ 2 routines                                          N  nightly-report  daily 02:00                  
+                              │                                                                                                     
+  A  archive                  │   ✓ digest                              every 6h   the nightly report                               
+     Run ended 7d ago         │     tell · until the digest is sent                act · until the report is filed                  
+                              │     next in 2h · 3 Dec 00:15                                                                        
+  D  digest            7d ago │     enabled · last run completed                   next in 4h · 3 Dec 02:00                         
+     ● Which channel?         │                                                    last run failed 12h ago · 09:12                  
+                              │ ❯ ✗ nightly-report                   daily 02:00   last fire 02:00 · caught up · 1 slot missed      
+  H  hello             7d ago │     act · until the report is filed                enabled                                          
+     ● Ship the release?      │     next in 4h · 3 Dec 02:00                                                                        
+                              │     enabled · last run failed                                                                       
+▌ N  nightly-report           │                                                                                                     
+▌    ✗ Run failed 12h ago     │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+                              │                                                                                                     
+ Activity read 2m ago                                                                                                               
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page                                                                          
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                                                    
+cursor 0 0 0

@@ -50,8 +50,9 @@ An Orca path is relative to `specs/system-skilled-bots/context/orca-main`, the c
 | P6 | The key map is frozen. Every footer label, its line and its priority stay. A key change a phone needs is named for 020.001 in section 11 and is not made here. |
 | P7 | Nothing sits only in the top rows of a phone screen, because the soft keyboard hides them. What the operator acts on docks at the bottom. |
 | P8 | Bold has one job per line: the active tab, the selected row's name, a panel's title, an empty state's title. Metadata is one muted weight, joined by ` · `, never a column of labels. |
-| P9 | One rhythm: one blank line between turns, groups and parts, none inside them. When a list would not fit, the blank lines between its groups go first. |
-| P10 | One `❯` on the screen, at the place the keys act on. |
+| P9 | One rhythm: one blank line between turns, groups and parts, none inside them. A list that does not fit with all its blank lines keeps as many as fit, from the top, with one blank row left under the list. A list that does not fit without them draws none, nor the blank row under its caption. |
+| P10 | One bold `❯` on the screen, at the place the keys act on. A turn's own `❯` in Chat is muted on its band and is not a focus mark. A panel whose replies have no chosen one shows none. |
+| P11 | Times and values are for people. A time is relative first, then a short local date and time where the exact one matters: `18:15` for today, `25 Nov 21:12` for another day of this year, `25 Nov 2025 21:12` before that. A missing, empty or zero value draws nothing, so no line ends in a dash. No run id and no item id stands in resting text. |
 
 ---
 
@@ -60,11 +61,11 @@ An Orca path is relative to `specs/system-skilled-bots/context/orca-main`, the c
 | Role | Used for | 16-colour (SGR) | 256-colour | Truecolor | Contrast dark / light | Mono |
 |------|----------|-----------------|------------|-----------|-----------------------|------|
 | text | Row text, values, keys in the footer | terminal default (39) | default | default | terminal's own | unchanged |
-| muted | Captions, group headings, verbs, ages, field keys, rules, quiet and done states | default plus dim (39 with 2) | default plus dim | default plus dim | 3.83 / 3.02 as drawn, 4.22 / 3.78 for `#808080` | dim kept |
+| muted | Captions, group headings, verbs, ages, field keys, rules, quiet and done states | default plus dim (39 with 2) | 244 | `#808080` | 4.22 / 3.78 | dim kept |
 | accent | Focus mark, active tab underline, the rule above a panel | default, bold | default, bold | default, bold | terminal's own | bold kept |
 | attention | The needs-you dot `●` (Orca's question) | yellow (33), bold | 166 | `#ea580c` | 4.68 / 3.41 | bold kept |
 | working | The working marker `◑` | yellow (33) | 136 | `#be8104` | 5.03 / 3.18 | no colour |
-| done | The done marker `✓`, muted because no Orca green clears 3:1 on both backgrounds | default plus dim | default plus dim | default plus dim | as muted | dim kept |
+| done | The done marker `✓`, muted because no Orca green clears 3:1 on both backgrounds | default plus dim | 244 | `#808080` | as muted | dim kept |
 | error | The failed marker `✗` | red (31) | 160 | `#e40014` | 3.42 / 4.67 | no colour |
 
 - The question and failed hues are light-palette values of Orca's phone app, `agentQuestion` `#ea580c` and `statusRed` `#e40014` (mobile/src/theme/mobile-theme.ts:169 and 173). They are chosen because the dark-palette values `#f97316` and `#ff6568` (lines 73 and 79) fall under 3:1 on light, at 2.69 and 2.75.
@@ -73,7 +74,9 @@ An Orca path is relative to `specs/system-skilled-bots/context/orca-main`, the c
 - References: dark `#1e1e1e`, light `#fafafa`. On the phone's own default background `#1a1b26` (mobile/src/terminal/terminal-webview-html/theme.ts:4-10) question, working and failed measure 4.80, 5.15 and 3.51. Orca's terminal also enforces a floor of 3 on dark and 4.5 on light (src/shared/terminal-themes/terminal-contrast-correction.ts:5-6), so the light phone lifts `#ea580c` and `#be8104` by itself.
 - Tier rule, read once at start: `COLORTERM` of `truecolor` or `24bit` gives RGB, else a `TERM` holding `256color` gives the indexed values, else the 16-colour column. Orca sets `TERM=xterm-256color` and `COLORTERM=truecolor` (src/main/providers/local-pty/local-pty-spawn-environment.ts:64-65), so the phone gets RGB. 020.008's harness sets no `COLORTERM`, so its after shots show the indexed tier.
 - The initial tile is black on Orca's sky blue `#b3dbf4` (src/shared/bots/bot-avatar-color.ts:6), 16 on 153 in the indexed tier and `[H]` bold in the 16-colour, mono and ASCII tiers.
-- The band behind the operator's turn is a pair, text `#e6e6e6` and mark `#a8a8a8` on `#3a3a3a`, 254 and 248 on 237 in the indexed tier and no band in the 16-colour, mono and ASCII tiers, where `❯` alone marks the turn. The pair carries both colours, so it reads on dark and on light (M54, M55): text 9.1 and mark 4.8 on the band. Claude Code's own band is background 237 with text 231 (CC-01). It is the only background besides the tile. 005's `light` theme may give a lighter pair.
+- The band behind the operator's turn is a pair, text `#e6e6e6` and mark `#a8a8a8` on `#3a3a3a`, 254 and 248 on 237 in the indexed tier and no band in the 16-colour, mono and ASCII tiers, where `❯` alone marks the turn. Text 9.1 and mark 4.8 on the band. Claude Code's own band is background 237 with text 231 (CC-01). It is the only background besides the tile.
+- Muted was dim alone, which the images draw at 3.83 on dark and 3.02 on light. `#808080` (244, the grey of Claude Code's own rules, CC-09) lifts both, and measures 4.33 on the phone's `#1a1b26`. The best balance on both is `#7c7c7c` at 3.99 and 4.00, and 244 is taken because it is one value in both tiers. The 16-colour and mono tiers keep dim.
+- A band that is quiet on both backgrounds does not exist. The grey that is least loud on both, `#7c7c7c`, stands at 4:1 against each, where `#3a3a3a` stands at 1.47 on dark and 10.9 on light. The app does not know its background: `COLORTERM` and `TERM` do not say it, the operator's terminal sets no `COLORFGBG` (no hit in the Orca source at the pin) and an OSC 11 query is a new read with a reply that arrives among the keys. Dropping the band wherever the background is unknown would drop it on the operator's own dark terminal. So `system` keeps the dark pair, readable on light (M55), and the light pair waits for 020.005, whose `--theme light` is the first point at which the app is told. The light pair 005 takes is text `#1e1e1e` and mark `#636363` on `#dedede` (234, 241 and 253), at 12.4 and 4.5 on the band and 1.29 for the band on `#fafafa` (M58). T007 carries it to PD-5.
 - 005's `--theme` still varies the same `Colors` fields and this pair.
 
 ---
@@ -97,6 +100,8 @@ An Orca path is relative to `specs/system-skilled-bots/context/orca-main`, the c
 
 The shapes follow src/renderer/src/components/bots/items/BotItemStatusIcon.tsx:1-4: a dashed ring, a ring with its right half filled, an orange dot, a check and a slashed circle. Each glyph is one cell in the unicode-width table the crate uses. `•` stands in for Claude Code's `⏺`, which a phone may draw as an emoji of two cells. On the phone none of them is in a face Orca ships (mobile/src/terminal/fonts/terminal-font-face-css.mjs:21-39), so the system font draws them, and only a real phone shows how (task T021).
 
+In ASCII `>` stands for both `❯` and `→` and `+` for both `•` and `✓`. Place tells them apart: the focus mark and a turn's mark open a line, the arrow stands between two names, `•` opens a reply in Chat, and `✓` stands in a list's state column. `✓` never opens a reply.
+
 ---
 
 ## 5. FRAME GRAMMAR
@@ -115,9 +120,11 @@ Width classes:
 
 | Columns | Layout |
 |---------|--------|
-| 132 and up | Sidebar columns 1 to 29, divider column 31, main pane from 33 to `cols - 2`. List 48 wide, three blank columns, then the detail text to the pane's end. At 140: list 33 to 80 and detail 84 to 138. Chat: one column from 33 to 138, its text at most 100 wide |
+| 132 and up | Sidebar columns 1 to 29, divider column 31, main pane from 33 to `cols - 2`. List 48 wide, three blank columns, then the detail text to the pane's end. At 140: list 33 to 80 and detail 84 to 138. Chat: one column from 33 to 138, its text at most 100 wide. At 132: list 33 to 80 and detail 84 to 130, 47 wide (M56) |
 | 100 to 131 | No sidebar. List and detail text side by side on the three list tabs, with three blank columns between them: at 120 list 2 to 60 and detail 64 to 118, at 100 list 2 to 50 and detail 54 to 98 (M09, M31, M35). Chat is one column |
-| 24 to 99 | From 28 body rows four lines of detail under one rule, and a blank row, dock above the status row on the three list tabs. Below that, the list alone |
+| 24 to 99 | From 28 body rows four lines of detail under one rule, and a blank row, dock above the status row on the three list tabs. Below that, the list alone. The four lines are, on Activity, the bot with its state and age, the ask, its words, the actor and the date, on Inbox the bot with its words, the question, the expiry and `Enter answers it.`, and on Routines the bot with its start, what it does, the next fire and the last run. The rest of the facts need 100 columns or 004's `d` panel |
+
+A fact line wider than its column breaks at its last ` · ` that fits. The dot is dropped at the break and the next part starts at the column's left edge. A single part wider than the column wraps at a word. No fact line of the drawn frames breaks at 100, 120, 132 or 140 columns.
 
 ---
 
@@ -143,15 +150,17 @@ Width classes:
   2. A working row in the last good Activity read, only while that read is under 30 s old: `◑ Working`. The first line ends with `now`.
   3. A status word other than ok, held, never-run or completed: that word.
   4. No last run: `No run yet`.
-  5. A failed last run: `✗ Last run failed <age>`. A last run has failed when its exit class is `author`, `environment`, `hub` or `budget`, or `operator` with a reason other than `awaiting-decision`. Those five are every class a run can carry (runtime `lib/run-record.ts:52` in `.skilled/skills/system-skilled-bots/`), and a parked run is the one that carries a class without failing (`lib/activity.ts:146-152`).
-  6. Else `Last run ended <age>`, which covers a clean run, a run refused before it started and a parked run whose ask is answered.
+  5. A failed last run: `✗ Run failed <age>`. A last run has failed when its exit class is `author`, `environment`, `hub` or `budget`, or `operator` with a reason other than `awaiting-decision`. Those five are every class a run can carry (runtime `lib/run-record.ts:52` in `.skilled/skills/system-skilled-bots/`), and a parked run is the one that carries a class without failing (`lib/activity.ts:146-152`).
+  6. Else `Run ended <age>`, which covers a clean run, a run refused before it started and a parked run whose ask is answered. The line says `Run` and not `Last run`, because with a two-digit age the longer form is 30 columns and the sidebar holds 29.
 - Rules 5 and 6 give the age on the second line, and the first line ends empty. So an age at the end of the first line always belongs to an open item or to a bot at work.
 - **The limit outside Activity.** The app reads Activity only while the Activity tab is open (`refresh` in `src/state.rs`), and no row adds a read. Half a minute after the operator leaves Activity no sidebar line says a bot is working, even when one is. Every line then comes from the Inbox and status reads, which run on every tab, and rules 5 and 6 are worded in the past with their age, so no line is a claim about now that the app cannot hold. M02 to M06, M11, M12, M24, M26, M27 and M34 draw that state, M01 the fresh one.
-- The text beside the list is the selected row's bot page with no border: the tile, the name and the now line on one line, then the ask with its words, then the run facts as one muted block, then that bot's Activity and Upcoming rows from the Activity read already made.
+- The text beside the list is the selected row's bot page with no border: the tile, the name and the now line on one line, then the ask with its words, then the run facts as one muted block, then that bot's Activity and Upcoming rows from the Activity read already made. Each of the two has its muted heading with its count (`Activity 1`, `Upcoming 1`) and its rows two columns in, `✓ Done · 7d ago` and `↻ every 6h`. A heading without rows is not drawn.
+- The facts of an Activity row are two lines: `asked 7d ago · 25 Nov 21:12` on a needs-you row and the state word with its age and date on any other (`scheduled · 6d ago · 26 Nov 00:15 · every 6h`), then `by ada · skilled-scratch/hello`. An actor that is missing draws nothing.
+- Run ids and item ids leave the resting text. No action of the screen asks for one: the prompt answers the item it opened and the command menu names a bot. What a user would copy one for is the CLI (`bots answer <item-id>`, `bots skill propose <run-id>`), and it still shows there: `bots inbox` prints the item id on each line, `bots runs --json` and `bots activity --json` hold the run id and `bots chat <id> --transcript --json` the run of a reply. The one place the screen offers an action with a value in it, the `Re-run:` line of a failed answer, keeps its whole command. 004's `d` panel may hold the ids as its last quiet line.
 - The now line on Activity takes the first that applies: `● 1 needs you` or `● N need you` while the bot has an open Inbox item, `◑ Working` while sidebar rule 2 holds, the word of sidebar rule 3, `Idle` while the last good Activity read is under 30 s old, else the sidebar's own line. No frame draws `Idle`, because every selected bot in the set has an open item.
 - An empty, loading, error or filter-miss pane draws no detail. Its title is bold where the first row would stand and its sentence muted under it, with no glyph and no centring (CC-15). Below sidebar width the empty Activity tab draws the bots list under the sentence (OX-07) in the sidebar's own two-line form while every bot fits, else one line each without a tile, then `N more`.
 - Chat is one column at every width (section 10). From 80 columns and 20 body rows its transcript starts at the top of the pane with the composer at the bottom, which is how Claude Code's own screen stands (CC-15, live) and an ordinary top-anchored scroll container as in Orca (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59). It scrolls once the transcript is taller than the pane. Below that size it stays at the bottom, so the newest reply is above the keyboard on a phone (P7).
-- What the chat's side column held has one place each: bot, message count and file in the caption (file from 100 columns), the bot a message goes to in the composer's rule, the last reply's run in that reply's metadata line, the sending state in the working line, an unanswered turn in its own metadata (`no reply yet`), the open ask above the composer, the last run in the sidebar. `d` opens the same fields as a docked panel once 004 builds it, so nothing is lost at any width.
+- What the chat's side column held has one place each: bot, message count and file in the caption (file from 100 columns), the bot a message goes to in the composer's rule, the last reply's run in the CLI only (above), the sending state in the working line, an unanswered turn in its own metadata (`no reply yet`), the open ask above the composer, the last run in the sidebar. `d` opens the same fields as a docked panel once 004 builds it, so nothing is lost at any width.
 - First run is plain lines from the top left: title, the checks, the next command nested under its check with `⎿`, the app's line `bots setup sets up this repository and its first bot.` and the four tabs with what fills each one. Under 20 body rows the tab lines are dropped (M07).
 - Approval, question, command menu and help dock to the bottom of the main pane under one bold rule, as tall as their content, with a blank row under them from 20 body rows. The body behind them keeps its weight and loses its `❯` (P10).
 
@@ -192,7 +201,7 @@ Tried in mockups at 140: M01 with the sidebar, M33 without it.
 
 ### Change
 - Labels, lines and priority are unchanged. Both lines draw muted whole, one weight, as Claude Code's hint line does (CC-10). The key and its verb stay apart by their order and the ` · ` between pairs.
-- The banner joins the status row. Priority: 1 the exit hint, 2 a failure line with `✗` and its words in text, 3 a warning flag the top bar could not hold, 4 the slot of 002's toast, 5 the working text with the notice right-aligned. The working text reads `1 working · read 4s ago` while the last good Activity read is under 30 s old, else `Activity read 2m ago`, and nothing before the first read. It drops before the notice shortens. The notice reads `● 2 need you · Alt+2 → inbox` in Orca's words (`bots.panel.needYou`, src/shared/bots/bot-row-line.ts:214-218), its dot in the attention hue and its words in text. It shortens to `● 2 need you · Alt+2`, then `● 2 need you`. It is hidden on the Inbox tab, while a docked panel is open and wherever the sidebar is drawn, because the sidebar and the Inbox tab's count already say it.
+- The banner joins the status row. Priority: 1 the exit hint, 2 a failure line with `✗` and its words in text, 3 a warning flag the top bar could not hold, 4 the slot of 002's toast, 5 the working text with the notice right-aligned. The working text reads `1 working · read 4s ago` while the last good Activity read is under 30 s old, else, and with nothing working, `Activity read 2m ago`, and nothing before the first read. It drops before the notice shortens. The notice reads `● 2 need you · Alt+2 → inbox` in Orca's words (`bots.panel.needYou`, src/shared/bots/bot-row-line.ts:214-218), its dot in the attention hue and its words in text. It shortens to `● 2 need you · Alt+2`, then `● 2 need you`. It is hidden on the Inbox tab, while a docked panel is open and wherever the sidebar is drawn, because the sidebar and the Inbox tab's count already say it.
 - Fewer labels is OX-13, a key-map change. It waits for 020.001 and is not drawn here.
 
 ---
@@ -219,16 +228,16 @@ Tried in mockups at 140: M01 with the sidebar, M33 without it.
 | Screen | Change |
 |--------|--------|
 | Activity (M01, M09, M25, M35) | Caption in counts without the tab's name, `2 need you · 1 working · 1 failed`. Group headings muted. Row: focus, marker, bot, age at the right end, and the ask under a needs-you row. The detail text is the bot page (M25 shows upcoming work) |
-| Inbox (M02, M03) | Groups `Permission needed`, `Waiting for you` and `Expired`. The question is the row, its bot muted under it with no tile. Detail: the bot with `Wants your approval` or `Waiting for your answer`, the question bold, numbered options, the facts as one muted block, `Enter answers it.` (OX-01) |
-| Routines (M04) | Four lines per routine, the start at the first line's right end, the name bold only when selected. Detail: what it does in text, every other field in muted lines joined by ` · ` in the words of today |
-| Chat, operator turn (M05, M54) | `❯ ` and the text on the band, the band as wide as the text and one cell, further lines two columns in on a band of the longest line. `ada → hello · 21:02` muted two cells after it when it fits, else on the next line two columns in. `no reply yet` joins it as today. No right alignment, no bubble, no border (CC-01) |
-| Chat, reply (M05, M54) | `• ` and the text in the default colour, two column hang, at most 100 columns of text. One muted line under it, `hello · 21:03`, and the last reply adds its run id. `✗` in the failed hue for a text that begins `failed: ` and `●` for `needs you: `, as today. One blank line between turns (CC-02 to CC-05) |
+| Inbox (M02, M03) | Groups `Permission needed`, `Waiting for you` and `Expired`. The question is the row, its bot muted under it with no tile. Detail: the bot with `Wants your approval` or `Waiting for your answer`, the question bold, numbered options, `asked 7d ago · 25 Nov 21:12` and `expires in 20h · 3 Dec 18:00` as one muted block (`expired 6d ago` once it has passed), `Enter answers it.` (OX-01). The kind word draws only when it is neither a decision nor a choice, because the first line already says those. |
+| Routines (M04) | Four lines per routine, the start at the first line's right end, the name bold only when selected: `tell · until the digest is sent`, `next in 2h · 3 Dec 00:15` (`due 1d ago` once it has passed), `enabled · last run completed`. The condition draws without quotes in the list and in the detail. Detail: what it does in text, the condition line, then `next`, `last run` with its age and time, `last fire` with its slot and its lateness word and the switch, each muted. A streak of two or more reads `last 3 runs failed` in place of `last run failed`, a missed slot `1 slot missed`, a lateness word `on time`, `late` or `caught up`. Missed slots and the met condition draw only when they hold something. |
+| Chat, operator turn (M05, M54) | `❯ ` and the text on the band, the band as wide as the text and one cell, further lines two columns in on a band of the longest line. `ada → hello · 21:02` muted on the next line, two columns in, at every width. A turn of another day gives its date too (`25 Nov 21:02`), and the date is dropped when the line would not fit (M16). `no reply yet` joins it as today. Nothing floats beside the band. No right alignment, no bubble, no border (CC-01) |
+| Chat, reply (M05, M54) | `• ` and the text in the default colour, two column hang, at most 100 columns of text. One muted line under it, `hello · 21:03`, with no run id. `✗` in the failed hue for a text that begins `failed: ` and `●` for `needs you: `, as today. One blank line between turns (CC-02 to CC-05) |
 | Chat, lists and code (M54) | A list item and a code line hang under the reply's text column, code two columns further in with a blank line around it, no box and no fill. 005's TX-04 and TX-19 draw their styles inside these columns (CC-16) |
 | Chat, working (M26) | One line where the reply will stand: `◑` in the working hue and `hello is working… 0s` muted (CC-06) |
 | Chat, notices and errors | One muted line in the same column, the load error with `✗` and its words in text (CC-07) |
-| Composer (M05, M12, M19) | A muted rule, the line, a muted rule. The bot it goes to sits at the right end inside the top rule, `─ hello ──`. `❯ Enter to type` muted at rest. While typing `❯` is bold, the caret stands in the row and `Enter sends` is muted one cell after it. The hidden row counts of today sit inside the rules. Under 6 body rows the rules go (M16), in landscape too (M46) (CC-09) |
-| Folded ask (M05) | One line above the composer, `● hello asks: Ship the release? · Alt+2 → inbox`, kept from Orca (OX-12) |
-| Approval and question (M06, M24, M34) | Bold rule, then `Permission needed` or `Question` in bold with `hello · open · 7d ago` muted on the same line, a blank row, the question in text, a blank row, the numbered replies with `❯` and bold on the chosen one. The status line draws only when it says more than `ready`. The grant's confirming question and its facts stand under the replies (CC-11, CC-12). Under 6 body rows the rule, title and blank rows go (M30) |
+| Composer (M05, M12, M19) | A muted rule, the line, a muted rule. The bot it goes to sits at the right end inside the top rule, `─ hello ──`. `❯ Enter to type` muted at rest. While typing `❯` is bold, the caret stands in the row and `Enter sends` is muted one cell after it. The hidden row counts of today sit inside the rules. Under 8 body rows the composer is one bare row with no rules and no label, in landscape (M46) and at the floor (M16) (CC-09) |
+| Folded ask (M05) | One line above the composer, `● hello asks: Ship the release? · Alt+2 → inbox`, kept from Orca (OX-12). It draws from 28 body rows, on the phone in portrait too (M40, M52). Below that the status row's notice and the Inbox count say it (M19, M46) |
+| Approval and question (M06, M24, M34) | Bold rule, then `Permission needed` or `Question` in bold with `hello · 7d ago` muted on the same line (the state word draws only when it is not `open`) wherever they fit, at 44 columns too (M41, M53), a blank row, the question in text, a blank row, the numbered replies with `❯` and bold on the chosen one. The status line draws only when it says more than `ready`. The grant's confirming question and its facts stand under the replies (CC-11, CC-12). The grant's facts read `post · asks because of its kind` and its expiry is local, `until 22:20`. The panel opens with no chosen reply, as the app does today (section 11.3). A panel that does not fit drops its title first, and its facts then follow the question on one line (M47, seven body rows). Under 6 body rows the rule and the blank rows go as well (M30) |
 | Command menu (M13), help (M17) | The menu: bold rule, `Commands` with the count at the right, the filter line, entries in two columns. Help: bold rule, section names bold, keys in three plain columns of one weight (CC-13, CC-14) |
 | Empty (M08, M11, M27, M28) | Title and sentence where the first row would stand. `No items yet`, `Nothing needs you` (src/renderer/src/components/bots/items/BotItemsAllClear.tsx:15) |
 | First run (M07) | Title `Your AI teammate` (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57), then section 6's plain lines. M29 is the version 2 card with one mascot, declined by the operator and kept as a record |
@@ -278,7 +287,7 @@ Grids the design is drawn at, computed from those rules with a 7.8 by 15 pt cell
 
 - Portrait (M37 to M42): the top bar collapses, the list takes the body and four lines of the selected row dock under one rule above the status row. The approval docks at the bottom with each reply on its own row. Chat keeps its turns in the full width, the open ask and the composer at the bottom.
 - Portrait with the keyboard open (M49 to M53): the bottom 16 rows hold the selected row's detail, or the whole approval, or the composer with the open ask and the newest reply, and the status row and both footer rows. The tab bar is out of view, and the first line of the detail names the bot.
-- Landscape (M43 to M48): seven body rows, no detail, the composer in one row and the approval over the body.
+- Landscape (M43 to M48): seven body rows, no detail, the composer in one bare row (under 8 body rows) and the approval over the body without its title.
 - The app never learns that the keyboard opened, because no resize is sent. The design therefore does not react to it. It keeps what the operator acts on at the bottom at all times (P7).
 - A larger text size on the phone can ask for 20 to 23 columns, because Orca's floor is 20 (src/shared/terminal/viewport/terminal-viewport.ts:1) and the app's is 24 (`too_small` in `src/state.rs`). The screen then shows `Too small` until the text size is lowered.
 - A rotation or a reattach is a resize. ratatui clears and redraws the frame on a size change. VR-15's test pins it at 46x36 to 92x12 and back.
@@ -304,11 +313,12 @@ Grids the design is drawn at, computed from those rules with a 7.8 by 15 pt cell
 
 Every action the operator needs is within two taps except switching tabs, leaving the app (three, the guard against an accidental exit) and, seldom needed, help and commands. A reply by number takes three, and the same reply by arrows and `Enter` takes two or more. **Switching tabs on the phone stays slow, at 3 to 5 taps, until 020.001 lands its key change.** Today one setup step closes the first gap without a code change: add the text keys `[` and `]` under `Your keys`, then a switch is `More` and the key, two taps. The composer takes `[` as text, so there `Alt` digits as custom keys do the same.
 
-Named for 020.001, not made here. T007 carries the three items below and OX-13 into that child's spec:
+Named for 020.001, not made here. T007 carries the four items below and OX-13 into that child's spec:
 
 - A tab switch on `Tab` and `Shift+Tab` (or `→` and `←`) in the list contexts, so it is `More` and one key. `Tab` is free in the key map today.
 - Label priority at 46 columns: `Enter open` and `Enter type` are dropped before `[ ] cycle`, though Enter is the phone's main key. The labels `n deny` and `y approve once` are dropped while `t type` stays, so the replies must be read from the card.
 - In the composer a drag on the screen sends arrows, which walk the message history. A guard needs a key-map rule.
+- A prompt opens with no chosen reply: the list's cursor is none until the first arrow, and `Enter` does nothing before it (`overlay_view.cursor` in `src/state.rs`). Opening on the first reply, as Claude Code's list does, makes a first `Enter` approve and the first `↓` land on the second reply. That is a change of what two keys do, so 020.001 decides it and M06, M41, M47 and M53 draw the app's own state.
 
 ### 11.4 Mouse mode, weighed and left out
 
@@ -327,11 +337,11 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ • ⎿`,
 | No new dependency (PD-3) | Dim, bold and RGB colours are ratatui 0.30's. `Cargo.toml` does not change |
 | No key change | `keys.rs` is not edited. Labels, lines and priority stay |
 | No read the app does not make | The sidebar and the bot page read the status, Inbox and Activity payloads already fetched. `lastRun` is already in the status payload |
-| `NO_COLOR`, non-tty, `TERM=dumb` | P2. M14 |
+| `NO_COLOR`, non-tty, `TERM=dumb` | P2. M14, M57 |
 | `--ascii` | Every new glyph has a stand-in (section 4). M15 |
-| Widths 24, 46, 92, 100, 120, 140 and the 24x8 floor | Section 5. M09, M10, M16, M30, M35, M37 to M53 |
+| Widths 24, 46, 92, 100, 120, 132, 140 and the 24x8 floor | Section 5. M09, M10, M16, M30, M35, M37 to M53, M56 |
 | Dark and light contrast | Section 3, M18 |
-| Compatible with 005's `--theme` | The same `Colors` fields. 005's `light` must not put blue on a quiet state, nor magenta on `needs_you`, which would undo the orange dot. PD-5 gives both today and T007 carries the amendment |
+| Compatible with 005's `--theme` | The same `Colors` fields. 005's `light` must not put blue on a quiet state, nor magenta on `needs_you`, which would undo the orange dot. PD-5 gives both today and T007 carries the amendment. 005's `light` gives the operator's band its light pair (section 3) |
 | Licence | Orca is MIT, Copyright (c) 2026 Lovecast Inc., at the pin. A row that lifts a part needs the Orca section in `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, and VR-01, the first lifting row, writes it. Not lifted: the name Orca, its logo, third-party icons and fonts, vendored packages, and any surface that hands work from bot to bot or starts a run from the screen. Mascots: none is lifted, because the operator declined M29 on 2026-12-02 |
 
 ---
@@ -343,7 +353,7 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ • ⎿`,
 | 002 | TX-07 spinner, TX-08 toast, TX-23 non-tty | The frames replace `◑` in the marker column, the toast takes status priority 4, P2 covers a frame with no SGR |
 | 004 | TX-03 detail at any width | Where no detail is drawn `d` opens it as a docked panel, Chat included at every width, and where one is drawn, from 100 columns on a list tab, it does nothing. 004 and PD-6 say 120, so T007 carries the new wording |
 | 004 | TX-09, TX-14, TX-20 | Help rows and menu entries keep the key and verb styling |
-| 005 | TX-04, TX-17, TX-19 | Markdown renders inside the reply's text column, themes vary section 3 and the band pair |
+| 005 | TX-04, TX-17, TX-19 | Markdown renders inside the reply's text column, themes vary section 3 and the band pair, and `light` gives the band its light pair (M58) |
 | 006 | TX-16, TX-18, TX-22 | The search line uses the status row, the viewer the full body, the sticky row the muted style |
 | 007 | TX-06, TX-28 | The queued line and the file list sit above the composer, where the folded ask sits |
 
@@ -380,32 +390,38 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ • ⎿`,
 | DV-25 | No mascot. M29 is kept as a declined record | The operator answered "Leave it out (Recommended)" on 2026-12-02 (OX-20) |
 | DV-26 | Mockups render in the tier the build draws, RGB | The after set on the harness shows the indexed tier, which M32 shows |
 | DV-27 | Every image in SF Mono Medium 15 at line height 1, by a renderer this unit owns | The operator's terminal. 020.008's renderer and set stay valid |
-| DV-28 | The operator's band is a pair of colours, dropped below 256 colours | It must read on dark and light with no colour query |
-| DV-29 | `•` marks a finished reply, and the bot, time and run follow the text as one muted line | Claude Code's mark and its line after a turn (CC-02, CC-05). `●` is taken by needs you and `⏺` may be two cells wide |
+| DV-28 | The operator's band is a pair of colours, dropped below 256 colours | It must be readable on dark and light with no colour query |
+| DV-29 | `•` marks a finished reply, and the bot and time follow the text as one muted line | Claude Code's mark and its line after a turn (CC-02, CC-05). `●` is taken by needs you and `⏺` may be two cells wide |
 | DV-30 | Chat is one column at every width | Claude Code's conversation, and thirteen label rows beside it repeated the caption, the sidebar and the ask |
 | DV-31 | Rules only, no box | P5. Boxes of different widths were the first cause of the drawn-by-hand look |
 | DV-32 | Bold has one job per line | P8 |
-| DV-33 | One `❯` on the screen | P10, so the place the keys act on is never in doubt |
+| DV-33 | One bold `❯`, at the place the keys act on, and a muted one on a turn's band | P10, so the place the keys act on is never in doubt |
 | DV-34 | No caption repeats its tab's name | The active tab says it, and the 24x8 floor gains a list row |
-| DV-35 | Detail facts are muted lines joined by ` · `, not a label column | Claude Code's metadata (CC-05). Every value of today stays |
+| DV-35 | Detail facts are muted lines joined by ` · `, not a label column | Claude Code's metadata (CC-05). Values that are missing or zero draw nothing |
+| DV-36 | Times are relative first, then a short local date and time. The zone comes from `libc::localtime_r`, already a dependency, per instant | P11. The app draws UTC today and a raw ISO stamp is a machine value |
+| DV-37 | Run and item ids leave the resting text | No screen action needs one, and the CLI still prints them (section 6) |
+| DV-38 | Muted is `#808080` where the tier holds it | Secondary text rises from 3.02 to 3.78 on light and from 3.83 to 4.22 on dark |
+| DV-39 | The turn's facts stand under the turn at every width | Nothing floats beside the band |
+| DV-40 | The dark band pair stays in `system`, the light pair waits for 005 | Section 3 |
+| DV-41 | Blank rows between groups stay as far as they fit, from the top | A dropped blank row with empty rows under the list reads as a mistake |
 
 ---
 
 ## 15. MOCKUPS
 
-All 55 frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.ans`, `.txt` and `.png` through `render_sfmono.py`, and `compare.html` puts the app today on the left, the target in the middle and the matching Orca screen and the Claude Code shape in words on the right, with their sources. No screenshot of either is embedded. A frame's PNG is its columns times 18 by its rows times 36 pixels. The ages read 7d because the before set was taken that day. M29 is marked declined and M33 weighed. A phone frame at 46x16 shows the 16 rows left above the keyboard.
+All 58 frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.ans`, `.txt` and `.png` through `render_sfmono.py`, and `compare.html` puts the app today on the left, the target in the middle and the matching Orca screen and the Claude Code shape in words on the right, with their sources. No screenshot of either is embedded. A frame's PNG is its columns times 18 by its rows times 36 pixels. Ages are drawn at 2 December 21:20 with the zone UTC, so a chat clock matches its before shot. M34's grant and M26's newest turn are drawn from that hour. The fixtures' next fires, last runs and open expiries had passed by then. M04, M39, M45, M51 and M56 draw the routine times two days later, at the same clock time, and M02, M03, M31, M38 and M50 draw the expiry at 3 December 18:00. M56 gives the sidebar the routine's own last run, because the two fixtures disagree. M29 is marked declined and M33 weighed. A phone frame at 46x16 shows the 16 rows left above the keyboard. M55 shows the light terminal as this unit draws it and M58 the pair that waits for 005.
 
 | ID | Name | Size | Before | Shows |
 |----|------|------|--------|-------|
 | M01 | activity-rows | 140x40 | 05-activity-rows | Activity with rows at 140x40: the bots sidebar, the list with the ask under its row and the bot page of the selected row as plain text beside it, with no box. |
 | M02 | inbox-rows | 140x40 | 10-inbox-rows | Inbox with rows at 140x40: approvals first, then questions, then expired, with the whole question in the detail text and no tile in the rows. |
-| M03 | inbox-detail | 140x40 | 59-detail-wide | Inbox detail at 140x40: the choice item is selected, so the detail shows its numbered options in text and its fields as one muted block. |
-| M04 | routines-rows | 140x40 | 15-routines-rows | Routines with rows at 140x40: four lines a routine and the selected one as text, its schedule facts in one muted block in place of eleven label rows. |
-| M05 | chat-reply | 140x40 | 27-chat-rows | Chat with a reply at 140x40: one column. The operator turn is a band behind its text, the reply plain text after its mark, the metadata one muted line and the newest reply directly above the composer between its two rules. |
+| M03 | inbox-detail | 140x40 | 59-detail-wide | Inbox detail at 140x40: the choice item is selected, so the detail shows its numbered options in text, then when it was asked and when it expires. |
+| M04 | routines-rows | 140x40 | 15-routines-rows | Routines with rows at 140x40: four lines a routine and the selected one as text, its schedule facts in one muted block that leaves out every value that is missing or zero. |
+| M05 | chat-reply | 140x40 | 27-chat-rows | Chat with a reply at 140x40: one column. The operator turn is a band behind its text, the reply plain text after its mark, the facts of each turn one muted line under it, two columns in, and the composer between its two rules. |
 | M06 | overlay-approval | 140x40 | 40-overlay-approval | Approval at 140x40: a rule across the main pane, the title and its facts on one line, the question and the numbered replies under it. No box, and the body behind it keeps its own weight while its selection mark is gone, because the panel holds the keys. |
 | M07 | first-run | 140x40 | 16-first-run | First run at 140x40: plain lines from the top left, the next command under the line it belongs to and the four tabs with what fills each one. No card and no centring. |
 | M08 | activity-empty | 140x40 | 04-activity-empty | Empty Activity at 140x40: the bold title and two muted lines where the first row would stand, beside the sidebar that still names every bot. |
-| M09 | narrow-100 | 100x30 | 74-narrow | Activity at 100x30: no sidebar, the list in 49 columns and the bot page of the selected row as text beside it. |
+| M09 | narrow-100 | 100x30 | 74-narrow | Activity at 100x30: no sidebar, the list in 49 columns with as many blank rows between groups as fit, from the top, and the bot page of the selected row as text beside it. |
 | M10 | floor-24x8 | 24x8 | 77-tight-activity | The 24x8 floor: the top bar collapses to digits, two Activity rows and the ask of the selected one show, because no caption row repeats the tab name. |
 | M11 | inbox-empty | 140x40 | 09-inbox-empty | Empty Inbox at 140x40: the tab carries no count and the all clear line stands where the first row would. Activity is not the open tab, so every sidebar line is a last result with its age. |
 | M12 | chat-typing | 140x40 | 32-chat-typing | Chat while typing at 140x40: the composer mark bold, the caret in the empty row and the placeholder one cell after it. The rules do not change, so nothing jumps. |
@@ -421,7 +437,7 @@ All 55 frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.
 | M22 | stale | 140x40 | 03-activity-stale | Stale at 140x40: the stale word in bold in place of the counts, the rows kept and the failure line under them. |
 | M23 | loading | 140x40 | 01-activity-loading | Loading at 140x40: the loading line where the first row will stand and the command muted. No Activity read has landed yet, so the status row gives no working count and the sidebar no working line. |
 | M24 | overlay-selected | 140x40 | 41-overlay-question | Question overlay at 140x40: the first option is selected, so the only mark on the screen stands before it. |
-| M25 | bot-page | 140x40 | 05-activity-rows | The bot page of digest at 140x40: the Scheduled row selected in the list and digest marked in the sidebar. The detail gives its ask, its run facts in one muted block and its one upcoming routine. |
+| M25 | bot-page | 140x40 | 05-activity-rows | The bot page of digest at 140x40: the Scheduled row selected in the list and digest marked in the sidebar. The detail gives its ask, its run facts in one muted block and its upcoming routine under a heading. |
 | M26 | chat-working | 140x40 | 34-chat-working | Chat while a reply is working at 140x40: one working line where the reply will stand, with the bot, the word and the time. The composer stays open, so the footer drops Enter send while the reply is out. |
 | M27 | routines-empty | 140x40 | 14-routines-empty | Empty Routines at 140x40: the title and the two lines that say what a routine is, where the first row would stand. |
 | M28 | activity-empty-100 | 100x30 | none | Empty Activity at 100x30: the same lines and every bot of the compact bots block under them, since all four fit. |
@@ -433,17 +449,17 @@ All 55 frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.
 | M34 | overlay-grant | 140x40 | 47-overlay-grant-confirm | Grant confirmation at 140x40: the second reply is selected, the grant and the confirming question stand under the replies and the last line says that nothing is written yet. |
 | M35 | wide-120 | 120x40 | none | Activity at 120x40: no sidebar, the list at 59 columns and the detail text beside it, with the bot count at the right of the top bar. |
 | M36 | colour-16 | 140x40 | 05-activity-rows | Activity at 140x40 in the 16-colour look: the marks use yellow and red and the tile falls back to bold text. |
-| M37 | phone-activity | 46x36 | none | Phone portrait at 46x36: the list, then the selected row as four lines of text under one rule above the status row. |
+| M37 | phone-activity | 46x36 | none | Phone portrait at 46x36: the list with as many blank rows between groups as fit, from the top, then the selected row as four lines of text under one rule above the status row. |
 | M38 | phone-inbox | 46x36 | none | Phone portrait at 46x36: the Inbox with the selected ask repeated under the rule. |
 | M39 | phone-routines | 46x36 | none | Phone portrait at 46x36: the routines with the selected one under the rule. |
 | M40 | phone-chat | 46x36 | none | Phone portrait at 46x36: the conversation in the full width, the folded ask and the composer between its rules. |
-| M41 | phone-approval | 46x36 | none | Phone portrait at 46x36: the approval under one rule at the bottom, every reply on its own row. |
+| M41 | phone-approval | 46x36 | none | Phone portrait at 46x36: the approval under one rule at the bottom, its title and facts on one line and every reply on its own row. |
 | M42 | phone-empty | 46x36 | none | Phone portrait at 46x36: the empty Activity tab. |
 | M43 | phone-wide-activity | 92x12 | none | Phone landscape at 92x12: seven body rows and no detail. |
 | M44 | phone-wide-inbox | 92x12 | none | Phone landscape at 92x12: the Inbox without a detail. |
-| M45 | phone-wide-routines | 92x12 | none | Phone landscape at 92x12: the first routine in full and the second under it. |
-| M46 | phone-wide-chat | 92x12 | none | Phone landscape at 92x12: the newest turn and a composer of one row. |
-| M47 | phone-wide-approval | 92x12 | none | Phone landscape at 92x12: the approval with its question, its facts and every reply. |
+| M45 | phone-wide-routines | 92x12 | none | Phone landscape at 92x12: the first routine in full and two lines of the second under it. |
+| M46 | phone-wide-chat | 92x12 | none | Phone landscape at 92x12: the newest turn and, under 8 body rows, a composer of one bare row. |
+| M47 | phone-wide-approval | 92x12 | none | Phone landscape at 92x12: the approval drops its title before anything else, so its facts stand after the question and every reply shows. |
 | M48 | phone-wide-empty | 92x12 | none | Phone landscape at 92x12: the empty Activity tab. |
 | M49 | keyboard-activity | 46x16 | none | Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The selected row stays in view under its rule. |
 | M50 | keyboard-inbox | 46x16 | none | Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The selected ask stays in view under its rule. |
@@ -451,7 +467,10 @@ All 55 frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.
 | M52 | keyboard-chat | 46x16 | none | Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The composer, the folded ask and the newest reply stay in view. |
 | M53 | keyboard-approval | 46x16 | none | Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The question and every reply stay in view. |
 | M54 | chat-long | 140x40 | 27-chat-rows | A longer chat at 140x40: a list and a code line hang under the reply, a failed turn carries its mark and its word, and one blank line separates every turn. |
-| M55 | chat-light | 140x40 | 27-chat-rows | The same chat on a light terminal: the band carries its own pair of colours, so it reads on both backgrounds. |
+| M55 | chat-light | 140x40 | 27-chat-rows | The same chat on a light terminal as this unit draws it: the band keeps its dark pair, readable and loud, because the app cannot know the background. M58 shows the pair of 005. |
+| M56 | routines-132 | 132x40 | none | Routines at 132x40, the narrowest width with the sidebar: the list at 48 columns and the detail text at 47, with the routine that failed selected, so its missed slot shows. |
+| M57 | chat-mono | 140x40 | 27-chat-rows | Chat at 140x40 in the monochrome look: no band, so the muted mark alone opens an operator turn and the dot a reply, and every meaning still reads. |
+| M58 | chat-light-theme | 140x40 | 27-chat-rows | WAITS FOR 020.005: the same chat on a light terminal with the light pair the theme of 005 takes. This unit does not draw it, because the app cannot know the background until then. |
 
 ---
 
@@ -505,6 +524,27 @@ Read from the version 2 PNGs at real size before version 3 was drawn. "Cause" is
 | M43 to M48 | A box over a seven-row body | A rule and the replies |
 | M18, M14, M15, M32, M36 | The same as M01, in its tiers | The same fixes. M55 is added for the band on light |
 | All | Menlo in the images, where the operator's terminal draws SF Mono Medium | SF Mono Medium 15 at line height 1, rules drawn to the cell edge |
+
+Read again from the version 3 PNGs by its Fable review, and fixed in the same frames:
+
+| Frame | Cause in version 3 | Fix |
+|-------|--------------------|-----|
+| M01, M02, M04, M09, M31, M33, M35, M38, M39, M49 to M51 | ISO stamps, run ids and item ids in the detail text | P11, DV-36, DV-37 |
+| M04, M39, M45 | `until met -`, `streak 0`, `missed 0`, one condition quoted in the list and bare in the detail | Empty and zero values draw nothing, no quotes |
+| M01, M09, M25 | `✓ Done` and `↻ Every 6h` alone under the facts | A muted heading with its count |
+| M05, M12, M19, M26, M46, M54, M55 | Facts beside each band, at a different column on each turn | One line under the turn (DV-39) |
+| M09, M37 | No blank row between groups while rows stood empty under the list | DV-41 |
+| M05, M19, M40, M52, M54 | A run id on the last reply | DV-37 |
+| M06, M24, M34, M41, M47, M53 | `open` as a bare state word in the title's facts | Drawn only when it is not `open` |
+| M04, M39, M56 | `streak 1`, `missed 1`, `catch-up` | Words: `last 3 runs failed`, `1 slot missed`, `caught up` |
+| M37 to M39, M49 to M51 | No rule said which facts the four docked lines hold | Section 5 |
+| M07, M08, M28, M42, M48 | `0 working` in the status row | `Activity read 0s ago` |
+| M34 | `kind post · rung kind` and a UTC time | `post · asks because of its kind`, a local time |
+| M41, M53 | The title and its facts on two lines though they fit one | One line |
+| M45 | A blank row kept while the second routine was cut | The blank row goes first |
+| M01 and every sidebar | `Last run failed` overflows the sidebar with a two-digit age | `Run failed` |
+| M18, M55 | Secondary text at 3:1 on light | DV-38. The band on light waits for 005 (DV-40) |
+| M06, M41, M47, M53 | No chosen reply | Named for 020.001 (section 11.3) |
 
 Empty space that stays, with its reason: a 140x40 screen with four short messages or two routines has more rows than content. Claude Code's own screen leaves the same space between the text and the input (CC-15, live). No filler is drawn.
 

@@ -3,7 +3,7 @@
  Bots 4                       │ Loading activity…  bots activity --json                                                                     
                               │                                                                                                             
   A  archive                  │                                                                                                             
-     Last run ended 7d ago    │                                                                                                             
+     Run ended 7d ago         │                                                                                                             
                               │                                                                                                             
   D  digest            7d ago │                                                                                                             
      ● Which channel?         │                                                                                                             
@@ -12,7 +12,7 @@
      ● Ship the release?      │                                                                                                             
                               │                                                                                                             
   N  nightly-report           │                                                                                                             
-     ✗ Last run failed 7d ago │                                                                                                             
+     ✗ Run failed 7d ago      │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             

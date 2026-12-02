@@ -4,12 +4,12 @@
                                                                                                     
  Permission needed 1                                 Ship the release?                              
  ❯ ● Ship the release?                      7d ago                                                  
-     hello                                           decision · asked 7d ago                        
-                                                     2026-11-25T21:12:04Z                           
- Waiting for you 1                                   expires 2026-11-26T21:12:04Z                   
-   ● Which channel?                         7d ago   item 20261125T211204Z-7c1e9a40                 
+     hello                                           asked 7d ago · 25 Nov 21:12                    
+                                                     expires in 20h · 3 Dec 18:00                   
+ Waiting for you 1                                                                                  
+   ● Which channel?                         7d ago   Enter answers it.                              
      digest                                                                                         
-                                                     Enter answers it.                              
+                                                                                                    
  Expired 1                                                                                          
      Delete the old runs?                   7d ago                                                  
      archive                                                                                        

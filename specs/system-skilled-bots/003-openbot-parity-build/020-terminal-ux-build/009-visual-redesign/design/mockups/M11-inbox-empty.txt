@@ -3,16 +3,16 @@
  Bots 4                       │ Nothing needs you                                                                                           
                               │ A bot that needs an answer appears here.                                                                    
   A  archive                  │                                                                                                             
-     Last run ended 7d ago    │                                                                                                             
+     Run ended 7d ago         │                                                                                                             
                               │                                                                                                             
   D  digest                   │                                                                                                             
-     Last run ended 7d ago    │                                                                                                             
+     Run ended 7d ago         │                                                                                                             
                               │                                                                                                             
   H  hello                    │                                                                                                             
-     Last run ended 7d ago    │                                                                                                             
+     Run ended 7d ago         │                                                                                                             
                               │                                                                                                             
   N  nightly-report           │                                                                                                             
-     ✗ Last run failed 7d ago │                                                                                                             
+     ✗ Run failed 7d ago      │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             

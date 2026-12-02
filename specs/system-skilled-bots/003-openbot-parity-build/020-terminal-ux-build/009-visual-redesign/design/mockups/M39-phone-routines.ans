@@ -1,18 +1,16 @@
- [2m1[0m  [1m2[0m  [2m3 [0m[1mRoutines[0m  [2m4[0m                   [2m4 bots[0m 
-[2m──────[0m[1m━━━━━━━━━━━━[0m[2m────────────────────────────[0m
- [2m2 routines[0m                                   
+ [38;2;128;128;128m1[0m  [1m2[0m  [38;2;128;128;128m3 [0m[1mRoutines[0m  [38;2;128;128;128m4[0m                   [38;2;128;128;128m4 bots[0m 
+[38;2;128;128;128m──────[0m[1m━━━━━━━━━━━━[0m[38;2;128;128;128m────────────────────────────[0m
+ [38;2;128;128;128m2 routines[0m                                   
                                               
- [1m❯[0m [2m✓[0m [1mdigest[0m                          [2mevery 6h[0m 
-     [2mtell · until "the digest is sent"[0m        
-     [2mnext 2026-12-01T00:15:00Z[0m                
-     [2menabled · streak 0 · last completed[0m      
+ [1m❯[0m [38;2;128;128;128m✓[0m [1mdigest[0m                          [38;2;128;128;128mevery 6h[0m 
+     [38;2;128;128;128mtell · until the digest is sent[0m          
+     [38;2;128;128;128mnext in 2h · 3 Dec 00:15[0m                 
+     [38;2;128;128;128menabled · last run completed[0m             
                                               
-   [38;2;228;0;20m✗[0m nightly-report               [2mdaily 02:00[0m 
-     [2mact · until "the report is filed"[0m        
-     [2mnext 2026-12-01T02:00:00Z[0m                
-     [2menabled · streak 1 · last failed[0m         
-                                              
-                                              
+   [38;2;228;0;20m✗[0m nightly-report               [38;2;128;128;128mdaily 02:00[0m 
+     [38;2;128;128;128mact · until the report is filed[0m          
+     [38;2;128;128;128mnext in 4h · 3 Dec 02:00[0m                 
+     [38;2;128;128;128menabled · last run failed[0m                
                                               
                                               
                                               
@@ -25,12 +23,14 @@
                                               
                                               
                                               
- [2m────────────────────────────────────────────[0m 
- [1mdigest[0m[2m  every 6h[0m                             
+                                              
+                                              
+ [38;2;128;128;128m────────────────────────────────────────────[0m 
+ [1mdigest[0m[38;2;128;128;128m  every 6h[0m                             
  the morning digest                           
- [2mnext 2026-12-01T00:15:00Z[0m                    
- [2mlast run 20261130T181500Z-digest[0m             
+ [38;2;128;128;128mnext in 2h · 3 Dec 00:15[0m                     
+ [38;2;128;128;128mlast run completed 3h ago · 18:15[0m            
                                               
-                 [38;2;234;88;12m● [0m2 need you[2m · Alt+2 → inbox[0m 
- [2mAlt+1..4 tabs · [ ] cycle · ↑↓ jk select[0m     
- [2m? help · Ctrl+C exit · Ctrl+D exit[0m           
+                 [38;2;234;88;12m● [0m2 need you[38;2;128;128;128m · Alt+2 → inbox[0m 
+ [38;2;128;128;128mAlt+1..4 tabs · [ ] cycle · ↑↓ jk select[0m     
+ [38;2;128;128;128m? help · Ctrl+C exit · Ctrl+D exit[0m           

@@ -51,7 +51,7 @@ _memory:
 
 The design phase, Phase 1a, writes `design/visual-spec.md`, the mockups and `compare.html`, and stops at HANDOFF DESIGN for the Fable review and the operator's approval. Version 2 of the design moves the look toward Orca and draws the Orca mobile app's terminal, and it wrote 53 mockups, M01 to M53. Nothing in the crate changes before the approval line reads Met.
 
-Version 3 answers the operator's words, "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded", and moves the type and the conversation text toward Claude Code. It wrote 55 mockups, M01 to M55, drawn by `design/mockups/render_sfmono.py` in SF Mono Medium 15.
+Version 3 answers the operator's words, "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded", and moves the type and the conversation text toward Claude Code. It now holds 58 mockups, M01 to M58, drawn by `design/mockups/render_sfmono.py` in SF Mono Medium 15.
 
 ### Gates
 
@@ -75,12 +75,14 @@ T018 check, version 3: every after frame was drawn by render_sfmono.py in SF Mon
 
 T017 check: one Claude Code window was opened in a private tmux server. The brief said to send no message. The keys meant to clear its input failed once, so the text `//model` was sent as one message by mistake and one short reply came back. The input was checked to be empty before every later key. The window was ended by its pid.
 
+T022 check, version 3 review round 1: the Fable review of version 3 returned REVISE with 3 P1 and 13 P2. Each was confirmed against the frames, the crate or the Orca fixture before its fix. All 58 frames were rendered again and the changed PNGs were looked at.
+
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` | Planned | The design, ending with the approval record |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M55-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Planned | The 55 mockups and the before and after page |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M58-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Planned | The 58 mockups and the before and after page |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/render_sfmono.py` | Planned | The renderer that draws every frame in SF Mono Medium 15 |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` | Planned | The Fable 5.2 medium review rows |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md`, `goal.md` and `002-status-signals/spec.md` | Planned | Phase map row 9, nine children, PD-1 order, shared-files rows, objective, 002's wait |
@@ -138,9 +140,9 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 |-------|--------|
 | C1, REQ-015: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` | Run at each design handoff (Z1) and it passed. The closing run waits for Z4, because the acceptance rows read `Unmet` until then. |
 | C2, REQ-006: `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Not run. The line reads `\| **Approved** \| Pending \|` until the operator answers. |
-| C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `55` | Not run. The gate runs at Z4. |
+| C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `58` | Not run. The gate runs at Z4. |
 | C4, REQ-008: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Not run. No `vr_` test exists, because Phase 3 has not opened. |
-| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Not run. The version 1 and version 2 design rows read `pass`, and no build review exists before Phase 3. |
+| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Not run. The version 1 and version 2 design rows read `pass`, and no build review exists before Phase 3. |
 | C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Not run. The after set is taken at VR-13. |
 | C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` today. |
 | C8, REQ-019: `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Not run. The phone after set is taken at VR-17. |
@@ -158,6 +160,7 @@ Nothing has run to a close, so every row but C1 reads Not run. Every command run
 1. **The before PNGs are copies.** The before PNGs in `design/mockups/before/` are copies of 020.008's before set, retaken at the merge `5fef2225ede`, so `compare.html` opens from its own folder.
 2. **The operator's approval is the gate.** Phase 3 opens only when the last line of `design/visual-spec.md` reads `| **Approved** | Met |`, so no crate file moves until the operator answers through AskUserQuestion.
 3. **The phone cell size and glyph drawing are unproven until T021.** The 46x36 and 92x12 grids come from a 7.8 by 15 pt cell, and no face Orca ships holds `● ◑ ◌ ⊘ ❯ ▌ • ⎿`, so only a real phone shows how they draw.
+4. **The screenshots sit under `assets`.** The operator named `screenshots/terminal-screen/` in the skill folder. The set is at `assets/screenshots/terminal-screen/`, because the skill checker allows `assets` and not a root `screenshots` folder.
 <!-- /ANCHOR:limitations -->
 
 ---

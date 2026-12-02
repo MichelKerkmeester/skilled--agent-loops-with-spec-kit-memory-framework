@@ -1,0 +1,40 @@
+ [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox[0m (2)   [2m3 Routines[0m   [2m4 [0m[1mChat[0m                                                                                      
+[2m──────────────────────────────┬────────────────[0m[1m━━━━━━━━[0m[2m─────────────────────────────────────────────────────────────────────────────────────[0m
+ [2mBots 4[0m                       [2m│[0m [2mhello · 4 messages · conversations/hello.jsonl[0m                                                              
+                              [2m│[0m                                                                                                             
+ [1m[A][0m archive                  [2m│[0m [2m❯[0m what changed on main since yesterday?                                                                     
+     [2mRun ended 7d ago[0m         [2m│[0m [2m  ada → hello · 25 Nov 21:02[0m                                                                                
+                              [2m│[0m                                                                                                             
+ [1m[D][0m digest            [2m7d ago[0m [2m│[0m • Three merges: the lint fix, the changelog and the CI cache bump.                                          
+     [1m●[0m[2m Which channel?[0m         [2m│[0m [2m  hello · 25 Nov 21:03[0m                                                                                      
+                              [2m│[0m                                                                                                             
+[1m▌[0m[1m[H][0m [1mhello[0m             [2m7d ago[0m [2m│[0m [2m❯[0m @digest summarize the open review threads                                                                 
+[1m▌[0m    [1m●[0m[2m Ship the release?[0m      [2m│[0m [2m  ada → digest · 25 Nov 21:04[0m                                                                               
+                              [2m│[0m                                                                                                             
+ [1m[N][0m nightly-report           [2m│[0m • Two threads wait on you: the release notes and the cache key.                                             
+     ✗[2m Run failed 7d ago[0m      [2m│[0m [2m  digest · 25 Nov 21:04[0m                                                                                     
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m [1m●[0m [2mhello asks: [0mShip the release?[2m · Alt+2 → inbox[0m                                                             
+                              [2m│[0m [2m────────────────────────────────────────────────────────────────────────────────────────────────── hello ──[0m 
+                              [2m│[0m [2m❯[0m [2mEnter to type[0m                                                                                             
+                              [2m│[0m [2m───────────────────────────────────────────────────────────────────────────────────────────────────────────[0m 
+ [2mActivity read 2m ago[0m                                                                                                                       
+ [2mAlt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type[0m                                                                        
+ [2m/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit[0m                                                                                    

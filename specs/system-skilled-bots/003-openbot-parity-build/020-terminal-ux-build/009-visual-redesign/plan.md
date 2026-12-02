@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 9: visual-redesign"
-description: "Plans the visual redesign of the bots-ui terminal app: the design and its 55 mockups rendered by render_sfmono.py first, the operator's approval, the parent amendments after 020.008 merged, then eighteen build rows in one crate slot, toward Orca in its sidebar, states and colours and toward Claude Code in conversation text."
+description: "Plans the visual redesign of the bots-ui terminal app: the design and its 58 mockups rendered by render_sfmono.py first, the operator's approval, the parent amendments after 020.008 merged, then eighteen build rows in one crate slot, toward Orca in its sidebar, states and colours and toward Claude Code in conversation text."
 trigger_phrases:
   - "visual redesign plan"
   - "phase 20 visual redesign plan"
@@ -27,9 +27,9 @@ contextType: "general"
 | **Testing** | The `vr_NN_` frame tests, the existing frame snapshot tests, `validate.sh --strict` and the Fable review |
 
 ### Overview
-This child redesigns the look of the bots-ui terminal app in the four areas the operator named, toward Orca in its sidebar, states and colours and toward Claude Code in conversation text, and for the Orca mobile app's terminal. It designs first, renders the 55 mockups beside the before set, puts them to the operator, and only then builds. The build is eighteen rows, one crate unit at a time, and no row changes a key, a behaviour or a dependency.
+This child redesigns the look of the bots-ui terminal app in the four areas the operator named, toward Orca in its sidebar, states and colours and toward Claude Code in conversation text, and for the Orca mobile app's terminal. It designs first, renders the 58 mockups beside the before set, puts them to the operator, and only then builds. The build is eighteen rows, one crate unit at a time, and no row changes a key, a behaviour or a dependency.
 
-The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.html` pairing 55 targets with their before shots and the matching Orca screen in words, a `vr_NN_` test for each of VR-01 to VR-10 and VR-14 to VR-16, the frame documents matching their packet copies, and `validate.sh --strict` printing `RESULT: PASSED`.
+The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.html` pairing 58 targets with their before shots and the matching Orca screen in words, a `vr_NN_` test for each of VR-01 to VR-10 and VR-14 to VR-16, the frame documents matching their packet copies, and `validate.sh --strict` printing `RESULT: PASSED`.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -40,7 +40,7 @@ The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.h
 ### Definition of Ready
 - [ ] 020.008 is merged, so its before set is readable: `ls $F/../008-screen-captures/captures/before/emulated/*.png | wc -l` prints `87`
 - [ ] `Base: 5642c84f779` is written under `### Gates` in `implementation-summary.md`
-- [ ] The design sheet's decisions are recorded: `rg -c '^\| DV-[0-9]{2} \|' $F/design/visual-spec.md` prints `35`
+- [ ] The design sheet's decisions are recorded: `rg -c '^\| DV-[0-9]{2} \|' $F/design/visual-spec.md` prints `41`
 - [ ] For Phase 3 only: the last line of `design/visual-spec.md` reads `| **Approved** | Met |`, and 019.003 is closed as a whole unit or released by a PD-15 escape clause
 
 ### Definition of Done
@@ -57,10 +57,10 @@ The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.h
 The look lives in `theme.rs` (roles and glyphs) and the `view/` modules
 
 ### Key Components
-- **`design/visual-spec.md`**: the design. It holds the palette roles, the glyphs, the frame grammar, the four areas each with a Current, a Target and a Change section, DV-01 to DV-35, and the approval record whose last line reads `| **Approved** | Pending |` until the coordinator sets `Met`
-- **`design/mockups/frames.md`**: the 55 tagged target frames, M01 to M55, each at its size and each naming its before shot or `none`. M29 is declined and M33 weighed
+- **`design/visual-spec.md`**: the design. It holds the palette roles, the glyphs, the frame grammar, the four areas each with a Current, a Target and a Change section, DV-01 to DV-41, and the approval record whose last line reads `| **Approved** | Pending |` until the coordinator sets `Met`
+- **`design/mockups/frames.md`**: the 58 tagged target frames, M01 to M58, each at its size and each naming its before shot or `none`. M29 is declined and M33 weighed
 - **`design/mockups/build.py`**: the Python 3 build script. It turns each frame into `.ans`, `.txt` and `.png` through this unit's `render_sfmono.py`, and writes `compare.html`
-- **`design/mockups/compare.html`**: the approval page. Each of the 55 targets sits between its before shot on the left and the matching Orca screen in words with its source path on the right, and the after shot joins at VR-13. The Claude Code shape in words stands under it. No screenshot of either is embedded
+- **`design/mockups/compare.html`**: the approval page. Each of the 58 targets sits between its before shot on the left and the matching Orca screen in words with its source path on the right, and the after shot joins at VR-13. The Claude Code shape in words stands under it. No screenshot of either is embedded
 - **`src/theme.rs`**: the colour roles and the glyphs. `Theme::muted()` and `Theme::state_style()` carry the quiet states, and the focus mark `❯`, `━` and the `┬` junction carry the framing with ASCII stand-ins
 - **The `view/` modules**: `mod.rs`, `header.rs`, `tabs.rs`, `banner.rs`, `footer.rs`, `panes.rs` and `overlay.rs`. They draw the five chrome rows, the list panes, the detail text, the chat headers, the composer rules and the docked panels
 - **The three geometry numbers in `src/state.rs`**: body rows, composer width and panel room. `state.rs` mirrors them and the view owns them
@@ -97,7 +97,7 @@ This child changes how the screen draws and nothing else, so the surfaces here a
 Required inventories:
 - Same-class producers: `rg -n 'Theme::muted|Theme::state_style' $CR/src` names every call site the role change reaches, and `rg -n '❯|━' $CR/src` names every glyph the framing change reaches.
 - Consumers of changed symbols: `rg -n 'body_rows|composer|panel' $CR/src/state.rs` names the three geometry numbers and their readers in the view.
-- Matrix axes: the 55 frames, each at its size, against the before set. The required rows are REQ-003 for the frame files, REQ-004 for the pairs and REQ-011 for the frame copies.
+- Matrix axes: the 58 frames, each at its size, against the before set. The required rows are REQ-003 for the frame files, REQ-004 for the pairs and REQ-011 for the frame copies.
 - Algorithm invariant: a row is padded to its `cols` and a frame to its `rows`, and every colour repeats a glyph or a word. The adversarial cases are the 24x8 floor, a warning flag that does not fit the top bar, a panel taller than the body and an empty pane.
 <!-- /ANCHOR:affected-surfaces -->
 
@@ -123,12 +123,12 @@ Phase 3 builds in the order below, one row per commit, except VR-02 to VR-04 as 
 - VR-03 Top bar and tab underline of visual-spec.md section 7, with its narrow fitting order and the empty right side beside a sidebar, with ┯ where the underline crosses the sidebar divider. Lifts the foreground tab line
 - VR-04 Status row priority, the notice `● N need you` with its words as text, not bold (VR-14 hides it beside the sidebar), the working text that gives way to `Activity read <age>` and the footer's left margin of visual-spec.md section 8. Lifts the words of the needs-you line
 - VR-05 Footer lines of visual-spec.md section 8: both lines muted whole, labels unchanged
-- VR-06 List panes of visual-spec.md section 10: captions in counts without the tab's name, muted group headings, ages at the row's end, the second line of a needs-you row, the three Inbox groups with no tile, selection by bold `❯`, the blank rows between groups dropped when the list would not fit and no heading last without a row. Lifts the row and heading anatomy
-- VR-07 The detail text as the bot page of visual-spec.md sections 6 and 10, with no border: tile, name and now line on one line, the ask, the facts as one muted block, Activity and Upcoming rows, beside the list from 100 columns on the three list tabs and never on Chat. Lifts the section order and its words
+- VR-06 List panes of visual-spec.md section 10: captions in counts without the tab's name, muted group headings, ages at the row's end, the second line of a needs-you row, the three Inbox groups with no tile, selection by bold `❯`, as many blank rows between groups as fit, from the top, with one left under the list and no heading last without a row. Lifts the row and heading anatomy
+- VR-07 The detail text as the bot page of visual-spec.md sections 6 and 10, with no border: tile, name and now line on one line, the ask, the facts as one muted block with times relative first and then a short local date, no id and no empty or zero value, Activity and Upcoming rows each under its heading, beside the list from 100 columns on the three list tabs and never on Chat. Lifts the section order and its words
 - VR-14 Bots sidebar of visual-spec.md section 6 from 132 columns: header, two lines per bot, the six line rules, `▌`, the one-line overflow and `N more`, no sidebar without a bot, the main pane geometry and the status notice hidden wherever the sidebar is drawn. `model.rs` parses three fields of the status row's `lastRun`, which the status payload already holds. Lifts the sidebar row
 - VR-08 Empty, loading, error, stale and filter bodies with the title where the first row would stand and no centring, the bots list under an empty Activity below sidebar width in the sidebar's two-line form while every bot fits, and first run as plain lines from the top left. Lifts the empty list's words and the list of what each tab holds. Its first-run lines keep the app's `bots setup` line
-- VR-09 Chat as one column at every width (visual-spec.md section 10): the operator's turn as a band behind its text, the reply as text after `•` with one muted line after it, one blank line between turns, the working line, the folded ask, the composer as two muted rules with the bot's name in the top one and a mark that turns bold while typing, and the transcript from the top of its pane on a desktop. Lifts the folded ask
-- VR-10 Docked panels of visual-spec.md sections 6, 9 and 10 under one bold rule with no box: approval and question, command menu and help, the body behind at its own weight without its `❯`, the status line only when it says more than ready, and no rule, title or blank row under 6 body rows. Lifts the order of the ask
+- VR-09 Chat as one column at every width (visual-spec.md section 10): the operator's turn as a band behind its text, the reply as text after `•` with one muted line after it, the operator's facts as one muted line under the band, no run id, one blank line between turns, the working line, the folded ask, the composer as two muted rules with the bot's name in the top one and a mark that turns bold while typing, and the transcript from the top of its pane on a desktop, the composer one bare row under 8 body rows, the folded ask from 28 body rows. Lifts the folded ask
+- VR-10 Docked panels of visual-spec.md sections 6, 9 and 10 under one bold rule with no box: approval and question, command menu and help, the body behind at its own weight without its `❯`, the status line only when it says more than ready, the title dropped first when the panel does not fit, with its facts after the question, and no rule or blank row under 6 body rows. Lifts the order of the ask
 - VR-15 Phone grids of visual-spec.md section 11.2: the four docked detail lines under one rule from 28 body rows under 100 columns, and the frame at 46x36, 92x12 and the 16 rows left above the keyboard
 - VR-16 The phone key rail reaches every needed action of visual-spec.md section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36
 - VR-11 Final sweep: confirm every frame document and packet copy pair is identical and run the whole crate gate once more. No copy work, because each row updates its packet copies in its own commit (PD-11)

@@ -20,7 +20,9 @@ LIGHT_FG = ESC + '[38;2;40;40;40m'
 
 # The role names a tag may name, each with the SGR code its span is drawn in.
 ROLES = {
-    'm': '2',
+    'm': '38;2;128;128;128',
+    'm5': '38;5;244',
+    'd': '2',
     'b': '1',
     'a': '36',
     'A': '1;36',
@@ -66,6 +68,7 @@ ORCA_PREFIX = 'Orca: '
 CLAUDE_PREFIX = 'Claude: '
 DECLINED_PREFIX = 'DECLINED'
 WEIGHED_PREFIX = 'WEIGHED'
+WAITS_PREFIX = 'WAITS FOR'
 HEAD_PREFIX = 'Head: '
 HEAD_CHARS = 11
 FRAME_FILE = 'frames.md'
@@ -304,6 +307,9 @@ def page_text(head, frames):
         elif note.startswith(WEIGHED_PREFIX):
             section_class = 'pair weighed'
             suffix = ' · weighed, not proposed'
+        elif note.startswith(WAITS_PREFIX):
+            section_class = 'pair'
+            suffix = ' · not drawn by this unit'
         else:
             section_class = 'pair'
             suffix = ''

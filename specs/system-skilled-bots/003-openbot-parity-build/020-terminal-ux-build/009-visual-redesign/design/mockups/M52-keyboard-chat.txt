@@ -1,15 +1,15 @@
+   hello · 25 Nov 21:03                       
                                               
  ❯ @digest summarize the open review threads  
-   ada → digest · 21:04                       
+   ada → digest · 25 Nov 21:04                
                                               
  • Two threads wait on you: the release notes 
    and the cache key.                         
-   digest · 21:04                             
-   run 20261125T210410Z-c2a81f3e              
+   digest · 25 Nov 21:04                      
                                               
  ● hello asks: Ship the release?              
  ──────────────────────────────────────────── 
- ❯                                            
+ ❯   Enter sends                              
  ──────────────────────────────────────────── 
                  ● 2 need you · Alt+2 → inbox 
  type message · Enter send · Esc leave        

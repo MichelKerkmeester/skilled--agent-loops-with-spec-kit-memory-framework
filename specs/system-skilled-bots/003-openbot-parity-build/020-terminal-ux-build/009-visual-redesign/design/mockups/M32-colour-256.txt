@@ -3,13 +3,13 @@
  Bots 4                       │ 2 need you · 1 working · 1 failed                   H  hello  ● 1 needs you                                 
                               │                                                                                                             
   A  archive                  │ Needs you 2                                        Ship the release?                                        
-     Last run ended 7d ago    │ ❯ ● hello                                 7d ago   Wants your approval · Alt+2 → inbox                      
+     Run ended 7d ago         │ ❯ ● hello                                 7d ago   Wants your approval · Alt+2 → inbox                      
                               │     Ship the release?                                                                                       
-  D  digest            7d ago │   ● digest                                7d ago   needs you · 7d ago · 2026-11-25T21:12:04Z                
-     ● Which channel?         │     Which channel?                                 actor ada · skilled-scratch/hello                        
-                              │                                                    run 20261125T211204Z-7c1e9a40                            
-▌ H  hello             7d ago │ Working 1                                                                                                   
-▌    ● Ship the release?      │   ◑ nightly-report                           now   ✓ Done · 7d ago                                          
+  D  digest            7d ago │   ● digest                                7d ago   asked 7d ago · 25 Nov 21:12                              
+     ● Which channel?         │     Which channel?                                 by ada · skilled-scratch/hello                           
+                              │                                                                                                             
+▌ H  hello             7d ago │ Working 1                                          Activity 1                                               
+▌    ● Ship the release?      │   ◑ nightly-report                           now     ✓ Done · 7d ago                                        
                               │                                                                                                             
   N  nightly-report       now │ Scheduled 2                                                                                                 
      ◑ Working                │   ◌ digest                                6d ago                                                            

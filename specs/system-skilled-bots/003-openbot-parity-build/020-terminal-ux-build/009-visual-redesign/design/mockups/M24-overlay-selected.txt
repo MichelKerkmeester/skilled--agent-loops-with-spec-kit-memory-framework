@@ -3,7 +3,7 @@
  Bots 4                       │ 2 need you · 1 expired                                                                                      
                               │                                                                                                             
   A  archive                  │ Permission needed 1                                                                                         
-     Last run ended 7d ago    │   ● Ship the release?                     7d ago                                                            
+     Run ended 7d ago         │   ● Ship the release?                     7d ago                                                            
                               │     hello                                                                                                   
 ▌ D  digest            7d ago │                                                                                                             
 ▌    ● Which channel?         │ Waiting for you 1                                                                                           
@@ -12,7 +12,7 @@
      ● Ship the release?      │                                                                                                             
                               │ Expired 1                                                                                                   
   N  nightly-report           │     Delete the old runs?                  7d ago                                                            
-     ✗ Last run failed 7d ago │     archive                                                                                                 
+     ✗ Run failed 7d ago      │     archive                                                                                                 
                               │                                                                                                             
                               │     Expired items stay listed and cannot be                                                                 
                               │     answered.                                                                                               
@@ -26,7 +26,7 @@
                               │                                                                                                             
                               │                                                                                                             
                               │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-                              │ Question  digest · open · 7d ago                                                                            
+                              │ Question  digest · 7d ago                                                                                   
                               │                                                                                                             
                               │ Which channel?                                                                                              
                               │                                                                                                             

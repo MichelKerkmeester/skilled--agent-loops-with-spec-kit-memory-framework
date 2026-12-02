@@ -65,7 +65,7 @@ Frozen choices. Changing one is an amendment.
 
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md` prints nothing.
 - [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] `rg -c 'class="pair( declined| weighed)?"' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html` prints `55`.
+- [ ] `rg -c 'class="pair( declined| weighed)?"' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html` prints `58`.
 - [ ] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" .skilled/crates/bots-tui/src .skilled/crates/bots-tui/tests || echo "no test vr_$n"; done` prints nothing.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`.
 - [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/emulated/*.png | wc -l` prints `87`, and `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/*.png | wc -l` prints `14`, and `ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/emulated/*.png | wc -l` prints `87`.
@@ -91,6 +91,7 @@ and findings belong here.
 | Design review round 1 | Revise | `evidence/review.md`, 5 P1 and 8 P2, each answered in the round 2 design |
 | Design review of version 2 | Pass | `evidence/review.md`, revise at `96976382f69` with 4 P1 and 10 P2, pass at `45df5292859` with 4 P2, all four fixed after the pass |
 | Design version 3 | Done | `design/visual-spec.md` and `design/mockups/` rewritten toward Claude Code's conversation and SF Mono |
+| Design review of version 3, round 1 | Revise | `evidence/review.md`, 3 P1 and 13 P2, each answered and not yet re-read |
 | Operator's version 3 words | Recorded | "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded" |
 | Operator's answer, 2026-12-02 | Not approved | "Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex". Mascot: "Leave it out (Recommended)" |
 | Build (Phase 3) | Pending | Waits for the approval line `Met` |
@@ -99,7 +100,7 @@ and findings belong here.
 
 | Item | Note |
 |------|------|
-| Every design choice is the orchestrator's | DV-01 to DV-35 in `design/visual-spec.md`, revisable by the operator at the approval |
+| Every design choice is the orchestrator's | DV-01 to DV-41 in `design/visual-spec.md`, revisable by the operator at the approval |
 | Correction: PD-11 stands, a packet copy changes in the same commit as its fixture | The coordinator withdrew the round 1 ruling that VR-11 holds the packet copies. VR-01 to VR-10 update theirs, and VR-11 is a final sweep |
 | Amendment by the coordinator: D6 and D11 say the mascot is declined | The operator answered "Leave it out (Recommended)" on 2026-12-02 |
 <!-- /ANCHOR:log -->

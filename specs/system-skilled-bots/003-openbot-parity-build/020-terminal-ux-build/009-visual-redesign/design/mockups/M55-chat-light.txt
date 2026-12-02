@@ -2,32 +2,32 @@
 ──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
  Bots 4                       │ hello · 6 messages · conversations/hello.jsonl                                                              
                               │                                                                                                             
-  A  archive                  │ ❯ what changed on main since yesterday?   ada → hello · 21:02                                               
-     Last run ended 7d ago    │                                                                                                             
-                              │ • Three merges landed on main:                                                                              
-  D  digest            7d ago │   - the lint fix, which also removes the two unused imports in the status reader                            
-     ● Which channel?         │   - the changelog for the release notes                                                                     
-                              │   - the CI cache bump                                                                                       
-▌ H  hello             7d ago │                                                                                                             
-▌    ● Ship the release?      │   The cache key is now:                                                                                     
+  A  archive                  │ ❯ what changed on main since yesterday?                                                                     
+     Run ended 7d ago         │   ada → hello · 25 Nov 21:02                                                                                
                               │                                                                                                             
-  N  nightly-report           │     cargo-linux-v2-$CARGO_LOCK_HASH                                                                         
-     ✗ Last run failed 7d ago │                                                                                                             
+  D  digest            7d ago │ • Three merges landed on main:                                                                              
+     ● Which channel?         │   - the lint fix, which also removes the two unused imports in the status reader                            
+                              │   - the changelog for the release notes                                                                     
+▌ H  hello             7d ago │   - the CI cache bump                                                                                       
+▌    ● Ship the release?      │                                                                                                             
+                              │   The cache key is now:                                                                                     
+  N  nightly-report           │                                                                                                             
+     ✗ Run failed 7d ago      │     cargo-linux-v2-$CARGO_LOCK_HASH                                                                         
+                              │                                                                                                             
                               │   The release is ready once the notes are approved.                                                         
-                              │   hello · 21:03                                                                                             
+                              │   hello · 25 Nov 21:03                                                                                      
                               │                                                                                                             
-                              │ ❯ @digest summarize the open review threads   ada → digest · 21:04                                          
+                              │ ❯ @digest summarize the open review threads                                                                 
+                              │   ada → digest · 25 Nov 21:04                                                                               
                               │                                                                                                             
                               │ ✗ failed: environment                                                                                       
-                              │   digest · 21:04                                                                                            
+                              │   digest · 25 Nov 21:04                                                                                     
                               │                                                                                                             
-                              │ ❯ @digest try again   ada → digest · 21:05                                                                  
+                              │ ❯ @digest try again                                                                                         
+                              │   ada → digest · 25 Nov 21:05                                                                               
                               │                                                                                                             
                               │ • Two threads wait on you: the release notes and the cache key.                                             
-                              │   digest · 21:05 · run 20261125T210512Z-9e41aa02                                                            
-                              │                                                                                                             
-                              │                                                                                                             
-                              │                                                                                                             
+                              │   digest · 25 Nov 21:05                                                                                     
                               │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             

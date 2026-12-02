@@ -1,15 +1,15 @@
+   ⊘ archive                           7d ago 
+ Failed 1                                     
+   ✗ nightly-report                    7d ago 
  Recurring 2                                  
    ↻ digest                          every 6h 
    ↻ nightly-report               daily 02:00 
-                                              
-                                              
-                                              
                                               
  ──────────────────────────────────────────── 
  hello  needs you · 7d ago                    
  ● Ship the release?                          
  Wants your approval · Alt+2 → inbox          
- run 20261125T211204Z-7c1e9a40                
+ by ada · 25 Nov 21:12                        
                                               
                  ● 2 need you · Alt+2 → inbox 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select     

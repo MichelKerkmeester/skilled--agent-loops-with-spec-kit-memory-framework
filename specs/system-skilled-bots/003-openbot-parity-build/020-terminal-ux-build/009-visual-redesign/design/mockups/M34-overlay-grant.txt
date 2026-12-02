@@ -3,7 +3,7 @@
  Bots 4                       │ 2 need you · 1 expired                                                                                      
                               │                                                                                                             
   A  archive                  │ Permission needed 1                                                                                         
-     Last run ended 7d ago    │   ● Ship the release?                     7d ago                                                            
+     Run ended 7d ago         │   ● Ship the release?                     7d ago                                                            
                               │     hello                                                                                                   
   D  digest            7d ago │                                                                                                             
      ● Which channel?         │ Waiting for you 1                                                                                           
@@ -12,7 +12,7 @@
 ▌    ● Ship the release?      │                                                                                                             
                               │ Expired 1                                                                                                   
   N  nightly-report           │     Delete the old runs?                  7d ago                                                            
-     ✗ Last run failed 7d ago │     archive                                                                                                 
+     ✗ Run failed 7d ago      │     archive                                                                                                 
                               │                                                                                                             
                               │     Expired items stay listed and cannot be                                                                 
                               │     answered.                                                                                               
@@ -21,17 +21,17 @@
                               │                                                                                                             
                               │                                                                                                             
                               │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-                              │ Permission needed  hello · open · 7d ago                                                                    
+                              │ Permission needed  hello · 7d ago                                                                           
                               │                                                                                                             
                               │ Ship the release?                                                                                           
                               │                                                                                                             
                               │   1. Approve once                                                                                           
-                              │ ❯ 2. Approve and stop asking for post from hello until 13:26 UTC                                            
+                              │ ❯ 2. Approve and stop asking for post from hello until 22:20                                                
                               │   3. Deny                                                                                                   
                               │   4. Type an answer…                                                                                        
                               │                                                                                                             
-                              │ Approve this and stop asking for post from hello until 13:26 UTC?                                           
-                              │ kind post · rung kind                                                                                       
+                              │ Approve this and stop asking for post from hello until 22:20?                                               
+                              │ post · asks because of its kind                                                                             
                               │                                                                                                             
                               │ waiting for Enter · nothing is written yet                                                                  
                               │                                                                                                             

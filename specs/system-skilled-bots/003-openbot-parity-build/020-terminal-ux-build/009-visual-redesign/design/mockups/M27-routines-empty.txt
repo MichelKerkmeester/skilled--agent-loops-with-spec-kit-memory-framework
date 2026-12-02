@@ -3,7 +3,7 @@
  Bots 4                       │ No routine yet                                                                                              
                               │ A routine is the four-part block in a BOT.md: what it does,                                                 
   A  archive                  │ when it starts, whether it acts or tells, and when it is done.                                              
-     Last run ended 7d ago    │                                                                                                             
+     Run ended 7d ago         │                                                                                                             
                               │                                                                                                             
   D  digest            7d ago │                                                                                                             
      ● Which channel?         │                                                                                                             
@@ -12,7 +12,7 @@
      ● Ship the release?      │                                                                                                             
                               │                                                                                                             
   N  nightly-report           │                                                                                                             
-     ✗ Last run failed 7d ago │                                                                                                             
+     ✗ Run failed 7d ago      │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             

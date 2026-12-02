@@ -3,13 +3,13 @@
  [2mBots 4[0m                       [2m│[0m [2m2 need you · 1 working · 1 failed[0m                  [1m[H][0m [1mhello[0m  [1;33m● [0m[2m1 needs you[0m                                 
                               [2m│[0m                                                                                                             
  [1m[A][0m archive                  [2m│[0m [2mNeeds you 2[0m                                        Ship the release?                                        
-     [2mLast run ended 7d ago[0m    [2m│[0m [1m❯[0m [1;33m●[0m [1mhello[0m                                 [2m7d ago[0m   [2mWants your approval · Alt+2 → inbox[0m                      
+     [2mRun ended 7d ago[0m         [2m│[0m [1m❯[0m [1;33m●[0m [1mhello[0m                                 [2m7d ago[0m   [2mWants your approval · Alt+2 → inbox[0m                      
                               [2m│[0m     [2mShip the release?[0m                                                                                       
- [1m[D][0m digest            [2m7d ago[0m [2m│[0m   [1;33m●[0m digest                                [2m7d ago[0m   [2mneeds you · 7d ago · 2026-11-25T21:12:04Z[0m                
-     [1;33m●[0m[2m Which channel?[0m         [2m│[0m     [2mWhich channel?[0m                                 [2mactor ada · skilled-scratch/hello[0m                        
-                              [2m│[0m                                                    [2mrun 20261125T211204Z-7c1e9a40[0m                            
-[1m▌[0m[1m[H][0m [1mhello[0m             [2m7d ago[0m [2m│[0m [2mWorking 1[0m                                                                                                   
-[1m▌[0m    [1;33m●[0m[2m Ship the release?[0m      [2m│[0m   [33m◑[0m nightly-report                           [2mnow[0m   [2m✓[0m Done[2m · 7d ago[0m                                          
+ [1m[D][0m digest            [2m7d ago[0m [2m│[0m   [1;33m●[0m digest                                [2m7d ago[0m   [2masked 7d ago · 25 Nov 21:12[0m                              
+     [1;33m●[0m[2m Which channel?[0m         [2m│[0m     [2mWhich channel?[0m                                 [2mby ada · skilled-scratch/hello[0m                           
+                              [2m│[0m                                                                                                             
+[1m▌[H][0m [1mhello[0m             [2m7d ago[0m [2m│[0m [2mWorking 1[0m                                          [2mActivity 1[0m                                               
+[1m▌[0m    [1;33m●[0m[2m Ship the release?[0m      [2m│[0m   [33m◑[0m nightly-report                           [2mnow[0m     [2m✓[0m Done[2m · 7d ago[0m                                        
                               [2m│[0m                                                                                                             
  [1m[N][0m nightly-report       [2mnow[0m [2m│[0m [2mScheduled 2[0m                                                                                                 
      [33m◑[0m[2m Working[0m                [2m│[0m   [2m◌[0m digest                                [2m6d ago[0m                                                            

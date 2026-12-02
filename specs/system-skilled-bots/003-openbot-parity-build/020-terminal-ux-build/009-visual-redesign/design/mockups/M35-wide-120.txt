@@ -5,11 +5,11 @@
  Needs you 2                                                   Ship the release?                                        
  ❯ ● hello                                            7d ago   Wants your approval · Alt+2 → inbox                      
      Ship the release?                                                                                                  
-   ● digest                                           7d ago   needs you · 7d ago · 2026-11-25T21:12:04Z                
-     Which channel?                                            actor ada · skilled-scratch/hello                        
-                                                               run 20261125T211204Z-7c1e9a40                            
- Working 1                                                                                                              
-   ◑ nightly-report                                      now   ✓ Done · 7d ago                                          
+   ● digest                                           7d ago   asked 7d ago · 25 Nov 21:12                              
+     Which channel?                                            by ada · skilled-scratch/hello                           
+                                                                                                                        
+ Working 1                                                     Activity 1                                               
+   ◑ nightly-report                                      now     ✓ Done · 7d ago                                        
                                                                                                                         
  Scheduled 2                                                                                                            
    ◌ digest                                           6d ago                                                            

@@ -3,16 +3,16 @@
  Bots 4                       │ 2 need you · 1 expired                              D  digest  Waiting for your answer                      
                               │                                                                                                             
   A  archive                  │ Permission needed 1                                Which channel?                                           
-     Last run ended 7d ago    │   ● Ship the release?                     7d ago                                                            
+     Run ended 7d ago         │   ● Ship the release?                     7d ago                                                            
                               │     hello                                            1. email                                               
 ▌ D  digest            7d ago │                                                      2. chat                                                
 ▌    ● Which channel?         │ Waiting for you 1                                                                                           
-                              │ ❯ ● Which channel?                        7d ago   choice · asked 7d ago · 2026-11-25T21:05:04Z             
-  H  hello             7d ago │     digest                                         expires 2026-11-26T21:05:04Z                             
-     ● Ship the release?      │                                                    item 20261125T210504Z-3f9d2b11                           
-                              │ Expired 1                                                                                                   
-  N  nightly-report           │     Delete the old runs?                  7d ago   Enter answers it.                                        
-     ✗ Last run failed 7d ago │     archive                                                                                                 
+                              │ ❯ ● Which channel?                        7d ago   asked 7d ago · 25 Nov 21:05                              
+  H  hello             7d ago │     digest                                         expires in 20h · 3 Dec 18:00                             
+     ● Ship the release?      │                                                                                                             
+                              │ Expired 1                                          Enter answers it.                                        
+  N  nightly-report           │     Delete the old runs?                  7d ago                                                            
+     ✗ Run failed 7d ago      │     archive                                                                                                 
                               │                                                                                                             
                               │     Expired items stay listed and cannot be                                                                 
                               │     answered.                                                                                               

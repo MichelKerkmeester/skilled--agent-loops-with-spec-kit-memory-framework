@@ -12,13 +12,13 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
- {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
+ {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
                               {m|│}
  {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
      {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
@@ -61,16 +61,16 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 need you · 1 expired}                             {t| H } {b|hello}  {m|Wants your approval}
                               {m|│}
  {t| A } archive                  {m|│} {m|Permission needed 1}                                {b|Ship the release?}
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {q|●} {b|Ship the release?}                     {m|7d ago}
-                              {m|│}     {m|hello}                                          {m|decision · asked 7d ago · 2026-11-25T21:12:04Z}
- {t| D } digest            {m|7d ago} {m|│}                                                    {m|expires 2026-11-26T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│} {m|Waiting for you 1}                                  {m|item 20261125T211204Z-7c1e9a40}
-                              {m|│}   {q|●} Which channel?                        {m|7d ago}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}     {m|digest}                                         {m|Enter answers it.}
+     {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|Ship the release?}                     {m|7d ago}
+                              {m|│}     {m|hello}                                          {m|asked 7d ago · 25 Nov 21:12}
+ {t| D } digest            {m|7d ago} {m|│}                                                    {m|expires in 20h · 3 Dec 18:00}
+     {q|●}{m| Which channel?}         {m|│} {m|Waiting for you 1}
+                              {m|│}   {q|●} Which channel?                        {m|7d ago}   {m|Enter answers it.}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}     {m|digest}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}
                               {m|│} {m|Expired 1}
  {t| N } nightly-report           {m|│}     {m|Delete the old runs?}                  {m|7d ago}
-     {f|✗}{m| Last run failed 7d ago} {m|│}     {m|archive}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     {m|archive}
                               {m|│}
                               {m|│}     {m|Expired items stay listed and cannot be}
                               {m|│}     {m|answered.}
@@ -100,7 +100,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
 ### M03 inbox-detail
 
-Note: Inbox detail at 140x40: the choice item is selected, so the detail shows its numbered options in text and its fields as one muted block.
+Note: Inbox detail at 140x40: the choice item is selected, so the detail shows its numbered options in text, then when it was asked and when it expires.
 Orca: Needs you group: approvals first, then questions, a glyph and the ask on one line (src/renderer/src/components/bots/BotNeedsYouSection.tsx:1-3 and BotNeedRow.tsx:63-180)
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
@@ -110,16 +110,16 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 need you · 1 expired}                             {t| D } {b|digest}  {m|Waiting for your answer}
                               {m|│}
  {t| A } archive                  {m|│} {m|Permission needed 1}                                {b|Which channel?}
-     {m|Last run ended 7d ago}    {m|│}   {q|●} Ship the release?                     {m|7d ago}
+     {m|Run ended 7d ago}         {m|│}   {q|●} Ship the release?                     {m|7d ago}
                               {m|│}     {m|hello}                                            {m|1. }email
 {b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}                                                      {m|2. }chat
 {b|▌}    {q|●}{m| Which channel?}         {m|│} {m|Waiting for you 1}
-                              {m|│} {b|❯} {q|●} {b|Which channel?}                        {m|7d ago}   {m|choice · asked 7d ago · 2026-11-25T21:05:04Z}
- {t| H } hello             {m|7d ago} {m|│}     {m|digest}                                         {m|expires 2026-11-26T21:05:04Z}
-     {q|●}{m| Ship the release?}      {m|│}                                                    {m|item 20261125T210504Z-3f9d2b11}
-                              {m|│} {m|Expired 1}
- {t| N } nightly-report           {m|│}     {m|Delete the old runs?}                  {m|7d ago}   {m|Enter answers it.}
-     {f|✗}{m| Last run failed 7d ago} {m|│}     {m|archive}
+                              {m|│} {b|❯} {q|●} {b|Which channel?}                        {m|7d ago}   {m|asked 7d ago · 25 Nov 21:05}
+ {t| H } hello             {m|7d ago} {m|│}     {m|digest}                                         {m|expires in 20h · 3 Dec 18:00}
+     {q|●}{m| Ship the release?}      {m|│}
+                              {m|│} {m|Expired 1}                                          {m|Enter answers it.}
+ {t| N } nightly-report           {m|│}     {m|Delete the old runs?}                  {m|7d ago}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     {m|archive}
                               {m|│}
                               {m|│}     {m|Expired items stay listed and cannot be}
                               {m|│}     {m|answered.}
@@ -149,7 +149,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
 ### M04 routines-rows
 
-Note: Routines with rows at 140x40: four lines a routine and the selected one as text, its schedule facts in one muted block in place of eleven label rows.
+Note: Routines with rows at 140x40: four lines a routine and the selected one as text, its schedule facts in one muted block that leaves out every value that is missing or zero.
 Orca: Upcoming: failed first, then running, then soonest, one line each with the next time at its end (src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4 and bot-upcoming-copy.ts:42-67)
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
@@ -159,16 +159,16 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 routines}                                         {t| D } {b|digest}  {m|every 6h}
                               {m|│}
  {t| A } archive                  {m|│} {b|❯} {m|✓} {b|digest}                              {m|every 6h}   the morning digest
-     {m|Last run ended 7d ago}    {m|│}     {m|tell · until "the digest is sent"}              {m|tell · until the digest is sent · until met -}
-                              {m|│}     {m|next 2026-12-01T00:15:00Z}
-{b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}     {m|enabled · streak 0 · last completed}            {m|next 2026-12-01T00:15:00Z}
-{b|▌}    {q|●}{m| Which channel?}         {m|│}                                                    {m|last run 20261130T181500Z-digest · completed}
-                              {m|│}   {f|✗} nightly-report                   {m|daily 02:00}   {m|last fire 2026-11-30T18:15:00Z on-time · missed 0}
- {t| H } hello             {m|7d ago} {m|│}     {m|act · until "the report is filed"}              {m|enabled · streak 0}
-     {q|●}{m| Ship the release?}      {m|│}     {m|next 2026-12-01T02:00:00Z}
-                              {m|│}     {m|enabled · streak 1 · last failed}
+     {m|Run ended 7d ago}         {m|│}     {m|tell · until the digest is sent}                {m|tell · until the digest is sent}
+                              {m|│}     {m|next in 2h · 3 Dec 00:15}
+{b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}     {m|enabled · last run completed}                   {m|next in 2h · 3 Dec 00:15}
+{b|▌}    {q|●}{m| Which channel?}         {m|│}                                                    {m|last run completed 3h ago · 18:15}
+                              {m|│}   {f|✗} nightly-report                   {m|daily 02:00}   {m|last fire 18:15 · on time}
+ {t| H } hello             {m|7d ago} {m|│}     {m|act · until the report is filed}                {m|enabled}
+     {q|●}{m| Ship the release?}      {m|│}     {m|next in 4h · 3 Dec 02:00}
+                              {m|│}     {m|enabled · last run failed}
  {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -198,7 +198,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
 ### M05 chat-reply
 
-Note: Chat with a reply at 140x40: one column. The operator turn is a band behind its text, the reply plain text after its mark, the metadata one muted line and the newest reply directly above the composer between its two rules.
+Note: Chat with a reply at 140x40: one column. The operator turn is a band behind its text, the reply plain text after its mark, the facts of each turn one muted line under it, two columns in, and the composer between its two rules.
 Orca: Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)
 Claude: Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)
 
@@ -207,17 +207,17 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots 4}                       {m|│} {m|hello · 4 messages · conversations/hello.jsonl}
                               {m|│}
- {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }{m|  ada → hello · 21:02}
-     {m|Last run ended 7d ago}    {m|│}
-                              {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
- {t| D } digest            {m|7d ago} {m|│} {m|  hello · 21:03}
-     {q|●}{m| Which channel?}         {m|│}
-                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }{m|  ada → digest · 21:04}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 21:04 · run 20261125T210410Z-c2a81f3e}
- {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+ {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+                              {m|│}
+ {t| D } digest            {m|7d ago} {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
+     {q|●}{m| Which channel?}         {m|│} {m|  hello · 25 Nov 21:03}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 25 Nov 21:04}
+                              {m|│}
+ {t| N } nightly-report           {m|│} • Two threads wait on you: the release notes and the cache key.
+     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 25 Nov 21:04}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -257,7 +257,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
  {m|Bots 4}                       {m|│} {m|2 need you · 1 expired}
                               {m|│}
  {t| A } archive                  {m|│} {m|Permission needed 1}
-     {m|Last run ended 7d ago}    {m|│}   {q|●} {b|Ship the release?}                     {m|7d ago}
+     {m|Run ended 7d ago}         {m|│}   {q|●} {b|Ship the release?}                     {m|7d ago}
                               {m|│}     {m|hello}
  {t| D } digest            {m|7d ago} {m|│}
      {q|●}{m| Which channel?}         {m|│} {m|Waiting for you 1}
@@ -266,7 +266,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}
                               {m|│} {m|Expired 1}
  {t| N } nightly-report           {m|│}     {m|Delete the old runs?}                  {m|7d ago}
-     {f|✗}{m| Last run failed 7d ago} {m|│}     {m|archive}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     {m|archive}
                               {m|│}
                               {m|│}     {m|Expired items stay listed and cannot be}
                               {m|│}     {m|answered.}
@@ -281,7 +281,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
                               {m|│}
                               {m|│}
                               {m|│} {b|───────────────────────────────────────────────────────────────────────────────────────────────────────────}
-                              {m|│} {b|Permission needed}{m|  hello · open · 7d ago}
+                              {m|│} {b|Permission needed}{m|  hello · 7d ago}
                               {m|│}
                               {m|│} Ship the release?
                               {m|│}
@@ -308,9 +308,9 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
 
  {m|✓ }bots CLI{m| answered the status read}
  {m|◌ }status index{m| not built yet}
-   {m|⎿ }bots status --rebuild
+   {m|⎿  }bots status --rebuild
  {m|◌ }bot{m| none installed}
-   {m|⎿ }/bots:create{m| to write the first one}
+   {m|⎿  }/bots:create{m| to write the first one}
 
  bots setup{m| sets up this repository and its first bot.}
 
@@ -338,7 +338,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
 
 
 
- {m|0 working · read 0s ago}
+ {m|Activity read 0s ago}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -355,7 +355,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
  {m|Bots 4}                       {m|│} {b|No items yet}
                               {m|│} {m|When a bot takes on something for you, it shows up here}
  {t| A } archive                  {m|│} {m|with what it is doing and what it needs from you.}
-     {m|Last run ended 7d ago}    {m|│}
+     {m|Run ended 7d ago}         {m|│}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│}
      {q|●}{m| Which channel?}         {m|│}
@@ -364,7 +364,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
      {q|●}{m| Ship the release?}      {m|│}
                               {m|│}
  {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -387,14 +387,14 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
                               {m|│}
                               {m|│}
                               {m|│}
- {m|0 working · read 0s ago}
+ {m|Activity read 0s ago}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M09 narrow-100
 
-Note: Activity at 100x30: no sidebar, the list in 49 columns and the bot page of the selected row as text beside it.
+Note: Activity at 100x30: no sidebar, the list in 49 columns with as many blank rows between groups as fit, from the top, and the bot page of the selected row as text beside it.
 Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
@@ -406,13 +406,16 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Needs you 2}                                         Ship the release?
  {b|❯} {q|●} {b|hello}                                  {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
      {m|Ship the release?}
-   {q|●} digest                                 {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {m|Which channel?}                                  {m|actor ada · skilled-scratch/hello}
- {m|Working 1}                                           {m|run 20261125T211204Z-7c1e9a40}
-   {w|◑} nightly-report                            {m|now}
- {m|Scheduled 2}                                         {m|✓} Done{m| · 7d ago}
+   {q|●} digest                                 {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {m|Which channel?}                                  {m|by ada · skilled-scratch/hello}
+
+ {m|Working 1}                                           {m|Activity 1}
+   {w|◑} nightly-report                            {m|now}     {m|✓} Done{m| · 7d ago}
+
+ {m|Scheduled 2}
    {m|◌} digest                                 {m|6d ago}
    {m|◌} nightly-report                         {m|6d ago}
+
  {m|Done 1}
    {m|✓} hello                                  {m|7d ago}
  {m|Stopped 1}
@@ -422,9 +425,6 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Recurring 2}
    {m|↻} digest                               {m|every 6h}
    {m|↻} nightly-report                    {m|daily 02:00}
-
-
-
 
  {m|1 working · read 0s ago}                                               {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
@@ -460,16 +460,16 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
  {m|Bots 4}                       {m|│} {b|Nothing needs you}
                               {m|│} {m|A bot that needs an answer appears here.}
  {t| A } archive                  {m|│}
-     {m|Last run ended 7d ago}    {m|│}
+     {m|Run ended 7d ago}         {m|│}
                               {m|│}
  {t| D } digest                   {m|│}
-     {m|Last run ended 7d ago}    {m|│}
+     {m|Run ended 7d ago}         {m|│}
                               {m|│}
  {t| H } hello                    {m|│}
-     {m|Last run ended 7d ago}    {m|│}
+     {m|Run ended 7d ago}         {m|│}
                               {m|│}
  {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -508,17 +508,17 @@ Claude: Claude Code: a rule above and under the prompt mark, no box, a muted hin
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots 4}                       {m|│} {m|hello · 4 messages · conversations/hello.jsonl}
                               {m|│}
- {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }{m|  ada → hello · 21:02}
-     {m|Last run ended 7d ago}    {m|│}
-                              {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
- {t| D } digest            {m|7d ago} {m|│} {m|  hello · 21:03}
-     {q|●}{m| Which channel?}         {m|│}
-                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }{m|  ada → digest · 21:04}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 21:04 · run 20261125T210410Z-c2a81f3e}
- {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+ {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+                              {m|│}
+ {t| D } digest            {m|7d ago} {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
+     {q|●}{m| Which channel?}         {m|│} {m|  hello · 25 Nov 21:03}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 25 Nov 21:04}
+                              {m|│}
+ {t| N } nightly-report           {m|│} • Two threads wait on you: the release notes and the cache key.
+     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 25 Nov 21:04}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -558,13 +558,13 @@ Claude: Claude Code: entries in two columns beside the input with the chosen one
  {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│}   {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│}   {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
- {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
+ {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
                               {m|│}
  {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
      {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
@@ -602,46 +602,46 @@ Orca: Status shapes: orange dot, half ring, dashed ring, check, slashed circle (
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
 ```frame id=M14 name=no-color cols=140 rows=40 before=81-no-color caret=none light=no
- {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
-{m|───────}{b|━━━━━━━━━━━━}{m|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {b|[H]} {b|hello}  {b|● }{m|1 needs you}
-                              {m|│}
- {b|[A]} archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {b|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
-                              {m|│}     {m|Ship the release?}
- {b|[D]} digest            {m|7d ago} {m|│}   {b|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {b|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{b|[H]} {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {b|●}{m| Ship the release?}      {m|│}   ◑ nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
-                              {m|│}
- {b|[N]} nightly-report       {m|now} {m|│} {m|Scheduled 2}
-     ◑{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
-                              {m|│}   {m|◌} nightly-report                        {m|6d ago}
-                              {m|│}
-                              {m|│} {m|Done 1}
-                              {m|│}   {m|✓} hello                                 {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Stopped 1}
-                              {m|│}   {m|⊘} archive                               {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Failed 1}
-                              {m|│}   ✗ nightly-report                        {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Recurring 2}
-                              {m|│}   {m|↻} digest                              {m|every 6h}
-                              {m|│}   {m|↻} nightly-report                   {m|daily 02:00}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
- {m|1 working · read 0s ago}
- {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
- {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+ {b|bots}   {d|1 }{b|Activity}   {d|2 Inbox} (2)   {d|3 Routines}   {d|4 Chat}
+{d|───────}{b|━━━━━━━━━━━━}{d|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {d|Bots 4}                       {d|│} {d|2 need you · 1 working · 1 failed}                  {b|[H]} {b|hello}  {b|● }{d|1 needs you}
+                              {d|│}
+ {b|[A]} archive                  {d|│} {d|Needs you 2}                                        Ship the release?
+     {d|Run ended 7d ago}         {d|│} {b|❯} {b|●} {b|hello}                                 {d|7d ago}   {d|Wants your approval · Alt+2 → inbox}
+                              {d|│}     {d|Ship the release?}
+ {b|[D]} digest            {d|7d ago} {d|│}   {b|●} digest                                {d|7d ago}   {d|asked 7d ago · 25 Nov 21:12}
+     {b|●}{d| Which channel?}         {d|│}     {d|Which channel?}                                 {d|by ada · skilled-scratch/hello}
+                              {d|│}
+{b|▌[H]} {b|hello}             {d|7d ago} {d|│} {d|Working 1}                                          {d|Activity 1}
+{b|▌}    {b|●}{d| Ship the release?}      {d|│}   ◑ nightly-report                           {d|now}     {d|✓} Done{d| · 7d ago}
+                              {d|│}
+ {b|[N]} nightly-report       {d|now} {d|│} {d|Scheduled 2}
+     ◑{d| Working}                {d|│}   {d|◌} digest                                {d|6d ago}
+                              {d|│}   {d|◌} nightly-report                        {d|6d ago}
+                              {d|│}
+                              {d|│} {d|Done 1}
+                              {d|│}   {d|✓} hello                                 {d|7d ago}
+                              {d|│}
+                              {d|│} {d|Stopped 1}
+                              {d|│}   {d|⊘} archive                               {d|7d ago}
+                              {d|│}
+                              {d|│} {d|Failed 1}
+                              {d|│}   ✗ nightly-report                        {d|7d ago}
+                              {d|│}
+                              {d|│} {d|Recurring 2}
+                              {d|│}   {d|↻} digest                              {d|every 6h}
+                              {d|│}   {d|↻} nightly-report                   {d|daily 02:00}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+ {d|1 working · read 0s ago}
+ {d|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
+ {d|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M15 ascii
@@ -651,46 +651,46 @@ Orca: Status shapes: orange dot, half ring, dashed ring, check, slashed circle (
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
 ```frame id=M15 name=ascii cols=140 rows=40 before=83-ascii-activity caret=none light=no
- {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
-{m|-------}{b|============}{m|-----------+-------------------------------------------------------------------------------------------------------------}
- {m|Bots 4}                       {m||} {m|2 need you - 1 working - 1 failed}                  {b|[H]} {b|hello}  {b|! }{m|1 needs you}
-                              {m||}
- {b|[A]} archive                  {m||} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m||} {b|>} {b|!} {b|hello}                                 {m|7d ago}   {m|Wants your approval - Alt+2 > inbox}
-                              {m||}     {m|Ship the release?}
- {b|[D]} digest            {m|7d ago} {m||}   {b|!} digest                                {m|7d ago}   {m|needs you - 7d ago - 2026-11-25T21:12:04Z}
-     {b|!}{m| Which channel?}         {m||}     {m|Which channel?}                                 {m|actor ada - skilled-scratch/hello}
-                              {m||}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b||}{b|[H]} {b|hello}             {m|7d ago} {m||} {m|Working 1}
-{b||}    {b|!}{m| Ship the release?}      {m||}   * nightly-report                           {m|now}   {m|+} Done{m| - 7d ago}
-                              {m||}
- {b|[N]} nightly-report       {m|now} {m||} {m|Scheduled 2}
-     *{m| Working}                {m||}   {m|o} digest                                {m|6d ago}
-                              {m||}   {m|o} nightly-report                        {m|6d ago}
-                              {m||}
-                              {m||} {m|Done 1}
-                              {m||}   {m|+} hello                                 {m|7d ago}
-                              {m||}
-                              {m||} {m|Stopped 1}
-                              {m||}   {m|-} archive                               {m|7d ago}
-                              {m||}
-                              {m||} {m|Failed 1}
-                              {m||}   x nightly-report                        {m|7d ago}
-                              {m||}
-                              {m||} {m|Recurring 2}
-                              {m||}   {m|r} digest                              {m|every 6h}
-                              {m||}   {m|r} nightly-report                   {m|daily 02:00}
-                              {m||}
-                              {m||}
-                              {m||}
-                              {m||}
-                              {m||}
-                              {m||}
-                              {m||}
-                              {m||}
- {m|1 working - read 0s ago}
- {m|Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page}
- {m|/ commands - ? help - Ctrl+C exit - Ctrl+D exit}
+ {b|bots}   {d|1 }{b|Activity}   {d|2 Inbox} (2)   {d|3 Routines}   {d|4 Chat}
+{d|-------}{b|============}{d|-----------+-------------------------------------------------------------------------------------------------------------}
+ {d|Bots 4}                       {d||} {d|2 need you - 1 working - 1 failed}                  {b|[H]} {b|hello}  {b|! }{d|1 needs you}
+                              {d||}
+ {b|[A]} archive                  {d||} {d|Needs you 2}                                        Ship the release?
+     {d|Run ended 7d ago}         {d||} {b|>} {b|!} {b|hello}                                 {d|7d ago}   {d|Wants your approval - Alt+2 > inbox}
+                              {d||}     {d|Ship the release?}
+ {b|[D]} digest            {d|7d ago} {d||}   {b|!} digest                                {d|7d ago}   {d|asked 7d ago - 25 Nov 21:12}
+     {b|!}{d| Which channel?}         {d||}     {d|Which channel?}                                 {d|by ada - skilled-scratch/hello}
+                              {d||}
+{b||[H]} {b|hello}             {d|7d ago} {d||} {d|Working 1}                                          {d|Activity 1}
+{b||}    {b|!}{d| Ship the release?}      {d||}   * nightly-report                           {d|now}     {d|+} Done{d| - 7d ago}
+                              {d||}
+ {b|[N]} nightly-report       {d|now} {d||} {d|Scheduled 2}
+     *{d| Working}                {d||}   {d|o} digest                                {d|6d ago}
+                              {d||}   {d|o} nightly-report                        {d|6d ago}
+                              {d||}
+                              {d||} {d|Done 1}
+                              {d||}   {d|+} hello                                 {d|7d ago}
+                              {d||}
+                              {d||} {d|Stopped 1}
+                              {d||}   {d|-} archive                               {d|7d ago}
+                              {d||}
+                              {d||} {d|Failed 1}
+                              {d||}   x nightly-report                        {d|7d ago}
+                              {d||}
+                              {d||} {d|Recurring 2}
+                              {d||}   {d|r} digest                              {d|every 6h}
+                              {d||}   {d|r} nightly-report                   {d|daily 02:00}
+                              {d||}
+                              {d||}
+                              {d||}
+                              {d||}
+                              {d||}
+                              {d||}
+                              {d||}
+                              {d||}
+ {d|1 working - read 0s ago}
+ {d|Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page}
+ {d|/ commands - ? help - Ctrl+C exit - Ctrl+D exit}
 ```
 
 ### M16 floor-24x8-chat
@@ -722,13 +722,13 @@ Claude: Claude Code: plain columns under the input in one weight, no frame (rese
  {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│}   {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│}   {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
- {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│} {m|Working 1}                                          {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}   {w|◑} nightly-report                           {m|now}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|Scheduled 2}                                        {m|✓} Done{m| · 7d ago}
+ {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+                              {m|│} {m|Working 1}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}   {w|◑} nightly-report                           {m|now}   {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|Scheduled 2}                                          {m|✓} Done{m| · 7d ago}
                               {m|│}   {m|◌} digest                                {m|6d ago}
  {t| N } nightly-report       {m|now} {m|│}   {m|◌} nightly-report                        {m|6d ago}
      {w|◑}{m| Working}                {m|│} {m|Done 1}
@@ -771,13 +771,13 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
- {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
+ {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
                               {m|│}
  {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
      {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
@@ -821,17 +821,17 @@ Claude: Claude Code: a rule above and under the prompt mark, no box, a muted hin
 
 
 
-
-
- {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }{m|  ada → hello · 21:02}
+ {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
+ {m|  ada → hello · 25 Nov 21:02}
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
- {m|  hello · 21:03}
+ {m|  hello · 25 Nov 21:03}
 
- {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }{m|  ada → digest · 21:04}
+ {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
+ {m|  ada → digest · 25 Nov 21:04}
 
  • Two threads wait on you: the release notes and the cache key.
- {m|  digest · 21:04 · run 20261125T210410Z-c2a81f3e}
+ {m|  digest · 25 Nov 21:04}
 
  {m|───────────────────────────────────────────────────────────────────── hello ──}
  {b|❯}   {m|Enter sends}
@@ -853,13 +853,13 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
- {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
+ {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
                               {m|│}
  {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
      {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
@@ -902,13 +902,13 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
- {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
+ {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
                               {m|│}
  {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
      {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
@@ -951,13 +951,13 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {b|stale 0s}                                           {t| H } {b|hello}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
- {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
+ {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
                               {m|│}
  {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
      {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
@@ -1000,7 +1000,7 @@ Claude: Claude Code: one line with a glyph, a word and the elapsed time in the m
  {m|Bots 4}                       {m|│} Loading activity…{m|  bots activity --json}
                               {m|│}
  {t| A } archive                  {m|│}
-     {m|Last run ended 7d ago}    {m|│}
+     {m|Run ended 7d ago}         {m|│}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│}
      {q|●}{m| Which channel?}         {m|│}
@@ -1009,7 +1009,7 @@ Claude: Claude Code: one line with a glyph, a word and the elapsed time in the m
      {q|●}{m| Ship the release?}      {m|│}
                               {m|│}
  {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -1049,7 +1049,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
  {m|Bots 4}                       {m|│} {m|2 need you · 1 expired}
                               {m|│}
  {t| A } archive                  {m|│} {m|Permission needed 1}
-     {m|Last run ended 7d ago}    {m|│}   {q|●} Ship the release?                     {m|7d ago}
+     {m|Run ended 7d ago}         {m|│}   {q|●} Ship the release?                     {m|7d ago}
                               {m|│}     {m|hello}
 {b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}
 {b|▌}    {q|●}{m| Which channel?}         {m|│} {m|Waiting for you 1}
@@ -1058,7 +1058,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
      {q|●}{m| Ship the release?}      {m|│}
                               {m|│} {m|Expired 1}
  {t| N } nightly-report           {m|│}     {m|Delete the old runs?}                  {m|7d ago}
-     {f|✗}{m| Last run failed 7d ago} {m|│}     {m|archive}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     {m|archive}
                               {m|│}
                               {m|│}     {m|Expired items stay listed and cannot be}
                               {m|│}     {m|answered.}
@@ -1072,7 +1072,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
                               {m|│}
                               {m|│}
                               {m|│} {b|───────────────────────────────────────────────────────────────────────────────────────────────────────────}
-                              {m|│} {b|Question}{m|  digest · open · 7d ago}
+                              {m|│} {b|Question}{m|  digest · 7d ago}
                               {m|│}
                               {m|│} Which channel?
                               {m|│}
@@ -1088,7 +1088,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
 
 ### M25 bot-page
 
-Note: The bot page of digest at 140x40: the Scheduled row selected in the list and digest marked in the sidebar. The detail gives its ask, its run facts in one muted block and its one upcoming routine.
+Note: The bot page of digest at 140x40: the Scheduled row selected in the list and digest marked in the sidebar. The detail gives its ask, its run facts in one muted block and its upcoming routine under a heading.
 Orca: Bot panel: picture, name and its now line, then Needs you, Activity and Upcoming (src/renderer/src/components/bots/BotPanelHeader.tsx:54-85 and BotUpcomingSection.tsx:1-4)
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
@@ -1098,13 +1098,13 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| D } {b|digest}  {q|● }{m|1 needs you}
                               {m|│}
  {t| A } archive                  {m|│} {m|Needs you 2}                                        Which channel?
-     {m|Last run ended 7d ago}    {m|│}   {q|●} hello                                 {m|7d ago}   {m|Waiting for your answer · Alt+2 → inbox}
+     {m|Run ended 7d ago}         {m|│}   {q|●} hello                                 {m|7d ago}   {m|Waiting for your answer · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
-{b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|scheduled · 6d ago · starts every 6h}
-{b|▌}    {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
+{b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|scheduled · 6d ago · 26 Nov 00:15 · every 6h}
+{b|▌}    {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
                               {m|│}
- {t| H } hello             {m|7d ago} {m|│} {m|Working 1}                                          {m|↻} Every 6h{m| · upcoming}
-     {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}
+ {t| H } hello             {m|7d ago} {m|│} {m|Working 1}                                          {m|Upcoming 1}
+     {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|↻} every 6h
                               {m|│}
  {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
      {w|◑}{m| Working}                {m|│} {b|❯} {m|◌} {b|digest}                                {m|6d ago}
@@ -1146,22 +1146,22 @@ Claude: Claude Code: one line with a glyph, a word and the elapsed time in the m
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots 4}                       {m|│} {m|hello · 5 messages · working · conversations/hello.jsonl}
                               {m|│}
- {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }{m|  ada → hello · 21:02}
-     {m|Last run ended 7d ago}    {m|│}
-                              {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
- {t| D } digest            {m|7d ago} {m|│} {m|  hello · 21:03}
-     {q|●}{m| Which channel?}         {m|│}
-                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }{m|  ada → digest · 21:04}
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 21:04}
- {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|is the release ready? }{m|  ada → hello · 21:12}
+ {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+                              {m|│}
+ {t| D } digest            {m|7d ago} {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
+     {q|●}{m| Which channel?}         {m|│} {m|  hello · 25 Nov 21:03}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 25 Nov 21:04}
+                              {m|│}
+ {t| N } nightly-report           {m|│} • Two threads wait on you: the release notes and the cache key.
+     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 25 Nov 21:04}
+                              {m|│}
+                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|is the release ready? }
+                              {m|│} {m|  ada → hello · 21:20}
                               {m|│}
                               {m|│} {w|◑ }{m|hello is working… 0s}
-                              {m|│}
-                              {m|│}
-                              {m|│}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -1196,7 +1196,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
  {m|Bots 4}                       {m|│} {b|No routine yet}
                               {m|│} {m|A routine is the four-part block in a BOT.md: what it does,}
  {t| A } archive                  {m|│} {m|when it starts, whether it acts or tells, and when it is done.}
-     {m|Last run ended 7d ago}    {m|│}
+     {m|Run ended 7d ago}         {m|│}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│}
      {q|●}{m| Which channel?}         {m|│}
@@ -1205,7 +1205,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
      {q|●}{m| Ship the release?}      {m|│}
                               {m|│}
  {t| N } nightly-report           {m|│}
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -1249,7 +1249,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
  {m|Bots 4}
 
  {t| A } archive
-     {m|Last run ended 7d ago}
+     {m|Run ended 7d ago}
 
  {t| D } digest            {m|7d ago}
      {q|●}{m| Which channel?}
@@ -1258,7 +1258,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
      {q|●}{m| Ship the release?}
 
  {t| N } nightly-report
-     {f|✗}{m| Last run failed 7d ago}
+     {f|✗}{m| Run failed 7d ago}
 
 
 
@@ -1267,7 +1267,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
 
 
 
- {m|0 working · read 0s ago}                                               {q|● }2 need you{m| · Alt+2 → inbox}
+ {m|Activity read 0s ago}                                               {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1278,8 +1278,8 @@ Note: DECLINED: the first-run card of version 2 with the A1 mascot at its right.
 Orca: First bot card: three mascots, Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)
 
 ```frame id=M29 name=first-run-mascot cols=140 rows=40 before=16-first-run caret=none light=no
- {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox}   {m|3 Routines}   {m|4 Chat}                                                                                   {m|0 bots}
-{m|────────}{b|━━━━━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {b|bots}   {d|1 }{b|Activity}   {d|2 Inbox}   {d|3 Routines}   {d|4 Chat}                                                                                   {d|0 bots}
+{d|────────}{b|━━━━━━━━━━}{d|──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────}
 
 
 
@@ -1288,26 +1288,24 @@ Orca: First bot card: three mascots, Your AI teammate and one button (src/render
 
 
 
-                          {m|╭─ }{b|Your AI teammate} {m|───────────────────────────────────────────────────────────────────╮}
-                          {m|│} {b|No bot in this repository yet.}                                                       {m|│}
-                          {m|│}                                                                    {#b3dbf4/#b0d8f1|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b6def6|▀}{#bee7ff/#81a1b7|▀}{#bde6ff/#4e667b|▀}{#b0d7f0/#364b61|▀}{#a7cde5/#2e4258|▀}{#abd1e9/#30445a|▀}{#b8e1f9/#3f566c|▀}{#bfe9ff/#6e8ba0|▀}{#b4ddf6/#b0d7ee|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b1d9f2|▀}{#b3dbf4/#b3dbf4|▀▀▀}  {m|│}
-                          {m|│} {m|✓}  bots CLI       {m|answered the status read}                         {#bde7ff/#8caec3|▀}{#9abdd4/#203348|▀}{#384d62/#1e334d|▀}{#192b43/#2f4661|▀}{#20364f/#2e4660|▀}{#283f59/#2c435d|▀}{#2a415c/#2c435d|▀}{#283f5a/#2a425c|▀}{#213752/#2a415c|▀}{#162942/#2a435e|▀}{#2f4458/#152a45|▀}{#9dc1d7/#1d3045|▀}{#bbe4fc/#a4cae2|▀}{#b1d8f2/#b7e0f8|▀}{#b3dbf4/#b2daf3|▀}{#b3dbf4/#b3dbf4|▀}  {m|│}
-                          {m|│} {m|◌}  status index   {m|not built yet}                                    {#203248/#223852|▀}{#223953/#223a55|▀}{#2b435d/#1e344d|▀}{#1e3754/#4c5b68|▀}{#213957/#465563|▀}{#2b425d/#1b324e|▀}{#29405b/#28405a|▀}{#283f5a/#2b415a|▀}{#283f5a/#243b57|▀}{#20364f/#3a4b5c|▀}{#b3b3a9/#fdf2d8|▀}{#b5b0a1/#fffff3|▀}{#4f6577/#82827e|▀}{#bbe5fc/#83a8c3|▀}{#b2d9f2/#bee7fe|▀}{#b3dbf4/#b1d9f2|▀}  {m|│}
-                          {m|│}                   {m|run  }{b|bots status --rebuild}                       {#1f3753/#0e2746|▀}{#2b3e54/#979995|▀}{#bfbdaf/#ffffec|▀}{#fff8de/#fbf4dd|▀}{#ffffe4/#c5c3b8|▀}{#a4a49c/#e6e3d0|▀}{#162d48/#abaca3|▀}{#1e3653/#4b5966|▀}{#0d2848/#57626b|▀}{#56626c/#d2cebe|▀}{#d4cfc0/#e1dcca|▀}{#536373/#1d324a|▀}{#b6b0a2/#dfdac9|▀}{#596f80/#aba99e|▀}{#bae5fd/#8eb4ce|▀}{#b1d9f2/#bce4fd|▀}  {m|│}
-                          {m|│} {m|◌}  bot            {m|none installed}                                   {#0b2342/#172d48|▀}{#a1a19b/#283b51|▀}{#ffffea/#ccc9b9|▀}{#fdf4db/#fffee8|▀}{#2f4258/#a3a6a1|▀}{#465667/#a2a49f|▀}{#ffffef/#fcf8e1|▀}{#e5dec9/#f8efd8|▀}{#6d7478/#f3ead4|▀}{#e1dbc9/#fff5dc|▀}{#fffce3/#fef3dc|▀}{#f2e9d4/#fef3db|▀}{#fffee5/#ffffeb|▀}{#d1c8b5/#b9b3a4|▀}{#7491a6/#7494ac|▀}{#bfe9ff/#bfe8fd|▀}  {m|│}
-                          {m|│}                   {m|run  }{b|/bots:create  }{m|to write the first one}        {#192d47/#192e49|▀}{#172d47/#172d48|▀}{#d9d2c0/#bfbaac|▀}{#fffbe3/#fffde1|▀}{#fffbe1/#fffbe1|▀}{#ffffe4/#fcf3db|▀}{#fef3db/#fef4dc|▀}{#fff5dd/#fef4dc|▀}{#fff6de/#fef4dc|▀}{#fef4dc/#fef4dc|▀}{#fdf3db/#fdf4dc|▀}{#fcf5de/#fdf7de|▀}{#f4efd9/#545e68|▀}{#444d54/#092341|▀}{#86a9c2/#24384d|▀}{#c2ecff/#8daec4|▀}  {m|│}
-                          {m|│}                                                                    {#192c46/#122945|▀}{#142a44/#1c3a5f|▀}{#213853/#1e4068|▀}{#42586d/#103663|▀}{#8e9391/#142a46|▀}{#f9f3db/#eee2ca|▀}{#fdf4dc/#fff9e0|▀}{#fdf4dc/#fff4da|▀}{#fef4dc/#fff5db|▀▀}{#fbf2db/#fcf1d9|▀}{#fefce3/#ffffe7|▀}{#656f76/#a7a69c|▀}{#0d294a/#000e27|▀}{#1b3450/#0d213a|▀}{#24384d/#06162b|▀}  {m|│}
-                          {m|│} {b|bots setup }{m|sets up this repository and its first bot.}              {#2f5074/#abd3ed|▀}{#315379/#abd2ec|▀}{#33557a/#abd3ed|▀}{#25466c/#aad1ea|▀}{#7e878b/#bbdff5|▀}{#f7f9e5/#b7ddf4|▀}{#f4f0dd/#b7dcf2|▀}{#f6f1de/#b7dcf3|▀▀▀}{#f3efdc/#b7dcf3|▀}{#f7fbeb/#b7ddf4|▀}{#989b96/#add3eb|▀}{#42596f/#b3dcf6|▀}{#678294/#c2ecff|▀}{#6b879c/#bfe9ff|▀}  {m|│}
-                          {m|╰──────────────────────────────────────────────────────────────────────────────────────╯}
+                          {d|╭─ }{b|Your AI teammate} {d|───────────────────────────────────────────────────────────────────╮}
+                          {d|│} {b|No bot in this repository yet.}                                                       {d|│}
+                          {d|│}                                                                    {#b3dbf4/#b0d8f1|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b6def6|▀}{#bee7ff/#81a1b7|▀}{#bde6ff/#4e667b|▀}{#b0d7f0/#364b61|▀}{#a7cde5/#2e4258|▀}{#abd1e9/#30445a|▀}{#b8e1f9/#3f566c|▀}{#bfe9ff/#6e8ba0|▀}{#b4ddf6/#b0d7ee|▀}{#b1d9f2/#b9e2fb|▀}{#b3dbf4/#b1d9f2|▀}{#b3dbf4/#b3dbf4|▀▀▀}  {d|│}
+                          {d|│} {d|✓}  bots CLI       {d|answered the status read}                         {#bde7ff/#8caec3|▀}{#9abdd4/#203348|▀}{#384d62/#1e334d|▀}{#192b43/#2f4661|▀}{#20364f/#2e4660|▀}{#283f59/#2c435d|▀}{#2a415c/#2c435d|▀}{#283f5a/#2a425c|▀}{#213752/#2a415c|▀}{#162942/#2a435e|▀}{#2f4458/#152a45|▀}{#9dc1d7/#1d3045|▀}{#bbe4fc/#a4cae2|▀}{#b1d8f2/#b7e0f8|▀}{#b3dbf4/#b2daf3|▀}{#b3dbf4/#b3dbf4|▀}  {d|│}
+                          {d|│} {d|◌}  status index   {d|not built yet}                                    {#203248/#223852|▀}{#223953/#223a55|▀}{#2b435d/#1e344d|▀}{#1e3754/#4c5b68|▀}{#213957/#465563|▀}{#2b425d/#1b324e|▀}{#29405b/#28405a|▀}{#283f5a/#2b415a|▀}{#283f5a/#243b57|▀}{#20364f/#3a4b5c|▀}{#b3b3a9/#fdf2d8|▀}{#b5b0a1/#fffff3|▀}{#4f6577/#82827e|▀}{#bbe5fc/#83a8c3|▀}{#b2d9f2/#bee7fe|▀}{#b3dbf4/#b1d9f2|▀}  {d|│}
+                          {d|│}                   {d|run  }{b|bots status --rebuild}                       {#1f3753/#0e2746|▀}{#2b3e54/#979995|▀}{#bfbdaf/#ffffec|▀}{#fff8de/#fbf4dd|▀}{#ffffe4/#c5c3b8|▀}{#a4a49c/#e6e3d0|▀}{#162d48/#abaca3|▀}{#1e3653/#4b5966|▀}{#0d2848/#57626b|▀}{#56626c/#d2cebe|▀}{#d4cfc0/#e1dcca|▀}{#536373/#1d324a|▀}{#b6b0a2/#dfdac9|▀}{#596f80/#aba99e|▀}{#bae5fd/#8eb4ce|▀}{#b1d9f2/#bce4fd|▀}  {d|│}
+                          {d|│} {d|◌}  bot            {d|none installed}                                   {#0b2342/#172d48|▀}{#a1a19b/#283b51|▀}{#ffffea/#ccc9b9|▀}{#fdf4db/#fffee8|▀}{#2f4258/#a3a6a1|▀}{#465667/#a2a49f|▀}{#ffffef/#fcf8e1|▀}{#e5dec9/#f8efd8|▀}{#6d7478/#f3ead4|▀}{#e1dbc9/#fff5dc|▀}{#fffce3/#fef3dc|▀}{#f2e9d4/#fef3db|▀}{#fffee5/#ffffeb|▀}{#d1c8b5/#b9b3a4|▀}{#7491a6/#7494ac|▀}{#bfe9ff/#bfe8fd|▀}  {d|│}
+                          {d|│}                   {d|run  }{b|/bots:create  }{d|to write the first one}        {#192d47/#192e49|▀}{#172d47/#172d48|▀}{#d9d2c0/#bfbaac|▀}{#fffbe3/#fffde1|▀}{#fffbe1/#fffbe1|▀}{#ffffe4/#fcf3db|▀}{#fef3db/#fef4dc|▀}{#fff5dd/#fef4dc|▀}{#fff6de/#fef4dc|▀}{#fef4dc/#fef4dc|▀}{#fdf3db/#fdf4dc|▀}{#fcf5de/#fdf7de|▀}{#f4efd9/#545e68|▀}{#444d54/#092341|▀}{#86a9c2/#24384d|▀}{#c2ecff/#8daec4|▀}  {d|│}
+                          {d|│}                                                                    {#192c46/#122945|▀}{#142a44/#1c3a5f|▀}{#213853/#1e4068|▀}{#42586d/#103663|▀}{#8e9391/#142a46|▀}{#f9f3db/#eee2ca|▀}{#fdf4dc/#fff9e0|▀}{#fdf4dc/#fff4da|▀}{#fef4dc/#fff5db|▀▀}{#fbf2db/#fcf1d9|▀}{#fefce3/#ffffe7|▀}{#656f76/#a7a69c|▀}{#0d294a/#000e27|▀}{#1b3450/#0d213a|▀}{#24384d/#06162b|▀}  {d|│}
+                          {d|│} {b|bots setup }{d|sets up this repository and its first bot.}              {#2f5074/#abd3ed|▀}{#315379/#abd2ec|▀}{#33557a/#abd3ed|▀}{#25466c/#aad1ea|▀}{#7e878b/#bbdff5|▀}{#f7f9e5/#b7ddf4|▀}{#f4f0dd/#b7dcf2|▀}{#f6f1de/#b7dcf3|▀▀▀}{#f3efdc/#b7dcf3|▀}{#f7fbeb/#b7ddf4|▀}{#989b96/#add3eb|▀}{#42596f/#b3dcf6|▀}{#678294/#c2ecff|▀}{#6b879c/#bfe9ff|▀}  {d|│}
+                          {d|╰──────────────────────────────────────────────────────────────────────────────────────╯}
 
-                            {m|The tabs fill in once a bot is installed.}
+                            {d|The tabs fill in once a bot is installed.}
 
-                            {m|1}  Activity   {m|A run appears here once a bot has run.}
-                            {m|2}  Inbox      {m|A bot that needs an answer appears here.}
-                            {m|3}  Routines   {m|What a bot does, when it starts and when it is done.}
-                            {m|4}  Chat       {m|Write to a bot and read its reply.}
-
-
+                            {d|1}  Activity   {d|A run appears here once a bot has run.}
+                            {d|2}  Inbox      {d|A bot that needs an answer appears here.}
+                            {d|3}  Routines   {d|What a bot does, when it starts and when it is done.}
+                            {d|4}  Chat       {d|Write to a bot and read its reply.}
 
 
 
@@ -1315,9 +1313,11 @@ Orca: First bot card: three mascots, Your AI teammate and one button (src/render
 
 
 
- {m|0 working · read 0s ago}
- Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ jk {m|select · }PgUp/PgDn {m|page}
- {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+
+
+ {d|0 working · read 0s ago}
+ Alt+1..4 {d|tabs · }[ ] {d|cycle · }↑↓ jk {d|select · }PgUp/PgDn {d|page}
+ {d|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M30 floor-24x8-approval
@@ -1350,12 +1350,12 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
  {m|Permission needed 1}                                 {b|Ship the release?}
  {b|❯} {q|●} {b|Ship the release?}                      {m|7d ago}
-     {m|hello}                                           {m|decision · asked 7d ago}
-                                                     {m|2026-11-25T21:12:04Z}
- {m|Waiting for you 1}                                   {m|expires 2026-11-26T21:12:04Z}
-   {q|●} Which channel?                         {m|7d ago}   {m|item 20261125T211204Z-7c1e9a40}
+     {m|hello}                                           {m|asked 7d ago · 25 Nov 21:12}
+                                                     {m|expires in 20h · 3 Dec 18:00}
+ {m|Waiting for you 1}
+   {q|●} Which channel?                         {m|7d ago}   {m|Enter answers it.}
      {m|digest}
-                                                     {m|Enter answers it.}
+
  {m|Expired 1}
      {m|Delete the old runs?}                   {m|7d ago}
      {m|archive}
@@ -1383,46 +1383,46 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
 ```frame id=M32 name=colour-256 cols=140 rows=40 before=05-activity-rows caret=none light=no
- {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
-{m|───────}{b|━━━━━━━━━━━━}{m|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t5| H } {b|hello}  {q5|● }{m|1 needs you}
-                              {m|│}
- {t5| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {q5|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
-                              {m|│}     {m|Ship the release?}
- {t5| D } digest            {m|7d ago} {m|│}   {q5|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {q5|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{t5| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {q5|●}{m| Ship the release?}      {m|│}   {w5|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
-                              {m|│}
- {t5| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
-     {w5|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
-                              {m|│}   {m|◌} nightly-report                        {m|6d ago}
-                              {m|│}
-                              {m|│} {m|Done 1}
-                              {m|│}   {m|✓} hello                                 {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Stopped 1}
-                              {m|│}   {m|⊘} archive                               {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Failed 1}
-                              {m|│}   {f5|✗} nightly-report                        {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Recurring 2}
-                              {m|│}   {m|↻} digest                              {m|every 6h}
-                              {m|│}   {m|↻} nightly-report                   {m|daily 02:00}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
- {m|1 working · read 0s ago}
- {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
- {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+ {b|bots}   {m5|1 }{b|Activity}   {m5|2 Inbox} (2)   {m5|3 Routines}   {m5|4 Chat}
+{m5|───────}{b|━━━━━━━━━━━━}{m5|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {m5|Bots 4}                       {m5|│} {m5|2 need you · 1 working · 1 failed}                  {t5| H } {b|hello}  {q5|● }{m5|1 needs you}
+                              {m5|│}
+ {t5| A } archive                  {m5|│} {m5|Needs you 2}                                        Ship the release?
+     {m5|Run ended 7d ago}         {m5|│} {b|❯} {q5|●} {b|hello}                                 {m5|7d ago}   {m5|Wants your approval · Alt+2 → inbox}
+                              {m5|│}     {m5|Ship the release?}
+ {t5| D } digest            {m5|7d ago} {m5|│}   {q5|●} digest                                {m5|7d ago}   {m5|asked 7d ago · 25 Nov 21:12}
+     {q5|●}{m5| Which channel?}         {m5|│}     {m5|Which channel?}                                 {m5|by ada · skilled-scratch/hello}
+                              {m5|│}
+{b|▌}{t5| H } {b|hello}             {m5|7d ago} {m5|│} {m5|Working 1}                                          {m5|Activity 1}
+{b|▌}    {q5|●}{m5| Ship the release?}      {m5|│}   {w5|◑} nightly-report                           {m5|now}     {m5|✓} Done{m5| · 7d ago}
+                              {m5|│}
+ {t5| N } nightly-report       {m5|now} {m5|│} {m5|Scheduled 2}
+     {w5|◑}{m5| Working}                {m5|│}   {m5|◌} digest                                {m5|6d ago}
+                              {m5|│}   {m5|◌} nightly-report                        {m5|6d ago}
+                              {m5|│}
+                              {m5|│} {m5|Done 1}
+                              {m5|│}   {m5|✓} hello                                 {m5|7d ago}
+                              {m5|│}
+                              {m5|│} {m5|Stopped 1}
+                              {m5|│}   {m5|⊘} archive                               {m5|7d ago}
+                              {m5|│}
+                              {m5|│} {m5|Failed 1}
+                              {m5|│}   {f5|✗} nightly-report                        {m5|7d ago}
+                              {m5|│}
+                              {m5|│} {m5|Recurring 2}
+                              {m5|│}   {m5|↻} digest                              {m5|every 6h}
+                              {m5|│}   {m5|↻} nightly-report                   {m5|daily 02:00}
+                              {m5|│}
+                              {m5|│}
+                              {m5|│}
+                              {m5|│}
+                              {m5|│}
+                              {m5|│}
+                              {m5|│}
+                              {m5|│}
+ {m5|1 working · read 0s ago}
+ {m5|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
+ {m5|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M33 no-sidebar
@@ -1439,11 +1439,11 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Needs you 2}                                                                    Ship the release?
  {b|❯} {q|●} {b|hello}                                                             {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
      {m|Ship the release?}
-   {q|●} digest                                                            {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {m|Which channel?}                                                             {m|actor ada · skilled-scratch/hello}
-                                                                                {m|run 20261125T211204Z-7c1e9a40}
- {m|Working 1}
-   {w|◑} nightly-report                                                       {m|now}   {m|✓} Done{m| · 7d ago}
+   {q|●} digest                                                            {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {m|Which channel?}                                                             {m|by ada · skilled-scratch/hello}
+
+ {m|Working 1}                                                                      {m|Activity 1}
+   {w|◑} nightly-report                                                       {m|now}     {m|✓} Done{m| · 7d ago}
 
  {m|Scheduled 2}
    {m|◌} digest                                                            {m|6d ago}
@@ -1486,7 +1486,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
  {m|Bots 4}                       {m|│} {m|2 need you · 1 expired}
                               {m|│}
  {t| A } archive                  {m|│} {m|Permission needed 1}
-     {m|Last run ended 7d ago}    {m|│}   {q|●} {b|Ship the release?}                     {m|7d ago}
+     {m|Run ended 7d ago}         {m|│}   {q|●} {b|Ship the release?}                     {m|7d ago}
                               {m|│}     {m|hello}
  {t| D } digest            {m|7d ago} {m|│}
      {q|●}{m| Which channel?}         {m|│} {m|Waiting for you 1}
@@ -1495,7 +1495,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}
                               {m|│} {m|Expired 1}
  {t| N } nightly-report           {m|│}     {m|Delete the old runs?}                  {m|7d ago}
-     {f|✗}{m| Last run failed 7d ago} {m|│}     {m|archive}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     {m|archive}
                               {m|│}
                               {m|│}     {m|Expired items stay listed and cannot be}
                               {m|│}     {m|answered.}
@@ -1504,17 +1504,17 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
                               {m|│}
                               {m|│}
                               {m|│} {b|───────────────────────────────────────────────────────────────────────────────────────────────────────────}
-                              {m|│} {b|Permission needed}{m|  hello · open · 7d ago}
+                              {m|│} {b|Permission needed}{m|  hello · 7d ago}
                               {m|│}
                               {m|│} Ship the release?
                               {m|│}
                               {m|│}   {m|1. }Approve once
-                              {m|│} {b|❯ }{m|2. }{b|Approve and stop asking for post from hello until 13:26 UTC}
+                              {m|│} {b|❯ }{m|2. }{b|Approve and stop asking for post from hello until 22:20}
                               {m|│}   {m|3. }Deny
                               {m|│}   {m|4. }Type an answer…
                               {m|│}
-                              {m|│} Approve this and stop asking for post from hello until 13:26 UTC?
-                              {m|│} {m|kind post · rung kind}
+                              {m|│} Approve this and stop asking for post from hello until 22:20?
+                              {m|│} {m|post · asks because of its kind}
                               {m|│}
                               {m|│} {m|waiting for Enter · nothing is written yet}
                               {m|│}
@@ -1537,11 +1537,11 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Needs you 2}                                                   Ship the release?
  {b|❯} {q|●} {b|hello}                                            {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
      {m|Ship the release?}
-   {q|●} digest                                           {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {m|Which channel?}                                            {m|actor ada · skilled-scratch/hello}
-                                                               {m|run 20261125T211204Z-7c1e9a40}
- {m|Working 1}
-   {w|◑} nightly-report                                      {m|now}   {m|✓} Done{m| · 7d ago}
+   {q|●} digest                                           {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {m|Which channel?}                                            {m|by ada · skilled-scratch/hello}
+
+ {m|Working 1}                                                     {m|Activity 1}
+   {w|◑} nightly-report                                      {m|now}     {m|✓} Done{m| · 7d ago}
 
  {m|Scheduled 2}
    {m|◌} digest                                           {m|6d ago}
@@ -1579,51 +1579,51 @@ Orca: Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
 ```frame id=M36 name=colour-16 cols=140 rows=40 before=05-activity-rows caret=none light=no
- {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
-{m|───────}{b|━━━━━━━━━━━━}{m|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {b|[H]} {b|hello}  {Y|● }{m|1 needs you}
-                              {m|│}
- {b|[A]} archive                  {m|│} {m|Needs you 2}                                        Ship the release?
-     {m|Last run ended 7d ago}    {m|│} {b|❯} {Y|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
-                              {m|│}     {m|Ship the release?}
- {b|[D]} digest            {m|7d ago} {m|│}   {Y|●} digest                                {m|7d ago}   {m|needs you · 7d ago · 2026-11-25T21:12:04Z}
-     {Y|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|actor ada · skilled-scratch/hello}
-                              {m|│}                                                    {m|run 20261125T211204Z-7c1e9a40}
-{b|▌}{b|[H]} {b|hello}             {m|7d ago} {m|│} {m|Working 1}
-{b|▌}    {Y|●}{m| Ship the release?}      {m|│}   {y|◑} nightly-report                           {m|now}   {m|✓} Done{m| · 7d ago}
-                              {m|│}
- {b|[N]} nightly-report       {m|now} {m|│} {m|Scheduled 2}
-     {y|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
-                              {m|│}   {m|◌} nightly-report                        {m|6d ago}
-                              {m|│}
-                              {m|│} {m|Done 1}
-                              {m|│}   {m|✓} hello                                 {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Stopped 1}
-                              {m|│}   {m|⊘} archive                               {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Failed 1}
-                              {m|│}   {r|✗} nightly-report                        {m|7d ago}
-                              {m|│}
-                              {m|│} {m|Recurring 2}
-                              {m|│}   {m|↻} digest                              {m|every 6h}
-                              {m|│}   {m|↻} nightly-report                   {m|daily 02:00}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
-                              {m|│}
- {m|1 working · read 0s ago}
- {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
- {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+ {b|bots}   {d|1 }{b|Activity}   {d|2 Inbox} (2)   {d|3 Routines}   {d|4 Chat}
+{d|───────}{b|━━━━━━━━━━━━}{d|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {d|Bots 4}                       {d|│} {d|2 need you · 1 working · 1 failed}                  {b|[H]} {b|hello}  {Y|● }{d|1 needs you}
+                              {d|│}
+ {b|[A]} archive                  {d|│} {d|Needs you 2}                                        Ship the release?
+     {d|Run ended 7d ago}         {d|│} {b|❯} {Y|●} {b|hello}                                 {d|7d ago}   {d|Wants your approval · Alt+2 → inbox}
+                              {d|│}     {d|Ship the release?}
+ {b|[D]} digest            {d|7d ago} {d|│}   {Y|●} digest                                {d|7d ago}   {d|asked 7d ago · 25 Nov 21:12}
+     {Y|●}{d| Which channel?}         {d|│}     {d|Which channel?}                                 {d|by ada · skilled-scratch/hello}
+                              {d|│}
+{b|▌[H]} {b|hello}             {d|7d ago} {d|│} {d|Working 1}                                          {d|Activity 1}
+{b|▌}    {Y|●}{d| Ship the release?}      {d|│}   {y|◑} nightly-report                           {d|now}     {d|✓} Done{d| · 7d ago}
+                              {d|│}
+ {b|[N]} nightly-report       {d|now} {d|│} {d|Scheduled 2}
+     {y|◑}{d| Working}                {d|│}   {d|◌} digest                                {d|6d ago}
+                              {d|│}   {d|◌} nightly-report                        {d|6d ago}
+                              {d|│}
+                              {d|│} {d|Done 1}
+                              {d|│}   {d|✓} hello                                 {d|7d ago}
+                              {d|│}
+                              {d|│} {d|Stopped 1}
+                              {d|│}   {d|⊘} archive                               {d|7d ago}
+                              {d|│}
+                              {d|│} {d|Failed 1}
+                              {d|│}   {r|✗} nightly-report                        {d|7d ago}
+                              {d|│}
+                              {d|│} {d|Recurring 2}
+                              {d|│}   {d|↻} digest                              {d|every 6h}
+                              {d|│}   {d|↻} nightly-report                   {d|daily 02:00}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+ {d|1 working · read 0s ago}
+ {d|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
+ {d|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
 
 ### M37 phone-activity
 
-Note: Phone portrait at 46x36: the list, then the selected row as four lines of text under one rule above the status row.
+Note: Phone portrait at 46x36: the list with as many blank rows between groups as fit, from the top, then the selected row as four lines of text under one rule above the status row.
 Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
@@ -1637,11 +1637,14 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m|Ship the release?}
    {q|●} digest                            {m|7d ago}
      {m|Which channel?}
+
  {m|Working 1}
    {w|◑} nightly-report                       {m|now}
+
  {m|Scheduled 2}
    {m|◌} digest                            {m|6d ago}
    {m|◌} nightly-report                    {m|6d ago}
+
  {m|Done 1}
    {m|✓} hello                             {m|7d ago}
  {m|Stopped 1}
@@ -1652,14 +1655,11 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
    {m|↻} digest                          {m|every 6h}
    {m|↻} nightly-report               {m|daily 02:00}
 
-
-
-
  {m|────────────────────────────────────────────}
  {b|hello}{m|  needs you · 7d ago}
  {q|● }Ship the release?
  {m|Wants your approval · Alt+2 → inbox}
- {m|run 20261125T211204Z-7c1e9a40}
+ {m|by ada · 25 Nov 21:12}
 
                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select}
@@ -1703,7 +1703,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|────────────────────────────────────────────}
  {b|hello}{m|  Wants your approval}
  Ship the release?
- {m|decision · expires 2026-11-26T21:12:04Z}
+ {m|expires in 20h · 3 Dec 18:00}
  {m|Enter answers it.}
 
  {m|Activity read 2m ago}
@@ -1723,14 +1723,14 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|2 routines}
 
  {b|❯} {m|✓} {b|digest}                          {m|every 6h}
-     {m|tell · until "the digest is sent"}
-     {m|next 2026-12-01T00:15:00Z}
-     {m|enabled · streak 0 · last completed}
+     {m|tell · until the digest is sent}
+     {m|next in 2h · 3 Dec 00:15}
+     {m|enabled · last run completed}
 
    {f|✗} nightly-report               {m|daily 02:00}
-     {m|act · until "the report is filed"}
-     {m|next 2026-12-01T02:00:00Z}
-     {m|enabled · streak 1 · last failed}
+     {m|act · until the report is filed}
+     {m|next in 4h · 3 Dec 02:00}
+     {m|enabled · last run failed}
 
 
 
@@ -1748,8 +1748,8 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|────────────────────────────────────────────}
  {b|digest}{m|  every 6h}
  the morning digest
- {m|next 2026-12-01T00:15:00Z}
- {m|last run 20261130T181500Z-digest}
+ {m|next in 2h · 3 Dec 00:15}
+ {m|last run completed 3h ago · 18:15}
 
                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select}
@@ -1777,20 +1777,20 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 
 
 
+
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
- {m|  ada → hello · 21:02}
+ {m|  ada → hello · 25 Nov 21:02}
 
  • Three merges: the lint fix, the changelog
    and the CI cache bump.
- {m|  hello · 21:03}
+ {m|  hello · 25 Nov 21:03}
 
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
- {m|  ada → digest · 21:04}
+ {m|  ada → digest · 25 Nov 21:04}
 
  • Two threads wait on you: the release notes
    and the cache key.
- {m|  digest · 21:04}
- {m|  run 20261125T210410Z-c2a81f3e}
+ {m|  digest · 25 Nov 21:04}
 
  {q|● }{m|hello asks: }Ship the release?
  {m|────────────────────────────────────────────}
@@ -1803,7 +1803,7 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 
 ### M41 phone-approval
 
-Note: Phone portrait at 46x36: the approval under one rule at the bottom, every reply on its own row.
+Note: Phone portrait at 46x36: the approval under one rule at the bottom, its title and facts on one line and every reply on its own row.
 Orca: Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)
 Claude: Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)
 
@@ -1831,9 +1831,9 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
 
 
 
+
  {b|────────────────────────────────────────────}
- {b|Permission needed}
- {m|hello · open · 7d ago}
+ {b|Permission needed}{m|  hello · 7d ago}
 
  Ship the release?
 
@@ -1886,7 +1886,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
 
 
 
- {m|0 working · read 0s ago}
+ {m|Activity read 0s ago}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select}
  {m|? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1935,7 +1935,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
 ### M45 phone-wide-routines
 
-Note: Phone landscape at 92x12: the first routine in full and the second under it.
+Note: Phone landscape at 92x12: the first routine in full and two lines of the second under it.
 Orca: Upcoming: failed first, then running, then soonest, one line each with the next time at its end (src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4 and bot-upcoming-copy.ts:42-67)
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
@@ -1944,11 +1944,11 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 {m|──────────────────────────────────}{b|━━━━━━━━━━━━}{m|──────────────────────────────────────────────}
  {m|2 routines}
  {b|❯} {m|✓} {b|digest}                                                                        {m|every 6h}
-     {m|tell · until "the digest is sent"}
-     {m|next 2026-12-01T00:15:00Z}
-     {m|enabled · streak 0 · last completed}
-
+     {m|tell · until the digest is sent}
+     {m|next in 2h · 3 Dec 00:15}
+     {m|enabled · last run completed}
    {f|✗} nightly-report                                                             {m|daily 02:00}
+     {m|act · until the report is filed}
  {m|Activity read 2m ago}                                          {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
@@ -1956,18 +1956,18 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
 ### M46 phone-wide-chat
 
-Note: Phone landscape at 92x12: the newest turn and a composer of one row.
+Note: Phone landscape at 92x12: the newest turn and, under 8 body rows, a composer of one bare row.
 Orca: Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)
 Claude: Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)
 
 ```frame id=M46 name=phone-wide-chat cols=92 rows=12 before=none caret=none light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}                               {m|4 bots}
 {m|───────────────────────────────────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────}
-
- {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }{m|  ada → digest · 21:04}
+ {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
+ {m|  ada → digest · 25 Nov 21:04}
 
  • Two threads wait on you: the release notes and the cache key.
- {m|  digest · 21:04}
+ {m|  digest · 25 Nov 21:04}
 
  {m|❯} {m|Enter to type}
  {m|Activity read 2m ago}                                          {q|● }2 need you{m| · Alt+2 → inbox}
@@ -1977,7 +1977,7 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 
 ### M47 phone-wide-approval
 
-Note: Phone landscape at 92x12: the approval with its question, its facts and every reply.
+Note: Phone landscape at 92x12: the approval drops its title before anything else, so its facts stand after the question and every reply shows.
 Orca: Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)
 Claude: Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)
 
@@ -1986,7 +1986,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
 {m|────────────────────}{b|━━━━━━━━━━━━━}{m|───────────────────────────────────────────────────────────}
 
  {b|──────────────────────────────────────────────────────────────────────────────────────────}
- {b|Ship the release?}{m|  hello · open · 7d ago}
+ {b|Ship the release?}{m|  hello · 7d ago}
 
    {m|1. }Approve once
    {m|2. }Deny
@@ -2012,7 +2012,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
 
 
 
- {m|0 working · read 0s ago}
+ {m|Activity read 0s ago}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -2024,18 +2024,18 @@ Orca: Phone terminal: the keyboard lifts the whole frame on the alternate screen
 Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
 
 ```frame id=M49 name=keyboard-activity cols=46 rows=16 before=none caret=none light=no
+   {m|⊘} archive                           {m|7d ago}
+ {m|Failed 1}
+   {f|✗} nightly-report                    {m|7d ago}
  {m|Recurring 2}
    {m|↻} digest                          {m|every 6h}
    {m|↻} nightly-report               {m|daily 02:00}
-
-
-
 
  {m|────────────────────────────────────────────}
  {b|hello}{m|  needs you · 7d ago}
  {q|● }Ship the release?
  {m|Wants your approval · Alt+2 → inbox}
- {m|run 20261125T211204Z-7c1e9a40}
+ {m|by ada · 25 Nov 21:12}
 
                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select}
@@ -2059,7 +2059,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|────────────────────────────────────────────}
  {b|hello}{m|  Wants your approval}
  Ship the release?
- {m|decision · expires 2026-11-26T21:12:04Z}
+ {m|expires in 20h · 3 Dec 18:00}
  {m|Enter answers it.}
 
  {m|Activity read 2m ago}
@@ -2084,8 +2084,8 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|────────────────────────────────────────────}
  {b|digest}{m|  every 6h}
  the morning digest
- {m|next 2026-12-01T00:15:00Z}
- {m|last run 20261130T181500Z-digest}
+ {m|next in 2h · 3 Dec 00:15}
+ {m|last run completed 3h ago · 18:15}
 
                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select}
@@ -2099,18 +2099,18 @@ Orca: Phone terminal: the keyboard lifts the whole frame on the alternate screen
 Claude: Claude Code: a rule above and under the prompt mark, no box, a muted hint line under it and a muted label at the right above it (research/claude-code-shapes.md, CC-09 and CC-10)
 
 ```frame id=M52 name=keyboard-chat cols=46 rows=16 before=none caret=3,11 light=no
+ {m|  hello · 25 Nov 21:03}
 
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
- {m|  ada → digest · 21:04}
+ {m|  ada → digest · 25 Nov 21:04}
 
  • Two threads wait on you: the release notes
    and the cache key.
- {m|  digest · 21:04}
- {m|  run 20261125T210410Z-c2a81f3e}
+ {m|  digest · 25 Nov 21:04}
 
  {q|● }{m|hello asks: }Ship the release?
  {m|────────────────────────────────────────────}
- {b|❯}
+ {b|❯}   {m|Enter sends}
  {m|────────────────────────────────────────────}
                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|type message · Enter send · Esc leave}
@@ -2127,9 +2127,9 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
 
 
 
+
  {b|────────────────────────────────────────────}
- {b|Permission needed}
- {m|hello · open · 7d ago}
+ {b|Permission needed}{m|  hello · 7d ago}
 
  Ship the release?
 
@@ -2153,32 +2153,32 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots 4}                       {m|│} {m|hello · 6 messages · conversations/hello.jsonl}
                               {m|│}
- {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }{m|  ada → hello · 21:02}
-     {m|Last run ended 7d ago}    {m|│}
-                              {m|│} • Three merges landed on main:
- {t| D } digest            {m|7d ago} {m|│}   - the lint fix, which also removes the two unused imports in the status reader
-     {q|●}{m| Which channel?}         {m|│}   - the changelog for the release notes
-                              {m|│}   - the CI cache bump
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   The cache key is now:
+ {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
                               {m|│}
- {t| N } nightly-report           {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+ {t| D } digest            {m|7d ago} {m|│} • Three merges landed on main:
+     {q|●}{m| Which channel?}         {m|│}   - the lint fix, which also removes the two unused imports in the status reader
+                              {m|│}   - the changelog for the release notes
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}   - the CI cache bump
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}
+                              {m|│}   The cache key is now:
+ {t| N } nightly-report           {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
+                              {m|│}
                               {m|│}   The release is ready once the notes are approved.
-                              {m|│} {m|  hello · 21:03}
+                              {m|│} {m|  hello · 25 Nov 21:03}
                               {m|│}
-                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }{m|  ada → digest · 21:04}
+                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
+                              {m|│} {m|  ada → digest · 25 Nov 21:04}
                               {m|│}
                               {m|│} {f|✗ }failed: environment
-                              {m|│} {m|  digest · 21:04}
+                              {m|│} {m|  digest · 25 Nov 21:04}
                               {m|│}
-                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest try again }{m|  ada → digest · 21:05}
+                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest try again }
+                              {m|│} {m|  ada → digest · 25 Nov 21:05}
                               {m|│}
                               {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 21:05 · run 20261125T210512Z-9e41aa02}
-                              {m|│}
-                              {m|│}
-                              {m|│}
+                              {m|│} {m|  digest · 25 Nov 21:05}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -2193,7 +2193,7 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 
 ### M55 chat-light
 
-Note: The same chat on a light terminal: the band carries its own pair of colours, so it reads on both backgrounds.
+Note: The same chat on a light terminal as this unit draws it: the band keeps its dark pair, readable and loud, because the app cannot know the background. M58 shows the pair of 005.
 Orca: Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)
 Claude: Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)
 
@@ -2202,32 +2202,179 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots 4}                       {m|│} {m|hello · 6 messages · conversations/hello.jsonl}
                               {m|│}
- {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }{m|  ada → hello · 21:02}
-     {m|Last run ended 7d ago}    {m|│}
-                              {m|│} • Three merges landed on main:
- {t| D } digest            {m|7d ago} {m|│}   - the lint fix, which also removes the two unused imports in the status reader
-     {q|●}{m| Which channel?}         {m|│}   - the changelog for the release notes
-                              {m|│}   - the CI cache bump
-{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}
-{b|▌}    {q|●}{m| Ship the release?}      {m|│}   The cache key is now:
+ {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
                               {m|│}
- {t| N } nightly-report           {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
-     {f|✗}{m| Last run failed 7d ago} {m|│}
+ {t| D } digest            {m|7d ago} {m|│} • Three merges landed on main:
+     {q|●}{m| Which channel?}         {m|│}   - the lint fix, which also removes the two unused imports in the status reader
+                              {m|│}   - the changelog for the release notes
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}   - the CI cache bump
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}
+                              {m|│}   The cache key is now:
+ {t| N } nightly-report           {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
+                              {m|│}
                               {m|│}   The release is ready once the notes are approved.
-                              {m|│} {m|  hello · 21:03}
+                              {m|│} {m|  hello · 25 Nov 21:03}
                               {m|│}
-                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }{m|  ada → digest · 21:04}
+                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
+                              {m|│} {m|  ada → digest · 25 Nov 21:04}
                               {m|│}
                               {m|│} {f|✗ }failed: environment
-                              {m|│} {m|  digest · 21:04}
+                              {m|│} {m|  digest · 25 Nov 21:04}
                               {m|│}
-                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest try again }{m|  ada → digest · 21:05}
+                              {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest try again }
+                              {m|│} {m|  ada → digest · 25 Nov 21:05}
                               {m|│}
                               {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 21:05 · run 20261125T210512Z-9e41aa02}
+                              {m|│} {m|  digest · 25 Nov 21:05}
                               {m|│}
                               {m|│}
                               {m|│}
+                              {m|│} {q|● }{m|hello asks: }Ship the release?{m| · Alt+2 → inbox}
+                              {m|│} {m|────────────────────────────────────────────────────────────────────────────────────────────────── hello ──}
+                              {m|│} {m|❯} {m|Enter to type}
+                              {m|│} {m|───────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {m|Activity read 2m ago}
+ {m|Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type}
+ {m|/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit}
+```
+
+### M56 routines-132
+
+Note: Routines at 132x40, the narrowest width with the sidebar: the list at 48 columns and the detail text at 47, with the routine that failed selected, so its missed slot shows.
+Orca: Upcoming: failed first, then running, then soonest, one line each with the next time at its end (src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4 and bot-upcoming-copy.ts:42-67)
+Claude: Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)
+
+```frame id=M56 name=routines-132 cols=132 rows=40 before=none caret=none light=no
+ {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 }{b|Routines}   {m|4 Chat}
+{m|──────────────────────────────┬───}{b|━━━━━━━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────}
+ {m|Bots 4}                       {m|│} {m|2 routines}                                         {t| N } {b|nightly-report}  {m|daily 02:00}
+                              {m|│}
+ {t| A } archive                  {m|│}   {m|✓} digest                              {m|every 6h}   the nightly report
+     {m|Run ended 7d ago}         {m|│}     {m|tell · until the digest is sent}                {m|act · until the report is filed}
+                              {m|│}     {m|next in 2h · 3 Dec 00:15}
+ {t| D } digest            {m|7d ago} {m|│}     {m|enabled · last run completed}                   {m|next in 4h · 3 Dec 02:00}
+     {q|●}{m| Which channel?}         {m|│}                                                    {m|last run failed 12h ago · 09:12}
+                              {m|│} {b|❯} {f|✗} {b|nightly-report}                   {m|daily 02:00}   {m|last fire 02:00 · caught up · 1 slot missed}
+ {t| H } hello             {m|7d ago} {m|│}     {m|act · until the report is filed}                {m|enabled}
+     {q|●}{m| Ship the release?}      {m|│}     {m|next in 4h · 3 Dec 02:00}
+                              {m|│}     {m|enabled · last run failed}
+{b|▌}{t| N } {b|nightly-report}           {m|│}
+{b|▌}    {f|✗}{m| Run failed 12h ago}     {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+ {m|Activity read 2m ago}
+ {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
+ {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+```
+
+### M57 chat-mono
+
+Note: Chat at 140x40 in the monochrome look: no band, so the muted mark alone opens an operator turn and the dot a reply, and every meaning still reads.
+Orca: Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)
+Claude: Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)
+
+```frame id=M57 name=chat-mono cols=140 rows=40 before=27-chat-rows caret=none light=no
+ {b|bots}   {d|1 Activity}   {d|2 Inbox} (2)   {d|3 Routines}   {d|4 }{b|Chat}
+{d|──────────────────────────────┬────────────────}{b|━━━━━━━━}{d|─────────────────────────────────────────────────────────────────────────────────────}
+ {d|Bots 4}                       {d|│} {d|hello · 4 messages · conversations/hello.jsonl}
+                              {d|│}
+ {b|[A]} archive                  {d|│} {d|❯} what changed on main since yesterday?
+     {d|Run ended 7d ago}         {d|│} {d|  ada → hello · 25 Nov 21:02}
+                              {d|│}
+ {b|[D]} digest            {d|7d ago} {d|│} • Three merges: the lint fix, the changelog and the CI cache bump.
+     {b|●}{d| Which channel?}         {d|│} {d|  hello · 25 Nov 21:03}
+                              {d|│}
+{b|▌}{b|[H]} {b|hello}             {d|7d ago} {d|│} {d|❯} @digest summarize the open review threads
+{b|▌}    {b|●}{d| Ship the release?}      {d|│} {d|  ada → digest · 25 Nov 21:04}
+                              {d|│}
+ {b|[N]} nightly-report           {d|│} • Two threads wait on you: the release notes and the cache key.
+     ✗{d| Run failed 7d ago}      {d|│} {d|  digest · 25 Nov 21:04}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│}
+                              {d|│} {b|●} {d|hello asks: }Ship the release?{d| · Alt+2 → inbox}
+                              {d|│} {d|────────────────────────────────────────────────────────────────────────────────────────────────── hello ──}
+                              {d|│} {d|❯} {d|Enter to type}
+                              {d|│} {d|───────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {d|Activity read 2m ago}
+ {d|Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type}
+ {d|/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit}
+```
+
+### M58 chat-light-theme
+
+Note: WAITS FOR 020.005: the same chat on a light terminal with the light pair the theme of 005 takes. This unit does not draw it, because the app cannot know the background until then.
+Orca: Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)
+Claude: Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)
+
+```frame id=M58 name=chat-light-theme cols=140 rows=40 before=27-chat-rows caret=none light=yes
+ {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}
+{m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
+ {m|Bots 4}                       {m|│} {m|hello · 6 messages · conversations/hello.jsonl}
+                              {m|│}
+ {t| A } archive                  {m|│} {#636363/#dedede|❯ }{#1e1e1e/#dedede|what changed on main since yesterday? }
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+                              {m|│}
+ {t| D } digest            {m|7d ago} {m|│} • Three merges landed on main:
+     {q|●}{m| Which channel?}         {m|│}   - the lint fix, which also removes the two unused imports in the status reader
+                              {m|│}   - the changelog for the release notes
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}   - the CI cache bump
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}
+                              {m|│}   The cache key is now:
+ {t| N } nightly-report           {m|│}
+     {f|✗}{m| Run failed 7d ago}      {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
+                              {m|│}
+                              {m|│}   The release is ready once the notes are approved.
+                              {m|│} {m|  hello · 25 Nov 21:03}
+                              {m|│}
+                              {m|│} {#636363/#dedede|❯ }{#1e1e1e/#dedede|@digest summarize the open review threads }
+                              {m|│} {m|  ada → digest · 25 Nov 21:04}
+                              {m|│}
+                              {m|│} {f|✗ }failed: environment
+                              {m|│} {m|  digest · 25 Nov 21:04}
+                              {m|│}
+                              {m|│} {#636363/#dedede|❯ }{#1e1e1e/#dedede|@digest try again }
+                              {m|│} {m|  ada → digest · 25 Nov 21:05}
+                              {m|│}
+                              {m|│} • Two threads wait on you: the release notes and the cache key.
+                              {m|│} {m|  digest · 25 Nov 21:05}
                               {m|│}
                               {m|│}
                               {m|│}

@@ -5,12 +5,12 @@
                                               
                                               
                                               
- [2m────────────────────────────────────────────[0m 
- [1mhello[0m[2m  Wants your approval[0m                   
+ [38;2;128;128;128m────────────────────────────────────────────[0m 
+ [1mhello[0m[38;2;128;128;128m  Wants your approval[0m                   
  Ship the release?                            
- [2mdecision · expires 2026-11-26T21:12:04Z[0m      
- [2mEnter answers it.[0m                            
+ [38;2;128;128;128mexpires in 20h · 3 Dec 18:00[0m                 
+ [38;2;128;128;128mEnter answers it.[0m                            
                                               
- [2mActivity read 2m ago[0m                         
- [2mAlt+1..4 tabs · [ ] cycle · ↑↓ jk select[0m     
- [2m? help · Ctrl+C exit · Ctrl+D exit[0m           
+ [38;2;128;128;128mActivity read 2m ago[0m                         
+ [38;2;128;128;128mAlt+1..4 tabs · [ ] cycle · ↑↓ jk select[0m     
+ [38;2;128;128;128m? help · Ctrl+C exit · Ctrl+D exit[0m           

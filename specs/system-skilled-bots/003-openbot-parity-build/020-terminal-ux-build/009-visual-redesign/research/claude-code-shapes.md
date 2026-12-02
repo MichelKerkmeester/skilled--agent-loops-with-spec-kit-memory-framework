@@ -23,7 +23,7 @@ These are the shapes `design/visual-spec.md` follows for conversation text. No n
 
 | ID | Part | What was seen | Where |
 |----|------|---------------|-------|
-| CC-01 | Operator turn | `❯ ` in grey 246, then the text in 231, on background 237. The background sits behind the text and at most one cell after it, not across the window. Continuation lines hang two columns | Live. Hang: `src/main/runtime/__fixtures__/claude-2-1-316-labelled-wrapped.txt:18-19` |
+| CC-01 | Operator turn | `❯ ` in grey 246, then the text in 231, on background 237. The background sits behind the text and at most one cell after it, not across the window. Continuation lines hang two columns | Live. The hang is read from the input area at `src/main/runtime/__fixtures__/claude-2-1-316-labelled-wrapped.txt:18-19`, between the two input rules, and not on a sent turn |
 | CC-02 | Reply | `⏺ ` in white, then plain text in the default colour, two column hang on every further line | Live, `src/main/runtime/terminal/wait/claude-model-wait-screen.test.ts:47` |
 | CC-03 | Wrap | Text wraps at the window's width less the hang | Live |
 | CC-04 | Spacing | One blank line between turns, no other separator | Live |

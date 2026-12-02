@@ -28,7 +28,7 @@
  ──────────────────────────────────────────── 
  hello  Wants your approval                   
  Ship the release?                            
- decision · expires 2026-11-26T21:12:04Z      
+ expires in 20h · 3 Dec 18:00                 
  Enter answers it.                            
                                               
  Activity read 2m ago                         
