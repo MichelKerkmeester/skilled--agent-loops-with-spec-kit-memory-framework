@@ -27,9 +27,6 @@ use crate::state::{
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// How often the wait loop looks at a child.
-const POLL: Duration = Duration::from_millis(10);
-
 /// The number of chat sends this process has started, so two sends never share a stderr file.
 static CHAT_SEND_COUNT: AtomicU64 = AtomicU64::new(0);
 
@@ -254,9 +251,23 @@ fn command(program: &Program, argv: &[String]) -> Command {
     command
 }
 
+/// How long the wait loop sleeps before it looks at a child again.
+///
+/// The wait backs off because a read that lasts a few hundred milliseconds is
+/// checked fewer times, while the first checks stay quick for a child that ends
+/// at once.
+fn poll_step(round: u32) -> Duration {
+    match round {
+        0 => Duration::from_millis(10),
+        1 => Duration::from_millis(25),
+        _ => Duration::from_millis(50),
+    }
+}
+
 /// Waits for one child, polling so a deadline and a quit flag are both seen.
 fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
     let started = Instant::now();
+    let mut round = 0;
     loop {
         match child.try_wait() {
             Ok(Some(status)) => return Stop::Exited(status.code().unwrap_or(-1)),
@@ -272,10 +283,14 @@ fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
         if cancel.load(Ordering::Relaxed) {
             return Stop::Cancel;
         }
-        if started.elapsed() >= timeout {
+        let elapsed = started.elapsed();
+        if elapsed >= timeout {
             return Stop::Timeout;
         }
-        std::thread::sleep(POLL);
+        // A round never sleeps past the deadline, so a kill lands within one
+        // step of it rather than a whole step after it.
+        std::thread::sleep(poll_step(round).min(timeout - elapsed));
+        round = round.saturating_add(1);
     }
 }
 
@@ -1163,6 +1178,14 @@ mod tests {
         assert_eq!(error.kind, FailKind::Timeout);
         assert_eq!(error.line, "bots-ui: status timed out after 1s");
         assert!(elapsed < Duration::from_millis(1900), "{elapsed:?}");
+    }
+
+    #[test]
+    fn pf_13_the_wait_backs_off_from_ten_to_fifty_milliseconds() {
+        assert_eq!(poll_step(0), Duration::from_millis(10));
+        assert_eq!(poll_step(1), Duration::from_millis(25));
+        assert_eq!(poll_step(2), Duration::from_millis(50));
+        assert_eq!(poll_step(9), Duration::from_millis(50));
     }
 
     #[test]
