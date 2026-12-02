@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis"
-    last_updated_at: "2026-12-01T14:00:00Z"
-    last_updated_by: "019-plan"
-    recent_action: "Planned the phase"
-    next_safe_action: "Run tasks.md from its first task"
+    last_updated_at: "2026-12-02T15:00:00Z"
+    last_updated_by: "019-002-orchestrator"
+    recent_action: "Amended the reviewer to Fable 5.2 medium (Q066) and prepared the re-measure"
+    next_safe_action: "Run the re-measure, T005 and T006, when the coordinator starts it"
     blockers: []
     key_files: []
     session_dedup:
@@ -46,11 +46,11 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 019 plan unit wrote this folder's docs on 2026-12-01.
+Nothing is measured yet. The 019 plan unit wrote this folder's docs on 2026-12-01, and the reviewer amendment of Q066 landed on 2026-12-02.
 
 ### Phase 19.2: synthesis
 
-A re-measure on the head 003 builds from, one ranking of 001's PF rows by a Fable 5.2 high agent, a fresh Opus high review and the operator's approval of the rows 003 builds.
+A re-measure on the head 003 builds from, one ranking of 001's PF rows by a Fable 5.2 high agent, a fresh Fable 5.2 medium review and the operator's approval of the rows 003 builds.
 
 ### Files Changed
 
@@ -59,6 +59,8 @@ A re-measure on the head 003 builds from, one ranking of 001's PF rows by a Fabl
 | `scratch/remeasure.jsonl` and `scratch/remeasure.md` | Planned | The re-measure of every baseline case |
 | `research/research.md` and `research/peer-review.md` | Planned | The ranking, the review and the approval lines |
 | `../../decision-record.md` | Planned | One Q row and appendix for the operator's approval, written by the top orchestrator |
+| `decision-record.md` | Created | ADR-001, the reviewer amendment of Q066 |
+| `goal.md`, `spec.md`, `plan.md`, `tasks.md` and `acceptance-criteria.md` | Updated | The reviewer amendment of Q066 |
 | `tasks.md`, `acceptance-criteria.md` and `implementation-summary.md` | Planned | The ticks, the Met rows, the Dispatches table and the close |
 <!-- /ANCHOR:what-built -->
 
@@ -69,6 +71,18 @@ A re-measure on the head 003 builds from, one ranking of 001's PF rows by a Fabl
 
 Not delivered yet. The close fills this section.
 
+### Probes
+
+The `Head` row joins this table when the re-measure starts, because the measured head is the one the harness reads at each run.
+
+| Probe | Result | Command |
+|-------|--------|---------|
+| 018.012 | 3e2c50b5f88 | `git merge-base --is-ancestor 3e2c50b5f88 HEAD` exits 0 |
+| 018.013 | 811950ffaf9 | `git merge-base --is-ancestor 811950ffaf9 HEAD` exits 0 |
+| 018.014 | ce58a78e8d9 | `git merge-base --is-ancestor ce58a78e8d9 HEAD` exits 0 |
+| 018.019 | 64bb8395946 | `git merge-base --is-ancestor 64bb8395946 HEAD` exits 0 |
+| 018.009 follow-up | aada42b8ac7 | `git merge-base --is-ancestor aada42b8ac7 HEAD` exits 0 |
+
 ### Deviations
 
 The plan unit wrote these docs from the 019 plan and recorded these deviations from it, each with its evidence.
@@ -76,7 +90,8 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 | # | Deviation | Evidence |
 |---|-----------|----------|
 | 1 | 002 waits for 001 inside the phase | The task said 001 and 002 wait for nothing. That holds for 018 units. 002 still ranks 001's findings, so it opens after 001 closes |
-| 2 | The synthesis and review executors follow 016.003 | The operator's answers name the research executors only. A Fable 5.2 high synthesis and a fresh Opus high review copy the precedent the task names |
+| 2 | The synthesis and review executors follow 016.003 | The operator's answers name the research executors only. A Fable 5.2 high synthesis and a fresh Opus high review copy the precedent the task names. Row 3 changes the reviewer |
+| 3 | The reviewer is a fresh Fable 5.2 medium agent | The operator answered "Fable medium, amend goal (Recommended)" on 2026-12-02, recorded as Q066 in `../../decision-record.md` and as ADR-001 in `decision-record.md` |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -88,7 +103,7 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 | Decision | Why |
 |----------|-----|
 | Re-measure before ranking | The ranking reads numbers from the head 003 builds from, not from 2026-12-01 (Q054) |
-| Fable 5.2 high writes, a fresh Opus high reviews | The shape of 016.003, so one writer's blind spots meet a reviewer with no prior context |
+| Fable 5.2 high writes, a fresh Fable 5.2 medium agent reviews | The operator's answer of Q066, so one writer's ranking still meets a reviewer with no prior context (ADR-001) |
 | The operator approves the rows | Phase goal D4: 003 builds only approved rows |
 <!-- /ANCHOR:decisions -->
 
@@ -107,7 +122,7 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The re-measure waits for the 018 code units.** Until 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up merge, T004 holds the phase.
+1. **The re-measure waits for a quiet machine.** The head holds every 018 code unit of T004. The coordinator starts the re-measure once no other run loads this machine.
 <!-- /ANCHOR:limitations -->
 
 ---

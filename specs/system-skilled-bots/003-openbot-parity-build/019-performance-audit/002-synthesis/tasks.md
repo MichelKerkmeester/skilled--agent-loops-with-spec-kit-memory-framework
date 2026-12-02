@@ -33,9 +33,9 @@ Every command runs from the repository root. Export the variables once: `P=specs
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T001 Confirm 001 has closed (`$C1/acceptance-criteria.md`). Verify: `node -e "const d='./$C1/research/';console.log(require(d+'findings-registry.json').metrics.iterationsCompleted,require(d+'lineages/fable/findings-registry.json').metrics.iterationsCompleted)"` prints `13 1`, and `rg -c '\| Unmet \|' $C1/acceptance-criteria.md` prints nothing. If either fails, stop.
-- [ ] T002 [P] Probe the two dispatches (`plan.md` section 3). Verify: from the top orchestrator's Claude Code session, an Agent dispatch with `model: fable` and `effort: high` and the prompt `Reply with OK` returns `OK`, and `rg -c -e '^model: claude-opus-5-5$' -e '^effort: high$' ~/.claude/agents/opus-high.md` prints `2`. If either fails, stop.
-- [ ] T003 [P] Confirm the record starts fresh (`$R`). Verify: `ls $R` exits 1.
+- [x] T001 Confirm 001 has closed (`$C1/acceptance-criteria.md`). Verify: `node -e "const d='./$C1/research/';console.log(require(d+'findings-registry.json').metrics.iterationsCompleted,require(d+'lineages/fable/findings-registry.json').metrics.iterationsCompleted)"` prints `13 1`, and `rg -c '\| Unmet \|' $C1/acceptance-criteria.md` prints nothing. If either fails, stop.
+- [ ] T002 [P] Probe the two dispatches (`plan.md` section 3). Verify: from the top orchestrator's Claude Code session, an Agent dispatch with `model: fable` and `effort: high` and the prompt `Reply with OK` returns `OK`, and the same dispatch with `effort: medium` returns `OK`. If either fails, stop.
+- [x] T003 [P] Confirm the record starts fresh (`$R`). Verify: `ls $R` exits 1.
 - [ ] T004 Confirm the head holds every 018 code unit and record it (`implementation-summary.md`). Under `### Probes` add a `Head` row with `git rev-parse --short=11 HEAD` and one row per unit, `018.012`, `018.013`, `018.014`, `018.019` and `018.009 follow-up`, each with its 11-character merge sha. Until all five have merged, hold here: no re-measure runs. Verify: `for u in 012-channel-messages 013-grants-and-skills 014-trigger-extensions 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, and `git merge-base --is-ancestor "$(rg -o -r '$1' '^\| 018.009 follow-up \| ([0-9a-f]{11}) \|' $C/implementation-summary.md)" HEAD` exits 0.
 <!-- /ANCHOR:phase-1 -->
 
@@ -56,7 +56,7 @@ Every command runs from the repository root. Export the variables once: `P=specs
 - [ ] T007 Dispatch the synthesis (`$R/research.md`) as `plan.md` section 3 Synthesis brief says, a Claude agent with `model: fable` and `effort: high`. Under `## How It Was Delivered` in `implementation-summary.md`, add a `### Dispatches` table with the header `| Step | Agent | Model | Effort | Returned |` and a `synthesis` row naming the agent, `fable` and `high` exactly as passed. Verify: `ls $R/research.md` exits 0, and `rg -c '^\| synthesis \| [^|]+ \| fable \| high \|' $C/implementation-summary.md` prints `1`.
 - [ ] T008 Check the ranked table (`$R/research.md`). Verify: `rg -c '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' $R/research.md` prints `1`, `rg -c '^\| PF-[0-9]{2} \|([^|]*[^| ][^|]*\|){6}$' $R/research.md` prints the same number of at least `1` as `rg -c '^\| PF-[0-9]{2} \|' $R/research.md`, and `rg -c '^\| PF-[0-9]{2} \|[^|]+\| (runtime|jobs|screen|suites) \| [HML][a-z]+ \| [SML] \|' $R/research.md` and `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){4}[^|]*remeasure' $R/research.md` each print the row count.
 - [ ] T009 [P] Check the exclusions (`$R/research.md`). Verify: `rg -c --include-zero -i '^\| PF-[0-9]{2} \|.*(desktop app|skip list|browser computer|starts? another bot|queues? another bot|schedules? another bot|answers? another bot|bot-to-bot)' $R/research.md` prints `0`.
-- [ ] T010 Dispatch the fresh `opus-high` review (`$R/peer-review.md`) as `plan.md` section 3 Review brief says, and add the `review` row to `### Dispatches`, naming `opus-high`, `opus` and `high`. Verify: `rg -c -e '^Verdict: PASS$' -e '^Verdict: REVISE$' $R/peer-review.md` prints `1`, `rg -c '^\| review \| opus-high \| opus \| high \|' $C/implementation-summary.md` prints `1`, and on `Verdict: PASS`, `rg -c '^Final verdict: PASS$' $R/peer-review.md` prints `1`.
+- [ ] T010 Dispatch the fresh Fable 5.2 medium review (`$R/peer-review.md`) as `plan.md` section 3 Review brief says, a Claude agent with `model: fable` and `effort: medium`, and add the `review` row to `### Dispatches`, naming `fable-medium`, `fable` and `medium`. Verify: `rg -c -e '^Verdict: PASS$' -e '^Verdict: REVISE$' $R/peer-review.md` prints `1`, `rg -c '^\| review \| (opus-high \| opus \| high|fable-medium \| fable \| medium) \|' $C/implementation-summary.md` prints `1`, and on `Verdict: PASS`, `rg -c '^Final verdict: PASS$' $R/peer-review.md` prints `1`.
 - [ ] T011 On `Verdict: REVISE` only, run one revision pass and one re-check (`$R/research.md`, `$R/peer-review.md`), and add the `revision` and `re-check` rows to `### Dispatches`. No second revision runs without the operator. Verify: `rg -c '^Final verdict: PASS$' $R/peer-review.md` prints `1` and `rg -c '^Final verdict: ' $R/peer-review.md` prints `1`. A `Final verdict: FAIL` holds this phase for the operator.
 <!-- /ANCHOR:phase-3 -->
 
@@ -90,7 +90,7 @@ Every command runs from the repository root. Export the variables once: `P=specs
 - **Plan**: See `plan.md`
 - **Acceptance**: See `acceptance-criteria.md`
 - **Parent phase**: `../spec.md` and `../goal.md`
-- **Parent decision**: Q054 in `../../decision-record.md`
+- **Parent decision**: Q054 in `../../decision-record.md`, and Q066 for the reviewer
 <!-- /ANCHOR:cross-refs -->
 
 ---
@@ -114,10 +114,10 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:pre-impl -->
 ## Pre-Implementation
 
-- [ ] CHK-001 [P0] T001 printed `13 1` and 001's acceptance file holds no `Unmet` row
+- [x] CHK-001 [P0] T001 printed `13 1` and 001's acceptance file holds no `Unmet` row
 - [ ] CHK-002 [P0] T004's checks passed before the re-measure
 - [ ] CHK-003 [P1] T002's two probes passed
-- [ ] CHK-004 [P1] T003's `ls $R` exited 1
+- [x] CHK-004 [P1] T003's `ls $R` exited 1 (observed on 2026-12-02)
 <!-- /ANCHOR:pre-impl -->
 
 ---
@@ -165,7 +165,7 @@ N/A: this phase fixes no finding.
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] `rg -c -e 'fable' -e 'opus-high' $C/implementation-summary.md $C/tasks.md` prints a count for each file
+- [ ] CHK-040 [P1] `rg -c -e 'fable' -e 'fable-medium' $C/implementation-summary.md $C/tasks.md` prints a count for each file
 - [ ] CHK-041 [P1] `implementation-summary.md` names the top three rows
 <!-- /ANCHOR:docs -->
 
@@ -185,8 +185,8 @@ N/A: this phase fixes no finding.
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 9 | 0/9 |
-| P1 Items | 10 | 0/10 |
+| P0 Items | 9 | 1/9 |
+| P1 Items | 10 | 1/10 |
 | P2 Items | 0 | 0/0 |
 
 **Verification Date**: Not yet run
