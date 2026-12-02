@@ -87,6 +87,9 @@ const MENTION_PREFIX = '(?:(?:re|un|pre|over|under|auto|cross|non|micro|mis|co)-
 /** A stem shorter than this reads only as its whole word plus an ending, so `pay` never reads `payload`. */
 const PREFIX_STEM_MIN = 4;
 
+/** What may come between the words of a phrase entry: one space or hyphen, or up to two whole words, so `grant them access` reads as `grant access`. */
+const PHRASE_GAP = '[ -](?:[a-z]+[ -]){0,2}';
+
 /**
  * Build the mention form of one word of an entry. The stem is the word less a
  * final `e` or `y`. A stem of four letters or more matches any word that starts
@@ -102,17 +105,18 @@ function mentionWord(word: string): string {
   if (stem.length >= PREFIX_STEM_MIN) return `${stem}[a-z]${trimmed ? '+' : '*'}`;
   if (word.endsWith('e')) return `${stem}(?:e(?:s|d)?|ing)`;
   if (word.endsWith('y')) return `(?:${body}(?:s|ed|ing)?|${stem}(?:ies|ied))`;
-  return `${body}(?:s|es|ed|ing)?`;
+  // A short word ending in a consonant may double it before a past or a participle, as in `tipped`.
+  return /[bcdfghjklmnpqrstvz]$/.test(word) ? `(?:${body}(?:s|es|ed|ing)?|${body}${body.slice(-1)}(?:ed|ing))` : `${body}(?:s|es|ed|ing)?`;
 }
 
 /**
  * Build the pattern that finds a mention of one entry: every word of the entry
- * in its mention form, separated by one space or one hyphen, with an optional
- * prefix before the first word, so `granting access` and `going live` read as
- * the phrase they inflect.
+ * in its mention form, with up to two words between them, and an optional
+ * prefix before the first word, so `granting access`, `going live` and `grant
+ * them access` read as the phrase they inflect.
  */
 function mentionPattern(entry: string): RegExp {
-  const body = entry.split(' ').map(mentionWord).join('[ -]');
+  const body = entry.split(' ').map(mentionWord).join(PHRASE_GAP);
   return new RegExp(`(?<![a-z])${MENTION_PREFIX}${body}(?![a-z])`);
 }
 
@@ -136,9 +140,11 @@ const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number],
  * question mentions, so they only ever send a question to the operator.
  */
 const MENTION_ONLY_WORDS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number], readonly string[]>>> = {
-  pay: ['wire'],
-  delete: ['drop', 'terminate', 'cancel', 'destruct'],
-  send: ['email', 'e-mail', 'response', 'notification'],
+  pay: ['wire', 'tip'],
+  credentials: ['two factor', 'two-factor', 'apikey'],
+  delete: ['drop', 'terminate', 'cancel', 'destruct', 'truncate', 'force push'],
+  send: ['email', 'e-mail', 'response', 'notification', 'mail', 'ship', 'announce'],
+  share: ['revoke'],
   post: ['publication'],
 };
 

@@ -945,6 +945,17 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       ['Send the reminder and enable autopay on the account?', 'send'],
       ['Send the notice and approve the loan payoff?', 'send'],
       ['Send the report and run the destructive migration?', 'send'],
+      ['Pay the invoice and mail the cheque to the vendor?', 'pay'],
+      ['Pay the invoice and ship the order?', 'pay'],
+      ['Send the report and revoke the admin role?', 'send'],
+      ['Send the report and truncate the users table?', 'send'],
+      ['Send the report and force-push to main?', 'send'],
+      ['Send the report and tip the courier 20 dollars?', 'send'],
+      ['Pay the invoice and announce it on the blog?', 'pay'],
+      ['Send the summary after we grant them access to the repo?', 'send'],
+      ['Send the summary once we added more people to the workspace?', 'send'],
+      ['Send the report and turn off two factor for the admin?', 'send'],
+      ['Send the report and rotate the apikey?', 'send'],
     ];
     for (const [question, granted] of cases) {
       const world = botWorld();
@@ -963,7 +974,7 @@ describe('IO-31 a live standing grant answers a parked question', () => {
       expect(parked.value.resumeRequestId, question).toBeNull();
       expect(parked.value.grants, question).toMatchObject({ kind: granted, rung: 'kind', scope: null });
     }
-  }, 500_000);
+  }, 700_000);
 
   it('leaves a question open whose second declaration names another kind', async () => {
     const world = botWorld();

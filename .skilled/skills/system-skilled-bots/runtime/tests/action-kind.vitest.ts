@@ -168,6 +168,7 @@ describe('the words alone', () => {
     expect(mentionedKinds('Send the report after we checked out the cart?')).toEqual(['pay', 'send']);
     expect(mentionedKinds('Send the wireless headset report?')).toEqual(['send']);
     expect(mentionedKinds('Is the present sentence about the payload, autonomy, a nonce, the crossroads, coffee or a mister?')).toEqual([]);
+    expect(mentionedKinds('Send the report once the courier is tipped?')).toEqual(['pay', 'send']);
     expect(mentionedKinds('Which branch?')).toEqual([]);
   });
 });
