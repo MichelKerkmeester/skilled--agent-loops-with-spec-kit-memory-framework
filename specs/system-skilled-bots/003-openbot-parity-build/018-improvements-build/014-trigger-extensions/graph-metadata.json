@@ -37,7 +37,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -47,18 +47,18 @@
       "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/definition.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
+      ".skilled/bin/bots.cjs",
+      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
       ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "runtime/lib/README.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
-      ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/decision-record.md",
-      ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts"
+      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
     ],
     "entities": [
       {
@@ -94,7 +94,7 @@
       {
         "name": "decision-record.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/decision-record.md",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -110,6 +110,30 @@
         "source": "derived"
       },
       {
+        "name": "routine.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
+        "source": "derived"
+      },
+      {
+        "name": "event-intake.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "executor-audit.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
+        "source": "derived"
+      },
+      {
         "name": "bot-check.cjs",
         "kind": "file",
         "path": ".skilled/skills/system-skilled-bots/scripts/bot-check.cjs",
@@ -122,15 +146,27 @@
         "source": "derived"
       },
       {
-        "name": "bot-definition.md",
+        "name": "ARCHITECTURE.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
-        "name": "runner.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
+        "name": "README.md",
+        "kind": "doc",
+        "path": "runtime/lib/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "bot-definition.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
         "source": "derived"
       },
       {
@@ -140,39 +176,9 @@
         "source": "derived"
       },
       {
-        "name": "executor-audit.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts",
-        "source": "derived"
-      },
-      {
         "name": "state-root.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
-        "name": "runner.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-        "source": "derived"
-      },
-      {
-        "name": "routine.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/routine.ts",
-        "source": "derived"
-      },
-      {
-        "name": "cron-translator.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
-        "source": "derived"
-      },
-      {
-        "name": "slot-lister.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/slot-lister.ts",
         "source": "derived"
       },
       {
@@ -198,17 +204,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Parent Packet",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "A polling bot has no cursor on the cron trigger, so it cannot resume from its last watermark",
     "created_at": "2026-11-29T18:41:08Z",
-    "last_save_at": "2026-12-02T10:54:23.640Z",
+    "last_save_at": "2026-12-02T11:28:31.770Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,14 +220,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:47a7107150d011a2c73c3924d06b00a5ef46a1a757ea5ffaf920d482fb9645f8",
+    "source_fingerprint": "sha256:c7999ff3e6254ef0ce9d8b6fe1eaf6344569a509917a7bcc2b18d6f5e396e452",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "809edd5067a21c4ff1c497eb887124e26487dd21cb9f2ad0ee1687abdbb0b6e1",
+      "spec.md": "43cb7f750628f85ae44967d62e9c48041340536ca27616a529e3c70fbc708409",
       "plan.md": "5acdf4fd8244e563e40863c24a75df31f4cf07e49e457b14ef150575235d35c7",
-      "tasks.md": "3ccb00a129f859817594cb844d8041ac37513d4e1d1ddc8553be831843ebc4a9",
+      "tasks.md": "a6d96ad40a5e998e33ac5e0bf3f4cb973c80ec24b79d04412f564e6b8adf121a",
       "decision-record.md": "fca6c464858ca531c7fe210a35464dabd296e03e9ca47eb5972ccb8788ce2716",
-      "implementation-summary.md": "0f8b05192e034dfeed4fed5fee03e77d90fc17cddfe5181397dfef7bdffed39e"
+      "implementation-summary.md": "e51a014866f4b0a379b6328a36028ec13863fefa8b6e7113bd877464dd201599"
     },
     "last_active_at": null
   }

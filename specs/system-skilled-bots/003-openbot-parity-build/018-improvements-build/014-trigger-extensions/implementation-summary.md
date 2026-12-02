@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 14: nothing is built yet."
+description: "Built state of phase 14: a polling bot resumes from its cursor, the intake reconciles by poll under one key, and a routine holds several cron starts."
 trigger_phrases:
   - "trigger extensions implementation summary"
 importance_tier: "normal"
@@ -8,17 +8,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions"
-    last_updated_at: "2026-11-29T18:41:08Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Planned the phase"
-    next_safe_action: "Build from tasks.md T000 once 018.017 and Depends on have merged"
+    last_updated_at: "2026-12-02T12:00:00Z"
+    last_updated_by: "018-014-orchestrator"
+    recent_action: "Closed the unit after the round two review"
+    next_safe_action: "The reviewer re-checks the three round two fixes, then the coordinator merges"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-014-trigger-extensions"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 014-trigger-extensions |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-02 |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 018 plan unit wrote this folder's docs on 2026-11-29.
+The build is done and passed its round two review on 2026-12-02. A cron bot with `cursor: true` gets `SKILLED_BOT_CURSOR`, the value of the last `[CURSOR] <value>` line its last completed run printed, and a cursor file that does not read refuses the fire `cursor-unreadable` instead of being replaced. The ClickUp intake polls on each bot's poll start with `bots intake listen clickup --team <id>`, keeps only the status entries entered after its cursor and enqueues them under the key `clickup:status:<task_id>:<entered_ms>` the webhook leg also claims, so one status move runs once. A routine takes several cron starts or one cron start beside one event start. Its cron starts merge into one job, the 15-minute floor is read over the merged slots, and `bots schedule preview`, status, activity and routines all show the merged next fire.
 
 ### Phase 14: trigger-extensions
 
@@ -56,13 +56,16 @@ A polling bot resumes from its cursor, the intake reconciles by poll under one k
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `state-root.ts`, `runner.ts`, `routine.ts`, `cron-translator.ts`, `slot-lister.ts`, `slot-accounting.ts`, `installer.ts`, `event-intake.ts` | Planned | The cursor, the merged cron slots and the reconcile leg |
-| `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and its fixtures | Planned | The checker accepts two cron starts |
-| `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Planned | The template carries the `cursor: true` key |
-| `.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md` | Planned | The definition reference documents `cursor: true` |
-| `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts`, `routine.vitest.ts`, `cron-translator.vitest.ts`, `installer.vitest.ts`, `bot-check.vitest.ts`, `event-intake.vitest.ts` | Planned | One named test per row |
-| `specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md` | Planned | The cursor and the shared key in the record contract |
-| `specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions/decision-record.md` | Planned | The shared-key decision T001 writes |
+| `.skilled/skills/system-skilled-bots/runtime/lib/definition.ts`, `state-root.ts`, `runner.ts` | Modified | The `cursor` key, the bot cursor file with its fail-closed read and the cursor hand-off and store |
+| `.skilled/skills/system-skilled-bots/runtime/lib/routine.ts`, `cron-translator.ts`, `slot-accounting.ts`, `installer.ts`, `status.ts` | Modified | Several cron starts, their merged translation and floor, the merged slot accounting, `schedule.expressions` in the install record and the merged next fire |
+| `.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts`, `event-poll-clickup.ts`, `plist-render.ts` | Modified and created | The shared status-entry key, the poll leg and its floor, the ClickUp poll fetcher, its cursor and schedule, and the intake job's `--team` |
+| `.skilled/bin/bots.cjs` | Modified | `--team` on `intake listen` and `schedule install`, the poll loop in the intake and the merged `schedule preview` |
+| `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Modified | The caller namespace admits `SKILLED_BOT_CURSOR` by name |
+| `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and one fixture | Modified | The checker accepts several cron starts and reads the floor over them |
+| `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Modified | The `cursor` key and the three start shapes |
+| `.skilled/skills/system-skilled-bots/runtime/tests/`, sixteen files | Modified | One named test per row, plus one test per review finding |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `assets/architecture-map.html`, `runtime/lib/README.md`, three feature catalog pages and two mode references | Modified | The surface pages and the map, every `[planned: trigger-extensions]` tag now `[built: trigger-extensions]` |
+| `specs/system-skilled-bots/003-openbot-parity-build/contracts/`, seven files | Modified | The cursor files, the shared key, the install record's `team` and `schedule.expressions`, the new refusals and re-anchored citations |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -70,7 +73,7 @@ A polling bot resumes from its cursor, the intake reconciles by poll under one k
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. Z4 fills this section after the build.
+Vibe deepseek-flash workers wrote the code, tests and pages in waves of up to four, with `cli-pi` taking a run whose provider failed. The orchestrator briefed, verified, gated and committed each wave, and wrote by hand only the edits the Deviations table names. Two Fable 5.2 medium reviews read the diff: round one returned revise with 2 P1 and 11 P2, every one fixed in its own commit, and round two returned pass with 3 P2, each fixed in its own commit. `evidence/review.md` holds every row.
 
 Base: c794be3a0e7482113102506b3b3e514a98461ed2
 
@@ -121,9 +124,10 @@ The build recorded these deviations at the surface stop, each with its evidence.
 | 21 | A bot cursor file or a ClickUp poll cursor file that exists but does not read as a version 1 cursor now refuses by name (`cursor-unreadable`, `intake-poll-cursor-unreadable`) and stays byte for byte | Coordinator decision 4 of the r1 review, after `contracts/versioning.md` rule 2. `cursor-unreadable` joins `REFUSAL_CAUSES` with class `operator`, which takes the registry from 37 to 38. A missing file still reads as no cursor |
 | 22 | The webhook leg's `provider === 'clickup'` guard has no test that fails without it | It cannot be reached today: `EVENT_SOURCES` lists `clickup` alone and the webhook leg only enqueues for bots whose event start names the provider, so no GitHub or Linear bot exists to receive a status-shaped body. The mutant that drops the guard passes all 43 tests of `event-intake.vitest.ts`. The guard stays as the defence for the day a second source is listed |
 | 23 | A cron start beside a GitHub or Linear event start gets no new invariant name | The definition parser already refuses any event source but `clickup` as `routine-event-source-unknown`, so the checker fails that pair by that name today. Two checker tests pin it, and listing GitHub and Linear in `EVENT_SOURCES` fails them |
-| 24 | The 15-minute floor on a poll start is read where the intake reads the definition (`reconcilingBots` in `event-intake.ts`), not in the definition parser | The floor needs the cron translator and the slot measure, which the parser does not import. A bot that breaks the floor is left out of the poll with no log line, as a bot with no poll start is. The checker names it |
+| 24 | The 15-minute floor on a poll start is read where the intake reads the definition (`reconcilingBots` in `event-intake.ts`), not in the definition parser | The floor needs the cron translator and the slot measure, which the parser does not import. A bot that breaks the floor is left out of the poll, and since the round two fix the poll schedule logs it once as `bots: intake clickup poll leaves out <bot id>: <reason>`. The checker names it too |
 | 25 | The orchestrator wrote the bot template wording, its test, the `records.md` and `refusals.md` rows of the fixes, and applied the 123-row citation map by script | Each edit is a line or two, or a mechanical remap that was checked to land every citation on the same source text as before. Two rows the map would have shifted twice were set by hand |
 | 26 | The Vibe run for the bot cursor fix ended `infrastructure_failure` on a provider 502 after its edits were written | The orchestrator ran the brief's verify itself: 100 tests passed and the type check exited 0, so no rerun was made and no retry was spent |
+| 27 | The Vibe run for the round two floor-log fix ended `infrastructure_failure` on a provider 502 before it wrote anything, and was rerun on `cli-pi`, which spent no retry | The `cli-pi` run finished 0, and its verify and revert proof were rerun by the orchestrator |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -147,7 +151,7 @@ The build recorded these deviations at the surface stop, each with its evidence.
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run as a whole yet. Z4 runs them after the parked tasks land. |
+| Goal criteria and acceptance rows | All seven goal criteria hold and all eleven acceptance rows read `Met` at the close |
 | Shared key row (AC-002) | `rg -c -i '^\| \*\*Shared key\*\* \|' $F/decision-record.md` prints `1` |
 | Merged cron floor (AC-005) | `vt routine.vitest.ts IO-37` prints `1` |
 | Poll and webhook share one key (AC-003) | `vt event-intake.vitest.ts WF-17` prints `1` |
@@ -164,6 +168,8 @@ The build recorded these deviations at the surface stop, each with its evidence.
 | Architecture tags (Z5) | `rg -c -F '[planned: trigger-extensions]'` on `ARCHITECTURE.md` and `architecture-map.html` prints nothing |
 | Review fix turn gates | `suite-lock.sh <runtime> npm test` prints 68 files and 1435 tests passed with exit 0, against 68 and 1416 at the review head. `suite-lock.sh <runtime> npm run typecheck` exits 0. The playbook validator prints `PASS` with `scenarios=58` and `violations=0`. V-S1 prints `1` with no `no test for` line and V-S4 prints `2` |
 | Review fix revert proofs | Each fix commit's test fails with its fix reverted and passes with it: the poll entry filter, the merged next fire in status, activity and the install record, the marker release, both cursor readers and the poll floor. Each pin commit's test fails under the mutant it names: the event-name and status-field guards, the disabled branch, the id de-duplication, the bulk chunk, the early-wake guard, the one-day timer cap, the 900-second boundary, the caller namespace widened to the bot prefix, the renderer's team check and the event sources widened to GitHub and Linear |
+| Closing gates | `npm test` prints 68 files and 1438 tests passed with exit 0 through suite-lock, the type check exits 0, the playbook validator prints `PASS` with `scenarios=58` and `violations=0`, V-S1 prints `1` with no `no test for` line, V-S4 prints `2` and strict validation prints `RESULT: PASSED` with 0 warnings |
+| Round two fixes | Each of the three fixes fails its test when reverted or under the review's mutant: the returned-refusal release, the left-out log line (also when it repeats on every arm) and the `>=` boundary at the cursor |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -172,7 +178,7 @@ The build recorded these deviations at the surface stop, each with its evidence.
 ## Known Limitations
 
 1. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. This phase's M, L and M rows come to about 1400 lines. The phase diff line count at Z4 would confirm or correct the level.
-2. **The W31 bound of 3 Vibe workers at once is the plan's allocation.** The 018 plan does not measure how long the wave takes. The wave's elapsed time at Z4 would confirm the bound holds.
+2. **The W31 bound of 3 Vibe workers at once is the plan's allocation.** The unit ran at most four Vibe workers at once, which the unit brief allows. The wave times were not measured.
 <!-- /ANCHOR:limitations -->
 
 ---
