@@ -1,17 +1,17 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                       4 bots 
-─────────────────────━━━━━━━━━━━────────────────────────────────────────────────────────────────────
- Inbox  2 need you · 1 expired                       ╭─  H  hello ────────────────────────────────╮ 
-                                                     │ Wants your approval                        │ 
- Permission needed  1                                │                                            │ 
- ❯ ● Ship the release?                      6d ago   │ Ship the release?                          │ 
-      H  hello                                       │                                            │ 
-                                                     │ kind      decision                         │ 
- Waiting for you  1                                  │ asked     6d ago  2026-11-25T21:12:04Z     │ 
-   ● Which channel?                         6d ago   │ expires   2026-11-26T21:12:04Z             │ 
-      D  digest                                      │ item      20261125T211204Z-7c1e9a40        │ 
-                                                     │                                            │ 
- Expired  1                                          │ Enter answers it.                          │ 
-     Delete the old runs?                   6d ago   ╰────────────────────────────────────────────╯ 
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                               H  hello  Wants your approval                 
+                                                                                                    
+ Permission needed 1                                 Ship the release?                              
+ ❯ ● Ship the release?                      7d ago                                                  
+     hello                                           decision · asked 7d ago                        
+                                                     2026-11-25T21:12:04Z                           
+ Waiting for you 1                                   expires 2026-11-26T21:12:04Z                   
+   ● Which channel?                         7d ago   item 20261125T211204Z-7c1e9a40                 
+     digest                                                                                         
+                                                     Enter answers it.                              
+ Expired 1                                                                                          
+     Delete the old runs?                   7d ago                                                  
      archive                                                                                        
                                                                                                     
      Expired items stay listed and cannot be                                                        

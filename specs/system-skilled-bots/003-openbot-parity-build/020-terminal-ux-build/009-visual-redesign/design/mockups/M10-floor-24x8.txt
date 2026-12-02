@@ -1,8 +1,8 @@
  1 Activity  2  3  4    
-─━━━━━━━━━━─────────────
- Activity               
-                        
- ❯ ● hello       6d ago 
+━━━━━━━━━━━━────────────
+ ❯ ● hello       7d ago 
+     Ship the release?  
+   ● digest      7d ago 
    ● 2 need you · Alt+2 
  Alt+1..4 tabs          
  ? help · Ctrl+D exit   

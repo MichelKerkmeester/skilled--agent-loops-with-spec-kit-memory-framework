@@ -1,22 +1,22 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                       4 bots 
-────────━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────
- Activity                                                                                           
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────
+ No items yet                                                                                       
+ When a bot takes on something for you, it shows up here                                            
+ with what it is doing and what it needs from you.                                                  
                                                                                                     
+ Bots 4                                                                                             
                                                                                                     
+  A  archive                                                                                        
+     Last run ended 7d ago                                                                          
                                                                                                     
+  D  digest            7d ago                                                                       
+     ● Which channel?                                                                               
                                                                                                     
+  H  hello             7d ago                                                                       
+     ● Ship the release?                                                                            
                                                                                                     
-                                                 ◌                                                  
-                                                                                                    
-                                            No items yet                                            
-                      When a bot takes on something for you, it shows up here                       
-                         with what it is doing and what it needs from you.                          
-                                                                                                    
-                         Bots  4                                                                    
-                          A  archive                  Last run ended 6d ago                         
-                          D  digest                        ● Which channel?                         
-                          H  hello                      ● Ship the release?                         
-                          N  nightly-report        ✗ Last run failed 6d ago                         
+  N  nightly-report                                                                                 
+     ✗ Last run failed 7d ago                                                                       
                                                                                                     
                                                                                                     
                                                                                                     

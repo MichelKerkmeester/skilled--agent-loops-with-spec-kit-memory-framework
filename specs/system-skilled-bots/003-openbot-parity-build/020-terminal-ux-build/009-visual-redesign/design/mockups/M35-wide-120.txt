@@ -1,32 +1,32 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots 
-────────━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────────────────────────
- Activity  2 need you · 1 working · 1 failed                   ╭─  H  hello ──────────────────────────────────────────╮ 
-                                                               │ ● 1 needs you                                        │ 
- Needs you  2                                                  │                                                      │ 
- ❯ ● hello                                             6d ago  │ Needs you  1                                         │ 
-     Ship the release?                                         │ ● Ship the release?                                  │ 
-   ● digest                                            6d ago  │   Wants your approval · Alt+2 → inbox                │ 
-     Which channel?                                            │                                                      │ 
-                                                               │ This run                                             │ 
- Working  1                                                    │ state     needs you                                  │ 
-   ◑ nightly-report                                       now  │ when      6d ago  2026-11-25T21:12:04Z               │ 
-                                                               │ actor     ada                                        │ 
- Scheduled  2                                                  │ identity  skilled-scratch/hello                      │ 
-   ◌ digest                                            6d ago  │ run       20261125T211204Z-7c1e9a40                  │ 
-   ◌ nightly-report                                    6d ago  │                                                      │ 
-                                                               │ Activity  1                                          │ 
- Done  1                                                       │ ✓ Done                                        6d ago │ 
-   ✓ hello                                             6d ago  ╰──────────────────────────────────────────────────────╯ 
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 working · 1 failed                              H  hello  ● 1 needs you                                 
                                                                                                                         
- Stopped  1                                                                                                             
-   ⊘ archive                                           6d ago                                                           
+ Needs you 2                                                   Ship the release?                                        
+ ❯ ● hello                                            7d ago   Wants your approval · Alt+2 → inbox                      
+     Ship the release?                                                                                                  
+   ● digest                                           7d ago   needs you · 7d ago · 2026-11-25T21:12:04Z                
+     Which channel?                                            actor ada · skilled-scratch/hello                        
+                                                               run 20261125T211204Z-7c1e9a40                            
+ Working 1                                                                                                              
+   ◑ nightly-report                                      now   ✓ Done · 7d ago                                          
                                                                                                                         
- Failed  1                                                                                                              
-   ✗ nightly-report                                    6d ago                                                           
+ Scheduled 2                                                                                                            
+   ◌ digest                                           6d ago                                                            
+   ◌ nightly-report                                   6d ago                                                            
                                                                                                                         
- Recurring  2                                                                                                           
-   ↻ digest                                          every 6h                                                           
-   ↻ nightly-report                               daily 02:00                                                           
+ Done 1                                                                                                                 
+   ✓ hello                                            7d ago                                                            
+                                                                                                                        
+ Stopped 1                                                                                                              
+   ⊘ archive                                          7d ago                                                            
+                                                                                                                        
+ Failed 1                                                                                                               
+   ✗ nightly-report                                   7d ago                                                            
+                                                                                                                        
+ Recurring 2                                                                                                            
+   ↻ digest                                         every 6h                                                            
+   ↻ nightly-report                              daily 02:00                                                            
                                                                                                                         
                                                                                                                         
                                                                                                                         

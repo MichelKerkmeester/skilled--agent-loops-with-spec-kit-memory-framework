@@ -1,17 +1,17 @@
  1  2 Inbox (2)  3  4                  4 bots 
-────━━━━━━━━━━━───────────────────────────────
- Inbox  2 need you · 1 expired                
+───━━━━━━━━━━━━━──────────────────────────────
+ 2 need you · 1 expired                       
                                               
- Permission needed  1                         
- ❯ ● Ship the release?                 6d ago 
-      H  hello                                
+ Permission needed 1                          
+   ● Ship the release?                 7d ago 
+     hello                                    
                                               
- Waiting for you  1                           
-   ● Which channel?                    6d ago 
-      D  digest                               
+ Waiting for you 1                            
+   ● Which channel?                    7d ago 
+     digest                                   
                                               
- Expired  1                                   
-     Delete the old runs?              6d ago 
+ Expired 1                                    
+     Delete the old runs?              7d ago 
      archive                                  
                                               
      Expired items stay listed and cannot be  
@@ -20,17 +20,17 @@
                                               
                                               
                                               
- ╭─ Permission needed ──────────────────────╮ 
- │  H  hello · open · 6d ago                │ 
- │                                          │ 
- │ Ship the release?                        │ 
- │                                          │ 
- │   1. Approve once                        │ 
- │   2. Deny                                │ 
- │   3. Type an answer…                     │ 
- │                                          │ 
- │ status   ready                           │ 
- ╰──────────────────────────────────────────╯ 
+                                              
+ ──────────────────────────────────────────── 
+ Permission needed                            
+ hello · open · 7d ago                        
+                                              
+ Ship the release?                            
+                                              
+   1. Approve once                            
+   2. Deny                                    
+   3. Type an answer…                         
+                                              
  Activity read 2m ago                         
  ↑↓ move · 1-9 pick · t type · Esc close      
  Enter pick · Ctrl+C close · Ctrl+D exit      

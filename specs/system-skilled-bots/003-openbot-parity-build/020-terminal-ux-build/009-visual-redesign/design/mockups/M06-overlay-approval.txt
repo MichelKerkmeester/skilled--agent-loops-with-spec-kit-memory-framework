@@ -1,40 +1,40 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                      
-─────────────────────━━━━━━━━━━┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Bots  4                       │ Inbox  2 need you · 1 expired                                                                              
-                               │                                                                                                            
-  A  archive                   │ Permission needed  1                                                                                       
-     Last run ended 6d ago     │ ❯ ● Ship the release?                     6d ago                                                           
-                               │      H  hello                                                                                              
-  D  digest             6d ago │                                                                                                            
-     ● Which channel?          │ Waiting for you  1                                                                                         
-                               │   ● Which channel?                        6d ago                                                           
-▌ H  hello              6d ago │      D  digest                                                                                             
-▌    ● Ship the release?       │                                                                                                            
-                               │ Expired  1                                                                                                 
-  N  nightly-report            │     Delete the old runs?                  6d ago                                                           
-     ✗ Last run failed 6d ago  │     archive                                                                                                
-                               │                                                                                                            
-                               │     Expired items stay listed and cannot be                                                                
-                               │     answered.                                                                                              
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │ ╭─ Permission needed ────────────────────────────────────────────────────────────────────────────────────╮ 
-                               │ │  H  hello · open · 6d ago                                                                              │ 
-                               │ │                                                                                                        │ 
-                               │ │ Ship the release?                                                                                      │ 
-                               │ │                                                                                                        │ 
-                               │ │   1. Approve once                                                                                      │ 
-                               │ │   2. Deny                                                                                              │ 
-                               │ │   3. Type an answer…                                                                                   │ 
-                               │ │                                                                                                        │ 
-                               │ │ status   ready                                                                                         │ 
-                               │ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                               │                                                                                                            
+────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ 2 need you · 1 expired                                                                                      
+                              │                                                                                                             
+  A  archive                  │ Permission needed 1                                                                                         
+     Last run ended 7d ago    │   ● Ship the release?                     7d ago                                                            
+                              │     hello                                                                                                   
+  D  digest            7d ago │                                                                                                             
+     ● Which channel?         │ Waiting for you 1                                                                                           
+                              │   ● Which channel?                        7d ago                                                            
+▌ H  hello             7d ago │     digest                                                                                                  
+▌    ● Ship the release?      │                                                                                                             
+                              │ Expired 1                                                                                                   
+  N  nightly-report           │     Delete the old runs?                  7d ago                                                            
+     ✗ Last run failed 7d ago │     archive                                                                                                 
+                              │                                                                                                             
+                              │     Expired items stay listed and cannot be                                                                 
+                              │     answered.                                                                                               
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+                              │ Permission needed  hello · open · 7d ago                                                                    
+                              │                                                                                                             
+                              │ Ship the release?                                                                                           
+                              │                                                                                                             
+                              │   1. Approve once                                                                                           
+                              │   2. Deny                                                                                                   
+                              │   3. Type an answer…                                                                                        
+                              │                                                                                                             
  Activity read 2m ago                                                                                                                       
  ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close                                                                          
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit                                                                                   

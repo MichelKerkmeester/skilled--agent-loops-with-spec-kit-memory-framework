@@ -5,12 +5,12 @@
                                               
                                               
                                               
- ╭─  D  digest ─────────────────────────────╮ 
- │ what      the morning digest             │ 
- │ next      2026-12-01T00:15:00Z           │ 
- │ last run  20261130T181500Z-digest        │ 
- │ switch    enabled · streak 0             │ 
- ╰──────────────────────────────────────────╯ 
+ ──────────────────────────────────────────── 
+ digest  every 6h                             
+ the morning digest                           
+ next 2026-12-01T00:15:00Z                    
+ last run 20261130T181500Z-digest             
+                                              
                  ● 2 need you · Alt+2 → inbox 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select     
  ? help · Ctrl+C exit · Ctrl+D exit           

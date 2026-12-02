@@ -51,6 +51,8 @@ _memory:
 
 The design phase, Phase 1a, writes `design/visual-spec.md`, the mockups and `compare.html`, and stops at HANDOFF DESIGN for the Fable review and the operator's approval. Version 2 of the design moves the look toward Orca and draws the Orca mobile app's terminal, and it wrote 53 mockups, M01 to M53. Nothing in the crate changes before the approval line reads Met.
 
+Version 3 answers the operator's words, "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded", and moves the type and the conversation text toward Claude Code. It wrote 55 mockups, M01 to M55, drawn by `design/mockups/render_sfmono.py` in SF Mono Medium 15.
+
 ### Gates
 
 Base: ce58a78e8d9
@@ -69,12 +71,17 @@ T015 check, version 2 round 2: the review of version 2 at 96976382f69 returned R
 
 T016 check, 2026-12-02 evening: the integration head `201b418b720` was merged as `5fef2225ede`. 020.008's harness retook all 87 emulated and 7 window shots from a release build of that merge, through the suite lock. Against the set of `40bcf40eb75` one shot differs in content, 16-first-run, which now draws the `bots setup` line. 28 more differ only in ages, a grant time or the temp root name. A first run caught 01-activity-loading before the Inbox read landed, so the set was taken a second time. All 53 frames were rendered again and the orchestrator looked at every after PNG, every before PNG that `compare.html` uses and the seven window shots. The look found frame slips, which were fixed and rendered again: M12, M19 and M52 dropped the `Enter send` label that the app draws, M26 drew a composer at rest beside a before shot that is typing, and M06, M13, M17, M24, M30, M34, M41, M47 and M53 left out the working text of the status row, which section 8 of the design keeps while a panel is docked. Ages in the frames are drawn at 6 days, as of the first capture, and the retaken before shots show 7 days for the archive row.
 
+T018 check, version 3: every after frame was drawn by render_sfmono.py in SF Mono Medium 15 and looked at by the orchestrator, M05, M06, M12, M26, M54, the approvals, the lists, first run, the phone and the keyboard frames among them, and frames that overflowed or read as crowded were drawn again. All 55 PNGs measure columns times 18 by rows times 36 pixels. The 87 emulated shots were retaken at f34615e45da in the same face, exit 0, and the 7 real windows were retaken in Terminal with SFMono-Medium 15. The Terminal default profile read SFMono-Regular 11 before and after.
+
+T017 check: one Claude Code window was opened in a private tmux server. The keys meant to clear its input failed once, so one short message was sent by mistake. The window was ended by its pid.
+
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` | Planned | The design, ending with the approval record |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M53-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Planned | The 53 mockups and the before and after page |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M55-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Planned | The 55 mockups and the before and after page |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/render_sfmono.py` | Planned | The renderer that draws every frame in SF Mono Medium 15 |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` | Planned | The Fable 5.2 medium review rows |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md`, `goal.md` and `002-status-signals/spec.md` | Planned | Phase map row 9, nine children, PD-1 order, shared-files rows, objective, 002's wait |
 | `specs/system-skilled-bots/003-openbot-parity-build/spec.md` and `decision-record.md` | Planned | Row 20, the waits rows, Q075 to Q078 |
@@ -84,8 +91,11 @@ T016 check, 2026-12-02 evening: the integration head `201b418b720` was merged as
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` | Planned | The rows whose Breaks column names them |
 | The two packet copies of those documents | Planned | The same rows, in the same commit as the document (PD-11) |
 | The READMEs of the crate that VR-12 names and `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Planned | VR-12 |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/before/` | Planned | The before set of version 3, 87 emulated and 7 window shots in the same face |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/` | Planned | VR-13, the after set from 020.008's harness |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/` | Planned | VR-17, the phone after set at 46x36 and 92x12 |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md` | Planned | The Claude Code screen shapes that version 3 follows for conversation text |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/scratch/window-font.patch` | Planned | The window font the real captures were taken in, SFMono-Medium 15 |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Planned | This folder's own docs, filled as the child runs |
 <!-- /ANCHOR:what-built -->
 
@@ -111,7 +121,7 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 | D3: crate order: after 019.003 closes as a whole unit or is released by an escape clause of PD-15, and before 020.002 (Q077) | The crate is held by 019.003, and the redesign builds first so visual-spec.md section 12 places every later row in the new look |
 | D4: Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin | The unit brief's executor and cap, so two live workers never write one file |
 | D5: one Fable 5.2 medium review of the design before the approval handoff, one of the build diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in | The operator's standing order, and a Fable usage limit stops the review and is reported rather than falling back to Opus |
-| D6: each build row VR-01 to VR-10 has a test named `vr_NN_`, VR-14 to VR-16 have tests too, each row updates in its own commit exactly the fixtures with their packet copies (PD-11) and the tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 is a final sweep with no copy work, VR-18 is declined and not built, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | Each row's test fails before the row and passes after it, a commit is never red, and PD-3 keeps the dependency set closed |
+| D6: each build row VR-01 to VR-10 has a test named `vr_NN_`, VR-14 to VR-16 have tests too, each row updates in its own commit exactly the fixtures with their packet copies (PD-11) and the tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 is a final sweep with no copy work, VR-18 is declined and not built, VR-19 is a file row with no `vr_` test, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | Each row's test fails before the row and passes after it, a commit is never red, and PD-3 keeps the dependency set closed |
 | D7: no change lets a bot start, queue, schedule or answer another bot. No Anthropic branding, logo or wording | The build goal's D1 to D6 stay closed, and the product carries no Anthropic branding, logo or wording |
 | D8: Phase 3 opens only when the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|`, which only the coordinator sets after the operator approves the mockups through AskUserQuestion | The operator approves the look from rendered mockups before any build, so no crate file moves on a look nobody has seen |
 | D9: A bots sidebar draws from 132 columns, takes no focus and no key and needs no read the app does not make, so outside Activity its line is a last result worded in the past with its age (visual-spec.md section 6, DV-08) | It is the shape a reader knows Orca by, and it answers which bot needs me on every tab. It fills the rows that stood empty at 140x40, from reads the app already makes |
@@ -128,7 +138,7 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 |-------|--------|
 | C1, REQ-015: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` | Run at each design handoff (Z1) and it passed. The closing run waits for Z4, because the acceptance rows read `Unmet` until then. |
 | C2, REQ-006: `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Not run. The line reads `\| **Approved** \| Pending \|` until the operator answers. |
-| C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `53` | Not run. The gate runs at Z4. |
+| C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `55` | Not run. The gate runs at Z4. |
 | C4, REQ-008: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Not run. No `vr_` test exists, because Phase 3 has not opened. |
 | C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Not run. The version 1 and version 2 design rows read `pass`, and no build review exists before Phase 3. |
 | C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Not run. The after set is taken at VR-13. |
@@ -147,7 +157,7 @@ Nothing has run to a close, so every row but C1 reads Not run. Every command run
 
 1. **The before PNGs are copies.** The before PNGs in `design/mockups/before/` are copies of 020.008's before set, retaken at the merge `5fef2225ede`, so `compare.html` opens from its own folder.
 2. **The operator's approval is the gate.** Phase 3 opens only when the last line of `design/visual-spec.md` reads `| **Approved** | Met |`, so no crate file moves until the operator answers through AskUserQuestion.
-3. **The phone cell size and glyph drawing are unproven until T021.** The 46x36 and 92x12 grids come from a 7.8 by 15 pt cell, and no face Orca ships holds `● ◑ ◌ ⊘ ❯ ▌ ╭`, so only a real phone shows how they draw.
+3. **The phone cell size and glyph drawing are unproven until T021.** The 46x36 and 92x12 grids come from a 7.8 by 15 pt cell, and no face Orca ships holds `● ◑ ◌ ⊘ ❯ ▌ • ⎿`, so only a real phone shows how they draw.
 <!-- /ANCHOR:limitations -->
 
 ---

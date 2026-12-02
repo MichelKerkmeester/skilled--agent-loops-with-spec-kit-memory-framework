@@ -49,8 +49,10 @@
       "implementation-summary.md",
       "research/research.md",
       "design/visual-spec.md",
+      "design/mockups/render_sfmono.py",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/render_sfmono.py",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
@@ -58,15 +60,13 @@
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
-      "design/mockups/frames.md",
-      "evidence/review.md"
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md"
     ],
     "entities": [
       {
         "name": "spec.md",
         "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+        "path": "spec.md",
         "source": "derived"
       },
       {
@@ -112,6 +112,12 @@
         "source": "derived"
       },
       {
+        "name": "render_sfmono.py",
+        "kind": "file",
+        "path": "design/mockups/render_sfmono.py",
+        "source": "derived"
+      },
+      {
         "name": "frames.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
@@ -145,6 +151,12 @@
         "name": "terminal-screen.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        "source": "derived"
+      },
+      {
+        "name": "claude-code-shapes.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md",
         "source": "derived"
       },
       {
@@ -190,19 +202,7 @@
         "source": "derived"
       },
       {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview This",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "For Phase",
+        "name": "Claude Code",
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-02T21:07:13.621Z",
+    "last_save_at": "2026-12-02T22:00:04.425Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,13 +222,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:272594a4019e3b99311efdbec075b73d2703ee936f784453544c5ebf6c9e02f7",
+    "source_fingerprint": "sha256:b92e52c15bfa3c7c7f72ef149c2761f9fbf9b35653eb6ac8daf88b25aea69e92",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3970412122b3e0151847526c05aa92e6d4974734bdbe091e48822fcb5af17f74",
-      "plan.md": "f52c3e87e0ac6e6d795c8c908c6cb7fcff8899316e7d242ffb450a85155f7af5",
-      "tasks.md": "2ad8c8d10660e7a33a921bae0ba6d307cd969f1bf4dfceb8a389a75bb716cc0c",
-      "implementation-summary.md": "1786b5a30f5635c20277f611326574fa1140cdf220a87f3a86128360e79fdc01",
+      "spec.md": "046f6916cc06824d6c3b088b2f19d8fbdb8bc0c7f307603055efcf8110c258e8",
+      "plan.md": "b436825a4ed9923a498865303f83efe856dfadce2f403ce987fe4b8efae29ef3",
+      "tasks.md": "d097d67c77467fa03544dac19b4d9a404d6159e6cf079faab23b39dc359bb696",
+      "implementation-summary.md": "b5f5b944a995cc9040712f24dd1f7a6efa9b8e0640b901aec0c2786b7c7cf97d",
       "research/research.md": "8b79fd7b04b43a96562a2d4f3a714fb32e3d2913195002bab3ea3096418a7856"
     },
     "last_active_at": null

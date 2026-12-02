@@ -1,17 +1,17 @@
  1  2 Inbox (2)  3  4                  4 bots 
-────━━━━━━━━━━━───────────────────────────────
- Inbox  2 need you · 1 expired                
+───━━━━━━━━━━━━━──────────────────────────────
+ 2 need you · 1 expired                       
                                               
- Permission needed  1                         
- ❯ ● Ship the release?                 6d ago 
-      H  hello                                
+ Permission needed 1                          
+ ❯ ● Ship the release?                 7d ago 
+     hello                                    
                                               
- Waiting for you  1                           
-   ● Which channel?                    6d ago 
-      D  digest                               
+ Waiting for you 1                            
+   ● Which channel?                    7d ago 
+     digest                                   
                                               
- Expired  1                                   
-     Delete the old runs?              6d ago 
+ Expired 1                                    
+     Delete the old runs?              7d ago 
      archive                                  
                                               
      Expired items stay listed and cannot be  
@@ -25,12 +25,12 @@
                                               
                                               
                                               
- ╭─  H  hello ──────────────────────────────╮ 
- │ Wants your approval                      │ 
- │ Ship the release?                        │ 
- │ decision · expires 2026-11-26T21:12:04Z  │ 
- │ Enter answers it.                        │ 
- ╰──────────────────────────────────────────╯ 
+ ──────────────────────────────────────────── 
+ hello  Wants your approval                   
+ Ship the release?                            
+ decision · expires 2026-11-26T21:12:04Z      
+ Enter answers it.                            
+                                              
  Activity read 2m ago                         
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select     
  ? help · Ctrl+C exit · Ctrl+D exit           

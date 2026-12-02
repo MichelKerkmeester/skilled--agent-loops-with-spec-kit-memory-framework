@@ -1,40 +1,40 @@
- [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox [0m[1m(2)[0m   [2m3 Routines[0m   [2m4 [0m[1mChat[0m                                                                                      
-[2m───────────────────────────────┬────────────────[0m[1m━━━━━━[0m[2m──────────────────────────────────────────────────────────────────────────────────────[0m
- [2mBots[0m  [2m4[0m                       [2m│[0m [1mChat[0m  [2m5 messages · working[0m                                  [2m╭─ [0m[1;38;2;0;0;0;48;2;179;219;244m H [0m [1mhello[0m [2m────────────────────────────────╮[0m 
-                               [2m│[0m                                                             [2m│[0m [38;2;234;88;12m● [0m[1m1 needs you[0m                              [2m│[0m 
- [1;38;2;0;0;0;48;2;179;219;244m A [0m archive                   [2m│[0m                  [2m╭─ [0m[1mada [0m[2m→ hello  21:02[0m [2m──────────────────╮[0m  [2m│[0m                                            [2m│[0m 
-     [2mLast run ended 6d ago[0m     [2m│[0m                  [2m│[0m what changed on main since yesterday? [2m│[0m  [2m│[0m [2mNeeds you  1[0m                               [2m│[0m 
-                               [2m│[0m                  [2m╰───────────────────────────────────────╯[0m  [2m│[0m [38;2;234;88;12m● [0m[1mShip the release?[0m                        [2m│[0m 
- [1;38;2;0;0;0;48;2;179;219;244m D [0m digest             [2m6d ago[0m [2m│[0m                                                             [2m│[0m   [2mWants your approval · Alt+2 → inbox[0m      [2m│[0m 
-     [38;2;234;88;12m●[0m [2mWhich channel?[0m          [2m│[0m [2m✓[0m [1mhello[0m  [2m21:03[0m                                              [2m│[0m                                            [2m│[0m 
-                               [2m│[0m     Three merges: the lint fix, the changelog and the CI    [2m│[0m [2mThis chat[0m                                  [2m│[0m 
-[1m▌[0m[1;38;2;0;0;0;48;2;179;219;244m H [0m [1mhello[0m              [2m6d ago[0m [2m│[0m     cache bump.                                             [2m│[0m [2mconversation  [0mhello                        [2m│[0m 
-[1m▌[0m    [38;2;234;88;12m●[0m [2mShip the release?[0m       [2m│[0m                                                             [2m│[0m [2mdefault bot   [0mhello                        [2m│[0m 
-                               [2m│[0m              [2m╭─ [0m[1mada [0m[2m→ digest  21:04[0m [2m─────────────────────╮[0m  [2m│[0m [2mmessages      [0m5                            [2m│[0m 
- [1;38;2;0;0;0;48;2;179;219;244m N [0m nightly-report            [2m│[0m              [2m│[0m @digest summarize the open review threads [2m│[0m  [2m│[0m [2msending       [0mto hello, since 21:12        [2m│[0m 
-     [38;2;228;0;20m✗[0m [2mLast run failed 6d ago[0m  [2m│[0m              [2m╰───────────────────────────────────────────╯[0m  [2m│[0m [2mfile          [0mconversations/hello.jsonl    [2m│[0m 
-                               [2m│[0m                                                             [2m│[0m                                            [2m│[0m 
-                               [2m│[0m [2m✓[0m [1mdigest[0m  [2m21:04[0m                                             [2m│[0m [2mLast run[0m                                   [2m│[0m 
-                               [2m│[0m     Two threads wait on you: the release notes and the      [2m│[0m [2mwhen          [0m6d ago  [2m2026-11-25T21:12:04Z[0m [2m│[0m 
-                               [2m│[0m     cache key.                                              [2m│[0m [2mreason        [0mawaiting-decision            [2m│[0m 
-                               [2m│[0m                                                             [2m╰────────────────────────────────────────────╯[0m 
-                               [2m│[0m                                  [2m╭─ [0m[1mada [0m[2m→ hello  21:12[0m [2m──╮[0m                                                 
-                               [2m│[0m                                  [2m│[0m is the release ready? [2m│[0m                                                 
-                               [2m│[0m                                  [2m╰───────────────────────╯[0m                                                 
-                               [2m│[0m                                                                                                            
-                               [2m│[0m [38;2;190;129;4m◑[0m [1mhello[0m  [2mworking… 0s[0m                                                                                       
-                               [2m│[0m                                                                                                            
-                               [2m│[0m                                                                                                            
-                               [2m│[0m                                                                                                            
-                               [2m│[0m                                                                                                            
-                               [2m│[0m                                                                                                            
-                               [2m│[0m                                                                                                            
-                               [2m│[0m                                                                                                            
-                               [2m│[0m                                                                                                            
-                               [2m│[0m [38;2;234;88;12m● [0m[2mhello asks: [0mShip the release? [2m· Alt+2 → inbox[0m                                                            
-                               [2m│[0m [1m╭─ hello[0m [1m────────────────────────────────────────────────╮[0m                                                 
-                               [2m│[0m [1m│[0m [1m❯[0m                                                      [1m│[0m                                                 
-                               [2m│[0m [1m╰────────────────────────────────────────────────────────╯[0m                                                 
- [2mActivity read 2m ago[0m                                                                                          [38;2;234;88;12m● [0m[1m2 need you [0m[2m· Alt+2 → inbox[0m 
- [2mtype message · [0m↑↓ [2mhistory · [0mBksp [2mdelete · [0mEsc [2mleave · [0mCtrl+U [2mclear[0m                                                                         
- Ctrl+J [2mnew line · [0m←→ Home End [2mmove · [0mCtrl+C [2mleave · [0mCtrl+D [2mexit[0m                                                                            
+ [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox[0m (2)   [2m3 Routines[0m   [2m4 [0m[1mChat[0m                                                                                      
+[2m──────────────────────────────┬────────────────[0m[1m━━━━━━━━[0m[2m─────────────────────────────────────────────────────────────────────────────────────[0m
+ [2mBots 4[0m                       [2m│[0m [2mhello · 5 messages · working · conversations/hello.jsonl[0m                                                    
+                              [2m│[0m                                                                                                             
+ [1;38;2;0;0;0;48;2;179;219;244m A [0m archive                  [2m│[0m [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58mwhat changed on main since yesterday? [0m[2m  ada → hello · 21:02[0m                                               
+     [2mLast run ended 7d ago[0m    [2m│[0m                                                                                                             
+                              [2m│[0m • Three merges: the lint fix, the changelog and the CI cache bump.                                          
+ [1;38;2;0;0;0;48;2;179;219;244m D [0m digest            [2m7d ago[0m [2m│[0m [2m  hello · 21:03[0m                                                                                             
+     [38;2;234;88;12m●[0m[2m Which channel?[0m         [2m│[0m                                                                                                             
+                              [2m│[0m [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58m@digest summarize the open review threads [0m[2m  ada → digest · 21:04[0m                                          
+[1m▌[0m[1;38;2;0;0;0;48;2;179;219;244m H [0m [1mhello[0m             [2m7d ago[0m [2m│[0m                                                                                                             
+[1m▌[0m    [38;2;234;88;12m●[0m[2m Ship the release?[0m      [2m│[0m • Two threads wait on you: the release notes and the cache key.                                             
+                              [2m│[0m [2m  digest · 21:04[0m                                                                                            
+ [1;38;2;0;0;0;48;2;179;219;244m N [0m nightly-report           [2m│[0m                                                                                                             
+     [38;2;228;0;20m✗[0m[2m Last run failed 7d ago[0m [2m│[0m [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58mis the release ready? [0m[2m  ada → hello · 21:12[0m                                                               
+                              [2m│[0m                                                                                                             
+                              [2m│[0m [38;2;190;129;4m◑ [0m[2mhello is working… 0s[0m                                                                                      
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m                                                                                                             
+                              [2m│[0m [38;2;234;88;12m● [0m[2mhello asks: [0mShip the release?[2m · Alt+2 → inbox[0m                                                             
+                              [2m│[0m [2m────────────────────────────────────────────────────────────────────────────────────────────────── hello ──[0m 
+                              [2m│[0m [1m❯[0m                                                                                                           
+                              [2m│[0m [2m───────────────────────────────────────────────────────────────────────────────────────────────────────────[0m 
+ [2mActivity read 2m ago[0m                                                                                                                       
+ [2mtype message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear[0m                                                                         
+ [2mCtrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit[0m                                                                            

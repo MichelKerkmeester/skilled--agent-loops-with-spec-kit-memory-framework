@@ -1,17 +1,17 @@
-               │ @digest summarize the open │ 
-               │ review threads             │ 
-               ╰────────────────────────────╯ 
                                               
- ✓ digest  21:04                              
-   Two threads wait on you: the release notes 
+ ❯ @digest summarize the open review threads  
+   ada → digest · 21:04                       
+                                              
+ • Two threads wait on you: the release notes 
    and the cache key.                         
+   digest · 21:04                             
+   run 20261125T210410Z-c2a81f3e              
                                               
-                                              
- ● hello asks: Ship the release? · Alt+2      
- ╭─ hello ──────────────────────────────────╮ 
- │ ❯                                        │ 
- ╰──────────────────────────────────────────╯ 
+ ● hello asks: Ship the release?              
+ ──────────────────────────────────────────── 
+ ❯                                            
+ ──────────────────────────────────────────── 
                  ● 2 need you · Alt+2 → inbox 
  type message · Enter send · Esc leave        
  Ctrl+J new line · Ctrl+C leave · Ctrl+D exit 
-cursor 5 11 1
+cursor 3 11 1

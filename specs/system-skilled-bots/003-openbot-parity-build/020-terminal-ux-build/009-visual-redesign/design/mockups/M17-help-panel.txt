@@ -1,41 +1,41 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                      
-────────━━━━━━━━━━─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Bots  4                       │ Activity  2 need you · 1 working · 1 failed       ╭─  H  hello ──────────────────────────────────────────╮ 
-                               │                                                   │ ● 1 needs you                                        │ 
-  A  archive                   │ Needs you  2                                      │                                                      │ 
-     Last run ended 6d ago     │ ❯ ● hello                                 6d ago  │ Needs you  1                                         │ 
-                               │     Ship the release?                             │ ● Ship the release?                                  │ 
-  D  digest             6d ago │   ● digest                                6d ago  │   Wants your approval · Alt+2 → inbox                │ 
-     ● Which channel?          │     Which channel?                                │                                                      │ 
-                               │                                                   │ This run                                             │ 
-▌ H  hello              6d ago │ Working  1                                        │ state     needs you                                  │ 
-▌    ● Ship the release?       │   ◑ nightly-report                           now  │ when      6d ago  2026-11-25T21:12:04Z               │ 
-                               │                                                   │ actor     ada                                        │ 
-  N  nightly-report        now │ Scheduled  2                                      │ identity  skilled-scratch/hello                      │ 
-     ◑ Working                 │   ◌ digest                                6d ago  │ run       20261125T211204Z-7c1e9a40                  │ 
-                               │   ◌ nightly-report                        6d ago  │                                                      │ 
-                               │                                                   │ Activity  1                                          │ 
-                               │ Done  1                                           │ ✓ Done                                        6d ago │ 
-                               │   ✓ hello                                 6d ago  ╰──────────────────────────────────────────────────────╯ 
-                               │                                                                                                            
-                               │ Stopped  1                                                                                                 
-                               │   ⊘ archive                               6d ago                                                           
-                               │                                                                                                            
-                               │ Failed  1                                                                                                  
-                               │   ✗ nightly-report                        6d ago                                                           
-                               │ ╭─ Keys ─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-                               │ │ Activity tab                                                                                           │ 
-                               │ │ Alt+1..4 tabs           [ ] cycle               ↑↓ jk select                                           │ 
-                               │ │ PgUp/PgDn page          / commands              ? help                                                 │ 
-                               │ │ Ctrl+C exit             Ctrl+D exit             Ctrl+P commands                                        │ 
-                               │ │ r refresh               Ctrl+L redraw           Ctrl+Z suspend                                         │ 
-                               │ │ Enter open                                                                                             │ 
-                               │ │ Command menu                                                                                           │ 
-                               │ │ ↑↓ select               type to filter          Bksp delete                                            │ 
-                               │ │ Enter select            Esc close               Enter confirm                                          │ 
-                               │ │ Esc back                Ctrl+C close            y run                                                  │ 
-                               │ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+───────━━━━━━━━━━━━───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ 2 need you · 1 working · 1 failed                   H  hello  ● 1 needs you                                 
+                              │                                                                                                             
+  A  archive                  │ Needs you 2                                        Ship the release?                                        
+     Last run ended 7d ago    │   ● hello                                 7d ago   Wants your approval · Alt+2 → inbox                      
+                              │     Ship the release?                                                                                       
+  D  digest            7d ago │   ● digest                                7d ago   needs you · 7d ago · 2026-11-25T21:12:04Z                
+     ● Which channel?         │     Which channel?                                 actor ada · skilled-scratch/hello                        
+                              │ Working 1                                          run 20261125T211204Z-7c1e9a40                            
+▌ H  hello             7d ago │   ◑ nightly-report                           now                                                            
+▌    ● Ship the release?      │ Scheduled 2                                        ✓ Done · 7d ago                                          
+                              │   ◌ digest                                6d ago                                                            
+  N  nightly-report       now │   ◌ nightly-report                        6d ago                                                            
+     ◑ Working                │ Done 1                                                                                                      
+                              │   ✓ hello                                 7d ago                                                            
+                              │ Stopped 1                                                                                                   
+                              │   ⊘ archive                               7d ago                                                            
+                              │ Failed 1                                                                                                    
+                              │   ✗ nightly-report                        7d ago                                                            
+                              │ Recurring 2                                                                                                 
+                              │   ↻ digest                              every 6h                                                            
+                              │   ↻ nightly-report                   daily 02:00                                                            
+                              │                                                                                                             
+                              │ ─────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+                              │ Activity tab                                                                                                
+                              │ Alt+1..4 tabs           [ ] cycle               ↑↓ jk select                                                
+                              │ PgUp/PgDn page          / commands              ? help                                                      
+                              │ Ctrl+C exit             Ctrl+D exit             Ctrl+P commands                                             
+                              │ r refresh               Ctrl+L redraw           Ctrl+Z suspend                                              
+                              │ Enter open                                                                                                  
+                              │                                                                                                             
+                              │ Command menu                                                                                                
+                              │ ↑↓ select               type to filter          Bksp delete                                                 
+                              │ Enter select            Esc close               Enter confirm                                               
+                              │ Esc back                Ctrl+C close            y run                                                       
+                              │                                                                                                             
  1 working · read 0s ago                                                                                                                    
- ↑↓ scroll · PgUp/PgDn page · Esc/? close                                                                                                   
+ ↑↓ PgUp/PgDn scroll · Esc/? close                                                                                                          
  Ctrl+C close · Ctrl+D exit                                                                                                                 
 cursor 0 0 0

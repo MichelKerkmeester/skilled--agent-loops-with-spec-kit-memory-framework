@@ -1,6 +1,6 @@
  1  2  3  4 Chat                       4 bots 
-──────────━━━━━━──────────────────────────────
- Chat  hello · 4 messages                     
+─────────━━━━━━━━─────────────────────────────
+ hello · 4 messages                           
                                               
                                               
                                               
@@ -8,29 +8,29 @@
                                               
                                               
                                               
-               ╭─ ada → hello  21:02 ───────╮ 
-               │ what changed on main since │ 
-               │ yesterday?                 │ 
-               ╰────────────────────────────╯ 
                                               
- ✓ hello  21:03                               
-   Three merges: the lint fix, the changelog  
+                                              
+                                              
+                                              
+ ❯ what changed on main since yesterday?      
+   ada → hello · 21:02                        
+                                              
+ • Three merges: the lint fix, the changelog  
    and the CI cache bump.                     
+   hello · 21:03                              
                                               
-               ╭─ ada → digest  21:04 ──────╮ 
-               │ @digest summarize the open │ 
-               │ review threads             │ 
-               ╰────────────────────────────╯ 
+ ❯ @digest summarize the open review threads  
+   ada → digest · 21:04                       
                                               
- ✓ digest  21:04                              
-   Two threads wait on you: the release notes 
+ • Two threads wait on you: the release notes 
    and the cache key.                         
+   digest · 21:04                             
+   run 20261125T210410Z-c2a81f3e              
                                               
-                                              
- ● hello asks: Ship the release? · Alt+2      
- ╭─ hello ──────────────────────────────────╮ 
- │ ❯ Enter to type                          │ 
- ╰──────────────────────────────────────────╯ 
+ ● hello asks: Ship the release?              
+ ──────────────────────────────────────────── 
+ ❯ Enter to type                              
+ ──────────────────────────────────────────── 
                  ● 2 need you · Alt+2 → inbox 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll        
  ? help · b bot · Ctrl+C exit · Ctrl+D exit   

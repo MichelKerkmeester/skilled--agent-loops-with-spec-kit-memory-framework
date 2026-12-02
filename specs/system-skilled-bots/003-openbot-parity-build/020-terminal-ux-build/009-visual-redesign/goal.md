@@ -35,7 +35,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Redesign the look of the bots-ui terminal app toward Orca, in the four areas the operator named and for the Orca mobile app's terminal, approved from rendered mockups before any build, so the screen reads clean, calm and clear without changing a key, as child 009 of phase 20.
+**Objective:** Redesign the look of the bots-ui terminal app toward Orca, with type and conversation text close to Claude Code, in the four areas the operator named and for the Orca mobile app's terminal, approved from rendered mockups before any build, so the screen reads clean, calm and clear without changing a key, as child 009 of phase 20.
 
 ### Decisions
 
@@ -43,13 +43,13 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | The redesign covers the four areas the operator named (Q076), the operator's request to move the look toward Orca and the operator's request that the app works in the Orca mobile app's terminal, and nothing else, as `design/visual-spec.md` states them. |
+| D1 | The redesign covers the four areas the operator named (Q076), the operator's request to move the look toward Orca, the operator's request that the app works in the Orca mobile app's terminal and the operator's version 3 request that type and conversation text read like Claude Code, and nothing else, as `design/visual-spec.md` states them. |
 | D2 | No key change: `src/keys.rs` is not edited, and every footer label keeps its text, line and priority. Key changes a phone needs are named for 020.001 in `visual-spec.md` section 11.3. |
 | D3 | Crate order: after 019.003 closes as a whole unit or is released by a PD-15 escape clause, and before 020.002 (Q077), per the 020 parent's PD-1 once Phase 1b lands. |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file, fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
-| D5 | One Fable 5.2 medium review of the design before the approval handoff, one of the build diff before merge, and a narrow Fable re-review per fix commit, no Opus stand-in, so a Fable limit stops the review and is reported. |
-| D6 | Each build row VR-01 to VR-10 has a test named `vr_NN_`, and so do VR-14 to VR-16, each row updates in its own commit exactly the fixtures with their packet copies (PD-11) and the tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 is a final sweep with no copy work, VR-18 is declined and not built, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
-| D7 | No change lets a bot start, queue, schedule or answer another bot, and no Anthropic branding, logo or wording enters the product. |
+| D5 | One Fable 5.2 medium review of each design version that goes to the operator, one of the build diff before merge, and a narrow Fable re-review per fix commit, no Opus stand-in, so a Fable limit stops the review and is reported. |
+| D6 | Each build row VR-01 to VR-10 has a test named `vr_NN_`, and so do VR-14 to VR-16, each row updates in its own commit exactly the fixtures with their packet copies (PD-11) and the tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 is a final sweep with no copy work, VR-18 is declined and not built, VR-19 is a file row with no `vr_` test, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
+| D7 | No change lets a bot start, queue, schedule or answer another bot, and no Anthropic branding, logo or wording enters the product. The Claude Code shapes of `research/claude-code-shapes.md` are screen shapes only. |
 | D8 | Phase 3 opens only when the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|`, which only the coordinator sets after the operator approves the mockups through AskUserQuestion. |
 | D9 | A bots sidebar draws from 132 columns, takes no focus and no key and needs no read the app does not make, so outside Activity its line is a last result in the past with its age (`visual-spec.md` section 6, DV-08). |
 | D10 | Each row that lifts a part of Orca names its path (`visual-spec.md` section 16), and VR-01 writes the Orca section of `THIRD_PARTY_NOTICES.md` before any other lifting row. The Orca name, its logo, third-party icons and fonts and every bot-to-bot or run-from-screen surface stay out. |
@@ -65,10 +65,10 @@ Frozen choices. Changing one is an amendment.
 
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md` prints nothing.
 - [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] `rg -c 'class="pair( declined| weighed)?"' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html` prints `53`.
+- [ ] `rg -c 'class="pair( declined| weighed)?"' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html` prints `55`.
 - [ ] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" .skilled/crates/bots-tui/src .skilled/crates/bots-tui/tests || echo "no test vr_$n"; done` prints nothing.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`.
-- [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/emulated/*.png | wc -l` prints `87`, and `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/*.png | wc -l` prints `14`.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` prints at least `1`.
+- [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/emulated/*.png | wc -l` prints `87`, and `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/*.png | wc -l` prints `14`, and `ls .skilled/skills/system-skilled-bots/screenshots/terminal-screen/emulated/*.png | wc -l` prints `87`.
 - [ ] `rg -c '^Phone check: ' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/implementation-summary.md` prints `1`.
 <!-- /ANCHOR:completion -->
 
@@ -90,6 +90,8 @@ and findings belong here.
 | Design version 2 | Done | `design/visual-spec.md` and `design/mockups/` rewritten toward Orca and for the phone at `5642c84f779` |
 | Design review round 1 | Revise | `evidence/review.md`, 5 P1 and 8 P2, each answered in the round 2 design |
 | Design review of version 2 | Pass | `evidence/review.md`, revise at `96976382f69` with 4 P1 and 10 P2, pass at `45df5292859` with 4 P2, all four fixed after the pass |
+| Design version 3 | Done | `design/visual-spec.md` and `design/mockups/` rewritten toward Claude Code's conversation and SF Mono |
+| Operator's version 3 words | Recorded | "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded" |
 | Operator's answer, 2026-12-02 | Not approved | "Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex". Mascot: "Leave it out (Recommended)" |
 | Build (Phase 3) | Pending | Waits for the approval line `Met` |
 
@@ -97,7 +99,7 @@ and findings belong here.
 
 | Item | Note |
 |------|------|
-| Every design choice is the orchestrator's | DV-01 to DV-26 in `design/visual-spec.md`, revisable by the operator at the approval |
+| Every design choice is the orchestrator's | DV-01 to DV-35 in `design/visual-spec.md`, revisable by the operator at the approval |
 | Correction: PD-11 stands, a packet copy changes in the same commit as its fixture | The coordinator withdrew the round 1 ruling that VR-11 holds the packet copies. VR-01 to VR-10 update theirs, and VR-11 is a final sweep |
 | Amendment by the coordinator: D6 and D11 say the mascot is declined | The operator answered "Leave it out (Recommended)" on 2026-12-02 |
 <!-- /ANCHOR:log -->

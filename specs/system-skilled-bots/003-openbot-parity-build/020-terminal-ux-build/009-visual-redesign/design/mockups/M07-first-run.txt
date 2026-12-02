@@ -1,5 +1,21 @@
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                   0 bots 
-────────━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                          
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Your AI teammate                                                                                                                           
+ No bot in this repository yet.                                                                                                             
+                                                                                                                                            
+ ✓ bots CLI answered the status read                                                                                                        
+ ◌ status index not built yet                                                                                                               
+   ⎿ bots status --rebuild                                                                                                                  
+ ◌ bot none installed                                                                                                                       
+   ⎿ /bots:create to write the first one                                                                                                    
+                                                                                                                                            
+ bots setup sets up this repository and its first bot.                                                                                      
+                                                                                                                                            
+ The tabs fill in once a bot is installed.                                                                                                  
+ 1 Activity  A run appears here once a bot has run.                                                                                         
+ 2 Inbox     A bot that needs an answer appears here.                                                                                       
+ 3 Routines  What a bot does, when it starts and when it is done.                                                                           
+ 4 Chat      Write to a bot and read its reply.                                                                                             
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             
@@ -8,24 +24,8 @@
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             
-                                ╭─ Your AI teammate ───────────────────────────────────────────────────────╮                                
-                                │ No bot in this repository yet.                                           │                                
-                                │                                                                          │                                
-                                │ ✓  bots CLI       answered the status read                               │                                
-                                │ ◌  status index   not built yet                                          │                                
-                                │                   run  bots status --rebuild                             │                                
-                                │ ◌  bot            none installed                                         │                                
-                                │                   run  /bots:create  to write the first one              │                                
-                                │                                                                          │                                
-                                │ bots setup sets up this repository and its first bot.                    │                                
-                                ╰──────────────────────────────────────────────────────────────────────────╯                                
                                                                                                                                             
-                                  The tabs fill in once a bot is installed.                                                                 
                                                                                                                                             
-                                  1  Activity   A run appears here once a bot has run.                                                      
-                                  2  Inbox      A bot that needs an answer appears here.                                                    
-                                  3  Routines   What a bot does, when it starts and when it is done.                                        
-                                  4  Chat       Write to a bot and read its reply.                                                          
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             

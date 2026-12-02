@@ -1,6 +1,6 @@
  [2m1[0m  [1m2[0m  [2m3[0m  [2m4 [0m[1mChat[0m                       [2m4 bots[0m 
-[2m──────────[0m[1m━━━━━━[0m[2m──────────────────────────────[0m
- [1mChat[0m  [2mhello · 4 messages[0m                     
+[2m─────────[0m[1m━━━━━━━━[0m[2m─────────────────────────────[0m
+ [2mhello · 4 messages[0m                           
                                               
                                               
                                               
@@ -8,29 +8,29 @@
                                               
                                               
                                               
-               [2m╭─ [0m[1mada [0m[2m→ hello  21:02 ───────╮[0m 
-               [2m│ [0mwhat changed on main since [2m│[0m 
-               [2m│ [0myesterday?                 [2m│[0m 
-               [2m╰────────────────────────────╯[0m 
                                               
- [2m✓ [0m[1mhello  [0m[2m21:03[0m                               
-   Three merges: the lint fix, the changelog  
+                                              
+                                              
+                                              
+ [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58mwhat changed on main since yesterday? [0m     
+ [2m  ada → hello · 21:02[0m                        
+                                              
+ • Three merges: the lint fix, the changelog  
    and the CI cache bump.                     
+ [2m  hello · 21:03[0m                              
                                               
-               [2m╭─ [0m[1mada [0m[2m→ digest  21:04 ──────╮[0m 
-               [2m│ [0m@digest summarize the open [2m│[0m 
-               [2m│ [0mreview threads             [2m│[0m 
-               [2m╰────────────────────────────╯[0m 
+ [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58m@digest summarize the open review threads [0m 
+ [2m  ada → digest · 21:04[0m                       
                                               
- [2m✓ [0m[1mdigest  [0m[2m21:04[0m                              
-   Two threads wait on you: the release notes 
+ • Two threads wait on you: the release notes 
    and the cache key.                         
+ [2m  digest · 21:04[0m                             
+ [2m  run 20261125T210410Z-c2a81f3e[0m              
                                               
-                                              
- [38;2;234;88;12m● [0m[2mhello asks: [0mShip the release? [2m· Alt+2[0m      
- [2m╭─ hello[0m [2m──────────────────────────────────╮[0m 
- [2m│[0m [2m❯ Enter to type[0m                          [2m│[0m 
- [2m╰──────────────────────────────────────────╯[0m 
-                 [38;2;234;88;12m● [0m[1m2 need you [0m[2m· Alt+2 → inbox[0m 
- Alt+1..4 [2mtabs · [0m[ ] [2mcycle · [0m↑↓ [2mscroll[0m        
+ [38;2;234;88;12m● [0m[2mhello asks: [0mShip the release?              
+ [2m────────────────────────────────────────────[0m 
+ [2m❯[0m [2mEnter to type[0m                              
+ [2m────────────────────────────────────────────[0m 
+                 [38;2;234;88;12m● [0m2 need you[2m · Alt+2 → inbox[0m 
+ [2mAlt+1..4 tabs · [ ] cycle · ↑↓ scroll[0m        
  [2m? help · b bot · Ctrl+C exit · Ctrl+D exit[0m   

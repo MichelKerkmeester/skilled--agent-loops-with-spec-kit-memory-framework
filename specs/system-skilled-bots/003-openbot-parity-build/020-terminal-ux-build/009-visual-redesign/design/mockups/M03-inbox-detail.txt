@@ -1,40 +1,40 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                      
-─────────────────────━━━━━━━━━━┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Bots  4                       │ Inbox  2 need you · 1 expired                     ╭─  D  digest ─────────────────────────────────────────╮ 
-                               │                                                   │ Waiting for your answer                              │ 
-  A  archive                   │ Permission needed  1                              │                                                      │ 
-     Last run ended 6d ago     │   ● Ship the release?                     6d ago  │ Which channel?                                       │ 
-                               │      H  hello                                     │                                                      │ 
-▌ D  digest             6d ago │                                                   │ 1 email                                              │ 
-▌    ● Which channel?          │ Waiting for you  1                                │ 2 chat                                               │ 
-                               │ ❯ ● Which channel?                        6d ago  │                                                      │ 
-  H  hello              6d ago │      D  digest                                    │ kind      choice                                     │ 
-     ● Ship the release?       │                                                   │ asked     6d ago  2026-11-25T21:05:04Z               │ 
-                               │ Expired  1                                        │ expires   2026-11-26T21:05:04Z                       │ 
-  N  nightly-report            │     Delete the old runs?                  6d ago  │ item      20261125T210504Z-3f9d2b11                  │ 
-     ✗ Last run failed 6d ago  │     archive                                       │                                                      │ 
-                               │                                                   │ Enter answers it.                                    │ 
-                               │     Expired items stay listed and cannot be       ╰──────────────────────────────────────────────────────╯ 
-                               │     answered.                                                                                              
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
-                               │                                                                                                            
+────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ 2 need you · 1 expired                              D  digest  Waiting for your answer                      
+                              │                                                                                                             
+  A  archive                  │ Permission needed 1                                Which channel?                                           
+     Last run ended 7d ago    │   ● Ship the release?                     7d ago                                                            
+                              │     hello                                            1. email                                               
+▌ D  digest            7d ago │                                                      2. chat                                                
+▌    ● Which channel?         │ Waiting for you 1                                                                                           
+                              │ ❯ ● Which channel?                        7d ago   choice · asked 7d ago · 2026-11-25T21:05:04Z             
+  H  hello             7d ago │     digest                                         expires 2026-11-26T21:05:04Z                             
+     ● Ship the release?      │                                                    item 20261125T210504Z-3f9d2b11                           
+                              │ Expired 1                                                                                                   
+  N  nightly-report           │     Delete the old runs?                  7d ago   Enter answers it.                                        
+     ✗ Last run failed 7d ago │     archive                                                                                                 
+                              │                                                                                                             
+                              │     Expired items stay listed and cannot be                                                                 
+                              │     answered.                                                                                               
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
+                              │                                                                                                             
  Activity read 2m ago                                                                                                                       
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open                                                                     
  / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                                                            

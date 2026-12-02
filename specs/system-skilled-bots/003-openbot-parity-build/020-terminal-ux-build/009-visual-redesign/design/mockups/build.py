@@ -63,6 +63,7 @@ FENCE_OPEN = '```frame '
 FENCE_CLOSE = '```'
 NOTE_PREFIX = 'Note: '
 ORCA_PREFIX = 'Orca: '
+CLAUDE_PREFIX = 'Claude: '
 DECLINED_PREFIX = 'DECLINED'
 WEIGHED_PREFIX = 'WEIGHED'
 HEAD_PREFIX = 'Head: '
@@ -92,10 +93,11 @@ def parse_fields(text):
 
 
 def parse_frames(text):
-    """Reads every frame block, the note above it and the Orca line above that."""
+    """Reads every frame block with its note line, its Orca line and its Claude Code line."""
     frames = []
     note = ''
     orca = ''
+    claude = ''
     lines = text.split('\n')
     index = 0
     while index < len(lines):
@@ -106,6 +108,10 @@ def parse_frames(text):
             continue
         if line.startswith(ORCA_PREFIX):
             orca = line[len(ORCA_PREFIX):]
+            index += 1
+            continue
+        if line.startswith(CLAUDE_PREFIX):
+            claude = line[len(CLAUDE_PREFIX):]
             index += 1
             continue
         if not line.startswith(FENCE_OPEN):
@@ -121,8 +127,10 @@ def parse_frames(text):
             index += 1
         if index >= len(lines):
             raise SystemExit('build: a frame fence is never closed: %s' % fields['id'])
-        frames.append({'fields': fields, 'note': note, 'orca': orca, 'body': body})
+        frames.append({'fields': fields, 'note': note, 'orca': orca,
+                       'claude': claude, 'body': body})
         orca = ''
+        claude = ''
         index += 1
     return frames
 
@@ -275,12 +283,13 @@ def page_text(head, frames):
         '</head>',
         '<body>',
         '<h1>%s</h1>' % TITLE,
-        '<p>Left: the 020.008 before shot taken at %s. Middle: the 020.009 v2 target frame. '
+        '<p>Left: the app today, captured at %s. Middle: the 020.009 v3 target frame. '
         'Right: the matching Orca screen in words, read from '
-        'specs/system-skilled-bots/context/orca-main at pin 5c723d9c7a6f. No Orca screenshot is '
+        'specs/system-skilled-bots/context/orca-main at pin 5c723d9c7a6f, and the Claude Code shape '
+        'the frame follows, from research/claude-code-shapes.md. No screenshot of either is '
         'embedded. Each pair shows the same screen at the same size. A frame with no before shot '
-        'says so on the left. The target frames render with the same renderer as the before '
-        'set.</p>'
+        'says so on the left. Both sides are drawn by the same renderer in SF Mono '
+        'Medium 15 at line height 1, at two pixels to the point.</p>'
         % html.escape(head),
     ]
     for frame in frames:
@@ -313,8 +322,12 @@ def page_text(head, frames):
         lines.append('<figure><img src="%s-%s.png" alt="After: %s %s">'
                      '<figcaption>After · %s</figcaption></figure>'
                      % (ident, name, ident, name, ident))
-        lines.append('<figure class="orca"><figcaption>Orca · anatomy in words</figcaption>'
-                     '<p class="note">%s</p></figure>' % html.escape(frame['orca']))
+        words = ('<figure class="orca"><figcaption>Orca · anatomy in words</figcaption>'
+                 '<p class="note">%s</p>' % html.escape(frame['orca']))
+        if frame['claude']:
+            words += ('<figcaption>Claude Code · shape in words</figcaption>'
+                      '<p class="note">%s</p>' % html.escape(frame['claude']))
+        lines.append(words + '</figure>')
         lines.append('</div>')
         lines.append('</section>')
     lines.append('</body>')

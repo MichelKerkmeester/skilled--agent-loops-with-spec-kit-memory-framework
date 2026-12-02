@@ -1,16 +1,16 @@
- Recurring  2                                 
+ Recurring 2                                  
    ↻ digest                          every 6h 
    ↻ nightly-report               daily 02:00 
                                               
                                               
                                               
                                               
- ╭─  H  hello ──────────────────────────────╮ 
- │ ● Ship the release?                      │ 
- │ Wants your approval · Alt+2 → inbox      │ 
- │ when  6d ago                             │ 
- │ run   20261125T211204Z-7c1e9a40          │ 
- ╰──────────────────────────────────────────╯ 
+ ──────────────────────────────────────────── 
+ hello  needs you · 7d ago                    
+ ● Ship the release?                          
+ Wants your approval · Alt+2 → inbox          
+ run 20261125T211204Z-7c1e9a40                
+                                              
                  ● 2 need you · Alt+2 → inbox 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select     
  ? help · Ctrl+C exit · Ctrl+D exit           

@@ -1,25 +1,25 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots 
-────────────────────────────────────────────────━━━━━━──────────────────────────
- Chat  hello · 4 messages                                                       
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
+ hello · 4 messages                                                             
                                                                                 
                                                                                 
-                                      ╭─ ada → hello  21:02 ──────────────────╮ 
-                                      │ what changed on main since yesterday? │ 
-                                      ╰───────────────────────────────────────╯ 
                                                                                 
- ✓ hello  21:03                                                                 
-     Three merges: the lint fix, the changelog and the CI cache bump.           
                                                                                 
-                                  ╭─ ada → digest  21:04 ─────────────────────╮ 
-                                  │ @digest summarize the open review threads │ 
-                                  ╰───────────────────────────────────────────╯ 
                                                                                 
- ✓ digest  21:04                                                                
-     Two threads wait on you: the release notes and the cache key.              
- ╭─ hello ────────────────────────────────────────────────────────────────────╮ 
- │ ❯  Enter sends                                                             │ 
- ╰────────────────────────────────────────────────────────────────────────────╯ 
+ ❯ what changed on main since yesterday?   ada → hello · 21:02                  
+                                                                                
+ • Three merges: the lint fix, the changelog and the CI cache bump.             
+   hello · 21:03                                                                
+                                                                                
+ ❯ @digest summarize the open review threads   ada → digest · 21:04             
+                                                                                
+ • Two threads wait on you: the release notes and the cache key.                
+   digest · 21:04 · run 20261125T210410Z-c2a81f3e                               
+                                                                                
+ ───────────────────────────────────────────────────────────────────── hello ── 
+ ❯   Enter sends                                                                
+ ────────────────────────────────────────────────────────────────────────────── 
  Activity read 2m ago                              ● 2 need you · Alt+2 → inbox 
  type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit                
-cursor 5 19 1
+cursor 3 19 1

@@ -1,24 +1,24 @@
- [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox [0m[1m(2)[0m   [2m3 Routines[0m   [2m4 [0m[1mChat[0m                   [2m4 bots[0m 
-[2m────────────────────────────────────────────────[0m[1m━━━━━━[0m[2m──────────────────────────[0m
- [1mChat[0m  [2mhello · 4 messages[0m                                                       
+ [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox[0m (2)   [2m3 Routines[0m   [2m4 [0m[1mChat[0m                   [2m4 bots[0m 
+[2m───────────────────────────────────────────────[0m[1m━━━━━━━━[0m[2m─────────────────────────[0m
+ [2mhello · 4 messages[0m                                                             
                                                                                 
                                                                                 
-                                      [2m╭─ [0m[1mada [0m[2m→ hello  21:02[0m [2m──────────────────╮[0m 
-                                      [2m│[0m what changed on main since yesterday? [2m│[0m 
-                                      [2m╰───────────────────────────────────────╯[0m 
                                                                                 
- [2m✓[0m [1mhello[0m  [2m21:03[0m                                                                 
-     Three merges: the lint fix, the changelog and the CI cache bump.           
                                                                                 
-                                  [2m╭─ [0m[1mada [0m[2m→ digest  21:04[0m [2m─────────────────────╮[0m 
-                                  [2m│[0m @digest summarize the open review threads [2m│[0m 
-                                  [2m╰───────────────────────────────────────────╯[0m 
                                                                                 
- [2m✓[0m [1mdigest[0m  [2m21:04[0m                                                                
-     Two threads wait on you: the release notes and the cache key.              
- [1m╭─ hello[0m [1m────────────────────────────────────────────────────────────────────╮[0m 
- [1m│[0m [1m❯[0m  [2mEnter sends[0m                                                             [1m│[0m 
- [1m╰────────────────────────────────────────────────────────────────────────────╯[0m 
- [2mActivity read 2m ago[0m                              [38;2;234;88;12m● [0m[1m2 need you [0m[2m· Alt+2 → inbox[0m 
- [2mtype message · [0mEnter [2msend · [0m↑↓ [2mhistory · [0mBksp [2mdelete · [0mEsc [2mleave · [0mCtrl+U [2mclear[0m
- Ctrl+J [2mnew line · [0m←→ Home End [2mmove · [0mCtrl+C [2mleave · [0mCtrl+D [2mexit[0m                
+ [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58mwhat changed on main since yesterday? [0m[2m  ada → hello · 21:02[0m                  
+                                                                                
+ • Three merges: the lint fix, the changelog and the CI cache bump.             
+ [2m  hello · 21:03[0m                                                                
+                                                                                
+ [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58m@digest summarize the open review threads [0m[2m  ada → digest · 21:04[0m             
+                                                                                
+ • Two threads wait on you: the release notes and the cache key.                
+ [2m  digest · 21:04 · run 20261125T210410Z-c2a81f3e[0m                               
+                                                                                
+ [2m───────────────────────────────────────────────────────────────────── hello ──[0m 
+ [1m❯[0m   [2mEnter sends[0m                                                                
+ [2m──────────────────────────────────────────────────────────────────────────────[0m 
+ [2mActivity read 2m ago[0m                              [38;2;234;88;12m● [0m2 need you[2m · Alt+2 → inbox[0m 
+ [2mtype message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear[0m
+ [2mCtrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit[0m                

@@ -1,7 +1,7 @@
  1  2  3  4 Chat        
-──────────━━━━━━────────
- Chat  hello            
- Two threads wait on y… 
+─────────━━━━━━━━───────
+ • Two threads wait on… 
+   digest · 21:04       
  ❯ Enter to type        
    ● 2 need you · Alt+2 
  Alt+1..4 tabs          

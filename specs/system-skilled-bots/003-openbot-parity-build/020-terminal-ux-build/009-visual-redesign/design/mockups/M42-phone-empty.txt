@@ -1,6 +1,9 @@
  1 Activity  2  3  4                   4 bots 
-─━━━━━━━━━━───────────────────────────────────
- Activity                                     
+━━━━━━━━━━━━──────────────────────────────────
+ No items yet                                 
+ When a bot takes on something for you, it    
+ shows up here with what it is doing and      
+ what it needs from you.                      
                                               
                                               
                                               
@@ -11,11 +14,8 @@
                                               
                                               
                                               
-                      ◌                       
-                 No items yet                 
-  When a bot takes on something for you, it   
-   shows up here with what it is doing and    
-           what it needs from you.            
+                                              
+                                              
                                               
                                               
                                               

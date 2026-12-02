@@ -1,0 +1,41 @@
+bots · 4 bots · index 7d ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                    ┌ Keys · Activity tab ─────────────────────────────────────────────────────────────────────────────┐
+                    │   Alt+1..4 tabs           [ ] cycle               ↑↓ jk select                                   │
+                    │   PgUp/PgDn page          / commands              ? help                                         │
+                    │   Ctrl+C exit             Ctrl+D exit             Ctrl+P commands                                │
+                    │   r refresh               Ctrl+L redraw           Ctrl+Z suspend                                 │
+                    │   Enter open                                                                                     │
+                    │ Command menu                                                                                     │
+                    │   ↑↓ select               type to filter          Bksp delete                                    │
+                    │   Enter select            Esc close               Enter confirm                                  │
+                    │   Esc back                Ctrl+C close            y run                                          │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+! 2 pending approvals · Alt+2 → inbox
+1 working · read 0s ago
+↑↓ scroll · PgUp/PgDn page · Esc/? close
+Ctrl+C close · Ctrl+D exit
+cursor 23 37 0
