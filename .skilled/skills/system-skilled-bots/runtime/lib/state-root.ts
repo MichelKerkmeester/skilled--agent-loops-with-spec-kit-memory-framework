@@ -586,25 +586,41 @@ export function lastCursorLine(text: string): string | null {
 }
 
 /**
- * The cursor a bot's last completed run stored, or null when there is none or
- * it does not read. A file of another schema version reads as no cursor.
+ * The cursor a bot's last completed run stored. A missing file is no cursor,
+ * and any other file that does not read as a version 1 cursor is refused
+ * rather than read as none, so a newer or damaged file is never overwritten
+ * by an older runtime.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
  * @param botId - The bot whose cursor is read.
+ * @returns The stored cursor, null when no file exists, or `cursor-unreadable` with a fixed phrase.
  */
-export function readBotCursor(stateRoot: string, identity: string, botId: string): string | null {
+export function readBotCursor(stateRoot: string, identity: string, botId: string): Result<string | null> {
+  let text: string;
+  try {
+    text = readFileSync(cursorFile(stateRoot, identity, botId), 'utf8');
+  } catch (error: unknown) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    if (code === 'ENOENT') return { ok: true, value: null };
+    return { ok: false, reason: 'cursor-unreadable', detail: code ?? 'unknown error' };
+  }
   let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(cursorFile(stateRoot, identity, botId), 'utf8'));
+    parsed = JSON.parse(text);
   } catch {
-    return null;
+    return { ok: false, reason: 'cursor-unreadable', detail: 'not json' };
   }
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null;
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    return { ok: false, reason: 'cursor-unreadable', detail: 'not an object' };
+  }
   const record = parsed as Record<string, unknown>;
-  if (record.schemaVersion !== 1) return null;
+  if (record.schemaVersion !== 1) {
+    return { ok: false, reason: 'cursor-unreadable', detail: `schemaVersion ${String(record.schemaVersion)}` };
+  }
   const cursor = record.cursor;
-  return isCursorValue(cursor) ? cursor : null;
+  if (!isCursorValue(cursor)) return { ok: false, reason: 'cursor-unreadable', detail: 'no cursor value' };
+  return { ok: true, value: cursor };
 }
 
 /**

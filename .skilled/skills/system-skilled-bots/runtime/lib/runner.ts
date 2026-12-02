@@ -171,6 +171,7 @@ export const REFUSAL_CAUSES = Object.freeze({
   'body-secret': { reason: 'body-secret', class: 'author' },
   'secret-unknown': { reason: 'secret-unknown', class: 'operator' },
   'secret-store-unreadable': { reason: 'secret-store-unreadable', class: 'environment' },
+  'cursor-unreadable': { reason: 'cursor-unreadable', class: 'operator' },
   'skill-unknown': { reason: 'skill-unknown', class: 'author' },
   'skill-unreadable': { reason: 'skill-unreadable', class: 'environment' },
   'skill-too-large': { reason: 'skill-too-large', class: 'author' },
@@ -1387,10 +1388,12 @@ async function runSeeded(
     }
 
     // Only the bot that asked for a cursor is handed one, and only a value a completed run stored.
+    // A cursor file that does not read refuses the fire, so the file is never replaced.
     const cursorEnv: Record<string, string> = {};
     if (definition.cursor) {
       const stored = readBotCursor(context.stateRoot, context.identity, input.botId);
-      if (stored !== null) cursorEnv[CURSOR_ENV] = stored;
+      if (!stored.ok) return refusalRecord(context.stateRoot, seed, 'cursor-unreadable', stored.detail ?? null, null, nonce);
+      if (stored.value !== null) cursorEnv[CURSOR_ENV] = stored.value;
     }
 
     // A resumed run re-sends its parked prompt, which already holds the skill blocks its first

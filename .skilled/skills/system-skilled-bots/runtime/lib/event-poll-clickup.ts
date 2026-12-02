@@ -131,20 +131,35 @@ export function pollCursorFile(stateRoot: string, identity: string, teamId: stri
 /**
  * The cursor a previous pass wrote.
  *
+ * A missing file is no cursor, which is a first pass. Every other file that
+ * does not read as a version 1 cursor fails the pass instead, so a newer or
+ * damaged file is never overwritten and no cursor is lost silently.
+ *
  * @param path - The cursor file path.
- * @returns The cursor when the file holds a safe integer of zero or more, else null for a missing or unreadable file. A file of another schema version reads as null too.
+ * @returns The cursor, null for a missing file, or the unreadable refusal for any other file that is not a version 1 cursor.
  */
-function readPollCursor(path: string): number | null {
+function readPollCursor(path: string): Result<number | null> {
+  let text: string;
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { ok: true, value: null };
+    return { ok: false, reason: 'intake-poll-cursor-unreadable' };
+  }
+
   let parsed: unknown;
   try {
-    parsed = JSON.parse(readFileSync(path, 'utf8'));
+    parsed = JSON.parse(text);
   } catch {
-    return null;
+    return { ok: false, reason: 'intake-poll-cursor-unreadable' };
   }
-  if (!isPlainObject(parsed)) return null;
-  if (parsed.schemaVersion !== 1) return null;
+  if (!isPlainObject(parsed)) return { ok: false, reason: 'intake-poll-cursor-unreadable' };
+  if (parsed.schemaVersion !== 1) return { ok: false, reason: 'intake-poll-cursor-unreadable' };
   const cursor = parsed.cursor;
-  return typeof cursor === 'number' && Number.isSafeInteger(cursor) && cursor >= 0 ? cursor : null;
+  if (typeof cursor !== 'number' || !Number.isSafeInteger(cursor) || cursor < 0) {
+    return { ok: false, reason: 'intake-poll-cursor-unreadable' };
+  }
+  return { ok: true, value: cursor };
 }
 
 /**
@@ -338,7 +353,7 @@ export async function fetchStatusEntries(input: {
  * first poll never replays the workspace's history.
  *
  * @param options - The checkout, the team, the token name, the caller's fetch and the overrides.
- * @returns The results per bot and the cursor the pass reached, or a refusal for a bad team id, a bad config, an unknown identity, an unreadable or empty token or a failed poll.
+ * @returns The results per bot and the cursor the pass reached, or a refusal for a bad team id, a bad config, an unknown identity, an unreadable cursor file, an unreadable or empty token or a failed poll.
  */
 export async function pollClickUp(options: ClickUpPollOptions): Promise<Result<ClickUpPollPass>> {
   if (!CLICKUP_TEAM_ID_PATTERN.test(options.teamId)) return { ok: false, reason: 'intake-poll-team-invalid' };
@@ -357,7 +372,9 @@ export async function pollClickUp(options: ClickUpPollOptions): Promise<Result<C
   const { identity, stateRoot } = queue.value;
 
   const path = pollCursorFile(stateRoot, identity, options.teamId);
-  const previous = readPollCursor(path);
+  const stored = readPollCursor(path);
+  if (!stored.ok) return stored;
+  const previous = stored.value;
   let next = previous ?? now().getTime();
 
   const fetchEntries = async (token: string): Promise<StatusEntry[]> => {

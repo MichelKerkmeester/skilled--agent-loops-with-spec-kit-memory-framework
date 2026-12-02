@@ -178,19 +178,27 @@ describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () =>
     expect(inbox(w)).toEqual([]);
   });
 
-  it('reads a cursor file of another schema version as no cursor and replays nothing', async () => {
-    const w = world();
-    const path = pollCursorFile(w.stateRoot, IDENTITY, TEAM);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, `${JSON.stringify({ cursor: T - 60_000 })}\n`);
-    const calls: Call[] = [];
+  it('refuses a newer or damaged cursor file and leaves it untouched', async () => {
+    const bodies = [
+      `${JSON.stringify({ schemaVersion: 2, cursor: T - 60_000 })}\n`,
+      `${JSON.stringify({ cursor: T - 60_000 })}\n`,
+      '{not json',
+    ];
 
-    const result = await pollClickUp(options(w, fakeFetch([], calls)));
+    for (const body of bodies) {
+      const w = world();
+      const path = pollCursorFile(w.stateRoot, IDENTITY, TEAM);
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, body);
+      const calls: Call[] = [];
 
-    expect(result.ok).toBe(true);
-    expect(calls).toHaveLength(0);
-    expect(inbox(w)).toEqual([]);
-    expect(JSON.parse(readFileSync(path, 'utf8'))).toMatchObject({ schemaVersion: 1, cursor: T });
+      const result = await pollClickUp(options(w, fakeFetch([], calls)));
+
+      expect(result).toEqual({ ok: false, reason: 'intake-poll-cursor-unreadable' });
+      expect(calls).toHaveLength(0);
+      expect(inbox(w)).toEqual([]);
+      expect(readFileSync(path, 'utf8')).toBe(body);
+    }
   });
 
   it('a pass enqueues the entry and advances the cursor', async () => {

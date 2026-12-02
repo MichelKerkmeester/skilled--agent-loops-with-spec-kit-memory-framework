@@ -43,7 +43,7 @@ import { openResultLedger, sendResultEvent } from '../lib/result-ledger.js';
 import { EMPTY_ROUTINE_STATE, fatigueQuestion, readRoutineState, writeRoutineState } from '../lib/routine-state.js';
 import { setSecret } from '../lib/secrets.js';
 import { skillDigest, skillFile } from '../lib/skills.js';
-import { ensureIdentityState, identityStatePaths, readBotCursor, receiptFolder, recordFile, sharedMemoryFile, sharedStatePaths, writeBotCursor, writeStandingGrant } from '../lib/state-root.js';
+import { cursorFile, ensureIdentityState, identityStatePaths, readBotCursor, receiptFolder, recordFile, sharedMemoryFile, sharedStatePaths, writeBotCursor, writeStandingGrant } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { cleanupTemp, isolatedEnv, tempDir } from './support.js';
 import { approveBots, botWorld, filesUnder, FIXTURE_BOTS, IDENTITY, runCli, STUB_DIR, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
@@ -1560,11 +1560,11 @@ describe('WF-15 a cron bot resumes from its cursor', () => {
     const first = await fire(world, poll);
     if (first.kind !== 'completed') throw new Error(first.kind);
     expect(first.answer).toContain('saw none');
-    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toBe('page-1');
+    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toEqual({ ok: true, value: 'page-1' });
     const second = await fire(world, poll);
     if (second.kind !== 'completed') throw new Error(second.kind);
     expect(second.answer).toContain('saw page-1');
-    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toBe('page-1-next');
+    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toEqual({ ok: true, value: 'page-1-next' });
   });
 
   it('keeps the cursor when a run does not complete', async () => {
@@ -1574,7 +1574,7 @@ describe('WF-15 a cron bot resumes from its cursor', () => {
     writeBotCursor(world.stateRoot, IDENTITY, 'poller', 'page-4', 'run-0');
     const failed = await fire(world, () => ({ command: process.execPath, args: ['-e', "process.stdout.write('[CURSOR] lost\\n'); process.exit(3)"] }));
     expect(failed.kind).toBe('failed');
-    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toBe('page-4');
+    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toEqual({ ok: true, value: 'page-4' });
   });
 
   it('hands no cursor to a bot that did not ask for one', async () => {
@@ -1585,7 +1585,31 @@ describe('WF-15 a cron bot resumes from its cursor', () => {
     const outcome = await fire(world, poll);
     if (outcome.kind !== 'completed') throw new Error(outcome.kind);
     expect(outcome.answer).toContain('saw none');
-    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toBe('page-9');
+    expect(readBotCursor(world.stateRoot, IDENTITY, 'poller')).toEqual({ ok: true, value: 'page-9' });
     expect(CURSOR_ENV).toBe('SKILLED_BOT_CURSOR');
+  });
+
+  it('refuses the fire and leaves a newer or damaged cursor file untouched', async () => {
+    for (const body of [
+      JSON.stringify({ schemaVersion: 2, cursor: 'page-3', runId: 'run-0', storedAt: '2026-12-01T00:00:00.000Z' }),
+      '{not json',
+    ]) {
+      const world = botWorld();
+      writeBot(world, 'poller', CURSOR_BOT);
+      approveBots(world);
+      const file = cursorFile(world.stateRoot, IDENTITY, 'poller');
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, body);
+      let calls = 0;
+      const counting: CommandBuilder = (input) => {
+        calls += 1;
+        return poll(input);
+      };
+      const outcome = await fire(world, counting);
+      expect(outcome.kind).toBe('refused');
+      expect((outcome as { cause: string }).cause).toBe('cursor-unreadable');
+      expect(calls).toBe(0);
+      expect(readFileSync(file, 'utf8')).toBe(body);
+    }
   });
 });

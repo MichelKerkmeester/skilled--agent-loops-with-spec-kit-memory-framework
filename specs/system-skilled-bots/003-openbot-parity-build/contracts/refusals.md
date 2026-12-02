@@ -395,7 +395,7 @@ The confirm also refuses `skill-too-large`, `proposal-hidden-character` and `pro
 
 ### 3.21 The trigger extensions phase of the improvements build
 
-None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Cron starts alone now merge into one job, so `routine-starts-multiple-cron` of section 3.2 names two or more cron starts beside another start. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:106-108]
+Only `cursor-unreadable` is a run refusal, so it alone joins `REFUSAL_CAUSES`. Cron starts alone now merge into one job, so `routine-starts-multiple-cron` of section 3.2 names two or more cron starts beside another start. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/routine.ts:106-108]
 
 | Name | Layer | Class | Exit | `REFUSAL_CAUSES` | Source |
 |------|-------|-------|------|------------------|--------|
@@ -403,12 +403,14 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Cron starts alon
 | `cursor-needs-cron` | Definition parse, `cursor: true` on a bot whose trigger is not a cron start, a routine whose cron start sits beside an event start included | - | 4 run, 1 checker | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:381] |
 | `intake-poll-team-invalid` | Verb refusal (`schedule install`, `intake listen`), a `--team` that is not 1 to 20 digits, `--team` on any id but `intake:clickup` or any provider but clickup, a team read from a record that is not digits or an `intake:clickup` install with no team while a bot holds a cron start beside its clickup event start. A poll pass refuses a bad team the same way before any request | - | 2 from the parser, 4 from the installer | No | [SOURCE: .skilled/bin/bots.cjs:566] [SOURCE: .skilled/bin/bots.cjs:609] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1190] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1201] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:343] |
 | `intake-poll-failed` | A poll pass of the intake job, a provider answer that is not a success, a 429 past three retries, a body that does not parse or has another shape or a failed request. It carries no detail, so no provider text or token reaches a log. The intake job logs `bots: intake clickup poll refused intake-poll-failed`, keeps its cursor and arms the next slot | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:640] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:506] |
+| `cursor-unreadable` | Run refusal before dispatch, a bot with `cursor: true` whose cursor file exists but is not a version 1 cursor: a read error other than a missing file, a body that is not JSON or not an object, a `schemaVersion` other than 1 or no cursor value. The fire is refused and the file is left byte for byte, so a newer or damaged file is never replaced. A missing file is no cursor | `operator` | 4 | Yes | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:606] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:622] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:174] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1395] |
+| `intake-poll-cursor-unreadable` | A poll pass of the intake job whose ClickUp cursor file exists but is not a version 1 cursor. The pass sends no request, reads no token and leaves the file byte for byte. The intake job logs `bots: intake clickup poll refused intake-poll-cursor-unreadable` and arms the next slot. A missing file is a first pass | - | - | No | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:147] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:376] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-poll-clickup.ts:521] |
 
 ---
 
 ## 4. THE REGISTRY AFTER THE PACKET
 
-`REFUSAL_CAUSES` holds 37 causes today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:149-187] The packet added the twelve below and removed none, so the registry went from 25 to 37.
+`REFUSAL_CAUSES` holds 38 causes today. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:149-188] The packet added the thirteen below and removed none, so the registry went from 25 to 38.
 
 | Cause | Phase | Class |
 |-------|-------|-------|
@@ -424,6 +426,7 @@ None of these is a run refusal, so none joins `REFUSAL_CAUSES`. Cron starts alon
 | `skills-over-budget` | 009 | `author` |
 | `skill-unreadable` | 009 | `environment` |
 | `skill-changed` | 009 | `operator` |
+| `cursor-unreadable` | 018.014 | `operator` |
 
 Every entry keeps the shape `{ reason, class }` the registry already types. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:187]
 

@@ -214,27 +214,27 @@ describe('WF-15 bot cursor file', () => {
 
   it('stores a cursor owner only and reads it back', () => {
     const root = tempDir('cursor-');
-    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    expect(readBotCursor(root, IDENTITY, 'poller')).toEqual({ ok: true, value: null });
     writeBotCursor(root, IDENTITY, 'poller', 'page-7', 'run-1');
     expect(JSON.parse(readFileSync(cursorFile(root, IDENTITY, 'poller'), 'utf8'))).toMatchObject({ schemaVersion: 1, cursor: 'page-7', runId: 'run-1' });
-    expect(readBotCursor(root, IDENTITY, 'poller')).toBe('page-7');
+    expect(readBotCursor(root, IDENTITY, 'poller')).toEqual({ ok: true, value: 'page-7' });
     expect(mode(cursorFile(root, IDENTITY, 'poller'))).toBe(0o600);
     writeBotCursor(root, IDENTITY, 'poller', 'page-8', 'run-2');
-    expect(readBotCursor(root, IDENTITY, 'poller')).toBe('page-8');
+    expect(readBotCursor(root, IDENTITY, 'poller')).toEqual({ ok: true, value: 'page-8' });
   });
 
-  it('reads a damaged file as no cursor and refuses a bad value or id', () => {
+  it('refuses a damaged or newer cursor file by name and refuses a bad value or id', () => {
     const root = tempDir('cursor-');
     const file = cursorFile(root, IDENTITY, 'poller');
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, '{not json');
-    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    expect(readBotCursor(root, IDENTITY, 'poller')).toMatchObject({ ok: false, reason: 'cursor-unreadable' });
     writeFileSync(file, JSON.stringify({ cursor: '' }));
-    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    expect(readBotCursor(root, IDENTITY, 'poller')).toMatchObject({ ok: false, reason: 'cursor-unreadable' });
     writeFileSync(file, JSON.stringify({ schemaVersion: 2, cursor: 'page-3' }));
-    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    expect(readBotCursor(root, IDENTITY, 'poller')).toMatchObject({ ok: false, reason: 'cursor-unreadable' });
     writeFileSync(file, JSON.stringify({ cursor: 'page-3' }));
-    expect(readBotCursor(root, IDENTITY, 'poller')).toBeNull();
+    expect(readBotCursor(root, IDENTITY, 'poller')).toMatchObject({ ok: false, reason: 'cursor-unreadable' });
     expect(() => writeBotCursor(root, IDENTITY, 'poller', '', 'run-3')).toThrow('cursor-invalid');
     expect(() => cursorFile(root, IDENTITY, '../x')).toThrow('bot-id-invalid');
   });
