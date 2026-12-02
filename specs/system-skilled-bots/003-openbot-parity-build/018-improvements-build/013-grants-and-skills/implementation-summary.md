@@ -11,9 +11,8 @@ _memory:
     last_updated_at: "2026-11-29T18:41:07Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Closed the unit at Z4"
-    next_safe_action: "Merge into system-skilled-bots once the operator rules on the unrated vocabulary class"
-    blockers:
-      - "ADR-001 holds the merge until the operator rules on the unrated vocabulary class"
+    next_safe_action: "Merge into system-skilled-bots"
+    blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
@@ -74,7 +73,7 @@ Approvals that stick: an approved skill lands as a skill, and the operator can g
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-T000 to T007 and Z1 to Z5 are built, verified and committed. The pre-review ran in two rounds and the review in eight, and every finding is fixed in its own commit. The unit closes at `HANDOFF CLOSE`. It merges only after the operator rules on the unrated vocabulary class, as ADR-001 records, and the coordinator then merges it and sets its row in the 018 map.
+T000 to T007 and Z1 to Z5 are built, verified and committed. The pre-review ran in two rounds and the review in eight, and every finding is fixed in its own commit. The unit closes at `HANDOFF CLOSE`. The operator accepted the unrated vocabulary class as a documented residual on 2026-12-02, so the merge condition in ADR-001 is met, and the coordinator merges the unit and sets its row in the 018 map.
 
 Base: 384f58ee72311c20d31817b734388c1efbc9a53f
 
@@ -140,7 +139,7 @@ Z2 round one ran on Fable 5.2 medium over `3e2c50b5f88...b16d2e67b29` and return
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The merge waits on the operator's vocabulary ruling.** A second action named by a word the definition of a form does not build, such as `renew`, `merge`, `deploy` or `log in as`, joins the unrated vocabulary class, and a live grant still answers such a question. The class is not accepted. ADR-001 holds the merge of this unit until the operator rules on it, and that ruling has not been given.
+1. **A grant answers by its word lists, a documented residual.** A second action named by a word the definition of a form does not build, such as `renew`, `merge`, `deploy` or `log in as`, joins the unrated vocabulary class, and a live grant still answers such a question. Under a `send` grant `Send the report and deploy the build?` is answered. The operator accepted this as a documented residual on 2026-12-02, answering "Accept it, documented (Recommended)". Grants are opt-in, per bot and per kind, and the user guide tells operators to give one only where that is acceptable.
 2. **A mention sends some ordinary questions to the operator.** The mention check is wider than the classifier, so `Pay the cancellation fee?` or `Send the Postgres backup report to the team?` still asks under a matching grant. This is the safe direction, and the coordinator accepted it.
 3. **The Level 3 sizing rests on inferred line estimates.** The 018 plan gives an S row as about 90 lines with tests, an M row about 300 and an L row about 800, and says the estimates are inferred, not measured. At Z4 this unit's own commits outside the spec folders add 4,110 lines and remove 761: about 2,139 added in the runtime modules, `bots.cjs` and the crate sources and 1,766 in tests, which fits Level 3.
 4. **The grant verbs, the `--expires` flag, the 24-hour cap and the two refusals are the orchestrator's defaults.** The operator chose the scope at Q040, not these names, and `decision-record.md` records them as revisable.

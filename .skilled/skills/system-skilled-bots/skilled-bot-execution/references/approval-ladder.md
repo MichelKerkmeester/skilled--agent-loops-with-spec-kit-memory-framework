@@ -7,7 +7,7 @@ trigger_phrases:
   - "grant scope"
 importance_tier: normal
 contextType: reference
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # Bot Runs: The Approval Ladder
@@ -106,3 +106,5 @@ The token is a floor and never an override. The grant records the stricter of th
 Any token naming a kind outside the seven fails the run `action-kind-invalid` and writes no item, a later token as well as the first.
 
 A live standing grant for the bot and the question's kind answers at this rung for the operator, so the bot does not wait: the item is written answered `approve` by the operator who gave the grant, it names the grant in `grantId` and its resume is queued. Only a question with no options takes it, and only when its own words name exactly one kind, counting any word that names a kind in any form: a word that starts with a listed word's stem, with or without a prefix such as `re` or `auto`, any word of a listed phrase with up to two words between them and the mention-only words and forms no classifier list holds, such as `drop`, `cancel`, `paid` and `went live`, and that is the granted kind, and every `[ACTION: <kind>]` token it carries names that kind too. The words `order`, `transfer`, `charge`, `upgrade` and `release` still classify a question, but a question placed in its kind only by one of them, such as `Transfer the production database to the new region?` under a `pay` grant, goes to the operator. A kind the bot's `[ACTION: <kind>]` declaration alone reached, or a question that also names a second kind, such as `Pay the invoice and delete the customer account?` under a `pay` grant, goes to the operator. The kind `other` never takes a grant. So a granted question can still ask when one of its words only looks like another kind: under a `pay` grant `Pay the cancellation fee?` asks because `cancellation` reads as delete, and under a `send` grant `Send the Postgres backup report to the team?` asks because `Postgres` reads as post. A mention never classifies a question, so such a word can only send it to the operator. Section 6 gives how a grant is given.
+
+A second action named by a word outside the lists can still be answered under a grant, which the operator accepted as a documented residual. `USER-GUIDE.md` section 4.3 tells operators to give a grant only for a bot and a kind where that is acceptable.

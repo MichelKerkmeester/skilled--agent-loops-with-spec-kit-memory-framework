@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-11-29T18:41:07Z"
     last_updated_by: "018-plan-writer"
     recent_action: "Closed the unit at Z4"
-    next_safe_action: "Merge into system-skilled-bots once the operator rules on the unrated vocabulary class"
+    next_safe_action: "Merge into system-skilled-bots"
     blockers: []
     key_files: []
     session_dedup:
@@ -78,7 +78,7 @@ and findings belong here.
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017, 018.001 and 018.008 are in the base `384f58ee723`. 018.009, 018.011 and 018.012 came into this branch as `a44220b6c97`, `00e6af785bf` and `7f182738118` before the tasks they gate. 016.004 merged as `7abc37ddf0d`, and its key map reads Approved |
 | Build | Done | T000 to T007 and Z1 to Z5 are committed, and the round eight Fable 5.2 medium review of `bf64c449624` passed. The suite passes 67 files and 1354 tests, the crate passes 466 tests and the playbook validator prints `PASS` with `scenarios=58` and `violations=0` |
-| Acceptance criteria | Met | All sixteen rows of `acceptance-criteria.md` read `Met`. The merge still waits on the operator's ruling on the unrated vocabulary class, which ADR-001 records and no acceptance row requires |
+| Acceptance criteria | Met | All sixteen rows of `acceptance-criteria.md` read `Met`. The operator accepted the unrated vocabulary class as a documented residual on 2026-12-02, so the merge condition in ADR-001 is met |
 
 ### Deviations and findings
 

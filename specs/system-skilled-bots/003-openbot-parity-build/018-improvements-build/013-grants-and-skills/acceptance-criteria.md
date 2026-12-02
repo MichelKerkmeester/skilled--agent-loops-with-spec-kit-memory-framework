@@ -81,7 +81,7 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 | AC-015 | REQ: Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing Observed at the close: `RESULT: PASSED`, and the `Unmet` check prints nothing | Met | - |
 | AC-016 | REQ-009 | Given one decision item with a grant and one without, When each prompt opens and row 2 is picked on the first, Then the item without a grant draws no grant row and the other names the kind, the bot and the expiry and opens a confirm line before any approval is sent | `ct ui_30_` prints at least `1`. It fails today, because no `ui_30_` test exists Observed at the close: prints `2`, `.skilled/crates/bots-tui/tests/answer_flow.rs:470` | Met | - |
 
-Every row was run at the close on this unit's final head. The operator's ruling on the unrated vocabulary class is not an acceptance row. ADR-001 holds the merge until that ruling is given.
+Every row was run at the close on this unit's final head. The operator accepted the unrated vocabulary class as a documented residual on 2026-12-02, so the merge condition in ADR-001 is met.
 
 **V-007.** It checks that both grant verbs and the grant answer are refused inside a bot run before their own argument checks, malformed shapes included, and it prints `4`.
 
