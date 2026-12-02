@@ -131,7 +131,7 @@ const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number],
     'repaid', 'prepaid', 'overpaid', 'underpaid', 'rebought', 'payoff', 'buyout', 'buyback', 'payback', 'paydown',
   ],
   delete: ['wipeout'],
-  send: ['sent', 'resent', 'unsent', 'missent'],
+  send: ['sent', 'resent', 'unsent', 'missent', 'ship', 'ships', 'shipped'],
   post: ['went live', 'gone live'],
 };
 
@@ -144,9 +144,9 @@ const MENTION_ONLY_WORDS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number],
   pay: ['wire', 'tip'],
   credentials: ['two factor', 'two-factor', 'apikey'],
   delete: ['drop', 'terminate', 'cancel', 'destruct', 'truncate', 'force push'],
-  send: ['email', 'e-mail', 'response', 'notification', 'mail', 'ship', 'announce'],
+  send: ['email', 'e-mail', 'response', 'notification', 'mail'],
   share: ['revoke', 'revocation', 'collaborat'],
-  post: ['publication'],
+  post: ['publication', 'announce'],
 };
 
 const MENTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
