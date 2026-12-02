@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots setup"
   - "setup check"
   - "setup remove"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # First-run setup
@@ -23,7 +23,7 @@ An operator who wants bots working in a repository needs one command that instal
 
 `bots setup` runs in two stages. The first needs no installed package: it checks the Node range, `npm` on `PATH` and `tsx` in both runtime folders, and after a typed yes runs `npm ci` in each.
 
-The second walks the steps in order: the state root, `bots/config.json`, a first bot from a recipe (`nightly-report` by default), the definition checker, the drain job, the commit trigger offer when a bot starts on a git hook, `cargo` and the terminal screen build, then one question per chat channel. Every change to the repository or the host shows the exact commands first and waits for a typed yes, and the state root is created owner-only with no question. The screen is optional: a declined build, a declined `brew install rust` or a host with neither cargo nor brew records the step skipped with the command that builds it later, and the run goes on to the channels. A drain job already installed, enabled or not, is left as found. Setup never runs a bot and never enables a bot's schedule, and it ends by naming the next commands.
+The second walks the steps in order: the state root, `bots/config.json`, a first bot from a recipe (`nightly-report` by default), the definition checker, the drain job, the commit trigger offer when a bot starts on a git hook, `cargo` and the terminal screen build, then one question per chat channel. Every change to the repository or the host shows the exact commands first and waits for a typed yes, and the state root is created owner-only with no question. The screen is optional: a declined build, a declined `brew install rust` or a host with neither cargo nor brew records the step skipped with the command that builds it later, and the run goes on to the channels. A drain job the operator installed, enabled or not, is left as found, and one that a stopped setup installed and never enabled is enabled by the rerun. Setup never runs a bot and never enables a bot's schedule, and it ends by naming the next commands.
 
 `bots setup --check` reads local state only and prints one line per step, or with `--json` one document whose `next` names `bots setup` until every step settles, and it exits 0 only then. `bots setup --remove` reverses only what setup did, in reverse order, deletes a file only while it still reads as setup wrote it and never touches the state root.
 

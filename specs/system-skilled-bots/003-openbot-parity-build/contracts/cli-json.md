@@ -233,13 +233,13 @@ Every live standing grant of the identity, oldest grant id first: exactly the gr
 
 ### 3.11 `bots setup --check --json`
 
-Every step of the first-run setup of one repository in step order, each read live from this machine and written by no run. The keys and their types are those of section 3.6, with these values. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1063-1083]
+Every step of the first-run setup of one repository in step order, each read live from this machine and written by no run. The keys and their types are those of section 3.6, with these values. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1104-1124]
 
 | Key | Value |
 |-----|-------|
 | `scope` | `first-run` |
-| `steps[].id` | in order: `state`, `config`, `bot`, `checker`, `job:drain`, `commit-trigger`, `tool:cargo`, `screen`, then `channel:telegram`, `channel:slack`, `channel:signal` and `channel:whatsapp` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1007-1019] |
-| `next` | `bots setup`, else `null` once every step is `done`, `skipped` or `unavailable`. `unavailable` counts as settled here, because a vendored tree has no crate to build [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:60] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:411-413] |
+| `steps[].id` | in order: `state`, `config`, `bot`, `checker`, `job:drain`, `commit-trigger`, `tool:cargo`, `screen`, then `channel:telegram`, `channel:slack`, `channel:signal` and `channel:whatsapp` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1048-1060] |
+| `next` | `bots setup`, else `null` once every step is `done`, `skipped` or `unavailable`. `unavailable` counts as settled here, because a vendored tree has no crate to build [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:68] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:422-424] |
 
 The exit is 0 when every step is settled and 1 otherwise, and the document is printed on stdout at both. [SOURCE: .skilled/bin/bots.cjs:2258-2262] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:469-471] The text form prints one line per step, `<id> <state>`, followed by `: <detail>` on a step that has one. [SOURCE: .skilled/bin/bots.cjs:2263-2267] When a runtime dependency is missing, stage one answers before the runtime loads: the document then holds the three steps `node`, `npm` and `deps` under the same `scope` and `next`, and the exit is 1. [SOURCE: .skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs:320-324] [SOURCE: .skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs:419-425] A refusal exits 4 and writes the error object of section 5. [SOURCE: .skilled/bin/bots.cjs:2258]
 
