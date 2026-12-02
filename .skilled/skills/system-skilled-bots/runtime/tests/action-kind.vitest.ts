@@ -117,13 +117,15 @@ describe('the ACTION line', () => {
       reason: 'action-kind-invalid',
       detail: 'delete the customer account',
     });
+    expect(classifyAction('[ACTION: [ACTION: pay] Pay the invoice?')).toEqual({ ok: false, reason: 'action-kind-invalid', detail: 'unclosed' });
+    expect(classifyAction('[ACTION: other [ACTION: pay] Pay the invoice?')).toEqual({ ok: false, reason: 'action-kind-invalid', detail: 'unclosed' });
   });
 
   it('reads an unclosed declaration followed by a long run of spaces in linear time', () => {
     const question = '[ACTION:' + ' '.repeat(20_000);
     const started = performance.now();
     expect(declaredKinds(question)).toEqual([]);
-    expect(classifyAction(question)).toEqual({ ok: true, value: 'other' });
+    expect(classifyAction(question)).toEqual({ ok: false, reason: 'action-kind-invalid', detail: 'unclosed' });
     expect(mentionedKinds(question)).toEqual([]);
     expect(performance.now() - started).toBeLessThan(100);
   });
@@ -132,7 +134,7 @@ describe('the ACTION line', () => {
     const question = '[ACTION: '.repeat(16_000);
     const started = performance.now();
     expect(declaredKinds(question)).toEqual([]);
-    expect(classifyAction(question)).toEqual({ ok: true, value: 'other' });
+    expect(classifyAction(question)).toEqual({ ok: false, reason: 'action-kind-invalid', detail: 'unclosed' });
     expect(mentionedKinds(question)).toEqual([]);
     expect(performance.now() - started).toBeLessThan(100);
   });

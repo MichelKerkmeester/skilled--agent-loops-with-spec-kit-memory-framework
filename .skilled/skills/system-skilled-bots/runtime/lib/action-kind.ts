@@ -260,13 +260,15 @@ export function declaredKinds(question: string): string[] {
  * word lists.
  *
  * @param question - The question as the bot parked it, declaration tokens included.
- * @returns The kind, or the refusal naming a declaration outside the seven.
+ * @returns The kind, or the refusal naming a declaration outside the seven or an unclosed one.
  */
 export function classifyAction(question: string): Result<ActionKind> {
   const tokens = declaredKinds(question);
   // Every token is checked, so a later token outside the seven is refused as the first one is.
   const invalid = tokens.find((value) => !(ALL_ACTION_KINDS as readonly string[]).includes(value));
   if (invalid !== undefined) return { ok: false, reason: 'action-kind-invalid', detail: invalid.slice(0, DECLARED_DETAIL_MAX) };
+  // An opener still there once every closed token is stripped is unclosed or nested, so it fails as an invalid token does.
+  if (question.replace(ACTION_TOKEN, ' ').toLowerCase().includes('[action:')) return { ok: false, reason: 'action-kind-invalid', detail: 'unclosed' };
   const declared: ActionKind | null = tokens.length > 0 ? (tokens[0] as ActionKind) : null;
 
   const classified = wordKind(question);
