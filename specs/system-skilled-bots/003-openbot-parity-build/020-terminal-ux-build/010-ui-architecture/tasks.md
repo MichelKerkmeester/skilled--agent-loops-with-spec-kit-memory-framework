@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 10: ui-architecture"
-description: "The tasks of the ui-architecture child: scaffold, deep research, synthesis and the later design."
+description: "The tasks of the ui-architecture child: scaffold, deep research, synthesis and the design and the build."
 trigger_phrases:
   - "ui architecture tasks"
 importance_tier: "normal"
@@ -25,7 +25,7 @@ contextType: "general"
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
-Every command runs from the repository root, with `C` as this folder and `V=.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh`.
+Every command runs from the repository root, with `C` as this folder, `V=.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh`, `CR=.skilled/crates/bots-tui`, `SK=.skilled/skills/system-skilled-bots`, `L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh` and `BASE=$(sed -n 's/^Base of the build: //p' $C/implementation-summary.md)`. `CG` and `MS` are design section 12.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -44,8 +44,21 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 - [x] T002 Run the deep-research fan-out, two lineages of five iterations (`$C/research/`). Verify: the iteration count of each lineage is read from its `deep-research-state.jsonl`.
 - [x] T003 Merge and synthesise (`$C/research/research.md`). Verify: `test -s $C/research/research.md` exits 0.
 - [x] T004 Check the component inventory table against the crate and open every kept citation (`$C/research/research.md`). Verify: the counts kept and dropped are in `$C/implementation-summary.md`.
-- [ ] T005 Stage 2: write the design with the approval line (`$C/design/ui-architecture.md`). Verify: `tail -n 1 $C/design/ui-architecture.md` prints `| **Approved** | Pending |`.
-- [ ] T006 Stage 2: rewrite the build parts of these docs from the design. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
+- [x] T005 Stage 2: write the design with the approval line (`$C/design/ui-architecture.md`). Verify: `tail -n 1 $C/design/ui-architecture.md` prints `| **Approved** | Pending |`.
+- [x] T006 Stage 2: rewrite the build parts of these docs from the design. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
+### Stage 3, the build (waits for the approval line to read Met)
+
+- [ ] T009 [B] Confirm the approval line reads Met, 019.003 is closed or released and the operator's word on the order. Write `Base of the build: <sha>` into `$C/implementation-summary.md`. Regenerate the line ranges of design sections 10 and 11 on that head and keep the item names. Verify: `tail -n 1 $C/design/ui-architecture.md` prints `| **Approved** | Met |` and `sed -n 's/^Base of the build: //p' $C/implementation-summary.md` prints a sha.
+- [ ] T010 [B] Group A, guards: MS-01 to MS-05, one commit per step (design section 12). Verify: the golden passes twice, a changed colour in a scratch copy fails it and both scanner tests pass (REQ-006 to REQ-012).
+- [ ] T011 [B] Group B, leaves: MS-06 to MS-12, one commit per step (design section 12). Verify: CG passes and `architecture.rs` has no `state` and `model`, `state` and `keys` or `state` and `theme` debt line (REQ-006 to REQ-012).
+- [ ] T012 [B] Group C, cut state from view: MS-13 to MS-20, one commit per step (design section 12). Verify: CG passes and `architecture.rs` has no `state` to `view` debt line (REQ-006 to REQ-012).
+- [ ] T013 [B] Group D, split state: MS-21 to MS-34, one commit per step (design section 12). Verify: CG passes and the table of design section 10 is true of the tree (REQ-006 to REQ-012).
+- [ ] T014 [B] Group E, keys and cli: MS-35 to MS-41, one commit per step (design section 12). Verify: CG passes and `git diff --stat <commit of MS-03> -- $CR/tests/golden/keys.txt` prints nothing (REQ-006 to REQ-012).
+- [ ] T015 [B] Group F, components, moved whole: MS-42 to MS-56, one commit per step (design section 12). Verify: CG passes and `test ! -d $CR/src/view && echo yes` prints `yes` (REQ-006 to REQ-012).
+- [ ] T016 [B] Group G, style: MS-57 to MS-64, one commit per step (design section 12). Verify: CG passes, the literal debt list is empty and `rg -n 'SYSTEM|MONO' $CR/src` prints nothing (REQ-006 to REQ-012).
+- [ ] T017 [B] Group H, library: MS-65 to MS-66, one commit per step (design section 12). Verify: `ls $SK/assets/screenshots/components/*.png | wc -l` prints `29` and the gallery's three tests pass (REQ-008, REQ-009).
+- [ ] T018 [B] Group I, close: MS-67 to MS-71, one commit per step (design section 12). Verify: the import debt list is empty and `rg -n 'pub use crate::' $CR/src` prints nothing (REQ-010, REQ-015).
+- [ ] T019 [B] Reference scan: every live document and every sibling row that names a moved path reads the new one, except the parent and sibling specs, which the parent's own amendment owns. Verify: `rg -n 'src/(state|keys|cli|theme)\.rs|src/view/' $CR/README.md $CR/src $CR/tests $SK --glob '!*.png'` prints nothing, and `python3 .skilled/skills/sk-doc/scripts/tests/test_readme_manifest.py` prints no `FAILURES` (REQ-015).
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -55,6 +68,9 @@ Every command runs from the repository root, with `C` as this folder and `V=.ski
 
 - [x] T007 Run strict validation on this folder. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
 - [x] T008 Run the goal check. Verify: `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $C` prints `RESULT: PASSED`.
+- [ ] T020 [B] Build review, one Fable 5.2 medium pass: read `git diff $BASE..HEAD` against REQ-006 to REQ-016, design sections 3, 4, 6, 7 and 12, the move map and the child-write bar, with the golden diff and the whole gate's output in hand. Write `$C/evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`, the last three cells being `fable`, `medium` and `pass` or `fail`. Verify: `rg -c '\| fable \| medium \| pass \|$' $C/evidence/review.md` prints at least `1` (REQ-016).
+- [ ] T021 [B] One commit per finding with a test that fails when the fix is reverted. The same review re-reads each fix and adds its row. Verify: `rg -c '\| fail \|$' $C/evidence/review.md` prints nothing (REQ-016).
+- [ ] T022 [B] Final gates: `cargo fmt --check`, clippy with `-D warnings`, the whole suite through `$L`, the release build, the golden and the key dump diff, the 87 shots, the playbook check and strict. Mark the acceptance rows with what was read. Verify: `bash $V $C --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing (REQ-005, REQ-011 to REQ-014).
 <!-- /ANCHOR:phase-3 -->
 
 ---

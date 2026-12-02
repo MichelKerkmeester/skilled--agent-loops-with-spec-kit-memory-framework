@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 10: ui-architecture"
-description: "Researches and then designs one place to style the bots-ui terminal app, a library of named visual components with a gallery, and a clear file, folder and module layout, with no drawn byte and no key changed."
+description: "Researches, designs and then builds one place to style the bots-ui terminal app, a library of named visual components with a gallery, and a clear file, folder and module layout, with no drawn byte and no key changed."
 trigger_phrases:
   - "ui architecture"
   - "terminal app component library"
@@ -48,7 +48,7 @@ This is **Phase 10** of the 020 terminal UX build. The operator asked for it on 
 
 **Coordinator reading**: the app is a Rust ratatui crate, so there is no HTML or CSS. The request asks for the same ease: one place to change how things look, named visual parts that are reused and shown, and a layout of files and logic that a newcomer reads without a guide.
 
-**Scope Boundary**: Stage 1 researches and stage 2 designs. Neither writes product code. The build is a later stage that waits for the review, for 019.003 and for the operator's word on the order.
+**Scope Boundary**: Stage 1 researches, stage 2 designs and stage 3 builds. Stages 1 and 2 write no product code. Stage 3 waits for the design review, for 019.003 and for the operator's word on the design and the order.
 
 **Dependencies**:
 - 019.003 closed or released by an escape clause of PD-15, before the build (PD-1).
@@ -57,6 +57,7 @@ This is **Phase 10** of the 020 terminal UX build. The operator asked for it on 
 **Deliverables**:
 - `research/research.md`, the synthesis of the deep-research run, with a component inventory table from the real crate.
 - `design/ui-architecture.md`, stage 2, ending `| **Approved** | Pending |`.
+- Stage 3: `src/style/`, `src/components/` and the layout of `design/ui-architecture.md` section 3, with the golden, the import check and the gallery, and the component PNGs with their reference document.
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -130,7 +131,8 @@ ls: .skilled/crates/bots-tui/src/style: No such file or directory
 | B8 | No option, trait or layer without a present user |
 
 ### Out of Scope
-- Product code, in stages 1 and 2.
+- Product code, in stages 1 and 2. Stage 3 writes the files of `design/ui-architecture.md` section 3 and no other.
+- A path or a flag that reads a style file at run time, a per-user style file and live reload (design sections 2 and 15).
 - A new look, a new key or a new behaviour.
 - The 020 and 003 parent docs, in stages 1 and 2, because 020.009's worktree owns the next amendment there.
 
@@ -150,6 +152,12 @@ Logged under the operator's overnight order, "Im going to sleep untill 06;00 com
 |-----------|-------------|-------|-------------|
 | `research/` | Create | 1 | The deep-research packet and `research.md` |
 | `design/ui-architecture.md` | Create | 2 | The architecture, the move map and the approval line |
+| `.skilled/crates/bots-tui/src/`, `.skilled/crates/bots-tui/tests/` | Modify, Create | 3 | The tree of design section 3, by the steps of section 12 |
+| `.skilled/crates/bots-tui/README.md` and the code folder READMEs | Modify, Create | 3 | The layout and the styling guide |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/components/` | Create | 3 | 29 PNG files and `index.md` |
+| `.skilled/skills/system-skilled-bots/` `README.md`, `ARCHITECTURE.md`, `skilled-bot-status/references/terminal-screen.md`, `feature-catalog/terminal-screen/terminal-screen.md` and three playbook scenarios | Modify | 3 | Paths and lines of moved code, and one link to the component reference |
+| `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Regenerate | 3 | Its own script, after folders change |
+| `evidence/review.md`, `scratch/gallery/`, `scratch/capture/` | Create | 3 | The build review, the renderer copy and the frame comparison |
 | This folder's `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Create | 1, 2 | This child's docs. Stage 2 rewrites the build parts from the design |
 <!-- /ANCHOR:scope -->
 
@@ -158,7 +166,7 @@ Logged under the operator's overnight order, "Im going to sleep untill 06;00 com
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
 
-REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files. Stage 2 adds the build requirements from the design.
+REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files. REQ-001 to REQ-005 are the research and the design. REQ-006 to REQ-016 are the build.
 
 ### P0 - Blockers (MUST complete)
 
@@ -169,6 +177,17 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-003 | Every citation the synthesis keeps was opened, and what stays unverified is marked |
 | REQ-004 | `design/ui-architecture.md` ends with an approval line and no build starts while it reads Pending |
 | REQ-005 | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads Unmet |
+| REQ-006 | One file, `src/style/style.json`, decides every colour, weight, glyph, border and drawing space, and no file under `src/components/` or `src/screens/` holds one |
+| REQ-007 | A style file with an unknown or missing key, an unknown colour or weight, a glyph wider than one cell or a number out of range is refused with a message that names it, and `bots-ui` then exits 1 before it opens the terminal |
+| REQ-008 | Every visual part the app draws is one named component with its own file, 29 in all, and the gallery draws each state of each |
+| REQ-009 | 29 component PNG files and `index.md`, the component reference, are in the skill's `assets/screenshots/components/`, and the skill README links it once |
+| REQ-010 | The modules import in the one direction of design section 4, a test fails when one does not, and `src/state.rs`, `src/keys.rs`, `src/cli.rs`, `src/theme.rs` and `src/view/` are gone |
+| REQ-011 | Every drawn cell and the key table are as they were: the whole-cell golden taken before the first move is unchanged at the end |
+| REQ-012 | Every test of the base still runs with the same assertions, and the whole gate passes |
+| REQ-013 | The 87 shots of 020.008's inventory draw the same text from the base binary and the final binary |
+| REQ-014 | `Cargo.toml` and `Cargo.lock` are unchanged, and `NO_COLOR`, `TERM=dumb`, `--mono` and `--ascii` draw as before |
+| REQ-015 | No live document names a moved path, and every code folder has a README |
+| REQ-016 | One Fable 5.2 medium review reads the build and records a pass with no open fail |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -186,6 +205,8 @@ None. Every requirement above is P0.
 - **SC-001**: The operator can read one ranked recommendation per part, each with its cost and its source.
 - **SC-002**: Every component the app draws today is in one table with its file and line.
 - **SC-003**: The design waits for the operator.
+- **SC-004**: The operator changes one value in one file and sees it in every component with one command.
+- **SC-005**: A newcomer finds any visual part by its file name.
 <!-- /ANCHOR:success-criteria -->
 
 ---
@@ -197,7 +218,8 @@ None. Every requirement above is P0.
 |------|------|--------|------------|
 | Dependency | The operator's word on the build order | The build does not open | AD-2 is named at 06:00 and reversible |
 | Dependency | 019.003 closed or released | The crate is held | PD-15 |
-| Risk | Splitting `state.rs` moves code 24 of the 28 TX rows name | High | Stage 2 writes a re-anchor table for 020.001 to 020.007 and 020.009 |
+| Risk | Splitting `state.rs` moves code 24 of the 28 TX rows name | High | Design section 14 re-anchors 020.001 to 020.007 and 020.009, and section 12 moves the leaves first |
+| Risk | The style form the operator wants differs from the one chosen | Low | Design section 5.2 is the alternative, and only two files differ |
 | Risk | A lineage fails or returns thin findings | Med | Keep the finished iterations, report the counts from the state files |
 | Risk | A citation does not resolve | Med | Every kept citation is opened and the rest is dropped |
 <!-- /ANCHOR:risks -->
@@ -212,10 +234,10 @@ None. Every requirement above is P0.
 <!-- /ANCHOR:nfr -->
 
 ### Performance
-- **NFR-P01**: N/A in stages 1 and 2, which write no code. The design must not add work per drawn frame beyond today's.
+- **NFR-P01**: The style file is parsed once. A drawn frame parses nothing, and the existing budget test of 2,000 rows passes unchanged.
 
 ### Security
-- **NFR-S01**: Any file the app would read for style is owner only and is never executed.
+- **NFR-S01**: The app reads no style file at run time. The file is embedded at build, so no one changes how an approval is drawn by writing a file.
 
 ### Reliability
 - **NFR-R01**: No drawn byte and no key changes.
@@ -225,9 +247,9 @@ None. Every requirement above is P0.
 <!-- ANCHOR:edge-cases -->
 ## L2: EDGE CASES
 
-- Empty input: no style file exists, and the app draws as today.
+- Empty input: an empty style file is refused with the name of the first missing key.
 - Maximum input: the 24x8 floor and the 140 column layout draw as today.
-- Failure path: a malformed style value falls back to the built-in role and never stops the app.
+- Failure path: a malformed value fails `cargo test` before it ships, and a binary built around the tests prints the message and exits 1 before it opens the terminal. Stage 1's text said it falls back to a built-in value. A fallback needs a second copy of every value, which is the duplication this child removes.
 <!-- /ANCHOR:edge-cases -->
 
 ---
@@ -237,10 +259,10 @@ None. Every requirement above is P0.
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | 16/25 | Research and design only here, over every file of the crate |
-| Risk | 12/25 | The later build moves the files most other units name |
+| Scope | 20/25 | Every file of the crate's drawing, state, keys and client code |
+| Risk | 14/25 | The build moves the files most other units name |
 | Research | 16/20 | Two lineages, five iterations each |
-| **Total** | **44/70** | **Level 2** |
+| **Total** | **50/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->
 
 ---
@@ -249,6 +271,10 @@ None. Every requirement above is P0.
 ## 10. OPEN QUESTIONS
 
 - Does the operator accept the build order of AD-2? Asked at 06:00 by the coordinator. The research and the design do not wait for it.
+- Which style form: the plain file the design picks, or Rust-only tokens (design section 5.2)?
+- Is a `--style <path>` flag wanted on top? The design says no.
+
+The generated block below is the research as it stood. It ranked the Rust sheet first. The design picks the file by the operator's own test (design section 5).
 
 <!-- BEGIN GENERATED: deep-research/spec-findings -->
 Abridged from `research/research.md`, which stays the source of truth.

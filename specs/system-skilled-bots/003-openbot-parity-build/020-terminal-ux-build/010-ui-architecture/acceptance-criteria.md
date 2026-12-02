@@ -1,6 +1,6 @@
 ---
 title: "Acceptance Criteria: Phase 10: ui-architecture"
-description: "The criteria the ui-architecture child must satisfy before it may close: the research, the design and its approval."
+description: "The criteria the ui-architecture child must satisfy before it may close: the research, the design, its approval and the build."
 trigger_phrases:
   - "ui architecture acceptance criteria"
 importance_tier: "important"
@@ -8,10 +8,10 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
-    last_updated_at: "2026-12-02T22:28:47Z"
+    last_updated_at: "2026-12-02T23:23:00Z"
     last_updated_by: "scaffold"
-    recent_action: "Met the research criteria of stage 1"
-    next_safe_action: "Write the stage 2 design"
+    recent_action: "Added the build criteria from the design"
+    next_safe_action: "Design review, then the operator approval"
     blockers: []
     key_files: []
     session_dedup:
@@ -39,7 +39,7 @@ _memory:
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture`
 **Level:** 2
 **Status:** Draft
-**Date:** 2026-12-02
+**Date:** 2026-12-03
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -56,8 +56,19 @@ One row per criterion. `AC-ID` is stable once written: supersede a criterion, ne
 | AC-003 | REQ-003 | Given the synthesis, When each kept citation is opened, Then it resolves or is marked unverified | The counts checked and dropped are in `implementation-summary.md` | Met | - |
 | AC-004 | REQ-004 | Given the design, When its last line is read, Then it is the approval line and reads Met only after the operator approves | `tail -n 1 $C/design/ui-architecture.md` prints `\| **Approved** \| Met \|` | Unmet | - |
 | AC-005 | REQ-005 | Given the final state, When the validator runs, Then it passes | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED` | Met | - |
+| AC-006 | REQ-006 | Given the built crate, When a drawing file is scanned and one role of the file is changed, Then no file outside `src/style/` holds a look and the changed role shows in the drawn cells | `cargo test --locked --manifest-path $CR/Cargo.toml --test architecture components_hold_no_look` and `cargo test --locked --manifest-path $CR/Cargo.toml --lib style_` each report `1 or more passed`, and the debt list in `tests/architecture.rs` is empty. Both fail today: the test does not exist and `src/style/` does not exist | Unmet | - |
+| AC-007 | REQ-007 | Given a style file with each of the five faults, When it is parsed, Then the message names the key or word, and the app exits 1 before it opens the terminal | `cargo test --locked --manifest-path $CR/Cargo.toml --lib style_refuses` reports at least 5 passed, and `cargo test --locked --manifest-path $CR/Cargo.toml --lib bad_style_exits_before_the_terminal` reports 1 passed | Unmet | - |
+| AC-008 | REQ-008 | Given `src/components/`, When the gallery runs, Then each of the 29 files has an entry for every state of design section 7 | `ls $CR/src/components/*.rs \| grep -vc mod.rs` prints `29`, `cargo test --locked --manifest-path $CR/Cargo.toml --test gallery` passes, and deleting one entry in a scratch copy fails `every_component_has_every_state` | Unmet | - |
+| AC-009 | REQ-009 | Given the skill's assets, When the folder is listed, Then it holds 29 PNG files and the reference document, and the README links it | `ls $SK/assets/screenshots/components/*.png \| wc -l` prints `29`, `rg -c '\.png' $SK/assets/screenshots/components/index.md` prints `29`, and `rg -c 'screenshots/components/index.md' $SK/README.md` prints `1` | Unmet | - |
+| AC-010 | REQ-010 | Given the sources, When the import check runs, Then every module imports only what design section 4 allows and the four large files are gone | `cargo test --locked --manifest-path $CR/Cargo.toml --test architecture imports_follow_the_table` passes with an empty debt list, a wrong import in a scratch copy fails it, and `ls $CR/src/state.rs $CR/src/keys.rs $CR/src/cli.rs $CR/src/theme.rs $CR/src/view` prints five `No such file` lines | Unmet | - |
+| AC-011 | REQ-011 | Given the golden and the key dump taken before the first move, When the final crate runs them, Then nothing differs | `cargo test --locked --manifest-path $CR/Cargo.toml --test golden` passes, and `git diff --stat <commit of MS-03> -- $CR/tests/golden/` prints nothing | Unmet | - |
+| AC-012 | REQ-012 | Given the base, When the whole gate runs, Then every test name of the base runs and passes with its assertions | `cargo fmt --check` and clippy with `-D warnings` exit 0, the whole suite through `$L` passes, `cargo test --locked --manifest-path $CR/Cargo.toml -- --list` names every test of the base list kept at T009, by name without its module path, or the summary names the test that replaces it, and `git diff -M $BASE -- $CR/tests \| rg '^-.*assert'` prints nothing | Unmet | - |
+| AC-013 | REQ-013 | Given the base and the final binary and the same payloads on the same day, When 020.008's 87 shots are drawn, Then their text is equal | `diff` of the two `.ans` sets prints nothing after `[0-9]+[smhd]\b` is masked, and the set counts 87 each | Unmet | - |
+| AC-014 | REQ-014 | Given the base, When the manifest and the drawing modes are checked, Then no dependency changed and Mono and ASCII hold | `git diff --stat $BASE -- $CR/Cargo.toml $CR/Cargo.lock` prints nothing, and the golden's Mono and ASCII frames pass (AC-011) | Unmet | - |
+| AC-015 | REQ-015 | Given the documents, When a moved path is looked for, Then none remains and every code folder has its README | the scan of T019 prints nothing, and `test_readme_manifest.py` prints no `FAILURES` | Unmet | - |
+| AC-016 | REQ-016 | Given the build's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail | `rg -c '\| fable \| medium \| pass \|$' $C/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $C/evidence/review.md` prints nothing | Unmet | - |
 
-Every command runs from the repository root with `C` as this folder.
+Every command runs from the repository root with `C` as this folder and `CR`, `SK`, `L` and `BASE` as `tasks.md` defines them. AC-006 to AC-016 are the build and cannot pass before it.
 
 ### Status values
 
@@ -84,5 +95,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** No
 
-The design has not been written, so AC-004 blocks closure.
+The design is written and waits for the operator, so AC-004 blocks closure. AC-006 to AC-016 are the build, which starts after the approval.
 <!-- /ANCHOR:closure -->

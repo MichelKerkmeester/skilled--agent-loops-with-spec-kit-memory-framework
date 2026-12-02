@@ -47,6 +47,9 @@
       "goal.md",
       "implementation-summary.md",
       "research/research.md",
+      "design/ui-architecture.md",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
       "research/findings-registry.json",
       "research/lineages/vibe/research.md",
       "research/lineages/pi/research.md",
@@ -93,6 +96,24 @@
         "name": "research.md",
         "kind": "doc",
         "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "ui-architecture.md",
+        "kind": "doc",
+        "path": "design/ui-architecture.md",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "durable-directory-manifest.json",
+        "kind": "config",
+        "path": ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
         "source": "derived"
       },
       {
@@ -178,29 +199,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Completion Criteria",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Verification Checklist",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Changing how the terminal app looks means finding the drawing code: 13 lines in `view/panes.rs`, `view/tabs.rs` and `view/mod.rs` name a modifier or a colour beside the 31 in `theme.rs`",
     "created_at": "2026-12-02T22:28:47Z",
-    "last_save_at": "2026-12-02T22:56:26.853Z",
+    "last_save_at": "2026-12-02T23:23:51.044Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -212,13 +215,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:055e42cfb1844c581b89d421bab4a05f9ff7e533a2411ec92199dc23e8d3acff",
+    "source_fingerprint": "sha256:0d7d3112dded0516d4aa4aa7aa479f7f6e2aa1a96639ea2e01c807053b5bfb97",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ba637bebd78555547da1beb7a7395d0a8baf2375a1dfaa557c0f8e9e6c635406",
-      "plan.md": "0bda4c1579c4ee1171569a8cb9a3e16d2de0434fd98460eb2f90b19c3ef02f0d",
-      "tasks.md": "c267bee9cabdac47f4ebfad8c6e752dcc6d343ec9ff072ed089aae6ac313b6bb",
-      "implementation-summary.md": "93f15483f1401ad9626f5daa680ea4c0a993826c6dbbb4159d610624148fa457",
+      "spec.md": "27ad5a210dc43658fab1634e108b742254ba9d23b2c4de8901afa084f73a8f9e",
+      "plan.md": "39e43995496b99b768fbe5fc42e2061ce488ad367a91895cbc148ea362e6140d",
+      "tasks.md": "475886d0fa65bf0b741f556c67b1e352f95cf4b1aae311eaf2b52092f184eea9",
+      "implementation-summary.md": "a8b07ecc86766c08129c84256c82dd7411e5b05ba14a0b6203e5c7a17ba3cfe1",
       "research/research.md": "842acbc3f2034c548ab7244bbe23c9205874e4dcbcc2e22aa3934a9e26a33a29"
     },
     "last_active_at": null

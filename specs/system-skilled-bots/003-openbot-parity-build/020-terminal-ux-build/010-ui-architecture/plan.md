@@ -20,13 +20,13 @@ contextType: "general"
 
 | Aspect | Value |
 |--------|-------|
-| **Language/Stack** | Rust crate `bots-tui`. Stages 1 and 2 write Markdown only |
+| **Language/Stack** | Rust crate `bots-tui`. Stages 1 and 2 write Markdown only, stage 3 writes Rust, JSON and PNG |
 | **Framework** | ratatui 0.30 and crossterm 0.29, unchanged |
-| **Storage** | None in stages 1 and 2 |
-| **Testing** | `validate.sh --strict`, `check-goal.cjs`, and a check of every kept citation |
+| **Storage** | `src/style/style.json`, embedded at build. Nothing at run time |
+| **Testing** | `validate.sh --strict` and `check-goal.cjs`. Stage 3: the golden, the architecture check, the gallery, every test of the base and 020.008's shots |
 
 ### Overview
-Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 and synthesises it into `research/research.md`. Stage 2 decides the architecture in `design/ui-architecture.md` and rewrites this plan's build part. The build is dispatched later by the coordinator.
+Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 and synthesises it into `research/research.md`. Stage 2 decides the architecture in `design/ui-architecture.md` and rewrites this plan's build part. The build is stage 3, 71 steps in nine groups (design section 12), dispatched by the coordinator after the approval.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -39,7 +39,7 @@ Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 
 - [x] `specs/system-skilled-bots/context` is linked in the worktree
 
 ### Definition of Done
-- [ ] REQ-001 to REQ-005 pass, each with its output read
+- [ ] REQ-001 to REQ-016 pass, each with its output read
 - [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
@@ -49,14 +49,18 @@ Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 
 ## 3. ARCHITECTURE
 
 ### Pattern
-Research, then design
+Research, then design, then a build that moves first and restyles second
 
 ### Key Components
 - **`research/`**: the deep-research packet, two lineages and the synthesis
 - **`design/ui-architecture.md`**: the target tree, module graph, style model, component list, move map and approval line, written in stage 2
+- **`src/style/`**: the one file that decides the look, its schema and its resolved form
+- **`src/components/`**: 29 parts as plain functions, one file each
+- **`src/state/`, `src/layout/`, `src/update/`**: data, measurement and reducer, in one direction
+- **`tests/golden.rs`, `tests/architecture.rs`, `tests/gallery.rs`**: the proofs
 
 ### Data Flow
-The fan-out reads the crate, the context repos and the web. The merge and the synthesis write `research/research.md`. Stage 2 reads the synthesis and the crate and writes the design.
+The fan-out reads the crate, the context repos and the web. The merge and the synthesis write `research/research.md`. Stage 2 reads the synthesis and the crate and writes the design. In the built app a message goes to `update`, which changes `state` and asks `layout` for sizes. `screens` reads `state` and `layout` and draws `components`, which read the look from `style`.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -64,7 +68,7 @@ The fan-out reads the crate, the context repos and the web. The merge and the sy
 <!-- ANCHOR:phases -->
 ## 4. IMPLEMENTATION PHASES
 
-Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state. Setup scaffolds this folder, Implementation runs the research and writes the design, and Verification runs the gates.
+Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state. Setup scaffolds this folder, Implementation runs the research and writes the design, and Verification runs the gates. The build's groups A to I are T010 to T018, each one worker per step in the crate, one at a time, with the guard `CG` of design section 12 after every step and the whole suite through `suite-lock.sh` after every group. A DeepSeek worker does each step from a brief that names the step, the files, the items and the verify command. The orchestrator reads each diff.
 <!-- /ANCHOR:phases -->
 
 ---
@@ -76,7 +80,12 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 |-----------|-------|-------|
 | Document | This folder | `validate.sh --strict` prints `RESULT: PASSED` and `check-goal.cjs` prints `RESULT: PASSED` |
 | Evidence | Each citation kept in `research/research.md` | Open the cited file and line, or fetch the URL |
-| Product | None in stages 1 and 2 | Stage 2 states the frame, pty and gallery tests of the build |
+| Golden | Every cell of every state, and the key table | `cargo test --test golden`, taken before the first move and unchanged after it |
+| Structure | Imports and look literals | `cargo test --test architecture`, with a scanner test that a bad source fails |
+| Style | The schema's five refusals, Mono, ASCII and the values of today | unit tests in `src/style/` |
+| Gallery | Every state of every component | `cargo test --test gallery` |
+| Base tests | Frames, labels, answers, client, pty | the whole suite, assertions unchanged |
+| End to end | 87 shots of the base and the final binary | a copy of 020.008's harness in `scratch/capture/`, ages masked |
 <!-- /ANCHOR:testing -->
 
 ---
@@ -97,8 +106,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 <!-- ANCHOR:rollback -->
 ## 7. ROLLBACK PLAN
 
-- **Trigger**: the operator declines the phase, or the design changes a drawn byte or a key.
-- **Procedure**: `git revert` of this folder's commits. Nothing else is written.
+- **Trigger**: the operator declines the phase, or a step changes a drawn cell or a key.
+- **Procedure**: in stages 1 and 2, `git revert` of this folder's commits. In stage 3, `git revert` of the step's commit, newest first. Every step is one commit and nothing persistent is written.
 <!-- /ANCHOR:rollback -->
 
 ---

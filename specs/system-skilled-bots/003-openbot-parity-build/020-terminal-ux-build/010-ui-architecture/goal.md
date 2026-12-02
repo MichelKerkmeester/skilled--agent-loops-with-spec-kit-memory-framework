@@ -8,10 +8,10 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
-    last_updated_at: "2026-12-02T22:28:47Z"
+    last_updated_at: "2026-12-02T23:23:00Z"
     last_updated_by: "scaffold"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    recent_action: "Added the build decisions and criteria of the design"
+    next_safe_action: "Design review, then the operator approval"
     blockers: []
     key_files: []
     session_dedup:
@@ -49,6 +49,9 @@ Frozen choices. Changing one is an amendment.
 | D6 | No option, trait or layer without a present user. |
 | D7 | Build order: after 019.003 and before 020.009's build (AD-2, reversible until the build starts). |
 | D8 | Nothing lets a bot start, queue, schedule or answer another bot. |
+| D9 | The look lives in one plain file, `src/style/style.json`, embedded at build, unless the operator picks Rust-only tokens at approval (design section 5). |
+| D10 | A whole-cell golden and a key table dump are taken before the first move, and no step of this unit rewrites them. |
+| D11 | The gallery is a test target. It adds no screen, flag or key. |
 
 <!-- /ANCHOR:directive -->
 
@@ -61,6 +64,9 @@ Frozen choices. Changing one is an amendment.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture --strict` prints `RESULT: PASSED`.
 - [ ] `test -s specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/research/research.md && echo yes` prints `yes`.
 - [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md` prints `| **Approved** | Met |`.
+- [ ] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden --test architecture --test gallery` exits 0, and `test ! -e .skilled/crates/bots-tui/src/state.rs -a ! -e .skilled/crates/bots-tui/src/theme.rs -a ! -d .skilled/crates/bots-tui/src/view && echo yes` prints `yes`, and `ls .skilled/skills/system-skilled-bots/assets/screenshots/components/*.png | wc -l` prints `29`.
+- [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/evidence/review.md` prints nothing.
 - [ ] `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
@@ -79,10 +85,12 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` |
 | Stage 1 research | Done | `research/research.md`, ten iterations, two lineages. The build waits for the design and the operator |
+| Stage 2 design | Written, not approved | `design/ui-architecture.md` ends `\| **Approved** \| Pending \|` |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
+| The style file is picked over the research's first rank | The research ranked Rust tokens first on cost. The operator's test in the design ranks the file first |
 | Scaffold written by the orchestrator | The draft docs were shorter than a worker brief |
 <!-- /ANCHOR:log -->
