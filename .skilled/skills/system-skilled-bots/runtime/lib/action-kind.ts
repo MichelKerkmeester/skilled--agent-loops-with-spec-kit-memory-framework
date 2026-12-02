@@ -269,7 +269,8 @@ export function classifyAction(question: string): Result<ActionKind> {
   if (invalid !== undefined) return { ok: false, reason: 'action-kind-invalid', detail: invalid.slice(0, DECLARED_DETAIL_MAX) };
   // An opener still there once every closed token is stripped is unclosed or nested, so it fails as an invalid token does.
   if (question.replace(ACTION_TOKEN, ' ').toLowerCase().includes('[action:')) return { ok: false, reason: 'action-kind-invalid', detail: 'unclosed' };
-  const declared: ActionKind | null = tokens.length > 0 ? (tokens[0] as ActionKind) : null;
+  // The strictest of every declared kind is the floor, so a later token raises it as the first one does.
+  const declared: ActionKind | null = tokens.length > 0 ? (tokens as ActionKind[]).reduce((a, b) => stricterKind(a, b)) : null;
 
   const classified = wordKind(question);
 

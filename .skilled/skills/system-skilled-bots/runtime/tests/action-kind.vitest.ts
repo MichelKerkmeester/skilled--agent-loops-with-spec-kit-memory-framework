@@ -78,7 +78,7 @@ describe('classifyAction', () => {
   });
 
   it('removes the declaration tokens before the scan', () => {
-    expect(classifyAction('[ACTION: send] [ACTION: pay] Notify the buyer')).toEqual({ ok: true, value: 'send' });
+    expect(classifyAction('[ACTION: send] [ACTION: pay] Notify the buyer')).toEqual({ ok: true, value: 'pay' });
     expect(classifyAction('[ACTION: post] Which branch?')).toEqual({ ok: true, value: 'post' });
   });
 });
@@ -119,6 +119,10 @@ describe('the ACTION line', () => {
     });
     expect(classifyAction('[ACTION: [ACTION: pay] Pay the invoice?')).toEqual({ ok: false, reason: 'action-kind-invalid', detail: 'unclosed' });
     expect(classifyAction('[ACTION: other [ACTION: pay] Pay the invoice?')).toEqual({ ok: false, reason: 'action-kind-invalid', detail: 'unclosed' });
+  });
+
+  it('takes the strictest of every declared kind as the floor', () => {
+    expect(classifyAction('[ACTION: post] [ACTION: pay] Tweet the note?')).toEqual({ ok: true, value: 'pay' });
   });
 
   it('reads an unclosed declaration followed by a long run of spaces in linear time', () => {
