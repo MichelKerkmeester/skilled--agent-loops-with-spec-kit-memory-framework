@@ -127,6 +127,15 @@ describe('the ACTION line', () => {
     expect(mentionedKinds(question)).toEqual([]);
     expect(performance.now() - started).toBeLessThan(100);
   });
+
+  it('reads a line of many unclosed declarations in linear time', () => {
+    const question = '[ACTION: '.repeat(16_000);
+    const started = performance.now();
+    expect(declaredKinds(question)).toEqual([]);
+    expect(classifyAction(question)).toEqual({ ok: true, value: 'other' });
+    expect(mentionedKinds(question)).toEqual([]);
+    expect(performance.now() - started).toBeLessThan(100);
+  });
 });
 
 describe('the words alone', () => {

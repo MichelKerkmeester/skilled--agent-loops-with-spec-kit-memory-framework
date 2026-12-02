@@ -61,10 +61,11 @@ const DECLARED_DETAIL_MAX = 40;
 
 /**
  * A declaration token, matched anywhere because a parked question is one line.
- * The value is one greedy run with no space pattern around it, so an unclosed
- * token reads in linear time, and `declaredKinds` trims it.
+ * The value is one greedy run that stops at the next bracket of either kind, so
+ * every scan ends at the next token and a line of many unclosed tokens still
+ * reads in linear time. `declaredKinds` trims the value.
  */
-const ACTION_TOKEN = /\[ACTION:([^\]\r\n]*)\]/gi;
+const ACTION_TOKEN = /\[ACTION:([^\[\]\r\n]*)\]/gi;
 
 function escapeMetacharacters(part: string): string {
   return part.replace(REGEX_METACHARACTERS, '\\$&');
