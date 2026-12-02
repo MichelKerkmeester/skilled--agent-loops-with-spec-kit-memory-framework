@@ -1,0 +1,248 @@
+---
+title: "Tasks: Phase 6: history-and-search"
+description: "Fifteen tasks that build the six history and search rows of the terminal UX build, from the setup gates through the crate rows, the guide updates and the Fable review."
+trigger_phrases:
+  - "history and search tasks"
+  - "phase 6 history and search tasks"
+  - "terminal history search and transcript viewer tasks"
+importance_tier: "normal"
+contextType: "general"
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.4 -->
+# Tasks: Phase 6: history-and-search
+
+<!-- SPECKIT_LEVEL: 2 -->
+
+---
+
+<!-- ANCHOR:notation -->
+## Task Notation
+
+| Prefix | Meaning |
+|--------|---------|
+| `[ ]` | Pending |
+| `[P]` | Parallelizable |
+| `[B]` | Blocked |
+
+**Task Format**: `T### [W#] [P?] Description (file paths). Verify: the command prints the expected output (REQ-00x)`
+
+A task is ticked in place when its verify command passes, so every task below reads `[ ]` until then.
+
+Every command runs from the repository root. Paste this block once:
+
+```bash
+P=specs/system-skilled-bots/003-openbot-parity-build; N=$P/020-terminal-ux-build
+SK=.skilled/skills/system-skilled-bots; CR=.skilled/crates/bots-tui; B=.skilled/bin/bots.cjs
+TS=$SK/skilled-bot-status/references/terminal-screen.md; UG=$SK/USER-GUIDE.md; TP=$SK/THIRD_PARTY_NOTICES.md
+L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh
+ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed'; }
+F=$N/006-history-and-search
+```
+
+`ct <prefix>` prints at least `1` when at least one test whose name holds the prefix passes, and fails today for every `tx_` prefix, because `rg -c 'fn tx_' .skilled/crates/bots-tui` finds nothing at `31e19203852` (exit 1). `$B` and `$TP` come with the phase's shared helper block, and this child edits no flag and lifts no third-party file, so no task uses either.
+<!-- /ANCHOR:notation -->
+
+---
+
+<!-- ANCHOR:phase-1 -->
+## Phase 1: Setup
+
+- [ ] T000 [W1] Confirm every wait of Phase Context is open, re-run the Measured Behavior checks of `spec.md` on the merged code and write the line `Base: ` followed by the output of `git rev-parse HEAD` into `$F/implementation-summary.md` under `### Gates`. The waits are D2 of the phase (016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged), `$N/001-key-map-delta/design/key-map.md` reading approved on its last line, because TX-05, TX-12, TX-16 and TX-18 change keys, 019.003 merged on every shared file this child writes, and `$N/005-rendering-and-theme` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1). Record each unit's merge sha beside its `git merge-base --is-ancestor` result. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing, `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`, `rg -c '\| Unmet \|' $N/005-rendering-and-theme/acceptance-criteria.md` prints nothing, `rg -c 'fn tx_(05|12|16|18|22|25)_' $CR/tests` prints nothing with `(exit 1)`, and `rg -n 'PgDn' $CR/src/view/panes.rs` prints `1539:        "  \u{2193} {} \u{b7} PgDn",` and `1545:    let short = format!("  \u{2193} {n} newer \u{b7} PgDn");` (REQ-007). If a check no longer shows the gap, stop and report.
+<!-- /ANCHOR:phase-1 -->
+
+---
+
+<!-- ANCHOR:phase-2 -->
+## Phase 2: Implementation
+
+- [ ] T001 [W1] TX-05 reverse history search: `Ctrl+R` while typing opens a search over the seeded in-memory history, typing narrows to the newest line holding the text, `Ctrl+R` again steps to older matches, `Enter` puts the match in the draft and `Esc` restores the draft. The search covers the seeded in-memory history only, with no history file on disk (D8). Its README row lands in T007, its guide rows in T008 and T009 (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/view/panes.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_05_` prints at least `1` (REQ-001).
+- [ ] T002 [W1] TX-12 transcript jumps: `Home` jumps to the first message and `End` to the newest on the Chat tab outside typing, `End` pins the follow again, and the newer marker names `End` in place of `PgDn`. Its README row lands in T007 and its guide row in T008 (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/view/panes.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_12_` prints at least `1` (REQ-002).
+- [ ] T003 [W1] TX-16 transcript search: `Ctrl+F` on the Chat tab outside typing opens a search line, typing highlights matches, `Enter` jumps to the nearest, `n` and `N` move to the next and previous match while the search is open, and `Esc` closes it and restores the scroll. Its README row lands in T007, its guide row in T008 and its guide steps in T009 (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/view/panes.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_16_` prints at least `1` (REQ-003).
+- [ ] T004 [W1] TX-18 transcript viewer: `Ctrl+O` opens a full-screen read-only view of the whole transcript with its own scroll, `Up`, `Down`, `PgUp`, `PgDn`, `Home` and `End` scroll it, and `Esc` or `Ctrl+O` closes it and restores the Chat scroll. Its README row lands in T007, its guide row in T008 and its guide steps in T009 (`$CR/src/keys.rs`, `$CR/src/state.rs`, `$CR/src/view/overlay.rs`, `$CR/tests/render_keys.rs`). Verify: `ct tx_18_` prints at least `1` (REQ-004).
+- [ ] T005 [W1] TX-22 sticky header: a scrolled window's top row also names the newest operator line above the window, dimmed and clipped (`$CR/src/view/panes.rs`, `$CR/src/state.rs`, `$CR/tests/chat.rs`). Verify: `ct tx_22_` prints at least `1` (REQ-005).
+- [ ] T006 [W1] TX-25 print to scrollback: a menu command `print` writes the shown conversation as plain text to the shell scrollback when the screen exits, so terminal search and copy work on it. It is a menu command, not a key (D9). Which menu context lists the command is the open question of `spec.md`, so this task records the answer in `$F/implementation-summary.md` under `### Key Decisions` before the row lands. Its guide rows land in T008 and T009 (`$CR/src/state.rs`, `$CR/src/app.rs`, `$CR/src/terminal.rs`, `$CR/tests/pty_smoke.rs`). Verify: `ct tx_25_` prints at least `1` (REQ-006).
+
+A frame fixture changes only when a row requires it, and then `$CR/design/mockups.md` and `$CR/design/chat-mockups.md` change with their packet copies in one commit (PD-11).
+
+- [ ] T007 [W2] [P] `$CR/README.md`: the key table and the screen notes gain the history search of TX-05, the jumps of TX-12, the search line of TX-16, the viewer of TX-18 and the `print` command of TX-25. Verify: `rg -c 'Ctrl\+R' $CR/README.md` prints at least `1`, `rg -c 'Ctrl\+F' $CR/README.md` prints at least `1`, `rg -c 'Ctrl\+O' $CR/README.md` prints at least `1` and `rg -c '\bprint\b' $CR/README.md` prints at least `1` (REQ-001, REQ-003, REQ-004, REQ-006).
+- [ ] T008 [W2] [P] `$TS`: the key table, the contexts and the screen notes gain `Ctrl+R` and the keys inside the history search, `Home` and `End` on the Chat tab, `Ctrl+F` with `n` and `N` in the search line, `Ctrl+O` with the viewer keys and the `print` menu entry. Verify: `rg -c -e 'Ctrl\+R' -e 'Ctrl\+F' -e 'Ctrl\+O' $TS` prints at least `3` (REQ-001, REQ-003, REQ-004, REQ-006).
+- [ ] T009 [W2] [P] `$UG`: the screen section's steps gain the history search, the transcript search and the viewer, and its command menu section gains the `print` entry. Verify: `rg -c 'Ctrl\+R' $UG` prints at least `1` and `rg -c 'Ctrl\+O' $UG` prints at least `1` (REQ-001, REQ-004).
+<!-- /ANCHOR:phase-2 -->
+
+---
+
+<!-- ANCHOR:phase-3 -->
+## Phase 3: Verification
+
+- [ ] Z1 (Vibe, 1 worker) Surface sync. Search every changed printed line and key in `$SK/feature-catalog`, `$SK/manual-testing-playbook`, `$SK/bots-*/references`, `$CR/README.md` and `$P/contracts/`. Edit each page that quotes one. Add no scenario file and update an existing scenario only when the playbook count still reads 58. Verify: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` (REQ-009).
+- [ ] Z5 (Vibe, 1 worker, before Z2) If this child changes a connection that `$SK/ARCHITECTURE.md` or `$SK/assets/architecture-map.html` shows, update both in the same commit as the change, writing that connection as `[built: history-and-search]`. Verify: `test -f $SK/ARCHITECTURE.md && test -f $SK/assets/architecture-map.html` exits 0, and `rg -c -F '[planned: history-and-search]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing, so no connection of this child is left planned (REQ-011).
+- [ ] Z2 (Fable 5.2 medium, one pass, no Opus stand-in) Read the diff from the `Base:` sha to `HEAD` against the REQ rows, the build goal's D1 to D6, every D-row of this child and the child-write bar. Write `$F/evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`. A Fable usage limit stops the review and is reported (D5). Verify: `ls $F/evidence/review.md` exits 0 (REQ-010).
+- [ ] Z3 (Vibe, one worker per file group) One commit per finding, each with a test that fails when the fix is reverted. Fable 5.2 medium re-reads each fix commit and adds its row, with no Opus stand-in (D5). Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (REQ-010).
+- [ ] Z4 (Orchestrator) Run the gates, mark the acceptance rows, write `$F/implementation-summary.md` and set this child's row in `$N/spec.md` to its final status. Verify: `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0, `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`, then `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing (REQ-008, REQ-009, REQ-011).
+<!-- /ANCHOR:phase-3 -->
+
+---
+
+## Waves
+
+| Wave | Workers | Tasks | Verify |
+|---|---|---|---|
+| W1 | 1 | T000, then T001 to T006, one row per brief in the order TX-05, TX-12, TX-16, TX-18, TX-22 and TX-25, code then its test | REQ-001 to REQ-008 |
+| W2 | 3 | T007, T008 and T009 in parallel on disjoint files | The doc rows of REQ-001, REQ-003, REQ-004 and REQ-006 |
+| W3 | 1 | Z1, then Z5 | REQ-009, REQ-011 |
+| W4 | 1 | Z2 | REQ-010 |
+| W5 | 1 | Z3 | REQ-010 |
+| W6 | 1 | Z4 | REQ-008, REQ-009, REQ-011 |
+
+The executor is Vibe `deepseek-flash` at max, at most 4 workers at once, one change per brief and never two live workers on one file. A failed worker re-runs once on Vibe, then on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max`, then on `cli-devin`. A unit that fails all three is held. Tasks that share a file run one after another in one worker slot, and the doc files run in parallel slots after the code. Reviews run on Fable 5.2 medium with no Opus stand-in, and a Fable usage limit stops the review and is reported (D5).
+
+---
+
+<!-- ANCHOR:completion -->
+## Completion Criteria
+
+The criteria in `goal.md` decide done. In helper form they are:
+
+- [ ] Every task in this file is ticked and its Verify command has printed the expected output.
+- [ ] No `[B]` blocked task remains.
+- [ ] Manual verification passed.
+- [ ] `for t in tx_05_ tx_12_ tx_16_ tx_18_ tx_22_ tx_25_; do out=$(cargo test --locked --manifest-path $CR/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
+- [ ] `cargo fmt --check --manifest-path $CR/Cargo.toml && cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings && bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
+- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:cross-refs -->
+## Cross-References
+
+- **Specification**: `spec.md` holds the problem, the six rows, the nine decisions, the eleven REQ rows and the thirteen files.
+- **Plan**: `plan.md` holds the architecture, the affected surfaces, the wave table and the testing strategy.
+- **Acceptance**: `acceptance-criteria.md` holds one acceptance row per REQ, the rows that decide closure.
+- **Goal**: `goal.md` holds the durable directive, the decisions and the completion criteria that decide done.
+- **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map for the seven children and the shared files table.
+- **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map and the shared records.
+- **Research**: `$P/016-improvement-research/006-terminal-ux-research/research/research.md` holds the 28 rows, and its `review.md` ends `Final verdict: PASS`.
+- **Key map**: `$N/001-key-map-delta/design/key-map.md` holds the delta the four key-changing rows of this child wait on.
+<!-- /ANCHOR:cross-refs -->
+
+---
+
+## Verification Checklist
+
+<!-- ANCHOR:protocol -->
+## Verification Protocol
+
+| Priority | Handling | Completion Impact |
+|----------|----------|-------------------|
+| **[P0]** | HARD BLOCKER | Cannot claim done until complete |
+| **[P1]** | Required | Must complete OR get user approval |
+| **[P2]** | Optional | Can defer with documented reason |
+
+Some checks below pass before the build by design. A pre-implementation check confirms the merged state or the Measured Behavior gap before the first wave. A regression guard says so on its own line and must still pass after the build. Every other check fails until the build lands.
+
+A P0 item blocks closure. A P1 item needs a recorded reason before it may defer. A P2 item may defer with its reason written in `implementation-summary.md`.
+<!-- /ANCHOR:protocol -->
+
+---
+
+<!-- ANCHOR:pre-impl -->
+## Pre-Implementation
+
+- [ ] CHK-001 [P0] Every P0 item below is checked before Z4 runs the gates.
+- [ ] CHK-002 [P1] Every deferred P1 item names its reason in `implementation-summary.md`.
+- [ ] CHK-003 [P0] T000 wrote a sha: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
+- [ ] CHK-004 [P0] The waits are open: `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing, `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`, and `rg -c '\| Unmet \|' $N/005-rendering-and-theme/acceptance-criteria.md` prints nothing.
+- [ ] CHK-005 [P0] The Measured Behavior check still shows the gap: `rg -c 'fn tx_(05|12|16|18|22|25)_' $CR/tests` prints nothing with `(exit 1)`, and `rg -n 'PgDn' $CR/src/view/panes.rs` prints `1539:        "  \u{2193} {} \u{b7} PgDn",` and `1545:    let short = format!("  \u{2193} {n} newer \u{b7} PgDn");`.
+- [ ] CHK-006 [P1] The nine decisions are read before the first edit: `rg -c '^\| D[0-9]+ \|' $F/spec.md` prints `9`.
+<!-- /ANCHOR:pre-impl -->
+
+---
+
+<!-- ANCHOR:code-quality -->
+## Code Quality
+
+- [ ] CHK-007 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0.
+- [ ] CHK-008 [P0] `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0.
+- [ ] CHK-009 [P1] D6 holds, so no new dependency enters the manifest: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $CR/Cargo.toml` prints nothing.
+- [ ] CHK-010 [P1] Only the crate test files the Files list names changed: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- $CR/tests` prints only `chat.rs`, `render_keys.rs` and `pty_smoke.rs`.
+<!-- /ANCHOR:code-quality -->
+
+---
+
+<!-- ANCHOR:testing -->
+## Testing Checklist
+
+- [ ] CHK-011 [P0] `ct tx_05_` prints at least `1`.
+- [ ] CHK-012 [P0] `ct tx_12_` prints at least `1`.
+- [ ] CHK-013 [P0] `ct tx_16_` prints at least `1`.
+- [ ] CHK-014 [P0] `ct tx_18_` prints at least `1`.
+- [ ] CHK-015 [P0] `ct tx_22_` prints at least `1`.
+- [ ] CHK-016 [P0] `ct tx_25_` prints at least `1`.
+- [ ] CHK-017 [P0] No acceptance row reads `Unmet`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [ ] CHK-018 [P1] Every row has a named test: `for r in 05 12 16 18 22 25; do rg -q "fn tx_${r}_" $CR/tests || echo "no test for TX-$r"; done` prints nothing.
+<!-- /ANCHOR:testing -->
+
+---
+
+<!-- ANCHOR:fix-completeness -->
+## FIX ADDENDUM: FIX COMPLETENESS
+
+- [ ] CHK-019 [P0] Each finding of the Fable review has a row in `$F/evidence/review.md` pinned to a fix sha: `rg -c '^\| [0-9a-f]{7,} \|' $F/evidence/review.md` prints at least `1`.
+- [ ] CHK-020 [P0] Each fix commit carries a test that fails when the fix is reverted, so Z3's check holds: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
+- [ ] CHK-021 [P0] The consumer inventory covers the six crate source files the Files list names: `keys.rs`, `state.rs`, `view/panes.rs`, `view/overlay.rs`, `app.rs` and `terminal.rs`.
+- [ ] CHK-022 [P1] Z5 left no connection of this child marked planned: `rg -c -F '[planned: history-and-search]' $SK/ARCHITECTURE.md $SK/assets/architecture-map.html` prints nothing.
+<!-- /ANCHOR:fix-completeness -->
+
+---
+
+<!-- ANCHOR:security -->
+## Security
+
+- [ ] CHK-023 [P0] The child-write bar holds: `bash -c 'for v in "run x" drain; do SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v 2>&1 | head -1; done' | rg -c '^bots: child-write-refused'` prints `2`.
+- [ ] CHK-024 [P0] No new write verb is added, so the S4 loop keeps its two verbs: `rg -c 'child-write-refused' $B` prints at least `1`. This is a regression guard that passes today and must still pass.
+- [ ] CHK-025 [P1] No D row touches trust, signatures or loopback, so this child adds no signature or loopback check: `rg -c -e 'trust' -e 'signature' -e 'loopback' $F/spec.md` prints nothing.
+<!-- /ANCHOR:security -->
+
+---
+
+<!-- ANCHOR:docs -->
+## Documentation
+
+- [ ] CHK-026 [P0] Z1 edited every page that quotes a changed printed line or key, and added no scenario file: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] CHK-027 [P0] `$CR/README.md` names the history search and the viewer: `rg -c 'Ctrl\+R' $CR/README.md` prints at least `1` and `rg -c 'Ctrl\+O' $CR/README.md` prints at least `1`.
+- [ ] CHK-028 [P0] `$TS` names the four key-changing rows and the `print` menu entry: `rg -c -e 'Ctrl\+R' -e 'Ctrl\+F' -e 'Ctrl\+O' $TS` prints at least `3`.
+- [ ] CHK-029 [P1] `spec.md`, `plan.md` and `tasks.md` name the same eleven REQ ids: `rg -c '^\| REQ-0[0-9][0-9] \|' $F/spec.md` prints `11`.
+<!-- /ANCHOR:docs -->
+
+---
+
+<!-- ANCHOR:file-org -->
+## File Organization
+
+- [ ] CHK-030 [P1] Only the files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them and the frame fixtures when a row requires them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
+- [ ] CHK-031 [P1] The crate tests sit in `$CR/tests/chat.rs`, `render_keys.rs` and `pty_smoke.rs`, the three paths the Files list names.
+- [ ] CHK-032 [P2] `scratch/` holds only working notes and no doc links into it.
+<!-- /ANCHOR:file-org -->
+
+---
+
+<!-- ANCHOR:summary -->
+## Verification Summary
+
+| Category | Total | Verified |
+|----------|-------|----------|
+| P0 Items | 21 | 0/21 |
+| P1 Items | 10 | 0/10 |
+| P2 Items | 1 | 0/1 |
+| Tasks | 15 | 0 of 15 done |
+| REQ rows | 11 | 0 of 11 done |
+| Acceptance rows | 11 | 0 of 11 done |
+
+**Verification Date**: Not yet run
+<!-- /ANCHOR:summary -->
+
+---

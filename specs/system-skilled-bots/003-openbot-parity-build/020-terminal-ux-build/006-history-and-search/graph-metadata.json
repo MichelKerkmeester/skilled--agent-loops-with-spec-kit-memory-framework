@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "history and search",
+      "phase 6 history and search",
+      "transcript search and viewer",
+      "history and search plan",
+      "transcript search plan",
+      "history and search tasks",
+      "phase 6 history and search tasks",
+      "terminal history search and transcript viewer tasks",
+      "history and search acceptance criteria",
+      "phase 6 acceptance criteria",
+      "transcript search acceptance",
+      "history and search goal"
+    ],
+    "key_topics": [
+      "history",
+      "search",
+      "phase",
+      "transcript",
+      "viewer",
+      "plan",
+      "tasks",
+      "terminal",
+      "acceptance",
+      "criteria",
+      "goal",
+      "research"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      ".skilled/crates/bots-tui/src/keys.rs",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/view/panes.rs",
+      ".skilled/crates/bots-tui/src/view/overlay.rs",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/crates/bots-tui/src/terminal.rs",
+      ".skilled/crates/bots-tui/tests/chat.rs",
+      ".skilled/crates/bots-tui/tests/render_keys.rs",
+      ".skilled/crates/bots-tui/tests/pty_smoke.rs",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/crates/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "state.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/state.rs",
+        "source": "derived"
+      },
+      {
+        "name": "panes.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
+        "source": "derived"
+      },
+      {
+        "name": "overlay.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "terminal.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/terminal.rs",
+        "source": "derived"
+      },
+      {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "render_keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/render_keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "pty_smoke.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
+    "created_at": "2026-12-02T02:30:37Z",
+    "last_save_at": "2026-12-02T03:54:07.402Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:d878def1daf52c8293f0391efefcd08bdf666a8d84b7623d4ea9e89787fd0761",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "c8d40a7dc0e7c3cdeda2a0fa168c55ce3ea75c3641d8f3240d9faebda02e790d",
+      "plan.md": "2cdfc67e23657c2e5d7c65d4dbfb967f0a8cf145848930c611b81f669f516926",
+      "tasks.md": "bdd1e5ecce625565887545f1f190cafd7a47f6a4583dc3090ff9f429364c7205",
+      "implementation-summary.md": "c8efcae9dc7c0567b88e5e1a01772c58a25691cb7b02993550bbd170758fbcd8"
+    },
+    "last_active_at": null
+  }
+}

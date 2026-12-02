@@ -1,0 +1,104 @@
+---
+title: "Acceptance Criteria: Phase 3: composer-editing"
+description: "The criteria this packet must satisfy before it may be closed, one row per requirement of the composer-editing child, each naming the command that proves it."
+trigger_phrases:
+  - "composer editing acceptance criteria"
+  - "phase 3 composer criteria"
+importance_tier: "important"
+contextType: "implementation"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing"
+    last_updated_at: "2026-12-02T02:30:35Z"
+    last_updated_by: "020-plan"
+    recent_action: "Authored the acceptance criteria for this packet"
+    next_safe_action: "Meet, waive or supersede the open criteria"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "020-plan-003-ac"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: acceptance-criteria | v2.4 -->
+# Acceptance Criteria: Phase 3: composer-editing
+
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+
+> This document decides whether the packet may close. A packet is closeable when
+> every row below is `Met`, `Waived` or `Superseded`. A `Waived` or `Superseded`
+> row MUST name an ADR that exists in `decision-record.md`.
+
+---
+
+<!-- ANCHOR:metadata -->
+## 1. METADATA
+
+**Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing`
+**Level:** 2
+**Status:** Draft
+**Date:** 2026-12-02
+<!-- /ANCHOR:metadata -->
+
+---
+
+<!-- ANCHOR:criteria -->
+## 2. CRITERIA
+
+One row per criterion. `AC-ID` is stable once written: supersede a criterion, never renumber it. A new row takes the highest AC-ID plus one.
+
+Every command runs from the repository root and needs no tty. Export the variables once, then run any Verification cell as written:
+
+```bash
+P=specs/system-skilled-bots/003-openbot-parity-build; N=$P/020-terminal-ux-build
+SK=.skilled/skills/system-skilled-bots; CR=.skilled/crates/bots-tui; B=.skilled/bin/bots.cjs
+TS=$SK/skilled-bot-status/references/terminal-screen.md; UG=$SK/USER-GUIDE.md; TP=$SK/THIRD_PARTY_NOTICES.md
+L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh
+ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed'; }
+F=$N/003-composer-editing
+```
+
+| AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
+|-------|-----|---------------------|--------------|--------|--------|
+| AC-001 | REQ-001 | Given the draft `run the report` with the caret at its end, When `Ctrl+W` runs, Then the draft reads `run the `, and When `Alt+B` then `Ctrl+K` run, Then it reads `run `. With the caret after `run`, `Ctrl+K` leaves `run` and `Ctrl+Y` puts ` the report` back, and with the caret before `report`, `Alt+D` leaves `run the `. With Option not sent as Meta, Option+B and Option+F insert ∫ and ƒ as draft text, and `Ctrl+U` keeps its clear-draft action | `ct tx_02_` prints at least `1`, and `rg -c 'Ctrl\+U clear' $CR/src/keys.rs` prints `1` | Unmet | - |
+| AC-002 | REQ-002 | Given a burst of forty character events arriving in one tick, When the burst reaches the composer, Then it inserts as one draft edit, with the thresholds of the lifted file | `ct tx_10_` prints at least `1` | Unmet | - |
+| AC-003 | REQ-003 | Given the pty smoke run, When the enhanced `Shift+Enter` sequence arrives while typing, Then it adds a line feed and sends nothing, and When the guard exits, Then it pops the keyboard enhancement flags | `ct tx_11_` prints at least `1` | Unmet | - |
+| AC-004 | REQ-004 | Given no stash and the draft `run triage`, When `Ctrl+S` runs, Then the composer empties and the composer frame title draws the dim `stash` mark, and When `Ctrl+S` runs again, Then the text returns and the mark drops | `ct tx_13_` prints at least `1` | Unmet | - |
+| AC-005 | REQ-005 | Given a 30-line bracketed paste, When it arrives, Then the composer draws one chip naming 30 lines, and When the draft is sent, Then the fake CLI receives all 30 lines, and When `Backspace` runs with the caret just after the chip, Then the whole chip is removed | `ct tx_27_` prints at least `1` | Unmet | - |
+| AC-006 | REQ-006 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|`, so the four key-changing rows may build | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` | Unmet | - |
+| AC-007 | REQ-007 | Given the lifted `$CR/src/paste_burst.rs`, When its header and `THIRD_PARTY_NOTICES.md` are read, Then the file keeps the Codex NOTICE lines and the notices name the lifted source path | `rg -c 'OpenAI Codex' $CR/src/paste_burst.rs` prints at least `1`, `rg -c 'Copyright 2025 OpenAI' $CR/src/paste_burst.rs` prints at least `1`, and `rg -c 'codex-rs/tui/src/bottom_pane/paste_burst\.rs' $TP` prints at least `1` | Unmet | - |
+| AC-008 | REQ-008 | Given the crate, When the format check, the lint and the full test suite run through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
+| AC-009 | REQ-009 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=58` and `violations=0` | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
+| AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
+| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+
+### Status values
+
+| Value | Meaning |
+|-------|---------|
+| `Met` | Verified. The Verification cell names evidence that was actually observed. |
+| `Unmet` | Not yet satisfied. Blocks closure. |
+| `Waived` | Deliberately not pursued. Requires an ADR in the Waiver cell. |
+| `Superseded` | Replaced by a different criterion or decision. Requires an ADR in the Waiver cell. |
+
+### Waiver cell
+
+Write `-` when the row is `Met` or `Unmet`. Write `ADR-NNN` when the row is
+`Waived` or `Superseded`, naming a decision record that exists in
+`decision-record.md`. A waiver naming an ADR that is not there fails validation:
+the point of a waiver is that someone recorded the reasoning, so an unbacked
+waiver is treated as an unmet criterion rather than as a pass.
+<!-- /ANCHOR:criteria -->
+
+---
+
+<!-- ANCHOR:closure -->
+## 3. CLOSURE STATEMENT
+
+**Closeable:** No
+
+Every row is Unmet. Nothing is built yet.
+<!-- /ANCHOR:closure -->

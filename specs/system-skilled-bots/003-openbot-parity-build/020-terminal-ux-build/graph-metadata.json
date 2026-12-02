@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "children_ids": [
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras"
+  ],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "terminal ux build",
+      "phase 20 terminal ux build",
+      "tx rows build",
+      "terminal ux build goal",
+      "packet goal",
+      "durable directive",
+      "goal binding"
+    ],
+    "key_topics": [
+      "terminal",
+      "phase",
+      "rows",
+      "goal",
+      "packet",
+      "durable",
+      "directive",
+      "binding",
+      "research",
+      "ranked",
+      "tx-01",
+      "tx-28"
+    ],
+    "importance_tier": "important",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "goal.md",
+      ".skilled/crates/bots-tui/Cargo.toml",
+      ".skilled/crates/bots-tui/src/keys.rs",
+      ".skilled/crates/bots-tui/tests/end_to_end.rs",
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+      ".skilled/bin/bots.cjs",
+      ".skilled/crates/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+      "001-key-map-delta/goal.md",
+      "002-status-signals/goal.md",
+      "003-composer-editing/goal.md",
+      "004-navigation-and-help/goal.md",
+      "005-rendering-and-theme/goal.md",
+      "006-history-and-search/goal.md",
+      "007-composer-extras/goal.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Cargo.toml",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/Cargo.toml",
+        "source": "derived"
+      },
+      {
+        "name": "keys.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/keys.rs",
+        "source": "derived"
+      },
+      {
+        "name": "end_to_end.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
+        "source": "derived"
+      },
+      {
+        "name": "USER-GUIDE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "validate.sh",
+        "kind": "script",
+        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions Frozen",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "One Fable",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "No Opus",
+        "kind": "proper_noun",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "1. DURABLE DIRECTIVE",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "Decisions",
+        "kind": "heading",
+        "path": "goal.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
+    "created_at": "2026-12-02T02:30:32Z",
+    "last_save_at": "2026-12-02T03:54:36.141Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "goal.md"
+    ],
+    "source_fingerprint": "sha256:06499f8b961362247cb9e26e0f4735d36142be044ca836c2a754b7b5f06515a0",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b7092c3ae7aa76de17592a2214c1cb1905cd02b6f8451a00feef9b400659400c"
+    },
+    "last_active_at": null
+  }
+}

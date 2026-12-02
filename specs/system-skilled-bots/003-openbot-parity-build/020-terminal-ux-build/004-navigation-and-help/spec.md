@@ -1,0 +1,273 @@
+---
+title: "Feature Specification: Phase 4: navigation-and-help"
+description: "Plans the six navigation and help rows of the terminal UX build, TX-03, TX-09, TX-14, TX-20, TX-24 and TX-26, each with a test named after it, so a list row opens its detail at any width, help describes each key, the palette runs the actions of its context, matching letters draw bold, `Esc` returns from a drill and `--mouse` turns on the wheel and the click."
+trigger_phrases:
+  - "navigation and help"
+  - "phase 4 navigation and help"
+  - "terminal detail and help keys"
+importance_tier: "normal"
+contextType: "general"
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: spec-core | v2.4 -->
+# Feature Specification: Phase 4: navigation-and-help
+
+<!-- SPECKIT_LEVEL: 2 -->
+---
+
+<!-- ANCHOR:metadata -->
+## 1. METADATA
+
+| Field | Value |
+|-------|-------|
+| **Level** | 2 |
+| **Priority** | P1 |
+| **Status** | Draft |
+| **Created** | 2026-12-02 |
+| **Branch** | `system-skilled-bots` |
+| **Parent Spec** | ../spec.md |
+| **Parent Packet** | `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build` |
+| **Phase** | 4 of 7 |
+| **Predecessor** | `003-composer-editing` |
+| **Successor** | `005-rendering-and-theme` |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, the crate gate passes through `suite-lock.sh`, the playbook still validates with 58 scenarios and this child has merged into `system-skilled-bots`. |
+<!-- /ANCHOR:metadata -->
+
+---
+
+<!-- ANCHOR:phase-context -->
+## Phase Context
+
+This is **Phase 4** of the 020 terminal UX build, a phase parent with seven themed children.
+
+**Scope Boundary**: The six navigation and help rows of the 016.006 research, TX-03, TX-09, TX-14, TX-20, TX-24 and TX-26, so a list row opens its detail at any width, help describes each key, the palette runs the actions of its context, the matching letters of a menu entry draw bold, `Esc` returns from a drill and `--mouse` turns on the wheel and the click. Three of the six change keys, so this child waits for `001-key-map-delta` to be approved.
+
+**Dependencies**:
+- D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight.
+- `001-key-map-delta/design/key-map.md` reading `| **Approved** | Met |` on its last line, because TX-03, TX-24 and TX-26 change keys (D2).
+- 019.003 merged on every shared file this child writes, because 019.003 and 020 both write the `bots-tui` crate and take each shared file one owner at a time, 019.003 first (PD-1).
+- `003-composer-editing` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1).
+
+**Deliverables**:
+- The crate source files the six rows land in: `keys.rs`, `state.rs`, `view/panes.rs`, `view/mod.rs`, `view/tabs.rs`, `terminal.rs`, `event.rs` and `lib.rs`.
+- `.skilled/bin/bots.cjs`, whose `ui` verb passes `--mouse` through to `bots-ui` (PD-4).
+- `.skilled/crates/bots-tui/tests/render_keys.rs` and `tests/pty_smoke.rs`, the two crate tests that hold the `tx_03_`, `tx_09_`, `tx_14_`, `tx_20_`, `tx_24_` and `tx_26_` rows.
+- `.skilled/crates/bots-tui/README.md`, whose key table gains the detail key and the back key and whose flags table gains `--mouse`.
+- `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` and `USER-GUIDE.md`, the two guides that list the keys and the screens.
+- `evidence/review.md`, the review rows.
+<!-- /ANCHOR:phase-context -->
+
+---
+
+<!-- ANCHOR:problem -->
+## 2. PROBLEM & PURPOSE
+
+### Problem Statement
+The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built. This child's six rows are navigation and help. The detail of a list row draws only from 120 columns, so a narrower terminal has no way to open it. The help panel lists a key and its label only. The command menu lists every entry it knows rather than the actions of the context it was opened from. The letters of a menu entry that match the filter draw like the rest of the label. `Esc` in `main` and `inbox` does nothing, so a drill has no way back. The screen never captures the mouse, so the wheel and a click do nothing.
+
+### Purpose
+Build the six navigation and help rows so a list row opens its detail at any width, help describes each key, the palette runs the actions of its context, the matching letters draw bold, `Esc` returns from a drill and `--mouse` turns on the wheel and the click.
+<!-- /ANCHOR:problem -->
+
+<!-- ANCHOR:measured-behavior -->
+### Measured Behavior
+
+Captured on 2026-12-02 at `31e19203852`, from the repository root, with `P=specs/system-skilled-bots/003-openbot-parity-build`, `N=$P/020-terminal-ux-build`, `CR=.skilled/crates/bots-tui`, `B=.skilled/bin/bots.cjs`, `TS=.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md`, `UG=.skilled/skills/system-skilled-bots/USER-GUIDE.md`, `F=$N/004-navigation-and-help` and `L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`. `ct <prefix>` is the crate test helper `tasks.md` defines.
+
+```text
+$ rg -c 'fn tx_(03|09|14|20|24|26)_' $CR/tests
+(exit 1)
+$ rg -n 'const WIDE' $CR/src/view/panes.rs
+36:const WIDE: u16 = 120;
+```
+
+No `tx_` test exists at `31e19203852`, so every row's check fails today, and the detail of a list row draws only from 120 columns, the width `WIDE` holds, so a narrower terminal cannot open it.
+<!-- /ANCHOR:measured-behavior -->
+
+---
+
+<!-- ANCHOR:scope -->
+## 3. SCOPE
+
+### In Scope
+- TX-03: Open the selected list row's detail over the body at any width with `d`, close it with `d` or `Esc`, and leave `d` doing nothing from 120 columns because the detail is already drawn (PD-6).
+- TX-09: Give every help row a longer description beside its key, still grouped by context and scrolled with the same keys, held in a new `description` field on each key row in `$CR/src/keys.rs`.
+- TX-14: List the rows of the context the command menu was opened from, `main`, `inbox` or `list`, ranked by the existing two-tier match, with `Enter` running the chosen action exactly as its key does.
+- TX-20: Draw the letters of each menu entry that match the filter in bold, and keep the bold under ASCII and Mono.
+- TX-24: Return `Esc` in `main` and `inbox` to the tab and row a drill left, with the tab bar showing the origin as a short crumb until then, and leave `Esc` doing nothing when no drill is pending (PD-6).
+- TX-26: Turn on mouse capture with `--mouse` so the wheel scrolls lists, the transcript and panels one step and a click selects a tab or a row, and leave capture off without the flag (PD-4).
+
+### Rows
+
+| Row | Opportunity | Value | Cost | Key map |
+|-----|-------------|-------|------|---------|
+| TX-03 | Detail at any width | High | S | changes: d in list, new context detail with d and Esc |
+| TX-09 | Described help | Medium | S | unchanged |
+| TX-14 | Palette over actions | Medium | M | unchanged |
+| TX-20 | Match highlight | Low | S | unchanged |
+| TX-24 | Back after a drill | Low | S | changes: Esc in main and inbox after a drill |
+| TX-26 | Mouse | Low | M | changes: wheel and click under --mouse |
+
+### Decisions
+
+| D | Decision |
+|---|---|
+| D1 | It builds only its six rows, as section 7 of `$P/016-improvement-research/006-terminal-ux-research/research/research.md` states them, and opens only on the waits in Phase Context above. |
+| D2 | Keys: it binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. |
+| D3 | Crate order: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1). |
+| D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
+| D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported. |
+| D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios. |
+| D7 | No change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6. No Anthropic branding, logo or wording. |
+| D8 | `Esc` per PD-6: TX-03's detail view is a new context `detail`, where `d` or `Esc` closes it, and TX-24's `Esc` in `main` and `inbox` returns to the tab and row a drill left, with no drill pending `Esc` there still does nothing. So `Esc` keeps one meaning per context. |
+| D9 | `--mouse` per PD-4: the flag is off by default, turns on capture so the wheel scrolls lists, the transcript and panels one step and a click selects a tab or a row, and the `ui` verb in `$B` passes it through to `bots-ui`. |
+| D10 | The palette never lists a prompt row, so approve and deny never appear in it, and a verb still waits on the confirm line. |
+
+### Out of Scope
+- Any row the other six 020 children own - each of the 28 rows lands in exactly one child.
+- Any key the approved delta does not list for these rows - D2 binds only those keys.
+- Any new dependency in `Cargo.toml` - D6 bars it.
+- Any change that lets a bot start, queue, schedule or answer another bot - D7 bars it.
+- A frame fixture change that no row requires - a frame fixture changes only when a row requires it, and then its packet copy changes in the same commit (PD-11).
+- Any prompt row in the palette - D10 keeps approve and deny out of it.
+
+### Files to Change
+
+| File Path | Change Type | Description |
+|-----------|-------------|-------------|
+| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The `d` key of TX-03, the `description` field of TX-09, the context rows of TX-14 and the `Esc` of TX-24 |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The `detail` context, the drill origin, the palette selection and the mouse state the six rows read |
+| `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The detail over the body at any width (TX-03) |
+| `.skilled/crates/bots-tui/src/view/mod.rs` | Modify | The described help rows of TX-09, the palette of TX-14 and the bold match of TX-20 |
+| `.skilled/crates/bots-tui/src/view/tabs.rs` | Modify | The short crumb of the drill origin (TX-24) |
+| `.skilled/crates/bots-tui/src/terminal.rs` | Modify | Enables and disables mouse capture under `--mouse` (TX-26) |
+| `.skilled/crates/bots-tui/src/event.rs` | Modify | Routes the wheel and click events of TX-26 |
+| `.skilled/crates/bots-tui/src/lib.rs` | Modify | The `--mouse` flag (TX-26, PD-4) |
+| `.skilled/bin/bots.cjs` | Modify | The `ui` verb passes `--mouse` through to `bots-ui` (PD-4) |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_03_`, `tx_09_`, `tx_14_`, `tx_20_` and `tx_24_` tests |
+| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_26_` test of the wheel and the capture guard |
+| `.skilled/crates/bots-tui/README.md` | Modify | The key table gains the detail key and the back key, and the flags table gains `--mouse` |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The key table and the screen notes gain the detail context, the described help, the palette, the back key and the mouse flag |
+| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The key table and the steps gain the palette and the mouse flag |
+| `evidence/review.md` | Create | The review rows |
+| `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 58 |
+<!-- /ANCHOR:scope -->
+
+---
+
+<!-- ANCHOR:requirements -->
+## 4. REQUIREMENTS
+
+REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files.
+
+### P0 - Blockers (MUST complete)
+
+| ID | Row | Requirement | Acceptance check |
+|----|-----|-------------|------------------|
+| REQ-001 | TX-03 | Detail at any width (PD-6): `d` in a list opens the selected row's detail over the body at any width, `d` or `Esc` closes it, and from 120 columns `d` does nothing because the detail is already drawn. | `ct tx_03_` prints at least `1`, with the row's check: at 80 by 24 on Activity with a row selected, `d` draws the six detail fields and `Esc` returns to the list with the same row selected. It fails today, because no `tx_03_` test exists |
+| REQ-002 | TX-09 | Described help: one help row per key, the key then a longer description, still grouped by context and scrolled with the same keys, with the text in a new `description` field on each key row in `$CR/src/keys.rs`. | `ct tx_09_` prints at least `1`, with the row's check: the help panel opened on the Chat tab draws the `Ctrl+J` row with words saying it adds a new line to the draft. It fails today, because no `tx_09_` test exists |
+| REQ-003 | TX-14 | Palette over actions: the command menu lists the rows of the context it was opened from, `main`, `inbox` or `list`, ranked by the existing two-tier match, and `Enter` runs the chosen action exactly as its key does. It never lists a prompt row, so approve and deny never appear, and a verb still waits on the confirm line (D10). | `ct tx_14_` prints at least `1`, with the row's check: `Ctrl+P` on the Inbox tab lists `Enter open` and `r refresh` beside the five verbs and no approve or deny entry, and `Enter` on `Enter open` opens the selected item's prompt. It fails today, because no `tx_14_` test exists |
+| REQ-004 | TX-20 | Match highlight: the letters of each menu entry that match the filter draw bold, and ASCII and Mono keep the bold. | `ct tx_20_` prints at least `1`, with the row's check: the filter `pa` draws the `p` and `a` of `pause` in bold. It fails today, because no `tx_20_` test exists |
+| REQ-005 | TX-24 | Back after a drill (PD-6): after a drill, `Esc` in `main` or `inbox` returns to the tab and row the drill left, and the tab bar shows the origin as a short crumb until then. | `ct tx_24_` prints at least `1`, with the row's check: `Enter` on a Routines row opens Activity, and `Esc` returns to Routines with the same row selected. It fails today, because no `tx_24_` test exists |
+| REQ-006 | TX-26 | Mouse (PD-4): `--mouse` turns on capture so the wheel scrolls lists, the transcript and panels one step and a click selects a tab or a row, and without the flag the guard never enables capture and native selection stays. | `ct tx_26_` prints at least `1`, with the row's check: with the flag a wheel-down event over the transcript scrolls it one step, and without it the guard never enables capture. It fails today, because no `tx_26_` test exists |
+| REQ-007 | All | The child opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line, because TX-03, TX-24 and TX-26 change keys (D2). | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
+| REQ-008 | All | The crate gate passes: `cargo test --locked`, `cargo fmt --check` and `cargo clippy -D warnings`, with every full `cargo test` through `suite-lock.sh`. | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 |
+| REQ-009 | All | The manual testing playbook still validates with 58 scenarios and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
+| REQ-010 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
+| REQ-011 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
+
+### P1 - Required (complete OR user-approved deferral)
+
+None. Every requirement above is P0.
+
+> Acceptance criteria for these requirements live in `acceptance-criteria.md`,
+> which is the document that decides whether this packet may close.
+<!-- /ANCHOR:requirements -->
+
+---
+
+<!-- ANCHOR:success-criteria -->
+## 5. SUCCESS CRITERIA
+
+- **SC-001**: The `tx_03_`, `tx_09_`, `tx_14_`, `tx_20_`, `tx_24_` and `tx_26_` tests each pass, so every row has a named test.
+- **SC-002**: The crate's format check, lint and tests pass, every full `cargo test` through the suite lock.
+- **SC-003**: The manual testing playbook validator passes with 58 scenarios and no violation.
+- **SC-004**: One Fable 5.2 medium review records a pass and no open failure.
+- **SC-005**: Strict validation passes and no acceptance row reads `Unmet`.
+- **SC-006**: The key map of `001-key-map-delta` reads approved before the first key-changing row builds.
+- **SC-007**: `--mouse` is off by default and the `ui` verb passes it through, so the wheel and the click work only when the operator asks for them.
+<!-- /ANCHOR:success-criteria -->
+
+---
+
+<!-- ANCHOR:risks -->
+## 6. RISKS & DEPENDENCIES
+
+| Type | Item | Impact | Mitigation |
+|------|------|--------|------------|
+| Dependency | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | The child cannot start, because a shared file with a unit in flight would be written twice | T000 checks each merge sha with `git merge-base --is-ancestor` before the first write |
+| Dependency | `001-key-map-delta/design/key-map.md` reading `\| **Approved** \| Met \|` | The three key-changing rows cannot build, because D2 binds only the keys the approved delta lists | The child waits at T000, and the approval is the operator's through AskUserQuestion |
+| Dependency | 019.003 merged on every shared file this child writes | The child cannot start on that file, because 019.003 and 020 both write the `bots-tui` crate and take each shared file one owner at a time, 019.003 first (PD-1) | A file 019.003's `tasks.md` names waits for 019.003 merged, and a file it does not name is free once 019.003's T002 has listed its files |
+| Dependency | `003-composer-editing` merged | The child cannot start, because the crate order runs 020.002 to 020.007 in number order (PD-1) | T000 checks that `rg -c '\| Unmet \|' $N/003-composer-editing/acceptance-criteria.md` prints nothing |
+| Risk | A Vibe worker invents a key or a flag | High | The briefs name the exact REQ text, D2 binds only the approved keys and the row tests hold each behaviour |
+| Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml` diffs `.skilled/crates/bots-tui/design/mockups.md` against `$P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `design/chat-mockups.md` against `$P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`, so both copies change in one commit (PD-11) |
+| Risk | 019.003 holds a shared file | Med | The crate order of D3, and one crate worker slot inside this child |
+| Risk | Fable usage runs out | Med | D5: the review stops and is reported. No Opus stand-in |
+<!-- /ANCHOR:risks -->
+
+---
+
+
+---
+
+<!-- ANCHOR:nfr -->
+## L2: NON-FUNCTIONAL REQUIREMENTS
+<!-- /ANCHOR:nfr -->
+
+### Performance
+- **NFR-P01**: N/A: no row sets a timing target, and TX-26's wheel scrolls one step per event.
+- **NFR-P02**: N/A: no throughput target.
+
+### Security
+- **NFR-S01**: No row makes a network call.
+- **NFR-S02**: No file carries a credential or a token.
+
+### Reliability
+- **NFR-R01**: The terminal guard restores the terminal on every exit, including the mouse capture TX-26 enables, which the guard never enables without `--mouse`.
+- **NFR-R02**: N/A: no error-rate target.
+
+---
+
+<!-- ANCHOR:edge-cases -->
+## L2: EDGE CASES
+
+- Empty input: TX-24 with no drill pending leaves `Esc` doing nothing in `main` and `inbox`, and TX-09 draws one help row per key with no key left undescribed.
+- Maximum input: TX-03 opens the detail at 80 by 24 and leaves `d` doing nothing from 120 columns, where the detail is already drawn.
+- Failure path: TX-26 without `--mouse` never enables capture, so native selection stays and a terminal that cannot capture the mouse is left as it was.
+<!-- /ANCHOR:edge-cases -->
+
+---
+
+<!-- ANCHOR:complexity -->
+## L2: COMPLEXITY ASSESSMENT
+
+| Dimension | Score | Notes |
+|-----------|-------|-------|
+| Scope | 12/25 | Fifteen files across the crate, the CLI verb and two test files, plus the two guides and the child's own docs |
+| Risk | 9/25 | Three key-changing rows behind the operator's approval, a new `detail` context and a terminal capture flag |
+| Research | 4/20 | The 016.006 research holds the row facts, and the crate's existing key, state and view code is the only read outside the docs |
+| **Total** | **25/70** | **Level 2** |
+<!-- /ANCHOR:complexity -->
+
+---
+
+<!-- ANCHOR:questions -->
+## 10. OPEN QUESTIONS
+
+- None block the plan.
+- The seven AUTO-DECISIONs of the phase are the coordinator's, taken while the operator slept (Q058), and are revisable.
+- PD-1 to PD-13 are the coordinator's plan decisions and are revisable.
+<!-- /ANCHOR:questions -->
+
+---
