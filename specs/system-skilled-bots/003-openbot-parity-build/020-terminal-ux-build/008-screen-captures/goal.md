@@ -62,9 +62,9 @@ Frozen choices. Changing one is an amendment.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/acceptance-criteria.md` prints nothing.
 - [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures && for s in before:B after:A; do n=$(ls captures/${s%:*}/emulated/*.png | rg -c .); y=$(rg -c "^\| ${s#*:}[0-9]{2} \|.*\| yes \|$" inventory.md); [ "$n" = "$y" ] || echo "mismatch $s"; done` prints nothing.
 - [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/*/window/*.png | rg -c .` prints `14`, or AC-005 and AC-009 read `Waived` against a decision row.
-- [ ] `/usr/bin/python3 $PWD/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/scratch/capture/render.py --self-test` prints `self-test ok`.
+- [x] `/usr/bin/python3 $PWD/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/scratch/capture/render.py --self-test` prints `self-test ok`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints nothing.
-- [ ] `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' | while read c; do git show --name-only --format= $c; done | rg -c '^\.skilled/'` prints nothing.
+- [x] `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' | while read c; do git show --name-only --format= $c; done | rg -c '^\.skilled/'` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -81,7 +81,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED`, and `goal.cjs packet` prints `packet_budget=unknown`, as a child slice does |
-| Before set | Pending | Nothing is captured at `ba0d80ba49b` |
+| Before set | Done | 87 emulated and 7 window shots at the `Base:` crate tree, Fable 5.2 medium review round 2 passed, the window shots retaken with no new `bots-cap` line in `~/.zsh_history` (0 before, 0 after) |
 | After set | Pending | Waits for 020.007 merged |
 
 ### Deviations and findings

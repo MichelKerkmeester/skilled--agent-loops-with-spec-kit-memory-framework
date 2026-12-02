@@ -1,8 +1,9 @@
 #!/bin/bash
 # Takes one real-window shot: writes a launcher that titles its Terminal window with the
-# shot's socket name and attaches to the shot's tmux session, opens that launcher, finds the
-# window by its title, sizes it to the shot, checks the client size tmux reports, shoots the
-# window and closes only the window it opened.
+# shot's socket name and attaches to the shot's tmux session, starts that launcher in a new
+# Terminal window with HISTFILE unset, finds the window by its title, sizes it to the shot,
+# checks the client size tmux reports, shoots the window and closes only the window it
+# opened.
 #
 # The caller reads one line from stdout and ignores the exit status, so every shot outcome
 # is a line here and a window failure never reaches the caller's exit code. Diagnostics go
@@ -87,7 +88,7 @@ fi
 mkdir -p "$(dirname "$OUT")" 2>/dev/null || true
 
 # The launcher titles its own window with the socket name, which is unique per shot, so the
-# window can be found again without typing a command into a shell.
+# window can be found again by that title.
 cat > "$CMDFILE" <<EOF
 #!/bin/sh
 printf '\\033]0;$TITLE\\007'
@@ -100,8 +101,20 @@ if [ ! -s "$CMDFILE" ]; then
   exit 0
 fi
 
-if ! open -a Terminal "$CMDFILE"; then
-  printf 'window: the launcher could not be opened\n' >&2
+# Terminal types this line into a new login shell. With HISTFILE unset that shell can write
+# the line into no history file, and exec hands the window to the launcher, so nothing of the
+# shot reaches the operator's shell history.
+opened="$(osascript 2>&1 <<APPLESCRIPT
+with timeout of 10 seconds
+  tell application "Terminal"
+    do script "unset HISTFILE; exec $CMDFILE"
+  end tell
+end timeout
+APPLESCRIPT
+)"
+rc=$?
+if [ "$rc" -ne 0 ]; then
+  printf 'window: the launcher could not be started: %s\n' "$(printf '%s' "$opened" | tr '\n' ' ')" >&2
   teardown
   printf 'no-automation\n'
   exit 0

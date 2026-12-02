@@ -8,10 +8,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
-    last_updated_at: "2026-12-02T13:40:00Z"
+    last_updated_at: "2026-12-02T12:50:00Z"
     last_updated_by: "020-008-before-set"
-    recent_action: "Fixed the before-set review findings and retook the set"
-    next_safe_action: "Fable review of the before set (Z1), then the after set once 020.007 has merged"
+    recent_action: "Fixed the second before-set review and retook the seven window shots"
+    next_safe_action: "The after set once 020.007 has merged"
     blockers: []
     key_files: []
     session_dedup:
@@ -127,7 +127,9 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | 9 | Three check lines in `tasks.md` were corrected: CHK-004 counts thirteen decisions, and CHK-005 and CHK-054 no longer match their own check line (CHK-054 was also not a valid regex). The inventory intro names the chat composer for CHK-020 | CHK-004, CHK-005, CHK-020, CHK-054 |
 | 10 | The first window run left one Terminal window open, because its id was never recorded, and the orchestrator closed it by the id the run printed | Run log |
 | 11 | A probe of the window lookup left one Terminal window object (id 24296) behind with no process in it. It was invisible until a later run brought Terminal forward, and the orchestrator then closed it by its id and confirmed it gone. The harness never quits Terminal and never closes a window it did not open | Probe and the second review fix run |
-| 12 | The first Fable review of the before set (revise, 1 P1, 6 P2) was fixed in one pass: first-run and no-bots read every list empty, the three Loading rows wait for the loaded header, tight-routines expects `[3 Routines]`, the renderer draws box lines across the whole cell and a lighter blue for colour 4, and `window.sh` opens a launcher file titled with the shot's socket, so nothing is typed into a shell, finds the window by that title and clears `window.id` only once Terminal reports the window closed | `evidence/review.md` |
+| 12 | The first Fable review of the before set (revise, 1 P1, 6 P2) was fixed in one pass: first-run and no-bots read every list empty, the three Loading rows wait for the loaded header, tight-routines expects `[3 Routines]`, the renderer draws box lines across the whole cell and a lighter blue for colour 4, and `window.sh` writes a launcher file titled with the shot's socket, finds the window by that title and clears `window.id` only once Terminal reports the window closed. The claim made then, that nothing was typed into a shell and no history line was written, was wrong (row 13) | `evidence/review.md` |
+| 13 | The window shots wrote the operator's shell history, so the earlier report of no history line was wrong. The `open -a Terminal <launcher>.command` form made Terminal type `<launcher> ; exit;` into a login shell, which saved the line when it exited: 15 lines in `~/.zsh_history`, which the operator removed (backup `~/.zsh_history.bak-bots-cap`). Terminal's per-session files under `~/.zsh_sessions/` hold 163 more `bots-cap` lines in 58 files, still there for the operator because the harness never edits a history file: the earlier typed `exec <tmux attach>` form wrote one line per shot into 43 `.historynew` files, and the launcher form copied 120 lines into 15 `.history` files. `zsh -ic setopt` shows no `incappendhistory`, `sharehistory` or `histignorespace`. A probe in a temp `HOME` on a private tmux socket, with Terminal's own zsh startup files, showed that `<launcher> ; exit;` and `exec <launcher>` each write their line and `unset HISTFILE; exec <launcher>` writes none. `window.sh` now starts the launcher with `do script "unset HISTFILE; exec <launcher>"`. The seven window shots were retaken on 2026-12-02 in that form: `grep -c 'bots-cap' ~/.zsh_history` read 0 before and 0 after, and the `bots-cap` line count over `~/.zsh_sessions/*` read 163 before and 163 after. Each window shot still leaves one empty per-session file in `~/.zsh_sessions/` that holds no command | Probe and the retake run |
+| 14 | The second Fable review of the before set (pass, 2 P2) was fixed in one pass: the history fix of row 13, and the `no-automation` outcome now reads `window: no Automation permission, and one Terminal window titled <socket> may be left open`, because a refused Automation event also blocks the close by title. The outcome check in `spec.md`, `plan.md` and `acceptance-criteria.md` no longer anchors the end of that line | `evidence/review.md` |
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -163,12 +165,12 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | REQ-002 `bash $H/capture.sh --set before` exits 0 on two runs in a row with the same `ls $CB/emulated` name list, and the D6 and D10 host-safety greps print nothing | Passed 2026-12-02: runs 9 and 10 exit 0 0 with 261 identical names, every host-safety grep empty |
 | REQ-003 `/usr/bin/python3 $PWD/$H/render.py --self-test` prints `self-test ok` and exits 0 | Passed 2026-12-02: `self-test ok` |
 | REQ-004 `ls $CB/emulated/*.png \| rg -c .` equals the `yes` rows of the before table, each PNG has its `.ans` and a `.txt` ending in a `cursor` line, and no index row reads `failed` | Passed 2026-12-02: 87 PNGs for 87 `yes` rows, none failed |
-| REQ-005 `ls $CB/window/*.png \| rg -c .` prints `7` with each client size recorded, or AC-005 reads `Waived` after one recorded permission failure (D9) | Passed 2026-12-02: 7 window PNGs, every client size recorded |
+| REQ-005 `ls $CB/window/*.png \| rg -c .` prints `7` with each client size recorded, or AC-005 reads `Waived` after one recorded permission failure (D9) | Passed 2026-12-02: 7 window PNGs, every client size recorded, retaken with the `unset HISTFILE` launcher while `bots-cap` lines in `~/.zsh_history` read 0 before and 0 after |
 | REQ-006 `$CB/index.md` starts with the `Head:`, `bots-ui:` and `window:` lines and holds one row per shot, and `$CB/contact-sheet.html` shows every PNG by relative path with no script and no external URL | Passed 2026-12-02: one `Head:` and one `bots-ui:` line, 87 rows, 94 images for 94 files, no bad path |
 | REQ-007 `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -c '^\.skilled/'` prints nothing | Passed 2026-12-02: no `.skilled/` path in any of 6 commits |
 | REQ-008 `After base:` names the head, `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0, and the REQ-004 checks pass with `$CA`, `A` rows and `After base:` in place of `$CB`, `B` rows and `Base:` | Not run. No `After base:` line exists and `captures/after/` does not exist yet |
 | REQ-009 The REQ-005 and REQ-006 checks with `$CA` in place of `$CB` and AC-009 in place of AC-005 | Not run. `captures/after/window/`, its `index.md` and its `contact-sheet.html` do not exist yet |
-| REQ-010 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Not run. `evidence/review.md` does not exist yet |
+| REQ-010 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Partly: the first command prints `1`, the before-set pass of round 2, and the second prints nothing. The after-set re-review is still to come |
 | REQ-011 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` at plan time |
 <!-- /ANCHOR:verification -->
 
@@ -177,7 +179,7 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The window set needs Screen Recording and Automation permission.** A missing Screen Recording permission is recorded once in the set's `index.md` as `window: no Screen Recording permission`, and an `osascript` call that exits non-zero, returns `-1743` or times out is recorded as `window: no Automation permission`. Neither is retried in a loop, and the window row stays `Unmet` until the operator grants the permission or waives the row by a decision row (D9).
+1. **The window set needs Screen Recording and Automation permission.** A missing Screen Recording permission is recorded once in the set's `index.md` as `window: no Screen Recording permission`, and an `osascript` call that exits non-zero, returns `-1743` or times out is recorded as `window: no Automation permission, and one Terminal window titled <socket> may be left open`, because the refusal also blocks the close by title. Neither is retried in a loop, and the window row stays `Unmet` until the operator grants the permission or waives the row by a decision row (D9).
 2. **A state that needs a product change is unreachable.** It is listed in the inventory as `unreachable: <reason>` and never skipped silently (D6).
 3. **An emulated PNG is a redraw, not a photograph.** It redraws the terminal's cells in Menlo, so it shows the cells and colours but not a real terminal's font rendering, which the window set shows (D3, D5).
 <!-- /ANCHOR:limitations -->

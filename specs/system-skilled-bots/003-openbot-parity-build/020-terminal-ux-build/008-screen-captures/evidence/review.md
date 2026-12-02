@@ -17,9 +17,11 @@ Each round's last cell names the commit that fixed it, so these rows are not cou
 
 | Round | Commit reviewed | Model | Effort | Verdict | Findings | Fixed in |
 | --- | --- | --- | --- | --- | --- | --- |
-| r1 | `211659f8ff2` | fable | medium | revise | 7 (1 P1, 6 P2) | the commit that follows `211659f8ff2` |
+| r1 | `211659f8ff2` | fable | medium | revise | 7 (1 P1, 6 P2) | `40bcf40eb75` |
+| r2 | `40bcf40eb75` | fable | medium | pass | 2 (2 P2) | the commit that follows `40bcf40eb75` |
 
 ## Before-set and after-set reviews
 
 | Commit | Finding | Model | Effort | Verdict |
 | --- | --- | --- | --- | --- |
+| `40bcf40eb75` | Before set, round 2: 2 P2 (shell history from the window launcher, the no-automation note), both fixed in the commit that follows | fable | medium | pass |

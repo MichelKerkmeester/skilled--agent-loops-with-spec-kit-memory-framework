@@ -376,7 +376,7 @@ run_shot() {
         WINDOW_BLOCKED=1
         ;;
       'no-automation')
-        WINDOW_OUTCOME="no Automation permission"
+        WINDOW_OUTCOME="no Automation permission, and one Terminal window titled $SOCK may be left open"
         WINDOW_BLOCKED=1
         ;;
       *)
