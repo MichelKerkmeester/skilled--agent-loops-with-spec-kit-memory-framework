@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "screen captures",
+      "phase 8 screen captures",
+      "bots-ui screenshots",
+      "screen captures plan",
+      "phase 8 screen captures plan",
+      "screen captures tasks",
+      "screen captures acceptance criteria",
+      "screen captures goal",
+      "phase 8 screen captures goal",
+      "screen captures implementation summary"
+    ],
+    "key_topics": [
+      "screen",
+      "captures",
+      "phase",
+      "bots-ui",
+      "screenshots",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "in_progress",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "scratch/capture/capture.sh",
+      "scratch/capture/shots-before.tsv",
+      "scratch/capture/render.py",
+      "scratch/capture/selftest/sample.ans",
+      "scratch/capture/window.sh",
+      "scratch/capture/sheet.py",
+      "evidence/review.md",
+      ".skilled/bin/bots.cjs",
+      "captures/before/index.md",
+      "captures/before/contact-sheet.html"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "capture.sh",
+        "kind": "script",
+        "path": "scratch/capture/capture.sh",
+        "source": "derived"
+      },
+      {
+        "name": "shots-before.tsv",
+        "kind": "file",
+        "path": "scratch/capture/shots-before.tsv",
+        "source": "derived"
+      },
+      {
+        "name": "render.py",
+        "kind": "file",
+        "path": "scratch/capture/render.py",
+        "source": "derived"
+      },
+      {
+        "name": "sample.ans",
+        "kind": "file",
+        "path": "scratch/capture/selftest/sample.ans",
+        "source": "derived"
+      },
+      {
+        "name": "window.sh",
+        "kind": "script",
+        "path": "scratch/capture/window.sh",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.py",
+        "kind": "file",
+        "path": "scratch/capture/sheet.py",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
+        "source": "derived"
+      },
+      {
+        "name": "index.md",
+        "kind": "doc",
+        "path": "captures/before/index.md",
+        "source": "derived"
+      },
+      {
+        "name": "contact-sheet.html",
+        "kind": "file",
+        "path": "captures/before/contact-sheet.html",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The operator asked on 2026-12-02: \"Also we need to make screenshots of every single screen and ui ux part of the custom terminal app we made, do this through computer use or emulation\"",
+    "created_at": "2026-12-02T09:10:52Z",
+    "last_save_at": "2026-12-02T12:51:25.993Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:e9a0a03cb900be24fa51b1393540858ec559075099ace0609857a4649cba358c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "b3a0f6c2f94616c529597f342f75d38e1d2acf5eefcadcf9e66ce362aa5080fb",
+      "plan.md": "401ffb17411a4420c176bf974575ee3cbe8c207c3517271a0e7ab097234036f8",
+      "tasks.md": "772b36f4fdf94e414d6504ef31cf59b9beb79c1d0634b443b29b4a0aa452e705",
+      "implementation-summary.md": "c804d2be42435624cbf2f5e038c7120ff8b6d76a10b993bab4e80e9cdddd49f4"
+    },
+    "last_active_at": null
+  }
+}

@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox                                                                                       │
+                                                                                            │
+  bots: inbox --json exited 1: index locked                                                 │
+                                                                                            │
+  No rows yet. The last read failed.                                                        │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 140 37 0

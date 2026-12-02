@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+
+                    ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
+                    │ hello · open · 6d ago                                                                            │
+                    │                                                                                                  │
+                    │ Ship the release?                                                                                │
+                    │                                                                                                  │
+                    │   1. Approve once                                                                                │
+                    │   2. Deny                                                                                        │
+                    │   3. Type an answer…                                                                             │
+                    │                                                                                                  │
+                    │ answer   > ship it                                                                               │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │                                                                                                  │
+                    │ status   typing · single-key shortcuts paused                                                    │
+                    └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+type answer · Enter send · Bksp delete · Esc close
+←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+cursor 40 20 1

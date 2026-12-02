@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity   2 Inbox   3 Routines  [4 Chat]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Chat · hello · 4 messages                                                                   │Detail
+                                                                                            │
+                                                                                            │conversation  hello
+                                                                                            │default bot   hello
+                                                                                            │messages      4
+                                                                                            │last reply    digest · 21:04
+                                                                                            │run           20261125T210410Z-c2a81f3e
+                                                                                            │file          conversations/hello.jsonl
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+  ada → hello · 21:02                                                                       │
+    what changed on main since yesterday?                                                   │
+                                                                                            │
+✓ hello · 21:03                                                                             │
+    Three merges: the lint fix, the changelog and the CI cache bump.                        │
+                                                                                            │
+  ada → digest · 21:04                                                                      │
+    @digest summarize the open review threads                                               │
+                                                                                            │
+✓ digest · 21:04                                                                            │
+    Two threads wait on you: the release notes and the cache key.                           │
+── hello ───────────────────────────────────────────────────────────────────────────────────│
+> Enter sends                                                                               │
+────────────────────────────────────────────────────────────────────────────────────────────│
+! 2 pending approvals · Alt+2 → inbox
+
+type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
+Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+cursor 2 34 1

@@ -1,0 +1,41 @@
+bots · 4 bots · index 6d ago
+  1 Activity   2 Inbox   3 Routines  [4 Chat]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Chat · hello · 0 messages                                                                   │Detail
+                                                                                            │
+  No messages yet.                                                                          │conversation  hello
+  Press Enter, type a line and press Enter to send it to hello.                             │default bot   hello
+                                                                                            │messages      0
+                                                                                            │file          conversations/hello.jsonl
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+                                                                                            │
+── hello ───────────────────────────────────────────────────────────────────────────────────│
+> (Enter to type)                                                                           │
+────────────────────────────────────────────────────────────────────────────────────────────│
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 92 35 0

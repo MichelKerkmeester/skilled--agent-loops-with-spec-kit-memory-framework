@@ -26,7 +26,7 @@ contextType: "general"
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
 | **Parent Packet** | `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build` |
-| **Phase** | 5 of 7 |
+| **Phase** | 5 of 8 |
 | **Predecessor** | `004-navigation-and-help` |
 | **Successor** | `006-history-and-search` |
 | **Handoff Criteria** | Every row in `acceptance-criteria.md` is Met, every `ct tx_NN_` check prints at least `1`, the crate gate passes through `suite-lock.sh`, the playbook validator still prints `scenarios=58`, one Fable 5.2 medium review records a pass, `validate.sh --strict` prints `RESULT: PASSED` for this folder and this child has merged into `system-skilled-bots`. |
