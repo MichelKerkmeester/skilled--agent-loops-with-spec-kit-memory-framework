@@ -73,10 +73,11 @@ Not delivered yet. The close fills this section.
 
 ### Probes
 
-The `Head` row joins this table when the re-measure starts, because the measured head is the one the harness reads at each run.
+The `Head` row is the commit the harness reads at each run.
 
 | Probe | Result | Command |
 |-------|--------|---------|
+| Head | 4cde0025d48 | `git rev-parse --short=11 HEAD` |
 | 018.012 | 3e2c50b5f88 | `git merge-base --is-ancestor 3e2c50b5f88 HEAD` exits 0 |
 | 018.013 | 811950ffaf9 | `git merge-base --is-ancestor 811950ffaf9 HEAD` exits 0 |
 | 018.014 | ce58a78e8d9 | `git merge-base --is-ancestor ce58a78e8d9 HEAD` exits 0 |

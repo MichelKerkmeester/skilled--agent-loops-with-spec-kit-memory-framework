@@ -44,7 +44,9 @@
       "acceptance-criteria.md",
       "goal.md",
       "decision-record.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "scratch/remeasure.jsonl",
+      "scratch/remeasure.md"
     ],
     "entities": [
       {
@@ -87,6 +89,18 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "remeasure.jsonl",
+        "kind": "file",
+        "path": "scratch/remeasure.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "remeasure.md",
+        "kind": "doc",
+        "path": "scratch/remeasure.md",
         "source": "derived"
       },
       {
@@ -178,23 +192,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "The Opus",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "How It Was Delivered",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "001 measures on the head of 2026-12-01, while 018's last code units still change the runtime and the screen",
     "created_at": "2026-12-01T13:38:57Z",
-    "last_save_at": "2026-12-02T17:58:56.192Z",
+    "last_save_at": "2026-12-02T20:58:42.301Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -206,14 +208,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c30a9ab24766803d950ab0aa8900436e67f4195e2c131f0b5503e71c36a181c8",
+    "source_fingerprint": "sha256:c03270f5ae27eff4210377c5ee5a8935b5fb89c6440afd64211db9e7049526e1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "3329d62a7707ee679004834620f4ebaffeff3285c9d0add0ecff4deccedb4c0b",
       "plan.md": "40d00be03e6658d86cb2d0f7813037cdf3f564aa223a7e7fade2f0acc2d38c31",
-      "tasks.md": "4630df9df9323e194aca53f289263072f635b65505dff21d0cae8645317bdb60",
+      "tasks.md": "61033003c71dc21d9e4726890bde5a7985121f43eccb2a3fdb88a5a6349eb540",
       "decision-record.md": "805a731548d580a7347541575febd2cf11c02df14a8040bac12e9a6da40dd279",
-      "implementation-summary.md": "79fac7d09ebf13c9ac9bd51f1024cabc3505e5ac51d0c93a7f43d1a31f98ea56"
+      "implementation-summary.md": "be13bd08e63ff4844a1aba58f00c1755b7742f2c145160da3d6f98c6aca4207c"
     },
     "last_active_at": null
   }
