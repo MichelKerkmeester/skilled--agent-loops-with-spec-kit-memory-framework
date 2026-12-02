@@ -1,0 +1,5 @@
+$ bots status
+# ran: pbots status
+index built 2026-12-02T17:21:06.948Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.nWERCEKVfY/state/index/status.sqlite)
+ok	local/bots-guide	digest	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.nWERCEKVfY/checkout	last 20261202T172105Z-32e79bef converged	delivery local-only:not-attempted	branch main	duration 0m
+exit=0

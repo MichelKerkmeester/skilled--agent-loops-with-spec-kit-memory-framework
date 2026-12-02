@@ -1,0 +1,4 @@
+$ SKILLED_BOT_RUN_ID=demo bots enqueue writer --source pipeline --key x
+# ran: refbots enqueue writer --source pipeline --key x
+bots: child-write-refused
+exit=2

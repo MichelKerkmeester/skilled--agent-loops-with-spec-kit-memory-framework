@@ -1,0 +1,20 @@
+# setup: printf '%s\n' 'example-token' | pbots secret set signal --store file
+bots: secret signal stored (file)
+# setup: pbots channel roster add "$(id -un)" --role owner
+$ bots channel link signal
+# ran: pbots channel link signal
+bots: signal link code 885185, valid for 5 minutes
+exit=0
+$ bots channel list
+# ran: pbots channel list
+signal enabled secret signal linked 0 queued 0
+listener signal down
+exit=0
+$ bots channel unlink signal
+# ran: pbots channel unlink signal
+exit=0
+$ bots channel list
+# ran: pbots channel list
+signal disabled secret signal linked 0 queued 0
+listener signal down
+exit=0

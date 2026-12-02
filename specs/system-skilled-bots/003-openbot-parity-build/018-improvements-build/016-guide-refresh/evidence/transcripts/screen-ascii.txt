@@ -1,0 +1,4 @@
+$ bots ui --ascii
+# ran: _benv PATH="$W/fakebin:$STUB_DIR:$(dirname "$NODE"):/usr/bin:/bin" /usr/bin/python3 - "$NODE" "$BOTS_CLI" "$W/checkout" "$W/clone"  # pty 80x24, 3s, Ctrl+D twice
+high-bytes: none (1648 bytes drawn)
+exit=0

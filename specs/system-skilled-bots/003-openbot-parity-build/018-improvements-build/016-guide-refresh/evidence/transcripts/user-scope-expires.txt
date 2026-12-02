@@ -1,0 +1,34 @@
+# setup: mkdir -p bots/digest
+# setup: printf -- '---\nid: digest\ntrigger: {kind: manual}\nruntime: {kind: cli-codex}\nisolation: shared\ndelivery: local-only\n---\nSummarize the commits merged since the last run.\nAsk me before you send the summary to the team.\nSTUB:decide=Send the report to the team?\n' > bots/digest/BOT.md
+# setup: cat bots/digest/BOT.md
+---
+id: digest
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Summarize the commits merged since the last run.
+Ask me before you send the summary to the team.
+STUB:decide=Send the report to the team?
+# setup: pbots run digest
+[executor-audit] child stdout 67 bytes, not echoed
+bots: digest run 20261202T172117Z-ff2187e6 is waiting on a decision: item 20261202T172117Z-ff2187e6. See bots inbox.
+$ bots answer <item-id> yes --scope always --expires 8
+# ran: pbots answer 20261202T172117Z-ff2187e6 yes --scope always --expires 8
+bots: grant digest.send lets digest send without asking until 2026-12-03T01:21:18.818Z
+bots: item 20261202T172117Z-ff2187e6 answered; resume request rq-95c46addb17ced8f7da867f953b08f48 enqueued
+exit=0
+$ bots grants list
+# ran: pbots grants list
+digest.send	digest	send	until 2026-12-03T01:21:18.818Z	by michelkerkmeester
+exit=0
+$ bots grants revoke <grant-id>
+# ran: pbots grants revoke digest.send
+bots: grant digest.send revoked; its bot asks again
+exit=0
+$ bots grants list
+# ran: pbots grants list
+bots: no live grants
+A grant appears here once you answer a question with --scope always --expires <hours>.
+exit=0

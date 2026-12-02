@@ -1,0 +1,5 @@
+$ bots run digest
+# ran: cbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261202T171510Z-6e81fe0f completed
+exit=0

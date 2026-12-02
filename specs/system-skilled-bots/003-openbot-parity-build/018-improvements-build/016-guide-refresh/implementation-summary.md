@@ -69,9 +69,13 @@ Both guides describe what 018 built. After this phase the install guide and the 
 
 Not delivered yet. Z4 fills this section after the build.
 
+Base: 201b418b7207e6fc807fd2ce27f30332fb8563b5
+
+T000 ran on that base: every unit in Depends on reads `Complete` in the 018 phase map and the 018 and 017 units have merged. The Measured Behavior checks still show the gap: all 12 named surfaces print `missing` and the inventory one-liner prints `33`.
+
 ### Deviations
 
-The plan unit wrote these docs from the 018 plan and recorded these deviations from it, each with its evidence.
+The plan unit wrote these docs from the 018 plan, and the build recorded these deviations from it, each with its evidence.
 
 | # | Deviation | Evidence |
 |---|-----------|----------|
@@ -80,6 +84,22 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 | 3 | REQ-005 also requires `bots grants list` in a guide | IO-31 is built, so its verb is a built surface |
 | 4 | Every goal criterion is written out in full from the repository root | The plan's S1 to S7 use `vt`, `ct`, `rows_tested`, `$RT` and `$F`, which only tasks.md defines, so a goal line using them would fail with `command not found` |
 | 5 | Acceptance checks that need a shell pipe or an alternation sit in labelled fences under the table | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe, which breaks both a pipe and an alternation group |
+| 6 | V-006's exclusion list holds `--param` and `--recipe` | Both are outside the check's code list, recorded with file and line in `evidence/flag-exclusions.md`. They come from the recipe sections, not the setup sections REQ-006 names |
+| 7 | `scratch/delta.md` is an index over seven delta notes, one per guide range | The notes were written by one worker per range so no two workers shared a file |
+| 8 | Two blocks have a transcript of their own in `scratch/runs/pairs.sh` | `setup-pair.txt` and `remove-pair.txt` hold both commands of one block, because a row cites one transcript |
+| 9 | The npm blocks ran offline with npm's audit and fund lines switched off | `transcripts/install-npm.txt` names `npm_config_offline`, `npm_config_audit` and `npm_config_fund`. The guide keeps the online output the 017 run printed |
+| 10 | Hand edits by the orchestrator | Two section numbers and flags in the guide pieces (3.4 to 3.5, `--locked` dropped from the 3.7 build block, `--numbered` dropped from one troubleshooting row, the enable line's placeholder in Recipe 6, the Recipe 7 enqueue flag), the status row's duration field in install section 4, the V-006 list, two lines of `evidence/flag-exclusions.md` and the first words of `evidence/example-runs.md` |
+| 11 | Two W3 briefs and one more ended on a provider 502 | The edits of w3-i02, w3-u8b and w3-u9 had landed and were kept. w3-u8c had written nothing, so Recipe 6 ran on cli-pi and Recipe 7 on Vibe, one piece each |
+
+### Carried items
+
+| Item | Outcome |
+|------|---------|
+| `--scope always` lines of the user guide | Section 4.2, the Recipe 3 text, the section 8.1 row and the section 10 rows describe the standing grant, `--expires` 1 to 24 and the literal refusals. Section 4.5 holds the grants verbs |
+| Stale grant and approval detail the 013 review named | Read against the merged code in `scratch/delta-user-4-5.md`, `scratch/delta-user-7.md` and `scratch/delta-user-9-11.md` and corrected in sections 4.2, 4.3, 7.9 and 9.3 |
+| "More than one cron start is refused" | Section 3.1 now says several cron starts merge into one job, that the install record carries `schedule.expressions` and that the floor reads the merged slots |
+| 012 Known Limitation 4 | Not guide text. It describes a resumed run's outcome in a chat thread, a runtime behavior |
+| 012 Known Limitation 6, "no transport edits a prompt" | Section 7 says Telegram and Slack rewrite an answered prompt, and Signal, WhatsApp and the terminal do not |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -109,7 +129,18 @@ The plan unit wrote these docs from the 018 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
+| `validate_document.py --type install_guide` | exit 0, `Total issues: 0` |
+| `install-guide-contract.test.cjs` | 4 pass, 0 fail |
+| `validate_document.py --type readme` on `USER-GUIDE.md` | exit 0, `Total issues: 0` |
+| H2 counts | 10 and 12 |
+| `hvr_scan.py` on both guides | exit 0, 0 hard blockers each |
+| REQ-005 loop | prints nothing |
+| V-006 | 77 46 0 |
+| V-007 | 0 true true, over 16 install blocks and 52 user blocks, 64 ran and 4 not-run |
+| V-010 | clean, and the recipe count prints 7 |
+| V-011 | 0 |
+| Transcript count | 66 files |
+| Claim review, voice and map passes | Not run. They wait for the review handoff |
 <!-- /ANCHOR:verification -->
 
 ---

@@ -1,0 +1,19 @@
+$ bots setup --check
+# ran: pbots setup --check
+state missing
+config missing
+bot missing
+checker missing: no bot to check
+job:drain missing
+commit-trigger skipped: no bot has a git-hook trigger
+tool:cargo skipped: no crate to build in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.lOc5B6zKos/skilled
+screen unavailable: no .skilled/crates/bots-tui in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.lOc5B6zKos/skilled
+channel:telegram missing
+channel:slack missing
+channel:signal missing
+channel:whatsapp missing
+exit=1
+$ bots setup --check --json
+# ran: pbots setup --check --json
+{"version":1,"scope":"first-run","steps":[{"id":"state","state":"missing","by":null,"detail":null},{"id":"config","state":"missing","by":null,"detail":null},{"id":"bot","state":"missing","by":null,"detail":null},{"id":"checker","state":"missing","by":null,"detail":"no bot to check"},{"id":"job:drain","state":"missing","by":null,"detail":null},{"id":"commit-trigger","state":"skipped","by":null,"detail":"no bot has a git-hook trigger"},{"id":"tool:cargo","state":"skipped","by":null,"detail":"no crate to build in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.lOc5B6zKos/skilled"},{"id":"screen","state":"unavailable","by":null,"detail":"no .skilled/crates/bots-tui in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.lOc5B6zKos/skilled"},{"id":"channel:telegram","state":"missing","by":null,"detail":null},{"id":"channel:slack","state":"missing","by":null,"detail":null},{"id":"channel:signal","state":"missing","by":null,"detail":null},{"id":"channel:whatsapp","state":"missing","by":null,"detail":null}],"next":"bots setup"}
+exit=1

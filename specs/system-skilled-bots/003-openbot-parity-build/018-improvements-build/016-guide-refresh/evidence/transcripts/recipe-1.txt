@@ -1,0 +1,56 @@
+# setup: mkdir -p bots/digest
+# setup: cat > bots/digest/BOT.md <<'BOT'
+---
+id: digest
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+routine:
+  what: the nightly report
+  starts:
+    - {kind: cron, expression: "0 2 * * *"}
+  does: act
+  until: the report is filed
+  until_check: test -f reports/nightly.md
+---
+Write tonight's report to reports/nightly.md.
+BOT
+$ node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .
+# ran: check
+PASS: config: bots/config.json reads cleanly
+PASS: identity: local/bots-guide (from config)
+PASS: definition: bots/digest/BOT.md parses as digest
+PASS: executor-bounds: bots/digest/BOT.md: runtime cli-codex within the executor's bounds
+PASS: isolation: bots/digest/BOT.md: shared
+PASS: posture: bots/digest/BOT.md: cli-codex honors sandbox workspace-write
+PASS: schedule: bots/digest/BOT.md: "0 2 * * *" translates to 1 calendar dictionaries
+PASS: routine-floor-15-minutes: bots/digest/BOT.md: "0 2 * * *" fires at most every 15 minutes
+PASS: label: bots/digest/BOT.md: com.skilled.bots.local_2fbots-guide.digest.0
+exit=0
+$ bots schedule install digest
+# ran: sbots schedule install digest
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.TgV5zcnmm4/acct/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.digest.0.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-guide.digest.0 at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.TgV5zcnmm4/acct/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.digest.0.plist
+bots: held disabled (first-install); nothing fires until: bots enable digest
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+$ bots enable digest
+# ran: sbots enable digest
+  enable	0	com.skilled.bots.local_2fbots-guide.digest.0
+  bootstrap	0	com.skilled.bots.local_2fbots-guide.digest.0
+  print	0	com.skilled.bots.local_2fbots-guide.digest.0
+bots: digest no longer disabled
+exit=0
+$ bots routines
+# ran: pbots routines
+digest	the nightly report	daily 02:00	act	the report is filed	-	enabled	streak 0
+exit=0

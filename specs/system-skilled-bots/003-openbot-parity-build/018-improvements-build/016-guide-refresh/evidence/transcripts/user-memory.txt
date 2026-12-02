@@ -1,0 +1,9 @@
+$ bots remember "The weekly report goes out on Friday."
+# ran: pbots remember "The weekly report goes out on Friday."
+bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ukE1YCDAlX/state/memory/shared.md (1 of 60 entries, 99 of 3600 bytes)
+exit=0
+$ bots remember --list
+# ran: pbots remember --list
+bots: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ukE1YCDAlX/state/memory/shared.md (1 of 60 entries, 99 of 3600 bytes)
+	27918c7b	general	2026-12-02	michelkerkmeester	bots remember	The weekly report goes out on Friday.
+exit=0

@@ -1,0 +1,74 @@
+# Example runs
+
+Every block outside the four provider blocks ran in a throwaway world from `mktemp -d`, with its own checkout, home and state root. Every bots command ran with `AI_SESSION_CHILD`, `SKILLED_BOT_RUN_ID` and `MISTRAL_API_KEY` unset, secrets were stored with `--store file`, and the executor was the shipped stub first on `PATH` with `runtime: {kind: cli-codex}`. Host calls were answered by `scratch/host-fakes.cjs`, loaded through `NODE_OPTIONS`, so no real `launchctl`, keychain or network call ran. The only additions to a guide command were `--repo`, `--skilled-tree`, `--store file`, a `STUB:` line, a listener port other than 47800 and a real id in place of a placeholder. The four provider blocks in MESSAGING CLIENTS need a provider account and were not run. Each transcript comes from one of the six scripts in `scratch/runs/`, which can be replayed: `install.sh`, `pairs.sh`, `setup-intake.sh`, `user-2-5.sh`, `user-6-7-9.sh` and `user-8.sh`.
+
+| Block | Section | State | Exit | Transcript | First line printed, or the reason it was not run | Run note |
+|-------|---------|-------|------|------------|--------------------------------------------------|----------|
+| I-01 | PREREQUISITES | ran | 0 0 | transcripts/install-prereqs.txt | `v26.13.0` | crun wrapper, so both commands ran in the world's clone |
+| I-02 | INSTALLATION | ran | 1 | transcripts/setup-check.txt | `state missing` | pbots wrapper, --repo and --skilled-tree added, the transcript also holds bots setup --check --json |
+| I-03 | INSTALLATION | ran | 5 | transcripts/setup-run.txt | `bots: bots/config.json will read:` | ttybots wrapper, a pty with every answer no, --repo and --skilled-tree added |
+| I-04 | INSTALLATION | ran | 0 0 | transcripts/install-npm.txt | `npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.` | ran inside the world's clone with npm_config_offline and a private cache, no flag added |
+| I-05 | INSTALLATION | ran | 0 0 | transcripts/install-help.txt | `usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]` | cbots wrapper for the help line, so the clone's own CLI ran from the clone, no flag added |
+| I-06 | INSTALLATION | ran | 0 0 | transcripts/install-bot.txt | `(nothing printed)` | crun wrapper, so both commands ran in the world's clone |
+| I-07 | INSTALLATION | ran | 0 | transcripts/install-check.txt | `PASS: config: bots/config.json reads cleanly` | ccheck wrapper, three template lines edited by hand first |
+| I-08 | INSTALLATION | ran | 0 | transcripts/install-run.txt | `[executor-audit] child stdout 10 bytes, not echoed` | cbots wrapper, so the clone's own CLI ran from the clone, no flag added |
+| I-09 | INSTALLATION | ran | 0 0 | transcripts/install-ui-build.txt | `   Compiling bots-tui v0.1.0 (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Z3AsdOksOK/clone/.skilled/crates/bots-tui)` | cargo build ran inside the world's clone, the version line through crun |
+| I-10 | INSTALLATION | ran | 1 | transcripts/channel-setup-check.txt | `secret:telegram missing` | pbots wrapper, --repo and --skilled-tree added, the transcript also holds bots channel setup telegram --check --json |
+| I-11 | VERIFICATION | ran | 1 | transcripts/setup-check.txt | `state missing` | pbots wrapper, --repo and --skilled-tree added, the transcript also holds bots setup --check --json |
+| I-12 | VERIFICATION | ran | 0 0 0 | transcripts/install-verify.txt | `index built 2026-12-02T17:15:15.232Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Z3AsdOksOK/xdg/system-skilled-bots/index/status.sqlite)` | cbots wrapper, so the clone's own CLI ran from the clone, no flag added |
+| I-13 | CONFIGURATION | ran | 0 | transcripts/install-config.txt | `PASS: config: bots/config.json reads cleanly` | ccheck wrapper, bots/config.json written as the guide shows |
+| I-14 | UPGRADE | ran | 0 | transcripts/install-upgrade.txt | ``    Finished `release` profile [optimized] target(s) in 0.08s`` | cargo build ran inside the world's clone, no flag added |
+| I-15 | UNINSTALLATION | ran | 0 0 | transcripts/remove-pair.txt | `bots: nothing to remove for telegram` | ttybots wrapper, a pty with every answer no, --repo and --skilled-tree added |
+| I-16 | UNINSTALLATION | ran | 0 0 0 | transcripts/install-uninstall.txt | `  delete 0 com.skilled.bots.example_2fbots-guide.digest.0` | cbots wrapper, a cron trigger added to bots/digest/BOT.md and bots schedule install digest run first |
+| U-01 | QUICK START | ran | 1 5 | transcripts/setup-pair.txt | `state missing` | pbots wrapper for the check, ttybots for the run, a pty with every answer no |
+| U-02 | QUICK START | ran | 0 | transcripts/user-mkdir.txt | `(nothing printed)` | - |
+| U-03 | QUICK START | ran | 0 | transcripts/user-check.txt | `PASS: config: bots/config.json reads cleanly` | check wrapper, so the checker ran over the world's checkout |
+| U-04 | QUICK START | ran | 0 | transcripts/user-run.txt | `[executor-audit] child stdout 10 bytes, not echoed` | pbots wrapper, --repo and --skilled-tree added |
+| U-05 | QUICK START | ran | 0 | transcripts/user-status.txt | `index built 2026-12-02T17:21:06.948Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.nWERCEKVfY/state/index/status.sqlite)` | pbots wrapper, --repo and --skilled-tree added |
+| U-06 | WRITE A BOT | ran | 0 | transcripts/user-routine-check.txt | `PASS: config: bots/config.json reads cleanly` | check wrapper, so the checker ran over the world's checkout |
+| U-07 | WRITE A BOT | ran | 1 | transcripts/user-floor-check.txt | `PASS: config: bots/config.json reads cleanly` | check wrapper, the cron expression changed to */5 * * * * first |
+| U-08 | WRITE A BOT | ran | 0 | transcripts/user-recipe.txt | `WROTE: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.k8YqNvCLIZ/checkout/bots/nightly-report/BOT.md` | recipe wrapper, so the helper ran against the world's checkout, the transcript also holds bot-check.cjs |
+| U-09 | RUN AND ANSWER | ran | 5 | transcripts/user-park-run.txt | `[executor-audit] child stdout 64 bytes, not echoed` | pbots wrapper, STUB:park-edit line added, --repo and --skilled-tree added |
+| U-10 | RUN AND ANSWER | ran | 0 | transcripts/user-inbox.txt | `open 20261202T172108Z-da92b6d1 digest other bot - created 2026-12-02T17:21:08.316Z expires 2026-12-09T17:21:08.316Z` | pbots wrapper, --repo and --skilled-tree added |
+| U-11 | RUN AND ANSWER | ran | 0 | transcripts/user-answer.txt | `bots: item 20261202T172108Z-da92b6d1 answered; resume request rq-9a840c4b77f4bda7a8211358b55b537c enqueued` | pbots wrapper, real item id in place of <item-id> |
+| U-12 | RUN AND ANSWER | ran | 0 | transcripts/user-drain.txt | `[executor-audit] child stdout 38 bytes, not echoed` | pbots wrapper, --repo and --skilled-tree added |
+| U-13 | RUN AND ANSWER | ran | 0 | transcripts/user-scope-expires.txt | `bots: grant digest.send lets digest send without asking until 2026-12-03T01:21:18.818Z` | pbots wrapper, real item id in place of <item-id>, the transcript also holds three grants commands |
+| U-14 | RUN AND ANSWER | ran | 0 | transcripts/user-chat.txt | `· digest · working…` | pbots wrapper, --repo and --skilled-tree added |
+| U-15 | RUN AND ANSWER | ran | 0 | transcripts/user-transcript.txt | `2026-12-02T17:21:13Z michelkerkmeester → digest: What changed today?` | pbots wrapper, --repo and --skilled-tree added |
+| U-16 | RUN AND ANSWER | ran | 0 0 | transcripts/user-scope-expires.txt | `bots: grant digest.send lets digest send without asking until 2026-12-03T01:21:18.818Z` | pbots wrapper, real grant id digest.send in place of <grant-id>, the transcript's first command is the answer that creates the grant |
+| U-17 | RUN AND ANSWER | ran | 0 | transcripts/user-runs.txt | `2026-12-02T17:21:20.313Z local/bots-guide digest 20261202T172120Z-a47861b1 converged duration 0m cost -` | pbots wrapper, --repo and --skilled-tree added |
+| U-18 | SCHEDULE AND STOP | ran | 0 | transcripts/user-schedule-preview.txt | `bots: digest fires daily 02:00 (0 2 * * *) in Europe/Amsterdam` | sbots wrapper, --repo and --skilled-tree added |
+| U-19 | SCHEDULE AND STOP | ran | 0 | transcripts/user-schedule-install.txt | `  render 0` | sbots wrapper, --repo and --skilled-tree added |
+| U-20 | SCHEDULE AND STOP | ran | 0 | transcripts/user-enable.txt | `  enable 0 com.skilled.bots.local_2fbots-guide.digest.0` | sbots wrapper, --repo and --skilled-tree added |
+| U-21 | SCHEDULE AND STOP | ran | 0 0 | transcripts/user-pause-resume.txt | `bots: digest paused` | sbots wrapper, --repo and --skilled-tree added |
+| U-22 | SCHEDULE AND STOP | ran | 0 | transcripts/user-schedule-uninstall.txt | `  bootout 0 com.skilled.bots.local_2fbots-guide.digest.0` | sbots wrapper, --repo and --skilled-tree added |
+| U-23 | SCHEDULE AND STOP | ran | 0 0 | transcripts/user-drain-job.txt | `  render 0` | sbots wrapper, --repo and --skilled-tree added |
+| U-24 | THE TERMINAL APP | ran | 4 | transcripts/screen-refusal.txt | `bots: ui-not-built: no bots-ui binary at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Uyg2LKFDzn/clone/.skilled/crates/bots-tui/target/release/bots-ui. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data` | the clone's build folder moved aside, --repo and --skilled-tree added |
+| U-25 | THE TERMINAL APP | ran | 0 | transcripts/screen-ascii.txt | `high-bytes: none (1648 bytes drawn)` | a python pty driver at 80x24 for 3s with Ctrl+D twice, --repo and --skilled-tree added |
+| U-26 | MESSAGING CLIENTS | ran | 0 0 0 | transcripts/channel-roster.txt | `owner michelkerkmeester` | pbots wrapper, --repo and --skilled-tree added |
+| U-27 | MESSAGING CLIENTS | ran | 0 0 0 0 | transcripts/channel-link.txt | `bots: signal link code 885185, valid for 5 minutes` | pbots wrapper, --store file added, links file written by hand |
+| U-28 | MESSAGING CLIENTS | ran | 1 | transcripts/channel-setup-check.txt | `secret:telegram missing` | pbots wrapper, --repo and --skilled-tree added, the transcript also holds bots channel setup telegram --check --json |
+| U-29 | MESSAGING CLIENTS | not-run | - | - | needs a provider account, Documented, not run here | - |
+| U-30 | MESSAGING CLIENTS | not-run | - | - | needs a provider account, Documented, not run here | - |
+| U-31 | MESSAGING CLIENTS | not-run | - | - | needs a provider account, Documented, not run here | - |
+| U-32 | MESSAGING CLIENTS | not-run | - | - | needs a provider account, Documented, not run here | - |
+| U-33 | MESSAGING CLIENTS | ran | 0 | transcripts/channel-terminal.txt | `Skilled bot reviewer` | pbots wrapper, answer 1 piped to the listener |
+| U-34 | MESSAGING CLIENTS | ran | 1 0 0 | transcripts/channel-failed-send.txt | `bots: channel signal: send-94d46f2e24d9222bd29a2162ef6abeed is unknown: the send may have landed, so it is not retried` | pbots wrapper, --store file added, links file written by hand, stand-in signal daemon started |
+| U-35 | LOOPS AND WORKFLOWS | ran | 0 0 | transcripts/workflow-check.txt | `PASS: workflow: bots/review-chain.workflow.yaml parses as review-chain with 2 step(s)` | pbots wrapper, --repo and --skilled-tree added |
+| U-36 | LOOPS AND WORKFLOWS | ran | 0 | transcripts/intake-listen.txt | `bots: secret clickup-webhook stored (file)` | pbots wrapper, the listener ran on port 65263 and was ended by its pid |
+| U-37 | LOOPS AND WORKFLOWS | ran | 0 | transcripts/tunnel-up.txt | `(nothing printed)` | BOTS_INTAKE_URL set to http://127.0.0.1:65263, transcripts/tunnel-down.txt holds the same precheck with no listener at exit 1 |
+| U-38 | LOOPS AND WORKFLOWS | ran | 0 0 0 0 | transcripts/recipe-1.txt | `PASS: config: bots/config.json reads cleanly` | check wrapper, sbots for the schedule install and the enable, pbots for routines |
+| U-39 | LOOPS AND WORKFLOWS | ran | 0 4 0 | transcripts/recipe-1-end.txt | `[executor-audit] child stdout 10 bytes, not echoed` | pbots wrapper, report file made by hand, sbots for the schedule uninstall |
+| U-40 | LOOPS AND WORKFLOWS | ran | 0 0 0 0 | transcripts/recipe-2.txt | `[executor-audit] child stdout 10 bytes, not echoed` | pbots wrapper, --repo and --skilled-tree added |
+| U-41 | LOOPS AND WORKFLOWS | ran | 0 0 0 | transcripts/recipe-2-git.txt | `[executor-audit] child stdout 10 bytes, not echoed` | pbots wrapper, gitHookTrigger set in bots/config.json and a commit made first |
+| U-42 | LOOPS AND WORKFLOWS | ran | 5 0 0 0 | transcripts/recipe-3.txt | `[executor-audit] child stdout 64 bytes, not echoed` | pbots wrapper, STUB:park-edit line added, real item id in place of <item-id> |
+| U-43 | LOOPS AND WORKFLOWS | ran | 0 0 0 0 0 0 | transcripts/recipe-4.txt | `· writer · working…` | pbots wrapper, three-line stand-in executor, real item id in place of <item-id> |
+| U-44 | LOOPS AND WORKFLOWS | ran | 4 0 | transcripts/recipe-5.txt | `bots: writer refused before dispatch (precheck-failed): exit 1` | pbots wrapper, notes file made by hand |
+| U-45 | LOOPS AND WORKFLOWS | ran | 2 | transcripts/recipe-5-refused.txt | `bots: child-write-refused` | refbots wrapper, which sets SKILLED_BOT_RUN_ID=demo, --repo and --skilled-tree added |
+| U-46 | LOOPS AND WORKFLOWS | ran | 0 0 | transcripts/recipe-clickup.txt | `WROTE: /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.MxrRPYNHT7/checkout/bots/clickup-code-review/BOT.md` | the node binary named by absolute path, check wrapper for the second command |
+| U-47 | LOOPS AND WORKFLOWS | ran | 0 | transcripts/intake-drain.txt | `[executor-audit] child stdout 10 bytes, not echoed` | pbots wrapper, --repo and --skilled-tree added, the transcript also holds bots runs |
+| U-48 | LOOPS AND WORKFLOWS | ran | 0 0 | transcripts/workflow-check.txt | `PASS: workflow: bots/review-chain.workflow.yaml parses as review-chain with 2 step(s)` | pbots wrapper, --repo and --skilled-tree added |
+| U-49 | LOOPS AND WORKFLOWS | ran | 0 1 0 0 | transcripts/workflow-chain.txt | `bots: enqueued rq-62b8c65ce9f07299bbab3616c4ba735e` | pbots wrapper, the chain approved and both bots run once first |
+| U-50 | MEMORY, SKILLS AND SECRETS | ran | 0 0 | transcripts/user-memory.txt | `bots: entry 1 in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ukE1YCDAlX/state/memory/shared.md (1 of 60 entries, 99 of 3600 bytes)` | pbots wrapper, --repo and --skilled-tree added |
+| U-51 | MEMORY, SKILLS AND SECRETS | ran | 0 0 | transcripts/user-secret.txt | `bots: secret demo stored (file)` | pbots wrapper, VALUE set to not-a-real-secret |
+| U-52 | MEMORY, SKILLS AND SECRETS | ran | 0 0 | transcripts/user-skill.txt | `bots: proposal for skill digest written at proposals/20261202T172547Z-7fc57027` | pbots wrapper, real run id in place of <run-id> and <item-id> |

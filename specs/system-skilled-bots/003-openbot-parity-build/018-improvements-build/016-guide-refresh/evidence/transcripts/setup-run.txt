@@ -1,0 +1,14 @@
+# setup: the run is driven through a pty, and every question is answered no
+$ bots setup
+# ran: ttybots setup
+bots: bots/config.json will read:
+{
+  "identity": "local/bots-guide",
+  "stateRoot": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.yp9iv7rett/state",
+  "defaultIsolation": "worktree",
+  "skilledTree": "/Users/michelkerkmeester/worktrees/public/640-openbot-018-016-guide-refresh"
+}
+  write bots/config.json
+Type yes to run them: no
+bots: setup-waiting: config: setup-waiting
+exit=5
