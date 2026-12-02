@@ -127,7 +127,7 @@ function refuse(message) {
 function soakSeconds(raw) {
   if (raw === null) return 300;
   const value = Number(raw);
-  if (!Number.isInteger(value) || value < 20) refuse('--soak-seconds must be at least 20');
+  if (!Number.isInteger(value) || value < 120) refuse('--soak-seconds must be at least 120');
   return value;
 }
 
@@ -467,6 +467,7 @@ async function runOneShot(ctx) {
   const cwd = cwdFor(ctx.case.cwd, ctx.paths);
   const timeFile = join(ctx.paths.out, 'time.txt');
   const started = process.hrtime.bigint();
+  const deadline = Date.now() + ctx.case.timeoutMs;
   ctx.at = new Date().toISOString();
   const child = spawn('/usr/bin/time', ['-l', '-o', timeFile, ...argv], {
     cwd,
@@ -510,7 +511,7 @@ async function runOneShot(ctx) {
     result.wallMs = Number(process.hrtime.bigint() - started) / 1e6;
     result.exit = code;
     result.signal = signal;
-    await settleClose(ctx, closed);
+    await settleClose(ctx, closed, child, deadline);
     groupChecked = true;
     result.stdout = out.text;
     result.stderr = err.text;
@@ -538,8 +539,9 @@ const CLOSE_GRACE_MS = 2000;
 
 // A descendant can inherit the child's stdout and hold the pipe open after the
 // child is gone, so close is given a short grace, then the group check kills
-// whatever still holds the pipe, and only then is close awaited.
-async function settleClose(ctx, closed) {
+// whatever still holds the pipe. The wait after the group check ends when the
+// case's budget does, and a pipe still held then fails the run.
+async function settleClose(ctx, closed, child, deadline) {
   let timer = null;
   const grace = new Promise((done) => {
     timer = setTimeout(done, CLOSE_GRACE_MS);
@@ -547,7 +549,46 @@ async function settleClose(ctx, closed) {
   await Promise.race([closed, grace]);
   clearTimeout(timer);
   await checkGroup(ctx);
-  await closed;
+  let expiry = null;
+  const budget = new Promise((done) => {
+    expiry = setTimeout(() => done('expired'), Math.max(deadline - Date.now(), 0));
+  });
+  const outcome = await Promise.race([closed.then(() => 'closed'), budget]);
+  clearTimeout(expiry);
+  if (outcome === 'closed') return;
+  const holders = pipeHolders(child);
+  ctx.failure = 'leftover';
+  ctx.extras.pipeHeld = true;
+  ctx.extras.pipeHolders = holders;
+  killGroup(ctx.result.pgid);
+  for (const pid of holders) {
+    ctx.result.leftover.push(pid);
+    killPid(pid);
+  }
+  if (child.stdout) child.stdout.destroy();
+  if (child.stderr) child.stderr.destroy();
+}
+
+// The far end of a pipe is found by its address: lsof prints this end's peer
+// address, and the process that holds the far end carries it as its device.
+function pipeHolders(child) {
+  const fds = [child.stdout, child.stderr]
+    .map((stream) => (stream && stream._handle ? stream._handle.fd : -1))
+    .filter((fd) => Number.isInteger(fd) && fd >= 0);
+  if (fds.length === 0) return [];
+  const mine = spawnSync('lsof', ['-n', '-P', '-a', '-p', String(process.pid), '-d', fds.join(','), '-F', 'n'], {
+    encoding: 'utf8',
+  });
+  const peers = new Set([...(mine.stdout || '').matchAll(/^n->(0x[0-9a-f]+)$/gm)].map((match) => match[1]));
+  if (peers.size === 0) return [];
+  const all = spawnSync('lsof', ['-n', '-P', '-F', 'pd'], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  const holders = new Set();
+  let pid = null;
+  for (const line of (all.stdout || '').split('\n')) {
+    if (line.startsWith('p')) pid = Number(line.slice(1));
+    else if (line.startsWith('d') && peers.has(line.slice(1)) && pid !== process.pid) holders.add(pid);
+  }
+  return [...holders];
 }
 
 // One signal to the run's own group reaches the child and every descendant it
@@ -566,14 +607,21 @@ async function checkGroup(ctx) {
     leftover.push(...again);
   }
   result.leftover = leftover;
-  sweepRoot(ctx);
+  await sweepRoot(ctx);
   CURRENT.result = null;
 }
 
 // A child that left the group with its own session still carries the run's temp
 // root in its argv, so the root name finds it where the group check cannot.
-function sweepRoot(ctx) {
-  const strays = pgrepStrict(['-f', basename(ctx.paths.root)]);
+async function sweepRoot(ctx) {
+  const name = basename(ctx.paths.root);
+  const deadline = Date.now() + 2000;
+  let strays = pgrepStrict(['-f', name]);
+  // A process still shutting down gets the same 2 s the group check gives before it counts as a stray.
+  while (strays.length > 0 && Date.now() < deadline) {
+    await sleep(100);
+    strays = pgrepStrict(['-f', name]);
+  }
   ctx.extras.strays = strays;
   if (strays.length === 0) return;
   ctx.failure = 'leftover';
@@ -687,8 +735,10 @@ function hostSnapshot() {
 }
 
 // ── Section 5.4: kill rules ─────────────────────────────────────────────────
-// Every kill targets the run's own pid, the negative of the run's own group,
-// or a literal pid that pgrep printed for that group. Nothing else, ever.
+// Every kill targets the run's own pid or the negative of the run's own group.
+// A literal pid is killed only when pgrep printed it for that group, when its
+// argv carries the run's own temp root name or when it holds the run's own
+// stdout or stderr pipe. Nothing else, ever.
 
 // The negative pid is the run's own group, so one signal reaches the child and
 // every descendant it left behind. A null group is never signalled, because
@@ -813,7 +863,7 @@ function renderReport(opts) {
   }
   const title = opts.name === 'baseline' ? '# Baseline' : `# Report: ${opts.name}`;
   const intro =
-    'One row per case and metric. Median is the median over the good runs of that case, Runs counts those runs, Head is the commit measured and Load is the median one-minute load when each run started. Every run held the suite lock and ran in its own temp state root.';
+    'One row per case and metric. Median is the median over the good runs of that case, Runs counts those runs, Head is the commit measured and Load is the median one-minute load when each run started. Every run held the suite lock and ran in its own temp state root. idle-wakeups is the kernel\'s package-idle plus interrupt wake-ups per second, read with proc_pid_rusage, about two per timer tick. rss-slope is the least-squares slope of the RSS samples after the warm-up, the later of 30 s or the first quarter of the soak.';
   const out = [
     title,
     '',
@@ -1148,10 +1198,12 @@ function parseCpuTime(text) {
 }
 
 function readSample(pid) {
-  const result = spawnSync('ps', ['-o', 'rss=,%cpu=,time=', '-p', String(pid)], { encoding: 'utf8' });
+  const result = spawnSync('ps', ['-o', 'rss=,%cpu=,time=,stat=', '-p', String(pid)], { encoding: 'utf8' });
   if (result.status !== 0) return null;
   const fields = result.stdout.trim().split(/\s+/);
-  if (fields.length < 3) return null;
+  if (fields.length < 4) return null;
+  // A process that exited but is not yet reaped is a zombie, and ps prints it with rss 0 and time 0, so it counts as gone.
+  if (fields[3].startsWith('Z')) return null;
   const rssKb = Number(fields[0]);
   const cpuPct = Number(fields[1]);
   const cpuMs = parseCpuTime(fields[2]);
@@ -1242,10 +1294,20 @@ async function sampleSoak(ctx, opts, pid = ctx.result.pid) {
   const wakeupsEnd = readWakeups(pid);
   ctx.metrics['cpu-pct'] = round(median(samples.map((sample) => sample.cpuPct)), 2);
   ctx.metrics.rss = round(median(samples.map((sample) => sample.rssMb)), 1);
-  ctx.metrics['rss-slope'] = round(rssSlope(samples), 2);
+  // Start-up growth is not a leak, so the slope is fitted only after the later of 30 s or the first quarter of the soak.
+  const warmup = Math.max(30, opts.soakSeconds / 4);
+  const fitted = samples.filter((sample) => sample.seconds >= warmup);
+  if (fitted.length < 2) {
+    if (ctx.failure === null) ctx.failure = 'no-slope-window';
+    return;
+  }
+  ctx.metrics['rss-slope'] = round(rssSlope(fitted), 2);
   ctx.metrics['cpu-time'] = round(samples[samples.length - 1].cpuMs - samples[0].cpuMs, 0);
   ctx.extras.soakSeconds = opts.soakSeconds;
   ctx.extras.samples = samples.length;
+  ctx.extras.rssWarmupSeconds = warmup;
+  ctx.extras.rssFirst = round(samples[0].rssMb, 1);
+  ctx.extras.rssLast = round(samples[samples.length - 1].rssMb, 1);
   ctx.extras.wakeupsSource = 'proc_pid_rusage';
   ctx.extras.topIdleWakeups = idleWakeups(pid);
   const seconds = wakeupsStart === null || wakeupsEnd === null ? 0 : (wakeupsEnd.at - wakeupsStart.at) / 1000;
@@ -1459,6 +1521,7 @@ async function runScreenSoak(ctx, opts) {
 async function runScreenOneShot(ctx) {
   ctx.ptyDone = null;
   const started = process.hrtime.bigint();
+  const deadline = Date.now() + ctx.case.timeoutMs;
   const { child, closed, pty } = spawnPty(ctx);
   const budget = startBudget(ctx.case.timeoutMs, () => {
     if (ctx.result.exit !== null || ctx.result.signal !== null) return;
@@ -1471,7 +1534,7 @@ async function runScreenOneShot(ctx) {
     await Promise.race([exitPromise(child), closed]);
     budget.stop();
     ctx.result.wallMs = Number(process.hrtime.bigint() - started) / 1e6;
-    await settleClose(ctx, closed);
+    await settleClose(ctx, closed, child, deadline);
     groupChecked = true;
     ctx.result.stdout = ctx.streams.out.text;
     ctx.result.stderr = ctx.streams.err.text;
