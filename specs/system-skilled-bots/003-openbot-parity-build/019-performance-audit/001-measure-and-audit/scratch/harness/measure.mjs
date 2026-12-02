@@ -556,7 +556,7 @@ async function settleClose(ctx, closed, child, deadline) {
   const outcome = await Promise.race([closed.then(() => 'closed'), budget]);
   clearTimeout(expiry);
   if (outcome === 'closed') return;
-  const holders = pipeHolders(child);
+  const holders = pipeHolders(ctx, child);
   ctx.failure = 'leftover';
   ctx.extras.pipeHeld = true;
   ctx.extras.pipeHolders = holders;
@@ -571,17 +571,27 @@ async function settleClose(ctx, closed, child, deadline) {
 
 // The far end of a pipe is found by its address: lsof prints this end's peer
 // address, and the process that holds the far end carries it as its device.
-function pipeHolders(child) {
+function pipeHolders(ctx, child) {
   const fds = [child.stdout, child.stderr]
     .map((stream) => (stream && stream._handle ? stream._handle.fd : -1))
     .filter((fd) => Number.isInteger(fd) && fd >= 0);
   if (fds.length === 0) return [];
+  // A stalled lsof must not hold the lock, so each call gets 5 s and a timeout means no holder is known.
   const mine = spawnSync('lsof', ['-n', '-P', '-a', '-p', String(process.pid), '-d', fds.join(','), '-F', 'n'], {
     encoding: 'utf8',
+    timeout: 5000,
   });
+  if (mine.error !== undefined || mine.signal !== null) {
+    ctx.extras.lsof = 'lsof-timeout';
+    return [];
+  }
   const peers = new Set([...(mine.stdout || '').matchAll(/^n->(0x[0-9a-f]+)$/gm)].map((match) => match[1]));
   if (peers.size === 0) return [];
-  const all = spawnSync('lsof', ['-n', '-P', '-F', 'pd'], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  const all = spawnSync('lsof', ['-n', '-P', '-F', 'pd'], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 5000 });
+  if (all.error !== undefined || all.signal !== null) {
+    ctx.extras.lsof = 'lsof-timeout';
+    return [];
+  }
   const holders = new Set();
   let pid = null;
   for (const line of (all.stdout || '').split('\n')) {
@@ -855,15 +865,22 @@ function renderReport(opts) {
       if (groupCensored) censored = true;
       if (kase.id === 'chain-file') chainPrinted = true;
       const censoredPrefix = groupCensored ? '>= ' : '';
+      const medianCell = `${censoredPrefix}${formatNumber(median(kept.map((line) => line.value)))}`;
+      // One step in RSS can dominate a slope, so the row shows the first and last RSS that reveal it.
+      const rssSuffix =
+        metric.name === 'rss-slope' &&
+        kept.every((line) => [line.rssFirst, line.rssLast, line.rssWarmupSeconds].every((value) => Number.isFinite(value)))
+          ? ` (first ${formatNumber(median(kept.map((line) => line.rssFirst)))} MB, last ${formatNumber(median(kept.map((line) => line.rssLast)))} MB, warm-up ${formatNumber(median(kept.map((line) => line.rssWarmupSeconds)))} s)`
+          : '';
       const command = printableCommand(kase).replaceAll('|', '\\|');
       rows.push(
-        `| ${kase.id} | ${kase.surface} | ${metric.name} | ${censoredPrefix}${formatNumber(median(kept.map((line) => line.value)))} | ${metric.unit} | ${kept.length} | ${newest.head} | ${median(kept.map((line) => line.load)).toFixed(2)} | \`${command}\` |`,
+        `| ${kase.id} | ${kase.surface} | ${metric.name} | ${medianCell}${rssSuffix} | ${metric.unit} | ${kept.length} | ${newest.head} | ${median(kept.map((line) => line.load)).toFixed(2)} | \`${command}\` |`,
       );
     }
   }
   const title = opts.name === 'baseline' ? '# Baseline' : `# Report: ${opts.name}`;
   const intro =
-    'One row per case and metric. Median is the median over the good runs of that case, Runs counts those runs, Head is the commit measured and Load is the median one-minute load when each run started. Every run held the suite lock and ran in its own temp state root. idle-wakeups is the kernel\'s package-idle plus interrupt wake-ups per second, read with proc_pid_rusage, about two per timer tick. rss-slope is the least-squares slope of the RSS samples after the warm-up, the later of 30 s or the first quarter of the soak.';
+    'One row per case and metric. Median is the median over the good runs of that case, Runs counts those runs, Head is the commit measured and Load is the median one-minute load when each run started. Every run held the suite lock and ran in its own temp state root. idle-wakeups is the kernel\'s package-idle plus interrupt wake-ups per second, read with proc_pid_rusage, about two per timer tick. rss-slope is the least-squares slope of the RSS samples after the warm-up, the later of 30 s or the first quarter of the soak. A single RSS step inside that window dominates the slope, so each rss-slope median carries the median first and last RSS and the warm-up beside it.';
   const out = [
     title,
     '',

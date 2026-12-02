@@ -101,7 +101,7 @@ The harness is three files in `scratch/harness/`: `cases.json` holds sixteen cas
 | Screen start tab | The screen opens on Activity. Ready means its title reads `waiting - bots`, `ui-inbox-large` presses Alt+2 and waits for the first `perfq-` item and `ui-redraw` alternates down and up arrows on the Activity list | The screen writes each word with a cursor move before it, so only a single token is a reliable marker |
 | Queue setup | `queue-drain-10` runs `bots run manual-ok` once before it queues ten requests | A queued run uses only approved bytes. Without the manual run every request was quarantined `definition-unapproved` |
 | Secrets | The intake, Telegram, Slack and WhatsApp secrets are stored with `--store file` | The keychain store would be a host call |
-| Soak length | `--soak-seconds` defaults to 300 and refuses less than 120. `rss-slope` is fitted only over the samples after the warm-up, the later of 30 s or the first quarter of the soak, so at least 90 s remain for the fit. Each soak line records `rssWarmupSeconds`, `rssFirst` and `rssLast` | A fit from the ready line read start-up growth as a leak: a node process with a flat 53 MB read 34 to 50 MB/h over 120 s |
+| Soak length | `--soak-seconds` defaults to 300 and refuses less than 120. `rss-slope` is fitted only over the samples after the warm-up, the later of 30 s or the first quarter of the soak, so at least 90 s remain for the fit. Each soak line records `rssWarmupSeconds`, `rssFirst` and `rssLast` | A fit from the ready line read start-up growth as a leak: a node process at about 53 MB whose heap grows in steps read 34 to 50 MB/h over 120 s |
 
 ### Harness deviations
 
@@ -158,6 +158,7 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 
 1. **The Fable model id rests on a probe.** The `cli-claude-code` roster doc names `claude-fable-5-1`, while a probe on 2026-12-01 answered `OK` for `claude-fable-5-2` at `high`. T002 probes it again before the run.
 2. **No dry-run digest was recorded at plan time.** T013 records it right before the run.
+3. **The pipe wait can last a whole case budget.** When a process outside the run's group holds the child's stdout pipe, the harness waits for the pipe until the case's `timeoutMs` runs out, which is up to 30 minutes for `npm-suite` and `cargo-suite`, with the suite lock held. No baseline case starts such a process, so a long silent wait on a suite case points here.
 <!-- /ANCHOR:limitations -->
 
 ---
