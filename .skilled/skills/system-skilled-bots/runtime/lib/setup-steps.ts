@@ -159,6 +159,9 @@ function isScopeShape(scopes: Record<string, unknown>): boolean {
     if (!isObject(scope) || !isObject(scope.steps)) return false;
     return Object.values(scope.steps).every((entry) => {
       if (!isObject(entry)) return false;
+      // Every entry carries its undo, null or a kind, because --remove reads undo.kind on each step setup did.
+      if (!('undo' in entry)) return false;
+      if (entry.undo !== null && !(isObject(entry.undo) && typeof entry.undo.kind === 'string')) return false;
       if (entry.files === undefined) return true;
       if (!Array.isArray(entry.files)) return false;
       return entry.files.every(
@@ -176,9 +179,10 @@ function isScopeShape(scopes: Record<string, unknown>): boolean {
  * Read the setup record of one identity.
  *
  * A missing file is an empty record. A file that does not parse, whose
- * schemaVersion is not the current one, or whose scopes is not an object is a
- * refusal, so a damaged record is never read as empty and never replaced. A
- * read writes nothing.
+ * schemaVersion is not the current one, whose scopes is not an object, or whose
+ * scopes, steps, step entries, undo values or files lists do not have the
+ * record's shape is a refusal, so a damaged record is never read as empty and
+ * never replaced. A read writes nothing.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.

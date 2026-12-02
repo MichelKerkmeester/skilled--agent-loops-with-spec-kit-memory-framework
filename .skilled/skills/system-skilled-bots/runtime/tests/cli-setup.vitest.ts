@@ -10,13 +10,16 @@
 // reaches launchd or the network, or writes the real state root.
 
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 
+import { firstRunIdentity } from '../lib/first-run-setup.js';
+import { readRepoConfig } from '../lib/repo-config.js';
+import { setupFile, userStateRoot } from '../lib/state-root.js';
 import { BOTS_CLI } from './runner-support.js';
 import { cleanupTemp, isolatedEnv, tempDir, tempRepo } from './support.js';
 
@@ -366,6 +369,91 @@ describe('FS-09 the check document lists every step and names one next command',
     const doc = JSON.parse(checkStdout.text.trim()) as CheckDocument;
     expect(doc.next).toBeNull();
     for (const step of doc.steps) expect(['done', 'skipped', 'unavailable']).toContain(step.state);
+  }, 120_000);
+});
+
+describe('FS-09 a record entry with no undo is refused by name', () => {
+  // Each row is one CLI form and the exit it must reach, so a form that reads the record without
+  // refusing it fails here rather than in a run that rewrites the file.
+  const REFUSED: Array<[string[], boolean, number]> = [
+    [['setup', '--check'], false, 4],
+    [['setup'], true, 1],
+    [['setup', '--remove'], true, 1],
+  ];
+
+  it.each(REFUSED)('%j refuses the record by name and writes nothing', async (argv, tty, exit) => {
+    const world = setupWorld();
+    // The record path is the one the CLI resolves, so the damaged file lands where the verb reads it.
+    const config = readRepoConfig(world.checkout);
+    if (!config.ok) throw new Error(config.reason);
+    const stateRoot = userStateRoot(config.value, world.env);
+    const resolved = firstRunIdentity({ checkoutRoot: world.checkout, env: world.env });
+    if (!resolved.ok) throw new Error(resolved.reason);
+    const recordPath = setupFile(stateRoot, resolved.value.identity);
+    // An entry with no undo key is the shape a removal cannot read, so the reader refuses it by name.
+    mkdirSync(dirname(recordPath), { recursive: true });
+    writeFileSync(
+      recordPath,
+      '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null}}}}}',
+    );
+
+    const before = snapshot(world.checkout);
+    const stateBefore = snapshot(world.state);
+    const calls: string[] = [];
+    const jobs = {
+      installed: (id: string): boolean => {
+        calls.push(`installed ${id}`);
+        return false;
+      },
+      install: (id: string) => {
+        calls.push(`install ${id}`);
+        return { ok: true, value: null };
+      },
+      enable: (id: string) => {
+        calls.push(`enable ${id}`);
+        return { ok: true, value: null };
+      },
+      uninstall: (id: string) => {
+        calls.push(`uninstall ${id}`);
+        return { ok: true, value: null };
+      },
+    };
+    const host = {
+      env: { PATH: tempDir('bots-bin-'), HOME: tempDir('bots-home-') },
+      run: () => ({ status: 0, stdout: '', stderr: '' }),
+      now: () => new Date('2026-12-01T10:00:00Z'),
+      sleep: async () => {},
+      randomHex: (bytes: number) => '0'.repeat(bytes * 2),
+      fetch: async () => {
+        throw new Error('no network in tests');
+      },
+    };
+    const stdout = sink();
+    const stderr = sink();
+    // A refused record stops the run before the first question, so any question fails the case.
+    const readLine = (): string => {
+      throw new Error('setup asked a question');
+    };
+
+    const exitCode = await cli.runSetupVerb([...argv, '--repo', world.checkout, '--skilled-tree', world.tree], {
+      env: world.env,
+      stdout,
+      stderr,
+      tty,
+      readLine,
+      host,
+      jobs,
+      checker: () => ({ exitCode: 0, lines: [] }),
+    });
+
+    expect(exitCode).toBe(exit);
+    expect(stderr.text).toContain('setup-record-malformed');
+    // A reader that threw on the damaged entry would print its own message instead of the reason.
+    expect(stderr.text).not.toContain('Cannot read');
+    expect(calls).toEqual([]);
+    expect(snapshot(world.checkout)).toEqual(before);
+    // The record lives under the state root, so an unchanged state snapshot proves it was not rewritten.
+    expect(snapshot(world.state)).toEqual(stateBefore);
   }, 120_000);
 });
 

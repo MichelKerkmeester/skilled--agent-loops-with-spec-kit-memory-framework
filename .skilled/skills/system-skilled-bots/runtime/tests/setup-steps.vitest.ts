@@ -326,6 +326,9 @@ describe('CS-02 the setup record and resume', () => {
     '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"state":null}}}}',
     '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"state":{"files":"x"}}}}}',
     '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"state":{"files":[{"path":1,"sha256":"a"}]}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":"job"}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":{"id":"drain"}}}}}}',
   ])('refuses an inner shape it cannot read as malformed: %s', (text) => {
     const stateRoot = tempDir('bots-setup-');
     const path = setupFile(stateRoot, IDENTITY);
