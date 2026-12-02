@@ -976,6 +976,24 @@ describe('IO-31 a live standing grant answers a parked question', () => {
     }
   }, 700_000);
 
+  it('answers a question whose second word names the granted kind too', async () => {
+    // The one-kind rule counts kinds, not actions, so a second send word under a send grant is still one kind.
+    const world = botWorld();
+    const question = 'Send the report and mail the cheque to the vendor?';
+    const kind = classifyAction(question);
+    if (!kind.ok) throw new Error(kind.reason);
+    expect(kind.value).toBe('send');
+    const given = writeStandingGrant(world.stateRoot, IDENTITY, { botId: 'manual-ok', kind: 'send', grantedBy: 'ada', hours: 1 });
+    if (!given.ok) throw new Error(given.reason);
+
+    const outcome = await runBot(world.input('manual-ok', { buildCommand: speak(`[NEEDS-DECISION] ${question}\n`) }));
+    expect(outcome.kind).toBe('awaiting-decision');
+    if (outcome.kind !== 'awaiting-decision') throw new Error('expected a parked run');
+    const parked = readNeedsYouItem(world.stateRoot, IDENTITY, outcome.itemId);
+    if (!parked.ok) throw new Error(parked.reason);
+    expect(parked.value.answer).toMatchObject({ text: 'approve', by: 'ada', scope: 'once' });
+  }, 30_000);
+
   it('leaves a question open whose second declaration names another kind', async () => {
     const world = botWorld();
     const question = 'Pay the invoice [ACTION: pay] and [ACTION: delete] it';
