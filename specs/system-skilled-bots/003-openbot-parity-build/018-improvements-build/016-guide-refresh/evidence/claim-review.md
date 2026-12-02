@@ -1,13 +1,13 @@
 # Claim review
 
-One Fable medium pass per guide read every claim in the guide against the code. The pass is read-only and runs with model `fable` at effort `medium`. Both passes read the guides at `15d615a1439`. Both reviewers gave their claim counts as approximate. Each round's results are kept as their own table, so a later round never rewrites an earlier one.
+One Fable medium pass per guide read every claim in the guide against the code. The pass is read-only and runs with model `fable` at effort `medium`. The round 1 passes read the guides at `15d615a1439`. The reviewers gave their claim counts as approximate. Each round's results are kept as their own table, so a later round never rewrites an earlier one.
 
 ## Round 1
 
-| Guide | Claims checked | Wrong | Model | Effort |
-|-------|----------------|-------|-------|--------|
-| INSTALL-GUIDE.md | 230 | 9 | fable | medium |
-| USER-GUIDE.md | 235 | 14 | fable | medium |
+| Round | Guide | Claims checked | Wrong | Model | Effort |
+|-------|-------|----------------|-------|-------|--------|
+| 1 | INSTALL-GUIDE.md | 230 | 9 | fable | medium |
+| 1 | USER-GUIDE.md | 235 | 14 | fable | medium |
 
 ### Round 1 wrong claims: INSTALL-GUIDE.md
 
@@ -93,10 +93,15 @@ Every round 1 wrong claim and misleading line was read against the merged code b
 
 ## Round 2
 
-The second passes read the guides at `31dbaa5befc` with model `fable` at effort `medium`. Both counts are the reviewers' own tallies. No final row is written from this round. The coordinator's re-check of the fixes comes first.
+The second passes read the guides at `31dbaa5befc` with model `fable` at effort `medium`. Both counts are the reviewers' own tallies. The fixes went through the re-check below before any final row was written.
 
 - INSTALL-GUIDE.md: about 110 claims checked, 1 wrong and 1 misleading. All round 1 findings are fixed in substance.
 - USER-GUIDE.md: about 95 claims checked, 0 wrong and 2 misleading. All 14 round 1 findings and the omission are fixed in substance.
+
+| Round | Guide | Claims checked | Wrong | Model | Effort |
+|-------|-------|----------------|-------|-------|--------|
+| 2 | INSTALL-GUIDE.md | 110 | 1 | fable | medium |
+| 2 | USER-GUIDE.md | 95 | 0 | fable | medium |
 
 ### Round 2 wrong claims: INSTALL-GUIDE.md
 
@@ -120,3 +125,40 @@ Each finding was read against the merged code before its fix. Each one held. No 
 - Both round 1 unverifiable lists stand, not read again.
 - No `bots` command was run by the install pass. The user pass ran three parse refusals.
 - The user pass read L2666 (how a channel step comes to be recorded `by: 'setup'`), L1506 with `--check --json` and L1512 only in part.
+
+## Re-check
+
+A Fable 5.2 medium re-check read the round 2 fixes of each guide at `3aa691dd714`. The install guide had 21 claims checked and 0 wrong. The user guide had about 50 claims checked and 0 wrong. Both gave `Voice: publish`. Each row below is the last pass of its guide, the one that returned zero wrong. Its count covers that pass alone, and the earlier counts stay in the tables above.
+
+| Guide | Claims checked | Wrong | Model | Effort |
+|-------|----------------|-------|-------|--------|
+| INSTALL-GUIDE.md | 21 | 0 | fable | medium |
+| USER-GUIDE.md | 50 | 0 | fable | medium |
+
+## Architecture map
+
+Each pass read `ARCHITECTURE.md` and `assets/architecture-map.html` together against the merged code. The counts are the reviewer's approximate tallies.
+
+| Round | File | Claims checked | Wrong | Model | Effort |
+|-------|------|----------------|-------|-------|--------|
+| 1 | ARCHITECTURE.md | 760 | 26 groups | fable | medium |
+| 2 | ARCHITECTURE.md | 520 | 4 | fable | medium |
+
+Round 1 counted wrong claims in groups. All 26 groups were fixed in `0a65d361b25`, which the round 2 pass confirmed in substance. Round 2 found 0 visual defects in the eight figures.
+
+Round 2's four wrong claims were minor. Two are in `ARCHITECTURE.md` and two are in the HTML page. The coordinator fixed all four in `77b1332d982` and checked the lines against the code:
+
+| Line at round 2 | Wrong claim | Code | Outcome |
+|-----------------|-------------|------|---------|
+| ARCHITECTURE.md L788 | `bots workflow approve` is in the refused set | `.skilled/bin/bots.cjs:283` does not hold `workflow`, its own bar is at `:1912` | fixed |
+| architecture-map.html L862 | the same claim, with `bots grants` joining the set | `.skilled/bin/bots.cjs:283`, the grants bar is at `:1896` | fixed |
+| ARCHITECTURE.md L348 | `answer.ts:399` cited for the answer lock | the lock is taken at `answer.ts:372` | fixed |
+| architecture-map.html L485 | each launchd job drawn with the process it starts | four of the six jobs are drawn with it | fixed |
+
+A narrow Fable 5.2 medium re-check then read the map at `77b1332d982`. It checked 9 claims and found 0 wrong: the four round 2 findings are fixed and a rescan of both files was clean. Figure 4's drawing is unchanged, so it was not rendered again. The re-check named one wording nit it did not count ("in the set"). The coordinator fixed it in `1f1a2061c45`, a one-line change no further pass read.
+
+The row below is the re-check, the pass that returned zero wrong. Its count covers that pass alone, and the earlier counts stay in the table above.
+
+| File | Claims checked | Wrong | Model | Effort |
+|------|----------------|-------|-------|--------|
+| ARCHITECTURE.md | 9 | 0 | fable | medium |

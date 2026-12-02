@@ -35,7 +35,7 @@
       "summary"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -54,9 +54,9 @@
       "scratch/runs/user-8.sh",
       "scratch/runs/fixes-user.sh",
       "evidence/voice.md",
+      "evidence/claim-review.md",
       "scratch/delta-user-4-5.md",
-      "scratch/delta-user-7.md",
-      "scratch/delta-user-9-11.md"
+      "scratch/delta-user-7.md"
     ],
     "entities": [
       {
@@ -162,6 +162,12 @@
         "source": "derived"
       },
       {
+        "name": "claim-review.md",
+        "kind": "doc",
+        "path": "evidence/claim-review.md",
+        "source": "derived"
+      },
+      {
         "name": "delta-user-4-5.md",
         "kind": "doc",
         "path": "scratch/delta-user-4-5.md",
@@ -171,12 +177,6 @@
         "name": "delta-user-7.md",
         "kind": "doc",
         "path": "scratch/delta-user-7.md",
-        "source": "derived"
-      },
-      {
-        "name": "delta-user-9-11.md",
-        "kind": "doc",
-        "path": "scratch/delta-user-9-11.md",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Both guides must describe what 018 built, and today they do not",
     "created_at": "2026-11-29T18:41:11Z",
-    "last_save_at": "2026-12-02T20:00:39.213Z",
+    "last_save_at": "2026-12-02T20:08:13.005Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:90f0c3041fa8227f2a3ac3afec3de570f80c99dea8b4ed20912b662553aa1c46",
+    "source_fingerprint": "sha256:402bb6a5baa476d997ca0900a40314c0adbed307c629c5513a643bffaa96f36d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "9080ac6e97d2c273bd4bdab754e2f5b01b2474ed68ffbff88975a11d63ebb839",
-      "plan.md": "a788552efc1a4d65a933c55abce003cfca4b5b7ee46ff1c66f47b16dbce7d876",
-      "tasks.md": "a01e852ec63a23ee7c1109e717f111f24a8e871315527d64a0ec645cdd1cf4cb",
-      "implementation-summary.md": "7cb931d3a301458a471c4a7c895e8d69d25e43ec7dce6c717a25310754fa546a"
+      "spec.md": "440322219c058aa5d3584ddabbf990fddf8ddcc46e9df3debe3a9654c1771985",
+      "plan.md": "20d87ca7fde4c3883195365834d1811eb0dabf719f106a37c44c55629a2ce619",
+      "tasks.md": "64ab92ced21ffa87268468c8030ee5f7a4ccc67209e2f054d343edc91bbd196d",
+      "implementation-summary.md": "0ad9ef865d00ae829d03162daf87b5738be97109199e29076ce9e7171783f64b"
     },
     "last_active_at": null
   }

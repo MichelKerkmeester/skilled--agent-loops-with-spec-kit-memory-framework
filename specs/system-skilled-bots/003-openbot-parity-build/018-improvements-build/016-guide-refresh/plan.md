@@ -6,7 +6,7 @@ trigger_phrases:
 importance_tier: "normal"
 contextType: "general"
 packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh"
-last_updated_by: "018-plan-writer"
+last_updated_by: "018-016-orchestrator"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: plan-core | v2.4 -->
 # Implementation Plan: Phase 16: guide-refresh
@@ -37,19 +37,19 @@ Both guides describe what 018 built. The install guide keeps its ten H2 sections
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
-- [ ] The Measured Behavior checks in spec.md have been re-run on the merged code and still show the gap
-- [ ] `Base: <sha>` is written in implementation-summary.md
+- [x] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [x] The Measured Behavior checks in spec.md have been re-run on the merged code and still show the gap
+- [x] `Base: <sha>` is written in implementation-summary.md
 
 ### Definition of Done
-- [ ] Both guides pass their class, the install guide passes the contract test, and the section counts stay at ten and twelve
-- [ ] Neither guide holds a hard voice blocker, and the voice evidence records two publish rows
-- [ ] Every built surface is named in a guide
-- [ ] Every `bash` block has a row in the example runs, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript
-- [ ] The Fable medium pass records zero wrong claims for each guide
-- [ ] Every inventory verdict matches its results row
-- [ ] Strict validation passes and no acceptance row reads `Unmet`
-- [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
+- [x] Both guides pass their class, the install guide passes the contract test, and the section counts stay at ten and twelve
+- [x] Neither guide holds a hard voice blocker, and the voice evidence records two publish rows
+- [x] Every built surface is named in a guide
+- [x] Every `bash` block has a row in the example runs, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript
+- [x] The Fable medium pass records zero wrong claims for each guide
+- [x] Every inventory verdict matches its results row
+- [x] Strict validation passes and no acceptance row reads `Unmet`
+- [x] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
 ---

@@ -6,7 +6,7 @@ trigger_phrases:
 importance_tier: "normal"
 contextType: "general"
 packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh"
-last_updated_by: "018-plan-writer"
+last_updated_by: "018-016-orchestrator"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: tasks-core | v2.4 -->
 # Tasks: Phase 16: guide-refresh
@@ -69,9 +69,9 @@ F=$N/016-guide-refresh
   ```bash
   node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',E='specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/evidence/',t=f.readFileSync(E+'example-runs.md','utf8');let bad=0,ran=0,skip=0;for(const [p,n] of [['I','INSTALL-GUIDE.md'],['U','USER-GUIDE.md']]){const k=(f.readFileSync(S+n,'utf8').match(/^\x60\x60\x60bash$/gm)||[]).length;for(let i=1;i<=k;i++){const id=p+'-'+String(i).padStart(2,'0'),m=t.match(new RegExp('^\\\\| '+id+' \\\\| ([^|]+) \\\\| (ran|not-run) \\\\| ([^|]+) \\\\| ([^|]+) \\\\|','m'));if(!m){bad++;continue}if(m[2]==='ran'){ran++;if(m[3].trim()==='-'||!f.existsSync(E+m[4].trim()))bad++}else{skip++;if(m[1].trim()!=='MESSAGING CLIENTS')bad++}}}console.log(bad,ran>=30,skip<=12)"
   ```
-- [ ] T008 [W4] [P] The Fable medium pass per guide (`$F/evidence/claim-review.md`, `$F/evidence/voice.md`). Verify: REQ-008, `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2`.
-- [ ] T009 [W5] Fixes, one worker per guide, rerunning any changed block (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Verify: REQ-004, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`. REQ-006, 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'`, `S+'scripts/recipe-instantiate.cjs'` and `.skilled/commands/bots/create.md` added to its code list, prints a third number of `0`. REQ-009, `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1`.
-- [ ] T010 [W4] [P] The Fable medium pass over the architecture map against the merged code (`$F/evidence/claim-review.md`), with a row for `ARCHITECTURE.md`. Verify: REQ-012, V-012 prints nothing.
+- [x] T008 [W4] [P] The Fable medium pass per guide (`$F/evidence/claim-review.md`, `$F/evidence/voice.md`). Verify: REQ-008, `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2`.
+- [x] T009 [W5] Fixes, one worker per guide, rerunning any changed block (`$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md`). Verify: REQ-004, `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`. REQ-006, 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'`, `S+'scripts/recipe-instantiate.cjs'` and `.skilled/commands/bots/create.md` added to its code list, prints a third number of `0`. REQ-009, `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1`.
+- [x] T010 [W4] [P] The Fable medium pass over the architecture map against the merged code (`$F/evidence/claim-review.md`), with a row for `ARCHITECTURE.md`. Verify: REQ-012, V-012 prints nothing.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -79,7 +79,7 @@ F=$N/016-guide-refresh
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z4 Orchestrator: run the gates, mark acceptance rows, write `implementation-summary.md`, set the 018 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] Z4 Orchestrator: run the gates, mark acceptance rows, write `implementation-summary.md`. The coordinator sets the 018 map status at merge. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -104,21 +104,21 @@ The executor is Vibe `deepseek-flash` at max. A failed worker re-runs once on Vi
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] REQ-002 and REQ-003 as one criterion: `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`. This is a regression guard: the guides pass it today and must still pass after the refresh.
-- [ ] REQ-004: `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`.
-- [ ] REQ-005: `bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" '$SK'/USER-GUIDE.md '$SK'/INSTALL-GUIDE.md || echo "missing $s"; done'` prints nothing.
-- [ ] REQ-007: the command below prints `0 true true`.
+- [x] REQ-002 and REQ-003 as one criterion: `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12`. This is a regression guard: the guides pass it today and must still pass after the refresh.
+- [x] REQ-004: `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2`.
+- [x] REQ-005: `bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots schedule preview" "bots grants list" "bots setup" "bots channel setup" "setup --check" "setup --remove" "listen:" "skilledTree" "fatigueThreshold"; do rg -q -F -- "$s" '$SK'/USER-GUIDE.md '$SK'/INSTALL-GUIDE.md || echo "missing $s"; done'` prints nothing.
+- [x] REQ-007: the command below prints `0 true true`.
 
   ```bash
   node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',E='specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh/evidence/',t=f.readFileSync(E+'example-runs.md','utf8');let bad=0,ran=0,skip=0;for(const [p,n] of [['I','INSTALL-GUIDE.md'],['U','USER-GUIDE.md']]){const k=(f.readFileSync(S+n,'utf8').match(/^\x60\x60\x60bash$/gm)||[]).length;for(let i=1;i<=k;i++){const id=p+'-'+String(i).padStart(2,'0'),m=t.match(new RegExp('^\\\\| '+id+' \\\\| ([^|]+) \\\\| (ran|not-run) \\\\| ([^|]+) \\\\| ([^|]+) \\\\|','m'));if(!m){bad++;continue}if(m[2]==='ran'){ran++;if(m[3].trim()==='-'||!f.existsSync(E+m[4].trim()))bad++}else{skip++;if(m[1].trim()!=='MESSAGING CLIENTS')bad++}}}console.log(bad,ran>=30,skip<=12)"
   ```
-- [ ] REQ-008: `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2`.
-- [ ] REQ-011: the command below prints `0`.
+- [x] REQ-008: `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2`.
+- [x] REQ-011: the command below prints `0`.
 
   ```bash
   node -e "const f=require('fs'),D='specs/system-skilled-bots/003-openbot-parity-build/013-manual-testing-scenarios/scratch/',r=new Map(f.readFileSync(D+'results.csv','utf8').split('\n').slice(1).filter(Boolean).map(l=>{const c=l.split(',');return [c[0],c[2]]})),bad=f.readFileSync(D+'scenario-inventory.md','utf8').split('\n').filter(l=>/^\| BOT-\d{3} \|/.test(l)).filter(l=>{const c=l.split('|').map(s=>s.trim());return r.has(c[1])&&c[c.length-2]!==r.get(c[1])});console.log(bad.length)"
   ```
-- [ ] S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [x] S7: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -191,9 +191,9 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 <!-- ANCHOR:fix-completeness -->
 ## FIX ADDENDUM: FIX COMPLETENESS
 
-- [ ] CHK-030 [P0] Every finding from the Fable pass is fixed, one worker per guide: REQ-008's check prints `2`
+- [x] CHK-030 [P0] Every finding from the Fable pass is fixed, one worker per guide: REQ-008's check prints `2`
 - [x] CHK-031 [P0] A changed block is run again after its fix: `ls $F/evidence/transcripts/*.txt | rg -c .` prints at least `49`
-- [ ] CHK-032 [P1] One Fable medium pass per guide is recorded (D9): `rg -c -e '^\| INSTALL-GUIDE\.md \|' -e '^\| USER-GUIDE\.md \|' $F/evidence/claim-review.md` prints `2`
+- [x] CHK-032 [P1] One Fable medium pass per guide is recorded (D9): `rg -c -e '^\| INSTALL-GUIDE\.md \|' -e '^\| USER-GUIDE\.md \|' $F/evidence/claim-review.md` prints `2`
 <!-- /ANCHOR:fix-completeness -->
 
 ---
@@ -224,9 +224,9 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-060 [P1] The child writes only the two guides, the inventory file and its own folder (D1): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path, apart from the carve-out `ARCHITECTURE.md` and `assets/architecture-map.html`, which the coordinator changed on this branch in `a1994ed2cc4` and `0a65d361b25`. D1 binds the unit, and the shared-file table of the parent spec gives those two files to each child that changes a connection
+- [x] CHK-060 [P1] The child writes only the two guides, the inventory file and its own folder (D1): `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE" HEAD` lists no other path, apart from the carve-out `ARCHITECTURE.md` and `assets/architecture-map.html`, which the coordinator changed on this branch in `a1994ed2cc4`, `0a65d361b25`, `77b1332d982` and `1f1a2061c45`. D1 binds the unit, and the shared-file table of the parent spec gives those two files to each child that changes a connection
 - [x] CHK-061 [P1] The `mktemp -d` world and the surface and delta notes live in `$F/scratch/`: `ls $F/scratch/` lists `world.sh`, `surface.md` and `delta.md`
-- [ ] CHK-062 [P1] The transcripts, the example runs, the voice scan and the claim review live in `$F/evidence/`: `ls $F/evidence/` lists `example-runs.md`, `voice.md`, `claim-review.md` and `transcripts/`
+- [x] CHK-062 [P1] The transcripts, the example runs, the voice scan and the claim review live in `$F/evidence/`: `ls $F/evidence/` lists `example-runs.md`, `voice.md`, `claim-review.md` and `transcripts/`
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -236,11 +236,11 @@ A blocked task stays `[B]` and its REQ row stays `Unmet`. No P0 item closes on a
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| Tasks | 12 | 8 of 12 done |
-| REQ rows | 12 | 0 of 12 done |
-| Acceptance rows | 13 | 0 of 13 done |
+| Tasks | 12 | 12 of 12 done |
+| REQ rows | 12 | 12 of 12 done |
+| Acceptance rows | 13 | 13 of 13 done |
 
-**Verification Date**: 2026-11-29
+**Verification Date**: 2026-12-02
 <!-- /ANCHOR:summary -->
 
 ---

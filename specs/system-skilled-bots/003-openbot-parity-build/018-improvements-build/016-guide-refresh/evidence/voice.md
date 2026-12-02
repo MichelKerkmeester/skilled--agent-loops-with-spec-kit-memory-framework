@@ -13,7 +13,7 @@ Both round 1 reports hold claim findings only. Neither names a voice finding and
 
 ## Round 2
 
-Both round 2 passes gave the verdict `revise`. The scan numbers are those of the guides after the round 2 fixes. The final verdict rows are written after the coordinator's re-check.
+Both round 2 passes gave the verdict `revise`. The scan numbers are those of the guides after the round 2 fixes. The re-check verdicts are below.
 
 | Guide | Lines | Hard blockers | Deductions | Verdict |
 |-------|-------|---------------|------------|---------|
@@ -31,3 +31,12 @@ The reviewers did not read every candidate, so both guides were scanned by scrip
 ### Ruling on `Documented, not run here.`
 
 The sentence stays everywhere it stands in both guides. The goal's D5 states it word for word as the reading of a provider-bound step, so it is the guide's required wording and not a voice fault.
+
+## Re-check
+
+The Fable 5.2 medium re-check of each guide at `3aa691dd714` gave the verdict `publish`. The scan numbers are those of the guides at that commit.
+
+| Guide | Lines | Hard blockers | Deductions | Verdict |
+|-------|-------|---------------|------------|---------|
+| INSTALL-GUIDE.md | 681 | 0 | 5 | publish |
+| USER-GUIDE.md | 2688 | 0 | 28 | publish |
