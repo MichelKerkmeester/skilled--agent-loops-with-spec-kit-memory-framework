@@ -89,6 +89,8 @@ export interface BotDefinition {
   enabled: boolean;
   /** Whether the shared memory file and the bot's own reach its prompt. Absent reads as true. */
   memory: boolean;
+  /** Whether a cron bot is handed the value of the last `[CURSOR] <value>` line its last completed run printed. Absent reads as false. */
+  cursor: boolean;
   /** The skill folders whose SKILL.md this bot's prompt carries, in list order. Absent reads as none. */
   skills: string[];
   delivery: Delivery;
@@ -133,6 +135,7 @@ const FRONTMATTER_KEYS = new Set([
   'budget',
   'enabled',
   'memory',
+  'cursor',
   'delivery',
   'isolation',
   'sandbox',
@@ -311,7 +314,7 @@ function parseApps(raw: unknown): Result<string[] | null> {
  * Parse BOT.md text into a definition with its defaults filled.
  *
  * @param text - The whole file.
- * @returns The definition, or a refusal such as `missing-id`, `missing-trigger`, `routine-trigger-conflict`, `skills-name-invalid`, `skills-duplicate` or `empty-body`, or one the routine block names itself.
+ * @returns The definition, or a refusal such as `missing-id`, `missing-trigger`, `routine-trigger-conflict`, `skills-name-invalid`, `skills-duplicate`, `cursor-invalid`, `cursor-needs-cron` or `empty-body`, or one the routine block names itself.
  */
 export function parseDefinition(text: string): Result<BotDefinition> {
   const match = FRONTMATTER.exec(text);
@@ -370,6 +373,13 @@ export function parseDefinition(text: string): Result<BotDefinition> {
   if (raw.memory !== undefined && typeof raw.memory !== 'boolean') {
     return { ok: false, reason: 'memory-invalid', detail: 'expected true or false' };
   }
+  if (raw.cursor !== undefined && typeof raw.cursor !== 'boolean') {
+    return { ok: false, reason: 'cursor-invalid', detail: 'expected true or false' };
+  }
+  // A cursor marks where the last poll stopped, and only a cron fire comes back to read it.
+  if (raw.cursor === true && trigger.value.kind !== 'cron') {
+    return { ok: false, reason: 'cursor-needs-cron', detail: 'a cursor is handed only to a bot whose trigger is a cron start' };
+  }
   if (raw.isolation !== undefined && !ISOLATION_VALUES.includes(raw.isolation as Isolation)) {
     return { ok: false, reason: 'isolation-invalid', detail: `expected one of ${ISOLATION_VALUES.join(', ')}` };
   }
@@ -407,6 +417,7 @@ export function parseDefinition(text: string): Result<BotDefinition> {
       budget: budget.value,
       enabled: raw.enabled === undefined ? true : raw.enabled,
       memory: raw.memory ?? true,
+      cursor: raw.cursor === true,
       skills: skills.value,
       delivery: resolvedDelivery,
       posture: {

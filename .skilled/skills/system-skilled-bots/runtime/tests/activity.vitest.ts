@@ -659,5 +659,10 @@ describe('bots activity', () => {
     const intervalNoneState = tempDir('bots-state-');
     writeInstall(intervalNoneState, IDENTITY, { botId: 'tick', agent: 'bot', schedule: { expression: '* * * * *', scheduleIndex: 0 }, hold: null, operator: 'ada', fullAccess: false });
     expect(groupOf(activityOf(intervalNoneState, describeStub), 'scheduled').rows.map((row) => row.at)).toEqual(['2026-11-25T21:15:04.000Z']);
+
+    // l. Two cron starts fire on their merged slots.
+    const mergedState = tempDir('bots-state-');
+    writeInstall(mergedState, IDENTITY, { botId: 'digest', agent: 'bot', schedule: { expression: '0 9 * * *', expressions: ['0 9 * * *', '30 22 * * *'], scheduleIndex: 0 }, hold: null, operator: 'ada', fullAccess: false });
+    expect(groupOf(activityOf(mergedState, describeStub), 'scheduled').rows.map((row) => row.at)).toEqual(['2026-11-25T22:30:00.000Z']);
   });
 });

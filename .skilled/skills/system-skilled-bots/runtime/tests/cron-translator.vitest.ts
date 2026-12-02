@@ -15,7 +15,9 @@ import {
   formatSlot,
   parseCron,
   previewCron,
+  previewCronStarts,
   translateCron,
+  translateCronStarts,
 } from '../lib/cron-translator.js';
 import { nextSlots } from '../lib/slot-lister.js';
 
@@ -213,5 +215,66 @@ describe('IO-18 schedule preview', () => {
     if (!preview.ok) throw new Error(`0 9 * * 1-5 refused: ${preview.reason}`);
 
     expect(preview.value.slots.map(formatSlot)).toEqual(['2026-12-02 Wed 09:00']);
+  });
+});
+
+describe('IO-37 several cron starts merge into one schedule', () => {
+  it('returns one start unchanged', () => {
+    expect(translateCronStarts(['0 9 * * *'])).toEqual(translateCron('0 9 * * *'));
+  });
+
+  it('concatenates the entries of two starts in start order', () => {
+    expect(translateCronStarts(['0 9 * * *', '30 17 * * 1-5'])).toEqual({
+      ok: true,
+      value: { kind: 'calendar', entries: [...entries('0 9 * * *'), ...entries('30 17 * * 1-5')] },
+    });
+  });
+
+  it('keeps equal entries once across the starts', () => {
+    const merged = translateCronStarts(['0 9 * * *', '0 9 * * *']);
+    if (!merged.ok) throw new Error(`two equal starts refused: ${merged.reason}`);
+    if (merged.value.kind !== 'calendar') throw new Error('two equal starts are not a calendar translation');
+    expect(merged.value.entries).toHaveLength(1);
+  });
+
+  it('lets an every-minute start cover the others', () => {
+    expect(translateCronStarts(['* * * * *', '0 9 * * *'])).toEqual({
+      ok: true,
+      value: { kind: 'interval', startInterval: 60 },
+    });
+  });
+
+  it('refuses a merged list past the cap while each start fits', () => {
+    expect(entries('0,5,10,15,20,25,30,35,40,45,50,55 0-9 * * *')).toHaveLength(120);
+    expect(entries('1 0-9 * * *')).toHaveLength(10);
+    expect(translateCronStarts(['0,5,10,15,20,25,30,35,40,45,50,55 0-9 * * *', '1 0-9 * * *']))
+      .toMatchObject({ ok: false, reason: 'cron-over-cap' });
+  });
+
+  it('names the start that refused', () => {
+    const refused = translateCronStarts(['0 9 * * *', '@reboot']);
+    expect(refused).toMatchObject({ ok: false, reason: 'cron-reboot' });
+    const detail = refused.ok ? '' : refused.detail ?? '';
+    expect(detail.startsWith('starts[1]: ')).toBe(true);
+  });
+
+  it('refuses an empty list', () => {
+    expect(translateCronStarts([])).toMatchObject({ ok: false, reason: 'cron-empty' });
+  });
+
+  it('previews the merged slots of two starts in time order', () => {
+    const after = new Date(2026, 11, 1, 8, 0);
+    const preview = previewCronStarts(['0 9 * * *', '30 7 * * *'], after, 4);
+    if (!preview.ok) throw new Error(`two starts refused: ${preview.reason}`);
+    expect(preview.value.expression).toBe('0 9 * * * and 30 7 * * *');
+    expect(preview.value.slots.map(formatSlot)).toEqual([
+      '2026-12-01 Tue 09:00',
+      '2026-12-02 Wed 07:30',
+      '2026-12-02 Wed 09:00',
+      '2026-12-03 Thu 07:30',
+    ]);
+
+    expect(previewCronStarts(['0 9 * * *'], after, 1)).toEqual(previewCron('0 9 * * *', after, 1));
+    expect(previewCronStarts(['0 9 * * *', '@reboot'])).toMatchObject({ ok: false, reason: 'cron-reboot' });
   });
 });

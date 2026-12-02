@@ -605,6 +605,22 @@ describe('IO-18 schedule preview', () => {
   }, 60_000);
 });
 
+describe('IO-37 schedule preview of several cron starts', () => {
+  it('lists the merged slots of both starts in time order', () => {
+    const world = botWorld();
+    writeBot(world, 'twice', ['---', 'id: twice', 'routine:', '  what: the digest', '  starts:', '    - {kind: cron, expression: "0 18 * * *"}', '    - {kind: cron, expression: "0 9 * * *"}', '  does: tell', 'runtime: {kind: cli-codex}', 'isolation: shared', '---', 'Write the digest.', ''].join('\n'));
+
+    const preview = runCli(world, ['schedule', 'preview', 'twice']);
+    expect(preview.status).toBe(0);
+    const lines = preview.stdout.trimEnd().split('\n');
+    expect(lines[0]?.startsWith('bots: twice fires daily 18:00 and daily 09:00 (0 18 * * * and 0 9 * * *) in ')).toBe(true);
+    const times = lines.slice(1, 6).map((line) => line.slice(-5));
+    expect(times).toHaveLength(5);
+    expect(new Set(times)).toEqual(new Set(['09:00', '18:00']));
+    expect(lines.slice(1, 6).map((line) => line.trim())).toEqual([...lines.slice(1, 6).map((line) => line.trim())].sort());
+  }, 60_000);
+});
+
 /** The grant the runtime writes on a fatigue item, so a test item matches what a stopped run leaves. */
 function fatigueGrant(): NeedsYouGrant {
   const classified = classifyAction(FATIGUE_QUESTION);

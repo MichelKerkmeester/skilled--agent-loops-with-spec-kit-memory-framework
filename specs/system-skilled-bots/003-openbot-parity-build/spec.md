@@ -447,7 +447,7 @@ The wave order is the owner order. A unit holds every shared file it writes from
 
 | File | Owners in wave order | Note |
 |------|----------------------|------|
-| `.skilled/bin/bots.cjs` | 018.002 (W21) > 018.003 (one flag) > 018.006 > 018.004 > 018.007 > 018.008 > 018.018 > 018.009 > 018.010 > 018.011 > 018.012 > 018.013 > 018.019 | The surface order. 018.001, 018.005, 018.014, 018.015, 018.016 and 018.017 never write it |
+| `.skilled/bin/bots.cjs` | 018.002 (W21) > 018.003 (one flag) > 018.006 > 018.004 > 018.007 > 018.008 > 018.018 > 018.009 > 018.010 > 018.011 > 018.012 > 018.013 > 018.014 > 018.019 | The surface order. 018.001, 018.005, 018.015, 018.016 and 018.017 never write it |
 | `runtime/lib/runner.ts` | 018.002 > 018.004 > 018.008 > 018.013 > 018.014 | 018.013's child spec names it |
 | `runtime/lib/installer.ts` | 018.002 > 018.007 > 018.018 > 018.010 > 018.011 > 018.014 | One job kind per owner. 018.010's child spec names it |
 | `runtime/lib/repo-config.ts` | 018.002 > 018.004 > 018.010 | One key per owner |

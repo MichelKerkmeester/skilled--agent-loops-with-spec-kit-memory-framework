@@ -5,6 +5,7 @@ routine:
   starts:
     - {kind: cron, expression: "15 */6 * * *"}
     - {kind: cron, expression: "0 9 * * *"}
+    - {kind: manual}
   does: tell
   until: the digest is sent
 runtime: {kind: cli-codex}

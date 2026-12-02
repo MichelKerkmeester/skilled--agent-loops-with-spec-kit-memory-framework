@@ -96,10 +96,18 @@ export function parseRoutine(raw: unknown, parseTrigger: TriggerParser): Result<
     starts.push(parsed.value);
   }
 
-  if (starts.length > 1) {
-    const detail = `routine.starts holds ${starts.length} entries; one start is supported`;
-    const cronCount = starts.filter((start) => start.kind === 'cron').length;
-    if (cronCount >= 2) return { ok: false, reason: 'routine-starts-multiple-cron', detail };
+  // Cron starts merge into one schedule, and one cron start may sit beside one event start: that cron is when the intake polls the event's provider, and the event stays the trigger.
+  const cronCount = starts.filter((start) => start.kind === 'cron').length;
+  const allCron = cronCount === starts.length;
+  const cronBesideEvent = starts.length === 2
+    && cronCount === 1
+    && starts.filter((start) => start.kind === 'event').length === 1;
+
+  if (starts.length > 1 && !allCron && !cronBesideEvent) {
+    if (cronCount >= 2) {
+      return { ok: false, reason: 'routine-starts-multiple-cron', detail: `routine.starts holds ${starts.length} entries; several cron starts take no other start beside them` };
+    }
+    const detail = `routine.starts holds ${starts.length} entries; a routine takes one start, cron starts only or one cron start beside one event start`;
     if (cronCount === 1 && starts[0]?.kind !== 'cron') {
       return { ok: false, reason: 'routine-starts-cron-not-first', detail };
     }
@@ -156,15 +164,32 @@ export function parseRoutine(raw: unknown, parseTrigger: TriggerParser): Result<
 // ───────────────────────────────────────────────────────────────────
 
 /**
- * Render the routine's trigger. The first start is the only source of the
- * trigger the installer, slot accounting and status read, so the list shape
- * never reaches them.
+ * Render the routine's trigger. An event start is the trigger whenever the
+ * routine holds one, because a cron start beside it schedules the intake's
+ * poll and never runs the bot by itself. Otherwise the first start is the
+ * trigger. Either way the list shape never reaches the installer, slot
+ * accounting and status.
  *
- * @param routine - The routine whose first start is the trigger.
- * @returns The first start, which `parseRoutine` guarantees exists.
+ * @param routine - The routine whose event start, or else first start, is the trigger.
+ * @returns The event start when there is one, otherwise the first start, which `parseRoutine` guarantees exists.
  */
 export function renderTrigger(routine: Pick<Routine, 'starts'>): Trigger {
-  return routine.starts[0] as Trigger;
+  return routine.starts.find((start) => start.kind === 'event') ?? (routine.starts[0] as Trigger);
+}
+
+/**
+ * The cron expressions a definition schedules, in start order. A routine
+ * gives every cron start it holds, a cron start beside an event start
+ * included, and a bot with no routine gives its cron trigger's one
+ * expression. Any other bot schedules nothing.
+ *
+ * @param routine - The routine block, or null for a bot that declares its trigger itself.
+ * @param trigger - The rendered trigger.
+ * @returns The expressions, empty when nothing is scheduled.
+ */
+export function cronExpressions(routine: Pick<Routine, 'starts'> | null, trigger: Trigger): string[] {
+  if (routine !== null) return routine.starts.flatMap((start) => (start.kind === 'cron' ? [start.expression] : []));
+  return trigger.kind === 'cron' ? [trigger.expression] : [];
 }
 
 /**
@@ -256,5 +281,29 @@ export function checkRoutineFloor(expression: string, periodSeconds: number | nu
     ok: false,
     reason: 'routine-floor-15-minutes',
     detail: `"${expression}" is under the ${ROUTINE_FLOOR_SECONDS}-second floor`,
+  };
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. SEVERAL STARTS
+// ───────────────────────────────────────────────────────────────────
+
+/**
+ * Refuse cron starts whose merged slots come closer than the floor. The caller
+ * measures the shortest gap over the merged schedule, because this module
+ * imports nothing outside its group.
+ *
+ * @param expressions - The cron starts, named in the refusal so the author knows which starts are too frequent.
+ * @param periodSeconds - The shortest gap between two merged slots near now, or null when fewer than two slots are near.
+ * @returns Null when the starts are allowed, or the refusal naming the floor.
+ */
+export function checkStartsFloor(expressions: readonly string[], periodSeconds: number | null): Result<null> {
+  if (expressions.length === 1) return checkRoutineFloor(expressions[0] as string, periodSeconds);
+  if (periodSeconds === null) return { ok: true, value: null };
+  if (periodSeconds >= ROUTINE_FLOOR_SECONDS) return { ok: true, value: null };
+  return {
+    ok: false,
+    reason: 'routine-floor-15-minutes',
+    detail: `the merged slots of ${expressions.map((expression) => `"${expression}"`).join(' and ')} are under the ${ROUTINE_FLOOR_SECONDS}-second floor`,
   };
 }
