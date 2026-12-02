@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                4 bots · index 6d ago 
+────────━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Activity · stale 0s                                                                         ╭─ hello ────────────────────────────────────╮ 
+                                                                                             │ state     needs you                        │ 
+ Needs you  2                                                                                │ when      2026-11-25T21:12:04Z             │ 
+ ❯ ! hello               6d ago                                                              │ actor     ada                              │ 
+   ! digest              6d ago                                                              │ identity  skilled-scratch/hello            │ 
+ Working  1                                                                                  │ run       20261125T211204Z-7c1e9a40        │ 
+   · nightly-report      now                                                                 ╰────────────────────────────────────────────╯ 
+ Scheduled  2                                                                                                                               
+   ○ digest              6d ago                                                                                                             
+   ○ nightly-report      6d ago                                                                                                             
+ Done  1                                                                                                                                    
+   ✓ hello               6d ago                                                                                                             
+ Stopped  1                                                                                                                                 
+   – archive             6d ago                                                                                                             
+ Failed  1                                                                                                                                  
+   ✗ nightly-report      6d ago                                                                                                             
+ Recurring  2                                                                                                                               
+   ↻ digest              every 6h                                                                                                           
+   ↻ nightly-report      daily 02:00                                                                                                        
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+ ✗ bots: activity --json exited 1: index locked                                                                                             
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page                                                                                  
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                                                            
+cursor 0 0 0

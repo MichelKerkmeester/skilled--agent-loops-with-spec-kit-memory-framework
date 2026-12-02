@@ -49,7 +49,7 @@ _memory:
 
 ### Phase 9: visual-redesign
 
-The design phase, Phase 1a, writes `design/visual-spec.md`, the 18 mockups and `compare.html`, and stops at HANDOFF DESIGN for the Fable review and the operator's approval. Nothing in the crate changes before the approval line reads Met.
+The design phase, Phase 1a, writes `design/visual-spec.md`, the 24 mockups and `compare.html`, and stops at HANDOFF DESIGN for the Fable review and the operator's approval. Nothing in the crate changes before the approval line reads Met.
 
 ### Gates
 
@@ -57,21 +57,26 @@ Base: ce58a78e8d9
 
 The before set, run at 020.008's head 211659f8ff2 and committed in WT 638 as 40bcf40eb75, holds 87 emulated PNGs.
 
-T006 check: the orchestrator opened all 18 rendered PNGs on 2026-12-02. M07 showed a pending count and a working run on the first-run page, unlike before shot 16, so the orchestrator fixed those two frame rows by hand in the sheet and in design/mockups/frames.md and rebuilt the set. M07 now reads 0 working with no Inbox count, and the other 17 frames match the sheet. compare.html names the before head from 020.008's run-meta.txt, which read 40bcf40eb75 at the last build.
+T006 check, round 1: the orchestrator viewed the rendered PNGs on 2026-12-02 in montages, and one montage cropped M16, so M16 was not fully viewed and the statement that all 18 were opened was wrong. M07 showed a pending count and a working run on the first-run page, unlike before shot 16, so the orchestrator fixed those two frame rows by hand in the sheet and in design/mockups/frames.md and rebuilt the set.
+
+Round 1 also opened compare.html once in headless Chrome without turning off its background networking, so that run was not shown to make no network call. Round 2 checks the page without a browser.
+
+T006 check, round 2: the orchestrator viewed all 24 rendered PNGs whole on 2026-12-02. M14 still drew the Inbox count, the notice and the card state without bold, so the sheet and design/mockups/frames.md were fixed and the set rebuilt. compare.html was checked by parsing it, with no browser: 24 pairs, the before shot or the note first and the target second, and every image file present.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` | Planned | The design, ending with the approval record |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M18-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Planned | The mockups and the before and after page |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M24-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Planned | The mockups and the before and after page |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` | Planned | The Fable 5.2 medium review rows |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md`, `goal.md` and `002-status-signals/spec.md` | Planned | Phase map row 9, nine children, PD-1 order, shared-files rows, objective, 002's wait |
 | `specs/system-skilled-bots/003-openbot-parity-build/spec.md` and `decision-record.md` | Planned | Row 20, the waits rows, Q075 to Q078 |
 | `.skilled/crates/bots-tui/src/theme.rs`, `src/state.rs`, `src/view/mod.rs`, `view/header.rs`, `view/tabs.rs`, `view/banner.rs`, `view/footer.rs`, `view/panes.rs` and `view/overlay.rs` | Planned | VR-01 to VR-10 |
-| `.skilled/crates/bots-tui/tests/panes.rs`, `tests/render_keys.rs` and `tests/chat.rs` | Planned | The `vr_NN_` tests and the frame tests the new look changes |
-| `.skilled/crates/bots-tui/design/mockups.md`, `design/chat-mockups.md` and their two packet copies | Planned | VR-11, both copies in one commit (PD-11) |
-| `.skilled/crates/bots-tui/README.md` and `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Planned | VR-12 |
+| The test files of `.skilled/crates/bots-tui/tests/` that the Breaks column of `spec.md` names per row | Planned | The `vr_NN_` tests and the tests the new look breaks |
+| `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` | Planned | The rows whose Breaks column names them |
+| The two packet copies of those documents | Planned | VR-11 |
+| The READMEs of the crate that VR-12 names and `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Planned | VR-12 |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/` | Planned | VR-13, the after set from 020.008's harness |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Planned | This folder's own docs, filled as the child runs |
 <!-- /ANCHOR:what-built -->
@@ -94,11 +99,11 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 | Decision | Why |
 |----------|-----|
 | D1: the redesign covers the four areas the operator named (Q076) and nothing else, as `design/visual-spec.md` states them | The operator named layout and empty space, header and tab bar, footer and key hints, colour, borders and framing as the worst parts, so a redesign over any other area would answer a complaint nobody made |
-| D2: no key change: `src/keys.rs` is not edited, and every footer label keeps its text, line and priority | A key change belongs to 020.001's key map, and fewer footer labels is a key-map amendment (S15) |
-| D3: crate order: after 019.003 closes as a whole unit or is released by an escape clause of PD-15, and before 020.002 (Q077) | The crate is held by 019.003, and the redesign builds first so S11 of the sheet places every later row in the new look |
+| D2: no key change: `src/keys.rs` is not edited, and every footer label keeps its text, line and priority | A key change belongs to 020.001's key map, and fewer footer labels is a key-map amendment (visual-spec.md section 16) |
+| D3: crate order: after 019.003 closes as a whole unit or is released by an escape clause of PD-15, and before 020.002 (Q077) | The crate is held by 019.003, and the redesign builds first so visual-spec.md section 12 places every later row in the new look |
 | D4: Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin | The unit brief's executor and cap, so two live workers never write one file |
 | D5: one Fable 5.2 medium review of the design before the approval handoff, one of the build diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in | The operator's standing order, and a Fable usage limit stops the review and is reported rather than falling back to Opus |
-| D6: each build row has a test named `vr_NN_` in the crate's `tests/`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | Each row's test fails before the row and passes after it, and PD-3 keeps the dependency set closed |
+| D6: each build row VR-01 to VR-10 has a test named `vr_NN_`, each row updates in its own commit exactly the fixtures and tests its change breaks, VR-02 to VR-04 are one wave in one commit, the crate suite is green through `suite-lock.sh` after each commit, VR-11 holds only the packet copies and a final sweep, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | Each row's test fails before the row and passes after it, a commit is never red, and PD-3 keeps the dependency set closed |
 | D7: no change lets a bot start, queue, schedule or answer another bot. No Anthropic branding, logo or wording | The build goal's D1 to D6 stay closed, and the product carries no Anthropic branding, logo or wording |
 | D8: Phase 3 opens only when the last line of `design/visual-spec.md` reads `\| **Approved** \| Met \|`, which only the coordinator sets after the operator approves the mockups through AskUserQuestion | The operator approves the look from rendered mockups before any build, so no crate file moves on a look nobody has seen |
 <!-- /ANCHOR:decisions -->
@@ -112,7 +117,7 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 |-------|--------|
 | C1, REQ-015: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` | Not run. The acceptance rows read `Unmet` until Z4 marks them. |
 | C2, REQ-006: `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Not run. The line reads `\| **Approved** \| Pending \|` until the operator answers. |
-| C3, REQ-004: `rg -c 'class="pair"' $F/design/mockups/compare.html` prints `18` | Not run. The gate runs at Z4. |
+| C3, REQ-004: `rg -c 'class="pair"' $F/design/mockups/compare.html` prints `24` | Not run. The gate runs at Z4. |
 | C4, REQ-008: the `vr_` loop over `01` to `10` prints nothing | Not run. No `vr_` test exists, because Phase 3 has not opened. |
 | C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` | Not run. The review is sent at Z2. |
 | C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Not run. The after set is taken at VR-13. |

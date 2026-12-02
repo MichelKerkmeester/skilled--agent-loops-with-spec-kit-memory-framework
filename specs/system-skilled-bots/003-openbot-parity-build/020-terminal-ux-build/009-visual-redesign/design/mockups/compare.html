@@ -17,7 +17,7 @@ figcaption { color: #999; font-size: 12px; }
 </head>
 <body>
 <h1>bots-ui redesign: before and after</h1>
-<p>Left: the 020.008 before shot taken at 40bcf40eb75. Right: the 020.009 target frame. Each pair shows the same screen at the same size. The target frames render with the same renderer as the before set.</p>
+<p>Left: the 020.008 before shot taken at 40bcf40eb75. Right: the 020.009 target frame. Each pair shows the same screen at the same size. A frame with no before shot says so on the left. The target frames render with the same renderer as the before set.</p>
 <section class="pair" id="M01">
 <h2>M01 · activity-rows · 140x40</h2>
 <p class="note">Activity with rows at 140x40: one top bar with the active tab underlined, group headings with counts, the detail card sized to its fields and the notice on the status row.</p>
@@ -44,7 +44,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M04">
 <h2>M04 · routines-rows · 140x40</h2>
-<p class="note">Routines with rows at 140x40: muted labels, the failed outcome in the error colour and the routine card.</p>
+<p class="note">Routines with rows at 140x40: muted labels, the failed outcome in bold text and the routine card.</p>
 <div class="row">
 <figure><img src="before/15-routines-rows.png" alt="Before: 15-routines-rows"><figcaption>Before · 15-routines-rows</figcaption></figure>
 <figure><img src="M04-routines-rows.png" alt="After: M04 routines-rows"><figcaption>After · M04</figcaption></figure>
@@ -60,7 +60,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M06">
 <h2>M06 · overlay-approval · 140x40</h2>
-<p class="note">Approval overlay at 140x40: a docked card as tall as its content, with the inbox kept in view behind it, muted.</p>
+<p class="note">Approval overlay at 140x40: a docked card as tall as its content, with the inbox kept in view behind it, muted, across the full width inside the margins.</p>
 <div class="row">
 <figure><img src="before/40-overlay-approval.png" alt="Before: 40-overlay-approval"><figcaption>Before · 40-overlay-approval</figcaption></figure>
 <figure><img src="M06-overlay-approval.png" alt="After: M06 overlay-approval"><figcaption>After · M06</figcaption></figure>
@@ -160,6 +160,54 @@ figcaption { color: #999; font-size: 12px; }
 <div class="row">
 <figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
 <figure><img src="M18-light-terminal.png" alt="After: M18 light-terminal"><figcaption>After · M18</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M19">
+<h2>M19 · chat-typing-80x24 · 80x24</h2>
+<p class="note">Chat while typing at 80x24, the tightest size of the approved key lines: the footer has a left margin only, so the 79-column typing line fits whole. The before set has no 80x24 shot.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M19-chat-typing-80x24.png" alt="After: M19 chat-typing-80x24"><figcaption>After · M19</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M20">
+<h2>M20 · failure-line · 140x40</h2>
+<p class="note">The failure line takes the whole status row: the red mark, then the words in bold text. The failed status read also shows as a bold flag in the top bar.</p>
+<div class="row">
+<figure><img src="before/62-status-failure-line.png" alt="Before: 62-status-failure-line"><figcaption>Before · 62-status-failure-line</figcaption></figure>
+<figure><img src="M20-failure-line.png" alt="After: M20 failure-line"><figcaption>After · M20</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M21">
+<h2>M21 · warning-flag · 140x40</h2>
+<p class="note">The warning flag replaces the index info on the right of the top bar, in bold text.</p>
+<div class="row">
+<figure><img src="before/20-header-listener-down.png" alt="Before: 20-header-listener-down"><figcaption>Before · 20-header-listener-down</figcaption></figure>
+<figure><img src="M21-warning-flag.png" alt="After: M21 warning-flag"><figcaption>After · M21</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M22">
+<h2>M22 · stale · 140x40</h2>
+<p class="note">Stale with the rows kept: the caption says stale in bold text, and the failure line takes the status row. The Inbox count on its tab keeps the open items in view.</p>
+<div class="row">
+<figure><img src="before/03-activity-stale.png" alt="Before: 03-activity-stale"><figcaption>Before · 03-activity-stale</figcaption></figure>
+<figure><img src="M22-stale.png" alt="After: M22 stale"><figcaption>After · M22</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M23">
+<h2>M23 · loading · 140x40</h2>
+<p class="note">Loading: the caption, one line of text with its command muted and no card.</p>
+<div class="row">
+<figure><img src="before/01-activity-loading.png" alt="Before: 01-activity-loading"><figcaption>Before · 01-activity-loading</figcaption></figure>
+<figure><img src="M23-loading.png" alt="After: M23 loading"><figcaption>After · M23</figcaption></figure>
+</div>
+</section>
+<section class="pair" id="M24">
+<h2>M24 · overlay-selected · 140x40</h2>
+<p class="note">A question with its first option selected: the accent mark and the bold option. The before shot has no option selected yet.</p>
+<div class="row">
+<figure><img src="before/41-overlay-question.png" alt="Before: 41-overlay-question"><figcaption>Before · 41-overlay-question</figcaption></figure>
+<figure><img src="M24-overlay-selected.png" alt="After: M24 overlay-selected"><figcaption>After · M24</figcaption></figure>
 </div>
 </section>
 </body>

@@ -9,7 +9,7 @@
    Expired items stay listed and cannot be answered.                                         │ options   none                             │ 
                                                                                              │ item      20261125T211204Z-7c1e9a40        │ 
                                                                                              │                                            │ 
-                                                                                             │ Enter answers it                           │ 
+                                                                                             │ Enter answers it.                          │ 
                                                                                              ╰────────────────────────────────────────────╯ 
                                                                                                                                             
                                                                                                                                             

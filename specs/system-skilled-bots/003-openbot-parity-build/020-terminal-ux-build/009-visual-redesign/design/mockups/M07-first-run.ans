@@ -5,9 +5,9 @@
  [2m│[0m                                                                          [2m│[0m                                                               
  [2m│[0m [32m✓[0m  bots CLI       [2manswered the status read[0m                               [2m│[0m                                                               
  [2m│[0m [2m○[0m  status index   [2mnot built yet[0m                                          [2m│[0m                                                               
- [2m│[0m [2m                  run  [0m[36mbots status --rebuild[0m                             [2m│[0m                                                               
+ [2m│[0m [2m                  run  [0m[1mbots status --rebuild[0m                             [2m│[0m                                                               
  [2m│[0m [2m○[0m  bot            [2mnone installed[0m                                         [2m│[0m                                                               
- [2m│[0m [2m                  run  [0m[36m/bots:create[0m[2m  to write the first one[0m              [2m│[0m                                                               
+ [2m│[0m [2m                  run  [0m[1m/bots:create[0m[2m  to write the first one[0m              [2m│[0m                                                               
  [2m│[0m                                                                          [2m│[0m                                                               
  [2m│[0m [2mThe tabs fill in once a bot is installed.[0m                                [2m│[0m                                                               
  [2m╰──────────────────────────────────────────────────────────────────────────╯[0m                                                               

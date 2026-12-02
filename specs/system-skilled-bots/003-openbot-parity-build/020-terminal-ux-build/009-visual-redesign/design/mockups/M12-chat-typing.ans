@@ -1,4 +1,4 @@
- [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox[0m[33m (2)[0m   [2m3 Routines[0m   [2m4[0m[1m Chat[0m                                                                [2m4 bots · index 6d ago[0m 
+ [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox[0m[1m (2)[0m   [2m3 Routines[0m   [2m4[0m[1m Chat[0m                                                                [2m4 bots · index 6d ago[0m 
 [2m────────────────────────────────────────────────[0m[36m━━━━━━[0m[2m──────────────────────────────────────────────────────────────────────────────────────[0m
  [2mChat[0m  [2mhello · 4 messages[0m                                                                    [2m╭─[0m[1m hello [0m[2m────────────────────────────────────╮[0m 
                                                                                              [2m│[0m [2mconversation  [0mhello                        [2m│[0m 
@@ -35,6 +35,6 @@
  [36m╭─[0m[2m hello [0m[36m────────────────────────────────────────────────────────────────────────────────╮[0m                                                 
  [36m│[0m [36m❯[0m [2mEnter sends[0m                                                                          [36m│[0m                                                 
  [36m╰────────────────────────────────────────────────────────────────────────────────────────╯[0m                                                 
-                                                                                                      [33m! 2 pending approvals · Alt+2 → inbox[0m 
- type[2m message · [0mEnter[2m send · [0m↑↓[2m history · [0mBksp[2m delete · [0mEsc[2m leave · [0mCtrl+U[2m clear[0m                                                            
- [2mCtrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit[0m                                                                            
+                                                                                                      [1;33m![0m[1m 2 pending approvals[0m[2m · Alt+2 → inbox[0m 
+ [2mtype message · [0mEnter[2m send · [0m↑↓[2m history · [0mBksp[2m delete · [0mEsc[2m leave · [0mCtrl+U[2m clear[0m                                                            
+ Ctrl+J[2m new line · [0m←→ Home End[2m move · [0mCtrl+C[2m leave · [0mCtrl+D[2m exit[0m                                                                            

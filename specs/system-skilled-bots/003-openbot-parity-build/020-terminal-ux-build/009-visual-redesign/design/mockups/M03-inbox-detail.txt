@@ -9,7 +9,7 @@
    Expired items stay listed and cannot be answered.                                         │ options   email, chat                      │ 
                                                                                              │ item      20261125T210504Z-3f9d2b11        │ 
                                                                                              │                                            │ 
-                                                                                             │ Enter answers it                           │ 
+                                                                                             │ Enter answers it.                          │ 
                                                                                              ╰────────────────────────────────────────────╯ 
                                                                                                                                             
                                                                                                                                             

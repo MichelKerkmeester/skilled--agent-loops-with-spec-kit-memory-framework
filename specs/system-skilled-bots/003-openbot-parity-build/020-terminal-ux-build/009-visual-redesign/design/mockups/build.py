@@ -41,6 +41,7 @@ HEAD_CHARS = 11
 FRAME_FILE = 'frames.md'
 PAGE_FILE = 'compare.html'
 BEFORE_FOLDER = 'before'
+NONE_BEFORE = 'none'
 META_FILE = 'run-meta.txt'
 TITLE = 'bots-ui redesign: before and after'
 
@@ -183,7 +184,9 @@ def read_head(before_dir):
 
 
 def copy_before(before_dir, name, out_dir, copied):
-    """Copies one before shot beside the page, once per distinct name."""
+    """Copies one before shot beside the page, once per distinct name, and nothing for none."""
+    if name == NONE_BEFORE:
+        return
     if name in copied:
         return
     source = os.path.join(before_dir, name + '.png')
@@ -228,8 +231,9 @@ def page_text(head, frames):
         '<body>',
         '<h1>%s</h1>' % TITLE,
         '<p>Left: the 020.008 before shot taken at %s. Right: the 020.009 target frame. '
-        'Each pair shows the same screen at the same size. The target frames render with the '
-        'same renderer as the before set.</p>' % html.escape(head),
+        'Each pair shows the same screen at the same size. A frame with no before shot says so '
+        'on the left. The target frames render with the same renderer as the before set.</p>'
+        % html.escape(head),
     ]
     for frame in frames:
         fields = frame['fields']
@@ -241,8 +245,13 @@ def page_text(head, frames):
                      % (ident, name, fields['cols'], fields['rows']))
         lines.append('<p class="note">%s</p>' % html.escape(frame['note']))
         lines.append('<div class="row">')
-        lines.append('<figure><img src="before/%s.png" alt="Before: %s">'
-                     '<figcaption>Before · %s</figcaption></figure>' % (before, before, before))
+        if fields['before'] == NONE_BEFORE:
+            lines.append('<figure><p class="none">No before shot in the set</p>'
+                         '<figcaption>Before · none</figcaption></figure>')
+        else:
+            lines.append('<figure><img src="before/%s.png" alt="Before: %s">'
+                         '<figcaption>Before · %s</figcaption></figure>'
+                         % (before, before, before))
         lines.append('<figure><img src="%s-%s.png" alt="After: %s %s">'
                      '<figcaption>After · %s</figcaption></figure>'
                      % (ident, name, ident, name, ident))

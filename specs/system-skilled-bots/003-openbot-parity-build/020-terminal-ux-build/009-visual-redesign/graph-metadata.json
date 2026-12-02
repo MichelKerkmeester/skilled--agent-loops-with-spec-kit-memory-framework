@@ -50,15 +50,15 @@
       "design/visual-spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
       ".skilled/crates/bots-tui/src/theme.rs",
-      ".skilled/crates/bots-tui/tests/panes.rs",
       ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
       "design/mockups/frames.md",
+      "evidence/review.md",
       "design/mockups/compare.html",
       "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md"
     ],
@@ -112,27 +112,21 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "theme.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/theme.rs",
         "source": "derived"
       },
       {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/panes.rs",
-        "source": "derived"
-      },
-      {
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
         "source": "derived"
       },
       {
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Pattern The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-02T14:22:51.636Z",
+    "last_save_at": "2026-12-02T14:55:00.703Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:be58f2a50551e22ed01d7b0c13b4ab117519ee161c1df7fd5c7db159d163097e",
+    "source_fingerprint": "sha256:81f87228f74f7ee032bc775e81288977f58d676e459a6af52d4d77be92a86c6e",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "759f18344314ec1c5d3f52417267d14222c38918cebf02e5e967aceac22bd327",
-      "plan.md": "4b3f2af033f4a16cf95c35a4fdbf723360247d9d69c95d18ae986065bf34a539",
-      "tasks.md": "a0ce10ba0d9f3f501d6bb6647ea0ccb53726633be87b8dfc358c18f8694616c9",
-      "implementation-summary.md": "f85e65143ba18be012ad7cbf41ad7cdfa4ac7c92e541f4e7907eda260ab17495"
+      "spec.md": "db00e2e0ebdd637becc8f59e4f99d01ff5a229404fa64cf82ee8f3d49fcdf019",
+      "plan.md": "fa43fdebbfa2817c7c03edee7459474e79903c0118131908d9a5e8f6ca9588f2",
+      "tasks.md": "903f85912b0edeb4a34dc576ac3bc6f3d887165d04d95f386db7e77342bcc1f6",
+      "implementation-summary.md": "9d409093401f8ebc7d980112104e018b75fb37287c15e82f343306738c727377"
     },
     "last_active_at": null
   }

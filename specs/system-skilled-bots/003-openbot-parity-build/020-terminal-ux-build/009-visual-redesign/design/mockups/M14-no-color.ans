@@ -1,7 +1,7 @@
- [1mbots[0m   [2m1[0m[1m Activity[0m   [2m2 Inbox[0m (2)   [2m3 Routines[0m   [2m4 Chat[0m                                                                [2m4 bots · index 6d ago[0m 
+ [1mbots[0m   [2m1[0m[1m Activity[0m   [2m2 Inbox[0m[1m (2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                [2m4 bots · index 6d ago[0m 
 [2m────────[0m━━━━━━━━━━[2m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
  [2mActivity[0m  [2m7 groups · 10 rows[0m                                                                [2m╭─[0m[1m hello [0m[2m────────────────────────────────────╮[0m 
-                                                                                             [2m│[0m [2mstate     [0mneeds you                        [2m│[0m 
+                                                                                             [2m│[0m [2mstate     [0m[1mneeds you[0m                        [2m│[0m 
  [1mNeeds you[0m  [2m2[0m                                                                                [2m│[0m [2mwhen      [0m2026-11-25T21:12:04Z             [2m│[0m 
  [1m❯[0m [1m![0m [1mhello               [0m[2m6d ago[0m                                                              [2m│[0m [2mactor     [0mada                              [2m│[0m 
    [1m![0m digest              [2m6d ago[0m                                                              [2m│[0m [2midentity  [0mskilled-scratch/hello            [2m│[0m 
@@ -35,6 +35,6 @@
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             
- [2m1 working · read 0s ago[0m                                                                              ! 2 pending approvals · Alt+2 → inbox 
+ [2m1 working · read 0s ago[0m                                                                              [1m! 2 pending approvals[0m[2m · Alt+2 → inbox[0m 
  Alt+1..4[2m tabs · [0m[ ][2m cycle · [0m↑↓ jk[2m select · [0mPgUp/PgDn[2m page[0m                                                                                  
  [2m/ commands · ? help · Ctrl+C exit · Ctrl+D exit[0m                                                                                            

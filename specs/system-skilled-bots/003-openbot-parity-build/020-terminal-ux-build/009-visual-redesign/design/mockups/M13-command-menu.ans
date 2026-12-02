@@ -1,9 +1,9 @@
- [1mbots[0m   [2m1[0m[1m Activity[0m   [2m2 Inbox[0m[33m (2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                [2m4 bots · index 6d ago[0m 
+ [1mbots[0m   [2m1[0m[1m Activity[0m   [2m2 Inbox[0m[1m (2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                [2m4 bots · index 6d ago[0m 
 [2m────────[0m[36m━━━━━━━━━━[0m[2m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
- [2mActivity[0m  [2m7 groups · 10 rows[0m                                                                [2m╭─[0m[1m [0m[2mhello[0m[1m [0m[2m────────────────────────────────────╮[0m 
-                                                                                             [2m│[0m [2mstate     needs[0m[33m [0m[2myou[0m                        [2m│[0m 
- [2mNeeds[0m[1m [0m[2myou[0m  [2m2[0m                                                                                [2m│[0m [2mwhen      2026-11-25T21:12:04Z[0m             [2m│[0m 
- [2m❯[0m [2m![0m [2mhello[0m[1m               [0m[2m6d ago[0m                                                              [2m│[0m [2mactor     ada[0m                              [2m│[0m 
+ [2mActivity[0m  [2m7 groups · 10 rows[0m                                                                [2m╭─[0m [2mhello[0m [2m────────────────────────────────────╮[0m 
+                                                                                             [2m│[0m [2mstate     needs[0m [2myou[0m                        [2m│[0m 
+ [2mNeeds[0m [2myou[0m  [2m2[0m                                                                                [2m│[0m [2mwhen      2026-11-25T21:12:04Z[0m             [2m│[0m 
+ [2m❯[0m [2m![0m [2mhello[0m               [2m6d ago[0m                                                              [2m│[0m [2mactor     ada[0m                              [2m│[0m 
    [2m![0m [2mdigest[0m              [2m6d ago[0m                                                              [2m│[0m [2midentity  skilled-scratch/hello[0m            [2m│[0m 
  [2mWorking[0m  [2m1[0m                                                                                  [2m│[0m [2mrun       20261125T211204Z-7c1e9a40[0m        [2m│[0m 
    [2m·[0m [2mnightly-report[0m      [2mnow[0m                                                                 [2m╰────────────────────────────────────────────╯[0m 
@@ -30,11 +30,11 @@
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             
- [36m╭─[0m[1;36m Commands [0m[36m──────────────────────────────────────────────────────────────────────────────[0m[2m 1 of 1 [0m[36m─╮[0m                                       
- [36m│[0m /run                                                                                             [36m│[0m                                       
- [36m│[0m                                                                                                  [36m│[0m                                       
- [36m│[0m [1;36m❯[0m[1m run      [0m[2mbots run -- hello[0m                                                                     [36m│[0m                                       
- [36m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m                                       
+ [36m╭─[0m[1m Commands [0m[36m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m[2m 1 of 1 [0m[36m─╮[0m 
+ [36m│[0m /run                                                                                                                                   [36m│[0m 
+ [36m│[0m                                                                                                                                        [36m│[0m 
+ [36m│[0m [1;36m❯[0m[1m run      [0m[2mbots run -- hello[0m                                                                                                           [36m│[0m 
+ [36m╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m 
  [2m1 working · read 0s ago[0m                                                                                                                    
- ↑↓[2m select · [0mtype[2m to filter · [0mBksp[2m delete · [0mEnter[2m select · [0mEsc[2m close[0m                                                                        
- [2mCtrl+C close · Ctrl+D exit[0m                                                                                                                 
+ ↑↓[2m select · [0m[2mtype to filter · [0mBksp[2m delete · [0mEnter[2m select · [0mEsc[2m close[0m                                                                        
+ Ctrl+C[2m close · [0mCtrl+D[2m exit[0m                                                                                                                 
