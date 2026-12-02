@@ -1,6 +1,6 @@
 ---
 title: "Architecture: system-skilled-bots"
-description: "Current architecture and planned connections for system-skilled-bots: the bots CLI, the runtime library beneath it, the state root, the launchd jobs, the channels, the terminal app and the hub that routes to them."
+description: "Current architecture of system-skilled-bots, with a tag on what later changes added: the bots CLI, the runtime library beneath it, the state root, the launchd jobs, the channels, the terminal app and the hub that routes to them."
 trigger_phrases:
   - "system-skilled-bots architecture"
   - "bots runtime architecture"
@@ -8,12 +8,12 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.57.0
+version: 1.0.58.0
 ---
 
 # Architecture: system-skilled-bots
 
-> Current-reality architecture for the `system-skilled-bots` package, with the connections that are planned drawn beside the ones that are built. The package runs file-defined headless bots, reached through the `bots` CLI at `.skilled/bin/bots.cjs`.
+> Current-reality architecture for the `system-skilled-bots` package, with a tag on each connection a later change added. The package runs file-defined headless bots, reached through the `bots` CLI at `.skilled/bin/bots.cjs`.
 
 The drawn form of this document is [assets/architecture-map.html](./assets/architecture-map.html). It shows the same parts and the same tags.
 
@@ -39,7 +39,7 @@ Two parts live outside the skill folder: the CLI at `.skilled/bin/bots.cjs` and 
 
 **How to read a citation.** Every statement about the code as it is cites `path:line`. A path that starts with `runtime/`, `scripts/` or a file name is relative to this skill folder. A path that starts with `.skilled/` is relative to the repository root. A line number points at the line that holds the named function, constant or sentence.
 
-**How to read a tag.** A connection that does not exist yet carries `[planned: <name>]`, where the name is the planned change that adds it. A connection carries `[built: <name>]` once that change has landed. A statement with a citation and no tag describes the code today. No planned connection is cited to a line, because no line holds it yet.
+**How to read a tag.** A connection a later change added carries `[built: <name>]`, where the name is that change. The tag means the change has landed, so the connection is in the code today. A statement with a citation and no tag also describes the code today.
 
 ### Architecture diagram
 
@@ -101,7 +101,7 @@ Three facts hold for every verb:
 - **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:675`, `.skilled/bin/bots.cjs:681`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:671`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:176`, `runtime/lib/runner.ts:139`).
 
-**Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so with the `intake`, `grants` and `setup` keys the CLI has 24 verbs (`.skilled/bin/bots.cjs:234`). A row tagged planned does not exist yet.
+**Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so with the `intake`, `grants` and `setup` keys the CLI has 24 verbs (`.skilled/bin/bots.cjs:234`).
 
 | Form | What it adds | Inside a bot run | Tag |
 |---|---|---|---|
@@ -267,7 +267,7 @@ The library is flat: every module sits in `runtime/lib/` and imports a sibling b
 
 **What the CLI loads.** `loadRuntimeOnce` imports `runner`, `switches`, `needs-you`, `request-queue`, `request-drain`, `answer`, `installer`, `memory`, `actor`, `dispatch`, `repo-config`, `state-root`, `identity`, `secrets`, `skill-proposal` and `conversation` (`.skilled/bin/bots.cjs:681`). The channel group adds `channel`, `channel-link`, `channel-queue` and `channel-approval` (`.skilled/bin/bots.cjs:1397`). Each transport module loads only when its channel is named (`.skilled/bin/bots.cjs:1377`). The read verbs add `status`, `activity`, `definition`, `routine`, `routine-state`, `run-history` and `contract` (`.skilled/bin/bots.cjs:2662`, `.skilled/bin/bots.cjs:2763`, `.skilled/bin/bots.cjs:2807`). `bots channel setup` adds `channel-setup` and `setup-steps` (`.skilled/bin/bots.cjs:2026`).
 
-**Modules a tagged change adds.** A row tagged built is in the code today. A row tagged planned is not.
+**Modules a tagged change adds.** A row tagged built is in the code today.
 
 | File | What it owns | Called by | Tag |
 |---|---|---|---|
@@ -400,7 +400,7 @@ The skill is a parent hub: one advisor identity over four modes. `mode-registry.
 - **Verbs without a mode.** `bots inbox` belongs to status and `bots answer` belongs to run (`SKILL.md:31`). No mode runs the vault. A secret is the operator's own terminal step (`ROUTER.md:112`).
 - **Dependencies.** The hub depends on `system-deep-loop` for the dispatch runtime and names `system-skilled-doctor` as its sibling (`graph-metadata.json:10`, `graph-metadata.json:18`).
 
-**Planned hub changes.**
+**Hub changes added later.**
 
 - Each mode's folder and mode id share one `skilled-bot-` name: `skilled-bot-creation/`, `skilled-bot-execution/`, `skilled-bot-scheduling/` and `skilled-bot-status/`. The commands stay `/bots:create`, `/bots:run`, `/bots:schedule` and `/bots:status`, and the CLI, the runtime and the crate did not change `[built: create-mode-rename]`.
 - `/bots:create` takes an optional `--recipe` that copies a ready definition, and the create aliases include workflow, loop, recipe and trigger words `[built: recipe-gallery]`.
@@ -679,7 +679,7 @@ A payload that lacks its envelope key is a parse error, not an empty view, becau
 
 The screen's command menu opens with `Ctrl+P` or `/` and lists `filter`, the read commands `open` and `bot` and the five verbs `run`, `pause`, `resume`, `enable` and `disable` (`.skilled/crates/bots-tui/src/keys.rs:69`, `.skilled/crates/bots-tui/src/keys.rs:77`, `.skilled/crates/bots-tui/src/state.rs:1349`). Each verb draws a confirm line and sends `bots <verb> --repo <checkout> -- <bot>` only on a second `Enter` or `y` while the line is shown (`.skilled/crates/bots-tui/src/cli.rs:114`, `.skilled/crates/bots-tui/src/state.rs:2104`, `.skilled/crates/bots-tui/src/keys.rs:293`, `.skilled/crates/bots-tui/src/keys.rs:309`) `[built: screen-commands]`. The Chat tab's bot picker lists the chosen bot's conversations from `bots chat --list --json --repo <checkout> -- <bot>` (`.skilled/crates/bots-tui/src/cli.rs:153`), which `listVerb` answers (`.skilled/bin/bots.cjs:1005`), and the list is a read that stays open inside a bot run (`.skilled/bin/bots.cjs:3148`) `[built: screen-commands]`. The first-run page draws on the Activity, Inbox and Routines tabs once a status read lands and names no bot. It says the CLI answered, whether the status index is built and that no bot is installed, and names `bots status --rebuild` for the index, `/bots:create` for the first bot and `bots setup` for the whole first run. It starts nothing (`.skilled/crates/bots-tui/src/view/panes.rs:498`, `.skilled/crates/bots-tui/src/view/panes.rs:590`) `[built: screen-commands]`.
 
-The first-run page also names `bots setup`, the one command that sets the repository up (`.skilled/crates/bots-tui/src/view/panes.rs:605`) `[built: first-run-setup]`. The answer overlay has a standing-answer row with a confirm line (`.skilled/crates/bots-tui/src/view/overlay.rs:85`) `[built: grants-and-skills]`. No planned change moves the contract number or lets the crate read a file.
+The first-run page also names `bots setup`, the one command that sets the repository up (`.skilled/crates/bots-tui/src/view/panes.rs:605`) `[built: first-run-setup]`. The answer overlay has a standing-answer row with a confirm line (`.skilled/crates/bots-tui/src/view/overlay.rs:85`) `[built: grants-and-skills]`. No tagged change moves the contract number or lets the crate read a file.
 
 The Routines tab shows the switch, the streak, the next fire and the last run, and its detail column adds `nextFire`, `lastRun`, `lastFire` and `missed` `[built: routine-clock]`.
 
@@ -741,11 +741,11 @@ Nothing calls into the runtime library except the CLI and the definition checker
 - **Connectors.** A run that names apps gets a connector config filtered to those apps (`runtime/lib/apps.ts:26`).
 - **The host.** `launchctl` and `plutil` through the installer's seams, the keychain through the vault and the desktop notifier through delivery (`runtime/lib/installer.ts:485`, `runtime/lib/secrets.ts:239`, `runtime/lib/delivery.ts:245`).
 
-**Planned integration.**
+**Integration added later.**
 
 - `/doctor:install` runs `/doctor:bots`, which runs `bots setup --check --json`. The chain reads and never writes (`.skilled/commands/doctor/_routes.yaml:728`, `.skilled/commands/doctor/assets/doctor-install-presentation.txt:127`) `[built: first-run-setup]`.
 - `/doctor:bots` shows the workflow file findings in their own block `[built: declared-workflows]`.
-- Three event providers reach the intake listener: ClickUp, GitHub and Linear. ClickUp starts runs, while a GitHub or Linear event is verified and then filtered, because only clickup is in `EVENT_SOURCES`. GitHub joins once its dedupe key covers a digest of the signed body. The listener binds loopback only, so a provider reaches it through a route the operator supplies `[built: event-intake]`. The user guide gains a section on that route `[planned: guide-refresh]`.
+- Three event providers reach the intake listener: ClickUp, GitHub and Linear. ClickUp starts runs, while a GitHub or Linear event is verified and then filtered, because only clickup is in `EVENT_SOURCES`. GitHub joins once its dedupe key covers a digest of the signed body. The listener binds loopback only, so a provider reaches it through a route the operator supplies `[built: event-intake]`. The user guide has a section on that route `[built: guide-refresh]`.
 - The channel setup needs two outside tools, each reaching this machine through the consent function: `brew` installs `signal-cli` or `cloudflared`, and the tool then runs as the launchd job a typed yes approved, and `signal-cli link` runs once on the terminal so the operator can scan its code (`runtime/lib/channel-setup.ts:326`) (`runtime/lib/host-tools.ts:36`, `.skilled/bin/bots.cjs:1931`) `[built: channel-setup]`. The first run adds `npm`, `cargo` and `brew` installing `rust` behind the same function (`scripts/setup-bootstrap.cjs:372`, `runtime/lib/host-tools.ts:39`) `[built: first-run-setup]`.
 
 ---
@@ -777,7 +777,7 @@ Every refusal prints `bots: child-write-refused`, with the verb named in most ca
 
 **A second guard.** The audited executor command carries the deep-loop recursion guard. A run it refuses ends with exit code 3 (`runtime/lib/runner.ts:143`, `runtime/lib/dispatch.ts:128`).
 
-**Planned changes to the bar.**
+**Bar changes added later.**
 
 - `bots setup` uses the same pre-parse check (`.skilled/bin/bots.cjs:1829`) `[built: first-run-setup]`.
 - `bots workflow approve` is in the refused set, refused before its arguments are parsed `[built: declared-chain]`. `bots intake` is in the set, refused before its arguments are parsed `[built: event-intake]`.
@@ -819,7 +819,7 @@ The CI workflow `.github/workflows/bots-runtime.yml` runs the first four on ever
 
 ## 7. DECISION RECORDS
 
-The numbers below belong to this document. A row marked Planned is not in the code yet.
+The numbers below belong to this document. A row marked Built came with the change its tag names and is in the code today.
 
 | ADR | Subject | Status |
 |---|---|---|
