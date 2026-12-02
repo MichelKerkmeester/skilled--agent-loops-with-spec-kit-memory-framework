@@ -19,7 +19,7 @@ figcaption { color: #999; font-size: 12px; }
 </head>
 <body>
 <h1>bots-ui redesign: before and after</h1>
-<p>Left: the 020.008 before shot taken at 40bcf40eb75. Middle: the 020.009 v2 target frame. Right: the matching Orca screen in words, read from specs/system-skilled-bots/context/orca-main at pin 5c723d9c7a6f. No Orca screenshot is embedded. Each pair shows the same screen at the same size. A frame with no before shot says so on the left. The target frames render with the same renderer as the before set.</p>
+<p>Left: the 020.008 before shot taken at 5fef2225ede. Middle: the 020.009 v2 target frame. Right: the matching Orca screen in words, read from specs/system-skilled-bots/context/orca-main at pin 5c723d9c7a6f. No Orca screenshot is embedded. Each pair shows the same screen at the same size. A frame with no before shot says so on the left. The target frames render with the same renderer as the before set.</p>
 <section class="pair" id="M01">
 <h2>M01 · activity-rows · 140x40</h2>
 <p class="note">Activity with rows at 140x40: the bots sidebar, the list with the ask under its row and the bot page of the selected row as the card.</p>
@@ -76,7 +76,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M07">
 <h2>M07 · first-run · 140x40</h2>
-<p class="note">First run at 140x40: the card centred in the body, the two next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list.</p>
+<p class="note">First run at 140x40: the card centred in the body, the three next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list.</p>
 <div class="row">
 <figure><img src="before/16-first-run.png" alt="Before: 16-first-run"><figcaption>Before · 16-first-run</figcaption></figure>
 <figure><img src="M07-first-run.png" alt="After: M07 first-run"><figcaption>After · M07</figcaption></figure>
@@ -247,7 +247,7 @@ figcaption { color: #999; font-size: 12px; }
 </section>
 <section class="pair" id="M26">
 <h2>M26 · chat-working · 140x40</h2>
-<p class="note">Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat&#x27;s own reply is the one thing this tab knows is working.</p>
+<p class="note">Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat&#x27;s own reply is the one thing this tab knows is working. The composer stays open, so the footer drops Enter send while the reply is out.</p>
 <div class="row">
 <figure><img src="before/34-chat-working.png" alt="Before: 34-chat-working"><figcaption>Before · 34-chat-working</figcaption></figure>
 <figure><img src="M26-chat-working.png" alt="After: M26 chat-working"><figcaption>After · M26</figcaption></figure>
@@ -272,9 +272,9 @@ figcaption { color: #999; font-size: 12px; }
 <figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70). Avatar tile: the initial on sky blue when a bot has no picture (src/shared/bots/bot-avatar-fallback.ts:11-13 and bot-avatar-color.ts:6)</p></figure>
 </div>
 </section>
-<section class="pair optional" id="M29">
-<h2>M29 · first-run-mascot · 140x40 · optional, the operator decides</h2>
-<p class="note">OPTIONAL: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator decides on the mascot and it draws only on a truecolor terminal.</p>
+<section class="pair declined" id="M29">
+<h2>M29 · first-run-mascot · 140x40 · declined by the operator, kept as a record</h2>
+<p class="note">DECLINED: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator left the mascot out on 2026-12-02, so this frame is a record and nothing builds it.</p>
 <div class="row">
 <figure><img src="before/16-first-run.png" alt="Before: 16-first-run"><figcaption>Before · 16-first-run</figcaption></figure>
 <figure><img src="M29-first-run-mascot.png" alt="After: M29 first-run-mascot"><figcaption>After · M29</figcaption></figure>

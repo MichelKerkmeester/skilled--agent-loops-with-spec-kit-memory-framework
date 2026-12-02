@@ -35,7 +35,7 @@
                                │ │ Enter select            Esc close               Enter confirm                                          │ 
                                │ │ Esc back                Ctrl+C close            y run                                                  │ 
                                │ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                                            
+ 1 working · read 0s ago                                                                                                                    
  ↑↓ scroll · PgUp/PgDn page · Esc/? close                                                                                                   
  Ctrl+C close · Ctrl+D exit                                                                                                                 
 cursor 0 0 0

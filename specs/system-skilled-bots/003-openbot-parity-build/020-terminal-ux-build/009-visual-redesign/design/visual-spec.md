@@ -22,8 +22,8 @@ An Orca path is relative to `specs/system-skilled-bots/context/orca-main`, the c
 
 - Repository root (WT): `/Users/michelkerkmeester/worktrees/public/639-openbot-020-009-visual-redesign`
 - Unit folder (F): `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign`
-- Base head of this design: `5642c84f779`. Version 1 was written at `ce58a78e8d9`. This text also answers the review of version 2 at `96976382f69`.
-- Before set (read only, owned by 020.008): `../008-screen-captures/captures/before/emulated/` beside this folder once the integration head is merged. Version 2 read it at `/Users/michelkerkmeester/worktrees/public/549-system-skilled-bots-integration/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/`.
+- Base head of this design: `5642c84f779`. Version 1 was written at `ce58a78e8d9`. This text also answers the review of version 2 at `96976382f69`. The design was checked again at the merge `5fef2225ede`, whose crate draws a `bots setup` line on the first-run page.
+- Before set (owned by 020.008): `../008-screen-captures/captures/before/emulated/` beside this folder, retaken with 020.008's harness at the merge `5fef2225ede`. `design/mockups/before/` holds copies of the shots `compare.html` shows.
 - Renderer: `scratch/capture/render.py` of 020.008, run as `/usr/bin/python3 render.py <in.ans> <out.png>`.
 - Crate: `.skilled/crates/bots-tui` (CR).
 - The goal of version 2: beside Orca a reader sees the family at first glance, on desktop and on the phone, while every key, every read and the four tabs stay.
@@ -57,7 +57,7 @@ An Orca path is relative to `specs/system-skilled-bots/context/orca-main`, the c
 | error | The failed marker `✗` | red (31) | 160 | `#e40014` | 3.42 / 4.67 | no colour |
 
 - The question and failed hues are light-palette values of Orca's phone app, `agentQuestion` `#ea580c` and `statusRed` `#e40014` (mobile/src/theme/mobile-theme.ts:169 and 173). They are chosen because the dark-palette values `#f97316` and `#ff6568` (lines 73 and 79) fall under 3:1 on light, at 2.69 and 2.75.
-- The working hue is Orca's light-palette `statusAmber` `#ca8a04` (line 165) darkened by 6 percent to `#be8104`. Orca's `agentWorking` is `#eab308` on dark (line 70), which measures 1.84 on light, and `#a16207` on light (line 167), which reads as a dull brown on dark at 3.39. `#ca8a04` itself measures 2.81 on light.
+- The working hue is Orca's light-palette `statusAmber` `#ca8a04` (line 165) darkened by about 6 percent to `#be8104`. Orca's `agentWorking` is `#eab308` on dark (line 70), which measures 1.84 on light, and `#a16207` on light (line 167), which reads as a dull brown on dark at 3.39. `#ca8a04` itself measures 2.81 on light.
 - The indexed values measure 4.39 / 3.64 for 166, 4.99 / 3.20 for 136 and 3.09 / 5.17 for 160.
 - References: dark `#1e1e1e`, light `#fafafa`. On the phone's own default background `#1a1b26` (mobile/src/terminal/terminal-webview-html/theme.ts:4-10) question, working and failed measure 4.80, 5.15 and 3.51. Orca's terminal also enforces a floor of 3 on dark and 4.5 on light (src/shared/terminal-themes/terminal-contrast-correction.ts:5-6), so the light phone lifts `#ea580c` and `#be8104` by itself.
 - Tier rule, read once at start: `COLORTERM` of `truecolor` or `24bit` gives RGB, else a `TERM` holding `256color` gives the indexed values, else the 16-colour column. Orca sets `TERM=xterm-256color` and `COLORTERM=truecolor` (src/main/providers/local-pty/local-pty-spawn-environment.ts:64-65), so the phone gets RGB. 020.008's harness sets no `COLORTERM`, so its after shots show the indexed tier.
@@ -135,9 +135,10 @@ Width classes:
 - Rules 5 and 6 give the age on the second line, and the first line ends empty. So an age at the end of the first line always belongs to an open item or to a bot at work.
 - **The limit outside Activity.** The app reads Activity only while the Activity tab is open (`refresh` in `src/state.rs`), and no row adds a read. Half a minute after the operator leaves Activity no sidebar line says a bot is working, even when one is. Every line then comes from the Inbox and status reads, which run on every tab, and rules 5 and 6 are worded in the past with their age, so no line is a claim about now that the app cannot hold. M02 to M06, M11, M12, M24, M26, M27 and M34 draw that state, M01 the fresh one.
 - The card beside the list is the selected row's bot page: the now line, Needs you, This run, then that bot's Activity and Upcoming rows from the Activity read already made.
+- The card's now line on Activity takes the first that applies: `● 1 needs you` or `● N need you` while the bot has an open Inbox item, `◑ Working` while sidebar rule 2 holds, the word of sidebar rule 3, `Idle` while the last good Activity read is under 30 s old, else the sidebar's own line. No frame draws `Idle`, because every selected bot in the set has an open item.
 - An empty, loading, error or filter-miss pane draws no card. From 20 body rows its glyph, title and sentence are centred (OX-02). Below sidebar width the empty Activity tab draws the bots list under the sentence (OX-07), every bot while they fit, else the first ones and `N more`.
-- Chat from 80 columns and 20 body rows starts its transcript at the top of the pane with the composer at the bottom, as Orca does (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), and scrolls once the transcript is taller than the pane. Below that size it stays at the bottom, so the newest reply is above the keyboard on a phone (P7). Its card adds the bot's `Needs you` from the Inbox read and its `Last run` from the status read, so the column beside the transcript holds 18 rows in place of 7 (M05).
-- First run is the card centred in the body, with the four tabs and what fills each one under it, as Orca's landing page centres its card and list (src/renderer/src/components/onboarding/landing/Landing.tsx:254-285). Under 20 body rows the card sits at the top and the tab list is dropped (M07).
+- Chat from 80 columns and 20 body rows starts its transcript at the top of the pane with the composer at the bottom, an ordinary top-anchored scroll container as in Orca (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), and scrolls once the transcript is taller than the pane. Below that size it stays at the bottom, so the newest reply is above the keyboard on a phone (P7). Its card adds the bot's `Needs you` from the Inbox read and its `Last run` from the status read, so the column beside the transcript holds 18 rows in place of 7 (M05).
+- First run is the card centred in the body, with the four tabs and what fills each one under it, as Orca's landing page centres its card and list (src/renderer/src/components/onboarding/landing/Landing.tsx:254-285). The card keeps the line `bots setup sets up this repository and its first bot.`, which the app draws since the merge. Under 20 body rows the card sits at the top and the tab list is dropped (M07).
 - Approval, question, command menu and help dock to the bottom of the main pane, as tall as their content, with the body behind them muted.
 
 #### The sidebar decision
@@ -210,7 +211,7 @@ Tried in mockups at 140: M01 with the sidebar, M33 without it.
 | Approval and question (M06, M24, M34) | Docked card in the main pane, title `Permission needed` or `Question`, head tile, question bold, numbered replies, status line. Under 6 body rows the card drops its border and blank rows (M30) |
 | Command menu (M13), help (M17) | Docked cards `Commands` and `Keys`, sized to their rows |
 | Empty (M08, M11, M27, M28) | Glyph, title, sentence, centred. `No items yet`, `Nothing needs you` (src/renderer/src/components/bots/items/BotItemsAllClear.tsx:15) |
-| First run (M07) | Card titled `Your AI teammate` (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57) with the next command on its own line, centred. Under it `The tabs fill in once a bot is installed.` and one line per tab with its key and what fills it. M29 is the same card with one mascot, an optional choice of the operator |
+| First run (M07) | Card titled `Your AI teammate` (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57) with each next command on its own line and the app's `bots setup` line last, centred. Under it `The tabs fill in once a bot is installed.` and one line per tab with its key and what fills it. M29 is the same card with one mascot, declined by the operator and kept as a record |
 | Loading, error, stale, filter (M20 to M23, M31) | `Loading activity…`, a title and the error, `stale 2m` in bold in place of the counts, `Nothing matches <text>.` |
 | 24x8 floor (M10, M16, M30) | One list row, the bare composer row or the bare question |
 | Phone (M37 to M53) | Section 11 |
@@ -311,7 +312,7 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ ╭`, the
 | Widths 24, 46, 92, 100, 120, 140 and the 24x8 floor | Section 5. M09, M10, M16, M30, M35, M37 to M53 |
 | Dark and light contrast | Section 3, M18 |
 | Compatible with 005's `--theme` | The same `Colors` fields. 005's `light` must not put blue on a quiet state, nor magenta on `needs_you`, which would undo the orange dot. PD-5 gives both today and T007 carries the amendment |
-| Licence | Orca is MIT, Copyright (c) 2026 Lovecast Inc., at the pin. A row that lifts a part needs the Orca section in `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, and VR-01, the first lifting row, writes it. Not lifted: the name Orca, its logo, third-party icons and fonts, vendored packages, and any surface that hands work from bot to bot or starts a run from the screen. Mascots: no separate licence for `src/shared/bot-mascots` was found, so the repository's MIT licence is read as covering them. That is a reading, not legal advice, and it is why M29 is optional |
+| Licence | Orca is MIT, Copyright (c) 2026 Lovecast Inc., at the pin. A row that lifts a part needs the Orca section in `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, and VR-01, the first lifting row, writes it. Not lifted: the name Orca, its logo, third-party icons and fonts, vendored packages, and any surface that hands work from bot to bot or starts a run from the screen. Mascots: none is lifted, because the operator declined M29 on 2026-12-02 |
 
 ---
 
@@ -337,7 +338,7 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ ╭`, the
 | DV-03 | The banner joins the status row in Orca's words | Removes a band and a repeat of the tab's count |
 | DV-04 | Five chrome rows, body `rows - 5` | The 24x8 floor shows a list row |
 | DV-05 | Bold `❯`, no reverse video anywhere, a monochrome accent | Orca's identity is monochrome, and a bar that stops at the text looks broken |
-| DV-06 | Three hues on glyphs only: two of Orca's light-palette phone values and its amber darkened by 6 percent | They clear 3:1 on dark and light, and the amber reads as yellow on dark where Orca's light value is brown |
+| DV-06 | Three hues on glyphs only: two of Orca's light-palette phone values and its amber darkened by about 6 percent | They clear 3:1 on dark and light, and the amber reads as yellow on dark where Orca's light value is brown |
 | DV-07 | Done is muted | No Orca green clears 3:1 on both backgrounds |
 | DV-08 | A bots sidebar from 132 columns, not focusable, a last result worded in the past with its age | Section 6 |
 | DV-09 | The card beside the list is the bot page, from 100 columns | Orca's shape, from reads already made, and at 100 columns it fills what stood empty |
@@ -356,14 +357,14 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ ╭`, the
 | DV-22 | A four-row card docks above the status row under 100 columns | On the phone the selected row stays in view when the keyboard hides the top |
 | DV-23 | The app does not detect the keyboard | No event is sent, so nothing to react to |
 | DV-24 | Mouse mode stays out | Section 11.4 |
-| DV-25 | Mascot optional, M29 only, truecolor only | The operator's choice (OX-20) |
+| DV-25 | No mascot. M29 is kept as a declined record | The operator answered "Leave it out (Recommended)" on 2026-12-02 (OX-20) |
 | DV-26 | Mockups render in the tier the build draws, RGB | The after set on the harness shows the indexed tier, which M32 shows |
 
 ---
 
 ## 15. MOCKUPS
 
-All frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.ans`, `.txt` and `.png`, and `compare.html` puts the before shot on the left, the target in the middle and the matching Orca screen in words on the right, with its source path. No Orca screenshot is embedded. M29 is marked optional and M33 weighed. A phone frame at 46x16 shows the 16 rows left above the keyboard.
+All frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.ans`, `.txt` and `.png`, and `compare.html` puts the before shot on the left, the target in the middle and the matching Orca screen in words on the right, with its source path. No Orca screenshot is embedded. M29 is marked declined and M33 weighed. A phone frame at 46x16 shows the 16 rows left above the keyboard.
 
 | ID | Name | Size | Before | Shows |
 |----|------|------|--------|-------|
@@ -373,7 +374,7 @@ All frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.ans
 | M04 | routines-rows | 140x40 | 15-routines-rows | Routines with rows at 140x40: four lines a routine, the failed outcome in bold text and the routine card. |
 | M05 | chat-reply | 140x40 | 27-chat-rows | Chat with a reply at 140x40: the transcript starts at the top of the pane, the operator message in a muted bubble at the right edge, the reply plain under its mark, the folded ask above the composer at the bottom. The card adds the bot's open ask and its last run to the chat fields. |
 | M06 | overlay-approval | 140x40 | 40-overlay-approval | Approval at 140x40: the docked card in the main pane, its border bright because it holds the keys, the body behind it muted. |
-| M07 | first-run | 140x40 | 16-first-run | First run at 140x40: the card centred in the body, the two next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list. |
+| M07 | first-run | 140x40 | 16-first-run | First run at 140x40: the card centred in the body, the three next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list. |
 | M08 | activity-empty | 140x40 | 04-activity-empty | Empty Activity at 140x40: the muted glyph, the bold title and the two sentence lines centred in the main pane, with no card and no rule beside it. |
 | M09 | narrow-100 | 100x30 | 74-narrow | Activity at 100x30: no sidebar, the list in 50 columns and the bot page of the selected row beside it in 46. |
 | M10 | floor-24x8 | 24x8 | 77-tight-activity | The 24x8 floor: the top bar collapses to digits, one Activity row shows and the status row carries the short notice. |
@@ -392,10 +393,10 @@ All frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.ans
 | M23 | loading | 140x40 | 01-activity-loading | Loading at 140x40: the caption alone, the loading line in text and the command muted, with no card. No Activity read has landed yet, so the status row gives no working count and the sidebar no working line. |
 | M24 | overlay-selected | 140x40 | 41-overlay-question | Question overlay at 140x40: the docked card in the main pane with the first option selected in bold and the inbox behind it muted. |
 | M25 | bot-page | 140x40 | 05-activity-rows | The bot page of digest at 140x40: the Scheduled row selected in the list and digest marked in the sidebar. The card shows its needs item, its run fields and its one upcoming routine. |
-| M26 | chat-working | 140x40 | 34-chat-working | Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat's own reply is the one thing this tab knows is working. |
+| M26 | chat-working | 140x40 | 34-chat-working | Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat's own reply is the one thing this tab knows is working. The composer stays open, so the footer drops Enter send while the reply is out. |
 | M27 | routines-empty | 140x40 | 14-routines-empty | Empty Routines at 140x40: the centred title and the two sentence lines that say what a routine is. |
 | M28 | activity-empty-100 | 100x30 | none | Empty Activity at 100x30: the same centred state in the narrower pane, with every bot of the compact bots block under it, since all four fit. |
-| M29 | first-run-mascot | 140x40 | 16-first-run | OPTIONAL: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator decides on the mascot and it draws only on a truecolor terminal. |
+| M29 | first-run-mascot | 140x40 | 16-first-run | DECLINED: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator left the mascot out on 2026-12-02, so this frame is a record and nothing builds it. |
 | M30 | floor-24x8-approval | 24x8 | none | Approval at the 24x8 floor: under 6 body rows the panel drops its border and its blank rows so that the question and the options show. |
 | M31 | inbox-100 | 100x30 | none | Inbox at 100x30: no sidebar, the list in 50 columns with the approval selected and its card beside it in 46. |
 | M32 | colour-256 | 140x40 | 05-activity-rows | Activity at 140x40 in the 256-colour look: the state marks and the tile use the 256-colour tier. |
@@ -425,7 +426,7 @@ All frames are in `F/design/mockups/frames.md`. `build.py` turns each into `.ans
 
 ## 16. BUILD ROWS
 
-The rows VR-01 to VR-18, their files, tests, breaks and after shots are the table of `spec.md` section 3, the one copy. Order: VR-01, then VR-02 with VR-03 and VR-04 as one wave, VR-05, VR-06, VR-07, VR-14, VR-08, VR-09, VR-10, VR-15, VR-16, VR-11, VR-12, VR-13, VR-17. VR-18 (mascot) runs after VR-08 only when the operator approves it. The Orca part a row lifts:
+The rows VR-01 to VR-18, their files, tests, breaks and after shots are the table of `spec.md` section 3, the one copy. Order: VR-01, then VR-02 with VR-03 and VR-04 as one wave, VR-05, VR-06, VR-07, VR-14, VR-08, VR-09, VR-10, VR-15, VR-16, VR-11, VR-12, VR-13, VR-17. VR-18 (mascot) is declined and keeps its number so no other row moves. The Orca part a row lifts:
 
 | Row | Lifted part, with its Orca path |
 |-----|--------------------------------|
@@ -435,10 +436,11 @@ The rows VR-01 to VR-18, their files, tests, breaks and after shots are the tabl
 | VR-06 | Group heading with its count (src/renderer/src/components/bots/ActivitySection.tsx:30-50), the second line only on a needs-you row (mobile/src/bots/items/MobileBotItemRow.tsx:64-70), the Inbox groups in their order (src/renderer/src/components/bots/BotNeedsYouSection.tsx:1-3), `Permission needed` (src/renderer/src/components/bots/BotNeedsYouSection.tsx:120), `Waiting for you` (src/renderer/src/components/bots/BotChatOriginIcon.tsx:48, a chat label in Orca and the name of an Inbox group here), `N working` (src/shared/bots/bot-row-line.ts:220) |
 | VR-07 | The bot page sections (src/renderer/src/components/bots/BotPanelHeader.tsx:54-85, src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4), `Waiting for your answer` and `Wants your approval` (src/renderer/src/components/bots/BotHoverNeedsYou.tsx:26 and 48), `Idle` (src/renderer/src/components/bots/BotPanelHeader.tsx:69) |
 | VR-08 | Empty list (src/renderer/src/components/bots/items/BotItemsSection.tsx:93-102), `No items yet` with its sentence (the same lines), `Nothing needs you` (src/renderer/src/components/bots/items/BotItemsAllClear.tsx:15), `Your AI teammate` (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57), `Loading activity…` (mobile/src/bots/MobileBotActivityTab.tsx:113), the centred landing with its key list (src/renderer/src/components/onboarding/landing/Landing.tsx:254-285, src/renderer/src/components/onboarding/landing/landing-layout.tsx:36-55) |
-| VR-09 | Transcript from the top of its pane (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), message bubble (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19), folded ask (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19) |
+| VR-09 | Message bubble (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19), folded ask (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19) |
 | VR-10 | Approval card (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44) |
 | VR-14 | Sidebar row (src/renderer/src/components/bots/BotSidebarRow.tsx:21-58) |
-| VR-18 | Mascot A1 (src/shared/bot-mascots/A1.webp), only on approval |
+
+Declined: VR-18 lifts nothing (operator, 2026-12-02).
 
 ---
 
@@ -448,6 +450,7 @@ The rows VR-01 to VR-18, their files, tests, breaks and after shots are the tabl
 - Mouse mode (section 11.4).
 - Pinned themes beyond section 3: 005's choice.
 - Any new read, behaviour or data change.
+- The mascot (VR-18, M29): declined by the operator on 2026-12-02, verbatim "Leave it out (Recommended)".
 
 ---
 
@@ -458,5 +461,5 @@ The rows VR-01 to VR-18, their files, tests, breaks and after shots are the tabl
 | Field | Value |
 |-------|-------|
 | **Mockups** | `design/mockups/compare.html` |
-| **Asked** | Pending |
+| **Asked** | 2026-12-02, not approved: "Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex" |
 | **Approved** | Pending |

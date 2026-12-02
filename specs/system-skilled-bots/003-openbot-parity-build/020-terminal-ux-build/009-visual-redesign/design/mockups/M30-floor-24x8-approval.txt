@@ -3,7 +3,7 @@
  Ship the release?      
  ❯ 1. Approve once      
  ↓2  status   ready     
-                        
+ Activity read 2m ago   
  n deny · Esc close     
  Ctrl+D exit            
 cursor 0 0 0

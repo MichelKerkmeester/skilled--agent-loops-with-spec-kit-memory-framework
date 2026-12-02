@@ -36,5 +36,5 @@
                                [2m│[0m [1m│[0m [1m❯[0m  [2mEnter sends[0m                                         [1m│[0m                                                 
                                [2m│[0m [1m╰────────────────────────────────────────────────────────╯[0m                                                 
  [2mActivity read 2m ago[0m                                                                                          [38;2;234;88;12m● [0m[1m2 need you [0m[2m· Alt+2 → inbox[0m 
- [2mtype message · [0m↑↓ [2mhistory · [0mBksp [2mdelete · [0mEsc [2mleave · [0mCtrl+U [2mclear[0m                                                                         
+ [2mtype message · [0mEnter [2msend · [0m↑↓ [2mhistory · [0mBksp [2mdelete · [0mEsc [2mleave · [0mCtrl+U [2mclear[0m                                                            
  Ctrl+J [2mnew line · [0m←→ Home End [2mmove · [0mCtrl+C [2mleave · [0mCtrl+D [2mexit[0m                                                                            

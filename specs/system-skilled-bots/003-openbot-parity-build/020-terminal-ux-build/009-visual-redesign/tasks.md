@@ -46,7 +46,7 @@ F=$N/009-visual-redesign
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [x] T000 Write `Base: ce58a78e8d9` under `### Gates` in `$F/implementation-summary.md` and confirm the before set has 87 emulated PNGs. Verify: `ls /Users/michelkerkmeester/worktrees/public/638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/emulated/*.png | wc -l` prints `87`.
+- [x] T000 Write `Base: ce58a78e8d9` under `### Gates` in `$F/implementation-summary.md` and confirm the before set has 87 emulated PNGs. Verify: `ls $N/008-screen-captures/captures/before/emulated/*.png | wc -l` prints `87`.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -65,7 +65,8 @@ F=$N/009-visual-redesign
 - [x] T013 Resolve every Orca path the design cites at the pin, and read the cited lines of each part visual-spec.md section 16 lifts. Verify: every path resolves under `specs/system-skilled-bots/context/orca-main`. The line content is spot-read, not exhaustive.
 - [x] T014 Docs rewritten to match. Verify: REQ-005 prints `18`.
 - [x] T015 Answer the review of version 2: redraw the frames it named, reword the sidebar and status lines, fix the citations and improve the empty space of M05, M07 and M09. Verify: REQ-003 and REQ-004, and every changed PNG is looked at.
-- [ ] T007 [W3] After 020.008 merges, merge the integration head the coordinator names, then amend the 020 parent: phase map row 9, nine children wherever stated, PD-1's order (019.003, then 020.009, then 020.002 to 020.007), the shared-files rows for the files VR-01 to VR-18 write, the objective in `goal.md` at `packet_budget=ok`, and 020.002's Waits for line. Amend 020.001's spec scope with the three key items of visual-spec.md section 11.3 and OX-13 (fewer footer labels). Amend PD-5, so `light` keeps `needs_you` on the attention role and puts no blue on a quiet state, and PD-6 with TX-03 of 020.004, so `d` does nothing where a card is drawn, not from 120 columns. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED`.
+- [x] T016 Round of 2026-12-02 evening: fix the four P2 of the re-check, carry the operator's mascot answer, retake 020.008's before set at the merge `5fef2225ede` (87 emulated and 7 window shots), render all 53 frames again and look at every after PNG and every before PNG `compare.html` uses. Verify: REQ-003, REQ-004 and REQ-005.
+- [ ] T007 [W3] After 020.008 merges, merge the integration head the coordinator names, then amend the 020 parent: phase map row 9, nine children wherever stated, PD-1's order (019.003, then 020.009, then 020.002 to 020.007), the shared-files rows for the files VR-01 to VR-17 write, the objective in `goal.md` at `packet_budget=ok`, and 020.002's Waits for line. Amend 020.001's spec scope with the three key items of visual-spec.md section 11.3 and OX-13 (fewer footer labels). Amend PD-5, so `light` keeps `needs_you` on the attention role and puts no blue on a quiet state, and PD-6 with TX-03 of 020.004, so `d` does nothing where a card is drawn, not from 120 columns. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED`.
 - [ ] T008 [W3] Amend the 003 parent `spec.md`: row 20 names nine children, 020.009 waits for 019.003 closed (or a PD-15 escape clause) and its approval line Met, and 020.002 waits for 020.009 merged. The 003 goal counts stay 20, 20, 20 and 19. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P --strict` prints `RESULT: PASSED`.
 - [ ] T009 [W3] Add Q075 to Q078 to `$P/decision-record.md` in the format of Q066 to Q069, with the verbatim appendix. Verify: `rg -c '^### Q07[5-8]' $P/decision-record.md` prints `4`.
 - [ ] T100 (Phase 3 start) Write `Build base: <sha>` under `### Gates`. Verify: `sed -n 's/^Build base: //p' $F/implementation-summary.md` prints a sha.
@@ -76,8 +77,8 @@ F=$N/009-visual-redesign
 - [ ] T105 [W4] VR-05: Footer key and verb styling of section 8, labels unchanged. Files, tests and breaks: the VR-05 row of spec.md. Verify: `ct vr_05_` prints at least `1` (REQ-008).
 - [ ] T106 [W4] VR-06: List panes of section 10: captions in counts, muted group headings, ages at the row's end, the second line of a needs-you row, the three Inbox groups, selection by bold `❯`. Lifts the row and heading anatomy. Files, tests and breaks: the VR-06 row of spec.md. Verify: `ct vr_06_` prints at least `1` (REQ-008).
 - [ ] T107 [W4] VR-07: The card as the bot page of sections 6 and 10: question first on the Inbox, now line, Needs you, This run, Activity and Upcoming on Activity, sized to its rows and beside the list from 100 columns. Lifts the section order and its words. Files, tests and breaks: the VR-07 row of spec.md. Verify: `ct vr_07_` prints at least `1` (REQ-008).
-- [ ] T108 [W4] VR-08: Empty, loading, error, stale and filter bodies, centred from 20 body rows, the bots list under an empty Activity below sidebar width and the first-run card centred over the four tabs. Lifts the empty list and its words and the centred landing. Files, tests and breaks: the VR-08 row of spec.md. Verify: `ct vr_08_` prints at least `1` (REQ-008).
-- [ ] T109 [W4] VR-09: Chat: the operator bubble with its stripe fallback, the plain reply, the folded ask and the composer box of section 10, the transcript from the top of its pane on a desktop and the card with Needs you and Last run. Lifts the bubble, the folded ask and the transcript's place. Files, tests and breaks: the VR-09 row of spec.md. Verify: `ct vr_09_` prints at least `1` (REQ-008).
+- [ ] T108 [W4] VR-08: Empty, loading, error, stale and filter bodies, centred from 20 body rows, the bots list under an empty Activity below sidebar width and the first-run card centred over the four tabs with the app's `bots setup` line kept. Lifts the empty list and its words and the centred landing. Files, tests and breaks: the VR-08 row of spec.md. Verify: `ct vr_08_` prints at least `1` (REQ-008).
+- [ ] T109 [W4] VR-09: Chat: the operator bubble with its stripe fallback, the plain reply, the folded ask and the composer box of section 10, the transcript from the top of its pane on a desktop and the card with Needs you and Last run. Lifts the bubble and the folded ask. Files, tests and breaks: the VR-09 row of spec.md. Verify: `ct vr_09_` prints at least `1` (REQ-008).
 - [ ] T110 [W4] VR-10: Docked panels of sections 6, 9 and 10: approval and question card, command menu and help, borderless under 6 body rows. Lifts the approval card. Files, tests and breaks: the VR-10 row of spec.md. Verify: `ct vr_10_` prints at least `1` (REQ-008, REQ-010).
 - [ ] T111 [W4] VR-11: Final sweep: confirm every frame document and packet copy pair is identical and run the whole crate gate once more. No copy work, because each row updates its packet copies in its own commit (PD-11). Files, tests and breaks: the VR-11 row of spec.md. Verify: the `diff` pair of REQ-011 prints nothing and the full crate gate passes (REQ-011, REQ-012).
 - [ ] T112 [W4] VR-12: Docs: the glyph table, the colour roles and tiers, the `NO_COLOR` line, the five bands, the sidebar, the phone grids, the top bar and the status row. Files, tests and breaks: the VR-12 row of spec.md. Verify: `rg -c '❯' $CR/README.md` and `rg -c '━' $CR/README.md` each print at least `1` (REQ-010).
@@ -86,7 +87,7 @@ F=$N/009-visual-redesign
 - [ ] T115 [W4] VR-15: Phone grids of section 11.2: the four-row docked card from 28 body rows under 100 columns, and the frame at 46x36, 92x12 and the 16 rows left above the keyboard. Files, tests and breaks: the VR-15 row of spec.md. Verify: `ct vr_15_` prints at least `1` (REQ-017).
 - [ ] T116 [W4] VR-16: The phone key rail reaches every needed action of section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36. Files, tests and breaks: the VR-16 row of spec.md. Verify: `ct vr_16_` prints at least `1` (REQ-018).
 - [ ] T117 [W4] VR-17: The after set at the phone grids: 020.008's harness takes Activity, Inbox, Routines, Chat, an approval, the composer while typing and an empty state at 46x36 and at 92x12. Files, tests and breaks: the VR-17 row of spec.md. Verify: `ls $F/captures/after-phone/*.png | wc -l` prints `14` (REQ-019).
-- [ ] T118 [W4] VR-18 (optional, only when the operator approves M29): one mascot beside the first-run card on a truecolor terminal, as a constant table of colours. Lifts `src/shared/bot-mascots/A1.webp`, so it adds the path to the Orca section. Files, tests and breaks: the VR-18 row of spec.md. Verify: `ct vr_18_` prints at least `1` (REQ-008).
+- [x] T118 [W4] VR-18 is declined by the operator (2026-12-02, verbatim "Leave it out (Recommended)"), so there is nothing to build. Verify: `rg -c '^[|] VR-18 [|] DECLINED' $F/spec.md` prints `1`.
 - [ ] T021 (Operator) Open the app in the Orca mobile app on a real phone: portrait, landscape, keyboard open, `More` open, reconnect after a lost connection. Read the cell size, the glyphs `● ◑ ◌ ⊘ ❯ ▌ ╭`, the rows left above the keyboard and the taps of section 11.3. The coordinator writes the line `Phone check: ` under `### Gates`. Verify: REQ-020.
 <!-- /ANCHOR:phase-2 -->
 
@@ -112,7 +113,7 @@ F=$N/009-visual-redesign
 | W1 | 4 | T002 visual-spec, T003 mockups, T004 spec and plan, T005 tasks, acceptance criteria, goal and summary, all file-disjoint | REQ-001 to REQ-005 |
 | W2 | 1 | Z2, the Fable 5.2 medium review of the design, sent by the coordinator | REQ-007 |
 | W3 | 2 | T007 and T008 parent amendments, T009 the Q rows, after 020.008 merges | Phase 1b gates |
-| W4 | 1 | T101 to T118 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-019 |
+| W4 | 1 | T101 to T117 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-019 |
 | W5 | 6 | T011 to T014, the version 2 rewrite of the design, its frames, its Orca reads and the docs that follow | REQ-001 to REQ-005 |
 
 The executor is Vibe `deepseek-flash` at max, at most 4 at once, a failed worker re-runs once on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max` and then on `cli-devin`, and a unit that fails all three is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
@@ -126,7 +127,7 @@ The criteria in goal.md decide done. In helper form they are:
 
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 - [ ] `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] `rg -c 'class="pair( optional| weighed)?"' $F/design/mockups/compare.html` prints `53`.
+- [ ] `rg -c 'class="pair( declined| weighed)?"' $F/design/mockups/compare.html` prints `53`.
 - [ ] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" $CR/src $CR/tests || echo "no test vr_$n"; done` prints nothing.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
 - [ ] `ls $F/captures/after/emulated/*.png | wc -l` prints `87`.
@@ -147,7 +148,7 @@ The criteria in goal.md decide done. In helper form they are:
 - **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map, which T007 amends to nine children, and the shared files table.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map and the shared records.
 - **Research**: `$P/016-improvement-research/006-terminal-ux-research/research/research.md` holds the 28 rows the redesign leaves as they are.
-- **Before set**: `/Users/michelkerkmeester/worktrees/public/638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/emulated/` holds the 87 before shots, run at `211659f8ff2` and committed there as `40bcf40eb75`.
+- **Before set**: `$N/008-screen-captures/captures/before/emulated/` holds the 87 before shots, retaken at the merge `5fef2225ede`.
 <!-- /ANCHOR:cross-refs -->
 
 ---
@@ -172,7 +173,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open. A P2
 ## Pre-Implementation
 
 - [x] CHK-001 [P0] T000's base is written: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
-- [x] CHK-002 [P0] The before set is present: `ls /Users/michelkerkmeester/worktrees/public/638-openbot-020-008-screen-captures/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/before/emulated/*.png | wc -l` prints `87`.
+- [x] CHK-002 [P0] The before set is present: `ls $N/008-screen-captures/captures/before/emulated/*.png | wc -l` prints `87`.
 - [x] CHK-003 [P0] The approval line reads `| **Approved** | Pending |` until the coordinator sets `Met` after T010: `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Pending |` before T010 and `| **Approved** | Met |` after it (REQ-006).
 <!-- /ANCHOR:pre-impl -->
 
@@ -240,7 +241,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 | P0 Items | 11 | 4/11 |
 | P1 Items | 2 | 0/2 |
 | P2 Items | 1 | 1/1 |
-| Tasks | 40 | 12 of 40 done |
+| Tasks | 42 | 15 of 42 done |
 | REQ rows | 20 | 0 of 20 done |
 | Acceptance rows | 20 | 0 of 20 done |
 

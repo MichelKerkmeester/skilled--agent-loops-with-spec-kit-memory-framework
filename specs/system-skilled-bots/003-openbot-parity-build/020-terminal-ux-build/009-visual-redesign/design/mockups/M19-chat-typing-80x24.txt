@@ -20,6 +20,6 @@
  │ ❯  Enter sends                                                             │ 
  ╰────────────────────────────────────────────────────────────────────────────╯ 
  Activity read 2m ago                              ● 2 need you · Alt+2 → inbox 
- type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear             
+ type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit                
 cursor 5 19 1

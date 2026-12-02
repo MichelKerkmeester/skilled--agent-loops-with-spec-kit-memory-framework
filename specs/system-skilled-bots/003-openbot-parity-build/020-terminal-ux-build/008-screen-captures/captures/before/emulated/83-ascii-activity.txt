@@ -14,7 +14,7 @@ Scheduled                                                                       
 Done                                                                                        |
   + hello            done        6d ago                                                     |
 Stopped                                                                                     |
-  - archive          stopped     6d ago                                                     |
+  - archive          stopped     7d ago                                                     |
 Failed                                                                                      |
   x nightly-report   failed      6d ago                                                     |
 Recurring                                                                                   |

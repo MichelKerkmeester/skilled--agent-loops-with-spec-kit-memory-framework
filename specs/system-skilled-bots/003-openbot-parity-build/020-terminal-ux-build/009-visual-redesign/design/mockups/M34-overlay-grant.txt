@@ -35,7 +35,7 @@
                                │ │                                                                                                        │ 
                                │ │ status   waiting for Enter · nothing is written yet                                                    │ 
                                │ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                                            
+ Activity read 2m ago                                                                                                                       
  Enter confirm · Esc back                                                                                                                   
  PgUp/PgDn page · Ctrl+C close · Ctrl+D exit                                                                                                
 cursor 0 0 0

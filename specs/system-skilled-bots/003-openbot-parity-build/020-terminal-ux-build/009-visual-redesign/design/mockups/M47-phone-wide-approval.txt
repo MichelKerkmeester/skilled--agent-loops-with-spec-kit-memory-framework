@@ -7,7 +7,7 @@
  │   2. Deny                                                                              │ 
  │   3. Type an answer…                                                                   │ 
  ╰────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                            
+ Activity read 2m ago                                                                       
  ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close                          
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit                                   
 cursor 0 0 0

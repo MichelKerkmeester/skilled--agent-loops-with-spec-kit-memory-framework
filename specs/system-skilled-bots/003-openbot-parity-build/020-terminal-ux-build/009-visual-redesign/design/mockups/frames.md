@@ -283,14 +283,14 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
                                {m|│ }{b|│} {m|status   ready}                                                                                         {b|│}
                                {m|│ }{b|╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯}
                                {m|│}
-
+ {m|Activity read 2m ago}
  ↑↓ {m|move · }1-9 {m|pick · }t {m|type · }n {m|deny · }y {m|approve once · }Esc {m|close}
  Enter {m|pick · }PgUp/PgDn {m|page · }Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```
 
 ### M07 first-run
 
-Note: First run at 140x40: the card centred in the body, the two next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list.
+Note: First run at 140x40: the card centred in the body, the three next commands on it and the four tabs under it with what fills each one. No sidebar, because there is no bot to list.
 Orca: Landing page: the card and its list centred in the window, each action beside its key (src/renderer/src/components/onboarding/landing/Landing.tsx:254-285 and landing-layout.tsx:36-55). First bot card: Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)
 
 ```frame id=M07 name=first-run cols=140 rows=40 before=16-first-run caret=none light=no
@@ -530,7 +530,7 @@ Orca: Chat: your own message in a bordered bubble of at most 80 percent, the rep
                                {m|│} {b|│} {b|❯}  {m|Enter sends}                                         {b|│}
                                {m|│} {b|╰────────────────────────────────────────────────────────╯}
  {m|Activity read 2m ago}                                                                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
- {m|type message · }↑↓ {m|history · }Bksp {m|delete · }Esc {m|leave · }Ctrl+U {m|clear}
+ {m|type message · }Enter {m|send · }↑↓ {m|history · }Bksp {m|delete · }Esc {m|leave · }Ctrl+U {m|clear}
  Ctrl+J {m|new line · }←→ Home End {m|move · }Ctrl+C {m|leave · }Ctrl+D {m|exit}
 ```
 
@@ -577,7 +577,7 @@ Orca: Jump palette: a selected row with an inset ring and key hints at the foot 
                                {m|│ }{b|│}                                                                                                        {b|│}
                                {m|│ }{b|│} {b|❯ run      }{m|bots run -- hello}                                                                           {b|│}
                                {m|│ }{b|╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯}
-
+ {m|1 working · read 0s ago}
  ↑↓ {m|select · type to filter · }Bksp {m|delete · }Enter {m|select · }Esc {m|close}
  Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```
@@ -737,7 +737,7 @@ Orca: Jump palette: a selected row with an inset ring and key hints at the foot 
                                {m|│ }{b|│} Enter {m|select}            Esc {m|close}               Enter {m|confirm}                                          {b|│}
                                {m|│ }{b|│} Esc {m|back}                Ctrl+C {m|close}            y {m|run}                                                  {b|│}
                                {m|│ }{b|╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯}
-
+ {m|1 working · read 0s ago}
  ↑↓ {m|scroll · }PgUp/PgDn {m|page · }Esc/? {m|close}
  Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```
@@ -818,7 +818,7 @@ Orca: Chat: your own message in a bordered bubble of at most 80 percent, the rep
  {b|│} {b|❯}  {m|Enter sends}                                                             {b|│}
  {b|╰────────────────────────────────────────────────────────────────────────────╯}
  {m|Activity read 2m ago}                              {q|● }{b|2 need you }{m|· Alt+2 → inbox}
- {m|type message · }↑↓ {m|history · }Bksp {m|delete · }Esc {m|leave · }Ctrl+U {m|clear}
+ {m|type message · }Enter {m|send · }↑↓ {m|history · }Bksp {m|delete · }Esc {m|leave · }Ctrl+U {m|clear}
  Ctrl+J {m|new line · }←→ Home End {m|move · }Ctrl+C {m|leave · }Ctrl+D {m|exit}
 ```
 
@@ -1057,7 +1057,7 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
                                {m|│ }{b|│}                                                                                                        {b|│}
                                {m|│ }{b|│} {m|status   ready}                                                                                         {b|│}
                                {m|│ }{b|╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯}
-
+ {m|Activity read 2m ago}
  ↑↓ {m|move · }1-9 {m|pick · }t {m|type · }n {m|deny · }Esc {m|close}
  Enter {m|pick · }PgUp/PgDn {m|page · }Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```
@@ -1112,10 +1112,10 @@ Orca: Bot panel: picture, name and its now line, then Needs you, Activity and Up
 
 ### M26 chat-working
 
-Note: Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat's own reply is the one thing this tab knows is working.
+Note: Chat while a reply is working at 140x40: the working line under the last bubble and the caption counting five messages. The chat's own reply is the one thing this tab knows is working. The composer stays open, so the footer drops Enter send while the reply is out.
 Orca: Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)
 
-```frame id=M26 name=chat-working cols=140 rows=40 before=34-chat-working caret=none light=no
+```frame id=M26 name=chat-working cols=140 rows=40 before=34-chat-working caret=37,35 light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox }{b|(2)}   {m|3 Routines}   {m|4 }{b|Chat}
 {m|───────────────────────────────┬────────────────}{b|━━━━━━}{m|──────────────────────────────────────────────────────────────────────────────────────}
  {m|Bots}  {m|4}                       {m|│} {b|Chat}  {m|5 messages · working}                                  {m|╭─ }{t| H } {b|hello} {m|────────────────────────────────╮}
@@ -1150,12 +1150,12 @@ Orca: Chat: your own message in a bordered bubble of at most 80 percent, the rep
                                {m|│}
                                {m|│}
                                {m|│} {q|● }{m|hello asks: }Ship the release? {m|· Alt+2 → inbox}
-                               {m|│} {m|╭─ hello} {m|────────────────────────────────────────────────╮}
-                               {m|│} {m|│} {m|❯ Enter to type}                                        {m|│}
-                               {m|│} {m|╰────────────────────────────────────────────────────────╯}
+                               {m|│} {b|╭─ hello} {b|────────────────────────────────────────────────╮}
+                               {m|│} {b|│} {b|❯}                                                      {b|│}
+                               {m|│} {b|╰────────────────────────────────────────────────────────╯}
  {m|Activity read 2m ago}                                                                                          {q|● }{b|2 need you }{m|· Alt+2 → inbox}
- Alt+1..4 {m|tabs · }[ ] {m|cycle · }↑↓ {m|scroll · }PgUp/PgDn {m|page · }Enter {m|type}
- {m|/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit}
+ {m|type message · }↑↓ {m|history · }Bksp {m|delete · }Esc {m|leave · }Ctrl+U {m|clear}
+ Ctrl+J {m|new line · }←→ Home End {m|move · }Ctrl+C {m|leave · }Ctrl+D {m|exit}
 ```
 
 ### M27 routines-empty
@@ -1246,7 +1246,7 @@ Orca: Mobile row: one line, a second line only for Needs you and Waiting (mobile
 
 ### M29 first-run-mascot
 
-Note: OPTIONAL: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator decides on the mascot and it draws only on a truecolor terminal.
+Note: DECLINED: the first-run card with the A1 mascot at its right, centred over the four tabs. The operator left the mascot out on 2026-12-02, so this frame is a record and nothing builds it.
 Orca: First bot card: three mascots, Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)
 
 ```frame id=M29 name=first-run-mascot cols=140 rows=40 before=16-first-run caret=none light=no
@@ -1303,7 +1303,7 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
  {b|Ship the release?}
  {b|❯ 1. Approve once}
  {m|↓2  status   ready}
-
+ {m|Activity read 2m ago}
  n {m|deny · }Esc {m|close}
  Ctrl+D {m|exit}
 ```
@@ -1485,7 +1485,7 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
                                {m|│ }{b|│}                                                                                                        {b|│}
                                {m|│ }{b|│} {m|status   waiting for Enter · nothing is written yet}                                                    {b|│}
                                {m|│ }{b|╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯}
-
+ {m|Activity read 2m ago}
  Enter {m|confirm · }Esc {m|back}
  PgUp/PgDn {m|page · }Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```
@@ -1801,7 +1801,7 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
  {b|│}                                          {b|│}
  {b|│} {m|status   ready}                           {b|│}
  {b|╰──────────────────────────────────────────╯}
-
+ {m|Activity read 2m ago}
  ↑↓ {m|move · }1-9 {m|pick · }t {m|type · }Esc {m|close}
  Enter {m|pick · }Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```
@@ -1945,7 +1945,7 @@ Orca: Approval card: one card per ask, a title, the request and the replies as r
  {b|│}   {m|2. }Deny                                                                              {b|│}
  {b|│}   {m|3. }Type an answer…                                                                   {b|│}
  {b|╰────────────────────────────────────────────────────────────────────────────────────────╯}
-
+ {m|Activity read 2m ago}
  ↑↓ {m|move · }1-9 {m|pick · }t {m|type · }n {m|deny · }y {m|approve once · }Esc {m|close}
  Enter {m|pick · }PgUp/PgDn {m|page · }Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```
@@ -2062,7 +2062,7 @@ Orca: Phone terminal: the keyboard lifts the whole frame on the alternate screen
  {b|│} {b|❯ }                                       {b|│}
  {b|╰──────────────────────────────────────────╯}
                  {q|● }{b|2 need you }{m|· Alt+2 → inbox}
- {m|type message · }↑↓ {m|history · }Esc {m|leave}
+ {m|type message · }Enter {m|send · }Esc {m|leave}
  Ctrl+J {m|new line · }Ctrl+C {m|leave · }Ctrl+D {m|exit}
 ```
 
@@ -2085,7 +2085,7 @@ Orca: Phone terminal: the keyboard lifts the whole frame on the alternate screen
  {b|│}                                          {b|│}
  {b|│} {m|status   ready}                           {b|│}
  {b|╰──────────────────────────────────────────╯}
-
+ {m|Activity read 2m ago}
  ↑↓ {m|move · }1-9 {m|pick · }t {m|type · }Esc {m|close}
  Enter {m|pick · }Ctrl+C {m|close · }Ctrl+D {m|exit}
 ```

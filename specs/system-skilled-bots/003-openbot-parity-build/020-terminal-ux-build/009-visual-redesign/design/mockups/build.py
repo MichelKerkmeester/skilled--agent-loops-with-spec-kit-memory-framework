@@ -63,7 +63,7 @@ FENCE_OPEN = '```frame '
 FENCE_CLOSE = '```'
 NOTE_PREFIX = 'Note: '
 ORCA_PREFIX = 'Orca: '
-OPTIONAL_PREFIX = 'OPTIONAL'
+DECLINED_PREFIX = 'DECLINED'
 WEIGHED_PREFIX = 'WEIGHED'
 HEAD_PREFIX = 'Head: '
 HEAD_CHARS = 11
@@ -289,9 +289,9 @@ def page_text(head, frames):
         name = html.escape(fields['name'])
         before = html.escape(fields['before'])
         note = frame['note']
-        if note.startswith(OPTIONAL_PREFIX):
-            section_class = 'pair optional'
-            suffix = ' · optional, the operator decides'
+        if note.startswith(DECLINED_PREFIX):
+            section_class = 'pair declined'
+            suffix = ' · declined by the operator, kept as a record'
         elif note.startswith(WEIGHED_PREFIX):
             section_class = 'pair weighed'
             suffix = ' · weighed, not proposed'

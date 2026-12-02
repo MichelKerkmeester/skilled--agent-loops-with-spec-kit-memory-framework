@@ -33,9 +33,9 @@
                                │                                                                                                            
                                │ ● hello asks: Ship the release? · Alt+2 → inbox                                                            
                                │ ╭─ hello ────────────────────────────────────────────────╮                                                 
-                               │ │ ❯ Enter to type                                        │                                                 
+                               │ │ ❯                                                      │                                                 
                                │ ╰────────────────────────────────────────────────────────╯                                                 
  Activity read 2m ago                                                                                          ● 2 need you · Alt+2 → inbox 
- Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type                                                                        
- / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit                                                                                    
-cursor 0 0 0
+ type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear                                                                         
+ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit                                                                            
+cursor 37 35 1

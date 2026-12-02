@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 9: visual-redesign"
-description: "Plans the visual redesign of the bots-ui terminal app: the design and its rendered mockups first, the operator's approval, the parent amendments after 020.008 merged, then eighteen build rows in one crate slot."
+description: "Plans the visual redesign of the bots-ui terminal app: the design and its rendered mockups first, the operator's approval, the parent amendments after 020.008 merged, then seventeen build rows in one crate slot."
 trigger_phrases:
   - "visual redesign plan"
   - "phase 20 visual redesign plan"
@@ -27,7 +27,7 @@ contextType: "general"
 | **Testing** | The `vr_NN_` frame tests, the existing frame snapshot tests, `validate.sh --strict` and the Fable review |
 
 ### Overview
-This child redesigns the look of the bots-ui terminal app in the four areas the operator named, toward Orca and for the Orca mobile app's terminal. It designs first, renders the 53 mockups beside the before set, puts them to the operator, and only then builds. The build is eighteen rows, one crate unit at a time, and no row changes a key, a behaviour or a dependency.
+This child redesigns the look of the bots-ui terminal app in the four areas the operator named, toward Orca and for the Orca mobile app's terminal. It designs first, renders the 53 mockups beside the before set, puts them to the operator, and only then builds. The build is seventeen rows, one crate unit at a time, and no row changes a key, a behaviour or a dependency.
 
 The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.html` pairing 53 targets with their before shots and the matching Orca screen in words, a `vr_NN_` test for each of VR-01 to VR-10 and VR-14 to VR-16, the frame documents matching their packet copies, and `validate.sh --strict` printing `RESULT: PASSED`.
 <!-- /ANCHOR:summary -->
@@ -58,7 +58,7 @@ The look lives in `theme.rs` (roles and glyphs) and the `view/` modules
 
 ### Key Components
 - **`design/visual-spec.md`**: the design. It holds the palette roles, the glyphs, the frame grammar, the four areas each with a Current, a Target and a Change section, DV-01 to DV-26, and the approval record whose last line reads `| **Approved** | Pending |` until the coordinator sets `Met`
-- **`design/mockups/frames.md`**: the 53 tagged target frames, M01 to M53, each at its size and each naming its before shot or `none`. M29 is optional and M33 weighed
+- **`design/mockups/frames.md`**: the 53 tagged target frames, M01 to M53, each at its size and each naming its before shot or `none`. M29 is declined and M33 weighed
 - **`design/mockups/build.py`**: the Python 3 build script. It turns each frame into `.ans`, `.txt` and `.png` through 020.008's `render.py`, and writes `compare.html`
 - **`design/mockups/compare.html`**: the approval page. Each of the 53 targets sits between its before shot on the left and the matching Orca screen in words with its source path on the right, and the after shot joins at VR-13. No Orca screenshot is embedded
 - **`src/theme.rs`**: the colour roles and the glyphs. `Theme::muted()` and `Theme::state_style()` carry the quiet states, and the focus mark `❯`, `━` and the rounded corners carry the framing with ASCII stand-ins
@@ -67,7 +67,7 @@ The look lives in `theme.rs` (roles and glyphs) and the `view/` modules
 - **The frame documents**: `design/mockups.md` and `design/chat-mockups.md` of the crate, and their two packet copies. They are the contract the frame tests compare against
 
 ### Data Flow
-T002 writes the design from the sheet, and T003 writes the frames and runs `build.py`, so each frame becomes an ANSI file, a text file and a PNG, and `compare.html` pairs it with its before shot and the matching Orca screen in words. Z2 reviews the design, T010 puts `compare.html` to the operator, and the coordinator sets the approval line to `Met` on approval. Phase 3 then builds VR-01 to VR-18 in the order of section 4. A row changes `theme.rs` or a `view/` module, the view reads the three geometry numbers from `state.rs`, and the row's `vr_NN_` test draws a `TestBackend` frame and reads the cells. Each row updates its own crate frame documents with their packet copies in its own commit (PD-11), so the frame snapshot tests compare against the new frames, and VR-11 is a check only. VR-13 has 020.008's harness retake all 87 shots into `captures/after/`, and VR-17 takes the 14 phone shots into `captures/after-phone/`.
+T002 writes the design from the sheet, and T003 writes the frames and runs `build.py`, so each frame becomes an ANSI file, a text file and a PNG, and `compare.html` pairs it with its before shot and the matching Orca screen in words. Z2 reviews the design, T010 puts `compare.html` to the operator, and the coordinator sets the approval line to `Met` on approval. Phase 3 then builds VR-01 to VR-17 in the order of section 4. A row changes `theme.rs` or a `view/` module, the view reads the three geometry numbers from `state.rs`, and the row's `vr_NN_` test draws a `TestBackend` frame and reads the cells. Each row updates its own crate frame documents with their packet copies in its own commit (PD-11), so the frame snapshot tests compare against the new frames, and VR-11 is a check only. VR-13 has 020.008's harness retake all 87 shots into `captures/after/`, and VR-17 takes the 14 phone shots into `captures/after-phone/`.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -113,7 +113,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | 1a design | 6 | T002 to T005, all file-disjoint: the design, the mockups and their build, `spec.md` and `plan.md`, then `tasks.md`, the acceptance rows, the goal and the summary, and T011 to T014, the version 2 rewrite | REQ-001 to REQ-005 |
 | 1b parent amendments | 2 | T007 and T008, then T009, after 020.008 merged | `validate.sh --recursive --strict` on the 020 parent, `validate.sh --strict` on the 003 parent, and `rg -c '^### Q07[5-8]' $P/decision-record.md` printing `4` |
 | Approval handoff | 1 | T010, the coordinator asks the operator through AskUserQuestion with `compare.html` | REQ-006 |
-| 3 build | 1 | T101 to T118 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-014, REQ-016 to REQ-019 |
+| 3 build | 1 | T101 to T117 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-014, REQ-016 to REQ-019 |
 
 Phase 3 builds in the order below, one row per commit, except VR-02 to VR-04 as one wave in one commit:
 
@@ -125,8 +125,8 @@ Phase 3 builds in the order below, one row per commit, except VR-02 to VR-04 as 
 - VR-06 List panes of visual-spec.md section 10: captions in counts, muted group headings, ages at the row's end, the second line of a needs-you row, the three Inbox groups, selection by bold `❯`. Lifts the row and heading anatomy
 - VR-07 The card as the bot page of visual-spec.md sections 6 and 10: question first on the Inbox, now line, Needs you, This run, Activity and Upcoming on Activity, sized to its rows and beside the list from 100 columns. Lifts the section order and its words
 - VR-14 Bots sidebar of visual-spec.md section 6 from 132 columns: header, two lines per bot, the six line rules, `▌`, the one-line overflow and `N more`, no sidebar without a bot and the main pane geometry. `model.rs` parses three fields of the status row's `lastRun`, which the status payload already holds. Lifts the sidebar row
-- VR-08 Empty, loading, error, stale and filter bodies, centred from 20 body rows, the bots list under an empty Activity below sidebar width and the first-run card centred over the four tabs. Lifts the empty list and its words and the centred landing
-- VR-09 Chat: the operator bubble with its stripe fallback, the plain reply, the folded ask and the composer box of visual-spec.md section 10, the transcript from the top of its pane on a desktop and the card with Needs you and Last run. Lifts the bubble, the folded ask and the transcript's place
+- VR-08 Empty, loading, error, stale and filter bodies, centred from 20 body rows, the bots list under an empty Activity below sidebar width and the first-run card centred over the four tabs. Lifts the empty list and its words and the centred landing. Its card keeps the app's `bots setup` line
+- VR-09 Chat: the operator bubble with its stripe fallback, the plain reply, the folded ask and the composer box of visual-spec.md section 10, the transcript from the top of its pane on a desktop and the card with Needs you and Last run. Lifts the bubble and the folded ask
 - VR-10 Docked panels of visual-spec.md sections 6, 9 and 10: approval and question card, command menu and help, borderless under 6 body rows. Lifts the approval card
 - VR-15 Phone grids of visual-spec.md section 11.2: the four-row docked card from 28 body rows under 100 columns, and the frame at 46x36, 92x12 and the 16 rows left above the keyboard
 - VR-16 The phone key rail reaches every needed action of visual-spec.md section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36
@@ -134,7 +134,7 @@ Phase 3 builds in the order below, one row per commit, except VR-02 to VR-04 as 
 - VR-12 Docs: the glyph table, the colour roles and tiers, the `NO_COLOR` line, the five bands, the sidebar, the phone grids, the top bar and the status row
 - VR-13 The after set: 020.008's harness takes all 87 shots into `F/captures/after/`, and `compare.html` gains the after shot
 - VR-17 The after set at the phone grids: 020.008's harness takes Activity, Inbox, Routines, Chat, an approval, the composer while typing and an empty state at 46x36 and at 92x12
-- VR-18 OPTIONAL, built only when the operator approves M29: one mascot beside the first-run card on a truecolor terminal, as a constant table of colours. Lifts `src/shared/bot-mascots/A1.webp`, so it adds the path to the Orca section. Runs after VR-08
+- VR-18 DECLINED by the operator on 2026-12-02 and not built. The number stays so no other row moves
 
 Z5 is the Fable 5.2 medium review of the build diff (REQ-007), and the architecture map does not run, because this child changes no connection between parts.
 <!-- /ANCHOR:phases -->
@@ -191,7 +191,7 @@ D3 and D8, 020.008 merged for Phase 1b, and the operator's real phone check for 
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
 | 019.003 closed as a whole unit, or released by a PD-15 escape clause | Internal | Yellow | D3. The crate is held, so Phase 3 does not open |
-| The operator's approval of the mockups | External | Red until T010 asks | D8. Phase 3 does not open, so VR-01 to VR-18 wait |
+| The operator's approval of the mockups | External | Red until T010 asks | D8. Phase 3 does not open, so VR-01 to VR-17 wait |
 | 020.008 merged | Internal | Green | Phase 1b amends the parents against the merged head, and the before set sits at `../008-screen-captures/captures/before/emulated/` beside this folder |
 | The operator's real phone check (T021) | External | Red until T021 runs | REQ-020 cannot pass, and the cell size, the glyphs and the rows above the keyboard stay an estimate |
 | Fable 5.2 medium | External | Green | No review row, so REQ-007 cannot pass. A usage limit stops the review and is reported, with no Opus stand-in |
@@ -239,7 +239,7 @@ D3 and D8, 020.008 merged for Phase 1b, and the operator's real phone check for 
 | W1 | 4 | T002 visual-spec, T003 mockups, T004 spec and plan, T005 tasks, acceptance criteria, goal and summary, all file-disjoint | REQ-001 to REQ-005 |
 | W2 | 1 | Z2, the Fable 5.2 medium review of the design, sent by the coordinator | REQ-007 |
 | W3 | 2 | T007 and T008 parent amendments, T009 the Q rows, after 020.008 merged | Phase 1b gates |
-| W4 | 1 | T101 to T118 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-014, REQ-016 to REQ-019 |
+| W4 | 1 | T101 to T117 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-014, REQ-016 to REQ-019 |
 | W5 | 6 | T011 to T014, the version 2 rewrite: the design toward Orca and for the Orca mobile terminal, the 53 frames, every Orca source line the design repeats and the docs | REQ-001 to REQ-005 |
 <!-- /ANCHOR:waves -->
 
