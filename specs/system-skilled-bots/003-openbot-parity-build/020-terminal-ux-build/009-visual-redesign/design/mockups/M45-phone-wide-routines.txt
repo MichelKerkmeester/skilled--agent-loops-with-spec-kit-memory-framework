@@ -1,0 +1,13 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                               4 bots 
+───────────────────────────────────━━━━━━━━━━───────────────────────────────────────────────
+ Routines  2 routines                                                                       
+                                                                                            
+ ❯ ✓ digest                                                                        every 6h 
+     tell · until "the digest is sent"                                                      
+     next 2026-12-01T00:15:00Z                                                              
+     enabled · streak 0 · last completed                                                    
+                                                                                            
+ 1 working · read 0s ago                                       ● 2 need you · Alt+2 → inbox 
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page                                  
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit                                            
+cursor 0 0 0

@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 9: visual-redesign"
-description: "The tasks of the visual redesign: the design and its mockups, the parent amendments after 020.008 merges, the approval handoff and thirteen build rows."
+description: "The tasks of the visual redesign: the design and its mockups, the parent amendments after 020.008 merges, the approval handoff, eighteen build rows and the phone check."
 trigger_phrases:
   - "visual redesign tasks"
   - "phase 20 visual redesign tasks"
@@ -38,7 +38,7 @@ ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && 
 F=$N/009-visual-redesign
 ```
 
-`ct <prefix>` prints at least `1` when at least one test whose name holds the prefix passes. No `vr_` test exists at `ce58a78e8d9`, so every `vr_` check fails until Phase 3.
+`ct <prefix>` prints at least `1` when at least one test whose name holds the prefix passes. No `vr_` test exists at `5642c84f779`, so every `vr_` check fails until Phase 3.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -54,29 +54,39 @@ F=$N/009-visual-redesign
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [x] T001 (Orchestrator) Write the design sheet with DV-01 to DV-19, the palette, the glyphs, the frame grammar, the four areas, the 24 tagged frames and the VR rows. Verify: `rg -c '^\| DV-[0-9]{2} \|' $F/design/visual-spec.md` prints `19` once T002 lands.
+- [x] T001 (Orchestrator) Write the design sheet with DV-01 to DV-26, the palette, the glyphs, the frame grammar, the four areas, the 53 tagged frames and the VR rows. Verify: `rg -c '^\| DV-[0-9]{2} \|' $F/design/visual-spec.md` prints `26` once T002 lands.
 - [x] T002 [W1] Vibe writes `$F/design/visual-spec.md` from the sheet. Verify: REQ-001 and REQ-002 print `4`, `12` and `7`, and `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Pending |`.
-- [x] T003 [W1] Vibe writes `$F/design/mockups/frames.md` and `$F/design/mockups/build.py` and runs it, so the 24 frames become `.ans`, `.txt` and `.png` and `compare.html` pairs each with its before shot. Verify: REQ-003 and REQ-004.
-- [x] T004 [W1] Vibe writes `$F/spec.md` and `$F/plan.md`. Verify: REQ-005 prints `13`.
+- [x] T003 [W1] Vibe writes `$F/design/mockups/frames.md` and `$F/design/mockups/build.py` and runs it, so the 53 frames become `.ans`, `.txt` and `.png` and `compare.html` pairs each with its before shot. Verify: REQ-003 and REQ-004.
+- [x] T004 [W1] Vibe writes `$F/spec.md` and `$F/plan.md`. Verify: REQ-005 prints `18`.
 - [x] T005 [W1] Vibe writes `$F/tasks.md`, `$F/acceptance-criteria.md`, `$F/goal.md` and `$F/implementation-summary.md`. Verify: `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $F` prints `RESULT: PASSED`.
 - [x] T006 (Orchestrator) Open every rendered PNG and compare it with the sheet. Verify: the result is a row under `### Gates` in `$F/implementation-summary.md`.
-- [ ] T007 [W3] After 020.008 merges, merge the integration head the coordinator names, then amend the 020 parent: phase map row 9, nine children wherever stated, PD-1's order (019.003, then 020.009, then 020.002 to 020.007), the shared-files rows for the files VR-01 to VR-12 write, the objective in `goal.md` at `packet_budget=ok`, and 020.002's Waits for line. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED`.
+- [x] T011 (Orchestrator) Rewrite the design as version 2 toward Orca and for the Orca mobile terminal. Verify: REQ-001 and REQ-002 print `4`, `12` and `7`.
+- [x] T012 Frames M01 to M53 rendered. Verify: REQ-003 and REQ-004.
+- [x] T013 Read every Orca source line the design repeats. Verify: every Orca path the design cites resolves under `specs/system-skilled-bots/context/orca-main`.
+- [x] T014 Docs rewritten to match. Verify: REQ-005 prints `18`.
+- [ ] T007 [W3] After 020.008 merges, merge the integration head the coordinator names, then amend the 020 parent: phase map row 9, nine children wherever stated, PD-1's order (019.003, then 020.009, then 020.002 to 020.007), the shared-files rows for the files VR-01 to VR-18 write, the objective in `goal.md` at `packet_budget=ok`, and 020.002's Waits for line. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $N --recursive --strict` prints `RESULT: PASSED`.
 - [ ] T008 [W3] Amend the 003 parent `spec.md`: row 20 names nine children, 020.009 waits for 019.003 closed (or a PD-15 escape clause) and its approval line Met, and 020.002 waits for 020.009 merged. The 003 goal counts stay 20, 20, 20 and 19. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $P --strict` prints `RESULT: PASSED`.
 - [ ] T009 [W3] Add Q075 to Q078 to `$P/decision-record.md` in the format of Q066 to Q069, with the verbatim appendix. Verify: `rg -c '^### Q07[5-8]' $P/decision-record.md` prints `4`.
 - [ ] T100 (Phase 3 start) Write `Build base: <sha>` under `### Gates`. Verify: `sed -n 's/^Build base: //p' $F/implementation-summary.md` prints a sha.
-- [ ] T101 [W4] VR-01: Palette roles and glyphs of visual-spec.md sections 3 and 4 as values: quiet states at the default colour, `Theme::muted()`, `Theme::state_style()`, focus mark `❯`, `━` and rounded corners with ASCII stand-ins. Files: `src/theme.rs`. Test: `vr_01_theme_roles_hold_the_designed_values` in `src/theme.rs`, on the returned values and styles only. Breaks, updated in the same commit: `src/theme.rs` unit tests, `src/view/mod.rs` unit tests, `tests/panes/activity.rs`, `tests/panes/routines.rs`, `tests/panes/reorder.rs`, `tests/panes/budget.rs`, `tests/panes/support.rs`, `tests/chat.rs`, `design/mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md`, `design/chat-mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` (the mark `›` becomes `❯`). Verify: `ct vr_01_` prints at least `1` (REQ-008).
-- [ ] T102 [W4] VR-02: Five chrome rows of visual-spec.md section 5 and `body_rows` as `rows - 5`. Files: `src/view/mod.rs`, `src/state.rs`, `src/view/banner.rs`. Test: `vr_02_bands_give_the_body_every_row_the_chrome_leaves` in `tests/panes.rs`: body `(0,2,80,19)` at 80x24, `(0,2,140,35)` at 140x40 and `(0,2,24,3)` at 24x8. Breaks, updated in the same commit: One wave with VR-03 and VR-04: `src/view/mod.rs`, `src/view/overlay.rs` and `src/state.rs` unit tests, `tests/panes.rs`, `tests/panes/activity.rs`, `tests/panes/budget.rs`, `tests/panes/chat.rs`, `tests/panes/markers.rs`, `tests/panes/routines.rs`, `tests/panes/states.rs`, `tests/panes/support.rs`, `tests/panes/wide.rs`, `tests/chat.rs`, `tests/chat/flow.rs`, `tests/render_keys.rs`, `tests/answer_flow.rs`, `tests/answer_flow/prompt_list.rs`, `tests/answer_flow/support.rs`, `tests/end_to_end.rs`, `tests/cli_client.rs`, `design/mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md`, `design/chat-mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`. One wave and one commit with T102 to T104. Verify: `ct vr_02_` prints at least `1`, with the body `(0,2,80,19)` at 80x24, `(0,2,140,35)` at 140x40 and `(0,2,24,3)` at 24x8 (REQ-008).
-- [ ] T103 [W4] VR-03: Top bar and tab underline of visual-spec.md section 7, with its narrow fitting order. Files: `src/view/header.rs`, `src/view/tabs.rs`, `src/view/mod.rs`. Test: `vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` in `tests/panes.rs`, at 140, 100 and 24 columns and with Mono. Breaks, updated in the same commit: The wave list of VR-02, and `src/view/header.rs` and `src/view/tabs.rs` unit tests. One wave and one commit with T102 to T104. Verify: `ct vr_03_` prints at least `1` at 140, 100 and 24 columns and with Mono (REQ-008, REQ-010).
-- [ ] T104 [W4] VR-04: Status row priority, the notice and the footer's left margin of visual-spec.md section 8. Files: `src/view/footer.rs`, `src/view/banner.rs`, `src/view/mod.rs`. Test: `vr_04_status_row_holds_the_notice_beside_the_working_count` in `tests/panes.rs`. Breaks, updated in the same commit: The wave list of VR-02, and `src/view/footer.rs` and `src/view/banner.rs` unit tests and `tests/pty_smoke.rs` (it waits for `pending approval`). One wave and one commit with T102 to T104. Verify: `ct vr_04_` prints at least `1` (REQ-008).
-- [ ] T105 [W4] VR-05: Footer key and verb styling of visual-spec.md section 8, labels unchanged. Files: `src/view/footer.rs`. Test: `vr_05_footer_keeps_every_label_and_mutes_the_verbs` in `tests/render_keys.rs`: the typing line whole at 80x24, `type` never in the key style, line 2 muted whole only with `? help`. Breaks, updated in the same commit: None: the frame documents compare text and no text moves. Verify: `ct vr_05_` prints at least `1` (REQ-008).
-- [ ] T106 [W4] VR-06: List panes of visual-spec.md section 10: margins, captions, group headings, row columns, an unselected routine name in plain text, quiet markers drawn through `Theme::state_style()`, selection by `❯`. Files: `src/view/panes.rs`. Test: `vr_06_selected_row_reads_by_its_mark_not_reverse_video` in `tests/panes.rs`, which also asserts the dim drawn style of a quiet marker and that only the selected routine name is bold. Breaks, updated in the same commit: `src/view/panes.rs` unit tests, `tests/panes.rs`, `tests/panes/activity.rs`, `tests/panes/budget.rs`, `tests/panes/filter.rs`, `tests/panes/inbox.rs`, `tests/panes/markers.rs`, `tests/panes/reorder.rs`, `tests/panes/routines.rs`, `tests/panes/sanitize.rs`, `tests/panes/support.rs`, `tests/panes/wide.rs`, `tests/render_keys.rs`, `tests/answer_flow.rs`, `tests/answer_flow/prompt_list.rs`, `tests/end_to_end.rs`, `tests/cli_client.rs`, `design/mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md`. Verify: `ct vr_06_` prints at least `1` (REQ-008).
-- [ ] T107 [W4] VR-07: Detail card of visual-spec.md sections 6 and 10, sized to its fields, with human labels. Files: `src/view/panes.rs`. Test: `vr_07_detail_card_is_as_tall_as_its_fields` in `tests/panes.rs`. Breaks, updated in the same commit: `src/view/panes.rs` unit tests, `tests/panes.rs`, `tests/panes/activity.rs`, `tests/panes/inbox.rs`, `tests/panes/routines.rs`, `tests/panes/sanitize.rs`, `tests/panes/support.rs`, `tests/panes/wide.rs`, `design/mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md`, `design/chat-mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`. Verify: `ct vr_07_` prints at least `1` (REQ-008).
-- [ ] T108 [W4] VR-08: Empty, loading, error, stale and filter bodies and the first-run card of visual-spec.md section 10. Files: `src/view/panes.rs`. Test: `vr_08_first_run_card_names_the_next_command` in `tests/panes.rs`. Breaks, updated in the same commit: `src/view/panes.rs` unit tests, `tests/panes/filter.rs`, `tests/panes/first_run.rs`, `tests/panes/routines.rs`, `tests/panes/states.rs`, `tests/panes/support.rs`, `tests/panes/wide.rs`, `design/mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md`, `design/chat-mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`. Verify: `ct vr_08_` prints at least `1` (REQ-008).
-- [ ] T109 [W4] VR-09: Chat headers and the composer box of visual-spec.md section 10. Files: `src/view/panes.rs`, `src/state.rs`. Test: `vr_09_composer_box_turns_accent_while_typing` in `tests/chat.rs`. Breaks, updated in the same commit: `src/view/panes.rs` and `src/state.rs` unit tests, `tests/panes.rs`, `tests/panes/chat.rs`, `tests/chat.rs`, `tests/chat/flow.rs`, `tests/chat/support.rs`, `tests/pty_smoke.rs`, `design/chat-mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`. Verify: `ct vr_09_` prints at least `1` (REQ-008).
-- [ ] T110 [W4] VR-10: Docked panels of visual-spec.md sections 6, 9 and 10: overlay, command menu, help. Files: `src/view/overlay.rs`, `src/view/mod.rs`, `src/state.rs`. Test: `vr_10_panels_dock_to_the_bottom_and_fit_their_content` and `vr_10_ascii_draws_a_stand_in_for_every_new_glyph` in `tests/panes.rs`. Breaks, updated in the same commit: `src/view/overlay.rs`, `src/view/mod.rs` and `src/state.rs` unit tests, `tests/answer_flow.rs`, `tests/answer_flow/prompt_list.rs`, `tests/answer_flow/support.rs`, `tests/render_keys.rs`, `tests/end_to_end.rs`, `tests/pty_smoke.rs`, `tests/panes/support.rs`, `tests/chat.rs`, `design/mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md`, `design/chat-mockups.md` with its packet copy `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`. Verify: `ct vr_10_` prints at least `1`, and `ct vr_10_ascii_` prints at least `1` (REQ-008, REQ-010).
-- [ ] T111 [W4] VR-11: Final sweep: confirm every frame document and packet copy pair is identical and run the whole crate gate once more. No copy work, because each row updates its packet copies in its own commit (PD-11). Files: none, a check only. Test: The diff CI runs, `diff specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md .skilled/crates/bots-tui/design/mockups.md` and `diff specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md .skilled/crates/bots-tui/design/chat-mockups.md` from the repository root, prints nothing, and the full crate gate passes. Verify: the `diff` pair of REQ-011 prints nothing and the full crate gate passes (REQ-011, REQ-012).
-- [ ] T112 [W4] VR-12: Docs: the glyph table, the colour roles, the `NO_COLOR` line, the five bands, the top bar and the status row. Files: `README.md`, `src/README.md`, `src/view/README.md`, `tests/README.md`, `tests/panes/README.md`, `tests/chat/README.md`, `tests/answer_flow/README.md`, `design/README.md`, and from the repository root `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md`. Test: `rg -c '❯' README.md` and `rg -c '━' README.md` each print at least `1`, and `rg -n 'row above the status row|bracketed and reversed|h-4' src/view/README.md` prints nothing. Verify: `rg -c '❯' $CR/README.md` and `rg -c '━' $CR/README.md` each print at least `1` (REQ-010).
-- [ ] T113 [W4] VR-13: The after set: 020.008's harness takes all 87 shots into `F/captures/after/` and `compare.html` gains the after shot as a third column. Files: `F/captures/after/`, `F/design/mockups/compare.html`. Test: `ls F/captures/after/emulated/*.png | wc -l` prints `87`. Verify: `ls $F/captures/after/emulated/*.png | wc -l` prints `87` (REQ-014).
+- [ ] T101 [W4] VR-01: Palette roles, tier rule, status shapes, tile and glyphs of visual-spec.md sections 3 and 4 as values, with an ASCII stand-in for every new glyph. Lifts Orca hue values, shapes and the tile colour, so it writes the Orca section (MIT, Copyright (c) 2026 Lovecast Inc., the pin and the lifted paths of visual-spec.md section 16). Files, tests and breaks: the VR-01 row of spec.md. Verify: `ct vr_01_` prints at least `1` (REQ-008).
+- [ ] T102 [W4] VR-02: Five chrome rows of section 5 and `body_rows` as `rows - 5`. Files, tests and breaks: the VR-02 row of spec.md. Verify: `ct vr_02_` prints at least `1` (REQ-008).
+- [ ] T103 [W4] VR-03: Top bar and tab underline of section 7, with its narrow fitting order and the empty right side beside a sidebar. Lifts the foreground tab line. Files, tests and breaks: the VR-03 row of spec.md. Verify: `ct vr_03_` prints at least `1` (REQ-008, REQ-010).
+- [ ] T104 [W4] VR-04: Status row priority, the notice `● N need you` and the footer's left margin of section 8. Lifts the words of the needs-you line. Files, tests and breaks: the VR-04 row of spec.md. Verify: `ct vr_04_` prints at least `1` (REQ-008).
+- [ ] T105 [W4] VR-05: Footer key and verb styling of section 8, labels unchanged. Files, tests and breaks: the VR-05 row of spec.md. Verify: `ct vr_05_` prints at least `1` (REQ-008).
+- [ ] T106 [W4] VR-06: List panes of section 10: captions in counts, muted group headings, ages at the row's end, the second line of a needs-you row, the three Inbox groups, selection by bold `❯`. Lifts the row and heading anatomy. Files, tests and breaks: the VR-06 row of spec.md. Verify: `ct vr_06_` prints at least `1` (REQ-008).
+- [ ] T107 [W4] VR-07: The card as the bot page of sections 6 and 10: question first on the Inbox, now line, Needs you, This run, Activity and Upcoming on Activity, sized to its rows. Lifts the section order. Files, tests and breaks: the VR-07 row of spec.md. Verify: `ct vr_07_` prints at least `1` (REQ-008).
+- [ ] T108 [W4] VR-08: Empty, loading, error, stale and filter bodies, centred from 20 body rows, the bots list under an empty Activity below sidebar width and the first-run card. Lifts the empty list and its words. Files, tests and breaks: the VR-08 row of spec.md. Verify: `ct vr_08_` prints at least `1` (REQ-008).
+- [ ] T109 [W4] VR-09: Chat: the operator bubble with its stripe fallback, the plain reply, the folded ask and the composer box of section 10. Lifts the bubble and the folded ask. Files, tests and breaks: the VR-09 row of spec.md. Verify: `ct vr_09_` prints at least `1` (REQ-008).
+- [ ] T110 [W4] VR-10: Docked panels of sections 6, 9 and 10: approval and question card, command menu and help, borderless under 6 body rows. Lifts the approval card. Files, tests and breaks: the VR-10 row of spec.md. Verify: `ct vr_10_` prints at least `1` (REQ-008, REQ-010).
+- [ ] T111 [W4] VR-11: Final sweep: confirm every frame document and packet copy pair is identical and run the whole crate gate once more. No copy work, because each row updates its packet copies in its own commit (PD-11). Files, tests and breaks: the VR-11 row of spec.md. Verify: the `diff` pair of REQ-011 prints nothing and the full crate gate passes (REQ-011, REQ-012).
+- [ ] T112 [W4] VR-12: Docs: the glyph table, the colour roles and tiers, the `NO_COLOR` line, the five bands, the sidebar, the phone grids, the top bar and the status row. Files, tests and breaks: the VR-12 row of spec.md. Verify: `rg -c '❯' $CR/README.md` and `rg -c '━' $CR/README.md` each print at least `1` (REQ-010).
+- [ ] T113 [W4] VR-13: The after set: 020.008's harness takes all 87 shots into `F/captures/after/`, and `compare.html` gains the after shot. Files, tests and breaks: the VR-13 row of spec.md. Verify: `ls $F/captures/after/emulated/*.png | wc -l` prints `87` (REQ-014).
+- [ ] T114 [W4] VR-14: Bots sidebar of section 6 from 132 columns: header, two lines per bot, the six line rules, `▌`, the one-line overflow and `N more`, and the main pane geometry. `model.rs` parses `lastRun` of the status row, a field the status payload already holds. Lifts the sidebar row. Files, tests and breaks: the VR-14 row of spec.md. Verify: `ct vr_14_` prints at least `1` (REQ-008).
+- [ ] T115 [W4] VR-15: Phone grids of section 11.2: the four-row docked card from 28 body rows under 80 columns, and the frame at 46x36, 92x12 and the 16 rows left above the keyboard. Files, tests and breaks: the VR-15 row of spec.md. Verify: `ct vr_15_` prints at least `1` (REQ-017).
+- [ ] T116 [W4] VR-16: The phone key rail reaches every needed action of section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36. Files, tests and breaks: the VR-16 row of spec.md. Verify: `ct vr_16_` prints at least `1` (REQ-018).
+- [ ] T117 [W4] VR-17: The after set at the phone grids: 020.008's harness takes Activity, Inbox, Routines, Chat, an approval, the composer while typing and an empty state at 46x36 and at 92x12. Files, tests and breaks: the VR-17 row of spec.md. Verify: `ls $F/captures/after-phone/*.png | wc -l` prints `14` (REQ-019).
+- [ ] T118 [W4] VR-18 (optional, only when the operator approves M29): one mascot beside the first-run card on a truecolor terminal, as a constant table of colours. Lifts `src/shared/bot-mascots/A1.webp`, so it adds the path to the Orca section. Files, tests and breaks: the VR-18 row of spec.md. Verify: `ct vr_18_` prints at least `1` (REQ-008).
+- [ ] T021 (Operator) Open the app in the Orca mobile app on a real phone: portrait, landscape, keyboard open, `More` open, reconnect after a lost connection. Read the cell size, the glyphs `● ◑ ◌ ⊘ ❯ ▌ ╭`, the rows left above the keyboard and the taps of section 11.3. The coordinator writes the line `Phone check: ` under `### Gates`. Verify: REQ-020.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -89,6 +99,7 @@ F=$N/009-visual-redesign
 - [ ] T010 HANDOFF APPROVAL (coordinator) Ask the operator through AskUserQuestion with `compare.html`. On approval a Vibe worker sets the last line to `| **Approved** | Met |` and records the answer as the next free Q row. Verify: REQ-006.
 - [ ] Z3 Fix commits for any review finding, each re-read by Fable. Verify: no `| fail |` row.
 - [ ] Z4 (Orchestrator) Run the gates, mark each acceptance row Met with its evidence, fill `implementation-summary.md`. Verify: REQ-015.
+- [ ] Z5 (Fable 5.2 medium, sent by the coordinator) Review the build diff before merge, writing the row that starts `| build: ` in `$F/evidence/review.md`, ending `| fable | medium | pass |` or `| fail |`. Verify: REQ-007, `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -100,7 +111,8 @@ F=$N/009-visual-redesign
 | W1 | 4 | T002 visual-spec, T003 mockups, T004 spec and plan, T005 tasks, acceptance criteria, goal and summary, all file-disjoint | REQ-001 to REQ-005 |
 | W2 | 1 | Z2, the Fable 5.2 medium review of the design, sent by the coordinator | REQ-007 |
 | W3 | 2 | T007 and T008 parent amendments, T009 the Q rows, after 020.008 merges | Phase 1b gates |
-| W4 | 1 | T101 to T113 in VR order in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-014 |
+| W4 | 1 | T101 to T118 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-019 |
+| W5 | 6 | T011 to T014, the version 2 rewrite of the design, its frames, its Orca reads and the docs that follow | REQ-001 to REQ-005 |
 
 The executor is Vibe `deepseek-flash` at max, at most 4 at once, a failed worker re-runs once on `cli-pi` at `llmgateway/deepseek-v4.1-flash-1017` with `--thinking max` and then on `cli-devin`, and a unit that fails all three is held. No two live workers ever write the same file. Tasks that share a file run one after another in one worker slot.
 
@@ -113,8 +125,8 @@ The criteria in goal.md decide done. In helper form they are:
 
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 - [ ] `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] `rg -c 'class="pair"' $F/design/mockups/compare.html` prints `24`.
-- [ ] `for n in 01 02 03 04 05 06 07 08 09 10; do rg -q "fn vr_${n}_" $CR/src $CR/tests || echo "no test vr_$n"; done` prints nothing.
+- [ ] `rg -c 'class="pair( optional| weighed)?"' $F/design/mockups/compare.html` prints `53`.
+- [ ] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" $CR/src $CR/tests || echo "no test vr_$n"; done` prints nothing.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
 - [ ] `ls $F/captures/after/emulated/*.png | wc -l` prints `87`.
 - [ ] `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
@@ -125,12 +137,12 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the problem, the four areas, the eight decisions, the 15 REQ rows and the files.
+- **Specification**: `spec.md` holds the problem, the four areas, the eleven decisions, the 20 REQ rows and the files.
 - **Plan**: `plan.md` holds the phases, the affected surfaces, the wave table and the testing strategy.
-- **Acceptance**: `acceptance-criteria.md` holds the 15 acceptance rows that decide closure.
+- **Acceptance**: `acceptance-criteria.md` holds the 20 acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the durable directive, the decisions and the completion criteria that decide done.
 - **Design**: `design/visual-spec.md` holds the four areas, the palette, the glyphs, the frame grammar and the approval record that ends it.
-- **Mockups**: `design/mockups/compare.html` puts each of the 24 targets beside its before shot, and the after shot joins as a third column at VR-13.
+- **Mockups**: `design/mockups/compare.html` puts each of the 53 targets beside its before shot, with the matching Orca screen on the right, and the after shot joins at VR-13.
 - **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map, which T007 amends to nine children, and the shared files table.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map and the shared records.
 - **Research**: `$P/016-improvement-research/006-terminal-ux-research/research/research.md` holds the 28 rows the redesign leaves as they are.
@@ -178,7 +190,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open. A P2
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-005 [P0] Each build row has its passing test: `for n in 01 02 03 04 05 06 07 08 09 10; do ct vr_${n}_ >/dev/null || echo "no test vr_$n"; done` prints nothing (REQ-008).
+- [ ] CHK-005 [P0] Each build row has its passing test: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null || echo "no test vr_$n"; done` prints nothing (REQ-008).
 - [ ] CHK-008 [P0] Mono and ASCII still draw every meaning: `ct vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` and `ct vr_10_ascii_draws_a_stand_in_for_every_new_glyph` each print `1` (REQ-010).
 - [ ] CHK-009 [P0] The playbook still validates at 58 scenarios: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` (REQ-013).
 - [ ] CHK-010 [P0] The review rows read pass: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (REQ-007).
@@ -227,9 +239,9 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 | P0 Items | 11 | 4/11 |
 | P1 Items | 2 | 0/2 |
 | P2 Items | 1 | 1/1 |
-| Tasks | 26 | 8 of 26 done |
-| REQ rows | 15 | 0 of 15 done |
-| Acceptance rows | 15 | 0 of 15 done |
+| Tasks | 40 | 12 of 40 done |
+| REQ rows | 20 | 0 of 20 done |
+| Acceptance rows | 20 | 0 of 20 done |
 
 **Verification Date**: 2026-12-02, Phase 1a design only
 <!-- /ANCHOR:summary -->

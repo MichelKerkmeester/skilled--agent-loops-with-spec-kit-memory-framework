@@ -1,40 +1,40 @@
- [1mbots[0m   [2m1 Activity[0m   [2m2[0m[1m Inbox[0m[1m (2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                [2m4 bots · index 6d ago[0m 
-[2m─────────────────────[0m[36m━━━━━━━[0m[2m────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
- [2mInbox[0m  [2m2 open · 1 expired[0m                                                                                                                  
+ [1mbots[0m   [2m1 Activity[0m   [2m2 [0m[1mInbox (2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                                      
+[2m─────────────────────[0m[1m━━━━━━━━━━[0m[2m┬────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+ [2mBots  4                       │ Inbox  2 need you · 1 expired[0m                                                                              
+                               [2m│[0m                                                                                                            
+  [2mA  archive            6d ago │ Permission needed  1[0m                                                                                       
+     [2mIdle                      │ ❯ ● Ship the release?                     6d ago[0m                                                           
+                               [2m│      H  hello[0m                                                                                              
+  [2mD  digest             6d ago │[0m                                                                                                            
+     [2m● Which channel?          │ Waiting for you  1[0m                                                                                         
+                               [2m│   ● Which channel?                        6d ago[0m                                                           
+[2m▌ H  hello              6d ago │      D  digest[0m                                                                                             
+[2m▌    ● Ship the release?       │[0m                                                                                                            
+                               [2m│ Expired  1[0m                                                                                                 
+  [2mN  nightly-report     6d ago │     Delete the old runs?                  6d ago[0m                                                           
+     [2m◑ Working                 │     archive[0m                                                                                                
+                               [2m│[0m                                                                                                            
+                               [2m│     Expired items stay listed and cannot be[0m                                                                
+                               [2m│     answered.[0m                                                                                              
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│ [0m[1m╭─ Permission needed[0m [1m────────────────────────────────────────────────────────────────────────────────────╮[0m 
+                               [2m│ [0m[1m│[0m [1;38;2;0;0;0;48;2;179;219;244m H [0m [2mhello · open · 6d ago[0m                                                                              [1m│[0m 
+                               [2m│ [0m[1m│[0m                                                                                                        [1m│[0m 
+                               [2m│ [0m[1m│[0m [1mShip the release?[0m                                                                                      [1m│[0m 
+                               [2m│ [0m[1m│[0m                                                                                                        [1m│[0m 
+                               [2m│ [0m[1m│[0m   [2m1. [0mApprove once                                                                                      [1m│[0m 
+                               [2m│ [0m[1m│[0m   [2m2. [0mDeny                                                                                              [1m│[0m 
+                               [2m│ [0m[1m│[0m   [2m3. [0mType an answer…                                                                                   [1m│[0m 
+                               [2m│ [0m[1m│[0m                                                                                                        [1m│[0m 
+                               [2m│ [0m[1m│[0m [2mstatus   ready[0m                                                                                         [1m│[0m 
+                               [2m│ [0m[1m╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m 
+                               [2m│[0m                                                                                                            
                                                                                                                                             
- [2m❯[0m [2m![0m [2mhello[0m            [2m6d ago   Ship[0m [2mthe[0m [2mrelease?[0m                                                                                            
-   [2m![0m [2mdigest[0m           [2m6d ago   Which[0m [2mchannel?[0m                                                                                               
-     [2marchive          6d ago   Delete the old runs? · expired[0m                                                                               
-                                                                                                                                            
-   [2mExpired items stay listed and cannot be answered.[0m                                                                                        
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
- [36m╭─[0m[1m Approval [0m[36m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮[0m 
- [36m│[0m [2mhello · open · 6d ago[0m                                                                                                                  [36m│[0m 
- [36m│[0m                                                                                                                                        [36m│[0m 
- [36m│[0m [1mShip the release?[0m                                                                                                                      [36m│[0m 
- [36m│[0m                                                                                                                                        [36m│[0m 
- [36m│[0m [2m  1.[0m Approve once                                                                                                                      [36m│[0m 
- [36m│[0m [2m  2.[0m Deny                                                                                                                              [36m│[0m 
- [36m│[0m [2m  3.[0m Type an answer…                                                                                                                   [36m│[0m 
- [36m│[0m                                                                                                                                        [36m│[0m 
- [36m│[0m [2mstatus   ready[0m                                                                                                                         [36m│[0m 
- [36m╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m 
-                                                                                                                                            
- ↑↓[2m move · [0m1-9[2m pick · [0mt[2m type · [0mn[2m deny · [0my[2m approve once · [0mEsc[2m close[0m                                                                          
- Enter[2m pick · [0mPgUp/PgDn[2m page · [0mCtrl+C[2m close · [0mCtrl+D[2m exit[0m                                                                                   
+ ↑↓ [2mmove · [0m1-9 [2mpick · [0mt [2mtype · [0mn [2mdeny · [0my [2mapprove once · [0mEsc [2mclose[0m                                                                          
+ Enter [2mpick · [0mPgUp/PgDn [2mpage · [0mCtrl+C [2mclose · [0mCtrl+D [2mexit[0m                                                                                   

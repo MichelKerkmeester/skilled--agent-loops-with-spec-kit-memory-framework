@@ -9,9 +9,9 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign"
-    last_updated_at: "2026-12-02T13:00:00Z"
+    last_updated_at: "2026-12-02T20:30:00Z"
     last_updated_by: "020-009-design"
-    recent_action: "Authored the acceptance criteria for this packet"
+    recent_action: "Version 2 rows for Orca and the phone"
     next_safe_action: "Meet, waive or supersede the open criteria"
     blockers: []
     key_files: []
@@ -65,19 +65,24 @@ F=$N/009-visual-redesign
 |-------|-----|---------------------|--------------|--------|--------|
 | AC-001 | REQ-001 | Given `design/visual-spec.md`, When it is checked, Then it covers the four areas, each with a Current, a Target and a Change section | `rg -c '^## [6-9]\. (LAYOUT AND EMPTY SPACE\|HEADER AND TAB BAR\|FOOTER AND KEY HINTS\|COLOUR, BORDERS AND FRAMING)$' $F/design/visual-spec.md` prints `4` and `rg -c '^### (Current\|Target\|Change)$' $F/design/visual-spec.md` prints `12` | Unmet | - |
 | AC-002 | REQ-002 | Given the colour roles of `design/visual-spec.md`, When they are checked, Then each is a named role mapped to a 16-colour, a 256-colour and a truecolor value | `rg -c '^[\|] (text\|muted\|accent\|attention\|working\|done\|error) [\|]' $F/design/visual-spec.md` prints `7` | Unmet | - |
-| AC-003 | REQ-003 | Given the mockups folder, When it is checked, Then the 24 mockups exist as ANSI files and are rendered to PNG with 020.008's `render.py` | `ls $F/design/mockups/M*.ans \| wc -l` and `ls $F/design/mockups/M*.png \| wc -l` each print `24` | Unmet | - |
-| AC-004 | REQ-004 | Given `compare.html`, When it is checked, Then each target sits beside its before shot with the before on the left | `rg -c 'class="pair"' $F/design/mockups/compare.html` prints `24`, and `rg -o 'src="[^"]+"' $F/design/mockups/compare.html \| sed 's/^src="//;s/"$//' \| while read p; do test -f "$F/design/mockups/$p" \|\| echo "missing $p"; done` prints nothing | Unmet | - |
-| AC-005 | REQ-005 | Given `spec.md`, When its build rows are checked, Then VR-01 to VR-13 are listed, each naming its files and a test | `rg -c '^[\|] VR-[0-9]{2} [\|]' $F/spec.md` prints `13` | Unmet | - |
+| AC-003 | REQ-003 | Given the mockups folder, When it is checked, Then the 53 mockups exist as ANSI files and are rendered to PNG with 020.008's `render.py` | `ls $F/design/mockups/M*.ans \| wc -l` and `ls $F/design/mockups/M*.png \| wc -l` each print `53` | Unmet | - |
+| AC-004 | REQ-004 | Given `compare.html`, When it is checked, Then each target sits between its before shot on the left and the matching Orca screen in words with its source path on the right, and no Orca screenshot is embedded | `rg -c 'class="pair( optional\| weighed)?"' $F/design/mockups/compare.html` prints `53`, and `rg -o 'src="[^"]+"' $F/design/mockups/compare.html \| sed 's/^src="//;s/"$//' \| while read p; do test -f "$F/design/mockups/$p" \|\| echo "missing $p"; done` prints nothing | Unmet | - |
+| AC-005 | REQ-005 | Given `spec.md`, When its build rows are checked, Then VR-01 to VR-18 are listed, each naming its files and a test, and VR-18 names itself optional | `rg -c '^[\|] VR-[0-9]{2} [\|]' $F/spec.md` prints `18` | Unmet | - |
 | AC-006 | REQ-006 | Given the approval record of `design/visual-spec.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|` only after the operator approves through AskUserQuestion, with the answer as a Q row | `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Unmet | - |
 | AC-007 | REQ-007 | Given `evidence/review.md`, When its rows are checked, Then a Fable 5.2 medium review of the design and one of the build record a pass, the build review's row starts `\| build: `, and no fail is open | `rg -c '[\|] fable [\|] medium [\|] pass [\|]$' $F/evidence/review.md` prints at least `2`, `rg -c '^[\|] build: .*[\|] fable [\|] medium [\|] pass [\|]$' $F/evidence/review.md` prints at least `1` and `rg -c '[\|] fail [\|]$' $F/evidence/review.md` prints nothing | Unmet | - |
-| AC-008 | REQ-008 | Given the crate's tests, When each build row is checked, Then VR-01 to VR-10 each have their passing `vr_NN_` test | `for n in 01 02 03 04 05 06 07 08 09 10; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Unmet | - |
+| AC-008 | REQ-008 | Given the crate's tests, When each build row is checked, Then VR-01 to VR-10 and VR-14 to VR-16 each have their passing `vr_NN_` test | `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Unmet | - |
 | AC-009 | REQ-009 | Given the build diff from the build base, When `src/keys.rs` and `Cargo.toml` are checked, Then no key change and no new dependency appear | `BB=$(sed -n 's/^Build base: //p' $F/implementation-summary.md); test -n "$BB" && git diff --quiet "$BB" -- $CR/src/keys.rs $CR/Cargo.toml && echo unchanged` prints `unchanged`, so it fails while no build base is written | Unmet | - |
-| AC-010 | REQ-010 | Given `NO_COLOR` and `--ascii`, When the screen is drawn, Then every meaning still draws | `ct vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` (it draws the Mono frame) and `ct vr_10_ascii_draws_a_stand_in_for_every_new_glyph` (it reads `=`, `>` and `+` where the frame holds `━`, `❯` and a rounded corner) each print `1`. Neither test exists at `ce58a78e8d9`, so both print nothing until the build | Unmet | - |
+| AC-010 | REQ-010 | Given `NO_COLOR` and `--ascii`, When the screen is drawn, Then every meaning still draws | `ct vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` (it draws the Mono frame) and `ct vr_10_ascii_draws_a_stand_in_for_every_new_glyph` (it reads `=`, `>` and `+` where the frame holds `━`, `❯` and a rounded corner) each print `1`. Neither test exists at `5642c84f779`, so both print nothing until the build | Unmet | - |
 | AC-011 | REQ-011 | Given the crate's two frame documents, When each is diffed against its packet copy, Then they match | `diff $CR/design/mockups.md $P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `diff $CR/design/chat-mockups.md $P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` print nothing | Unmet | - |
 | AC-012 | REQ-012 | Given the crate, When its gate runs, Then `cargo fmt --check`, `cargo clippy` with `-D warnings` and the full `cargo test` all exit 0 | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and the full `cargo test --locked` through `suite-lock.sh` all exit 0 | Unmet | - |
 | AC-013 | REQ-013 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with 58 scenarios and no violation | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
 | AC-014 | REQ-014 | Given 020.008's harness, When the after set is taken, Then 87 emulated PNGs exist | `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Unmet | - |
 | AC-015 | REQ-015 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '[\|] Unmet [\|]' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-016 | REQ-016 | Given the notices, When the Orca section is checked, Then it exists with its copyright line | `rg -c '^## Orca$' .skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` prints `1` and `rg -c 'Lovecast' .skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` prints at least `1` | Unmet | - |
+| AC-017 | REQ-017 | Given the phone grids of `design/visual-spec.md` section 11.2, When the crate's tests run, Then Activity, Inbox, Routines, Chat, an approval and an empty state draw at 46x36 and 92x12, and the bottom 16 rows of portrait hold the selected item, the replies and the composer | `ct vr_15_` prints at least `1` | Unmet | - |
+| AC-018 | REQ-018 | Given the phone key rail of `design/visual-spec.md` section 11.3, When the exact bytes the Orca app sends are fed through a pseudo-terminal at 46x36, Then every needed action is reached | `ct vr_16_` prints at least `1` | Unmet | - |
+| AC-019 | REQ-019 | Given 020.008's harness, When the phone after set is taken, Then 14 PNGs exist at the phone grids | `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Unmet | - |
+| AC-020 | REQ-020 | Given `implementation-summary.md`, When the operator's phone check is read, Then one `Phone check: ` line under `### Gates` states the device, the grid and the result | `rg -c '^Phone check: ' $F/implementation-summary.md` prints `1` | Unmet | - |
 
 ### Status values
 
@@ -104,5 +109,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** No
 
-Every row is Unmet. Phase 1a writes the design and stops at the operator's approval, and the build has not started.
+Every row is Unmet. Version 2 writes the design toward Orca and for the Orca mobile app's terminal, and its 53 mockups wait for the operator's approval. The build has not started.
 <!-- /ANCHOR:closure -->

@@ -1,41 +1,41 @@
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                    4 bots · index 6d ago 
-─────────────────────━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Inbox                                                                                                                                      
-                                                                                                                                            
-   No open or expired items.                                                                                                                
-   A bot that needs an answer appears here.                                                                                                 
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                          
+─────────────────────━━━━━━━───┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots  4                       │ Inbox                                                                                                      
+                               │                                                                                                            
+  A  archive            6d ago │                                                                                                            
+     Idle                      │                                                                                                            
+                               │                                                                                                            
+  D  digest             6d ago │                                                                                                            
+     Idle                      │                                                                                                            
+                               │                                                                                                            
+  H  hello              6d ago │                                                                                                            
+     Idle                      │                                                                                                            
+                               │                                                                                                            
+  N  nightly-report     6d ago │                                                     ◌                                                      
+     ✗ Failed · error          │                                                                                                            
+                               │                                             Nothing needs you                                              
+                               │                                  A bot that needs an answer appears here.                                  
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+ 1 working · read 0s ago                                                                                                                    
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open                                                                     
  / commands · ? help · Ctrl+C exit · Ctrl+D exit                                                                                            
 cursor 0 0 0

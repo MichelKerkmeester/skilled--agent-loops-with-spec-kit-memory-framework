@@ -1,0 +1,16 @@
+               [2m│ [0m@digest summarize the open [2m│[0m 
+               [2m│ [0mreview threads             [2m│[0m 
+               [2m╰────────────────────────────╯[0m 
+                                              
+ [2m✓ [0m[1mdigest  [0m[2m21:04[0m                              
+   Two threads wait on you: the release notes 
+   and the cache key.                         
+                                              
+                                              
+ [38;2;234;88;12m● [0m[2mhello asks: [0mShip the release? [2m· Alt+2[0m      
+ [1m╭─ hello[0m [1m──────────────────────────────────╮[0m 
+ [1m│[0m [1m❯ [0m                                       [1m│[0m 
+ [1m╰──────────────────────────────────────────╯[0m 
+                 [38;2;234;88;12m● [0m[1m2 need you [0m[2m· Alt+2 → inbox[0m 
+ [2mtype message · [0m↑↓ [2mhistory · [0mEsc [2mleave[0m        
+ Ctrl+J [2mnew line · [0mCtrl+C [2mleave · [0mCtrl+D [2mexit[0m 

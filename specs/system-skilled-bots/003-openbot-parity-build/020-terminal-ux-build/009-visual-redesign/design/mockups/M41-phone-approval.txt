@@ -1,0 +1,37 @@
+ 1  2 Inbox (2)  3  4                  4 bots 
+────━━━━━━━━━━━───────────────────────────────
+ Inbox  2 need you · 1 expired                
+                                              
+ Permission needed  1                         
+ ❯ ● Ship the release?                 6d ago 
+      H  hello                                
+                                              
+ Waiting for you  1                           
+   ● Which channel?                    6d ago 
+      D  digest                               
+                                              
+ Expired  1                                   
+     Delete the old runs?              6d ago 
+     archive                                  
+                                              
+     Expired items stay listed and cannot be  
+     answered.                                
+                                              
+                                              
+                                              
+                                              
+ ╭─ Permission needed ──────────────────────╮ 
+ │  H  hello · open · 6d ago                │ 
+ │                                          │ 
+ │ Ship the release?                        │ 
+ │                                          │ 
+ │   1. Approve once                        │ 
+ │   2. Deny                                │ 
+ │   3. Type an answer…                     │ 
+ │                                          │ 
+ │ status   ready                           │ 
+ ╰──────────────────────────────────────────╯ 
+                                              
+ ↑↓ move · 1-9 pick · t type · Esc close      
+ Enter pick · Ctrl+C close · Ctrl+D exit      
+cursor 0 0 0

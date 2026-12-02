@@ -1,0 +1,17 @@
+               │ @digest summarize the open │ 
+               │ review threads             │ 
+               ╰────────────────────────────╯ 
+                                              
+ ✓ digest  21:04                              
+   Two threads wait on you: the release notes 
+   and the cache key.                         
+                                              
+                                              
+ ● hello asks: Ship the release? · Alt+2      
+ ╭─ hello ──────────────────────────────────╮ 
+ │ ❯                                        │ 
+ ╰──────────────────────────────────────────╯ 
+                 ● 2 need you · Alt+2 → inbox 
+ type message · ↑↓ history · Esc leave        
+ Ctrl+J new line · Ctrl+C leave · Ctrl+D exit 
+cursor 5 11 1

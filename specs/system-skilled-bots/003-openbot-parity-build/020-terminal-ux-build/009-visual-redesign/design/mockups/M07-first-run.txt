@@ -1,17 +1,17 @@
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                     0 bots · index never 
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                                                   0 bots 
 ────────━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ╭─ First run ──────────────────────────────────────────────────────────────╮                                                               
+ ╭─ Your AI teammate ───────────────────────────────────────────────────────╮                                                               
  │ No bot in this repository yet.                                           │                                                               
  │                                                                          │                                                               
  │ ✓  bots CLI       answered the status read                               │                                                               
- │ ○  status index   not built yet                                          │                                                               
+ │ ◌  status index   not built yet                                          │                                                               
  │                   run  bots status --rebuild                             │                                                               
- │ ○  bot            none installed                                         │                                                               
+ │ ◌  bot            none installed                                         │                                                               
  │                   run  /bots:create  to write the first one              │                                                               
  │                                                                          │                                                               
+ │ bots setup sets up this repository and its first bot.                    │                                                               
  │ The tabs fill in once a bot is installed.                                │                                                               
  ╰──────────────────────────────────────────────────────────────────────────╯                                                               
-                                                                                                                                            
                                                                                                                                             
                                                                                                                                             
                                                                                                                                             

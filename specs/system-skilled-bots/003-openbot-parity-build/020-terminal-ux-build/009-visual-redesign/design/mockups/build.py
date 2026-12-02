@@ -3,7 +3,7 @@
 
 Every frame in the frame document becomes an ANSI file, a plain text file carrying its caret line
 and a PNG drawn by the capture renderer. The page beside them pairs each target with the before
-shot of the same screen.
+shot of the same screen and the matching Orca screen in words.
 """
 
 import argparse
@@ -18,7 +18,7 @@ RESET = ESC + '[0m'
 LIGHT_BG = ESC + '[48;2;250;250;250m'
 LIGHT_FG = ESC + '[38;2;40;40;40m'
 
-# The role letters a tag may name, each with the SGR code its span is drawn in.
+# The role names a tag may name, each with the SGR code its span is drawn in.
 ROLES = {
     'm': '2',
     'b': '1',
@@ -28,14 +28,43 @@ ROLES = {
     'Y': '1;33',
     'r': '31',
     'g': '32',
-    'w': '36',
+    'w': '38;2;161;98;7',
+    'q': '38;2;234;88;12',
+    'f': '38;2;228;0;20',
+    't': '1;38;2;0;0;0;48;2;179;219;244',
+    'q5': '38;5;166',
+    'w5': '38;5;130',
+    'f5': '38;5;160',
+    't5': '1;38;5;16;48;5;153',
 }
+
+# A tag's role is a name above or a foreground and background colour pair.
+ROLE_TAG = re.compile(r'^[A-Za-z0-9#/]+$')
+ROLE_PAIR = re.compile(r'^#([0-9a-f]{6})/#([0-9a-f]{6})$')
+
+
+def role_code(role):
+    """Returns the SGR code a role is drawn in, or its colour pair as true colour."""
+    if role in ROLES:
+        return ROLES[role]
+    pair = ROLE_PAIR.match(role)
+    if pair is None:
+        raise SystemExit('build: a tag names no known role: %r' % role)
+    fore = pair.group(1)
+    back = pair.group(2)
+    return '38;2;%d;%d;%d;48;2;%d;%d;%d' % (
+        int(fore[0:2], 16), int(fore[2:4], 16), int(fore[4:6], 16),
+        int(back[0:2], 16), int(back[2:4], 16), int(back[4:6], 16))
+
 
 REQUIRED_FIELDS = ('id', 'name', 'cols', 'rows', 'before', 'caret', 'light')
 
 FENCE_OPEN = '```frame '
 FENCE_CLOSE = '```'
 NOTE_PREFIX = 'Note: '
+ORCA_PREFIX = 'Orca: '
+OPTIONAL_PREFIX = 'OPTIONAL'
+WEIGHED_PREFIX = 'WEIGHED'
 HEAD_PREFIX = 'Head: '
 HEAD_CHARS = 11
 FRAME_FILE = 'frames.md'
@@ -63,9 +92,10 @@ def parse_fields(text):
 
 
 def parse_frames(text):
-    """Reads every frame block and the note above it from the frame document."""
+    """Reads every frame block, the note above it and the Orca line above that."""
     frames = []
     note = ''
+    orca = ''
     lines = text.split('\n')
     index = 0
     while index < len(lines):
@@ -74,10 +104,16 @@ def parse_frames(text):
             note = line[len(NOTE_PREFIX):]
             index += 1
             continue
+        if line.startswith(ORCA_PREFIX):
+            orca = line[len(ORCA_PREFIX):]
+            index += 1
+            continue
         if not line.startswith(FENCE_OPEN):
             index += 1
             continue
         fields = parse_fields(line[len(FENCE_OPEN):])
+        if not orca:
+            raise SystemExit('build: a frame has no Orca line: %s' % fields['id'])
         body = []
         index += 1
         while index < len(lines) and lines[index] != FENCE_CLOSE:
@@ -85,7 +121,8 @@ def parse_frames(text):
             index += 1
         if index >= len(lines):
             raise SystemExit('build: a frame fence is never closed: %s' % fields['id'])
-        frames.append({'fields': fields, 'note': note, 'body': body})
+        frames.append({'fields': fields, 'note': note, 'orca': orca, 'body': body})
+        orca = ''
         index += 1
     return frames
 
@@ -101,13 +138,13 @@ def split_row(row):
             close = row.find('}', bar + 1) if bar != -1 else -1
             if bar != -1 and close != -1:
                 role = row[index + 1:bar]
-                if role not in ROLES:
-                    raise SystemExit('build: a tag names no known role: %r' % role)
-                text = row[bar + 1:close]
-                spans.append((role, text))
-                plain.append(text)
-                index = close + 1
-                continue
+                if ROLE_TAG.match(role) is not None:
+                    role_code(role)
+                    text = row[bar + 1:close]
+                    spans.append((role, text))
+                    plain.append(text)
+                    index = close + 1
+                    continue
         spans.append((None, row[index]))
         plain.append(row[index])
         index += 1
@@ -123,7 +160,7 @@ def ansi_row(spans, cols, light):
         if role is None:
             parts.append(text)
         else:
-            parts.append(ESC + '[' + ROLES[role] + 'm' + text + RESET)
+            parts.append(ESC + '[' + role_code(role) + 'm' + text + RESET)
     if width < cols:
         parts.append(' ' * (cols - width))
     body = ''.join(parts)
@@ -141,12 +178,18 @@ def frame_rows(frame):
     except ValueError:
         raise SystemExit('build: a frame size is not a number: %s' % fields['id'])
     light = fields['light'] == 'yes'
+    if len(frame['body']) > rows:
+        raise SystemExit('build: frame %s has more rows than %d, at row %d'
+                         % (fields['id'], rows, rows + 1))
     ansi = []
     plain = []
-    for row in frame['body']:
+    for number, row in enumerate(frame['body'], 1):
         spans, text = split_row(row)
+        if len(text) > cols:
+            raise SystemExit('build: frame %s row %d is wider than %d columns'
+                             % (fields['id'], number, cols))
         ansi.append(ansi_row(spans, cols, light))
-        plain.append(text + ' ' * (cols - len(text)) if len(text) < cols else text)
+        plain.append(text + ' ' * (cols - len(text)))
     while len(ansi) < rows:
         ansi.append(ansi_row([], cols, light))
         plain.append(' ' * cols)
@@ -223,16 +266,21 @@ def page_text(head, frames):
         '.note { color: #999; }',
         '.row { display: flex; flex-direction: row; gap: 16px; }',
         'figure { flex: 1; margin: 0; }',
-        'img { width: 100%; border: 1px solid #333; }',
+        'figure.orca { flex: 0 0 260px; }',
+        'img { max-width: 100%; border: 1px solid #333; }',
         'section { margin-bottom: 40px; }',
         'figcaption { color: #999; font-size: 12px; }',
+        '@media (max-width: 1200px) { .row { flex-wrap: wrap; } }',
         '</style>',
         '</head>',
         '<body>',
         '<h1>%s</h1>' % TITLE,
-        '<p>Left: the 020.008 before shot taken at %s. Right: the 020.009 target frame. '
-        'Each pair shows the same screen at the same size. A frame with no before shot says so '
-        'on the left. The target frames render with the same renderer as the before set.</p>'
+        '<p>Left: the 020.008 before shot taken at %s. Middle: the 020.009 v2 target frame. '
+        'Right: the matching Orca screen in words, read from '
+        'specs/system-skilled-bots/context/orca-main at pin 5c723d9c7a6f. No Orca screenshot is '
+        'embedded. Each pair shows the same screen at the same size. A frame with no before shot '
+        'says so on the left. The target frames render with the same renderer as the before '
+        'set.</p>'
         % html.escape(head),
     ]
     for frame in frames:
@@ -240,10 +288,20 @@ def page_text(head, frames):
         ident = html.escape(fields['id'])
         name = html.escape(fields['name'])
         before = html.escape(fields['before'])
-        lines.append('<section class="pair" id="%s">' % ident)
-        lines.append('<h2>%s · %s · %sx%s</h2>'
-                     % (ident, name, fields['cols'], fields['rows']))
-        lines.append('<p class="note">%s</p>' % html.escape(frame['note']))
+        note = frame['note']
+        if note.startswith(OPTIONAL_PREFIX):
+            section_class = 'pair optional'
+            suffix = ' · optional, the operator decides'
+        elif note.startswith(WEIGHED_PREFIX):
+            section_class = 'pair weighed'
+            suffix = ' · weighed, not proposed'
+        else:
+            section_class = 'pair'
+            suffix = ''
+        lines.append('<section class="%s" id="%s">' % (section_class, ident))
+        lines.append('<h2>%s · %s · %sx%s%s</h2>'
+                     % (ident, name, fields['cols'], fields['rows'], suffix))
+        lines.append('<p class="note">%s</p>' % html.escape(note))
         lines.append('<div class="row">')
         if fields['before'] == NONE_BEFORE:
             lines.append('<figure><p class="none">No before shot in the set</p>'
@@ -255,6 +313,8 @@ def page_text(head, frames):
         lines.append('<figure><img src="%s-%s.png" alt="After: %s %s">'
                      '<figcaption>After · %s</figcaption></figure>'
                      % (ident, name, ident, name, ident))
+        lines.append('<figure class="orca"><figcaption>Orca · anatomy in words</figcaption>'
+                     '<p class="note">%s</p></figure>' % html.escape(frame['orca']))
         lines.append('</div>')
         lines.append('</section>')
     lines.append('</body>')

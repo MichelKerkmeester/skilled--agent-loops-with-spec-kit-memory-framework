@@ -1,9 +1,9 @@
  1  2  3  4 Chat        
 ──────────━━━━━━────────
  Chat  hello            
-   Two threads wait on… 
+ Two threads wait on y… 
  ❯ Enter to type        
-    ! 2 pending · Alt+2 
+   ● 2 need you · Alt+2 
  Alt+1..4 tabs          
  ? help · Ctrl+D exit   
 cursor 0 0 0

@@ -1,24 +1,24 @@
- [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox[0m[1m (2)[0m   [2m3 Routines[0m   [2m4[0m[1m Chat[0m    [2m4 bots · index 6d ago[0m 
-[2m────────────────────────────────────────────────[0m[36m━━━━━━[0m[2m──────────────────────────[0m
- [2mChat[0m  [2mhello · 4 messages[0m                                                       
+ [1mbots[0m   [2m1 Activity[0m   [2m2 Inbox [0m[1m(2)[0m   [2m3 Routines[0m   [2m4 [0m[1mChat[0m                   [2m4 bots[0m 
+[2m────────────────────────────────────────────────[0m[1m━━━━━━[0m[2m──────────────────────────[0m
+ [1mChat[0m  [2mhello · 4 messages[0m                                                       
                                                                                 
                                                                                 
+                                      [2m╭─ [0m[1mada [0m[2m→ hello  21:02[0m [2m──────────────────╮[0m 
+                                      [2m│[0m what changed on main since yesterday? [2m│[0m 
+                                      [2m╰───────────────────────────────────────╯[0m 
                                                                                 
-   [1mada[0m[2m → hello  21:02[0m                                                           
-     what changed on main since yesterday?                                      
-                                                                                
- [32m✓[0m [1mhello[0m[2m  21:03[0m                                                                 
+ [2m✓[0m [1mhello[0m  [2m21:03[0m                                                                 
      Three merges: the lint fix, the changelog and the CI cache bump.           
                                                                                 
-   [1mada[0m[2m → digest  21:04[0m                                                          
-     @digest summarize the open review threads                                  
+                                  [2m╭─ [0m[1mada [0m[2m→ digest  21:04[0m [2m─────────────────────╮[0m 
+                                  [2m│[0m @digest summarize the open review threads [2m│[0m 
+                                  [2m╰───────────────────────────────────────────╯[0m 
                                                                                 
- [32m✓[0m [1mdigest[0m[2m  21:04[0m                                                                
+ [2m✓[0m [1mdigest[0m  [2m21:04[0m                                                                
      Two threads wait on you: the release notes and the cache key.              
-                                                                                
- [36m╭─[0m[2m hello [0m[36m────────────────────────────────────────────────────────────────────╮[0m 
- [36m│[0m [36m❯[0m [2mEnter sends[0m                                                              [36m│[0m 
- [36m╰────────────────────────────────────────────────────────────────────────────╯[0m 
-                                          [1;33m![0m[1m 2 pending approvals[0m[2m · Alt+2 → inbox[0m 
- [2mtype message · [0mEnter[2m send · [0m↑↓[2m history · [0mBksp[2m delete · [0mEsc[2m leave · [0mCtrl+U[2m clear[0m
- Ctrl+J[2m new line · [0m←→ Home End[2m move · [0mCtrl+C[2m leave · [0mCtrl+D[2m exit[0m                
+ [1m╭─ hello[0m [1m────────────────────────────────────────────────────────────────────╮[0m 
+ [1m│[0m [1m❯[0m  [2mEnter sends[0m                                                             [1m│[0m 
+ [1m╰────────────────────────────────────────────────────────────────────────────╯[0m 
+ [2m1 working · read 0s ago[0m                           [38;2;234;88;12m● [0m[1m2 need you [0m[2m· Alt+2 → inbox[0m 
+ [2mtype message · [0m↑↓ [2mhistory · [0mBksp [2mdelete · [0mEsc [2mleave · [0mCtrl+U [2mclear[0m             
+ Ctrl+J [2mnew line · [0m←→ Home End [2mmove · [0mCtrl+C [2mleave · [0mCtrl+D [2mexit[0m                

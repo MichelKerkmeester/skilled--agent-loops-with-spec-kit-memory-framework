@@ -4,6 +4,8 @@ Round one is a Fable 5.2 medium review of the design at `32612d71bcf`. It return
 
 Round two left one P2, r2-1: on the Routines tab both routine names were bold, so only the accent mark showed the selection. It is fixed after round two: an unselected routine name draws in plain text (section 10, VR-06, M04). No review has read that fix, so it has no verdict row.
 
+Version 2 of the design, toward Orca and for the Orca mobile app's terminal, was written after both rounds at `5642c84f779`. No review has read it, so no row below covers it. The next design review reads version 2 and adds its own rows.
+
 | Finding | Fix in round 2 | Model | Effort | Verdict |
 |---------|----------------|-------|--------|---------|
 | r1-1 P1: the margin drops a label at 80 columns | Footer rows keep a left margin only, so the 79-column typing line fits 80 columns (section 5, DV-16, M19) | fable | medium | pass |

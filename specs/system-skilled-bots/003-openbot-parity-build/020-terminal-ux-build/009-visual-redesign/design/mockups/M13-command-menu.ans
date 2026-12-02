@@ -1,40 +1,40 @@
- [1mbots[0m   [2m1[0m[1m Activity[0m   [2m2 Inbox[0m[1m (2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                [2m4 bots · index 6d ago[0m 
-[2m────────[0m[36m━━━━━━━━━━[0m[2m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
- [2mActivity[0m  [2m7 groups · 10 rows[0m                                                                [2m╭─[0m [2mhello[0m [2m────────────────────────────────────╮[0m 
-                                                                                             [2m│[0m [2mstate     needs[0m [2myou[0m                        [2m│[0m 
- [2mNeeds[0m [2myou[0m  [2m2[0m                                                                                [2m│[0m [2mwhen      2026-11-25T21:12:04Z[0m             [2m│[0m 
- [2m❯[0m [2m![0m [2mhello[0m               [2m6d ago[0m                                                              [2m│[0m [2mactor     ada[0m                              [2m│[0m 
-   [2m![0m [2mdigest[0m              [2m6d ago[0m                                                              [2m│[0m [2midentity  skilled-scratch/hello[0m            [2m│[0m 
- [2mWorking[0m  [2m1[0m                                                                                  [2m│[0m [2mrun       20261125T211204Z-7c1e9a40[0m        [2m│[0m 
-   [2m·[0m [2mnightly-report[0m      [2mnow[0m                                                                 [2m╰────────────────────────────────────────────╯[0m 
- [2mScheduled[0m  [2m2[0m                                                                                                                               
-   [2m○[0m [2mdigest[0m              [2m6d ago[0m                                                                                                             
-   [2m○[0m [2mnightly-report[0m      [2m6d ago[0m                                                                                                             
- [2mDone[0m  [2m1[0m                                                                                                                                    
-   [2m✓[0m [2mhello[0m               [2m6d ago[0m                                                                                                             
- [2mStopped[0m  [2m1[0m                                                                                                                                 
-   [2m–[0m [2marchive[0m             [2m6d ago[0m                                                                                                             
- [2mFailed[0m  [2m1[0m                                                                                                                                  
-   [2m✗[0m [2mnightly-report[0m      [2m6d ago[0m                                                                                                             
- [2mRecurring[0m  [2m2[0m                                                                                                                               
-   [2m↻[0m [2mdigest[0m              [2mevery 6h[0m                                                                                                           
-   [2m↻[0m [2mnightly-report[0m      [2mdaily 02:00[0m                                                                                                        
+ [1mbots[0m   [2m1 [0m[1mActivity[0m   [2m2 Inbox [0m[1m(2)[0m   [2m3 Routines[0m   [2m4 Chat[0m                                                                                      
+[2m────────[0m[1m━━━━━━━━━━[0m[2m─────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+ [2mBots  4                       │ Activity  2 need you · 1 working · 1 failed       ╭─  H  hello ──────────────────────────────────────────╮[0m 
+                               [2m│                                                   │ ● 1 needs you                                        │[0m 
+  [2mA  archive            6d ago │ Needs you  2                                      │                                                      │[0m 
+     [2mIdle                      │ ❯ ● hello                                 6d ago  │ Needs you  1                                         │[0m 
+                               [2m│     Ship the release?                             │ ● Ship the release?                                  │[0m 
+  [2mD  digest             6d ago │   ● digest                                6d ago  │   Wants your approval · Alt+2 → inbox                │[0m 
+     [2m● Which channel?          │     Which channel?                                │                                                      │[0m 
+                               [2m│                                                   │ This run                                             │[0m 
+[2m▌ H  hello              6d ago │ Working  1                                        │ state     needs you                                  │[0m 
+[2m▌    ● Ship the release?       │   ◑ nightly-report                           now  │ when      6d ago  2026-11-25T21:12:04Z               │[0m 
+                               [2m│                                                   │ actor     ada                                        │[0m 
+  [2mN  nightly-report     6d ago │ Scheduled  2                                      │ identity  skilled-scratch/hello                      │[0m 
+     [2m◑ Working                 │   ◌ digest                                6d ago  │ run       20261125T211204Z-7c1e9a40                  │[0m 
+                               [2m│   ◌ nightly-report                        6d ago  │                                                      │[0m 
+                               [2m│                                                   │ Activity  1                                          │[0m 
+                               [2m│ Done  1                                           │ ✓ Done                                        6d ago │[0m 
+                               [2m│   ✓ hello                                 6d ago  ╰──────────────────────────────────────────────────────╯[0m 
+                               [2m│[0m                                                                                                            
+                               [2m│ Stopped  1[0m                                                                                                 
+                               [2m│   ⊘ archive                               6d ago[0m                                                           
+                               [2m│[0m                                                                                                            
+                               [2m│ Failed  1[0m                                                                                                  
+                               [2m│   ✗ nightly-report                        6d ago[0m                                                           
+                               [2m│[0m                                                                                                            
+                               [2m│ Recurring  2[0m                                                                                               
+                               [2m│   ↻ digest                              every 6h[0m                                                           
+                               [2m│   ↻ nightly-report                   daily 02:00[0m                                                           
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│[0m                                                                                                            
+                               [2m│ [0m[1m╭─ Commands[0m [1m────────────────────────────────────────────────────────────────────────────────────[0m [2m1 of 1[0m [1m─╮[0m 
+                               [2m│ [0m[1m│[0m /run                                                                                                   [1m│[0m 
+                               [2m│ [0m[1m│[0m                                                                                                        [1m│[0m 
+                               [2m│ [0m[1m│[0m [1m❯ run      [0m[2mbots run -- hello[0m                                                                           [1m│[0m 
+                               [2m│ [0m[1m╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m 
                                                                                                                                             
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
- [36m╭─[0m[1m Commands [0m[36m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m[2m 1 of 1 [0m[36m─╮[0m 
- [36m│[0m /run                                                                                                                                   [36m│[0m 
- [36m│[0m                                                                                                                                        [36m│[0m 
- [36m│[0m [1;36m❯[0m[1m run      [0m[2mbots run -- hello[0m                                                                                                           [36m│[0m 
- [36m╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m 
- [2m1 working · read 0s ago[0m                                                                                                                    
- ↑↓[2m select · [0m[2mtype to filter · [0mBksp[2m delete · [0mEnter[2m select · [0mEsc[2m close[0m                                                                        
- Ctrl+C[2m close · [0mCtrl+D[2m exit[0m                                                                                                                 
+ ↑↓ [2mselect · type to filter · [0mBksp [2mdelete · [0mEnter [2mselect · [0mEsc [2mclose[0m                                                                        
+ Ctrl+C [2mclose · [0mCtrl+D [2mexit[0m                                                                                                                 

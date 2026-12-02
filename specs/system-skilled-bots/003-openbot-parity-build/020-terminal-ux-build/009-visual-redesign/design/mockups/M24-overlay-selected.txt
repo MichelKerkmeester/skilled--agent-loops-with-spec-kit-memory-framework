@@ -1,40 +1,40 @@
- bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                4 bots · index 6d ago 
-─────────────────────━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Inbox  2 open · 1 expired                                                                                                                  
-                                                                                                                                            
-   ! hello            6d ago   Ship the release?                                                                                            
- ❯ ! digest           6d ago   Which channel?                                                                                               
-     archive          6d ago   Delete the old runs? · expired                                                                               
-                                                                                                                                            
-   Expired items stay listed and cannot be answered.                                                                                        
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
-                                                                                                                                            
- ╭─ Question ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
- │ digest · open · 6d ago                                                                                                                 │ 
- │                                                                                                                                        │ 
- │ Which channel?                                                                                                                         │ 
- │                                                                                                                                        │ 
- │ ❯ 1. email                                                                                                                             │ 
- │   2. chat                                                                                                                              │ 
- │   3. Deny                                                                                                                              │ 
- │   4. Type an answer…                                                                                                                   │ 
- │                                                                                                                                        │ 
- │ status   ready                                                                                                                         │ 
- ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                      
+─────────────────────━━━━━━━━━━┬────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots  4                       │ Inbox  2 need you · 1 expired                                                                              
+                               │                                                                                                            
+  A  archive            6d ago │ Permission needed  1                                                                                       
+     Idle                      │   ● Ship the release?                     6d ago                                                           
+                               │      H  hello                                                                                              
+▌ D  digest             6d ago │                                                                                                            
+▌    ● Which channel?          │ Waiting for you  1                                                                                         
+                               │ ❯ ● Which channel?                        6d ago                                                           
+  H  hello              6d ago │      D  digest                                                                                             
+     ● Ship the release?       │                                                                                                            
+                               │ Expired  1                                                                                                 
+  N  nightly-report     6d ago │     Delete the old runs?                  6d ago                                                           
+     ◑ Working                 │     archive                                                                                                
+                               │                                                                                                            
+                               │     Expired items stay listed and cannot be                                                                
+                               │     answered.                                                                                              
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │                                                                                                            
+                               │ ╭─ Question ─────────────────────────────────────────────────────────────────────────────────────────────╮ 
+                               │ │  D  digest · open · 6d ago                                                                             │ 
+                               │ │                                                                                                        │ 
+                               │ │ Which channel?                                                                                         │ 
+                               │ │                                                                                                        │ 
+                               │ │ ❯ 1. email                                                                                             │ 
+                               │ │   2. chat                                                                                              │ 
+                               │ │   3. Deny                                                                                              │ 
+                               │ │   4. Type an answer…                                                                                   │ 
+                               │ │                                                                                                        │ 
+                               │ │ status   ready                                                                                         │ 
+                               │ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
                                                                                                                                             
  ↑↓ move · 1-9 pick · t type · n deny · Esc close                                                                                           
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit                                                                                   
