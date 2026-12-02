@@ -15,6 +15,7 @@ import { DEFAULT_POLL_TOKEN_NAME } from '../lib/event-intake.js';
 import {
   CLICKUP_API_BASE,
   POLL_IDLE_RECHECK_MS,
+  POLL_TIMER_MAX_MS,
   pollClickUp,
   pollCursorFile,
   startPollSchedule,
@@ -277,6 +278,54 @@ describe('WF-17 ClickUp poll fetcher reads the provider and fails closed', () =>
     expect(inbox(w)).toHaveLength(2);
   });
 
+  it('asks for time in status in chunks of 100 ids', async () => {
+    const w = world();
+    seed(w);
+    const ids = Array.from({ length: 101 }, (_, index) => `t${index}`);
+    const entered = (chunk: string[]): Record<string, [string, number]> => {
+      const rows: Record<string, [string, number]> = {};
+      for (const id of chunk) rows[id] = ['code review', T + 500];
+      return rows;
+    };
+    const calls: Call[] = [];
+    const fetch = fakeFetch(
+      [
+        listPage(ids.slice(0, 100).map((id): [string, number] => [id, T + 1_000])),
+        listPage(ids.slice(100).map((id): [string, number] => [id, T + 2_000]), true),
+        bulk(entered(ids.slice(0, 100))),
+        bulk(entered(ids.slice(100))),
+      ],
+      calls,
+    );
+
+    const result = await pollClickUp(options(w, fetch));
+
+    expect(result.ok).toBe(true);
+    expect(calls).toHaveLength(4);
+    expect(calls[2].url.split('task_ids=').length - 1).toBe(100);
+    expect(calls[3].url.split('task_ids=').length - 1).toBe(1);
+  });
+
+  it('asks for each task once when it shows on two pages', async () => {
+    const w = world();
+    seed(w);
+    const calls: Call[] = [];
+    const fetch = fakeFetch(
+      [
+        listPage([['a1', T + 2_000], ['b1', T + 1_000]], false),
+        listPage([['a1', T + 2_000]], true),
+        bulk({ a1: ['code review', T + 500], b1: ['code review', T + 500] }),
+      ],
+      calls,
+    );
+
+    const result = await pollClickUp(options(w, fetch));
+
+    expect(result.ok).toBe(true);
+    expect(calls).toHaveLength(3);
+    expect(calls[2].url).toBe(`${CLICKUP_API_BASE}/task/bulk_time_in_status/task_ids?task_ids=a1&task_ids=b1`);
+  });
+
   it('fails closed past the page limit and keeps the cursor', async () => {
     const w = world();
     seed(w);
@@ -491,6 +540,62 @@ describe('WF-17 the intake polls on the slots of the poll start', () => {
     expect(lines).toEqual(['bots: intake clickup poll found 1 and queued 1']);
     expect(timers[1]?.ms).toBe(1_800_000);
     expect(lines.join('\n')).not.toContain(TOKEN);
+    schedule.stop();
+  });
+
+  it('arms the following slot when a timer wakes a moment early', async () => {
+    const w = world();
+    seed(w);
+    const timers: Timer[] = [];
+    const calls: Call[] = [];
+    let at = NOW;
+
+    const schedule = startPollSchedule({
+      checkoutRoot: w.checkoutRoot,
+      teamId: TEAM,
+      env: w.env,
+      now: () => at,
+      fetch: fakeFetch([listPage([['t1', T + 1_000]]), bulk({ t1: ['code review', T + 500] })], calls),
+      setTimer: (run, ms) => {
+        timers.push({ run, ms });
+        return timers.length;
+      },
+      clearTimer: () => {},
+      log: () => {},
+    });
+
+    expect(timers[0]?.ms).toBe(1_800_000);
+
+    at = new Date(T + 1_800_000 - 5);
+    timers[0]?.run();
+    await vi.waitFor(() => expect(timers).toHaveLength(2));
+
+    expect(timers[1]?.ms).toBe(1_800_005);
+    schedule.stop();
+  });
+
+  it('waits at most one day on one timer', () => {
+    const w = world();
+    writeBot(w, 'reconcile-bot', RECONCILE_BOT.replace('*/30 * * * *', '0 9 1 1 *'));
+    const timers: Timer[] = [];
+    const calls: Call[] = [];
+
+    const schedule = startPollSchedule({
+      checkoutRoot: w.checkoutRoot,
+      teamId: TEAM,
+      env: w.env,
+      now: () => NOW,
+      fetch: fakeFetch([], calls),
+      setTimer: (run, ms) => {
+        timers.push({ run, ms });
+        return timers.length;
+      },
+      clearTimer: () => {},
+      log: () => {},
+    });
+
+    expect(timers).toHaveLength(1);
+    expect(timers[0]?.ms).toBe(POLL_TIMER_MAX_MS);
     schedule.stop();
   });
 
