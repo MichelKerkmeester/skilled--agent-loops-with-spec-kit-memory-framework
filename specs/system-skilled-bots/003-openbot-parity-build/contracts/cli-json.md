@@ -191,19 +191,19 @@ Golden: none. The shape is pinned by `tests/cli-chat.vitest.ts` and the crate fi
 
 ### 3.8 The intake listener's 2xx answers and refusal body
 
-One answer per provider request, written to the provider over HTTP. The verb has no `--json` form, so no answer here is an exit code and the listener keeps running. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:219]
+One answer per provider request, written to the provider over HTTP. The verb has no `--json` form, so no answer here is an exit code and the listener keeps running. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:222]
 
 | Key | Type | Null | Format |
 |-----|------|------|--------|
 | `ok` | boolean | no | `true` on a 2xx answer and `false` on a refusal |
 | `provider` | string | no | the provider the listener serves, `clickup`, `github` or `linear` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:23] |
 | `event` | string | no | the event name the request carried [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-adapters.ts:224] |
-| `bots` | array | no | one entry per bot the event matched, `[]` when no bot matched [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:60] |
+| `bots` | array | no | one entry per bot the event matched, `[]` when no bot matched [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:63] |
 | `bots[].botId` | string | no | the bot the event matched |
-| `bots[].outcome` | string: `enqueued`, `duplicate`, `paused`, `disabled` | no | what the intake did with the event for that bot [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:57] |
-| `bots[].requestId` | string | yes, a `paused` or `disabled` bot | the request the event became [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:60] |
+| `bots[].outcome` | string: `enqueued`, `duplicate`, `paused`, `disabled` | no | what the intake did with the event for that bot [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:60] |
+| `bots[].requestId` | string | yes, a `paused` or `disabled` bot | the request the event became [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:63] |
 
-A filtered event, one no bot matches, answers 200 with an empty `bots` list. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:245] `GET /healthz` answers 200 `{"ok":true}` and reads no body. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:349] Every refusal answers `{"ok": false, "reason": "<reason>"}` with the status and the reason `refusals.md` section 3.17 lists. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:222]
+A filtered event, one no bot matches, answers 200 with an empty `bots` list. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:248] `GET /healthz` answers 200 `{"ok":true}` and reads no body. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:352] Every refusal answers `{"ok": false, "reason": "<reason>"}` with the status and the reason `refusals.md` section 3.17 lists. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:225]
 
 ### 3.9 `bots workflow approve <workflow-id> --json`
 
