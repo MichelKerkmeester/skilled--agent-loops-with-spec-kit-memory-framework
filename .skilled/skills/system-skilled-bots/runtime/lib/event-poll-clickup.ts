@@ -247,7 +247,7 @@ async function getJson(
  * endpoint a page of fewer than 100 tasks is what ends the list.
  *
  * @param input - The token, the team, the cursor, the caller's fetch, its sleep and its clock.
- * @returns The entries in the order the task list gave them, and the cursor the pass reached.
+ * @returns The entries entered after the cursor, in the order the task list gave them, and the cursor the pass reached.
  * @throws PollFailure for a status, a body, a page limit or a time-in-status shape it does not take.
  */
 export async function fetchStatusEntries(input: {
@@ -317,7 +317,8 @@ export async function fetchStatusEntries(input: {
       const total = current.total_time;
       const enteredAt = isPlainObject(total) ? msField(total.since) : null;
       if (enteredAt === null) throw new PollFailure('time-in-status');
-      entries.push({ taskId: id, status, enteredAt });
+      // A task can change for another reason long after it entered its status, and only an entry after the cursor is a move this pass missed.
+      if (enteredAt > input.since) entries.push({ taskId: id, status, enteredAt });
     }
   }
 
