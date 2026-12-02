@@ -47,6 +47,8 @@ function doctorFile(relative: string): string {
  */
 const cli = createRequire(import.meta.url)(BOTS_CLI) as {
   runSetupVerb(argv: string[], io: Record<string, unknown>): Promise<number>;
+  parseArgs(argv: string[]): Record<string, unknown>;
+  setupBarRefusal(argv: string[], env: NodeJS.ProcessEnv): string | null;
 };
 
 /** A stream the verb prints on, kept so a case reads what an operator would see. */
@@ -178,6 +180,82 @@ describe('FS-01 no tty prints every pending command and changes nothing', () => 
     expect(stderr.text).toContain('bots: setup-needs-tty: nothing changed');
     expect(snapshot(world.checkout)).toEqual(before);
     expect(pathsBelow(world.state)).toEqual(stateBefore);
+  }, 120_000);
+});
+
+describe('FS-01 guards refuse before any work', () => {
+  // Each row is an argv the parser must refuse and the line it must print, so a
+  // guard that stops refusing fails here rather than in a run that writes.
+  const REFUSED: Array<[string[], string]> = [
+    [['setup', '--check', '--remove'], 'setup takes --check or --remove, not both'],
+    [['setup', '--json'], 'setup takes --json only with --check'],
+    [['setup', '--remove', '--json'], 'setup takes --json only with --check'],
+    [['setup', 'extra'], 'unexpected argument: extra'],
+  ];
+
+  it.each(REFUSED)('parseArgs refuses %j', (argv, error) => {
+    expect(cli.parseArgs(argv)).toEqual({ error });
+  });
+
+  it('the child bar names bare setup and any option it carries', () => {
+    const refusal = 'bots: child-write-refused: setup runs no write inside a bot run';
+    // The bar reads the words leniently, so an option it does not know must not hide the verb.
+    expect(cli.setupBarRefusal(['setup', '--bogus'], { SKILLED_BOT_RUN_ID: 'x' })).toBe(refusal);
+    expect(cli.setupBarRefusal(['setup'], { SKILLED_BOT_RUN_ID: 'x' })).toBe(refusal);
+    // An operator outside a bot run keeps the verb.
+    expect(cli.setupBarRefusal(['setup'], {})).toBeNull();
+  });
+
+  it('the verb refuses a bot child before it parses or checks anything', async () => {
+    const world = setupWorld();
+    const before = snapshot(world.checkout);
+    const stateBefore = pathsBelow(world.state);
+    const stdout = sink();
+    const stderr = sink();
+
+    const exit = await cli.runSetupVerb(['setup', '--check', '--repo', world.checkout, '--skilled-tree', world.tree], {
+      env: { ...world.env, SKILLED_BOT_RUN_ID: 'x' },
+      stdout,
+      stderr,
+      tty: false,
+    });
+
+    expect(exit).toBe(2);
+    expect(stderr.text).toBe('bots: child-write-refused: setup runs no write inside a bot run\n');
+    expect(stdout.text).toBe('');
+    expect(snapshot(world.checkout)).toEqual(before);
+    expect(pathsBelow(world.state)).toEqual(stateBefore);
+  }, 120_000);
+
+  it('stage one stops the run when a dependency is missing, before the runtime loads', async () => {
+    const world = setupWorld();
+    const stdout = sink();
+    const stderr = sink();
+
+    const exit = await cli.runSetupVerb(
+      ['setup', '--check', '--json', '--repo', world.checkout, '--skilled-tree', world.tree],
+      {
+        env: world.env,
+        stdout,
+        stderr,
+        tty: false,
+        bootstrap: {
+          resolve: () => {
+            throw new Error('not installed');
+          },
+        },
+      },
+    );
+
+    expect(exit).toBe(1);
+    // Stage one prints one document and stops, so the runtime's own step list never appears.
+    const lines = stdout.text.trim().split('\n');
+    expect(lines).toHaveLength(1);
+    const doc = JSON.parse(lines[0]) as CheckDocument;
+    expect(doc.steps.map((step) => step.id)).toEqual(['node', 'npm', 'deps']);
+    expect(doc.scope).toBe('first-run');
+    expect(doc.next).toBe('bots setup');
+    expect(doc.steps.find((step) => step.id === 'deps')?.state).toBe('missing');
   }, 120_000);
 });
 

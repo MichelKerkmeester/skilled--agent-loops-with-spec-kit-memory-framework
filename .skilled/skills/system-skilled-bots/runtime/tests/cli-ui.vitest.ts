@@ -313,6 +313,36 @@ describe('FS-07 bots ui offers the cargo build at a tty and only after a typed y
     expect(stderr.text).toContain('Type yes to run them: ');
   });
 
+  it('a build that exits non-zero is not used even when a binary appears', () => {
+    const binDir = fakeCargo();
+    const crate = tempDir('bots-crate-');
+    const manifest = join(crate, 'Cargo.toml');
+    const bin = join(crate, 'target', 'release', 'bots-ui');
+    const runs: string[][] = [];
+    // The fake leaves the binary behind, so only the exit status can make the answer false.
+    const run = (argv: string[]): number => {
+      runs.push(argv);
+      mkdirSync(dirname(bin), { recursive: true });
+      writeFileSync(bin, '');
+      return 1;
+    };
+
+    const result = uiBuildOffer({
+      bin,
+      manifest,
+      env: { PATH: binDir },
+      tty: true,
+      stdout: sink(),
+      stderr: sink(),
+      readLine: () => 'yes',
+      run,
+    });
+
+    expect(result).toBe(false);
+    expect(runs).toHaveLength(1);
+    expect(existsSync(bin)).toBe(true);
+  });
+
   it('any answer but yes spawns no build', () => {
     const binDir = fakeCargo();
     const crate = tempDir('bots-crate-');
