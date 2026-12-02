@@ -19,20 +19,24 @@ import { delimiter, isAbsolute, join } from 'node:path';
 
 /** A host tool setup can need: its command name, its brew formula and the page that documents it. */
 export interface HostTool {
-  name: 'signal-cli' | 'cloudflared';
+  name: 'signal-cli' | 'cloudflared' | 'cargo';
   formula: string;
   page: string;
 }
 
 /**
- * The host tools a channel needs, keyed by their command name.
+ * The host tools a channel or the screen build needs, keyed by their command name.
+ *
+ * The screen's row is keyed by cargo, the command a build runs, while brew
+ * installs it from the rust formula.
  *
  * Frozen so a step reading the table cannot add or replace a row, because
  * the formula and page it names are what a step prints to the operator.
  */
-export const HOST_TOOLS: Readonly<Record<'signal-cli' | 'cloudflared', HostTool>> = Object.freeze({
+export const HOST_TOOLS: Readonly<Record<'signal-cli' | 'cloudflared' | 'cargo', HostTool>> = Object.freeze({
   'signal-cli': { name: 'signal-cli', formula: 'signal-cli', page: 'https://formulae.brew.sh/formula/signal-cli' },
   cloudflared: { name: 'cloudflared', formula: 'cloudflared', page: 'https://formulae.brew.sh/formula/cloudflared' },
+  cargo: { name: 'cargo', formula: 'rust', page: 'https://formulae.brew.sh/formula/rust' },
 });
 
 /**

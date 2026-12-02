@@ -27,6 +27,10 @@ const { pathToFileURL } = require('node:url');
 const RUNTIME = path.resolve(__dirname, '..', 'skills', 'system-skilled-bots', 'runtime');
 const DEFAULT_SKILLED_TREE = path.resolve(__dirname, '..', '..');
 
+// Stage one of bots setup, which needs no installed package, so the verb can start on a checkout
+// whose node_modules folders are missing.
+const SETUP_BOOTSTRAP = path.resolve(__dirname, '..', 'skills', 'system-skilled-bots', 'scripts', 'setup-bootstrap.cjs');
+
 const USAGE = [
   'usage: bots <verb> [id] [--repo <path>] [--skilled-tree <path>]',
   '',
@@ -125,6 +129,12 @@ const USAGE = [
   '                 take a channel from nothing to a linked chat: store its secrets, start its jobs',
   '                 and link this terminal\'s operator, asking a typed yes before any install;',
   '                 --check reports each step and changes nothing, --remove undoes what setup did',
+  '  setup [--check [--json]] [--remove]',
+  '                 set this repository up for bots in one guided run: the runtime',
+  '                 dependencies, the state root, bots/config.json, a first bot from',
+  '                 a recipe and the drain job, then the screen and channel offers,',
+  '                 each host change after a typed yes; --check reports each step',
+  '                 and changes nothing, --remove undoes what setup did',
   '  intake listen <provider> [--port <n>] [--secret <name>] [--team <id>]',
   '                 run one webhook listener on 127.0.0.1 until stopped, for clickup, github',
   '                 or linear; --port defaults to 47800 and --secret names the vault secret',
@@ -245,6 +255,7 @@ const VERB_SPECS = {
   runs: { ids: 0, options: ['json'] },
   workflow: { ids: 1, options: ['json'] },
   ui: { ids: 0, options: ['ascii', 'bell'] },
+  setup: { ids: 0, options: ['check', 'remove', 'json'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
@@ -609,6 +620,12 @@ function parseArgs(argv) {
     if (options.team !== undefined && ids[1] !== 'clickup') return { error: 'intake-poll-team-invalid: --team is taken only by intake listen clickup' };
     if (options.team !== undefined && !/^[0-9]{1,20}$/.test(options.team)) return { error: 'intake-poll-team-invalid: --team takes a ClickUp team id of 1 to 20 digits' };
     return { verb, id: undefined, args: ['listen', ids[1]], options };
+  }
+  if (verb === 'setup') {
+    if (ids.length > 0) return { error: `unexpected argument: ${ids[0]}` };
+    if (options.check === true && options.remove === true) return { error: 'setup takes --check or --remove, not both' };
+    if (options.json === true && options.check !== true) return { error: 'setup takes --json only with --check' };
+    return { verb, id: undefined, args: [], options };
   }
   if (verb === 'channel') return parseChannel(verb, ids, options);
   if (verb === 'secret') return parseSecret(verb, ids, options);
@@ -1792,7 +1809,7 @@ async function listenVerb(rt, ctx, io) {
 }
 
 /**
- * The refusal a bot child gets for bots channel setup, whatever form it takes.
+ * The refusal a bot child gets for bots setup and bots channel setup, whatever form either takes.
  *
  * Every form is refused, --check included, because the check reads the state a bot run must not
  * shape its answer on. The words are read leniently, an option skipped without asking whether it
@@ -1809,7 +1826,7 @@ async function listenVerb(rt, ctx, io) {
 function setupBarRefusal(argv, env) {
   if (!isBotChild(env)) return null;
   const words = barWords(argv);
-  if (words[0] !== 'channel' || words[1] !== 'setup') return null;
+  if (words[0] !== 'setup' && (words[0] !== 'channel' || words[1] !== 'setup')) return null;
   return 'bots: child-write-refused: setup runs no write inside a bot run';
 }
 
@@ -2131,6 +2148,149 @@ async function runChannelVerb(argv, transports, io = {}) {
       daemonUrl: io.daemonUrl,
       listenPort: io.listenPort,
     });
+  } catch (error) {
+    stderr.write(`bots: ${error instanceof Error ? error.message : String(error)}\n`);
+    return 1;
+  }
+}
+
+/**
+ * The body of bots setup: take one repository from nothing to a first bot, in two stages.
+ *
+ * Stage one needs no installed package, so it runs before the runtime loads and installs the two
+ * runtimes' dependencies after a typed yes. Stage two loads the runtime and walks the first-run
+ * steps on the engine the channel setup uses. A --check run reads only local state, so it needs no
+ * tty. Without a tty nobody can answer a yes, so the run prints every command a yes would run and
+ * stops before the first write. It writes only to the streams it is given, so a test drives it in
+ * process with fake seams.
+ *
+ * @param {string[]} argv - The arguments after the script name, the setup verb first
+ * @param {Object} [io] - Optional env, streams, tty and reader, plus the host, jobs, jobsFor, runInteractive, checker, channel and bootstrap seams a test fakes
+ * @returns {Promise<number>} The exit code
+ */
+async function runSetupVerb(argv, io = {}) {
+  const env = io.env ?? process.env;
+  const stdout = io.stdout ?? process.stdout;
+  const stderr = io.stderr ?? process.stderr;
+  // A parsed setup must never run inside a bot run, so the bar answers before the parser does.
+  const setupBar = setupBarRefusal(argv, env);
+  if (setupBar !== null) { stderr.write(`${setupBar}\n`); return 2; }
+  const parsed = parseArgs(argv);
+  if (parsed.help) { stdout.write(`${USAGE}\n`); return 0; }
+  const problem = parsed.error ?? (parsed.verb === 'setup' ? null : 'runSetupVerb takes the setup verb');
+  if (problem) { stderr.write(`bots: ${problem}\n`); stderr.write(`${USAGE}\n`); return 2; }
+  const checkoutRoot = checkoutRootFrom(parsed.options.repo);
+  // The tree a flag or the config names decides the crate a build uses and the tree the drain job
+  // runs from, the same tree bots ui starts the screen from. It is read again at each use, because
+  // the config step may write the skilledTree key during this run.
+  const treeNow = () => path.resolve(parsed.options['skilled-tree'] || configuredSkilledTree(checkoutRoot) || DEFAULT_SKILLED_TREE);
+  const tty = typeof io.tty === 'boolean' ? io.tty : process.stdin.isTTY === true;
+  const json = parsed.options.json === true;
+  const readLine = io.readLine ?? readTerminalLine;
+  const mode = parsed.options.check === true ? 'check' : parsed.options.remove === true ? 'remove' : 'setup';
+  try {
+    // Stage one checks the runtime this CLI loads, so it reads this file's own tree and never the
+    // tree a flag names.
+    const bootstrap = require(SETUP_BOOTSTRAP);
+    const first = await bootstrap.stageOne({
+      mode,
+      json,
+      tty,
+      skilledTree: DEFAULT_SKILLED_TREE,
+      checkoutRoot,
+      env,
+      io: { stdout, stderr, confirm: (commands) => confirmChange(commands, { stdout, stderr, readLine }) },
+      seams: io.bootstrap ?? {},
+    });
+    if (!first.proceed) return first.exit;
+
+    const rt = await loadRuntime();
+    const [firstRun, steps, channelSetup] = await Promise.all([runtimeModule('first-run-setup'), runtimeModule('setup-steps'), runtimeModule('channel-setup')]);
+    const refused = rt.runner.EXIT_CODES.refused;
+    const resolved = firstRun.firstRunIdentity({ checkoutRoot, env });
+    if (!resolved.ok) { writeRefusal(stderr, rt, resolved, json); return refused; }
+    const config = rt.repoConfig.readRepoConfig(checkoutRoot);
+    if (!config.ok) { writeRefusal(stderr, rt, config, json); return refused; }
+    const stateRoot = rt.stateRoot.userStateRoot(config.value, env);
+    const { identity, write } = resolved.value;
+    // With no --as a refused actor is null, so a channel step names what is missing instead of
+    // writing an owner nobody answers to.
+    const actor = rt.actor.resolveActor({ as: null, env, scheduled: false });
+    const terminal = setupTerminal({ env, stdout, stderr, readLine });
+    // The job seam is built per call for the same reason, so a drain install reads the tree the
+    // config now names.
+    const jobsFor = io.jobsFor ?? ((tree) => channelSetup.installerJobs({ checkoutRoot, skilledTree: tree, stateRoot, identity, env }));
+    const jobsNow = () => jobsFor(treeNow());
+    const options = {
+      stateRoot,
+      identity,
+      writeIdentity: write,
+      checkoutRoot,
+      get skilledTree() {
+        return treeNow();
+      },
+      configTree: firstRun.configTreeFor(checkoutRoot),
+      actor: actor.ok ? actor.value : null,
+      io: {
+        ...terminal,
+        ...(io.runInteractive === undefined ? {} : { runInteractive: io.runInteractive }),
+        // A question is answered on the line after it, with echo on, on the stream the yes prompt uses.
+        ask: async (question) => {
+          stderr.write(question);
+          return readLine().replace(/\r+$/, '');
+        },
+      },
+      host: io.host ?? setupHostFor({ env, sleep: io.sleep, fetch: io.fetch }),
+      jobs: io.jobs ?? {
+        installed: (id) => jobsNow().installed(id),
+        present: (id) => jobsNow().present?.(id) === true,
+        install: (id, extra) => jobsNow().install(id, extra),
+        enable: (id) => jobsNow().enable(id),
+        uninstall: (id) => jobsNow().uninstall(id),
+      },
+      checker: io.checker ?? rt.installer.defaultSeams().checker,
+    };
+    if (io.channels !== undefined) options.channels = io.channels;
+
+    // A check reads only local state, so it asks nothing, starts nothing and needs no tty.
+    if (mode === 'check') {
+      const checked = await firstRun.checkFirstRun(options);
+      if (!checked.ok) { writeRefusal(stderr, rt, checked, json); return refused; }
+      if (json) {
+        stdout.write(`${JSON.stringify(checked.value.document)}\n`);
+        return checked.value.exit;
+      }
+      for (const row of checked.value.rows) {
+        const detail = row.detail === null ? '' : `: ${row.detail}`;
+        stdout.write(`${row.id} ${row.state}${detail}\n`);
+      }
+      return checked.value.exit;
+    }
+
+    // Without a tty the run shows the commands a yes would run and stops before the first write, so
+    // a piped or scheduled run can never half set a repository up.
+    if (!tty) {
+      if (mode === 'remove') {
+        stderr.write('bots: setup-needs-tty: nothing changed\n');
+        return steps.SETUP_EXIT.needsTty;
+      }
+      const plan = await firstRun.planFirstRun(options);
+      if (!plan.ok) { writeRefusal(stderr, rt, plan, json); return refused; }
+      for (const command of plan.value) stdout.write(`  ${command}\n`);
+      stderr.write('bots: setup-needs-tty: nothing changed\n');
+      return steps.SETUP_EXIT.needsTty;
+    }
+
+    const outcome = mode === 'remove' ? await firstRun.removeFirstRun(options) : await firstRun.setupFirstRun(options);
+    const detail = outcome.kind !== 'done' && outcome.detail !== null ? `: ${outcome.detail}` : '';
+    if (outcome.kind === 'done') {
+      if (mode === 'remove') stdout.write('bots: setup removed\n');
+    } else if (outcome.kind === 'failed') {
+      stderr.write(`bots: setup-step-failed: ${outcome.step}${detail}\n`);
+    } else {
+      stderr.write(`bots: setup-waiting: ${outcome.step}${detail}\n`);
+    }
+    return steps.outcomeExit(outcome);
   } catch (error) {
     stderr.write(`bots: ${error instanceof Error ? error.message : String(error)}\n`);
     return 1;
@@ -2828,6 +2988,29 @@ function workflowApproveVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) 
   return 0;
 }
 
+/**
+ * Offer to build the screen when its binary is missing, at a terminal only.
+ *
+ * The build is the command bots setup offers, so one typed yes builds it here too. Inside a bot run
+ * or without a tty nothing is offered, because nobody there can answer, and the caller keeps its
+ * ui-not-built refusal. A cargo that is not on PATH leaves no build to offer.
+ *
+ * @param {Object} io - The binary and manifest paths, the env, the tty flag, the streams, the reader and the runner
+ * @returns {boolean} True only when the build ran, exited 0 and left the binary in place
+ */
+function uiBuildOffer(io) {
+  if (isBotChild(io.env) || io.tty !== true) return false;
+  const { findOnPath } = require(SETUP_BOOTSTRAP);
+  const cargo = findOnPath('cargo', io.env);
+  if (cargo === null) return false;
+  const command = `cargo build --release --locked --manifest-path ${io.manifest}`;
+  if (!confirmChange([command], { stdout: io.stdout, stderr: io.stderr, readLine: io.readLine ?? readTerminalLine })) return false;
+  // The build takes minutes and prints its progress, so it runs attached to the terminal.
+  const run = io.run ?? ((argv) => spawnSync(argv[0], argv.slice(1), { stdio: 'inherit', env: io.env }).status);
+  const status = run([cargo, 'build', '--release', '--locked', '--manifest-path', io.manifest]);
+  return status === 0 && require('node:fs').existsSync(io.bin);
+}
+
 // The screen is a separate binary, so this verb resolves it, refuses when it is
 // missing or speaks another payload contract, and only then hands over the
 // terminal. It never loads the runtime: a screen that cannot start must not
@@ -2849,8 +3032,18 @@ async function uiVerb(parsed) {
     }
     bin = path.join(crateDir, 'target', 'release', 'bots-ui');
     if (!fs.existsSync(bin)) {
-      process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
-      return 4;
+      const built = uiBuildOffer({
+        bin,
+        manifest: path.join(crateDir, 'Cargo.toml'),
+        env: process.env,
+        tty: process.stdin.isTTY === true,
+        stdout: process.stdout,
+        stderr: process.stderr,
+      });
+      if (!built) {
+        process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
+        return 4;
+      }
     }
   }
   const contract = await readPayloadContract();
@@ -2933,6 +3126,8 @@ async function main(argv) {
   // The screen starts a separate binary and reads no bot state, so it runs before
   // the child refusals and before the runtime loads.
   if (parsed.verb === 'ui') return uiVerb(parsed);
+  // Setup's first stage needs no installed package, so it runs before the runtime loads, as ui does.
+  if (parsed.verb === 'setup') return runSetupVerb(argv);
   // The workflow check spawns the checker and only reads, so it stays open inside a bot run.
   if (parsed.verb === 'workflow' && parsed.args[0] === 'check') return workflowVerb(parsed);
   if (parsed.verb === 'channel') return runChannelVerb(argv, CHANNEL_TRANSPORTS);
@@ -3212,4 +3407,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS };
+module.exports = { parseArgs, USAGE, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS };

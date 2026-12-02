@@ -35,7 +35,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -43,20 +43,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs",
       ".skilled/bin/bots.cjs",
-      ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/crates/bots-tui/src/view/mod.rs",
+      "runtime/lib/README.md",
+      ".skilled/crates/bots-tui/src/view/panes.rs",
       ".skilled/commands/doctor/bots.md",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md",
+      "evidence/review.md",
       "lib/README.md",
-      ".skilled/commands/doctor/install.md",
-      ".skilled/commands/doctor/_routes.yaml",
-      ".skilled/commands/doctor/assets/doctor-bots-auto.yaml",
-      ".skilled/commands/doctor/assets/doctor-bots-confirm.yaml",
-      ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
-      ".skilled/commands/doctor/assets/doctor-install.yaml",
-      ".skilled/commands/doctor/assets/doctor-install-presentation.txt"
+      ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
+      ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+      ".skilled/crates/bots-tui/src/view/mod.rs",
+      ".skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts"
     ],
     "entities": [
       {
@@ -96,27 +96,27 @@
         "source": "derived"
       },
       {
+        "name": "setup-bootstrap.cjs",
+        "kind": "file",
+        "path": ".skilled/skills/system-skilled-bots/scripts/setup-bootstrap.cjs",
+        "source": "derived"
+      },
+      {
         "name": "bots.cjs",
         "kind": "file",
         "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
-        "name": "cli-ui.vitest.ts",
-        "kind": "test",
-        "path": ".skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts",
-        "source": "derived"
-      },
-      {
         "name": "README.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
+        "path": "runtime/lib/README.md",
         "source": "derived"
       },
       {
-        "name": "mod.rs",
+        "name": "panes.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
+        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
         "source": "derived"
       },
       {
@@ -132,45 +132,39 @@
         "source": "derived"
       },
       {
-        "name": "install.md",
+        "name": "review.md",
         "kind": "doc",
-        "path": ".skilled/commands/doctor/install.md",
+        "path": "evidence/review.md",
         "source": "derived"
       },
       {
-        "name": "_routes.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/doctor/_routes.yaml",
+        "name": "first-run-setup.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
         "source": "derived"
       },
       {
-        "name": "doctor-bots-auto.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/doctor/assets/doctor-bots-auto.yaml",
+        "name": "host-tools.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/host-tools.ts",
         "source": "derived"
       },
       {
-        "name": "doctor-bots-confirm.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/doctor/assets/doctor-bots-confirm.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-bots-presentation.txt",
+        "name": "recipe-instantiate.cjs",
         "kind": "file",
-        "path": ".skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+        "path": ".skilled/skills/system-skilled-bots/scripts/recipe-instantiate.cjs",
         "source": "derived"
       },
       {
-        "name": "doctor-install.yaml",
-        "kind": "config",
-        "path": ".skilled/commands/doctor/assets/doctor-install.yaml",
-        "source": "derived"
-      },
-      {
-        "name": "doctor-install-presentation.txt",
+        "name": "mod.rs",
         "kind": "file",
-        "path": ".skilled/commands/doctor/assets/doctor-install-presentation.txt",
+        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "setup-bootstrap.vitest.ts",
+        "kind": "test",
+        "path": ".skilled/skills/system-skilled-bots/runtime/tests/setup-bootstrap.vitest.ts",
         "source": "derived"
       },
       {
@@ -202,11 +196,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An operator who wants skilled bots working in a repo has no single command to run",
     "created_at": "2026-11-29T20:36:27Z",
-    "last_save_at": "2026-11-30T19:03:20.745Z",
+    "last_save_at": "2026-12-02T15:29:46.963Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,13 +217,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8ad25a7cbed734aed6305efd52c18fb0a194a3c8bffe05061967044a54fa57c3",
+    "source_fingerprint": "sha256:f90ecd566ff685400612e2a2decdaec4946bdfb2344ce167ce23539ee1a4d09f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e82350ba01647fcd882d2c57841c35dab798af498957205079c64e11283628e3",
-      "plan.md": "923681923d5116e80c7d8ec0c9b605bd5fdfaba8b50344530d6f794a3719e699",
-      "tasks.md": "d317fda0739a277d85687912e8bee36eb241a901481f1acf89c194b9c300c997",
-      "implementation-summary.md": "7c24d1f47b6d714733c9f1a8f49e4797c9dbfb485702569509478061f6cc31ea"
+      "spec.md": "65e2501412659bfd640c08848b9fd53a7e90868acab0413859f673f5f63eda81",
+      "plan.md": "438edeb2ba8d3915da36b4821cff4b5772b313762eaffa288bfc379ad1f93627",
+      "tasks.md": "9c2dd64a347d15d166cb923b0cc5316c4a8231c2d9927bc7e440bba9b8492b0f",
+      "implementation-summary.md": "492ab5ace0628d3156c97aae915eeeeb0eaeab008154af7adfe59d46951c45e2"
     },
     "last_active_at": null
   }

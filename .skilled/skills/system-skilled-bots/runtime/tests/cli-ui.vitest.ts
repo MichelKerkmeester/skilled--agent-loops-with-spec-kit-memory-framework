@@ -7,6 +7,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -16,6 +17,16 @@ import { BOTS_CLI } from './runner-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
 afterEach(cleanupTemp);
+
+/**
+ * The offer the verb makes before it refuses, loaded once from the CLI.
+ *
+ * A spawned CLI takes its tty and its runner from the process, so every case
+ * calls the offer here and hands it both.
+ */
+const { uiBuildOffer } = createRequire(import.meta.url)(BOTS_CLI) as {
+  uiBuildOffer(io: Record<string, unknown>): boolean;
+};
 
 interface UiRun {
   status: number | null;
@@ -234,5 +245,207 @@ describe('IO-05 ui reads the skilledTree key', () => {
     expect(run.stderr).toMatch(/^bots: ui-(not-built|unavailable): /);
     expect(run.stderr).not.toContain('Error');
     expect(run.stderr).not.toContain('    at ');
+  });
+});
+
+interface Sink {
+  text: string;
+  write(chunk: string): boolean;
+}
+
+/** A stream that keeps what was written to it, so a case reads the offer's own lines. */
+function sink(): Sink {
+  return {
+    text: '',
+    write(chunk: string) {
+      this.text += chunk;
+      return true;
+    },
+  };
+}
+
+/**
+ * A folder holding an executable named cargo and nothing else, so the offer
+ * finds one on PATH with no real toolchain behind it. It exits 99, so a case
+ * that let it run would read a status no build returns.
+ */
+function fakeCargo(): string {
+  const dir = tempDir('bots-cargo-');
+  const cargo = join(dir, 'cargo');
+  writeFileSync(cargo, '#!/bin/sh\nexit 99\n');
+  chmodSync(cargo, 0o755);
+  return dir;
+}
+
+// The offer is the one place this verb would build, so every case proves what it
+// asks and what it refuses before a cargo could start. A fake cargo on PATH is
+// only ever found and never run, because the runner is a fake that records argv.
+describe('FS-07 bots ui offers the cargo build at a tty and only after a typed yes', () => {
+  it('a yes runs one release build with --locked and the binary is used', () => {
+    const binDir = fakeCargo();
+    const crate = tempDir('bots-crate-');
+    const manifest = join(crate, 'Cargo.toml');
+    const bin = join(crate, 'target', 'release', 'bots-ui');
+    const runs: string[][] = [];
+    const run = (argv: string[]): number => {
+      runs.push(argv);
+      mkdirSync(dirname(bin), { recursive: true });
+      writeFileSync(bin, '');
+      return 0;
+    };
+    const stdout = sink();
+    const stderr = sink();
+
+    const result = uiBuildOffer({
+      bin,
+      manifest,
+      env: { PATH: binDir },
+      tty: true,
+      stdout,
+      stderr,
+      readLine: () => 'yes',
+      run,
+    });
+
+    expect(result).toBe(true);
+    expect(runs).toEqual([[join(binDir, 'cargo'), 'build', '--release', '--locked', '--manifest-path', manifest]]);
+    expect(stdout.text).toContain(`  cargo build --release --locked --manifest-path ${manifest}`);
+    expect(stderr.text).toContain('Type yes to run them: ');
+  });
+
+  it('a build that exits non-zero is not used even when a binary appears', () => {
+    const binDir = fakeCargo();
+    const crate = tempDir('bots-crate-');
+    const manifest = join(crate, 'Cargo.toml');
+    const bin = join(crate, 'target', 'release', 'bots-ui');
+    const runs: string[][] = [];
+    // The fake leaves the binary behind, so only the exit status can make the answer false.
+    const run = (argv: string[]): number => {
+      runs.push(argv);
+      mkdirSync(dirname(bin), { recursive: true });
+      writeFileSync(bin, '');
+      return 1;
+    };
+
+    const result = uiBuildOffer({
+      bin,
+      manifest,
+      env: { PATH: binDir },
+      tty: true,
+      stdout: sink(),
+      stderr: sink(),
+      readLine: () => 'yes',
+      run,
+    });
+
+    expect(result).toBe(false);
+    expect(runs).toHaveLength(1);
+    expect(existsSync(bin)).toBe(true);
+  });
+
+  it('any answer but yes spawns no build', () => {
+    const binDir = fakeCargo();
+    const crate = tempDir('bots-crate-');
+    const manifest = join(crate, 'Cargo.toml');
+    const bin = join(crate, 'target', 'release', 'bots-ui');
+    const runs: string[][] = [];
+    const run = (argv: string[]): number => {
+      runs.push(argv);
+      return 0;
+    };
+
+    for (const answer of ['no', '', 'y', 'YES', ' yes please']) {
+      const result = uiBuildOffer({
+        bin,
+        manifest,
+        env: { PATH: binDir },
+        tty: true,
+        stdout: sink(),
+        stderr: sink(),
+        readLine: () => answer,
+        run,
+      });
+      expect(result).toBe(false);
+    }
+
+    expect(runs).toEqual([]);
+  });
+
+  it('inside a bot run nothing is offered', () => {
+    const binDir = fakeCargo();
+    const crate = tempDir('bots-crate-');
+    const manifest = join(crate, 'Cargo.toml');
+    const bin = join(crate, 'target', 'release', 'bots-ui');
+    const runs: string[][] = [];
+    const run = (argv: string[]): number => {
+      runs.push(argv);
+      return 0;
+    };
+    const stdout = sink();
+    const stderr = sink();
+
+    const result = uiBuildOffer({
+      bin,
+      manifest,
+      env: { PATH: binDir, SKILLED_BOT_RUN_ID: 'x' },
+      tty: true,
+      stdout,
+      stderr,
+      readLine: () => {
+        throw new Error('the offer asked inside a bot run');
+      },
+      run,
+    });
+
+    expect(result).toBe(false);
+    expect(runs).toEqual([]);
+    expect(stdout.text).toBe('');
+    expect(stderr.text).toBe('');
+  });
+
+  it('without a tty nothing is offered', () => {
+    const binDir = fakeCargo();
+    const crate = tempDir('bots-crate-');
+    const manifest = join(crate, 'Cargo.toml');
+    const bin = join(crate, 'target', 'release', 'bots-ui');
+    const runs: string[][] = [];
+    const run = (argv: string[]): number => {
+      runs.push(argv);
+      return 0;
+    };
+    const stdout = sink();
+    const stderr = sink();
+
+    const result = uiBuildOffer({
+      bin,
+      manifest,
+      env: { PATH: binDir },
+      tty: false,
+      stdout,
+      stderr,
+      readLine: () => {
+        throw new Error('the offer asked without a tty');
+      },
+      run,
+    });
+
+    expect(result).toBe(false);
+    expect(runs).toEqual([]);
+    expect(stdout.text).toBe('');
+    expect(stderr.text).toBe('');
+  });
+
+  it('bots ui with no binary keeps ui-not-built at exit 4 without a tty and inside a bot run', () => {
+    const tree = tempDir('bots-tree-');
+    mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
+
+    const withoutTty = runUi(['--skilled-tree', tree]);
+    const inBotRun = runUi(['--skilled-tree', tree], { SKILLED_BOT_RUN_ID: 'x' });
+
+    for (const run of [withoutTty, inBotRun]) {
+      expect(run.status).toBe(4);
+      expect(run.stderr).toContain('bots: ui-not-built:');
+      expect(run.stderr).not.toContain('Type yes');
+    }
   });
 });

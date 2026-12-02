@@ -7,7 +7,7 @@ trigger_phrases:
   - "answer the bot"
 importance_tier: normal
 contextType: reference
-version: 1.0.15.0
+version: 1.0.16.0
 ---
 
 # Bot Runs: Run, Queue, Drain and Answer
@@ -68,7 +68,7 @@ A queued request runs only once the bot is approved: a hand-typed `bots run <id>
 
 A failed run tells its delivery targets only on the first failure in a row. A later failure of the same streak sends nothing and records the no-send entry with evidence `failure-streak`, until a success or `bots enable` starts a new streak. A first notice that failed to send is tried again on the next failure, a refusal never counts toward the streak, and a refusal that carries a failure class still tells its targets.
 
-`answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule` and `intake` are refused `bots: child-write-refused` (exit 2) when a bot child's run marker (`SKILLED_BOT_RUN_ID` or `AI_SESSION_CHILD=1`) is in the environment. `bots intake listen` is refused before its own argument checks, with `bots: child-write-refused: intake runs no write inside a bot run`, so a missing provider or a bad port never reaches the parser. `bots channel setup` is refused the same way before its arguments are parsed, with `bots: child-write-refused: setup runs no write inside a bot run`, `--check` included. It is a bar against the ordinary case and not an authentication.
+`answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain`, `schedule` and `intake` are refused `bots: child-write-refused` (exit 2) when a bot child's run marker (`SKILLED_BOT_RUN_ID` or `AI_SESSION_CHILD=1`) is in the environment. `bots setup` and `bots channel setup` are refused in every form, `--check` included, with `bots: child-write-refused: setup runs no write inside a bot run`, before their own argument checks. `bots intake listen` is refused before its own argument checks, with `bots: child-write-refused: intake runs no write inside a bot run`, so a missing provider or a bad port never reaches the parser. It is a bar against the ordinary case and not an authentication.
 
 ---
 

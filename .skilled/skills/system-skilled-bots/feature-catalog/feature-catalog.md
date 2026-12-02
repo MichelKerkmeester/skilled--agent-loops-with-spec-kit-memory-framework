@@ -8,8 +8,9 @@ trigger_phrases:
   - "bots cli inventory"
   - "feature catalog"
   - "recipe gallery"
-last_updated: "2026-11-28"
-version: 1.0.20.0
+  - "first-run setup"
+last_updated: "2026-12-02"
+version: 1.0.23.0
 ---
 
 # system-skilled-bots: Feature Catalog
@@ -55,6 +56,22 @@ Requests, leases, switches, needs-you items, run records, install records, defin
 #### Source Files
 
 See [`foundations/state-layout.md`](foundations/state-layout.md) for full implementation and test file listings.
+
+---
+
+### First-run setup
+
+#### Description
+
+Takes a repository from nothing to a first bot with one command, `bots setup`, with a check form that changes nothing and an undo.
+
+#### Current Reality
+
+`bots setup` runs in two stages. The first needs no installed package: it checks the Node range, `npm` on `PATH` and `tsx` in both runtime folders, and after a typed yes runs `npm ci` in each. The second walks the steps in order: the state root, `bots/config.json`, a first bot from a recipe (`nightly-report` by default), the definition checker, the drain job, the commit trigger offer when a bot starts on a git hook, `cargo` and the terminal screen build, then one question per chat channel. Every change to the repository or the host shows the exact commands first and waits for a typed yes, and the state root is created owner-only with no question. The screen is optional: a declined build, a declined `brew install rust` or a host with neither cargo nor brew records the step skipped with the command that builds it later, and the run goes on to the channels. A drain job the operator installed, enabled or not, is left as found, and one that a stopped setup installed and never enabled is enabled by the rerun. Setup never runs a bot and never enables a bot's schedule, and it ends by naming the next commands. `bots setup --check` reads local state only and prints one line per step, or with `--json` one document whose `next` names `bots setup` until every step settles, and it exits 0 only then. `bots setup --remove` reverses only what setup did, in reverse order, deletes a file only while it still reads as setup wrote it and never touches the state root. A stopped run exits 1 when a step failed and 5 when a step waits for the operator. Without a tty the run prints every pending command and exits 4 with nothing changed, and inside a bot run every form is refused `child-write-refused`. `/doctor:install` names it as its sixth step and `/doctor:bots` runs its check form.
+
+#### Source Files
+
+See [`foundations/first-run-setup.md`](foundations/first-run-setup.md) for the two stages, the step table and the setup record, with full implementation and test file listings.
 
 ---
 
@@ -488,7 +505,7 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 
 #### Current Reality
 
-`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. The header carries one flag on the right, `status failed`, then the stale label, then `listener down: <channels>` in the error colour, and it draws no listener flag while every listener is up. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. The Routines tab's state line reads `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed`. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
+`bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` and refuses `ui-unavailable`, `ui-not-built` or `ui-contract-mismatch` before it touches the terminal. At a terminal and outside a bot run, a missing binary is first offered a `cargo build --release --locked` that only a typed `yes` runs. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own. The header carries one flag on the right, `status failed`, then the stale label, then `listener down: <channels>` in the error colour, and it draws no listener flag while every listener is up. Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`, and each data pane draws one of five states: loading, error, empty, rows and stale. The Routines tab's state line reads `state   <switch> · streak <n> · next <instant|-> · last <outcome|->`, and its detail column names `nextFire`, `lastRun`, `lastFire` and `missed`. `Enter` on the Inbox tab opens an overlay that captures the item id, so a refresh that reorders rows cannot retarget the answer, and the answer is recorded through `bots answer`. The screen draws in a terminal of at least 24 columns and 8 rows, and below either bound it draws one line naming the exit key and nothing else.
 
 #### Source Files
 

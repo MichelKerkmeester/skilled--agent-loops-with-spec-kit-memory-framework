@@ -49,12 +49,12 @@ Every step runs inside `answerItem` unless its owner column says `bots.cjs` or a
 
 | Path | `status` | stdout of `bots answer` | Exit | Screen class |
 |------|----------|-------------------------|------|--------------|
-| A resume was queued | `enqueued` | `bots: item <id> answered; resume request <rid> enqueued` [SOURCE: .skilled/bin/bots.cjs:841-842] | 0 | `done` |
+| A resume was queued | `enqueued` | `bots: item <id> answered; resume request <rid> enqueued` [SOURCE: .skilled/bin/bots.cjs:858-859] | 0 | `done` |
 | The same answer again | `duplicate` | `bots: item <id> answered; resume request <rid> duplicate: already queued` | 0 | `done` |
-| A review kind settled it, or the no-resume option | `reviewed` | `bots: item <id> answered; <kind> review recorded`, and after a confirmed skill proposal a second line `bots: skill <name> installed at <path>`, or `unchanged` when the same bytes were already there [SOURCE: .skilled/bin/bots.cjs:835-838] | 0 | `done` |
+| A review kind settled it, or the no-resume option | `reviewed` | `bots: item <id> answered; <kind> review recorded`, and after a confirmed skill proposal a second line `bots: skill <name> installed at <path>`, or `unchanged` when the same bytes were already there [SOURCE: .skilled/bin/bots.cjs:852-855] | 0 | `done` |
 | Any refusal | none | `bots: <reason>` or `bots: <reason>: <detail>` on stderr | 4, or 2 for step 1 | `gone` for `item-unknown`, `item-expired` and `item-answered-differently`, `refused` for the rest, as section 4.2 of the screen contract rules |
 
-An answer given with `--scope always --expires <hours>` prints `bots: grant <grant-id> lets <bot> <kind> without asking until <instant>` before its resume line, naming the standing grant it wrote. [SOURCE: .skilled/bin/bots.cjs:831-832]
+An answer given with `--scope always --expires <hours>` prints `bots: grant <grant-id> lets <bot> <kind> without asking until <instant>` before its resume line, naming the standing grant it wrote. [SOURCE: .skilled/bin/bots.cjs:848-849]
 
 `item-busy` reaches the screen as `refused`, and a retry with the same key is safe, because the answer is idempotent for one text and one scope.
 

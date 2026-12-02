@@ -24,6 +24,9 @@ import type { Result } from './repo-config.js';
 /** The setup record's one schema version. */
 export const SETUP_SCHEMA_VERSION = 1;
 
+/** The record scope of the first-run setup of one repository, beside the `channel:<name>` scopes. */
+export const FIRST_RUN_SCOPE = 'first-run';
+
 /** Every state a setup step can end in. */
 export const STEP_STATES = ['done', 'missing', 'manual', 'skipped', 'failed', 'unavailable'] as const;
 
@@ -41,6 +44,16 @@ export type StepUndo =
   | { kind: 'brew'; tool: string }
   | null;
 
+/** One repository file a step wrote, so --remove deletes or trims it only while it still reads as setup left it. */
+export interface FileUndo {
+  /** The path relative to the checkout root, with forward slashes. */
+  path: string;
+  /** The sha256 hex digest of the bytes setup last wrote. */
+  sha256: string;
+  /** The top-level JSON keys setup added to a file that existed before, or absent when setup created the file. */
+  keys?: string[];
+}
+
 /** What the record holds for one step. */
 export interface StepEntry {
   /** The state the last check or apply left the step in. */
@@ -53,6 +66,8 @@ export interface StepEntry {
   detail: string | null;
   /** What --remove reverses for the step, or null when setup left nothing to reverse. */
   undo: StepUndo;
+  /** The repository files the step wrote, for a step setup did. Absent for every channel step. */
+  files?: FileUndo[];
 }
 
 /** What the record holds for one scope. */
@@ -85,6 +100,8 @@ export interface StepApply {
   state: 'done' | 'skipped' | 'manual' | 'failed' | 'waiting';
   detail: string | null;
   undo?: StepUndo;
+  /** The repository files this apply wrote. */
+  files?: FileUndo[];
 }
 
 /** One step of a channel setup. */
@@ -133,13 +150,39 @@ function malformed(path: string): Result<SetupRecord> {
   return { ok: false, reason: 'setup-record-malformed', detail: path };
 }
 
+/** A caller reads these fields without checking, so a wrong shape must be refused here rather than throw there. */
+function isScopeShape(scopes: Record<string, unknown>): boolean {
+  const isObject = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null && !Array.isArray(value);
+
+  return Object.values(scopes).every((scope) => {
+    if (!isObject(scope) || !isObject(scope.steps)) return false;
+    return Object.values(scope.steps).every((entry) => {
+      if (!isObject(entry)) return false;
+      // Every entry carries its undo, null or a kind, because --remove reads undo.kind on each step setup did.
+      if (!('undo' in entry)) return false;
+      if (entry.undo !== null && !(isObject(entry.undo) && typeof entry.undo.kind === 'string')) return false;
+      if (entry.files === undefined) return true;
+      if (!Array.isArray(entry.files)) return false;
+      return entry.files.every(
+        (file) =>
+          isObject(file) &&
+          typeof file.path === 'string' &&
+          typeof file.sha256 === 'string' &&
+          (file.keys === undefined || (Array.isArray(file.keys) && file.keys.every((key) => typeof key === 'string'))),
+      );
+    });
+  });
+}
+
 /**
  * Read the setup record of one identity.
  *
  * A missing file is an empty record. A file that does not parse, whose
- * schemaVersion is not the current one, or whose scopes is not an object is a
- * refusal, so a damaged record is never read as empty and never replaced. A
- * read writes nothing.
+ * schemaVersion is not the current one, whose scopes is not an object, or whose
+ * scopes, steps, step entries, undo values or files lists do not have the
+ * record's shape is a refusal, so a damaged record is never read as empty and
+ * never replaced. A read writes nothing.
  *
  * @param stateRoot - The resolved user-level state root.
  * @param identity - An `owner/name` identity.
@@ -167,6 +210,7 @@ export function readSetupRecord(stateRoot: string, identity: string): Result<Set
   if (file.schemaVersion !== SETUP_SCHEMA_VERSION) return malformed(path);
   const scopes = file.scopes;
   if (typeof scopes !== 'object' || scopes === null || Array.isArray(scopes)) return malformed(path);
+  if (!isScopeShape(scopes as Record<string, unknown>)) return malformed(path);
   return { ok: true, value: { schemaVersion: SETUP_SCHEMA_VERSION, scopes: scopes as Record<string, ScopeRecord> } };
 }
 
@@ -236,26 +280,35 @@ export function deleteSetupScope(stateRoot: string, identity: string, scope: str
 // ───────────────────────────────────────────────────────────────────
 
 /** Whether a state needs no further work. */
-function isSettled(state: StepState): boolean {
+export function isSettled(state: StepState): boolean {
   return state === 'done' || state === 'skipped';
 }
 
 /** The entry a live check leaves. A step setup did keeps its provenance and its undo, so --remove still finds it. */
 function checkedEntry(existing: StepEntry | null, check: StepCheck, at: string): StepEntry {
   if (existing !== null && existing.by === 'setup') {
-    return { state: check.state, by: 'setup', at, detail: check.detail, undo: existing.undo };
+    return {
+      state: check.state,
+      by: 'setup',
+      at,
+      detail: check.detail,
+      undo: existing.undo,
+      ...(existing.files === undefined ? {} : { files: existing.files }),
+    };
   }
   return { state: check.state, by: 'found', at, detail: check.detail, undo: null };
 }
 
 /** The entry an apply leaves. A waited step is stored as manual and only a done step becomes setup's own. */
 function appliedEntry(existing: StepEntry | null, apply: StepApply, at: string): StepEntry {
+  const files = apply.files ?? existing?.files;
   return {
     state: apply.state === 'waiting' ? 'manual' : apply.state,
     by: apply.state === 'done' ? 'setup' : (existing?.by ?? null),
     at,
     detail: apply.detail,
     undo: apply.undo === undefined ? (existing?.undo ?? null) : apply.undo,
+    ...(files === undefined ? {} : { files }),
   };
 }
 
@@ -387,19 +440,34 @@ export async function checkSteps(input: {
 // 4. REPORTING
 // ───────────────────────────────────────────────────────────────────
 
-/** The --check --json document. `next` is null once every row settled, so a reader never reprints a command. */
-export function checkDocument(scope: string, rows: CheckRow[], next: string): CheckDocument {
+/**
+ * The --check --json document. `next` is null once every row settled, so a reader never reprints a command.
+ *
+ * A caller whose step can never be done on this host, such as a screen build in a tree with no crate, passes a
+ * predicate that also counts that state as settled.
+ */
+export function checkDocument(
+  scope: string,
+  rows: CheckRow[],
+  next: string,
+  settled: (state: StepState) => boolean = isSettled,
+): CheckDocument {
   return {
     version: 1,
     scope,
     steps: rows.map((row) => ({ id: row.id, state: row.state, by: row.by, detail: row.detail })),
-    next: rows.every((row) => isSettled(row.state)) ? null : next,
+    next: rows.every((row) => settled(row.state)) ? null : next,
   };
 }
 
-/** The exit code of a --check report: 0 once every step settled, else 1. */
-export function checkExit(rows: CheckRow[]): number {
-  return rows.every((row) => isSettled(row.state)) ? SETUP_EXIT.done : SETUP_EXIT.failed;
+/**
+ * The exit code of a --check report: 0 once every step settled, else 1.
+ *
+ * A caller whose step can never be done on this host, such as a screen build in a tree with no crate, passes a
+ * predicate that also counts that state as settled.
+ */
+export function checkExit(rows: CheckRow[], settled: (state: StepState) => boolean = isSettled): number {
+  return rows.every((row) => settled(row.state)) ? SETUP_EXIT.done : SETUP_EXIT.failed;
 }
 
 /**
