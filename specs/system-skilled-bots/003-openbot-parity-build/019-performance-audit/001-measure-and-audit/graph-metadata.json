@@ -38,7 +38,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -46,11 +46,20 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
+      "research/research.md",
       "scratch/harness/measure.mjs",
       "scratch/harness/cases.json",
       "scratch/baseline.jsonl",
       "scratch/baseline.md",
-      ".vibe/config.toml"
+      "research/lineages/vibe/vibe-output/export.json",
+      "research/findings-registry.json",
+      "research/fanout-attribution.md",
+      "research/orchestration-summary.json",
+      ".vibe/config.toml",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+      "runtime/package.json",
+      ".skilled/bin/bots.cjs"
     ],
     "entities": [
       {
@@ -90,6 +99,12 @@
         "source": "derived"
       },
       {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
         "name": "measure.mjs",
         "kind": "file",
         "path": "scratch/harness/measure.mjs",
@@ -114,9 +129,57 @@
         "source": "derived"
       },
       {
+        "name": "export.json",
+        "kind": "config",
+        "path": "research/lineages/vibe/vibe-output/export.json",
+        "source": "derived"
+      },
+      {
+        "name": "findings-registry.json",
+        "kind": "config",
+        "path": "research/findings-registry.json",
+        "source": "derived"
+      },
+      {
+        "name": "fanout-attribution.md",
+        "kind": "doc",
+        "path": "research/fanout-attribution.md",
+        "source": "derived"
+      },
+      {
+        "name": "orchestration-summary.json",
+        "kind": "config",
+        "path": "research/orchestration-summary.json",
+        "source": "derived"
+      },
+      {
         "name": "config.toml",
         "kind": "file",
         "path": ".vibe/config.toml",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
+        "source": "derived"
+      },
+      {
+        "name": "vitest.config.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
+        "source": "derived"
+      },
+      {
+        "name": "package.json",
+        "kind": "config",
+        "path": "runtime/package.json",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
@@ -142,66 +205,12 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Implementation Plan",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Technical Context",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Overview This",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Pattern Measure",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Claude Code",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Seven orphaned `bots-ui` processes from a review's pty tests ran at about 90% CPU each for 5.5 hours and ignored SIGTERM",
     "created_at": "2026-12-01T13:38:56Z",
-    "last_save_at": "2026-12-02T03:06:46.036Z",
-    "save_lineage": "graph_only",
+    "last_save_at": "2026-12-02T03:57:59.318Z",
+    "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
@@ -209,15 +218,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "research/research.md"
     ],
-    "source_fingerprint": "sha256:53f338b80551aadd80386c7824d67dfc630f43bb3eb7d0a306a4ee72a5fa481d",
+    "source_fingerprint": "sha256:e8f03bb7ce2370279c193ded7378b0b4bb35a96399a35322f818f306df776470",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d7ea3a6e878410df467445bb5f3052d63b9b2deae629961f28c39ca1fa11480f",
+      "spec.md": "140fb03d83c9146a34352080a15ab002dea007da80f1c6597e9bd24e1916c88e",
       "plan.md": "223beb25035d62db9fd54636cc1f5eda80dd17f69774f29911d313d2401f6f6b",
-      "tasks.md": "c4b1adcbd4bed9d5baf9305476fa192490b268dd7432411b4405204eeda2da4c",
-      "implementation-summary.md": "c3c12604d8aa297a8e5116b9dfc557c927eaa9406619bed5d824b19b3877d2b2"
+      "tasks.md": "ff880b79ed6c8ee549da77148f39adac52ac6c43d88e2ab7bd498ddf93a43ae4",
+      "implementation-summary.md": "c68eecb782c86046207352845acfc75298d0ab668eac4307ab0a6276a96f39f7",
+      "research/research.md": "0333f9e7e3425f3d7186942465281faf047989f9902e6e642597797ac5447d46"
     },
     "last_active_at": null
   }

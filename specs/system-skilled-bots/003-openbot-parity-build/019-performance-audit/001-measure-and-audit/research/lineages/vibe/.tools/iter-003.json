@@ -1,0 +1,56 @@
+{
+  "record": {
+    "type": "iteration",
+    "iteration": 3,
+    "runId": "fanout-vibe-1796180863001-988ws8",
+    "sessionId": "fanout-vibe-1796180863001-988ws8",
+    "lineageId": "fanout-vibe-1796180863001-988ws8",
+    "mode": "research",
+    "target_agent": "deep-research",
+    "agent_definition_loaded": true,
+    "resolved_route": "Resolved route: mode=research target_agent=deep-research",
+    "run": 3,
+    "status": "complete",
+    "focus": "Jobs surface: the job inventory and what each shape costs at idle",
+    "findingsCount": 5,
+    "newInfoRatio": 0.9,
+    "noveltyJustification": "4 of 5 findings were fully new and 1 partially new, since the per-job RSS restates baseline rows rather than discovering them.",
+    "keyQuestions": ["Which long-lived launchd jobs, listeners and Signal daemon and tunnel jobs burn idle CPU, wake-ups or memory, and where do they leak?"],
+    "answeredQuestions": [],
+    "ruledOut": ["Treating the four kept-alive jobs as one cost", "Reading the negative rss-slope rows as a leak"],
+    "focusTrack": "jobs",
+    "edgeCase": "missing-dependency",
+    "toolsUsed": ["Read", "Grep", "Bash"],
+    "sourcesQueried": [
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:260",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:383",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:422",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:462",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:501",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:538",
+      ".skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:578",
+      ".skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203",
+      ".skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377",
+      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md"
+    ],
+    "graphEvents": [
+      { "type": "node", "id": "q-jobs-idle", "kind": "QUESTION", "label": "Long-lived job idle cost" },
+      { "type": "node", "id": "f-kept-alive-per-process", "kind": "FINDING", "label": "Each kept-alive job is its own Node process" },
+      { "type": "edge", "id": "e-iter003-001", "source": "f-kept-alive-per-process", "target": "q-jobs-idle", "relation": "SUPPORTS" }
+    ]
+  },
+  "findings": [
+    ["f-iter003-001", "The installer renders six job shapes: a cron job with RunAtLoad false and a StartInterval or StartCalendarInterval, the drain job with QueueDirectories on the inbox and RunAtLoad false, and four kept-alive shapes (listen, intake, daemon, tunnel) that all set RunAtLoad true and KeepAlive true.", ["skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:383", "skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:422", "skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:462", "skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:501", "skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:538", "skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:578"]],
+    ["f-iter003-002", "Every kept-alive job is a separate Node process that loads the whole runtime, so each one carries the RSS the baseline measures: 93.2 MB intake, 102.4 MB telegram, 102.3 MB slack, 94.1 MB whatsapp, about 392 MB resident for four kept-alive jobs before any bot runs.", ["skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:462", "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md"]],
+    ["f-iter003-003", "The drain job is the cheapest shape in the set: QueueDirectories makes launchd start it when a file lands in the inbox and RunAtLoad false means it costs nothing at login, so it has no idle cost at all, with a 60 s ThrottleInterval as the only bound on a burst.", ["skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:422", "skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:427", "skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203"]],
+    ["f-iter003-004", "Idle wake-ups split by transport rather than by job count: the intake is an HTTP server with no timer of its own and wakes 0.27 per second, while the channel listeners long-poll with a 30 s timeout and wake 1.38 per second, about five times the intake.", ["skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337", "skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58", "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md"]],
+    ["f-iter003-005", "The Signal daemon and the WhatsApp tunnel are not Node processes at all: the daemon runs signal-cli daemon --http and the tunnel runs the tunnel tool, so their idle cost sits outside the Node RSS the baseline measures and no baseline case covers either one.", ["skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250", "skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:260"]]
+  ],
+  "ruledOut": [
+    ["Treating the four kept-alive jobs as one cost", "Each is its own process with its own RSS, so the total is a sum, not a shared figure."],
+    ["Reading the negative rss-slope rows as a leak", "soak-intake-idle falls from 105.9 MB to 92.1 MB and soak-listener-slack from 116.8 MB to 102.2 MB, so both shrink after warm-up and the slope is a settling curve."]
+  ]
+}

@@ -1,0 +1,1228 @@
+{
+  "sessionId": "fanout-vibe-1796180863001-988ws8",
+  "parentSessionId": "2026-12-02T03:07:37.299Z",
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 12,
+    "answeredCount": 4,
+    "totalQuestions": 5,
+    "timestamp": "2026-12-02T03:42:45.709Z"
+  },
+  "keyQuestions": [
+    {
+      "id": "question-1-which-runtime-startup-and-per-command-costs-dominate-cold-start-wall-time-peak-r",
+      "inboxId": null,
+      "text": "Which runtime startup and per-command costs dominate cold-start wall time, peak RSS and CPU in the bots CLI and its drain, runner, status and request-queue paths?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "resolved": true
+    },
+    {
+      "id": "question-2-which-long-lived-launchd-jobs-listeners-and-signal-daemon-and-tunnel-jobs-burn-i",
+      "inboxId": null,
+      "text": "Which long-lived launchd jobs, listeners and Signal daemon and tunnel jobs burn idle CPU, wake-ups or memory, and where do they leak?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4,
+      "resolved": true
+    },
+    {
+      "id": "question-3-what-does-the-bots-ui-screen-cost-at-idle-per-redraw-and-with-large-inboxes-and-",
+      "inboxId": null,
+      "text": "What does the bots-ui screen cost at idle, per redraw and with large inboxes, and how does it behave on hang-up and orphan?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 7,
+      "resolved": true
+    },
+    {
+      "id": "question-4-where-does-the-runtime-npm-suite-and-the-crate-cargo-suite-spend-its-wall-time-a",
+      "inboxId": null,
+      "text": "Where does the runtime npm suite and the crate cargo suite spend its wall time, and how much of it is per-file cost, parallelism and load-induced timeout?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 9,
+      "resolved": true
+    },
+    {
+      "id": "question-5-which-improvements-rank-highest-by-value-against-cost-across-the-four-surfaces-a",
+      "inboxId": null,
+      "text": "Which improvements rank highest by value against cost across the four surfaces, and what plan seed proves each one?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": null,
+      "resolved": false
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "question-5-which-improvements-rank-highest-by-value-against-cost-across-the-four-surfaces-a",
+      "inboxId": null,
+      "text": "Which improvements rank highest by value against cost across the four surfaces, and what plan seed proves each one?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": null
+    }
+  ],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-which-runtime-startup-and-per-command-costs-dominate-cold-start-wall-time-peak-r",
+      "inboxId": null,
+      "text": "Which runtime startup and per-command costs dominate cold-start wall time, peak RSS and CPU in the bots CLI and its drain, runner, status and request-queue paths?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2
+    },
+    {
+      "id": "question-2-which-long-lived-launchd-jobs-listeners-and-signal-daemon-and-tunnel-jobs-burn-i",
+      "inboxId": null,
+      "text": "Which long-lived launchd jobs, listeners and Signal daemon and tunnel jobs burn idle CPU, wake-ups or memory, and where do they leak?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 4
+    },
+    {
+      "id": "question-3-what-does-the-bots-ui-screen-cost-at-idle-per-redraw-and-with-large-inboxes-and-",
+      "inboxId": null,
+      "text": "What does the bots-ui screen cost at idle, per redraw and with large inboxes, and how does it behave on hang-up and orphan?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 7
+    },
+    {
+      "id": "question-4-where-does-the-runtime-npm-suite-and-the-crate-cargo-suite-spend-its-wall-time-a",
+      "inboxId": null,
+      "text": "Where does the runtime npm suite and the crate cargo suite spend its wall time, and how much of it is per-file cost, parallelism and load-induced timeout?",
+      "origin": "legacy-import",
+      "source": "key-questions",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 9
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [
+    "Which improvements rank highest by value against cost across the four surfaces, and what plan seed proves each one?"
+  ],
+  "keyFindings": [
+    {
+      "id": "finding-1-1-help-returns-before-any-runtime-work-so-cli-help-measures-bare-node-plus-the-cli",
+      "text": "`--help` returns before any runtime work, so `cli-help` measures bare Node plus the CLI's own 3082-line parse and nothing else: `if (parsed.help) { process.stdout.write(...); return 0; }` sits above `const rt = await loadRuntime()`. [SOURCE: .skilled/bin/bots.cjs:2797] [SOURCE: .skilled/bin/bots.cjs:2858] The gap between `cli-help` at 31.5 ms / 53.1 MB and `cli-status-json` at 268.2 ms / 146.5 MB is therefore the runtime load plus the verb, about 237 ms and 93 MB (baseline cases `cli-help`, `cli-status-json`).",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs:610`, `:612`, `:625`, `:629`, `:635`, `:748`, `:2797`, `:2858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:340`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:518`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:179`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1`, `runner.ts:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `cli-drain-empty`, `bot-run-stub`)",
+        "https://www.pkgpulse.com/guides/tsx-vs-ts-node-vs-bun-running-typescript-directly-2026"
+      ]
+    },
+    {
+      "id": "finding-1-5-cli-drain-empty-costs-more-than-cli-status-json-345-6-ms-against-268-2-ms-while-",
+      "text": "`cli-drain-empty` costs more than `cli-status-json` (345.6 ms against 268.2 ms) while doing strictly less work, because the drain path resolves the job environment and the bot context before it discovers the queue is empty. [SOURCE: .skilled/bin/bots.cjs:748] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:340] Its 560 ms of CPU against 410 ms for status is the same asymmetry on the CPU axis (baseline cases `cli-drain-empty`, `cli-status-json`).",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs:610`, `:612`, `:625`, `:629`, `:635`, `:748`, `:2797`, `:2858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:340`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:518`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:179`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1`, `runner.ts:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `cli-drain-empty`, `bot-run-stub`)",
+        "https://www.pkgpulse.com/guides/tsx-vs-ts-node-vs-bun-running-typescript-directly-2026"
+      ]
+    },
+    {
+      "id": "finding-1-2-loadruntimeonce-registers-the-tsx-esm-loader-and-then-imports-sixteen-runtime-mo",
+      "text": "`loadRuntimeOnce` registers the tsx ESM loader and then imports sixteen runtime modules in one `Promise.all`, so a verb that needs one module pays for all sixteen. [SOURCE: .skilled/bin/bots.cjs:629] [SOURCE: .skilled/bin/bots.cjs:635] The set is `runner`, `switches`, `needs-you`, `request-queue`, `request-drain`, `answer`, `installer`, `memory`, `actor`, `dispatch`, `repo-config`, `state-root`, `identity`, `secrets`, `skill-proposal` and `conversation`; `installer.ts` alone is 1996 lines and `runner.ts` 1879. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1]",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs:610`, `:612`, `:625`, `:629`, `:635`, `:748`, `:2797`, `:2858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:340`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:518`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:179`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1`, `runner.ts:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `cli-drain-empty`, `bot-run-stub`)",
+        "https://www.pkgpulse.com/guides/tsx-vs-ts-node-vs-bun-running-typescript-directly-2026"
+      ]
+    },
+    {
+      "id": "finding-1-4-every-verb-that-reaches-the-runtime-also-spawns-a-synchronous-git-rev-parse-show",
+      "text": "Every verb that reaches the runtime also spawns a synchronous `git rev-parse --show-toplevel` before doing anything else, so each command pays one extra process launch on top of the Node launch. [SOURCE: .skilled/bin/bots.cjs:610] [SOURCE: .skilled/bin/bots.cjs:612] The same pattern repeats inside the runtime: `state-root.ts` and `isolation.ts` each spawn `git` synchronously with `core.fsmonitor=false`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:518] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:179]",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs:610`, `:612`, `:625`, `:629`, `:635`, `:748`, `:2797`, `:2858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:340`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:518`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:179`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1`, `runner.ts:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `cli-drain-empty`, `bot-run-stub`)",
+        "https://www.pkgpulse.com/guides/tsx-vs-ts-node-vs-bun-running-typescript-directly-2026"
+      ]
+    },
+    {
+      "id": "finding-1-3-the-tsx-loader-is-a-per-process-floor-on-every-verb-that-is-not-help-published-f",
+      "text": "The tsx loader is a per-process floor on every verb that is not `--help`: published figures put tsx cold start at about 50 ms against about 500 ms for ts-node and under 5 ms for Bun's native TypeScript. [SOURCE: https://www.pkgpulse.com/guides/tsx-vs-ts-node-vs-bun-running-typescript-directly-2026] That is roughly 16 percent of `cli-status-json`'s 268.2 ms and about 4 percent of `cli-drain-empty`'s 345.6 ms (baseline cases `cli-status-json`, `cli-drain-empty`).",
+      "addedAtIteration": 1,
+      "sources": [
+        "`.skilled/bin/bots.cjs:610`, `:612`, `:625`, `:629`, `:635`, `:748`, `:2797`, `:2858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:340`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:518`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/isolation.ts:179`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1`, `runner.ts:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `cli-drain-empty`, `bot-run-stub`)",
+        "https://www.pkgpulse.com/guides/tsx-vs-ts-node-vs-bun-running-typescript-directly-2026"
+      ]
+    },
+    {
+      "id": "finding-2-1-bot-run-stub-s-1170-9-ms-minus-the-268-ms-cli-startup-leaves-about-900-ms-for-on",
+      "text": "`bot-run-stub`'s 1170.9 ms minus the ~268 ms CLI startup leaves about 900 ms for one manual run, while `queue-drain-10`'s 7209.7 ms over ten requests is about 721 ms per request, so a queued run is cheaper than a manual one because the manual path also writes the definition approval before the lease. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1183] (baseline cases `bot-run-stub`, `queue-drain-10`, `cli-status-json`)",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1183`, `:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:379`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:757`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:645`, `:720`",
+        "`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts:63`, `:806`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs` (`setupWorldQueue10`)",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `bot-run-stub`, `queue-drain-10`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-2-4-each-run-spawns-exactly-one-executor-child-and-the-stub-executor-is-itself-a-nod",
+      "text": "Each run spawns exactly one executor child, and the stub executor is itself a Node script, so every run pays a second Node launch on top of the CLI's own. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:757] [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs:1] That second launch is the floor under the ~721 ms per-request figure in `queue-drain-10`.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1183`, `:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:379`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:757`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:645`, `:720`",
+        "`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts:63`, `:806`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs` (`setupWorldQueue10`)",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `bot-run-stub`, `queue-drain-10`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-2-3-every-run-calls-collectallknownsecrets-which-reads-every-stored-secret-from-the-",
+      "text": "Every run calls `collectAllKnownSecrets`, which reads every stored secret from the vault, and a keychain-backed entry costs one `security find-generic-password` subprocess per secret. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:720] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:645] Per-run cost therefore grows with the number of stored secrets, not with the number the bot declares, because the map deliberately holds every value any bot could read.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1183`, `:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:379`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:757`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:645`, `:720`",
+        "`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts:63`, `:806`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs` (`setupWorldQueue10`)",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `bot-run-stub`, `queue-drain-10`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-2-2-the-drain-processes-requests-strictly-serially-in-a-for-loop-over-listinbox-fold",
+      "text": "The drain processes requests strictly serially in a `for` loop over `listInbox(folders)` with `await run(...)` inside it, so ten queued requests cost ten times one run and two requests never overlap. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:379] That is the whole shape of `queue-drain-10`'s 7209.7 ms: ten sequential runs, not one batched pass (baseline case `queue-drain-10`).",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1183`, `:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:379`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:757`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:645`, `:720`",
+        "`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts:63`, `:806`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs` (`setupWorldQueue10`)",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `bot-run-stub`, `queue-drain-10`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-2-5-the-lease-heartbeat-is-a-15-s-interval-that-is-unref-d-so-it-never-holds-the-pro",
+      "text": "The lease heartbeat is a 15 s interval that is `unref`'d, so it never holds the process open and never extends a run's wall time. [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts:63] [SOURCE: .skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts:806] This rules out a suspected per-run tail; the run's cost is the child, not the timer.",
+      "addedAtIteration": 2,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1183`, `:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:379`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:757`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:645`, `:720`",
+        "`.skilled/skills/system-deep-loop/runtime/lib/deep-loop/loop-lock.ts:63`, `:806`",
+        "`.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor/vibe-stub.cjs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs` (`setupWorldQueue10`)",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `bot-run-stub`, `queue-drain-10`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-3-2-every-kept-alive-job-is-a-separate-node-process-that-loads-the-whole-runtime-so-",
+      "text": "Every kept-alive job is a separate Node process that loads the whole runtime, so each one carries the RSS the baseline measures: 93.2 MB for the intake, 102.4 MB for the telegram listener, 102.3 MB for the slack listener and 94.1 MB for the whatsapp listener. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:462] (baseline cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`) Four kept-alive jobs therefore hold about 392 MB resident before any bot runs.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250`, `:260`, `:383`, `:422`, `:427`, `:462`, `:501`, `:538`, `:578`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-3-4-idle-wake-ups-split-by-transport-not-by-job-count-the-intake-is-an-http-server-w",
+      "text": "Idle wake-ups split by transport, not by job count: the intake is an HTTP server with no timer of its own, so it wakes 0.27/s, while the channel listeners long-poll with a 30 s timeout, so they wake 1.38/s. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58] (baseline cases `soak-intake-idle`, `soak-listener-idle`) The 1.38/s figure is about five times the intake's, and it is the poll loop, not the job.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250`, `:260`, `:383`, `:422`, `:427`, `:462`, `:501`, `:538`, `:578`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-3-3-the-drain-job-is-the-cheapest-shape-in-the-set-queuedirectories-makes-launchd-st",
+      "text": "The drain job is the cheapest shape in the set: `QueueDirectories` makes launchd start it when a file lands in the inbox, and `RunAtLoad: false` means it costs nothing at login, so it has no idle cost at all. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:422] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:427] Its `ThrottleInterval` of 60 s is the only bound on how often a burst of requests can start it. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203]",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250`, `:260`, `:383`, `:422`, `:427`, `:462`, `:501`, `:538`, `:578`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-3-1-the-installer-renders-six-job-shapes-a-cron-job-with-runatload-false-and-a-start",
+      "text": "The installer renders six job shapes: a cron job with `RunAtLoad: false` and a `StartInterval` or `StartCalendarInterval`, the drain job with `QueueDirectories` on the inbox and `RunAtLoad: false`, and four kept-alive shapes (listen, intake, daemon, tunnel) that all set `RunAtLoad: true` and `KeepAlive: true`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:383] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:422] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:462] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:501] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:538] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:578]",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250`, `:260`, `:383`, `:422`, `:427`, `:462`, `:501`, `:538`, `:578`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-3-5-the-signal-daemon-and-the-whatsapp-tunnel-are-not-node-processes-at-all-the-daem",
+      "text": "The Signal daemon and the WhatsApp tunnel are not Node processes at all: the daemon runs `signal-cli daemon --http` and the tunnel runs the tunnel tool, so their idle cost sits outside the Node RSS the baseline measures and no baseline case covers either one. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:260] That is a coverage gap in the baseline, not a measured zero.",
+      "addedAtIteration": 3,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/plist-render.ts:250`, `:260`, `:383`, `:422`, `:427`, `:462`, `:501`, `:538`, `:578`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:203`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:337`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel-telegram.ts:58`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-4-5-each-kept-alive-job-resolves-its-secret-once-at-startup-and-holds-the-value-in-m",
+      "text": "Each kept-alive job resolves its secret once at startup and holds the value in memory for the life of the process, so a rotated secret needs a job restart to take effect. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:313] That is a lifecycle cost of the kept-alive shape rather than a CPU one, and it is the price of not re-reading the vault on every request.",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:313`, `:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1902`, `:1926`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`, `:524`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-4-2-no-listener-leaks-memory-over-the-soak-window-all-three-listener-rows-end-below-",
+      "text": "No listener leaks memory over the soak window: all three listener rows end below their first RSS, telegram 116.4 MB to 102.7 MB, slack 116.8 MB to 102.2 MB and whatsapp 107.3 MB to 94.3 MB, so the positive slopes are single-step artifacts inside the fit window rather than growth. (baseline cases `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`) The intake behaves the same way, 105.9 MB to 92.1 MB (baseline case `soak-intake-idle`).",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:313`, `:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1902`, `:1926`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`, `:524`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-4-4-the-channel-state-lock-polls-every-25-ms-for-up-to-2-s-so-a-contended-lock-costs",
+      "text": "The channel state lock polls every 25 ms for up to 2 s, so a contended lock costs up to about 80 wake-ups in one burst, but it is bounded and sits on a write path rather than in the idle loop. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/channel.ts:524] It cannot explain the 1.38/s idle figure, which is the 30 s long poll.",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:313`, `:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1902`, `:1926`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`, `:524`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-4-3-the-drain-job-s-backoff-is-one-file-read-at-start-and-one-file-write-on-failure-",
+      "text": "The drain job's backoff is one file read at start and one file write on failure, with exponential windows capped by `DRAIN_BACKOFF_MAX_SECONDS`, so a failing drain costs one extra file read per start and never a timer. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1902] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1926] A clean pass removes the file, so the steady state is no backoff file at all.",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:313`, `:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1902`, `:1926`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`, `:524`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-4-1-the-intake-prunes-seen-markers-only-once-at-startup-and-seenmarkerdays-defaults-",
+      "text": "The intake prunes seen markers only once, at startup, and `seenMarkerDays` defaults to `null`, so the prune is skipped by default and the seen folder grows without bound on disk for the life of the job. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98] This is disk growth, not RSS growth, and no baseline case measures the seen folder.",
+      "addedAtIteration": 4,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:313`, `:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/installer.ts:1902`, `:1926`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/channel.ts:377`, `:524`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`)"
+      ]
+    },
+    {
+      "id": "finding-5-3-every-tick-issues-up-to-three-fetches-and-each-fetch-spawns-a-bots-child-process",
+      "text": "Every tick issues up to three fetches, and each fetch spawns a `bots` child process, so a screen left open runs up to three CLI invocations per second. [SOURCE: .skilled/crates/bots-tui/src/state.rs:951] [SOURCE: .skilled/crates/bots-tui/src/state.rs:1735] [SOURCE: .skilled/crates/bots-tui/src/app.rs:144] `issue_fetch` refuses a second fetch while one is in flight, so a slow CLI throttles the tick rather than piling children up.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:27`, `:103`",
+        "`.skilled/crates/bots-tui/src/app.rs:144`",
+        "`.skilled/crates/bots-tui/src/state.rs:951`, `:1735`",
+        "`.skilled/crates/bots-tui/src/cli.rs:31`, `:272`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs:1045`, `:1641`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-idle`, `soak-intake-idle`, `soak-listener-idle`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-5-5-the-baseline-s-screen-rows-understate-the-real-cost-because-the-harness-replaces",
+      "text": "The baseline's screen rows understate the real cost, because the harness replaces `bots.cjs` in the screen tree with a shim, so the per-tick child cost is not inside the 0 % CPU and 240 ms figures. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs:1641] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs:1045] A real screen on a real checkout pays three CLI startups a second on top of what `ui-idle` records.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:27`, `:103`",
+        "`.skilled/crates/bots-tui/src/app.rs:144`",
+        "`.skilled/crates/bots-tui/src/state.rs:951`, `:1735`",
+        "`.skilled/crates/bots-tui/src/cli.rs:31`, `:272`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs:1045`, `:1641`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-idle`, `soak-intake-idle`, `soak-listener-idle`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-5-1-the-event-loop-polls-crossterm-every-100-ms-and-emits-a-tick-every-1-s-so-an-idl",
+      "text": "The event loop polls crossterm every 100 ms and emits a tick every 1 s, so an idle screen wakes about eleven times a second before it does any work at all. [SOURCE: .skilled/crates/bots-tui/src/event.rs:24] [SOURCE: .skilled/crates/bots-tui/src/event.rs:27] [SOURCE: .skilled/crates/bots-tui/src/event.rs:103] The measured 14.78 wake-ups/s in `ui-idle` sits just above that floor, so the poll is the dominant idle wake-up source on this surface (baseline case `ui-idle`).",
+      "addedAtIteration": 5,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:27`, `:103`",
+        "`.skilled/crates/bots-tui/src/app.rs:144`",
+        "`.skilled/crates/bots-tui/src/state.rs:951`, `:1735`",
+        "`.skilled/crates/bots-tui/src/cli.rs:31`, `:272`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs:1045`, `:1641`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-idle`, `soak-intake-idle`, `soak-listener-idle`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-5-2-the-gap-between-the-11-s-floor-and-the-measured-14-78-s-is-about-3-8-wake-ups-a-",
+      "text": "The gap between the 11/s floor and the measured 14.78/s is about 3.8 wake-ups a second, which is the draw path and the worker channel rather than the poll itself. (baseline case `ui-idle`) That is a small residual, so the poll interval is the one number worth changing on this surface.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:27`, `:103`",
+        "`.skilled/crates/bots-tui/src/app.rs:144`",
+        "`.skilled/crates/bots-tui/src/state.rs:951`, `:1735`",
+        "`.skilled/crates/bots-tui/src/cli.rs:31`, `:272`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs:1045`, `:1641`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-idle`, `soak-intake-idle`, `soak-listener-idle`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-5-4-the-screen-s-own-footprint-is-small-4-3-mb-rss-and-240-ms-of-cpu-across-the-soak",
+      "text": "The screen's own footprint is small: 4.3 MB RSS and 240 ms of CPU across the soak, against 93.2 to 102.4 MB for a kept-alive job. [SOURCE: .skilled/crates/bots-tui/src/event.rs:24] (baseline cases `ui-idle`, `soak-intake-idle`, `soak-listener-idle`) The screen is not a memory problem; its cost is the children it starts.",
+      "addedAtIteration": 5,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:27`, `:103`",
+        "`.skilled/crates/bots-tui/src/app.rs:144`",
+        "`.skilled/crates/bots-tui/src/state.rs:951`, `:1735`",
+        "`.skilled/crates/bots-tui/src/cli.rs:31`, `:272`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs:1045`, `:1641`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-idle`, `soak-intake-idle`, `soak-listener-idle`, `cli-status-json`)"
+      ]
+    },
+    {
+      "id": "finding-6-4-ui-inbox-large-s-13-8-mb-against-ui-idle-s-4-3-mb-is-the-5000-item-payload-held-",
+      "text": "`ui-inbox-large`'s 13.8 MB against `ui-idle`'s 4.3 MB is the 5000-item payload held in memory, about 9.5 MB for 5000 items or roughly 1.9 KB per item. (baseline cases `ui-inbox-large`, `ui-idle`) That is the largest screen memory figure in the baseline and it is data, not a leak.",
+      "addedAtIteration": 6,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`, `:913`",
+        "`.skilled/crates/bots-tui/src/app.rs:132`",
+        "`.skilled/crates/bots-tui/src/view/mod.rs:214`",
+        "https://github.com/ratatui/ratatui/pull/2276",
+        "https://ratatui.rs/faq/",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-redraw`, `ui-inbox-large`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-6-5-a-redraw-effect-blanks-both-buffers-before-the-next-draw-so-that-one-frame-paint",
+      "text": "A `Redraw` effect blanks both buffers before the next draw, so that one frame paints every cell; an ordinary key does not, because ratatui's diff sends only the changed cells. [SOURCE: .skilled/crates/bots-tui/src/app.rs:132] [SOURCE: https://ratatui.rs/faq/] The full repaint is therefore a deliberate on-demand cost, not a per-key one.",
+      "addedAtIteration": 6,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`, `:913`",
+        "`.skilled/crates/bots-tui/src/app.rs:132`",
+        "`.skilled/crates/bots-tui/src/view/mod.rs:214`",
+        "https://github.com/ratatui/ratatui/pull/2276",
+        "https://ratatui.rs/faq/",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-redraw`, `ui-inbox-large`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-6-3-a-frame-with-no-change-is-nearly-free-ratatui-renders-into-a-cell-buffer-and-flu",
+      "text": "A frame with no change is nearly free: ratatui renders into a cell buffer and flushes only the cells that differ, and the published benchmark for a no-change diff at 16 rows is about 2.3 microseconds. [SOURCE: https://github.com/ratatui/ratatui/pull/2276] [SOURCE: https://ratatui.rs/faq/] So the draw is not where the screen's cost lives, which matches `ui-redraw`'s 0.5 ms per key (baseline case `ui-redraw`).",
+      "addedAtIteration": 6,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`, `:913`",
+        "`.skilled/crates/bots-tui/src/app.rs:132`",
+        "`.skilled/crates/bots-tui/src/view/mod.rs:214`",
+        "https://github.com/ratatui/ratatui/pull/2276",
+        "https://ratatui.rs/faq/",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-redraw`, `ui-inbox-large`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-6-1-the-inbox-pane-draws-only-the-visible-window-from-start-to-start-visible-clamped",
+      "text": "The inbox pane draws only the visible window, from `start` to `start + visible` clamped to the item count, so 5000 items do not cost 5000 drawn rows and the 90 ms first frame is the JSON parse and the model build rather than the draw. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:913] (baseline case `ui-inbox-large`)",
+      "addedAtIteration": 6,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`, `:913`",
+        "`.skilled/crates/bots-tui/src/app.rs:132`",
+        "`.skilled/crates/bots-tui/src/view/mod.rs:214`",
+        "https://github.com/ratatui/ratatui/pull/2276",
+        "https://ratatui.rs/faq/",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-redraw`, `ui-inbox-large`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-6-2-the-pane-still-walks-every-item-once-per-frame-to-count-the-open-ones-so-a-5000-",
+      "text": "The pane still walks every item once per frame to count the open ones, so a 5000-item inbox pays a 5000-element scan on every frame even though it draws about twenty rows. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:858] That is the one per-frame cost that scales with inbox size.",
+      "addedAtIteration": 6,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`, `:913`",
+        "`.skilled/crates/bots-tui/src/app.rs:132`",
+        "`.skilled/crates/bots-tui/src/view/mod.rs:214`",
+        "https://github.com/ratatui/ratatui/pull/2276",
+        "https://ratatui.rs/faq/",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-redraw`, `ui-inbox-large`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-7-1-ui-dead-tty-records-exited-0-and-a-censored-exit-after-close-of-at-least-30-s-so",
+      "text": "`ui-dead-tty` records `exited` 0 and a censored `exit-after-close` of at least 30 s, so the screen did not exit inside the 30 s window after its terminal closed. (baseline case `ui-dead-tty`) The `>=` prefix means the true value is larger, so the screen may never exit at all.",
+      "addedAtIteration": 7,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:103`, `:114`, `:184`, `:191`",
+        "`.skilled/crates/bots-tui/src/app.rs:308`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:372`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-dead-tty`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-7-2-it-burned-29980-ms-of-cpu-in-that-same-30-s-window-about-one-full-core-so-the-ha",
+      "text": "It burned 29980 ms of CPU in that same 30 s window, about one full core, so the hang-up is a spin rather than a wait. (baseline case `ui-dead-tty`) Against `ui-idle`'s 240 ms over a whole soak, that is two orders of magnitude more CPU in half a minute (baseline case `ui-idle`).",
+      "addedAtIteration": 7,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:103`, `:114`, `:184`, `:191`",
+        "`.skilled/crates/bots-tui/src/app.rs:308`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:372`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-dead-tty`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-7-3-the-input-thread-only-sleeps-when-crossterm-event-poll-returns-ok-false-when-it-",
+      "text": "The input thread only sleeps when `crossterm::event::poll` returns `Ok(false)`; when it returns `Ok(true)` with an event `map_event` drops, the loop polls again immediately with no backoff. [SOURCE: .skilled/crates/bots-tui/src/event.rs:103] [SOURCE: .skilled/crates/bots-tui/src/event.rs:191] `map_event` drops every event that is not a key, a paste or a resize, so a terminal that keeps reporting a focus or mouse event spins the thread at full speed.",
+      "addedAtIteration": 7,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:103`, `:114`, `:184`, `:191`",
+        "`.skilled/crates/bots-tui/src/app.rs:308`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:372`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-dead-tty`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-7-4-the-main-loop-is-not-the-spinner-it-wakes-every-250-ms-on-recv-timeout-and-conti",
+      "text": "The main loop is not the spinner: it wakes every 250 ms on `recv_timeout` and `continue`s without drawing when no message and no signal is pending. [SOURCE: .skilled/crates/bots-tui/src/app.rs:308] That is four wake-ups a second, which cannot produce 29980 ms of CPU in 30 s.",
+      "addedAtIteration": 7,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:103`, `:114`, `:184`, `:191`",
+        "`.skilled/crates/bots-tui/src/app.rs:308`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:372`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-dead-tty`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-7-5-the-screen-s-exit-path-depends-on-poll-returning-err-or-read-failing-and-both-se",
+      "text": "The screen's exit path depends on `poll` returning `Err` or `read` failing, and both send `InputClosed`, which becomes `Effect::Quit { code: 0 }`; a terminal that keeps answering `poll` with `Ok(true)` never reaches either branch. [SOURCE: .skilled/crates/bots-tui/src/event.rs:114] [SOURCE: .skilled/crates/bots-tui/src/state.rs:877] So the hang-up is an unhandled state, not a slow exit.",
+      "addedAtIteration": 7,
+      "sources": [
+        "`.skilled/crates/bots-tui/src/event.rs:103`, `:114`, `:184`, `:191`",
+        "`.skilled/crates/bots-tui/src/app.rs:308`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:372`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `ui-dead-tty`, `ui-idle`)"
+      ]
+    },
+    {
+      "id": "finding-8-2-average-cpu-is-2-38-cores-across-the-wall-491530-ms-of-cpu-over-206114-9-ms-so-t",
+      "text": "Average CPU is 2.38 cores across the wall, 491530 ms of CPU over 206114.9 ms, so the suite is not CPU-bound: thirteen files in flight on 2.38 cores means the files spend most of their time waiting rather than computing. (baseline case `npm-suite`)",
+      "addedAtIteration": 8,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`.skilled/skills/system-skilled-bots/runtime/package.json`",
+        "https://vitest.dev/guide/parallelism",
+        "https://vitest.dev/guide/improving-performance",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `npm-suite`, ten-slowest table)"
+      ]
+    },
+    {
+      "id": "finding-8-3-each-file-s-span-is-within-1-to-5-ms-of-its-own-test-time-so-files-run-in-parall",
+      "text": "Each file's span is within 1 to 5 ms of its own test time, so files run in parallel with each other and the tests inside one file run serially. (baseline ten-slowest table) That is vitest's default shape: `pool: 'forks'` with file parallelism on and no `concurrent` in the config. [SOURCE: https://vitest.dev/guide/parallelism] [SOURCE: .skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15]",
+      "addedAtIteration": 8,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`.skilled/skills/system-skilled-bots/runtime/package.json`",
+        "https://vitest.dev/guide/parallelism",
+        "https://vitest.dev/guide/improving-performance",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `npm-suite`, ten-slowest table)"
+      ]
+    },
+    {
+      "id": "finding-8-1-the-suite-s-2697-46-s-of-summed-test-time-runs-in-206114-9-ms-of-wall-a-13-09-ra",
+      "text": "The suite's 2697.46 s of summed test time runs in 206114.9 ms of wall, a 13.09× ratio, so about thirteen files are in flight at once. (baseline case `npm-suite`) The suite holds 67 `*.vitest.ts` files, so the ratio is a worker count, not a per-file figure.",
+      "addedAtIteration": 8,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`.skilled/skills/system-skilled-bots/runtime/package.json`",
+        "https://vitest.dev/guide/parallelism",
+        "https://vitest.dev/guide/improving-performance",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `npm-suite`, ten-slowest table)"
+      ]
+    },
+    {
+      "id": "finding-8-5-the-ten-slowest-files-hold-1593614-ms-59-1-of-the-2697-46-s-test-sum-so-splittin",
+      "text": "The ten slowest files hold 1593614 ms, 59.1 % of the 2697.46 s test-sum, so splitting those ten is the only lever that moves the wall. (baseline case `npm-suite`, ten-slowest table) The remaining 57 files share the other 40.9 %.",
+      "addedAtIteration": 8,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`.skilled/skills/system-skilled-bots/runtime/package.json`",
+        "https://vitest.dev/guide/parallelism",
+        "https://vitest.dev/guide/improving-performance",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `npm-suite`, ten-slowest table)"
+      ]
+    },
+    {
+      "id": "finding-8-4-the-wall-time-is-set-by-the-slowest-file-not-by-the-worker-count-runner-vitest-t",
+      "text": "The wall time is set by the slowest file, not by the worker count: `runner.vitest.ts` at 212658 ms of test time is 1.03× the 206114.9 ms median wall, so no extra worker can shorten the suite. (baseline case `npm-suite`, ten-slowest table) The same holds for `installer.vitest.ts` at 187489 ms and `cli-run.vitest.ts` at 178598 ms, which are close enough behind to matter once the first is split.",
+      "addedAtIteration": 8,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`.skilled/skills/system-skilled-bots/runtime/package.json`",
+        "https://vitest.dev/guide/parallelism",
+        "https://vitest.dev/guide/improving-performance",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `npm-suite`, ten-slowest table)"
+      ]
+    },
+    {
+      "id": "finding-9-1-cargo-suite-spends-32194-1-ms-of-wall-on-6090-ms-of-cpu-0-19-cores-so-about-81-o",
+      "text": "`cargo-suite` spends 32194.1 ms of wall on 6090 ms of CPU, 0.19 cores, so about 81 % of the suite's wall is waiting rather than computing. (baseline case `cargo-suite`) That is the opposite of a CPU-bound suite and points at a child process or a timer.",
+      "addedAtIteration": 9,
+      "sources": [
+        "`.skilled/crates/bots-tui/Cargo.toml`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`, `:305`, `:602`",
+        "`.skilled/crates/bots-tui/tests/render_keys.rs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cargo-suite`, `npm-suite`)"
+      ]
+    },
+    {
+      "id": "finding-9-3-pty-smoke-rs-is-the-binary-that-waits-it-spawns-the-real-bots-ui-binary-on-a-pse",
+      "text": "`pty_smoke.rs` is the binary that waits: it spawns the real `bots-ui` binary on a pseudo-terminal and polls every 50 ms with waits up to 120 s, so its 11 tests are wall-clock bound rather than CPU bound. [SOURCE: .skilled/crates/bots-tui/tests/pty_smoke.rs:28] [SOURCE: .skilled/crates/bots-tui/tests/pty_smoke.rs:305] [SOURCE: .skilled/crates/bots-tui/tests/pty_smoke.rs:602] That is where the 26 s of non-CPU wall sits.",
+      "addedAtIteration": 9,
+      "sources": [
+        "`.skilled/crates/bots-tui/Cargo.toml`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`, `:305`, `:602`",
+        "`.skilled/crates/bots-tui/tests/render_keys.rs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cargo-suite`, `npm-suite`)"
+      ]
+    },
+    {
+      "id": "finding-9-4-render-keys-rs-holds-58-of-the-114-tests-but-draws-into-a-test-backend-rather-th",
+      "text": "`render_keys.rs` holds 58 of the 114 tests but draws into a test backend rather than a terminal, so it is CPU-bound and cheap; the cost sits in the 11 pty tests, not in the 58 render tests. [SOURCE: .skilled/crates/bots-tui/tests/render_keys.rs:1]",
+      "addedAtIteration": 9,
+      "sources": [
+        "`.skilled/crates/bots-tui/Cargo.toml`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`, `:305`, `:602`",
+        "`.skilled/crates/bots-tui/tests/render_keys.rs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cargo-suite`, `npm-suite`)"
+      ]
+    },
+    {
+      "id": "finding-9-5-the-110-3-mb-max-rss-is-the-cargo-driver-process-rather-than-a-test-the-crate-s-",
+      "text": "The 110.3 MB max-rss is the cargo driver process rather than a test: the crate's tests draw into an in-memory buffer and each pty test holds one child, so no single test explains the figure. (baseline case `cargo-suite`) It is the smallest suite footprint of the two, against the npm suite's 359.7 MB (baseline case `npm-suite`).",
+      "addedAtIteration": 9,
+      "sources": [
+        "`.skilled/crates/bots-tui/Cargo.toml`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`, `:305`, `:602`",
+        "`.skilled/crates/bots-tui/tests/render_keys.rs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cargo-suite`, `npm-suite`)"
+      ]
+    },
+    {
+      "id": "finding-9-2-the-crate-has-seven-test-binaries-holding-114-test-functions-and-cargo-runs-the-",
+      "text": "The crate has seven test binaries holding 114 `#[test]` functions, and cargo runs the binaries one after another while the tests inside one binary run in parallel threads, so the wall is the sum of the seven binaries rather than the slowest test. [SOURCE: .skilled/crates/bots-tui/tests/pty_smoke.rs:1] [SOURCE: .skilled/crates/bots-tui/tests/render_keys.rs:1]",
+      "addedAtIteration": 9,
+      "sources": [
+        "`.skilled/crates/bots-tui/Cargo.toml`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`, `:305`, `:602`",
+        "`.skilled/crates/bots-tui/tests/render_keys.rs:1`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cargo-suite`, `npm-suite`)"
+      ]
+    },
+    {
+      "id": "finding-10-2-chain-file-s-8684-23-ms-case-duration-is-therefore-the-case-s-own-time-under-the",
+      "text": "`chain-file`'s 8684.23 ms case-duration is therefore the case's own time under the fix rather than a hook timeout, and the row is a re-measure rather than a reproduction of the incident. (baseline case `chain-file`) The topic's instruction to treat it as a re-measure is satisfied by the head state, not by the number.",
+      "addedAtIteration": 10,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:142`, `:530`, `:532`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/implementation-summary.md:85`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `npm-suite`, `chain-file`)"
+      ]
+    },
+    {
+      "id": "finding-10-4-npm-suite-records-timeouts-0-under-the-30-s-testtimeout-so-no-test-hit-the-timeo",
+      "text": "`npm-suite` records `timeouts` 0 under the 30 s `testTimeout`, so no test hit the timeout in any of the three runs, and the single `failed` is the known two-drain defect rather than a load-induced timeout. [SOURCE: .skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15] (baseline case `npm-suite`)",
+      "addedAtIteration": 10,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:142`, `:530`, `:532`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/implementation-summary.md:85`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `npm-suite`, `chain-file`)"
+      ]
+    },
+    {
+      "id": "finding-10-5-the-180-s-case-timeout-is-six-times-the-config-s-30-s-default-so-the-case-is-del",
+      "text": "The 180 s case timeout is six times the config's 30 s default, so the case is deliberately exempt from the suite-wide bound, which is the mechanism that keeps a slow round from failing the gate. [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:532] [SOURCE: .skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15] The exemption is per case, so it does not loosen any other test.",
+      "addedAtIteration": 10,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:142`, `:530`, `:532`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/implementation-summary.md:85`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `npm-suite`, `chain-file`)"
+      ]
+    },
+    {
+      "id": "finding-10-3-the-file-s-31507-2-ms-wall-against-its-8684-23-ms-case-duration-is-3-6-so-most-o",
+      "text": "The file's 31507.2 ms wall against its 8684.23 ms case-duration is 3.6×, so most of the file's cost is vitest startup, collection and the other 24 cases rather than the two-drain case. (baseline case `chain-file`) That is the same shape as the suite: one file's wall is its own startup plus its tests.",
+      "addedAtIteration": 10,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:142`, `:530`, `:532`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/implementation-summary.md:85`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `npm-suite`, `chain-file`)"
+      ]
+    },
+    {
+      "id": "finding-10-1-the-head-holds-the-018-011-follow-up-of-q056-e2e280de03a-moves-the-cleanup-into-",
+      "text": "The head holds the 018.011 follow-up of Q056: `e2e280de03a` moves the cleanup into each round at `chain.vitest.ts:530` under a 180 s case timeout at `chain.vitest.ts:532`, and `47836223195` kills every follower still live when a case ends at `chain.vitest.ts:142`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:530] [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:532] [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:142] Both commits are ancestors of the measured head, so the baseline row is a re-measure under the fix.",
+      "addedAtIteration": 10,
+      "sources": [
+        "`.skilled/skills/system-skilled-bots/runtime/tests/chain.vitest.ts:142`, `:530`, `:532`",
+        "`.skilled/skills/system-skilled-bots/runtime/vitest.config.ts:15`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/implementation-summary.md:85`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `npm-suite`, `chain-file`)"
+      ]
+    },
+    {
+      "id": "finding-11-1-the-crate-s-own-test-asserts-the-screen-exits-with-code-128-sighup-and-it-gives-",
+      "text": "The crate's own test asserts the screen exits with code 128 + SIGHUP, and it gives the child the pty as its controlling terminal with `setsid()` followed by `TIOCSCTTY`, allowing 3 s for the exit. [SOURCE: .skilled/crates/bots-tui/tests/pty_smoke.rs:1235] [SOURCE: .skilled/crates/bots-tui/tests/pty_smoke.rs:1126] [SOURCE: .skilled/crates/bots-tui/tests/pty_smoke.rs:1067]",
+      "addedAtIteration": 11,
+      "sources": [
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:1067`, `:1126`, `:1235`",
+        "`.skilled/crates/bots-tui/src/event.rs:114`, `:191`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`.skilled/crates/bots-tui/src/data.rs:198`",
+        "`.skilled/crates/bots-tui/src/terminal.rs:80`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:2`, `:5`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `ui-dead-tty`)"
+      ]
+    },
+    {
+      "id": "finding-11-2-the-harness-states-in-its-own-docstring-that-it-never-calls-setsid-and-never-cla",
+      "text": "The harness states in its own docstring that it never calls `setsid` and never claims the terminal, so the pty stays a plain pair of file descriptors and closing the master sends no hang-up signal. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:2] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:5]",
+      "addedAtIteration": 11,
+      "sources": [
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:1067`, `:1126`, `:1235`",
+        "`.skilled/crates/bots-tui/src/event.rs:114`, `:191`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`.skilled/crates/bots-tui/src/data.rs:198`",
+        "`.skilled/crates/bots-tui/src/terminal.rs:80`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:2`, `:5`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `ui-dead-tty`)"
+      ]
+    },
+    {
+      "id": "finding-11-4-the-no-sighup-case-has-no-exit-path-in-the-code-the-only-branches-that-end-the-i",
+      "text": "The no-SIGHUP case has no exit path in the code: the only branches that end the input thread are `poll` returning `Err` and `read` failing, and the only branch that ends the loop is a `Quit` effect. [SOURCE: .skilled/crates/bots-tui/src/event.rs:114] [SOURCE: .skilled/crates/bots-tui/src/state.rs:877] The crate's test covers the SIGHUP path only, so the path the baseline exercises is untested.",
+      "addedAtIteration": 11,
+      "sources": [
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:1067`, `:1126`, `:1235`",
+        "`.skilled/crates/bots-tui/src/event.rs:114`, `:191`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`.skilled/crates/bots-tui/src/data.rs:198`",
+        "`.skilled/crates/bots-tui/src/terminal.rs:80`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:2`, `:5`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `ui-dead-tty`)"
+      ]
+    },
+    {
+      "id": "finding-11-3-the-two-are-therefore-not-contradictory-ui-dead-tty-measures-a-terminal-that-is-",
+      "text": "The two are therefore not contradictory: `ui-dead-tty` measures a terminal that is not the controlling terminal, where no SIGHUP is delivered, and the crate's test measures the controlling-terminal case, where it is. (baseline case `ui-dead-tty`) Both results are true of different situations, and the baseline's 29980 ms belongs to the no-SIGHUP one.",
+      "addedAtIteration": 11,
+      "sources": [
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:1067`, `:1126`, `:1235`",
+        "`.skilled/crates/bots-tui/src/event.rs:114`, `:191`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`.skilled/crates/bots-tui/src/data.rs:198`",
+        "`.skilled/crates/bots-tui/src/terminal.rs:80`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:2`, `:5`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `ui-dead-tty`)"
+      ]
+    },
+    {
+      "id": "finding-11-5-the-worker-thread-is-not-the-spinner-it-blocks-on-jobs-recv-and-returns-when-the",
+      "text": "The worker thread is not the spinner: it blocks on `jobs.recv()` and returns when the sender drops. [SOURCE: .skilled/crates/bots-tui/src/data.rs:198] The screen enables bracketed paste, the alternate screen and cursor hiding, and no mouse or focus reporting, so `map_event`'s dropped-event arm has no event kind to drop in this configuration. [SOURCE: .skilled/crates/bots-tui/src/terminal.rs:80] [SOURCE: .skilled/crates/bots-tui/src/event.rs:191]",
+      "addedAtIteration": 11,
+      "sources": [
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:1067`, `:1126`, `:1235`",
+        "`.skilled/crates/bots-tui/src/event.rs:114`, `:191`",
+        "`.skilled/crates/bots-tui/src/state.rs:877`",
+        "`.skilled/crates/bots-tui/src/data.rs:198`",
+        "`.skilled/crates/bots-tui/src/terminal.rs:80`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/pty-open.py:2`, `:5`",
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (case `ui-dead-tty`)"
+      ]
+    },
+    {
+      "id": "finding-12-4-the-jobs-surface-has-no-cpu-lever-every-soak-row-reports-0-cpu-and-every-rss-slo",
+      "text": "The jobs surface has no CPU lever: every soak row reports 0 % CPU and every RSS slope settles below its first reading, so the only real jobs levers are unbounded state growth and the two unmeasured jobs. (baseline cases `soak-intake-idle`, `soak-listener-idle`, `soak-listener-slack`, `soak-listener-whatsapp`) [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98]",
+      "addedAtIteration": 12,
+      "sources": [
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `ui-idle`, `ui-dead-tty`, `npm-suite`, `cargo-suite`, the four soak rows)",
+        "`.skilled/bin/bots.cjs:629`, `:635`",
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:103`",
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:720`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`"
+      ]
+    },
+    {
+      "id": "finding-12-1-the-runtime-surface-holds-the-largest-interactive-latency-lever-cli-status-json-",
+      "text": "The runtime surface holds the largest interactive-latency lever: `cli-status-json` costs 268.2 ms against `cli-help`'s 31.5 ms, an 8.5× gap that is the eager `Promise.all` of sixteen modules, so a per-verb load is worth more than any other runtime row. (baseline cases `cli-help`, `cli-status-json`) [SOURCE: .skilled/bin/bots.cjs:629] [SOURCE: .skilled/bin/bots.cjs:635]",
+      "addedAtIteration": 12,
+      "sources": [
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `ui-idle`, `ui-dead-tty`, `npm-suite`, `cargo-suite`, the four soak rows)",
+        "`.skilled/bin/bots.cjs:629`, `:635`",
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:103`",
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:720`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`"
+      ]
+    },
+    {
+      "id": "finding-12-2-the-screen-holds-the-largest-single-cpu-number-in-the-baseline-ui-dead-tty-burns",
+      "text": "The screen holds the largest single CPU number in the baseline: `ui-dead-tty` burns 29980 ms of CPU after the terminal closes, about one core for the whole 30 s window, against 240 ms of CPU across the entire `ui-idle` soak, so the hang-up path outranks every idle-cost item on every surface. (baseline cases `ui-dead-tty`, `ui-idle`) [SOURCE: .skilled/crates/bots-tui/src/event.rs:103]",
+      "addedAtIteration": 12,
+      "sources": [
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `ui-idle`, `ui-dead-tty`, `npm-suite`, `cargo-suite`, the four soak rows)",
+        "`.skilled/bin/bots.cjs:629`, `:635`",
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:103`",
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:720`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`"
+      ]
+    },
+    {
+      "id": "finding-12-3-the-suites-surface-has-exactly-one-lever-npm-suite-s-wall-is-1-03-its-slowest-fi",
+      "text": "The suites surface has exactly one lever: `npm-suite`'s wall is 1.03× its slowest file, so worker count cannot help, and the ten slowest files are 59.1 % of the 2697.46 s test-sum, so the lever is per-file cost and its acceptance check is a wall figure. (baseline case `npm-suite`)",
+      "addedAtIteration": 12,
+      "sources": [
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `ui-idle`, `ui-dead-tty`, `npm-suite`, `cargo-suite`, the four soak rows)",
+        "`.skilled/bin/bots.cjs:629`, `:635`",
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:103`",
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:720`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`"
+      ]
+    },
+    {
+      "id": "finding-12-5-value-against-cost-sorts-the-candidates-into-two-bands-the-cheap-high-value-rows",
+      "text": "Value against cost sorts the candidates into two bands: the cheap high-value rows are the ones whose fix is a default or a guard (the seen-marker default, the hang-up exit path, the per-frame scan), while the expensive rows are the ones that need a restructure or a measurement first (per-verb lazy loading, suite splitting, the vault read). [INFERENCE: based on the four surfaces' measured spreads and the blast radius of each fix] [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:858] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404]",
+      "addedAtIteration": 12,
+      "sources": [
+        "`specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (cases `cli-help`, `cli-status-json`, `ui-idle`, `ui-dead-tty`, `npm-suite`, `cargo-suite`, the four soak rows)",
+        "`.skilled/bin/bots.cjs:629`, `:635`",
+        "`.skilled/crates/bots-tui/src/event.rs:24`, `:103`",
+        "`.skilled/crates/bots-tui/src/view/panes.rs:858`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/event-intake.ts:318`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/repo-config.ts:98`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1404`",
+        "`.skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:720`",
+        "`.skilled/crates/bots-tui/tests/pty_smoke.rs:28`"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-b27d2d4fa827",
+      "text": "Attributing the status-to-help gap to `better-sqlite3`: the index module is imported by the same eager `Promise.all` as everything else, so the gap cannot separate the SQLite binding from the other fifteen modules without a measurement this lineage may not run.",
+      "contentHash": "b27d2d4fa827",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-01d128119454",
+      "text": "No published per-module import cost exists for this runtime, and this lineage may not measure, so the split inside the 237 ms gap stays an inference from the import graph rather than a measured decomposition.",
+      "contentHash": "01d128119454",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-f2d63187560f",
+      "text": "Treating `cli-help`'s 31.5 ms as the CLI's startup cost: it is the floor, not the cost, because the help path never loads the runtime.",
+      "contentHash": "f2d63187560f",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-da561fcb5f3b",
+      "text": "A per-run heartbeat tail: the interval is unref'd, so it cannot hold the process open.",
+      "contentHash": "da561fcb5f3b",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-562eabc74d0b",
+      "text": "No published figure covers this runtime's per-run bookkeeping, and this lineage may not measure, so the split between the child launch and the file writes inside the ~721 ms stays an inference from the call graph.",
+      "contentHash": "562eabc74d0b",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-e76cf20ae7a0",
+      "text": "Treating `queue-drain-10`'s 7209.7 ms as one batched pass: the drain is a serial loop, so the figure is ten runs plus ten bookkeeping rounds.",
+      "contentHash": "e76cf20ae7a0",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-45cd4620e6f9",
+      "text": "No baseline case covers the Signal daemon or the tunnel, and this lineage may not measure, so their idle cost stays unquantified rather than zero.",
+      "contentHash": "45cd4620e6f9",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-67070c014500",
+      "text": "Reading the negative `rss-slope` rows as a leak: `soak-intake-idle` falls from 105.9 MB to 92.1 MB and `soak-listener-slack` from 116.8 MB to 102.2 MB, so both shrink after warm-up and the slope is a settling curve, not growth.",
+      "contentHash": "67070c014500",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-1e8e1bcacc6a",
+      "text": "Treating the four kept-alive jobs as one cost: each is its own process with its own RSS, so the total is a sum, not a shared figure.",
+      "contentHash": "1e8e1bcacc6a",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-e899b1703bf9",
+      "text": "A memory leak in the listeners or the intake: every soak row ends below its first RSS, so the slopes are settling curves.",
+      "contentHash": "e899b1703bf9",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-e6ccfdd656d3",
+      "text": "The 25 ms channel lock poll as the source of the 1.38/s idle wake-ups: it is bounded to a 2 s write-path wait, while the idle figure is the 30 s long poll.",
+      "contentHash": "e6ccfdd656d3",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-a2162a547318",
+      "text": "The seen-marker folder has no baseline case and this lineage may not measure it, so its growth rate stays unquantified; only the missing default prune is established.",
+      "contentHash": "a2162a547318",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-8a6070e4c11c",
+      "text": "A memory problem on the screen: 4.3 MB with a flat slope is the smallest footprint of the four surfaces.",
+      "contentHash": "8a6070e4c11c",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-c00017a15907",
+      "text": "The real per-tick child cost cannot be derived from the baseline, because the shim is what the screen talks to; it stays an inference from `cli-status-json`'s 268.2 ms.",
+      "contentHash": "c00017a15907",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-487da96360f4",
+      "text": "Treating `ui-idle`'s 0 % CPU as the screen's whole cost: the shim replaces the CLI, so the child cost is outside the measurement.",
+      "contentHash": "487da96360f4",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-a5fdecc2b2a2",
+      "text": "A leak behind `ui-inbox-large`'s 13.8 MB: the figure is the 5000-item payload, and the pane draws a window of it.",
+      "contentHash": "a5fdecc2b2a2",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-255c5e707bee",
+      "text": "The 90 ms first frame cannot be split between JSON parse and model build from the baseline, because the harness records only the first frame's arrival.",
+      "contentHash": "255c5e707bee",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-8d54547d179a",
+      "text": "The draw as the screen's cost centre: a no-change diff is about 2.3 microseconds and `ui-redraw` is 0.5 ms per key.",
+      "contentHash": "8d54547d179a",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-b4e98633b9cc",
+      "text": "A slow but eventual exit: the row is censored at 30 s with `exited` 0, so no exit was observed inside the window.",
+      "contentHash": "b4e98633b9cc",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-4c4fd0afb682",
+      "text": "The exact event crossterm reports on a closed pty cannot be established from the code alone, and this lineage may not run the case, so the trigger stays a named gap rather than a confirmed event kind.",
+      "contentHash": "4c4fd0afb682",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-13b8aae92ee1",
+      "text": "The main loop as the source of the 29980 ms: it wakes four times a second and does not draw on a timeout.",
+      "contentHash": "13b8aae92ee1",
+      "addedAtIteration": 7
+    },
+    {
+      "id": "ruled-out-453fc2e16cbb",
+      "text": "A CPU-bound suite: 2.38 average cores against thirteen files in flight means the suite waits.",
+      "contentHash": "453fc2e16cbb",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-82f0e2882880",
+      "text": "Raising the worker count as a fix: the wall is 1.03× the slowest file, so more workers cannot shorten it.",
+      "contentHash": "82f0e2882880",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-b7ad40f2a5fe",
+      "text": "What the files wait on cannot be split from the baseline, because the reporter records durations and not the child processes or timers inside them.",
+      "contentHash": "b7ad40f2a5fe",
+      "addedAtIteration": 8
+    },
+    {
+      "id": "ruled-out-41eec7b8d70c",
+      "text": "A CPU-bound cargo suite: 0.19 cores across the wall means the suite waits.",
+      "contentHash": "41eec7b8d70c",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-c86aea10651d",
+      "text": "The 58 render tests as the cost: they draw into a test backend and hold no child.",
+      "contentHash": "c86aea10651d",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-50bc205db60e",
+      "text": "The split between cargo's freshness check and the test binaries cannot be derived from the baseline, because the case records one wall figure for the whole invocation.",
+      "contentHash": "50bc205db60e",
+      "addedAtIteration": 9
+    },
+    {
+      "id": "ruled-out-28ed590913f8",
+      "text": "A load-induced timeout in the baseline: `timeouts` is 0 across three runs, so no test hit the bound.",
+      "contentHash": "28ed590913f8",
+      "addedAtIteration": 10
+    },
+    {
+      "id": "ruled-out-97f9479905e5",
+      "text": "Researching the two-drain cause: the topic excludes it and the head already holds the fix.",
+      "contentHash": "97f9479905e5",
+      "addedAtIteration": 10
+    },
+    {
+      "id": "ruled-out-a5ecc14a5474",
+      "text": "The hook's own duration is not recorded, because vitest counts `afterEach` inside the case duration and the JSON reporter carries no hook time; the baseline's own note says the same.",
+      "contentHash": "a5ecc14a5474",
+      "addedAtIteration": 10
+    },
+    {
+      "id": "ruled-out-777f3da12154",
+      "text": "A contradiction between the test and the baseline: they measure different terminal relationships, and the harness says so in its own docstring.",
+      "contentHash": "777f3da12154",
+      "addedAtIteration": 11
+    },
+    {
+      "id": "ruled-out-857b87f2e0a5",
+      "text": "The exact crossterm return on a closed non-controlling pty cannot be established from the code, because the enabled modes leave no event kind for `map_event` to drop and no branch that would spin. The smallest next evidence is a probe that logs the `poll` and `read` results on a closed non-controlling pty; until then the 29980 ms is a measured fact with an unproven mechanism.",
+      "contentHash": "857b87f2e0a5",
+      "addedAtIteration": 11
+    },
+    {
+      "id": "ruled-out-d355b30491b3",
+      "text": "The worker thread as the spinner: it blocks on a channel receive.",
+      "contentHash": "d355b30491b3",
+      "addedAtIteration": 11
+    },
+    {
+      "id": "ruled-out-e83f5f501d18",
+      "text": "A single scalar score across surfaces: the baseline's units differ (wall, CPU, RSS, wake-ups), so the ranking stays a value-against-cost ordering with the unit named in each row rather than a summed index.",
+      "contentHash": "e83f5f501d18",
+      "addedAtIteration": 12
+    },
+    {
+      "id": "ruled-out-a10b5e7348a0",
+      "text": "Ranking by absolute milliseconds alone: it would put the npm suite's 206114.9 ms wall above the screen's 29980 ms CPU, although the suite is a developer wait and the screen is a user-visible spin.",
+      "contentHash": "a10b5e7348a0",
+      "addedAtIteration": 12
+    },
+    {
+      "id": "ruled-out-bf43b4c9422b",
+      "text": "Ranking by surface order rather than by measured spread: the jobs surface would rank first on process count and last on every measured cost.",
+      "contentHash": "bf43b4c9422b",
+      "addedAtIteration": 12
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 12,
+    "openQuestions": 1,
+    "resolvedQuestions": 4,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 60,
+    "sourceFindings": 60,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.9,
+    "coverageBySources": {
+      "code": 121,
+      "github.com": 1,
+      "other": 20,
+      "ratatui.rs": 1,
+      "vitest.dev": 2,
+      "www.pkgpulse.com": 1
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/635-openbot-019-001-perf-audit/specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research/lineages/vibe/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "COMPLETE",
+  "advisoryEvents": [
+    {
+      "type": "event",
+      "event": "novelty_signal_inert",
+      "mode": "research",
+      "severity": "warning",
+      "metric": "newInfoRatio",
+      "run": 12,
+      "window": 3,
+      "value": 0.9,
+      "sparkline": "▄▄▄",
+      "note": "newInfoRatio held flat at 0.9 across 3 iterations — the novelty signal is uninformative, so convergence and \"not exhausted\" claims derived from it are untrustworthy.",
+      "timestamp": "2026-12-02T03:32:04.916Z"
+    },
+    {
+      "type": "event",
+      "event": "trend_flatline",
+      "mode": "research",
+      "severity": "advisory",
+      "metric": "score",
+      "run": 12,
+      "window": 3,
+      "value": 0.9,
+      "sparkline": "▄▄▄",
+      "timestamp": "2026-12-02T03:32:04.916Z"
+    }
+  ],
+  "strategyWarnings": []
+}

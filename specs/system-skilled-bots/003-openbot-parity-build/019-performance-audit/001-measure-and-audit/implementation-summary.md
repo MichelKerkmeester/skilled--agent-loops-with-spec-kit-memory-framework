@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 19.1: nothing has run yet."
+description: "Phase 19.1 is complete: a baseline of 62 rows over four surfaces and a 13-iteration fan-out that ranks 18 RAM and CPU opportunities."
 trigger_phrases:
   - "measure and audit implementation summary"
 importance_tier: "normal"
@@ -8,14 +8,18 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit"
-    last_updated_at: "2026-12-01T14:00:00Z"
-    last_updated_by: "019-plan"
-    recent_action: "Planned the phase"
-    next_safe_action: "Run tasks.md from its first task"
+    last_updated_at: "2026-12-02T03:57:59Z"
+    last_updated_by: "generate-context"
+    recent_action: "Deep research finished after 13 iterations and the phase closed"
+    next_safe_action: "Hand phase 19.1 to 002-synthesis, which re-measures and ranks these findings"
+    packet_purpose: "Purpose: The operator gets one baseline and one ranked list of RAM and CPU improvements, each with its evidence and a plan seed, so 002 can re-measure and rank them and 003 can build the approved ones."
     blockers: []
-    key_files: []
+    key_files:
+      - "research/research.md"
+      - "scratch/baseline.md"
+      - "implementation-summary.md"
     session_dedup:
-      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      fingerprint: "sha256:5c1d945f2b8841f7132049d2b74ef11cde78a69699b0d1b6d1063135960a141c"
       session_id: "019-plan-001-summary"
       parent_session_id: null
     completion_pct: 0
@@ -36,8 +40,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 001-measure-and-audit |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-02 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,20 +50,28 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 019 plan unit wrote this folder's docs on 2026-12-01.
+The harness measured all sixteen cases at three runs each at head `1c74b82d78d`, and a `/deep:research:auto` fan-out of 13 iterations, 12 on Vibe `deepseek-flash` and 1 on Fable `claude-fable-5-2` at high, ranked 18 RAM and CPU opportunities in `research/research.md`. Nothing in the product changed.
 
 ### Phase 19.1: measure-and-audit
 
 A harness and a baseline of RAM and CPU over the runtime, the long-lived jobs, the screen and the suites, then thirteen research iterations, twelve on Vibe and one on Fable 5.2 high, rank the improvements by value and cost.
 
+### Top three rows
+
+| ID | Opportunity | Area | Value | Cost |
+|----|-------------|------|-------|------|
+| PF-01 | Exit the screen when its terminal closes without a hang-up signal | screen | High | S |
+| PF-02 | Cap suite parallelism and run the process-starting files in a narrower project | suites | High | S |
+| PF-03 | Import only the modules a verb needs | runtime | High | S |
+
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `scratch/harness/measure.mjs` and `scratch/harness/cases.json` | Planned | The harness and its case table |
-| `scratch/baseline.jsonl` and `scratch/baseline.md` | Planned | The baseline over four surfaces |
-| `research/` | Planned | The fan-out's lineages, merged registry and ranked `research.md`, written by the workflow |
-| `spec.md`, `tasks.md`, `acceptance-criteria.md` and `implementation-summary.md` | Planned | The workflow's note and findings block, the ticks, the Met rows and the close |
+| `scratch/harness/measure.mjs` and `scratch/harness/cases.json` | Created | The harness and its case table |
+| `scratch/baseline.jsonl` and `scratch/baseline.md` | Created | The baseline over four surfaces |
+| `research/` | Created | The fan-out's lineages, merged registry and ranked `research.md`, written by the workflow |
+| `spec.md`, `tasks.md`, `acceptance-criteria.md` and `implementation-summary.md` | Updated | The workflow's note and findings block, the ticks, the Met rows and the close |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -67,7 +79,7 @@ A harness and a baseline of RAM and CPU over the runtime, the long-lived jobs, t
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
+Vibe workers wrote every doc edit and the root synthesis, one file per brief, and the coordinator ran the harness, the dry run, the fan-out runner and the workflow's synthesis scripts from Bash, then verified each step.
 
 ### Probes
 
@@ -83,6 +95,7 @@ Not delivered yet. The close fills this section.
 | Research folder | Absent, `ls` exit 1, so the run starts fresh | `ls specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research` |
 | Release screen | Built in 7.13 s through the suite lock with exit 0, and the binary exists | `bash suite-lock.sh "$PWD" cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` and `ls .skilled/crates/bots-tui/target/release/bots-ui` |
 | Chain fix | Yes. The head holds the 018.011 follow-up of Q056: `e2e280de03a` deletes each round's temp folders inside the round (`chain.vitest.ts:530`) under a 180 s case timeout (`chain.vitest.ts:532`), and `47836223195` kills every follower still live when a case ends (`chain.vitest.ts:142`) | `git merge-base --is-ancestor e2e280de03a HEAD` and `git merge-base --is-ancestor 47836223195 HEAD` both exit 0 |
+| Dry run | `topic_digest` `59d0c91fea09bc18694c119a435bc4928c2c18d8ac3436094859ee716bf220b1`. The `fable` entry passes `--model claude-fable-5-2 --permission-mode bypassPermissions` and `--effort high` with `iterations: 1`, the `vibe` entry reads `command: null` with the note that ends "so the preview does not build it", the per-lineage `base_cost_units` read `vibe` 12 and `fable` 1 and `estimated_cost_units` reads 13. The preview halted at `step_fanout_spawn` and `git status --porcelain` read the same before and after, at 2026-12-02T03:07:01Z | `fanout-run.cjs --preview` with the plan's topic and fan-out config, threshold 0.05, stop policy `max-iterations`, convergence mode and depth mode `default` |
 
 ### Harness
 
@@ -130,6 +143,13 @@ The `ui-dead-tty` case ran 3 of 3 good runs at head `1c74b82d78d` with loads 6.0
 | CPU after close | 29910, 29980 and 30000 ms of screen CPU in the 30 s after the master closed, one full core for the whole window | The `cpu-after-close` lines |
 | Cleanup | The harness killed the screen through its process group in every run and `leftover` and `strays` stayed empty | The `leftover` and `strays` fields |
 
+### Dispatches
+
+| Lineage | Executor | Model | Effort | Iterations | Outcome |
+|---------|----------|-------|--------|------------|---------|
+| fable | cli-claude-code | claude-fable-5-2 | high | 1 | succeeded, 14 minutes, stop reason `maxIterationsReached`, closed with a containment advisory on `implementation-summary.md` |
+| vibe | cli-mistral-vibe | deepseek-flash | max | 12 | 12 iterations in 27 minutes, then exit 2 on a provider `502` in the lineage's own synthesis. Resumed with the runner's rerun command, which wrote `research.md` and exited 0 in 8 minutes with no new iteration. Stop reason `maxIterationsReached` |
+
 ### Deviations
 
 The plan unit wrote these docs from the 019 plan and recorded these deviations from it, each with its evidence.
@@ -138,6 +158,17 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 |---|-----------|----------|
 | 1 | No dry-run `topic_digest` is recorded in the plan | The 016 precedent recorded one at plan time. This plan unit runs no workflow, so T013 records it before the run |
 | 2 | Acceptance checks hold no shell pipe and no regex alternation inside a table cell | A raw copy of a cell's `\|` reaches the shell as a literal backslash and pipe. Process substitutions, `-e` patterns and `if` blocks stand in |
+| 3 | The `vibe` lineage was resumed with the runner's printed rerun command (`--only-lineage vibe`), not archived and re-run as `plan.md` section 7 step 2 writes | The first attempt wrote all 12 iterations, then exited 2 with `infrastructure_failure`: a provider `502` `backend_error` during the lineage's own synthesis (`research/lineages/vibe/vibe-output/export.json`). The archive step keeps a partial count out of the merge, and this lineage held its full count, so section 7's Resume path applied. The resume wrote `lineages/vibe/research.md`, exited 0 and left 12 iteration rows, and T014's count reads `13 1 13` |
+| 4 | The `fable` lineage closed `completed_with_containment_advisory` on `implementation-summary.md` | The quarantined patch under `research/lineages/fable/containment/quarantine/1/` holds only the `Dry run` probe row, which the Vibe worker `d9-dryrun-row` wrote while the lineage ran. The lineage's own `research.md` says it changed no file outside its folder, and the row was kept as written |
+| 5 | The root `research.md` was written by a Vibe worker from the two lineage syntheses under five coordinator rulings, each checked against the code | The unit's executor rule puts every doc write on a Vibe worker. The rulings: the screen refreshes every 5000 ms (`state.rs:985`), the dead-tty spin is crossterm's zero-byte read loop, suite contention ranks before file splits, the vault read keeps every value (`dispatch.ts:295`) and the seen-marker prune is dropped as disk, not RAM or CPU |
+
+### Auto-decisions
+
+The operator was asleep and asked not to be stopped. Each point where this unit would have asked took the plan's documented default.
+
+| # | Auto-decision | Default taken |
+|---|---------------|---------------|
+| AUTO-DECISION 1 | Resume the `vibe` lineage after its post-iteration `502` rather than archive it and re-run 12 iterations | `plan.md` section 7, Resume and restart: a crashed run with its root config and lineage folders intact resumes by running the same command again |
 
 <!-- /ANCHOR:how-delivered -->
 
@@ -161,7 +192,14 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing has run. |
+| Baseline | 16 cases at 3 of 3 good runs in 3 attempts, 186 JSON lines, no leftover, stray or forced kill: `rg -c '"leftover":\[[0-9]' scratch/baseline.jsonl` exit 1 |
+| Baseline report | `node scratch/harness/measure.mjs --report --out scratch` exit 0, 62 rows, surface counts 15, 20, 14 and 13 |
+| Fan-out count | T014's `node -e` printed `13 1 13` |
+| Ranked table | T015 and T016 printed `1` header and `18` rows, every row with seven cells, an area, a value, a cost and evidence |
+| Citations | All 84 distinct `[SOURCE: path:line]` tags in `research/research.md` resolve |
+| Synthesis closeout | `synthesis-closeout.cjs` exit 0, `synthesis_complete` committed through `append-mode-event.cjs` with 13 iterations |
+| Strict validation | `validate.sh --strict` printed `RESULT: PASSED` |
+| Goal check | `check-goal.cjs goal.md` printed `RESULT: PASSED (5/5 checks)` |
 <!-- /ANCHOR:verification -->
 
 ---

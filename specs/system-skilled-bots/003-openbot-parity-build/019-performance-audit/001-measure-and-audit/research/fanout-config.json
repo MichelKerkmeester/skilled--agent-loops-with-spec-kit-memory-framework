@@ -1,0 +1,1 @@
+{"executors":[{"kind":"cli-mistral-vibe","model":"deepseek-flash","iterations":12,"label":"vibe"},{"kind":"cli-claude-code","model":"claude-fable-5-2","reasoningEffort":"high","sandboxMode":"danger-full-access","iterations":1,"label":"fable"}],"concurrency":2}
