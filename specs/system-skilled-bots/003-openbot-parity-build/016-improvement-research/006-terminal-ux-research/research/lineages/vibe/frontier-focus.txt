@@ -1,0 +1,1 @@
+Frontier node F-1-001 (depth 1): the ranking pass, ordering the collected opportunities by value to the operator against effort, fixing each row's licence and key-map consequence, and recording the patterns that were rejected.

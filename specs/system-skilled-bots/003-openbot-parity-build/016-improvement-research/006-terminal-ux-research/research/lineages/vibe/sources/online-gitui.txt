@@ -1,0 +1,457 @@
+Skip to content 
+
+ 
+
+ 
+
+
+
+ You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert 
+
+ 
+
+**22** Branches**69** Tags
+
+Open more actions menu
+
+## Latest commit
+
+cruessler
+
+Enable `unstable-sha256` for `git2` (#3001)
+
+success
+
+Oct 6, 2026
+
+d7214ec · Oct 6, 2026
+
+## History
+
+2,633 Commits
+
+Open commit details
+
+2,633 Commits
+
+## Folders and files
+
+| Name                        | Name                        | Last commit message                                                    | Last commit date |
+| --------------------------- | --------------------------- | ---------------------------------------------------------------------- | ---------------- |
+| .cargo                      | .cargo                      | correct fix                                                            | May 16, 2024     |
+| .github                     | .github                     | fix ci                                                                 | Oct 5, 2026      |
+| .vscode                     | .vscode                     | cargo fmt: use hardtabs                                                | Aug 17, 2021     |
+| assets                      | assets                      | svg logo                                                               | Dec 18, 2025     |
+| asyncgit                    | asyncgit                    | Enable `unstable-sha256` for `git2` (#3001)                            | Oct 6, 2026      |
+| filetreelist                | filetreelist                | use tombi for toml formatting (#2894)                                  | Mar 28, 2026     |
+| git2-hooks                  | git2-hooks                  | Update `gix` to 0.84 (#2967)                                           | Jul 17, 2026     |
+| git2-testing                | git2-testing                | Update `git2` to 0.21 across crates (#2962)                            | Jun 16, 2026     |
+| invalidstring               | invalidstring               | Fix all mismatched\_lifetime\_syntaxes warnings (#2727)                | Oct 28, 2025     |
+| scopetime                   | scopetime                   | use tombi for toml formatting (#2894)                                  | Mar 28, 2026     |
+| src                         | src                         | Enable `unstable-sha256` for `git2` (#3001)                            | Oct 6, 2026      |
+| wix                         | wix                         | Change links to point to gitui-org instead of extrawurst (#2538)       | Mar 16, 2025     |
+| .clippy.toml                | .clippy.toml                | Rust msrv bump to 1.88 (#2879)                                         | Mar 19, 2026     |
+| .editorconfig               | .editorconfig               | add .editorconfig file (#2497)                                         | Mar 16, 2025     |
+| .gitignore                  | .gitignore                  | add vc runtime to wix / msi package (#431)                             | Dec 7, 2020      |
+| CHANGELOG.md                | CHANGELOG.md                | Support ssh-agent and external sign binaries for commit signing with … | Jul 16, 2026     |
+| CONTRIBUTING.md             | CONTRIBUTING.md             | Change links to point to gitui-org instead of extrawurst (#2538)       | Mar 16, 2025     |
+| Cargo.lock                  | Cargo.lock                  | ammend d78d264 adding diff in lockfile                                 | Jul 31, 2026     |
+| Cargo.toml                  | Cargo.toml                  | fix(ci): collapse inline tables to single line for rust 1.88           | Jul 1, 2026      |
+| FAQ.md                      | FAQ.md                      | Fix typo in FAQ.md                                                     | Mar 8, 2024      |
+| KEY\_CONFIG.md              | KEY\_CONFIG.md              | Change links to point to gitui-org instead of extrawurst (#2538)       | Mar 16, 2025     |
+| LICENSE.md                  | LICENSE.md                  | Change links to point to gitui-org instead of extrawurst (#2538)       | Mar 16, 2025     |
+| Makefile                    | Makefile                    | run tests on linux arm ci pipeline (#2993)                             | Jul 9, 2026      |
+| NIGHTLIES.md                | NIGHTLIES.md                | document new apple x86 nightly                                         | Jun 2, 2024      |
+| README.md                   | README.md                   | Modified README                                                        | Oct 5, 2026      |
+| THEMES.md                   | THEMES.md                   | Consolidate recent theme change docs in THEMES.md (#2575)              | Mar 22, 2025     |
+| build.rs                    | build.rs                    | feat: build.rs version message (#2839)                                 | Mar 20, 2026     |
+| demo.gif                    | demo.gif                    | cleanup cargo deplyment                                                | Apr 11, 2021     |
+| deny.toml                   | deny.toml                   | Update `gix` to 0.84 (#2967)                                           | Jul 17, 2026     |
+| rust-toolchain.toml         | rust-toolchain.toml         | Generate rust toolchain file (#1401)                                   | Oct 25, 2022     |
+| rustfmt.toml                | rustfmt.toml                | use tombi for toml formatting (#2894)                                  | Mar 28, 2026     |
+| tombi.toml                  | tombi.toml                  | tombi config                                                           | Jul 1, 2026      |
+| typos.toml                  | typos.toml                  | fix a bunch more typos                                                 | Feb 20, 2024     |
+| vim\_style\_key\_config.ron | vim\_style\_key\_config.ron | Remove references to bit flags                                         | Feb 21, 2024     |
+|                             |                             |                                                                        |                  |
+
+## Repository files navigation
+
+# 
+
+##### GitUI provides you with the comfort of a git GUI but right in your terminal
+
+ 
+
+## Table of Contents
+
+1.   Features
+2.   Motivation
+3.   Benchmarks
+4.   Roadmap
+5.   Limitations
+6.   Installation
+7.   Build
+8.   FAQs
+9.   Diagnostics
+10.  Color Theme
+11.  Key Bindings
+12.  Sponsoring
+13.  Inspiration
+14.  Contributing
+15.  Contributors
+
+## 1\. Features Top ▲
+
+*   Fast and intuitive **keyboard only** control
+*   Context based help (**no need to memorize** tons of hot-keys)
+*   Inspect, commit, and amend changes (incl. hooks: *pre-commit*,*commit-msg*,*post-commit*,*prepare-commit-msg*)
+*   Stage, unstage, revert and reset files, hunks and lines
+*   Stashing (save, pop, apply, drop, and inspect)
+*   Push / Fetch to / from remote
+*   Branch List (create, rename, delete, checkout, remotes)
+*   Browse / **Search** commit log, diff committed changes
+*   Responsive terminal UI
+*   Async git API for fluid control
+*   Submodule support
+*   gpg commit signing with shortcomings (see #97))
+
+## 2\. Motivation Top ▲
+
+I do most of my git work in a terminal but I frequently found myself using git GUIs for some use-cases like: index, commit, diff, stash, blame and log.
+
+Unfortunately popular git GUIs all fail on giant repositories or become unresponsive and unusable.
+
+GitUI provides you with the user experience and comfort of a git GUI but right in your terminal while being portable, fast, free and opensource.
+
+## 3\. Benchmarks Top ▲
+
+For a RustBerlin meetup presentation (slides) I compared `lazygit`,`tig` and `gitui` by parsing the entire Linux git repository (which contains over 900k commits):
+
+|           | Time       | Memory (GB) | Binary (MB) | Freezes   | Crashes   |
+| --------- | ---------- | ----------- | ----------- | --------- | --------- |
+| `gitui`   | **24 s** ✅ | **0.17** ✅  | 10          | **No** ✅  | **No** ✅  |
+| `lazygit` | 57 s       | 2.6         | 25          | Yes       | Sometimes |
+| `tig`     | 4 m 20 s   | 1.3         | **0.6** ✅   | Sometimes | **No** ✅  |
+
+
+
+## 4\. Road(map) to 1.0 Top ▲
+
+These are the high level goals before calling out `1.0`:
+
+*   visualize branching structure in log tab (#81)
+*   interactive rebase (#32)
+
+*   no git-lfs support (see #2812)
+
+## 5\. Known Limitations Top ▲
+
+*   no sparse repo support (see #1226)
+*   *credential.helper* for https needs to be **explicitly** configured (see #800)
+
+Currently, this tool does not fully substitute the *git shell*, however both tools work well in tandem.
+
+The priorities for `gitui` are on features that are making me mad when done on the *git shell*, like stashing, staging lines or hunks. Eventually, I will be able to work on making `gitui` a one stop solution - but for that I need help - this is just a spare time project for now.
+
+All support is welcomed! Sponsors as well! ❤️
+
+## 6\. Installation Top ▲
+
+GitUI is in beta and may contain bugs and missing features. However, for personal use it is reasonably stable and is being used while developing itself.
+
+
+
+### Various Package Managers
+
+Install Instructions
+
+##### Arch Linux
+
+sudo pacman -S gitui
+
+ 
+
+##### Fedora
+
+sudo dnf install gitui
+
+ 
+
+##### Gentoo
+
+Available in dm9pZCAq overlay
+
+sudo eselect repository enable dm9pZCAq
+sudo emerge --sync dm9pZCAq
+sudo emerge dev-vcs/gitui::dm9pZCAq
+
+ 
+
+##### openSUSE
+
+sudo zypper install gitui
+
+ 
+
+##### Homebrew (macOS)
+
+brew install gitui
+
+ 
+
+##### MacPorts (macOS)
+
+port install gitui
+
+ 
+
+##### Winget (Windows)
+
+```
+winget install gitui
+```
+
+ 
+
+##### Scoop (Windows)
+
+```
+scoop install gitui
+```
+
+ 
+
+##### Chocolatey (Windows)
+
+```
+choco install gitui
+```
+
+ 
+
+##### Mise
+
+mise use -g gitui@latest
+
+ 
+
+##### Nix (Nix/NixOS)
+
+Nixpkg
+
+```
+nix-env -iA nixpkgs.gitui
+```
+
+ 
+
+NixOS
+
+```
+nix-env -iA nixos.gitui
+```
+
+ 
+
+##### Termux (Android)
+
+```
+pkg install gitui
+```
+
+ 
+
+##### Anaconda
+
+```
+conda install -c conda-forge gitui
+```
+
+ 
+
+### Release Binaries
+
+Available for download in releases
+
+Binaries available for:
+
+#### Linux
+
+*   gitui-linux-x86\_64.tar.gz (linux musl statically linked)
+*   gitui-linux-aarch64.tar.gz (linux on 64 bit arm)
+*   gitui-linux-arm.tar.gz
+*   gitui-linux-armv7.tar.gz
+
+All contain a single binary file
+
+#### macOS
+
+*   gitui-mac.tar.gz (arm64)
+*   gitui-mac-x86.tar.gz (intel x86)
+
+#### Windows
+
+*   gitui-win.tar.gz (single 64bit binary)
+*   gitui-win.msi (64bit Installer package)
+
+### Nightly Builds
+
+see NIGHTLIES.md
+
+## 7\. Build Top ▲
+
+### Requirements
+
+*   Minimum supported `rust`/`cargo` version: `1.88`
+
+    *   See Install Rust
+*   To build openssl dependency (see https://docs.rs/openssl/latest/openssl/)
+
+    *   perl >= 5.12 (strawberry perl works for windows https://strawberryperl.com/)
+    *   a c compiler (msvc, gcc or clang, cargo will find it)
+*   To run the complete test suite python is required (and it must be invocable as `python`)
+
+### Cargo Install
+
+The simplest way to start playing around with `gitui` is to have `cargo` build and install it with `cargo install gitui --locked`. If you are not familiar with rust and cargo: Getting Started with Rust
+
+### Cargo Features
+
+#### trace-libgit
+
+enable `libgit2` tracing
+
+works if `libgit2` built with `-DENABLE_TRACE=ON`
+
+this feature enabled by default, to disable: `cargo install --no-default-features`
+
+## 8\. FAQs Top ▲
+
+see FAQs page
+
+## 9\. Diagnostics Top ▲
+
+To run with logging enabled run `gitui -l`.
+
+This will log to:
+
+*   macOS: `$HOME/Library/Caches/gitui/gitui.log`
+*   Linux using `XDG`: `$XDG_CACHE_HOME/gitui/gitui.log`
+*   Linux: `$HOME/.cache/gitui/gitui.log`
+*   Windows: `%LOCALAPPDATA%/gitui/gitui.log`
+
+## 10\. Color Theme Top ▲
+
+`gitui` should automatically work on both light and dark terminal themes.
+
+However, you can customize everything to your liking: See Themes.
+
+## 11\. Key Bindings Top ▲
+
+The key bindings can be customized: See Key Config on how to set them to `vim`-like bindings.
+
+## 12\. Sponsoring Top ▲
+
+## 13\. Inspiration Top ▲
+
+*   lazygit
+*   tig
+*   GitUp
+    *   It would be nice to come up with a way to have the map view available in a terminal tool
+*   git-brunch
+
+## 14\. Contributing Top ▲
+
+See CONTRIBUTING.md.
+
+## 15\. Contributors Top ▲
+
+Thanks goes to all the contributors that help make GitUI amazing! ❤️
+
+Wanna become a co-maintainer? We are looking for you!
+
+ 
+
+## About
+
+Blazing 💥 fast terminal-ui for git written in rust 🦀
+
+### Topics
+
+asyncbashcommand-line-interfacecommand-line-toolgithacktoberfestrustterminaltui
+
+### Resources
+
+Readme
+
+MIT license
+
+### Contributing
+
+Contributing
+
+Activity
+
+Custom properties
+
+### Stars
+
+**22.7k** stars
+
+### Watchers
+
+**92** watching
+
+### Forks
+
+**811** forks
+
+Report repository
+
+## Releases67 (67)
+
+v0.28.1Latest
+
+Mar 24, 2026
+
+\+ 66 releases
+
+## Sponsor this project
+
+*   **extrawurst**Sponsor @extrawurst
+
+Learn more about GitHub Sponsors
+
+## Used by290 (290)
+
+\+ 288
+
+## Contributors145 (145)
+
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*   
+
+\+ 131 contributors
+
+## Languages
+
+*   Rust99.6%
+*   Makefile0.4%
+
+ 
+
+ 
+
+ You can’t perform that action at this time.

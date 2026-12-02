@@ -1,0 +1,10 @@
+The `vibe` lineage is complete on disk.
+
+- 10 iterations, each with a narrative, a delta, a gateway receipt and a frontier-admit pass; `reduce-state.cjs` reports `iterationsCompleted: 10`, `corruptionCount: 0`.
+- Gateway ledger: seq 1 run-open, seq 2–11 the ten iterations, seq 12 `synthesis_complete` with `stopReason: maxIterationsReached`.
+- `research.md` carries the TUI Survey (9 context repos plus 14 online UIs), 20 ranked TX rows, the Top 15 and 16 rejected patterns. Every table-format check the completion criteria name passes: 20/20 rows on all seven row regexes, 9/9 survey repos, 0 banned-phrase hits, 15 Top-15 rows.
+- No write landed outside `specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/`.
+
+One correction worth recording: `bash` in this session starts inside the lineage directory, not the repo root, so every command needed absolute paths. The earlier note that bash resolves from the repo root was wrong, and a relative `specs/...` path silently listed a nested stray tree instead of the real lineage.
+
+FANOUT_LINEAGE_COMPLETE:vibe
