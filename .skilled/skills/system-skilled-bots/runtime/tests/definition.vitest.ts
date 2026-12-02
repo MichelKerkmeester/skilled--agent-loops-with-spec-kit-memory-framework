@@ -174,6 +174,12 @@ describe('author template', () => {
   it('fails as written, so an unfilled template never runs', () => {
     expect(parseDefinition(readFileSync(TEMPLATE, 'utf8'))).toMatchObject({ ok: false, reason: 'id-invalid' });
   });
+
+  it('names the three shapes a routine start list takes', () => {
+    const text = readFileSync(TEMPLATE, 'utf8').replace(/\n# ?/g, ' ');
+    expect(text).toContain('one start, several cron starts or one cron start beside one event start');
+    expect(text).not.toContain('its one start');
+  });
 });
 
 describe('checkExecutorBounds', () => {

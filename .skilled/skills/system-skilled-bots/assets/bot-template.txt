@@ -3,9 +3,10 @@
 id: <your-bot-id>
 # Required. kind is cron (with expression), queue (with name), git-hook (needs gitHookTrigger in bots/config.json), manual or event (see the event start under routine).
 trigger: {kind: manual}
-# Optional, in place of trigger: say what the bot is for, its one start, whether it acts or only tells,
-# and the outcome that ends it. Uncomment the block below and delete the trigger line. A cron start
-# fires at most every 15 minutes. until is prose and never runs, and until_check exits 0 once it holds.
+# Optional, in place of trigger: say what the bot is for, when it starts (one start, several cron starts
+# or one cron start beside one event start), whether it acts or only tells, and the outcome that ends it.
+# Uncomment the block below and delete the trigger line. Cron starts fire at most every 15 minutes.
+# until is prose and never runs, and until_check exits 0 once it holds.
 # routine:
 #   what: the nightly report
 #   starts:
