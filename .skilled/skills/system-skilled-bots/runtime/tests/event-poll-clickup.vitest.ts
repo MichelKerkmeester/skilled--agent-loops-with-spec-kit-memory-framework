@@ -645,6 +645,8 @@ describe('WF-17 the intake polls on the slots of the poll start', () => {
   it('names a bot left out of the poll for breaking the floor, once', () => {
     const w = world();
     writeBot(w, 'reconcile-bot', RECONCILE_BOT.replace('*/30 * * * *', '* * * * *'));
+    // A plain event bot never opted into the poll, so it is not named as left out.
+    writeBot(w, 'plain-bot', RECONCILE_BOT.replace('id: reconcile-bot', 'id: plain-bot').replace('    - {kind: cron, expression: "*/30 * * * *"}\n', ''));
     const timers: Timer[] = [];
     const lines: string[] = [];
     const calls: Call[] = [];
