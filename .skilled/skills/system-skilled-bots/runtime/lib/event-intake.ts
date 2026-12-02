@@ -13,7 +13,7 @@
 // appears in a log line or an answer.
 
 import { createServer } from 'node:http';
-import { readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { readDefinition } from './definition.js';
@@ -483,9 +483,10 @@ function webhookStatusEntryId(payload: Record<string, unknown>): string | null {
  * Enqueue one request, claiming the status-entry marker first when the event
  * is one entry into a status.
  *
- * The status-entry marker is claimed before the request is enqueued, so the
- * poll leg that finds the same entry later meets it, and a crash between the
- * two loses the event rather than running it twice.
+ * The status-entry marker is claimed before the request is enqueued and
+ * released again when the enqueue fails, so the provider's retry enqueues it,
+ * while a crash between the two still loses the event rather than running it
+ * twice.
  *
  * @param context - The provider's facts, the queue and the signing secret.
  * @param botId - The bot the event matched, whose marker names the entry.
@@ -506,14 +507,24 @@ function enqueueStatusEntryOnce(
   if (!key.ok) return key;
 
   const folders = queueFolders(context.stateRoot, context.identity);
+  const markerPath = join(folders.seen, eventDigest(botId, key.value));
   try {
-    writeFileSync(join(folders.seen, eventDigest(botId, key.value)), seenMarkerText(request), { flag: 'wx', mode: 0o600 });
+    writeFileSync(markerPath, seenMarkerText(request), { flag: 'wx', mode: 0o600 });
   } catch (error: unknown) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
     if (code === 'EEXIST') return { ok: true, value: { status: 'duplicate', requestId: request.id, path: null } };
     return { ok: false, reason: 'seen-marker-failed', detail: typeof code === 'string' ? code : 'unknown error' };
   }
-  return enqueueRequest(context.stateRoot, request);
+
+  // A marker left behind by a failed enqueue would answer the provider's retry as a duplicate and lose the event.
+  try {
+    const sent = enqueueRequest(context.stateRoot, request);
+    if (!sent.ok) rmSync(markerPath, { force: true });
+    return sent;
+  } catch (error: unknown) {
+    rmSync(markerPath, { force: true });
+    throw error;
+  }
 }
 
 /** The bots of one checkout that take this provider's events and hold a cron start, which is the bot's opt-in to the poll. */

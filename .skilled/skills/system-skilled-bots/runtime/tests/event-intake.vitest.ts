@@ -8,7 +8,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -831,6 +831,31 @@ describe('WF-17 poll reconcile shares one key with the webhook', () => {
     const body = fixture('clickup-task-status.json');
     const hook = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
     expect(hook.body.bots).toEqual([{ botId: 'reconcile-bot', outcome: 'duplicate', requestId: expect.any(String) }]);
+    expect(inbox(w)).toHaveLength(1);
+  });
+
+  it('releases the status-entry marker when the enqueue fails, so the retry enqueues', () => {
+    const w = reconcileWorld();
+    const body = fixture('clickup-task-status.json');
+    const tmp = queueFolders(w.stateRoot, IDENTITY).tmp;
+
+    chmodSync(tmp, 0o500);
+    try {
+      let refused = false;
+      try {
+        const failed = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+        refused = failed.status !== 200;
+      } catch {
+        refused = true;
+      }
+      expect(refused).toBe(true);
+      expect(inbox(w)).toEqual([]);
+    } finally {
+      chmodSync(tmp, 0o700);
+    }
+
+    const hook = handleIntakeEvent(contextFor(w, 'clickup'), body, { 'x-signature': sign(body) });
+    expect(hook.body.bots).toEqual([{ botId: 'reconcile-bot', outcome: 'enqueued', requestId: expect.any(String) }]);
     expect(inbox(w)).toHaveLength(1);
   });
 
