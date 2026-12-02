@@ -1037,4 +1037,13 @@ describe('WF-17 poll reconcile shares one key with the webhook', () => {
     // The fixture bots declare no cron start, so a world of them alone polls nothing.
     expect(pollStartExpressions(botWorld().checkoutRoot, 'clickup')).toEqual([]);
   });
+
+  it('leaves a bot whose poll start breaks the floor out of the poll', () => {
+    const w = botWorld();
+    writeBot(w, 'reconcile-bot', RECONCILE_BOT.replace('*/30 * * * *', '* * * * *'));
+
+    expect(pollStartExpressions(w.checkoutRoot, 'clickup')).toEqual([]);
+    expect(reconcileStatusEntries(contextFor(w, 'clickup'), [ENTRY])).toEqual({ ok: true, value: [] });
+    expect(inbox(w)).toEqual([]);
+  });
 });

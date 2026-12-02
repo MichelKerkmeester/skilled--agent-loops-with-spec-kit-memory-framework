@@ -16,12 +16,15 @@ import { createServer } from 'node:http';
 import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { translateCronStarts } from './cron-translator.js';
 import { readDefinition } from './definition.js';
 import { adapterFor, checkTimestamp, readEventId, readEventName, timestampSignedSources, verifySignature } from './event-adapters.js';
 import { enqueueRequest, pruneSeenMarkers, queueContext, queueFolders } from './request-queue.js';
 import { buildRequest, deriveIdempotencyKey, eventDigest, eventMatchesStart, renderEventFields, seenMarkerText } from './request-record.js';
+import { checkStartsFloor, cronExpressions } from './routine.js';
 import { definitionPath } from './runner.js';
 import { resolveSecret } from './secrets.js';
+import { schedulePeriodSeconds } from './slot-accounting.js';
 import { isSafeSegment } from './state-root.js';
 import { readSwitch } from './switches.js';
 
@@ -527,13 +530,21 @@ function enqueueStatusEntryOnce(
   }
 }
 
-/** The bots of one checkout that take this provider's events and hold a cron start, which is the bot's opt-in to the poll. */
-function reconcilingBots(checkoutRoot: string, provider: IntakeProvider): ReturnType<typeof eventBots> {
+/**
+ * The bots of one checkout that take this provider's events and hold a cron
+ * start, which is the bot's opt-in to the poll. A bot whose cron starts break
+ * the 15-minute floor is left out.
+ */
+function reconcilingBots(checkoutRoot: string, provider: IntakeProvider, now: Date = new Date()): ReturnType<typeof eventBots> {
   return eventBots(checkoutRoot, provider).filter((bot) => {
     const definition = readDefinition(definitionPath(checkoutRoot, bot.botId));
     if (!definition.ok) return false;
-    const starts = definition.value.routine?.starts ?? [];
-    return starts.some((start) => start.kind === 'cron');
+    const expressions = cronExpressions(definition.value.routine, definition.value.trigger);
+    if (expressions.length === 0) return false;
+    const translation = translateCronStarts(expressions);
+    if (!translation.ok) return false;
+    // The floor is read here as the checker reads it, so a poll start the checker refuses never polls.
+    return checkStartsFloor(expressions, schedulePeriodSeconds(translation.value, now)).ok;
   });
 }
 
@@ -555,7 +566,7 @@ export function reconcileStatusEntries(
   const provider = context.adapter.provider;
   if (provider !== 'clickup') return { ok: true, value: [] };
 
-  const bots = reconcilingBots(context.checkoutRoot, provider);
+  const bots = reconcilingBots(context.checkoutRoot, provider, context.now());
   const results: ReconcileResult[] = [];
 
   for (const entry of entries) {
@@ -664,11 +675,12 @@ export async function pollIntake(options: PollOptions): Promise<Result<Reconcile
  *
  * @param checkoutRoot - The checkout whose bots are read.
  * @param provider - The provider the event starts name.
+ * @param now - The clock the floor is measured around, defaulting to the system one.
  * @returns The expressions, each once, sorted, and empty when no bot polls.
  */
-export function pollStartExpressions(checkoutRoot: string, provider: IntakeProvider): string[] {
+export function pollStartExpressions(checkoutRoot: string, provider: IntakeProvider, now: Date = new Date()): string[] {
   const expressions = new Set<string>();
-  for (const bot of reconcilingBots(checkoutRoot, provider)) {
+  for (const bot of reconcilingBots(checkoutRoot, provider, now)) {
     const definition = readDefinition(definitionPath(checkoutRoot, bot.botId));
     if (!definition.ok) continue;
     for (const start of definition.value.routine?.starts ?? []) {
