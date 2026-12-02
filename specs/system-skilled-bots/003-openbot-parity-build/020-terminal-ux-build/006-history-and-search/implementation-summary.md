@@ -86,8 +86,9 @@ T000 runs these before the first write. Each reads `Not run` until then.
 |------|-------|--------|
 | D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Not run |
 | Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the four key-changing rows may build (REQ-007) | Not run |
-| 019.003 on shared files | 019.003 merged on every shared file this child writes, and no `Unmet` row in its `acceptance-criteria.md` | Not run |
+| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Not run |
 | Crate order | No `Unmet` row in `005-rendering-and-theme/acceptance-criteria.md`, the previous crate child (PD-1) | Not run |
+| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | Not run |
 
 The commands, from the repository root:
 
@@ -97,6 +98,12 @@ for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-firs
 rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md
 rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md
 rg -c '\| Unmet \|' $N/005-rendering-and-theme/acceptance-criteria.md
+rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md
+git merge-base --is-ancestor <019.003 merge sha> HEAD
+rg -c '^Approved rows: ' $P/019-performance-audit/002-synthesis/research/research.md
+rg -c '^Approved rows: none$' $P/019-performance-audit/002-synthesis/research/research.md
+rg -c '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md
+rg '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md | rg -c 'bots-tui'
 ```
 
 Base: (written at T000)
@@ -134,7 +141,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 |----------|-----|
 | D1: it builds only its six rows, as section 7 of `$P/016-improvement-research/006-terminal-ux-research/research/research.md` states them, and opens only on the waits in Phase Context | The research's review passed every row and each of the 28 rows lands in exactly one child, so a row built twice or not at all shows up on the phase map |
 | D2: it binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|` | Four of the six rows change keys, and the operator approves a key change before it ships, so the delta is the only source of a bound key |
-| D3: crate order, one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1) | `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so literal file disjointness is impossible and one owner at a time is the only safe order |
+| D3: crate order, one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1) | `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so literal file disjointness is impossible and one owner at a time is the only safe order |
 | D4: Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file | A brief that holds one change is reviewable, and the cap keeps two live workers off one file |
 | D5: one Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit, with no Opus stand-in | The operator's standing order is to review with Fable only, so a usage limit stops the review and is reported rather than swapped |
 | D6: each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | A test named after its row is what `ct tx_NN_` finds, and the lock keeps the full suite from running beside another crate unit |
@@ -172,9 +179,9 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 2. **The four key-changing rows wait on the operator.** TX-05, TX-12, TX-16 and TX-18 bind no key until the last line of `001-key-map-delta/design/key-map.md` reads approved and met.
 3. **The `print` menu context is an open question.** Which menu context lists the `print` command is not stated in the phase plan, so T006 records the answer under Key Decisions before TX-25 lands.
 4. **History search reads memory only.** TX-05 covers the seeded in-memory history, with no history file on disk (D8), so a line from an earlier screen session is not searchable.
-5. **The crate order is serial.** The child cannot start until 019.003 and 020.005 have merged, so its six rows run one after another in one worker slot.
+5. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.005 has merged, so its six rows run one after another in one worker slot.
 6. **A frame fixture may change.** TX-12 changes the newer marker and TX-22 adds a top row, so a frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).
-7. **A playbook gap goes to 018.016's sweep.** If a row changes a visible behaviour that no existing scenario covers, the gap is recorded here for 018.016's sweep and the count stays 58 (PD-13). No gap is known at plan time.
+7. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 58. No gap is known at plan time.
 <!-- /ANCHOR:limitations -->
 
 ---

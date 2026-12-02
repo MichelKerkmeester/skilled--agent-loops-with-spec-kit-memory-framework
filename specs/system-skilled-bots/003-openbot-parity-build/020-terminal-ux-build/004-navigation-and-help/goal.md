@@ -44,8 +44,8 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | It builds only its six rows, TX-03, TX-09, TX-14, TX-20, TX-24 and TX-26, as section 7 of the 016.006 research states them, and opens only on the waits of the phase. |
-| D2 | Keys: it binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. |
-| D3 | Crate order: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1). |
+| D2 | Keys: it binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. A row the operator strikes does not build, and this goal is amended to drop it (PD-17). |
+| D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1). |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file, with cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max` then cli-devin as fallback. |
 | D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit, with no Opus stand-in. |
 | D6 | Each changed behaviour has a pty or snapshot test in `.skilled/crates/bots-tui/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios. |
@@ -65,7 +65,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `for t in tx_03_ tx_09_ tx_14_ tx_20_ tx_24_ tx_26_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
 - [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/evidence/review.md` prints nothing.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/evidence/review.md` prints nothing.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help/acceptance-criteria.md` prints nothing.
 - [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `1`.
 <!-- /ANCHOR:completion -->
@@ -90,8 +90,8 @@ and findings belong here.
 
 | Item | Note |
 |------|------|
-| PD-6, the one meaning of `Esc` | The coordinator's revisable choice: TX-03's detail is a new `detail` context and TX-24's `Esc` returns from a drill, so `Esc` keeps one meaning per context |
-| PD-4, the `--mouse` flag | The coordinator's revisable choice: the flag is off by default and the `ui` verb passes it through to `bots-ui` |
-| PD-1, the crate order | The coordinator's revisable choice: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order |
-| PD-11, the frame fixtures | The coordinator's revisable choice: a frame fixture changes only when a row requires it, and then its packet copy changes in the same commit |
+| PD-6, the one meaning of `Esc` | The coordinator's revisable choice, as PD-6 in the PD table of ../spec.md states it. |
+| PD-4, the `--mouse` flag | The coordinator's revisable choice, as PD-4 in the PD table of ../spec.md states it. |
+| PD-1, the crate order | The coordinator's revisable choice, as PD-1 in the PD table of ../spec.md states it. |
+| PD-11, the frame fixtures | The coordinator's revisable choice, as PD-11 in the PD table of ../spec.md states it. |
 <!-- /ANCHOR:log -->

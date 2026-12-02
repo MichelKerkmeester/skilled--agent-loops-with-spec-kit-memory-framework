@@ -44,7 +44,8 @@ This is **Phase 5** of the 020 terminal UX build, the fourth of the six build ch
 **Dependencies**:
 - D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight.
 - `001-key-map-delta/design/key-map.md` reading `| **Approved** | Met |` on its last line, because TX-17 and TX-19 change keys.
-- 019.003 merged on every shared file its `tasks.md` names, and 020.004 merged, because the crate takes one unit at a time (PD-1).
+- 019.003 closed as a whole unit: merged, with no `Unmet` row in its `acceptance-criteria.md`. Two escape clauses: the operator approves no 019 row (019.002's `research/research.md` reads `Approved rows: none`), or 019.003's approved rows name no crate file (its Phase 2 tasks, T101 upward, name no `bots-tui` path). In either case this child waits only for 019.002's approval record, its `Approved rows:` line (PD-15).
+- 020.004 merged, because the crate takes one unit at a time (PD-1).
 
 **Deliverables**:
 - `$CR/src/view/markdown.rs` and `$CR/src/view/highlight.rs`, the two new in-crate renderers of PD-3.
@@ -109,14 +110,14 @@ No `tx_04_`, `tx_17_` or `tx_19_` test exists, so none of the three rows is buil
 | D | Decision |
 |---|---|
 | D1 | It builds only TX-04, TX-17 and TX-19, as research.md section 7 states them, and opens only on the waits of section 5 of the phase plan (D2 of the phase) |
-| D2 | It binds only the keys `001-key-map-delta/design/key-map.md` lists for TX-17 and TX-19, and only after its last line reads `\| **Approved** \| Met \|` |
-| D3 | Crate order: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1) |
+| D2 | It binds only the keys `001-key-map-delta/design/key-map.md` lists for TX-17 and TX-19, and only after its last line reads `\| **Approved** \| Met \|`. A row whose keys the operator strikes from the delta does not build: the child skips it, closes its REQ and AC rows `Waived` against the approval Q row, records the skip in `implementation-summary.md`, and its goal is amended to drop the row (PD-17) |
+| D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1) |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin |
 | D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported |
 | D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios |
 | D7 | No change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6. No Anthropic branding, logo or wording |
 | D8 | Both renderers are in-crate modules registered in `$CR/src/view/mod.rs`, and `Cargo.toml` gains no dependency (PD-3) |
-| D9 | `--theme` takes `system`, `dark`, `light` or `mono` and defaults to `system`, and the four palettes are the ones PD-5 states (PD-4, PD-5) |
+| D9 | `--theme` takes `system`, `dark`, `light` or `mono` and defaults to `system`, and the four palettes are the ones PD-5 states (PD-4, PD-5). `NO_COLOR`, `TERM=dumb` and a stdout that is not a terminal each force Mono first, whatever `--theme` says, and the theme list then shows Mono only. Only then does `--theme` pick the theme (PD-18) |
 | D10 | TX-19 builds after TX-04, because it colours the fenced blocks TX-04 draws |
 
 ### Out of Scope
@@ -163,13 +164,13 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
 | REQ-001 | TX-04 | A fixture reply with a heading, a bullet list and a fenced block draws no hash, asterisk or backtick, and keeps the block's lines in order and indented | `ct tx_04_` prints at least `1`. It fails today, because no `tx_04_` test exists |
-| REQ-002 | TX-17 | With the light theme no cell draws in DarkGray, and the mono tests pass unchanged | `ct tx_17_` prints at least `1` and `ct mono_` prints at least `1`. It fails today, because no `tx_17_` test exists |
+| REQ-002 | TX-17 | With the light theme no cell draws in DarkGray, and the mono tests pass unchanged | `ct tx_17_` prints at least `1` and `ct mono_` prints at least `1`. It fails today, because no `tx_17_` test exists. `ct tx_17_no_color_beats_theme` prints at least `1`, a test in which `NO_COLOR=1` with `--theme light` draws no cell with a colour |
 | REQ-003 | TX-19 | A rust fenced block draws keywords and strings in two colours, and `Alt+H` draws it in one | `ct tx_19_` prints at least `1`. It fails today, because no `tx_19_` test exists |
 | REQ-004 | Gate | The key-map delta reads approved before the first key write | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
 | REQ-005 | Gate | `Cargo.toml` gains no dependency | `git diff <Base> -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
 | REQ-006 | Gate | The crate gate passes | `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and the full `cargo test --locked` through `suite-lock.sh` all exit 0 |
 | REQ-007 | Gate | The manual testing playbook still validates with 58 scenarios | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
-| REQ-008 | Gate | One Fable 5.2 medium review of the child's diff records a pass and no open fail | `rg -c '\| (fable \| medium\|opus \| high) \| pass \|$' evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' evidence/review.md` prints nothing |
+| REQ-008 | Gate | One Fable 5.2 medium review of the child's diff records a pass and no open fail | `rg -c '\| fable \| medium \| pass \|$' evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' evidence/review.md` prints nothing |
 | REQ-009 | Gate | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh <this folder> --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' acceptance-criteria.md` prints nothing |
 
 ### P1 - Required (complete OR user-approved deferral)
@@ -203,7 +204,8 @@ None. Every requirement above is P0.
 |------|------|--------|------------|
 | Dependency | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | The child cannot start, because a shared file could be in flight | T000 checks each merge before the first write |
 | Dependency | `001-key-map-delta/design/key-map.md` reading `\| **Approved** \| Met \|` | TX-17 and TX-19 change keys, so neither can be built | T000 runs the approval check and stops on anything but `1` |
-| Dependency | 019.003 merged on every shared file its `tasks.md` names, and 020.004 merged | The crate takes one unit at a time (PD-1) | T000 runs the crate-order check and the child waits |
+| Dependency | 019.003 closed as a whole unit, or 019.002's approval record alone under an escape clause (PD-15) | The child cannot start, because 019.003 and 020 both write the bots-tui crate | T000 runs the PD-15 checks: the whole-unit check, or the approval record with escape A or escape B |
+| Dependency | 020.004 merged | The crate takes one unit at a time (PD-1) | T000 runs the crate-order check and the child waits |
 | Risk | A Vibe worker invents a key or a flag | High | Z2 and each row's test. Briefs name the exact REQ text |
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml` diffs the crate fixtures against their packet copies, so both copies change in one commit (PD-11) |
 | Risk | Fable usage runs out | Med | The review stops and is reported. No Opus stand-in (D5) |
@@ -239,6 +241,7 @@ None. Every requirement above is P0.
 - Empty input: a reply with no markdown draws as plain text, and an untagged or other fenced block draws plain (TX-04, TX-19).
 - Maximum input: a fenced block longer than the pane wraps to the pane width and keeps its line order (TX-04).
 - Failure path: a terminal that draws no colour, or `--theme mono`, draws the same structure with no colour (TX-04, TX-19).
+- `NO_COLOR`, `TERM=dumb` or a stdout that is not a terminal with `--theme light`: Mono wins and the theme list shows Mono only (PD-18).
 <!-- /ANCHOR:edge-cases -->
 
 ---

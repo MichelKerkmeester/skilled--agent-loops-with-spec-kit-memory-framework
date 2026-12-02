@@ -44,8 +44,8 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | The delta covers the 16 key-changing rows of research.md section 7 and nothing else, and the child opens only on the waits of section 5 of the design sheet, which is D2 of the phase. |
-| D2 | It adds no key to the product. A key-changing child binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. |
-| D3 | Crate order: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1). This child writes no crate file, so the order binds it only as a wait. |
+| D2 | It adds no key to the product. A key-changing child binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. The operator approves row by row, and a struck row is listed on the approval record's `Struck rows:` line (PD-17). |
+| D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1). This child writes no crate file, so the order binds it only as a wait. |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D5 | One Fable 5.2 medium review of the delta before the approval handoff and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported. |
 | D6 | Each changed behaviour has a pty or snapshot test in `.skilled/crates/bots-tui/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. This child changes no behaviour, so it adds no test and leaves the gate it found. |
@@ -61,7 +61,7 @@ Frozen choices. Changing one is an amendment.
 
 - [ ] `rg -o 'TX-[0-9]{2}' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md | sort -u | tr '\n' ' '` prints `TX-02 TX-03 TX-05 TX-06 TX-11 TX-12 TX-13 TX-15 TX-16 TX-17 TX-18 TX-19 TX-24 TX-26 TX-27 TX-28 `.
 - [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `| **Approved** | Met |`.
-- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints nothing.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints nothing.
 - [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
@@ -86,13 +86,13 @@ and findings belong here.
 
 | Item | Note |
 |------|------|
-| PD-1 serial crate | The coordinator's revisable choice: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order. This child writes no crate file, so the order reaches it only as a wait. |
-| PD-2 lift targets | The coordinator's revisable choice: TX-15's Codex file lands as `.skilled/crates/bots-tui/src/external_editor.rs` with the Apache-2.0 header, the Codex and Ratatui attribution lines and a line saying the file was changed, and it is named in `THIRD_PARTY_NOTICES.md` and in the licence section of the crate README. |
-| PD-3 in-crate renderers | The coordinator's revisable choice: TX-19's tokenizer is a new module `.skilled/crates/bots-tui/src/view/highlight.rs` registered in `src/view/mod.rs`, with no new dependency in `Cargo.toml`. |
-| PD-4 flag names | The coordinator's revisable choice: TX-17's theme flag is `--theme <system\|dark\|light\|mono>`, default `system`, and TX-26's mouse flag is `--mouse`, off by default, both passed through by the `ui` verb in `.skilled/bin/bots.cjs`. |
-| PD-5 theme values | The coordinator's revisable choice: `system` is today's SYSTEM palette, `dark` is SYSTEM with `dim` and `stopped` set to `Color::Gray`, `light` is SYSTEM with `dim` and `stopped` set to `Color::Black`, `accent`, `working` and `scheduled` set to `Color::Blue`, and `stale` and `needs_you` set to `Color::Magenta`, and `mono` is today's MONO. Every theme keeps each glyph and label. |
-| PD-6 detail and back keys | The coordinator's revisable choice: TX-03's detail view is a new context `detail` where `d` or `Esc` closes it, and TX-24's `Esc` in `main` and `inbox` returns to the tab and row a drill left, so `Esc` keeps one meaning per context. |
-| PD-8 paste chip | The coordinator's revisable choice: a paste over ten lines draws as the chip `[pasted N lines]` in the composer and sends in full, and with the caret just after a chip `Backspace` removes the whole chip. |
-| PD-9 file list | The coordinator's revisable choice: the list comes from `git ls-files --cached --others --exclude-standard` run in the directory `bots ui` was started in, with every path that has a component starting with `.` left out, sorted, at most 200 entries, and the screen reads no file content. |
-| PD-12 test names | The coordinator's revisable choice: each row's crate test is named `tx_NN_<what it checks>`, so a prefix run finds it. This child adds no test. |
+| PD-1 serial crate | The coordinator's revisable choice, as PD-1 in the PD table of ../spec.md states it. |
+| PD-2 lift targets | The coordinator's revisable choice, as PD-2 in the PD table of ../spec.md states it. |
+| PD-3 in-crate renderers | The coordinator's revisable choice, as PD-3 in the PD table of ../spec.md states it. |
+| PD-4 flag names | The coordinator's revisable choice, as PD-4 in the PD table of ../spec.md states it. |
+| PD-5 theme values | The coordinator's revisable choice, as PD-5 in the PD table of ../spec.md states it. |
+| PD-6 detail and back keys | The coordinator's revisable choice, as PD-6 in the PD table of ../spec.md states it. |
+| PD-8 paste chip | The coordinator's revisable choice, as PD-8 in the PD table of ../spec.md states it. |
+| PD-9 file list | The coordinator's revisable choice, as PD-9 in the PD table of ../spec.md states it. |
+| PD-12 test names | The coordinator's revisable choice, as PD-12 in the PD table of ../spec.md states it. |
 <!-- /ANCHOR:log -->

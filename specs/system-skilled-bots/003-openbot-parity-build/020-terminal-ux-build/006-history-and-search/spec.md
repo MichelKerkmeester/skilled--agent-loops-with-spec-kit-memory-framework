@@ -44,7 +44,7 @@ This is **Phase 6** of the 020 terminal UX build, the fifth of the six build chi
 **Dependencies**:
 - D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight.
 - `001-key-map-delta/design/key-map.md` reading `| **Approved** | Met |` on its last line, because TX-05, TX-12, TX-16 and TX-18 change keys (D2).
-- 019.003 merged on every shared file this child writes, because 019.003 and 020 both write the `bots-tui` crate and take each shared file one owner at a time, 019.003 first (PD-1).
+- 019.003 closed as a whole unit: merged, with no `Unmet` row in its `acceptance-criteria.md`. Two escape clauses: the operator approves no 019 row (019.002's `research/research.md` reads `Approved rows: none`), or 019.003's approved rows name no crate file (its Phase 2 tasks, T101 upward, name no `bots-tui` path). In either case this child waits only for 019.002's approval record, its `Approved rows:` line (PD-15).
 - `005-rendering-and-theme` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1).
 
 **Deliverables**:
@@ -113,8 +113,8 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | D | Decision |
 |---|---|
 | D1 | It builds only its six rows, as section 7 of `$P/016-improvement-research/006-terminal-ux-research/research/research.md` states them, and opens only on the waits in Phase Context above. |
-| D2 | Keys: it binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. |
-| D3 | Crate order: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1). |
+| D2 | Keys: it binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. A row whose keys the operator strikes from the delta does not build: the child skips it, closes its REQ and AC rows `Waived` against the approval Q row, records the skip in `implementation-summary.md`, and its goal is amended to drop the row (PD-17). |
+| D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1). |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported. |
 | D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios. |
@@ -142,7 +142,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | `.skilled/crates/bots-tui/src/app.rs` | Modify | The `print` command's write of the shown conversation when the screen exits (TX-25) |
 | `.skilled/crates/bots-tui/src/terminal.rs` | Modify | The scrollback write of TX-25 |
 | `.skilled/crates/bots-tui/tests/chat.rs` | Modify | The `tx_05_`, `tx_12_`, `tx_16_` and `tx_22_` tests |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_18_` test |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_18_` test and 004's tx_14_ test updated for the sixth menu entry print (TX-25, PD-20) |
 | `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_25_` test of `print` and the second `Ctrl+D` |
 | `.skilled/crates/bots-tui/README.md` | Modify | The history search, the transcript search and viewer, the `print` command and their keys |
 | `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The key table and the menu entries gain the six rows' keys, the two search lines, the viewer and `print` |
@@ -169,7 +169,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-003 | TX-16 | `Ctrl+F` on the Chat tab outside typing opens a search line, typing highlights matches, `Enter` jumps to the nearest, `n` and `N` move to the next and previous match while the search is open, and `Esc` closes it and restores the scroll. | `ct tx_16_` prints at least `1`, with the row's check: in a transcript with three lines holding `deploy`, `Ctrl+F` then `deploy` then `Enter` brings the newest match into view and `n` moves to the next older one. It fails today, because no `tx_16_` test exists |
 | REQ-004 | TX-18 | `Ctrl+O` opens a full-screen read-only view of the whole transcript with its own scroll, `Up`, `Down`, `PgUp`, `PgDn`, `Home` and `End` scroll it, and `Esc` or `Ctrl+O` closes it and restores the Chat scroll. | `ct tx_18_` prints at least `1`, with the row's check: `Ctrl+O` opens the whole transcript, `End` draws the newest message, and `Esc` returns to the chat pane at the same scroll. It fails today, because no `tx_18_` test exists |
 | REQ-005 | TX-22 | A scrolled window's top row also names the newest operator line above the window, dimmed and clipped. | `ct tx_22_` prints at least `1`, with the row's check: scrolled up past the line `run triage`, the top row draws the earlier count and `run triage` dimmed. It fails today, because no `tx_22_` test exists |
-| REQ-006 | TX-25 | A menu command `print` writes the shown conversation as plain text to the shell scrollback when the screen exits, so terminal search and copy work on it. It is a menu command, not a key (D9). | `ct tx_25_` prints at least `1`, with the row's check: after `print` and a second `Ctrl+D` the shell output holds the transcript's last message text. It fails today, because no `tx_25_` test exists |
+| REQ-006 | TX-25 | A menu command `print` writes the shown conversation as plain text to the shell scrollback when the screen exits, so terminal search and copy work on it. It is a menu command, not a key (D9). `print` is the sixth menu entry, so the TX-25 brief also updates 004's `tx_14_` test, which asserts the five verbs (PD-20). | `ct tx_25_` prints at least `1`, with the row's check: after `print` and a second `Ctrl+D` the shell output holds the transcript's last message text. It fails today, because no `tx_25_` test exists |
 | REQ-007 | All | The child opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line, because TX-05, TX-12, TX-16 and TX-18 change keys (D2). | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
 | REQ-008 | All | The crate gate passes: `cargo test --locked`, `cargo fmt --check` and `cargo clippy -D warnings`, with every full `cargo test` through `suite-lock.sh`. | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 |
 | REQ-009 | All | The manual testing playbook still validates with 58 scenarios and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
@@ -210,11 +210,11 @@ None. Every requirement above is P0.
 |------|------|--------|------------|
 | Dependency | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | The child cannot start, because a shared file with a unit in flight would be written twice | T000 checks each merge sha with `git merge-base --is-ancestor` before the first write |
 | Dependency | `001-key-map-delta/design/key-map.md` reading `\| **Approved** \| Met \|` | The four key-changing rows cannot build, because D2 binds only the keys the approved delta lists | The child waits at T000, and the approval is the operator's through AskUserQuestion |
-| Dependency | 019.003 merged on every shared file this child writes | The child cannot start on that file, because 019.003 and 020 both write the `bots-tui` crate and take each shared file one owner at a time, 019.003 first (PD-1) | A file 019.003's `tasks.md` names waits for 019.003 merged, and a file it does not name is free once 019.003's T002 has listed its files |
+| Dependency | 019.003 closed as a whole unit, or 019.002's approval record alone under an escape clause (PD-15) | The child cannot start, because 019.003 and 020 both write the bots-tui crate | T000 runs the PD-15 checks: the whole-unit check, or the approval record with escape A or escape B |
 | Dependency | `005-rendering-and-theme` merged | The child cannot start, because the crate order runs 020.002 to 020.007 in number order (PD-1) | T000 checks that `rg -c '\| Unmet \|' $N/005-rendering-and-theme/acceptance-criteria.md` prints nothing |
 | Risk | A Vibe worker invents a key or a menu entry | High | The briefs name the exact REQ text, D2 binds only the approved keys and the row tests hold each behaviour |
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml` diffs `.skilled/crates/bots-tui/design/mockups.md` against `$P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `design/chat-mockups.md` against `$P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`, so both copies change in one commit (PD-11) |
-| Risk | 019.003 holds a shared file | Med | The crate order of D3, and one crate worker slot inside this child |
+| Risk | 019.003 holds a shared file | Med | The whole-unit wait of PD-15, and one crate worker slot inside this child |
 | Risk | Fable usage runs out | Med | D5: the review stops and is reported. No Opus stand-in |
 <!-- /ANCHOR:risks -->
 

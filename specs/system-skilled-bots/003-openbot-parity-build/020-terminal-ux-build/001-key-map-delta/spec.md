@@ -109,7 +109,7 @@ The 16 key-changing rows of research.md section 7, one line per changed or new k
 | `d` | `list` | Open the selected row's detail over the body at any width | TX-03 |
 | `d`, `Esc` | `detail`, a new context | Close the detail view | TX-03 |
 | `Ctrl+R` | `chat` typing | Open a reverse search over the seeded in-memory history | TX-05 |
-| `Ctrl+R`, `Enter`, `Esc` | the history search line | Step to older matches, put the match in the draft, restore the draft | TX-05 |
+| Typed text, `Backspace`, `Ctrl+R`, `Enter`, `Esc` | the history search line | Narrow to the newest line holding the text, remove the last typed character, step to older matches, put the match in the draft, restore the draft | TX-05 |
 | `Enter` | `chat` typing while a send is out | Hold the draft as one queued line to the same bot and conversation | TX-06 |
 | `Shift+Enter`, `Alt+Enter` | `chat` typing | Add a line feed where the terminal sends disambiguated keys | TX-11 |
 | A backslash then `Enter` | `chat` typing | Add a line feed in every terminal | TX-11 |
@@ -117,9 +117,10 @@ The 16 key-changing rows of research.md section 7, one line per changed or new k
 | `Ctrl+S` | `chat` typing | Move the draft to the stash, restore it or swap the two | TX-13 |
 | `Ctrl+G` | `chat` typing | Edit the draft in `VISUAL` or else `EDITOR` | TX-15 |
 | `Ctrl+F` | `main` on the Chat tab | Open a transcript search line | TX-16 |
-| `n`, `N`, `Enter`, `Esc` | the transcript search line | Next match, previous match, jump to the nearest, close and restore the scroll | TX-16 |
+| Typed text, `Backspace`, `Enter`, `Esc` | the transcript search line, typing | Narrow and highlight the matches, remove the last typed character, jump to the nearest match and leave typing, close and restore the scroll | TX-16 |
+| `n`, `N`, `Esc` | the transcript search results, after Enter | Next match, previous match, close and restore the scroll | TX-16 |
 | `Alt+T` | `main` | Open a theme list that previews each theme as the cursor moves | TX-17 |
-| `Enter`, `Esc` | the theme list | Keep the previewed theme, or restore the theme the screen opened with | TX-17 |
+| `Up`, `Down`, `Enter`, `Esc` | the theme list | Move the cursor and preview that theme, keep the previewed theme, or restore the theme the screen opened with | TX-17 |
 | `Ctrl+O` | `main` on the Chat tab | Open a full-screen read-only view of the whole transcript | TX-18 |
 | `Up`, `Down`, `PgUp`, `PgDn`, `Home`, `End`, `Esc`, `Ctrl+O` | the transcript viewer | Scroll, and close and restore the Chat scroll | TX-18 |
 | `Alt+H` | `main` on the Chat tab | Toggle code highlighting off and on | TX-19 |
@@ -127,7 +128,7 @@ The 16 key-changing rows of research.md section 7, one line per changed or new k
 | Wheel, click | under `--mouse` | Scroll lists, the transcript and panels one step, and select a tab or a row | TX-26 |
 | `Backspace` | `chat` typing, caret just after a paste chip | Remove the whole chip | TX-27 |
 | `@` | `chat` typing, at a word start | Open a file list that narrows as the operator types | TX-28 |
-| `Enter`, `Esc` | the file list | Insert the highlighted relative path as draft text, or close the list | TX-28 |
+| `Up`, `Down`, `Enter`, `Esc` | the file list | Move the highlight, insert the highlighted relative path as draft text, or close the list | TX-28 |
 
 ### Decisions
 
@@ -135,7 +136,7 @@ The 16 key-changing rows of research.md section 7, one line per changed or new k
 |---|---|
 | D1 | It writes the delta for the 16 key-changing rows of research.md section 7 and nothing else, and opens only on the waits of section 5 of the design sheet, which is D2 of the phase |
 | D2 | It adds no key to the product. A key-changing child binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|` |
-| D3 | Crate order: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1). This child writes no crate file, so the order binds it only as a wait |
+| D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1). This child writes no crate file, so the order binds it only as a wait |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin |
 | D5 | One Fable 5.2 medium review of the delta before the approval handoff and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported |
 | D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. This child changes no behaviour, so it adds no test and leaves the gate it found |
@@ -174,10 +175,10 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|------------------|
 | REQ-001 | The delta names exactly the 16 key-changing rows: TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, TX-17, TX-18, TX-19, TX-24, TX-26, TX-27 and TX-28. | The sorted unique row ids of the delta print those 16 ids in order (C1) |
 | REQ-002 | Every key a key-changing row's Target names has a line in the key table, and that line names the key's context, its action and label and the row behind it. | Checked by hand at the review, and by the Fable review of REQ-005 |
-| REQ-003 | The section 6 rulings of the approved map that the delta reverses are listed: `Esc` in `main` and `inbox` (TX-03, TX-24), `Ctrl+R` (TX-05), `Shift+Enter` (TX-11) and the mouse (TX-26), with the one-meaning cases of TX-06 `Enter` during a send, TX-27 `Backspace` after a chip and PD-6 for `Esc`. | Checked by hand at the review, and by the Fable review of REQ-005 |
+| REQ-003 | The section 6 rulings of the approved map that the delta reverses are listed: `Esc` in `main` and `inbox` (TX-03, TX-24), `Ctrl+R` (TX-05), `Shift+Enter` (TX-11) and the mouse (TX-26), with the one-meaning cases of TX-06 `Enter` during a send, TX-27 `Backspace` after a chip and PD-6 for `Esc`, and the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11). | Checked by hand at the review, and by the Fable review of REQ-005 |
 | REQ-004 | The clash check is written: each new key against the 84 rows of the approved map in the same context, and a clash is listed for the operator and never resolved by the writer. | Checked by hand at the review, and by the Fable review of REQ-005 |
 | REQ-005 | A Fable 5.2 medium review of the delta records a pass and no open fail. | The review rows of `evidence/review.md` hold a `fable` and `medium` row reading `pass` and no row reading `fail` (C5) |
-| REQ-006 | The operator approves through AskUserQuestion, asked by the coordinator, and the answer is recorded as a new Q row in `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` and in the approval record, and only then does the last line read `\| **Approved** \| Met \|`. | The last line of the delta reads `\| **Approved** \| Met \|` (C6) |
+| REQ-006 | The operator approves through AskUserQuestion, asked by the coordinator, and the answer is recorded as a new Q row in `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` and in the approval record, and only then does the last line read `\| **Approved** \| Met \|`. The operator approves the delta row by row. A row the operator strikes is removed from the delta and listed on the approval record's `Struck rows:` line, and it does not build: its child skips it, closes its REQ and AC rows `Waived` against the same Q row, records the skip, and the goals that name the row are amended to drop it (PD-17). | The last line of the delta reads `\| **Approved** \| Met \|` (C6) |
 | REQ-007 | The approved map of 016.004 is unchanged and still reads `\| **Approved** \| Met \|`. | The approval line of that map prints `1` (C7) |
 | REQ-008 | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | C8 prints `RESULT: PASSED` and no `Unmet` row |
 
@@ -200,7 +201,7 @@ Prints `TX-02 TX-03 TX-05 TX-06 TX-11 TX-12 TX-13 TX-15 TX-16 TX-17 TX-18 TX-19 
 C5, REQ-005. The review rows of the delta.
 
 ```bash
-rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $F/evidence/review.md
+rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md
 rg -c '\| fail \|$' $F/evidence/review.md
 ```
 
@@ -299,7 +300,7 @@ The first prints `RESULT: PASSED` and the second prints nothing.
 | Dimension | Score | Notes |
 |-----------|-------|-------|
 | Scope | 6/25 | Two files this child creates, `design/key-map.md` and `evidence/review.md`, plus this folder's docs. No product file |
-| Risk | 8/25 | The delta reverses four rulings of an approved map, so the operator's approval is the gate every key-changing child waits on |
+| Risk | 8/25 | The delta reverses four rulings of an approved map and lists the line 171 printable-key rule beside them, so the operator's approval is the gate every key-changing child waits on |
 | Research | 4/20 | The 16 rows, their Targets and the 84 rows of the approved map are already written |
 | **Total** | **18/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->

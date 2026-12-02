@@ -40,7 +40,7 @@ Shorthand: `$CR` is `.skilled/crates/bots-tui`, `$SK` is `.skilled/skills/system
 ### Definition of Ready
 - [ ] D2 of the phase holds: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight. Checked by `git merge-base --is-ancestor <sha> HEAD` exiting 0 for each unit's merge sha
 - [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`, because TX-03, TX-24 and TX-26 change keys (D2)
-- [ ] 019.003 merged on every shared file this child writes, and `003-composer-editing` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1)
+- [ ] 019.003 closed as a whole unit, or 019.002's approval record alone under an escape clause of PD-15, and `003-composer-editing` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1)
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -173,7 +173,7 @@ The whole-gate checks the goal names, run from the repository root:
 |------------|------|--------|-------------------|
 | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | Internal | Red until they merge | A shared file with a unit in flight, so the first write waits |
 | `001-key-map-delta/design/key-map.md` reading approved on its last line | Internal | Red until the operator approves | The three key-changing rows cannot build, because D2 binds only the keys the approved delta lists |
-| 019.003 | Internal | Yellow | It writes the same crate files, so a file its `tasks.md` names waits for it to merge (PD-1) |
+| 019.003 | Internal | Red until it closes, or until an escape clause of PD-15 holds | It and 020 both write the bots-tui crate, so each crate child waits for 019.003 closed as a whole unit, or for 019.002's approval record alone under an escape clause (PD-15) |
 | `003-composer-editing` | Internal | Yellow | The crate order runs 020.002 to 020.007 in number order, so this child cannot start (PD-1) |
 | `cargo` with the crate's ratatui and crossterm | Internal | Green | The crate's format check, lint and tests cannot run |
 | The suite lock at `$L` | Internal | Green | No full `cargo test` runs, so the gate cannot pass |
@@ -202,7 +202,7 @@ The whole-gate checks the goal names, run from the repository root:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| Setup | D2 of the phase, the approved key map, 019.003 on shared files and 020.003 merged | Implementation |
+| Setup | D2 of the phase, the approved key map, 019.003 closed whole or released by an escape clause (PD-15) and 020.003 merged | Implementation |
 | Implementation | Setup | Verification |
 | Verification | Implementation | The merge into `system-skilled-bots` |
 | 020.005 `rendering-and-theme` | This child merged, because the crate order runs 020.002 to 020.007 in number order (PD-1) | Its own Setup |

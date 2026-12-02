@@ -45,11 +45,11 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | Only `spec.md` is authored at the parent level. Plan, tasks, checklist and decisions live in the phases. |
-| D2 | A phase starts once each phase in its BUILD ORCHESTRATION Waits for cell has passed `validate.sh --strict` and merged. A file two phases write has one owner at a time, in that order. |
+| D2 | A phase starts only once each phase in its BUILD ORCHESTRATION Waits for cell has passed `validate.sh --strict` and merged. A file two phases write has one owner at a time, in that order. |
 | D3 | One owner per shared record fixes its shape. Others read it. |
 | D4 | The state root stays owner-only: no shared-host 0770 mode, and 011 lands only an `owner`/`members` roster. |
 | D5 | Each MIT or Apache-2.0 lift keeps its notice, and `THIRD_PARTY_NOTICES.md` names its source path. |
-| D6 | The desktop app, a research skip list and a browser computer per bot stay out of scope. |
+| D6 | The desktop app, the research skip list and a browser computer per bot stay out of scope. |
 
 <!-- /ANCHOR:directive -->
 
@@ -154,6 +154,6 @@ find specs/system-skilled-bots/003-openbot-parity-build -mindepth 1 -maxdepth 1 
 | Criterion 2 ends in `19`, and the objective names a guided setup | Q040 added `017-architecture-map` and Q041 the two setup children to 018. 016's fourth child (Q042) is not a top-level phase, so the first three counts stay `18` |
 | Budget cuts for the 019 add | The new binding row and objective clause took the slice to 4,026 characters. By the cut order, D2 drops the word `spec.md` before BUILD ORCHESTRATION, D3 splits into two short sentences and D5 reads "each lift's source path", and the objective drops one "then". No choice changed and no criterion was removed |
 | Criterion 1 does not list 019 | A recursive run stops at direct children, as the 016 row above records. 019's own goal criterion 1 runs its recursive strict validation, and criterion 5 here fails while any 019 acceptance file holds an `Unmet` row |
-| Budget cuts for the 020 add | The new binding row and objective clause took the slice to 4,044 characters. By the cut order the objective drops "the", trades "this runtime" for "it", "an operator scenario corpus" for "operator scenarios" and "one deep review that leaves" for "a deep review with", and drops "building", "then" and "its". D1 trades its semicolon and "folders" for a full stop and "phases", D2 drops "only" and "section's", D3 reads "Others", D4 trades "the minimal" for "an", D5 reads "Each" and "its source path" and D6 reads "a research skip list". No choice changed and no criterion was removed. The slice measures 3,992 |
+| Budget cuts for the 020 add | The new binding row and objective clause took the slice to 4,044 characters. By the cut order the objective drops "the", trades "this runtime" for "it", "an operator scenario corpus" for "operator scenarios" and "one deep review that leaves" for "a deep review with", and drops "building", "then" and "its". D1 trades its semicolon and "folders" for a full stop and "phases", D2 drops "section's", D3 reads "Others", D4 trades "the minimal" for "an", D5 reads "Each" and "its source path". No choice changed and no criterion was removed. The 020 plan review then restored "only" in D2 and "the research skip list" in D6, because each carried a decision, and the slice measures 3,999 |
 | Criterion 1 does not list 020 | As for 019, a recursive run stops at direct children. 020's own goal criterion 1 runs its recursive strict validation, and criterion 5 here fails while any 020 acceptance file holds an `Unmet` row |
 <!-- /ANCHOR:log -->

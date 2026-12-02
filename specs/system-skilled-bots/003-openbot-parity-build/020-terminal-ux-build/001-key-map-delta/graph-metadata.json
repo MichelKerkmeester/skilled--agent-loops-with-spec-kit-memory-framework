@@ -209,7 +209,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 16 rows that change or add a key, and the key map the screen follows today is an approved contract of 84 rows that binds none of them",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-02T03:49:15.299Z",
+    "last_save_at": "2026-12-02T04:57:02.360Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,13 +220,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b9bf052596ae615b8308db4f39c7989cbbeb2ec502e17693da3b36bbfe644bf8",
+    "source_fingerprint": "sha256:2f95aa88e6c8902bc148028bc2aaeb871285095669af4ee6e030a8b87de1d8fd",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "10e62784bc7b7038958ba8303af37590147829228773ff52d0201b26a2ea12fd",
-      "plan.md": "f963cb7c09fd5dc87326ac74f899dcd6e23296c78e6048e9241b0daf5b164e7f",
-      "tasks.md": "d95d22ec329d0c4ab2a54e4668381e91af36667fd9a73ffb69a8eb829c5b64d6",
-      "implementation-summary.md": "9e2d5c55252ff9eb102055d2c67ca19cfdc81e7a2cbe99bfc2bc2cb4e2819681"
+      "spec.md": "5ee829b7d0ae1d1db89000de6099daaf7f3db3eb5b230c1e3ed44d704acf43a2",
+      "plan.md": "181a98023941ebc863e0a7de0bd378486de07d0c4b95c99882776c937bcafd9c",
+      "tasks.md": "4a6cc88d70cf7d9f3b79bfae2c27e157cfa2113c6bcdb24d8495355c06424b1b",
+      "implementation-summary.md": "67fb2886757f188a85579a6849add439c72de399fa8545937d82304fdb1f645f"
     },
     "last_active_at": null
   }

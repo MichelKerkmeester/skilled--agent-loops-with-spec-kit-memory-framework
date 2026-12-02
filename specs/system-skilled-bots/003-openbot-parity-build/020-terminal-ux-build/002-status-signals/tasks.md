@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 2: status-signals"
-description: "Thirteen tasks that build the five status-signal rows, then sync the two doc files, review on Fable 5.2 medium and close."
+description: "Fourteen tasks that build the five status-signal rows, then sync the two doc files, review on Fable 5.2 medium and close."
 trigger_phrases:
   - "status signals tasks"
 importance_tier: "normal"
@@ -43,7 +43,7 @@ F=$N/002-status-signals
 <!-- ANCHOR:phase-1 -->
 ## Phase 1: Setup
 
-- [ ] T000 Confirm every wait of Phase Context has cleared, re-run the Measured Behavior checks of `spec.md` on the merged code, write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`, and, once 019.001 has merged, write the exact TX-21 harness edit into `$F/scratch/tx21.md` (PD-10). The waits are D2 of the phase, 019.003 merged on every shared file this child writes, and 019.001 merged for TX-21 only. Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing, `rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md` prints nothing, `rg -c 'fn tx_(01|07|08|21|23)_' $CR/tests` prints nothing with `(exit 1)`, `rg -n 'const TICK_INTERVAL' $CR/src/event.rs` prints `27:const TICK_INTERVAL: Duration = Duration::from_secs(1);`, and `ls $F/scratch/tx21.md` exits 0 before T005 starts. If a Measured Behavior check no longer shows the gap, stop and report.
+- [ ] T000 Confirm every wait of Phase Context has cleared, re-run the Measured Behavior checks of `spec.md` on the merged code, write `Base: <sha>` (the output of `git rev-parse HEAD`) into `$F/implementation-summary.md`, and, once 019.001 has merged, write the exact TX-21 harness edit into `$F/scratch/tx21.md` (PD-10). The waits are D2 of the phase, 019.003 closed as a whole unit or released by an escape clause of PD-15, and 019.001 merged for the TX-07 idle check and the TX-21 task, with 019.003 closed for the TX-21 task (PD-16). Run the W2 checks of PD-15 for the 019.003 wait and write which one passed, the whole unit or the approval record with escape A or escape B, under `### Gates` in `$F/implementation-summary.md`. Run the W10 check and write `Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` under `### Gates` in `$F/implementation-summary.md` (PD-14). Verify: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha, `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing, the whole-unit check `rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md` prints nothing and `git merge-base --is-ancestor <019.003 merge sha> HEAD` exits 0, or the approval-record check `rg -c '^Approved rows: ' $P/019-performance-audit/002-synthesis/research/research.md` prints `1` with escape A `rg -c '^Approved rows: none$' $P/019-performance-audit/002-synthesis/research/research.md` prints `1` or escape B `rg -c '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md` prints at least `1` and `rg '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md | rg -c 'bots-tui'` prints nothing, `gh api repos/openai/codex/commits/7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc --jq .sha` prints `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, `rg -c 'fn tx_(01|07|08|21|23)_' $CR/tests` prints nothing with `(exit 1)`, `rg 'const TICK_INTERVAL' $CR/src/event.rs` prints `const TICK_INTERVAL: Duration = Duration::from_secs(1);` or the idle tick 019.003 left, and `ls $F/scratch/tx21.md` exits 0 before T005 starts. If a Measured Behavior check other than the tick check no longer shows the gap, stop and report.
 <!-- /ANCHOR:phase-1 -->
 
 ---
@@ -51,15 +51,16 @@ F=$N/002-status-signals
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-The five rows run one after another in one crate worker slot, one row per brief, code then its test, in the order below. TX-21 runs last, because it waits for 019.001 merged (PD-10).
+The five rows run one after another in one crate worker slot, one row per brief, code then its test, in the order below. TX-21 runs last, because it waits for 019.001 merged and 019.003 closed (PD-10, PD-16).
 
-- [ ] T001 [W1] TX-01: lift `codex-rs/tui/src/notifications/osc.rs` as `$CR/src/notify_osc.rs` with its Apache-2.0 header, the Codex NOTICE lines, the Ratatui attribution lines and the line saying the file was changed, register it in `$CR/src/lib.rs`, and post the OSC 9 notification from `$CR/src/app.rs` when a read raises the open count, wrapped for tmux and falling back to BEL elsewhere (D8, PD-2). Test `$CR/tests/end_to_end.rs`. Verify: `ct tx_01_` prints at least `1` (REQ-001).
-- [ ] T002 [W1] TX-07: the spinner frames of D9 in `$CR/src/theme.rs`, the 250 ms tick in `$CR/src/event.rs` while any send or run is working and back to 1 s when nothing works, and the cycling marker in the working line of `$CR/src/view/panes.rs` (PD-7). Test `$CR/tests/panes.rs`. Verify: `ct tx_07_` prints at least `1` (REQ-002).
+- [ ] T001 [W1] TX-01: lift `codex-rs/tui/src/notifications/osc.rs` as an adapted port (D8, PD-2, PD-14) at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, read from `https://github.com/openai/codex/blob/7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc/codex-rs/tui/src/notifications/osc.rs`, landing as `$CR/src/notify_osc.rs` with the Apache-2.0 header, the Codex NOTICE lines "OpenAI Codex" and "Copyright 2025 OpenAI", the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md`. Post the OSC 9 notification from `$CR/src/app.rs` when a read raises the open count, wrapped for tmux and falling back to BEL elsewhere. It uses only `std`, `crossterm`, `ratatui` and `libc`: `ratatui::crossterm::execute` becomes `crossterm::execute`. The second Codex file it needs, `codex-rs/tui/src/terminal_capabilities.rs`, is not ported: its `NotificationCapabilities` is rewritten in `notify_osc.rs` as a `TERM_PROGRAM` check, and if any line of that file is copied, `$TP` names that path too. Upstream tests that use `pretty_assertions` use `assert_eq!`. Test `$CR/tests/end_to_end.rs`. Verify: `ct tx_01_` prints at least `1` (REQ-001).
+- [ ] T002 [W1] TX-07: the spinner frames of D9 in `$CR/src/theme.rs`, the 250 ms tick in `$CR/src/event.rs` while any send or run is working and back to the idle tick 019.003 leaves when nothing works, and the cycling marker in the working line of `$CR/src/view/panes.rs` (PD-7, PD-21). Test `$CR/tests/panes.rs`. Verify: `ct tx_07_` prints at least `1` (REQ-002).
+- [ ] T008 [W1] TX-07 idle check (REQ-012, PD-21): run the W17 commands, `node $P/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs --case ui-idle --runs 3 --out $F/scratch --name tx07-before` on the `Base:` head before T002 and the same with `--name tx07-after` after it, each followed by `--report` with the same `--out` and `--name`. Write both medians and the margin under `### Gates` in `$F/implementation-summary.md`. `measure.mjs` takes the suite lock around each run itself. Verify: each after median is at most its before median plus the margin.
 - [ ] T003 [W1] TX-08: the working-to-done or failed transition in `$CR/src/state.rs` and the five-second status line naming the bot and the outcome in `$CR/src/view/footer.rs`, drawn behind any failure line or exit hint. Test `$CR/tests/panes.rs`. Verify: `ct tx_08_` prints at least `1` (REQ-003).
 - [ ] T004 [W1] TX-23: draw as Mono when stdout is not a terminal, the same as `NO_COLOR`, so the frames carry no SGR colour or style sequence while alternate-screen and cursor sequences stay allowed (`$CR/src/lib.rs`). Test `$CR/tests/end_to_end.rs`. Verify: `ct tx_23_` prints at least `1` (REQ-004).
-- [ ] T005 [W1] TX-21: apply the edit `$F/scratch/tx21.md` holds to `$P/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json`, so the harness records the `ui-idle` ready metric and compares a later run against that baseline rather than a fixed figure (D10, PD-10). It changes no crate file and adds no assertion to `$CR/tests/pty_smoke.rs`. Verify: set at T000 from the harness (PD-10): a second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median (REQ-010).
+- [ ] T005 [W1] TX-21: apply the edit `$F/scratch/tx21.md` holds to `cases.json` and `measure.mjs` in `$P/019-performance-audit/001-measure-and-audit/scratch/harness/`, so the harness records the `ui-idle` ready metric through `cases.json` and a `measure.mjs --report` step prints a later run's ready median beside 019.001's baseline ready median, not a fixed figure (D10, PD-10, PD-16). It runs only once 019.001 has merged and 019.003 has closed. It changes no crate file and adds no assertion to `$CR/tests/pty_smoke.rs`. Verify: `node $P/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs --case ui-idle --runs 3 --out $F/scratch --name tx21-run` and `--report` with the same `--out` and `--name` write `$F/scratch/tx21-run.md`, whose `ui-idle` ready row shows the run's median beside the `ui-idle` ready median of `$P/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (REQ-010).
 - [ ] T006 [W2] [P] `$CR/README.md`: the licence section names `codex-rs/tui/src/notifications/osc.rs`, the glyph table lists the spinner frames of D9, and the line that says the screen reads `NO_COLOR` and `TERM` names the non-tty rule (TX-01, TX-07, TX-23). Verify: `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $CR/README.md` prints at least `1`, `rg -c '⠋' $CR/README.md` prints at least `1`, and `rg -c 'NO_COLOR' $CR/README.md` prints at least `1`, a regression guard that passes today and whose non-tty sentence Z2 reads by hand.
-- [ ] T007 [W2] [P] `$TP`: name `codex-rs/tui/src/notifications/osc.rs` as the lifted source path, beside the notice the file keeps (D8, REQ-007). Verify: `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1` (REQ-007).
+- [ ] T007 [W2] [P] `$TP`: name `codex-rs/tui/src/notifications/osc.rs` as the lifted source path beside the notice the file keeps, name the pinned commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` and point at the Apache-2.0 text in the 008-vault section (D8, PD-14, REQ-007). Verify: `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1`, and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` (REQ-007).
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -80,7 +81,7 @@ The five rows run one after another in one crate worker slot, one row per brief,
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001 to T005, one crate worker in sequence: TX-01, TX-07, TX-08, TX-23, then TX-21 once 019.001 has merged | REQ-001 to REQ-004 and REQ-010 |
+| W1 | 1 | T001, T002, T008, T003, T004 and T005, one crate worker in sequence: TX-01, TX-07, the TX-07 idle check, TX-08, TX-23, then TX-21 once 019.001 has merged and 019.003 has closed | REQ-001 to REQ-004, REQ-010 and REQ-012 |
 | W2 | 2 | T006 on `$CR/README.md` and T007 on `$TP`, disjoint files, after the code | REQ-007 |
 | W3 | 1 | Z1, then Z5 if a connection changed | Playbook 58 and the architecture map |
 | W4 | 1 | Z2, the Fable 5.2 medium review | `$F/evidence/review.md` exists |
@@ -145,8 +146,8 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 
 - [ ] CHK-001 [P0] T000 wrote a sha: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
 - [ ] CHK-002 [P0] D2 of the phase is open: `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` prints nothing, and `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` prints nothing.
-- [ ] CHK-003 [P0] The crate order is open, so 019.003 has merged on every shared file this child writes: `rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md` prints nothing.
-- [ ] CHK-004 [P0] The Measured Behavior gap still shows: `rg -c 'fn tx_(01|07|08|21|23)_' $CR/tests` prints nothing with `(exit 1)`, and `rg -n 'const TICK_INTERVAL' $CR/src/event.rs` prints `27:const TICK_INTERVAL: Duration = Duration::from_secs(1);`.
+- [ ] CHK-003 [P0] The 019.003 wait of PD-15 is open: T000 recorded the whole-unit check, or the approval record with escape A or escape B, under `### Gates`.
+- [ ] CHK-004 [P0] The Measured Behavior gap still shows: `rg -c 'fn tx_(01|07|08|21|23)_' $CR/tests` prints nothing with `(exit 1)`, and `rg 'const TICK_INTERVAL' $CR/src/event.rs` prints `const TICK_INTERVAL: Duration = Duration::from_secs(1);` or the idle tick 019.003 left.
 - [ ] CHK-005 [P1] The ten decisions are read before the first edit: `rg -c '^\| D[0-9]+ \|' $F/spec.md` prints `10`.
 - [ ] CHK-006 [P1] T000 wrote the TX-21 edit before T005 runs: `ls $F/scratch/tx21.md` exits 0.
 <!-- /ANCHOR:pre-impl -->
@@ -172,7 +173,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 - [ ] CHK-022 [P0] `ct tx_08_` prints at least `1`.
 - [ ] CHK-023 [P0] `ct tx_23_` prints at least `1`.
 - [ ] CHK-024 [P0] No acceptance row reads `Unmet`: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
-- [ ] CHK-025 [P1] TX-21's check, set at T000 from the harness, passes: a second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median (PD-10).
+- [ ] CHK-025 [P1] TX-21's check passes: `node $P/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs --case ui-idle --runs 3 --out $F/scratch --name tx21-run` and `--report` with the same `--out` and `--name` write `$F/scratch/tx21-run.md`, whose `ui-idle` ready row shows the run's median beside the `ui-idle` ready median of `$P/019-performance-audit/001-measure-and-audit/scratch/baseline.md` (PD-10, PD-16).
 - [ ] CHK-026 [P1] The crate gate passes through the lock: `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0.
 <!-- /ANCHOR:testing -->
 
@@ -200,7 +201,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 ## Documentation
 
 - [ ] CHK-040 [P0] `$CR/README.md` names the lifted file and lists the spinner frames: `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $CR/README.md` prints at least `1`, and `rg -c '⠋' $CR/README.md` prints at least `1`.
-- [ ] CHK-041 [P0] `$TP` names the lifted source path: `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1`.
+- [ ] CHK-041 [P0] `$TP` names the lifted source path and the pinned commit: `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1`, and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1`.
 - [ ] CHK-042 [P0] Z1 edited every page that quotes a changed printed line or glyph, and added no scenario file: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
 - [ ] CHK-043 [P1] `spec.md`, `plan.md` and `tasks.md` name the same ten REQ ids: `rg -c '^\| REQ-0[0-9][0-9] \|' $F/spec.md` prints `10`.
 <!-- /ANCHOR:docs -->
@@ -213,6 +214,8 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 - [ ] CHK-050 [P1] Only the files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
 - [ ] CHK-051 [P1] `scratch/` holds only `tx21.md` and working notes, and no doc links into it.
 - [ ] CHK-052 [P2] The crate tests sit in `$CR/tests/end_to_end.rs` and `$CR/tests/panes.rs`, the two paths the Files list names.
+- [ ] CHK-053 [P0] REQ-011: the W8 check prints nothing: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml` prints nothing.
+- [ ] CHK-054 [P1] REQ-012: T000's `### Gates` holds the idle medians and margin, each after median at most its before median plus the margin.
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -222,8 +225,8 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 17 | 0/17 |
-| P1 Items | 9 | 0/9 |
+| P0 Items | 18 | 0/18 |
+| P1 Items | 10 | 0/10 |
 | P2 Items | 1 | 0/1 |
 
 **Verification Date**: Not yet run

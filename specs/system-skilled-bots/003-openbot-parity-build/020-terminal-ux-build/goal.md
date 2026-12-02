@@ -36,7 +36,7 @@ _memory:
 <!-- ANCHOR:directive -->
 ## 1. DURABLE DIRECTIVE
 
-**Objective:** Build the 28 reviewed TX rows of the 016.006 terminal UX research in seven children, the key-map delta first and approved by the operator, so the terminal app works closer to Claude Code.
+**Objective:** Build the 28 reviewed TX rows of the 016.006 research in seven children, the key-map delta first and operator-approved, so the terminal app works closer to Claude Code.
 
 ### Decisions
 
@@ -44,14 +44,14 @@ Frozen choices. Changing one is an amendment.
 
 | ID | Decision |
 |----|----------|
-| D1 | All 28 `TX-` rows the 016.006 review passed, none from its Rejected table, one child per surface. |
-| D2 | 020 waits for 016 with 006 and every 018 unit merged. Shared files take one owner at a time, 019.003 first. |
-| D3 | The 16 key-changing rows build only after the operator approves `001-key-map-delta/design/key-map.md`, whose last line reads Met. No-key children wait for D2 alone. |
-| D4 | One crate unit at a time, 019.003 first, then 020.002 to 020.007 in number order. |
+| D1 | All 28 `TX-` rows 016.006 passed, none from its Rejected table, one child per surface. |
+| D2 | 020 waits for 016 with 006 and every 018 unit merged. |
+| D3 | Key-changing rows build only after the operator approves `001-key-map-delta/design/key-map.md` (last line Met). No-key children wait for D2 alone. A struck row is dropped by amending this goal. |
+| D4 | One crate unit at a time: 019.003 (whole, or released by an escape clause), then 020.002 to 020.007 in order. |
 | D5 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
-| D6 | One Fable 5.2 medium review per child and a narrow re-review per fix commit. A usage limit stops the review. No Opus stand-in. |
-| D7 | Every lifted file keeps its MIT or Apache-2.0 notice, and `THIRD_PARTY_NOTICES.md` names each source path. |
-| D8 | Each changed behaviour gets a pty or snapshot test in `.skilled/crates/bots-tui/tests/`, the crate gate stays green through `suite-lock.sh`, and the playbook stays at 58. No row lets a bot start, queue, schedule or answer another bot. |
+| D6 | One Fable 5.2 medium review per child and a narrow re-review per fix commit. A usage limit stops it. No Opus stand-in. |
+| D7 | Each lift is an adapted port of one pinned Codex commit, adds no dependency, keeps its MIT or Apache-2.0 notice and has its source path in `THIRD_PARTY_NOTICES.md`. |
+| D8 | Each changed behaviour gets a pty or snapshot test in the crate's `tests/`, the crate gate stays green through `suite-lock.sh`, and the playbook stays at 58. No row lets a bot start, queue, schedule or answer another bot. |
 
 <!-- /ANCHOR:directive -->
 
@@ -114,7 +114,8 @@ and findings belong here.
 
 | Item | Note |
 |------|------|
-| Every decision is the coordinator's | The operator was asleep (Q058). AUTO-DECISIONs 1 to 7 and the plan decisions PD-1 to PD-13 are revisable in the morning |
+| Every decision is the coordinator's | The operator was asleep (Q058). AUTO-DECISIONs 1 to 7 and the plan decisions PD-1 to PD-22 are revisable in the morning |
 | Serial crate | No file-disjoint grouping of four to seven children exists, because `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15 (PD-1) |
 | Criterion 4 skips TX-21 | TX-21 changes no crate file. 002's own acceptance row checks its harness edit |
+| Round 1 plan review amend | The Fable 5.2 medium review of `44aa930a6cd` asked for twelve fixes. D2 and D4 now carry the whole-unit wait on 019.003 with its two escape clauses (PD-15), D3 says a struck row is dropped by amending this goal (PD-17) and D7 says each lift is an adapted port pinned to one Codex commit (PD-14). To fit 4,000 characters the objective drops "terminal UX", D1 reads "rows 016.006 passed", D3 drops "The 16", D4 drops "closed" and "number", D6 reads "stops it" and D8 names the crate's `tests/` folder. No choice was lost and no criterion was removed. The slice measures 3,999 |
 <!-- /ANCHOR:log -->

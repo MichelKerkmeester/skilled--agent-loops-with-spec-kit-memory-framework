@@ -40,7 +40,7 @@ Paths: `$P` is `specs/system-skilled-bots/003-openbot-parity-build`, `$N` is `$P
 ### Definition of Ready
 - [ ] D2 of the phase holds: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, checked by `git merge-base --is-ancestor <sha> HEAD` exiting 0 for each unit's merge sha
 - [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`, because TX-05, TX-12, TX-16 and TX-18 change keys (D2)
-- [ ] 019.003 merged on every shared file this child writes, and `rg -c '\| Unmet \|' $N/005-rendering-and-theme/acceptance-criteria.md` prints nothing (PD-1)
+- [ ] 019.003 closed as a whole unit, or 019.002's approval record alone under an escape clause of PD-15, and `rg -c '\| Unmet \|' $N/005-rendering-and-theme/acceptance-criteria.md` prints nothing (PD-1)
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -96,7 +96,7 @@ This phase changes six crate source files, three crate test files, the crate REA
 | `$CR/src/view/overlay.rs` | Draws the full-screen transcript viewer | update | REQ-004 `ct tx_18_` |
 | `$CR/src/app.rs` | Runs the `print` write when the screen exits | update | REQ-006 `ct tx_25_` |
 | `$CR/src/terminal.rs` | Writes the scrollback after the guard restores the terminal | update | REQ-006 `ct tx_25_` |
-| `$CR/tests/chat.rs`, `$CR/tests/render_keys.rs` and `$CR/tests/pty_smoke.rs` | Read the crate's state and view output | update | REQ-001 to REQ-006 |
+| `$CR/tests/chat.rs`, `$CR/tests/render_keys.rs` and `$CR/tests/pty_smoke.rs` | Read the crate's state and view output | update, and 004's `tx_14_` test in `$CR/tests/render_keys.rs` updated for the sixth menu entry `print` (TX-25, PD-20) | REQ-001 to REQ-006 |
 | `$CR/README.md` | Names the keys, the two search lines, the viewer and `print` | update | REQ-001 to REQ-006, read by a count |
 | `$TS` | Lists the keys and the menu entries | update | REQ-001 to REQ-006, read by a count |
 | `$UG` | Lists the searching steps and the `print` menu entry | update | REQ-001 to REQ-006, read by a count |
@@ -180,7 +180,7 @@ The whole-gate checks the goal names, run from the repository root:
 |------------|------|--------|-------------------|
 | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | Internal | Red until they merge | A shared file with a unit in flight, so the first write waits |
 | `001-key-map-delta/design/key-map.md` reading approved on its last line | Internal | Red until the operator approves | The four key-changing rows cannot build, because D2 binds only the keys the approved delta lists |
-| 019.003 | Internal | Red until it merges | It and 020 both write the `bots-tui` crate, so each shared file waits for its owner turn, 019.003 first (PD-1) |
+| 019.003 | Internal | Red until it closes, or until an escape clause of PD-15 holds | It and 020 both write the `bots-tui` crate, so each crate child waits for 019.003 closed as a whole unit, or for 019.002's approval record alone under an escape clause (PD-15) |
 | `005-rendering-and-theme` | Internal | Red until it merges | The crate order runs 020.002 to 020.007 in number order (PD-1) |
 | `cargo` and the suite lock | Internal | Green | The crate gate cannot run, so no row can be proven |
 | Vibe and its fallbacks | External | Green | No worker builds a row |
@@ -210,7 +210,7 @@ Setup --> W1 --> W2 --> W3 --> W4 --> W5 --> W6
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| Setup (T000) | D2 merged, 001 approved, 019.003 merged on shared files and 020.005 merged | W1 |
+| Setup (T000) | D2 merged, 001 approved, 019.003 closed whole or released by an escape clause (PD-15) and 020.005 merged | W1 |
 | W1 the six rows | Setup | W2 |
 | W2 the three doc files | W1 | W3 |
 | W3 to W6 | W2 | The merge into `system-skilled-bots` |

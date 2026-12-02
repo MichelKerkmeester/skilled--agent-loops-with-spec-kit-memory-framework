@@ -62,7 +62,7 @@ The 16 rows are TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, T
 Delta against an approved contract
 
 ### Key Components
-- **`design/key-map.md`**: the delta. Section 1 is the key table `| Key | Context | Action and label | Row |`, section 2 names the section 6 rulings it reverses and the one-meaning cases, section 3 is the clash check against the 84 rows, section 4 is the approval record whose last line reads `| **Approved** | Unmet |` until the operator approves
+- **`design/key-map.md`**: the delta. Section 1 is the key table `| Key | Context | Action and label | Row |`, which holds the split TX-16 rows and the `Up` and `Down` rows of the theme and file lists, section 2 names the section 6 rulings it reverses and the one-meaning cases, section 3 is the clash check against the 84 rows, section 4 is the approval record whose last line reads `| **Approved** | Unmet |` until the operator approves, and which also holds a `Struck rows:` line that reads `Struck rows: none` until the operator answers (PD-17)
 - **`evidence/review.md`**: the Fable 5.2 medium review rows of the delta, one row per finding, with no row reading `fail` at the close
 - **The approved map of `016.004`**: read-only. It stays as it is and stays approved, and its 84 rows are the input to the clash check
 - **`decision-record.md`**: holds the operator's answer as a new Q row, written where REQ-006 says
@@ -125,10 +125,10 @@ Z5, the architecture map, does not run, because this child changes no connection
 |-----|-----------|-----------|-------|
 | REQ-001 | `design/key-map.md` | C1 | The sorted unique row ids print the 16 ids in order |
 | REQ-002 | `design/key-map.md` | C2 | Every key a row's Target names has a key-table line with its context, its action and label and its row |
-| REQ-003 | `design/key-map.md` | C3 | The four reversed rulings and the three one-meaning cases are listed |
+| REQ-003 | `design/key-map.md` | C3 | The four reversed rulings and the three one-meaning cases are listed, and so is the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11) |
 | REQ-004 | `design/key-map.md` | C4 | Each new key is checked against the 84 approved rows in the same context, and every clash is left for the operator |
 | REQ-005 | `evidence/review.md` | C5 | One `fable` and `medium` row reads `pass` and no row reads `fail` |
-| REQ-006 | `design/key-map.md` | C6 | The last line reads `\| **Approved** \| Met \|` and the Q row is in `decision-record.md` |
+| REQ-006 | `design/key-map.md` | C6 | The last line reads `\| **Approved** \| Met \|` and the Q row is in `decision-record.md`. The operator approves the delta row by row. A row the operator strikes is removed from the delta and listed as struck in the approval record, and it does not build: its child skips it, closes its REQ and AC rows `Waived` against the same Q row, records the skip and amends the goals that name the row to drop it (PD-17) |
 | REQ-007 | `016.004`'s `design/key-map.md` | C7 | The approval line prints `1` |
 | REQ-008 | `acceptance-criteria.md` | C8 | `validate.sh --strict` prints `RESULT: PASSED` and no row reads `Unmet` |
 
@@ -145,7 +145,7 @@ Prints `TX-02 TX-03 TX-05 TX-06 TX-11 TX-12 TX-13 TX-15 TX-16 TX-17 TX-18 TX-19 
 C5, REQ-005. The review rows of the delta.
 
 ```bash
-rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $F/evidence/review.md
+rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md
 rg -c '\| fail \|$' $F/evidence/review.md
 ```
 

@@ -43,15 +43,15 @@ This is **Phase 2** of the 020 terminal UX build, a phase parent with seven them
 
 **Dependencies**:
 - D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight.
-- 019.003 merged on every shared file this child writes, because 019.003 and 020 both write the `bots-tui` crate and take each shared file one owner at a time, 019.003 first (PD-1).
-- 019.001 merged for the TX-21 task only, because its edit lives in 019.001's harness case table (PD-10).
+- 019.003 closed as a whole unit: merged, with no `Unmet` row in its `acceptance-criteria.md`. Two escape clauses: the operator approves no 019 row (019.002's `research/research.md` reads `Approved rows: none`), or 019.003's approved rows name no crate file (its Phase 2 tasks, T101 upward, name no `bots-tui` path). In either case this child waits only for 019.002's approval record, its `Approved rows:` line (PD-15).
+- 019.001 merged for the TX-07 idle check of PD-21 and the TX-21 task, because both run its harness, and 019.003 closed for the TX-21 task in every case, because 019.003 measures with that harness (PD-16).
 
 **Deliverables**:
 - `.skilled/crates/bots-tui/src/notify_osc.rs`, the lifted OSC 9 module of TX-01, and the crate source files the five rows land in: `app.rs`, `lib.rs`, `event.rs`, `theme.rs`, `state.rs`, `view/panes.rs` and `view/footer.rs`.
 - `.skilled/crates/bots-tui/tests/end_to_end.rs` and `tests/panes.rs`, the two crate tests that hold the `tx_01_`, `tx_07_`, `tx_08_` and `tx_23_` rows.
 - `.skilled/crates/bots-tui/README.md`, whose licence section names the lifted file and whose glyph table lists the spinner frames.
-- `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, which names the lifted source path.
-- `scratch/tx21.md`, the exact TX-21 harness edit, and `evidence/review.md`, the review rows.
+- `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, which names the lifted source path and the pinned Codex commit.
+- `scratch/tx21.md`, the exact TX-21 harness edit, `scratch/tx21-run.md`, the compare report, `scratch/tx07-before.md` and `scratch/tx07-after.md`, the idle check reports, and `evidence/review.md`, the review rows.
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -88,7 +88,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 
 ### In Scope
 - TX-01: Post an OSC 9 desktop notification naming the open count when it rises under `--bell`, wrapped for tmux, with BEL elsewhere.
-- TX-07: Cycle the working marker through spinner frames on a 250 ms tick that returns to 1 s when nothing works.
+- TX-07: Cycle the working marker through spinner frames on a 250 ms tick that returns to the idle tick 019.003 leaves when nothing works (PD-21).
 - TX-08: Draw a five-second status line naming the bot and the outcome when a working run becomes done or failed.
 - TX-21: Record the `ui-idle` ready metric in the 019 harness and compare a later run against that baseline rather than a fixed figure.
 - TX-23: Draw as Mono when stdout is not a terminal, so the frames carry no SGR colour or style sequence.
@@ -109,14 +109,14 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 |---|---|
 | D1 | It builds only its five rows, as section 7 of `$P/016-improvement-research/006-terminal-ux-research/research/research.md` states them, and opens only on the waits in Phase Context above. |
 | D2 | No key is added. A key-changing child binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|`. |
-| D3 | Crate order: one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order (PD-1). |
+| D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1). |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported. |
 | D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
 | D7 | No change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6. No Anthropic branding, logo or wording. |
-| D8 | Lift TX-01 per PD-2: `codex-rs/tui/src/notifications/osc.rs` lands as `$CR/src/notify_osc.rs` with the Apache-2.0 header, the Codex NOTICE lines "OpenAI Codex" and "Copyright 2025 OpenAI", the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md`. |
-| D9 | Spinner per PD-7: Unicode frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏`, ASCII frames `\| / - \` under `--ascii`, and the tick is 250 ms while any send or run is working and returns to 1 s when nothing works. |
-| D10 | TX-21 per PD-10: it changes no crate file, its edit lives in 019.001's harness case table `$P/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json`, so its task also waits for 019.001 merged, and T000 writes the exact edit into the TX-21 task before that task runs. |
+| D8 | Lift TX-01 as an adapted port (PD-2, PD-14): `codex-rs/tui/src/notifications/osc.rs` at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, read from `https://github.com/openai/codex/blob/7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc/codex-rs/tui/src/notifications/osc.rs`, lands as `$CR/src/notify_osc.rs` with the Apache-2.0 header, the Codex NOTICE lines "OpenAI Codex" and "Copyright 2025 OpenAI", the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md`. It uses only `std`, `crossterm`, `ratatui` and `libc`: `ratatui::crossterm::execute` becomes `crossterm::execute`. The second Codex file it needs, `codex-rs/tui/src/terminal_capabilities.rs`, is not ported: its `NotificationCapabilities` is rewritten in `notify_osc.rs` as a `TERM_PROGRAM` check, and if any line of that file is copied, `$TP` names that path too. Upstream tests that use `pretty_assertions` use `assert_eq!`. |
+| D9 | Spinner per PD-7: Unicode frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏`, ASCII frames `\| / - \` under `--ascii`, and the tick is 250 ms while any send or run is working and returns to the idle tick when nothing works. TX-07 keeps the idle tick 019.003 leaves and changes only the tick while a send or run is working (PD-21). |
+| D10 | TX-21 per PD-10 and PD-16: it changes no crate file, its edits live in 019.001's harness, `cases.json` and `measure.mjs`, the compare is a `measure.mjs --report` step and not a crate test, the task waits for 019.001 merged and for 019.003 closed, and T000 writes the exact edit into the TX-21 task before that task runs. |
 
 ### Out of Scope
 - Any row the other six 020 children own - each of the 28 rows lands in exactly one child.
@@ -132,7 +132,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | `.skilled/crates/bots-tui/src/notify_osc.rs` | Create | The lifted OSC 9 module of TX-01, with its Apache-2.0 header and attribution lines (D8) |
 | `.skilled/crates/bots-tui/src/app.rs` | Modify | Posts the OSC 9 notification when a read raises the open count (TX-01) |
 | `.skilled/crates/bots-tui/src/lib.rs` | Modify | Registers `notify_osc` and draws Mono when stdout is not a terminal (TX-01, TX-23) |
-| `.skilled/crates/bots-tui/src/event.rs` | Modify | The 250 ms tick while a send or run is working, back to 1 s when nothing works (TX-07) |
+| `.skilled/crates/bots-tui/src/event.rs` | Modify | The 250 ms tick while a send or run is working, back to the idle tick when nothing works (TX-07) |
 | `.skilled/crates/bots-tui/src/theme.rs` | Modify | The spinner frames of TX-07 (D9) |
 | `.skilled/crates/bots-tui/src/state.rs` | Modify | The working-to-done or failed transition the toast reads (TX-08) |
 | `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The spinner marker in the working line (TX-07) |
@@ -140,9 +140,12 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | `.skilled/crates/bots-tui/tests/end_to_end.rs` | Modify | The `tx_01_` and `tx_23_` tests |
 | `.skilled/crates/bots-tui/tests/panes.rs` | Modify | The `tx_07_` and `tx_08_` tests |
 | `.skilled/crates/bots-tui/README.md` | Modify | The licence section names the lifted file, the glyph table lists the spinner frames, and the line that says the screen reads `NO_COLOR` and `TERM` names the non-tty rule (TX-01, TX-07, TX-23) |
-| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Modify | Names `codex-rs/tui/src/notifications/osc.rs` as the lifted source path (TX-01) |
-| `specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json` | Modify | Records the `ui-idle` ready baseline and compares a later run against it (TX-21, PD-10) |
+| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Modify | Names `codex-rs/tui/src/notifications/osc.rs` as the lifted source path with the pinned Codex commit (TX-01, PD-14) |
+| `specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json` | Modify | Records the `ui-idle` ready metric the compare reads (TX-21, PD-10, PD-16) |
+| `specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs` | Modify | The `--report` step prints a `ui-idle` run's ready median beside 019.001's baseline ready median (TX-21, PD-16) |
 | `scratch/tx21.md` | Create | The exact TX-21 harness edit, written at T000 before that task runs (PD-10) |
+| `scratch/tx21-run.md` | Create | The TX-21 compare report (PD-16) |
+| `scratch/tx07-before.md` and `scratch/tx07-after.md` | Create | The idle check reports of REQ-012 (PD-21) |
 | `evidence/review.md` | Create | The review rows |
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
@@ -160,21 +163,23 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-001 | TX-01 | Under `--bell` the screen posts an OSC 9 notification naming the count on terminals the lifted file supports, found by `TERM_PROGRAM`, wraps it for tmux and falls back to BEL elsewhere. A read that raises the open count writes one sequence and a second read at the same count writes nothing. | `ct tx_01_` prints at least `1`. It fails today, because no `tx_01_` test exists |
-| REQ-002 | TX-07 | While any send or run is working the marker cycles through the spinner frames of D9 on a 250 ms tick that returns to 1 s when nothing works. | `ct tx_07_` prints at least `1`. It fails today, because no `tx_07_` test exists |
-| REQ-003 | TX-08 | When a read sees a working run become done or failed, the status row shows a transient line naming the bot and the outcome for five seconds, behind any failure line or exit hint. | `ct tx_08_` prints at least `1`. It fails today, because no `tx_08_` test exists |
-| REQ-004 | TX-23 | With stdout not a terminal the screen draws as Mono, the same as `NO_COLOR`, and the frames carry no SGR colour or style sequence, while alternate-screen and cursor sequences stay allowed. | `ct tx_23_` prints at least `1`. It fails today, because no `tx_23_` test exists |
+| REQ-001 | TX-01 | Under `--bell` the screen posts an OSC 9 notification naming the count on terminals the lifted file supports, found by `TERM_PROGRAM`, wraps it for tmux and falls back to BEL elsewhere. A read that raises the open count writes one sequence and a second read at the same count writes nothing. | `ct tx_01_` prints at least `1`. It fails today, because no `tx_01_` test exists. The test shows that a read that raises the open count writes one OSC 9 sequence and a second read at the same count writes nothing |
+| REQ-002 | TX-07 | While any send or run is working the marker cycles through the spinner frames of D9 on a 250 ms tick that returns to the idle tick 019.003 leaves when nothing works (PD-21). | `ct tx_07_` prints at least `1`. It fails today, because no `tx_07_` test exists. The test shows that two frames drawn 250 ms apart with a send out show different markers, and with nothing working the event source ticks at the idle tick |
+| REQ-003 | TX-08 | When a read sees a working run become done or failed, the status row shows a transient line naming the bot and the outcome for five seconds, behind any failure line or exit hint. | `ct tx_08_` prints at least `1`. It fails today, because no `tx_08_` test exists. The test shows that two Activity reads in which one row goes from working to done draw the bot name and done on the status row, and a tick five seconds later draws the working count again |
+| REQ-004 | TX-23 | With stdout not a terminal the screen draws as Mono, the same as `NO_COLOR`, and the frames carry no SGR colour or style sequence, while alternate-screen and cursor sequences stay allowed. | `ct tx_23_` prints at least `1`. It fails today, because no `tx_23_` test exists. The test shows that with stdout not a terminal the screen writes no SGR sequence |
 | REQ-005 | All | The crate gate passes: `cargo test --locked`, `cargo fmt --check` and `cargo clippy -D warnings`, with every full `cargo test` through `suite-lock.sh`. | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 |
 | REQ-006 | All | The manual testing playbook still validates with 58 scenarios and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
-| REQ-007 | TX-01 | The lifted file keeps its MIT or Apache-2.0 notice and `THIRD_PARTY_NOTICES.md` names its source path. | `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1` |
+| REQ-007 | TX-01 | The lifted file keeps its MIT or Apache-2.0 notice and `THIRD_PARTY_NOTICES.md` names its source path. The `$TP` entry also names the pinned commit and points at the Apache-2.0 text in the 008-vault section. | `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1`, and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` |
 | REQ-008 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-009 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
+| REQ-011 | TX-01 | `Cargo.toml` dependencies are unchanged: the adapted port adds no dependency (PD-14). | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
 
 ### P1 - Required (complete OR user-approved deferral)
 
 | ID | Row | Requirement | Acceptance check |
 |----|-----|-------------|------------------|
-| REQ-010 | TX-21 | The 019 harness records the ready metric of the `ui-idle` case and compares a later run's ready metric against that baseline, not a fixed figure. The comparison runs in the 019 harness and is not an assertion in `tests/pty_smoke.rs`. | Set at T000 from the harness (PD-10): a second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median |
+| REQ-010 | TX-21 | The 019 harness records the `ui-idle` ready metric through `cases.json`, and a `measure.mjs --report` step prints a later run's ready median beside 019.001's baseline ready median, not a fixed figure. The compare is a harness report step, not a crate test (PD-10, PD-16). | Set at T000 from the harness, then `node $P/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs --case ui-idle --runs 3 --out $F/scratch --name tx21-run` and `--report` with the same `--out` and `--name` write `$F/scratch/tx21-run.md`, whose `ui-idle` ready row shows the run's median beside the `ui-idle` ready median of `$P/019-performance-audit/001-measure-and-audit/scratch/baseline.md` |
+| REQ-012 | TX-07 | One `ui-idle` run of three after TX-07 shows median CPU and idle wake-ups no higher than a run of three on the `Base:` head before TX-07 plus the noise margin of 019.003's verdict rule, the larger max-minus-min spread of the two sets (PD-21). | `node $P/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs --case ui-idle --runs 3 --out $F/scratch --name tx07-before` on the `Base:` head and the same with `--name tx07-after` after TX-07, each followed by `--report` with the same `--out` and `--name`. `measure.mjs` takes the suite lock around each run itself. Both medians and the margin go under `### Gates` in `implementation-summary.md`, and each after median is at most its before median plus the margin. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -191,7 +196,9 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 - **SC-004**: `THIRD_PARTY_NOTICES.md` names the lifted source path and the lifted file keeps its notice.
 - **SC-005**: One Fable 5.2 medium review records a pass and no open failure.
 - **SC-006**: Strict validation passes and no acceptance row reads `Unmet`.
-- **SC-007**: A second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median.
+- **SC-007**: A `measure.mjs --report` run prints the `ui-idle` ready median beside 019.001's baseline ready median.
+- **SC-008**: `Cargo.toml` is unchanged from the `Base:` sha.
+- **SC-009**: TX-07 adds no idle CPU or idle wake-ups past the noise margin.
 <!-- /ANCHOR:success-criteria -->
 
 ---
@@ -202,11 +209,12 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | Type | Item | Impact | Mitigation |
 |------|------|--------|------------|
 | Dependency | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | The child cannot start, because a shared file with a unit in flight would be written twice | T000 checks each merge sha with `git merge-base --is-ancestor` before the first write |
-| Dependency | 019.003 merged on every shared file this child writes | The child cannot start on that file, because 019.003 and 020 both write the `bots-tui` crate and take each shared file one owner at a time, 019.003 first (PD-1) | A file 019.003's `tasks.md` names waits for 019.003 merged, and a file it does not name is free once 019.003's T002 has listed its files |
-| Dependency | 019.001 merged, for the TX-21 task only | The TX-21 task cannot run, because its edit lives in 019.001's harness case table (PD-10) | The other four rows build first, and T000 writes the exact edit into the TX-21 task once 019.001 has merged |
+| Dependency | 019.003 closed as a whole unit, or 019.002's approval record alone under an escape clause (PD-15) | The child cannot start, because 019.003 and 020 both write the bots-tui crate | T000 runs the PD-15 checks: the whole-unit check, or the approval record with escape A or escape B |
+| Dependency | 019.001 merged, for the TX-07 idle check and the TX-21 task, and 019.003 closed for the TX-21 task | The idle check and the TX-21 task cannot run, because both use 019.001's harness and 019.003 measures with it (PD-16, PD-21) | The other rows build first, and T000 writes the exact edit into the TX-21 task once 019.001 has merged and 019.003 has closed |
 | Risk | A Vibe worker invents a key or a flag | High | No key and no flag is added by this child (D2), the briefs name the exact REQ text, and the row tests hold each behaviour |
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml` diffs `.skilled/crates/bots-tui/design/mockups.md` against `$P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `design/chat-mockups.md` against `$P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`, so both copies change in one commit (PD-11) |
-| Risk | 019.003 holds a shared file | Med | The crate order of D3, and one crate worker slot inside this child |
+| Risk | 019.003 holds a shared file | Med | The whole-unit wait of PD-15, and one crate worker slot inside this child |
+| Risk | A Codex lift pulls in a crate Cargo.toml lacks | High | The adapted port of D8 replaces each import with std, crossterm, ratatui or libc, and REQ-011 checks Cargo.toml is unchanged (PD-14) |
 | Risk | Fable usage runs out | Med | D5: the review stops and is reported. No Opus stand-in |
 <!-- /ANCHOR:risks -->
 
@@ -220,7 +228,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- /ANCHOR:nfr -->
 
 ### Performance
-- **NFR-P01**: TX-07's faster tick runs only while a send or run is working, and the event source returns to 1 s when nothing works.
+- **NFR-P01**: TX-07's faster tick runs only while a send or run is working, and the event source returns to the idle tick when nothing works.
 - **NFR-P02**: N/A: no throughput target.
 
 ### Security

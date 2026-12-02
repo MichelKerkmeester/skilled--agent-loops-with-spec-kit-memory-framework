@@ -126,7 +126,7 @@ The plan unit wrote these docs from the 020 plan and recorded this deviation fro
 |----------|-----|
 | D1: the delta covers the 16 key-changing rows of research.md section 7 and nothing else, and the child opens only on the waits of section 5 of the design sheet | The 16 rows are the ones that change or add a key, so a delta over any other row would bind a key no row changes |
 | D2: it adds no key to the product, and a key-changing child binds only the keys `001-key-map-delta/design/key-map.md` lists for its rows, and only after its last line reads `\| **Approved** \| Met \|` | The approved map of 016.004 stays the one record of what the screen binds, and the operator's approval is the gate every key-changing child waits on |
-| D3: crate order, one crate unit at a time, 019.003 first on the files its `tasks.md` names, then 020.002 to 020.007 in number order | This child writes no crate file, so the order binds it only as a wait, and no file is shared with a unit in flight |
+| D3: crate order, one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order | This child writes no crate file, so the order binds it only as a wait, and no file is shared with a unit in flight |
 | D4: Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file, with cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max` then cli-devin as fallback | The unit brief's executor and cap, so two live workers never write one file |
 | D5: one Fable 5.2 medium review of the delta before the approval handoff and a narrow Fable re-review per fix commit, with no Opus stand-in | The operator's standing order "Only review with fable from here on out", and a usage limit stops the review and is reported rather than falling back to Opus |
 | D6: each changed behaviour has a pty or snapshot test in `.skilled/crates/bots-tui/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios | This child changes no behaviour, so it adds no test and leaves the gate it found |
@@ -142,10 +142,10 @@ The plan unit wrote these docs from the 020 plan and recorded this deviation fro
 |-------|--------|
 | C1, REQ-001: the sorted unique row ids of the delta print the 16 ids in order | Not run. The delta does not exist yet. |
 | C2, REQ-002: every key a row's Target names has a key-table line with its context, its action and label and its row | Not run. It is a hand check at the review. |
-| C3, REQ-003: the four reversed rulings and the three one-meaning cases are listed | Not run. It is a hand check at the review. |
+| C3, REQ-003: the four reversed rulings and the three one-meaning cases are listed, and so is the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for @ at a word start (TX-28) and a backslash before Enter (TX-11) | Not run. It is a hand check at the review. |
 | C4, REQ-004: each new key is checked against the 84 approved rows in the same context, and every clash is left for the operator | Not run. It is a hand check at the review. |
 | C5, REQ-005: a `fable` and `medium` row reads `pass` and no row reads `fail` | Not run. `evidence/review.md` does not exist yet. |
-| C6, REQ-006: the last line of the delta reads `\| **Approved** \| Met \|` and the Q row is in `decision-record.md` | Not run. The operator has not been asked. |
+| C6, REQ-006: the last line of the delta reads `\| **Approved** \| Met \|`, the Q row is in `decision-record.md`, and the approval record's `Struck rows:` line lists each row the operator struck, reading `Struck rows: none` until the operator answers (PD-17) | Not run. The operator has not been asked. |
 | C7, REQ-007: the approval line of the approved map of 016.004 prints `1` | Not run. |
 | C8, REQ-008: `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet` | Not run. Every acceptance row reads `Unmet` today. |
 | The crate gate this child found: `cargo fmt --check` and `cargo clippy -D warnings` | Not run. This child changes no product file, so it leaves the gate it found. |
@@ -165,7 +165,7 @@ Nothing has run, so every row reads Not run. The Measured Behavior section of `s
 3. **REQ-006 writes a file the design sheet's file list does not name.** The Q row goes in `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md`, and section 4 of the design sheet names only the delta, its review and this folder's docs. The row is written where REQ-006 says.
 4. **A clash is left for the operator.** The clash check lists each new key against the 84 approved rows in the same context, and the writer never resolves a clash. A clash found at T002 holds the approval handoff until the operator rules on it.
 5. **Fable usage.** A Fable 5.2 usage limit stops the review and is reported, with no Opus stand-in, so REQ-005 waits.
-6. **No playbook gap is recorded.** This child changes no behaviour, so it adds no manual testing scenario and records no gap for 018.016's sweep (PD-13).
+6. **No playbook gap is recorded.** This child changes no behaviour, so it adds no manual testing scenario and has no gap to record. A playbook gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13).
 <!-- /ANCHOR:limitations -->
 
 ---

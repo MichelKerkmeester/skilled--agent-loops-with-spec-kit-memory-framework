@@ -39,7 +39,7 @@ Shorthand: `$CR` is `.skilled/crates/bots-tui`, `$SK` is `.skilled/skills/system
 ### Definition of Ready
 - [ ] D2 of the phase holds: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight. Checked by `git merge-base --is-ancestor <sha> HEAD` exiting 0 for each unit's merge sha
 - [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`, because TX-02, TX-11, TX-13 and TX-27 change keys (D2)
-- [ ] 019.003 merged on every shared file this child writes, and `002-status-signals` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1)
+- [ ] 019.003 closed as a whole unit, or 019.002's approval record alone under an escape clause of PD-15, and `002-status-signals` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1)
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -64,7 +64,7 @@ Key-driven state and view layers
 ### Key Components
 - **`$CR/src/keys.rs`**: Holds the key table, so the readline keys of TX-02, the modified Enter of TX-11, the stash key of TX-13 and the chip Backspace of TX-27 are bound there and nowhere else
 - **`$CR/src/state.rs`**: Holds the draft, the stash field, the paste chips and the paste-burst insertion the five rows read
-- **`$CR/src/paste_burst.rs`**: The lifted paste-burst module of TX-10, with its Apache-2.0 header and attribution lines (D8)
+- **`$CR/src/paste_burst.rs`**: The lifted paste-burst module of TX-10, an adapted port at the pinned Codex commit (PD-14), with its Apache-2.0 header and attribution lines (D8)
 - **`$CR/src/app.rs`**: Routes a character burst through the lifted paste-burst module (TX-10)
 - **`$CR/src/terminal.rs`**: Pushes the keyboard enhancement flags and pops them on exit (TX-11)
 - **`$CR/src/lib.rs`**: Registers `paste_burst` (TX-10)
@@ -154,6 +154,7 @@ Every brief carries one row and names the file, the edit, the test named after t
 | REQ-009 | `$SK/manual-testing-playbook/` | No test. The validator reads the package | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
 | REQ-010 | `evidence/review.md` | No test. The review rows are read by a count | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-011 | The packet | No test. `validate.sh` reads the packet | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
+| REQ-012 | None | None | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
 
 The whole-gate checks the goal names, run from the repository root:
 
@@ -175,7 +176,7 @@ The whole-gate checks the goal names, run from the repository root:
 |------------|------|--------|-------------------|
 | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | Internal | Red until they merge | A shared file with a unit in flight, so the first write waits |
 | `001-key-map-delta/design/key-map.md` reading approved on its last line | Internal | Red until the operator approves | The four key-changing rows cannot build, because D2 binds only the keys the approved delta lists |
-| 019.003 | Internal | Yellow | It writes the same crate files, so a file its `tasks.md` names waits for it to merge (PD-1) |
+| 019.003 | Internal | Red until it closes, or until an escape clause of PD-15 holds | It and 020 both write the bots-tui crate, so each crate child waits for 019.003 closed as a whole unit, or for 019.002's approval record alone under an escape clause (PD-15) |
 | `002-status-signals` | Internal | Yellow | The crate order runs 020.002 to 020.007 in number order, so this child cannot start (PD-1) |
 | `cargo` with the crate's ratatui and crossterm | Internal | Green | The crate's format check, lint and tests cannot run |
 | The suite lock at `$L` | Internal | Green | No full `cargo test` runs, so the gate cannot pass |
@@ -206,7 +207,7 @@ The whole-gate checks the goal names, run from the repository root:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| Setup | D2 of the phase, the approved key map, 019.003 on shared files and 020.002 merged | Implementation |
+| Setup | D2 of the phase, the approved key map, 019.003 closed whole or released by an escape clause (PD-15) and 020.002 merged | Implementation |
 | Implementation | Setup | Verification |
 | Verification | Implementation | The merge into `system-skilled-bots` |
 | 020.004 `navigation-and-help` | This child merged, because the crate order runs 020.002 to 020.007 in number order (PD-1) | Its own Setup |

@@ -39,7 +39,7 @@ Shorthand: `$CR` is `.skilled/crates/bots-tui`, `$SK` is `.skilled/skills/system
 ### Definition of Ready
 - [ ] D2 of the phase holds: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight. Checked by `git merge-base --is-ancestor <sha> HEAD` exiting 0 for each unit's merge sha
 - [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`, because TX-06, TX-15 and TX-28 change keys (D2)
-- [ ] 019.003 merged on every shared file this child writes, and `006-history-and-search` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1)
+- [ ] 019.003 closed as a whole unit, or 019.002's approval record alone under an escape clause of PD-15, and `006-history-and-search` merged, because the crate order runs 020.002 to 020.007 in number order (PD-1)
 - [ ] The Measured Behavior checks in `spec.md` have been re-run on the merged code and still show the gap
 - [ ] `Base: <sha>` is written in `implementation-summary.md`
 
@@ -64,7 +64,7 @@ Key-driven state and view layers
 ### Key Components
 - **`$CR/src/keys.rs`**: Holds the key table, so the queue key of TX-06, the editor key of TX-15 and the at sign and file list keys of TX-28 are bound there and nowhere else
 - **`$CR/src/state.rs`**: Holds the draft, the queued line, the editor handoff and the file list state the three rows read
-- **`$CR/src/external_editor.rs`**: The lifted external-editor module of TX-15, with its Apache-2.0 header and attribution lines (D8)
+- **`$CR/src/external_editor.rs`**: The TX-15 lift, an adapted port at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` with the replacements of D8 and the temp-file rule of D11 (PD-2, PD-14), keeping its Apache-2.0 header and attribution lines
 - **`$CR/src/data.rs`**: Sends the queued line to the same bot and conversation when the operator's own send returns (TX-06)
 - **`$CR/src/view/panes.rs`**: Draws the dim queued line under the working line and the file list (TX-06, TX-28)
 - **`$CR/src/terminal.rs`**: Suspends the screen around the editor process and resumes it after (TX-15)
@@ -77,7 +77,7 @@ Key-driven state and view layers
 - **`$UG`**: The key table and the typing steps gain the file list keys (TX-28)
 
 ### Data Flow
-A key event reaches `keys.rs`, which resolves it against the context, so `Enter` during a send moves the draft into the queued line in `state.rs` rather than sending it, and `data.rs` sends that line to the same bot and conversation when the operator's own send returns. `Ctrl+G` hands the draft to `external_editor.rs`, which writes it to a temporary file, and `terminal.rs` suspends the screen around the `VISUAL` or `EDITOR` process and resumes it after, so the file's text comes back as the draft and the file is deleted. An `@` at a word start fills the file list state from `git ls-files --cached --others --exclude-standard` run in the directory `bots ui` was started in (PD-9), and `view/panes.rs` draws that list, so `Enter` inserts the chosen relative path as draft text with no file content read. A frame fixture changes only when a row requires it, and then the packet copy changes in the same commit (PD-11).
+A key event reaches `keys.rs`, which resolves it against the context, so `Enter` during a send moves the draft into the queued line in `state.rs` rather than sending it, and `data.rs` sends that line to the same bot and conversation when the operator's own send returns. `Ctrl+G` hands the draft to `external_editor.rs`, which writes it to a temporary file, and `terminal.rs` suspends the screen around the `VISUAL` or `EDITOR` process and resumes it after, so the file's text comes back as the draft and the file is deleted. An `@` at a word start fills the file list state from `git ls-files --cached --others --exclude-standard` run in the directory `bots ui` was started in (PD-9), once each time the list opens and never per key, with stdin closed and a two-second limit, and on the limit or a non-zero exit the list is empty and shows `no files` (PD-19), and `view/panes.rs` draws that list, so `Enter` inserts the chosen relative path as draft text with no file content read. A frame fixture changes only when a row requires it, and then the packet copy changes in the same commit (PD-11).
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -150,6 +150,7 @@ Every brief carries one row and names the file, the edit, the test named after t
 | REQ-007 | `$SK/manual-testing-playbook/` | No test. The validator reads the package | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
 | REQ-008 | `evidence/review.md` | No test. The review rows are read by a count | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-009 | The packet | No test. `validate.sh` reads the packet | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
+| REQ-010 | None | None | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` (PD-14) |
 
 The whole-gate checks the goal names, run from the repository root:
 
@@ -171,7 +172,7 @@ The whole-gate checks the goal names, run from the repository root:
 |------------|------|--------|-------------------|
 | D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged | Internal | Red until they merge | A shared file with a unit in flight, so the first write waits |
 | `001-key-map-delta/design/key-map.md` reading approved on its last line | Internal | Red until the operator approves | The three key-changing rows cannot build, because D2 binds only the keys the approved delta lists |
-| 019.003 | Internal | Yellow | It writes the same crate files, so a file its `tasks.md` names waits for it to merge (PD-1) |
+| 019.003 | Internal | Red until it closes, or until an escape clause of PD-15 holds | It and 020 both write the bots-tui crate, so each crate child waits for 019.003 closed as a whole unit, or for 019.002's approval record alone under an escape clause (PD-15) |
 | `006-history-and-search` | Internal | Yellow | The crate order runs 020.002 to 020.007 in number order, so this child cannot start (PD-1) |
 | `cargo` with the crate's ratatui and crossterm | Internal | Green | The crate's format check, lint and tests cannot run |
 | The suite lock at `$L` | Internal | Green | No full `cargo test` runs, so the gate cannot pass |
@@ -200,7 +201,7 @@ The whole-gate checks the goal names, run from the repository root:
 
 | Phase | Depends On | Blocks |
 |-------|------------|--------|
-| Setup | D2 of the phase, the approved key map, 019.003 on shared files and 020.006 merged | Implementation |
+| Setup | D2 of the phase, the approved key map, 019.003 closed whole or released by an escape clause (PD-15) and 020.006 merged | Implementation |
 | Implementation | Setup | Verification |
 | Verification | Implementation | The merge into `system-skilled-bots` |
 
