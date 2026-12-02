@@ -77,7 +77,7 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/014-trigger-extensions` prints `RESULT: PASSED (5/5 checks)` |
 | Depends on | Done | 018.017 and 018.010 are in the base `c794be3a0e7`, and 018.011 and 018.013 merged into the worktree at `0f586d11c8f` before the tasks they gate |
-| Build | Done | T000 to T009 and Z1 to Z5 are committed. The round two Fable 5.2 medium review of `61ee670d17e` passed, and its three P2 fixes wait on the reviewer's re-check. The suite passes 68 files and 1438 tests, and the playbook validator prints `PASS` with `scenarios=58` and `violations=0` |
+| Build | Done | T000 to T009 and Z1 to Z5 are committed. The round two Fable 5.2 medium review of `61ee670d17e` passed, and the round three re-check of `77c8ca77bdc` passed its three P2 fixes. The suite passes 68 files and 1438 tests, and the playbook validator prints `PASS` with `scenarios=58` and `violations=0` |
 | Acceptance criteria | Met | All eleven rows of `acceptance-criteria.md` read `Met` |
 
 ### Deviations and findings

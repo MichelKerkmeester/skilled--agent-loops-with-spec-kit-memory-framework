@@ -31,6 +31,14 @@ The re-review read `git diff 9bc91c17ddb..61ee670d17e` and returned VERDICT pass
 | Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
 |---|---|---|---|---|---|---|
 | 61ee670d17e | Whole-diff re-review of the round one fixes, with 3 P2 | The row tests, then one test per finding below | Yes | fable | medium | pass |
-| daa0d1e1844 | r2-1 P2: the marker release on a returned enqueue refusal had no test | `WF-17` case `releases the status-entry marker when the enqueue returns a refusal` in `event-intake.vitest.ts` | Yes. Deleting the release on a returned refusal fails it | fable | medium | awaiting re-check |
-| 64e98948f5c | r2-2 P2: a bot left out of the poll for breaking the floor was named nowhere at run time | `WF-17` case `names a bot left out of the poll for breaking the floor, once` in `event-poll-clickup.vitest.ts` | Yes. Reverting `event-poll-clickup.ts` fails it, and so does logging the same bot on every arm | fable | medium | awaiting re-check |
-| d14e402a438 | r2-3 P2: the poll filter's boundary at the cursor had no test | `WF-17` case `skips an entry entered exactly at the cursor` in `event-poll-clickup.vitest.ts` | Yes. The `>=` mutant fails it | fable | medium | awaiting re-check |
+| daa0d1e1844 | r2-1 P2: the marker release on a returned enqueue refusal had no test | `WF-17` case `releases the status-entry marker when the enqueue returns a refusal` in `event-intake.vitest.ts` | Yes. Deleting the release on a returned refusal fails it | fable | medium | pass |
+| 64e98948f5c | r2-2 P2: a bot left out of the poll for breaking the floor was named nowhere at run time | `WF-17` case `names a bot left out of the poll for breaking the floor, once` in `event-poll-clickup.vitest.ts` | Yes. Reverting `event-poll-clickup.ts` fails it, and so does logging the same bot on every arm | fable | medium | pass |
+| d14e402a438 | r2-3 P2: the poll filter's boundary at the cursor had no test | `WF-17` case `skips an entry entered exactly at the cursor` in `event-poll-clickup.vitest.ts` | Yes. The `>=` mutant fails it | fable | medium | pass |
+
+## Round three
+
+The re-check read `git diff 61ee670d17e..77c8ca77bdc`, confirmed the three round two fixes and returned VERDICT pass with 2 new P2 and no P0 or P1. It killed 5 of 6 mutants. The review is `.skilled/skills/.state/openbot-build/review-018-014-r3.md` in the primary checkout. Its first finding is fixed in `7fcf01f1029`, where the left-out test now holds a plain event bot and fails when that bot is named. Its second finding, a test file count and the three round two verdicts above, is fixed in the docs commit that follows.
+
+| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |
+|---|---|---|---|---|---|---|
+| 77c8ca77bdc | Re-check of the round two fixes and the Z4 docs, with 2 P2 | `WF-17` case `names a bot left out of the poll for breaking the floor, once` in `event-poll-clickup.vitest.ts`, now with a plain event bot | Yes. Naming a bot with no cron start as left out fails it | fable | medium | pass |

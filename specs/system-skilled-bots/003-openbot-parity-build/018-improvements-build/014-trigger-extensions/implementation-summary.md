@@ -11,7 +11,7 @@ _memory:
     last_updated_at: "2026-12-02T12:00:00Z"
     last_updated_by: "018-014-orchestrator"
     recent_action: "Closed the unit after the round two review"
-    next_safe_action: "The reviewer re-checks the three round two fixes, then the coordinator merges"
+    next_safe_action: "The coordinator merges the unit and sets the 018 map row"
     blockers: []
     key_files: []
     session_dedup:
@@ -63,7 +63,7 @@ A polling bot resumes from its cursor, the intake reconciles by poll under one k
 | `.skilled/skills/system-deep-loop/runtime/lib/deep-loop/executor-audit.ts` | Modified | The caller namespace admits `SKILLED_BOT_CURSOR` by name |
 | `.skilled/skills/system-skilled-bots/scripts/bot-check.cjs` and one fixture | Modified | The checker accepts several cron starts and reads the floor over them |
 | `.skilled/skills/system-skilled-bots/assets/bot-template.txt` | Modified | The `cursor` key and the three start shapes |
-| `.skilled/skills/system-skilled-bots/runtime/tests/`, sixteen files | Modified | One named test per row, plus one test per review finding |
+| `.skilled/skills/system-skilled-bots/runtime/tests/`, fifteen files | Modified | One named test per row, plus one test per review finding |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `assets/architecture-map.html`, `runtime/lib/README.md`, three feature catalog pages and two mode references | Modified | The surface pages and the map, every `[planned: trigger-extensions]` tag now `[built: trigger-extensions]` |
 | `specs/system-skilled-bots/003-openbot-parity-build/contracts/`, seven files | Modified | The cursor files, the shared key, the install record's `team` and `schedule.expressions`, the new refusals and re-anchored citations |
 <!-- /ANCHOR:what-built -->
