@@ -123,6 +123,8 @@ export interface SlackTransportOptions {
   secretName: string;
   env?: NodeJS.ProcessEnv;
   resolveEnv?: NodeJS.ProcessEnv;
+  /** The Skilled tree a confirmed skill proposal installs into, the one bots skill propose read. Absent means the tree this runtime ships in. */
+  skilledTree?: string;
   secretOptions?: SecretStoreOptions;
   fetch?: FetchLike;
   socket?: SocketFactory;
@@ -539,6 +541,7 @@ export function createSlackTransport(options: SlackTransportOptions): SlackTrans
       answer: ({ itemId, text }) => {
         const result = answerItem({
           checkoutRoot: options.checkoutRoot,
+          skilledTree: options.skilledTree,
           itemId,
           text,
           env: options.env,

@@ -38,7 +38,7 @@ An approved skill proposal does not land as a skill, and the operator has no bou
 |-------|-------|
 | **Level** | 3 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-11-29 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |

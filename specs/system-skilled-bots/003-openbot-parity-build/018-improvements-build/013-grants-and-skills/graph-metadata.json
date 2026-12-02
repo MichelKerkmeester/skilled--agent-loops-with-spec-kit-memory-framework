@@ -18,6 +18,7 @@
       "grants and skills tasks",
       "grants and skills acceptance criteria",
       "grants and skills goal",
+      "013-grants-and-skills operator decisions",
       "grants and skills implementation summary"
     ],
     "key_topics": [
@@ -31,32 +32,32 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation",
-      "summary"
+      "013-grants-and-skills",
+      "operator"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
       ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/skills/system-skilled-bots/runtime/tests/skill-proposal.vitest.ts",
       "specs/system-skilled-bots/003-openbot-parity-build/contracts/records.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/design/records.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md",
+      "evidence/review.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/skills.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-      ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-      ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/model.rs",
-      ".skilled/crates/bots-tui/src/cli.rs"
+      ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts"
     ],
     "entities": [
       {
@@ -90,6 +91,12 @@
         "source": "derived"
       },
       {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/018-improvements-build/013-grants-and-skills/decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
@@ -99,6 +106,18 @@
         "name": "skill-proposal.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/skill-proposal.ts",
+        "source": "derived"
+      },
+      {
+        "name": "state-root.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+        "source": "derived"
+      },
+      {
+        "name": "channel-terminal.ts",
+        "kind": "code",
+        "path": ".skilled/skills/system-skilled-bots/runtime/lib/channel-terminal.ts",
         "source": "derived"
       },
       {
@@ -126,6 +145,18 @@
         "source": "derived"
       },
       {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "skills.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/skills.ts",
@@ -135,48 +166,6 @@
         "name": "answer.ts",
         "kind": "code",
         "path": ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
-        "source": "derived"
-      },
-      {
-        "name": "approval-ladder.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/approval-ladder.ts",
-        "source": "derived"
-      },
-      {
-        "name": "needs-you.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts",
-        "source": "derived"
-      },
-      {
-        "name": "runner.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/runner.ts",
-        "source": "derived"
-      },
-      {
-        "name": "state-root.ts",
-        "kind": "code",
-        "path": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
-        "source": "derived"
-      },
-      {
-        "name": "state.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
-        "name": "model.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/model.rs",
-        "source": "derived"
-      },
-      {
-        "name": "cli.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/cli.rs",
         "source": "derived"
       },
       {
@@ -202,11 +191,23 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "An approved skill proposal does not land as a skill",
     "created_at": "2026-11-29T18:41:07Z",
-    "last_save_at": "2026-11-30T19:03:03.956Z",
+    "last_save_at": "2026-12-02T06:00:48.747Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,15 +216,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:18bf87c123646a0ffb5155fcc6759ab09737547dda6004c86e1ea21d165cfa0f",
+    "source_fingerprint": "sha256:60580408382c63c75e551117867b009c5fdb2b3fa948fd354cbb171df9437249",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "44ec2fe5df112e82eba796d8bfe0e560275913c2d13379236fb929de060a7622",
+      "spec.md": "a43629a59c14c1c916c6f893a1e552f2f4e298e39e5b5671ef82b85cdd5bd9a8",
       "plan.md": "57d7fa9239ca0e17abd9f8450df9e296a0000eb8665c1f6fc607d58eb8bbb96c",
-      "tasks.md": "7cf8a760c7bf840dd6ccf3345f598c9dfee9b06c5d1cfde7e3127d879c6dc115",
-      "implementation-summary.md": "01bd639a4c53e9792e3847693725bc9219ff04a6d15ab104626b89e721497fef"
+      "tasks.md": "7ed44a2f91daf3611de5532418d30de946d0a757999a6ca1c68ba8c75c7e97e9",
+      "decision-record.md": "b93c1b0b624de5f31707b27fddd9ffa1df195ed0edecbcfdc50e6b139535806b",
+      "implementation-summary.md": "0bcb656b3d05767d07f9243dc87737033d973e7389b2f568c976eb0f01436737"
     },
     "last_active_at": null
   }

@@ -6,26 +6,33 @@
 // item, and the item can expire.
 
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { Readable } from 'node:stream';
 import { pathToFileURL } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { classifyAction, clipAction } from '../lib/action-kind.js';
 import { answerItem } from '../lib/answer.js';
+import { decideApproval } from '../lib/approval-ladder.js';
 import { rosterAdd } from '../lib/channel-link.js';
+import { createTerminalTransport } from '../lib/channel-terminal.js';
 import { appendMemoryEntry, botMemoryFile, forgetMemoryEntry, MEMORY_LIMITS, readMemoryFile } from '../lib/memory.js';
-import { itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
+import { checkStandingGrant, itemAwaitingResume, listNeedsYouItems, needsYouExpiry, needsYouState, readNeedsYouItem, validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { requestIdFor } from '../lib/request-record.js';
+import { fatigueQuestion } from '../lib/routine-state.js';
 import { readRunRecord, writeRunRecord } from '../lib/run-record.js';
 import { generationStampFile, newRunId, runBot } from '../lib/runner.js';
 import { proposalFile, writeProposal } from '../lib/skill-proposal.js';
-import { identityStatePaths, needsYouFile } from '../lib/state-root.js';
+import { loadSkills } from '../lib/skills.js';
+import { grantsFolder, identityStatePaths, needsYouFile, readLiveGrant } from '../lib/state-root.js';
 import { botWorld, IDENTITY, runCli } from './runner-support.js';
 import { entries, queueOf, records, writeItem } from './queue-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
+import type { TerminalPrompt } from '../lib/channel-terminal.js';
 import type { AnswerOrigin, AnswerScope, NeedsYouItem } from '../lib/needs-you.js';
 import type { RunRecord } from '../lib/run-record.js';
 import type { BotWorld } from './runner-support.js';
@@ -131,7 +138,7 @@ function completedRecord(runFolder: string, runId: string): RunRecord {
 }
 
 // A world holding one completed run of manual-ok and the skill proposal that run produced.
-function skillProposal(world: BotWorld): { runId: string; actor: string } {
+function skillProposal(world: BotWorld, name = 'report'): { runId: string; actor: string } {
   const runId = newRunId();
   const written = writeRunRecord(world.stateRoot, completedRecord(tempDir('bots-run-'), runId));
   if (!written.ok) throw new Error(written.reason);
@@ -141,7 +148,7 @@ function skillProposal(world: BotWorld): { runId: string; actor: string } {
     checkoutRoot: world.checkoutRoot,
     skilledTree: world.skilledTree,
     runId,
-    name: 'report',
+    name,
     expiryDays: 7,
     env: world.env,
   });
@@ -971,5 +978,428 @@ describe('IO-03 failure notice answer', () => {
     });
     const open = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
     expect(open.ok && needsYouState(open.value)).toBe('open');
+  }, 60_000);
+});
+
+describe('IO-29 a confirmed skill proposal lands as a skill', () => {
+  it('installs the reviewed draft where the loader reads it', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
+    const draft = readFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'));
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(answered).toMatchObject({
+      ok: true,
+      value: { status: 'reviewed', kind: 'skill-proposal', installedSkill: { status: 'installed', name: 'report', path: target } },
+    });
+    expect(readFileSync(target).equals(draft)).toBe(true);
+
+    const loaded = loadSkills({ skilledTree: world.skilledTree, names: ['report'], pins: null });
+    expect(loaded.ok).toBe(true);
+
+    const again = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    if (!again.ok) throw new Error(again.reason);
+    expect(again.value.installedSkill?.status).toBe('unchanged');
+    expect(readFileSync(target).equals(draft)).toBe(true);
+  }, 60_000);
+
+  it('names the installed skill on bots answer, and the same confirm again names it unchanged', () => {
+    const world = botWorld();
+    const { runId } = skillProposal(world);
+    const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
+
+    const answered = runCli(world, ['answer', runId, 'confirm']);
+    expect(answered.status).toBe(0);
+    expect(answered.stdout).toBe(`bots: item ${runId} answered; skill-proposal review recorded\nbots: skill report installed at ${target}\n`);
+    const again = runCli(world, ['answer', runId, 'confirm']);
+    expect(again.status).toBe(0);
+    expect(again.stdout).toBe(`bots: item ${runId} answered; skill-proposal review recorded\nbots: skill report unchanged at ${target}\n`);
+
+    const rejected = skillProposal(world, 'notes');
+    const refused = runCli(world, ['answer', rejected.runId, 'reject']);
+    expect(refused.status).toBe(0);
+    expect(refused.stdout).toBe(`bots: item ${rejected.runId} answered; skill-proposal review recorded\n`);
+
+    // The usage says what a confirm now does, so nobody moves the draft by hand.
+    const usage = runCli(world, ['--help']).stdout;
+    expect(usage).toContain('confirm installs the draft as .skilled/skills/<name>/SKILL.md');
+    expect(usage).not.toContain('yourself');
+  }, 60_000);
+
+  it('installs a chat confirm into the tree the proposal read', async () => {
+    const world = botWorld();
+    const osUser = userInfo().username;
+    const added = rosterAdd(world.stateRoot, IDENTITY, osUser, 'owner');
+    if (!added.ok) throw new Error(added.reason);
+    // The checkout this suite runs from already holds sk-code, so a confirm that reached it would be refused, never written.
+    const { runId } = skillProposal(world, 'sk-code');
+    const listOpen = (): TerminalPrompt[] =>
+      listNeedsYouItems(world.stateRoot, IDENTITY)
+        .items.filter((listing) => listing.state === 'open')
+        .map((listing) => ({ itemId: listing.item.id, botId: listing.item.botId, options: listing.item.options, expiresAt: listing.item.expiresAt, text: listing.item.question }));
+    let printed = '';
+    const terminal = createTerminalTransport({
+      stateRoot: world.stateRoot,
+      identity: IDENTITY,
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      env: world.env,
+      resolveEnv: world.env,
+      osUser,
+      input: Readable.from([]),
+      output: { write: (text: string) => { printed += text; return true; } },
+      listOpen,
+      knownSecrets: () => ({ ok: false, reason: 'unused' }),
+      drainRequest: async () => null,
+    });
+    terminal.refresh();
+    await terminal.handleLine('1');
+
+    expect(printed).not.toContain('skill-exists');
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'sk-code', 'SKILL.md'))).toBe(true);
+    expect(readNeedsYouItem(world.stateRoot, IDENTITY, runId)).toMatchObject({ ok: true, value: { answer: { text: 'confirm' } } });
+  }, 60_000);
+
+  it('passes the resolved tree to the answer call of every chat transport', () => {
+    // Each transport answers a proposal itself, so each forwards the tree bots channel listen resolved.
+    for (const name of ['terminal', 'telegram', 'slack', 'signal', 'whatsapp']) {
+      const source = readFileSync(resolve(import.meta.dirname, '..', 'lib', `channel-${name}.ts`), 'utf8');
+      const call = source.slice(source.indexOf('answerItem({'));
+      expect(call.slice(0, call.indexOf('});')), name).toContain('skilledTree: options.skilledTree,');
+    }
+    const cli = readFileSync(resolve(import.meta.dirname, '..', '..', '..', '..', 'bin', 'bots.cjs'), 'utf8');
+    const listen = cli.slice(cli.indexOf('async function listenVerb('), cli.indexOf('const transport = mod[row.create](context);'));
+    expect(listen.split('skilledTree: io.skilledTree,').length - 1).toBe(3);
+  });
+
+  it('installs nothing on reject', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'reject', env: world.env, surface: 'terminal', actor });
+    if (!answered.ok) throw new Error(answered.reason);
+    expect(answered.value.status).toBe('reviewed');
+    expect(answered.value.installedSkill).toBeUndefined();
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
+  it('refuses an over-budget draft by name and leaves the item open', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), 'x'.repeat(16_385));
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-too-large', detail: 'report is 16385 bytes, over 16384' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(existsSync(proposalFile(world.stateRoot, IDENTITY, runId, 'answer'))).toBe(false);
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
+  it('lets the operator reject an over-budget draft', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), 'x'.repeat(16_385));
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'reject', env: world.env, surface: 'terminal', actor });
+    expect(answered).toMatchObject({ ok: true, value: { status: 'reviewed', kind: 'skill-proposal' } });
+    if (!answered.ok) throw new Error(answered.reason);
+    expect(answered.value.installedSkill).toBeUndefined();
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    if (stored.value.answer === null) throw new Error('expected a stored answer');
+    expect(stored.value.answer.text).toBe('reject');
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
+  it('refuses a failed install and installs when the same confirm is sent again', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const skills = join(world.skilledTree, '.skilled', 'skills');
+    const folder = join(skills, 'report');
+    const target = join(folder, 'SKILL.md');
+    const draft = readFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'));
+
+    // A read-only skills folder, so the install cannot make the skill folder inside it.
+    try {
+      chmodSync(skills, 0o555);
+      // The answer is written before the install runs, so a failed install refuses rather than throwing past the answer.
+      const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+      expect(refused).toMatchObject({ ok: false, reason: 'skill-unwritten' });
+      expect(existsSync(target)).toBe(false);
+    } finally {
+      chmodSync(skills, 0o755);
+    }
+
+    chmodSync(skills, 0o755);
+    const again = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(again).toMatchObject({
+      ok: true,
+      value: { status: 'reviewed', kind: 'skill-proposal', installedSkill: { status: 'installed', name: 'report', path: target } },
+    });
+    expect(existsSync(target)).toBe(true);
+    expect(readFileSync(target).equals(draft)).toBe(true);
+  }, 60_000);
+
+  it('refuses a symlinked skill folder before the answer is written', () => {
+    const world = botWorld();
+    const outside = tempDir('bots-outside-');
+    symlinkSync(outside, join(world.skilledTree, '.skilled', 'skills', 'evil'));
+    const { runId, actor } = skillProposal(world, 'evil');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-target-unsafe', detail: 'evil' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(readdirSync(outside)).toEqual([]);
+  }, 60_000);
+
+  it('refuses a symlinked SKILL.md before the answer is written', () => {
+    const world = botWorld();
+    const outside = tempDir('bots-outside-');
+    const folder = join(world.skilledTree, '.skilled', 'skills', 'report');
+    mkdirSync(folder);
+    symlinkSync(join(outside, 'SKILL.md'), join(folder, 'SKILL.md'));
+    const { runId, actor } = skillProposal(world);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-target-unsafe', detail: 'report' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(readdirSync(outside)).toEqual([]);
+  }, 60_000);
+
+  it('refuses a file where the skill folder belongs before the answer is written', () => {
+    const world = botWorld();
+    writeFileSync(join(world.skilledTree, '.skilled', 'skills', 'report'), 'not a folder');
+    const { runId, actor } = skillProposal(world);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-target-unsafe', detail: 'report' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+  }, 60_000);
+
+  it('refuses to replace an existing skill and leaves the item open for a reject', () => {
+    const world = botWorld();
+    const hub = join(world.skilledTree, '.skilled', 'skills', 'sk-code', 'SKILL.md');
+    mkdirSync(dirname(hub), { recursive: true });
+    writeFileSync(hub, '---\nname: sk-code\ndescription: "The hub."\n---\n\n# sk-code\n');
+    const before = readFileSync(hub);
+    const { runId, actor } = skillProposal(world, 'sk-code');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'skill-exists', detail: 'sk-code' });
+    expect(readFileSync(hub).equals(before)).toBe(true);
+    const open = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!open.ok) throw new Error(open.reason);
+    expect(open.value.answer).toBeNull();
+
+    const rejected = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'reject', env: world.env, surface: 'terminal', actor });
+    expect(rejected).toMatchObject({ ok: true, value: { status: 'reviewed', kind: 'skill-proposal' } });
+    if (!rejected.ok) throw new Error(rejected.reason);
+    expect(rejected.value.installedSkill).toBeUndefined();
+    expect(readFileSync(hub).equals(before)).toBe(true);
+  }, 60_000);
+
+  it('refuses a repeat confirm after the installed skill was edited', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const target = join(world.skilledTree, '.skilled', 'skills', 'report', 'SKILL.md');
+
+    const answered = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    if (!answered.ok) throw new Error(answered.reason);
+    expect(answered.value.installedSkill?.status).toBe('installed');
+
+    writeFileSync(target, '---\nname: report\ndescription: "Edited by the operator."\n---\n');
+    const edited = readFileSync(target);
+
+    const again = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(again).toEqual({ ok: false, reason: 'proposal-stale', detail: 'report' });
+    expect(readFileSync(target).equals(edited)).toBe(true);
+  }, 60_000);
+
+  it('refuses a draft that gained a hidden character after the proposal', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), '---\nname: report\n---\n\ndone \u202E reversed\n');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toEqual({ ok: false, reason: 'proposal-hidden-character', detail: 'U+202E at line 5' });
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+
+  it('refuses a draft that gained a secret after the proposal', () => {
+    const world = botWorld();
+    const { runId, actor } = skillProposal(world);
+    const token = ['ghp', '_', 'A'.repeat(36)].join('');
+    writeFileSync(proposalFile(world.stateRoot, IDENTITY, runId, 'draft'), `---\nname: report\n---\n\nkey ${token}\n`);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, itemId: runId, text: 'confirm', env: world.env, surface: 'terminal', actor });
+    expect(refused).toMatchObject({ ok: false, reason: 'proposal-secret' });
+    if (refused.ok) throw new Error('expected a refusal');
+    expect(refused.detail ?? '').not.toContain(token);
+
+    const stored = readNeedsYouItem(world.stateRoot, IDENTITY, runId);
+    if (!stored.ok) throw new Error(stored.reason);
+    expect(stored.value.answer).toBeNull();
+    expect(existsSync(join(world.skilledTree, '.skilled', 'skills', 'report'))).toBe(false);
+  }, 60_000);
+});
+
+/** One plain question the question gate raised for manual-ok, with no options and its born grant. */
+function questionItem(world: BotWorld, overrides: Partial<NeedsYouItem> = {}): NeedsYouItem {
+  const now = new Date();
+  const id = newRunId(now);
+  const question = overrides.question ?? 'Email the weekly notes to the team?';
+  const kind = classifyAction(question);
+  if (!kind.ok) throw new Error(kind.reason);
+  const item: NeedsYouItem = {
+    id,
+    runId: id,
+    botId: 'manual-ok',
+    identity: IDENTITY,
+    question,
+    options: null,
+    createdAt: now.toISOString(),
+    expiresAt: needsYouExpiry(now, 7),
+    evidence: [],
+    prompt: 'The parked prompt.',
+    specFolder: null,
+    answer: null,
+    resumeRequestId: null,
+    grants: { kind: kind.value, action: clipAction(question), rung: decideApproval({ kind: kind.value }).rung, scope: null, grantedBy: null, grantedAt: null },
+    ...overrides,
+  };
+  const written = writeNeedsYouItem(world.stateRoot, item);
+  if (!written.ok) throw new Error(written.reason);
+  return item;
+}
+
+/** The item as stored, so a refusal can be shown to leave it open. */
+function storedItem(world: BotWorld, itemId: string): NeedsYouItem {
+  const read = readNeedsYouItem(world.stateRoot, IDENTITY, itemId);
+  if (!read.ok) throw new Error(read.reason);
+  return read.value;
+}
+
+describe('IO-31 expiry a standing grant always ends within 24 hours', () => {
+  it('refuses --scope always with no --expires or with 25 hours, and writes nothing', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+
+    const missing = runCli(world, ['answer', item.id, 'approve', '--scope', 'always']);
+    expect(missing.status).toBe(4);
+    expect(missing.stderr.split('\n')[0]).toBe('bots: grant-expiry-required');
+
+    const over = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '25']);
+    expect(over.status).toBe(4);
+    expect(over.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25');
+
+    for (const expires of [0, 1.5, Number.NaN, null]) {
+      const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires });
+      expect(refused, String(expires)).toMatchObject({ ok: false, reason: 'grant-expiry-required' });
+    }
+
+    expect(storedItem(world, item.id).answer).toBeNull();
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+
+    // An item already answered once is refused the same way, so a re-sent answer never skips the expiry.
+    expect(runCli(world, ['answer', item.id, 'approve']).status).toBe(0);
+    const resent = runCli(world, ['answer', item.id, 'approve', '--scope', 'always']);
+    expect(resent.status).toBe(4);
+    expect(resent.stderr.split('\n')[0]).toBe('bots: grant-expiry-required');
+    const resentOver = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '25']);
+    expect(resentOver.status).toBe(4);
+    expect(resentOver.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25');
+  }, 60_000);
+
+  it('approves the item once and gives its bot a grant for the kind that ends after the hours given', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+
+    const given = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '2']);
+    expect(given.status).toBe(0);
+    expect(given.stdout).toMatch(/^bots: grant manual-ok\.send lets manual-ok send without asking until \S+Z\n/);
+    expect(given.stdout).toMatch(/resume request rq-[0-9a-f]{32} enqueued/);
+
+    const stored = storedItem(world, item.id);
+    expect(stored.answer).toMatchObject({ text: 'approve', scope: 'once' });
+    expect(stored.grants).toMatchObject({ kind: 'send', scope: 'once' });
+    const grant = readLiveGrant(world.stateRoot, IDENTITY, 'manual-ok', 'send');
+    if (grant === null) throw new Error('expected a live grant');
+    expect(Date.parse(grant.expiresAt) - Date.parse(grant.grantedAt)).toBe(2 * 3_600_000);
+    expect(grant.grantedBy).toBe(stored.answer?.by);
+    expect(checkStandingGrant(world.stateRoot, IDENTITY, 'manual-ok', 'send').decision.asks).toBe(false);
+  }, 60_000);
+
+  it('refuses a NO given with --scope always, so no denial is stored as a grant', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'no', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+    expect(refused).toMatchObject({ ok: false, reason: 'grant-answer-is-no' });
+    expect(storedItem(world, item.id).answer).toBeNull();
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+  }, 60_000);
+});
+
+describe('IO-31 a standing grant answers only a question the question gate raised', () => {
+  it('refuses --scope always on a review item, the fatigue question and a choice question, and leaves each open', () => {
+    const world = botWorld();
+    const review = proposal(world);
+    const fatigue = questionItem(world, { question: fatigueQuestion(10, null) });
+    const choice = questionItem(world, { options: ['email it', 'hold it'] });
+
+    const cases: Array<[NeedsYouItem, string]> = [
+      [review, 'kind memory-proposal'],
+      [fatigue, 'fatigue'],
+      [choice, 'options'],
+    ];
+    for (const [item, detail] of cases) {
+      const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+      expect(refused, detail).toEqual({ ok: false, reason: 'grant-item-unsupported', detail });
+      expect(storedItem(world, item.id).answer, detail).toBeNull();
+    }
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+  }, 60_000);
+
+  it('refuses --scope always on an item already answered, and writes no grant', () => {
+    const world = botWorld();
+    const item = questionItem(world);
+    expect(runCli(world, ['answer', item.id, 'approve']).status).toBe(0);
+    const before = storedItem(world, item.id);
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+    expect(refused).toEqual({ ok: false, reason: 'grant-item-unsupported', detail: 'answered' });
+    const cli = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '1']);
+    expect(cli.status).toBe(4);
+    expect(cli.stderr.split('\n')[0]).toBe('bots: grant-item-unsupported: answered');
+    expect(storedItem(world, item.id)).toEqual(before);
+    expect(existsSync(grantsFolder(world.stateRoot, IDENTITY))).toBe(false);
+  }, 60_000);
+
+  it('refuses a grant on the kind other before the answer is written', () => {
+    const world = botWorld();
+    const item = questionItem(world, { question: 'Shall I tidy the notes folder?' });
+    expect(item.grants?.kind).toBe('other');
+
+    const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires: 1 });
+    expect(refused).toMatchObject({ ok: false, reason: 'grant-kind-too-wide' });
+    expect(storedItem(world, item.id).answer).toBeNull();
   }, 60_000);
 });

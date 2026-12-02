@@ -1,7 +1,7 @@
 ---
 title: "BOT-029 -- A denied scope records a denial and an unsupported scope is refused"
-description: "This scenario proves that `--scope deny` records a denial on the item's grant, that `--scope always` is refused `grant-scope-unsupported` with exit 2 and leaves the item open, and that a bare `no` records a denial with no scope flag."
-version: 1.0.2.0
+description: "This scenario proves that `--scope deny` records a denial on the item's grant, that `--scope conversation` is refused `grant-scope-unsupported` with exit 2 and leaves the item open, and that a bare `no` records a denial with no scope flag."
+version: 1.0.4.0
 ---
 
 # BOT-029 -- A denied scope records a denial and an unsupported scope is refused
@@ -12,7 +12,7 @@ This document is the execution contract for `BOT-029`. It names the verbs, the r
 
 ## 1. OVERVIEW
 
-The operator parks a question and answers it with `--scope deny`. The resume that answer queues parks a second question, because the bot asks again. The operator answers that one with `--scope always`, which the verb refuses, then with the text `no` and no scope flag. Both items end with a grant whose scope is `deny`, and the refused answer leaves its item open.
+The operator parks a question and answers it with `--scope deny`. The resume that answer queues parks a second question, because the bot asks again. The operator answers that one with `--scope conversation`, which the verb refuses, then with the text `no` and no scope flag. `--scope always` is no longer the unsupported scope, because it now gives a standing grant with `--expires`. Both items end with a grant whose scope is `deny`, and the refused answer leaves its item open.
 
 ### Why This Matters
 
@@ -22,11 +22,11 @@ A denial recorded as an approval is the worst failure this seam can have, becaus
 
 ## 2. SCENARIO CONTRACT
 
-- Objective: Prove `--scope deny` and a bare `no` both record `deny`, and `--scope always` is refused with exit 2 and writes nothing.
+- Objective: Prove `--scope deny` and a bare `no` both record `deny`, and `--scope conversation` is refused with exit 2 and writes nothing.
 - Real user request: `I said no to my bot twice. Show me both refusals were recorded as refusals, and that a scope it does not support is rejected instead of stored.`
 - Prompt: `I said no to my bot twice. Show me both refusals were recorded as refusals, and that a scope it does not support is rejected instead of stored.`
-- Expected execution process: build the world with a bot that asks, park a question, answer it with `--scope deny`, drain the resume so it parks a second question, answer that one with `--scope always`, answer it again with the text `no`, drain the second resume and read the run records.
-- Expected signals: the first answer exits 0 and its grant reads `deny`, the `--scope always` answer exits 2 with `bots: grant-scope-unsupported` and the item stays open, the bare `no` answer exits 0 and its grant reads `deny`, and both run records carry a `request.grant` object whose scope is `deny`.
+- Expected execution process: build the world with a bot that asks, park a question, answer it with `--scope deny`, drain the resume so it parks a second question, answer that one with `--scope conversation`, answer it again with the text `no`, drain the second resume and read the run records.
+- Expected signals: the first answer exits 0 and its grant reads `deny`, the `--scope conversation` answer exits 2 with `bots: grant-scope-unsupported` and the item stays open, the bare `no` answer exits 0 and its grant reads `deny`, and both run records carry a `request.grant` object whose scope is `deny`.
 - Desired user-visible outcome: the operator sees two denials recorded as denials and one unsupported scope rejected without a write.
 - Pass/fail: PASS if both denials read `deny` on the item and on the run record, and the unsupported scope exits 2 with the item still open. FAIL if any denial reads `once`, the unsupported scope exits 0 or the item closes on the refused answer.
 
@@ -75,7 +75,7 @@ item
 pbots drain; echo "exit=$?"
 ITEM2="$(ls -tr "$W"/state/*/needs-you | tail -1 | sed 's/\.json$//')" && echo "item2: $ITEM2"
 # 6. Turn 4: ask for a scope the verb does not support.
-pbots answer "$ITEM2" "ship now" --scope always; echo "exit=$?"
+pbots answer "$ITEM2" "ship now" --scope conversation; echo "exit=$?"
 item
 # 7. Turn 5: answer the same item with a bare no.
 pbots answer "$ITEM2" "no"; echo "exit=$?"
@@ -144,7 +144,7 @@ The park line with its exit, the `item` dumps after turns 2, 4 and 5, the refusa
 
 1. `bots: unknown option: --scope`: phase 001 has not landed. Read the answer verb's option table in `.skilled/bin/bots.cjs`.
 2. The denial reads `once`: the NO rule is not applied. Read the scope decision in `answerItem` and the four accepted words `deny`, `no`, `n` and `reject`.
-3. `--scope always` exits 0: the unsupported-scope refusal is missing. Read the `grant-scope-unsupported` row in `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` section 3.1.
+3. `--scope conversation` exits 0: the unsupported-scope refusal is missing. Read the `grant-scope-unsupported` row in `specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md` section 3.1.
 4. The refused answer closed the item: the refusal runs after the write. Read the order in `specs/system-skilled-bots/003-openbot-parity-build/contracts/answer-seam.md` and move the check before the item write.
 5. `request.grant` reads `null` on a resumed run: the grant is stamped on the request after the review seam. Read the resume stamp in `answer.ts`.
 
@@ -168,7 +168,7 @@ The park line with its exit, the `item` dumps after turns 2, 4 and 5, the refusa
 | `.skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts` | Writes and lists the item |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:162]. The unsupported-scope refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:163]. The refusal row with its exit code is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:68].
+The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:162]. The unsupported-scope refusal is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md:163]. The refusal row with its exit code is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:67].
 
 ---
 

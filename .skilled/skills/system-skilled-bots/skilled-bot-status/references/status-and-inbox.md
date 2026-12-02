@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.8.0
+version: 1.0.9.0
 ---
 
 # Bot Status and Inbox
@@ -40,7 +40,7 @@ Give the status mode the four read verbs and the flags that change what they sho
 | `bots status --json` | The same rows as JSON, with a top-level `listeners` array and a last top-level `quarantined` array | Yes |
 | `bots inbox` | Open and expired needs-you items | Yes |
 | `bots inbox --json` | Open and expired needs-you items as one JSON document | Yes |
-| `bots inbox --all` | Also the answered items, with who answered and the scope | Yes, read only |
+| `bots inbox --all` | Also the answered items, with who answered and the scope, and ` grant <grant-id>` after the scope when a standing grant answered the item | Yes, read only |
 | `bots status --rebuild` | Rebuilds the index from the run records first | No: it writes, so name it for the operator |
 | `bots status --all` | Also shows identities hidden with `--unregister` | Yes, read only |
 | `bots activity` | What every bot is doing in seven groups (needs you, working, scheduled, done, stopped, failed and recurring), from the status index brought up to date on read, live leases, queued requests and installed schedules | Yes |

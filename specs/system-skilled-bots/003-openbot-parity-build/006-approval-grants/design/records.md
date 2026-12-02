@@ -166,7 +166,7 @@ A bot that knows what kind of action it is asking about may say so on one line o
 - The line starts at the beginning of a line after a trim, the same rule the decision marker follows. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:432]
 - `<kind>` is one of the seven action kinds, `other` included. `other` sits last in the order, so a declaration of `other` can never lower a kind and is a harmless floor: `[ACTION: other]` on a question that names a delete records `delete`.
 - The line may appear anywhere in the question text the child printed after `[NEEDS-DECISION] `. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/dispatch.ts:42]
-- Two lines: the first wins and the second is ignored.
+- Two or more lines: every one is checked and the strictest declared kind wins (018.013, see its ADR-001 Declarations row). The rule changed with grants: before 018.013 the first line won and the rest were ignored.
 - A `<kind>` outside the seven refuses the run `action-kind-invalid` and no item is written.
 
 ### 5.2 The floor rule
@@ -184,7 +184,7 @@ The word lists in `fixtures/action-kinds.json` are matched by four rules, and th
 1. **Lower case.** The question is lower-cased before the scan, so `Delete` and `delete` are one word.
 2. **Whole word.** A word matches only when it stands alone, bounded by a non-letter on each side. `buy` does not match inside `buyer`, and `post` does not match inside `postpone`. A hyphen, a space, a digit, a quote and the start or end of the text all count as a boundary.
 3. **A phrase is matched as a phrase.** An entry holding a space, such as `api key`, `grant access` or `go live`, matches only when its words appear in that order with one space or one hyphen between them. `api  key` with two spaces does not match.
-4. **The declaration tokens are removed before the scan.** Every `[ACTION: <kind>]` line is cut out of the text first, so a declaration's own words never feed the word lists. `[ACTION: send] [ACTION: pay] Notify the buyer` therefore scans as `Notify the buyer`, which matches `notify` for `send` and nothing for `pay`, and the first declaration wins, so the row reads `send`. Without rule 4 the second token's `pay` would win, and without rule 2 the `buy` inside `buyer` would too.
+4. **The declaration tokens are removed before the scan.** Every `[ACTION: <kind>]` line is cut out of the text first, so a declaration's own words never feed the word lists. `[ACTION: send] [ACTION: pay] Notify the buyer` therefore scans as `Notify the buyer`, which matches `notify` for `send` and nothing for `pay`. The strictest declaration wins (018.013, see its ADR-001 Declarations row), and `pay` is earlier in the order than the `send` the words name, so the row reads `pay`. Rule 4 keeps the token words out of the scan, so the words alone read `send` and only the declaration raises the row, and without rule 2 the `buy` inside `buyer` would read as `pay` from the words.
 
 The scan then tests the six kinds in `classifyAction`'s order and returns the first that matches, so the strictest kind wins and the order decides a tie. `other` is the result when nothing matches.
 

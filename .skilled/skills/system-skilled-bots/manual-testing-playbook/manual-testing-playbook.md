@@ -1,7 +1,7 @@
 ---
 title: "system-skilled-bots: Manual Testing Playbook"
 description: "Operator index for system-skilled-bots: hub routing across its four bot modes, and runtime scenarios that author, run, queue, isolate, deliver, schedule, report, converse, remember, link a channel and drive the terminal screen on throwaway bots."
-version: 1.3.10.0
+version: 1.3.11.0
 ---
 
 # system-skilled-bots: Manual Testing Playbook
@@ -512,7 +512,7 @@ Verify a denied scope records a denial and an unsupported scope is refused.
 #### Scenario Contract
 Prompt: `I said no to my bot twice. Show me both refusals were recorded as refusals, and that a scope it does not support is rejected instead of stored.`
 
-Expected signals: the first answer exits 0 and its grant reads `deny`, the `--scope always` answer exits 2 with `bots: grant-scope-unsupported` and the item stays open, the bare `no` answer exits 0 and its grant reads `deny`, and both run records carry a `request.grant` object whose scope is `deny`.
+Expected signals: the first answer exits 0 and its grant reads `deny`, the `--scope conversation` answer exits 2 with `bots: grant-scope-unsupported` and the item stays open, the bare `no` answer exits 0 and its grant reads `deny`, and both run records carry a `request.grant` object whose scope is `deny`.
 
 #### Test Execution
 > **Feature File:** [BOT-029](conversations/scope-deny-and-unsupported.md)

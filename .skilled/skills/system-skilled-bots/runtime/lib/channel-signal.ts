@@ -101,6 +101,8 @@ export interface SignalTransportOptions {
   secretName: string;
   env?: NodeJS.ProcessEnv;
   resolveEnv?: NodeJS.ProcessEnv;
+  /** The Skilled tree a confirmed skill proposal installs into, the one bots skill propose read. Absent means the tree this runtime ships in. */
+  skilledTree?: string;
   secretOptions?: SecretStoreOptions;
   fetch?: typeof globalThis.fetch;
   sleep?: (ms: number) => Promise<void>;
@@ -286,6 +288,7 @@ export function createSignalTransport(options: SignalTransportOptions): SignalTr
   const answerAs = (actor: string): ChannelAnswerFn => (input) => {
     const result = answerItem({
       checkoutRoot: options.checkoutRoot,
+      skilledTree: options.skilledTree,
       itemId: input.itemId,
       text: input.text,
       env: options.env,

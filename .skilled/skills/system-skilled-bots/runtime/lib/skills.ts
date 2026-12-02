@@ -105,6 +105,21 @@ export function parseSkillList(raw: unknown): Result<string[]> {
 // ───────────────────────────────────────────────────────────────────
 
 /**
+ * The one per-skill byte rule, shared by the loader and the proposal installer
+ * so both refuse the same body with the same words.
+ *
+ * @param name - The skill the body belongs to, named in the refusal.
+ * @param bytes - The byte count of the body.
+ * @returns Null when the body fits, or `skill-too-large`.
+ */
+export function checkSkillSize(name: string, bytes: number): Result<null> {
+  if (bytes > SKILL_MAX_BYTES) {
+    return { ok: false, reason: 'skill-too-large', detail: `${name} is ${bytes} bytes, over ${SKILL_MAX_BYTES}` };
+  }
+  return { ok: true, value: null };
+}
+
+/**
  * Read every named body once, in list order, and stop at the first refusal so
  * no run starts with a partial list. The order is fixed: the read, the per
  * skill cap, the list cap, then the pin, so a refusal names the first rule the
@@ -130,9 +145,8 @@ export function loadSkills(input: {
       if (code === 'ENOENT' || code === 'ENOTDIR') return { ok: false, reason: 'skill-unknown', detail: name };
       return { ok: false, reason: 'skill-unreadable', detail: `${name} (${code ?? 'unknown error'})` };
     }
-    if (bytes.length > SKILL_MAX_BYTES) {
-      return { ok: false, reason: 'skill-too-large', detail: `${name} is ${bytes.length} bytes, over ${SKILL_MAX_BYTES}` };
-    }
+    const size = checkSkillSize(name, bytes.length);
+    if (!size.ok) return size;
     total += bytes.length;
     if (total > SKILLS_TOTAL_MAX_BYTES) {
       return {

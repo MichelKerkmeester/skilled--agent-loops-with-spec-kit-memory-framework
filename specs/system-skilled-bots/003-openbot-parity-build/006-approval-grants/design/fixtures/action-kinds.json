@@ -84,10 +84,10 @@
       "expected": "action-kind-invalid"
     },
     {
-      "name": "two declarations, the first wins",
+      "name": "two declarations, the strictest wins",
       "question": "[ACTION: send] [ACTION: pay] Notify the buyer",
-      "declared": "send",
-      "expected": "send"
+      "declared": "pay",
+      "expected": "pay"
     }
   ]
 }

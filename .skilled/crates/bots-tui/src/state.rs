@@ -24,6 +24,11 @@ use crate::view::overlay::ListLayout;
 /// Milliseconds since the Unix epoch, UTC.
 pub type EpochMs = i64;
 
+/// How many hours a standing grant the prompt offers lasts. The runtime refuses a grant longer
+/// than 24 hours, and the prompt asks for the shortest one, so a grant outlives the operator's
+/// intent by as little as it can.
+pub const GRANT_HOURS: u32 = 1;
+
 /// An inbox item's id, the selection key and the only target an answer carries.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Deserialize)]
 #[serde(transparent)]
@@ -164,6 +169,9 @@ pub struct OverlayView {
     pub cursor: Option<usize>,
     /// The first content line the prompt's view shows.
     pub top: usize,
+    /// Whether the grant row's confirm line is open, so `Enter` sends the standing approval it
+    /// names and `Esc` goes back to the list.
+    pub confirm: bool,
 }
 
 /// Where the overlay is in the answer flow.
@@ -645,13 +653,15 @@ pub enum Effect {
     Suspend,
 }
 
-/// The two scopes the screen writes.
+/// The three scopes the screen writes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scope {
     /// `--scope once`.
     Once,
     /// `--scope deny`.
     Deny,
+    /// `--scope always --expires <hours>`, the standing grant the prompt's grant row sends.
+    Always(u32),
 }
 
 /// The five operator verbs the command menu sends through the write worker, each on one bot.
@@ -1106,6 +1116,11 @@ fn seed_history(state: &mut State) {
     state.chat_view.history_index = None;
 }
 
+/// When a standing grant given now would end, `GRANT_HOURS` from the tick time.
+pub fn grant_expiry(now: EpochMs) -> EpochMs {
+    now.saturating_add(i64::from(GRANT_HOURS).saturating_mul(3_600_000))
+}
+
 /// Stores one write's reply and marks the answered row.
 pub fn on_answered(
     state: &mut State,
@@ -1132,6 +1147,7 @@ pub fn on_answered(
             }
             let word = match scope {
                 Scope::Deny => Outcome::Denied,
+                Scope::Always(_) => Outcome::Approved,
                 Scope::Once if text == "approve" => Outcome::Approved,
                 Scope::Once => Outcome::Answered,
             };
@@ -1286,11 +1302,15 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
             || (chat && state.chat_view.sending.is_some()),
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
-        confirming: palette_open
+        // The menu and the prompt never hold the keys at once, so one fact serves both confirm lines.
+        confirming: (palette_open
             && state
                 .palette
                 .as_ref()
-                .is_some_and(|palette| palette.confirm.is_some()),
+                .is_some_and(|palette| palette.confirm.is_some()))
+            || (state.overlay_view.confirm
+                && overlay
+                    .is_some_and(|open| matches!(open.phase, Phase::Idle | Phase::Refused(_)))),
     }
 }
 
@@ -1509,7 +1529,11 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
             typing: true,
             ..Cond::default()
         };
-        let labels = help_labels(&[Context::Overlay], &[list, options, typing])
+        let granting = Cond {
+            confirming: true,
+            ..Cond::default()
+        };
+        let labels = help_labels(&[Context::Overlay], &[list, options, typing, granting])
             .into_iter()
             .filter(|label| !exits.contains(label))
             .collect();
@@ -1646,7 +1670,9 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::Deny
         | Action::ApproveOnce
         | Action::Pick(_)
-        | Action::PickRow => on_overlay_action(state, action),
+        | Action::PickRow
+        | Action::GrantConfirm
+        | Action::GrantBack => on_overlay_action(state, action),
         Action::Refresh | Action::Drill => on_drill_action(state, action),
         Action::ChatPick
         | Action::ChatChoose
@@ -2852,6 +2878,8 @@ fn routine_line(index: usize) -> usize {
 pub enum ListRow {
     /// Approve the decision once.
     Approve,
+    /// Approve the decision and stop asking for its kind from its bot until the grant ends.
+    Grant,
     /// The option at this index of the captured options.
     Choice(usize),
     /// Deny the item.
@@ -2863,6 +2891,25 @@ pub enum ListRow {
 /// The prompt's rows in the order the list draws them.
 pub fn list_rows(overlay: &Overlay) -> Vec<ListRow> {
     if overlay.options.is_empty() {
+        // The grant row is offered only on a decision item that carries a grant, and never beside
+        // a typed answer, because a typed line always sends once. An item the runtime raised
+        // itself carries a kind, and no grant answers one. The fallback kind other covers every
+        // question the word lists cannot place, so no grant names it.
+        if overlay.item.kind.is_none()
+            && overlay
+                .item
+                .grants
+                .as_ref()
+                .is_some_and(|grant| grant.kind != "other")
+            && overlay.phase != Phase::Typing
+        {
+            return vec![
+                ListRow::Approve,
+                ListRow::Grant,
+                ListRow::Deny,
+                ListRow::Type,
+            ];
+        }
         return vec![ListRow::Approve, ListRow::Deny, ListRow::Type];
     }
     let mut rows: Vec<ListRow> = (0..overlay.options.len()).map(ListRow::Choice).collect();
@@ -2871,10 +2918,23 @@ pub fn list_rows(overlay: &Overlay) -> Vec<ListRow> {
     rows
 }
 
-/// The text one row draws.
-pub fn row_label(overlay: &Overlay, row: ListRow) -> String {
+/// The text one row draws. The grant row names the end of the grant it would give, from the tick time.
+pub fn row_label(overlay: &Overlay, row: ListRow, now: EpochMs) -> String {
     match row {
         ListRow::Approve => "Approve once".to_string(),
+        ListRow::Grant => {
+            let kind = overlay
+                .item
+                .grants
+                .as_ref()
+                .map_or("", |grant| grant.kind.as_str());
+            format!(
+                "Approve and stop asking for {} from {} until {}",
+                crate::theme::printable(kind),
+                crate::theme::printable(&overlay.item.bot_id),
+                crate::model::until_label(now, grant_expiry(now))
+            )
+        }
         ListRow::Choice(index) => crate::theme::printable(&overlay.options[index]),
         ListRow::Deny => "Deny".to_string(),
         ListRow::Type => "Type an answer\u{2026}".to_string(),
@@ -2935,18 +2995,24 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             let id = overlay.item_id.clone();
             let answerable = matches!(overlay.phase, Phase::Idle | Phase::Refused(_))
                 && !state.pending_answers.contains(&id);
+            // While the confirm line is open the list keys rest, so only Enter and Esc act.
+            let listing = answerable && !state.overlay_view.confirm;
             let typing_before = overlay.phase == Phase::Typing;
             let mut answer: Option<(String, Scope)> = None;
             match action {
-                Action::Deny if answerable => answer = Some(("deny".to_string(), Scope::Deny)),
-                Action::ApproveOnce if answerable && overlay.options.is_empty() => {
+                Action::Deny if listing => answer = Some(("deny".to_string(), Scope::Deny)),
+                Action::ApproveOnce if listing && overlay.options.is_empty() => {
                     answer = Some(("approve".to_string(), Scope::Once));
                 }
-                Action::Pick(k) if answerable => {
+                Action::Pick(k) if listing => {
                     if let Some(index) = usize::from(k).checked_sub(1) {
                         let layout = crate::view::overlay::layout(state, &overlay);
                         if row_shown(&layout, index, state.overlay_view.top) {
-                            answer = pick_row(&mut overlay, index);
+                            if list_rows(&overlay).get(index) == Some(&ListRow::Grant) {
+                                open_grant_confirm(state, &overlay, index);
+                            } else {
+                                answer = pick_row(&mut overlay, index);
+                            }
                         } else if index < layout.rows.len() {
                             // A digit on a row out of view moves the cursor there and sends nothing.
                             state.overlay_view.cursor = Some(index);
@@ -2954,18 +3020,46 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         }
                     }
                 }
-                Action::PickRow if answerable => {
+                Action::PickRow if listing => {
                     if let Some(index) = state.overlay_view.cursor {
                         let layout = crate::view::overlay::layout(state, &overlay);
                         if row_shown(&layout, index, state.overlay_view.top) {
-                            answer = pick_row(&mut overlay, index);
+                            if list_rows(&overlay).get(index) == Some(&ListRow::Grant) {
+                                open_grant_confirm(state, &overlay, index);
+                            } else {
+                                answer = pick_row(&mut overlay, index);
+                            }
                         } else {
                             // Enter on a row out of view pages toward it and sends nothing.
                             move_toward_shown(state, &layout, index);
                         }
                     }
                 }
-                Action::MoveDown if answerable => {
+                Action::GrantConfirm if answerable && state.overlay_view.confirm => {
+                    let layout = crate::view::overlay::layout(state, &overlay);
+                    if let Some(range) = layout.confirm {
+                        if range_shown(&layout, range, state.overlay_view.top) {
+                            state.overlay_view.confirm = false;
+                            answer = Some(("approve".to_string(), Scope::Always(GRANT_HOURS)));
+                        } else {
+                            // Enter on a confirm line out of view pages toward it and sends nothing.
+                            move_range_toward_shown(state, &layout, range);
+                        }
+                    }
+                }
+                Action::GrantBack if state.overlay_view.confirm => {
+                    // Going back writes nothing and leaves the cursor on the row that opened the line.
+                    state.overlay_view.confirm = false;
+                    if let Some(index) = list_rows(&overlay)
+                        .iter()
+                        .position(|row| *row == ListRow::Grant)
+                    {
+                        state.overlay_view.cursor = Some(index);
+                        let layout = crate::view::overlay::layout(state, &overlay);
+                        reveal_row(state, &layout, index);
+                    }
+                }
+                Action::MoveDown if listing => {
                     let last = list_rows(&overlay).len().saturating_sub(1);
                     state.overlay_view.cursor = Some(match state.overlay_view.cursor {
                         None => 0,
@@ -2976,7 +3070,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         reveal_row(state, &layout, index);
                     }
                 }
-                Action::MoveUp if answerable => {
+                Action::MoveUp if listing => {
                     let last = list_rows(&overlay).len().saturating_sub(1);
                     state.overlay_view.cursor = Some(match state.overlay_view.cursor {
                         None => last,
@@ -2995,7 +3089,10 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                     let layout = crate::view::overlay::layout(state, &overlay);
                     page_view(state, &layout, false);
                 }
-                Action::EnterText if matches!(overlay.phase, Phase::Idle | Phase::Refused(_)) => {
+                Action::EnterText
+                    if matches!(overlay.phase, Phase::Idle | Phase::Refused(_))
+                        && !state.overlay_view.confirm =>
+                {
                     // The buffer is kept, so a refused line comes back to be edited.
                     overlay.phase = Phase::Typing;
                 }
@@ -3061,6 +3158,8 @@ fn pick_row(overlay: &mut Overlay, index: usize) -> Option<(String, Scope)> {
     let row = *list_rows(overlay).get(index)?;
     match row {
         ListRow::Approve => Some(("approve".to_string(), Scope::Once)),
+        // The grant row opens its confirm line in the caller, so a pick here sends nothing.
+        ListRow::Grant => None,
         ListRow::Choice(at) => overlay
             .options
             .get(at)
@@ -3086,9 +3185,17 @@ fn max_top(layout: &ListLayout) -> usize {
 ///
 /// A row taller than the view counts as shown once its last line is the view's last line.
 fn row_shown(layout: &ListLayout, index: usize, top: usize) -> bool {
-    let Some(&(start, end)) = layout.rows.get(index) else {
-        return false;
-    };
+    layout
+        .rows
+        .get(index)
+        .is_some_and(|&range| range_shown(layout, range, top))
+}
+
+/// Whether the whole of one line range is in the view.
+///
+/// A range taller than the view counts as shown once its last line is the view's last line.
+fn range_shown(layout: &ListLayout, range: (usize, usize), top: usize) -> bool {
+    let (start, end) = range;
     let top = top.min(max_top(layout));
     let room = layout.room;
     if end.saturating_sub(start) > room {
@@ -3115,11 +3222,42 @@ fn reveal_row(state: &mut State, layout: &ListLayout, index: usize) {
     state.overlay_view.top = next.min(max_top(layout));
 }
 
-/// Moves the view toward the place where one list row is shown, by no more than a screen.
-fn move_toward_shown(state: &mut State, layout: &ListLayout, index: usize) {
-    let Some(&(start, end)) = layout.rows.get(index) else {
+/// Opens the grant row's confirm line and moves the view the least it takes to show the row and
+/// the whole line. Where both do not fit, the confirm line comes into view from its first line.
+fn open_grant_confirm(state: &mut State, overlay: &Overlay, index: usize) {
+    state.overlay_view.confirm = true;
+    state.overlay_view.cursor = Some(index);
+    let layout = crate::view::overlay::layout(state, overlay);
+    let (Some(&(row_start, _)), Some((start, end))) = (layout.rows.get(index), layout.confirm)
+    else {
         return;
     };
+    let room = layout.room;
+    let top = state.overlay_view.top.min(max_top(&layout));
+    let next = if end.saturating_sub(row_start) <= room {
+        if row_start < top {
+            row_start
+        } else if end > top.saturating_add(room) {
+            end.saturating_sub(room)
+        } else {
+            top
+        }
+    } else {
+        start
+    };
+    state.overlay_view.top = next.min(max_top(&layout));
+}
+
+/// Moves the view toward the place where one list row is shown, by no more than a screen.
+fn move_toward_shown(state: &mut State, layout: &ListLayout, index: usize) {
+    if let Some(&range) = layout.rows.get(index) {
+        move_range_toward_shown(state, layout, range);
+    }
+}
+
+/// Moves the view toward the place where one line range is shown, by no more than a screen.
+fn move_range_toward_shown(state: &mut State, layout: &ListLayout, range: (usize, usize)) {
+    let (start, end) = range;
     let room = layout.room;
     let top = state.overlay_view.top.min(max_top(layout));
     let target = if end.saturating_sub(start) > room || start >= top {
@@ -3172,6 +3310,7 @@ pub fn reconcile_overlay(state: &mut State) {
         if !listed {
             // The item is kept as it stood, because the gone panel draws it.
             overlay.phase = Phase::Gone;
+            state.overlay_view.confirm = false;
         }
     }
     state.overlay = Some(overlay);
@@ -4527,6 +4666,13 @@ mod tests {
         assert_eq!(state.status.rows.rows.len(), 4);
         assert_eq!(state.activity.rows.len(), 2);
     }
+
+    /// A standing grant given now ends one hour later, the shortest grant the runtime accepts.
+    #[test]
+    fn ui_30_grant_expiry_is_one_hour_after_now() {
+        assert_eq!(GRANT_HOURS, 1);
+        assert_eq!(grant_expiry(1_795_641_244_000), 1_795_644_844_000);
+    }
 }
 
 #[cfg(test)]
@@ -5415,6 +5561,218 @@ mod on_overlay_action {
         state.inbox.rows = vec![item("i1", ItemState::Open, &[])];
         update(&mut state, Msg::Key(Key::Enter));
         assert!(state.overlay.is_none());
+    }
+
+    /// The clock every grant test reads, so the grant row names a fixed end.
+    const GRANT_NOW: i64 = 1_795_641_244_000;
+
+    /// The id the grant item carries, so a test can open it by name.
+    const GRANT_ID: &str = "20261125T211204Z-7c1e9a40";
+
+    /// The decision item that carries a grant, the one shape the grant row is offered on.
+    fn grant_item() -> InboxItem {
+        InboxItem {
+            id: ItemId(GRANT_ID.to_string()),
+            bot_id: "hello".to_string(),
+            question: "Ship the release?".to_string(),
+            state: ItemState::Open,
+            grants: Some(crate::model::Grant {
+                kind: "send".to_string(),
+                rung: "kind".to_string(),
+            }),
+            ..InboxItem::default()
+        }
+    }
+
+    /// A state at the given size with the grant item listed and opened, so keys resolve against the overlay.
+    fn grant_state(cols: u16, rows: u16) -> State {
+        let mut state = State {
+            size: Size { cols, rows },
+            now: GRANT_NOW,
+            active_tab: Tab::Inbox,
+            ..State::default()
+        };
+        state.inbox.rows = vec![grant_item()];
+        state.inbox_view.selected = Some(ItemId(GRANT_ID.to_string()));
+        update(&mut state, Msg::Key(Key::Enter));
+        state
+    }
+
+    /// A decision item that carries a grant lists the grant as row two, and no other shape does.
+    /// An item the runtime raised itself carries a kind, so it lists no grant row.
+    #[test]
+    fn ui_30_a_decision_item_with_a_grant_lists_the_grant_as_row_two() {
+        let state = grant_state(80, 24);
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        assert_eq!(
+            list_rows(overlay),
+            vec![
+                ListRow::Approve,
+                ListRow::Grant,
+                ListRow::Deny,
+                ListRow::Type
+            ]
+        );
+        assert_eq!(
+            row_label(overlay, ListRow::Grant, GRANT_NOW),
+            "Approve and stop asking for send from hello until 22:14 UTC"
+        );
+
+        let mut bare = overlay.clone();
+        bare.item.grants = None;
+        assert_eq!(
+            list_rows(&bare),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+
+        let mut other = overlay.clone();
+        let grant = other
+            .item
+            .grants
+            .as_mut()
+            .expect("the item carries a grant");
+        grant.kind = "other".to_string();
+        assert_eq!(
+            list_rows(&other),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+
+        let mut choice = overlay.clone();
+        choice.options = vec!["email".to_string(), "chat".to_string()];
+        assert_eq!(
+            list_rows(&choice),
+            vec![
+                ListRow::Choice(0),
+                ListRow::Choice(1),
+                ListRow::Deny,
+                ListRow::Type
+            ]
+        );
+
+        let mut typing = overlay.clone();
+        typing.phase = Phase::Typing;
+        assert_eq!(
+            list_rows(&typing),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+
+        let mut failure = overlay.clone();
+        failure.item.kind = Some("failure-notice".to_string());
+        assert_eq!(
+            list_rows(&failure),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+
+        let mut proposal = overlay.clone();
+        proposal.item.kind = Some("memory-proposal".to_string());
+        assert_eq!(
+            list_rows(&proposal),
+            vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+    }
+
+    /// A digit or Enter on the grant row opens its confirm line and sends nothing.
+    #[test]
+    fn ui_30_picking_the_grant_row_opens_the_confirm_line_and_sends_nothing() {
+        let mut state = grant_state(80, 24);
+
+        let effects = update(&mut state, Msg::Key(Key::Char('2')));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(state.overlay_view.confirm);
+        assert_eq!(state.overlay_view.cursor, Some(1));
+        assert_eq!(phase_of(&state), Some(Phase::Idle));
+        assert!(cond(&state).confirming);
+
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(
+            effects,
+            vec![Effect::Answer {
+                id: ItemId(GRANT_ID.to_string()),
+                text: "approve".to_string(),
+                scope: Scope::Always(1),
+            }]
+        );
+        assert_eq!(phase_of(&state), Some(Phase::Sending));
+        assert!(!state.overlay_view.confirm);
+
+        let mut state = grant_state(80, 24);
+        update(&mut state, Msg::Key(Key::Down));
+        update(&mut state, Msg::Key(Key::Down));
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(state.overlay_view.confirm);
+        assert_eq!(state.overlay_view.cursor, Some(1));
+    }
+
+    /// Esc on the confirm line goes back to the list with the cursor on the grant row.
+    #[test]
+    fn ui_30_esc_on_the_confirm_line_goes_back_to_the_grant_row() {
+        let mut state = grant_state(80, 24);
+        update(&mut state, Msg::Key(Key::Char('2')));
+        assert!(state.overlay_view.confirm);
+
+        let effects = update(&mut state, Msg::Key(Key::Esc));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert_eq!(phase_of(&state), Some(Phase::Idle));
+        assert!(!state.overlay_view.confirm);
+        assert_eq!(state.overlay_view.cursor, Some(1));
+
+        let effects = update(&mut state, Msg::Key(Key::Char('y')));
+        assert_eq!(
+            effects,
+            vec![Effect::Answer {
+                id: ItemId(GRANT_ID.to_string()),
+                text: "approve".to_string(),
+                scope: Scope::Once,
+            }]
+        );
+    }
+
+    /// Enter sends only while the confirm line is in the view, and pages toward it otherwise.
+    #[test]
+    fn ui_30_enter_sends_only_while_the_confirm_line_is_shown() {
+        let mut state = grant_state(80, 14);
+
+        let effects = update(&mut state, Msg::Key(Key::Char('2')));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(!state.overlay_view.confirm);
+        assert_eq!(state.overlay_view.cursor, Some(1));
+
+        let effects = update(&mut state, Msg::Key(Key::Char('2')));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(state.overlay_view.confirm);
+
+        let effects = update(&mut state, Msg::Key(Key::PageUp));
+        assert!(effects.is_empty(), "{effects:?}");
+
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert!(state.overlay_view.confirm);
+
+        let effects = update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(
+            effects,
+            vec![Effect::Answer {
+                id: ItemId(GRANT_ID.to_string()),
+                text: "approve".to_string(),
+                scope: Scope::Always(1),
+            }]
+        );
+    }
+
+    /// A gone item closes the confirm line, so no key sends the grant it named.
+    #[test]
+    fn ui_30_a_gone_item_closes_the_confirm_line() {
+        let mut state = grant_state(80, 24);
+        update(&mut state, Msg::Key(Key::Char('2')));
+        assert!(state.overlay_view.confirm);
+
+        state.inbox.rows = Vec::new();
+        reconcile_overlay(&mut state);
+
+        assert_eq!(phase_of(&state), Some(Phase::Gone));
+        assert!(!state.overlay_view.confirm);
+        assert!(!cond(&state).confirming);
     }
 }
 

@@ -541,6 +541,40 @@ fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
     era * 146_097 + day_of_era - 719_468
 }
 
+/// The civil date of a day count since 1970-01-01, by the civil-from-days arithmetic.
+fn civil_from_days(days: i64) -> (i64, i64, i64) {
+    let z = days + 719_468;
+    let era = (if z >= 0 { z } else { z - 146_096 }) / 146_097;
+    let day_of_era = z - era * 146_097;
+    let year_of_era =
+        (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let shifted_month = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * shifted_month + 2) / 5 + 1;
+    let month = if shifted_month < 10 {
+        shifted_month + 3
+    } else {
+        shifted_month - 9
+    };
+    let year = year_of_era + era * 400;
+    (if month <= 2 { year + 1 } else { year }, month, day)
+}
+
+/// The end of a standing grant as the prompt writes it: `HH:MM UTC` when it falls within 24 hours
+/// of now, and `YYYY-MM-DD HH:MM UTC` otherwise, so a later day is never read as today.
+pub fn until_label(now: EpochMs, until: EpochMs) -> String {
+    const DAY_MS: i64 = 86_400_000;
+    let days = until.div_euclid(DAY_MS);
+    let of_day = until.rem_euclid(DAY_MS);
+    let hour = of_day / 3_600_000;
+    let minute = (of_day % 3_600_000) / 60_000;
+    if until.saturating_sub(now) <= DAY_MS {
+        return format!("{hour:02}:{minute:02} UTC");
+    }
+    let (year, month, day) = civil_from_days(days);
+    format!("{year:04}-{month:02}-{day:02} {hour:02}:{minute:02} UTC")
+}
+
 /// Parses an ISO 8601 UTC timestamp into milliseconds since the epoch.
 pub fn parse_utc(text: &str) -> Option<EpochMs> {
     let bytes = text.as_bytes();
@@ -801,5 +835,43 @@ mod tests {
         let status: StatusPayload = serde_json::from_str(r#"{"rows": []}"#)
             .expect("a status payload with no listeners key parses");
         assert!(status.listeners.is_empty());
+    }
+
+    /// A grant ending within a day reads as a bare time, and exactly 24 hours is still within.
+    #[test]
+    fn ui_30_until_label_writes_the_time_within_a_day() {
+        let now = 1_795_641_244_000;
+        assert_eq!(until_label(now, now + 3_600_000), "22:14 UTC");
+        assert_eq!(until_label(now, now + 86_400_000), "21:14 UTC");
+    }
+
+    /// A grant ending past a day carries its date, so a later day is never read as today.
+    #[test]
+    fn ui_30_until_label_writes_the_date_past_a_day() {
+        let now = 1_795_641_244_000;
+        assert_eq!(until_label(now, now + 90_000_000), "2026-11-26 22:14 UTC");
+        assert_eq!(
+            until_label(now, now + 86_400_000 + 60_000),
+            "2026-11-26 21:15 UTC"
+        );
+    }
+
+    /// The civil-from-days arithmetic inverts the days-from-civil one, era and leap day included.
+    #[test]
+    fn civil_from_days_inverts_days_from_civil() {
+        for (year, month, day) in [
+            (1970, 1, 1),
+            (2000, 2, 29),
+            (2026, 11, 25),
+            (1969, 12, 31),
+            (2400, 3, 1),
+        ] {
+            assert_eq!(
+                civil_from_days(days_from_civil(year, month, day)),
+                (year, month, day)
+            );
+        }
+        assert_eq!(until_label(0, 951_868_799_000), "2000-02-29 23:59 UTC");
+        assert_eq!(until_label(0, -1_800_000), "23:30 UTC");
     }
 }

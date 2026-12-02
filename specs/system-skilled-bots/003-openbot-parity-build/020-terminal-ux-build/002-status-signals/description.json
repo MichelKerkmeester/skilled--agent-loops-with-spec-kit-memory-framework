@@ -1,0 +1,19 @@
+{
+  "specFolder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals",
+  "description": "Phase 2: status-signals",
+  "keywords": [
+    "phase",
+    "status-signals"
+  ],
+  "lastUpdated": "2026-12-02T02:30:34.451Z",
+  "specId": "002",
+  "folderSlug": "status-signals",
+  "parentChain": [
+    "system-skilled-bots",
+    "003-openbot-parity-build",
+    "020-terminal-ux-build"
+  ],
+  "memorySequence": 0,
+  "memoryNameHistory": [],
+  "level": "2"
+}

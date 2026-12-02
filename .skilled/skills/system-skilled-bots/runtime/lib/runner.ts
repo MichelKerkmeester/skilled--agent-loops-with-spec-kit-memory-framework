@@ -46,12 +46,12 @@ import {
   startHeartbeat,
   stopHeartbeat,
 } from '../../../system-deep-loop/runtime/lib/deep-loop/loop-lock.js';
-import { classifyAction, clipAction } from './action-kind.js';
+import { classifyAction, clipAction, declaredKinds, grantKinds, mentionedKinds, wordKind } from './action-kind.js';
 import { resolveActor } from './actor.js';
 import { decideApproval } from './approval-ladder.js';
 import { approveDefinition, checkApproval, digestOf } from './approval.js';
 import { resolveApps, restoreTreeUtcpConfig, UTCP_CONFIG_NAME, writeRunUtcpConfig } from './apps.js';
-import { parseDefinition } from './definition.js';
+import { definitionPath, parseDefinition } from './definition.js';
 import { deliverRecord, resolveDeliveryEntries } from './delivery.js';
 import {
   buildBotPrompt,
@@ -77,10 +77,11 @@ import { resolveIdentity } from './identity.js';
 import { checkoutBranch, createBotWorktree, finishBotWorktree, inspectWorktree, reopenBotWorktree } from './isolation.js';
 import { MEMORY_PROPOSALS_BOT_ID } from './label.js';
 import { botMemoryFile, collapseText, MEMORY_LIMITS, MEMORY_TYPES, readMemoryFile, renderMemoryBlock, sharedMemoryFile } from './memory.js';
-import { buildResumedPrompt, holdForBot, itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
+import { answerByGrant, buildResumedPrompt, checkStandingGrant, holdForBot, itemAwaitingResume, needsYouExpiry, needsYouState, readNeedsYouItem, writeNeedsYouItem } from './needs-you.js';
 import { SCHEDULED_FIRE_ENV } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
+import { enqueueRequest } from './request-queue.js';
 import { openResultLedger, resultEventKey, sendResultEvent } from './result-ledger.js';
 import { disabledCause, evaluateFatigue, failureStreak, raiseFailureNotice, readRoutineState, recordLastRun, recordUntilOutcome, streakWasTold } from './routine-state.js';
 import { AWAITING_DECISION, readRunRecord, RESULT_EVENT_UNRECORDED, writeRunRecord } from './run-record.js';
@@ -357,10 +358,9 @@ export function resolveBotContext(input: { checkoutRoot: string; skilledTree: st
   };
 }
 
-/** Where a bot's definition lives: one `BOT.md` per bot under `bots/<id>/`. */
-export function definitionPath(checkoutRoot: string, botId: string): string {
-  return join(checkoutRoot, 'bots', botId, 'BOT.md');
-}
+// The path is named beside the parser, so the queue can read a definition without importing the runner, and it
+// stays exported here for the callers that already read it from the runner.
+export { definitionPath };
 
 /**
  * The lease key: the workflow, the repository identity and the spec target.
@@ -1229,8 +1229,10 @@ async function runSeeded(
     seed.answeredBy = resumeItem.answer?.by ?? null;
     // A grant can be read back from the run after its item is gone.
     const granted = resumeItem.grants ?? null;
+    // A standing grant that answered the item is named too, so the run shows no person decided it.
+    const grantId = resumeItem.answer?.grantId;
     seed.grant = granted !== null && granted.scope !== null && granted.grantedBy !== null
-      ? { itemId: resumeItem.id, kind: granted.kind, scope: granted.scope, by: granted.grantedBy }
+      ? { itemId: resumeItem.id, kind: granted.kind, scope: granted.scope, by: granted.grantedBy, ...(grantId !== undefined ? { grantId } : {}) }
       : null;
   }
   const hold = holdForBot(context.stateRoot, context.identity, input.botId);
@@ -1644,6 +1646,23 @@ async function runSeeded(
         observe(seed, 'action-kind', 'refused', { detail: classified.detail ?? null });
       } else {
         const created = new Date();
+        // The ladder reads the grant store first, so a live grant for this bot and kind answers for the operator.
+        // A grant answers approve, which is no option of a choice question, so it answers only a question with none.
+        // It answers only a kind the question's own words name, so a bot's declaration cannot lift an unplaceable
+        // question into a granted kind, and only when the words name that one kind alone, in any inflected form: a
+        // question that also names another kind asks for an action the grant was never given for, so it goes to the operator.
+        const named = mentionedKinds(signal.question);
+        // Every kind the bot declared must be the granted kind too, so a second token cannot ask for another action.
+        const declaredOnly = declaredKinds(signal.question).every((declared) => declared === classified.value);
+        const checked =
+          (signal.options === null || signal.options.length === 0) &&
+          wordKind(signal.question) === classified.value &&
+          named.length === 1 &&
+          declaredOnly &&
+          // A word that also has a common sense outside its kind classifies the question but never earns it a grant.
+          grantKinds(signal.question).includes(classified.value)
+            ? checkStandingGrant(context.stateRoot, context.identity, input.botId, classified.value, created)
+            : { decision: decideApproval({ kind: classified.value }), grant: null };
         // A chat-started run names its conversation on the item, so the resumed answer is appended where the person asked.
         const conversationId = request.kind === 'queued' || request.kind === 'resume' ? request.conversationId ?? null : null;
         const item: NeedsYouItem = {
@@ -1665,7 +1684,7 @@ async function runSeeded(
           grants: {
             kind: classified.value,
             action: clipAction(signal.question),
-            rung: decideApproval({ kind: classified.value }).rung,
+            rung: checked.decision.rung,
             scope: null,
             grantedBy: null,
             grantedAt: null,
@@ -1675,6 +1694,24 @@ async function runSeeded(
         const written = writeNeedsYouItem(context.stateRoot, item);
         if (written.ok) {
           writeGenerationStamp(context.stateRoot, context.identity);
+          if (checked.grant !== null) {
+            const granted = answerByGrant({
+              stateRoot: context.stateRoot,
+              item,
+              grant: checked.grant,
+              checkoutRoot: context.checkoutRoot,
+              enqueue: enqueueRequest,
+              now: created,
+            });
+            if (granted.ok) {
+              // The grant answered for the operator, so no notice asks them to decide, on a chat or anywhere else.
+              seed.delivery = null;
+              seed.replyTarget = null;
+              // The record names who answered, as it does after an operator's answer: the operator who gave the grant.
+              seed.answeredBy = checked.grant.grantedBy;
+            }
+            observe(seed, 'standing-grant', granted.ok ? 'applied' : 'refused', granted.ok ? { grantId: checked.grant.grantId } : { grantId: checked.grant.grantId, reason: granted.reason });
+          }
           exit = { reason: AWAITING_DECISION, class: 'operator', needsYouItemId: runId, refusal: null };
           result = { kind: 'awaiting-decision', runId, recordPath: null, itemId: runId };
         } else {

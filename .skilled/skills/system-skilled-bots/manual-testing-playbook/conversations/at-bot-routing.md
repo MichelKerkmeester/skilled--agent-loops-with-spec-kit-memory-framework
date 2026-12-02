@@ -1,7 +1,7 @@
 ---
 title: "BOT-027 -- An at-bot address routes the message and an unknown bot is refused"
 description: "This scenario proves that `@<bot-id>` at the start of a message routes it to that bot, and that a message naming a bot with no BOT.md is refused `bot-unknown` with nothing appended."
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # BOT-027 -- An at-bot address routes the message and an unknown bot is refused
@@ -141,7 +141,7 @@ Both send lines with their exits, the whole transcript object, the `records` lin
 | `.skilled/skills/system-skilled-bots/runtime/lib/runner.ts` | Dispatches the run the addressed message asks for |
 | `.skilled/skills/system-skilled-bots/runtime/tests/fixtures/stub-executor` | The stand-in executor, so no model is called |
 
-The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:155]. The refusal row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:194].
+The requirement this scenario proves is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md:155]. The refusal row is [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/contracts/refusals.md:201].
 
 ---
 
