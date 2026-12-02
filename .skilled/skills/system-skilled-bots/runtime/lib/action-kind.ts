@@ -136,7 +136,7 @@ const MENTION_ONLY_FORMS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number],
   ],
   delete: ['wipeout'],
   send: ['sent', 'resent', 'unsent', 'missent', 'ship', 'ships', 'shipped'],
-  post: ['went live', 'gone live'],
+  post: ['went live', 'gone live', 'announce', 'announces', 'announced', 'announcing'],
 };
 
 /**
@@ -150,7 +150,7 @@ const MENTION_ONLY_WORDS: Readonly<Partial<Record<(typeof ACTION_KINDS)[number],
   delete: ['drop', 'terminate', 'cancel', 'destruct', 'truncate', 'force push'],
   send: ['email', 'e-mail', 'response', 'notification', 'mail'],
   share: ['revoke', 'revocation', 'collaborat'],
-  post: ['publication', 'announce'],
+  post: ['publication'],
 };
 
 const MENTION_PATTERNS = new Map<(typeof ACTION_KINDS)[number], readonly RegExp[]>(
