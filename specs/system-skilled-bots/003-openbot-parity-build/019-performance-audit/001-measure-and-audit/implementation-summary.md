@@ -82,6 +82,7 @@ Not delivered yet. The close fills this section.
 | Vibe preflight | `vibe` is on PATH, prints `vibe 3.1.2`, the keychain item answers with exit 0 and the `deepseek-flash` row reads `thinking = "max"`, so the Vibe lineage starts on its own route | `command -v vibe`, `vibe --version </dev/null`, `/usr/bin/security find-generic-password -s ai.mistral.vibe -a MISTRAL_API_KEY >/dev/null` and `rg -A1 '^alias = "deepseek-flash"$' .vibe/config.toml` |
 | Research folder | Absent, `ls` exit 1, so the run starts fresh | `ls specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/research` |
 | Release screen | Built in 7.13 s through the suite lock with exit 0, and the binary exists | `bash suite-lock.sh "$PWD" cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` and `ls .skilled/crates/bots-tui/target/release/bots-ui` |
+| Chain fix | Yes. The head holds the 018.011 follow-up of Q056: `e2e280de03a` deletes each round's temp folders inside the round (`chain.vitest.ts:530`) under a 180 s case timeout (`chain.vitest.ts:532`), and `47836223195` kills every follower still live when a case ends (`chain.vitest.ts:142`) | `git merge-base --is-ancestor e2e280de03a HEAD` and `git merge-base --is-ancestor 47836223195 HEAD` both exit 0 |
 
 ### Harness
 
@@ -116,6 +117,18 @@ The harness is three files in `scratch/harness/`: `cases.json` holds sixteen cas
 ### Test-isolation defect
 
 The smoke run of `npm-suite` reports `failed = 1`, and the baseline keeps that count and the name. The failing test is `IO-05 ui reads the skilledTree key > falls back without a config file` in `tests/cli-ui.vitest.ts`. It is a test-isolation defect and not a performance finding. With no config file the `ui` verb falls back to the worktree's own Skilled tree, finds the release `bots-ui` this unit built, passes the exit-4 refusals and returns the binary's own status, while the test expects 4. The fix is a temp `--skilled-tree` in that test. This phase is read-only on the product, so the test stays as it is.
+
+### Dead-tty residual
+
+The `ui-dead-tty` case ran 3 of 3 good runs at head `1c74b82d78d` with loads 6.01 to 6.34.
+
+| Question | Observed | Evidence |
+|----------|----------|----------|
+| Pty mechanism | `pty-open.py` opens the pty with `os.openpty`, gives `bots-ui` the slave as stdin, stdout and stderr with no `setsid` and no `TIOCSCTTY`, and checks `/dev/tty` before and after the open. Every run recorded `ctty: none`, then the helper closed the master | The `ctty` field of each `ui-dead-tty` line in `scratch/baseline.jsonl` |
+| SIGHUP | None arrived in any run: `sighup` false and `exitSignal` null | The `sighup` and `exitSignal` fields |
+| Exit after close | The screen did not exit within the 30 s window in any run, so `exited` reads 0 and `exit-after-close` is censored at `>= 30` | The `exited`, `exit-after-close` and `censored` fields |
+| CPU after close | 29910, 29980 and 30000 ms of screen CPU in the 30 s after the master closed, one full core for the whole window | The `cpu-after-close` lines |
+| Cleanup | The harness killed the screen through its process group in every run and `leftover` and `strays` stayed empty | The `leftover` and `strays` fields |
 
 ### Deviations
 

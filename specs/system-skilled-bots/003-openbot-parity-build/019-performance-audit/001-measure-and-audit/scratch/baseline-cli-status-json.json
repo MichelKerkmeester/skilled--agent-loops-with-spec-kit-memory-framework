@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "indexPath": "/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/perf-019-McRpFz/state/system-skilled-bots/index/status.sqlite",
+  "builtAt": "2026-12-02T01:18:55.775Z",
+  "updatedAt": "2026-12-02T01:18:55.775Z",
+  "stale": false,
+  "staleIdentities": [],
+  "rows": [
+    {
+      "kind": "bot",
+      "identity": "acme/tool",
+      "botId": "claude-ok",
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/perf-019-McRpFz/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261101T000000Z-seed0197",
+        "dispatchedAt": "2026-11-01T03:17:00.000Z",
+        "exitReason": "converged",
+        "exitClass": null,
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "desktop",
+            "state": "delivered"
+          }
+        ],
+        "branch": null,
+        "worktreePath": null,
+        "durationMinutes": 0.1
+      }
+    },
+    {
+      "kind": "bot",
+      "identity": "acme/tool",
+      "botId": "crash",
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/perf-019-McRpFz/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261101T000000Z-seed0198",
+        "dispatchedAt": "2026-11-01T03:18:00.000Z",
+        "exitReason": "converged",
+        "exitClass": null,
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "desktop",
+            "state": "delivered"
+          }
+        ],
+        "branch": null,
+        "worktreePath": null,
+        "durationMinutes": 0.1
+      }
+    },
+    {
+      "kind": "bot",
+      "identity": "acme/tool",
+      "botId": "manual-ok",
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/perf-019-McRpFz/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261101T000000Z-seed0196",
+        "dispatchedAt": "2026-11-01T03:16:00.000Z",
+        "exitReason": "converged",
+        "exitClass": null,
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "desktop",
+            "state": "delivered"
+          }
+        ],
+        "branch": null,
+        "worktreePath": null,
+        "durationMinutes": 0.1
+      }
+    },
+    {
+      "kind": "bot",
+      "identity": "acme/tool",
+      "botId": "slow",
+      "state": "ok",
+      "flags": [
+        "ok"
+      ],
+      "path": "/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/perf-019-McRpFz/checkout",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": null,
+      "lastRun": {
+        "runId": "20261101T000000Z-seed0199",
+        "dispatchedAt": "2026-11-01T03:19:00.000Z",
+        "exitReason": "converged",
+        "exitClass": null,
+        "needsYouItemId": null,
+        "delivery": [
+          {
+            "channel": "desktop",
+            "state": "delivered"
+          }
+        ],
+        "branch": null,
+        "worktreePath": null,
+        "durationMinutes": 0.1
+      }
+    }
+  ],
+  "duplicateRoots": [],
+  "notes": [],
+  "listeners": [],
+  "quarantined": []
+}

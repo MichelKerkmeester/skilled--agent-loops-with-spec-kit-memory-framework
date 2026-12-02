@@ -48,6 +48,8 @@
       "implementation-summary.md",
       "scratch/harness/measure.mjs",
       "scratch/harness/cases.json",
+      "scratch/baseline.jsonl",
+      "scratch/baseline.md",
       ".vibe/config.toml"
     ],
     "entities": [
@@ -97,6 +99,18 @@
         "name": "cases.json",
         "kind": "config",
         "path": "scratch/harness/cases.json",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.jsonl",
+        "kind": "file",
+        "path": "scratch/baseline.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.md",
+        "kind": "doc",
+        "path": "scratch/baseline.md",
         "source": "derived"
       },
       {
@@ -182,23 +196,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "How It Was Delivered",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Seven orphaned `bots-ui` processes from a review's pty tests ran at about 90% CPU each for 5.5 hours and ignored SIGTERM",
     "created_at": "2026-12-01T13:38:56Z",
-    "last_save_at": "2026-12-02T01:18:02.578Z",
+    "last_save_at": "2026-12-02T03:06:46.036Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,13 +211,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:39d06ae3e76ecc3e431793f849933c2178df0fa54784d12671d8821395522262",
+    "source_fingerprint": "sha256:53f338b80551aadd80386c7824d67dfc630f43bb3eb7d0a306a4ee72a5fa481d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "d7ea3a6e878410df467445bb5f3052d63b9b2deae629961f28c39ca1fa11480f",
       "plan.md": "223beb25035d62db9fd54636cc1f5eda80dd17f69774f29911d313d2401f6f6b",
       "tasks.md": "c4b1adcbd4bed9d5baf9305476fa192490b268dd7432411b4405204eeda2da4c",
-      "implementation-summary.md": "ff4e4bd7796feeacb7b81e462b2ea7f70a3c7164026596912f2ac406aa2ea814"
+      "implementation-summary.md": "c3c12604d8aa297a8e5116b9dfc557c927eaa9406619bed5d824b19b3877d2b2"
     },
     "last_active_at": null
   }
