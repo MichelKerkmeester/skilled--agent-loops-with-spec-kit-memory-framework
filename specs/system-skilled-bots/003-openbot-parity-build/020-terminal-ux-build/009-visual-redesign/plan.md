@@ -118,7 +118,7 @@ Phase 3 builds in VR order, one row per commit:
 - VR-03 Top bar and tab underline of visual-spec.md section 7, with its narrow fitting order
 - VR-04 Status row priority, the notice and the footer's left margin of visual-spec.md section 8
 - VR-05 Footer key and verb styling of visual-spec.md section 8, labels unchanged
-- VR-06 List panes of visual-spec.md section 10: margins, captions, group headings, row columns, quiet markers drawn through `Theme::state_style()`, selection by `❯`
+- VR-06 List panes of visual-spec.md section 10: margins, captions, group headings, row columns, an unselected routine name in plain text, quiet markers drawn through `Theme::state_style()`, selection by `❯`
 - VR-07 Detail card of visual-spec.md sections 6 and 10, sized to its fields, with human labels
 - VR-08 Empty, loading, error, stale and filter bodies and the first-run card of visual-spec.md section 10
 - VR-09 Chat headers and the composer box of visual-spec.md section 10

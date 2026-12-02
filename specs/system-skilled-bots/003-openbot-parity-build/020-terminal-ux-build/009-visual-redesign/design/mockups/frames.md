@@ -153,7 +153,7 @@ Note: Routines with rows at 140x40: muted labels, the failed outcome in bold tex
      {m|starts  }every 6h{m| · does }tell{m| · until }"the digest is sent"                               {m|│} {m|does      }tell                             {m|│}
      {m|state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed}                 {m|│} {m|until     }the digest is sent               {m|│}
                                                                                              {m|│} {m|until met }-                                {m|│}
-   {b|nightly-report}                                                                            {m|│} {m|streak    }0                                {m|│}
+   nightly-report                                                                            {m|│} {m|streak    }0                                {m|│}
      {m|starts  }daily 02:00{m| · does }act{m| · until }"the report is filed"                            {m|│} {m|next      }2026-12-01T00:15:00Z             {m|│}
      {m|state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last }{b|failed}                    {m|│} {m|last run  }20261130T181500Z-digest          {m|│}
                                                                                              {m|│}           completed                        {m|│}
