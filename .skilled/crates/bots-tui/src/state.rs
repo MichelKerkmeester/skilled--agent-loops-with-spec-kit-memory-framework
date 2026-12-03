@@ -4143,8 +4143,8 @@ fn chat_marker_rows(rows: usize) -> usize {
 ///
 /// Scroll counts display lines up from the bottom. When the lines above the window's end do not
 /// fit, whole turns are dropped from the top and the marker and a blank take their place, so no
-/// turn is drawn without its mark. While the window is scrolled up the marker for the turns below
-/// it takes its last row, under a blank row when there is room for one. A window that does not fit
+/// turn is drawn without its mark. While the window is scrolled up past a turn, the marker for the
+/// turns below it takes its last row, under a blank row when there is room for one. A window that does not fit
 /// its lines and is either short, three rows or fewer for turns, or scrolled ends on a line of a
 /// turn, a working line or a stale note, so it never ends on a blank. A window whose cut would
 /// drop only status lines draws its last lines instead. The scroll stops where the first line
@@ -4213,8 +4213,10 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     } else {
         (lines[end - room..end].to_vec(), end)
     };
-    if tail > 0 {
-        let newer = turns.iter().filter(|at| **at >= stop).count();
+    let newer = turns.iter().filter(|at| **at >= stop).count();
+    // A scroll that hides only the lines under the newest message, such as its facts line, leaves
+    // no message below the window, so the marker is drawn only when it has a message to count.
+    if tail > 0 && newer > 0 {
         if tail > 1 {
             window.push(ChatLine::Blank);
         }

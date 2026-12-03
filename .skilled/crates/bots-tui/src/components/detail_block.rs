@@ -69,11 +69,13 @@ fn header_line(bot: &str, now: Vec<Span<'static>>, width: usize, look: &Look) ->
     clip_spans(spans, width, look.glyph(|glyphs| glyphs.ellipsis))
 }
 
-/// The words an ask takes: a decision asks for a permission and every other kind waits on an
-/// answer, so the reader knows what the item wants before opening it.
-fn ask_word(kind: Option<&str>) -> &'static str {
-    match kind {
-        None | Some("decision") => "Wants your approval",
+/// The words an ask takes: a decision that offers no replies asks for a permission, and one that
+/// offers replies or any other kind waits on an answer, so the reader knows what the item wants
+/// before opening it.
+fn ask_word(item: &InboxItem) -> &'static str {
+    // The runtime writes a question with replies as a decision too, so the replies decide.
+    match (item.kind.as_deref(), item.options.is_empty()) {
+        (None | Some("decision"), true) => "Wants your approval",
         _ => "Waiting for your answer",
     }
 }
@@ -294,7 +296,7 @@ pub fn activity_detail(
         let mut ask = prose(&item.question, width, look.role(|roles| roles.row), look);
         let words = format!(
             "{} {separator} {} {arrow} inbox",
-            ask_word(item.kind.as_deref()),
+            ask_word(item),
             banner::inbox_key()
         );
         ask.extend(prose(
@@ -466,7 +468,7 @@ pub fn activity_dock(
         dock_said(
             &format!(
                 "{} {separator} {} {arrow} inbox",
-                ask_word(item.kind.as_deref()),
+                ask_word(item),
                 banner::inbox_key()
             ),
             meta,
@@ -566,7 +568,7 @@ fn inbox_header(
     look: &Look,
 ) -> Line<'static> {
     let words = if open {
-        ask_word(item.kind.as_deref()).to_string()
+        ask_word(item).to_string()
     } else if item.state == ItemState::Expired {
         "Expired".to_string()
     } else {
@@ -595,7 +597,7 @@ pub fn inbox_dock(
     // The words are the ones the item's own page opens on, so the dock and the page never name
     // the same wait two ways.
     let words = if open {
-        ask_word(item.kind.as_deref()).to_string()
+        ask_word(item).to_string()
     } else if item.state == ItemState::Expired {
         "Expired".to_string()
     } else {
@@ -1057,13 +1059,20 @@ mod tests {
         assert_eq!(lines[..], expected[..]);
     }
 
-    /// An ask says it wants an approval for a decision and an answer for every other kind.
+    /// An ask says it wants an approval for a decision that offers no replies, and an answer for a
+    /// decision that offers replies and for every other kind.
     #[test]
-    fn the_ask_word_follows_the_kind() {
-        assert_eq!(ask_word(None), "Wants your approval");
-        assert_eq!(ask_word(Some("decision")), "Wants your approval");
-        assert_eq!(ask_word(Some("choice")), "Waiting for your answer");
-        assert_eq!(ask_word(Some("permission")), "Waiting for your answer");
+    fn the_ask_word_follows_the_replies_and_the_kind() {
+        let ask = |kind: Option<&str>, options: &[&str]| {
+            let mut asks = item("digest", "Which channel?", kind, "2026-11-26T17:44:04.000Z");
+            asks.options = options.iter().map(|option| option.to_string()).collect();
+            ask_word(&asks)
+        };
+        assert_eq!(ask(None, &[]), "Wants your approval");
+        assert_eq!(ask(Some("decision"), &[]), "Wants your approval");
+        assert_eq!(ask(None, &["email", "chat"]), "Waiting for your answer");
+        assert_eq!(ask(Some("decision"), &["email"]), "Waiting for your answer");
+        assert_eq!(ask(Some("memory-proposal"), &[]), "Waiting for your answer");
     }
 
     /// A run at work says it works now and carries the actor under it, because the work has no
@@ -1189,12 +1198,7 @@ mod tests {
     fn the_inbox_page_numbers_the_options_and_keeps_the_expiry() {
         let look = bare();
         let separator = look.glyph(|glyphs| glyphs.separator);
-        let mut asks = item(
-            "digest",
-            "Which channel?",
-            Some("choice"),
-            "2026-11-26T17:44:04.000Z",
-        );
+        let mut asks = item("digest", "Which channel?", None, "2026-11-26T17:44:04.000Z");
         asks.options = vec!["email".to_string(), "chat".to_string()];
         let state = state(Vec::new(), vec![asks.clone()]);
         let expected = [
@@ -1374,12 +1378,8 @@ mod tests {
     fn the_inbox_dock_names_the_wait_the_expiry_and_the_key() {
         let look = bare();
         let separator = look.glyph(|glyphs| glyphs.separator);
-        let asks = item(
-            "digest",
-            "Which channel?",
-            Some("choice"),
-            "2026-11-26T17:44:04.000Z",
-        );
+        let mut asks = item("digest", "Which channel?", None, "2026-11-26T17:44:04.000Z");
+        asks.options = vec!["email".to_string(), "chat".to_string()];
         let case = state(Vec::new(), vec![asks.clone()]);
         assert_eq!(
             drawn(&inbox_dock(&case, &asks, 44, &look))[..],

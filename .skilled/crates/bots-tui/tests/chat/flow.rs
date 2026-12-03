@@ -1206,6 +1206,23 @@ fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
     );
 }
 
+/// One Up press at the head of a transcript longer than its pane hides only the facts line of the
+/// newest message, so no message is below the window and no marker counts zero of them.
+#[test]
+fn ui_11_one_up_press_at_the_head_draws_no_zero_count() {
+    for (cols, rows) in [(80u16, 24u16), (140, 40), (46, 36), (40, 8)] {
+        let mut state = base(cols, rows);
+        land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+        update(&mut state, Msg::Key(Key::Up));
+        assert_eq!(state.chat_view.scroll_from_bottom, 1);
+        let frame = draw_frame(&state, cols, rows);
+        assert!(
+            !frame.iter().any(|row| row.contains("\u{2193} 0")),
+            "{cols}x{rows}: a marker counts zero newer messages: {frame:#?}"
+        );
+    }
+}
+
 /// Walking a five-row window up to its limit draws the text of every message, so no message is
 /// left readable only by its facts line.
 #[test]
@@ -1229,15 +1246,26 @@ fn ui_11_a_five_row_window_shows_every_message_text_while_scrolling() {
         frames.push(draw_frame(&state, 80, 16));
     }
 
-    // The five-row window gives the newer marker one row, so the earlier marker still has room.
+    // The first Up press hides only the newest message's facts line, so no message is below the
+    // window and no newer marker is drawn yet.
     let first_up = &frames[1];
     assert!(
         first_up.iter().any(|row| row.contains("earlier")),
         "the first Up press draws the earlier marker: {first_up:#?}"
     );
     assert!(
-        first_up.iter().any(|row| row.contains("newer")),
-        "the first Up press draws the newer marker: {first_up:#?}"
+        !first_up.iter().any(|row| row.contains("newer")),
+        "the first Up press has no newer message to count: {first_up:#?}"
+    );
+    // The five-row window gives the newer marker one row, so the earlier marker still has room
+    // once a message is below the window.
+    let counted = frames
+        .iter()
+        .find(|frame| frame.iter().any(|row| row.contains("newer")))
+        .expect("a later Up press draws the newer marker");
+    assert!(
+        counted.iter().any(|row| row.contains("earlier")),
+        "the newer marker leaves the earlier marker room: {counted:#?}"
     );
 
     for index in 1..=10 {
@@ -1346,6 +1374,12 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
                         .iter()
                         .any(|line| matches!(line, bots_tui::state::ChatLine::Text(_))),
                     "{label} rows={rows} s={s}: no message text drawn: {window:?}"
+                );
+                assert!(
+                    !window
+                        .iter()
+                        .any(|line| matches!(line, bots_tui::state::ChatLine::Newer(0))),
+                    "{label} rows={rows} s={s}: a newer marker counts zero: {window:?}"
                 );
                 // A scroll kept from a smaller terminal must not draw a newer marker over a
                 // transcript that fits.

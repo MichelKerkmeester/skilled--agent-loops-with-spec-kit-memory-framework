@@ -165,9 +165,10 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  2 need you · 1 expired
 
- Permission needed 2
+ Permission needed 1
  ❯ ● Ship the release?                                                   2m ago
      hello
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
 
@@ -176,7 +177,6 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
      archive
 
      Expired items stay listed and cannot be answered.
-
 
 
 
@@ -194,18 +194,18 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
  2 need you · 1 expired                                        [H]  hello  Wants your approval
 
- Permission needed 2                                           Ship the release?
+ Permission needed 1                                           Ship the release?
  ❯ ● Ship the release?                                2m ago
      hello                                                     asked 2m ago · 21:12
-   ● Which channel?                                   9m ago   expires in 23h · 26 Nov 21:12
-     digest
-                                                               Enter answers it.
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago
+     digest                                                    Enter answers it.
+
  Expired 1
      Delete the old runs?                             1d ago
      archive
 
      Expired items stay listed and cannot be answered.
-
 
 
 
@@ -849,9 +849,10 @@ Alt+1..4 tabs · [ ] cycle
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  stale 2m
 
- Permission needed 2
+ Permission needed 1
  ❯ ● Ship the release?                                                   2m ago
      hello
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
 
@@ -860,7 +861,6 @@ Alt+1..4 tabs · [ ] cycle
      archive
 
      Expired items stay listed and cannot be answered.
-
 
 
 
@@ -878,18 +878,18 @@ Alt+1..4 tabs · [ ] cycle
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
  stale 2m                                                      [H]  hello  Wants your approval
 
- Permission needed 2                                           Ship the release?
+ Permission needed 1                                           Ship the release?
  ❯ ● Ship the release?                                2m ago
      hello                                                     asked 2m ago · 21:12
-   ● Which channel?                                   9m ago   expires in 23h · 26 Nov 21:12
-     digest
-                                                               Enter answers it.
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago
+     digest                                                    Enter answers it.
+
  Expired 1
      Delete the old runs?                             1d ago
      archive
 
      Expired items stay listed and cannot be answered.
-
 
 
 
@@ -1380,16 +1380,16 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  2 need you · 1 expired
- Permission needed 2
+ Permission needed 1
    ● Ship the release?                                                   2m ago
      hello
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
  Expired 1
      Delete the old runs?                                                1d ago
      archive
      Expired items stay listed and cannot be answered.
-
  ──────────────────────────────────────────────────────────────────────────────
  Permission needed  hello · 2m ago
 
@@ -1456,12 +1456,12 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  2 need you · 1 expired
- Permission needed 2
+ Permission needed 1
    ● Ship the release?                                                   2m ago
      hello
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
-
  ──────────────────────────────────────────────────────────────────────────────
  Permission needed  hello · 2m ago
 
@@ -1532,14 +1532,14 @@ type answer · Enter send · Bksp delete · Esc close
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  2 need you · 1 expired
- Permission needed 2
+ Permission needed 1
    ● Ship the release?                                                   2m ago
      hello
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
  Expired 1
      Delete the old runs?                                                1d ago
-     archive
  ──────────────────────────────────────────────────────────────────────────────
  Permission needed  hello · 2m ago
 
@@ -1608,14 +1608,14 @@ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────
- Permission needed 2
+ Permission needed 1
    ● Ship the release?                                                   2m ago
      hello
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
  Expired 1
      Delete the old runs?                                                1d ago
-     archive
  ──────────────────────────────────────────────────────────────────────────────
  Permission needed  hello · 2m ago
 
@@ -1836,15 +1836,15 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  2 need you · 1 expired
- Permission needed 2
+ Permission needed 1
    ● Ship the release?                                                   2m ago
      hello
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
  Expired 1
      Delete the old runs?                                                1d ago
      archive
-     Expired items stay listed and cannot be answered.
  ──────────────────────────────────────────────────────────────────────────────
  Question  digest · 9m ago
 
@@ -2003,7 +2003,7 @@ Too small · Ctrl+D exit
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  1 needs you · 1 expired · 1 closed
 
- Permission needed 1
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
 
@@ -2032,7 +2032,7 @@ Too small · Ctrl+D exit
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
  1 needs you · 1 expired · 1 closed                            [H]  hello  approved
 
- Permission needed 1                                           Ship the release?
+ Waiting for you 1                                             Ship the release?
    ● Which channel?                                   9m ago
      digest                                                    asked 2m ago · 21:12
 

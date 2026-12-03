@@ -114,10 +114,11 @@ fn inbox_groups_draw_below_their_caption_in_order() {
             InboxItem {
                 id: ItemId("20261125T210504Z-3f9d2b11".to_string()),
                 bot_id: "digest".to_string(),
-                kind: Some("choice".to_string()),
+                kind: None,
                 question: "Which channel?".to_string(),
                 state: ItemState::Open,
                 at: "2026-11-25T21:05:04.000Z".to_string(),
+                options: vec!["email".to_string(), "chat".to_string()],
                 expires_at: "2026-11-26T21:05:04.000Z".to_string(),
                 ..InboxItem::default()
             },
@@ -172,11 +173,11 @@ fn expired_item_draws_dimmed_without_answer_key() {
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
     // The expired item is the last one, so its question stands under the expired heading.
-    assert_eq!(buffer[(MARK, 11)].symbol(), " ");
-    let row = row_text(&buffer, 11, 120);
+    assert_eq!(buffer[(MARK, 12)].symbol(), " ");
+    let row = row_text(&buffer, 12, 120);
     assert!(row.contains("Delete the old runs?"), "{row}");
     assert!(
-        dimmed(&buffer, 11, QUESTION, QUESTION + 19),
+        dimmed(&buffer, 12, QUESTION, QUESTION + 19),
         "the closed question is dimmed"
     );
 
