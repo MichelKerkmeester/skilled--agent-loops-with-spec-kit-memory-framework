@@ -9,8 +9,8 @@
 // answers.
 
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -24,6 +24,7 @@ afterEach(cleanupTemp);
 
 const LIB = resolve(import.meta.dirname, '..', 'lib');
 const INTERCEPT = resolve(import.meta.dirname, 'fixtures', 'launchctl-intercept.cjs');
+const MODULE_LOG_HOOK = resolve(import.meta.dirname, 'fixtures', 'module-log-register.mjs');
 
 /** The modules a light verb must never reach. */
 const HEAVY = ['runner.ts', 'request-drain.ts', 'answer.ts', 'channel-whatsapp.ts'];
@@ -78,6 +79,27 @@ function runVerb(world: BotWorld, verb: string): { status: number | null; stdout
     },
   });
   return { status: run.status, stdout: run.stdout, stderr: run.stderr };
+}
+
+/** Run one verb through the real CLI with a module log, and read back the runtime modules it loaded. */
+function loadedModules(world: BotWorld, args: string[]): { status: number | null; stderr: string; modules: string[] } {
+  const log = join(tempDir('bots-module-log-'), 'modules.txt');
+  const run = spawnSync(process.execPath, ['--disable-warning=DEP0205', '--import', MODULE_LOG_HOOK, '--require', INTERCEPT, BOTS_CLI, ...args, '--repo', world.checkoutRoot, '--skilled-tree', world.skilledTree], {
+    cwd: world.checkoutRoot,
+    encoding: 'utf8',
+    timeout: 60_000,
+    input: '',
+    env: {
+      ...world.env,
+      BOTS_TEST_LAUNCHCTL_LOG: join(tempDir('bots-launchctl-log-'), 'calls.jsonl'),
+      BOTS_TEST_ACCOUNT_HOME: world.home,
+      BOTS_TEST_MODULE_LOG: log,
+    },
+  });
+  // A verb that resolved no file module writes no log, which reads the same as an empty one.
+  const urls = existsSync(log) ? readFileSync(log, 'utf8').split('\n') : [];
+  const modules = urls.filter((url) => url.includes('/runtime/lib/') && url.endsWith('.ts')).map((url) => basename(url));
+  return { status: run.status, stderr: run.stderr, modules: [...new Set(modules)].sort() };
 }
 
 /** The document one verb prints, with its exit and its stderr checked first. */
@@ -218,5 +240,35 @@ describe('PF-03 light verbs load no runner', () => {
 describe('PF-04 listener modules load no runner', () => {
   it.each(LISTENER_ENTRIES)('reaches no runner module from %s', (entry) => {
     expect(closureOf(entry)).not.toContain('runner.ts');
+  });
+});
+
+describe('PF-03 a read verb started from bots.cjs loads no runner', () => {
+  it.each(['status', 'activity', 'runs', 'routines', 'inbox'])('%s --json loads no runner', (verb) => {
+    const run = loadedModules(botWorld(), [verb, '--json']);
+    expect(run.status, `${verb} exit`).toBe(0);
+    // The context module is the proof the log sees what a light load reaches.
+    expect(run.modules).toContain('run-context.ts');
+    expect(run.modules.filter((name) => HEAVY.includes(name))).toEqual([]);
+  });
+});
+
+describe('PF-08 an empty drain started from bots.cjs loads no runner', () => {
+  it('drain loads the queue and no runner', () => {
+    const run = loadedModules(botWorld(), ['drain']);
+    expect(run.status, 'drain exit').toBe(0);
+    expect(run.modules).toContain('request-queue.ts');
+    expect(run.modules.filter((name) => HEAVY.includes(name))).toEqual([]);
+  });
+});
+
+describe('PF-04 a listener started from bots.cjs loads no runner', () => {
+  it.each([['channel', 'listen', 'telegram'], ['channel', 'listen', 'slack'], ['intake', 'listen', 'clickup']])('%s %s %s loads no runner', (verb, sub, name) => {
+    const run = loadedModules(botWorld(), [verb, sub, name]);
+    // The world stores no secret, so each listener refuses before it binds a port.
+    expect(run.status, `${verb} ${sub} ${name} exit`).toBe(4);
+    expect(run.stderr).toContain('secret-unknown');
+    expect(run.modules).toContain('run-context.ts');
+    expect(run.modules).not.toContain('runner.ts');
   });
 });
