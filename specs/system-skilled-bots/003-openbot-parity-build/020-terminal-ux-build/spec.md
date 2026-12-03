@@ -69,7 +69,7 @@ The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal
 ### Purpose
 Build the 28 reviewed TX rows in children 001 to 007, the key-map delta first and approved by the operator, so the terminal app works closer to Claude Code. Child 008 captures every screen and UI state of the terminal app as PNG before and after that build (Q070 to Q074). Child 009 redesigns the look toward Orca and Claude Code's conversation text, approved by the operator with the approve guard folded in (Q075 to Q078, Q082). Child 010 gives the code one Rust style sheet, a component library with a gallery and a module layout with one import direction, in two cuts (Q083 to Q085).
 
-> **Phase-parent note:** This `spec.md` and `goal.md` are the only authored documents at the parent level. The plan, tasks, acceptance criteria and continuity of each work stream live in the ten child folders listed in the Phase Documentation Map below.
+> **Phase-parent note:** This `spec.md` and `goal.md` are the only authored documents at the parent level. The plan, tasks, acceptance criteria and continuity of each work stream live in the eleven child folders listed in the Phase Documentation Map below.
 <!-- /ANCHOR:problem -->
 
 ---
@@ -83,7 +83,7 @@ Build the 28 reviewed TX rows in children 001 to 007, the key-map delta first an
 - The three lifted Codex modules, each an adapted port pinned to Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, with its Apache-2.0 header, its NOTICE lines and a `THIRD_PARTY_NOTICES.md` entry naming its source path and that commit, and no new dependency (AUTO-DECISION 6, PD-2, PD-14)
 - The two in-crate renderers, the markdown subset renderer and the code tokenizer, with no new dependency in `Cargo.toml` (PD-3)
 - A pty or snapshot test in `.skilled/crates/bots-tui/tests/` for every behaviour a row changes, named `tx_NN_`, or `ph_NN_` for a phone row, with the crate gate green through `suite-lock.sh` (AUTO-DECISION 7, PD-12)
-- One crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.010 cut 1, 020.009, 020.002 to 020.007 and 020.010 cut 2 (PD-1, Q084, Q085)
+- One crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.010 cut 1, 020.009, 020.002 to 020.007, 020.010 cut 2 and 020.011 (PD-1, Q084, Q085, Q108)
 - The manual testing playbook at 58 scenarios, where a row that changes visible behaviour updates an existing scenario or records the gap under Known Limitations in its child's `implementation-summary.md` and in the closing `### Playbook gaps` note of this file (AUTO-DECISION 7, PD-13)
 - Screen captures of every screen and UI state of the terminal app in child 008, a before set now and an after set once 007 has merged, through tmux emulation and a real Terminal window, with a harness that writes no file under `.skilled/` other than the skill folder's capture set (Q070 to Q074)
 - The visual redesign of child 009 in the four areas the operator named, toward Orca and Claude Code's conversation text, with the approve guard folded into VR-10 (Q075 to Q078, Q082)
@@ -105,7 +105,7 @@ The coordinator's plan decisions, revisable like the AUTO-DECISIONs (Q058). Ever
 
 | PD | Decision |
 |---|---|
-| PD-1 | Serial crate. `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so the children write the crate one unit at a time: 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.010 cut 1, then 020.009, then 020.002 to 020.007 in number order, then 020.010 cut 2 (Q084, Q085). The same order holds for `$CR/README.md`, `$TS`, `$UG`, `$TP` and `$B`. Inside a child the rows run one after another in one crate worker slot, and the doc files run in parallel slots after the code. |
+| PD-1 | Serial crate. `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so the children write the crate one unit at a time: 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.010 cut 1, then 020.009, then 020.002 to 020.007 in number order, then 020.010 cut 2, then 020.011 (Q084, Q085, Q108). The same order holds for `$CR/README.md`, `$TS`, `$UG`, `$TP` and `$B`. Inside a child the rows run one after another in one crate worker slot, and the doc files run in parallel slots after the code. |
 | PD-2 | Lift targets. TX-01 `codex-rs/tui/src/notifications/osc.rs` lands as `$CR/src/notify_osc.rs`, TX-10 `codex-rs/tui/src/bottom_pane/paste_burst.rs` as `$CR/src/paste_burst.rs` and TX-15 `codex-rs/tui/src/external_editor.rs` as `$CR/src/external_editor.rs`, each as an adapted port under PD-14 with the Apache-2.0 header, the Codex NOTICE lines "OpenAI Codex" and "Copyright 2025 OpenAI", the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md`. |
 | PD-3 | In-crate renderers. TX-04's markdown subset renderer is `$CR/src/components/markdown.rs` and TX-19's tokenizer is `$CR/src/components/highlight.rs`, both registered in `$CR/src/components/mod.rs`, the component folder 020.010 cut 1 made in place of `src/view/`. No new dependency in `Cargo.toml`. |
 | PD-4 | Flag names. `--theme <system\|dark\|light\|mono>`, default `system`, and `--mouse`, off by default. The `ui` verb in `$B` passes both through to `bots-ui`. |
@@ -130,7 +130,7 @@ The coordinator's plan decisions, revisable like the AUTO-DECISIONs (Q058). Ever
 | PD-23 | Golden refresh. Every TX and VR row whose change draws a different cell rewrites `tests/golden/` with `BOTS_GOLDEN_WRITE=1` in its own commit, and runs `design/write-frames.sh` when it changes a glyph or a column width. Both exist once 020.010 cut 1 has merged. Section 19 of `010-ui-architecture/design/ui-architecture.md` lists the 24 checks of 002 to 009 that read a path cut 1 moves. This amendment re-pointed all 24 in the sibling docs to the path that table names, by the coordinator's ruling on cut 1's review, and a check that reads `state.rs`, `keys.rs` or `cli.rs` stays as written until cut 2. |
 
 ### Files to Change
-Every write lands under the ten children's own folders, except the product files the rows change. Each child's `spec.md` section 3 lists its own files. One row per file group, with the children that own it.
+Every write lands under the eleven children's own folders, except the product files the rows change. Each child's `spec.md` section 3 lists its own files. One row per file group, with the children that own it.
 
 | File Path | Change Type | Phase | Description |
 |-----------|-------------|-------|-------------|
@@ -174,6 +174,7 @@ Every write lands under the ten children's own folders, except the product files
 | 8 | `008-screen-captures/` | Screen captures of every screen and UI state of the terminal app as PNG, a before set now and an after set once 007 has merged, through tmux emulation and a real Terminal window. It builds no row and writes no product file (Q070 to Q074) | Pending |
 | 9 | `009-visual-redesign/` | The visual redesign of the four areas the operator named, toward Orca's bots surfaces and Claude Code's conversation text, for the desktop and the Orca mobile app's terminal. The operator approved its mockups with the approve guard folded into VR-10 (Q075 to Q078, Q082). Its build is the crate unit after 020.010 cut 1 | Pending |
 | 10 | `010-ui-architecture/` | One readable Rust style sheet, a library of named components with a gallery and a module layout with one import direction. Cut 1 builds before 020.009 and cut 2, the split of `state.rs`, `keys.rs` and `cli.rs`, after 020.007 (Q083 to Q085). It changes no drawn cell and no key | Pending |
+| 11 | `011-desktop-grade-look/` | Research, design and build of a look that reads like a dedicated desktop app, like the context repos' apps and Warp, while it stays a terminal app: one `/deep:research` run of 12 DeepSeek flash max iterations through `cli-pi`, a Fable 5.2 medium synthesis peer-reviewed by Opus medium, a design the operator approves and a build. The research and design write only its own folder, and its build is the crate unit after 020.010 cut 2 (Q108) | Pending |
 
 ### Phase Transition Rules
 
@@ -188,7 +189,7 @@ Every write lands under the ten children's own folders, except the product files
 - 010 cut 1 opens on 019.003 merged under the wait of PD-15 and on 010's `design/ui-architecture.md` reading `| **Approved** | Met |` (Q083, Q084)
 - 009's build opens on 010 cut 1 merged and on its own `design/visual-spec.md` reading `| **Approved** | Met |` (Q082, Q084)
 - 010 cut 2 opens on 007 merged (Q085)
-- The crate order is one unit at a time: 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.010 cut 1, 020.009, 020.002, 020.003, 020.004, 020.005, 020.006, 020.007 and 020.010 cut 2 (PD-1, Q084, Q085). Inside a child the rows run one after another in one crate worker slot, and the doc files run in parallel slots after the code
+- The crate order is one unit at a time: 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.010 cut 1, 020.009, 020.002, 020.003, 020.004, 020.005, 020.006, 020.007, 020.010 cut 2 and 020.011 (PD-1, Q084, Q085, Q108). Inside a child the rows run one after another in one crate worker slot, and the doc files run in parallel slots after the code
 - The 019.003 wait (PD-15): each crate child waits for 019.003 closed as a whole unit, merged with no `Unmet` row in its `acceptance-criteria.md`. Two escape clauses: 019.002's `research/research.md` reads `Approved rows: none`, or 019.003's Phase 2 tasks name no `bots-tui` path. In either case the child waits only for 019.002's `Approved rows:` line
 - Every full `cargo test` runs through `suite-lock.sh`, and the crate gate (`cargo test --locked`, `cargo fmt --check`, `cargo clippy -D warnings`) stays green
 
@@ -247,7 +248,7 @@ Empty until 007 closes. The coordinator then copies here every playbook gap chil
 
 ## RELATED DOCUMENTS
 
-- **Phase children**: the ten `[0-9][0-9][0-9]-*/` folders beside this file
+- **Phase children**: the eleven `[0-9][0-9][0-9]-*/` folders beside this file
 - **Parent Spec**: `../spec.md`
 - **Parent Goal**: `../goal.md`, whose row for this phase binds this folder's `goal.md`
 - **Decisions**: Q057, Q058, Q070 to Q078 and Q082 to Q085 in `../decision-record.md`

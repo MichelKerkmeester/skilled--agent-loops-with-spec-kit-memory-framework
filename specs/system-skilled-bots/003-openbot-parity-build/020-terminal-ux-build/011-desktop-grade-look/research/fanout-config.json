@@ -1,0 +1,1 @@
+{"executors":[{"kind":"cli-pi","model":"deepseek-v4.1-flash-1017","reasoningEffort":"max","iterations":12,"label":"pi"}],"concurrency":1}
