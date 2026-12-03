@@ -12,7 +12,7 @@ use ratatui::layout::Rect;
 use ratatui::text::Line;
 
 use crate::components::detail_block::inbox_detail;
-use crate::components::empty_state::{filter_miss_body, inbox_empty_body};
+use crate::components::empty_state::{filter_miss_body, inbox_empty_body, note_line};
 use crate::components::error_body::error_body;
 use crate::components::inbox_row::{inbox_row_line, is_open};
 use crate::components::loading::loading_body;
@@ -126,7 +126,7 @@ fn inbox_body(state: &State, look: &Look, area: Rect, title: &str) -> Body {
         } else if line_no == items.len() {
             lines.push(Line::from(""));
         } else {
-            lines.push(Line::from(clip(EXPIRED_NOTE, g.width, ellipsis)));
+            lines.push(note_line(look, EXPIRED_NOTE, g.width));
         }
     }
 

@@ -62,6 +62,37 @@ pub const NO_ROW_SELECTED: &str = "No row selected.";
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// One note line, cut to the width it draws in and drawn in the note role, so every pane that says
+/// a note says it the way the sheet asks.
+pub fn note_line(look: &Look, text: &str, width: usize) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    Line::styled(clip(text, width, ellipsis), look.role(|roles| roles.note))
+}
+
+/// The two lines the chat pane draws when the conversation holds no message: what the pane holds
+/// and how to send the first line.
+pub fn chat_empty_lines(look: &Look, bot: &str, width: usize) -> Vec<Line<'static>> {
+    let send = format!(
+        "  Press Enter, type a line and press Enter to send it to {}.",
+        printable(bot)
+    );
+    vec![
+        note_line(look, CHAT_EMPTY_NOTE, width),
+        note_line(look, &send, width),
+    ]
+}
+
+/// The detail column an empty list draws: the column's label, a blank row and the sentence that no
+/// row is selected. It carries no role of its own, because the pane styles the whole column.
+pub fn no_row_detail(look: &Look) -> Vec<Line<'static>> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    vec![
+        Line::from(clip("Detail", DETAIL_WIDTH, ellipsis)),
+        Line::from(""),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, ellipsis)),
+    ]
+}
+
 /// The body a pane draws when its tab's filter hides every row of a payload that landed.
 pub fn filter_miss_body(look: &Look, area: Rect, title: &str, filter: &str) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
@@ -69,11 +100,7 @@ pub fn filter_miss_body(look: &Look, area: Rect, title: &str, filter: &str) -> B
     let note = look.role(|roles| roles.note);
     let line = format!("  Nothing matches {}.", printable(filter));
     // The detail column is the one an empty list draws, so the widened body keeps its shape.
-    let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, ellipsis)),
-        Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, ellipsis)),
-    ];
+    let detail = no_row_detail(look);
     Body {
         title: Line::from(clip(title, g.width, ellipsis)),
         lines: vec![Line::styled(clip(&line, g.width, ellipsis), note)],
@@ -90,11 +117,7 @@ pub fn activity_empty_body(look: &Look, area: Rect, title: &str) -> Body {
         .iter()
         .map(|line| Line::styled(clip(line, g.width, ellipsis), note))
         .collect();
-    let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, ellipsis)),
-        Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, ellipsis)),
-    ];
+    let detail = no_row_detail(look);
     Body {
         title: Line::from(clip(title, g.width, ellipsis)),
         lines,

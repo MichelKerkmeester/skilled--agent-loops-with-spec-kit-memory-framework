@@ -14,8 +14,8 @@ use ratatui::text::Line;
 use ratatui::widgets::Paragraph;
 
 use bots_tui::components::empty_state::{
-    activity_empty_body, filter_miss_body, inbox_empty_body, routines_empty_body, CHAT_EMPTY_NOTE,
-    CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS, NO_ROW_SELECTED,
+    activity_empty_body, chat_empty_lines, filter_miss_body, inbox_empty_body, no_row_detail,
+    note_line, routines_empty_body, CHAT_NO_BOT, CHAT_NO_BOTS,
 };
 use bots_tui::components::error_body::error_body;
 use bots_tui::components::first_run::first_run_body;
@@ -25,7 +25,6 @@ use bots_tui::model::StatusPayload;
 use bots_tui::state::{Payload, Size, State, Tab};
 use bots_tui::style::look::Look;
 use bots_tui::style::metrics::DETAIL_WIDTH;
-use bots_tui::text::clip;
 
 use crate::pane_support;
 use crate::Entry;
@@ -41,8 +40,7 @@ const ACTIVITY: Pane = Pane {
     verb: "activity",
 };
 
-/// The columns the detail column draws at, so the one line it writes alone is cut where the pane
-/// cuts it.
+/// The columns the detail column draws at, so its lines are cut where the pane cuts them.
 const DETAIL_COLS: u16 = DETAIL_WIDTH as u16;
 
 /// The instant the status index was built at, the same one the status fixture names.
@@ -61,6 +59,10 @@ const MISS: &str = "zzz";
 
 /// Builds one pane body from the look and the area it draws in, the way a screen builds it.
 type Build = Box<dyn Fn(&Look, Rect) -> Body>;
+
+/// Builds the lines an empty pane writes from the look and the width it draws in, the way the
+/// screen builds them.
+type LinesBuild = Box<dyn Fn(&Look, usize) -> Vec<Line<'static>>>;
 
 // ───────────────────────────────────────────────────────────────────
 // 4. CORE LOGIC
@@ -111,16 +113,26 @@ pub fn entries() -> Vec<Entry> {
             5,
             Box::new(|look, area| routines_empty_body(look, area, "Routines")),
         ),
-        note_entry("empty_state", "no bot", 80, 1, &[CHAT_NO_BOT]),
-        note_entry("empty_state", "no bots", 80, 1, &[CHAT_NO_BOTS]),
-        // The chat pane writes the one note or the other, so the pair says what it writes before a
-        // read fails and after one did.
-        note_entry(
+        lines_entry(
+            "empty_state",
+            "no bot",
+            80,
+            1,
+            Box::new(|look, width| vec![note_line(look, CHAT_NO_BOT, width)]),
+        ),
+        lines_entry(
+            "empty_state",
+            "no bots",
+            80,
+            1,
+            Box::new(|look, width| vec![note_line(look, CHAT_NO_BOTS, width)]),
+        ),
+        lines_entry(
             "empty_state",
             "no messages",
             80,
             2,
-            &[CHAT_EMPTY_NOTE, CHAT_ERROR_NOTE],
+            Box::new(|look, width| chat_empty_lines(look, "reviewer", width)),
         ),
         body_entry(
             "empty_state",
@@ -135,13 +147,17 @@ pub fn entries() -> Vec<Entry> {
                 filter_miss_body(look, area, &title, MISS)
             }),
         ),
-        note_entry(
-            "empty_state",
-            "nothing selected",
-            DETAIL_COLS,
-            1,
-            &[NO_ROW_SELECTED],
-        ),
+        // The pane paints its detail column in one role, so the entry paints the same column.
+        Entry {
+            component: "empty_state",
+            state: "nothing selected",
+            cols: DETAIL_COLS,
+            rows: 3,
+            draw: Box::new(|frame, area, look| {
+                let detail = look.role(|roles| roles.detail);
+                frame.render_widget(Paragraph::new(no_row_detail(look)).style(detail), area);
+            }),
+        },
         body_entry(
             "first_run",
             "index built",
@@ -179,14 +195,14 @@ fn body_entry(
     }
 }
 
-/// One entry whose state is the text an empty pane writes in place of a row, cut to its area the
-/// way the pane cuts it.
-fn note_entry(
+/// One entry whose state is a run of lines a pane writes in place of a row, built from the look
+/// and the width it draws in.
+fn lines_entry(
     component: &'static str,
     state: &'static str,
     cols: u16,
     rows: u16,
-    lines: &'static [&'static str],
+    build: LinesBuild,
 ) -> Entry {
     Entry {
         component,
@@ -194,13 +210,7 @@ fn note_entry(
         cols,
         rows,
         draw: Box::new(move |frame, area, look| {
-            let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-            let width = usize::from(area.width);
-            let text: Vec<Line> = lines
-                .iter()
-                .map(|line| Line::from(clip(line, width, ellipsis)))
-                .collect();
-            frame.render_widget(Paragraph::new(text), area);
+            frame.render_widget(Paragraph::new(build(look, usize::from(area.width))), area);
         }),
     }
 }

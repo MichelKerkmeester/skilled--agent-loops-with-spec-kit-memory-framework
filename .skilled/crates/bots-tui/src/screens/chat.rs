@@ -13,7 +13,9 @@ use ratatui::text::Line;
 
 use crate::components::composer::chat_composer_block;
 use crate::components::detail_block::chat_detail;
-use crate::components::empty_state::{CHAT_EMPTY_NOTE, CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS};
+use crate::components::empty_state::{
+    chat_empty_lines, note_line, CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS,
+};
 use crate::components::pane_frame::{Body, Composer};
 use crate::components::pane_title::chat_title;
 use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title};
@@ -48,14 +50,13 @@ fn chat_line(
     bot: &BotId,
     width: usize,
 ) -> Line<'static> {
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     match line {
         ChatLine::Earlier(n) => scroll_marker::earlier_line(*n, width, look),
         ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, look),
         ChatLine::Label(index) => turn::chat_label(state, look, *index, width),
         ChatLine::Text(text) => turn::text_line(text, width, look),
         ChatLine::Working => working_line::line(state, look, bot, width),
-        ChatLine::StaleNote => Line::from(clip(STALE_NOTE, width, ellipsis)),
+        ChatLine::StaleNote => note_line(look, STALE_NOTE, width),
         ChatLine::Blank => Line::from(""),
     }
 }
@@ -96,7 +97,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                     "  Loading{ellipsis}  bots chat {} --transcript --json",
                     printable(&bot.0)
                 );
-                lines.push(Line::from(clip(&line, g.width, ellipsis)));
+                lines.push(note_line(look, &line, g.width));
             }
             PaneState::Error => {
                 let first = state
@@ -107,17 +108,15 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                     .unwrap_or_default();
                 // The two spaces that indent the line come out of the list width, so it still fits.
                 let text = clip(&printable(first), g.width.saturating_sub(2), ellipsis);
-                lines.push(Line::from(format!("  {text}")));
+                lines.push(Line::styled(
+                    format!("  {text}"),
+                    look.role(|roles| roles.note),
+                ));
                 lines.push(Line::from(""));
-                lines.push(Line::from(clip(CHAT_ERROR_NOTE, g.width, ellipsis)));
+                lines.push(note_line(look, CHAT_ERROR_NOTE, g.width));
             }
             _ if messages.is_empty() && state.chat_view.sending_to_chosen().is_none() => {
-                lines.push(Line::from(clip(CHAT_EMPTY_NOTE, g.width, ellipsis)));
-                let line = format!(
-                    "  Press Enter, type a line and press Enter to send it to {}.",
-                    printable(&bot.0)
-                );
-                lines.push(Line::from(clip(&line, g.width, ellipsis)));
+                lines.extend(chat_empty_lines(look, &bot.0, g.width));
                 // The composer takes the body's last rows, and its rules take the rows around them.
                 let list_height = list_rows.saturating_sub(if framed { drawn + 2 } else { 1 });
                 while lines.len() < list_height {
@@ -146,7 +145,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
         } else {
             CHAT_NO_BOT
         };
-        lines.push(Line::from(clip(line, g.width, ellipsis)));
+        lines.push(note_line(look, line, g.width));
     }
 
     (
