@@ -12,6 +12,7 @@ use ratatui::layout::{Alignment, Rect};
 use ratatui::style::Style;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
+use unicode_width::UnicodeWidthStr;
 
 use crate::model::parse_utc;
 use crate::state::{bot_count, State};
@@ -99,6 +100,41 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
             area,
         );
     }
+}
+
+/// Draws the header row, dropping the title whole when the flag cannot sit beside it.
+///
+/// The flag is the row's warning, so it keeps its place and the title gives way rather than
+/// letting the two overwrite each other.
+pub fn draw_header(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
+    let flag = flag(state);
+    let fits = match flag.as_deref() {
+        Some(flag) => {
+            let title = title(state);
+            UnicodeWidthStr::width(title.as_str()) + 1 + UnicodeWidthStr::width(flag)
+                <= usize::from(area.width)
+        }
+        None => true,
+    };
+    if fits {
+        draw(frame, area, state, theme);
+        return;
+    }
+    let Some(flag) = flag else {
+        return;
+    };
+    let colors = theme.colors();
+    let color = if flag == "status failed" {
+        colors.error
+    } else {
+        colors.stale
+    };
+    frame.render_widget(
+        Paragraph::new(flag)
+            .style(Style::default().fg(color))
+            .alignment(Alignment::Right),
+        area,
+    );
 }
 
 // ───────────────────────────────────────────────────────────────────

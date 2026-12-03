@@ -1,0 +1,70 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Component Library
+// ───────────────────────────────────────────────────────────────────
+
+//! The component library: one visual part of the screen per file.
+
+/// The header row.
+pub mod header;
+/// The rule under the tab bar.
+pub mod rule;
+/// The tab bar.
+pub mod tab_bar;
+/// The line drawn below the size floor.
+pub mod too_small;
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
+use ratatui::text::{Line, Span};
+use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// Cuts a line of styled spans to a display width, keeping each span's own style.
+///
+/// A span that does not fit is cut with the same character walk `clip` uses, so a wide cell
+/// is never split and every later span is dropped rather than drawn past the width.
+pub fn clip_spans(spans: Vec<Span<'static>>, width: usize, ascii: bool) -> Line<'static> {
+    let total: usize = spans
+        .iter()
+        .map(|span| UnicodeWidthStr::width(span.content.as_ref()))
+        .sum();
+    if total <= width {
+        return Line::from(spans);
+    }
+    let ellipsis = if ascii { "..." } else { "\u{2026}" };
+    let ellipsis_width = UnicodeWidthStr::width(ellipsis);
+    if width < ellipsis_width {
+        return Line::from(ellipsis.chars().take(width).collect::<String>());
+    }
+    let budget = width - ellipsis_width;
+    let mut kept: Vec<Span<'static>> = Vec::new();
+    let mut used: usize = 0;
+    for span in spans {
+        let span_width = UnicodeWidthStr::width(span.content.as_ref());
+        if used.saturating_add(span_width) <= budget {
+            used += span_width;
+            kept.push(span);
+            continue;
+        }
+        let style = span.style;
+        let mut drawn = String::new();
+        let mut local: usize = 0;
+        for c in span.content.chars() {
+            let step = UnicodeWidthChar::width(c).unwrap_or(0);
+            if used.saturating_add(local).saturating_add(step) > budget {
+                break;
+            }
+            drawn.push(c);
+            local += step;
+        }
+        drawn.push_str(ellipsis);
+        kept.push(Span::styled(drawn, style));
+        return Line::from(kept);
+    }
+    Line::from(kept)
+}

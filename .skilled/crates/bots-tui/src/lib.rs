@@ -9,6 +9,8 @@
 pub mod app;
 /// The bots CLI client.
 pub mod cli;
+/// The component library, one visual part per file.
+pub mod components;
 /// The data workers.
 pub mod data;
 /// The terminal events and the clock.

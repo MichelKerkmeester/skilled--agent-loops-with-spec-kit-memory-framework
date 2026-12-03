@@ -6,22 +6,21 @@
 
 pub mod banner;
 pub mod footer;
-pub mod header;
 pub mod overlay;
 pub mod panes;
-pub mod tabs;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::layout::{Alignment, Rect};
+use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
-use ratatui::text::{Line, Span};
+use ratatui::text::Line;
 use ratatui::widgets::{Block, Clear, Padding, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
+use crate::components::{rule, tab_bar, too_small};
 use crate::layout::palette::{
     confirm_fit, confirm_text, confirm_view, palette_inner, palette_window, ConfirmFit,
 };
@@ -34,16 +33,13 @@ use crate::Options;
 pub use crate::layout::frame::{bands, Bands};
 // The panel geometry keeps its old path, so a caller that already names it keeps resolving.
 pub use crate::layout::palette::{palette_confirm_shown, palette_rect, window_start};
+// A test under `tests/` names the header through the view, so the old path stays here.
+pub use crate::components::header;
+// A test under `tests/` names the too-small line through the view, so the old path stays here.
+pub use crate::components::too_small::TOO_SMALL;
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CONSTANTS
-// ───────────────────────────────────────────────────────────────────
-
-/// The one line the shell draws when the terminal is below the floor.
-pub const TOO_SMALL: &str = "Too small · Ctrl+D exit";
-
-// ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// Draws the shell bands, and the overlay or the palette when one is open.
@@ -58,8 +54,7 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     }
     let theme = Theme::new(opts);
     if area.width < MIN_COLS || area.height < MIN_ROWS {
-        let line = Rect::new(area.x, area.y, area.width, area.height.min(1));
-        frame.render_widget(Paragraph::new(TOO_SMALL), line);
+        too_small::draw(frame, area);
     } else {
         draw_shell(frame, area, state, &theme);
     }
@@ -72,13 +67,9 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
 /// Draws the seven bands, the overlay, the palette and the help panel.
 fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
-    draw_header(frame, b.header, state, theme);
-    draw_tabs(frame, b.tabs, state, theme);
-    let rule = theme.rule().repeat(usize::from(b.rule.width));
-    frame.render_widget(
-        Paragraph::new(rule).style(Style::default().fg(theme.colors().dim)),
-        b.rule,
-    );
+    header::draw_header(frame, b.header, state, theme);
+    tab_bar::draw_tabs(frame, b.tabs, state, theme);
+    rule::draw(frame, b.rule, theme);
     footer::draw_status(frame, b.status, state, theme);
     footer::draw(frame, b.footer, state, theme);
     // The pane draws before the palette, so an open palette covers the body.
@@ -93,86 +84,6 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     if state.help.is_some() {
         draw_help(frame, b.body, state, theme);
     }
-}
-
-/// Draws the header row, dropping the title whole when the flag cannot sit beside it.
-///
-/// The flag is the row's warning, so it keeps its place and the title gives way rather than
-/// letting the two overwrite each other.
-fn draw_header(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
-    let flag = header::flag(state);
-    let fits = match flag.as_deref() {
-        Some(flag) => {
-            let title = header::title(state);
-            UnicodeWidthStr::width(title.as_str()) + 1 + UnicodeWidthStr::width(flag)
-                <= usize::from(area.width)
-        }
-        None => true,
-    };
-    if fits {
-        header::draw(frame, area, state, theme);
-        return;
-    }
-    let Some(flag) = flag else {
-        return;
-    };
-    let colors = theme.colors();
-    let color = if flag == "status failed" {
-        colors.error
-    } else {
-        colors.stale
-    };
-    frame.render_widget(
-        Paragraph::new(flag)
-            .style(Style::default().fg(color))
-            .alignment(Alignment::Right),
-        area,
-    );
-}
-
-/// Draws the tab bar, shortened from the left when the whole line is wider than the row.
-///
-/// The active tab is the one part the bar cannot lose, so the segments before it give way until
-/// its bracketed label ends inside the row.
-fn draw_tabs(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
-    let active = state.active_tab;
-    let line = tabs::tab_line(active);
-    let width = usize::from(area.width);
-    if UnicodeWidthStr::width(line.as_str()) <= width {
-        tabs::draw(frame, area, state, theme);
-        return;
-    }
-    let segments = tabs::segments(active);
-    let active_index = tabs::TABS
-        .iter()
-        .position(|(tab, _)| *tab == active)
-        .unwrap_or(0);
-    let start = (0..=active_index)
-        .find(|start| shortened_width(&segments, *start, active_index) <= width)
-        .unwrap_or(active_index);
-    let text = Style::default().fg(theme.colors().text);
-    let mut spans = vec![Span::styled(" ", text)];
-    for (index, segment) in segments.iter().enumerate().skip(start) {
-        if index > start {
-            spans.push(Span::styled(" ", text));
-        }
-        let style = if index == active_index {
-            text.add_modifier(Modifier::REVERSED)
-        } else {
-            text
-        };
-        spans.push(Span::styled(segment.clone(), style));
-    }
-    frame.render_widget(Paragraph::new(Line::from(spans)), area);
-}
-
-/// The display width of a shortened bar: the leading space, the kept segments and their joins.
-fn shortened_width(segments: &[String], start: usize, active: usize) -> usize {
-    let kept: usize = segments[start..=active]
-        .iter()
-        .map(|segment| UnicodeWidthStr::width(segment.as_str()))
-        .sum();
-    1 + kept + active.saturating_sub(start)
 }
 
 /// Replaces every non-ASCII cell symbol in the frame area with its ASCII fallback.
@@ -336,7 +247,7 @@ pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 3. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]

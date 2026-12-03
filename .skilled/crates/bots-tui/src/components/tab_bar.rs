@@ -4,14 +4,23 @@
 
 //! The tab bar: the four tabs in the order it draws them, with the active one bracketed.
 
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
+use unicode_width::UnicodeWidthStr;
 
 use crate::state::{State, Tab};
 use crate::theme::Theme;
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
 
 /// The four tabs in the order the bar draws them, each with the label it shows.
 pub const TABS: [(Tab, &str); 4] = [
@@ -20,6 +29,10 @@ pub const TABS: [(Tab, &str); 4] = [
     (Tab::Routines, "3 Routines"),
     (Tab::Chat, "4 Chat"),
 ];
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// One segment per tab, bracketed on the active one.
 ///
@@ -62,6 +75,52 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     }
     frame.render_widget(Paragraph::new(Line::from(spans)), area);
 }
+
+/// Draws the tab bar, shortened from the left when the whole line is wider than the row.
+///
+/// The active tab is the one part the bar cannot lose, so the segments before it give way until
+/// its bracketed label ends inside the row.
+pub fn draw_tabs(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
+    let active = state.active_tab;
+    let line = tab_line(active);
+    let width = usize::from(area.width);
+    if UnicodeWidthStr::width(line.as_str()) <= width {
+        draw(frame, area, state, theme);
+        return;
+    }
+    let segments = segments(active);
+    let active_index = TABS.iter().position(|(tab, _)| *tab == active).unwrap_or(0);
+    let start = (0..=active_index)
+        .find(|start| shortened_width(&segments, *start, active_index) <= width)
+        .unwrap_or(active_index);
+    let text = Style::default().fg(theme.colors().text);
+    let mut spans = vec![Span::styled(" ", text)];
+    for (index, segment) in segments.iter().enumerate().skip(start) {
+        if index > start {
+            spans.push(Span::styled(" ", text));
+        }
+        let style = if index == active_index {
+            text.add_modifier(Modifier::REVERSED)
+        } else {
+            text
+        };
+        spans.push(Span::styled(segment.clone(), style));
+    }
+    frame.render_widget(Paragraph::new(Line::from(spans)), area);
+}
+
+/// The display width of a shortened bar: the leading space, the kept segments and their joins.
+fn shortened_width(segments: &[String], start: usize, active: usize) -> usize {
+    let kept: usize = segments[start..=active]
+        .iter()
+        .map(|segment| UnicodeWidthStr::width(segment.as_str()))
+        .sum();
+    1 + kept + active.saturating_sub(start)
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {
