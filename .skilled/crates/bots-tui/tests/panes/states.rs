@@ -47,6 +47,7 @@ fn ascii() -> Options {
     Options {
         mono: false,
         ascii: true,
+        ..Options::default()
     }
 }
 

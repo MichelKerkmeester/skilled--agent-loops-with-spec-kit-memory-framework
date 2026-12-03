@@ -56,6 +56,7 @@ fn panes_draw_the_ascii_markers() {
         Options {
             mono: false,
             ascii: true,
+            ..Options::default()
         },
     );
     let marks = ["*", "+", "x", "!", "-", "o", "r", "?"];
@@ -73,7 +74,7 @@ fn scheduled_recurring_and_unknown_carry_their_own_glyph() {
     let raws = ["scheduled", "recurring", "some-new-state", ""];
     land(&mut state, Payload::Activity(groups_of(&raws)));
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    let marks = ["\u{25cb}", "\u{21bb}", "?", "?"];
+    let marks = ["\u{25cc}", "\u{21bb}", "?", "?"];
     for (i, mark) in marks.iter().enumerate() {
         let row = 6 + 2 * i;
         assert_eq!(cell(&drawn[row], 2), *mark, "row {row}");

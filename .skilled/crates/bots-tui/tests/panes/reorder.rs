@@ -133,7 +133,7 @@ fn selection_survives_reorder() {
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
     let focus = drawn
         .iter()
-        .find(|line| line.contains('\u{203a}'))
+        .find(|line| line.contains('\u{276f}'))
         .expect("one drawn row holds the focus mark");
     assert!(focus.contains("nightly-report"), "{focus}");
     assert!(focus.contains("done"), "{focus}");

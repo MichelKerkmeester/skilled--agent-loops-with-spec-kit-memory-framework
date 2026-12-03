@@ -91,21 +91,21 @@ bots · 4 bots · index 12s ago
 Activity · 7 groups · 10 rows
 
 Needs you
-› ! hello            needs_you   2m ago
-  ! digest           needs_you   9m ago
+❯ ● hello            needs_you   2m ago
+  ● digest           needs_you   9m ago
 Working
-  · nightly-report   working     now
+  ◑ nightly-report   working     now
 Scheduled
-  ○ digest           scheduled   in 3h
-  ○ nightly-report   scheduled   in 5h
+  ◌ digest           scheduled   in 3h
+  ◌ nightly-report   scheduled   in 5h
 Done
   ✓ hello            done        12m ago
 Stopped
-  – archive          stopped     1h ago
+  ⊘ archive          stopped     1h ago
 Failed
   ✗ nightly-report   failed      4m ago
 Recurring
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -120,17 +120,17 @@ bots · 4 bots · index 12s ago
 Activity · 7 groups · 10 rows                                           
 
 Needs you                                                               │Detail
-› ! hello            needs_you   2m ago                                 │
-  ! digest           needs_you   9m ago                                 │bot       hello
+❯ ● hello            needs_you   2m ago                                 │
+  ● digest           needs_you   9m ago                                 │bot       hello
 Working                                                                 │identity  skilled-scratch/hello
-  · nightly-report   working     now                                    │state     needs_you
+  ◑ nightly-report   working     now                                    │state     needs_you
 Scheduled                                                               │at        2026-11-25T21:12:04Z
-  ○ digest           scheduled   in 3h                                  │actor     ada
-  ○ nightly-report   scheduled   in 5h                                  │runId     20261125T211204Z-7c1e9a40
+  ◌ digest           scheduled   in 3h                                  │actor     ada
+  ◌ nightly-report   scheduled   in 5h                                  │runId     20261125T211204Z-7c1e9a40
 Done                                                                    │
   ✓ hello            done        12m ago                                │
 Stopped                                                                 │
-  – archive          stopped     1h ago                                 │
+  ⊘ archive          stopped     1h ago                                 │
 Failed                                                                  │
   ✗ nightly-report   failed      4m ago                                 │
 Recurring                                                               │
@@ -150,7 +150,7 @@ Recurring                                                               │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -166,8 +166,8 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Inbox · 2 open · 1 expired
 
-  › ! hello            open     2m ago   Ship the release?
-    ! digest           open     9m ago   Which channel?
+  ❯ ● hello            open     2m ago   Ship the release?
+    ● digest           open     9m ago   Which channel?
       archive          expired  1h ago   Delete the old runs?
 
 Expired items stay listed and cannot be answered.
@@ -181,7 +181,7 @@ Expired items stay listed and cannot be answered.
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -195,8 +195,8 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Inbox · 2 open · 1 expired                                              │Detail
                                                                         │
-  › ! hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
-    ! digest           open     9m ago   Which channel?                 │botId     hello
+  ❯ ● hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
+    ● digest           open     9m ago   Which channel?                 │botId     hello
       archive          expired  1h ago   Delete the old runs?           │kind      decision
                                                                         │state     open
 Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
@@ -226,7 +226,7 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -242,7 +242,7 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Routines · 2 routines
 
-  › digest
+  ❯ digest
     starts  every 6h · does tell · until "the digest is sent"
     state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
 
@@ -257,7 +257,7 @@ Routines · 2 routines
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -271,7 +271,7 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Routines · 2 routines                                                   │Detail
                                                                         │
-  › digest                                                              │botId     digest
+  ❯ digest                                                              │botId     digest
     starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
     state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
                                                                         │does      tell
@@ -302,7 +302,7 @@ Routines · 2 routines                                                   │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -333,7 +333,7 @@ Chat
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -378,7 +378,7 @@ Chat                                                                    │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -409,7 +409,7 @@ Activity
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -454,7 +454,7 @@ Activity                                                                │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -547,21 +547,21 @@ bots · 4 bots · index 12s ago
 Activity · stale 2m
 
 Needs you
-› ! hello            needs_you   2m ago
-  ! digest           needs_you   9m ago
+❯ ● hello            needs_you   2m ago
+  ● digest           needs_you   9m ago
 Working
-  · nightly-report   working     now
+  ◑ nightly-report   working     now
 Scheduled
-  ○ digest           scheduled   in 3h
+  ◌ digest           scheduled   in 3h
 Done
   ✓ hello            done        12m ago
 Stopped
-  – archive          stopped     1h ago
+  ⊘ archive          stopped     1h ago
 Failed
   ✗ nightly-report   failed      4m ago
 Recurring
   ↻ digest           recurring   every 6h
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -576,16 +576,16 @@ bots · 4 bots · index 12s ago
 Activity · stale 2m                                                     │Detail
                                                                         │
 Needs you                                                               │bot       hello
-› ! hello            needs_you   2m ago                                 │identity  skilled-scratch/hello
-  ! digest           needs_you   9m ago                                 │state     needs_you
+❯ ● hello            needs_you   2m ago                                 │identity  skilled-scratch/hello
+  ● digest           needs_you   9m ago                                 │state     needs_you
 Working                                                                 │at        2026-11-25T21:12:04Z
-  · nightly-report   working     now                                    │actor     ada
+  ◑ nightly-report   working     now                                    │actor     ada
 Scheduled                                                               │runId     20261125T211204Z-7c1e9a40
-  ○ digest           scheduled   in 3h                                  │
+  ◌ digest           scheduled   in 3h                                  │
 Done                                                                    │
   ✓ hello            done        12m ago                                │
 Stopped                                                                 │
-  – archive          stopped     1h ago                                 │
+  ⊘ archive          stopped     1h ago                                 │
 Failed                                                                  │
   ✗ nightly-report   failed      4m ago                                 │
 Recurring                                                               │
@@ -606,7 +606,7 @@ Recurring                                                               │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -637,7 +637,7 @@ Activity
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -682,7 +682,7 @@ Activity                                                                │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: activity --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -850,8 +850,8 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Inbox · stale 2m
 
-  › ! hello            open     2m ago   Ship the release?
-    ! digest           open     9m ago   Which channel?
+  ❯ ● hello            open     2m ago   Ship the release?
+    ● digest           open     9m ago   Which channel?
       archive          expired  1h ago   Delete the old runs?
 
 Expired items stay listed and cannot be answered.
@@ -865,7 +865,7 @@ Expired items stay listed and cannot be answered.
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: inbox --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -879,8 +879,8 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Inbox · stale 2m                                                        │Detail
                                                                         │
-  › ! hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
-    ! digest           open     9m ago   Which channel?                 │botId     hello
+  ❯ ● hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
+    ● digest           open     9m ago   Which channel?                 │botId     hello
       archive          expired  1h ago   Delete the old runs?           │kind      decision
                                                                         │state     open
 Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
@@ -910,7 +910,7 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: inbox --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1017,7 +1017,7 @@ Routines
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1062,7 +1062,7 @@ Routines                                                                │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1093,7 +1093,7 @@ Routines
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1138,7 +1138,7 @@ Routines                                                                │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1154,7 +1154,7 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Routines · stale 2m
 
-  › digest
+  ❯ digest
     starts  every 6h · does tell · until "the digest is sent"
     state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
 
@@ -1169,7 +1169,7 @@ Routines · stale 2m
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1183,7 +1183,7 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Routines · stale 2m                                                     │Detail
                                                                         │
-  › digest                                                              │botId     digest
+  ❯ digest                                                              │botId     digest
     starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
     state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
                                                                         │does      tell
@@ -1214,7 +1214,7 @@ Routines · stale 2m                                                     │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1245,7 +1245,7 @@ Routines
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1290,7 +1290,7 @@ Routines                                                                │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: routines --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1307,21 +1307,21 @@ bots · 4 bots · index 12s ago                                      status fail
 Activity · 7 groups · 10 rows
 
 Needs you
-› ! hello            needs_you   2m ago
-  ! digest           needs_you   9m ago
+❯ ● hello            needs_you   2m ago
+  ● digest           needs_you   9m ago
 Working
-  · nightly-report   working     now
+  ◑ nightly-report   working     now
 Scheduled
-  ○ digest           scheduled   in 3h
-  ○ nightly-report   scheduled   in 5h
+  ◌ digest           scheduled   in 3h
+  ◌ nightly-report   scheduled   in 5h
 Done
   ✓ hello            done        12m ago
 Stopped
-  – archive          stopped     1h ago
+  ⊘ archive          stopped     1h ago
 Failed
   ✗ nightly-report   failed      4m ago
 Recurring
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: status --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1336,17 +1336,17 @@ bots · 4 bots · index 12s ago                                                 
 Activity · 7 groups · 10 rows                                           
 
 Needs you                                                               │Detail
-› ! hello            needs_you   2m ago                                 │
-  ! digest           needs_you   9m ago                                 │bot       hello
+❯ ● hello            needs_you   2m ago                                 │
+  ● digest           needs_you   9m ago                                 │bot       hello
 Working                                                                 │identity  skilled-scratch/hello
-  · nightly-report   working     now                                    │state     needs_you
+  ◑ nightly-report   working     now                                    │state     needs_you
 Scheduled                                                               │at        2026-11-25T21:12:04Z
-  ○ digest           scheduled   in 3h                                  │actor     ada
-  ○ nightly-report   scheduled   in 5h                                  │runId     20261125T211204Z-7c1e9a40
+  ◌ digest           scheduled   in 3h                                  │actor     ada
+  ◌ nightly-report   scheduled   in 5h                                  │runId     20261125T211204Z-7c1e9a40
 Done                                                                    │
   ✓ hello            done        12m ago                                │
 Stopped                                                                 │
-  – archive          stopped     1h ago                                 │
+  ⊘ archive          stopped     1h ago                                 │
 Failed                                                                  │
   ✗ nightly-report   failed      4m ago                                 │
 Recurring                                                               │
@@ -1366,7 +1366,7 @@ Recurring                                                               │
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: status --json exited 1: index locked
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -2004,8 +2004,8 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────
 Inbox · 1 open · 1 expired
 
-  ›   hello            approved 2m ago   Ship the release?
-    ! digest           open     9m ago   Which channel?
+  ❯   hello            approved 2m ago   Ship the release?
+    ● digest           open     9m ago   Which channel?
       archive          expired  1h ago   Delete the old runs?
 
 Expired items stay listed and cannot be answered.
@@ -2019,7 +2019,7 @@ Expired items stay listed and cannot be answered.
 
 
 
-! 1 pending approval · Alt+2 → inbox
+● 1 pending approval · Alt+2 → inbox
 1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -2033,8 +2033,8 @@ bots · 4 bots · index 12s ago
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Inbox · 1 open · 1 expired                                              │Detail
                                                                         │
-  ›   hello            approved 2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
-    ! digest           open     9m ago   Which channel?                 │botId     hello
+  ❯   hello            approved 2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
+    ● digest           open     9m ago   Which channel?                 │botId     hello
       archive          expired  1h ago   Delete the old runs?           │kind      decision
                                                                         │state     approved
 Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
@@ -2064,7 +2064,7 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
                                                                         │
-! 1 pending approval · Alt+2 → inbox
+● 1 pending approval · Alt+2 → inbox
 1 working · read 0s ago
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -2077,7 +2077,7 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 | Not shown | Why, and where it is settled |
 |-----------|------------------------------|
 | Colour | System is the default palette and Mono is the one the `ui` verb selects when `NO_COLOR` is set, by passing `--mono`. Meaning is always in the glyph and the label, so a Mono frame is the same frame with every colour reset. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:61-82] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/README.md:61-62] |
-| Reverse video on the focused row | Drawn here as `›` in the gutter and `[ ]` on the active tab, so the frame reads the same in a plain-text diff. The reverse video is added on top of the mark, never instead of it. |
+| Reverse video on the focused row | Drawn here as `❯` in the gutter and `[ ]` on the active tab, so the frame reads the same in a plain-text diff. The reverse video is added on top of the mark, never instead of it. |
 | The cursor in free text | Drawn as `> ` before the typed text. The real cursor sits after the last character. |
 | The 5-second refresh | No frame changes when a read returns the same rows. The header's index age is the only cell that moves. |
 | A 2,000-row list | The frame shows 15 list lines at 80x24 and 31 at 120x40. The list scrolls, and the selection stays visible. The frame is the window, not the list. |

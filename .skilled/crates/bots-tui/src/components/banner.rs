@@ -130,11 +130,11 @@ mod tests {
         let one = state_with(vec![item("a", ItemState::Open)]);
         assert_eq!(
             text(&one, &look()).as_deref(),
-            Some("! 1 pending approval \u{b7} Alt+2 \u{2192} inbox")
+            Some("\u{25cf} 1 pending approval \u{b7} Alt+2 \u{2192} inbox")
         );
         assert_eq!(
             banner_row(&one),
-            "! 1 pending approval \u{b7} Alt+2 \u{2192} inbox"
+            "\u{25cf} 1 pending approval \u{b7} Alt+2 \u{2192} inbox"
         );
 
         let two = state_with(vec![
@@ -144,11 +144,11 @@ mod tests {
         ]);
         assert_eq!(
             text(&two, &look()).as_deref(),
-            Some("! 2 pending approvals \u{b7} Alt+2 \u{2192} inbox")
+            Some("\u{25cf} 2 pending approvals \u{b7} Alt+2 \u{2192} inbox")
         );
         assert_eq!(
             banner_row(&two),
-            "! 2 pending approvals \u{b7} Alt+2 \u{2192} inbox"
+            "\u{25cf} 2 pending approvals \u{b7} Alt+2 \u{2192} inbox"
         );
 
         let answered = State {
@@ -161,11 +161,11 @@ mod tests {
         };
         assert_eq!(
             text(&answered, &look()).as_deref(),
-            Some("! 1 pending approval \u{b7} Alt+2 \u{2192} inbox")
+            Some("\u{25cf} 1 pending approval \u{b7} Alt+2 \u{2192} inbox")
         );
         assert_eq!(
             banner_row(&answered),
-            "! 1 pending approval \u{b7} Alt+2 \u{2192} inbox"
+            "\u{25cf} 1 pending approval \u{b7} Alt+2 \u{2192} inbox"
         );
     }
 

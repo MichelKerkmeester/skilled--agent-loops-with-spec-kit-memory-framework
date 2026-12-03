@@ -64,7 +64,7 @@ fn routine_row_draws_bot_id_sentence_and_state() {
         "{}",
         row(&drawn, 3)
     );
-    assert_eq!(row(&drawn, 5), "  \u{203a} digest");
+    assert_eq!(row(&drawn, 5), "  \u{276f} digest");
     assert!(
         row(&drawn, 6)
             .contains("starts  every 6h \u{b7} does tell \u{b7} until \"the digest is sent\""),

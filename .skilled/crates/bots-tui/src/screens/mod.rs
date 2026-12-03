@@ -197,6 +197,7 @@ mod tests {
         let ascii = Options {
             mono: false,
             ascii: true,
+            ..Options::default()
         };
         assert_eq!(rows_with(&state, &ascii, 80, 24)[2], "-".repeat(80));
     }
@@ -221,7 +222,7 @@ mod tests {
         assert!(drawn[3].contains(" 1 of 3 \u{2510}"), "{}", drawn[3]);
         assert!(drawn[4].contains("\u{2502} /r"), "{}", drawn[4]);
         assert!(
-            drawn[6].contains("\u{2502} \u{203a} run      bots run -- digest"),
+            drawn[6].contains("\u{2502} \u{276f} run      bots run -- digest"),
             "{}",
             drawn[6]
         );

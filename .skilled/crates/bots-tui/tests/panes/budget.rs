@@ -81,7 +81,7 @@ fn selected_row(state: &State) -> (String, String) {
 fn focus_row(drawn: &[String]) -> &str {
     let marked: Vec<&String> = drawn
         .iter()
-        .filter(|line| line.contains('\u{203a}'))
+        .filter(|line| line.contains('\u{276f}'))
         .collect();
     assert_eq!(
         marked.len(),

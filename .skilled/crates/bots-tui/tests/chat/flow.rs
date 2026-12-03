@@ -491,7 +491,7 @@ fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
     let frame = draw_frame(&state, 24, 8);
     let row = frame
         .iter()
-        .find(|row| row.starts_with("[hello] > "))
+        .find(|row| row.starts_with("[hello] \u{276f} "))
         .expect("the bare composer row is drawn");
     let last_four: String = row.chars().skip(row.chars().count() - 4).collect();
     let plus = last_four

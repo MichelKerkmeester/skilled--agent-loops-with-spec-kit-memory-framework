@@ -79,7 +79,7 @@ The composer shows the tail of a draft that is wider than its row, so the newest
 | C10 | Chat, unanswered message | `main` | A human message with no reply and no send in flight, read back after a crash or from another process |
 | C11 | Chat, stale with the rows kept | `main` | A failed read that keeps the last messages, `stale 2m` in the title and the stderr line in the status row |
 | C12 | Chat, load error with no rows | `main` | A failed first read: the stderr line in the body and no composer |
-| C13 | Chat, bot picker | `chat`, picking | The bot list with the `›` mark, the picker footer and no composer |
+| C13 | Chat, bot picker | `chat`, picking | The bot list with the `❯` mark, the picker footer and no composer |
 
 Every frame uses one data set, the screen's: clock `2026-11-25T21:14:04Z`, operator `ada`, bots `archive`, `digest`, `hello` and `nightly-report`, and the open item `20261125T211204Z-7c1e9a40` that the screen's inbox frame already lists for `hello`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:159-175] The conversation is `hello`, whose default bot is `hello`.
 
@@ -114,7 +114,7 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -159,7 +159,7 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -188,9 +188,9 @@ Chat · hello · 0 messages
 
 
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -233,9 +233,9 @@ Chat · hello · 0 messages                                               │Det
                                                                         │
                                                                         │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -264,9 +264,9 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -309,9 +309,9 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -340,9 +340,9 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> is the release ready?
+❯ is the release ready?
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -385,9 +385,9 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> is the release ready?                                                 │
+❯ is the release ready?                                                 │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -414,11 +414,11 @@ Chat · hello · 5 messages · sending… 3s
   ada → hello · 21:12
     is the release ready?
 
-· hello · working… 3s
+◑ hello · working… 3s
 ── hello ───────────────────────────────────────────────────────────────────────
->
+❯
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -459,11 +459,11 @@ Chat · hello · 5 messages · sending… 3s                                 │
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-· hello · working… 3s                                                   │
+◑ hello · working… 3s                                                   │
 ── hello ───────────────────────────────────────────────────────────────│
->                                                                       │
+❯                                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -492,9 +492,9 @@ Chat · hello · 6 messages
 ✓ hello · 21:14
     Yes. CI is green and the changelog is merged.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -537,9 +537,9 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:14                                                         │
     Yes. CI is green and the changelog is merged.                       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -565,12 +565,12 @@ Chat · hello · 6 messages
   ada → hello · 21:12
     is the release ready?
 
-! hello · 21:12
+● hello · 21:12
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -610,12 +610,12 @@ Chat · hello · 6 messages                                               │Det
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-! hello · 21:12                                                         │
+● hello · 21:12                                                         │
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -644,9 +644,9 @@ Chat · hello · 6 messages
 ✗ hello · 21:12
     failed: executor exited 1
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -689,9 +689,9 @@ Chat · hello · 6 messages                                               │Det
 ✗ hello · 21:12                                                         │
     failed: executor exited 1                                           │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -720,9 +720,9 @@ Chat · hello · 6 messages
 ✓ hello · 21:13
     It is [redacted: release-token], kept in the vault.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -765,9 +765,9 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:13                                                         │
     It is [redacted: release-token], kept in the vault.                 │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -796,9 +796,9 @@ Chat · hello · 5 messages
   ada → hello · 21:12 · no reply yet
     is the release ready?
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -841,9 +841,9 @@ Chat · hello · 5 messages                                               │Det
   ada → hello · 21:12 · no reply yet                                    │
     is the release ready?                                               │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -872,9 +872,9 @@ Chat · hello · 4 messages · stale 2m
 
   Messages from the last successful read stay on screen.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -917,9 +917,9 @@ Chat · hello · 4 messages · stale 2m                                    │De
                                                                         │
   Messages from the last successful read stay on screen.                │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -950,7 +950,7 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -995,7 +995,7 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -1013,7 +1013,7 @@ Chat · choose a bot
 
   archive
   digest
-› hello
+❯ hello
   nightly-report
 
   The bot you pick is the default bot of its own conversation.
@@ -1026,7 +1026,7 @@ Chat · choose a bot
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
@@ -1042,7 +1042,7 @@ Chat · choose a bot                                                     │Deta
                                                                         │
   archive                                                               │bot           hello
   digest                                                                │conversation  hello
-› hello                                                                 │messages      4
+❯ hello                                                                 │messages      4
   nightly-report                                                        │
                                                                         │
   The bot you pick is the default bot of its own conversation.          │
@@ -1071,7 +1071,7 @@ Chat · choose a bot                                                     │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit

@@ -28,6 +28,10 @@ pub fn ascii_symbol(symbol: &str) -> Option<&'static str> {
         "\u{203a}" => ">",
         "\u{2500}" => "-",
         "\u{2502}" => "|",
+        "\u{25cf}" => "!",
+        "\u{25d1}" => "*",
+        "\u{25cc}" => "o",
+        "\u{2298}" => "-",
         other => {
             let mut chars = other.chars();
             match (chars.next(), chars.next()) {
@@ -60,6 +64,10 @@ mod tests {
         assert_eq!(ascii_symbol("\u{203a}"), Some(">"));
         assert_eq!(ascii_symbol("\u{2500}"), Some("-"));
         assert_eq!(ascii_symbol("\u{2502}"), Some("|"));
+        assert_eq!(ascii_symbol("\u{25cf}"), Some("!"));
+        assert_eq!(ascii_symbol("\u{25d1}"), Some("*"));
+        assert_eq!(ascii_symbol("\u{25cc}"), Some("o"));
+        assert_eq!(ascii_symbol("\u{2298}"), Some("-"));
         assert_eq!(ascii_symbol("\u{250c}"), Some("+"));
         assert_eq!(ascii_symbol("\u{2514}"), Some("+"));
         assert_eq!(ascii_symbol("\u{257f}"), Some("+"));
@@ -84,6 +92,10 @@ mod tests {
             "\u{203a}",
             "\u{2500}",
             "\u{2502}",
+            "\u{25cf}",
+            "\u{25d1}",
+            "\u{25cc}",
+            "\u{2298}",
             "\u{250c}",
             "\u{2713}",
             "\u{1f680}",

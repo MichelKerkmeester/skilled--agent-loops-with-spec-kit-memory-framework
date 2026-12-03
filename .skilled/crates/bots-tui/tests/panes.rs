@@ -251,7 +251,7 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 80, 24, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("> zq7"),
+        drawn[row].starts_with("\u{276f} zq7"),
         "the composer row does not start with the prompt: {:?}",
         drawn[row]
     );
@@ -283,7 +283,7 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 24, 8, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("[hello] > "),
+        drawn[row].starts_with("[hello] \u{276f} "),
         "the short body does not keep the bare composer row: {:?}",
         drawn[row]
     );
@@ -298,7 +298,7 @@ fn ui_25_the_rules_start_at_a_body_of_six_rows() {
     let drawn = draw_frame(&state, 80, 12, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("[hello] > "),
+        drawn[row].starts_with("[hello] \u{276f} "),
         "a body of five rows does not keep the bare composer row: {:?}",
         drawn[row]
     );
@@ -308,7 +308,7 @@ fn ui_25_the_rules_start_at_a_body_of_six_rows() {
     let drawn = draw_frame(&state, 80, 13, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("> zq7"),
+        drawn[row].starts_with("\u{276f} zq7"),
         "a body of six rows does not frame the composer: {:?}",
         drawn[row]
     );
@@ -340,7 +340,7 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
         "a body of one row draws the pane title: {body:?}"
     );
     assert!(
-        body.contains("[hello] >"),
+        body.contains("[hello] \u{276f}"),
         "a body of one row does not draw the composer: {body:?}"
     );
 
@@ -351,7 +351,7 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     let drawn = draw_frame(&state, 80, 8, Options::default());
     assert_eq!(
         drawn[3].trim_end(),
-        "[hello] > (Enter to type)",
+        "[hello] \u{276f} (Enter to type)",
         "a body of one row keeps a cell of the pane title beside the composer"
     );
 }

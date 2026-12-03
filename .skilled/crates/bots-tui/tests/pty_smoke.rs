@@ -317,7 +317,7 @@ fn wait_draft_rows(
     second: &str,
     limit: Duration,
 ) -> Vec<String> {
-    let prompt = format!("> {first}");
+    let prompt = format!("❯ {first}");
     let started = Instant::now();
     loop {
         let rows = {

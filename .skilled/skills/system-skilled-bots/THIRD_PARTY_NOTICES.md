@@ -252,3 +252,49 @@ THIRD-PARTY-NOTICES file; each component remains under its own license.
 ## 011-messaging-channels
 
 The messaging channels lift no third-party code. The adapter contract, the link and roster, the approval index, the send queue and the five transports (terminal, Telegram, Slack, Signal and WhatsApp) under `runtime/lib/channel*.ts`, and their tests, were written fresh for this runtime from design notes written in its own words. So this section names no source file, no licence and no copyright line.
+
+## Orca
+
+`.skilled/crates/bots-tui` takes its look from Orca, by Lovecast Inc., read at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe`. The file names below are names in that project.
+
+What was lifted is the following, each item with its path in the Orca source:
+
+- three hue values of its phone palette, `#ea580c` for a question, `#e40014` for a failure as Orca has them and `#be8104` for work in progress, which is Orca's `#ca8a04` darkened by about 6 percent, from `mobile/src/theme/mobile-theme.ts` lines 165, 169 and 173
+- the status shapes, a dashed ring, a ring with its right half filled, a dot, a check and a slashed circle, from `src/renderer/src/components/bots/items/BotItemStatusIcon.tsx` lines 1 to 4
+- the initial tile colour `#b3dbf4`, from `src/shared/bots/bot-avatar-color.ts` line 6
+- the active tab's foreground line, from `docs/reference/plugin-theme-tokens.md` line 56
+- the words `N need you` and, for a single row, `1 needs you` from `src/shared/bots/bot-row-line.ts` lines 214 to 218, plus `N working` from line 220
+- the group heading with its count, from `src/renderer/src/components/bots/ActivitySection.tsx` lines 30 to 50, a second line only on a needs-you row, from `mobile/src/bots/items/MobileBotItemRow.tsx` lines 64 to 70 and the Inbox groups in their order with the words `Permission needed`, from `src/renderer/src/components/bots/BotNeedsYouSection.tsx` lines 1 to 3 and line 120, plus `Waiting for you` from `src/renderer/src/components/bots/BotChatOriginIcon.tsx` line 48
+- the bot page sections and their order, from `src/renderer/src/components/bots/BotPanelHeader.tsx` lines 54 to 85 and `src/renderer/src/components/bots/BotUpcomingSection.tsx` lines 1 to 4, with `Idle` at line 69 of the first, `Waiting for your answer` and `Wants your approval` from `src/renderer/src/components/bots/BotHoverNeedsYou.tsx` lines 26 and 48
+- the empty list and its words `No items yet`, from `src/renderer/src/components/bots/items/BotItemsSection.tsx` lines 93 to 102, `Nothing needs you`, from `src/renderer/src/components/bots/items/BotItemsAllClear.tsx` line 15, `Your AI teammate`, from `src/renderer/src/components/bots/SidebarBotsEmptyState.tsx` lines 39 to 57, `Loading activity…`, from `mobile/src/bots/MobileBotActivityTab.tsx` line 113 and the list of what each tab holds beside its key, from `src/renderer/src/components/onboarding/landing/landing-layout.tsx` lines 36 to 55
+- the folded ask above the composer, from `mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx` line 19
+- the order of an ask, its request and its replies as rows of one group, from `mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx` lines 43 and 44
+- the bots sidebar row, from `src/renderer/src/components/bots/BotSidebarRow.tsx` lines 21 to 58
+
+What changed: no Orca code is copied. The values, the shapes, the words and the orders are redrawn in Rust for a terminal, the shapes as Unicode glyphs with an ASCII stand-in each and the colours as named roles that carry a 16-colour value, a 256-colour value and a truecolor value. Not lifted is the name Orca, its logo, third-party icons and fonts, vendored packages, any mascot and any surface that hands work from bot to bot or starts a run from the screen.
+
+The licence is MIT. The full text follows, copied verbatim from the source project's `LICENSE` file.
+
+```text
+MIT License
+
+Copyright (c) 2026 Lovecast Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

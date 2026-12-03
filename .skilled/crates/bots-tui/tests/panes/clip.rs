@@ -127,6 +127,7 @@ fn clip_never_splits_a_wide_cell() {
         Options {
             mono: false,
             ascii: true,
+            ..Options::default()
         },
     ));
     assert_eq!(cells[77], ".", "the ascii cut starts in column 77");

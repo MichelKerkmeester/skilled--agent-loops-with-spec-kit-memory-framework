@@ -85,7 +85,7 @@ fn expired_item_draws_dimmed_without_answer_key() {
     );
     assert!(!detail.contains("Enter opens the overlay."), "{detail}");
 
-    assert_eq!(buffer[(GUTTER, 5)].symbol(), "!");
+    assert_eq!(buffer[(GUTTER, 5)].symbol(), "\u{25cf}");
     assert!(!dimmed(&buffer, 5, 0, 72), "the open row is not dimmed");
 }
 

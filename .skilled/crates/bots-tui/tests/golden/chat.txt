@@ -20,12 +20,12 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loading 120x40 color
@@ -65,45 +65,45 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loading 24x8 color
@@ -111,12 +111,12 @@ bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
 Chat · hello
-! 2 pending approvals ·
+● 2 pending approvals ·
 
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loading 80x24 mono
@@ -140,11 +140,12 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -172,7 +173,7 @@ Chat - hello
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loading 120x40 mono
@@ -212,11 +213,45 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -260,40 +295,40 @@ Chat - hello                                                            |Detail
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, empty 80x24 color
@@ -315,16 +350,16 @@ Chat · hello · 0 messages
 
 
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, empty 120x40 color
@@ -362,60 +397,60 @@ Chat · hello · 0 messages                                               │Det
                                                                         │
                                                                         │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, empty 24x8 color
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
 === Chat, empty 80x24 mono
@@ -437,13 +472,16 @@ Chat · hello · 0 messages
 
 
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -471,9 +509,9 @@ Chat - hello - 0 messages
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, empty 120x40 mono
@@ -511,13 +549,47 @@ Chat · hello · 0 messages                                               │Det
                                                                         │
                                                                         │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -561,40 +633,40 @@ Chat - hello - 0 messages                                               |Detail
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loaded 80x24 color
@@ -616,18 +688,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loaded 120x40 color
@@ -665,62 +737,62 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loaded 24x8 color
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loaded 80x24 mono
@@ -742,13 +814,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -776,11 +853,11 @@ Chat - hello - 4 messages
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, loaded 120x40 mono
@@ -818,13 +895,49 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -868,42 +981,42 @@ Chat - hello - 4 messages                                               |Detail
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, composing 80x24 color
@@ -925,18 +1038,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> is the release ready?
+❯ is the release ready?
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -975,51 +1088,51 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> is the release ready?                                                 │
+❯ is the release ready?                                                 │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-71 fg=Cyan bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-71 fg=Cyan bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-71 fg=Reset bg=Reset mod=BOLD
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-71 fg=Reset bg=Reset mod=BOLD
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 cursor 2,34
 
@@ -1027,13 +1140,13 @@ cursor 2,34
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > is the      +2
-! 2 pending approvals ·
+[hello] ❯ is the      +2
+● 2 pending approvals ·
 
 type message · Esc leave
 Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 cursor 10,3
 
@@ -1056,13 +1169,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> is the release ready?
+❯ is the release ready?
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 cursor 2,18
 
 === Chat, composing 80x24 ascii
@@ -1091,11 +1209,11 @@ Chat - hello - 4 messages
 type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
 Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -1134,13 +1252,51 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> is the release ready?                                                 │
+❯ is the release ready?                                                 │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-71 fg=Reset bg=Reset mod=BOLD
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-71 fg=Reset bg=Reset mod=BOLD
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 cursor 2,34
 
 === Chat, composing 120x40 ascii
@@ -1185,44 +1341,44 @@ Chat - hello - 4 messages                                               |Detail
 type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
 Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-71 fg=Cyan bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-71 fg=Cyan bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-71 fg=Reset bg=Reset mod=BOLD
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-71 fg=Reset bg=Reset mod=BOLD
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 cursor 2,34
 
@@ -1243,20 +1399,20 @@ Chat · hello · 5 messages · sending… 3s
   ada → hello · 21:12
     is the release ready?
 
-· hello · working… 3s
+◑ hello · working… 3s
 ── hello ───────────────────────────────────────────────────────────────────────
->
+❯
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 10:0-0 fg=Green bg=Reset mod=NONE
-style 16:0-0 fg=Cyan bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 10:0-0 fg=Reset bg=Reset mod=DIM
+style 16:0-0 fg=Yellow bg=Reset mod=NONE
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -1293,54 +1449,54 @@ Chat · hello · 5 messages · sending… 3s                                 │
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-· hello · working… 3s                                                   │
+◑ hello · working… 3s                                                   │
 ── hello ───────────────────────────────────────────────────────────────│
->                                                                       │
+❯                                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:0-0 fg=Green bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:0-0 fg=Green bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:0-0 fg=Cyan bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-71 fg=Cyan bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-71 fg=Cyan bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:0-0 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:0-0 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:0-0 fg=Yellow bg=Reset mod=NONE
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-71 fg=Reset bg=Reset mod=BOLD
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-71 fg=Reset bg=Reset mod=BOLD
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 cursor 2,34
 
@@ -1348,13 +1504,13 @@ cursor 2,34
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] >
-! 2 pending approvals ·
+[hello] ❯
+● 2 pending approvals ·
 
 type message · Esc leave
 Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 cursor 10,3
 
@@ -1375,15 +1531,19 @@ Chat · hello · 5 messages · sending… 3s
   ada → hello · 21:12
     is the release ready?
 
-· hello · working… 3s
+◑ hello · working… 3s
 ── hello ───────────────────────────────────────────────────────────────────────
->
+❯
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 10:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 cursor 2,18
 
 === Chat, sending 80x24 ascii
@@ -1412,11 +1572,11 @@ Chat - hello - 5 messages - sending... 3s
 type message - ^v history - Bksp delete - Esc leave - Ctrl+U clear
 Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 10:0-0 fg=Green bg=Reset mod=NONE
-style 16:0-0 fg=Cyan bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 10:0-0 fg=Reset bg=Reset mod=DIM
+style 16:0-0 fg=Yellow bg=Reset mod=NONE
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -1453,15 +1613,53 @@ Chat · hello · 5 messages · sending… 3s                                 │
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-· hello · working… 3s                                                   │
+◑ hello · working… 3s                                                   │
 ── hello ───────────────────────────────────────────────────────────────│
->                                                                       │
+❯                                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:0-0 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:0-0 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-71 fg=Reset bg=Reset mod=BOLD
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-71 fg=Reset bg=Reset mod=BOLD
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 cursor 2,34
 
 === Chat, sending 120x40 ascii
@@ -1506,45 +1704,45 @@ Chat - hello - 5 messages - sending... 3s                               |Detail
 type message - ^v history - Bksp delete - Esc leave - Ctrl+U clear
 Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:0-0 fg=Green bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:0-0 fg=Green bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:0-0 fg=Cyan bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-71 fg=Cyan bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-71 fg=Cyan bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:0-0 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:0-0 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:0-0 fg=Yellow bg=Reset mod=NONE
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-71 fg=Reset bg=Reset mod=BOLD
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-71 fg=Reset bg=Reset mod=BOLD
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 cursor 2,34
 
@@ -1567,18 +1765,18 @@ Chat · hello · 6 messages
 ✓ hello · 21:14
     Yes. CI is green and the changelog is merged.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, reply arrived 120x40 color
@@ -1616,63 +1814,63 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:14                                                         │
     Yes. CI is green and the changelog is merged.                       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, reply arrived 24x8 color
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
 === Chat, reply arrived 80x24 mono
@@ -1694,13 +1892,18 @@ Chat · hello · 6 messages
 ✓ hello · 21:14
     Yes. CI is green and the changelog is merged.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -1728,11 +1931,11 @@ Chat - hello - 6 messages
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, reply arrived 120x40 mono
@@ -1770,13 +1973,50 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:14                                                         │
     Yes. CI is green and the changelog is merged.                       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -1820,43 +2060,43 @@ Chat - hello - 6 messages                                               |Detail
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, parked with its item id 80x24 color
@@ -1875,21 +2115,21 @@ Chat · hello · 6 messages
   ada → hello · 21:12
     is the release ready?
 
-! hello · 21:12
+● hello · 21:12
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Yellow bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Yellow bg=Reset mod=BOLD
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, parked with its item id 120x40 color
@@ -1924,66 +2164,66 @@ Chat · hello · 6 messages                                               │Det
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-! hello · 21:12                                                         │
+● hello · 21:12                                                         │
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Yellow bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Yellow bg=Reset mod=BOLD
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, parked with its item id 24x8 color
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
 === Chat, parked with its item id 80x24 mono
@@ -2002,16 +2242,21 @@ Chat · hello · 6 messages
   ada → hello · 21:12
     is the release ready?
 
-! hello · 21:12
+● hello · 21:12
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=BOLD
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2039,11 +2284,11 @@ Chat - hello - 6 messages
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Yellow bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Yellow bg=Reset mod=BOLD
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, parked with its item id 120x40 mono
@@ -2078,16 +2323,53 @@ Chat · hello · 6 messages                                               │Det
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-! hello · 21:12                                                         │
+● hello · 21:12                                                         │
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=BOLD
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -2131,43 +2413,43 @@ Chat - hello - 6 messages                                               |Detail
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Yellow bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Yellow bg=Reset mod=BOLD
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, failed with its reason 80x24 color
@@ -2189,18 +2471,18 @@ Chat · hello · 6 messages
 ✗ hello · 21:12
     failed: executor exited 1
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
 style 15:0-0 fg=Red bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -2239,50 +2521,50 @@ Chat · hello · 6 messages                                               │Det
 ✗ hello · 21:12                                                         │
     failed: executor exited 1                                           │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
 style 31:0-0 fg=Red bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -2290,13 +2572,13 @@ style 37:0-119 fg=Red bg=Reset mod=NONE
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 bots: chat --message exi
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 style 5:0-23 fg=Red bg=Reset mod=NONE
 
@@ -2319,13 +2601,17 @@ Chat · hello · 6 messages
 ✗ hello · 21:12
     failed: executor exited 1
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2353,11 +2639,11 @@ bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
 style 15:0-0 fg=Red bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -2396,13 +2682,49 @@ Chat · hello · 6 messages                                               │Det
 ✗ hello · 21:12                                                         │
     failed: executor exited 1                                           │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -2446,43 +2768,43 @@ bots: chat --message exited 1: executor exited 1
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
 style 31:0-0 fg=Red bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -2505,18 +2827,18 @@ Chat · hello · 6 messages
 ✓ hello · 21:13
     It is [redacted: release-token], kept in the vault.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, redacted reply 120x40 color
@@ -2554,63 +2876,63 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:13                                                         │
     It is [redacted: release-token], kept in the vault.                 │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, redacted reply 24x8 color
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
 === Chat, redacted reply 80x24 mono
@@ -2632,13 +2954,18 @@ Chat · hello · 6 messages
 ✓ hello · 21:13
     It is [redacted: release-token], kept in the vault.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2666,11 +2993,11 @@ Chat - hello - 6 messages
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, redacted reply 120x40 mono
@@ -2708,13 +3035,50 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:13                                                         │
     It is [redacted: release-token], kept in the vault.                 │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -2758,43 +3122,43 @@ Chat - hello - 6 messages                                               |Detail
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:0-0 fg=Green bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:0-0 fg=Green bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:0-0 fg=Green bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:0-0 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:0-0 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:0-0 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, unanswered message 80x24 color
@@ -2816,17 +3180,17 @@ Chat · hello · 5 messages
   ada → hello · 21:12 · no reply yet
     is the release ready?
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 12:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 12:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, unanswered message 120x40 color
@@ -2864,62 +3228,62 @@ Chat · hello · 5 messages                                               │Det
   ada → hello · 21:12 · no reply yet                                    │
     is the release ready?                                               │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:0-0 fg=Green bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:0-0 fg=Green bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:0-0 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:0-0 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, unanswered message 24x8 color
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
 === Chat, unanswered message 80x24 mono
@@ -2941,13 +3305,17 @@ Chat · hello · 5 messages
   ada → hello · 21:12 · no reply yet
     is the release ready?
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 12:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2975,10 +3343,10 @@ Chat - hello - 5 messages
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 12:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 12:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === Chat, unanswered message 120x40 mono
@@ -3016,13 +3384,49 @@ Chat · hello · 5 messages                                               │Det
   ada → hello · 21:12 · no reply yet                                    │
     is the release ready?                                               │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:0-0 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:0-0 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -3066,42 +3470,42 @@ Chat - hello - 5 messages                                               |Detail
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:0-0 fg=Green bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:0-0 fg=Green bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:0-0 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:0-0 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, stale with the rows kept 80x24 color
@@ -3123,18 +3527,18 @@ Chat · hello · 4 messages · stale 2m
 
   Messages from the last successful read stay on screen.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 7:0-0 fg=Green bg=Reset mod=NONE
-style 13:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 7:0-0 fg=Reset bg=Reset mod=DIM
+style 13:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -3173,49 +3577,49 @@ Chat · hello · 4 messages · stale 2m                                    │De
                                                                         │
   Messages from the last successful read stay on screen.                │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:0-0 fg=Green bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:0-0 fg=Green bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:0-0 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:0-0 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -3223,13 +3627,13 @@ style 37:0-119 fg=Red bg=Reset mod=NONE
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-[hello] > (Enter to typ…
-! 2 pending approvals ·
+[hello] ❯ (Enter to typ…
+● 2 pending approvals ·
 bots: chat --transcript
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 style 5:0-23 fg=Red bg=Reset mod=NONE
 
@@ -3252,13 +3656,18 @@ Chat · hello · 4 messages · stale 2m
 
   Messages from the last successful read stay on screen.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 7:0-0 fg=Reset bg=Reset mod=DIM
+style 13:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -3286,11 +3695,11 @@ bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 7:0-0 fg=Green bg=Reset mod=NONE
-style 13:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 7:0-0 fg=Reset bg=Reset mod=DIM
+style 13:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -3329,13 +3738,49 @@ Chat · hello · 4 messages · stale 2m                                    │De
                                                                         │
   Messages from the last successful read stay on screen.                │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:0-0 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:0-0 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -3379,42 +3824,42 @@ bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:0-0 fg=Green bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:0-0 fg=Green bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:0-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:0-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:0-0 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:0-0 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:0-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:0-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -3439,12 +3884,12 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -3485,45 +3930,45 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -3532,12 +3977,12 @@ bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
 Chat · hello
-! 2 pending approvals ·
+● 2 pending approvals ·
 bots: chat --transcript
 Alt+1..4 tabs
 ? help · Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 style 5:0-23 fg=Red bg=Reset mod=NONE
 
@@ -3562,11 +4007,12 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -3594,7 +4040,7 @@ bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -3635,11 +4081,45 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -3683,40 +4163,40 @@ bots: chat --transcript --json exited 1: conversation file unreadable
 Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
 / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -3728,7 +4208,7 @@ Chat · choose a bot
 
   archive
   digest
-› hello
+❯ hello
   nightly-report
 
   The bot you pick is the default bot of its own conversation.
@@ -3741,12 +4221,12 @@ Chat · choose a bot
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 7:0-6 fg=Reset bg=Reset mod=REVERSED
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
@@ -3758,7 +4238,7 @@ Chat · choose a bot                                                     │Deta
                                                                         │
   archive                                                               │bot           hello
   digest                                                                │conversation  hello
-› hello                                                                 │messages      4
+❯ hello                                                                 │messages      4
   nightly-report                                                        │
                                                                         │
   The bot you pick is the default bot of its own conversation.          │
@@ -3787,59 +4267,59 @@ Chat · choose a bot                                                     │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
 style 7:0-6 fg=Reset bg=Reset mod=REVERSED
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === Chat, bot picker 24x8 color
 bots · 4 bots · index 12
   3 Routines  [4 Chat]
 ────────────────────────
-› hello
-! 2 pending approvals ·
+❯ hello
+● 2 pending approvals ·
 
 ↑↓ select · Esc close
 Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 3:0-6 fg=Reset bg=Reset mod=REVERSED
 style 4:0-23 fg=Yellow bg=Reset mod=NONE
 
@@ -3851,7 +4331,7 @@ Chat · choose a bot
 
   archive
   digest
-› hello
+❯ hello
   nightly-report
 
   The bot you pick is the default bot of its own conversation.
@@ -3864,11 +4344,12 @@ Chat · choose a bot
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 7:0-6 fg=Reset bg=Reset mod=REVERSED
 
 === Chat, bot picker 80x24 ascii
@@ -3897,7 +4378,7 @@ Chat - choose a bot
 ^v select - Enter choose - Esc close
 Ctrl+C close - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 7:0-6 fg=Reset bg=Reset mod=REVERSED
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
@@ -3909,7 +4390,7 @@ Chat · choose a bot                                                     │Deta
                                                                         │
   archive                                                               │bot           hello
   digest                                                                │conversation  hello
-› hello                                                                 │messages      4
+❯ hello                                                                 │messages      4
   nightly-report                                                        │
                                                                         │
   The bot you pick is the default bot of its own conversation.          │
@@ -3938,12 +4419,46 @@ Chat · choose a bot                                                     │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
 style 7:0-6 fg=Reset bg=Reset mod=REVERSED
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 120x40 ascii
 bots - 4 bots - index 12s ago
@@ -3987,41 +4502,41 @@ Chat - choose a bot                                                     |Detail
 ^v select - Enter choose - Esc close
 Ctrl+C close - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 3:72-72 fg=DarkGray bg=Reset mod=NONE
-style 4:72-72 fg=DarkGray bg=Reset mod=NONE
-style 5:72-72 fg=DarkGray bg=Reset mod=NONE
-style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 3:72-72 fg=Reset bg=Reset mod=DIM
+style 4:72-72 fg=Reset bg=Reset mod=DIM
+style 5:72-72 fg=Reset bg=Reset mod=DIM
+style 6:72-72 fg=Reset bg=Reset mod=DIM
 style 7:0-6 fg=Reset bg=Reset mod=REVERSED
-style 7:72-72 fg=DarkGray bg=Reset mod=NONE
-style 8:72-72 fg=DarkGray bg=Reset mod=NONE
-style 9:72-72 fg=DarkGray bg=Reset mod=NONE
-style 10:72-72 fg=DarkGray bg=Reset mod=NONE
-style 11:72-72 fg=DarkGray bg=Reset mod=NONE
-style 12:72-72 fg=DarkGray bg=Reset mod=NONE
-style 13:72-72 fg=DarkGray bg=Reset mod=NONE
-style 14:72-72 fg=DarkGray bg=Reset mod=NONE
-style 15:72-72 fg=DarkGray bg=Reset mod=NONE
-style 16:72-72 fg=DarkGray bg=Reset mod=NONE
-style 17:72-72 fg=DarkGray bg=Reset mod=NONE
-style 18:72-72 fg=DarkGray bg=Reset mod=NONE
-style 19:72-72 fg=DarkGray bg=Reset mod=NONE
-style 20:72-72 fg=DarkGray bg=Reset mod=NONE
-style 21:72-72 fg=DarkGray bg=Reset mod=NONE
-style 22:72-72 fg=DarkGray bg=Reset mod=NONE
-style 23:72-72 fg=DarkGray bg=Reset mod=NONE
-style 24:72-72 fg=DarkGray bg=Reset mod=NONE
-style 25:72-72 fg=DarkGray bg=Reset mod=NONE
-style 26:72-72 fg=DarkGray bg=Reset mod=NONE
-style 27:72-72 fg=DarkGray bg=Reset mod=NONE
-style 28:72-72 fg=DarkGray bg=Reset mod=NONE
-style 29:72-72 fg=DarkGray bg=Reset mod=NONE
-style 30:72-72 fg=DarkGray bg=Reset mod=NONE
-style 31:72-72 fg=DarkGray bg=Reset mod=NONE
-style 32:72-72 fg=DarkGray bg=Reset mod=NONE
-style 33:72-72 fg=DarkGray bg=Reset mod=NONE
-style 34:72-72 fg=DarkGray bg=Reset mod=NONE
-style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=Reset bg=Reset mod=DIM
+style 8:72-72 fg=Reset bg=Reset mod=DIM
+style 9:72-72 fg=Reset bg=Reset mod=DIM
+style 10:72-72 fg=Reset bg=Reset mod=DIM
+style 11:72-72 fg=Reset bg=Reset mod=DIM
+style 12:72-72 fg=Reset bg=Reset mod=DIM
+style 13:72-72 fg=Reset bg=Reset mod=DIM
+style 14:72-72 fg=Reset bg=Reset mod=DIM
+style 15:72-72 fg=Reset bg=Reset mod=DIM
+style 16:72-72 fg=Reset bg=Reset mod=DIM
+style 17:72-72 fg=Reset bg=Reset mod=DIM
+style 18:72-72 fg=Reset bg=Reset mod=DIM
+style 19:72-72 fg=Reset bg=Reset mod=DIM
+style 20:72-72 fg=Reset bg=Reset mod=DIM
+style 21:72-72 fg=Reset bg=Reset mod=DIM
+style 22:72-72 fg=Reset bg=Reset mod=DIM
+style 23:72-72 fg=Reset bg=Reset mod=DIM
+style 24:72-72 fg=Reset bg=Reset mod=DIM
+style 25:72-72 fg=Reset bg=Reset mod=DIM
+style 26:72-72 fg=Reset bg=Reset mod=DIM
+style 27:72-72 fg=Reset bg=Reset mod=DIM
+style 28:72-72 fg=Reset bg=Reset mod=DIM
+style 29:72-72 fg=Reset bg=Reset mod=DIM
+style 30:72-72 fg=Reset bg=Reset mod=DIM
+style 31:72-72 fg=Reset bg=Reset mod=DIM
+style 32:72-72 fg=Reset bg=Reset mod=DIM
+style 33:72-72 fg=Reset bg=Reset mod=DIM
+style 34:72-72 fg=Reset bg=Reset mod=DIM
+style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-119 fg=Yellow bg=Reset mod=NONE
 
 === chat: three bots and no bot chosen 80x24 color
@@ -4050,7 +4565,7 @@ Chat
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the empty draft hint 80x24 color
 bots · 4 bots · index 12s ago
@@ -4071,19 +4586,19 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> Enter sends
+❯ Enter sends
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 18:2-12 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 18:2-12 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -4106,18 +4621,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> x
+❯ x
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 3,18
 
@@ -4138,21 +4653,21 @@ Chat · hello · 4 messages · sending… 0s
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 
-· digest · working… 0s
+◑ digest · working… 0s
 ── hello ───────────────────────────────────────────────────────────────────────
->
+❯
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 7:0-0 fg=Green bg=Reset mod=NONE
-style 13:0-0 fg=Green bg=Reset mod=NONE
-style 16:0-0 fg=Cyan bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 7:0-0 fg=Reset bg=Reset mod=DIM
+style 13:0-0 fg=Reset bg=Reset mod=DIM
+style 16:0-0 fg=Yellow bg=Reset mod=NONE
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -4166,7 +4681,7 @@ Chat · choose a bot
   bot09
   bot10
   bot11
-› bot12
+❯ bot12
 
   The bot you pick is the default bot of its own conversation.
 
@@ -4174,20 +4689,20 @@ Chat · choose a bot
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 9:0-6 fg=Reset bg=Reset mod=REVERSED
 
 === chat: the picker on twelve bots 24x8 color
 bots · 12 bots · index n
   3 Routines  [4 Chat]
 ────────────────────────
-› bot12
+❯ bot12
 
 
 ↑↓ select · Esc close
 Ctrl+D exit
 style 1:14-21 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 style 3:0-6 fg=Reset bg=Reset mod=REVERSED
 
 === chat: typing zq7 80x24 color
@@ -4209,18 +4724,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> zq7
+❯ zq7
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 5,18
 
@@ -4243,18 +4758,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> hi
+❯ hi
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 4,18
 
@@ -4277,18 +4792,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: typing under the palette 80x24 color
@@ -4298,7 +4813,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 6 ┐
  │ /                                                                          │
  │                                                                            │
- │ › run      bots run -- hello                                               │
+ │ ❯ run      bots run -- hello                                               │
  │   pause    bots pause -- hello                                             │
  │   resume   bots resume -- hello                                            │
  │   enable   bots enable -- hello                                            │
@@ -4317,7 +4832,7 @@ bots · 4 bots · index 12s ago
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-30 fg=Reset bg=Reset mod=REVERSED
 
 === chat: typing on another tab 80x24 color
@@ -4341,12 +4856,12 @@ Activity
 
 
 
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 1:1-12 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: the picker lists conversations 80x24 color
@@ -4356,7 +4871,7 @@ bots · 2 bots · index never
 Chat · choose a bot
 
   digest
-› hello
+❯ hello
     standup
 
   The bot you pick is the default bot of its own conversation.
@@ -4375,7 +4890,7 @@ Chat · choose a bot
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:0-6 fg=Reset bg=Reset mod=REVERSED
 
 === chat: the picker over an empty list 80x24 color
@@ -4385,7 +4900,7 @@ bots · 2 bots · index never
 Chat · choose a bot
 
   digest
-› hello
+❯ hello
 
   The bot you pick is the default bot of its own conversation.
 
@@ -4404,7 +4919,7 @@ Chat · choose a bot
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:0-6 fg=Reset bg=Reset mod=REVERSED
 
 === chat: the picker on the bot row 80x24 color
@@ -4414,7 +4929,7 @@ bots · 2 bots · index never
 Chat · choose a bot
 
   digest
-› hello
+❯ hello
     standup
 
   The bot you pick is the default bot of its own conversation.
@@ -4433,7 +4948,7 @@ Chat · choose a bot
 ↑↓ select · Enter choose · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:0-6 fg=Reset bg=Reset mod=REVERSED
 
 === chat: the transcript fixture 80x24 color
@@ -4455,18 +4970,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: the transcript fixture 80x15 color
@@ -4479,17 +4994,17 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 6:0-0 fg=Green bg=Reset mod=NONE
-style 8:0-79 fg=DarkGray bg=Reset mod=NONE
-style 10:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 6:0-0 fg=Reset bg=Reset mod=DIM
+style 8:0-79 fg=Reset bg=Reset mod=DIM
+style 10:0-79 fg=Reset bg=Reset mod=DIM
 style 11:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: the transcript fixture 80x16 color
@@ -4503,17 +5018,17 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 7:0-0 fg=Green bg=Reset mod=NONE
-style 9:0-79 fg=DarkGray bg=Reset mod=NONE
-style 11:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 7:0-0 fg=Reset bg=Reset mod=DIM
+style 9:0-79 fg=Reset bg=Reset mod=DIM
+style 11:0-79 fg=Reset bg=Reset mod=DIM
 style 12:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: the transcript fixture 80x17 color
@@ -4528,17 +5043,17 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 8:0-0 fg=Green bg=Reset mod=NONE
-style 10:0-79 fg=DarkGray bg=Reset mod=NONE
-style 12:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 8:0-0 fg=Reset bg=Reset mod=DIM
+style 10:0-79 fg=Reset bg=Reset mod=DIM
+style 12:0-79 fg=Reset bg=Reset mod=DIM
 style 13:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: typing an empty draft 80x24 color
@@ -4560,19 +5075,19 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> Enter sends
+❯ Enter sends
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 18:2-12 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 18:2-12 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -4595,18 +5110,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> ac
+❯ ac
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 4,18
 
@@ -4629,18 +5144,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> abc
+❯ abc
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 5,18
 
@@ -4663,18 +5178,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> hello
+❯ hello
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
 Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 7,18
 
@@ -4704,12 +5219,12 @@ Chat - hello - 4 messages - sending... 3s
 type message - ^v history - Bksp delete - Esc leave - Ctrl+U clear
 Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 7:0-0 fg=Green bg=Reset mod=NONE
-style 13:0-0 fg=Green bg=Reset mod=NONE
-style 16:0-0 fg=Cyan bg=Reset mod=NONE
-style 17:0-79 fg=Cyan bg=Reset mod=NONE
-style 19:0-79 fg=Cyan bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 7:0-0 fg=Reset bg=Reset mod=DIM
+style 13:0-0 fg=Reset bg=Reset mod=DIM
+style 16:0-0 fg=Yellow bg=Reset mod=NONE
+style 17:0-79 fg=Reset bg=Reset mod=BOLD
+style 19:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 cursor 2,18
 
@@ -4732,18 +5247,18 @@ Chat · hello · 10 messages
 ✓ hello · 21:14
     msg-10
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: a three line transcript 80x24 color
@@ -4765,17 +5280,17 @@ Chat · hello · 3 messages
   ada → hello · 21:14 · no reply yet
     second line
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 12:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 12:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: a transcript with a fourth line 80x24 color
@@ -4797,17 +5312,17 @@ Chat · hello · 4 messages
   ada → hello · 21:14 · no reply yet
     third line
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: a four line transcript that fits 80x24 color
@@ -4829,18 +5344,18 @@ Chat · hello · 4 messages
 ✓ hello · 21:14
     second reply
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: one numbered message 80x24 color
@@ -4862,16 +5377,16 @@ Chat · hello · 1 message
   ada → hello · 21:14 · no reply yet
     msg-01
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: two numbered messages 80x24 color
@@ -4893,17 +5408,17 @@ Chat · hello · 2 messages
 ✓ hello · 21:14
     msg-02
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: three numbered messages 80x24 color
@@ -4925,17 +5440,17 @@ Chat · hello · 3 messages
   ada → hello · 21:14 · no reply yet
     msg-03
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 12:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 12:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: four numbered messages 80x24 color
@@ -4957,18 +5472,18 @@ Chat · hello · 4 messages
 ✓ hello · 21:14
     msg-04
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: five numbered messages 80x24 color
@@ -4990,17 +5505,17 @@ Chat · hello · 5 messages
   ada → hello · 21:14 · no reply yet
     msg-05
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 12:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 12:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: six numbered messages 80x24 color
@@ -5022,18 +5537,18 @@ Chat · hello · 6 messages
 ✓ hello · 21:14
     msg-06
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 9:0-0 fg=Green bg=Reset mod=NONE
-style 15:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 9:0-0 fg=Reset bg=Reset mod=DIM
+style 15:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 
 === chat: a long message among three 80x24 color
@@ -5055,16 +5570,16 @@ Chat · hello · 3 messages
   ada → hello · 21:14 · no reply yet
     msg-03
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
+● 2 pending approvals · Alt+2 → inbox
 
 Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 10:0-0 fg=Green bg=Reset mod=NONE
-style 17:0-79 fg=DarkGray bg=Reset mod=NONE
-style 19:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 10:0-0 fg=Reset bg=Reset mod=DIM
+style 17:0-79 fg=Reset bg=Reset mod=DIM
+style 19:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Yellow bg=Reset mod=NONE
 

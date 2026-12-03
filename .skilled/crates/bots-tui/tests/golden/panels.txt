@@ -25,7 +25,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 120x40 color
 bots · 0 bots · index never
@@ -69,7 +69,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 80x12 color
 bots · 0 bots · index never
@@ -85,7 +85,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 80x24 mono
 bots · 0 bots · index never
@@ -113,6 +113,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 80x24 ascii
 bots - 0 bots - index never
@@ -140,7 +141,7 @@ bots - 0 bots - index never
 ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x24 color
 bots · 0 bots · index never
@@ -168,7 +169,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 120x40 color
 bots · 0 bots · index never
@@ -212,7 +213,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x12 color
 bots · 0 bots · index never
@@ -228,7 +229,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x24 mono
 bots · 0 bots · index never
@@ -256,6 +257,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x24 ascii
 bots - 0 bots - index never
@@ -283,7 +285,7 @@ bots - 0 bots - index never
 ^v move - 1-9 pick - t type - n deny - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the typed answer 80x24 color
 bots · 0 bots · index never
@@ -311,7 +313,7 @@ bots · 0 bots · index never
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 cursor 38,12
 
 === panel: the typed answer 120x40 color
@@ -356,7 +358,7 @@ bots · 0 bots · index never
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 cursor 47,20
 
 === panel: the typed answer 80x12 color
@@ -373,7 +375,7 @@ bots · 0 bots · index never
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the typed answer 80x24 mono
 bots · 0 bots · index never
@@ -401,6 +403,7 @@ bots · 0 bots · index never
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 cursor 38,12
 
 === panel: the typed answer 80x24 ascii
@@ -429,7 +432,7 @@ bots - 0 bots - index never
 type answer - Enter send - Bksp delete - Esc close
 <> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 cursor 38,12
 
 === panel: a sending answer 80x24 color
@@ -458,24 +461,24 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 3:1-78 fg=DarkGray bg=Reset mod=NONE
-style 4:1-78 fg=DarkGray bg=Reset mod=NONE
-style 5:1-78 fg=DarkGray bg=Reset mod=NONE
-style 6:1-78 fg=DarkGray bg=Reset mod=NONE
-style 7:1-78 fg=DarkGray bg=Reset mod=NONE
-style 8:1-78 fg=DarkGray bg=Reset mod=NONE
-style 9:1-78 fg=DarkGray bg=Reset mod=NONE
-style 10:1-78 fg=DarkGray bg=Reset mod=NONE
-style 11:1-78 fg=DarkGray bg=Reset mod=NONE
-style 12:1-78 fg=DarkGray bg=Reset mod=NONE
-style 13:1-78 fg=DarkGray bg=Reset mod=NONE
-style 14:1-78 fg=DarkGray bg=Reset mod=NONE
-style 15:1-78 fg=DarkGray bg=Reset mod=NONE
-style 16:1-78 fg=DarkGray bg=Reset mod=NONE
-style 17:1-78 fg=DarkGray bg=Reset mod=NONE
-style 18:1-78 fg=DarkGray bg=Reset mod=NONE
-style 19:1-78 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=DIM
+style 4:1-78 fg=Reset bg=Reset mod=DIM
+style 5:1-78 fg=Reset bg=Reset mod=DIM
+style 6:1-78 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-78 fg=Reset bg=Reset mod=DIM
+style 11:1-78 fg=Reset bg=Reset mod=DIM
+style 12:1-78 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=DIM
+style 15:1-78 fg=Reset bg=Reset mod=DIM
+style 16:1-78 fg=Reset bg=Reset mod=DIM
+style 17:1-78 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 120x40 color
 bots · 0 bots · index never
@@ -519,24 +522,24 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
-style 11:10-109 fg=DarkGray bg=Reset mod=NONE
-style 12:10-109 fg=DarkGray bg=Reset mod=NONE
-style 13:10-109 fg=DarkGray bg=Reset mod=NONE
-style 14:10-109 fg=DarkGray bg=Reset mod=NONE
-style 15:10-109 fg=DarkGray bg=Reset mod=NONE
-style 16:10-109 fg=DarkGray bg=Reset mod=NONE
-style 17:10-109 fg=DarkGray bg=Reset mod=NONE
-style 18:10-109 fg=DarkGray bg=Reset mod=NONE
-style 19:10-109 fg=DarkGray bg=Reset mod=NONE
-style 20:10-109 fg=DarkGray bg=Reset mod=NONE
-style 21:10-109 fg=DarkGray bg=Reset mod=NONE
-style 22:10-109 fg=DarkGray bg=Reset mod=NONE
-style 23:10-109 fg=DarkGray bg=Reset mod=NONE
-style 24:10-109 fg=DarkGray bg=Reset mod=NONE
-style 25:10-109 fg=DarkGray bg=Reset mod=NONE
-style 26:10-109 fg=DarkGray bg=Reset mod=NONE
-style 27:10-109 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
+style 11:10-109 fg=Reset bg=Reset mod=DIM
+style 12:10-109 fg=Reset bg=Reset mod=DIM
+style 13:10-109 fg=Reset bg=Reset mod=DIM
+style 14:10-109 fg=Reset bg=Reset mod=DIM
+style 15:10-109 fg=Reset bg=Reset mod=DIM
+style 16:10-109 fg=Reset bg=Reset mod=DIM
+style 17:10-109 fg=Reset bg=Reset mod=DIM
+style 18:10-109 fg=Reset bg=Reset mod=DIM
+style 19:10-109 fg=Reset bg=Reset mod=DIM
+style 20:10-109 fg=Reset bg=Reset mod=DIM
+style 21:10-109 fg=Reset bg=Reset mod=DIM
+style 22:10-109 fg=Reset bg=Reset mod=DIM
+style 23:10-109 fg=Reset bg=Reset mod=DIM
+style 24:10-109 fg=Reset bg=Reset mod=DIM
+style 25:10-109 fg=Reset bg=Reset mod=DIM
+style 26:10-109 fg=Reset bg=Reset mod=DIM
+style 27:10-109 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 80x12 color
 bots · 0 bots · index never
@@ -552,12 +555,12 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 3:1-78 fg=DarkGray bg=Reset mod=NONE
-style 4:1-78 fg=DarkGray bg=Reset mod=NONE
-style 5:1-78 fg=DarkGray bg=Reset mod=NONE
-style 6:1-78 fg=DarkGray bg=Reset mod=NONE
-style 7:1-78 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=DIM
+style 4:1-78 fg=Reset bg=Reset mod=DIM
+style 5:1-78 fg=Reset bg=Reset mod=DIM
+style 6:1-78 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 80x24 mono
 bots · 0 bots · index never
@@ -585,6 +588,24 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=DIM
+style 4:1-78 fg=Reset bg=Reset mod=DIM
+style 5:1-78 fg=Reset bg=Reset mod=DIM
+style 6:1-78 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-78 fg=Reset bg=Reset mod=DIM
+style 11:1-78 fg=Reset bg=Reset mod=DIM
+style 12:1-78 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=DIM
+style 15:1-78 fg=Reset bg=Reset mod=DIM
+style 16:1-78 fg=Reset bg=Reset mod=DIM
+style 17:1-78 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 80x24 ascii
 bots - 0 bots - index never
@@ -612,24 +633,24 @@ bots - 0 bots - index never
 Esc close
 PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 3:1-78 fg=DarkGray bg=Reset mod=NONE
-style 4:1-78 fg=DarkGray bg=Reset mod=NONE
-style 5:1-78 fg=DarkGray bg=Reset mod=NONE
-style 6:1-78 fg=DarkGray bg=Reset mod=NONE
-style 7:1-78 fg=DarkGray bg=Reset mod=NONE
-style 8:1-78 fg=DarkGray bg=Reset mod=NONE
-style 9:1-78 fg=DarkGray bg=Reset mod=NONE
-style 10:1-78 fg=DarkGray bg=Reset mod=NONE
-style 11:1-78 fg=DarkGray bg=Reset mod=NONE
-style 12:1-78 fg=DarkGray bg=Reset mod=NONE
-style 13:1-78 fg=DarkGray bg=Reset mod=NONE
-style 14:1-78 fg=DarkGray bg=Reset mod=NONE
-style 15:1-78 fg=DarkGray bg=Reset mod=NONE
-style 16:1-78 fg=DarkGray bg=Reset mod=NONE
-style 17:1-78 fg=DarkGray bg=Reset mod=NONE
-style 18:1-78 fg=DarkGray bg=Reset mod=NONE
-style 19:1-78 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=DIM
+style 4:1-78 fg=Reset bg=Reset mod=DIM
+style 5:1-78 fg=Reset bg=Reset mod=DIM
+style 6:1-78 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-78 fg=Reset bg=Reset mod=DIM
+style 11:1-78 fg=Reset bg=Reset mod=DIM
+style 12:1-78 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=DIM
+style 15:1-78 fg=Reset bg=Reset mod=DIM
+style 16:1-78 fg=Reset bg=Reset mod=DIM
+style 17:1-78 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a refused answer 80x24 color
 bots · 0 bots · index never
@@ -657,7 +678,7 @@ bots: answer-not-approver
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -703,7 +724,7 @@ bots: answer-not-approver
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 style 26:12-107 fg=Red bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -721,7 +742,7 @@ bots: answer-not-approver
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-76 fg=Red bg=Reset mod=NONE
 style 9:0-79 fg=Red bg=Reset mod=NONE
 
@@ -751,6 +772,7 @@ bots: answer-not-approver
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a refused answer 80x24 ascii
 bots - 0 bots - index never
@@ -778,7 +800,7 @@ bots: answer-not-approver
 ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -808,7 +830,7 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 120x40 color
 bots · 0 bots · index never
@@ -852,7 +874,7 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 80x12 color
 bots · 0 bots · index never
@@ -868,7 +890,7 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 80x24 mono
 bots · 0 bots · index never
@@ -896,6 +918,7 @@ bots · 0 bots · index never
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 80x24 ascii
 bots - 0 bots - index never
@@ -923,7 +946,7 @@ bots - 0 bots - index never
 Esc close
 PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x24 color
 bots · 0 bots · index never
@@ -951,7 +974,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 120x40 color
 bots · 0 bots · index never
@@ -995,7 +1018,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x12 color
 bots · 0 bots · index never
@@ -1011,7 +1034,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x24 mono
 bots · 0 bots · index never
@@ -1039,6 +1062,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x24 ascii
 bots - 0 bots - index never
@@ -1066,7 +1090,7 @@ bots - 0 bots - index never
 ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x24 color
 bots · 0 bots · index never
@@ -1094,7 +1118,7 @@ bots · 0 bots · index never
 Enter confirm · Esc back
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 120x40 color
 bots · 0 bots · index never
@@ -1138,7 +1162,7 @@ bots · 0 bots · index never
 Enter confirm · Esc back
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x12 color
 bots · 0 bots · index never
@@ -1154,7 +1178,7 @@ bots · 0 bots · index never
 Enter confirm · Esc back
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x24 mono
 bots · 0 bots · index never
@@ -1182,6 +1206,7 @@ bots · 0 bots · index never
 Enter confirm · Esc back
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x24 ascii
 bots - 0 bots - index never
@@ -1209,7 +1234,7 @@ bots - 0 bots - index never
 Enter confirm - Esc back
 PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x24 color
 bots · 0 bots · index never
@@ -1237,7 +1262,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 120x40 color
 bots · 0 bots · index never
@@ -1281,7 +1306,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x12 color
 bots · 0 bots · index never
@@ -1297,7 +1322,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x24 mono
 bots · 0 bots · index never
@@ -1325,6 +1350,7 @@ bots · 0 bots · index never
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x24 ascii
 bots - 0 bots - index never
@@ -1352,7 +1378,7 @@ bots - 0 bots - index never
 ^v move - 1-9 pick - t type - n deny - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the decision prompt 80x24 color
 bots · 4 bots · index 12s ago
@@ -1380,7 +1406,7 @@ bots · 4 bots · index 12s ago
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the decision prompt 80x24 mono
 bots · 4 bots · index 12s ago
@@ -1408,6 +1434,7 @@ bots · 4 bots · index 12s ago
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the decision prompt 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -1435,7 +1462,7 @@ bots - 4 bots - index 12s ago
 ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the choice prompt 80x24 color
 bots · 4 bots · index 12s ago
@@ -1463,7 +1490,7 @@ bots · 4 bots · index 12s ago
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the choice prompt 80x24 mono
 bots · 4 bots · index 12s ago
@@ -1491,6 +1518,7 @@ bots · 4 bots · index 12s ago
 ↑↓ move · 1-9 pick · t type · n deny · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the choice prompt 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -1518,7 +1546,7 @@ bots - 4 bots - index 12s ago
 ^v move - 1-9 pick - t type - n deny - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the typed line 80x24 color
 bots · 4 bots · index 12s ago
@@ -1546,7 +1574,7 @@ bots · 4 bots · index 12s ago
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 cursor 17,12
 
 === answer: the typed line 80x24 mono
@@ -1575,6 +1603,7 @@ bots · 4 bots · index 12s ago
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 cursor 17,12
 
 === answer: the typed line 80x24 ascii
@@ -1603,7 +1632,7 @@ bots - 4 bots - index 12s ago
 type answer - Enter send - Bksp delete - Esc close
 <> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 cursor 17,12
 
 === answer: a send in flight 80x24 color
@@ -1632,24 +1661,24 @@ bots · 4 bots · index 12s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 3:1-78 fg=DarkGray bg=Reset mod=NONE
-style 4:1-78 fg=DarkGray bg=Reset mod=NONE
-style 5:1-78 fg=DarkGray bg=Reset mod=NONE
-style 6:1-78 fg=DarkGray bg=Reset mod=NONE
-style 7:1-78 fg=DarkGray bg=Reset mod=NONE
-style 8:1-78 fg=DarkGray bg=Reset mod=NONE
-style 9:1-78 fg=DarkGray bg=Reset mod=NONE
-style 10:1-78 fg=DarkGray bg=Reset mod=NONE
-style 11:1-78 fg=DarkGray bg=Reset mod=NONE
-style 12:1-78 fg=DarkGray bg=Reset mod=NONE
-style 13:1-78 fg=DarkGray bg=Reset mod=NONE
-style 14:1-78 fg=DarkGray bg=Reset mod=NONE
-style 15:1-78 fg=DarkGray bg=Reset mod=NONE
-style 16:1-78 fg=DarkGray bg=Reset mod=NONE
-style 17:1-78 fg=DarkGray bg=Reset mod=NONE
-style 18:1-78 fg=DarkGray bg=Reset mod=NONE
-style 19:1-78 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=DIM
+style 4:1-78 fg=Reset bg=Reset mod=DIM
+style 5:1-78 fg=Reset bg=Reset mod=DIM
+style 6:1-78 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-78 fg=Reset bg=Reset mod=DIM
+style 11:1-78 fg=Reset bg=Reset mod=DIM
+style 12:1-78 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=DIM
+style 15:1-78 fg=Reset bg=Reset mod=DIM
+style 16:1-78 fg=Reset bg=Reset mod=DIM
+style 17:1-78 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === answer: a send in flight 80x24 mono
 bots · 4 bots · index 12s ago
@@ -1677,6 +1706,24 @@ bots · 4 bots · index 12s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=DIM
+style 4:1-78 fg=Reset bg=Reset mod=DIM
+style 5:1-78 fg=Reset bg=Reset mod=DIM
+style 6:1-78 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-78 fg=Reset bg=Reset mod=DIM
+style 11:1-78 fg=Reset bg=Reset mod=DIM
+style 12:1-78 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=DIM
+style 15:1-78 fg=Reset bg=Reset mod=DIM
+style 16:1-78 fg=Reset bg=Reset mod=DIM
+style 17:1-78 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === answer: a send in flight 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -1704,24 +1751,24 @@ bots - 4 bots - index 12s ago
 Esc close
 PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
-style 3:1-78 fg=DarkGray bg=Reset mod=NONE
-style 4:1-78 fg=DarkGray bg=Reset mod=NONE
-style 5:1-78 fg=DarkGray bg=Reset mod=NONE
-style 6:1-78 fg=DarkGray bg=Reset mod=NONE
-style 7:1-78 fg=DarkGray bg=Reset mod=NONE
-style 8:1-78 fg=DarkGray bg=Reset mod=NONE
-style 9:1-78 fg=DarkGray bg=Reset mod=NONE
-style 10:1-78 fg=DarkGray bg=Reset mod=NONE
-style 11:1-78 fg=DarkGray bg=Reset mod=NONE
-style 12:1-78 fg=DarkGray bg=Reset mod=NONE
-style 13:1-78 fg=DarkGray bg=Reset mod=NONE
-style 14:1-78 fg=DarkGray bg=Reset mod=NONE
-style 15:1-78 fg=DarkGray bg=Reset mod=NONE
-style 16:1-78 fg=DarkGray bg=Reset mod=NONE
-style 17:1-78 fg=DarkGray bg=Reset mod=NONE
-style 18:1-78 fg=DarkGray bg=Reset mod=NONE
-style 19:1-78 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
+style 3:1-78 fg=Reset bg=Reset mod=DIM
+style 4:1-78 fg=Reset bg=Reset mod=DIM
+style 5:1-78 fg=Reset bg=Reset mod=DIM
+style 6:1-78 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-78 fg=Reset bg=Reset mod=DIM
+style 11:1-78 fg=Reset bg=Reset mod=DIM
+style 12:1-78 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=DIM
+style 15:1-78 fg=Reset bg=Reset mod=DIM
+style 16:1-78 fg=Reset bg=Reset mod=DIM
+style 17:1-78 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === answer: a refusal keeps the item 80x24 color
 bots · 4 bots · index 12s ago
@@ -1749,7 +1796,7 @@ bots: answer-not-approver
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -1779,6 +1826,7 @@ bots: answer-not-approver
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: a refusal keeps the item 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -1806,7 +1854,7 @@ bots: answer-not-approver
 ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -1836,7 +1884,7 @@ bots · 4 bots · index 12s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: an expired item 80x24 mono
 bots · 4 bots · index 12s ago
@@ -1864,6 +1912,7 @@ bots · 4 bots · index 12s ago
 Esc close
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: an expired item 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -1891,7 +1940,7 @@ bots - 4 bots - index 12s ago
 Esc close
 PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant 80x24 color
 bots · 4 bots · index 12s ago
@@ -1919,7 +1968,7 @@ bots · 4 bots · index 12s ago
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant 80x24 mono
 bots · 4 bots · index 12s ago
@@ -1947,6 +1996,7 @@ bots · 4 bots · index 12s ago
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -1974,7 +2024,7 @@ bots - 4 bots - index 12s ago
 ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant confirm 80x24 color
 bots · 4 bots · index 12s ago
@@ -2002,7 +2052,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant confirm 80x24 mono
 bots · 4 bots · index 12s ago
@@ -2030,6 +2080,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant confirm 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2057,7 +2108,7 @@ bots - 4 bots - index 12s ago
 Enter confirm - Esc back
 PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the command to re-run 80x24 color
 bots · 0 bots · index never
@@ -2085,7 +2136,7 @@ bots-ui: answer timed out after 1s, it may have landed
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -2131,7 +2182,7 @@ bots-ui: answer timed out after 1s, it may have landed
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 style 26:12-107 fg=Red bg=Reset mod=NONE
 style 37:0-119 fg=Red bg=Reset mod=NONE
 
@@ -2149,7 +2200,7 @@ bots-ui: answer timed out after 1s, it may have landed
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-76 fg=Red bg=Reset mod=NONE
 style 9:0-79 fg=Red bg=Reset mod=NONE
 
@@ -2179,6 +2230,7 @@ bots-ui: answer timed out after 1s, it may have landed
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the command to re-run 80x24 ascii
 bots - 0 bots - index never
@@ -2206,7 +2258,7 @@ bots-ui: answer timed out after 1s, it may have landed
 ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
 Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
 style 21:0-79 fg=Red bg=Reset mod=NONE
 
@@ -2236,7 +2288,7 @@ bots-ui: answer timed out after 1s, it may have landed
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 21:0-79 fg=Red bg=Reset mod=NONE
 cursor 18,16
 
@@ -2256,7 +2308,7 @@ bots-ui: answer timed out after 1s, it may have landed
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-59 fg=DarkGray bg=Reset mod=NONE
+style 2:0-59 fg=Reset bg=Reset mod=DIM
 style 11:0-59 fg=Red bg=Reset mod=NONE
 cursor 18,7
 
@@ -2286,6 +2338,7 @@ bots-ui: answer timed out after 1s, it may have landed
 type answer · Enter send · Bksp delete · Esc close
 ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 cursor 18,16
 
 === answer: the typed line under a re-run 80x24 ascii
@@ -2314,7 +2367,7 @@ bots-ui: answer timed out after 1s, it may have landed
 type answer - Enter send - Bksp delete - Esc close
 <> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 21:0-79 fg=Red bg=Reset mod=NONE
 cursor 18,16
 
@@ -2325,7 +2378,7 @@ bots · 0 bots · index never
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 3 ┐
  │ /r                                                                         │
  │                                                                            │
- │ › run      bots run -- digest                                              │
+ │ ❯ run      bots run -- digest                                              │
  │   resume   bots resume -- digest                                           │
  │   filter   rows whose bot id contains <text>                               │
  │                                                                            │
@@ -2344,7 +2397,7 @@ bots · 0 bots · index never
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 120x40 color
@@ -2354,7 +2407,7 @@ bots · 0 bots · index never
           ┌ Commands ──────────────────────────────────────────────────────────────────────────────── 1 of 3 ┐
           │ /r                                                                                               │
           │                                                                                                  │
-          │ › run      bots run -- digest                                                                    │
+          │ ❯ run      bots run -- digest                                                                    │
           │   resume   bots resume -- digest                                                                 │
           │   filter   rows whose bot id contains <text>                                                     │
           │                                                                                                  │
@@ -2389,7 +2442,7 @@ bots · 0 bots · index never
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 style 6:12-40 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 30x7 color
@@ -2446,7 +2499,7 @@ bots - 0 bots - index never
 ^v select - type to filter - Bksp delete - Enter select - Esc close
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 120x40 ascii
@@ -2491,7 +2544,7 @@ bots - 0 bots - index never
 ^v select - type to filter - Bksp delete - Enter select - Esc close
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 2:0-119 fg=Reset bg=Reset mod=DIM
 style 6:12-40 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 30x7 ascii
@@ -2529,7 +2582,7 @@ bots · 0 bots · index never
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 3 ┐
  │ /r                                                                         │
  │                                                                            │
- │ › run      bots run -- digest                                              │
+ │ ❯ run      bots run -- digest                                              │
  │   resume   bots resume -- digest                                           │
  │   filter   rows whose bot id contains <text>                               │
  │                                                                            │
@@ -2548,6 +2601,7 @@ bots · 0 bots · index never
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === help: the keys on chat 80x24 color
@@ -2576,7 +2630,7 @@ bots · 4 bots · index 12s ago
 ↑↓ scroll · PgUp/PgDn page · Esc/? close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 mono
 bots · 4 bots · index 12s ago
@@ -2604,6 +2658,7 @@ bots · 4 bots · index 12s ago
 ↑↓ scroll · PgUp/PgDn page · Esc/? close
 Ctrl+C close · Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2631,7 +2686,7 @@ bots - 4 bots - index 12s ago
 ^v scroll - PgUp/PgDn page - Esc/? close
 Ctrl+C close - Ctrl+D exit
 style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 color
 bots · 4 bots · index 12s ago
@@ -2659,7 +2714,7 @@ bots · 4 bots · index 12s ago
 ↑↓ scroll · PgUp/PgDn page · Esc/? close
 Ctrl+C close · Ctrl+D exit
 style 1:1-12 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 mono
 bots · 4 bots · index 12s ago
@@ -2687,6 +2742,7 @@ bots · 4 bots · index 12s ago
 ↑↓ scroll · PgUp/PgDn page · Esc/? close
 Ctrl+C close · Ctrl+D exit
 style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2714,7 +2770,7 @@ bots - 4 bots - index 12s ago
 ^v scroll - PgUp/PgDn page - Esc/? close
 Ctrl+C close - Ctrl+D exit
 style 1:1-12 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on a short inbox 80x12 color
 bots · 4 bots · index 12s ago
@@ -2730,7 +2786,7 @@ bots · 4 bots · index 12s ago
 ↑↓ scroll · PgUp/PgDn page · Esc/? close
 Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on a short inbox 80x24 mono
 bots · 4 bots · index 12s ago
@@ -2758,6 +2814,7 @@ bots · 4 bots · index 12s ago
 ↑↓ scroll · PgUp/PgDn page · Esc/? close
 Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on a short inbox 80x24 ascii
 bots - 4 bots - index 12s ago
@@ -2785,7 +2842,7 @@ bots - 4 bots - index 12s ago
 ^v scroll - PgUp/PgDn page - Esc/? close
 Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 color
 bots · 5 bots · index 12s ago
@@ -2794,7 +2851,7 @@ bots · 5 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
- │ › run      bots run -- digest                                              │
+ │ ❯ run      bots run -- digest                                              │
  │   pause    bots pause -- digest                                            │
  │   resume   bots resume -- digest                                           │
  │   enable   bots enable -- digest                                           │
@@ -2813,7 +2870,7 @@ bots · 5 bots · index 12s ago
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the routines menu 80x24 mono
@@ -2823,7 +2880,7 @@ bots · 5 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
- │ › run      bots run -- digest                                              │
+ │ ❯ run      bots run -- digest                                              │
  │   pause    bots pause -- digest                                            │
  │   resume   bots resume -- digest                                           │
  │   enable   bots enable -- digest                                           │
@@ -2842,6 +2899,7 @@ bots · 5 bots · index 12s ago
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the routines menu 80x24 ascii
@@ -2870,7 +2928,7 @@ bots - 5 bots - index 12s ago
 ^v select - type to filter - Bksp delete - Enter select - Esc close
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a filter that matches nothing 80x24 color
@@ -2899,7 +2957,7 @@ bots · 5 bots · index 12s ago
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === palette: a filter that matches nothing 80x24 mono
 bots · 5 bots · index 12s ago
@@ -2927,6 +2985,7 @@ bots · 5 bots · index 12s ago
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === palette: a filter that matches nothing 80x24 ascii
 bots - 5 bots - index 12s ago
@@ -2954,7 +3013,7 @@ bots - 5 bots - index 12s ago
 ^v select - type to filter - Bksp delete - Enter select - Esc close
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the body draws blank beside it 80x24 color
 bots · 4 bots · index 12s ago
@@ -2963,7 +3022,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
- │ › run      bots run -- hello                                               │
+ │ ❯ run      bots run -- hello                                               │
  │   pause    bots pause -- hello                                             │
  │   resume   bots resume -- hello                                            │
  │   enable   bots enable -- hello                                            │
@@ -2982,7 +3041,7 @@ bots · 4 bots · index 12s ago
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-30 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the body draws blank beside it 80x24 mono
@@ -2992,7 +3051,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
- │ › run      bots run -- hello                                               │
+ │ ❯ run      bots run -- hello                                               │
  │   pause    bots pause -- hello                                             │
  │   resume   bots resume -- hello                                            │
  │   enable   bots enable -- hello                                            │
@@ -3011,6 +3070,7 @@ bots · 4 bots · index 12s ago
 ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
 Ctrl+C close · Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-30 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the body draws blank beside it 80x24 ascii
@@ -3039,7 +3099,7 @@ bots - 4 bots - index 12s ago
 ^v select - type to filter - Bksp delete - Enter select - Esc close
 Ctrl+C close - Ctrl+D exit
 style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-30 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the confirm line waits 80x24 color
@@ -3049,7 +3109,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
- │ › pause    bots pause -- digest                                            │
+ │ ❯ pause    bots pause -- digest                                            │
  │                                                                            │
  │ confirm  Send bots pause -- digest? Nothing is sent before Enter or y.     │
  │                                                                            │
@@ -3068,7 +3128,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the confirm line waits 80x24 mono
@@ -3078,7 +3138,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
- │ › pause    bots pause -- digest                                            │
+ │ ❯ pause    bots pause -- digest                                            │
  │                                                                            │
  │ confirm  Send bots pause -- digest? Nothing is sent before Enter or y.     │
  │                                                                            │
@@ -3097,6 +3157,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the confirm line waits 80x24 ascii
@@ -3125,7 +3186,7 @@ bots - 4 bots - index 12s ago
 Enter confirm - Esc back
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a short panel gives the confirm line the view 24x8 color
@@ -3138,7 +3199,7 @@ before Enter or y.
 Enter confirm · Esc back
 Ctrl+D exit
 style 1:11-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 
 === palette: a short panel gives the confirm line the view 80x24 mono
 bots · 4 bots · index 12s ago
@@ -3147,7 +3208,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
- │ › pause    bots pause -- digest                                            │
+ │ ❯ pause    bots pause -- digest                                            │
  │                                                                            │
  │ confirm  Send bots pause -- digest? Nothing is sent before Enter or y.     │
  │                                                                            │
@@ -3166,6 +3227,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a short panel gives the confirm line the view 80x24 ascii
@@ -3194,7 +3256,7 @@ bots - 4 bots - index 12s ago
 Enter confirm - Esc back
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a long bot id wraps in the confirm line 80x24 color
@@ -3204,7 +3266,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
- │ › pause    bots pause -- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa │
+ │ ❯ pause    bots pause -- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa │
  │                                                                            │
  │ confirm  Send bots pause --                                                │
  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa? Nothing is   │
@@ -3223,7 +3285,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a long bot id wraps in the confirm line 80x24 mono
@@ -3233,7 +3295,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
- │ › pause    bots pause -- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa │
+ │ ❯ pause    bots pause -- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa │
  │                                                                            │
  │ confirm  Send bots pause --                                                │
  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa? Nothing is   │
@@ -3252,6 +3314,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a long bot id wraps in the confirm line 80x24 ascii
@@ -3280,7 +3343,7 @@ bots - 4 bots - index 12s ago
 Enter confirm - Esc back
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a confirm line the view cannot hold 24x8 color
@@ -3293,7 +3356,7 @@ aaaaaaaaaaaaaaaaaaaaaaaa
 Enter confirm · Esc back
 Ctrl+D exit
 style 1:11-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 2:0-23 fg=Reset bg=Reset mod=DIM
 
 === palette: a confirm line the view cannot hold 80x24 mono
 bots · 4 bots · index 12s ago
@@ -3302,7 +3365,7 @@ bots · 4 bots · index 12s ago
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
- │ › pause    bots pause -- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa │
+ │ ❯ pause    bots pause -- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa │
  │                                                                            │
  │ confirm  Send bots pause --                                                │
  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa? Nothing is   │
@@ -3321,6 +3384,7 @@ bots · 4 bots · index 12s ago
 Enter confirm · Esc back
 Ctrl+C close · Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a confirm line the view cannot hold 80x24 ascii
@@ -3349,6 +3413,6 @@ bots - 4 bots - index 12s ago
 Enter confirm - Esc back
 Ctrl+C close - Ctrl+D exit
 style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 2:0-79 fg=Reset bg=Reset mod=DIM
 style 6:3-76 fg=Reset bg=Reset mod=REVERSED
 

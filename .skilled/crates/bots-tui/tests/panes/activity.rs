@@ -87,8 +87,12 @@ fn down_moves_the_mark_and_the_detail() {
     let mut state = frame_state("Shell, Activity tab, rows", 120, 40);
     update(&mut state, Msg::Key(Key::Down));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
-    assert!(drawn[7].starts_with("\u{203a} ! digest"), "{}", drawn[7]);
-    assert!(drawn[6].starts_with("  ! hello"), "{}", drawn[6]);
+    assert!(
+        drawn[7].starts_with("\u{276f} \u{25cf} digest"),
+        "{}",
+        drawn[7]
+    );
+    assert!(drawn[6].starts_with("  \u{25cf} hello"), "{}", drawn[6]);
     let detail: String = drawn[5].chars().skip(73).collect();
     assert!(detail.starts_with("bot       digest"), "{detail}");
 }

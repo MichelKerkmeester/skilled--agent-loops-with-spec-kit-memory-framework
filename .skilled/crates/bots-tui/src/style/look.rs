@@ -355,9 +355,10 @@ pub struct Sheet {
 }
 
 /// The colour tier a terminal can take.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Tier {
     /// The 16 terminal words.
+    #[default]
     C16,
     /// The 256-colour table.
     C256,
@@ -796,6 +797,122 @@ mod tests {
             assert!(
                 style.add_modifier.contains(Modifier::DIM),
                 "the 16-colour weight is lost under mono at {tier:?}"
+            );
+        }
+    }
+
+    /// The exact foreground and weights each designed role resolves to at every tier, so a palette
+    /// line that drifts from the design, or a weight that reaches a tier it does not belong to,
+    /// fails here rather than in a frame a reader has to eyeball.
+    #[test]
+    fn vr_01_theme_roles_hold_the_designed_values() {
+        // Muted: the terminal's own foreground, dimmed only where a colour cannot carry it.
+        for (tier, fg, dim) in [
+            (Tier::C16, Some(Color::Reset), true),
+            (Tier::C256, Some(Color::Indexed(244)), false),
+            (Tier::Rgb, Some(Color::Rgb(128, 128, 128)), false),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.rule);
+            assert_eq!(style.fg, fg, "muted at {tier:?}");
+            assert_eq!(style.add_modifier.contains(Modifier::DIM), dim);
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+        }
+        let muted = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.rule);
+        assert_eq!(muted.fg, None, "muted keeps a colour under mono");
+        assert!(
+            muted.add_modifier.contains(Modifier::DIM),
+            "muted loses its dim under mono"
+        );
+
+        // Attention: the orange hue, bold only where the sixteen words hold no orange.
+        for (tier, fg, bold) in [
+            (Tier::C16, Some(Color::Yellow), true),
+            (Tier::C256, Some(Color::Indexed(166)), false),
+            (Tier::Rgb, Some(Color::Rgb(0xea, 0x58, 0x0c)), false),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_needs_you);
+            assert_eq!(style.fg, fg, "attention at {tier:?}");
+            assert_eq!(style.add_modifier.contains(Modifier::BOLD), bold);
+            assert!(!style.add_modifier.contains(Modifier::DIM));
+        }
+        let attention = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.mark_needs_you);
+        assert_eq!(attention.fg, None, "attention keeps a colour under mono");
+        assert!(
+            attention.add_modifier.contains(Modifier::BOLD),
+            "attention loses its bold under mono"
+        );
+
+        // Working: the amber hue and no weight, so a mono frame reads it by its glyph alone.
+        for (tier, fg) in [
+            (Tier::C16, Some(Color::Yellow)),
+            (Tier::C256, Some(Color::Indexed(136))),
+            (Tier::Rgb, Some(Color::Rgb(0xbe, 0x81, 0x04))),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_working);
+            assert_eq!(style.fg, fg, "working at {tier:?}");
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+            assert!(!style.add_modifier.contains(Modifier::DIM));
+        }
+        let working = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.mark_working);
+        assert_eq!(working.fg, None, "working keeps a colour under mono");
+        assert!(!working.add_modifier.contains(Modifier::BOLD));
+        assert!(!working.add_modifier.contains(Modifier::DIM));
+
+        // Done: the muted values again, so a run that finished reads as quiet as the rule above it.
+        for (tier, fg, dim) in [
+            (Tier::C16, Some(Color::Reset), true),
+            (Tier::C256, Some(Color::Indexed(244)), false),
+            (Tier::Rgb, Some(Color::Rgb(128, 128, 128)), false),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_done);
+            assert_eq!(style.fg, fg, "done at {tier:?}");
+            assert_eq!(style.add_modifier.contains(Modifier::DIM), dim);
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+        }
+
+        // Error: the red hue and no weight, so the glyph and the word carry it without colour.
+        for (tier, fg) in [
+            (Tier::C16, Some(Color::Red)),
+            (Tier::C256, Some(Color::Indexed(160))),
+            (Tier::Rgb, Some(Color::Rgb(0xe4, 0x00, 0x14))),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_failed);
+            assert_eq!(style.fg, fg, "error at {tier:?}");
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+            assert!(!style.add_modifier.contains(Modifier::DIM));
+        }
+
+        // Text and accent: the terminal's own foreground at every tier, so the reader's palette wins.
+        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+            let text = Look::new(&SHEET, tier, false, false).role(|r| r.row);
+            assert_eq!(text.fg, Some(Color::Reset), "text at {tier:?}");
+            let accent = Look::new(&SHEET, tier, false, false).role(|r| r.composer_rule_typing);
+            assert_eq!(accent.fg, Some(Color::Reset), "accent at {tier:?}");
+            assert!(
+                accent.add_modifier.contains(Modifier::BOLD),
+                "accent loses its bold at {tier:?}"
+            );
+        }
+
+        // Glyphs: the Unicode mark a reader sees, then the ASCII one that stands in for it.
+        for (ascii, glyphs) in [
+            (false, ["●", "◑", "◌", "⊘", "❯", "❯"]),
+            (true, ["!", "*", "o", "-", ">", ">"]),
+        ] {
+            let look = Look::new(&SHEET, Tier::C16, false, ascii);
+            assert_eq!(look.glyph(|g| g.needs_you), glyphs[0], "needs_you {ascii}");
+            assert_eq!(look.glyph(|g| g.working), glyphs[1], "working {ascii}");
+            assert_eq!(look.glyph(|g| g.scheduled), glyphs[2], "scheduled {ascii}");
+            assert_eq!(look.glyph(|g| g.stopped), glyphs[3], "stopped {ascii}");
+            assert_eq!(
+                look.glyph(|g| g.focus_mark),
+                glyphs[4],
+                "focus_mark {ascii}"
+            );
+            assert_eq!(
+                look.glyph(|g| g.composer_prompt),
+                glyphs[5],
+                "composer {ascii}"
             );
         }
     }

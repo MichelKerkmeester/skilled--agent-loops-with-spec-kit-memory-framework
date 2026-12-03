@@ -188,7 +188,7 @@ fn io_06_f112_the_picker_windows_to_the_highlighted_bot() {
 
     let rows = draw_frame(&state, 80, 16);
     assert!(
-        rows.iter().any(|row| row.contains("\u{203a} bot12")),
+        rows.iter().any(|row| row.contains("\u{276f} bot12")),
         "the highlighted bot is not drawn: {rows:#?}"
     );
     for row in &rows {
@@ -291,7 +291,10 @@ fn ui_01_the_cursor_sits_after_the_draft_only_while_typing() {
     let (row, at) = rows
         .iter()
         .enumerate()
-        .find_map(|(y, text)| text.find("> hi").map(|at| (y, text[..at].chars().count())))
+        .find_map(|(y, text)| {
+            text.find("\u{276f} hi")
+                .map(|at| (y, text[..at].chars().count()))
+        })
         .expect("the composer draws the draft");
     assert!(visible, "the cursor is hidden while typing: {rows:#?}");
     assert_eq!(
@@ -335,7 +338,7 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     let (row, at) = rows
         .iter()
         .enumerate()
-        .find_map(|(y, text)| text.find("> Enter sends").map(|at| (y, at)))
+        .find_map(|(y, text)| text.find("\u{276f} Enter sends").map(|at| (y, at)))
         .expect("the composer draws the hint");
     let x = rows[row][..at].chars().count() + 2;
     let dim = Theme::new(&Options::default()).colors().dim;
@@ -351,7 +354,7 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
         assert!(!row.contains("Enter sends"), "{row}");
     }
     assert!(
-        rows.iter().any(|row| row.contains("> x")),
+        rows.iter().any(|row| row.contains("\u{276f} x")),
         "the composer does not draw the typed character: {rows:#?}"
     );
 
@@ -432,7 +435,7 @@ fn io_33_the_picker_lists_and_picks_a_conversation() {
     let rows = draw_frame(&state, 80, 24);
     let hello_row = rows
         .iter()
-        .position(|row| row.contains("\u{203a} hello"))
+        .position(|row| row.contains("\u{276f} hello"))
         .expect("the chosen bot's row is drawn");
     assert_eq!(
         rows[hello_row + 1].trim_end(),
@@ -467,7 +470,7 @@ fn io_33_an_empty_list_draws_only_the_bots() {
     let rows = draw_frame(&state, 80, 24);
     let hello_row = rows
         .iter()
-        .position(|row| row.contains("\u{203a} hello"))
+        .position(|row| row.contains("\u{276f} hello"))
         .expect("the chosen bot's row is drawn");
     assert!(
         rows.iter().any(|row| row.trim_end() == "  digest"),
