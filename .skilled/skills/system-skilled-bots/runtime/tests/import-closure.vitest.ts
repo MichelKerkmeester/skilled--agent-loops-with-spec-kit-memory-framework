@@ -31,6 +31,9 @@ const HEAVY = ['runner.ts', 'request-drain.ts', 'answer.ts', 'channel-whatsapp.t
 /** The entry modules the light verbs load. */
 const LIGHT_ENTRIES = ['status.ts', 'installer.ts', 'event-intake.ts', 'run-context.ts', 'run-history.ts', 'needs-you.ts'];
 
+/** The modules a kept-alive listener loads, none of which may reach the runner. */
+const LISTENER_ENTRIES = ['answer.ts', 'channel-telegram.ts', 'channel-slack.ts', 'channel-whatsapp.ts', 'channel-signal.ts', 'event-intake.ts'];
+
 /**
  * The `./x.js` specifiers one lib module imports or re-exports as values.
  *
@@ -209,5 +212,11 @@ describe('PF-03 light verbs load no runner', () => {
     expect(status.stale).toBe(false);
     expect(status.quarantined).toEqual([]);
     expect(status.notes).toEqual([]);
+  });
+});
+
+describe('PF-04 listener modules load no runner', () => {
+  it.each(LISTENER_ENTRIES)('reaches no runner module from %s', (entry) => {
+    expect(closureOf(entry)).not.toContain('runner.ts');
   });
 });

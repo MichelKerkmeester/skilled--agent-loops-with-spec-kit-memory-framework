@@ -673,10 +673,14 @@ function runtimeModule(name) {
 }
 
 // A global loader, not a namespaced import: the runtime requires the deep-loop
-// CommonJS scripts, which a namespaced loader cannot resolve.
+// CommonJS scripts, which a namespaced loader cannot resolve. It registers once per process,
+// because every registration stacks another hook on each later import.
+let loaderRegistered = false;
 function registerLoader() {
+  if (loaderRegistered) return;
   const { register } = require(require.resolve('tsx/esm/api', { paths: [RUNTIME] }));
   register();
+  loaderRegistered = true;
 }
 
 async function loadRuntimeOnce() {
@@ -1721,7 +1725,7 @@ async function listenVerb(rt, ctx, io) {
         knownSecrets: () => rt.dispatch.collectAllKnownSecrets(io.env, checkoutRoot, stateRoot, identity),
         // The same request drain the chat verb runs, so a terminal message is one run.
         drainRequest: async (requestId) => {
-          const drained = await rt.drain.drainQueue({
+          const drained = await (rt.drain ?? await runtimeModule('request-drain')).drainQueue({
             checkoutRoot,
             skilledTree: io.skilledTree,
             env: io.env,
@@ -2155,7 +2159,13 @@ async function runChannelVerb(argv, transports, io = {}) {
   if (!read && isBotChild(env)) { stderr.write('bots: child-write-refused: channel runs no write inside a bot run\n'); return 2; }
   const actorProblem = checkActorOptions(parsed);
   if (actorProblem) { stderr.write(`bots: ${actorProblem.message}\n`); stderr.write(`${USAGE}\n`); return 2; }
-  const rt = await loadRuntime();
+  // A listener on a chat channel reads the queue, the secret check and the actor, so it loads those
+  // three and never the runner. The terminal channel answers in place and drains a request, so it
+  // takes the full load.
+  const lightListen = parsed.args[0] === 'listen' && parsed.args[1] !== 'terminal';
+  const rt = lightListen
+    ? await loadLight([['queue', 'request-queue'], ['dispatch', 'dispatch'], ['actor', 'actor']])
+    : await loadRuntime();
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   const resolveEnv = rt.installer.jobEnv({ checkoutRoot, botId: rt.installer.DRAIN_ID, env });
   try {
@@ -2348,7 +2358,7 @@ async function runIntakeVerb(argv, io = {}) {
   const problem = parsed.error ?? (parsed.verb === 'intake' ? null : 'runIntakeVerb takes the intake verb');
   if (problem) { stderr.write(`bots: ${problem}\n`); stderr.write(`${USAGE}\n`); return 2; }
   const provider = parsed.args[1];
-  const rt = await loadRuntime();
+  const rt = await loadLight([]);
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   // Identity and the state root resolve under the intake job's own environment, so the requests it
   // queues are the ones the drain job reads.

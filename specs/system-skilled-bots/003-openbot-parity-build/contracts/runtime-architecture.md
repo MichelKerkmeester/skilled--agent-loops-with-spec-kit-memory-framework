@@ -81,7 +81,7 @@ Today's group membership is the README's file table. [SOURCE: .skilled/skills/sy
 No new edge closes a cycle. The edges that come closest, checked by hand:
 
 - `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:46], and neither `skill-proposal` nor `dispatch` imports `answer`.
-- A transport imports `answer`, which imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:53], which imports `delivery`. `delivery` imports `channel-queue` and never a transport, so the loop through a transport does not close.
+- A transport imports `answer`, which takes the generation stamp from `state-root` and no longer imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:54], so a chat listener loads no runner. `runner` imports `delivery`, which imports `channel-queue` and never a transport, so no loop through a transport closes.
 - `answer` imports `channel-link`, which imports only `channel`, `state-root` and `actor`.
 - `conversation` imports `dispatch` for the literal check and `definition` for the bot-exists test. Neither imports `conversation`, and `request-drain` imports `conversation` beside `runner`, which already reaches `dispatch`.
 - `definition` imports `routine`, and `routine` imports `definition` for types only, which the compiler erases.

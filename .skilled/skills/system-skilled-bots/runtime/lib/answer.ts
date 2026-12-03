@@ -50,9 +50,8 @@ import { ANSWER_SOURCE, buildRequest, requestIdFor } from './request-record.js';
 import { enqueueRequest, listInbox, queueContext, queueFolders } from './request-queue.js';
 import { isFatigueQuestion } from './routine-state.js';
 import { readRunRecord, writeRunRecord } from './run-record.js';
-import { writeGenerationStamp } from './runner.js';
 import { checkProposalDraft, claimProposalAnswer, DEFAULT_SKILLED_TREE, installProposalDraft, settleProposalAnswer } from './skill-proposal.js';
-import { GRANT_MAX_HOURS, identityStatePaths, isSafeSegment, writeStandingGrant } from './state-root.js';
+import { GRANT_MAX_HOURS, identityStatePaths, isSafeSegment, writeGenerationStamp, writeStandingGrant } from './state-root.js';
 
 import type { KnownSecrets } from './dispatch.js';
 import type { MemoryEntryInput } from './memory.js';
