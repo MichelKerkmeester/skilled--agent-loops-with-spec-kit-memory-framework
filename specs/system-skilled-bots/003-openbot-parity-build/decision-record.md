@@ -140,6 +140,8 @@ _memory:
 | Q104 | The type, the conversation text and the rest of the 020.009 look move closer to Claude Code, because the design still read as vibe-coded. | The operator said on 2026-12-02 at 22:17: "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded". No question was asked. The design was redone as its third version. This row comes after Q101 in number only: the request came before Q099. | None | `020-terminal-ux-build/009-visual-redesign/spec.md` SC-001 and its objective, and `020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md` |
 | Q105 | The 020.009 build reaches `system-skilled-bots` once per committed wave of rows, not once after its review. After each wave the coordinator merges the worktree head, runs the crate tests, fmt, clippy and strict validation, and pushes. The Fable review still covers the whole build diff before the unit closes, and its fixes land as follow-up merges. Committed build rows are never amended or rebased. | The operator said on 2026-12-03 at about 17:45: "make sure we commit push frequently to skilled bots branch". The coordinator asked how the build should reach the branch more often, and the operator chose "Merge each wave, review after (Recommended)". This amends the 020 BUILD ORCHESTRATION row's "review before it merges" for 020.009. | Keep review-first merging and Merge every single row | `020-terminal-ux-build/009-visual-redesign`, first applied in merge `9f5bab0efb6` |
 | Q106 | The operator's real phone check (020.009 T021, REQ-020, AC-020) does not block the unit. 020.009 closes with AC-020 read as Waived, citing this row, and the build order goes on to 020.002 without waiting for it. The operator may still run T021 at any time and log the result in the unit's implementation summary. | The operator said on 2026-12-03 at about 18:00: "continuje, real phone check is not a blocker". No question was asked. | Hold the unit until T021 runs | `020-terminal-ux-build/009-visual-redesign` REQ-020, AC-020 and T021 |
+| Q107 | The terminal screenshots drop the `emulated` subfolder: every shot in `terminal-screen/desktop/emulated/` moves to `terminal-screen/desktop/`, and every live reference follows. There is no `desktop/window/` folder any more: the real-window shots that 020.008's after set retakes go in `terminal-screen/desktop/` with a `window-` filename prefix. Amends Q090 for the desktop set. | The operator said on 2026-12-03 at about 20:50: "Vtw in screenshots / desktop is a emilated folder but just ungroup that so it sits in root of desktop". No question was asked. The `window-` prefix is the coordinator's default, stated to the operator with an invitation to change it. | Keep `desktop/emulated/` and `desktop/window/` (Q090) | 020.009's fix round 2 in worktree 639, 020.008's capture docs, and the skill's screenshot `index.md` |
+| Q108 | A new child `020-terminal-ux-build/011-desktop-grade-look` researches how to make the terminal app look like a dedicated desktop app, like the context repos and Warp, while it stays a terminal app. It then writes a design for the operator to approve, and builds it. The research is one `/deep:research` fan-out of 12 DeepSeek flash max iterations through `cli-pi`, then a Fable 5.2 medium synthesis peer-reviewed by Opus medium. The research and design write only the child's own folder, so they may run beside the crate builds. The build joins the crate order after 020.010 cut 2. As a 020 child it leaves the goal's phase counts unchanged. | The operator asked on 2026-12-03 at about 20:55: "Also add new phase that research on how to upgrade the ui ux of the terminal app in a way that it looks more like a dedicated desktop app visually like the repo's in context whilst still being a terminal, kinda like warp also". The coordinator asked three questions. The operator chose "020.011 child (Recommended)", "DeepSeek x12 + Fable synth (Recommended)" and "Research, design and build". | Epic phase 021, which would amend goal criterion 2, or a separate packet. DeepSeek x20 + Fable x5, or DeepSeek x6 quick. Research and mockups only, or research and design only | `020-terminal-ux-build/011-desktop-grade-look`, the 020 `spec.md` phase map and PD-1 crate order |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2223,6 +2225,15 @@ Merge each wave, review after (Recommended) | Keep review-first merging | Merge 
 Answer:
 ```text
 Merge each wave, review after (Recommended)
+```
+
+### Q108
+
+Questions and answers:
+```text
+Where should the new research phase live? -> 020.011 child (Recommended)
+How should the research run? -> DeepSeek x12 + Fable synth (Recommended)
+What should the phase deliver? -> Research, design and build
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
