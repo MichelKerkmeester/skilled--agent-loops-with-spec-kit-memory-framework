@@ -36,6 +36,8 @@ pub mod picker_row;
 pub mod routine_row;
 /// The rule under the tab bar.
 pub mod rule;
+/// The markers naming the messages a scrolled transcript hides above and below.
+pub mod scroll_marker;
 /// The status row under the key lines.
 pub mod status_line;
 /// The marker glyph a run state draws and the colour it draws in.
@@ -44,6 +46,10 @@ pub mod status_mark;
 pub mod tab_bar;
 /// The line drawn below the size floor.
 pub mod too_small;
+/// The transcript turn: its label line and its text line.
+pub mod turn;
+/// The line a chat turn draws while the bot behind it works.
+pub mod working_line;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS

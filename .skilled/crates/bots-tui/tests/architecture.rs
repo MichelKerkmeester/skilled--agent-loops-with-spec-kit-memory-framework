@@ -72,6 +72,8 @@ const IMPORT_DEBT: &[&str] = &[
     "components/status_line.rs -> theme",
     "components/status_mark.rs -> theme",
     "components/tab_bar.rs -> theme",
+    "components/turn.rs -> theme",
+    "components/working_line.rs -> theme",
 ];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.
@@ -112,6 +114,7 @@ const LOOK_DEBT: &[&str] = &[
     "components/routine_row.rs: add_modifier",
     "components/rule.rs: .fg(",
     "components/rule.rs: Style::default(",
+    "components/scroll_marker.rs: \\u{",
     "components/status_line.rs: .fg(",
     "components/status_line.rs: Style::default(",
     "components/tab_bar.rs: .fg(",
@@ -119,6 +122,12 @@ const LOOK_DEBT: &[&str] = &[
     "components/tab_bar.rs: Style::default(",
     "components/tab_bar.rs: add_modifier",
     "components/too_small.rs: non-ascii",
+    "components/turn.rs: .fg(",
+    "components/turn.rs: Style::default(",
+    "components/turn.rs: \\u{",
+    "components/working_line.rs: .fg(",
+    "components/working_line.rs: Style::default(",
+    "components/working_line.rs: \\u{",
     "view/mod.rs: .fg(",
     "view/mod.rs: Block::bordered(",
     "view/mod.rs: Modifier::",

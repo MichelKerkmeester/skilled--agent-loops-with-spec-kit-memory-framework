@@ -33,16 +33,17 @@ use crate::components::pane_frame::{paint, Body, Composer, Pane};
 use crate::components::pane_title::{chat_title, filtered_title, stale_title};
 use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title};
 use crate::components::routine_row::routine_line;
-use crate::components::status_mark::{marker, state_color};
+use crate::components::scroll_marker;
+use crate::components::turn;
+use crate::components::working_line;
 use crate::layout::pane::geometry;
-use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, RunState};
+use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState};
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
-    chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
-    first_run, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode, PaneState, State, Tab,
+    chat_draft_width, chat_window, chat_window_rows, draft_caret, first_run, wrap_draft,
+    ActivityKey, BotId, ChatLine, ChatMode, PaneState, State, Tab,
 };
 use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
-use crate::text::age::clock;
 use crate::text::{clip, count, printable, tail};
 use crate::theme::Theme;
 use crate::view::window_start;
@@ -396,61 +397,6 @@ fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body 
     }
 }
 
-/// The label line of one message: who wrote it, to which bot and when.
-fn chat_label(state: &State, theme: &Theme, index: usize, width: usize) -> Line<'static> {
-    let ascii = theme.ascii;
-    let Some(message) = state.chat.rows.messages.get(index) else {
-        return Line::from("");
-    };
-    let at = clock(&message.at);
-    match &message.role {
-        Role::Human => {
-            let mut text = format!(
-                "  {} \u{2192} {} \u{b7} {at}",
-                printable(&message.by),
-                printable(&message.bot_id)
-            );
-            if chat_unanswered(state, index) {
-                text.push_str(" \u{b7} no reply yet");
-            }
-            Line::from(clip(&text, width, ascii))
-        }
-        Role::Bot => {
-            let state_word = if message.text.starts_with("needs you: ") {
-                RunState::NeedsYou
-            } else if message.text.starts_with("failed: ") {
-                RunState::Failed
-            } else {
-                RunState::Done
-            };
-            let colors = theme.colors();
-            clip_spans(
-                vec![
-                    Span::styled(
-                        marker(&state_word, ascii),
-                        Style::default().fg(state_color(&colors, &state_word)),
-                    ),
-                    Span::styled(
-                        format!(" {} \u{b7} {at}", printable(&message.bot_id)),
-                        Style::default(),
-                    ),
-                ],
-                width,
-                ascii,
-            )
-        }
-        Role::Unknown(raw) => Line::from(clip(
-            &format!(
-                "? {} \u{b7} {} \u{b7} {at}",
-                printable(raw),
-                printable(&message.bot_id)
-            ),
-            width,
-            ascii,
-        )),
-    }
-}
-
 /// One transcript line, styled by the message it belongs to.
 fn chat_line(
     state: &State,
@@ -460,73 +406,15 @@ fn chat_line(
     width: usize,
 ) -> Line<'static> {
     let ascii = theme.ascii;
-    let ellipsis = if ascii { "..." } else { "\u{2026}" };
     match line {
-        ChatLine::Earlier(n) => Line::from(clip(
-            &format!(
-                "  \u{2191} {} \u{b7} PgUp",
-                count(*n, "earlier message", "earlier messages")
-            ),
-            width,
-            ascii,
-        )),
-        ChatLine::Newer(n) => Line::from(newer_marker(*n, width)),
-        ChatLine::Label(index) => chat_label(state, theme, *index, width),
-        ChatLine::Text(text) => Line::from(clip(text, width, ascii)),
-        ChatLine::Working => {
-            let colors = theme.colors();
-            let name = state
-                .chat
-                .rows
-                .messages
-                .iter()
-                .rfind(|message| message.role == Role::Human)
-                .map_or_else(|| bot.0.clone(), |message| message.bot_id.clone());
-            let elapsed = state
-                .chat_view
-                .sending_to_chosen()
-                .map_or(0, |sending| state.now - sending.started_at);
-            clip_spans(
-                vec![
-                    Span::styled(
-                        marker(&RunState::Working, ascii),
-                        Style::default().fg(state_color(&colors, &RunState::Working)),
-                    ),
-                    Span::styled(
-                        format!(
-                            " {} \u{b7} working{ellipsis} {}",
-                            printable(&name),
-                            elapsed_label(elapsed)
-                        ),
-                        Style::default(),
-                    ),
-                ],
-                width,
-                ascii,
-            )
-        }
+        ChatLine::Earlier(n) => scroll_marker::earlier_line(*n, width, ascii),
+        ChatLine::Newer(n) => scroll_marker::newer_line(*n, width),
+        ChatLine::Label(index) => turn::chat_label(state, theme, *index, width),
+        ChatLine::Text(text) => turn::text_line(text, width, ascii),
+        ChatLine::Working => working_line::line(state, theme, bot, width),
         ChatLine::StaleNote => Line::from(clip(STALE_NOTE, width, ascii)),
         ChatLine::Blank => Line::from(""),
     }
-}
-
-/// The marker for the messages below a scrolled window, shortened to the longest form that fits.
-///
-/// The full form names the count and the key that returns to the bottom. A frame too narrow for it
-/// drops the noun and then the key, so the marker never wraps and never ends mid-word.
-fn newer_marker(n: usize, width: usize) -> String {
-    let full = format!(
-        "  \u{2193} {} \u{b7} PgDn",
-        count(n, "newer message", "newer messages")
-    );
-    if UnicodeWidthStr::width(full.as_str()) <= width {
-        return full;
-    }
-    let short = format!("  \u{2193} {n} newer \u{b7} PgDn");
-    if UnicodeWidthStr::width(short.as_str()) <= width {
-        return short;
-    }
-    format!("  \u{2193} {n}")
 }
 
 /// The dim hint an empty draft draws after the prompt, absent while a send is out because Enter
