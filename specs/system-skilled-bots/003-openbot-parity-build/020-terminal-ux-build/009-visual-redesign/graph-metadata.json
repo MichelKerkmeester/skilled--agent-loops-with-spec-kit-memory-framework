@@ -50,6 +50,8 @@
       "research/research.md",
       "design/visual-spec.md",
       "design/mockups/render_sfmono.py",
+      "review/review-report.md",
+      "design/operator-pairs.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/render_sfmono.py",
@@ -58,9 +60,7 @@
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
       ".skilled/crates/bots-tui/src/theme.rs",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
-      ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md"
+      ".skilled/crates/bots-tui/design/mockups.md"
     ],
     "entities": [
       {
@@ -118,6 +118,18 @@
         "source": "derived"
       },
       {
+        "name": "review-report.md",
+        "kind": "doc",
+        "path": "review/review-report.md",
+        "source": "derived"
+      },
+      {
+        "name": "operator-pairs.md",
+        "kind": "doc",
+        "path": "design/operator-pairs.md",
+        "source": "derived"
+      },
+      {
         "name": "frames.md",
         "kind": "doc",
         "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
@@ -145,18 +157,6 @@
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "terminal-screen.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-        "source": "derived"
-      },
-      {
-        "name": "claude-code-shapes.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-02T22:35:36.140Z",
+    "last_save_at": "2026-12-03T00:49:11.357Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,13 +222,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:f3c4c56a8ced129c06814f0a9dc503779df4590585ea762e6ca28f56f3e3049d",
+    "source_fingerprint": "sha256:66af7e6fd4475a3529c90b956468923977da946d72bd25db6e84cff5f88b7f70",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "3b2fad6c6ae4ade43a86c6edcce04dab0f0d3d4807e986cbff2a036ed926d260",
-      "plan.md": "7f1753b91347439bbdd4067436f86e9cbbb6ff8fa4dff44d8d06b5ddc60465c2",
-      "tasks.md": "75243f9274d4f79c40ef8b28d7ac9e23a61a8ba94eb9fda1d751e175c1198b8b",
-      "implementation-summary.md": "ff8bbce56518fa290453d65f61f341ced356e0bad38c13b6fbf933fa9638202c",
+      "spec.md": "3534e507fda2d90293be3fa37c89a0b29b894fa76baf6dac23a34a276a8e540e",
+      "plan.md": "6fac121445fa74fa0ecbd54d2d73b7bbd8f4961c7732b8e5ac4734ddcb7e646e",
+      "tasks.md": "a07b8cc8806924c84ca4e958c4d04c503b10e27c8bb1675eb91843041860e642",
+      "implementation-summary.md": "f3205e1968ab57c3a93d75e9e98056002611ff5f8d234335c618babe73c4b03b",
       "research/research.md": "8b79fd7b04b43a96562a2d4f3a714fb32e3d2913195002bab3ea3096418a7856"
     },
     "last_active_at": null

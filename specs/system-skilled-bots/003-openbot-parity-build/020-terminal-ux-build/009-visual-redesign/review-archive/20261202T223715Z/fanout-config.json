@@ -1,0 +1,1 @@
+{"executors": [{"kind": "cli-codex", "model": "gpt-6-luna", "reasoningEffort": "max", "serviceTier": "fast", "iterations": 10, "label": "luna"}, {"kind": "cli-devin", "model": "swe-2-max", "iterations": 10, "label": "swe"}], "concurrency": 2}

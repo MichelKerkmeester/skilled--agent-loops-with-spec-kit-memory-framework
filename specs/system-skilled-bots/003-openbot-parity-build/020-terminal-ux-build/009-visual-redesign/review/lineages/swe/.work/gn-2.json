@@ -1,0 +1,1 @@
+[{"id": "DIMENSION:security", "type": "DIMENSION", "name": "security", "iteration": 2, "metadata": {"source": "iteration-2"}}, {"id": "FINDING:R2-P2-006", "type": "FINDING", "name": "build.py uses frame id/name/before fields as path components with no allowlist", "iteration": 2, "metadata": {"source": "iteration-2"}}]

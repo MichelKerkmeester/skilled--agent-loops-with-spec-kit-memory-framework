@@ -15,7 +15,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
  {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
@@ -159,12 +159,12 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 routines}                                         {t| D } {b|digest}  {m|every 6h}
                               {m|│}
  {t| A } archive                  {m|│} {b|❯} {m|✓} {b|digest}                              {m|every 6h}   the morning digest
-     {m|Run ended 7d ago}         {m|│}     {m|tell · until the digest is sent}                {m|tell · until the digest is sent}
-                              {m|│}     {m|next in 2h · 3 Dec 00:15}
-{b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}     {m|enabled · last run completed}                   {m|next in 2h · 3 Dec 00:15}
-{b|▌}    {q|●}{m| Which channel?}         {m|│}                                                    {m|last run completed 3h ago · 18:15}
-                              {m|│}   {f|✗} nightly-report                   {m|daily 02:00}   {m|last fire 18:15 · on time}
- {t| H } hello             {m|7d ago} {m|│}     {m|act · until the report is filed}                {m|enabled}
+     {m|Run ended 7d ago}         {m|│}     {m|tell · until the digest is sent}                {m|last run completed 3h ago · 18:15}
+                              {m|│}     {m|next in 2h · 3 Dec 00:15}                       {m|last fire 18:15 · on time}
+{b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}     {m|enabled · last run completed}
+{b|▌}    {q|●}{m| Which channel?}         {m|│}
+                              {m|│}   {f|✗} nightly-report                   {m|daily 02:00}
+ {t| H } hello             {m|7d ago} {m|│}     {m|act · until the report is filed}
      {q|●}{m| Ship the release?}      {m|│}     {m|next in 4h · 3 Dec 02:00}
                               {m|│}     {m|enabled · last run failed}
  {t| N } nightly-report           {m|│}
@@ -205,19 +205,19 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 ```frame id=M05 name=chat-reply cols=140 rows=40 before=27-chat-rows caret=none light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|hello · 4 messages · conversations/hello.jsonl}
+ {m|Bots 4}                       {m|│} {m|hello · 4 messages}
                               {m|│}
  {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
-     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 7d ago}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
-     {q|●}{m| Which channel?}         {m|│} {m|  hello · 25 Nov 21:03}
+     {q|●}{m| Which channel?}         {m|│} {m|  hello · 7d ago}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
-{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 25 Nov 21:04}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
  {t| N } nightly-report           {m|│} • Two threads wait on you: the release notes and the cache key.
-     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 25 Nov 21:04}
+     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -407,7 +407,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {b|❯} {q|●} {b|hello}                                  {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
      {m|Ship the release?}
    {q|●} digest                                 {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {m|Which channel?}                                  {m|by ada · skilled-scratch/hello}
+     {m|Which channel?}                                  {m|by ada}
 
  {m|Working 1}                                           {m|Activity 1}
    {w|◑} nightly-report                            {m|now}     {m|✓} Done{m| · 7d ago}
@@ -506,19 +506,19 @@ Claude: Claude Code: a rule above and under the prompt mark, no box, a muted hin
 ```frame id=M12 name=chat-typing cols=140 rows=40 before=32-chat-typing caret=34,35 light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|hello · 4 messages · conversations/hello.jsonl}
+ {m|Bots 4}                       {m|│} {m|hello · 4 messages}
                               {m|│}
  {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
-     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 7d ago}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
-     {q|●}{m| Which channel?}         {m|│} {m|  hello · 25 Nov 21:03}
+     {q|●}{m| Which channel?}         {m|│} {m|  hello · 7d ago}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
-{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 25 Nov 21:04}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
  {t| N } nightly-report           {m|│} • Two threads wait on you: the release notes and the cache key.
-     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 25 Nov 21:04}
+     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -561,7 +561,7 @@ Claude: Claude Code: entries in two columns beside the input with the chosen one
      {m|Run ended 7d ago}         {m|│}   {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
  {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
@@ -610,7 +610,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {d|Run ended 7d ago}         {d|│} {b|❯} {b|●} {b|hello}                                 {d|7d ago}   {d|Wants your approval · Alt+2 → inbox}
                               {d|│}     {d|Ship the release?}
  {b|[D]} digest            {d|7d ago} {d|│}   {b|●} digest                                {d|7d ago}   {d|asked 7d ago · 25 Nov 21:12}
-     {b|●}{d| Which channel?}         {d|│}     {d|Which channel?}                                 {d|by ada · skilled-scratch/hello}
+     {b|●}{d| Which channel?}         {d|│}     {d|Which channel?}                                 {d|by ada}
                               {d|│}
 {b|▌[H]} {b|hello}             {d|7d ago} {d|│} {d|Working 1}                                          {d|Activity 1}
 {b|▌}    {b|●}{d| Ship the release?}      {d|│}   ◑ nightly-report                           {d|now}     {d|✓} Done{d| · 7d ago}
@@ -659,7 +659,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {d|Run ended 7d ago}         {d||} {b|>} {b|!} {b|hello}                                 {d|7d ago}   {d|Wants your approval - Alt+2 > inbox}
                               {d||}     {d|Ship the release?}
  {b|[D]} digest            {d|7d ago} {d||}   {b|!} digest                                {d|7d ago}   {d|asked 7d ago - 25 Nov 21:12}
-     {b|!}{d| Which channel?}         {d||}     {d|Which channel?}                                 {d|by ada - skilled-scratch/hello}
+     {b|!}{d| Which channel?}         {d||}     {d|Which channel?}                                 {d|by ada}
                               {d||}
 {b||[H]} {b|hello}             {d|7d ago} {d||} {d|Working 1}                                          {d|Activity 1}
 {b||}    {b|!}{d| Ship the release?}      {d||}   * nightly-report                           {d|now}     {d|+} Done{d| - 7d ago}
@@ -725,7 +725,7 @@ Claude: Claude Code: plain columns under the input in one weight, no frame (rese
      {m|Run ended 7d ago}         {m|│}   {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
  {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│} {m|Working 1}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}   {w|◑} nightly-report                           {m|now}   {m|Activity 1}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|Scheduled 2}                                          {m|✓} Done{m| · 7d ago}
@@ -774,7 +774,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
  {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
@@ -822,16 +822,16 @@ Claude: Claude Code: a rule above and under the prompt mark, no box, a muted hin
 
 
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
- {m|  ada → hello · 25 Nov 21:02}
+ {m|  ada → hello · 7d ago}
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
- {m|  hello · 25 Nov 21:03}
+ {m|  hello · 7d ago}
 
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
- {m|  ada → digest · 25 Nov 21:04}
+ {m|  ada → digest · 7d ago}
 
  • Two threads wait on you: the release notes and the cache key.
- {m|  digest · 25 Nov 21:04}
+ {m|  digest · 7d ago}
 
  {m|───────────────────────────────────────────────────────────────────── hello ──}
  {b|❯}   {m|Enter sends}
@@ -856,7 +856,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
  {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
@@ -905,7 +905,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
  {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
@@ -954,7 +954,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m|Run ended 7d ago}         {m|│} {b|❯} {q|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
  {t| D } digest            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
 {b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
@@ -1101,7 +1101,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m|Run ended 7d ago}         {m|│}   {q|●} hello                                 {m|7d ago}   {m|Waiting for your answer · Alt+2 → inbox}
                               {m|│}     {m|Ship the release?}
 {b|▌}{t| D } {b|digest}            {m|7d ago} {m|│}   {q|●} digest                                {m|7d ago}   {m|scheduled · 6d ago · 26 Nov 00:15 · every 6h}
-{b|▌}    {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada · skilled-scratch/hello}
+{b|▌}    {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
                               {m|│}
  {t| H } hello             {m|7d ago} {m|│} {m|Working 1}                                          {m|Upcoming 1}
      {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|↻} every 6h
@@ -1144,19 +1144,19 @@ Claude: Claude Code: one line with a glyph, a word and the elapsed time in the m
 ```frame id=M26 name=chat-working cols=140 rows=40 before=34-chat-working caret=34,35 light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|hello · 5 messages · working · conversations/hello.jsonl}
+ {m|Bots 4}                       {m|│} {m|hello · 5 messages · working}
                               {m|│}
  {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
-     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 7d ago}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│} • Three merges: the lint fix, the changelog and the CI cache bump.
-     {q|●}{m| Which channel?}         {m|│} {m|  hello · 25 Nov 21:03}
+     {q|●}{m| Which channel?}         {m|│} {m|  hello · 7d ago}
                               {m|│}
 {b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
-{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 25 Nov 21:04}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
  {t| N } nightly-report           {m|│} • Two threads wait on you: the release notes and the cache key.
-     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 25 Nov 21:04}
+     {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|is the release ready? }
                               {m|│} {m|  ada → hello · 21:20}
@@ -1267,7 +1267,7 @@ Claude: Claude Code: the start screen is a few plain lines at the top left with 
 
 
 
- {m|Activity read 0s ago}                                               {q|● }2 need you{m| · Alt+2 → inbox}
+ {m|Activity read 0s ago}                                                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
  {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
 ```
@@ -1391,7 +1391,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {m5|Run ended 7d ago}         {m5|│} {b|❯} {q5|●} {b|hello}                                 {m5|7d ago}   {m5|Wants your approval · Alt+2 → inbox}
                               {m5|│}     {m5|Ship the release?}
  {t5| D } digest            {m5|7d ago} {m5|│}   {q5|●} digest                                {m5|7d ago}   {m5|asked 7d ago · 25 Nov 21:12}
-     {q5|●}{m5| Which channel?}         {m5|│}     {m5|Which channel?}                                 {m5|by ada · skilled-scratch/hello}
+     {q5|●}{m5| Which channel?}         {m5|│}     {m5|Which channel?}                                 {m5|by ada}
                               {m5|│}
 {b|▌}{t5| H } {b|hello}             {m5|7d ago} {m5|│} {m5|Working 1}                                          {m5|Activity 1}
 {b|▌}    {q5|●}{m5| Ship the release?}      {m5|│}   {w5|◑} nightly-report                           {m5|now}     {m5|✓} Done{m5| · 7d ago}
@@ -1440,7 +1440,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {b|❯} {q|●} {b|hello}                                                             {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
      {m|Ship the release?}
    {q|●} digest                                                            {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {m|Which channel?}                                                             {m|by ada · skilled-scratch/hello}
+     {m|Which channel?}                                                             {m|by ada}
 
  {m|Working 1}                                                                      {m|Activity 1}
    {w|◑} nightly-report                                                       {m|now}     {m|✓} Done{m| · 7d ago}
@@ -1538,7 +1538,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {b|❯} {q|●} {b|hello}                                            {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
      {m|Ship the release?}
    {q|●} digest                                           {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
-     {m|Which channel?}                                            {m|by ada · skilled-scratch/hello}
+     {m|Which channel?}                                            {m|by ada}
 
  {m|Working 1}                                                     {m|Activity 1}
    {w|◑} nightly-report                                      {m|now}     {m|✓} Done{m| · 7d ago}
@@ -1587,7 +1587,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
      {d|Run ended 7d ago}         {d|│} {b|❯} {Y|●} {b|hello}                                 {d|7d ago}   {d|Wants your approval · Alt+2 → inbox}
                               {d|│}     {d|Ship the release?}
  {b|[D]} digest            {d|7d ago} {d|│}   {Y|●} digest                                {d|7d ago}   {d|asked 7d ago · 25 Nov 21:12}
-     {Y|●}{d| Which channel?}         {d|│}     {d|Which channel?}                                 {d|by ada · skilled-scratch/hello}
+     {Y|●}{d| Which channel?}         {d|│}     {d|Which channel?}                                 {d|by ada}
                               {d|│}
 {b|▌[H]} {b|hello}             {d|7d ago} {d|│} {d|Working 1}                                          {d|Activity 1}
 {b|▌}    {Y|●}{d| Ship the release?}      {d|│}   {y|◑} nightly-report                           {d|now}     {d|✓} Done{d| · 7d ago}
@@ -1748,8 +1748,8 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|────────────────────────────────────────────}
  {b|digest}{m|  every 6h}
  the morning digest
- {m|next in 2h · 3 Dec 00:15}
  {m|last run completed 3h ago · 18:15}
+ {m|last fire 18:15 · on time}
 
                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select}
@@ -1758,7 +1758,7 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
 ### M40 phone-chat
 
-Note: Phone portrait at 46x36: the conversation in the full width, the folded ask and the composer between its rules.
+Note: Phone portrait at 46x36: the conversation in the full width and the composer between its rules. The status row says the ask, so no folded ask draws.
 Orca: Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)
 Claude: Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)
 
@@ -1778,21 +1778,21 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 
 
 
+
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
- {m|  ada → hello · 25 Nov 21:02}
+ {m|  ada → hello · 7d ago}
 
  • Three merges: the lint fix, the changelog
    and the CI cache bump.
- {m|  hello · 25 Nov 21:03}
+ {m|  hello · 7d ago}
 
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
- {m|  ada → digest · 25 Nov 21:04}
+ {m|  ada → digest · 7d ago}
 
  • Two threads wait on you: the release notes
    and the cache key.
- {m|  digest · 25 Nov 21:04}
+ {m|  digest · 7d ago}
 
- {q|● }{m|hello asks: }Ship the release?
  {m|────────────────────────────────────────────}
  {m|❯} {m|Enter to type}
  {m|────────────────────────────────────────────}
@@ -1964,10 +1964,10 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}                               {m|4 bots}
 {m|───────────────────────────────────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────}
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
- {m|  ada → digest · 25 Nov 21:04}
+ {m|  ada → digest · 7d ago}
 
  • Two threads wait on you: the release notes and the cache key.
- {m|  digest · 25 Nov 21:04}
+ {m|  digest · 7d ago}
 
  {m|❯} {m|Enter to type}
  {m|Activity read 2m ago}                                          {q|● }2 need you{m| · Alt+2 → inbox}
@@ -1984,7 +1984,7 @@ Claude: Claude Code: a rule across the pane, a bold title, the request, numbered
 ```frame id=M47 name=phone-wide-approval cols=92 rows=12 before=none caret=none light=no
  {b|bots}   {m|1 Activity}   {m|2 }{b|Inbox (2)}   {m|3 Routines}   {m|4 Chat}                               {m|4 bots}
 {m|────────────────────}{b|━━━━━━━━━━━━━}{m|───────────────────────────────────────────────────────────}
-
+ {m|2 need you · 1 expired}
  {b|──────────────────────────────────────────────────────────────────────────────────────────}
  {b|Ship the release?}{m|  hello · 7d ago}
 
@@ -2084,8 +2084,8 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|────────────────────────────────────────────}
  {b|digest}{m|  every 6h}
  the morning digest
- {m|next in 2h · 3 Dec 00:15}
  {m|last run completed 3h ago · 18:15}
+ {m|last fire 18:15 · on time}
 
                  {q|● }2 need you{m| · Alt+2 → inbox}
  {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select}
@@ -2094,21 +2094,21 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
 
 ### M52 keyboard-chat
 
-Note: Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The composer, the folded ask and the newest reply stay in view.
+Note: Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The composer, the status notice and the newest reply stay in view.
 Orca: Phone terminal: the keyboard lifts the whole frame on the alternate screen, so the bottom rows stay (mobile/src/terminal/keyboard/terminal-keyboard-avoidance-lift.ts:9-35)
 Claude: Claude Code: a rule above and under the prompt mark, no box, a muted hint line under it and a muted label at the right above it (research/claude-code-shapes.md, CC-09 and CC-10)
 
 ```frame id=M52 name=keyboard-chat cols=46 rows=16 before=none caret=3,11 light=no
- {m|  hello · 25 Nov 21:03}
+   and the CI cache bump.
+ {m|  hello · 7d ago}
 
  {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
- {m|  ada → digest · 25 Nov 21:04}
+ {m|  ada → digest · 7d ago}
 
  • Two threads wait on you: the release notes
    and the cache key.
- {m|  digest · 25 Nov 21:04}
+ {m|  digest · 7d ago}
 
- {q|● }{m|hello asks: }Ship the release?
  {m|────────────────────────────────────────────}
  {b|❯}   {m|Enter sends}
  {m|────────────────────────────────────────────}
@@ -2151,10 +2151,10 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 ```frame id=M54 name=chat-long cols=140 rows=40 before=27-chat-rows caret=none light=no
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|hello · 6 messages · conversations/hello.jsonl}
+ {m|Bots 4}                       {m|│} {m|hello · 6 messages}
                               {m|│}
  {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
-     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 7d ago}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│} • Three merges landed on main:
      {q|●}{m| Which channel?}         {m|│}   - the lint fix, which also removes the two unused imports in the status reader
@@ -2166,19 +2166,19 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
      {f|✗}{m| Run failed 7d ago}      {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
                               {m|│}
                               {m|│}   The release is ready once the notes are approved.
-                              {m|│} {m|  hello · 25 Nov 21:03}
+                              {m|│} {m|  hello · 7d ago}
                               {m|│}
                               {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
-                              {m|│} {m|  ada → digest · 25 Nov 21:04}
+                              {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
                               {m|│} {f|✗ }failed: environment
-                              {m|│} {m|  digest · 25 Nov 21:04}
+                              {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest try again }
-                              {m|│} {m|  ada → digest · 25 Nov 21:05}
+                              {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
                               {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 25 Nov 21:05}
+                              {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -2200,10 +2200,10 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 ```frame id=M55 name=chat-light cols=140 rows=40 before=27-chat-rows caret=none light=yes
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|hello · 6 messages · conversations/hello.jsonl}
+ {m|Bots 4}                       {m|│} {m|hello · 6 messages}
                               {m|│}
  {t| A } archive                  {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|what changed on main since yesterday? }
-     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 7d ago}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│} • Three merges landed on main:
      {q|●}{m| Which channel?}         {m|│}   - the lint fix, which also removes the two unused imports in the status reader
@@ -2215,19 +2215,19 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
      {f|✗}{m| Run failed 7d ago}      {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
                               {m|│}
                               {m|│}   The release is ready once the notes are approved.
-                              {m|│} {m|  hello · 25 Nov 21:03}
+                              {m|│} {m|  hello · 7d ago}
                               {m|│}
                               {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest summarize the open review threads }
-                              {m|│} {m|  ada → digest · 25 Nov 21:04}
+                              {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
                               {m|│} {f|✗ }failed: environment
-                              {m|│} {m|  digest · 25 Nov 21:04}
+                              {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|@digest try again }
-                              {m|│} {m|  ada → digest · 25 Nov 21:05}
+                              {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
                               {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 25 Nov 21:05}
+                              {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│}
                               {m|│}
@@ -2252,12 +2252,12 @@ Claude: Claude Code: metadata is one muted weight, nested detail hangs under its
  {m|Bots 4}                       {m|│} {m|2 routines}                                         {t| N } {b|nightly-report}  {m|daily 02:00}
                               {m|│}
  {t| A } archive                  {m|│}   {m|✓} digest                              {m|every 6h}   the nightly report
-     {m|Run ended 7d ago}         {m|│}     {m|tell · until the digest is sent}                {m|act · until the report is filed}
-                              {m|│}     {m|next in 2h · 3 Dec 00:15}
- {t| D } digest            {m|7d ago} {m|│}     {m|enabled · last run completed}                   {m|next in 4h · 3 Dec 02:00}
-     {q|●}{m| Which channel?}         {m|│}                                                    {m|last run failed 12h ago · 09:12}
-                              {m|│} {b|❯} {f|✗} {b|nightly-report}                   {m|daily 02:00}   {m|last fire 02:00 · caught up · 1 slot missed}
- {t| H } hello             {m|7d ago} {m|│}     {m|act · until the report is filed}                {m|enabled}
+     {m|Run ended 7d ago}         {m|│}     {m|tell · until the digest is sent}                {m|last run failed 12h ago · 09:12}
+                              {m|│}     {m|next in 2h · 3 Dec 00:15}                       {m|last fire 02:00 · caught up · 1 slot missed}
+ {t| D } digest            {m|7d ago} {m|│}     {m|enabled · last run completed}
+     {q|●}{m| Which channel?}         {m|│}
+                              {m|│} {b|❯} {f|✗} {b|nightly-report}                   {m|daily 02:00}
+ {t| H } hello             {m|7d ago} {m|│}     {m|act · until the report is filed}
      {q|●}{m| Ship the release?}      {m|│}     {m|next in 4h · 3 Dec 02:00}
                               {m|│}     {m|enabled · last run failed}
 {b|▌}{t| N } {b|nightly-report}           {m|│}
@@ -2298,19 +2298,19 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 ```frame id=M57 name=chat-mono cols=140 rows=40 before=27-chat-rows caret=none light=no
  {b|bots}   {d|1 Activity}   {d|2 Inbox} (2)   {d|3 Routines}   {d|4 }{b|Chat}
 {d|──────────────────────────────┬────────────────}{b|━━━━━━━━}{d|─────────────────────────────────────────────────────────────────────────────────────}
- {d|Bots 4}                       {d|│} {d|hello · 4 messages · conversations/hello.jsonl}
+ {d|Bots 4}                       {d|│} {d|hello · 4 messages}
                               {d|│}
  {b|[A]} archive                  {d|│} {d|❯} what changed on main since yesterday?
-     {d|Run ended 7d ago}         {d|│} {d|  ada → hello · 25 Nov 21:02}
+     {d|Run ended 7d ago}         {d|│} {d|  ada → hello · 7d ago}
                               {d|│}
  {b|[D]} digest            {d|7d ago} {d|│} • Three merges: the lint fix, the changelog and the CI cache bump.
-     {b|●}{d| Which channel?}         {d|│} {d|  hello · 25 Nov 21:03}
+     {b|●}{d| Which channel?}         {d|│} {d|  hello · 7d ago}
                               {d|│}
 {b|▌}{b|[H]} {b|hello}             {d|7d ago} {d|│} {d|❯} @digest summarize the open review threads
-{b|▌}    {b|●}{d| Ship the release?}      {d|│} {d|  ada → digest · 25 Nov 21:04}
+{b|▌}    {b|●}{d| Ship the release?}      {d|│} {d|  ada → digest · 7d ago}
                               {d|│}
  {b|[N]} nightly-report           {d|│} • Two threads wait on you: the release notes and the cache key.
-     ✗{d| Run failed 7d ago}      {d|│} {d|  digest · 25 Nov 21:04}
+     ✗{d| Run failed 7d ago}      {d|│} {d|  digest · 7d ago}
                               {d|│}
                               {d|│}
                               {d|│}
@@ -2347,10 +2347,10 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
 ```frame id=M58 name=chat-light-theme cols=140 rows=40 before=27-chat-rows caret=none light=yes
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}
 {m|──────────────────────────────┬────────────────}{b|━━━━━━━━}{m|─────────────────────────────────────────────────────────────────────────────────────}
- {m|Bots 4}                       {m|│} {m|hello · 6 messages · conversations/hello.jsonl}
+ {m|Bots 4}                       {m|│} {m|hello · 6 messages}
                               {m|│}
  {t| A } archive                  {m|│} {#636363/#dedede|❯ }{#1e1e1e/#dedede|what changed on main since yesterday? }
-     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 25 Nov 21:02}
+     {m|Run ended 7d ago}         {m|│} {m|  ada → hello · 7d ago}
                               {m|│}
  {t| D } digest            {m|7d ago} {m|│} • Three merges landed on main:
      {q|●}{m| Which channel?}         {m|│}   - the lint fix, which also removes the two unused imports in the status reader
@@ -2362,19 +2362,19 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
      {f|✗}{m| Run failed 7d ago}      {m|│}     cargo-linux-v2-$CARGO_LOCK_HASH
                               {m|│}
                               {m|│}   The release is ready once the notes are approved.
-                              {m|│} {m|  hello · 25 Nov 21:03}
+                              {m|│} {m|  hello · 7d ago}
                               {m|│}
                               {m|│} {#636363/#dedede|❯ }{#1e1e1e/#dedede|@digest summarize the open review threads }
-                              {m|│} {m|  ada → digest · 25 Nov 21:04}
+                              {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
                               {m|│} {f|✗ }failed: environment
-                              {m|│} {m|  digest · 25 Nov 21:04}
+                              {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│} {#636363/#dedede|❯ }{#1e1e1e/#dedede|@digest try again }
-                              {m|│} {m|  ada → digest · 25 Nov 21:05}
+                              {m|│} {m|  ada → digest · 7d ago}
                               {m|│}
                               {m|│} • Two threads wait on you: the release notes and the cache key.
-                              {m|│} {m|  digest · 25 Nov 21:05}
+                              {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│}
                               {m|│}

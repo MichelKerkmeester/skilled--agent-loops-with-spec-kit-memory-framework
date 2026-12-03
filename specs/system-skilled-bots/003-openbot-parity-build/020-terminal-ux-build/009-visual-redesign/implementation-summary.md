@@ -73,6 +73,8 @@ T016 check, 2026-12-02 evening: the integration head `201b418b720` was merged as
 
 T018 check, version 3: every after frame was drawn by render_sfmono.py in SF Mono Medium 15 and looked at by the orchestrator, M05, M06, M12, M26, M54, the approvals, the lists, first run, the phone and the keyboard frames among them, and frames that overflowed or read as crowded were drawn again. All 55 PNGs measure columns times 18 by rows times 36 pixels. The 87 emulated shots were retaken at f34615e45da in the same face, exit 0, and the 7 real windows were retaken in Terminal with SFMono-Medium 15. The Terminal default profile read SFMono-Regular 11 before and after.
 
+T023 check, deep review round: the 10-iteration deep review of version 3 by two lineages is synthesized in `review/review-report.md`. Its 7 P1 and 11 P2 and the eight P2 of the Fable re-read were answered in one round. 32 frames changed and were drawn again by `render_sfmono.py`, the other 26 came out byte-identical, and `build.py --check` prints `checked=58 stale=0`. The before and after pairs for the operator are in `design/operator-pairs.md`.
+
 T017 check: one Claude Code window was opened in a private tmux server. The brief said to send no message. The keys meant to clear its input failed once, so the text `//model` was sent as one message by mistake and one short reply came back. The input was checked to be empty before every later key. The window was ended by its pid.
 
 T022 check, version 3 review round 1: the Fable review of version 3 returned REVISE with 3 P1 and 13 P2. Each was confirmed against the frames, the crate or the Orca fixture before its fix. All 58 frames were rendered again and the changed PNGs were looked at.
@@ -157,7 +159,7 @@ Nothing has run to a close, so every row but C1 reads Not run. Every command run
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The before PNGs are copies.** The before PNGs in `design/mockups/before/` are copies of 020.008's before set, retaken at the merge `5fef2225ede`, so `compare.html` opens from its own folder.
+1. **The before PNGs are copies.** The before PNGs in `design/mockups/before/` are copies of 020.008's before set, retaken at `f34615e45da` in SF Mono Medium 15 (the T018 set in `captures/before/`), so `compare.html` opens from its own folder.
 2. **The operator's approval is the gate.** Phase 3 opens only when the last line of `design/visual-spec.md` reads `| **Approved** | Met |`, so no crate file moves until the operator answers through AskUserQuestion.
 3. **The phone cell size and glyph drawing are unproven until T021.** The 46x36 and 92x12 grids come from a 7.8 by 15 pt cell, and no face Orca ships holds `● ◑ ◌ ⊘ ❯ ▌ • ⎿`, so only a real phone shows how they draw.
 4. **The screenshots sit under `assets`.** The operator named `screenshots/terminal-screen/` in the skill folder. The set is at `assets/screenshots/terminal-screen/`, because the skill checker allows `assets` and not a root `screenshots` folder.

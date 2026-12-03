@@ -8,6 +8,8 @@ Version 2 of the design, toward Orca and for the Orca mobile app's terminal, was
 
 Version 3, toward Claude Code's conversation, was written at `7ab69faba83` with the app's screenshots at `a536dd0a499`. A Fable 5.2 medium review read it at `a536dd0a499`. It returned VERDICT revise with 0 P0, 3 P1 and 13 P2, and a list of what still read as vibecoded. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r1.md`. Each finding was confirmed against the frames, the crate or the Orca fixture and has a `v3-` row below with its fix. Those rows read `open` until a re-check reads the fix. The pass row of that re-check is the reviewer's to add.
 
+A Fable 5.2 medium re-read of the version 3 fixes at `1abef0280c0` returned VERDICT pass with 0 P0, 0 P1 and 8 P2: every v3 row is fixed or held for a reason that holds. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r2.md`. A 10-iteration deep review by two lineages, `gpt-6-luna` through cli-codex and `swe-2-max` through cli-devin, read the same commit. Its report is `review/review-report.md`, with 0 P0, 7 P1 and 11 P2 after the merge. The rows `v3r2-` and `dr-` below answer both in one round at the next commit. No review has read that round yet, so those rows read `open`.
+
 | Finding | Fix in round 2 | Model | Effort | Verdict |
 |---------|----------------|-------|--------|---------|
 | r1-1 P1: the margin drops a label at 80 columns | Footer rows keep a left margin only, so the 79-column typing line fits 80 columns (section 5, DV-16, M19) | fable | medium | pass |
@@ -41,20 +43,31 @@ Version 3, toward Claude Code's conversation, was written at `7ab69faba83` with 
 | v2-15: three weak points on empty space and the brown working mark | M07 and M29 centred over the tab list, the card beside the list from 100 columns (M09, M31), the chat transcript from the top with a fuller card (M05, M12, M26), the hue `#be8104` | fable | medium | pass |
 | v2 design: the version 2 design at `45df5292859`, VERDICT pass with 0 P0, 0 P1 and 4 P2 | The review is `.skilled/skills/.state/openbot-build/review-020-009-v2-r2.md`. It read each v2 fix and found all fourteen findings and the T013 rewording fixed in substance | fable | medium | pass |
 | v3 design: the version 3 design at `a536dd0a499`, VERDICT revise with 0 P0, 3 P1 and 13 P2 | The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r1.md`. Its findings and fixes are the rows below | fable | medium | revise |
-| v3-1 P1: `tests/answer_flow/refusal.rs` breaks and no list names it | Added to the wave's Breaks list, VR-10's and the Files row of spec.md | fable | medium | open |
-| v3-2 P1: landscape draws two compactions the prose does not state | Under 8 body rows the composer is one bare row, and a panel that does not fit drops its title first, then the rule and blank rows under 6 (sections 10 and 11.2, VR-09, VR-10, VR-15, tests at 7 and 8 rows) | fable | medium | open |
-| v3-3 P1: one `❯` on the screen is not what the frames draw | P10 and DV-33 reworded: one bold mark where the keys act, a muted one on a turn's band, none on a panel with no chosen reply | fable | medium | open |
-| v3-4 P2: the folded ask has no draw condition | It draws from 28 body rows (section 10, VR-09) | fable | medium | open |
-| v3-5 P2: M52 lacks `Enter sends` | Drawn | fable | medium | open |
-| v3-6 P2: M41 and M53 split the title from its facts | Joined on one line | fable | medium | open |
-| v3-7 P2: facts wrapping is drawn but not stated | Section 5 states it, M56 draws 132 columns | fable | medium | open |
-| v3-8 P2: no mono chat frame | M57, and section 4 says how place tells the ASCII doubles apart | fable | medium | open |
-| v3-9 P2: T021 lists `╭` | T021 lists the glyphs of section 11.5 | fable | medium | open |
-| v3-10 P2: Z2 and the completion line name only the `v2 design:` row | Both name the `v3 design: ` row | fable | medium | open |
-| v3-11 P2: CC-01's hang is the input area | CC-01 says so | fable | medium | open |
-| v3-12 P2: CC-08 has two spaces, M07 one | M07 draws two | fable | medium | open |
-| v3-13 P2: the screenshot home differs from the operator's words | One sentence in VR-19 and in the summary: the skill checker allows `assets` and not a root `screenshots` folder | fable | medium | open |
-| v3-14: raw machine values, dangling values, lone `✓ Done`, floating labels | P11 and DV-36 to DV-39: an age, then a short local date, no id in resting text, an empty or zero value draws nothing, a heading over the rows, the turn's facts under the turn at every width. Every frame swept (section 18) | fable | medium | open |
-| v3-15: blank rows dropped in M09 and M37 | They stay as far as they fit, from the top (P9, DV-41) | fable | medium | open |
-| v3-16: the band and the secondary text on light | Muted is `#808080`, 3.78 on light and 4.22 on dark (DV-38). No band is quiet on both, so the light pair waits for 005 and section 3 says why (DV-40, M55, M58) | fable | medium | open |
-| v3-17: the approval shows no chosen reply | A change of what two keys do, so it is named for 020.001 (section 11.3, T007) and the frames stay as the app is | fable | medium | open |
+| v3-1 P1: `tests/answer_flow/refusal.rs` breaks and no list names it | Added to the wave's Breaks list, VR-10's and the Files row of spec.md | fable | medium | pass |
+| v3-2 P1: landscape draws two compactions the prose does not state | Under 8 body rows the composer is one bare row, and a panel that does not fit drops its title first, then the rule and blank rows under 6 (sections 10 and 11.2, VR-09, VR-10, VR-15, tests at 7 and 8 rows) | fable | medium | pass |
+| v3-3 P1: one `❯` on the screen is not what the frames draw | P10 and DV-33 reworded: one bold mark where the keys act, a muted one on a turn's band, none on a panel with no chosen reply | fable | medium | pass |
+| v3-4 P2: the folded ask has no draw condition | It draws from 28 body rows (section 10, VR-09) | fable | medium | pass |
+| v3-5 P2: M52 lacks `Enter sends` | Drawn | fable | medium | pass |
+| v3-6 P2: M41 and M53 split the title from its facts | Joined on one line | fable | medium | pass |
+| v3-7 P2: facts wrapping is drawn but not stated | Section 5 states it, M56 draws 132 columns | fable | medium | pass |
+| v3-8 P2: no mono chat frame | M57, and section 4 says how place tells the ASCII doubles apart | fable | medium | pass |
+| v3-9 P2: T021 lists `╭` | T021 lists the glyphs of section 11.5 | fable | medium | pass |
+| v3-10 P2: Z2 and the completion line name only the `v2 design:` row | Both name the `v3 design: ` row | fable | medium | pass |
+| v3-11 P2: CC-01's hang is the input area | CC-01 says so | fable | medium | pass |
+| v3-12 P2: CC-08 has two spaces, M07 one | M07 draws two | fable | medium | pass |
+| v3-13 P2: the screenshot home differs from the operator's words | One sentence in VR-19 and in the summary: the skill checker allows `assets` and not a root `screenshots` folder | fable | medium | pass |
+| v3-14: raw machine values, dangling values, lone `✓ Done`, floating labels | P11 and DV-36 to DV-39: an age, then a short local date, no id in resting text, an empty or zero value draws nothing, a heading over the rows, the turn's facts under the turn at every width. Every frame swept (section 18) | fable | medium | pass |
+| v3-15: blank rows dropped in M09 and M37 | They stay as far as they fit, from the top (P9, DV-41) | fable | medium | pass |
+| v3-16: the band and the secondary text on light | Muted is `#808080`, 3.78 on light and 4.22 on dark (DV-38). No band is quiet on both, so the light pair waits for 005 and section 3 says why (DV-40, M55, M58) | fable | medium | pass |
+| v3-17: the approval shows no chosen reply | A change of what two keys do, so it is named for 020.001 (section 11.3, T007) and the frames stay as the app is | fable | medium | pass |
+| v3 design: the version 3 design re-read at `1abef0280c0`, VERDICT pass with 0 P0, 0 P1 and 8 P2 | The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r2.md`. The deep review of the same commit is `review/review-report.md`. The eight P2 and the deep review findings are the rows below | fable | medium | pass |
+| v3r2-1 P2: M28's notice ends three columns short | Three spaces added, the notice ends at the last column but one | fable | medium | open |
+| v3r2-2 P2: the grant's facts give one rung of five | Section 10 gives one phrase for each of the five rungs | fable | medium | open |
+| v3r2-3 P2: VR-10's local expiry only in spec.md | Copied to plan.md and tasks.md | fable | medium | open |
+| v3r2-4 P2: M47 row 3 blank | `2 need you · 1 expired` drawn on it | fable | medium | open |
+| v3r2-5 P2: the folded ask's short form unstated | The folded ask draws only beside the sidebar, so its long form always fits (DV-46) | fable | medium | open |
+| v3r2-6 P2: stated words never drawn | Named in the tests of VR-07 and VR-10 | fable | medium | open |
+| v3r2-7 P2: panel compaction mixes two criteria | A panel that still does not fit pages with the existing `↓N` | fable | medium | open |
+| v3r2-8 P2: M04 and M56 give nightly-report two ages | No change: section 15 states why the two frames differ | fable | medium | open |
+| v3r2-left: dated turn facts, paths, repeated Routines lines, the ask twice on the phone | DV-43 to DV-46 and 32 frames drawn again. The footer's two rows and the two held items stay as held | fable | medium | open |
+| dr: the deep review's 7 P1 and 11 P2 | Each answered in `review/review-report.md`: 17 fixed and 1 carried with its reason | fable | medium | open |

@@ -1,18 +1,18 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                      
 ──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
- Bots 4                       │ hello · 4 messages · conversations/hello.jsonl                                                              
+ Bots 4                       │ hello · 4 messages                                                                                          
                               │                                                                                                             
  [A] archive                  │ ❯ what changed on main since yesterday?                                                                     
-     Run ended 7d ago         │   ada → hello · 25 Nov 21:02                                                                                
+     Run ended 7d ago         │   ada → hello · 7d ago                                                                                      
                               │                                                                                                             
  [D] digest            7d ago │ • Three merges: the lint fix, the changelog and the CI cache bump.                                          
-     ● Which channel?         │   hello · 25 Nov 21:03                                                                                      
+     ● Which channel?         │   hello · 7d ago                                                                                            
                               │                                                                                                             
 ▌[H] hello             7d ago │ ❯ @digest summarize the open review threads                                                                 
-▌    ● Ship the release?      │   ada → digest · 25 Nov 21:04                                                                               
+▌    ● Ship the release?      │   ada → digest · 7d ago                                                                                     
                               │                                                                                                             
  [N] nightly-report           │ • Two threads wait on you: the release notes and the cache key.                                             
-     ✗ Run failed 7d ago      │   digest · 25 Nov 21:04                                                                                     
+     ✗ Run failed 7d ago      │   digest · 7d ago                                                                                           
                               │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             

@@ -1,10 +1,10 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                               4 bots 
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────
  ❯ @digest summarize the open review threads                                                
-   ada → digest · 25 Nov 21:04                                                              
+   ada → digest · 7d ago                                                                    
                                                                                             
  • Two threads wait on you: the release notes and the cache key.                            
-   digest · 25 Nov 21:04                                                                    
+   digest · 7d ago                                                                          
                                                                                             
  ❯ Enter to type                                                                            
  Activity read 2m ago                                          ● 2 need you · Alt+2 → inbox 

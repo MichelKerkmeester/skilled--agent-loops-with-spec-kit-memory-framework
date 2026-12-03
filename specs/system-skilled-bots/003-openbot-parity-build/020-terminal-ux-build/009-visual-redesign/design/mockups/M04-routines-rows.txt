@@ -3,12 +3,12 @@
  Bots 4                       │ 2 routines                                          D  digest  every 6h                                     
                               │                                                                                                             
   A  archive                  │ ❯ ✓ digest                              every 6h   the morning digest                                       
-     Run ended 7d ago         │     tell · until the digest is sent                tell · until the digest is sent                          
-                              │     next in 2h · 3 Dec 00:15                                                                                
-▌ D  digest            7d ago │     enabled · last run completed                   next in 2h · 3 Dec 00:15                                 
-▌    ● Which channel?         │                                                    last run completed 3h ago · 18:15                        
-                              │   ✗ nightly-report                   daily 02:00   last fire 18:15 · on time                                
-  H  hello             7d ago │     act · until the report is filed                enabled                                                  
+     Run ended 7d ago         │     tell · until the digest is sent                last run completed 3h ago · 18:15                        
+                              │     next in 2h · 3 Dec 00:15                       last fire 18:15 · on time                                
+▌ D  digest            7d ago │     enabled · last run completed                                                                            
+▌    ● Which channel?         │                                                                                                             
+                              │   ✗ nightly-report                   daily 02:00                                                            
+  H  hello             7d ago │     act · until the report is filed                                                                         
      ● Ship the release?      │     next in 4h · 3 Dec 02:00                                                                                
                               │     enabled · last run failed                                                                               
   N  nightly-report           │                                                                                                             

@@ -8,8 +8,8 @@
  ──────────────────────────────────────────── 
  digest  every 6h                             
  the morning digest                           
- next in 2h · 3 Dec 00:15                     
  last run completed 3h ago · 18:15            
+ last fire 18:15 · on time                    
                                               
                  ● 2 need you · Alt+2 → inbox 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select     

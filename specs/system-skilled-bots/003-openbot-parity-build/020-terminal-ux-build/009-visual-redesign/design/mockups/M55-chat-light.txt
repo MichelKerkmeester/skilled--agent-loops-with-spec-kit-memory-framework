@@ -1,9 +1,9 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                                      
 ──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
- Bots 4                       │ hello · 6 messages · conversations/hello.jsonl                                                              
+ Bots 4                       │ hello · 6 messages                                                                                          
                               │                                                                                                             
   A  archive                  │ ❯ what changed on main since yesterday?                                                                     
-     Run ended 7d ago         │   ada → hello · 25 Nov 21:02                                                                                
+     Run ended 7d ago         │   ada → hello · 7d ago                                                                                      
                               │                                                                                                             
   D  digest            7d ago │ • Three merges landed on main:                                                                              
      ● Which channel?         │   - the lint fix, which also removes the two unused imports in the status reader                            
@@ -15,19 +15,19 @@
      ✗ Run failed 7d ago      │     cargo-linux-v2-$CARGO_LOCK_HASH                                                                         
                               │                                                                                                             
                               │   The release is ready once the notes are approved.                                                         
-                              │   hello · 25 Nov 21:03                                                                                      
+                              │   hello · 7d ago                                                                                            
                               │                                                                                                             
                               │ ❯ @digest summarize the open review threads                                                                 
-                              │   ada → digest · 25 Nov 21:04                                                                               
+                              │   ada → digest · 7d ago                                                                                     
                               │                                                                                                             
                               │ ✗ failed: environment                                                                                       
-                              │   digest · 25 Nov 21:04                                                                                     
+                              │   digest · 7d ago                                                                                           
                               │                                                                                                             
                               │ ❯ @digest try again                                                                                         
-                              │   ada → digest · 25 Nov 21:05                                                                               
+                              │   ada → digest · 7d ago                                                                                     
                               │                                                                                                             
                               │ • Two threads wait on you: the release notes and the cache key.                                             
-                              │   digest · 25 Nov 21:05                                                                                     
+                              │   digest · 7d ago                                                                                           
                               │                                                                                                             
                               │                                                                                                             
                               │                                                                                                             

@@ -3,7 +3,8 @@
 
 Every frame in the frame document becomes an ANSI file, a plain text file carrying its caret line
 and a PNG drawn by the capture renderer. The page beside them pairs each target with the before
-shot of the same screen and the matching Orca screen in words.
+shot of the same screen and the matching Orca screen in words. --check compares the files already
+on disk with that output and writes nothing.
 """
 
 import argparse
@@ -11,12 +12,22 @@ import html
 import os
 import re
 import shutil
+import struct
 import subprocess
 
 ESC = '\x1b'
 RESET = ESC + '[0m'
 LIGHT_BG = ESC + '[48;2;250;250;250m'
 LIGHT_FG = ESC + '[38;2;40;40;40m'
+
+# The cell the capture renderer draws, in whole pixels: SF Mono at 15 points, two pixels to the
+# point, so a frame of cols by rows comes out cols * CELL_WIDTH wide and rows * CELL_HEIGHT tall.
+CELL_WIDTH = 18
+CELL_HEIGHT = 36
+
+# A PNG holds its pixel width and height as two big-endian unsigned ints just past its signature
+# and the IHDR chunk header, so one eight-byte slice reads both.
+PNG_SIZE_AT = 16
 
 # The role names a tag may name, each with the SGR code its span is drawn in.
 ROLES = {
@@ -43,6 +54,12 @@ ROLES = {
 # A tag's role is a name above or a foreground and background colour pair.
 ROLE_TAG = re.compile(r'^[A-Za-z0-9#/]+$')
 ROLE_PAIR = re.compile(r'^#([0-9a-f]{6})/#([0-9a-f]{6})$')
+
+# A frame's id, name and before shot name the files it writes, so each is held to a shape
+# that cannot climb out of the folder.
+FRAME_ID = re.compile(r'^M[0-9]{2}$')
+FRAME_NAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
+BEFORE_NAME = re.compile(r'^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$')
 
 
 def role_code(role):
@@ -92,6 +109,13 @@ def parse_fields(text):
     for key in REQUIRED_FIELDS:
         if key not in fields:
             raise SystemExit('build: a frame has no %s field: %r' % (key, text.strip()))
+    # These three name files the build writes, so an unsafe value is refused before the join.
+    for key, pattern in (('id', FRAME_ID), ('name', FRAME_NAME), ('before', BEFORE_NAME)):
+        value = fields[key]
+        if key == 'before' and value == NONE_BEFORE:
+            continue
+        if pattern.fullmatch(value) is None:
+            raise SystemExit('build: a frame field holds an unsafe value: %s=%r' % (key, value))
     return fields
 
 
@@ -261,6 +285,59 @@ def render_frame(render, ans_path, png_path):
             'build: the renderer failed on %s with status %d' % (ans_path, error.returncode))
 
 
+def read_text(path):
+    """Reads a file as UTF-8, or returns None when it is not on disk."""
+    if not os.path.exists(path):
+        return None
+    with open(path, 'r', encoding='utf-8') as handle:
+        return handle.read()
+
+
+def png_size(path):
+    """Reads a PNG's pixel width and height, or returns None when it is not on disk."""
+    if not os.path.exists(path):
+        return None
+    with open(path, 'rb') as handle:
+        header = handle.read(PNG_SIZE_AT + 8)
+    if len(header) < PNG_SIZE_AT + 8:
+        return None
+    return struct.unpack('>II', header[PNG_SIZE_AT:PNG_SIZE_AT + 8])
+
+
+def check_frames(frames, out_dir):
+    """Reports every frame whose files on disk differ from what a build would write."""
+    stale = 0
+    for frame in frames:
+        fields = frame['fields']
+        stem = '%s-%s' % (fields['id'], fields['name'])
+        ansi, plain = frame_rows(frame)
+        # frame_rows already refused a size that is not a number, so these two parse.
+        want_w = int(fields['cols']) * CELL_WIDTH
+        want_h = int(fields['rows']) * CELL_HEIGHT
+        found = []
+        wanted = (('.ans', '\n'.join(ansi) + '\n'),
+                  ('.txt', '\n'.join(plain + [caret_line(fields['caret'])]) + '\n'))
+        for suffix, text in wanted:
+            path = os.path.join(out_dir, stem + suffix)
+            disk = read_text(path)
+            if disk is None:
+                found.append('%s is not on disk' % os.path.basename(path))
+            elif disk != text:
+                found.append('%s differs from the frames' % os.path.basename(path))
+        png_path = os.path.join(out_dir, stem + '.png')
+        size = png_size(png_path)
+        if size is None:
+            found.append('%s is not on disk' % os.path.basename(png_path))
+        elif size != (want_w, want_h):
+            found.append('%s is %dx%d, not %dx%d'
+                         % (os.path.basename(png_path), size[0], size[1], want_w, want_h))
+        if found:
+            stale += 1
+            print('stale %s %s' % (stem, ' and '.join(found)))
+    print('checked=%d stale=%d' % (len(frames), stale))
+    return 1 if stale else 0
+
+
 def page_text(head, frames):
     """Builds the before and after page."""
     lines = [
@@ -342,11 +419,13 @@ def page_text(head, frames):
 
 
 def main(argv):
-    """Builds every frame and the page, and returns the exit status."""
+    """Builds every frame and the page, or checks the files on disk, and returns the exit status."""
     parser = argparse.ArgumentParser(
         description='Build the target mockups from the tagged frames beside this script.')
-    parser.add_argument('--render', required=True, help='path to the capture renderer')
-    parser.add_argument('--before-dir', required=True, help='folder of before PNGs')
+    parser.add_argument('--render', help='path to the capture renderer')
+    parser.add_argument('--before-dir', help='folder of before PNGs')
+    parser.add_argument('--check', action='store_true',
+                        help='compare the files on disk with the frames and write nothing')
     args = parser.parse_args(argv)
     out_dir = os.path.dirname(os.path.abspath(__file__))
     frames_path = os.path.join(out_dir, FRAME_FILE)
@@ -356,6 +435,10 @@ def main(argv):
         frames = parse_frames(handle.read())
     if not frames:
         raise SystemExit('build: no frame in %s' % frames_path)
+    if args.check:
+        return check_frames(frames, out_dir)
+    if not args.render or not args.before_dir:
+        raise SystemExit('build: a build needs --render and --before-dir, or --check')
     head = read_head(args.before_dir)
     copied = set()
     for frame in frames:

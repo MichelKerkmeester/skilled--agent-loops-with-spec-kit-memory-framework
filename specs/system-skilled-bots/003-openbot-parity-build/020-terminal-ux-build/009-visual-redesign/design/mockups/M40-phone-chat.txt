@@ -13,21 +13,21 @@
                                               
                                               
                                               
+                                              
  ❯ what changed on main since yesterday?      
-   ada → hello · 25 Nov 21:02                 
+   ada → hello · 7d ago                       
                                               
  • Three merges: the lint fix, the changelog  
    and the CI cache bump.                     
-   hello · 25 Nov 21:03                       
+   hello · 7d ago                             
                                               
  ❯ @digest summarize the open review threads  
-   ada → digest · 25 Nov 21:04                
+   ada → digest · 7d ago                      
                                               
  • Two threads wait on you: the release notes 
    and the cache key.                         
-   digest · 25 Nov 21:04                      
+   digest · 7d ago                            
                                               
- ● hello asks: Ship the release?              
  ──────────────────────────────────────────── 
  ❯ Enter to type                              
  ──────────────────────────────────────────── 

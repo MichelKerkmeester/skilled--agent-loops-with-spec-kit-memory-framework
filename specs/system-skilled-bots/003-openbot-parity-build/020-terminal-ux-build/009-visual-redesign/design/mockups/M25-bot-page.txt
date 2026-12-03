@@ -6,7 +6,7 @@
      Run ended 7d ago         │   ● hello                                 7d ago   Waiting for your answer · Alt+2 → inbox                  
                               │     Ship the release?                                                                                       
 ▌ D  digest            7d ago │   ● digest                                7d ago   scheduled · 6d ago · 26 Nov 00:15 · every 6h             
-▌    ● Which channel?         │     Which channel?                                 by ada · skilled-scratch/hello                           
+▌    ● Which channel?         │     Which channel?                                 by ada                                                   
                               │                                                                                                             
   H  hello             7d ago │ Working 1                                          Upcoming 1                                               
      ● Ship the release?      │   ◑ nightly-report                           now     ↻ every 6h                                             

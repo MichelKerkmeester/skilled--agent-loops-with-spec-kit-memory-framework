@@ -1,13 +1,13 @@
- [38;2;128;128;128m  hello · 25 Nov 21:03[0m                       
+   and the CI cache bump.                     
+ [38;2;128;128;128m  hello · 7d ago[0m                             
                                               
  [38;2;168;168;168;48;2;58;58;58m❯ [0m[38;2;230;230;230;48;2;58;58;58m@digest summarize the open review threads [0m 
- [38;2;128;128;128m  ada → digest · 25 Nov 21:04[0m                
+ [38;2;128;128;128m  ada → digest · 7d ago[0m                      
                                               
  • Two threads wait on you: the release notes 
    and the cache key.                         
- [38;2;128;128;128m  digest · 25 Nov 21:04[0m                      
+ [38;2;128;128;128m  digest · 7d ago[0m                            
                                               
- [38;2;234;88;12m● [0m[38;2;128;128;128mhello asks: [0mShip the release?              
  [38;2;128;128;128m────────────────────────────────────────────[0m 
  [1m❯[0m   [38;2;128;128;128mEnter sends[0m                              
  [38;2;128;128;128m────────────────────────────────────────────[0m 

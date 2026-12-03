@@ -1,13 +1,13 @@
-   hello · 25 Nov 21:03                       
+   and the CI cache bump.                     
+   hello · 7d ago                             
                                               
  ❯ @digest summarize the open review threads  
-   ada → digest · 25 Nov 21:04                
+   ada → digest · 7d ago                      
                                               
  • Two threads wait on you: the release notes 
    and the cache key.                         
-   digest · 25 Nov 21:04                      
+   digest · 7d ago                            
                                               
- ● hello asks: Ship the release?              
  ──────────────────────────────────────────── 
  ❯   Enter sends                              
  ──────────────────────────────────────────── 

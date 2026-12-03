@@ -6,7 +6,7 @@
      Run ended 7d ago         │ ❯ ● hello                                 7d ago   Wants your approval · Alt+2 → inbox                      
                               │     Ship the release?                                                                                       
   D  digest            7d ago │   ● digest                                7d ago   asked 7d ago · 25 Nov 21:12                              
-     ● Which channel?         │     Which channel?                                 by ada · skilled-scratch/hello                           
+     ● Which channel?         │     Which channel?                                 by ada                                                   
                               │                                                                                                             
 ▌ H  hello             7d ago │ Working 1                                          Activity 1                                               
 ▌    ● Ship the release?      │   ◑ nightly-report                           now     ✓ Done · 7d ago                                        

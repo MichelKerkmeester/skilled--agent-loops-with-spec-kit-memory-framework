@@ -1,0 +1,445 @@
+{
+  "type": "iteration",
+  "iteration": 4,
+  "mode": "review",
+  "target_agent": "deep-review",
+  "agent_definition_loaded": true,
+  "resolved_route": "Resolved route: mode=review target_agent=deep-review",
+  "run": "fanout-luna-1796251042223-o8t7c3",
+  "status": "complete",
+  "focus": "maintainability: map planned VR files and tests to existing bots-tui extension seams and current grid/PTY helpers",
+  "dimensions": [
+    "maintainability"
+  ],
+  "filesReviewed": [
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt",
+    ".skilled/crates/bots-tui/src/theme.rs",
+    ".skilled/crates/bots-tui/src/model.rs",
+    ".skilled/crates/bots-tui/src/state.rs",
+    ".skilled/crates/bots-tui/src/view/mod.rs",
+    ".skilled/crates/bots-tui/src/view/panes.rs",
+    ".skilled/crates/bots-tui/tests/panes/wide.rs",
+    ".skilled/crates/bots-tui/tests/panes/support.rs",
+    ".skilled/crates/bots-tui/tests/pty_smoke.rs",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/deep-review-strategy.md"
+  ],
+  "findingsCount": 5,
+  "findingsSummary": {
+    "P0": 0,
+    "P1": 4,
+    "P2": 1
+  },
+  "findingsNew": [],
+  "findingDetails": [
+    {
+      "id": "R1-P1-001",
+      "severity": "P1",
+      "title": "AC-005 can clear without checking the stated build-row conditions",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:70",
+      "claim": "AC-005's asserted row completeness is not enforced by its verification and conflicts with REQ-005's explicit test-bearing row set and exceptions.",
+      "findingClass": "correctness",
+      "scopeProof": "The acceptance check, governing requirement, and affected VR rows are inside the declared target.",
+      "affectedSurfaceHints": [
+        "acceptance closure",
+        "VR row completeness",
+        "test-bearing row set",
+        "declined VR-18",
+        "file-only VR-19"
+      ],
+      "case": "19 row headers remain while row details or the VR-18 decline status are missing; AC-005 still prints 19.",
+      "claimAdjudication": {
+        "type": "claim_adjudication",
+        "claim": "AC-005's asserted row completeness is not enforced by its verification and conflicts with REQ-005's explicit test-bearing row set and exceptions.",
+        "evidenceRefs": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:70",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:197",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:138",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:139",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:140"
+        ],
+        "counterevidenceSought": "Compared the governing REQ-005 row/test scope and the VR-17 to VR-19 table entries against AC-005's prose and command; no row-content or exception assertion exists in the AC-005 command.",
+        "alternativeExplanation": "The word 'test' might mean any row-level verification, with the REQ-005 exceptions understood implicitly; AC-005's count-only command does not encode that interpretation.",
+        "finalSeverity": "P1",
+        "confidence": 0.91,
+        "downgradeTrigger": "Downgrade to P2 if AC-005 states the REQ-005 test-bearing row set and declined/file-only exceptions, and its executable check validates those fields rather than only counting rows."
+      }
+    },
+    {
+      "id": "R2-P1-001",
+      "severity": "P1",
+      "title": "VR-10 omits the known guard against approving an unseen question",
+      "file": ".skilled/crates/bots-tui/src/state.rs:3004",
+      "claim": "The accepted OX-06 safety behavior is assigned to VR-10, but the target excludes behavior changes and its panel requirement/test do not include the guard; the current optionless approval action has no visible-question check.",
+      "findingClass": "security",
+      "scopeProof": "OX-06, the VR-10 requirement, terminal-floor rules, and the existing answer handler are all in the declared review target; the Orca license/source checkout is supporting context only.",
+      "affectedSurfaceHints": [
+        "approval overlay",
+        "optionless approval action",
+        "24x8 floor",
+        "phone use",
+        "VR-10",
+        "answer-flow tests"
+      ],
+      "case": "A five-line approval question at the 24x8 floor exceeds the visible panel rows; dispatching ApproveOnce before the last line appears still creates the answer because the branch has no visibility guard.",
+      "claimAdjudication": {
+        "type": "claim_adjudication",
+        "claim": "The accepted OX-06 safety behavior is assigned to VR-10, but the target excludes behavior changes and its panel requirement/test do not include the guard; the current optionless approval action has no visible-question check.",
+        "evidenceRefs": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:131",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:240",
+          ".skilled/crates/bots-tui/src/state.rs:3004",
+          ".skilled/crates/bots-tui/src/state.rs:3010",
+          ".skilled/crates/bots-tui/src/view/overlay.rs:177"
+        ],
+        "counterevidenceSought": "Compared OX-06's VR-10 assignment with the visual spec, the formal out-of-scope rule, the VR-10 test row, and the current state handler. Numbered picks check row visibility, but the optionless approve branch has no such check; no VR-10 test names the OX-06 case.",
+        "alternativeExplanation": "An event-router guard outside the pre-bound source list might prevent Action::ApproveOnce until the question is fully visible. That would not resolve the plan mismatch: OX-06 assigns the guard to VR-10 while the target explicitly excludes behavior changes and its test row does not prove the guard.",
+        "finalSeverity": "P1",
+        "confidence": 0.89,
+        "downgradeTrigger": "Downgrade or close if the design either reassigns OX-06 to a named packet with an owned acceptance check, or includes a VR-10 acceptance test proving that a five-line 24x8 approval cannot be answered before the final question line is drawn."
+      }
+    },
+    {
+      "id": "R2-P2-001",
+      "severity": "P2",
+      "title": "AC-016 does not verify the Orca MIT permission notice",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81",
+      "claim": "AC-016 checks only for the Orca section heading and Lovecast string; it does not assert the permission notice required by the referenced MIT license and the project's notice-file convention.",
+      "findingClass": "security",
+      "scopeProof": "AC-016 and REQ-016 are inside the target; the MIT license and notice-file convention are explicitly named integration evidence for this design.",
+      "affectedSurfaceHints": [
+        "AC-016",
+        "REQ-016",
+        "VR-01",
+        "Orca section in THIRD_PARTY_NOTICES.md"
+      ],
+      "case": "The Orca notice contains its heading and Copyright (c) 2026 Lovecast Inc. but omits the MIT permission notice; both current AC-016 grep checks pass."
+    },
+    {
+      "id": "R3-P1-001",
+      "severity": "P1",
+      "title": "Phase 1b parent updates are absent from the completion oracle",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:168",
+      "claim": "The target plans parent and decision-record amendments needed to insert 009 before 020.002, but its closure checks do not require those amendments, so the child can close while the parent still omits 009 and preserves the conflicting crate order.",
+      "findingClass": "traceability",
+      "scopeProof": "The planned parent edits and local closure gates are in the target; parent goal/spec and decision rows are named integration context.",
+      "affectedSurfaceHints": [
+        "phase map",
+        "child binding",
+        "PD-1 crate order",
+        "002 wait",
+        "shared-file ownership",
+        "Q075–Q078",
+        "Phase 3 gate"
+      ],
+      "case": "Every local acceptance row is marked Met and strict validation passes, but the parent still lists only children 001–008 and keeps 020.002 first; the new child has no authoritative place in the phase order.",
+      "claimAdjudication": {
+        "type": "claim_adjudication",
+        "claim": "The target plans parent and decision-record amendments needed to insert 009 before 020.002, but its closure checks do not require those amendments, so the child can close while the parent still omits 009 and preserves the conflicting crate order.",
+        "evidenceRefs": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:168",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:169",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md:48",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md:66",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md:72",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:80",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:86",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md:106",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/goal.md:50",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/goal.md:75"
+        ],
+        "counterevidenceSought": "The target Phase 1b file list schedules parent/track amendments, and D3 says the parent PD-1 will state the new order once Phase 1b lands. The local acceptance table and completion criteria contain no check for those edits or Q075–Q078, while the parent currently names only eight children and keeps D4's 002–007 order.",
+        "alternativeExplanation": "The coordinator may complete the scheduled Phase 1b edits before opening Phase 3 and record Q075–Q078; the target's local closure gates do not prove that happened.",
+        "finalSeverity": "P1",
+        "confidence": 0.88,
+        "downgradeTrigger": "Add an acceptance/completion check that verifies the parent phase map and goal bind child 009, PD-1 places it before 002, shared-file ownership and 002's wait are amended, and Q075–Q078 are recorded before Phase 3 opens."
+      }
+    },
+    {
+      "id": "R3-P1-002",
+      "severity": "P1",
+      "title": "AC-006 does not prove the operator approval it requires",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:71",
+      "claim": "The mockup approval gate can satisfy AC-006 by changing the approval marker alone even though the requirement and goal require an operator answer recorded as a Q row.",
+      "findingClass": "traceability",
+      "scopeProof": "AC-006, REQ-006, D8, and the planned decision-record updates are all target packet requirements.",
+      "affectedSurfaceHints": [
+        "AskUserQuestion handoff",
+        "visual-spec approval row",
+        "Q075–Q078",
+        "Phase 3 entry gate"
+      ],
+      "case": "The coordinator changes the final line to `| **Approved** | Met |` without an operator answer or Q row; AC-006 still passes because `tail -n 1` sees only the marker.",
+      "claimAdjudication": {
+        "type": "claim_adjudication",
+        "claim": "The mockup approval gate can satisfy AC-006 by changing the approval marker alone even though the requirement and goal require an operator answer recorded as a Q row.",
+        "evidenceRefs": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:71",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:198",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md:53",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:169"
+        ],
+        "counterevidenceSought": "REQ-006 and D8 require AskUserQuestion approval and a Q row, but AC-006 only reads the approval marker; the decision-record edits are planned for Phase 1b and are not tied to this check.",
+        "alternativeExplanation": "The coordinator is instructed to ask the operator and may treat the external response as the trusted gate; the acceptance command does not independently establish that response or its Q-row record.",
+        "finalSeverity": "P1",
+        "confidence": 0.87,
+        "downgradeTrigger": "Make AC-006 verify the recorded operator answer and its matching Q row before accepting the Met marker, or name and validate an equivalent durable approval record."
+      }
+    }
+  ],
+  "traceabilityChecks": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 0,
+      "partial": 1,
+      "fail": 1,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "protocolId": "spec_code",
+        "status": "partial",
+        "gateClass": "hard",
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:135",
+          ".skilled/crates/bots-tui/src/model.rs:22",
+          ".skilled/crates/bots-tui/src/model.rs:45",
+          ".skilled/crates/bots-tui/src/model.rs:195"
+        ],
+        "summary": "The planned source/test seams align with current modules, but the raw payload producer is outside scope and the status-row lastRun fields cannot be confirmed."
+      },
+      {
+        "protocolId": "checklist_evidence",
+        "status": "fail",
+        "gateClass": "hard",
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:70",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:71",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81"
+        ],
+        "summary": "The active AC-005, AC-006 and AC-016 proof gaps remain unresolved."
+      }
+    ]
+  },
+  "newFindingsRatio": 0,
+  "noveltyJustification": "No new maintainability finding was established: current theme, layout, wide-grid and PTY test seams match the planned changes. The raw status-payload lastRun shape remains blocked because its producer is outside the pre-bound scope.",
+  "sessionId": "fanout-luna-1796251042223-o8t7c3",
+  "generation": 1,
+  "lineageMode": "new",
+  "timestamp": "2026-12-02T23:39:51Z",
+  "durationMs": 600000,
+  "reviewDepthSchemaVersion": 2,
+  "reviewDepthApplicability": {
+    "scopeClass": "complex",
+    "enforcement": "strict",
+    "reason": "This 58-path review spans UI plans, phone interaction paths, source licensing, acceptance criteria, and multiple integration packets.",
+    "evidenceRefs": [
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/deep-review-config.json:127",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109"
+    ]
+  },
+  "targetSelection": {
+    "selectedTargets": [
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
+      ".skilled/crates/bots-tui/src/theme.rs",
+      ".skilled/crates/bots-tui/src/model.rs",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/view/mod.rs",
+      ".skilled/crates/bots-tui/src/view/panes.rs",
+      ".skilled/crates/bots-tui/tests/panes/wide.rs",
+      ".skilled/crates/bots-tui/tests/pty_smoke.rs"
+    ],
+    "selectionReason": "Strategy Next Focus requests VR file/test and grid maintainability against current scoped crate seams; code and tests remain read-only.",
+    "discoveryMethods": [
+      "prebound_scope",
+      "direct_read",
+      "exact_search"
+    ],
+    "omittedHighRiskTargets": [
+      "Generated design/mockups/M01-M58 .txt and .png files",
+      ".skilled/crates/bots-tui/src/event.rs",
+      "status-payload producer outside the pre-bound list"
+    ],
+    "graphStatus": "available",
+    "semanticSearchStatus": "unavailable",
+    "evidenceRefs": [
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:13",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/deep-review-strategy.md:115",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:122"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "approval_visibility_guard",
+      "third_party_license_notice",
+      "brand_copy_boundary",
+      "source_citation_drift",
+      "frame_text_raster_mismatch",
+      "phone_byte_action_mismatch",
+      "cross_packet_decision_collision",
+      "conversation_shape_drift",
+      "acceptance_oracle_gap"
+    ],
+    "covered": [
+      "approval_visibility_guard",
+      "third_party_license_notice",
+      "brand_copy_boundary",
+      "source_citation_drift",
+      "cross_packet_decision_collision",
+      "acceptance_oracle_gap"
+    ],
+    "ruledOut": [
+      "brand_copy_boundary",
+      "stale_orca_source_path",
+      "missing_ox_citation",
+      "phone_key_map_scope_collision",
+      "capture_harness_order"
+    ],
+    "deferred": [
+      "conversation_shape_drift",
+      "phone_byte_action_mismatch",
+      "acceptance_oracle_gate_recheck"
+    ],
+    "blocked": [
+      "frame_text_raster_mismatch",
+      "phone_byte_action_mismatch",
+      "status_payload_field_provenance"
+    ],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "searchLedger": [
+    {
+      "id": "SL-017",
+      "dimension": "maintainability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:122",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:135",
+        ".skilled/crates/bots-tui/src/view/mod.rs:13",
+        ".skilled/crates/bots-tui/src/state.rs:857"
+      ],
+      "bugClass": "shared_view_file_change_coordination",
+      "hypothesis": "The planned per-row changes may require new rendering layers or may lack suitable existing file seams.",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": "Map VR-01 to VR-16 file/test entries against current theme, view modules, body geometry and test files",
+          "result": "Rows target existing theme/layout modules and pane tests; only the planned sidebar module is new and view/mod.rs is named as its integration point.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:122",
+            ".skilled/crates/bots-tui/src/theme.rs:104",
+            ".skilled/crates/bots-tui/src/view/mod.rs:13",
+            ".skilled/crates/bots-tui/src/state.rs:857"
+          ]
+        }
+      ],
+      "disposition": "ruled_out",
+      "rationale": "The row map uses existing extension points and names the new view module explicitly.",
+      "ruledOutReason": "No additional renderer or test framework is required by the mapped rows.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/src/theme.rs:104",
+        ".skilled/crates/bots-tui/src/view/mod.rs:13",
+        ".skilled/crates/bots-tui/tests/panes/wide.rs:31"
+      ]
+    },
+    {
+      "id": "SL-018",
+      "dimension": "maintainability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137",
+        ".skilled/crates/bots-tui/tests/pty_smoke.rs:196"
+      ],
+      "bugClass": "phone_byte_test_seam",
+      "hypothesis": "The test-only phone byte rail may need a new PTY harness or extra dependency.",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": "Inspect current pty_smoke screen writer and press helper",
+          "result": "The existing PTY helper writes arbitrary byte slices and flushes them, so the planned test has a reusable test seam.",
+          "evidenceRefs": [
+            ".skilled/crates/bots-tui/tests/pty_smoke.rs:196",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137"
+          ]
+        }
+      ],
+      "disposition": "ruled_out",
+      "rationale": "The existing PTY test harness already accepts raw byte input.",
+      "ruledOutReason": "VR-16 can add a test-only case using the current writer without adding a harness or dependency.",
+      "evidenceRefs": [
+        ".skilled/crates/bots-tui/tests/pty_smoke.rs:196"
+      ]
+    },
+    {
+      "id": "SL-019",
+      "dimension": "maintainability",
+      "targetRefs": [
+        ".skilled/crates/bots-tui/src/model.rs:22",
+        ".skilled/crates/bots-tui/src/model.rs:45",
+        ".skilled/crates/bots-tui/src/model.rs:195",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:135"
+      ],
+      "bugClass": "status_payload_field_provenance",
+      "hypothesis": "VR-14 status-row lastRun source fields may not be present in the status JSON the sidebar reads.",
+      "searchActions": [
+        {
+          "method": "exact_search",
+          "queryOrPath": "Search scoped model and test surfaces for lastRun, dispatchedAt, exitReason and exitClass",
+          "result": "StatusRow has no lastRun field and in-scope searches find only Routine.last_run; the payload producer is outside scope.",
+          "evidenceRefs": [
+            ".skilled/crates/bots-tui/src/model.rs:22",
+            ".skilled/crates/bots-tui/src/model.rs:45",
+            ".skilled/crates/bots-tui/src/model.rs:195",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:135"
+          ]
+        }
+      ],
+      "disposition": "blocked",
+      "rationale": "The model surface does not show the claimed fields, but the producer that could establish the raw payload contract is not in the review boundary.",
+      "blockedReason": "Cannot confirm whether the external status payload contains lastRun/dispatchedAt/exitReason/exitClass without its producer path."
+    },
+    {
+      "id": "SL-020",
+      "dimension": "maintainability",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:118",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:151",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md:122"
+      ],
+      "bugClass": "row_commit_wave",
+      "hypothesis": "The VR-02–04 shared-file group may leave unclear whether three rows land individually or together.",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": "Compare D6, ordering paragraph, and W4 task sequencing for VR-02 to VR-04",
+          "result": "The spec ordering and W4 both state one wave and one commit for this group, followed by the other rows.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:118",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md:122"
+          ]
+        }
+      ],
+      "disposition": "ruled_out",
+      "rationale": "The shared-file group is explicitly described as one commit in the execution order and task wave.",
+      "ruledOutReason": "The specific VR-02–04 exception is repeated with its shared-file rationale; no active commit-plan ambiguity remains.",
+      "evidenceRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:118",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md:122"
+      ]
+    }
+  ],
+  "parentSessionId": null,
+  "continuedFromRun": null,
+  "releaseReadinessState": "in-progress"
+}
