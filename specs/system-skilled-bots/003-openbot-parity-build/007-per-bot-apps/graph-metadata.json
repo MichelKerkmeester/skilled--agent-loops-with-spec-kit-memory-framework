@@ -37,7 +37,7 @@
       "directive"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -58,7 +58,7 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts",
       ".skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts",
       ".skilled/skills/system-skilled-bots/assets/bot-template.txt",
-      ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md"
+      ".skilled/skills/system-skilled-bots/feature-catalog/definition/bot-definition-contract.md"
     ],
     "entities": [
       {
@@ -176,9 +176,9 @@
         "source": "derived"
       },
       {
-        "name": "bot-definition.md",
+        "name": "bot-definition-contract.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-author/references/bot-definition.md",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/definition/bot-definition-contract.md",
         "source": "derived"
       },
       {
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "Every bot reaches every connector server the repository configures, because one repository-wide UTCP config is the only config any run reads",
     "created_at": "2026-11-25T07:13:41Z",
-    "last_save_at": "2026-11-28T16:52:35.451Z",
+    "last_save_at": "2026-12-03T16:19:33.985Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:83d774631a51baff12a513ff43dda81ec5c52ebd19df45d91b1574ed424cbffb",
+    "source_fingerprint": "sha256:86eb3c03d8e9200ed547e9c5e0aa1878dfe89d5f147352954b8377d9ee6eb0f7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0def93437ecfe359ac9eb830b42a8c1a863628a4f2ae4a487645475bd3c1657c",
+      "spec.md": "1f686e2023be4fc688adb97e3f0c7426ca503b98ea97b9c07c552228ae3add4e",
       "plan.md": "a036e034a43a022e337cda57695aec2abce4e497200e318ce20938d0519e6781",
       "tasks.md": "92a11fc1cd9ed57abd5a0490a36d18bd4695aff1046bf18d7a59f7064431202c",
-      "implementation-summary.md": "9c1f11e829a1f93199c9055de4ab3324d51bb938a56db2ac40ac6701c70a4044"
+      "implementation-summary.md": "4cfae99292aedeeb4bcb67e7d9bec95de76ad8892a8c9a1af287f0818bccd874"
     },
     "last_active_at": null
   }

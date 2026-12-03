@@ -37,7 +37,7 @@
       "completion"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -53,12 +53,12 @@
       ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
       ".skilled/bin/bots.cjs",
-      ".skilled/skills/system-skilled-bots/bots-run/references/approval-ladder.md",
       "runtime/lib/README.md",
       ".skilled/crates/bots-tui/tests/fixtures/payloads/inbox.grant.json",
       ".skilled/skills/system-skilled-bots/leaf-manifest.json",
-      ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
-      ".skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md"
+      ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/needs-you-items.md",
+      ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/needs-you-answer.md",
+      ".skilled/skills/system-skilled-bots/runtime/lib/README.md"
     ],
     "entities": [
       {
@@ -146,12 +146,6 @@
         "source": "derived"
       },
       {
-        "name": "approval-ladder.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/references/approval-ladder.md",
-        "source": "derived"
-      },
-      {
         "name": "README.md",
         "kind": "doc",
         "path": "runtime/lib/README.md",
@@ -170,15 +164,15 @@
         "source": "derived"
       },
       {
-        "name": "run-queue-and-answer.md",
+        "name": "needs-you-items.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/references/run-queue-and-answer.md",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/needs-you-items.md",
         "source": "derived"
       },
       {
-        "name": "status-and-inbox.md",
+        "name": "needs-you-answer.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-status/references/status-and-inbox.md",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/needs-you-answer.md",
         "source": "derived"
       },
       {
@@ -204,11 +198,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "A needs-you item names a question, its options, its evidence and the parked prompt, and nothing else, so an approval cannot say what kind of action it approves [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:29-47]",
     "created_at": "2026-11-25T07:13:41Z",
-    "last_save_at": "2026-11-28T11:11:00.417Z",
+    "last_save_at": "2026-12-03T16:19:32.073Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3726a58ccbd2f8f2f14bf93f3c123d299299bb1e52672d25b3a853e9f915157c",
+    "source_fingerprint": "sha256:c089cec08b5009f38dd51f7fe8f861bd2901a607b658f1077befe0859c37c6ba",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "49e0e0ed813cacff251fcb151a327da681ddf29b337726abbc6286c68e78ccd0",
+      "spec.md": "da6e331022e098ef47cc2904f6e54741075c0d7dc30dd16821491c708ee59773",
       "plan.md": "494dca6473f42c1762eff91b3ce27cba4922f529aa7692b712d2e5dec34794c9",
       "tasks.md": "fafef18cd894897ec8b4f0e4f1de8eacff2a841c34597e1efd8868de80be7c3a",
-      "implementation-summary.md": "b71fa675f0a4dad7a433ff5d7d83b9d6df05ce736b0f877f1b16b2dd823e9c9a"
+      "implementation-summary.md": "19ad50384e81cf4e749ee8c29144ce1ebd13390230b3a72250ab64ce2be50950"
     },
     "last_active_at": null
   }
