@@ -80,6 +80,7 @@ The after set opens only once 020.007 has merged into `system-skilled-bots`, whi
 - [ ] Z2 [W6] (Vibe, one worker per finding) One fix commit per finding, each with a narrow Fable 5.2 medium re-review row added to `$F/evidence/review.md` (D11). Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (REQ-010)
 - [x] Z3 [W7] (Orchestrator) Close the before set: mark AC-001 to AC-007 `Met` with evidence in `$F/acceptance-criteria.md`, write `implementation-summary.md` and stop at `HANDOFF BEFORE-SET`, leaving AC-008 to AC-011 `Unmet` until 020.007 has merged (D1). Verify: `rg -c '^\| AC-00[1-7] \|.*\| Met \|' $F/acceptance-criteria.md` prints `7` and `rg -c '^\| AC-0(08|09|10|11) \|.*\| Unmet \|' $F/acceptance-criteria.md` prints `4` (REQ-011)
 - [ ] Z4 [W12] (Fable 5.2 medium, one narrow pass) Re-review the after set against REQ-008 and REQ-009 and add its rows to `$F/evidence/review.md`, each ending `| fable | medium | pass |` or `| fail |`. No Opus stand-in: a Fable usage limit stops the review and is reported (D11). Verify: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (REQ-010)
+- [ ] T014 [W13] (Operator amendment of 2026-12-03) In the change that closes this child, copy `$CA/emulated/*.png`, `$CA/window/*.png`, `$CA/index.md` and `$CA/contact-sheet.html` to `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/`, replacing the set there, with `Head:`, `bots-ui:` and `font:` lines in its `index.md` (D2). Verify: `diff <(ls $CA/emulated | rg '\.png$') <(ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/emulated | rg '\.png$')` prints nothing and `rg -c '^(Head|bots-ui|font): ' .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/index.md` prints `3` (REQ-007)
 - [ ] Z5 [W13] (Orchestrator) Close: mark every acceptance row `Met` with evidence, run strict validation, write `implementation-summary.md` and set the 020 map row for 008 to `Done` in `../spec.md` (REQ-011). Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing (REQ-011)
 <!-- /ANCHOR:phase-3 -->
 
@@ -101,7 +102,7 @@ The after set opens only once 020.007 has merged into `system-skilled-bots`, whi
 | W10 | 1 | T012, rebuild the release binary at the merge head and run `bash $H/capture.sh --set after` | REQ-008 and REQ-009 |
 | W11 | 1 | T013, `/usr/bin/python3 $PWD/$H/sheet.py --set after` | REQ-009 |
 | W12 | 1 | Z4, one narrow Fable 5.2 medium re-review of the after set | REQ-010 |
-| W13 | 1 | Z5, close: every acceptance row `Met`, strict validation, the 020 map row for 008 set to `Done` | REQ-011 |
+| W13 | 1 | T014, the after set copied to the skill folder, then Z5, close: every acceptance row `Met`, strict validation, the 020 map row for 008 set to `Done` | REQ-007 and REQ-011 |
 
 W1 runs four workers on disjoint files, so no two of them touch one file. The after set opens only once 020.007 has merged into `system-skilled-bots`, which means 002 to 007 have all merged in crate order.
 

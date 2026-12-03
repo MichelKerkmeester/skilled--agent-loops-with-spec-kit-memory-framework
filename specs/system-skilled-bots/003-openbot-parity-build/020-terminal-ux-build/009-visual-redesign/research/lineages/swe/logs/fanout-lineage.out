@@ -1,0 +1,81 @@
+I'll start by reading the deep-research skill and workflow definition to understand the exact steps I need to execute.
+
+Now let me read the workflow YAML and the lineage directory state.
+
+Let me examine the sibling lineages to understand the expected file layout, plus the root fanout config and the frontier deal for this lineage.
+
+The `opus` lineage is further along — I'll use its structure as the model. Let me read my lineage's dealt frontier state and opus's config as reference.
+
+Let me check what the fanout runner expects from a lineage at completion, and set up my task plan.
+
+Let me check the lock acquire interface and the synthesis-closeout/verify-iteration scripts before starting.
+
+I have the full picture now. Let me set up the task plan and begin phase_init.
+
+Lock acquired. Now writing the lineage config.
+
+Now the run-open record through the gateway (step_create_state_log).
+
+Run-open recorded (exit 0). Now the strategy file, populated for this lineage's F-1-003 frontier share.
+
+Now the initial registry (step_create_registry), then the seed reducer pass.
+
+Init complete — Next Focus is F-1-003. Starting the main loop: max-duration check, then convergence.
+
+CONTINUE. Writing the frontier focus file and getting the FRONTIER block.
+
+Now I'll render the iteration prompt file (as the workflow does before dispatch), then execute the iteration inline.
+
+Continuing iteration 1 — first the "ours" baseline in bots-tui, then the context repos.
+
+Now surveying the context repos — OpenBot-main first (highest priority per the node).
+
+OpenBot is the Orca-descendant (CopilotKit, MIT). Its app-guidelines.md documents the one-color-scheme doctrine. Now let me see its approval + chat surfaces.
+
+`openhuman-tui` is a real TUI crate — high-value for this node. Let me examine it plus check buzz-cli.
+
+openhuman-tui is the closest comparator — a real terminal frontend for an agent harness. Reading its theme and render structure.
+
+Strong evidence. Now quick passes on OpenGhost's approval surface and turnstone/buzz terminal interfaces.
+
+I have strong evidence. Let me quickly check verify-iteration's executor check before writing the record.
+
+Need exact line numbers for citations in board.tsx and the approval docs.
+
+Writing the iteration 1 narrative.
+
+Now the iteration record via the gateway.
+
+Iteration record committed. Now the delta file with findings + frontier proposals.
+
+Now verify the iteration, then frontier admission and the reducer pass.
+
+All 4 proposals admitted (F-2-004..007). Running the reducer and graph upserts.
+
+Edges were rejected as orphans because the question node isn't in the graph yet — running the frontier graph mirror now.
+
+Iteration 1 complete. Checking the reduced strategy's next focus for iteration 2.
+
+F-1-003 stays the focus (shallowest open). Iteration 2 will complete its coverage and close it as answered. Running loop head checks.
+
+No more child slots under F-1-003. Rendering iteration 2's prompt, then sweeping the remaining repos.
+
+I have the full nine-repo survey. Writing iteration 2 — this completes F-1-003's answer and closes the node.
+
+Noting the session root appears to have shifted to `/Users/michelkerkmeester/MEGA/Development/Skilled` — let me verify which checkout owns the lineage before reading sources.
+
+Writing iteration 3 — OpenBot's per-bot status grammar mapped to bots-tui's Inbox/Activity rows.
+
+Iteration 5: F-2-006 — OpenGhost's stream/split/side-panel/composer rendering for character-grid translation.
+
+Iteration 6: F-2-007 — the remaining repos' inbox/notification/routine surfaces and what fills wide layouts.
+
+All children answered. Checking whether the frontier is drained → legal early-convergence path.
+
+Frontier drained — all tracked questions resolved. Checking the convergence verdict, then moving to synthesis.
+
+I have the closeout recipe. Checking the registry counts and whether a sibling research.md template exists, then writing the synthesis.
+
+I have the full contract and VR map. Writing the lineage `research.md` synthesis now.
+
+Now the closeout: stage completion events, feed each through the gateway.

@@ -11,7 +11,8 @@
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras",
-    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign"
   ],
   "manual": {
     "depends_on": [],
@@ -43,11 +44,12 @@
       "tx-28"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "goal.md",
       ".skilled/crates/bots-tui/Cargo.toml",
+      "009-visual-redesign/design/visual-spec.md",
       ".github/workflows/bots-runtime.yml",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
@@ -59,12 +61,11 @@
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
       ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".skilled/crates/bots-tui/src/model.rs",
+      "009-visual-redesign/spec.md",
+      "008-screen-captures/inventory.md",
       ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
-      "001-key-map-delta/goal.md",
-      "002-status-signals/goal.md",
-      "003-composer-editing/goal.md",
-      "004-navigation-and-help/goal.md",
-      "005-rendering-and-theme/goal.md"
+      "001-key-map-delta/goal.md"
     ],
     "entities": [
       {
@@ -83,6 +84,12 @@
         "name": "Cargo.toml",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/Cargo.toml",
+        "source": "derived"
+      },
+      {
+        "name": "visual-spec.md",
+        "kind": "doc",
+        "path": "009-visual-redesign/design/visual-spec.md",
         "source": "derived"
       },
       {
@@ -152,6 +159,18 @@
         "source": "derived"
       },
       {
+        "name": "model.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/model.rs",
+        "source": "derived"
+      },
+      {
+        "name": "inventory.md",
+        "kind": "doc",
+        "path": "008-screen-captures/inventory.md",
+        "source": "derived"
+      },
+      {
         "name": "validate.sh",
         "kind": "script",
         "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
@@ -192,39 +211,21 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
-      },
-      {
-        "name": "One Fable",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
-      },
-      {
-        "name": "No Opus",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-02T10:21:18.032Z",
+    "last_save_at": "2026-12-03T05:49:00.238Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:95f43e94abaf026857539860144c8468f16cf9969e721c770e379a93b6c5ebe6",
+    "source_fingerprint": "sha256:6c6fb10c9124ef937390fc6f9f3f2b597f864c7dda0a5b6aa8d06a5154f6602d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "776a83e3567efd63b3eabba2a92c6bd130fc089eb0be6747ddeccff949e9691a"
+      "spec.md": "ea021d4e0d0e73edfef25bc942a1ad01cdb782deb83df7c4d4303dd0b375bd91"
     },
     "last_active_at": null
   }

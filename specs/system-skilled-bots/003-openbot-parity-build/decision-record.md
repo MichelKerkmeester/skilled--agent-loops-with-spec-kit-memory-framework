@@ -108,7 +108,15 @@ _memory:
 | Q072 | The screens are captured both ways: emulation runs the real `bots-ui` binary in tmux on fixture data in a temporary state root and renders each frame to PNG, and a real Terminal window is shot as well. | The operator asked for screenshots "through computer use or emulation" and chose "Both" on 2026-12-02 over the recommended emulation alone. | Emulation via tmux alone | `020-terminal-ux-build/008-screen-captures/spec.md` D3 |
 | Q073 | The real-window part uses the `screencapture` fallback: one Terminal.app window attached to the same tmux session and shot by its window id, with keys sent through tmux. | Computer-use tools were not connected in the session. The operator chose "screencapture fallback (Recommended)" on 2026-12-02. | Computer use for the real-window part | `020-terminal-ux-build/008-screen-captures/spec.md` D3 and D9 |
 | Q074 | The 020.008 work runs in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work. The operator chose "A) Create a git worktree (Recommended)" on 2026-12-02. | Work on current branch | `020-terminal-ux-build/008-screen-captures`, built in worktree 638 |
+| Q075 | The terminal app's look is fixed by a visual redesign child, `020-terminal-ux-build/009-visual-redesign`, not folded into 020.005 and not left as planned. | The planned 020 build is mostly behaviour, and only 020.005 changes the look, with no row for layout, framing, palette, header, tab bar or footer. The operator asked while reading the 020.008 before shots and chose "Add a visual redesign child (Recommended)" on 2026-12-02. | Fold it into 020.005 and Keep 020 as planned | `020-terminal-ux-build/009-visual-redesign/spec.md` D1 and the 020 `spec.md` phase map row 9 |
+| Q076 | The redesign covers all four areas: layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing. | The operator ticked all four in one multi-select question on 2026-12-02, which scopes the redesign. | None | `009-visual-redesign/spec.md` D1 and `design/visual-spec.md` sections 6 to 9 |
+| Q077 | The redesign builds first among the 020 crate children, after 019.003 and before 020.002. | It touches the same view files as 020.002 to 020.007. The operator chose "First, after 019.003 (Recommended)" on 2026-12-02. Q084 later puts 020.010 cut 1 before it. | Last, after 020.007 and Right after 020.005 | `009-visual-redesign/spec.md` D3 and the 020 `spec.md` PD-1 |
+| Q078 | The 020.009 work runs in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work. The operator chose "A) Create a git worktree (Recommended)" on 2026-12-02. | Work on current branch | `020-terminal-ux-build/009-visual-redesign`, built in worktree 639 |
 | Q081 | 019.003 builds twelve of the thirteen ranked rows: every row except PF-05. Building PF-07 and PF-09 also approves the change to 019.003's D3 they need. | The performance ranking passed its review with `Final verdict: PASS`. The operator ticked the rows on 2026-12-02 in four multi-select questions. Q075 to Q080 are held for decisions of 020.008 and 020.009 not yet recorded. | PF-05, left unticked | `019-performance-audit/002-synthesis/research/research.md` Operator approval |
+| Q082 | The 020.009 design is approved, and the approve guard of OX-06 (DV-42) is folded into VR-10: `y` approves only when the approval panel shows the ask. This one guard amends the unit's no-key-change limit. `keys.rs` is not edited, and 020.001's key map reads the guard as already made. | The operator saw eight before and after pairs and chose "Approve, fold guard in" on 2026-12-03 at 06:03. | Approve (Recommended) and Not yet | `009-visual-redesign/design/visual-spec.md` approval record and DV-42, and `spec.md` VR-10 and D2 |
+| Q083 | The 020.010 design is approved with the readable Rust style sheet, `src/style/sheet.rs`, and not the plain JSON style file. | The operator chose "Approve, Rust sheet (Recommended)" on 2026-12-03 at 06:03. | Approve, JSON style file and Not yet | The 020 `spec.md` phase map row 10, and section 5 and the approval record of 020.010's design once that child merges |
+| Q084 | 020.010 cut 1 builds before 020.009, so the crate order is 019.003, then 020.010 cut 1, then 020.009, then 020.002 to 020.007, then 020.010 cut 2. | The redesign then restyles the app through the sheet and the components instead of drawing the same views twice. The operator chose "010 cut 1 first (Recommended)" on 2026-12-03 at 06:03. | 009 build first | The 020 `spec.md` PD-1 and the 003 `spec.md` BUILD ORCHESTRATION rows for 020.009 and 020.010 |
+| Q085 | 020.010 cut 2, the split of `state.rs`, `keys.rs` and `cli.rs`, builds after 020.007. | Built after the TX rows, cut 2 reads `state.rs` once in its last shape and no TX row has to translate its paths. The operator chose "After 020.007 (Recommended)" on 2026-12-03 at 06:03. | Straight after 020.009 | The 020 `spec.md` PD-1, and section 12.3 of 020.010's design once that child merges |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1584,6 +1592,78 @@ Answer:
 A) Create a git worktree (Recommended)
 ```
 
+### Q075
+<!-- source: AskUserQuestion answer of 2026-12-02 on the visual fix. 020.009 spec.md D1 carries it -->
+
+Question:
+```text
+The planned 020 terminal UX build is mostly behavior (keys, search, notifications, composer). Only 020.005 changes the look, with markdown, a --theme flag and code colouring. Nothing targets layout, framing, palette, header, tab bar or footer design. How should the 'looks pretty bad' problem be handled?
+```
+
+Options:
+```text
+Add a visual redesign child (Recommended) | Fold it into 020.005 | Keep 020 as planned
+```
+
+Answer:
+```text
+Add a visual redesign child (Recommended)
+```
+
+### Q076
+<!-- source: AskUserQuestion answer of 2026-12-02 on the worst parts, a multi-select with all four ticked. 020.009 spec.md D1 carries it -->
+
+Question:
+```text
+Which parts look worst to you? This scopes the redesign. Pick all that apply.
+```
+
+Options:
+```text
+Layout and empty space | Header and tab bar | Footer and key hints | Colour, borders and framing
+```
+
+Answer:
+```text
+Layout and empty space, Header and tab bar, Footer and key hints, Colour, borders and framing
+```
+
+### Q077
+<!-- source: AskUserQuestion answer of 2026-12-02 on the build order. 020.009 spec.md D3 carries it -->
+
+Question:
+```text
+The visual redesign touches the same view files as 020.002 to 020.007 (panes, header, tabs, footer, theme). Its design spec can be written now. Where should its build go in the one-at-a-time crate order?
+```
+
+Options:
+```text
+First, after 019.003 (Recommended) | Last, after 020.007 | Right after 020.005
+```
+
+Answer:
+```text
+First, after 019.003 (Recommended)
+```
+
+### Q078
+<!-- source: AskUserQuestion answer of 2026-12-02 on the 020.009 workspace. Worktree 639 carries it -->
+
+Question:
+```text
+The redesign child (020.009) needs a git workspace for its plan and design spec, and later its build. Where should that work happen?
+```
+
+Options:
+```text
+A) Create a git worktree (Recommended) | B) Work on current branch
+```
+
+Answer:
+```text
+A) Create a git worktree (Recommended)
+```
+
 ### Q081
 <!-- source: AskUserQuestion answer of 2026-12-02 on the performance rows 019.003 builds. 019.002 research.md carries it -->
 
@@ -1645,6 +1725,78 @@ PF-08 early drain exit | PF-07 bound status read | PF-09 read vault once
 Answer 4:
 ```text
 PF-08 early drain exit, PF-07 bound status read, PF-09 read vault once
+```
+
+### Q082
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the 020.009 approval, sent with the eight before and after pairs. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+020.009 approval.
+```
+
+Options:
+```text
+Approve (Recommended) | Approve, fold guard in | Not yet
+```
+
+Answer:
+```text
+Approve, fold guard in
+```
+
+### Q083
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the 020.010 approval. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+020.010 approval.
+```
+
+Options:
+```text
+Approve, Rust sheet (Recommended) | Approve, JSON style file | Not yet
+```
+
+Answer:
+```text
+Approve, Rust sheet (Recommended)
+```
+
+### Q084
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the build order. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+Build order.
+```
+
+Options:
+```text
+010 cut 1 first (Recommended) | 009 build first
+```
+
+Answer:
+```text
+010 cut 1 first (Recommended)
+```
+
+### Q085
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the place of 020.010 cut 2. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+Cut 2.
+```
+
+Options:
+```text
+After 020.007 (Recommended) | Straight after 020.009
+```
+
+Answer:
+```text
+After 020.007 (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

@@ -1,0 +1,1 @@
+Frontier node F-3-008 (depth 3, scope .skilled/crates/bots-tui/src/view/panes.rs and src/view/overlay.rs): Which Orca mobile session and approval patterns still read clearly in a 24x8 ratatui frame with NO_COLOR, --ascii, and only the approved key map?

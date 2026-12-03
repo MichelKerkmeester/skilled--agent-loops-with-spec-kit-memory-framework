@@ -1,0 +1,35 @@
+{
+  "run_id": "1796245719404-t7dyzw",
+  "loop_type": "review",
+  "spec_folder": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "base_artifact_dir": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review",
+  "total_cli_lineages": 2,
+  "stopped": true,
+  "stopped_signal": "SIGTERM",
+  "stopped_at_iso": "2026-12-02T21:17:46.676Z",
+  "status": "partial",
+  "total": 2,
+  "succeeded": 0,
+  "failed": 0,
+  "all_failed": false,
+  "gauges": {
+    "lag": 2,
+    "pending": 0,
+    "failed": 0
+  },
+  "survivors": [],
+  "results": [
+    {
+      "label": "luna",
+      "status": "stopped",
+      "started_at_iso": "2026-12-02T21:08:39.409Z",
+      "stopped_at_iso": "2026-12-02T21:17:46.676Z"
+    },
+    {
+      "label": "swe",
+      "status": "stopped",
+      "started_at_iso": "2026-12-02T21:08:39.548Z",
+      "stopped_at_iso": "2026-12-02T21:17:46.676Z"
+    }
+  ]
+}

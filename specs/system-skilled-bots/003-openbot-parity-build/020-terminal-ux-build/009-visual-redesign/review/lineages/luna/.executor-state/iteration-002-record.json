@@ -1,0 +1,438 @@
+{
+  "type": "iteration",
+  "iteration": 2,
+  "mode": "review",
+  "target_agent": "deep-review",
+  "agent_definition_loaded": true,
+  "resolved_route": "Resolved route: mode=review target_agent=deep-review",
+  "run": "fanout-luna-1796251042223-o8t7c3",
+  "status": "complete",
+  "focus": "security: source/license integrity, brand boundary, phone approval action safety, and acceptance evidence across the operator review focus",
+  "dimensions": [
+    "security"
+  ],
+  "filesReviewed": [
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:131",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:152",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:208",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:17",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:240",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:314",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:325",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:345",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:483",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:493",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:13",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:493",
+    ".skilled/crates/bots-tui/src/state.rs:3004",
+    ".skilled/crates/bots-tui/src/state.rs:3010",
+    ".skilled/crates/bots-tui/src/view/overlay.rs:177",
+    "specs/system-skilled-bots/context/orca-main/LICENSE:12",
+    ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md:5"
+  ],
+  "findingsCount": 3,
+  "findingsSummary": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 1
+  },
+  "findingsNew": [
+    {
+      "id": "R2-P1-001",
+      "severity": "P1",
+      "title": "VR-10 omits the known guard against approving an unseen question"
+    },
+    {
+      "id": "R2-P2-001",
+      "severity": "P2",
+      "title": "AC-016 does not verify the Orca MIT permission notice"
+    }
+  ],
+  "findingDetails": [
+    {
+      "id": "R1-P1-001",
+      "severity": "P1",
+      "title": "AC-005 can clear without checking the stated build-row conditions",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:70",
+      "claim": "AC-005's asserted row completeness is not enforced by its verification and conflicts with REQ-005's explicit test-bearing row set and exceptions.",
+      "findingClass": "correctness",
+      "scopeProof": "The acceptance check, governing requirement, and affected VR rows are inside the declared target.",
+      "affectedSurfaceHints": [
+        "acceptance closure",
+        "VR row completeness",
+        "test-bearing row set",
+        "declined VR-18",
+        "file-only VR-19"
+      ],
+      "case": "19 row headers remain while row details or the VR-18 decline status are missing; AC-005 still prints 19.",
+      "claimAdjudication": {
+        "type": "claim_adjudication",
+        "claim": "AC-005's asserted row completeness is not enforced by its verification and conflicts with REQ-005's explicit test-bearing row set and exceptions.",
+        "evidenceRefs": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:70",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:197",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:138",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:139",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:140"
+        ],
+        "counterevidenceSought": "Compared the governing REQ-005 row/test scope and the VR-17 to VR-19 table entries against AC-005's prose and command; no row-content or exception assertion exists in the AC-005 command.",
+        "alternativeExplanation": "The word 'test' might mean any row-level verification, with the REQ-005 exceptions understood implicitly; AC-005's count-only command does not encode that interpretation.",
+        "finalSeverity": "P1",
+        "confidence": 0.91,
+        "downgradeTrigger": "Downgrade to P2 if AC-005 states the REQ-005 test-bearing row set and declined/file-only exceptions, and its executable check validates those fields rather than only counting rows."
+      }
+    },
+    {
+      "id": "R2-P1-001",
+      "severity": "P1",
+      "title": "VR-10 omits the known guard against approving an unseen question",
+      "file": ".skilled/crates/bots-tui/src/state.rs:3004",
+      "claim": "The accepted OX-06 safety behavior is assigned to VR-10, but the target excludes behavior changes and its panel requirement/test do not include the guard; the current optionless approval action has no visible-question check.",
+      "findingClass": "security",
+      "scopeProof": "OX-06, the VR-10 requirement, terminal-floor rules, and the existing answer handler are all in the declared review target; the Orca license/source checkout is supporting context only.",
+      "affectedSurfaceHints": [
+        "approval overlay",
+        "optionless approval action",
+        "24x8 floor",
+        "phone use",
+        "VR-10",
+        "answer-flow tests"
+      ],
+      "case": "A five-line approval question at the 24x8 floor exceeds the visible panel rows; dispatching ApproveOnce before the last line appears still creates the answer because the branch has no visibility guard.",
+      "claimAdjudication": {
+        "type": "claim_adjudication",
+        "claim": "The accepted OX-06 safety behavior is assigned to VR-10, but the target excludes behavior changes and its panel requirement/test do not include the guard; the current optionless approval action has no visible-question check.",
+        "evidenceRefs": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:131",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:240",
+          ".skilled/crates/bots-tui/src/state.rs:3004",
+          ".skilled/crates/bots-tui/src/state.rs:3010",
+          ".skilled/crates/bots-tui/src/view/overlay.rs:177"
+        ],
+        "counterevidenceSought": "Compared OX-06's VR-10 assignment with the visual spec, the formal out-of-scope rule, the VR-10 test row, and the current state handler. Numbered picks check row visibility, but the optionless approve branch has no such check; no VR-10 test names the OX-06 case.",
+        "alternativeExplanation": "An event-router guard outside the pre-bound source list might prevent Action::ApproveOnce until the question is fully visible. That would not resolve the plan mismatch: OX-06 assigns the guard to VR-10 while the target explicitly excludes behavior changes and its test row does not prove the guard.",
+        "finalSeverity": "P1",
+        "confidence": 0.89,
+        "downgradeTrigger": "Downgrade or close if the design either reassigns OX-06 to a named packet with an owned acceptance check, or includes a VR-10 acceptance test proving that a five-line 24x8 approval cannot be answered before the final question line is drawn."
+      }
+    },
+    {
+      "id": "R2-P2-001",
+      "severity": "P2",
+      "title": "AC-016 does not verify the Orca MIT permission notice",
+      "file": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81",
+      "claim": "AC-016 checks only for the Orca section heading and Lovecast string; it does not assert the permission notice required by the referenced MIT license and the project's notice-file convention.",
+      "findingClass": "security",
+      "scopeProof": "AC-016 and REQ-016 are inside the target; the MIT license and notice-file convention are explicitly named integration evidence for this design.",
+      "affectedSurfaceHints": [
+        "AC-016",
+        "REQ-016",
+        "VR-01",
+        "Orca section in THIRD_PARTY_NOTICES.md"
+      ],
+      "case": "The Orca notice contains its heading and Copyright (c) 2026 Lovecast Inc. but omits the MIT permission notice; both current AC-016 grep checks pass."
+    }
+  ],
+  "traceabilityChecks": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 0,
+      "partial": 1,
+      "fail": 1,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "protocolId": "spec_code",
+        "status": "partial",
+        "gateClass": "hard",
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109",
+          ".skilled/crates/bots-tui/src/state.rs:3004"
+        ],
+        "summary": "OX-06 maps an approval visibility guard to VR-10, but the target excludes behavior changes and its VR-10 row does not test the guard."
+      },
+      {
+        "protocolId": "checklist_evidence",
+        "status": "fail",
+        "gateClass": "hard",
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81",
+          "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:208",
+          "specs/system-skilled-bots/context/orca-main/LICENSE:12",
+          ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md:5"
+        ],
+        "summary": "AC-016 checks the section heading and copyright string, but not the permission text required by the named MIT notice convention."
+      }
+    ]
+  },
+  "newFindingsRatio": 0.5454545454545454,
+  "noveltyJustification": "Iteration 2 introduced two newly evidenced issues: VR-10 omits the OX-06 approval visibility safety behavior, and AC-016 does not verify the MIT permission notice. The AC-005 P1 is carried forward, not counted as new.",
+  "sessionId": "fanout-luna-1796251042223-o8t7c3",
+  "generation": 1,
+  "lineageMode": "new",
+  "timestamp": "2026-12-02T23:17:53Z",
+  "durationMs": 480000,
+  "reviewDepthSchemaVersion": 2,
+  "reviewDepthApplicability": {
+    "scopeClass": "complex",
+    "enforcement": "strict",
+    "reason": "This 58-path review spans UI plans, phone interaction paths, source licensing, acceptance criteria, and multiple integration packets.",
+    "evidenceRefs": [
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/deep-review-config.json:127",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109"
+    ]
+  },
+  "targetSelection": {
+    "selectedTargets": [
+      "spec.md",
+      "acceptance-criteria.md",
+      "design/visual-spec.md",
+      "design/mockups/frames.md",
+      "research/claude-code-shapes.md",
+      "research/research.md",
+      ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/view/overlay.rs",
+      "specs/system-skilled-bots/context/orca-main/LICENSE",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md"
+    ],
+    "selectionReason": "The review-scope file pre-binds the target docs and crate state surfaces; user-named Orca license and notice files were read only as supporting traceability context.",
+    "discoveryMethods": [
+      "prebound_scope",
+      "direct_read",
+      "exact_search",
+      "local_git_object_probe"
+    ],
+    "omittedHighRiskTargets": [
+      "Generated design/mockups/M01-M58 .txt and .png files",
+      ".skilled/crates/bots-tui/src/event.rs",
+      "020-terminal-ux-build sibling packets 001-008 and the parent decision record"
+    ],
+    "graphStatus": "available",
+    "semanticSearchStatus": "unavailable",
+    "evidenceRefs": [
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/deep-review-config.json:127",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:10"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "approval_visibility_guard",
+      "third_party_license_notice",
+      "brand_copy_boundary",
+      "source_citation_drift",
+      "frame_text_raster_mismatch",
+      "phone_byte_action_mismatch",
+      "cross_packet_decision_collision",
+      "conversation_shape_drift",
+      "acceptance_oracle_gap"
+    ],
+    "covered": [
+      "approval_visibility_guard",
+      "third_party_license_notice",
+      "brand_copy_boundary",
+      "source_citation_drift"
+    ],
+    "ruledOut": [
+      "brand_copy_boundary",
+      "stale_orca_source_path",
+      "missing_ox_citation"
+    ],
+    "deferred": [
+      "cross_packet_decision_collision",
+      "conversation_shape_drift",
+      "acceptance_oracle_gap_followup"
+    ],
+    "blocked": [
+      "frame_text_raster_mismatch",
+      "phone_byte_action_mismatch"
+    ],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "searchLedger": [
+    {
+      "id": "SL-005",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:131",
+        ".skilled/crates/bots-tui/src/state.rs:3004"
+      ],
+      "bugClass": "approval_visibility_guard",
+      "hypothesis": "At the minimum terminal grid the approval action may be reachable before the full question is visible.",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": "OX-06 research row, VR-10, phone floor, approval state handler, and overlay view sizing",
+          "result": "OX-06 assigns a guard to VR-10; the target excludes behavior changes and its build row does not test the guard; the optionless approval action has no visible-line check.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:109",
+            ".skilled/crates/bots-tui/src/state.rs:3004"
+          ]
+        }
+      ],
+      "disposition": "finding",
+      "rationale": "The only named test for VR-10 covers panel layout, while the existing action branch can answer without a visibility predicate.",
+      "linkedFindingId": "R2-P1-001"
+    },
+    {
+      "id": "SL-006",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:208",
+        "specs/system-skilled-bots/context/orca-main/LICENSE:12",
+        ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md:5"
+      ],
+      "bugClass": "third_party_license_notice",
+      "hypothesis": "The Orca notice acceptance gate may pass without checking the required MIT permission notice.",
+      "searchActions": [
+        {
+          "method": "direct_read",
+          "queryOrPath": "AC-016, REQ-016, current notice convention, and pinned Orca MIT license",
+          "result": "AC-016 checks only section heading and copyright text; the source license requires the permission notice and the repository convention copies the full first-source license.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md:81",
+            "specs/system-skilled-bots/context/orca-main/LICENSE:12",
+            ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md:5"
+          ]
+        }
+      ],
+      "disposition": "finding",
+      "rationale": "The closure check does not verify the required portion of the planned notice.",
+      "linkedFindingId": "R2-P2-001"
+    },
+    {
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:483",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181"
+      ],
+      "bugClass": "source_citation_drift",
+      "hypothesis": "The section 16 lifted-part paths or its OX citations may no longer exist at the pinned Orca revision.",
+      "searchActions": [
+        {
+          "method": "local_git_object_probe",
+          "queryOrPath": "All 20 paths cited in visual-spec section 16 and each OX ID used by the target",
+          "result": "The cited path set is present at the pinned HEAD and all used OX IDs resolve to research rows.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:17",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:483",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/research.md:181"
+          ]
+        }
+      ],
+      "disposition": "ruled_out",
+      "rationale": "The local Orca tree is at the pinned full hash and no cited path or OX row was missing.",
+      "ruledOutReason": "Verified all source paths and used OX identifiers against the target's pinned references."
+    },
+    {
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:493",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:13"
+      ],
+      "bugClass": "brand_copy_boundary",
+      "hypothesis": "The target frame text may copy a Claude/Anthropic product name or wording into the UI.",
+      "searchActions": [
+        {
+          "method": "frame_code_scan",
+          "queryOrPath": "All 58 fenced frame text blocks in design/mockups/frames.md",
+          "result": "No frame block contains Claude or Anthropic; notes say the reference is screen shape only and no product name, logo, or wording is used in frames.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md:493",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md:13"
+          ]
+        }
+      ],
+      "disposition": "ruled_out",
+      "rationale": "Direct text-frame scan found no brand strings in the displayed frame content.",
+      "ruledOutReason": "The product string does not appear in the 58 text-frame blocks; raster marks remain unchecked."
+    },
+    {
+      "id": "SL-009",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:8",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:412"
+      ],
+      "bugClass": "frame_text_raster_mismatch",
+      "hypothesis": "The generated text and PNGs may differ from the visual-spec rules or one another.",
+      "searchActions": [
+        {
+          "method": "scope_review",
+          "queryOrPath": "Pre-bound scope paths for M01-M58 generated outputs",
+          "result": "The scope contains frames.md but no per-frame .txt or .png asset paths.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:8",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md:412"
+          ]
+        }
+      ],
+      "disposition": "blocked",
+      "rationale": "The generated text and raster files are not in the supplied review scope.",
+      "blockedReason": "Cannot compare frame renders without out-of-scope `.txt` and `.png` files."
+    },
+    {
+      "id": "SL-010",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137",
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:1"
+      ],
+      "bugClass": "phone_byte_action_mismatch",
+      "hypothesis": "Orca phone bytes may not reach the planned actions through the current key router.",
+      "searchActions": [
+        {
+          "method": "scope_review",
+          "queryOrPath": "Pre-bound scope paths for .skilled/crates/bots-tui/src/event.rs",
+          "result": "The exact byte test is planned, but the production key-router source is not in this scope.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md:137",
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:1"
+          ]
+        }
+      ],
+      "disposition": "blocked",
+      "rationale": "The phone test intent is clear, but actual byte routing is unverified.",
+      "blockedReason": "src/event.rs is outside the pre-bound scope."
+    },
+    {
+      "id": "SL-011",
+      "dimension": "security",
+      "targetRefs": [
+        "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/review-scope-files.txt:1"
+      ],
+      "bugClass": "cross_packet_decision_collision",
+      "hypothesis": "A sibling or parent decision may change the approval, brand, or action boundary this target assumes.",
+      "searchActions": [
+        {
+          "method": "scope_review",
+          "queryOrPath": "Current iteration focus and pre-bound scope",
+          "result": "Sibling and parent decision files are reserved for the next traceability pass.",
+          "evidenceRefs": [
+            "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/review/lineages/luna/deep-review-strategy.md:115"
+          ]
+        }
+      ],
+      "disposition": "deferred",
+      "rationale": "This iteration stayed on the configured security dimension.",
+      "deferredReason": "Compare sibling and parent decision records during the next traceability dimension."
+    }
+  ]
+}

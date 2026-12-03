@@ -1,0 +1,1 @@
+Frontier node F-2-007 (depth 2, scope specs/system-skilled-bots/context/rakazo-main buzz-main hermes-muse-main tinychannels-main turnstone-main/turnstone/console/static): What inbox, notification and routine surfaces do rakazo, buzz, hermes-muse, tinychannels and turnstone's console expose, and what do they place in wide empty layouts?

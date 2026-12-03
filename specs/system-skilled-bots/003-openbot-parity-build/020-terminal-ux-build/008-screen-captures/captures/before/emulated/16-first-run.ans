@@ -8,8 +8,8 @@ bots · 0 bots · index never
   ✗ status index   not built yet: bots status --rebuild builds it                           [38;5;8m│[39m
   ✗ bot            none installed: /bots:create writes the first one                        [38;5;8m│[39m
                                                                                             [38;5;8m│[39m
+  bots setup sets up this repository and its first bot.                                     [38;5;8m│[39m
   The tabs fill in once a bot is installed.                                                 [38;5;8m│[39m
-                                                                                            [38;5;8m│[39m
                                                                                             [38;5;8m│[39m
                                                                                             [38;5;8m│[39m
                                                                                             [38;5;8m│[39m

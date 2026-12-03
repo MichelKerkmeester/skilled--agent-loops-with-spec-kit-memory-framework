@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bots-ui redesign: before and after</title>
+<style>
+body { background: #111; color: #ddd; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 24px; }
+h1 { font-size: 20px; }
+h2 { font-size: 15px; }
+.note { color: #999; }
+.row { display: flex; flex-direction: row; gap: 16px; }
+figure { flex: 1; margin: 0; }
+figure.orca { flex: 0 0 260px; }
+img { max-width: 100%; border: 1px solid #333; }
+section { margin-bottom: 40px; }
+figcaption { color: #999; font-size: 12px; }
+@media (max-width: 1200px) { .row { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<h1>bots-ui redesign: before and after</h1>
+<p>Left: the app today, captured at f34615e45da. Middle: the 020.009 v3 target frame. Right: the matching Orca screen in words, read from specs/system-skilled-bots/context/orca-main at pin 5c723d9c7a6f, and the Claude Code shape the frame follows, from research/claude-code-shapes.md. No screenshot of either is embedded. Each pair shows the same screen at the same size. A frame with no before shot says so on the left. Both sides are drawn by the same renderer in SF Mono Medium 15 at line height 1, at two pixels to the point.</p>
+<section class="pair" id="M01">
+<h2>M01 · activity-rows · 140x40</h2>
+<p class="note">Activity with rows at 140x40: the bots sidebar, the list with the ask under its row and the bot page of the selected row as plain text beside it, with no box.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M01-activity-rows.png" alt="After: M01 activity-rows"><figcaption>After · M01</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Sidebar bot row: picture, name and age on one line, its newest line under it, healthy states unmarked (src/renderer/src/components/bots/BotSidebarRow.tsx:21-58). Activity section: muted heading with its count, then icon, title, age at the right and a second line (src/renderer/src/components/bots/ActivitySection.tsx:30-50 and ActivityRowButton.tsx:18-60). Bot panel: picture, name and its now line, then Needs you, Activity and Upcoming (src/renderer/src/components/bots/BotPanelHeader.tsx:54-85 and BotUpcomingSection.tsx:1-4)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M02">
+<h2>M02 · inbox-rows · 140x40</h2>
+<p class="note">Inbox with rows at 140x40: approvals first, then questions, then expired, with the whole question in the detail text and no tile in the rows.</p>
+<div class="row">
+<figure><img src="before/10-inbox-rows.png" alt="Before: 10-inbox-rows"><figcaption>Before · 10-inbox-rows</figcaption></figure>
+<figure><img src="M02-inbox-rows.png" alt="After: M02 inbox-rows"><figcaption>After · M02</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Needs you group: approvals first, then questions, a glyph and the ask on one line (src/renderer/src/components/bots/BotNeedsYouSection.tsx:1-3 and BotNeedRow.tsx:63-180)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M03">
+<h2>M03 · inbox-detail · 140x40</h2>
+<p class="note">Inbox detail at 140x40: the choice item is selected, so the detail shows its numbered options in text, then when it was asked and when it expires.</p>
+<div class="row">
+<figure><img src="before/59-detail-wide.png" alt="Before: 59-detail-wide"><figcaption>Before · 59-detail-wide</figcaption></figure>
+<figure><img src="M03-inbox-detail.png" alt="After: M03 inbox-detail"><figcaption>After · M03</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Needs you group: approvals first, then questions, a glyph and the ask on one line (src/renderer/src/components/bots/BotNeedsYouSection.tsx:1-3 and BotNeedRow.tsx:63-180)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M04">
+<h2>M04 · routines-rows · 140x40</h2>
+<p class="note">Routines with rows at 140x40: four lines a routine and the selected one as text, its schedule facts in one muted block that leaves out every value that is missing or zero.</p>
+<div class="row">
+<figure><img src="before/15-routines-rows.png" alt="Before: 15-routines-rows"><figcaption>Before · 15-routines-rows</figcaption></figure>
+<figure><img src="M04-routines-rows.png" alt="After: M04 routines-rows"><figcaption>After · M04</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Upcoming: failed first, then running, then soonest, one line each with the next time at its end (src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4 and bot-upcoming-copy.ts:42-67)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M05">
+<h2>M05 · chat-reply · 140x40</h2>
+<p class="note">Chat with a reply at 140x40: one column. The operator turn is a band behind its text, the reply plain text after its mark, the facts of each turn one muted line under it, two columns in, and the composer between its two rules.</p>
+<div class="row">
+<figure><img src="before/27-chat-rows.png" alt="Before: 27-chat-rows"><figcaption>Before · 27-chat-rows</figcaption></figure>
+<figure><img src="M05-chat-reply.png" alt="After: M05 chat-reply"><figcaption>After · M05</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+<section class="pair" id="M06">
+<h2>M06 · overlay-approval · 140x40</h2>
+<p class="note">Approval at 140x40: a rule across the main pane, the title and its facts on one line, the question and the numbered replies under it. No box, and the body behind it keeps its own weight while its selection mark is gone, because the panel holds the keys.</p>
+<div class="row">
+<figure><img src="before/40-overlay-approval.png" alt="Before: 40-overlay-approval"><figcaption>Before · 40-overlay-approval</figcaption></figure>
+<figure><img src="M06-overlay-approval.png" alt="After: M06 overlay-approval"><figcaption>After · M06</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)</p></figure>
+</div>
+</section>
+<section class="pair" id="M07">
+<h2>M07 · first-run · 140x40</h2>
+<p class="note">First run at 140x40: plain lines from the top left, the next command under the line it belongs to and the four tabs with what fills each one. No card and no centring.</p>
+<div class="row">
+<figure><img src="before/16-first-run.png" alt="Before: 16-first-run"><figcaption>Before · 16-first-run</figcaption></figure>
+<figure><img src="M07-first-run.png" alt="After: M07 first-run"><figcaption>After · M07</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Landing page: the card and its list centred in the window, each action beside its key (src/renderer/src/components/onboarding/landing/Landing.tsx:254-285 and landing-layout.tsx:36-55). First bot card: Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the start screen is a few plain lines at the top left with the input at the bottom, no centred card (research/claude-code-shapes.md, CC-15)</p></figure>
+</div>
+</section>
+<section class="pair" id="M08">
+<h2>M08 · activity-empty · 140x40</h2>
+<p class="note">Empty Activity at 140x40: the bold title and two muted lines where the first row would stand, beside the sidebar that still names every bot.</p>
+<div class="row">
+<figure><img src="before/04-activity-empty.png" alt="Before: 04-activity-empty"><figcaption>Before · 04-activity-empty</figcaption></figure>
+<figure><img src="M08-activity-empty.png" alt="After: M08 activity-empty"><figcaption>After · M08</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Empty list: one glyph, a title and a muted sentence, centred (src/renderer/src/components/bots/items/BotItemsSection.tsx:93-102)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the start screen is a few plain lines at the top left with the input at the bottom, no centred card (research/claude-code-shapes.md, CC-15)</p></figure>
+</div>
+</section>
+<section class="pair" id="M09">
+<h2>M09 · narrow-100 · 100x30</h2>
+<p class="note">Activity at 100x30: no sidebar, the list in 49 columns with as many blank rows between groups as fit, from the top, and the bot page of the selected row as text beside it.</p>
+<div class="row">
+<figure><img src="before/74-narrow.png" alt="Before: 74-narrow"><figcaption>Before · 74-narrow</figcaption></figure>
+<figure><img src="M09-narrow-100.png" alt="After: M09 narrow-100"><figcaption>After · M09</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M10">
+<h2>M10 · floor-24x8 · 24x8</h2>
+<p class="note">The 24x8 floor: the top bar collapses to digits, two Activity rows and the ask of the selected one show, because no caption row repeats the tab name.</p>
+<div class="row">
+<figure><img src="before/77-tight-activity.png" alt="Before: 77-tight-activity"><figcaption>Before · 77-tight-activity</figcaption></figure>
+<figure><img src="M10-floor-24x8.png" alt="After: M10 floor-24x8"><figcaption>After · M10</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M11">
+<h2>M11 · inbox-empty · 140x40</h2>
+<p class="note">Empty Inbox at 140x40: the tab carries no count and the all clear line stands where the first row would. Activity is not the open tab, so every sidebar line is a last result with its age.</p>
+<div class="row">
+<figure><img src="before/09-inbox-empty.png" alt="Before: 09-inbox-empty"><figcaption>Before · 09-inbox-empty</figcaption></figure>
+<figure><img src="M11-inbox-empty.png" alt="After: M11 inbox-empty"><figcaption>After · M11</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">All clear line: Nothing needs you (src/renderer/src/components/bots/items/BotItemsAllClear.tsx:15)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the start screen is a few plain lines at the top left with the input at the bottom, no centred card (research/claude-code-shapes.md, CC-15)</p></figure>
+</div>
+</section>
+<section class="pair" id="M12">
+<h2>M12 · chat-typing · 140x40</h2>
+<p class="note">Chat while typing at 140x40: the composer mark bold, the caret in the empty row and the placeholder one cell after it. The rules do not change, so nothing jumps.</p>
+<div class="row">
+<figure><img src="before/32-chat-typing.png" alt="Before: 32-chat-typing"><figcaption>Before · 32-chat-typing</figcaption></figure>
+<figure><img src="M12-chat-typing.png" alt="After: M12 chat-typing"><figcaption>After · M12</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule above and under the prompt mark, no box, a muted hint line under it and a muted label at the right above it (research/claude-code-shapes.md, CC-09 and CC-10)</p></figure>
+</div>
+</section>
+<section class="pair" id="M13">
+<h2>M13 · command-menu · 140x40</h2>
+<p class="note">Command menu at 140x40: a rule, the filter line and its one entry in two columns, with no frame.</p>
+<div class="row">
+<figure><img src="before/53-palette-filter.png" alt="Before: 53-palette-filter"><figcaption>Before · 53-palette-filter</figcaption></figure>
+<figure><img src="M13-command-menu.png" alt="After: M13 command-menu"><figcaption>After · M13</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Jump palette: a selected row with an inset ring and key hints at the foot (src/renderer/src/assets/main.css:2267-2285)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: entries in two columns beside the input with the chosen one marked, no frame (research/claude-code-shapes.md, CC-13)</p></figure>
+</div>
+</section>
+<section class="pair" id="M14">
+<h2>M14 · no-color · 140x40</h2>
+<p class="note">Activity at 140x40 in the monochrome look: every mark and the tile draw in bold text, with no colour.</p>
+<div class="row">
+<figure><img src="before/81-no-color.png" alt="Before: 81-no-color"><figcaption>Before · 81-no-color</figcaption></figure>
+<figure><img src="M14-no-color.png" alt="After: M14 no-color"><figcaption>After · M14</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Status shapes: orange dot, half ring, dashed ring, check, slashed circle (src/renderer/src/components/bots/items/BotItemStatusIcon.tsx:1-4)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M15">
+<h2>M15 · ascii · 140x40</h2>
+<p class="note">Activity at 140x40 in the monochrome ASCII look: every glyph has an ASCII stand-in, so the marks read ! * o + - x r and the rules read - and |.</p>
+<div class="row">
+<figure><img src="before/83-ascii-activity.png" alt="Before: 83-ascii-activity"><figcaption>Before · 83-ascii-activity</figcaption></figure>
+<figure><img src="M15-ascii.png" alt="After: M15 ascii"><figcaption>After · M15</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Status shapes: orange dot, half ring, dashed ring, check, slashed circle (src/renderer/src/components/bots/items/BotItemStatusIcon.tsx:1-4)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M16">
+<h2>M16 · floor-24x8-chat · 24x8</h2>
+<p class="note">Chat at the 24x8 floor: the newest line clipped, its metadata and the bare composer row.</p>
+<div class="row">
+<figure><img src="before/80-tight-chat.png" alt="Before: 80-tight-chat"><figcaption>Before · 80-tight-chat</figcaption></figure>
+<figure><img src="M16-floor-24x8-chat.png" alt="After: M16 floor-24x8-chat"><figcaption>After · M16</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">No matching Orca screen</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+<section class="pair" id="M17">
+<h2>M17 · help-panel · 140x40</h2>
+<p class="note">Help panel at 140x40: a rule, then the context name and the command menu name in bold with their keys in three plain columns of one weight. The rule and the footer say it is a panel, so it carries no title.</p>
+<div class="row">
+<figure><img src="before/56-help-panel.png" alt="Before: 56-help-panel"><figcaption>Before · 56-help-panel</figcaption></figure>
+<figure><img src="M17-help-panel.png" alt="After: M17 help-panel"><figcaption>After · M17</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Jump palette: a selected row with an inset ring and key hints at the foot (src/renderer/src/assets/main.css:2267-2285)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: plain columns under the input in one weight, no frame (research/claude-code-shapes.md, CC-14)</p></figure>
+</div>
+</section>
+<section class="pair" id="M18">
+<h2>M18 · light-terminal · 140x40</h2>
+<p class="note">Activity at 140x40 on a light terminal: the same frame drawn for a light background.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M18-light-terminal.png" alt="After: M18 light-terminal"><figcaption>After · M18</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:5)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M19">
+<h2>M19 · chat-typing-80x24 · 80x24</h2>
+<p class="note">Chat while typing at 80x24: the same column at 78 columns, the newest reply above the composer.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M19-chat-typing-80x24.png" alt="After: M19 chat-typing-80x24"><figcaption>After · M19</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule above and under the prompt mark, no box, a muted hint line under it and a muted label at the right above it (research/claude-code-shapes.md, CC-09 and CC-10)</p></figure>
+</div>
+</section>
+<section class="pair" id="M20">
+<h2>M20 · failure-line · 140x40</h2>
+<p class="note">Failure line at 140x40: the mark in the failed hue, its words in text and the failed flag at the right of the top bar.</p>
+<div class="row">
+<figure><img src="before/62-status-failure-line.png" alt="Before: 62-status-failure-line"><figcaption>Before · 62-status-failure-line</figcaption></figure>
+<figure><img src="M20-failure-line.png" alt="After: M20 failure-line"><figcaption>After · M20</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Load failure: a title and the error (mobile/src/bots/MobileBotActivityTab.tsx:105-112)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M21">
+<h2>M21 · warning-flag · 140x40</h2>
+<p class="note">Warning flag at 140x40: the listener flag takes the right of the top bar.</p>
+<div class="row">
+<figure><img src="before/20-header-listener-down.png" alt="Before: 20-header-listener-down"><figcaption>Before · 20-header-listener-down</figcaption></figure>
+<figure><img src="M21-warning-flag.png" alt="After: M21 warning-flag"><figcaption>After · M21</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Tabs: a foreground line marks the active tab (docs/reference/plugin-theme-tokens.md:56)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M22">
+<h2>M22 · stale · 140x40</h2>
+<p class="note">Stale at 140x40: the stale word in bold in place of the counts, the rows kept and the failure line under them.</p>
+<div class="row">
+<figure><img src="before/03-activity-stale.png" alt="Before: 03-activity-stale"><figcaption>Before · 03-activity-stale</figcaption></figure>
+<figure><img src="M22-stale.png" alt="After: M22 stale"><figcaption>After · M22</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Activity section: muted heading with its count, then icon, title, age at the right and a second line (src/renderer/src/components/bots/ActivitySection.tsx:30-50 and ActivityRowButton.tsx:18-60)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M23">
+<h2>M23 · loading · 140x40</h2>
+<p class="note">Loading at 140x40: the loading line where the first row will stand and the command muted. No Activity read has landed yet, so the status row gives no working count and the sidebar no working line.</p>
+<div class="row">
+<figure><img src="before/01-activity-loading.png" alt="Before: 01-activity-loading"><figcaption>Before · 01-activity-loading</figcaption></figure>
+<figure><img src="M23-loading.png" alt="After: M23 loading"><figcaption>After · M23</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Loading line (mobile/src/bots/MobileBotActivityTab.tsx:114)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: one line with a glyph, a word and the elapsed time in the muted colour, where the reply will appear (research/claude-code-shapes.md, CC-06)</p></figure>
+</div>
+</section>
+<section class="pair" id="M24">
+<h2>M24 · overlay-selected · 140x40</h2>
+<p class="note">Question overlay at 140x40: the first option is selected, so the only mark on the screen stands before it.</p>
+<div class="row">
+<figure><img src="before/41-overlay-question.png" alt="Before: 41-overlay-question"><figcaption>Before · 41-overlay-question</figcaption></figure>
+<figure><img src="M24-overlay-selected.png" alt="After: M24 overlay-selected"><figcaption>After · M24</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)</p></figure>
+</div>
+</section>
+<section class="pair" id="M25">
+<h2>M25 · bot-page · 140x40</h2>
+<p class="note">The bot page of digest at 140x40: the Scheduled row selected in the list and digest marked in the sidebar. The detail gives its ask, its run facts in one muted block and its upcoming routine under a heading.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M25-bot-page.png" alt="After: M25 bot-page"><figcaption>After · M25</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Bot panel: picture, name and its now line, then Needs you, Activity and Upcoming (src/renderer/src/components/bots/BotPanelHeader.tsx:54-85 and BotUpcomingSection.tsx:1-4)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M26">
+<h2>M26 · chat-working · 140x40</h2>
+<p class="note">Chat while a reply is working at 140x40: one working line where the reply will stand, with the bot, the word and the time. The composer stays open, so the footer drops Enter send while the reply is out.</p>
+<div class="row">
+<figure><img src="before/34-chat-working.png" alt="Before: 34-chat-working"><figcaption>Before · 34-chat-working</figcaption></figure>
+<figure><img src="M26-chat-working.png" alt="After: M26 chat-working"><figcaption>After · M26</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: one line with a glyph, a word and the elapsed time in the muted colour, where the reply will appear (research/claude-code-shapes.md, CC-06)</p></figure>
+</div>
+</section>
+<section class="pair" id="M27">
+<h2>M27 · routines-empty · 140x40</h2>
+<p class="note">Empty Routines at 140x40: the title and the two lines that say what a routine is, where the first row would stand.</p>
+<div class="row">
+<figure><img src="before/14-routines-empty.png" alt="Before: 14-routines-empty"><figcaption>Before · 14-routines-empty</figcaption></figure>
+<figure><img src="M27-routines-empty.png" alt="After: M27 routines-empty"><figcaption>After · M27</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">No matching Orca screen</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the start screen is a few plain lines at the top left with the input at the bottom, no centred card (research/claude-code-shapes.md, CC-15)</p></figure>
+</div>
+</section>
+<section class="pair" id="M28">
+<h2>M28 · activity-empty-100 · 100x30</h2>
+<p class="note">Empty Activity at 100x30: the same lines and every bot of the compact bots block under them, since all four fit.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M28-activity-empty-100.png" alt="After: M28 activity-empty-100"><figcaption>After · M28</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70). Avatar tile: the initial on sky blue when a bot has no picture (src/shared/bots/bot-avatar-fallback.ts:11-13 and bot-avatar-color.ts:6)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the start screen is a few plain lines at the top left with the input at the bottom, no centred card (research/claude-code-shapes.md, CC-15)</p></figure>
+</div>
+</section>
+<section class="pair declined" id="M29">
+<h2>M29 · first-run-mascot · 140x40 · declined by the operator, kept as a record</h2>
+<p class="note">DECLINED: the first-run card of version 2 with the A1 mascot at its right. The operator left the mascot out on 2026-12-02, so this frame is a record of version 2 and nothing builds it.</p>
+<div class="row">
+<figure><img src="before/16-first-run.png" alt="Before: 16-first-run"><figcaption>Before · 16-first-run</figcaption></figure>
+<figure><img src="M29-first-run-mascot.png" alt="After: M29 first-run-mascot"><figcaption>After · M29</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">First bot card: three mascots, Your AI teammate and one button (src/renderer/src/components/bots/SidebarBotsEmptyState.tsx:39-57)</p></figure>
+</div>
+</section>
+<section class="pair" id="M30">
+<h2>M30 · floor-24x8-approval · 24x8</h2>
+<p class="note">Approval at the 24x8 floor: under 6 body rows the panel drops its rule, its title and its blank rows so that the question and the replies show.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M30-floor-24x8-approval.png" alt="After: M30 floor-24x8-approval"><figcaption>After · M30</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)</p></figure>
+</div>
+</section>
+<section class="pair" id="M31">
+<h2>M31 · inbox-100 · 100x30</h2>
+<p class="note">Inbox at 100x30: no sidebar, the list in 49 columns with the approval selected and its detail text beside it.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M31-inbox-100.png" alt="After: M31 inbox-100"><figcaption>After · M31</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Needs you group: approvals first, then questions, a glyph and the ask on one line (src/renderer/src/components/bots/BotNeedsYouSection.tsx:1-3 and BotNeedRow.tsx:63-180)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M32">
+<h2>M32 · colour-256 · 140x40</h2>
+<p class="note">Activity at 140x40 in the 256-colour look: the state marks and the tile use the 256-colour tier.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M32-colour-256.png" alt="After: M32 colour-256"><figcaption>After · M32</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:5)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair weighed" id="M33">
+<h2>M33 · no-sidebar · 140x40 · weighed, not proposed</h2>
+<p class="note">WEIGHED: the list and the detail text without a sidebar at 140x40, the list at 76 columns. The layout was weighed against the sidebar and not chosen.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M33-no-sidebar.png" alt="After: M33 no-sidebar"><figcaption>After · M33</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Activity section: muted heading with its count, then icon, title, age at the right and a second line (src/renderer/src/components/bots/ActivitySection.tsx:30-50 and ActivityRowButton.tsx:18-60)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M34">
+<h2>M34 · overlay-grant · 140x40</h2>
+<p class="note">Grant confirmation at 140x40: the second reply is selected, the grant and the confirming question stand under the replies and the last line says that nothing is written yet.</p>
+<div class="row">
+<figure><img src="before/47-overlay-grant-confirm.png" alt="Before: 47-overlay-grant-confirm"><figcaption>Before · 47-overlay-grant-confirm</figcaption></figure>
+<figure><img src="M34-overlay-grant.png" alt="After: M34 overlay-grant"><figcaption>After · M34</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)</p></figure>
+</div>
+</section>
+<section class="pair" id="M35">
+<h2>M35 · wide-120 · 120x40</h2>
+<p class="note">Activity at 120x40: no sidebar, the list at 59 columns and the detail text beside it, with the bot count at the right of the top bar.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M35-wide-120.png" alt="After: M35 wide-120"><figcaption>After · M35</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Activity section: muted heading with its count, then icon, title, age at the right and a second line (src/renderer/src/components/bots/ActivitySection.tsx:30-50 and ActivityRowButton.tsx:18-60)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M36">
+<h2>M36 · colour-16 · 140x40</h2>
+<p class="note">Activity at 140x40 in the 16-colour look: the marks use yellow and red and the tile falls back to bold text.</p>
+<div class="row">
+<figure><img src="before/05-activity-rows.png" alt="Before: 05-activity-rows"><figcaption>Before · 05-activity-rows</figcaption></figure>
+<figure><img src="M36-colour-16.png" alt="After: M36 colour-16"><figcaption>After · M36</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Identity: monochrome and quiet, colour only for state (docs/STYLEGUIDE.md:5)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M37">
+<h2>M37 · phone-activity · 46x36</h2>
+<p class="note">Phone portrait at 46x36: the list with as many blank rows between groups as fit, from the top, then the selected row as four lines of text under one rule above the status row.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M37-phone-activity.png" alt="After: M37 phone-activity"><figcaption>After · M37</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M38">
+<h2>M38 · phone-inbox · 46x36</h2>
+<p class="note">Phone portrait at 46x36: the Inbox with the selected ask repeated under the rule.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M38-phone-inbox.png" alt="After: M38 phone-inbox"><figcaption>After · M38</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M39">
+<h2>M39 · phone-routines · 46x36</h2>
+<p class="note">Phone portrait at 46x36: the routines with the selected one under the rule.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M39-phone-routines.png" alt="After: M39 phone-routines"><figcaption>After · M39</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Upcoming: failed first, then running, then soonest, one line each with the next time at its end (src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4 and bot-upcoming-copy.ts:42-67)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M40">
+<h2>M40 · phone-chat · 46x36</h2>
+<p class="note">Phone portrait at 46x36: the conversation in the full width and the composer between its rules. The status row says the ask, so no folded ask draws.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M40-phone-chat.png" alt="After: M40 phone-chat"><figcaption>After · M40</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+<section class="pair" id="M41">
+<h2>M41 · phone-approval · 46x36</h2>
+<p class="note">Phone portrait at 46x36: the approval under one rule at the bottom, its title and facts on one line and every reply on its own row.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M41-phone-approval.png" alt="After: M41 phone-approval"><figcaption>After · M41</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)</p></figure>
+</div>
+</section>
+<section class="pair" id="M42">
+<h2>M42 · phone-empty · 46x36</h2>
+<p class="note">Phone portrait at 46x36: the empty Activity tab.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M42-phone-empty.png" alt="After: M42 phone-empty"><figcaption>After · M42</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the start screen is a few plain lines at the top left with the input at the bottom, no centred card (research/claude-code-shapes.md, CC-15)</p></figure>
+</div>
+</section>
+<section class="pair" id="M43">
+<h2>M43 · phone-wide-activity · 92x12</h2>
+<p class="note">Phone landscape at 92x12: seven body rows and no detail.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M43-phone-wide-activity.png" alt="After: M43 phone-wide-activity"><figcaption>After · M43</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M44">
+<h2>M44 · phone-wide-inbox · 92x12</h2>
+<p class="note">Phone landscape at 92x12: the Inbox without a detail.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M44-phone-wide-inbox.png" alt="After: M44 phone-wide-inbox"><figcaption>After · M44</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M45">
+<h2>M45 · phone-wide-routines · 92x12</h2>
+<p class="note">Phone landscape at 92x12: the first routine in full and two lines of the second under it.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M45-phone-wide-routines.png" alt="After: M45 phone-wide-routines"><figcaption>After · M45</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Upcoming: failed first, then running, then soonest, one line each with the next time at its end (src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4 and bot-upcoming-copy.ts:42-67)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M46">
+<h2>M46 · phone-wide-chat · 92x12</h2>
+<p class="note">Phone landscape at 92x12: the newest turn and, under 8 body rows, a composer of one bare row.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M46-phone-wide-chat.png" alt="After: M46 phone-wide-chat"><figcaption>After · M46</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+<section class="pair" id="M47">
+<h2>M47 · phone-wide-approval · 92x12</h2>
+<p class="note">Phone landscape at 92x12: the approval drops its title before anything else, so its facts stand after the question and every reply shows.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M47-phone-wide-approval.png" alt="After: M47 phone-wide-approval"><figcaption>After · M47</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Approval card: one card per ask, a title, the request and the replies as rows of one group (mobile/src/session/native-chat/input/prompts/MobileNativeChatPermission.tsx:43-44)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)</p></figure>
+</div>
+</section>
+<section class="pair" id="M48">
+<h2>M48 · phone-wide-empty · 92x12</h2>
+<p class="note">Phone landscape at 92x12: the empty Activity tab.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M48-phone-wide-empty.png" alt="After: M48 phone-wide-empty"><figcaption>After · M48</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Mobile row: one line, a second line only for Needs you and Waiting (mobile/src/bots/items/MobileBotItemRow.tsx:64-70)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the start screen is a few plain lines at the top left with the input at the bottom, no centred card (research/claude-code-shapes.md, CC-15)</p></figure>
+</div>
+</section>
+<section class="pair" id="M49">
+<h2>M49 · keyboard-activity · 46x16</h2>
+<p class="note">Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The selected row stays in view under its rule.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M49-keyboard-activity.png" alt="After: M49 keyboard-activity"><figcaption>After · M49</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Phone terminal: the keyboard lifts the whole frame on the alternate screen, so the bottom rows stay (mobile/src/terminal/keyboard/terminal-keyboard-avoidance-lift.ts:9-35)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M50">
+<h2>M50 · keyboard-inbox · 46x16</h2>
+<p class="note">Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The selected ask stays in view under its rule.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M50-keyboard-inbox.png" alt="After: M50 keyboard-inbox"><figcaption>After · M50</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Phone terminal: the keyboard lifts the whole frame on the alternate screen, so the bottom rows stay (mobile/src/terminal/keyboard/terminal-keyboard-avoidance-lift.ts:9-35)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M51">
+<h2>M51 · keyboard-routines · 46x16</h2>
+<p class="note">Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The selected routine stays in view under its rule.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M51-keyboard-routines.png" alt="After: M51 keyboard-routines"><figcaption>After · M51</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Phone terminal: the keyboard lifts the whole frame on the alternate screen, so the bottom rows stay (mobile/src/terminal/keyboard/terminal-keyboard-avoidance-lift.ts:9-35)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M52">
+<h2>M52 · keyboard-chat · 46x16</h2>
+<p class="note">Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The composer, the status notice and the newest reply stay in view.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M52-keyboard-chat.png" alt="After: M52 keyboard-chat"><figcaption>After · M52</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Phone terminal: the keyboard lifts the whole frame on the alternate screen, so the bottom rows stay (mobile/src/terminal/keyboard/terminal-keyboard-avoidance-lift.ts:9-35)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule above and under the prompt mark, no box, a muted hint line under it and a muted label at the right above it (research/claude-code-shapes.md, CC-09 and CC-10)</p></figure>
+</div>
+</section>
+<section class="pair" id="M53">
+<h2>M53 · keyboard-approval · 46x16</h2>
+<p class="note">Phone portrait with the soft keyboard open: the bottom 16 of 36 rows. The question and every reply stay in view.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M53-keyboard-approval.png" alt="After: M53 keyboard-approval"><figcaption>After · M53</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Phone terminal: the keyboard lifts the whole frame on the alternate screen, so the bottom rows stay (mobile/src/terminal/keyboard/terminal-keyboard-avoidance-lift.ts:9-35)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: a rule across the pane, a bold title, the request, numbered answers with the mark on the chosen one and a muted hint (research/claude-code-shapes.md, CC-11 and CC-12)</p></figure>
+</div>
+</section>
+<section class="pair" id="M54">
+<h2>M54 · chat-long · 140x40</h2>
+<p class="note">A longer chat at 140x40: a list and a code line hang under the reply, a failed turn carries its mark and its word, and one blank line separates every turn.</p>
+<div class="row">
+<figure><img src="before/27-chat-rows.png" alt="Before: 27-chat-rows"><figcaption>Before · 27-chat-rows</figcaption></figure>
+<figure><img src="M54-chat-long.png" alt="After: M54 chat-long"><figcaption>After · M54</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+<section class="pair" id="M55">
+<h2>M55 · chat-light · 140x40</h2>
+<p class="note">The same chat on a light terminal as this unit draws it: the band keeps its dark pair, readable and loud, because the app cannot know the background. M58 shows the pair of 005.</p>
+<div class="row">
+<figure><img src="before/27-chat-rows.png" alt="Before: 27-chat-rows"><figcaption>Before · 27-chat-rows</figcaption></figure>
+<figure><img src="M55-chat-light.png" alt="After: M55 chat-light"><figcaption>After · M55</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+<section class="pair" id="M56">
+<h2>M56 · routines-132 · 132x40</h2>
+<p class="note">Routines at 132x40, the narrowest width with the sidebar: the list at 48 columns and the detail text at 47, with the routine that failed selected, so its missed slot shows.</p>
+<div class="row">
+<figure><p class="none">No before shot in the set</p><figcaption>Before · none</figcaption></figure>
+<figure><img src="M56-routines-132.png" alt="After: M56 routines-132"><figcaption>After · M56</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Upcoming: failed first, then running, then soonest, one line each with the next time at its end (src/renderer/src/components/bots/BotUpcomingSection.tsx:1-4 and bot-upcoming-copy.ts:42-67)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: metadata is one muted weight, nested detail hangs under its line and nothing is boxed (research/claude-code-shapes.md, CC-05 and CC-08)</p></figure>
+</div>
+</section>
+<section class="pair" id="M57">
+<h2>M57 · chat-mono · 140x40</h2>
+<p class="note">Chat at 140x40 in the monochrome look: no band, so the muted mark alone opens an operator turn and the dot a reply, and every meaning still reads.</p>
+<div class="row">
+<figure><img src="before/27-chat-rows.png" alt="Before: 27-chat-rows"><figcaption>Before · 27-chat-rows</figcaption></figure>
+<figure><img src="M57-chat-mono.png" alt="After: M57 chat-mono"><figcaption>After · M57</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+<section class="pair" id="M58">
+<h2>M58 · chat-light-theme · 140x40 · not drawn by this unit</h2>
+<p class="note">WAITS FOR 020.005: the same chat on a light terminal with the light pair the theme of 005 takes. This unit does not draw it, because the app cannot know the background until then.</p>
+<div class="row">
+<figure><img src="before/27-chat-rows.png" alt="Before: 27-chat-rows"><figcaption>Before · 27-chat-rows</figcaption></figure>
+<figure><img src="M58-chat-light-theme.png" alt="After: M58 chat-light-theme"><figcaption>After · M58</figcaption></figure>
+<figure class="orca"><figcaption>Orca · anatomy in words</figcaption><p class="note">Chat: the transcript scrolls from the top of its pane with the composer pinned under it (src/renderer/src/components/native-chat/NativeChatTranscriptViewport.tsx:59), your own message in a bordered bubble of at most 80 percent, the reply plain (src/renderer/src/components/native-chat/messages/rows/NativeChatUserBubble.tsx:14-19). Folded ask: one line above the composer (mobile/src/session/native-chat/input/prompts/MobileNativeChatPromptStrip.tsx:19)</p><figcaption>Claude Code · shape in words</figcaption><p class="note">Claude Code: the operator turn is a band behind its own text with the mark before it, the reply is plain text after a mark with a two column hang, one blank line between turns and a muted line of metadata after it (research/claude-code-shapes.md, CC-01 to CC-05)</p></figure>
+</div>
+</section>
+</body>
+</html>

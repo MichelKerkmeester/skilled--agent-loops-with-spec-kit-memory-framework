@@ -1,0 +1,11 @@
+--- a/window.sh
++++ b/window.sh
+@@ -166,6 +166,8 @@
+ sized="$(osascript 2>&1 <<APPLESCRIPT
+ with timeout of 10 seconds
+   tell application "Terminal"
++    set font name of selected tab of (first window whose id is $WID) to "SFMono-Medium"
++    set font size of selected tab of (first window whose id is $WID) to 15
+     set number of columns of selected tab of (first window whose id is $WID) to $COLS
+     set number of rows of selected tab of (first window whose id is $WID) to $ROWS
+   end tell

@@ -1,0 +1,208 @@
+{
+  "topic": "Review: specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "sessionId": "2026-12-02T22:37:15Z",
+  "parentSessionId": "2026-12-02T21:08:32Z",
+  "lineageMode": "restart",
+  "generation": 2,
+  "continuedFromRun": null,
+  "migrationWindowEndsAt": "",
+  "maxIterations": 10,
+  "convergenceThreshold": 0.1,
+  "antiConvergence": {
+    "minIterations": 2,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "fail-closed",
+    "divergent": {}
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 2,
+  "maxDurationMinutes": 120,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": false,
+  "specFolder": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "createdAt": "2026-12-02T22:37:15Z",
+  "status": "complete",
+  "releaseReadinessState": "in-progress",
+  "executionMode": "auto",
+  "executor": {
+    "kind": "native",
+    "model": null,
+    "reasoningEffort": null,
+    "serviceTier": null,
+    "sandboxMode": null,
+    "timeoutSeconds": 900
+  },
+  "mode": "review",
+  "reviewTarget": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "reviewTargetType": "spec-folder",
+  "reviewDimensions": [
+    "correctness",
+    "security",
+    "traceability",
+    "maintainability"
+  ],
+  "reviewFocus": "Review the terminal redesign design package before the operator approves it. Cover: (1) every VR row is buildable against the bots-tui crate as it is, with the reads, files, tests and key limits it names; (2) the 58 target frames in design/mockups (read the .txt and open the PNGs) agree with visual-spec.md rules, sizes and each other; (3) the conversation text, approval, composer, status and footer read like Claude Code (research/claude-code-shapes.md) with Orca's sidebar, and nothing copies an Anthropic mark; (4) Orca citations against specs/system-skilled-bots/context/orca-main (MIT), lifted parts named for THIRD_PARTY_NOTICES; (5) the Orca phone terminal: grids, key bytes, taps, keyboard; (6) collisions with siblings 001 to 008 of 020 and the parent decisions; (7) acceptance rows and goal criteria can fail. No code is built yet, so judge the plan, not missing code.",
+  "severityThreshold": "P2",
+  "crossReference": {
+    "core": [
+      "spec_code",
+      "checklist_evidence"
+    ],
+    "overlay": [
+      "skill_agent",
+      "agent_cross_runtime",
+      "feature_catalog_code",
+      "playbook_capability"
+    ]
+  },
+  "qualityGateThreshold": true,
+  "runtimeCapabilityResolver": ".skilled/skills/system-deep-loop/deep-review/scripts/runtime-capabilities.cjs",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/runtime/scripts/reduce-state.cjs",
+  "fileProtection": {
+    "deep-review-config.json": "immutable",
+    "deep-review-state.jsonl": "append-only",
+    "deep-review-findings-registry.json": "auto-generated",
+    "deep-review-strategy.md": "mutable",
+    "deep-review-dashboard.md": "auto-generated",
+    ".deep-review-pause": "operator-controlled",
+    "review-report.md": "mutable",
+    "review-report-v*.md": "write-once",
+    "iteration-*.md": "write-once"
+  },
+  "reducer": {
+    "enabled": true,
+    "inputs": [
+      "latestJSONLDelta",
+      "newIterationFile",
+      "priorReducedState"
+    ],
+    "outputs": [
+      "findingsRegistry",
+      "dashboardMetrics",
+      "strategyUpdates"
+    ],
+    "metrics": [
+      "dimensionsCovered",
+      "findingsBySeverity",
+      "openFindings",
+      "resolvedFindings",
+      "convergenceScore"
+    ]
+  },
+  "_optimizerManaged": {
+    "description": "Fields managed by the offline loop optimizer (042.004). See optimizer-manifest.json for the canonical tunable/locked field registry.",
+    "manifestPath": ".skilled/skills/system-spec-kit/runtime/cli/optimizer/optimizer-manifest.json",
+    "tunableFields": [
+      "convergenceThreshold",
+      "stuckThreshold",
+      "maxIterations"
+    ],
+    "lockedFields": [
+      "lineageMode",
+      "reducer",
+      "fileProtection",
+      "sessionId",
+      "mode",
+      "reviewDimensions",
+      "antiConvergence.convergenceMode",
+      "antiConvergence.depthMode",
+      "antiConvergence.stopPolicy"
+    ],
+    "promotionMode": "advisory-only"
+  },
+  "reviewScopeFiles": [
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/plan.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/acceptance-criteria.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/implementation-summary.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/goal.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
+    "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md",
+    ".skilled/crates/bots-tui/README.md",
+    ".skilled/crates/bots-tui/design/chat-mockups.md",
+    ".skilled/crates/bots-tui/design/mockups.md",
+    ".skilled/crates/bots-tui/src/README.md",
+    ".skilled/crates/bots-tui/src/app.rs",
+    ".skilled/crates/bots-tui/src/keys.rs",
+    ".skilled/crates/bots-tui/src/lib.rs",
+    ".skilled/crates/bots-tui/src/main.rs",
+    ".skilled/crates/bots-tui/src/model.rs",
+    ".skilled/crates/bots-tui/src/state.rs",
+    ".skilled/crates/bots-tui/src/theme.rs",
+    ".skilled/crates/bots-tui/src/view/README.md",
+    ".skilled/crates/bots-tui/src/view/banner.rs",
+    ".skilled/crates/bots-tui/src/view/footer.rs",
+    ".skilled/crates/bots-tui/src/view/header.rs",
+    ".skilled/crates/bots-tui/src/view/mod.rs",
+    ".skilled/crates/bots-tui/src/view/overlay.rs",
+    ".skilled/crates/bots-tui/src/view/panes.rs",
+    ".skilled/crates/bots-tui/src/view/tabs.rs",
+    ".skilled/crates/bots-tui/tests/README.md",
+    ".skilled/crates/bots-tui/tests/answer_flow.rs",
+    ".skilled/crates/bots-tui/tests/answer_flow/README.md",
+    ".skilled/crates/bots-tui/tests/answer_flow/prompt_list.rs",
+    ".skilled/crates/bots-tui/tests/answer_flow/refusal.rs",
+    ".skilled/crates/bots-tui/tests/answer_flow/support.rs",
+    ".skilled/crates/bots-tui/tests/chat.rs",
+    ".skilled/crates/bots-tui/tests/chat/README.md",
+    ".skilled/crates/bots-tui/tests/chat/flow.rs",
+    ".skilled/crates/bots-tui/tests/chat/support.rs",
+    ".skilled/crates/bots-tui/tests/cli_client.rs",
+    ".skilled/crates/bots-tui/tests/end_to_end.rs",
+    ".skilled/crates/bots-tui/tests/panes.rs",
+    ".skilled/crates/bots-tui/tests/panes/README.md",
+    ".skilled/crates/bots-tui/tests/panes/activity.rs",
+    ".skilled/crates/bots-tui/tests/panes/budget.rs",
+    ".skilled/crates/bots-tui/tests/panes/chat.rs",
+    ".skilled/crates/bots-tui/tests/panes/filter.rs",
+    ".skilled/crates/bots-tui/tests/panes/first_run.rs",
+    ".skilled/crates/bots-tui/tests/panes/inbox.rs",
+    ".skilled/crates/bots-tui/tests/panes/markers.rs",
+    ".skilled/crates/bots-tui/tests/panes/reorder.rs",
+    ".skilled/crates/bots-tui/tests/panes/routines.rs",
+    ".skilled/crates/bots-tui/tests/panes/sanitize.rs",
+    ".skilled/crates/bots-tui/tests/panes/states.rs",
+    ".skilled/crates/bots-tui/tests/panes/support.rs",
+    ".skilled/crates/bots-tui/tests/panes/wide.rs",
+    ".skilled/crates/bots-tui/tests/pty_smoke.rs",
+    ".skilled/crates/bots-tui/tests/render_keys.rs"
+  ],
+  "resource_map_present": false,
+  "stopPolicy": "max-iterations",
+  "fanout": {
+    "executors": [
+      {
+        "kind": "cli-codex",
+        "model": "gpt-6-luna",
+        "reasoningEffort": "max",
+        "serviceTier": "fast",
+        "iterations": 10,
+        "label": "luna"
+      },
+      {
+        "kind": "cli-devin",
+        "model": "swe-2-max",
+        "iterations": 10,
+        "label": "swe"
+      }
+    ],
+    "concurrency": 2
+  },
+  "resource_map": {
+    "emit": true
+  }
+}

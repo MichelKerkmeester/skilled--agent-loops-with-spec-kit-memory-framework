@@ -1,0 +1,40 @@
+ [1mbots[0m   [38;2;128;128;128m1 [0m[1mActivity[0m   [38;2;128;128;128m2 Inbox[0m   [38;2;128;128;128m3 Routines[0m   [38;2;128;128;128m4 Chat[0m                                                                                          
+[38;2;128;128;128m───────[0m[1m━━━━━━━━━━━━[0m[38;2;128;128;128m─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+ [1mYour AI teammate[0m                                                                                                                           
+ [38;2;128;128;128mNo bot in this repository yet.[0m                                                                                                             
+                                                                                                                                            
+ [38;2;128;128;128m✓ [0mbots CLI[38;2;128;128;128m answered the status read[0m                                                                                                        
+ [38;2;128;128;128m◌ [0mstatus index[38;2;128;128;128m not built yet[0m                                                                                                               
+   [38;2;128;128;128m⎿  [0mbots status --rebuild                                                                                                                 
+ [38;2;128;128;128m◌ [0mbot[38;2;128;128;128m none installed[0m                                                                                                                       
+   [38;2;128;128;128m⎿  [0m/bots:create[38;2;128;128;128m to write the first one[0m                                                                                                   
+                                                                                                                                            
+ bots setup[38;2;128;128;128m sets up this repository and its first bot.[0m                                                                                      
+                                                                                                                                            
+ [38;2;128;128;128mThe tabs fill in once a bot is installed.[0m                                                                                                  
+ [38;2;128;128;128m1 [0mActivity  [38;2;128;128;128mA run appears here once a bot has run.[0m                                                                                         
+ [38;2;128;128;128m2 [0mInbox     [38;2;128;128;128mA bot that needs an answer appears here.[0m                                                                                       
+ [38;2;128;128;128m3 [0mRoutines  [38;2;128;128;128mWhat a bot does, when it starts and when it is done.[0m                                                                           
+ [38;2;128;128;128m4 [0mChat      [38;2;128;128;128mWrite to a bot and read its reply.[0m                                                                                             
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+                                                                                                                                            
+ [38;2;128;128;128mActivity read 0s ago[0m                                                                                                                       
+ [38;2;128;128;128mAlt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page[0m                                                                                  
+ [38;2;128;128;128m/ commands · ? help · Ctrl+C exit · Ctrl+D exit[0m                                                                                            
