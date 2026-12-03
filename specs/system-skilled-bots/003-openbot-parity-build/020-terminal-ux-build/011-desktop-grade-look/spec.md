@@ -60,8 +60,8 @@ This is **Phase 20.11** of the OpenBot parity build: the eleventh child of phase
 **Deliverables**:
 - `research/`, the 12-iteration research run with its findings registry, written by the run.
 - `research/research.md`, the ranked synthesis, with its peer review.
-- `design/visual-spec.md` and its mockups, with the approval record and the VR-style build rows.
-- The build rows, each with its crate files and its test.
+- `design/visual-spec.md` and its 12 mockups, with the approval record.
+- The build rows DL-01 to DL-14 in section 3, each with its crate files, its test and its verify command.
 <!-- /ANCHOR:phase-context -->
 
 ---
@@ -117,9 +117,34 @@ The research covers window chrome drawn in cells; blocks and cards, as in Warp's
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/` | Create | The research run's state, written only by the run (stage 1), and `research.md` (stage 2) |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/` | Create | The visual spec, mockups and approval record (stage 3) |
-| `.skilled/crates/bots-tui/src/` and `tests/` | Modify | The approved build rows, named file by file in the design (stage 4) |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/review.md` | Create | The peer review's nine findings, each with its fix and status (stage 2) |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/visual-spec.md` | Create | The visual spec, ending with the approval record (stage 3) |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/mockups/` | Create | `frames.md`, `build.py`, a copy of 009's `render_sfmono.py` and the 12 frames D01 to D12 as `.ans`, `.txt` and `.png` (stage 3) |
+| `.skilled/crates/bots-tui/src/` and `tests/` | Modify | The approved build rows DL-01 to DL-12, named file by file in the build rows below (stage 4) |
 | `.skilled/crates/bots-tui/README.md` and `design/` fixtures with their packet copies | Modify | Only when a row changes a glyph, a frame or a documented look (stage 4, PD-11) |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | DL-13, in PD-1's order (stage 4) |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/captures/after/` | Create | DL-14, the after shots (stage 4) |
+
+### Build rows
+
+Every row lands in stage 4 only, after the approval line of `design/visual-spec.md` reads Met and 020.010 cut 2 has merged (PD-1). Paths are relative to `.skilled/crates/bots-tui/` and name the layout 020.010 cut 1 left; a path cut 2 moves is named moved in the row's commit. Each code row has a test named `dl_NN_<what>`, so `ct dl_NN_` finds it, and each commit updates the tests its change breaks, so the crate suite is green after each commit. A mono golden that changes stops the row, because P13 says mono draws today's frame. The fourteen rows land in this order: DL-01 to DL-14.
+
+| Row | Change | Files | Test | Verify |
+|-----|--------|-------|------|--------|
+| DL-01 | Surface pairs and the surface-scoped look of visual-spec.md sections 3 and 4 (DG-12): a `Pair` of six inks per surface and polarity, the four chip inks, `Look::on(surface)` resolving every role through the pair, a role with its own fill keeping it, and the page style wherever `banded` is false | `src/style/sheet.rs`, `src/style/look.rs`, `src/style/mod.rs`, `tests/gallery.rs` | `dl_01_no_role_on_a_surface_resolves_to_reset` and `dl_01_surfaces_draw_nothing_at_16_colours_mono_or_ascii` in `src/style/look.rs` | `ct dl_01_` prints `2` passed and `0` failed |
+| DL-02 | The background query of section 5 (ADR-002): OSC 11 then device attributes, read with `libc::poll` for 200 ms before the key loop, a luminance of 0.5 or above picks the light pairs, silence picks dark | `src/terminal.rs`, `src/lib.rs`, `src/style/look.rs`, `tests/pty_smoke.rs` | `dl_02_reply_parses_to_a_polarity` in `src/terminal.rs` (`rgb:ffff/ffff/ffff` light, `rgb:1e1e/1e1e/1e1e` dark, a malformed reply none) and `dl_02_query_is_sent_once_before_the_first_frame` in `tests/pty_smoke.rs`, which also finds no query under `NO_COLOR` | `ct dl_02_` prints `2` passed and `0` failed |
+| DL-03 | Synchronized output of section 6 (DG-23): each drawn frame between `CSI ? 2026 h` and `CSI ? 2026 l` on a terminal, the end written on a failed draw too | `src/app.rs`, `src/terminal.rs`, `tests/pty_smoke.rs` | `dl_03_each_frame_sits_in_a_sync_bracket` in `tests/pty_smoke.rs` and `dl_03_a_test_backend_sees_no_bracket` in `src/app.rs` | `ct dl_03_` prints `2` passed and `0` failed |
+| DL-04 | The chrome top bar of section 7 (DG-01, ADR-004): the top bar row on the chrome pair at every width | `src/components/header.rs`, `src/screens/mod.rs`, `tests/panes.rs` | `dl_04_top_bar_row_carries_the_chrome_fill` in `tests/panes.rs`, at 80x24, 120x40, 46x36 and 92x12 in truecolor, and unchanged cells in mono | `ct dl_04_` prints `1` passed and `0` failed |
+| DL-05 | The active tab cut-out of section 7 (DG-02): the active tab's underline run stands on the page | `src/components/tab_bar.rs`, `src/components/header.rs`, `tests/panes.rs` | `dl_05_active_tab_run_stands_on_the_page` in `tests/panes.rs`, at 80 and 46 columns | `ct dl_05_` prints `1` passed and `0` failed |
+| DL-06 | Raised panels of section 8.1 (DG-14): the docked panel, the command menu and the help panel on the raised pair under their rule, blank rows included | `src/components/overlay_panel.rs`, `src/components/palette_panel.rs`, `src/components/help_panel.rs`, `src/components/panel.rs`, `tests/panes.rs` | `dl_06_open_panel_rectangle_is_raised` in `tests/panes.rs`, at 140x40 and 46x36 | `ct dl_06_` prints `1` passed and `0` failed |
+| DL-07 | The raised detail column and dock of section 8.2 (DG-15) | `src/components/pane_frame.rs`, `src/components/detail_block.rs`, `tests/panes.rs` | `dl_07_detail_is_raised_and_the_list_is_not` in `tests/panes.rs`: raised beside the list at 120x40, in the dock at 46x36, absent at 92x12 | `ct dl_07_` prints `1` passed and `0` failed |
+| DL-08 | The selection band of section 9 (DG-17, DG-05): the selected row on the selection pair edge to edge in the lists, the command menu, the picker and the sidebar | `src/style/sheet.rs`, `src/components/activity_row.rs`, `src/components/inbox_row.rs`, `src/components/routine_row.rs`, `src/components/picker_row.rs`, `src/components/palette_panel.rs`, `src/components/sidebar.rs`, `tests/panes.rs` | `dl_08_selected_row_is_banded_edge_to_edge` in `tests/panes.rs`, at 120x40 and 24x8, with the `❯` and the bold kept and mono unchanged | `ct dl_08_` prints `1` passed and `0` failed |
+| DL-09 | State chips of section 8.4 (DG-06): `●` on a needs-you row and `✗` on a failed row on their chip pair | `src/components/status_mark.rs`, `src/components/activity_row.rs`, `src/components/inbox_row.rs`, `src/style/sheet.rs`, `tests/panes.rs` | `dl_09_needs_you_and_failed_glyphs_sit_on_a_chip` in `tests/panes.rs`: a done row's glyph carries no chip, and 16 colours, mono and `--ascii` draw none | `ct dl_09_` prints `1` passed and `0` failed |
+| DL-10 | The filled ask of section 8.3 (DG-07, ADR-003): the open ask's two lines on the selection pair to the detail column's width, no border | `src/components/detail_block.rs`, `tests/panes.rs` | `dl_10_open_ask_is_filled_with_no_border` in `tests/panes.rs`, at 120x40 | `ct dl_10_` prints `1` passed and `0` failed |
+| DL-11 | OSC 8 links of section 10 (DG-24, ADR-005): `http` and `https` URLs in the detail and in a reply, written with `CellDiffOption::ForcedWidth` under the `TERM_PROGRAM` allow-list | `src/text/mod.rs`, `src/components/detail_block.rs`, `src/components/turn.rs`, `tests/panes.rs` | `dl_11_an_http_url_carries_an_osc8_pair` and `dl_11_other_schemes_mono_and_ascii_write_none` in `tests/panes.rs` | `ct dl_11_` prints `2` passed and `0` failed |
+| DL-12 | `--theme` picks the polarity (DG-13): `--theme dark` and `--theme light` from 020.005's TX-17 skip the query and pick the pairs. If TX-17 has not merged when the row's turn comes, the row waits and the rest go on | `src/lib.rs`, `src/style/look.rs`, `tests/panes.rs` | `dl_12_theme_flag_overrides_the_query` in `tests/panes.rs` | `ct dl_12_` prints `1` passed and `0` failed |
+| DL-13 | Docs: the surfaces, the query, the sync bracket and links in the crate README and the terminal screen reference, one owner at a time per PD-1 | `README.md`, `src/style/README.md`, `src/components/README.md`, `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` (from the repository root) | None, a doc row | `rg -c 'surface' README.md src/style/README.md` prints at least `1` per file |
+| DL-14 | After shots with 020.008's emulated harness into `F/captures/after/`, the desktop grids and the phone grids | `F/captures/after/` | None, a shot row | `ls F/captures/after/*.png \| wc -l` prints at least `12` |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -145,6 +170,9 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-005 | No crate file, runtime file or other unit's folder changes before stage 4 opens. |
 | REQ-006 | Every approved row states what it draws on the phone grids of the Orca mobile app's terminal and under `NO_COLOR` mono, and PD-18's mono-first rule holds. |
 | REQ-007 | No row adds a dependency to `Cargo.toml` without an operator decision, and no row lets a bot start, queue, schedule or answer another bot. |
+| REQ-008 | Stage 3: `design/mockups/` holds the 12 frames D01 to D12 at 80x24, 120x40, 140x40, 46x36 and 92x12, in dark, light, no-reply, mono, 16 colours and `--ascii`, and `build.py --check` finds none stale. |
+| REQ-009 | Stage 4: each code row DL-01 to DL-12 has its passing `dl_NN_` test, and no role drawn on a surface resolves its foreground to `Reset` at 256 or truecolor. |
+| REQ-010 | Stage 4: the 16-colour, mono and `--ascii` frames stay today's frames, and the background query and the sync bracket reach only a terminal. |
 
 > Acceptance criteria for these requirements live in `acceptance-criteria.md`,
 > which is the document that decides whether this packet may close.
@@ -157,7 +185,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 
 - **SC-001**: `research/lineages/pi/` holds 12 iteration files, and the run's registry lists the findings they cite.
 - **SC-002**: `research/research.md` holds one ranked `DG-` table and a peer review with no open P0 or P1.
-- **SC-003**: `tail -n 1 design/visual-spec.md` prints `| **Approved** | Met |`.
+- **SC-003**: `tail -n 1 design/visual-spec.md` prints `| **Approved** | Met |`, and `rg -c '^\| DL-[0-9]{2} \|' spec.md` prints `14`.
 - **SC-004**: the crate gate (`cargo test --locked`, `cargo fmt --check`, `cargo clippy -D warnings`) is green after the last build row.
 <!-- /ANCHOR:success-criteria -->
 
@@ -243,8 +271,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:questions -->
 ## 12. OPEN QUESTIONS
 
-- Which ranked rows go into the design is the operator's choice at stage 3.
-- Whether mouse support enters the design is open: 009 kept mouse mode out unless the operator approves it.
+- The design's approval is the operator's at 07:00 on 2026-12-04 (Q110). The seven open questions of the synthesis were settled overnight under Q110 and wait for the operator's confirmation: ADR-002 to ADR-008 in `decision-record.md`.
+- Mouse support stays with TX-26 in 020.004 (ADR-008).
 <!-- /ANCHOR:questions -->
 
 ---
