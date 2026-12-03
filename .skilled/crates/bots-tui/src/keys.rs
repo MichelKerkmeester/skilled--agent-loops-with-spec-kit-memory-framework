@@ -1958,7 +1958,7 @@ mod tests {
         );
 
         assert_eq!(
-            crate::view::footer::labels(&state, FooterLine::One),
+            crate::components::footer_keys::labels(&state, FooterLine::One),
             [
                 "Alt+1..4 tabs",
                 "[ ] cycle",
@@ -1970,7 +1970,7 @@ mod tests {
 
         state.active_tab = Tab::Activity;
         assert_eq!(
-            crate::view::footer::labels(&state, FooterLine::One),
+            crate::components::footer_keys::labels(&state, FooterLine::One),
             [
                 "Alt+1..4 tabs",
                 "[ ] cycle",
@@ -1981,7 +1981,7 @@ mod tests {
 
         state.active_tab = Tab::Routines;
         assert_eq!(
-            crate::view::footer::labels(&state, FooterLine::One),
+            crate::components::footer_keys::labels(&state, FooterLine::One),
             [
                 "Alt+1..4 tabs",
                 "[ ] cycle",
@@ -1992,7 +1992,7 @@ mod tests {
 
         state.active_tab = Tab::Chat;
         assert_eq!(
-            crate::view::footer::labels(&state, FooterLine::One),
+            crate::components::footer_keys::labels(&state, FooterLine::One),
             [
                 "Alt+1..4 tabs",
                 "[ ] cycle",

@@ -457,7 +457,7 @@ mod tests {
             let mut terminal = ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24))
                 .expect("the test terminal opens");
             terminal
-                .draw(|frame| crate::view::draw(frame, &state, &options))
+                .draw(|frame| crate::screens::draw(frame, &state, &options))
                 .expect("the frame draws");
             terminal.backend().buffer().clone()
         };

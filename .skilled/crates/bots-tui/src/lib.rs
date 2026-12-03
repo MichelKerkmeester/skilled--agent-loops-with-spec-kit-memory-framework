@@ -21,6 +21,8 @@ pub mod keys;
 pub mod layout;
 /// The payload model.
 pub mod model;
+/// What stands where on the screen.
+pub mod screens;
 /// The screen state.
 pub mod state;
 /// How the app looks and the sizes it draws at.
@@ -31,8 +33,26 @@ pub mod terminal;
 pub mod text;
 /// The theme.
 pub mod theme;
-/// The frame view.
-pub mod view;
+
+/// The old view paths, kept until every caller names the new ones.
+pub mod view {
+    /// The footer key lines.
+    pub use crate::components::footer_keys as footer;
+    /// The header band.
+    pub use crate::components::header;
+    /// The one line the too-small screen draws.
+    pub use crate::components::too_small::TOO_SMALL;
+    /// The band split and its bands.
+    pub use crate::layout::frame::{bands, Bands};
+    /// The panel geometry the palette and the lists share.
+    pub use crate::layout::palette::{palette_confirm_shown, palette_rect, window_start};
+    /// The frame draw.
+    pub use crate::screens::draw;
+    /// The old pane body path.
+    pub mod panes {
+        pub use crate::screens::body::draw;
+    }
+}
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS

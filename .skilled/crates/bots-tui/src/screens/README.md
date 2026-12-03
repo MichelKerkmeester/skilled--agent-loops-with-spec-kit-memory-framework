@@ -15,7 +15,7 @@ version: 1.0.0.0
 
 `view/` owns every cell the bots-ui binary paints. It reads a `State` and an `Options`, and it writes the frame into a ratatui `Frame`. It opens no file, starts no process and changes no state.
 
-`mod.rs` is the entry the rest of the crate calls. `crate::view::draw` takes the frame, the state and the options, splits the terminal area with `bands` and hands each band to the module that draws it. `app.rs` calls it once per loop pass through `try_draw`. `theme.rs` calls it from its own tests, and `keys.rs` calls `crate::view::footer::labels` to prove every bound key reaches a footer line.
+`mod.rs` is the entry the rest of the crate calls. `crate::screens::draw` takes the frame, the state and the options, splits the terminal area with `bands` and hands each band to the module that draws it. `app.rs` calls it once per loop pass through `try_draw`. `theme.rs` calls it from its own tests, and `keys.rs` calls `crate::components::footer_keys::labels` to prove every bound key reaches a footer line.
 
 The folder is flat. Each module owns one region of the screen. A region module calls a sibling only for a label or a clip helper, never to draw. `panes.rs` calls `header::age_label`, `header::stale_label` and `banner::inbox_key`, and `overlay.rs` calls `panes::clip`, so a label and a cut are written once and used in both places.
 

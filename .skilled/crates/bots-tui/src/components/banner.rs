@@ -108,7 +108,7 @@ mod tests {
         let mut terminal =
             Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
         terminal
-            .draw(|frame| crate::view::draw(frame, state, &crate::Options::default()))
+            .draw(|frame| crate::screens::draw(frame, state, &crate::Options::default()))
             .expect("the frame draws");
         let buffer = terminal.backend().buffer();
         let row: String = (0..80u16).map(|x| buffer[(x, 20)].symbol()).collect();

@@ -78,6 +78,12 @@ const IMPORT_DEBT: &[&str] = &[
     "components/tab_bar.rs -> theme",
     "components/turn.rs -> theme",
     "components/working_line.rs -> theme",
+    "screens/activity.rs -> theme",
+    "screens/body.rs -> theme",
+    "screens/chat.rs -> theme",
+    "screens/inbox.rs -> theme",
+    "screens/mod.rs -> theme",
+    "screens/routines.rs -> theme",
 ];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.
@@ -147,7 +153,10 @@ const LOOK_DEBT: &[&str] = &[
     "components/working_line.rs: .fg(",
     "components/working_line.rs: Style::default(",
     "components/working_line.rs: \\u{",
-    "view/panes.rs: \\u{",
+    "screens/activity.rs: \\u{",
+    "screens/chat.rs: \\u{",
+    "screens/inbox.rs: \\u{",
+    "screens/routines.rs: \\u{",
 ];
 
 /// The words a drawing file may not hold: a colour, a weight, a border or a glyph.
@@ -327,7 +336,9 @@ fn import_breaches(path: &str, source: &str) -> Vec<String> {
         return Vec::new();
     };
     let is_mod = file_name(path) == "mod.rs";
-    let other_screen = path.starts_with("screens/") && path != "screens/mod.rs";
+    // The screens root and the body pick which pane screen draws, so they alone may call one.
+    let other_screen =
+        path.starts_with("screens/") && path != "screens/mod.rs" && path != "screens/body.rs";
     let mut breaches = Vec::new();
     for line in code_lines(source) {
         if line.contains("use crate::{") {

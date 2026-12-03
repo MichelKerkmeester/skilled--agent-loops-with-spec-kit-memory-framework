@@ -202,7 +202,7 @@ mod tests {
         let mut terminal =
             Terminal::new(TestBackend::new(width, height)).expect("the test terminal opens");
         terminal
-            .draw(|frame| crate::view::draw(frame, state, &Options::default()))
+            .draw(|frame| crate::screens::draw(frame, state, &Options::default()))
             .expect("the frame draws");
         let buffer = terminal.backend().buffer();
         (0..height)
@@ -365,7 +365,7 @@ mod tests {
         let mut terminal =
             Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
         terminal
-            .draw(|frame| crate::view::draw(frame, &state, &Options::default()))
+            .draw(|frame| crate::screens::draw(frame, &state, &Options::default()))
             .expect("the frame draws");
         let buffer = terminal.backend().buffer();
         let drawn: Vec<String> = (0..24u16)
@@ -592,7 +592,7 @@ mod tests {
         let mut terminal =
             Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
         terminal
-            .draw(|frame| crate::view::draw(frame, &state, &Options::default()))
+            .draw(|frame| crate::screens::draw(frame, &state, &Options::default()))
             .expect("the frame draws");
         let buffer = terminal.backend().buffer();
         let drawn: Vec<String> = (0..24u16)

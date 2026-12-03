@@ -1,10 +1,20 @@
 // ───────────────────────────────────────────────────────────────────
-// MODULE: Frame View
+// MODULE: Screens
 // ───────────────────────────────────────────────────────────────────
 
-//! The frame: banner, header, tabs, panes, footer and overlay.
+//! What stands where on the screen, and the order the frame draws in.
+//! Every runtime string in a pane passes through the theme's sanitizer before it reaches a cell.
 
-pub mod panes;
+/// The activity tab's pane.
+pub mod activity;
+/// The body band, which picks the pane of the active tab.
+pub mod body;
+/// The chat tab's pane.
+pub mod chat;
+/// The inbox tab's pane.
+pub mod inbox;
+/// The routines tab's pane.
+pub mod routines;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -16,24 +26,13 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::{
-    banner, footer_keys, overlay_panel, rule, status_line, tab_bar, too_small,
+    banner, footer_keys, header, overlay_panel, rule, status_line, tab_bar, too_small,
 };
+use crate::layout::frame::bands;
 use crate::state::{Size, State};
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
 use crate::theme::Theme;
 use crate::Options;
-
-// A test under `tests/` calls the band split through the view, so the path stays here.
-pub use crate::layout::frame::{bands, Bands};
-// The panel geometry keeps its old path, so a caller that already names it keeps resolving.
-pub use crate::layout::palette::{palette_confirm_shown, palette_rect, window_start};
-// A test under `tests/` names the header through the view, so the old path stays here.
-pub use crate::components::header;
-// A test under `tests/` names the too-small line through the view, so the old path stays here.
-pub use crate::components::too_small::TOO_SMALL;
-// A test under `tests/` and one in `keys.rs` name the footer key lines through the view, so the
-// old path stays here.
-pub use crate::components::footer_keys as footer;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -70,7 +69,7 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     status_line::draw_status(frame, b.status, state, theme);
     footer_keys::draw(frame, b.footer, state, theme);
     // The pane draws before the palette, so an open palette covers the body.
-    panes::draw(frame, b.body, state, theme);
+    body::draw(frame, b.body, state, theme);
     banner::draw(frame, b.banner, state, theme);
     // The overlay draws after the pane, so it covers the body.
     overlay_panel::draw(frame, b.body, state, theme);
@@ -118,6 +117,7 @@ fn ascii_pass(frame: &mut Frame, area: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::components::too_small::TOO_SMALL;
     use crate::state::Palette;
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
