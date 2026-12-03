@@ -9,10 +9,9 @@
 // ───────────────────────────────────────────────────────────────────
 
 use crate::components::pane_frame::Pane;
-use crate::state::{elapsed_label, BotId, ChatMode, EpochMs, PaneState, State};
+use crate::state::{BotId, ChatMode, EpochMs, PaneState, State};
 use crate::style::look::Look;
 use crate::text::{count, printable};
-
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
@@ -43,34 +42,42 @@ pub fn filtered_title(title: &str, filter: &str, look: &Look) -> String {
     }
 }
 
-/// The chat pane's title, which names the conversation, its message count and its read state.
+/// The chat pane's caption: the conversation's bot, how many messages it holds and whether a send
+/// is out, so the state the side column used to carry is read in one line above the transcript.
+///
+/// A caption never repeats the tab's own name, because the tab bar already says which screen this
+/// is. The picker says what a pick does and a pane with no bot says nothing at all, so the words
+/// that follow carry the whole message. The caller cuts the caption to the pane it draws in, which
+/// reads the same glyph for a cut line, and a caller that draws the caption as a title of its own
+/// keeps passing that glyph here so one call shape serves both.
 pub fn chat_title(
     state: &State,
     bot: Option<&BotId>,
     pane: PaneState,
-    ellipsis: &str,
+    _ellipsis: &str,
     look: &Look,
 ) -> String {
     let separator = look.glyph(|glyphs| glyphs.separator);
     if state.chat_view.mode == ChatMode::Picking {
-        return format!("Chat {separator} choose a bot");
+        return "choose a bot".to_string();
     }
     let Some(bot) = bot else {
-        return "Chat".to_string();
+        return String::new();
     };
+    // A conversation without a read has no count to draw, so its caption names the bot alone.
     if matches!(pane, PaneState::Loading | PaneState::Error) {
-        return format!("Chat {separator} {}", printable(&bot.0));
+        return printable(&bot.0);
     }
     let mut title = format!(
-        "Chat {separator} {} {separator} {}",
+        "{} {separator} {}",
         printable(&bot.0),
         count(state.chat.rows.messages.len(), "message", "messages")
     );
-    if let Some(sending) = state.chat_view.sending_to_chosen() {
-        title.push_str(&format!(
-            " {separator} sending{ellipsis} {}",
-            elapsed_label(state.now - sending.started_at)
-        ));
+    // The working word stands in for the elapsed label the side column used to count, because a
+    // caption says what the conversation is doing and the working line under the turns says how
+    // long it has been doing it.
+    if state.chat_view.sending_to_chosen().is_some() {
+        title.push_str(&format!(" {separator} working"));
     }
     if pane == PaneState::Stale {
         if let Some(at) = state.chat.last_ok_at {
@@ -81,4 +88,119 @@ pub fn chat_title(
         }
     }
     title
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::model::{Message, Role, Transcript};
+    use crate::state::{ChatSending, Remote, Size};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// A look over the sheet at the colour tier a terminal with colour draws at.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C256, false, false)
+    }
+
+    /// The bot the chat pane draws.
+    fn hello() -> BotId {
+        BotId("hello".to_string())
+    }
+
+    /// A chat state holding this many messages of the chosen bot, from a read that landed.
+    fn state(messages: usize) -> State {
+        let mut state = State {
+            size: Size { cols: 80, rows: 24 },
+            ..State::default()
+        };
+        state.chat_view.bot = Some(hello());
+        state.chat = Remote {
+            rows: Transcript {
+                messages: (0..messages)
+                    .map(|_| Message {
+                        role: Role::Bot,
+                        text: "a reply".to_string(),
+                        ..Message::default()
+                    })
+                    .collect(),
+                ..Transcript::default()
+            },
+            last_ok_at: Some(0),
+            ..Remote::default()
+        };
+        state
+    }
+
+    /// The caption names the bot and its message count, in the singular for one. A send in flight
+    /// adds the word that says the conversation is at work.
+    #[test]
+    fn the_chat_caption_names_the_bot_its_count_and_a_send() {
+        let separator = look().glyph(|glyphs| glyphs.separator);
+        assert_eq!(
+            chat_title(
+                &state(1),
+                Some(&hello()),
+                PaneState::Rows,
+                "\u{2026}",
+                &look()
+            ),
+            format!("hello {separator} 1 message")
+        );
+        let mut at_work = state(5);
+        at_work.chat_view.sending = Some(ChatSending {
+            bot: hello(),
+            text: "hi".to_string(),
+            removed: 0,
+            started_at: 0,
+        });
+        assert_eq!(
+            chat_title(
+                &at_work,
+                Some(&hello()),
+                PaneState::Rows,
+                "\u{2026}",
+                &look()
+            ),
+            format!("hello {separator} 5 messages {separator} working")
+        );
+    }
+
+    /// A caption never repeats the tab's own name. The picker says what a pick does, and a pane
+    /// with no bot says nothing at all. A conversation whose first read has not landed names the
+    /// bot alone, because it has no count to draw.
+    #[test]
+    fn the_chat_caption_leaves_the_tab_name_out() {
+        let mut picking = state(4);
+        picking.chat_view.mode = ChatMode::Picking;
+        assert_eq!(
+            chat_title(
+                &picking,
+                Some(&hello()),
+                PaneState::Rows,
+                "\u{2026}",
+                &look()
+            ),
+            "choose a bot"
+        );
+        assert_eq!(
+            chat_title(&state(4), None, PaneState::Empty, "\u{2026}", &look()),
+            ""
+        );
+        assert_eq!(
+            chat_title(
+                &state(0),
+                Some(&hello()),
+                PaneState::Loading,
+                "\u{2026}",
+                &look()
+            ),
+            "hello"
+        );
+    }
 }

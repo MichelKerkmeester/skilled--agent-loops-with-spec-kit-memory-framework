@@ -249,20 +249,24 @@ fn draft_row(drawn: &[String]) -> usize {
         .expect("the composer draws the draft")
 }
 
-/// In a body of six rows or more the composer sits between two rules, the top one titled with the bot.
+/// In a body of eight rows or more the composer sits between two rules, the top one naming the
+/// bot at its right end.
 #[test]
 fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let state = composer_state(80, 24);
     let drawn = draw_frame(&state, 80, 24, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("\u{276f} zq7"),
+        drawn[row].starts_with(" \u{276f} zq7"),
         "the composer row does not start with the prompt: {:?}",
         drawn[row]
     );
-    let top = format!("\u{2500}\u{2500} hello {}", "\u{2500}".repeat(71));
+    // The chat keeps one column of margin at each side, so the rule spans the pane and names the
+    // bot in its last cells rather than its first ones.
+    let top = format!(" {} hello \u{2500}\u{2500} ", "\u{2500}".repeat(69));
     assert_eq!(drawn[row - 1], top, "the top rule");
-    assert_eq!(drawn[row + 1], "\u{2500}".repeat(80), "the bottom rule");
+    let bottom = format!(" {} ", "\u{2500}".repeat(78));
+    assert_eq!(drawn[row + 1], bottom, "the bottom rule");
 
     // Under --ascii the same three rows draw with the fallback glyph and no byte at or above 0x80.
     let ascii = Options {
@@ -272,7 +276,7 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 80, 24, ascii);
     let row = draft_row(&drawn);
     assert!(
-        drawn[row - 1].starts_with("-- hello -"),
+        drawn[row - 1].trim_end().ends_with(" hello --"),
         "the ascii top rule: {:?}",
         drawn[row - 1]
     );
@@ -283,42 +287,44 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
         );
     }
 
-    // A body of one row keeps today's bare row and draws no rule.
+    // A body of three rows keeps the bare row and draws no rule.
     let state = composer_state(24, 8);
     let drawn = draw_frame(&state, 24, 8, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("[hello] \u{276f} "),
+        drawn[row].starts_with(" \u{276f} zq7"),
         "the short body does not keep the bare composer row: {:?}",
         drawn[row]
     );
 }
 
-/// The composer's rules start at a body of six rows, so a body of five keeps the bare row.
+/// The composer's rules start at a body of eight rows, so a body of seven keeps the bare row.
 #[test]
-fn ui_25_the_rules_start_at_a_body_of_six_rows() {
+fn ui_25_the_rules_start_at_a_body_of_eight_rows() {
     // The body is the terminal's rows less the five the bands take.
-    let state = composer_state(80, 10);
-    assert_eq!(state.body_rows(), 5, "80x10 leaves a body of five rows");
-    let drawn = draw_frame(&state, 80, 10, Options::default());
+    let state = composer_state(80, 12);
+    assert_eq!(state.body_rows(), 7, "80x12 leaves a body of seven rows");
+    let drawn = draw_frame(&state, 80, 12, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("[hello] \u{276f} "),
-        "a body of five rows does not keep the bare composer row: {:?}",
+        drawn[row].starts_with(" \u{276f} zq7"),
+        "a body of seven rows does not keep the bare composer row: {:?}",
         drawn[row]
     );
 
-    let state = composer_state(80, 11);
-    assert_eq!(state.body_rows(), 6, "80x11 leaves a body of six rows");
-    let drawn = draw_frame(&state, 80, 11, Options::default());
+    let state = composer_state(80, 13);
+    assert_eq!(state.body_rows(), 8, "80x13 leaves a body of eight rows");
+    let drawn = draw_frame(&state, 80, 13, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("\u{276f} zq7"),
-        "a body of six rows does not frame the composer: {:?}",
+        drawn[row].starts_with(" \u{276f} zq7"),
+        "a body of eight rows does not frame the composer: {:?}",
         drawn[row]
     );
     assert!(
-        drawn[row - 1].starts_with("\u{2500}\u{2500} hello "),
+        drawn[row - 1]
+            .trim_end()
+            .ends_with(" hello \u{2500}\u{2500}"),
         "the row above the composer is not the titled top rule: {:?}",
         drawn[row - 1]
     );
@@ -346,7 +352,7 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
         "the composer's row keeps a cell of the pane title: {body:?}"
     );
     assert!(
-        body.contains("[hello] \u{276f}"),
+        body.contains("\u{276f} Enter to type"),
         "the shortest body does not draw the composer: {body:?}"
     );
 
@@ -357,7 +363,7 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     let drawn = draw_frame(&state, 80, 8, Options::default());
     assert_eq!(
         drawn[4].trim_end(),
-        "[hello] \u{276f} (Enter to type)",
+        " \u{276f} Enter to type",
         "the composer's row keeps a cell of the pane title beside it"
     );
 }

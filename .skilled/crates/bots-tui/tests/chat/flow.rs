@@ -428,20 +428,24 @@ fn draft_of(len: usize, first: &str, last: &str) -> String {
     draft
 }
 
-/// The row the composer's top rule draws, so the rows it frames can be counted.
+/// The row the composer's top rule draws, which names the bot the draft goes to at its right end,
+/// so the rows it frames can be counted.
 fn top_rule_row(frame: &[String]) -> usize {
+    let tail = format!(" {} \u{2500}\u{2500}", HELLO);
     frame
         .iter()
-        .position(|row| row.starts_with("\u{2500}\u{2500} hello"))
+        .position(|row| row.trim_end().ends_with(tail.as_str()))
         .expect("the composer's top rule is drawn")
 }
 
-/// The row the composer's bottom rule draws, so the rows it frames can be counted.
+/// The row the composer's bottom rule draws, which is the one row of nothing but rule glyphs
+/// under the draft, so the rows it frames can be counted.
 fn bottom_rule_row(frame: &[String]) -> usize {
     frame
         .iter()
         .rposition(|row| {
-            row.starts_with("\u{2500}\u{2500}") && !row.starts_with("\u{2500}\u{2500} hello")
+            let row = row.trim();
+            row.starts_with('\u{2500}') && row.chars().all(|c| c == '\u{2500}')
         })
         .expect("the composer's bottom rule is drawn")
 }
@@ -488,14 +492,18 @@ fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
     assert!(frame[bottom - 1].contains("omegaword"), "{frame:#?}");
     let rule = frame[top].trim_end();
     let counted = rule
-        .strip_suffix(" \u{2500}")
-        .and_then(|rest| rest.rsplit_once('\u{2191}'))
-        .map(|(_, n)| n)
+        .split_once('\u{2191}')
+        .map(|(_, rest)| rest.trim_start())
         .expect("the top rule counts the rows it does not draw");
-    let hidden: usize = counted.parse().expect("the count is a number");
+    let hidden: usize = counted
+        .split_whitespace()
+        .next()
+        .and_then(|word| word.parse().ok())
+        .expect("the count is a number");
     assert!(hidden >= 1, "{rule:?}");
 
-    // A body of one row keeps the bare row, which counts the rows it does not draw in its last four columns.
+    // A body of three rows keeps the bare row, which draws the draft row the caret sits on and
+    // has no rule to count the rows it cannot draw.
     let mut state = chat_state(24, 8);
     state.chat_view.mode = ChatMode::Typing;
     state.chat_view.draft = draft_of(700, "alphaword", "omegaword");
@@ -503,18 +511,13 @@ fn ui_06_a_long_draft_draws_5_rows_and_counts_the_rest() {
     let frame = draw_frame(&state, 24, 8);
     let row = frame
         .iter()
-        .find(|row| row.starts_with("[hello] \u{276f} "))
+        .find(|row| row.starts_with(" \u{276f} "))
         .expect("the bare composer row is drawn");
-    let last_four: String = row.chars().skip(row.chars().count() - 4).collect();
-    let plus = last_four
-        .find('+')
-        .expect("the last four columns count the rows not drawn");
-    let digits = &last_four[plus + 1..];
-    assert!(
-        !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit()),
-        "{row:?}"
-    );
     assert!(row.contains("omegaword"), "{row:?}");
+    assert!(
+        !row.contains('\u{2191}') && !row.contains('+'),
+        "the bare row counts the rows it cannot draw: {row:?}"
+    );
 }
 
 /// A draft past the composer's rows takes them from the transcript window only while the window
@@ -529,12 +532,12 @@ fn ui_06_a_long_draft_leaves_three_transcript_rows() {
     assert_eq!(state.body_rows(), 8, "80x13 leaves a body of eight rows");
 
     let frame = draw_frame(&state, 80, 13);
-    let title = frame
+    let caption = frame
         .iter()
-        .position(|row| row.starts_with("Chat \u{b7} hello"))
-        .expect("the chat title is drawn");
+        .position(|row| row.contains("10 messages"))
+        .expect("the chat caption is drawn");
     let top = top_rule_row(&frame);
-    let transcript = &frame[title + 2..top];
+    let transcript = &frame[caption + 2..top];
     assert_eq!(
         transcript.len(),
         3,
@@ -868,8 +871,8 @@ fn ui_12_the_working_line_counts_the_seconds_since_the_send() {
     assert!(
         drawn
             .iter()
-            .any(|row| row.contains("Chat \u{b7} hello") && row.contains("sending\u{2026} 3s")),
-        "no chat title counts the seconds: {drawn:#?}"
+            .any(|row| row.trim() == format!("{HELLO} \u{b7} 4 messages \u{b7} working")),
+        "the caption does not name the send at work: {drawn:#?}"
     );
 
     let ascii = draw_with(
@@ -914,8 +917,8 @@ fn ui_12_a_short_window_keeps_the_working_line() {
     assert!(state.chat_view.sending.is_some(), "the send is in flight");
     assert_eq!(
         bots_tui::state::chat_window_rows(&state),
-        3,
-        "80x13 gives the transcript a three-row window"
+        2,
+        "80x13 gives the transcript a two-row window"
     );
 
     let drawn = draw_frame(&state, 80, 13);
@@ -1111,14 +1114,26 @@ fn ui_11_a_scrolled_window_counts_the_newer_messages_below_it() {
     );
 
     let frame = draw_frame(&state, 80, 24);
-    let last = top_rule_row(&frame) - 1;
-    let marker = &frame[last];
-    assert!(marker.starts_with("  \u{2193} "), "{marker:?}");
-    assert!(marker.contains("newer message"), "{marker:?}");
+    let at = frame
+        .iter()
+        .position(|row| row.contains("newer message"))
+        .expect("the scrolled window counts the messages below it");
     assert_eq!(
-        frame[last - 1].trim(),
+        at,
+        top_rule_row(&frame) - 2,
+        "the marker does not take the transcript's last row: {frame:#?}"
+    );
+    let marker = &frame[at];
+    assert!(marker.starts_with("   \u{2193} "), "{marker:?}");
+    assert_eq!(
+        frame[at - 1].trim(),
         "",
         "the row above the marker is blank: {frame:#?}"
+    );
+    assert_eq!(
+        frame[at + 1].trim(),
+        "",
+        "the row under the transcript is blank: {frame:#?}"
     );
 
     let drawn = frame
@@ -1170,22 +1185,20 @@ fn ui_11_page_up_to_the_limit_reaches_the_first_message() {
 /// only row on the newer-messages marker or on a label.
 #[test]
 fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
-    let mut state = base(40, 11);
+    let mut state = base(40, 8);
     land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
     assert_eq!(state.chat_view.mode, ChatMode::Main);
 
     update(&mut state, Msg::Key(Key::Up));
     assert_eq!(state.chat_view.scroll_from_bottom, 1);
 
-    let frame = draw_frame(&state, 40, 11);
-    let title = frame
-        .iter()
-        .position(|row| row.starts_with("Chat "))
-        .expect("the chat title is drawn");
-    let body = &frame[title + 2..top_rule_row(&frame)];
+    let frame = draw_frame(&state, 40, 8);
+    // A body of three rows keeps no caption and no rule, so the band between the rule under the
+    // tab bar and the status row is the whole pane.
+    let body = &frame[2..frame.len() - 3];
     assert!(
         !body.iter().any(|row| row.contains("newer message")),
-        "a one-row window has no room for the marker: {frame:#?}"
+        "a two-row window has no room for the marker: {frame:#?}"
     );
     assert!(
         body.iter().any(|row| row.contains("msg-")),
@@ -1194,26 +1207,26 @@ fn ui_11_a_short_scrolled_window_keeps_a_message_line() {
 }
 
 /// Walking a five-row window up to its limit draws the text of every message, so no message is
-/// left readable only by its label.
+/// left readable only by its facts line.
 #[test]
 fn ui_11_a_five_row_window_shows_every_message_text_while_scrolling() {
-    let mut state = base(80, 15);
+    let mut state = base(80, 16);
     land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
     assert_eq!(state.chat_view.mode, ChatMode::Main);
     assert_eq!(
         bots_tui::state::chat_window_rows(&state),
         5,
-        "80x15 gives the transcript a five-row window"
+        "80x16 gives the transcript a five-row window"
     );
 
-    let mut frames = vec![draw_frame(&state, 80, 15)];
+    let mut frames = vec![draw_frame(&state, 80, 16)];
     loop {
         let before = state.chat_view.scroll_from_bottom;
         update(&mut state, Msg::Key(Key::Up));
         if state.chat_view.scroll_from_bottom == before {
             break;
         }
-        frames.push(draw_frame(&state, 80, 15));
+        frames.push(draw_frame(&state, 80, 16));
     }
 
     // The five-row window gives the newer marker one row, so the earlier marker still has room.
@@ -1256,8 +1269,8 @@ fn ui_11_a_transcript_that_fits_does_not_scroll() {
     assert_eq!(state.chat_view.mode, ChatMode::Main);
     assert_eq!(
         bots_tui::state::chat_window_rows(&state),
-        14,
-        "80x24 gives the transcript a fourteen-row window"
+        13,
+        "80x24 gives the transcript a thirteen-row window"
     );
 
     update(&mut state, Msg::Key(Key::Up));
@@ -1273,9 +1286,10 @@ fn ui_11_a_transcript_that_fits_does_not_scroll() {
     );
 }
 
-/// Every window from one to eight rows draws at least one message text line at every scroll step,
-/// so no window spends all its rows on labels and blanks. A message that wraps to three lines is
-/// in the sweep too.
+/// Every window from two to eight rows draws at least one message text line at every scroll step,
+/// so no window spends all its rows on facts lines and blanks. A turn takes two rows at least, its
+/// text and the facts line under it, so the sweep starts at the two rows that hold both. A message
+/// that wraps to three lines is in the sweep too.
 #[test]
 fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
     let long = draft_of(200, "alphaword", "omegaword");
@@ -1316,7 +1330,9 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
         );
         let len = bots_tui::state::chat_lines(&state, 80).len();
 
-        for rows in 1..=8 {
+        // A turn is its text and the facts line under it, so the sweep starts at the two rows a
+        // turn needs and a one-row window is left out of it.
+        for rows in 2..=8 {
             for s in 0..=(len + 2) {
                 state.chat_view.scroll_from_bottom = s;
                 let window = bots_tui::state::chat_window(&state, 80, rows);

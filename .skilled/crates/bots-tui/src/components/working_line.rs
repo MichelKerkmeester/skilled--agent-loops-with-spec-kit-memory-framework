@@ -21,10 +21,12 @@ use crate::text::printable;
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// The working line: the working marker, the bot the turn went to and the time since the send.
+/// The working line: the working mark, the bot it went to and the time since the send.
+///
+/// The line stands where the reply will, so its mark takes the working ink and every word after
+/// it is muted, which keeps the line quieter than a reply it has not written yet.
 pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let separator = look.glyph(|glyphs| glyphs.separator);
     let name = state
         .chat
         .rows
@@ -39,16 +41,99 @@ pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'stat
     clip_spans(
         vec![
             Span::styled(
-                marker(&RunState::Working, look),
+                format!("{} ", marker(&RunState::Working, look)),
                 state_color(look, &RunState::Working),
             ),
-            Span::raw(format!(
-                " {} {separator} working{ellipsis} {}",
-                printable(&name),
-                elapsed_label(elapsed)
-            )),
+            Span::styled(
+                format!(
+                    "{} is working{ellipsis} {}",
+                    printable(&name),
+                    elapsed_label(elapsed)
+                ),
+                look.role(|roles| roles.hint),
+            ),
         ],
         width,
-        look.glyph(|glyphs| glyphs.ellipsis),
+        ellipsis,
     )
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::model::{parse_utc, Message, Transcript};
+    use crate::state::{ChatSending, Remote};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The fixture instant.
+    const NOW: &str = "2026-11-25T21:14:04.000Z";
+
+    /// A chat state whose send to the hello bot has been out for three seconds.
+    fn state() -> State {
+        let now = parse_utc(NOW).expect("the fixture instant parses");
+        let mut state = State {
+            now,
+            ..State::default()
+        };
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state.chat_view.sending = Some(ChatSending {
+            bot: BotId("hello".to_string()),
+            text: "is the release ready?".to_string(),
+            removed: 0,
+            started_at: now - 3_000,
+        });
+        state.chat = Remote {
+            rows: Transcript {
+                messages: vec![Message {
+                    role: Role::Human,
+                    bot_id: "hello".to_string(),
+                    text: "is the release ready?".to_string(),
+                    at: NOW.to_string(),
+                    by: "ada".to_string(),
+                    ..Message::default()
+                }],
+                ..Transcript::default()
+            },
+            ..Remote::default()
+        };
+        state
+    }
+
+    /// The working line opens on the working mark and names the bot and the time since the send
+    /// in the muted ink, so it reads as one line where the reply will stand.
+    #[test]
+    fn the_working_line_marks_the_bot_and_its_time() {
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let line = line(&state(), &look, &BotId("hello".to_string()), 80);
+        assert_eq!(line.spans.len(), 2);
+        assert_eq!(line.spans[0].content.as_ref(), "\u{25d1} ");
+        assert_eq!(line.spans[0].style, look.role(|roles| roles.mark_working));
+        assert_eq!(
+            line.spans[1].content.as_ref(),
+            "hello is working\u{2026} 3s"
+        );
+        assert_eq!(line.spans[1].style, look.role(|roles| roles.hint));
+    }
+
+    /// A width too narrow for the line cuts it, so the mark and the start of the words stay on
+    /// one row rather than wrapping the row the composer sits under.
+    #[test]
+    fn a_narrow_working_line_is_cut() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        let line = line(&state(), &look, &BotId("hello".to_string()), 12);
+        assert_eq!(line.spans[0].content.as_ref(), "\u{25d1} ");
+        assert_eq!(line.spans[0].style, look.role(|roles| roles.mark_working));
+        let drawn: String = line
+            .spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect();
+        assert_eq!(drawn, "\u{25d1} hello is \u{2026}");
+    }
 }

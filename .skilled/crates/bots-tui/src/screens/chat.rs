@@ -9,10 +9,11 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::text::Line;
+use ratatui::text::{Line, Span};
 
+use crate::components::banner;
+use crate::components::clip_spans;
 use crate::components::composer::chat_composer_block;
-use crate::components::detail_block::chat_detail;
 use crate::components::empty_state::{
     chat_empty_lines, note_line, CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS,
 };
@@ -24,11 +25,10 @@ use crate::components::turn;
 use crate::components::working_line;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
-    chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_window, chat_window_rows, BotId,
-    ChatLine, ChatMode, PaneState, State,
+    chat_ask_item, chat_bots, chat_captioned, chat_composer_framed, chat_transcript_rows,
+    chat_window, chat_window_rows, BotId, ChatLine, ChatMode, PaneState, State,
 };
 use crate::style::look::Look;
-use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::{clip, printable};
 
 // ───────────────────────────────────────────────────────────────────
@@ -37,6 +37,13 @@ use crate::text::{clip, printable};
 
 /// The note a stale transcript draws under its messages.
 const STALE_NOTE: &str = "  Messages from the last successful read stay on screen.";
+
+/// The columns from which a transcript starts at the top of its pane, read beside `TOP_ROWS` so a
+/// wide body reads from the top where a narrow one keeps its newest rows above the composer.
+const TOP_COLS: u16 = 80;
+
+/// The body rows from which a transcript starts at the top of its pane.
+const TOP_ROWS: usize = 20;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
@@ -53,30 +60,102 @@ fn chat_line(
     match line {
         ChatLine::Earlier(n) => scroll_marker::earlier_line(*n, width, look),
         ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, look),
-        ChatLine::Label(index) => turn::chat_label(state, look, *index, width),
-        ChatLine::Text(text) => turn::text_line(text, width, look),
+        ChatLine::Text(text) => turn::text_line(state, look, text, width),
+        ChatLine::Meta(index) => turn::meta_line(state, look, *index, width),
         ChatLine::Working => working_line::line(state, look, bot, width),
         ChatLine::StaleNote => note_line(look, STALE_NOTE, width),
         ChatLine::Blank => Line::from(""),
     }
 }
 
+/// Whether the transcript starts at the top of its pane rather than above the composer.
+///
+/// A wide and tall body reads from the top like a page, which is the shape a reader of a
+/// conversation on a desktop already knows, and its window scrolls once the turns outgrow it. A
+/// narrow or short body keeps its newest rows above the composer, so a reply lands where a phone
+/// reader is looking instead of below the fold.
+fn from_the_top(state: &State) -> bool {
+    state.size.cols >= TOP_COLS && state.body_rows() >= TOP_ROWS
+}
+
+/// The first open ask of the chat's bot, folded onto the row above the composer's rule: the
+/// needs-you mark, the question the bot waits on and the key that reaches it.
+///
+/// The question takes the row's own ink and the key the muted one, so the one thing the row asks
+/// the reader to do stands apart from the item it names.
+fn chat_ask(state: &State, look: &Look, bot: &BotId, width: usize) -> Option<Line<'static>> {
+    let item = chat_ask_item(state)?;
+    let mark = look.glyph(|glyphs| glyphs.needs_you);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let arrow = look.glyph(|glyphs| glyphs.arrow_to);
+    clip_spans(
+        vec![
+            Span::styled(format!("{mark} "), look.role(|roles| roles.mark_needs_you)),
+            Span::styled(
+                format!("{} asks: {}", printable(&bot.0), printable(&item.question)),
+                look.role(|roles| roles.row),
+            ),
+            Span::styled(
+                format!(" {separator} {} {arrow} inbox", banner::inbox_key()),
+                look.role(|roles| roles.hint),
+            ),
+        ],
+        width,
+        look.glyph(|glyphs| glyphs.ellipsis),
+    )
+    .into()
+}
+
+/// The transcript's lines, filled out to the rows its window draws in.
+///
+/// A body that starts at the top leaves the empty rows under the last turn, and one that starts at
+/// the bottom keeps them above the newest turn, so the anchor decides where the air stands while
+/// the composer stays where the body puts it either way.
+fn transcript_lines(
+    state: &State,
+    look: &Look,
+    bot: &BotId,
+    width: usize,
+    rows: usize,
+) -> Vec<Line<'static>> {
+    let window = chat_window(state, width, rows);
+    let mut lines: Vec<Line<'static>> = window
+        .iter()
+        .map(|line| chat_line(state, look, line, bot, width))
+        .collect();
+    if from_the_top(state) {
+        lines.resize(rows, Line::from(""));
+        return lines;
+    }
+    let mut padded = vec![Line::from(""); rows.saturating_sub(lines.len())];
+    padded.extend(lines);
+    padded
+}
+
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
 pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Composer>) {
-    let g = geometry(area, PaneKind::Chat);
+    // The chat holds one column at every width, so beside the bots sidebar it starts at the pane's
+    // own first column, where the blank column and the divider in front of the pane are the margin
+    // the other bodies keep.
+    let kind = if state.sidebar() {
+        PaneKind::SidebarPage
+    } else {
+        PaneKind::Chat
+    };
+    let g = geometry(area, kind);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let bot = state.chat_view.bot.as_ref();
     let mode = state.chat_view.mode;
     let messages = &state.chat.rows.messages;
     let pane = state.chat.pane_state();
-    let list_rows = g.visible;
     let framed = chat_composer_framed(state);
-    // The composer takes the body's last rows, and its two rules take the rows around them.
-    let window_rows = chat_window_rows(state);
-    let drawn = chat_draft_drawn_rows(state);
+    // The transcript's own rows, which the caption, the composer and the ask have already left.
+    let rows = chat_transcript_rows(state);
     // A body of one row gives its only row to the picker's highlighted bot, so the bot Enter picks
     // is the bot on screen.
-    let title = if mode == ChatMode::Picking && area.height == 1 {
+    let title = if mode != ChatMode::Picking {
+        Line::default()
+    } else if area.height == 1 {
         chat_picker_row_title(state, look, g.width)
     } else {
         Line::from(clip(
@@ -85,12 +164,31 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             ellipsis,
         ))
     };
-
+    // The caption names the conversation on the body's first row, in the muted ink a row's own
+    // facts take, because the tab bar already says which screen this is.
+    let caption = match bot {
+        Some(bot) if mode != ChatMode::Picking && chat_captioned(state) => Some(Line::styled(
+            clip(
+                &chat_title(state, Some(bot), pane, ellipsis, look),
+                g.width,
+                ellipsis,
+            ),
+            look.role(|roles| roles.row_meta),
+        )),
+        _ => None,
+    };
+    // The caption and the blank row under it head every state that holds a bot, so a pane between
+    // reads still draws under the same two rows a conversation does.
+    let head = if caption.is_some() { 2 } else { 0 };
     let mut lines: Vec<Line<'static>> = Vec::new();
     let mut composer: Option<Composer> = None;
     if mode == ChatMode::Picking {
-        lines.extend(chat_picker_lines(state, look, g.width, list_rows));
+        lines.extend(chat_picker_lines(state, look, g.width, g.visible));
     } else if let Some(bot) = bot {
+        if let Some(caption) = caption {
+            lines.push(caption);
+            lines.push(Line::from(""));
+        }
         match pane {
             PaneState::Loading => {
                 let line = format!(
@@ -117,26 +215,25 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             }
             _ if messages.is_empty() && state.chat_view.sending_to_chosen().is_none() => {
                 lines.extend(chat_empty_lines(look, &bot.0, g.width));
-                // The composer takes the body's last rows, and its rules take the rows around them.
-                let list_height = list_rows.saturating_sub(if framed { drawn + 2 } else { 1 });
-                while lines.len() < list_height {
-                    lines.push(Line::from(""));
-                }
                 composer = Some(chat_composer_block(state, look, bot, g.width, framed));
             }
             _ => {
-                let window = chat_window(state, g.width, window_rows);
-                for _ in 0..window_rows.saturating_sub(window.len()) {
-                    lines.push(Line::from(""));
-                }
-                for line in &window {
-                    lines.push(chat_line(state, look, line, bot, g.width));
-                }
-                // The top rule takes the blank row above the composer, so only a bare row keeps it.
-                if !framed {
-                    lines.push(Line::from(""));
-                }
+                lines.extend(transcript_lines(
+                    state,
+                    look,
+                    bot,
+                    g.width,
+                    chat_window_rows(state),
+                ));
                 composer = Some(chat_composer_block(state, look, bot, g.width, framed));
+            }
+        }
+        // Every state that keeps a composer ends on the same rows, so the rule above it and the ask
+        // in front of that rule never move when the conversation under them changes.
+        if composer.is_some() {
+            lines.resize(head + rows, Line::from(""));
+            if let Some(ask) = chat_ask(state, look, bot, g.width) {
+                lines.push(ask);
             }
         }
     } else {
@@ -152,11 +249,314 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
         Body {
             title,
             lines,
-            detail: chat_detail(state, bot, pane, DETAIL_WIDTH, look),
-            // A transcript line runs the whole band, so the chat list takes every column of it
-            // and keeps no inset for a focus mark or a column of meta.
-            kind: PaneKind::Chat,
+            // A transcript is one column of turns, so the chat draws no detail column beside it.
+            detail: Vec::new(),
+            kind,
         },
         composer,
     )
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::layout::frame::body_rect;
+    use crate::model::{InboxItem, ItemState, Message, Role, StatusPayload, StatusRow, Transcript};
+    use crate::state::{ItemId, Remote, Size, Tab};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The instant the fixture reads at, which every turn of it was written at.
+    const NOW: &str = "2026-11-25T21:14:04.000Z";
+
+    /// A look over the sheet at the colour tier a terminal with colour draws at.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C256, false, false)
+    }
+
+    /// The words of one drawn line, as the pane draws them.
+    fn words(line: &Line<'static>) -> String {
+        line.spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect()
+    }
+
+    /// The words of every line the body holds, so a case reads the pane it drew.
+    fn rows(body: &Body) -> Vec<String> {
+        body.lines.iter().map(words).collect()
+    }
+
+    /// The body one frame's pane draws, which is the half a case reads its rows and its title from.
+    fn pane(state: &State, look: &Look, area: Rect) -> Body {
+        chat_pane(state, look, area).0
+    }
+
+    /// The bot the pane draws.
+    fn hello() -> BotId {
+        BotId("hello".to_string())
+    }
+
+    /// A status read naming four bots, so a body at the sidebar's width draws the column of bots.
+    fn bots() -> StatusPayload {
+        StatusPayload {
+            rows: ["archive", "digest", "hello", "nightly-report"]
+                .iter()
+                .map(|id| StatusRow {
+                    kind: "bot".to_string(),
+                    bot_id: (*id).to_string(),
+                    ..StatusRow::default()
+                })
+                .collect(),
+            ..StatusPayload::default()
+        }
+    }
+
+    /// One message of the fixture transcript.
+    fn message(role: Role, text: &str, by: &str) -> Message {
+        Message {
+            bot_id: "hello".to_string(),
+            role,
+            text: text.to_string(),
+            at: NOW.to_string(),
+            by: by.to_string(),
+            ..Message::default()
+        }
+    }
+
+    /// The two turns the transcript cases read: a question and the reply it got.
+    fn messages() -> Vec<Message> {
+        vec![
+            message(Role::Human, "what changed on main since yesterday?", "ada"),
+            message(
+                Role::Bot,
+                "Three merges: the lint fix, the changelog and the CI cache bump.",
+                "bot",
+            ),
+        ]
+    }
+
+    /// The open ask of the drawn bot, so the folded row has an item to name.
+    fn ask_item() -> InboxItem {
+        InboxItem {
+            id: ItemId("i1".to_string()),
+            bot_id: "hello".to_string(),
+            question: "Ship the release?".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        }
+    }
+
+    /// A chat state at one terminal size, with a landed transcript, a status read and one open ask,
+    /// drawn at the body rectangle that size gives the pane.
+    fn state_at(cols: u16, rows: u16) -> (State, Rect) {
+        let now = crate::model::parse_utc(NOW).expect("the fixture instant parses");
+        let mut state = State {
+            size: Size { cols, rows },
+            now,
+            active_tab: Tab::Chat,
+            ..State::default()
+        };
+        state.status = Remote {
+            rows: bots(),
+            last_ok_at: Some(0),
+            ..Remote::default()
+        };
+        state.chat = Remote {
+            rows: Transcript {
+                messages: messages(),
+                ..Transcript::default()
+            },
+            last_ok_at: Some(now),
+            ..Remote::default()
+        };
+        state.chat_view.bot = Some(hello());
+        state.inbox = Remote {
+            rows: vec![ask_item()],
+            last_ok_at: Some(0),
+            ..Remote::default()
+        };
+        let area = body_rect(&state);
+        (state, area)
+    }
+
+    /// The caption is the pane's first row in the muted ink of a row's own facts, and the blank row
+    /// under it heads the transcript, so the tab bar's own name is never repeated over a turn.
+    #[test]
+    fn the_caption_names_the_bot_and_its_messages() {
+        let (state, area) = state_at(140, 40);
+        let body = pane(&state, &look(), area);
+        assert!(body.title.spans.is_empty(), "the caption is a body row");
+        assert_eq!(
+            body.lines[0].spans[0].content.as_ref(),
+            "hello · 2 messages"
+        );
+        assert_eq!(body.lines[0].style, look().role(|roles| roles.row_meta));
+        assert_eq!(words(&body.lines[1]), "");
+    }
+
+    /// A send in flight adds one word to the caption, so the count keeps its place and the reader
+    /// learns the conversation is at work without waiting for a tick.
+    #[test]
+    fn a_send_in_flight_turns_the_caption_to_working() {
+        let (mut state, area) = state_at(140, 40);
+        state.chat_view.sending = Some(crate::state::ChatSending {
+            bot: hello(),
+            text: "hi".to_string(),
+            removed: 0,
+            started_at: state.now,
+        });
+        let body = pane(&state, &look(), area);
+        assert_eq!(
+            body.lines[0].spans[0].content.as_ref(),
+            "hello · 2 messages · working"
+        );
+    }
+
+    /// A wide and tall body starts its transcript at the top, under the caption and its blank row,
+    /// and leaves the empty rows between the last turn and the folded ask.
+    #[test]
+    fn a_wide_and_tall_body_starts_the_transcript_at_the_top() {
+        let (state, area) = state_at(140, 40);
+        let body = pane(&state, &look(), area);
+        let drawn = rows(&body);
+        assert_eq!(drawn[2], "❯ what changed on main since yesterday? ");
+        assert_eq!(drawn[3], "  ada → hello · now");
+        assert_eq!(drawn[4], "");
+        assert_eq!(
+            drawn[5],
+            "• Three merges: the lint fix, the changelog and the CI cache bump."
+        );
+        assert_eq!(drawn[6], "  hello · now");
+        for (at, row) in drawn.iter().enumerate().skip(7).take(23) {
+            assert_eq!(row, "", "the empty row at {at}");
+        }
+        assert_eq!(drawn[31], "● hello asks: Ship the release? · Alt+2 → inbox");
+        assert_eq!(body.lines.len(), 32, "the rows the composer leaves");
+    }
+
+    /// A narrow body keeps its newest rows at the bottom, right above the composer, so the reply a
+    /// phone reader is waiting for lands in view rather than under the fold.
+    #[test]
+    fn a_narrow_body_keeps_the_newest_rows_above_the_composer() {
+        let (state, area) = state_at(80, 24);
+        let body = pane(&state, &look(), area);
+        let drawn = rows(&body);
+        assert_eq!(drawn[0], "hello · 2 messages");
+        for (at, row) in drawn.iter().enumerate().skip(2).take(8) {
+            assert_eq!(row, "", "the empty row at {at}");
+        }
+        assert_eq!(drawn[10], "❯ what changed on main since yesterday? ");
+        assert_eq!(drawn[14], "  hello · now");
+        assert_eq!(drawn[15], "", "the blank row above the composer");
+        assert_eq!(
+            body.lines.len(),
+            16,
+            "the rows the composer and the caption leave"
+        );
+    }
+
+    /// The folded ask draws on the row above the composer's rule, and only where the status row
+    /// already keeps quiet: beside the bots sidebar and in a body tall enough for the long form.
+    #[test]
+    fn the_folded_ask_draws_only_above_the_composer_beside_the_sidebar() {
+        let ask = |cols: u16, rows: u16| {
+            let (state, area) = state_at(cols, rows);
+            let body = pane(&state, &look(), area);
+            body.lines
+                .last()
+                .map(words)
+                .filter(|last| last.contains("asks:"))
+        };
+        assert_eq!(
+            ask(80, 24),
+            None,
+            "a phone body says the ask in the status row"
+        );
+        assert_eq!(ask(140, 20), None, "a short body has no row to spend on it");
+        assert_eq!(
+            ask(140, 40),
+            Some("● hello asks: Ship the release? · Alt+2 → inbox".to_string())
+        );
+
+        // The mark takes the needs-you ink, the items named in the row's own ink and the key in the
+        // muted one, so the one action the row offers stands apart from the ask it names.
+        let (state, area) = state_at(140, 40);
+        let body = pane(&state, &look(), area);
+        let line = body.lines.last().expect("the ask draws");
+        assert_eq!(
+            line.spans[0].style,
+            look().role(|roles| roles.mark_needs_you)
+        );
+        assert_eq!(line.spans[1].style, look().role(|roles| roles.row));
+        assert_eq!(line.spans[2].style, look().role(|roles| roles.hint));
+    }
+
+    /// A conversation with no turn yet keeps its empty page at the top and the composer at the
+    /// bottom, so the rows the first reply lands on are already the rows it will stand in.
+    #[test]
+    fn an_empty_conversation_keeps_the_composer_at_the_bottom() {
+        let (mut state, area) = state_at(140, 40);
+        state.chat.rows.messages.clear();
+        let body = pane(&state, &look(), area);
+        let drawn = rows(&body);
+        assert_eq!(drawn[0], "hello · 0 messages");
+        assert_eq!(drawn[1], "");
+        assert_eq!(drawn[2], "  No messages yet.");
+        assert_eq!(drawn[30], "", "the blank row under the empty page");
+        assert_eq!(drawn[31], "● hello asks: Ship the release? · Alt+2 → inbox");
+        assert_eq!(body.lines.len(), 32, "the rows the composer leaves");
+        let composer = body_composer(&state, &look(), area);
+        assert!(composer.top.is_some(), "the composer keeps its rules");
+    }
+
+    /// A body under the height the rules need drops the caption with them and gives the composer
+    /// one bare row, so the newest turn stays on screen in a phone's landscape.
+    #[test]
+    fn a_short_body_drops_the_caption_and_the_composer_rules() {
+        let (state, area) = state_at(92, 12);
+        let body = pane(&state, &look(), area);
+        let drawn = rows(&body);
+        assert_eq!(drawn[0], "❯ what changed on main since yesterday? ");
+        assert_eq!(drawn[5], "", "the blank row above the composer");
+        assert_eq!(body.lines.len(), 6);
+        let composer = body_composer(&state, &look(), area);
+        assert!(
+            composer.top.is_none(),
+            "the bare composer draws no top rule"
+        );
+        assert!(
+            composer.bottom.is_none(),
+            "the bare composer draws no bottom rule"
+        );
+        assert_eq!(composer.lines.len(), 1);
+    }
+
+    /// The picker and the pane with no bot keep their own words without the tab's name, so the tab
+    /// bar is the only place the word `Chat` stands.
+    #[test]
+    fn the_picker_and_the_no_bot_pane_drop_the_tab_name() {
+        let (mut picking, area) = state_at(80, 24);
+        picking.chat_view.mode = ChatMode::Picking;
+        let body = pane(&picking, &look(), area);
+        assert_eq!(words(&body.title), "choose a bot");
+
+        let (mut none, area) = state_at(80, 24);
+        none.chat_view.bot = None;
+        let body = pane(&none, &look(), area);
+        assert!(body.title.spans.is_empty(), "a pane with no bot names none");
+        assert_eq!(rows(&body)[0], "  No bot chosen. Press b to choose one.");
+    }
+
+    /// The composer block of one frame, read for the rows it draws.
+    fn body_composer(state: &State, look: &Look, area: Rect) -> Composer {
+        chat_pane(state, look, area)
+            .1
+            .expect("the pane keeps a composer")
+    }
 }
