@@ -182,8 +182,8 @@ fn relative(root: &Path, path: &Path) -> String {
 
 /// The source lines a scanner reads: every line but the items a `#[cfg(test)]` marks, with the
 /// comments dropped so prose about a look or an import is never mistaken for the thing itself.
-/// A test-only item is skipped whole, so an attribute over one `use` no longer hides the code below
-/// it and the code written after the tests is read too.
+/// A test-only item is skipped whole, following its brackets to its own end, so a wrapped import
+/// or a wrapped signature hides nothing below it and the code after the tests is read too.
 fn code_lines(source: &str) -> Vec<String> {
     let all: Vec<&str> = source.lines().collect();
     let mut lines = Vec::new();
@@ -199,7 +199,6 @@ fn code_lines(source: &str) -> Vec<String> {
         }
         // The attribute marks the item below it, and a run of attributes belongs to that one item.
         // The skipped lines still move a block comment forward, so the state is read for them too.
-        let indent = &line[..line.len() - line.trim_start().len()];
         while at < all.len() && all[at].trim().starts_with("#[") {
             let _ = strip_comments(all[at], &mut in_block);
             at += 1;
@@ -209,23 +208,46 @@ fn code_lines(source: &str) -> Vec<String> {
         };
         let item = strip_comments(item, &mut in_block);
         at += 1;
-        // A block ends at the brace that sits on the item's own indent, and any other item ends at
-        // its semicolon or its closing brace. Rustfmt puts both on that line.
-        let mut close = indent.to_string();
-        close.push('}');
-        let block = item.trim_end().ends_with('{');
-        let mut done = !block && (item.trim_end().ends_with(';') || item.trim_end().ends_with('}'));
+        // The item ends where its own brackets close, so a wrapped import or a wrapped signature
+        // is skipped whole and the code written below it is still read.
+        let mut depth = bracket_depth(&item);
+        let mut done =
+            depth == 0 && (item.trim_end().ends_with(';') || item.trim_end().ends_with('}'));
         while !done && at < all.len() {
             let stripped = strip_comments(all[at], &mut in_block);
             at += 1;
-            done = if block {
-                stripped.trim_end() == close.as_str()
-            } else {
-                stripped.trim_end().ends_with(';')
-            };
+            depth += bracket_depth(&stripped);
+            done = depth == 0
+                && (stripped.trim_end().ends_with(';') || stripped.trim_end().ends_with('}'));
         }
     }
     lines
+}
+
+/// The net change in bracket depth for one comment-free line, ignoring brackets in a string.
+fn bracket_depth(line: &str) -> i32 {
+    let mut depth = 0;
+    let mut in_string = false;
+    let mut escaped = false;
+    for ch in line.chars() {
+        if in_string {
+            if escaped {
+                escaped = false;
+            } else if ch == '\\' {
+                escaped = true;
+            } else if ch == '"' {
+                in_string = false;
+            }
+            continue;
+        }
+        match ch {
+            '"' => in_string = true,
+            '{' | '(' | '[' => depth += 1,
+            '}' | ')' | ']' => depth -= 1,
+            _ => {}
+        }
+    }
+    depth
 }
 
 /// One line with its comments removed. A `//` inside a string literal is kept, which is why the
@@ -685,6 +707,16 @@ fn import_scanner_names_a_bad_import() {
         (
             "components/x.rs",
             "#[cfg(test)]\nmod tests {\n    use crate::cli::Program;\n}\nuse crate::cli::Program;\n",
+            "cli",
+        ),
+        (
+            "components/x.rs",
+            "#[cfg(test)]\nuse crate::{\n    cli,\n};\npub fn f() {\n    let _ = crate::cli::Program;\n}\n",
+            "cli",
+        ),
+        (
+            "components/x.rs",
+            "#[cfg(test)]\nfn helper(\n    a: u8,\n) -> u8 {\n    a\n}\npub fn f() {\n    let _ = crate::cli::Program;\n}\n",
             "cli",
         ),
     ] {
