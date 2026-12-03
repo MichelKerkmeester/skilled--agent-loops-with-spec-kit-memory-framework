@@ -89,6 +89,9 @@ pub const SHEET: Sheet = Sheet {
         arrow_down: glyph("↓", "v"),
         ellipsis: glyph("…", "..."),
         tab_underline: glyph("━", "="),
+        bot_mark: glyph("▌", "|"),
+        divider_tee: glyph("┬", "+"),
+        underline_tee: glyph("┯", "+"),
     },
 
     borders: Borders { panel: PLAIN },
@@ -112,7 +115,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 19] {
+    fn every_glyph() -> [(&'static str, Glyph); 22] {
         let Glyphs {
             needs_you,
             working,
@@ -133,6 +136,9 @@ mod tests {
             arrow_down,
             ellipsis,
             tab_underline,
+            bot_mark,
+            divider_tee,
+            underline_tee,
         } = SHEET.glyphs;
         [
             ("needs_you", needs_you),
@@ -154,6 +160,9 @@ mod tests {
             ("arrow_down", arrow_down),
             ("ellipsis", ellipsis),
             ("tab_underline", tab_underline),
+            ("bot_mark", bot_mark),
+            ("divider_tee", divider_tee),
+            ("underline_tee", underline_tee),
         ]
     }
 

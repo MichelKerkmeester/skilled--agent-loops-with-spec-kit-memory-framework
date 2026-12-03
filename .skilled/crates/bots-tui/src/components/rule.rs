@@ -17,6 +17,7 @@ use ratatui::Frame;
 use crate::components::tab_bar;
 use crate::state::State;
 use crate::style::look::Look;
+use crate::style::metrics::SIDEBAR_WIDTH;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -25,7 +26,9 @@ use crate::style::look::Look;
 /// Draws the rule across its band, heavy under the active tab and light everywhere else.
 ///
 /// The underline is the one mark of the active tab that survives a terminal with no colour, and it
-/// is laid out by the tab row itself, so the mark sits under the label the bar drew.
+/// is laid out by the tab row itself, so the mark sits under the label the bar drew. The bots
+/// sidebar breaks the rule where its divider rises to it, so the column the divider stands in draws
+/// a tee that joins the two in whichever weight the column already carries.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
     let width = usize::from(area.width);
     let (start, length) = tab_bar::underline_span(state, area.width);
@@ -42,6 +45,28 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
         ),
     ];
     frame.render_widget(Paragraph::new(Line::from(spans)), area);
+    if !state.sidebar() {
+        return;
+    }
+    // The divider stands one blank column past the sidebar's last column, so the tee lands on the
+    // cell the line below it rises to rather than on the underline's own break.
+    let column = area.x.saturating_add(SIDEBAR_WIDTH).saturating_add(1);
+    let at = column.saturating_sub(area.x);
+    let under = (start..start.saturating_add(length)).contains(&at);
+    let (glyph, style) = match under {
+        true => (
+            look.glyph(|glyphs| glyphs.underline_tee),
+            look.role(|roles| roles.tab_underline),
+        ),
+        false => (
+            look.glyph(|glyphs| glyphs.divider_tee),
+            look.role(|roles| roles.rule),
+        ),
+    };
+    if let Some(cell) = frame.buffer_mut().cell_mut((column, area.y)) {
+        cell.set_symbol(glyph);
+        cell.set_style(style);
+    }
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -55,7 +80,8 @@ mod tests {
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
 
-    use crate::state::Tab;
+    use crate::model::{InboxItem, ItemState, StatusPayload, StatusRow};
+    use crate::state::{ItemId, Remote, Size, Tab};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 
@@ -123,5 +149,67 @@ mod tests {
         let buffer = terminal.backend().buffer();
         let row: String = (0..24).map(|x| buffer[(x, 0)].symbol()).collect();
         assert_eq!(row, format!("{}{}", "=".repeat(12), "-".repeat(12)));
+    }
+
+    /// A state at the sidebar width whose status read names four bots and whose inbox read holds
+    /// two open items, so the Inbox tab carries a count that widens its underline.
+    fn with_sidebar(active: Tab) -> State {
+        let rows = (0..4)
+            .map(|_| StatusRow {
+                kind: "bot".to_string(),
+                ..StatusRow::default()
+            })
+            .collect();
+        let items = (0..2)
+            .map(|index| InboxItem {
+                id: ItemId(format!("i{index}")),
+                state: ItemState::Open,
+                ..InboxItem::default()
+            })
+            .collect();
+        State {
+            size: Size {
+                cols: 140,
+                rows: 40,
+            },
+            active_tab: active,
+            status: Remote {
+                rows: StatusPayload {
+                    rows,
+                    ..StatusPayload::default()
+                },
+                ..Remote::default()
+            },
+            inbox: Remote {
+                rows: items,
+                last_ok_at: Some(0),
+                ..Remote::default()
+            },
+            ..State::default()
+        }
+    }
+
+    /// The rule breaks where the sidebar's divider rises to it, and the tee carries the weight of
+    /// the cells beside it: the light rule where the active tab leaves the column light and the
+    /// active tab's own underline where it covers the column.
+    #[test]
+    fn rule_joins_the_sidebar_divider_in_the_weight_the_column_carries() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        for (tab, light, tee) in [(Tab::Activity, 29, "┬"), (Tab::Inbox, 20, "┯")] {
+            let state = with_sidebar(tab);
+            let mut terminal =
+                Terminal::new(TestBackend::new(140, 1)).expect("the test terminal opens");
+            terminal
+                .draw(|frame| draw(frame, frame.area(), &state, &look))
+                .expect("the frame draws");
+            let buffer = terminal.backend().buffer();
+            assert_eq!(buffer[(30, 0)].symbol(), tee, "on {tab:?}");
+            assert_eq!(buffer[(30, 0)].fg, buffer[(light, 0)].fg, "on {tab:?}");
+            assert_eq!(
+                buffer[(30, 0)].modifier,
+                buffer[(light, 0)].modifier,
+                "on {tab:?}"
+            );
+        }
     }
 }

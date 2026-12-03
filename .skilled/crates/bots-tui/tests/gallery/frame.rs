@@ -2,8 +2,8 @@
 // MODULE: Frame Gallery Entries
 // ───────────────────────────────────────────────────────────────────
 
-//! The bands and frames around a pane: `header`, `tab_bar`, `rule`, `too_small`, `pane_frame`,
-//! `pane_title`, `banner`, `status_line` and `footer_keys`.
+//! The bands and frames around a pane: `header`, `tab_bar`, `rule`, `sidebar`, `too_small`,
+//! `pane_frame`, `pane_title`, `banner`, `status_line` and `footer_keys`.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -16,7 +16,7 @@ use ratatui::Frame;
 
 use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
 use bots_tui::components::pane_title::{chat_title, filtered_title, stale_title};
-use bots_tui::components::{banner, footer_keys, header, rule, status_line, too_small};
+use bots_tui::components::{banner, footer_keys, header, rule, sidebar, status_line, too_small};
 use bots_tui::keys::ExitKey;
 use bots_tui::layout::pane::PaneKind;
 use bots_tui::model::{InboxItem, ItemState, ListenerRow};
@@ -97,6 +97,35 @@ pub fn entries() -> Vec<Entry> {
         ),
         entry("rule", "under the last tab", 24, 1, |frame, area, look| {
             rule::draw(frame, area, &counts_on(Tab::Chat), look)
+        }),
+        // The column of bots breaks the rule where its divider rises to it, so the tee is drawn in
+        // the weight the cells beside it already carry: the light rule where the active tab leaves
+        // that column light, and the tab's own underline where it covers the column. The state is a
+        // whole 140x40 frame, because the column arrives at a width and never below it.
+        entry(
+            "rule",
+            "over the bots divider",
+            140,
+            1,
+            |frame, area, look| rule::draw(frame, area, &sidebar_state(Tab::Activity), look),
+        ),
+        entry(
+            "rule",
+            "under the tab over the bots divider",
+            140,
+            1,
+            |frame, area, look| rule::draw(frame, area, &sidebar_state(Tab::Inbox), look),
+        ),
+        // The column draws its own rectangle, which is the one the shell hands it beside the pane.
+        entry("sidebar", "four bots", 29, 35, |frame, area, look| {
+            let lines = sidebar::sidebar_lines(
+                &sidebar_state(Tab::Activity),
+                look,
+                Some("hello"),
+                usize::from(area.width),
+                usize::from(area.height),
+            );
+            frame.render_widget(Paragraph::new(lines), area);
         }),
         entry("too_small", "one", 23, 1, too_small::draw),
         entry("pane_frame", "narrow", 80, 10, |frame, area, look| {
@@ -339,6 +368,15 @@ fn state_on(tab: Tab) -> State {
 fn counts_on(tab: Tab) -> State {
     let mut state = state_on(tab);
     pane_support::land(&mut state, Payload::Inbox(inbox_fixture()));
+    state
+}
+
+/// A state on one tab at a whole 140x40 frame whose status read names the fixture's four bots and
+/// whose inbox read holds the fixture's open items, so the column of bots is drawn beside the pane
+/// and the Inbox tab carries a count that widens its underline over the divider.
+fn sidebar_state(tab: Tab) -> State {
+    let mut state = pane_support::base(140, 40, tab);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
     state
 }
 

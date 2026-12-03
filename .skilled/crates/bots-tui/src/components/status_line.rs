@@ -164,11 +164,16 @@ fn spans(parts: &[(String, Style)]) -> Line<'static> {
 /// The working text at the left margin and the notice at the right one.
 ///
 /// The count gives way first, because the notice names an item waiting on the reader while the
-/// count only says what the last poll saw.
+/// count only says what the last poll saw. Beside the bots sidebar the row keeps no notice at all,
+/// because the sidebar and the Inbox tab's own count already name what waits, and the row's few
+/// columns are better spent on the count.
 fn activity_parts(state: &State, look: &Look, width: usize) -> Vec<(String, Style)> {
     let working = working_text(state, look);
     let working_width = working.as_deref().map(UnicodeWidthStr::width).unwrap_or(0);
-    let notice = banner::notice(state, look, width);
+    let notice = match state.sidebar() {
+        true => None,
+        false => banner::notice(state, look, width),
+    };
     let notice_width = notice.as_deref().map(parts_width).unwrap_or(0);
     let style = look.role(|roles| roles.status);
     match (working, notice) {
@@ -248,7 +253,9 @@ pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
 mod tests {
     use super::*;
     use crate::keys::ExitKey;
-    use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, RunState};
+    use crate::model::{
+        ActivityGroup, ActivityRow, InboxItem, ItemState, RunState, StatusPayload, StatusRow,
+    };
     use crate::state::{ExitHint, ItemId, Overlay, Phase, Remote, Size, Source, StatusLine, Tab};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
@@ -477,6 +484,20 @@ mod tests {
         );
     }
 
+    /// A status read that names one bot, which is what puts the bots sidebar on the screen.
+    fn status_with_a_bot() -> Remote<StatusPayload> {
+        Remote {
+            rows: StatusPayload {
+                rows: vec![StatusRow {
+                    kind: "bot".to_string(),
+                    ..StatusRow::default()
+                }],
+                ..StatusPayload::default()
+            },
+            ..Remote::default()
+        }
+    }
+
     /// A read two minutes old names its age, and the notice keeps the right margin.
     #[test]
     fn an_old_read_names_its_age() {
@@ -545,6 +566,31 @@ mod tests {
         assert_eq!(
             status_row(&state, whole.len() + 2, &look()),
             format!("{mark} {line}")
+        );
+    }
+
+    /// Beside the bots sidebar the row keeps no needs-you notice, because the column of bots and
+    /// the Inbox tab's own count already name what waits, and every other part of the row stays.
+    #[test]
+    fn the_sidebar_hides_the_notice() {
+        let mut state = with_open(state_read(vec![working("hello")], 0), 2);
+        state.size = Size {
+            cols: 140,
+            rows: 40,
+        };
+        state.status = status_with_a_bot();
+        assert_eq!(
+            row_of(140, &state, None).trim_end(),
+            " 1 working \u{b7} read 0s ago"
+        );
+
+        // One column below the sidebar width the row keeps the notice, so the column of bots and
+        // not the row's own room is what takes it away.
+        state.size.cols = 131;
+        assert!(
+            row_of(131, &state, None).contains("2 need you"),
+            "{}",
+            row_of(131, &state, None)
         );
     }
 }

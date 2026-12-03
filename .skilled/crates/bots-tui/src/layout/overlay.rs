@@ -12,7 +12,7 @@
 use ratatui::layout::Rect;
 use unicode_width::UnicodeWidthStr;
 
-use crate::layout::frame::bands;
+use crate::layout::frame::body_rect;
 use crate::model::{parse_utc, InboxItem, ItemState};
 use crate::state::{wrap, Overlay, Phase, State};
 use crate::style::metrics::{
@@ -122,7 +122,8 @@ pub fn answer_value(buffer: &str, caret: usize, width: usize) -> (String, usize)
 
 /// The panel's inner width and its view height for the state's current terminal size.
 pub fn view_size(state: &State) -> (usize, usize) {
-    let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
+    // The panel draws in the main pane, so it is measured there and not across a sidebar.
+    let body = body_rect(state);
     let rect = overlay_rect(body);
     (
         usize::from(rect.width.saturating_sub(2 + 2 * PANEL_PADDING)),

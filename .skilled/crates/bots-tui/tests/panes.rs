@@ -536,14 +536,23 @@ fn vr_03_top_bar_marks_the_active_tab_with_glyphs_alone() {
         let light = usize::from(start).saturating_sub(1);
         let heavy = usize::from(label) + 2;
         let tail = usize::from(cols).saturating_sub(light + heavy);
+        let mut rule = format!(
+            "{}{}{}",
+            "\u{2500}".repeat(light),
+            "\u{2501}".repeat(heavy),
+            "\u{2500}".repeat(tail)
+        );
+        // From 132 columns the column of bots meets the rule at its divider, past this underline.
+        if cols >= 132 {
+            rule = rule
+                .chars()
+                .enumerate()
+                .map(|(at, glyph)| if at == 30 { '\u{252c}' } else { glyph })
+                .collect();
+        }
         assert_eq!(
             row_at(&cells, 1, cols),
-            format!(
-                "{}{}{}",
-                "\u{2500}".repeat(light),
-                "\u{2501}".repeat(heavy),
-                "\u{2500}".repeat(tail)
-            ),
+            rule,
             "the rule under the tab at {cols}x{rows}"
         );
 

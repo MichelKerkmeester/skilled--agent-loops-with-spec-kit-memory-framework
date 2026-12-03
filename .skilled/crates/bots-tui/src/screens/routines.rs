@@ -60,7 +60,7 @@ pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
     );
     // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && routines.is_empty();
-    match state.routines.pane_state() {
+    let body = match state.routines.pane_state() {
         PaneState::Loading => loading_body(look, area, &pane),
         PaneState::Error => error_body(look, area, &pane, state.routines.error.as_deref()),
         PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
@@ -69,7 +69,16 @@ pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
         PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
         PaneState::Stale if routines.is_empty() => routines_empty_body(look, area, &stale),
         PaneState::Stale => routines_body(state, look, area, Some(&stale)),
+    };
+    // A page beside the bots sidebar starts at the pane's own first column, because the divider in
+    // front of it is the margin a page keeps at its sides.
+    if state.sidebar() && body.kind == PaneKind::Page {
+        return Body {
+            kind: PaneKind::SidebarPage,
+            ..body
+        };
     }
+    body
 }
 
 /// Builds the routines pane's visible lines and its detail column.
@@ -77,7 +86,12 @@ pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
 /// A body that names itself nowhere else carries the count as the list's first line, so the
 /// caption scrolls with the list it heads.
 fn routines_body(state: &State, look: &Look, area: Rect, title: Option<&str>) -> Body {
-    let g = geometry(area, PaneKind::List);
+    let kind = if state.sidebar() {
+        PaneKind::SidebarList
+    } else {
+        PaneKind::List
+    };
+    let g = geometry(area, kind);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let routines = &state.routines.rows;
     let selected = state.routines_view.selected.as_ref();
@@ -169,7 +183,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, title: Option<&str>) ->
         }),
         lines,
         detail,
-        kind: PaneKind::List,
+        kind,
     }
 }
 

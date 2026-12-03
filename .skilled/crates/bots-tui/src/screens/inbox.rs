@@ -238,7 +238,7 @@ pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
     );
     // A filter that keeps no item says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && items.is_empty();
-    match state.inbox.pane_state() {
+    let body = match state.inbox.pane_state() {
         PaneState::Loading => loading_body(look, area, &pane),
         PaneState::Error => error_body(look, area, &pane, state.inbox.error.as_deref()),
         PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
@@ -247,12 +247,26 @@ pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
         PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
         PaneState::Stale if items.is_empty() => inbox_empty_body(look, area, &stale),
         PaneState::Stale => inbox_body(state, look, area, Header::Title(&stale), filter),
+    };
+    // A page beside the bots sidebar starts at the pane's own first column, because the divider in
+    // front of it is the margin a page keeps at its sides.
+    if state.sidebar() && body.kind == PaneKind::Page {
+        return Body {
+            kind: PaneKind::SidebarPage,
+            ..body
+        };
     }
+    body
 }
 
 /// Builds the inbox pane's grouped item lines and its detail column under the given header.
 fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &str) -> Body {
-    let g = geometry(area, PaneKind::List);
+    let kind = if state.sidebar() {
+        PaneKind::SidebarList
+    } else {
+        PaneKind::List
+    };
+    let g = geometry(area, kind);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let meta = look.role(|roles| roles.row_meta);
     let listing = Listing::of(state, &state.inbox.rows);
@@ -390,6 +404,6 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         title,
         lines,
         detail,
-        kind: PaneKind::List,
+        kind,
     }
 }

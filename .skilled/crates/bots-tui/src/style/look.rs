@@ -311,6 +311,12 @@ pub struct Glyphs {
     pub ellipsis: Glyph,
     /// The rule under the active tab, which sets the tab apart from its neighbours.
     pub tab_underline: Glyph,
+    /// The mark beside the bot the main pane draws, in the column's first cell.
+    pub bot_mark: Glyph,
+    /// The sidebar divider meeting the rule above the body.
+    pub divider_tee: Glyph,
+    /// The sidebar divider meeting the underline of the active tab.
+    pub underline_tee: Glyph,
 }
 
 /// The border a panel draws.

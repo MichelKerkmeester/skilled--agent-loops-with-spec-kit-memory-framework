@@ -50,6 +50,8 @@ pub mod routine_row;
 pub mod rule;
 /// The markers naming the messages a scrolled transcript hides above and below.
 pub mod scroll_marker;
+/// The bots sidebar: its count, the tile, the name and the newest line of each bot.
+pub mod sidebar;
 /// The status row above the key lines.
 pub mod status_line;
 /// The marker glyph a run state draws and the colour it draws in.

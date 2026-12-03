@@ -1,0 +1,809 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Bots Sidebar
+// ───────────────────────────────────────────────────────────────────
+
+//! The bots column beside the panes: how many bots there are, then the tile, the name and the
+//! newest line of each one, with the mark that names the bot the main pane draws.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
+use ratatui::text::{Line, Span};
+use unicode_width::UnicodeWidthStr;
+
+use crate::components::clip_spans;
+use crate::components::status_mark::{marker, state_color};
+use crate::model::{parse_utc, InboxItem, ItemState, RunState, StatusLastRun, StatusRow};
+use crate::state::State;
+use crate::style::look::Look;
+use crate::text::age::age;
+use crate::text::printable;
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The age of the last good Activity read past which its working rows describe the last poll
+/// rather than the screen, so no bot is said to be working from it.
+const FRESH_MS: i64 = 30_000;
+
+/// The columns the mark at the left of every bot line takes.
+const MARK_COLUMNS: usize = 1;
+
+/// The columns the tile takes: one letter between two blanks, or between a bracket and the letter,
+/// so a name starts in the same place with a band behind the letter and with no colour.
+const TILE_COLUMNS: usize = 3;
+
+/// The columns before a bot's name and before the words of its second line: the mark, the tile and
+/// the space after it.
+const TEXT_COLUMNS: usize = MARK_COLUMNS + TILE_COLUMNS + 1;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// What one bot's second line says, by the first rule that holds for it.
+enum News {
+    /// Items wait on an answer, with the words the line draws and the age of the newest item.
+    NeedsYou {
+        /// The question of the one item, or the count of the items beyond it.
+        text: String,
+        /// The age of the newest item, which the first line carries at its right edge.
+        age: String,
+    },
+    /// A working row in a fresh Activity read.
+    Working,
+    /// A status word the last run does not already explain.
+    Word(String),
+    /// No run has been recorded.
+    NoRun,
+    /// The last run failed, with the age of the run that failed.
+    Failed(String),
+    /// The last run ended, with the age of that run.
+    Ended(String),
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// Every bot row of the status payload, in payload order, which is the order the column draws.
+fn bot_rows(state: &State) -> Vec<&StatusRow> {
+    state
+        .status
+        .rows
+        .rows
+        .iter()
+        .filter(|row| row.kind == "bot")
+        .collect()
+}
+
+/// The open items of one bot, in payload order.
+fn open_items<'a>(state: &'a State, bot: &str) -> Vec<&'a InboxItem> {
+    state
+        .inbox
+        .rows
+        .iter()
+        .filter(|item| item.state == ItemState::Open && item.bot_id == bot)
+        .collect()
+}
+
+/// Whether the last good Activity read holds a working row for this bot, while that read is fresh
+/// enough to describe the screen rather than the poll before it.
+fn working(state: &State, bot: &str) -> bool {
+    let Some(at) = state.activity.last_ok_at else {
+        return false;
+    };
+    if state.now - at >= FRESH_MS {
+        return false;
+    }
+    state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter())
+        .any(|row| row.bot_id == bot && row.state == RunState::Working)
+}
+
+/// The status word of a bot row when it says something the last run does not, which is every word
+/// but the healthy ones and the ones a run line already reads.
+fn status_word(row: &StatusRow) -> Option<String> {
+    let word = row.state.as_str();
+    if word.is_empty() || matches!(word, "ok" | "held" | "never-run" | "completed") {
+        return None;
+    }
+    Some(printable(word))
+}
+
+/// Whether a last run failed, by the class its exit carries.
+///
+/// A parked run carries the operator class and waits on an answer, so it has not failed. Every
+/// other operator exit has, and the four automatic classes always have.
+fn failed(run: &StatusLastRun) -> bool {
+    match run.exit_class.as_deref() {
+        Some("author" | "environment" | "hub" | "budget") => true,
+        Some("operator") => run.exit_reason.as_deref() != Some("awaiting-decision"),
+        _ => false,
+    }
+}
+
+/// What one bot's second line says, by the first rule that holds: its open items, a working row in
+/// a fresh Activity read, a status word of its own, and then what its last run did.
+fn news(state: &State, row: &StatusRow) -> News {
+    let open = open_items(state, &row.bot_id);
+    if let Some(first) = open.first().copied() {
+        let newest = open
+            .iter()
+            .copied()
+            .max_by_key(|item| parse_utc(&item.at).unwrap_or(i64::MIN))
+            .unwrap_or(first);
+        let text = if open.len() == 1 {
+            printable(&first.question)
+        } else {
+            format!("{} need you", open.len())
+        };
+        return News::NeedsYou {
+            text,
+            age: age(state.now, &newest.at),
+        };
+    }
+    if working(state, &row.bot_id) {
+        return News::Working;
+    }
+    if let Some(word) = status_word(row) {
+        return News::Word(word);
+    }
+    let Some(run) = row.last_run.as_ref() else {
+        return News::NoRun;
+    };
+    // A run the payload names no dispatch time for reads the question mark every instant the age
+    // formatter cannot parse reads, so the line still says what the run did.
+    let age = age(state.now, run.dispatched_at.as_deref().unwrap_or_default());
+    if failed(run) {
+        News::Failed(age)
+    } else {
+        News::Ended(age)
+    }
+}
+
+/// The first column of every line of one bot: its mark while the main pane draws that bot, so the
+/// reader sees which bot the body belongs to, and a blank for every other bot.
+fn mark(look: &Look, marked: bool) -> Span<'static> {
+    if marked {
+        Span::styled(
+            look.glyph(|glyphs| glyphs.bot_mark),
+            look.role(|roles| roles.tab_underline),
+        )
+    } else {
+        Span::raw(" ")
+    }
+}
+
+/// The tile a bot is named by: its first letter on the tier's band, or the same letter in brackets
+/// where the tier holds no band, so the letter stands apart with no colour to spend on it.
+fn tile(look: &Look, row: &StatusRow) -> Span<'static> {
+    let letter = printable(&row.bot_id)
+        .chars()
+        .next()
+        .and_then(|first| first.to_uppercase().next())
+        .unwrap_or(' ');
+    if look.filled(|roles| roles.tile) {
+        return Span::styled(format!(" {letter} "), look.role(|roles| roles.tile));
+    }
+    // The bracket has no band to carry the letter, so the row's ink takes the sheet's one weight
+    // for text the screen points at, and the letter reads apart without a colour.
+    let weight = look.role(|roles| roles.row_selected);
+    Span::styled(
+        format!("[{letter}]"),
+        look.role(|roles| roles.row).patch(weight),
+    )
+}
+
+/// A bot's first line: the mark, the tile, the name and, while the newest line speaks about now,
+/// the age of what it says at the column's right edge.
+fn first_line(
+    look: &Look,
+    row: &StatusRow,
+    news: &News,
+    marked: bool,
+    width: usize,
+) -> Line<'static> {
+    let meta = look.role(|roles| roles.row_meta);
+    let name = printable(&row.bot_id);
+    let mut spans = vec![
+        mark(look, marked),
+        tile(look, row),
+        Span::raw(" "),
+        Span::styled(name.clone(), look.role(|roles| roles.row)),
+    ];
+    let age = match news {
+        News::NeedsYou { age, .. } => Some(age.as_str()),
+        News::Working => Some("now"),
+        _ => None,
+    };
+    if let Some(age) = age {
+        // One blank is kept at least, so the age never runs into the name it belongs to and a cut
+        // line shows a gap rather than one word made of two.
+        let used =
+            TEXT_COLUMNS + UnicodeWidthStr::width(name.as_str()) + UnicodeWidthStr::width(age);
+        let gap = width.saturating_sub(used).max(1);
+        spans.push(Span::styled(format!("{}{age}", " ".repeat(gap)), meta));
+    }
+    clip_spans(spans, width, look.glyph(|glyphs| glyphs.ellipsis))
+}
+
+/// A bot's second line: the mark, then the glyph of what the line says in its own state colour and
+/// the words in the quiet ink, so a state reads with no colour as well as with it.
+fn second_line(look: &Look, news: &News, marked: bool, width: usize) -> Line<'static> {
+    let meta = look.role(|roles| roles.row_meta);
+    let (state, text) = match news {
+        News::NeedsYou { text, .. } => (Some(RunState::NeedsYou), text.clone()),
+        News::Working => (Some(RunState::Working), "Working".to_string()),
+        News::Failed(age) => (Some(RunState::Failed), format!("Run failed {age}")),
+        News::Word(word) => (None, word.clone()),
+        News::NoRun => (None, "No run yet".to_string()),
+        News::Ended(age) => (None, format!("Run ended {age}")),
+    };
+    let mut spans = vec![
+        mark(look, marked),
+        Span::raw(" ".repeat(TEXT_COLUMNS - MARK_COLUMNS)),
+    ];
+    if let Some(state) = state {
+        spans.push(Span::styled(
+            marker(&state, look),
+            state_color(look, &state),
+        ));
+        spans.push(Span::raw(" "));
+    }
+    spans.push(Span::styled(text, meta));
+    clip_spans(spans, width, look.glyph(|glyphs| glyphs.ellipsis))
+}
+
+/// The whole sidebar column: the count of bots, then each bot's two lines and a blank, each cut to
+/// the width the column is given.
+///
+/// `shown` names the bot the main pane draws, which the mark in the first column marks. A region
+/// tall enough holds two lines and a blank for every bot, a shorter one holds a line for each, and
+/// one too short even for that holds a line for each bot that fits and then the count of the bots
+/// it could not draw.
+pub fn sidebar_lines(
+    state: &State,
+    look: &Look,
+    shown: Option<&str>,
+    width: usize,
+    rows: usize,
+) -> Vec<Line<'static>> {
+    let bots = bot_rows(state);
+    if bots.is_empty() {
+        return Vec::new();
+    }
+    let meta = look.role(|roles| roles.row_meta);
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let mut lines = vec![
+        clip_spans(
+            vec![
+                Span::raw(" "),
+                Span::styled(format!("Bots {}", bots.len()), meta),
+            ],
+            width,
+            ellipsis,
+        ),
+        Line::default(),
+    ];
+    let news: Vec<News> = bots.iter().map(|row| news(state, row)).collect();
+    // The blank under the last bot is a separation and not a line, so a region that is one row
+    // short of the whole column keeps the two-line form and gives up only that blank.
+    let whole = 2 + 3 * bots.len() - 1;
+    if whole <= rows {
+        for (row, news) in bots.iter().zip(news.iter()) {
+            let marked = shown == Some(row.bot_id.as_str());
+            lines.push(first_line(look, row, news, marked, width));
+            lines.push(second_line(look, news, marked, width));
+            lines.push(Line::default());
+        }
+    } else if 2 + bots.len() <= rows {
+        for (row, news) in bots.iter().zip(news.iter()) {
+            let marked = shown == Some(row.bot_id.as_str());
+            lines.push(first_line(look, row, news, marked, width));
+        }
+    } else {
+        // The count of the bots the column hides takes a line of its own, so the bots drawn are the
+        // ones the rows above it hold, and a region with no room for a single bot still says how
+        // many it could not draw rather than showing the count alone.
+        let drawn = bots.len().min(rows.saturating_sub(3));
+        for (row, news) in bots.iter().zip(news.iter()).take(drawn) {
+            let marked = shown == Some(row.bot_id.as_str());
+            lines.push(first_line(look, row, news, marked, width));
+        }
+        let more = bots.len() - drawn;
+        lines.push(clip_spans(
+            vec![Span::styled(
+                format!("{}{more} more", " ".repeat(TEXT_COLUMNS)),
+                meta,
+            )],
+            width,
+            ellipsis,
+        ));
+    }
+    lines.truncate(rows);
+    lines
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use unicode_width::UnicodeWidthStr;
+
+    use crate::model::{ActivityGroup, ActivityPayload, ActivityRow, InboxPayload, StatusPayload};
+    use crate::state::{EpochMs, Remote};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The mark of the bot the main pane draws, written as an escape so this file holds no byte
+    /// above ASCII.
+    const MARK: &str = "\u{258c}";
+
+    /// The glyph of an item waiting on an answer.
+    const NEEDS_YOU: &str = "\u{25cf}";
+
+    /// The glyph of a bot at work.
+    const WORKING: &str = "\u{25d1}";
+
+    /// The instant the mockups are drawn at, so a case reads the age the design shows.
+    fn mockup_now() -> EpochMs {
+        parse_utc("2026-12-02T21:20:00.000Z").expect("the case writes a parseable instant")
+    }
+
+    /// A look over the sheet at one tier, in the drawing mode the case reads.
+    fn look_at(tier: Tier, ascii: bool) -> Look {
+        Look::new(&SHEET, tier, false, ascii)
+    }
+
+    /// A status payload from the fixtures the mockups were drawn from.
+    fn status_fixture() -> StatusPayload {
+        serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/payloads/status.json"
+        )))
+        .expect("the status fixture parses")
+    }
+
+    /// An inbox payload from the fixtures the mockups were drawn from.
+    fn inbox_fixture() -> InboxPayload {
+        serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/payloads/inbox.json"
+        )))
+        .expect("the inbox fixture parses")
+    }
+
+    /// An activity payload from the fixtures the mockups were drawn from.
+    fn activity_fixture() -> ActivityPayload {
+        serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/payloads/activity.json"
+        )))
+        .expect("the activity fixture parses")
+    }
+
+    /// The state the mockups were drawn from: the three payload fixtures at the mockups' clock, with
+    /// an Activity read that landed then.
+    fn mockup_state() -> State {
+        let now = mockup_now();
+        State {
+            now,
+            status: Remote {
+                rows: status_fixture(),
+                last_ok_at: Some(now),
+                ..Remote::default()
+            },
+            inbox: Remote {
+                rows: inbox_fixture().items,
+                last_ok_at: Some(now),
+                ..Remote::default()
+            },
+            activity: Remote {
+                rows: activity_fixture().groups,
+                last_ok_at: Some(now),
+                ..Remote::default()
+            },
+            ..State::default()
+        }
+    }
+
+    /// The lines as the cells the column fills, padded to its width so a right-aligned age lands
+    /// where the frame draws it.
+    fn drawn(lines: &[Line<'static>], width: usize) -> Vec<String> {
+        lines
+            .iter()
+            .map(|line| {
+                let text: String = line
+                    .spans
+                    .iter()
+                    .map(|span| span.content.as_ref())
+                    .collect();
+                let pad = width.saturating_sub(UnicodeWidthStr::width(text.as_str()));
+                format!("{text}{}", " ".repeat(pad))
+            })
+            .collect()
+    }
+
+    /// The two lines one bot draws, with the count, the blank under it and the trailing blanks
+    /// dropped.
+    fn bot_lines(state: &State, look: &Look) -> (String, String) {
+        let column = drawn(&sidebar_lines(state, look, None, 29, 40), 29);
+        (
+            column[2].trim_end().to_string(),
+            column[3].trim_end().to_string(),
+        )
+    }
+
+    /// One bot row with a state word and the last run a case gives it.
+    fn bot(id: &str, state: &str, last_run: Option<StatusLastRun>) -> StatusRow {
+        StatusRow {
+            kind: "bot".to_string(),
+            bot_id: id.to_string(),
+            state: state.to_string(),
+            last_run,
+            ..StatusRow::default()
+        }
+    }
+
+    /// A last run dispatched seven days before the mockups' clock, with the exit a case names.
+    fn run(exit_class: Option<&str>, exit_reason: Option<&str>) -> StatusLastRun {
+        StatusLastRun {
+            dispatched_at: Some("2026-11-25T20:14:04.000Z".to_string()),
+            exit_reason: exit_reason.map(str::to_string),
+            exit_class: exit_class.map(str::to_string),
+        }
+    }
+
+    /// An open item of one bot, asked at one instant.
+    fn item(bot: &str, question: &str, at: &str) -> InboxItem {
+        InboxItem {
+            bot_id: bot.to_string(),
+            question: question.to_string(),
+            state: ItemState::Open,
+            at: at.to_string(),
+            ..InboxItem::default()
+        }
+    }
+
+    /// A state whose status read lists these rows, with an inbox holding nothing and no Activity
+    /// read yet.
+    fn state_of(rows: Vec<StatusRow>) -> State {
+        let now = mockup_now();
+        State {
+            now,
+            status: Remote {
+                rows: StatusPayload {
+                    rows,
+                    ..StatusPayload::default()
+                },
+                last_ok_at: Some(now),
+                ..Remote::default()
+            },
+            ..State::default()
+        }
+    }
+
+    /// The same state with its inbox holding these items.
+    fn with_open(mut state: State, items: Vec<InboxItem>) -> State {
+        state.inbox = Remote {
+            rows: items,
+            last_ok_at: Some(state.now),
+            ..Remote::default()
+        };
+        state
+    }
+
+    /// The same state with an Activity read that landed this long ago, naming these bots working.
+    fn with_working(mut state: State, age_ms: EpochMs, working: Vec<&str>) -> State {
+        let at = state.now - age_ms;
+        let rows: Vec<ActivityRow> = working
+            .into_iter()
+            .map(|bot| ActivityRow {
+                bot_id: bot.to_string(),
+                state: RunState::Working,
+                ..ActivityRow::default()
+            })
+            .collect();
+        state.activity = Remote {
+            rows: vec![ActivityGroup {
+                id: "working".to_string(),
+                title: "Working".to_string(),
+                rows,
+            }],
+            last_ok_at: Some(at),
+            ..Remote::default()
+        };
+        state
+    }
+
+    /// The four bots of the mockups, read in the two-line form at the width and the height the
+    /// design draws them, are the design's own rows.
+    #[test]
+    fn the_column_holds_the_four_bots_of_the_mockup() {
+        let state = mockup_state();
+        let colours = look_at(Tier::C256, false);
+        let column = drawn(&sidebar_lines(&state, &colours, Some("hello"), 29, 14), 29);
+        assert_eq!(
+            column,
+            vec![
+                " Bots 4                      ".to_string(),
+                "                             ".to_string(),
+                "  A  archive                 ".to_string(),
+                "     Run ended 7d ago        ".to_string(),
+                "                             ".to_string(),
+                "  D  digest            7d ago".to_string(),
+                format!("     {NEEDS_YOU} Which channel?        "),
+                "                             ".to_string(),
+                format!("{MARK} H  hello             7d ago"),
+                format!("{MARK}    {NEEDS_YOU} Ship the release?     "),
+                "                             ".to_string(),
+                "  N  nightly-report       now".to_string(),
+                format!("     {WORKING} Working               "),
+                "                             ".to_string(),
+            ]
+        );
+
+        let plain = look_at(Tier::C16, true);
+        let column = drawn(&sidebar_lines(&state, &plain, Some("hello"), 29, 14), 29);
+        assert_eq!(
+            column,
+            vec![
+                " Bots 4                      ".to_string(),
+                "                             ".to_string(),
+                " [A] archive                 ".to_string(),
+                "     Run ended 7d ago        ".to_string(),
+                "                             ".to_string(),
+                " [D] digest            7d ago".to_string(),
+                "     ! Which channel?        ".to_string(),
+                "                             ".to_string(),
+                "|[H] hello             7d ago".to_string(),
+                "|    ! Ship the release?     ".to_string(),
+                "                             ".to_string(),
+                " [N] nightly-report       now".to_string(),
+                "     * Working               ".to_string(),
+                "                             ".to_string(),
+            ]
+        );
+    }
+
+    /// The mark stands beside the bot the main pane draws and beside that bot alone, in the sheet's
+    /// mark role.
+    #[test]
+    fn the_mark_names_the_bot_the_pane_draws() {
+        let state = mockup_state();
+        let look = look_at(Tier::C256, false);
+        let lines = sidebar_lines(&state, &look, Some("hello"), 29, 14);
+        assert_eq!(lines[2].spans[0].content.as_ref(), " ");
+        assert_eq!(lines[8].spans[0].content.as_ref(), MARK);
+        assert_eq!(lines[9].spans[0].content.as_ref(), MARK);
+        assert_eq!(
+            lines[8].spans[0].style,
+            look.role(|roles| roles.tab_underline)
+        );
+        assert_eq!(lines[2].spans[1].style, look.role(|roles| roles.tile));
+        assert_eq!(
+            lines[9].spans[2].style,
+            look.role(|roles| roles.mark_needs_you)
+        );
+
+        let unmarked = sidebar_lines(&state, &look, None, 29, 14);
+        assert!(unmarked.iter().all(|line| {
+            line.spans
+                .first()
+                .is_none_or(|span| span.content.as_ref() != MARK)
+        }));
+    }
+
+    /// The first rule: an open item draws its question, more than one draws their count, and the
+    /// first line carries the age of the newest of them.
+    #[test]
+    fn an_open_item_takes_the_second_line() {
+        let look = look_at(Tier::C16, true);
+        let one = with_open(
+            state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
+            vec![item(
+                "hello",
+                "Ship the release?",
+                "2026-11-25T21:12:04.000Z",
+            )],
+        );
+        let (first, second) = bot_lines(&one, &look);
+        assert_eq!(first, " [H] hello             7d ago");
+        assert_eq!(second, "     ! Ship the release?");
+
+        let two = with_open(
+            state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
+            vec![
+                item("hello", "Ship the release?", "2026-11-25T21:12:04.000Z"),
+                item("hello", "Which branch?", "2026-11-26T21:20:00.000Z"),
+            ],
+        );
+        let (first, second) = bot_lines(&two, &look);
+        assert_eq!(first, " [H] hello             6d ago");
+        assert_eq!(second, "     ! 2 need you");
+
+        // The item outranks a working row, because an answer is the reader's move and the read is
+        // only news.
+        let both = with_working(two, 0, vec!["hello"]);
+        let (_, second) = bot_lines(&both, &look);
+        assert_eq!(second, "     ! 2 need you");
+    }
+
+    /// The second rule: a working row draws its glyph while the Activity read is under half a
+    /// minute old, and the first line ends with the word the row speaks about now.
+    #[test]
+    fn a_working_row_counts_only_a_fresh_read() {
+        let look = look_at(Tier::C16, true);
+        let fresh = with_working(
+            state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
+            29_000,
+            vec!["hello"],
+        );
+        let (first, second) = bot_lines(&fresh, &look);
+        assert_eq!(first, " [H] hello                now");
+        assert_eq!(second, "     * Working");
+
+        let stale = with_working(
+            state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
+            31_000,
+            vec!["hello"],
+        );
+        let (first, second) = bot_lines(&stale, &look);
+        assert_eq!(first, " [H] hello");
+        assert_eq!(second, "     Run ended 7d ago");
+        assert!(!second.contains('*'), "the stale read marks no bot at work");
+        assert!(!second.contains("Working"), "the stale read names no work");
+
+        // A working row of another bot says nothing about this one.
+        let other = with_working(
+            state_of(vec![bot("hello", "ok", Some(run(None, None)))]),
+            0,
+            vec!["digest"],
+        );
+        let (_, second) = bot_lines(&other, &look);
+        assert_eq!(second, "     Run ended 7d ago");
+    }
+
+    /// The third rule: a status word of its own, which no run line already reads, is drawn alone and
+    /// leaves the first line without an age.
+    #[test]
+    fn a_status_word_of_its_own_takes_the_second_line() {
+        let look = look_at(Tier::C16, true);
+        for word in ["missing", "blocked", "reinstall-required"] {
+            let state = state_of(vec![bot("hello", word, Some(run(None, None)))]);
+            let (first, second) = bot_lines(&state, &look);
+            assert_eq!(first, " [H] hello", "the first line for {word}");
+            assert_eq!(second, format!("     {word}"));
+        }
+
+        // The four words that say nothing beyond the last run leave the line to the run.
+        for word in ["ok", "held", "never-run", "completed"] {
+            let state = state_of(vec![bot("hello", word, Some(run(None, None)))]);
+            let (_, second) = bot_lines(&state, &look);
+            assert_eq!(
+                second, "     Run ended 7d ago",
+                "the second line for {word}"
+            );
+        }
+    }
+
+    /// The fourth rule: a bot that has recorded no run says so.
+    #[test]
+    fn a_bot_with_no_run_says_so() {
+        let look = look_at(Tier::C16, true);
+        let state = state_of(vec![bot("hello", "ok", None)]);
+        let (first, second) = bot_lines(&state, &look);
+        assert_eq!(first, " [H] hello");
+        assert_eq!(second, "     No run yet");
+    }
+
+    /// The fifth rule: a failed run names its age, for each class that fails without being asked and
+    /// for an operator exit that is not a parked run.
+    #[test]
+    fn a_failed_run_names_its_age() {
+        let look = look_at(Tier::C16, true);
+        for (class, reason) in [
+            (Some("author"), Some("denied")),
+            (Some("environment"), Some("error")),
+            (Some("hub"), None),
+            (Some("budget"), None),
+            (Some("operator"), Some("declined")),
+            (Some("operator"), None),
+        ] {
+            let state = state_of(vec![bot("hello", "ok", Some(run(class, reason)))]);
+            let (first, second) = bot_lines(&state, &look);
+            assert_eq!(first, " [H] hello", "the first line for {class:?}");
+            assert_eq!(
+                second, "     x Run failed 7d ago",
+                "the second line for {class:?} and {reason:?}"
+            );
+        }
+
+        let state = state_of(vec![bot("hello", "ok", Some(run(Some("author"), None)))]);
+        let lines = sidebar_lines(&state, &look, None, 29, 40);
+        assert_eq!(
+            lines[3].spans[2].style,
+            look.role(|roles| roles.mark_failed)
+        );
+        assert_eq!(lines[3].spans[4].style, look.role(|roles| roles.row_meta));
+    }
+
+    /// The sixth rule: a run that ended reads in the past with its age, for a parked run whose ask
+    /// was answered and for a run the payload gives no class.
+    #[test]
+    fn a_run_that_ended_names_its_age() {
+        let look = look_at(Tier::C16, true);
+        for (class, reason) in [
+            (Some("operator"), Some("awaiting-decision")),
+            (None, Some("disabled")),
+            (None, None),
+        ] {
+            let state = state_of(vec![bot("hello", "ok", Some(run(class, reason)))]);
+            let (first, second) = bot_lines(&state, &look);
+            assert_eq!(first, " [H] hello", "the first line for {class:?}");
+            assert_eq!(second, "     Run ended 7d ago");
+        }
+    }
+
+    /// A region too short for two lines a bot keeps every bot, on its first line alone and with no
+    /// blank between them.
+    #[test]
+    fn a_crowded_column_draws_one_line_per_bot() {
+        let look = look_at(Tier::C16, true);
+        let state = state_of(vec![
+            bot("archive", "ok", Some(run(None, Some("disabled")))),
+            bot("digest", "ok", Some(run(None, Some("disabled")))),
+            bot("hello", "ok", Some(run(None, Some("disabled")))),
+            bot("nightly-report", "ok", Some(run(None, Some("disabled")))),
+        ]);
+        // Four bots in two lines need fourteen, and ten hold one line for each below the count.
+        let column = drawn(&sidebar_lines(&state, &look, None, 29, 10), 29);
+        assert_eq!(
+            column,
+            vec![
+                " Bots 4                      ".to_string(),
+                "                             ".to_string(),
+                " [A] archive                 ".to_string(),
+                " [D] digest                  ".to_string(),
+                " [H] hello                   ".to_string(),
+                " [N] nightly-report          ".to_string(),
+            ]
+        );
+    }
+
+    /// A region too short even for one line a bot draws the bots that fit and counts the rest.
+    #[test]
+    fn a_column_that_still_overflows_counts_the_bots_it_hides() {
+        let look = look_at(Tier::C16, true);
+        let state = state_of(vec![
+            bot("archive", "ok", Some(run(None, Some("disabled")))),
+            bot("digest", "ok", Some(run(None, Some("disabled")))),
+            bot("hello", "ok", Some(run(None, Some("disabled")))),
+            bot("nightly-report", "ok", Some(run(None, Some("disabled")))),
+        ]);
+        // Five rows hold the count, the blank under it, one blank for the count of the hidden bots
+        // and two bots.
+        let column = drawn(&sidebar_lines(&state, &look, None, 29, 5), 29);
+        assert_eq!(column.len(), 5);
+        assert_eq!(column[3], " [D] digest                  ");
+        assert_eq!(column[4], "     2 more                  ");
+    }
+
+    /// A status read that names no bot draws no column at all, so the frame keeps the rows.
+    #[test]
+    fn no_bots_draw_no_lines() {
+        let look = look_at(Tier::C16, true);
+        let state = state_of(Vec::new());
+        assert!(sidebar_lines(&state, &look, None, 29, 40).is_empty());
+    }
+}

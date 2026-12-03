@@ -153,7 +153,7 @@ pub fn activity_pane(state: &State, look: &Look, area: Rect) -> Body {
     );
     // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && rows == 0;
-    match state.activity.pane_state() {
+    let body = match state.activity.pane_state() {
         PaneState::Loading => loading_body(look, area, &pane),
         PaneState::Error => error_body(look, area, &pane, state.activity.error.as_deref()),
         PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
@@ -168,7 +168,16 @@ pub fn activity_pane(state: &State, look: &Look, area: Rect) -> Body {
         PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
         PaneState::Stale if rows == 0 => activity_empty_body(look, area, &stale),
         PaneState::Stale => activity_body(state, look, area, Header::Title(stale), &kept),
+    };
+    // A page beside the bots sidebar starts at the pane's own first column, because the divider in
+    // front of it is the margin a page keeps at its sides.
+    if state.sidebar() && body.kind == PaneKind::Page {
+        return Body {
+            kind: PaneKind::SidebarPage,
+            ..body
+        };
     }
+    body
 }
 
 /// Builds the activity pane's visible lines and its detail column.
@@ -179,7 +188,12 @@ fn activity_body(
     header: Header,
     kept: &[&ActivityGroup],
 ) -> Body {
-    let g = geometry(area, PaneKind::List);
+    let kind = if state.sidebar() {
+        PaneKind::SidebarList
+    } else {
+        PaneKind::List
+    };
+    let g = geometry(area, kind);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let selected = state.activity_view.selected.as_ref();
     // A caption takes the body's first row, so the list draws every row the body holds. A title
@@ -297,7 +311,7 @@ fn activity_body(
         title,
         lines: window.lines,
         detail,
-        kind: PaneKind::List,
+        kind,
     }
 }
 

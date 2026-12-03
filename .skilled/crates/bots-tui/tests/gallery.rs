@@ -58,8 +58,8 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 124 states.
-const STATES: [(&str, usize); 29] = [
+/// number of gallery entries it holds. The counts add up to the library's 128 states.
+const STATES: [(&str, usize); 30] = [
     ("activity_row", 9),
     ("banner", 2),
     ("composer", 7),
@@ -81,8 +81,9 @@ const STATES: [(&str, usize); 29] = [
     ("pane_title", 3),
     ("picker_row", 4),
     ("routine_row", 2),
-    ("rule", 3),
+    ("rule", 5),
     ("scroll_marker", 4),
+    ("sidebar", 1),
     ("status_line", 7),
     ("status_mark", 8),
     ("tab_bar", 3),
@@ -417,7 +418,7 @@ fn every_role() -> [Line<Role, Roles>; 38] {
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 19] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 22] {
     let Glyphs {
         needs_you,
         working,
@@ -438,8 +439,11 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 19] {
         arrow_down,
         ellipsis,
         tab_underline,
+        bot_mark,
+        divider_tee,
+        underline_tee,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 19] = [
+    let lines: [Line<Glyph, Glyphs>; 22] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -464,6 +468,11 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 19] {
         ("ellipsis", ellipsis, |glyphs| &mut glyphs.ellipsis),
         ("tab_underline", tab_underline, |glyphs| {
             &mut glyphs.tab_underline
+        }),
+        ("bot_mark", bot_mark, |glyphs| &mut glyphs.bot_mark),
+        ("divider_tee", divider_tee, |glyphs| &mut glyphs.divider_tee),
+        ("underline_tee", underline_tee, |glyphs| {
+            &mut glyphs.underline_tee
         }),
     ];
     pick_reaches(&lines, SHEET.glyphs);

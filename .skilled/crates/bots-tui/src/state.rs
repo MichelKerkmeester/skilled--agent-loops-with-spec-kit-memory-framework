@@ -18,7 +18,7 @@ use crate::model::{
 };
 use crate::style::metrics::{
     CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_BAND, HELP_CELL, MIN_COLS,
-    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, WIDE,
+    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, SIDEBAR_FROM, WIDE,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -933,6 +933,12 @@ impl State {
     /// Whether the terminal is wide enough for the detail column.
     pub fn wide(&self) -> bool {
         self.size.cols >= WIDE
+    }
+
+    /// Whether the frame draws the bots sidebar, which takes the body's left columns from
+    /// `SIDEBAR_FROM` once a status read names a bot to draw in it.
+    pub fn sidebar(&self) -> bool {
+        self.size.cols >= SIDEBAR_FROM && self.status.rows.rows.iter().any(|row| row.kind == "bot")
     }
 }
 
@@ -3708,8 +3714,14 @@ fn chat_on_paste(state: &mut State, text: &str) {
     state.chat_view.history_index = None;
 }
 
-/// The columns the transcript and the composer draw in: the list column when the detail column is drawn.
+/// The columns the transcript and the composer draw in: the pane's own width beside the bots
+/// sidebar, the list column when the detail column is drawn and the whole terminal otherwise.
 pub fn chat_width(state: &State) -> usize {
+    // The sidebar takes the frame's left columns, so the transcript is cut to the pane the frame
+    // splits off rather than to the terminal, which would measure a line wider than it draws.
+    if state.sidebar() {
+        return usize::from(crate::layout::frame::body_rect(state).width);
+    }
     if state.wide() {
         usize::from(state.size.cols).saturating_sub(usize::from(DETAIL_BAND))
     } else {

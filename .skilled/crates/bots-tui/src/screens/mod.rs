@@ -21,14 +21,17 @@ pub mod routines;
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::widgets::Clear;
+use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::{footer_keys, header, overlay_panel, rule, status_line, too_small};
-use crate::layout::frame::bands;
-use crate::state::{Size, State};
+use crate::components::{
+    footer_keys, header, overlay_panel, rule, sidebar, status_line, too_small,
+};
+use crate::layout::frame::{bands, split_body};
+use crate::state::{ActivityKey, Size, State, Tab};
 use crate::style::ascii::ascii_symbol;
+use crate::style::look::Look;
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
 use crate::style::Theme;
 use crate::Options;
@@ -59,7 +62,7 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     }
 }
 
-/// Draws the five bands, the overlay, the palette and the help panel.
+/// Draws the five bands, the bots sidebar, the overlay, the palette and the help panel.
 fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
     let look = theme.look();
@@ -68,16 +71,77 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     rule::draw(frame, b.rule, state, &look);
     status_line::draw_status_row(frame, b.status, state, &look, overflow.as_deref());
     footer_keys::draw(frame, b.footer, state, &look);
-    // The pane draws before the palette, so an open palette covers the body.
-    body::draw(frame, b.body, state, theme);
+    let split = split_body(b.body, state.sidebar());
+    draw_sidebar(frame, split.sidebar, state, &look);
+    draw_divider(frame, b.body, split.divider, &look);
+    // Every pane and every panel draws into the main rectangle, so a column of bots stays whole
+    // and a panel never opens across the divider.
+    body::draw(frame, split.main, state, theme);
     // The overlay draws after the pane, so it covers the body.
-    overlay_panel::draw(frame, b.body, state, &look);
+    overlay_panel::draw(frame, split.main, state, &look);
     if state.palette.is_some() {
-        crate::components::palette_panel::draw_palette(frame, b.body, state, &look);
+        crate::components::palette_panel::draw_palette(frame, split.main, state, &look);
     }
     // The panel draws over the palette, so the keys it lists never sit under another panel.
     if state.help.is_some() {
-        crate::components::help_panel::draw_help(frame, b.body, state, &look);
+        crate::components::help_panel::draw_help(frame, split.main, state, &look);
+    }
+}
+
+/// Draws the column of bots into its rectangle, marking the bot the main pane draws.
+fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &Look) {
+    let Some(area) = column else {
+        return;
+    };
+    let lines = sidebar::sidebar_lines(
+        state,
+        look,
+        shown_bot(state),
+        usize::from(area.width),
+        usize::from(area.height),
+    );
+    frame.render_widget(Paragraph::new(lines), area);
+}
+
+/// Draws the divider down every row of the body, so the column of bots and the pane read as two
+/// parts of one screen.
+fn draw_divider(frame: &mut Frame, body: Rect, divider: Option<u16>, look: &Look) {
+    let Some(column) = divider else {
+        return;
+    };
+    let glyph = look.glyph(|glyphs| glyphs.divider);
+    let style = look.role(|roles| roles.divider);
+    let buffer = frame.buffer_mut();
+    for row in 0..body.height {
+        if let Some(cell) = buffer.cell_mut((column, body.y.saturating_add(row))) {
+            cell.set_symbol(glyph);
+            cell.set_style(style);
+        }
+    }
+}
+
+/// The bot the main pane draws, which the sidebar marks: the bot the selected row belongs to on a
+/// list tab and the bot whose conversation the chat pane shows.
+fn shown_bot(state: &State) -> Option<&str> {
+    match state.active_tab {
+        Tab::Activity => state.activity_view.selected.as_ref().map(|key| match key {
+            ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => bot_id.as_str(),
+        }),
+        Tab::Inbox => {
+            let id = state.inbox_view.selected.as_ref()?;
+            state
+                .inbox
+                .rows
+                .iter()
+                .find(|item| &item.id == id)
+                .map(|item| item.bot_id.as_str())
+        }
+        Tab::Routines => state
+            .routines_view
+            .selected
+            .as_ref()
+            .map(|bot| bot.0.as_str()),
+        Tab::Chat => state.chat_view.bot.as_ref().map(|bot| bot.0.as_str()),
     }
 }
 

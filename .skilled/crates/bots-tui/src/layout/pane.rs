@@ -10,10 +10,18 @@
 
 use ratatui::layout::Rect;
 
-use crate::style::metrics::{DETAIL_BAND, DETAIL_FROM, WIDE};
+use crate::style::metrics::{DETAIL_BAND, DETAIL_FROM, SIDEBAR_LIST, WIDE};
 
 // ───────────────────────────────────────────────────────────────────
-// 2. TYPES
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The blank columns between a list and its detail text beside the bots sidebar, so the two read
+/// as one page rather than as two panes.
+const SIDEBAR_GAP: u16 = 3;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
 // ───────────────────────────────────────────────────────────────────
 
 /// What a body holds, which decides how much room its list keeps and whether a detail column
@@ -29,6 +37,12 @@ pub enum PaneKind {
     /// The rows body of a list tab, which draws its detail text beside the list once the body is
     /// wide enough and the list alone below that width.
     List,
+    /// The rows body of a list tab beside the bots sidebar, which keeps the fixed list width and
+    /// hands the room the sidebar leaves to its detail text.
+    SidebarList,
+    /// A body that holds no rows beside the bots sidebar, which starts at the pane's own first
+    /// column because the divider in front of it is margin enough.
+    SidebarPage,
 }
 
 /// Where one pane's title, list window and detail column sit inside the body band.
@@ -48,7 +62,7 @@ pub struct Geometry {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// Splits the body band into the title row, the list window and the detail column.
@@ -56,8 +70,16 @@ pub struct Geometry {
 /// A page and a list keep one column free at each side of their band, so a focus mark at the start
 /// of a row and an age at its end never sit against the pane's edge or against the detail text. A
 /// transcript takes the whole band, which is what a pane whose rows fill their cell wants. A list
-/// body hands the right-hand half to its detail text once the body reaches `DETAIL_FROM`.
+/// body hands the right-hand half to its detail text once the body reaches `DETAIL_FROM`. A body
+/// beside the bots sidebar keeps none of that inset, because the blank column and the divider in
+/// front of the pane already hold a row off the screen's own edge.
 pub fn geometry(area: Rect, kind: PaneKind) -> Geometry {
+    if kind == PaneKind::SidebarList {
+        return beside_the_sidebar_list(area);
+    }
+    if kind == PaneKind::SidebarPage {
+        return beside_the_sidebar_page(area);
+    }
     if kind == PaneKind::List && area.width >= DETAIL_FROM {
         return beside_the_list(area);
     }
@@ -131,6 +153,54 @@ fn beside_the_list(area: Rect) -> Geometry {
     }
 }
 
+/// The list and its detail text inside the pane the bots sidebar leaves.
+///
+/// The list starts at the pane's own first column, because the blank column and the divider before
+/// it are the margin the other splits keep, and it holds one width as the frame widens. Three
+/// blank columns stand between the list and the detail text, which runs to the pane's right edge,
+/// and no rule stands between them.
+fn beside_the_sidebar_list(area: Rect) -> Geometry {
+    let band = SIDEBAR_LIST.saturating_add(SIDEBAR_GAP);
+    let list = Rect::new(
+        area.x,
+        area.y.saturating_add(2),
+        SIDEBAR_LIST,
+        area.height.saturating_sub(2),
+    );
+    let detail = Rect::new(
+        area.x.saturating_add(band),
+        area.y,
+        area.width.saturating_sub(band),
+        area.height,
+    );
+    Geometry {
+        list,
+        rule: None,
+        detail: Some(detail),
+        visible: usize::from(area.height.saturating_sub(2)),
+        width: usize::from(SIDEBAR_LIST),
+    }
+}
+
+/// A body that holds no rows beside the bots sidebar.
+///
+/// It starts at the pane's own first column and keeps the pane's whole width, because the blank
+/// column and the divider in front of it are the margin a page keeps in a full-width body.
+fn beside_the_sidebar_page(area: Rect) -> Geometry {
+    Geometry {
+        list: Rect::new(
+            area.x,
+            area.y.saturating_add(2),
+            area.width,
+            area.height.saturating_sub(2),
+        ),
+        rule: None,
+        detail: None,
+        visible: usize::from(area.height.saturating_sub(2)),
+        width: usize::from(area.width),
+    }
+}
+
 /// The blank rows to put after each block, one entry per block and none after the last.
 ///
 /// Blank rows between groups stay as far as they fit, from the top, with one left under the list.
@@ -154,7 +224,7 @@ pub fn rhythm(heights: &[usize], rows: usize) -> Vec<usize> {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 5. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
@@ -270,6 +340,38 @@ mod tests {
         let g = geometry(Rect::new(0, 0, 1, 6), PaneKind::Page);
         assert_eq!(g.list, Rect::new(1, 2, 0, 4));
         assert_eq!(g.width, 0);
+    }
+
+    /// A list beside the bots sidebar starts at the pane's own first column and keeps the fixed
+    /// list width, with three blank columns and then the detail text to the pane's right edge.
+    #[test]
+    fn geometry_sidebar_list_keeps_the_fixed_list_and_the_detail_beside_it() {
+        let g = geometry(Rect::new(32, 2, 106, 35), PaneKind::SidebarList);
+        assert_eq!(g.list, Rect::new(32, 4, 48, 33));
+        assert_eq!(g.width, 48);
+        assert_eq!(g.visible, 33);
+        assert_eq!(g.rule, None);
+        assert_eq!(g.detail, Some(Rect::new(83, 2, 55, 35)));
+
+        let g = geometry(Rect::new(32, 2, 98, 35), PaneKind::SidebarList);
+        assert_eq!(g.list, Rect::new(32, 4, 48, 33));
+        assert_eq!(g.detail, Some(Rect::new(83, 2, 47, 35)));
+    }
+
+    /// A page beside the bots sidebar starts at the pane's own first column and keeps the pane's
+    /// whole width, so the divider in front of it stands in for the inset a page keeps.
+    #[test]
+    fn geometry_sidebar_page_starts_at_the_pane_edge() {
+        let g = geometry(Rect::new(32, 2, 106, 35), PaneKind::SidebarPage);
+        assert_eq!(g.list, Rect::new(32, 4, 106, 33));
+        assert_eq!(g.width, 106);
+        assert_eq!(g.visible, 33);
+        assert_eq!(g.rule, None);
+        assert_eq!(g.detail, None);
+
+        let g = geometry(Rect::new(32, 2, 98, 35), PaneKind::SidebarPage);
+        assert_eq!(g.list, Rect::new(32, 4, 98, 33));
+        assert_eq!(g.width, 98);
     }
 
     /// Blank rows go between the blocks in order while the spare rows last, and the row left

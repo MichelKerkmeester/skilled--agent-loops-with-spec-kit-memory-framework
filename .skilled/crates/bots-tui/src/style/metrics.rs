@@ -18,6 +18,18 @@ pub const MIN_ROWS: u16 = 8;
 /// footer rows, read by the key logic to work out the body rows.
 pub const CHROME_ROWS: u16 = 5;
 
+/// The width from which the frame draws the bots sidebar beside the pane, read by the key logic so
+/// a key measures the pane the sidebar leaves rather than the whole terminal.
+pub const SIDEBAR_FROM: u16 = 132;
+
+/// The columns the bots sidebar takes at the body's left edge, read by the body split and by the
+/// rule the divider meets, so the column of bots, the line and the pane stay aligned.
+pub const SIDEBAR_WIDTH: u16 = 29;
+
+/// The columns a list keeps beside the sidebar, so its rows stay one width as the frame widens
+/// rather than growing with every column the terminal gains.
+pub const SIDEBAR_LIST: u16 = 48;
+
 /// The width from which a list tab draws its detail text beside the list, so a body narrower
 /// than this one draws the list alone.
 pub const DETAIL_FROM: u16 = 100;
