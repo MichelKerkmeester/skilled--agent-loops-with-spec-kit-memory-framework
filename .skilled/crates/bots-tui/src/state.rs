@@ -33,6 +33,9 @@ pub type EpochMs = i64;
 /// intent by as little as it can.
 pub const GRANT_HOURS: u32 = 1;
 
+/// How long the status row names a run that just finished.
+pub const FINISHED_MS: EpochMs = 5_000;
+
 /// An inbox item's id, the selection key and the only target an answer carries.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Deserialize)]
 #[serde(transparent)]
@@ -317,6 +320,17 @@ pub struct ExitHint {
     pub ticks: u8,
 }
 
+/// A run the newest Activity read saw finish, which the status row names until `until`.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Finished {
+    /// The bot whose run finished.
+    pub bot: String,
+    /// Done or failed.
+    pub state: RunState,
+    /// The instant the status row stops naming it.
+    pub until: EpochMs,
+}
+
 /// Everything the reducer reads and the view draws.
 ///
 /// The instant a frame is built at and the zone it reads that instant in are both handed in, so a
@@ -370,6 +384,8 @@ pub struct State {
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
     pub last_error: Option<StatusLine>,
+    /// The run the newest Activity read saw finish, named on the status row for a few seconds.
+    pub finished: Option<Finished>,
     /// The exit hint, drawn while a second exit key would quit.
     pub exit_hint: Option<ExitHint>,
     /// Items with an answer out and no reply back yet.
@@ -414,6 +430,7 @@ impl Default for State {
             help: Default::default(),
             filters: Default::default(),
             last_error: Default::default(),
+            finished: Default::default(),
             exit_hint: Default::default(),
             pending_answers: Default::default(),
             pending_verbs: Default::default(),
@@ -1914,6 +1931,10 @@ fn store_read(state: &mut State, surface: Surface, payload: Payload) {
         }
         Surface::Activity => {
             if let Payload::Activity(rows) = payload {
+                // A run that finished between two reads is news the rows alone would not say.
+                if let Some(finished) = finished_run(&state.activity.rows, &rows, now) {
+                    state.finished = Some(finished);
+                }
                 state.activity.rows = rows;
             }
             state.activity.last_ok_at = Some(now);
@@ -4300,6 +4321,34 @@ pub fn working_count(state: &State) -> usize {
         .count()
 }
 
+/// The first run that was working in the read before and is done or failed in this one,
+/// matched by bot and run id.
+pub fn finished_run(
+    before: &[ActivityGroup],
+    after: &[ActivityGroup],
+    now: EpochMs,
+) -> Option<Finished> {
+    after
+        .iter()
+        .flat_map(|group| group.rows.iter())
+        .filter(|row| matches!(row.state, RunState::Done | RunState::Failed))
+        .find(|row| {
+            before
+                .iter()
+                .flat_map(|group| group.rows.iter())
+                .any(|old| {
+                    old.bot_id == row.bot_id
+                        && old.run_id == row.run_id
+                        && old.state == RunState::Working
+                })
+        })
+        .map(|row| Finished {
+            bot: row.bot_id.clone(),
+            state: row.state.clone(),
+            until: now + FINISHED_MS,
+        })
+}
+
 /// Whether a chat send is out or the last good Activity read holds a working run, which is
 /// when the working mark moves and the clock ticks faster.
 pub fn anything_working(state: &State) -> bool {
@@ -5050,6 +5099,47 @@ mod tests {
             }),
         );
         assert_eq!(state.last_error, None);
+    }
+
+    /// A run id that differs is a different run, so only the same bot's same run id finishing
+    /// is named.
+    #[test]
+    fn tx_08_finished_run_matches_by_bot_and_run() {
+        let row = |run_id: &str, state: RunState| ActivityRow {
+            bot_id: "hello".to_string(),
+            state,
+            run_id: Some(run_id.to_string()),
+            ..ActivityRow::default()
+        };
+        let groups = |rows: Vec<ActivityRow>| {
+            vec![ActivityGroup {
+                id: "today".to_string(),
+                title: "Today".to_string(),
+                rows,
+            }]
+        };
+        let now = 1_000_000;
+
+        assert_eq!(
+            finished_run(
+                &groups(vec![row("r1", RunState::Working)]),
+                &groups(vec![row("r2", RunState::Done)]),
+                now
+            ),
+            None
+        );
+        assert_eq!(
+            finished_run(
+                &groups(vec![row("r1", RunState::Working)]),
+                &groups(vec![row("r1", RunState::Failed)]),
+                now
+            ),
+            Some(Finished {
+                bot: "hello".to_string(),
+                state: RunState::Failed,
+                until: now + FINISHED_MS,
+            })
+        );
     }
 
     #[test]

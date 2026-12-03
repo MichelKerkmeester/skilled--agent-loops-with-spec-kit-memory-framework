@@ -3,7 +3,8 @@
 // ───────────────────────────────────────────────────────────────────
 
 //! The status row between the body and the key lines: the exit hint, the newest failure, the flag
-//! the top bar could not hold, or the working count beside the needs-you notice.
+//! the top bar could not hold, a run that just finished, or the working count beside the needs-you
+//! notice.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -17,6 +18,8 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::banner;
+use crate::components::status_mark::marker;
+use crate::model::RunState;
 use crate::state::{working_count, Source, State};
 use crate::style::look::Look;
 
@@ -51,6 +54,23 @@ fn failure_text(state: &State) -> String {
 /// A fresh read says how much is running. An older one names its own age alone, because a count
 /// from a poll two minutes ago describes the last read and not the screen.
 fn working_text(state: &State, look: &Look) -> Option<String> {
+    // A run that just finished outranks the count for a few seconds, and a failure line or the
+    // exit hint still outranks it, because both draw before this text is asked for.
+    if let Some(finished) = state
+        .finished
+        .as_ref()
+        .filter(|finished| state.now < finished.until)
+    {
+        let outcome = match finished.state {
+            RunState::Failed => "failed",
+            _ => "done",
+        };
+        return Some(format!(
+            "{} {} {outcome}",
+            marker(&finished.state, look),
+            crate::text::printable(&finished.bot)
+        ));
+    }
     let at = state.activity.last_ok_at?;
     let age = crate::text::age::age_label(state.now, at);
     let working = working_count(state);

@@ -50,8 +50,8 @@ use bots_tui::model::{
     RunState, Start, Transcript,
 };
 use bots_tui::state::{
-    anything_working, BotId, ChatMode, ChatSending, ItemId, Overlay, Palette, Payload, Phase, Size,
-    Source, State, StatusLine, Surface, Tab,
+    anything_working, BotId, ChatMode, ChatSending, ItemId, Msg, Overlay, Palette, Payload, Phase,
+    Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::Options;
 
@@ -1634,4 +1634,94 @@ fn tx_07_two_frames_a_quarter_second_apart_show_different_marks() {
     );
     assert_eq!(tick_interval(false), Duration::from_secs(1));
     assert_eq!(tick_interval(true), Duration::from_millis(250));
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Finished Run
+// ───────────────────────────────────────────────────────────────────
+
+// The status row names a run the newest Activity read saw finish, for five seconds.
+
+/// Proves a run that goes from working to done between two Activity reads is named on the
+/// status row, and the count comes back five seconds later.
+#[test]
+fn tx_08_a_finished_run_is_named_for_five_seconds() {
+    let row = |bot: &str, state: RunState, run_id: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        identity: "skilled-scratch/hello".to_string(),
+        state,
+        at: NOW.to_string(),
+        actor: Some("ada".to_string()),
+        run_id: Some(run_id.to_string()),
+        schedule: None,
+    };
+    let today = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Working, "r2"),
+        ])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Working, "r2"),
+        ])),
+    );
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        drawn.iter().any(|row| row.contains("\u{2713} hello done")),
+        "the row names the run that finished: {drawn:#?}"
+    );
+
+    let later = state.now + 5_000;
+    bots_tui::state::update(&mut state, Msg::Tick { now: later });
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        !drawn.iter().any(|row| row.contains("hello done")),
+        "the name is gone five seconds on: {drawn:#?}"
+    );
+    assert!(
+        drawn.iter().any(|row| row.contains("1 working")),
+        "the count is back: {drawn:#?}"
+    );
+
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+        ])),
+    );
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        drawn
+            .iter()
+            .any(|row| row.contains("\u{2717} digest failed")),
+        "the row names the run that failed: {drawn:#?}"
+    );
+
+    state.last_error = Some(StatusLine {
+        source: Source::Shell,
+        text: "boom".to_string(),
+    });
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        !drawn.iter().any(|row| row.contains("digest failed")),
+        "the failure line outranks the name: {drawn:#?}"
+    );
+    assert!(
+        drawn.iter().any(|row| row.contains("boom")),
+        "the failure line draws: {drawn:#?}"
+    );
 }
