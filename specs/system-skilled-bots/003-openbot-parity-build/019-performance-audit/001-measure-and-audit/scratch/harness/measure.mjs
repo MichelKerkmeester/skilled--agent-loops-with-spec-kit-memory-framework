@@ -53,6 +53,8 @@ const FIXTURES = join(RUNTIME, 'tests', 'fixtures', 'channels');
 const NODE_BIN = dirname(process.execPath);
 const ACCOUNT_HOME = userInfo().homedir;
 const PTY = join(HARNESS, 'pty-open.py');
+// The published baseline a later report sets its compared medians beside.
+const BASELINE_MD = join(HARNESS, '..', 'baseline.md');
 
 function placeholderValues(ctx) {
   return {
@@ -831,6 +833,23 @@ function formatNumber(value) {
   return String(Math.round(value * 100) / 100);
 }
 
+// The comparison reads the written baseline rather than its jsonl, so a later
+// report sets its median beside the number the published baseline printed.
+function baselineCell(kase, metric) {
+  let text;
+  try {
+    text = readFileSync(BASELINE_MD, 'utf8');
+  } catch {
+    return null;
+  }
+  const line = text
+    .split('\n')
+    .find((candidate) => candidate.startsWith(`| ${kase.id} | ${kase.surface} | ${metric.name} | `));
+  if (line === undefined) return null;
+  const cells = line.trim().slice(2, -2).split(' | ');
+  return { median: cells[3], head: cells[6] };
+}
+
 function renderReport(opts) {
   const file = join(opts.out, opts.name + '.jsonl');
   let text;
@@ -845,6 +864,7 @@ function renderReport(opts) {
     .map((line) => JSON.parse(line));
   const good = lines.filter((line) => line.ok === true);
   const rows = [];
+  const printed = new Map();
   let censored = false;
   let chainPrinted = false;
   for (const kase of readCases(opts)) {
@@ -873,6 +893,7 @@ function renderReport(opts) {
           ? ` (first ${formatNumber(median(kept.map((line) => line.rssFirst)))} MB, last ${formatNumber(median(kept.map((line) => line.rssLast)))} MB, warm-up ${formatNumber(median(kept.map((line) => line.rssWarmupSeconds)))} s)`
           : '';
       const command = printableCommand(kase).replaceAll('|', '\\|');
+      printed.set(`${kase.id} ${metric.name}`, { median: medianCell, head: newest.head });
       rows.push(
         `| ${kase.id} | ${kase.surface} | ${metric.name} | ${medianCell}${rssSuffix} | ${metric.unit} | ${kept.length} | ${newest.head} | ${median(kept.map((line) => line.load)).toFixed(2)} | \`${command}\` |`,
       );
@@ -890,6 +911,32 @@ function renderReport(opts) {
     '|------|---------|--------|--------|------|------|------|------|---------|',
     ...rows,
   ];
+  const compared = [];
+  if (opts.name !== 'baseline') {
+    for (const kase of readCases(opts)) {
+      for (const metric of kase.metrics) {
+        if (metric.compare !== 'baseline') continue;
+        const row = printed.get(`${kase.id} ${metric.name}`);
+        if (row === undefined) continue;
+        const base = baselineCell(kase, metric);
+        compared.push(
+          `| ${kase.id} | ${metric.name} | ${row.median} | ${base === null ? 'none' : base.median} | ${metric.unit} | ${row.head} | ${base === null ? 'none' : base.head} |`,
+        );
+      }
+    }
+  }
+  if (compared.length > 0) {
+    out.push(
+      '',
+      '## Against the baseline',
+      '',
+      "The run's median beside the baseline median of the same case and metric, read from baseline.md. A lower time is faster.",
+      '',
+      '| Case | Metric | Median | Baseline median | Unit | Head | Baseline head |',
+      '|------|--------|--------|-----------------|------|------|---------------|',
+      ...compared,
+    );
+  }
   if (censored) {
     out.push(
       '',
