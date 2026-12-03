@@ -18,11 +18,12 @@ use ratatui::Frame;
 use bots_tui::components::composer::chat_composer_block;
 use bots_tui::components::picker_row::{chat_picker_lines, chat_picker_row_title};
 use bots_tui::components::scroll_marker::{earlier_line, newer_line};
-use bots_tui::components::turn::{chat_label, text_line};
+use bots_tui::components::turn::{meta_line, text_line};
 use bots_tui::components::working_line;
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::state::{
-    chat_composer_framed, BotId, ChatMode, ChatSending, Payload, State, Surface,
+    chat_composer_framed, chat_text_lines, BotId, ChatMode, ChatSending, Payload, State, Surface,
+    TextLine,
 };
 use bots_tui::style::look::Look;
 
@@ -39,11 +40,12 @@ const STATE_ROWS: u16 = 24;
 /// The rows of the short body state, where the composer draws one bare row and no rules.
 const SHORT_ROWS: u16 = 10;
 
-/// The columns a transcript line draws in, enough for a label and its text whole.
-const LINE_COLS: u16 = 70;
+/// The fixture instant of a turn's message, a week before the clock every gallery state draws
+/// against, so the facts line under it names a whole day age.
+const WEEK_AGO: &str = "2026-11-18T21:14:04.000Z";
 
-/// The rows a turn takes: its label line and the text line under it.
-const TURN_ROWS: u16 = 2;
+/// The columns a transcript line draws in, enough for a turn's text and its facts line whole.
+const LINE_COLS: u16 = 70;
 
 /// The columns the picker draws in, enough for a bot id and a conversation name whole.
 const PICKER_COLS: u16 = 40;
@@ -129,14 +131,15 @@ fn turn_state(messages: Vec<Message>) -> State {
     transcript_state(LINE_COLS, STATE_ROWS, messages)
 }
 
-/// One message of the fixture transcript, written by ada to the hello bot at the fixture instant.
+/// One message of the fixture transcript, written by ada to the hello bot a week before the
+/// fixture instant, so a turn's facts line reads its age alone.
 fn message(role: Role, text: &str) -> Message {
     Message {
         id: String::new(),
         bot_id: chat_support::HELLO.to_string(),
         role,
         text: text.to_string(),
-        at: chat_support::NOW.to_string(),
+        at: WEEK_AGO.to_string(),
         run_id: None,
         by: "ada".to_string(),
     }
@@ -210,18 +213,41 @@ fn picker_row_entry(name: &'static str, state: State) -> Entry {
     )
 }
 
-/// The label line of one message and the text line under it, at the area's own width.
+/// The whole head of one turn: every line its message wraps to and the facts line under it, at
+/// the area's own width.
 fn turn_entry(name: &'static str, state: State, index: usize) -> Entry {
-    let text = state.chat.rows.messages[index].text.clone();
+    let rows = chat_text_lines(
+        &state.chat.rows.messages[index].text,
+        usize::from(LINE_COLS),
+    )
+    .len()
+        + 1;
     entry(
         "turn",
         name,
         LINE_COLS,
-        TURN_ROWS,
+        u16::try_from(rows).expect("a turn fits the gallery's area"),
         move |frame, area, look| {
             let width = usize::from(area.width);
-            let label = chat_label(&state, look, index, width);
-            lines(frame, area, vec![label, text_line(&text, width, look)]);
+            let mut drawn: Vec<Line<'static>> =
+                chat_text_lines(&state.chat.rows.messages[index].text, width)
+                    .into_iter()
+                    .enumerate()
+                    .map(|(at, line)| {
+                        text_line(
+                            &state,
+                            look,
+                            &TextLine {
+                                index,
+                                line,
+                                first: at == 0,
+                            },
+                            width,
+                        )
+                    })
+                    .collect();
+            drawn.push(meta_line(&state, look, index, width));
+            lines(frame, area, drawn);
         },
     )
 }
@@ -322,12 +348,19 @@ fn picker_entries() -> Vec<Entry> {
     ]
 }
 
-/// The six message states a turn's label tells apart.
+/// The eight message states the mark and the facts line tell apart.
 fn turn_entries() -> Vec<Entry> {
     let asked = "what changed on main since yesterday?";
     let replied = "Three merges: the lint fix, the changelog and the CI cache bump.";
+    let wrapped = "what changed on main since yesterday?\nand did the cache warm up?";
+    let listed = "Three merges landed on main:\n- the lint fix, which also removes the two unused imports\n- the changelog for the release notes\n- the CI cache bump";
     vec![
         turn_entry("human", turn_state(vec![message(Role::Human, asked)]), 0),
+        turn_entry(
+            "human wrapped",
+            turn_state(vec![message(Role::Human, wrapped)]),
+            0,
+        ),
         turn_entry(
             "human unanswered",
             turn_state(vec![message(Role::Human, "did the cache warm up?")]),
@@ -338,6 +371,14 @@ fn turn_entries() -> Vec<Entry> {
             turn_state(vec![
                 message(Role::Human, asked),
                 message(Role::Bot, replied),
+            ]),
+            1,
+        ),
+        turn_entry(
+            "bot list",
+            turn_state(vec![
+                message(Role::Human, asked),
+                message(Role::Bot, listed),
             ]),
             1,
         ),

@@ -126,6 +126,12 @@ pub enum Ink {
     TileInk,
     /// The band behind a bot's initial.
     TileBand,
+    /// The text of the operator's turn, drawn on its band.
+    BandText,
+    /// The prompt mark that opens the operator's turn, drawn on its band.
+    BandMark,
+    /// The band behind the operator's turn.
+    Band,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -162,6 +168,13 @@ pub struct Inks {
     /// The band behind a bot's initial, which the 16-colour tier leaves to the terminal's own
     /// background, so no band shows there.
     pub tile_band: Colour,
+    /// The text of the operator's turn on its band.
+    pub band_text: Colour,
+    /// The prompt mark of the operator's turn on its band.
+    pub band_mark: Colour,
+    /// The band behind the operator's turn, which the 16-colour tier leaves to the terminal's own
+    /// background, so no band shows there.
+    pub band: Colour,
 }
 
 /// What part of the screen is drawn in: an ink, a background and the weights it adds.
@@ -231,8 +244,10 @@ pub struct Roles {
     pub mark_recurring: Role,
     /// The mark for a state word this build does not know.
     pub mark_unknown: Role,
-    /// The label over a turn of the transcript.
-    pub turn_label: Role,
+    /// The text of the operator's turn, drawn on the band behind it.
+    pub turn_band: Role,
+    /// The prompt mark that opens the operator's turn, drawn on the band behind it.
+    pub turn_band_mark: Role,
     /// The words of a turn of the transcript.
     pub turn_text: Role,
     /// The line the operator types on.
@@ -253,7 +268,7 @@ pub struct Roles {
     pub status_failed: Role,
     /// The footer key line.
     pub footer: Role,
-    /// A panel's border and body.
+    /// A panel's body.
     pub panel: Role,
     /// A panel while its line is on its way.
     pub panel_sending: Role,
@@ -295,6 +310,8 @@ pub struct Glyphs {
     pub overlay_mark: Glyph,
     /// The prompt in front of the composer.
     pub composer_prompt: Glyph,
+    /// The mark that opens a bot's reply.
+    pub reply: Glyph,
     /// A horizontal rule.
     pub rule: Glyph,
     /// The column between two panes.
@@ -495,6 +512,9 @@ impl Inks {
             Ink::Unknown => self.unknown,
             Ink::TileInk => self.tile_ink,
             Ink::TileBand => self.tile_band,
+            Ink::BandText => self.band_text,
+            Ink::BandMark => self.band_mark,
+            Ink::Band => self.band,
         }
     }
 }
@@ -641,6 +661,15 @@ impl Look {
             && role
                 .on
                 .is_some_and(|ink| self.tier.of(self.sheet.colors.get(ink)) != Color::Reset)
+    }
+
+    /// Whether the band a role names draws at this look.
+    ///
+    /// A band is a background, so it shows only where the look keeps one: never under mono, never
+    /// at the 16-colour tier whose pair falls back to the terminal's own background and never in
+    /// an ASCII frame, where the mark in front of the turn carries it alone.
+    pub fn banded(&self, pick: impl Fn(&Roles) -> Role) -> bool {
+        !self.ascii && self.filled(pick)
     }
 
     /// The glyph for one sheet entry, or its ASCII stand-in under `ascii`.
@@ -839,6 +868,49 @@ mod tests {
             !Look::new(&SHEET, Tier::Rgb, false, false).filled(|roles| roles.row),
             "a role on no background fills no band"
         );
+    }
+
+    /// The operator's band draws its own pair at the two richer tiers, and it draws no background
+    /// at the 16-colour tier, under mono or in an ASCII frame, where the prompt mark alone tells
+    /// the turn from the reply under it.
+    #[test]
+    fn band_holds_the_designed_pair_where_it_draws() {
+        for (tier, text, mark, band) in [
+            (
+                Tier::C256,
+                Color::Indexed(254),
+                Color::Indexed(248),
+                Color::Indexed(237),
+            ),
+            (
+                Tier::Rgb,
+                Color::Rgb(0xe6, 0xe6, 0xe6),
+                Color::Rgb(0xa8, 0xa8, 0xa8),
+                Color::Rgb(0x3a, 0x3a, 0x3a),
+            ),
+        ] {
+            let look = Look::new(&SHEET, tier, false, false);
+            let body = look.role(|roles| roles.turn_band);
+            assert_eq!(body.fg, Some(text), "the turn text at {tier:?}");
+            assert_eq!(body.bg, Some(band), "the turn band at {tier:?}");
+            let prompt = look.role(|roles| roles.turn_band_mark);
+            assert_eq!(prompt.fg, Some(mark), "the prompt mark at {tier:?}");
+            assert_eq!(prompt.bg, Some(band), "the mark's band at {tier:?}");
+            assert!(look.banded(|roles| roles.turn_band), "no band at {tier:?}");
+        }
+        for (tier, mono, ascii) in [
+            (Tier::C16, false, false),
+            (Tier::C256, true, false),
+            (Tier::Rgb, true, false),
+            (Tier::C256, false, true),
+            (Tier::Rgb, false, true),
+        ] {
+            let look = Look::new(&SHEET, tier, mono, ascii);
+            assert!(
+                !look.banded(|roles| roles.turn_band),
+                "a band draws at {tier:?} with mono {mono} and ascii {ascii}"
+            );
+        }
     }
 
     /// Mono drops both colours at every tier and keeps the 16-colour weights, so a meaning never

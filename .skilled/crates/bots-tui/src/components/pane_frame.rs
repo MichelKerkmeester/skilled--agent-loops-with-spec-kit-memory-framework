@@ -40,9 +40,9 @@ pub struct Body {
     pub detail: Vec<Line<'static>>,
     /// What the body holds, which decides how much room its list keeps and whether a detail
     /// column stands beside it. The list panes keep a column at each side and draw their detail
-    /// text beside the rows, the pages keep the same column and draw no detail, and the chat
-    /// draws edge to edge until its own redesign, so a pane that fills every column of its cell
-    /// says so here rather than in the geometry.
+    /// text beside the rows. The pages keep the same column and draw no detail. The chat keeps one
+    /// column at every width, so a pane that draws within a margin of its cell says so here rather
+    /// than in the geometry.
     pub kind: PaneKind,
 }
 
@@ -118,7 +118,7 @@ pub fn paint(
     if captioned && (!has_composer || area.height > 1) {
         frame.render_widget(
             Paragraph::new(title).style(look.role(|roles| roles.pane_title)),
-            Rect::new(area.x, area.y, g.list.width, 1),
+            Rect::new(g.list.x, area.y, g.list.width, 1),
         );
     }
     frame.render_widget(Paragraph::new(lines), list);
@@ -152,26 +152,27 @@ pub fn paint(
         if let Some(top) = top {
             frame.render_widget(
                 Paragraph::new(top),
-                Rect::new(area.x, first.saturating_sub(1), g.list.width, 1),
+                Rect::new(g.list.x, first.saturating_sub(1), g.list.width, 1),
             );
         }
         frame.render_widget(
             Paragraph::new(lines),
-            Rect::new(area.x, first, g.list.width, height),
+            Rect::new(g.list.x, first, g.list.width, height),
         );
         if let Some(bottom) = bottom {
             frame.render_widget(
                 Paragraph::new(bottom),
-                Rect::new(area.x, composer_row.saturating_add(1), g.list.width, 1),
+                Rect::new(g.list.x, composer_row.saturating_add(1), g.list.width, 1),
             );
         }
         // A caret with no cell of its own stays hidden, so it never lands on another pane's row.
         let caret_row = first.saturating_add(u16::try_from(caret_row).unwrap_or(u16::MAX));
         if caret && caret_row < area.y.saturating_add(area.height) {
-            let x = area
+            let x = g
+                .list
                 .x
                 .saturating_add(u16::try_from(column).unwrap_or(u16::MAX));
-            if x < area.x.saturating_add(g.list.width) {
+            if x < g.list.x.saturating_add(g.list.width) {
                 frame.set_cursor_position((x, caret_row));
             }
         }

@@ -10,7 +10,7 @@
 
 use ratatui::layout::Rect;
 
-use crate::style::metrics::{DETAIL_BAND, DETAIL_FROM, SIDEBAR_LIST, WIDE};
+use crate::style::metrics::{DETAIL_FROM, SIDEBAR_LIST};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -28,8 +28,9 @@ const SIDEBAR_GAP: u16 = 3;
 /// stands beside it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PaneKind {
-    /// A chat transcript, whose rows fill their cell, so it runs edge to edge and keeps the
-    /// detail column the chat pane was drawn with.
+    /// The rows body of the chat tab, which holds one column at every width: the caption, the
+    /// transcript, the ask and the composer share one margin, so the body keeps a column at each
+    /// side and draws no detail column and no rule.
     Chat,
     /// A body that holds no rows, such as the empty, loading, error, filter-miss and first-run
     /// pages, so it keeps a column at each side and draws no detail column.
@@ -49,11 +50,11 @@ pub enum PaneKind {
 pub struct Geometry {
     /// The rectangle the list lines draw into.
     pub list: Rect,
-    /// The column the vertical rule draws in, present only on a wide chat body, which is the one
-    /// split that separates its two halves with a rule.
+    /// The column the vertical rule draws in, if the body splits its band with one. No pane splits
+    /// it today, so no geometry sets it.
     pub rule: Option<u16>,
-    /// The rectangle the detail lines draw into, present where the body has a detail column: a
-    /// wide chat body or a list body wide enough to put its detail text beside the list.
+    /// The rectangle the detail lines draw into, present where the body has a detail column: a list
+    /// body wide enough to put its detail text beside the list.
     pub detail: Option<Rect>,
     /// How many list lines fit below the title and its blank row.
     pub visible: usize,
@@ -67,12 +68,13 @@ pub struct Geometry {
 
 /// Splits the body band into the title row, the list window and the detail column.
 ///
-/// A page and a list keep one column free at each side of their band, so a focus mark at the start
-/// of a row and an age at its end never sit against the pane's edge or against the detail text. A
-/// transcript takes the whole band, which is what a pane whose rows fill their cell wants. A list
-/// body hands the right-hand half to its detail text once the body reaches `DETAIL_FROM`. A body
-/// beside the bots sidebar keeps none of that inset, because the blank column and the divider in
-/// front of the pane already hold a row off the screen's own edge.
+/// A page, a transcript and a list keep one column free at each side of their band, so a focus mark
+/// at the start of a row, a band behind a turn and an age at the end of a line never sit against
+/// the pane's edge or against the detail text. A list body hands the right-hand half to its detail
+/// text once the body reaches `DETAIL_FROM`, and a transcript never splits, because it reads as one
+/// column of turns at every width. A body beside the bots sidebar keeps none of that inset, because
+/// the blank column and the divider in front of the pane already hold a row off the screen's own
+/// edge.
 pub fn geometry(area: Rect, kind: PaneKind) -> Geometry {
     if kind == PaneKind::SidebarList {
         return beside_the_sidebar_list(area);
@@ -83,42 +85,16 @@ pub fn geometry(area: Rect, kind: PaneKind) -> Geometry {
     if kind == PaneKind::List && area.width >= DETAIL_FROM {
         return beside_the_list(area);
     }
-    let wide = kind == PaneKind::Chat && area.width >= WIDE;
-    let band = if wide {
-        area.width.saturating_sub(DETAIL_BAND)
-    } else {
-        area.width
-    };
-    let (x, list_width) = if kind == PaneKind::Chat {
-        (area.x, band)
-    } else {
-        (area.x.saturating_add(1), band.saturating_sub(2))
-    };
-    let list = Rect::new(
-        x,
-        area.y.saturating_add(2),
-        list_width,
-        area.height.saturating_sub(2),
-    );
-    let (rule, detail) = if wide {
-        let column = area.x.saturating_add(band);
-        let width = area.width.saturating_sub(band).saturating_sub(1);
-        (
-            Some(column),
-            Some(Rect::new(
-                column.saturating_add(1),
-                area.y,
-                width,
-                area.height,
-            )),
-        )
-    } else {
-        (None, None)
-    };
+    let list_width = area.width.saturating_sub(2);
     Geometry {
-        list,
-        rule,
-        detail,
+        list: Rect::new(
+            area.x.saturating_add(1),
+            area.y.saturating_add(2),
+            list_width,
+            area.height.saturating_sub(2),
+        ),
+        rule: None,
+        detail: None,
         visible: usize::from(area.height.saturating_sub(2)),
         width: usize::from(list_width),
     }
@@ -257,46 +233,37 @@ mod tests {
         assert_eq!(g.detail, None);
     }
 
-    /// A transcript takes the whole band from the area's own first column, so a pane whose rows
-    /// fill their cell draws no column of air at either side.
+    /// A transcript keeps a column free at each side of its band like a page, so a turn's mark and
+    /// the facts under a turn never sit against the pane's edge.
     #[test]
-    fn geometry_chat_takes_the_whole_band() {
+    fn geometry_chat_keeps_a_column_at_each_side() {
         let g = geometry(Rect::new(0, 0, 80, 10), PaneKind::Chat);
-        assert_eq!(g.list, Rect::new(0, 2, 80, 8));
-        assert_eq!(g.width, 80);
+        assert_eq!(g.list, Rect::new(1, 2, 78, 8));
+        assert_eq!(g.width, 78);
         assert_eq!(g.visible, 8);
         assert_eq!(g.rule, None);
         assert_eq!(g.detail, None);
     }
 
-    /// The inset is read from the area and not from the frame's corner, so a pane that starts
-    /// away from it keeps the same column at each side.
+    /// A transcript holds one column at every width, so no split, no rule and no detail column ever
+    /// stands beside a turn on a wide body.
     #[test]
-    fn geometry_reads_the_inset_from_the_area() {
-        let g = geometry(Rect::new(5, 3, 80, 10), PaneKind::Page);
+    fn geometry_chat_holds_one_column_at_every_width() {
+        for width in [100, 120, 140] {
+            let g = geometry(Rect::new(0, 0, width, 10), PaneKind::Chat);
+            assert_eq!(g.list, Rect::new(1, 2, width - 2, 8), "at {width} columns");
+            assert_eq!(g.width, usize::from(width - 2), "at {width} columns");
+            assert_eq!(g.rule, None, "at {width} columns");
+            assert_eq!(g.detail, None, "at {width} columns");
+        }
+    }
+
+    /// The margin is read from the area and not from the frame's corner, so a transcript that
+    /// starts away from it keeps the same column at each side.
+    #[test]
+    fn geometry_chat_reads_its_margin_from_the_area() {
+        let g = geometry(Rect::new(5, 3, 80, 10), PaneKind::Chat);
         assert_eq!(g.list, Rect::new(6, 5, 78, 8));
-    }
-
-    /// A transcript keeps its rule and its detail column where they were, so the chat pane reads
-    /// as it did while the list tabs take their own split.
-    #[test]
-    fn geometry_chat_keeps_the_rule_and_the_detail_of_a_wide_body() {
-        let g = geometry(Rect::new(0, 0, 120, 10), PaneKind::Chat);
-        assert_eq!(g.list, Rect::new(0, 2, 72, 8));
-        assert_eq!(g.width, 72);
-        assert_eq!(g.rule, Some(72));
-        assert_eq!(g.detail, Some(Rect::new(73, 0, 47, 10)));
-    }
-
-    /// A wide transcript ends its list at the rule's own column, so the list and the detail still
-    /// meet at the rule and the list takes every column the detail leaves it.
-    #[test]
-    fn geometry_chat_ends_the_list_at_the_rule() {
-        let g = geometry(Rect::new(5, 3, 120, 10), PaneKind::Chat);
-        assert_eq!(g.list, Rect::new(5, 5, 72, 8));
-        assert_eq!(g.width, 72);
-        assert_eq!(g.rule, Some(77));
-        assert_eq!(g.detail, Some(Rect::new(78, 3, 47, 10)));
     }
 
     /// A list body below the split width draws the list alone, so a body one column short of the

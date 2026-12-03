@@ -26,6 +26,7 @@ use bots_tui::state::{
     StatusLine, Surface, Tab,
 };
 use bots_tui::style::look::Look;
+use bots_tui::style::metrics::SIDEBAR_WIDTH;
 
 use crate::{chat_support, pane_support, Entry};
 
@@ -127,6 +128,37 @@ pub fn entries() -> Vec<Entry> {
             );
             frame.render_widget(Paragraph::new(lines), area);
         }),
+        // The shell separates the column of bots from the pane beside it with a divider down every
+        // body row, and no component draws that line for itself, so this entry paints the column
+        // the way the shell does: the bots on the left and the line standing on the cell one blank
+        // column past their last one.
+        entry(
+            "sidebar",
+            "beside the pane",
+            140,
+            40,
+            |frame, area, look| {
+                let column = Rect::new(area.x, area.y, SIDEBAR_WIDTH, area.height);
+                let lines = sidebar::sidebar_lines(
+                    &sidebar_state(Tab::Activity),
+                    look,
+                    Some("hello"),
+                    usize::from(column.width),
+                    usize::from(column.height),
+                );
+                frame.render_widget(Paragraph::new(lines), column);
+                let divider = column.x.saturating_add(column.width).saturating_add(1);
+                let glyph = look.glyph(|glyphs| glyphs.divider);
+                let style = look.role(|roles| roles.divider);
+                let buffer = frame.buffer_mut();
+                for row in 0..area.height {
+                    if let Some(cell) = buffer.cell_mut((divider, area.y.saturating_add(row))) {
+                        cell.set_symbol(glyph);
+                        cell.set_style(style);
+                    }
+                }
+            },
+        ),
         entry("too_small", "one", 23, 1, too_small::draw),
         entry("pane_frame", "narrow", 80, 10, |frame, area, look| {
             let separator = look.glyph(|glyphs| glyphs.separator);

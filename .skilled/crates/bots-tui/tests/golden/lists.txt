@@ -7014,25 +7014,25 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 === chat: the transcript's first message 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
-Chat · hello · 4 messages
+ hello · 4 messages
 
 
 
+ ❯ what changed on main since yesterday?
+   ada → hello · 11m ago
 
-  ada → hello · 21:02
-    what changed on main since yesterday?
+ • Three merges: the lint fix, the changelog and the CI cache bump.
+   hello · 10m ago
 
-✓ hello · 21:03
-    Three merges: the lint fix, the changelog and the CI cache bump.
+ ❯ @digest summarize the open review threads
+   ada → digest · 9m ago
 
-  ada → digest · 21:04
-    @digest summarize the open review threads
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 9m ago
 
-✓ digest · 21:04
-    Two threads wait on you: the release notes and the cache key.
-── hello ───────────────────────────────────────────────────────────────────────
-❯ (Enter to type)
-────────────────────────────────────────────────────────────────────────────────
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -7050,10 +7050,14 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 10:0-0 fg=Reset bg=Reset mod=DIM
-style 16:0-0 fg=Reset bg=Reset mod=DIM
-style 18:0-79 fg=Reset bg=Reset mod=DIM
-style 20:0-79 fg=Reset bg=Reset mod=DIM
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
+style 10:1-17 fg=Reset bg=Reset mod=DIM
+style 13:1-23 fg=Reset bg=Reset mod=DIM
+style 16:1-17 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -7061,41 +7065,41 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === chat: the transcript's first message 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
-Chat · hello · 4 messages                                               │Detail
-                                                                        │
-                                                                        │conversation  hello
-                                                                        │default bot   hello
-                                                                        │messages      4
-                                                                        │last reply    digest · 21:04
-                                                                        │run           20261125T210410Z-c2a81f3e
-                                                                        │file          conversations/hello.jsonl
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-  ada → hello · 21:02                                                   │
-    what changed on main since yesterday?                               │
-                                                                        │
-✓ hello · 21:03                                                         │
-    Three merges: the lint fix, the changelog and the CI cache bump.    │
-                                                                        │
-  ada → digest · 21:04                                                  │
-    @digest summarize the open review threads                           │
-                                                                        │
-✓ digest · 21:04                                                        │
-    Two threads wait on you: the release notes and the cache key.       │
-── hello ───────────────────────────────────────────────────────────────│
-❯ (Enter to type)                                                       │
-────────────────────────────────────────────────────────────────────────│
+ hello · 4 messages
+
+ ❯ what changed on main since yesterday?
+   ada → hello · 11m ago
+
+ • Three merges: the lint fix, the changelog and the CI cache bump.
+   hello · 10m ago
+
+ ❯ @digest summarize the open review threads
+   ada → digest · 9m ago
+
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 9m ago
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -7113,43 +7117,14 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
-style 2:72-72 fg=Reset bg=Reset mod=DIM
-style 3:72-72 fg=Reset bg=Reset mod=DIM
-style 4:72-72 fg=Reset bg=Reset mod=DIM
-style 5:72-72 fg=Reset bg=Reset mod=DIM
-style 6:72-72 fg=Reset bg=Reset mod=DIM
-style 7:72-72 fg=Reset bg=Reset mod=DIM
-style 8:72-72 fg=Reset bg=Reset mod=DIM
-style 9:72-72 fg=Reset bg=Reset mod=DIM
-style 10:72-72 fg=Reset bg=Reset mod=DIM
-style 11:72-72 fg=Reset bg=Reset mod=DIM
-style 12:72-72 fg=Reset bg=Reset mod=DIM
-style 13:72-72 fg=Reset bg=Reset mod=DIM
-style 14:72-72 fg=Reset bg=Reset mod=DIM
-style 15:72-72 fg=Reset bg=Reset mod=DIM
-style 16:72-72 fg=Reset bg=Reset mod=DIM
-style 17:72-72 fg=Reset bg=Reset mod=DIM
-style 18:72-72 fg=Reset bg=Reset mod=DIM
-style 19:72-72 fg=Reset bg=Reset mod=DIM
-style 20:72-72 fg=Reset bg=Reset mod=DIM
-style 21:72-72 fg=Reset bg=Reset mod=DIM
-style 22:72-72 fg=Reset bg=Reset mod=DIM
-style 23:72-72 fg=Reset bg=Reset mod=DIM
-style 24:72-72 fg=Reset bg=Reset mod=DIM
-style 25:72-72 fg=Reset bg=Reset mod=DIM
-style 26:0-0 fg=Reset bg=Reset mod=DIM
-style 26:72-72 fg=Reset bg=Reset mod=DIM
-style 27:72-72 fg=Reset bg=Reset mod=DIM
-style 28:72-72 fg=Reset bg=Reset mod=DIM
-style 29:72-72 fg=Reset bg=Reset mod=DIM
-style 30:72-72 fg=Reset bg=Reset mod=DIM
-style 31:72-72 fg=Reset bg=Reset mod=DIM
-style 32:0-0 fg=Reset bg=Reset mod=DIM
-style 32:72-72 fg=Reset bg=Reset mod=DIM
-style 33:72-72 fg=Reset bg=Reset mod=DIM
-style 34:0-72 fg=Reset bg=Reset mod=DIM
-style 35:72-72 fg=Reset bg=Reset mod=DIM
-style 36:0-72 fg=Reset bg=Reset mod=DIM
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 5:1-23 fg=Reset bg=Reset mod=DIM
+style 8:1-17 fg=Reset bg=Reset mod=DIM
+style 11:1-23 fg=Reset bg=Reset mod=DIM
+style 14:1-17 fg=Reset bg=Reset mod=DIM
+style 34:1-118 fg=Reset bg=Reset mod=DIM
+style 35:1-15 fg=Reset bg=Reset mod=DIM
+style 36:1-118 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -9033,25 +9008,25 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 === sweep: chat with a non-ascii message 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -----------------------------------------------========-------------------------
-Chat - hello - 4 messages
+ hello - 4 messages
 
 
 
+ > caf? ?
+   ada > hello - 11m ago
 
-  ada > hello - 21:02
-    caf? ?
+ + Three merges: the lint fix, the changelog and the CI cache bump.
+   hello - 10m ago
 
-+ hello - 21:03
-    Three merges: the lint fix, the changelog and the CI cache bump.
+ > @digest summarize the open review threads
+   ada > digest - 9m ago
 
-  ada > digest - 21:04
-    @digest summarize the open review threads
+ + Two threads wait on you: the release notes and the cache key.
+   digest - 9m ago
 
-+ digest - 21:04
-    Two threads wait on you: the release notes and the cache key.
--- hello -----------------------------------------------------------------------
-> (Enter to type)
---------------------------------------------------------------------------------
+ --------------------------------------------------------------------- hello --
+ > Enter to type
+ ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
@@ -9069,10 +9044,14 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 10:0-0 fg=Reset bg=Reset mod=DIM
-style 16:0-0 fg=Reset bg=Reset mod=DIM
-style 18:0-79 fg=Reset bg=Reset mod=DIM
-style 20:0-79 fg=Reset bg=Reset mod=DIM
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
+style 10:1-17 fg=Reset bg=Reset mod=DIM
+style 13:1-23 fg=Reset bg=Reset mod=DIM
+style 16:1-17 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -9080,9 +9059,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === sweep: chat with a non-ascii message 24x8 ascii
  1  2  3  4 Chat
 ---------========-------
-Chat - hello - 4 mess...
-
-[hello] > (Enter to t...
+   key.
+   digest - 9m ago
+ > Enter to type
    ! 2 need you - Alt+2
  Alt+1..4 tabs
  ? help - Ctrl+D exit
@@ -9094,6 +9073,8 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 3:1-17 fg=Reset bg=Reset mod=DIM
+style 4:1-15 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
@@ -9101,25 +9082,25 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 === sweep: chat typing a non-ascii draft 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -----------------------------------------------========-------------------------
-Chat - hello - 4 messages
+ hello - 4 messages
 
 
 
+ > caf? ?
+   ada > hello - 11m ago
 
-  ada > hello - 21:02
-    caf? ?
+ + Three merges: the lint fix, the changelog and the CI cache bump.
+   hello - 10m ago
 
-+ hello - 21:03
-    Three merges: the lint fix, the changelog and the CI cache bump.
+ > @digest summarize the open review threads
+   ada > digest - 9m ago
 
-  ada > digest - 21:04
-    @digest summarize the open review threads
+ + Two threads wait on you: the release notes and the cache key.
+   digest - 9m ago
 
-+ digest - 21:04
-    Two threads wait on you: the release notes and the cache key.
--- hello -----------------------------------------------------------------------
-> caf? ?
---------------------------------------------------------------------------------
+ --------------------------------------------------------------------- hello --
+ > caf? ?
+ ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
  type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
  Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
@@ -9137,21 +9118,25 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 10:0-0 fg=Reset bg=Reset mod=DIM
-style 16:0-0 fg=Reset bg=Reset mod=DIM
-style 18:0-79 fg=Reset bg=Reset mod=BOLD
-style 20:0-79 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
+style 10:1-17 fg=Reset bg=Reset mod=DIM
+style 13:1-23 fg=Reset bg=Reset mod=DIM
+style 16:1-17 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-1 fg=Reset bg=Reset mod=BOLD
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,19
+cursor 3,19
 
 === sweep: chat typing a non-ascii draft 24x8 ascii
  1  2  3  4 Chat
 ---------========-------
-Chat - hello - 4 mess...
-
-[hello] > caf? ?
+   key.
+   digest - 9m ago
+ > caf? ?
    ! 2 need you - Alt+2
  Enter send - Esc leave
  Ctrl+D exit
@@ -9163,10 +9148,12 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 3:1-17 fg=Reset bg=Reset mod=DIM
+style 4:1-1 fg=Reset bg=Reset mod=BOLD
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
-cursor 10,4
+cursor 3,4
 
 === sweep: the palette over activity 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -9757,9 +9744,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-Chat
+   No bot chosen. Pres…
 
-  No bot chosen. Press …
+
 
  Alt+1..4 tabs
  ? help · Ctrl+D exit
@@ -9777,9 +9764,9 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 30x10 color
  1  2  3  4 Chat       4 bots
 ─────────━━━━━━━━─────────────
-Chat
+   No bot chosen. Press b to…
 
-  No bot chosen. Press b to c…
+
 
 
 
@@ -9800,9 +9787,9 @@ style 9:1-29 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 40x12 color
  1  2  3  4 Chat                 4 bots
 ─────────━━━━━━━━───────────────────────
-Chat
+   No bot chosen. Press b to choose on…
 
-  No bot chosen. Press b to choose one.
+
 
 
 
@@ -9825,9 +9812,9 @@ style 11:1-39 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 60x16 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat   4 bots
 ───────────────────────────────────────────━━━━━━━━─────────
-Chat
+   No bot chosen. Press b to choose one.
 
-  No bot chosen. Press b to choose one.
+
 
 
 
@@ -9858,9 +9845,9 @@ style 15:1-59 fg=Reset bg=Reset mod=DIM
 === sizes: the chat tab 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-Chat
+   No bot chosen. Press b to choose one.
 
-  No bot chosen. Press b to choose one.
+
 
 
 
@@ -10051,9 +10038,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === sizes: the chat composer 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-Chat · hello · 4 messag…
-
-[hello] ❯ zq7
+   key.
+   digest · 9m ago
+ ❯ zq7
    ● 2 need you · Alt+2
  Enter send · Esc leave
  Ctrl+D exit
@@ -10065,19 +10052,21 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 3:1-17 fg=Reset bg=Reset mod=DIM
+style 4:1-1 fg=Reset bg=Reset mod=BOLD
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
-cursor 10,4
+cursor 3,4
 
 === sizes: the chat composer 30x10 color
  1  2  3  4 Chat       4 bots
 ─────────━━━━━━━━─────────────
-Chat · hello · 4 messages
+   the release notes and the
+   cache key.
+   digest · 9m ago
 
-    cache key.
-
-[hello] ❯ zq7
+ ❯ zq7
  ● 2 need you · Alt+2 → inbox
  type message · Esc leave
  Ctrl+C leave · Ctrl+D exit
@@ -10090,21 +10079,23 @@ style 0:23-28 fg=Reset bg=Reset mod=DIM
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-29 fg=Reset bg=Reset mod=DIM
+style 4:1-17 fg=Reset bg=Reset mod=DIM
+style 6:1-1 fg=Reset bg=Reset mod=BOLD
 style 7:1-1 fg=Yellow bg=Reset mod=BOLD
 style 8:1-29 fg=Reset bg=Reset mod=DIM
 style 9:1-29 fg=Reset bg=Reset mod=DIM
-cursor 10,6
+cursor 3,6
 
 === sizes: the chat composer 40x12 color
  1  2  3  4 Chat                 4 bots
 ─────────━━━━━━━━───────────────────────
-Chat · hello · 4 messages
+   ↑ 3 earlier messages · PgUp
 
-    Two threads wait on you: the
-    release notes and the cache key.
-── hello ───────────────────────────────
-❯ zq7
-────────────────────────────────────────
+ • Two threads wait on you: the
+   release notes and the cache key.
+   digest · 9m ago
+
+ ❯ zq7
            ● 2 need you · Alt+2 → inbox
  type message · Enter send · Esc leave
  Ctrl+C leave · Ctrl+D exit
@@ -10117,27 +10108,27 @@ style 0:33-38 fg=Reset bg=Reset mod=DIM
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-39 fg=Reset bg=Reset mod=DIM
-style 6:0-39 fg=Reset bg=Reset mod=BOLD
-style 8:0-39 fg=Reset bg=Reset mod=BOLD
+style 6:1-17 fg=Reset bg=Reset mod=DIM
+style 8:1-1 fg=Reset bg=Reset mod=BOLD
 style 9:11-11 fg=Yellow bg=Reset mod=BOLD
 style 10:1-39 fg=Reset bg=Reset mod=DIM
 style 11:1-39 fg=Reset bg=Reset mod=DIM
-cursor 2,7
+cursor 3,8
 
 === sizes: the chat composer 60x16 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat
 ───────────────────────────────────────────────━━━━━━━━─────
-Chat · hello · 4 messages
+ hello · 4 messages
 
+   ↑ 3 earlier messages · PgUp
 
-  ↑ 3 earlier messages · PgUp
+ • Two threads wait on you: the release notes and the
+   cache key.
+   digest · 9m ago
 
-✓ digest · 21:04
-    Two threads wait on you: the release notes and the
-    cache key.
-── hello ───────────────────────────────────────────────────
-❯ zq7
-────────────────────────────────────────────────────────────
+ ───────────────────────────────────────────────── hello ──
+ ❯ zq7
+ ──────────────────────────────────────────────────────────
                                ● 2 need you · Alt+2 → inbox
  type message · Enter send · ↑↓ history · Esc leave
  Ctrl+J new line · Ctrl+C leave · Ctrl+D exit
@@ -10154,36 +10145,38 @@ style 0:50-53 fg=Reset bg=Reset mod=BOLD
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-59 fg=Reset bg=Reset mod=DIM
-style 7:0-0 fg=Reset bg=Reset mod=DIM
-style 10:0-59 fg=Reset bg=Reset mod=BOLD
-style 12:0-59 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 8:1-17 fg=Reset bg=Reset mod=DIM
+style 10:1-58 fg=Reset bg=Reset mod=DIM
+style 11:1-1 fg=Reset bg=Reset mod=BOLD
+style 12:1-58 fg=Reset bg=Reset mod=DIM
 style 13:31-31 fg=Yellow bg=Reset mod=BOLD
 style 14:1-59 fg=Reset bg=Reset mod=DIM
 style 15:1-59 fg=Reset bg=Reset mod=DIM
-cursor 2,11
+cursor 3,11
 
 === sizes: the chat composer 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
-Chat · hello · 4 messages
+ hello · 4 messages
 
 
 
+ ❯ what changed on main since yesterday?
+   ada → hello · 11m ago
 
-  ada → hello · 21:02
-    what changed on main since yesterday?
+ • Three merges: the lint fix, the changelog and the CI cache bump.
+   hello · 10m ago
 
-✓ hello · 21:03
-    Three merges: the lint fix, the changelog and the CI cache bump.
+ ❯ @digest summarize the open review threads
+   ada → digest · 9m ago
 
-  ada → digest · 21:04
-    @digest summarize the open review threads
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 9m ago
 
-✓ digest · 21:04
-    Two threads wait on you: the release notes and the cache key.
-── hello ───────────────────────────────────────────────────────────────────────
-❯ zq7
-────────────────────────────────────────────────────────────────────────────────
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ zq7
+ ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -10201,37 +10194,41 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 10:0-0 fg=Reset bg=Reset mod=DIM
-style 16:0-0 fg=Reset bg=Reset mod=DIM
-style 18:0-79 fg=Reset bg=Reset mod=BOLD
-style 20:0-79 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
+style 10:1-17 fg=Reset bg=Reset mod=DIM
+style 13:1-23 fg=Reset bg=Reset mod=DIM
+style 16:1-17 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-1 fg=Reset bg=Reset mod=BOLD
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,19
+cursor 3,19
 
 === composer: the rules at the six-row threshold 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
-Chat · hello · 4 messages
+ hello · 4 messages
 
 
 
+ ❯ what changed on main since yesterday?
+   ada → hello · 11m ago
 
-  ada → hello · 21:02
-    what changed on main since yesterday?
+ • Three merges: the lint fix, the changelog and the CI cache bump.
+   hello · 10m ago
 
-✓ hello · 21:03
-    Three merges: the lint fix, the changelog and the CI cache bump.
+ ❯ @digest summarize the open review threads
+   ada → digest · 9m ago
 
-  ada → digest · 21:04
-    @digest summarize the open review threads
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 9m ago
 
-✓ digest · 21:04
-    Two threads wait on you: the release notes and the cache key.
-── hello ───────────────────────────────────────────────────────────────────────
-❯ zq7
-────────────────────────────────────────────────────────────────────────────────
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ zq7
+ ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -10249,37 +10246,41 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 10:0-0 fg=Reset bg=Reset mod=DIM
-style 16:0-0 fg=Reset bg=Reset mod=DIM
-style 18:0-79 fg=Reset bg=Reset mod=BOLD
-style 20:0-79 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
+style 10:1-17 fg=Reset bg=Reset mod=DIM
+style 13:1-23 fg=Reset bg=Reset mod=DIM
+style 16:1-17 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-1 fg=Reset bg=Reset mod=BOLD
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,19
+cursor 3,19
 
 === composer: the rules at the six-row threshold 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -----------------------------------------------========-------------------------
-Chat - hello - 4 messages
+ hello - 4 messages
 
 
 
+ > what changed on main since yesterday?
+   ada > hello - 11m ago
 
-  ada > hello - 21:02
-    what changed on main since yesterday?
+ + Three merges: the lint fix, the changelog and the CI cache bump.
+   hello - 10m ago
 
-+ hello - 21:03
-    Three merges: the lint fix, the changelog and the CI cache bump.
+ > @digest summarize the open review threads
+   ada > digest - 9m ago
 
-  ada > digest - 21:04
-    @digest summarize the open review threads
+ + Two threads wait on you: the release notes and the cache key.
+   digest - 9m ago
 
-+ digest - 21:04
-    Two threads wait on you: the release notes and the cache key.
--- hello -----------------------------------------------------------------------
-> zq7
---------------------------------------------------------------------------------
+ --------------------------------------------------------------------- hello --
+ > zq7
+ ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
  type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
  Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
@@ -10297,21 +10298,25 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 10:0-0 fg=Reset bg=Reset mod=DIM
-style 16:0-0 fg=Reset bg=Reset mod=DIM
-style 18:0-79 fg=Reset bg=Reset mod=BOLD
-style 20:0-79 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
+style 10:1-17 fg=Reset bg=Reset mod=DIM
+style 13:1-23 fg=Reset bg=Reset mod=DIM
+style 16:1-17 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-1 fg=Reset bg=Reset mod=BOLD
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,19
+cursor 3,19
 
 === composer: the rules at the six-row threshold 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-Chat · hello · 4 messag…
-
-[hello] ❯ zq7
+   key.
+   digest · 9m ago
+ ❯ zq7
    ● 2 need you · Alt+2
  Enter send · Esc leave
  Ctrl+D exit
@@ -10323,17 +10328,19 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 3:1-17 fg=Reset bg=Reset mod=DIM
+style 4:1-1 fg=Reset bg=Reset mod=BOLD
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
-cursor 10,4
+cursor 3,4
 
 === composer: the rules at the six-row threshold 24x8 ascii
  1  2  3  4 Chat
 ---------========-------
-Chat - hello - 4 mess...
-
-[hello] > zq7
+   key.
+   digest - 9m ago
+ > zq7
    ! 2 need you - Alt+2
  Enter send - Esc leave
  Ctrl+D exit
@@ -10345,21 +10352,23 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 3:1-17 fg=Reset bg=Reset mod=DIM
+style 4:1-1 fg=Reset bg=Reset mod=BOLD
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
-cursor 10,4
+cursor 3,4
 
 === composer: the rules at the six-row threshold 80x12 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
-Chat · hello · 4 messages
 
-✓ digest · 21:04
-    Two threads wait on you: the release notes and the cache key.
-── hello ───────────────────────────────────────────────────────────────────────
-❯ zq7
-────────────────────────────────────────────────────────────────────────────────
+   ↑ 3 earlier messages · PgUp
+
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 9m ago
+
+ ❯ zq7
                                                    ● 2 need you · Alt+2 → inbox
  type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -10377,24 +10386,23 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 4:0-0 fg=Reset bg=Reset mod=DIM
-style 6:0-79 fg=Reset bg=Reset mod=BOLD
-style 8:0-79 fg=Reset bg=Reset mod=BOLD
+style 6:1-17 fg=Reset bg=Reset mod=DIM
+style 8:1-1 fg=Reset bg=Reset mod=BOLD
 style 9:51-51 fg=Yellow bg=Reset mod=BOLD
 style 10:1-79 fg=Reset bg=Reset mod=DIM
 style 11:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,7
+cursor 3,8
 
 === composer: the rules at the six-row threshold 80x12 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -----------------------------------------------========-------------------------
-Chat - hello - 4 messages
 
-+ digest - 21:04
-    Two threads wait on you: the release notes and the cache key.
--- hello -----------------------------------------------------------------------
-> zq7
---------------------------------------------------------------------------------
+   ^ 3 earlier messages - PgUp
+
+ + Two threads wait on you: the release notes and the cache key.
+   digest - 9m ago
+
+ > zq7
                                                    ! 2 need you - Alt+2 > inbox
  type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
  Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
@@ -10412,25 +10420,24 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 4:0-0 fg=Reset bg=Reset mod=DIM
-style 6:0-79 fg=Reset bg=Reset mod=BOLD
-style 8:0-79 fg=Reset bg=Reset mod=BOLD
+style 6:1-17 fg=Reset bg=Reset mod=DIM
+style 8:1-1 fg=Reset bg=Reset mod=BOLD
 style 9:51-51 fg=Yellow bg=Reset mod=BOLD
 style 10:1-79 fg=Reset bg=Reset mod=DIM
 style 11:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,7
+cursor 3,8
 
 === composer: the rules at the six-row threshold 80x13 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
-Chat · hello · 4 messages
+ hello · 4 messages
 
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 9m ago
 
-✓ digest · 21:04
-    Two threads wait on you: the release notes and the cache key.
-── hello ───────────────────────────────────────────────────────────────────────
-❯ zq7
-────────────────────────────────────────────────────────────────────────────────
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ zq7
+ ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -10448,25 +10455,27 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 5:0-0 fg=Reset bg=Reset mod=DIM
-style 7:0-79 fg=Reset bg=Reset mod=BOLD
-style 9:0-79 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 5:1-17 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-1 fg=Reset bg=Reset mod=BOLD
+style 9:1-78 fg=Reset bg=Reset mod=DIM
 style 10:51-51 fg=Yellow bg=Reset mod=BOLD
 style 11:1-79 fg=Reset bg=Reset mod=DIM
 style 12:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,8
+cursor 3,8
 
 === composer: the rules at the six-row threshold 80x13 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -----------------------------------------------========-------------------------
-Chat - hello - 4 messages
+ hello - 4 messages
 
+ + Two threads wait on you: the release notes and the cache key.
+   digest - 9m ago
 
-+ digest - 21:04
-    Two threads wait on you: the release notes and the cache key.
--- hello -----------------------------------------------------------------------
-> zq7
---------------------------------------------------------------------------------
+ --------------------------------------------------------------------- hello --
+ > zq7
+ ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
  type message - Enter send - ^v history - Bksp delete - Esc leave - Ctrl+U clear
  Ctrl+J new line - <> Home End move - Ctrl+C leave - Ctrl+D exit
@@ -10484,20 +10493,22 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 5:0-0 fg=Reset bg=Reset mod=DIM
-style 7:0-79 fg=Reset bg=Reset mod=BOLD
-style 9:0-79 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 5:1-17 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-1 fg=Reset bg=Reset mod=BOLD
+style 9:1-78 fg=Reset bg=Reset mod=DIM
 style 10:51-51 fg=Yellow bg=Reset mod=BOLD
 style 11:1-79 fg=Reset bg=Reset mod=DIM
 style 12:1-79 fg=Reset bg=Reset mod=DIM
-cursor 2,8
+cursor 3,8
 
 === one row body: the pane title gives way 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-Chat · hello · 4 messag…
-
-[hello] ❯ (Enter to typ…
+   key.
+   digest · 9m ago
+ ❯ Enter to type
    ● 2 need you · Alt+2
  Alt+1..4 tabs
  ? help · Ctrl+D exit
@@ -10509,6 +10520,8 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 3:1-17 fg=Reset bg=Reset mod=DIM
+style 4:1-15 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
@@ -10516,9 +10529,9 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 === one row body: a stale chat keeps its age 80x8 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
-Chat · hello · 4 messages · stale 2m
 
-[hello] ❯ (Enter to type)
+   Messages from the last successful read stay on screen.
+ ❯ Enter to type
  ✗ bots: chat --transcript --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -10536,6 +10549,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
+style 4:1-15 fg=Reset bg=Reset mod=DIM
 style 5:1-1 fg=Red bg=Reset mod=NONE
 style 6:1-79 fg=Reset bg=Reset mod=DIM
 style 7:1-79 fg=Reset bg=Reset mod=DIM
@@ -10872,9 +10886,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === keys: the shell on chat 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-Chat
+   No bots installed.
 
-  No bots installed.
+
 
 
 
@@ -10913,41 +10927,41 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === keys: the shell on chat 120x40 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────
-Chat                                                                    │Detail
-                                                                        │
-  No bots installed.                                                    │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+   No bots installed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -10964,50 +10978,15 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-119 fg=Reset bg=Reset mod=DIM
-style 2:72-72 fg=Reset bg=Reset mod=DIM
-style 3:72-72 fg=Reset bg=Reset mod=DIM
-style 4:72-72 fg=Reset bg=Reset mod=DIM
-style 5:72-72 fg=Reset bg=Reset mod=DIM
-style 6:72-72 fg=Reset bg=Reset mod=DIM
-style 7:72-72 fg=Reset bg=Reset mod=DIM
-style 8:72-72 fg=Reset bg=Reset mod=DIM
-style 9:72-72 fg=Reset bg=Reset mod=DIM
-style 10:72-72 fg=Reset bg=Reset mod=DIM
-style 11:72-72 fg=Reset bg=Reset mod=DIM
-style 12:72-72 fg=Reset bg=Reset mod=DIM
-style 13:72-72 fg=Reset bg=Reset mod=DIM
-style 14:72-72 fg=Reset bg=Reset mod=DIM
-style 15:72-72 fg=Reset bg=Reset mod=DIM
-style 16:72-72 fg=Reset bg=Reset mod=DIM
-style 17:72-72 fg=Reset bg=Reset mod=DIM
-style 18:72-72 fg=Reset bg=Reset mod=DIM
-style 19:72-72 fg=Reset bg=Reset mod=DIM
-style 20:72-72 fg=Reset bg=Reset mod=DIM
-style 21:72-72 fg=Reset bg=Reset mod=DIM
-style 22:72-72 fg=Reset bg=Reset mod=DIM
-style 23:72-72 fg=Reset bg=Reset mod=DIM
-style 24:72-72 fg=Reset bg=Reset mod=DIM
-style 25:72-72 fg=Reset bg=Reset mod=DIM
-style 26:72-72 fg=Reset bg=Reset mod=DIM
-style 27:72-72 fg=Reset bg=Reset mod=DIM
-style 28:72-72 fg=Reset bg=Reset mod=DIM
-style 29:72-72 fg=Reset bg=Reset mod=DIM
-style 30:72-72 fg=Reset bg=Reset mod=DIM
-style 31:72-72 fg=Reset bg=Reset mod=DIM
-style 32:72-72 fg=Reset bg=Reset mod=DIM
-style 33:72-72 fg=Reset bg=Reset mod=DIM
-style 34:72-72 fg=Reset bg=Reset mod=DIM
-style 35:72-72 fg=Reset bg=Reset mod=DIM
-style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === keys: the chat tab with a bot 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-Chat · hello
+ hello
 
-  Loading…  bots chat hello --transcript --json
+   Loading…  bots chat hello --transcript --json
 
 
 
@@ -11040,15 +11019,16 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 2:1-5 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === keys: the chat footer in typing 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-Chat · hello
+ hello
 
-  Loading…  bots chat hello --transcript --json
+   Loading…  bots chat hello --transcript --json
 
 
 
@@ -11081,15 +11061,16 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 2:1-5 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === keys: the chat footer in picking 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-Chat · choose a bot
+ choose a bot
 
-  No bots installed.
+   No bots installed.
 
 
 
@@ -11128,9 +11109,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === keys: the chat footer with a send in flight 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-Chat · hello
+ hello
 
-  Loading…  bots chat hello --transcript --json
+   Loading…  bots chat hello --transcript --json
 
 
 
@@ -11163,6 +11144,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 2:1-5 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -15556,9 +15538,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === tabs: the mark on chat 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-Chat
+   No bots installed.
 
-  No bots installed.
+
 
 
 

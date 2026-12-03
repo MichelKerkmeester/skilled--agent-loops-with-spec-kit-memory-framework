@@ -24,6 +24,11 @@ pub const SHEET: Sheet = Sheet {
         unknown: DEFAULT,
         tile_ink: tiers(BLACK, idx(16), hex("#000000")),
         tile_band: tiers(DEFAULT, idx(153), hex("#b3dbf4")),
+        // The band behind an operator turn, with no 16-colour value, so the prompt mark alone
+        // marks the turn there.
+        band_text: tiers(DEFAULT, idx(254), hex("#e6e6e6")),
+        band_mark: tiers(DEFAULT, idx(248), hex("#a8a8a8")),
+        band: tiers(DEFAULT, idx(237), hex("#3a3a3a")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -52,7 +57,8 @@ pub const SHEET: Sheet = Sheet {
         mark_failed: role(Failed),
         mark_recurring: role(Recurring).dim16(),
         mark_unknown: role(Unknown),
-        turn_label: role(Text),
+        turn_band: role(BandText).on(Band),
+        turn_band_mark: role(BandMark).on(Band),
         turn_text: role(Text),
         composer: role(Text),
         composer_rule: role(Dim).dim16(),
@@ -81,6 +87,7 @@ pub const SHEET: Sheet = Sheet {
         focus_mark: glyph("❯", ">"),
         overlay_mark: glyph("❯", ">"),
         composer_prompt: glyph("❯", ">"),
+        reply: glyph("•", "+"),
         rule: glyph("─", "-"),
         divider: glyph("│", "|"),
         separator: glyph("·", "-"),
@@ -116,7 +123,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 23] {
+    fn every_glyph() -> [(&'static str, Glyph); 24] {
         let Glyphs {
             needs_you,
             working,
@@ -129,6 +136,7 @@ mod tests {
             focus_mark,
             overlay_mark,
             composer_prompt,
+            reply,
             rule,
             divider,
             separator,
@@ -154,6 +162,7 @@ mod tests {
             ("focus_mark", focus_mark),
             ("overlay_mark", overlay_mark),
             ("composer_prompt", composer_prompt),
+            ("reply", reply),
             ("rule", rule),
             ("divider", divider),
             ("separator", separator),
@@ -170,7 +179,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 38] {
+    fn every_role() -> [(&'static str, Role); 39] {
         let Roles {
             app_title,
             flag_failed,
@@ -196,7 +205,8 @@ mod tests {
             mark_failed,
             mark_recurring,
             mark_unknown,
-            turn_label,
+            turn_band,
+            turn_band_mark,
             turn_text,
             composer,
             composer_rule,
@@ -236,7 +246,8 @@ mod tests {
             ("mark_failed", mark_failed),
             ("mark_recurring", mark_recurring),
             ("mark_unknown", mark_unknown),
-            ("turn_label", turn_label),
+            ("turn_band", turn_band),
+            ("turn_band_mark", turn_band_mark),
             ("turn_text", turn_text),
             ("composer", composer),
             ("composer_rule", composer_rule),

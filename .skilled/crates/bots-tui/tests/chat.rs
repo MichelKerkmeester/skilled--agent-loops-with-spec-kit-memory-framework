@@ -13,20 +13,453 @@ mod snapshot;
 #[path = "chat/support.rs"]
 mod support;
 
+use bots_tui::components::pane_frame::Composer;
 use bots_tui::keys::Key;
-use bots_tui::model::{ConversationSummary, StatusPayload, StatusRow};
+use bots_tui::layout::frame::body_rect;
+use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::screens;
+use bots_tui::screens::chat::chat_pane;
 use bots_tui::state::{
     update, BotId, ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Read,
     Size, Source, State, StatusLine, Surface, Tab,
 };
+use bots_tui::style::look::{Look, Tier};
+use bots_tui::style::sheet::SHEET;
 use bots_tui::style::Theme;
 use bots_tui::Options;
 use ratatui::backend::TestBackend;
-use ratatui::style::Color;
+use ratatui::buffer::Buffer;
+use ratatui::style::{Color, Modifier};
+use ratatui::text::Line;
+use ratatui::widgets::Paragraph;
 use ratatui::Terminal;
+use unicode_width::UnicodeWidthStr;
 
 use support::{draw_frame, land, land_chat, now};
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Chat Redesign Fixtures
+// ───────────────────────────────────────────────────────────────────
+
+/// One message of a chat fixture, written at the fixture instant by the name a case gives it.
+fn message(role: Role, text: &str, by: &str) -> Message {
+    Message {
+        id: format!("m-{by}-{}", text.len()),
+        bot_id: support::HELLO.to_string(),
+        role,
+        text: text.to_string(),
+        at: support::NOW.to_string(),
+        run_id: None,
+        by: by.to_string(),
+    }
+}
+
+/// The operator's question and the reply it got, both written at the fixture instant, so every
+/// turn of the conversation is under a minute old and reads `now`.
+fn fresh_transcript() -> Transcript {
+    Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages: vec![
+            message(Role::Human, "what changed on main since yesterday?", "ada"),
+            message(
+                Role::Bot,
+                "Three merges: the lint fix, the changelog and the CI cache bump.",
+                "bot",
+            ),
+        ],
+    }
+}
+
+/// A chat state at one terminal size, with the status and inbox fixtures landed and the given
+/// transcript on the chat surface.
+fn chat_state_at(cols: u16, rows: u16, transcript: Transcript) -> State {
+    let mut state = support::base(cols, rows);
+    land(&mut state, Surface::Chat, Payload::Chat(transcript));
+    state
+}
+
+/// The words of one drawn line, so a case reads the row the pane drew.
+fn words(line: &Line<'static>) -> String {
+    line.spans
+        .iter()
+        .map(|span| span.content.as_ref())
+        .collect()
+}
+
+/// The pane's own lines at one look, which is where a case reads the turn it is about.
+fn body_lines(state: &State, look: &Look) -> Vec<Line<'static>> {
+    chat_pane(state, look, body_rect(state)).0.lines
+}
+
+/// The first line of the operator's turn, as the pane draws it.
+fn turn_line(state: &State, look: &Look) -> Line<'static> {
+    body_lines(state, look)
+        .into_iter()
+        .find(|line| words(line).starts_with("\u{276f} "))
+        .expect("the operator's turn is drawn")
+}
+
+/// One drawn line in a row of its own, so a case can read its cells and their weights.
+fn drawn_line(line: Line<'static>, width: u16) -> Buffer {
+    let mut terminal = Terminal::new(TestBackend::new(width, 1)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| frame.render_widget(Paragraph::new(line), frame.area()))
+        .expect("the frame draws");
+    terminal.backend().buffer().clone()
+}
+
+/// The composer one chat frame draws, read for its rules and its row.
+fn composer_at(state: &State, look: &Look) -> Composer {
+    chat_pane(state, look, body_rect(state))
+        .1
+        .expect("the pane keeps a composer")
+}
+
+/// A conversation of ten short turns, so a desktop window has more lines than it can draw.
+fn ten_turns() -> Transcript {
+    let messages = (1..=10)
+        .map(|index| {
+            let role = if index % 2 == 1 {
+                Role::Human
+            } else {
+                Role::Bot
+            };
+            let by = if index % 2 == 1 { "ada" } else { "bot" };
+            message(role, &format!("msg-{index:02}"), by)
+        })
+        .collect();
+    Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages,
+    }
+}
+
+/// The row the composer's top rule draws, which names the bot at its right end.
+fn top_rule_row(frame: &[String]) -> usize {
+    let tail = format!(" {} \u{2500}\u{2500}", support::HELLO);
+    frame
+        .iter()
+        .position(|row| row.trim_end().ends_with(tail.as_str()))
+        .expect("the composer's top rule is drawn")
+}
+
+/// The last row above the composer's block that draws something inside the pane, which is the
+/// newest turn's facts line wherever the transcript is anchored. The row above the rule names the
+/// ask when a body folds one, so that row is stepped over first.
+fn newest_turn_row(state: &State, frame: &[String]) -> usize {
+    let mut stop = top_rule_row(frame);
+    if frame[stop - 1].contains("asks:") {
+        stop -= 1;
+    }
+    (0..stop)
+        .rev()
+        .find(|row| !pane_row(state, frame, *row).trim().is_empty())
+        .expect("a turn is drawn")
+}
+
+/// The cells of one frame row that stand inside the pane, past the bots sidebar and its divider,
+/// with the trailing blanks taken off. A case reads the pane's own row rather than the column
+/// beside it.
+fn pane_row(state: &State, frame: &[String], row: usize) -> String {
+    let start = usize::from(body_rect(state).x);
+    frame[row]
+        .chars()
+        .skip(start)
+        .collect::<String>()
+        .trim_end()
+        .to_string()
+}
+
+/// The operator's turn sits on a band behind its whole text and one cell past it at the two tiers
+/// that can draw a background, and under mono no cell of the turn carries one. A band that ran the
+/// pane's width, one that lost its cell past the text or one that survived mono would each pass a
+/// case that read the words alone.
+#[test]
+fn vr_09_operator_turn_is_a_band_behind_its_text() {
+    let state = chat_state_at(80, 24, fresh_transcript());
+    let text = state.chat.rows.messages[0].text.clone();
+    // The two columns of the mark and its space, the text itself and the one cell the band keeps
+    // past the text.
+    let band = 2 + UnicodeWidthStr::width(text.as_str()) + 1;
+    let past = u16::try_from(band).expect("the band fits a row");
+    for tier in [Tier::Rgb, Tier::C256] {
+        let look = Look::new(&SHEET, tier, false, false);
+        let ink = Look::new(&SHEET, tier, false, false)
+            .role(|roles| roles.turn_band)
+            .bg
+            .expect("the band role keeps a background");
+        let cells = drawn_line(turn_line(&state, &look), 80);
+        for cell in 0..past {
+            assert_eq!(
+                cells[(cell, 0)].bg,
+                ink,
+                "the cell {cell} of the turn at {tier:?}"
+            );
+        }
+        assert_ne!(
+            cells[(past, 0)].bg,
+            ink,
+            "the band runs past the text and its one cell at {tier:?}"
+        );
+    }
+
+    // Mono drops every background, so the prompt mark alone names the operator's turn.
+    let look = Look::new(&SHEET, Tier::C256, true, false);
+    let cells = drawn_line(turn_line(&state, &look), 80);
+    for cell in 0..80u16 {
+        assert_eq!(
+            cells[(cell, 0)].bg,
+            Color::Reset,
+            "a mono turn draws a background at {cell}"
+        );
+    }
+}
+
+/// The line under a reply is its facts line alone: the bot, the separator and an age, in the muted
+/// ink. A facts line that grew a clock time or a month would read differently on two days of one
+/// conversation, and one that lost its ink would stop telling a reply from the facts it carries.
+#[test]
+fn vr_09_reply_metadata_is_one_muted_line_after_the_text() {
+    let state = chat_state_at(80, 24, fresh_transcript());
+    let look = Look::new(&SHEET, Tier::C256, false, false);
+    let lines = body_lines(&state, &look);
+    let reply = lines
+        .iter()
+        .position(|line| words(line).starts_with("\u{2022} "))
+        .expect("the reply is drawn");
+    let facts = lines.get(reply + 1).expect("the reply keeps a facts line");
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let drawn = words(facts);
+    assert_eq!(drawn.trim(), format!("{} {separator} now", support::HELLO));
+    assert_eq!(
+        facts.style,
+        look.role(|roles| roles.hint),
+        "the facts line takes the muted ink"
+    );
+    assert!(
+        !drawn.contains(':'),
+        "the facts line names a clock time: {drawn:?}"
+    );
+    for month in [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ] {
+        assert!(
+            !drawn.contains(month),
+            "the facts line names the month {month}: {drawn:?}"
+        );
+    }
+}
+
+/// The composer's prompt takes the typing weight while a draft is written and the resting weight
+/// when it is not, and the two rules keep one weight in both. A prompt that stayed bold once the
+/// draft was sent would read as a line still being written, and a rule that took the typing weight
+/// would redraw the frame while the text inside it changed.
+#[test]
+fn vr_09_composer_mark_turns_bold_while_typing() {
+    let look = Look::new(&SHEET, Tier::C256, false, false);
+    let rule = look.role(|roles| roles.composer_rule);
+    let hint = look.role(|roles| roles.hint);
+    let typing = look.role(|roles| roles.composer_rule_typing);
+
+    let mut state = chat_state_at(80, 24, fresh_transcript());
+    let at_rest = composer_at(&state, &look);
+    let mark = drawn_line(at_rest.lines[0].clone(), 80);
+    assert_eq!(
+        mark[(0, 0)].modifier,
+        hint.add_modifier,
+        "the prompt at rest takes no muted weight"
+    );
+    assert!(
+        !mark[(0, 0)].modifier.contains(Modifier::BOLD),
+        "the prompt draws bold at rest"
+    );
+    for drawn in [
+        at_rest.top.clone().expect("the top rule draws"),
+        at_rest.bottom.clone().expect("the bottom rule draws"),
+    ] {
+        assert_eq!(
+            drawn_line(drawn, 80)[(0, 0)].modifier,
+            rule.add_modifier,
+            "a resting rule takes the typing weight"
+        );
+    }
+
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "zq7".to_string();
+    state.chat_view.caret = 3;
+    let writing = composer_at(&state, &look);
+    let mark = drawn_line(writing.lines[0].clone(), 80);
+    assert_eq!(
+        mark[(0, 0)].modifier,
+        typing.add_modifier,
+        "the prompt takes no typing weight while a draft is written"
+    );
+    assert!(
+        mark[(0, 0)].modifier.contains(Modifier::BOLD),
+        "the prompt draws no bold while a draft is written"
+    );
+    for drawn in [
+        writing.top.clone().expect("the top rule draws"),
+        writing.bottom.clone().expect("the bottom rule draws"),
+    ] {
+        assert_eq!(
+            drawn_line(drawn, 80)[(0, 0)].modifier,
+            rule.add_modifier,
+            "a rule turns bold while a draft is written"
+        );
+    }
+}
+
+/// A body of seven rows gives the composer one bare row and a body of eight gives it the two rules
+/// as well. A rule drawn one row early costs the transcript the row the design spent on the newest
+/// turn, and a bare row drawn one row late costs the transcript its last two rows for nothing.
+#[test]
+fn vr_09_composer_is_one_bare_row_under_eight_body_rows() {
+    let look = Look::new(&SHEET, Tier::C256, false, false);
+
+    let short = chat_state_at(80, 12, fresh_transcript());
+    assert_eq!(short.body_rows(), 7, "80x12 leaves a body of seven rows");
+    let composer = composer_at(&short, &look);
+    assert!(
+        composer.top.is_none(),
+        "the short composer draws a top rule"
+    );
+    assert!(
+        composer.bottom.is_none(),
+        "the short composer draws a bottom rule"
+    );
+    assert_eq!(
+        composer.lines.len(),
+        1,
+        "the short composer takes more than its one row"
+    );
+
+    let tall = chat_state_at(80, 13, fresh_transcript());
+    assert_eq!(tall.body_rows(), 8, "80x13 leaves a body of eight rows");
+    let composer = composer_at(&tall, &look);
+    assert!(
+        composer.top.is_some(),
+        "the tall composer draws no top rule"
+    );
+    assert!(
+        composer.bottom.is_some(),
+        "the tall composer draws no bottom rule"
+    );
+    assert_eq!(
+        composer.lines.len(),
+        1,
+        "the tall composer takes more than its one row"
+    );
+}
+
+/// The folded ask stands on the row above the composer's top rule beside the sidebar in a body of
+/// 28 rows or more. A narrower body hands the same sentence to the status row, so one ask is never
+/// said twice and never arrives cut in half.
+#[test]
+fn vr_09_folded_ask_draws_from_28_body_rows() {
+    let state = chat_state_at(140, 40, fresh_transcript());
+    assert_eq!(state.body_rows(), 35, "140x40 leaves a body of 35 rows");
+    let drawn = draw_frame(&state, 140, 40);
+    assert!(
+        drawn[2].contains('\u{2502}'),
+        "the sidebar is not drawn beside the pane: {:?}",
+        drawn[2]
+    );
+    let above = &drawn[top_rule_row(&drawn) - 1];
+    assert!(
+        above.contains("asks:"),
+        "the folded ask is not drawn above the rule: {above:?}"
+    );
+    assert!(
+        above.contains("Alt+2"),
+        "the folded ask names no key: {above:?}"
+    );
+
+    let state = chat_state_at(46, 36, fresh_transcript());
+    assert_eq!(state.body_rows(), 31, "46x36 leaves a body of 31 rows");
+    let drawn = draw_frame(&state, 46, 36);
+    for row in &drawn {
+        assert!(
+            !row.contains("asks:"),
+            "a body beside no sidebar folds the ask: {row:?}"
+        );
+    }
+    let status = &drawn[drawn.len() - 3];
+    assert!(
+        status.contains("need you"),
+        "the status row keeps no needs-you notice: {status:?}"
+    );
+    assert!(
+        status.contains("Alt+2"),
+        "the status row names no key: {status:?}"
+    );
+}
+
+/// A desktop body reads from the top, two rows under the caption, while a narrow or a short body
+/// keeps its newest turn above the composer. A window that fills up on a desktop keeps that same
+/// bottom edge, so the next turn lands where the reader is already looking rather than below it.
+#[test]
+fn vr_09_transcript_starts_at_the_top_on_a_desktop() {
+    let caption_of = |frame: &[String]| {
+        frame
+            .iter()
+            .position(|row| row.contains("messages"))
+            .expect("the caption is drawn")
+    };
+
+    let state = chat_state_at(140, 40, fresh_transcript());
+    let drawn = draw_frame(&state, 140, 40);
+    let caption = caption_of(&drawn);
+    assert_eq!(caption, 2, "the caption is not the body's first row");
+    assert!(
+        pane_row(&state, &drawn, caption + 1).is_empty(),
+        "the caption keeps no blank row under it: {:?}",
+        drawn[caption + 1]
+    );
+    assert!(
+        pane_row(&state, &drawn, caption + 2)
+            .trim_start()
+            .starts_with("\u{276f} what changed on main since yesterday?"),
+        "the first turn is not two rows under the caption: {:?}",
+        drawn[caption + 2]
+    );
+    assert_eq!(
+        pane_row(&state, &drawn, newest_turn_row(&state, &drawn)).trim(),
+        format!("{} \u{b7} now", support::HELLO),
+        "the newest facts line is not the last turn row the pane drew"
+    );
+
+    for (cols, rows) in [(80u16, 24u16), (46u16, 36u16)] {
+        let state = chat_state_at(cols, rows, fresh_transcript());
+        let drawn = draw_frame(&state, cols, rows);
+        let caption = caption_of(&drawn);
+        assert!(
+            pane_row(&state, &drawn, caption + 2).is_empty(),
+            "a body of {cols}x{rows} starts its transcript at the top: {:?}",
+            drawn[caption + 2]
+        );
+        assert_eq!(
+            pane_row(&state, &drawn, newest_turn_row(&state, &drawn)).trim(),
+            format!("{} \u{b7} now", support::HELLO),
+            "the newest facts line is not the last row above the composer at {cols}x{rows}"
+        );
+    }
+
+    let state = chat_state_at(140, 40, ten_turns());
+    let drawn = draw_frame(&state, 140, 40);
+    let caption = caption_of(&drawn);
+    assert!(
+        !pane_row(&state, &drawn, caption + 2).is_empty(),
+        "a window that fills up leaves the second row of the body blank"
+    );
+    assert_eq!(
+        pane_row(&state, &drawn, newest_turn_row(&state, &drawn)).trim(),
+        format!("{} \u{b7} now", support::HELLO),
+        "the newest facts line is not the last row above the ask"
+    );
+}
 
 /// A status payload listing one bot row per id, in the order given.
 fn status_listing(bots: &[&str]) -> StatusPayload {
@@ -325,8 +758,9 @@ fn ui_01_the_cursor_sits_after_the_draft_only_while_typing() {
     assert!(!visible, "the cursor is shown on another tab");
 }
 
-/// An empty draft in typing mode draws the dim hint that Enter sends, one typed character removes
-/// it and a send in flight keeps it away.
+/// An empty draft in typing mode draws the dim hint that Enter sends one blank cell past the
+/// prompt, because the caret holds the cell between them. One typed character removes the hint and
+/// a send in flight keeps it away.
 #[test]
 fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     let mut state = support::base(80, 24);
@@ -338,7 +772,7 @@ fn ui_22_an_empty_draft_draws_the_hint_until_a_character_is_typed() {
     let (row, at) = rows
         .iter()
         .enumerate()
-        .find_map(|(y, text)| text.find("\u{276f} Enter sends").map(|at| (y, at)))
+        .find_map(|(y, text)| text.find("\u{276f}   Enter sends").map(|at| (y, at)))
         .expect("the composer draws the hint");
     let x = rows[row][..at].chars().count() + 2;
     let dim = Theme::new(&Options::default()).colors().dim;
@@ -439,7 +873,7 @@ fn io_33_the_picker_lists_and_picks_a_conversation() {
         .expect("the chosen bot's row is drawn");
     assert_eq!(
         rows[hello_row + 1].trim_end(),
-        "    standup",
+        "     standup",
         "the conversation is not drawn under its bot: {rows:#?}"
     );
 
@@ -473,7 +907,7 @@ fn io_33_an_empty_list_draws_only_the_bots() {
         .position(|row| row.contains("\u{276f} hello"))
         .expect("the chosen bot's row is drawn");
     assert!(
-        rows.iter().any(|row| row.trim_end() == "  digest"),
+        rows.iter().any(|row| row.trim_end() == "   digest"),
         "the other bot's row is not drawn: {rows:#?}"
     );
     assert!(

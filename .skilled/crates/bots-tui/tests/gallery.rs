@@ -58,7 +58,7 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 128 states.
+/// number of gallery entries it holds. The counts add up to the library's 131 states.
 const STATES: [(&str, usize); 30] = [
     ("activity_row", 9),
     ("banner", 2),
@@ -83,12 +83,12 @@ const STATES: [(&str, usize); 30] = [
     ("routine_row", 2),
     ("rule", 5),
     ("scroll_marker", 4),
-    ("sidebar", 1),
+    ("sidebar", 2),
     ("status_line", 7),
     ("status_mark", 8),
     ("tab_bar", 3),
     ("too_small", 1),
-    ("turn", 6),
+    ("turn", 8),
     ("working_line", 1),
 ];
 
@@ -264,7 +264,7 @@ fn pick_reaches<T: Copy + Debug + PartialEq, S: Copy>(lines: &[Line<T, S>], shee
 }
 
 /// Every ink line of the sheet, destructured so an ink the sheet gains fails to compile here.
-fn every_ink() -> [Line<Colour, Inks>; 15] {
+fn every_ink() -> [Line<Colour, Inks>; 18] {
     let Inks {
         text,
         dim,
@@ -281,8 +281,11 @@ fn every_ink() -> [Line<Colour, Inks>; 15] {
         unknown,
         tile_ink,
         tile_band,
+        band_text,
+        band_mark,
+        band,
     } = SHEET.colors;
-    let lines: [Line<Colour, Inks>; 15] = [
+    let lines: [Line<Colour, Inks>; 18] = [
         ("text", text, |inks| &mut inks.text),
         ("dim", dim, |inks| &mut inks.dim),
         ("accent", accent, |inks| &mut inks.accent),
@@ -298,13 +301,16 @@ fn every_ink() -> [Line<Colour, Inks>; 15] {
         ("unknown", unknown, |inks| &mut inks.unknown),
         ("tile_ink", tile_ink, |inks| &mut inks.tile_ink),
         ("tile_band", tile_band, |inks| &mut inks.tile_band),
+        ("band_text", band_text, |inks| &mut inks.band_text),
+        ("band_mark", band_mark, |inks| &mut inks.band_mark),
+        ("band", band, |inks| &mut inks.band),
     ];
     pick_reaches(&lines, SHEET.colors);
     lines
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 38] {
+fn every_role() -> [Line<Role, Roles>; 39] {
     let Roles {
         app_title,
         flag_failed,
@@ -330,7 +336,8 @@ fn every_role() -> [Line<Role, Roles>; 38] {
         mark_failed,
         mark_recurring,
         mark_unknown,
-        turn_label,
+        turn_band,
+        turn_band_mark,
         turn_text,
         composer,
         composer_rule,
@@ -345,7 +352,7 @@ fn every_role() -> [Line<Role, Roles>; 38] {
         panel_sending,
         panel_refused,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 38] = [
+    let lines: [Line<Role, Roles>; 39] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -388,7 +395,10 @@ fn every_role() -> [Line<Role, Roles>; 38] {
         ("mark_unknown", mark_unknown, |roles| {
             &mut roles.mark_unknown
         }),
-        ("turn_label", turn_label, |roles| &mut roles.turn_label),
+        ("turn_band", turn_band, |roles| &mut roles.turn_band),
+        ("turn_band_mark", turn_band_mark, |roles| {
+            &mut roles.turn_band_mark
+        }),
         ("turn_text", turn_text, |roles| &mut roles.turn_text),
         ("composer", composer, |roles| &mut roles.composer),
         ("composer_rule", composer_rule, |roles| {
@@ -418,7 +428,7 @@ fn every_role() -> [Line<Role, Roles>; 38] {
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 23] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 24] {
     let Glyphs {
         needs_you,
         working,
@@ -431,6 +441,7 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 23] {
         focus_mark,
         overlay_mark,
         composer_prompt,
+        reply,
         rule,
         divider,
         separator,
@@ -444,7 +455,7 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 23] {
         divider_tee,
         underline_tee,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 23] = [
+    let lines: [Line<Glyph, Glyphs>; 24] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -460,6 +471,7 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 23] {
         ("composer_prompt", composer_prompt, |glyphs| {
             &mut glyphs.composer_prompt
         }),
+        ("reply", reply, |glyphs| &mut glyphs.reply),
         ("rule", rule, |glyphs| &mut glyphs.rule),
         ("divider", divider, |glyphs| &mut glyphs.divider),
         ("separator", separator, |glyphs| &mut glyphs.separator),

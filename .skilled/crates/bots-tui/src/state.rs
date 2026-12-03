@@ -17,7 +17,7 @@ use crate::model::{
     StatusPayload, Transcript,
 };
 use crate::style::metrics::{
-    CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_BAND, HELP_CELL, MIN_COLS,
+    CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, HELP_CELL, MIN_COLS,
     MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, SIDEBAR_FROM, WIDE,
 };
 
@@ -774,6 +774,17 @@ pub trait RowCount {
     fn row_count(&self) -> usize;
 }
 
+/// One line of a message's text, with the message it belongs to and its place in the turn.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TextLine {
+    /// The index of the message in the transcript.
+    pub index: usize,
+    /// One line of the message's text, wrapped to the text column and keeping its own indent.
+    pub line: String,
+    /// Whether this line opens the turn, which draws the turn's mark in front of the text.
+    pub first: bool,
+}
+
 /// One display line of the chat transcript, before the view styles it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ChatLine {
@@ -781,10 +792,10 @@ pub enum ChatLine {
     Earlier(usize),
     /// The marker for the messages below the window, holding how many there are.
     Newer(usize),
-    /// The label line of the message at this index of the transcript.
-    Label(usize),
-    /// One line of a message's text, already indented four columns.
-    Text(String),
+    /// One line of a message's text.
+    Text(TextLine),
+    /// The muted facts line under the message at this index.
+    Meta(usize),
     /// The line under the newest human message while its send is in flight.
     Working,
     /// The note a stale transcript draws under its messages.
@@ -3714,22 +3725,19 @@ fn chat_on_paste(state: &mut State, text: &str) {
     state.chat_view.history_index = None;
 }
 
-/// The columns the transcript and the composer draw in: the pane's own width beside the bots
-/// sidebar, the list column when the detail column is drawn and the whole terminal otherwise.
+/// The columns the transcript and the composer draw in. Beside the bots sidebar they take the
+/// pane's own width, because the column of air in front of the pane is margin enough. Below that
+/// width they take the terminal less the one column of margin the chat keeps at each side.
 pub fn chat_width(state: &State) -> usize {
     // The sidebar takes the frame's left columns, so the transcript is cut to the pane the frame
     // splits off rather than to the terminal, which would measure a line wider than it draws.
     if state.sidebar() {
         return usize::from(crate::layout::frame::body_rect(state).width);
     }
-    if state.wide() {
-        usize::from(state.size.cols).saturating_sub(usize::from(DETAIL_BAND))
-    } else {
-        usize::from(state.size.cols)
-    }
+    usize::from(state.size.cols).saturating_sub(2)
 }
 
-/// Whether the chat composer draws its two rules: a body of six rows or more with a bot chosen.
+/// Whether the chat composer draws its two rules: a body of eight rows or more with a bot chosen.
 pub fn chat_composer_framed(state: &State) -> bool {
     state.body_rows() >= COMPOSER_FRAMED_ROWS
         && state.chat_view.bot.is_some()
@@ -3740,8 +3748,66 @@ pub fn chat_composer_framed(state: &State) -> bool {
         )
 }
 
-/// The transcript window's rows: the body less its title, the two blank rows and the composer,
-/// and one row less again for each draft row the composer draws past its first.
+/// Whether the chat pane draws its caption above the transcript.
+///
+/// The caption and the composer's rules arrive together, so the two rows the caption and its blank
+/// row take are spent only on a body tall enough to frame the composer under them. A shorter body
+/// gives them to the transcript, because a reply the reader can see is worth more than the count of
+/// the replies it cannot.
+pub fn chat_captioned(state: &State) -> bool {
+    state.body_rows() >= COMPOSER_FRAMED_ROWS
+}
+
+/// The open Inbox item the chat's bot waits on, which the chat pane folds above its composer.
+///
+/// The row costs no read, because it comes from the inbox read the app already makes on every tab.
+/// It stays away where the status row already carries the notice, which is under the width the bots
+/// sidebar draws at. It stays away too where the body cannot hold the whole sentence, so one ask is
+/// never said twice and never arrives cut in half.
+pub fn chat_ask_item(state: &State) -> Option<&InboxItem> {
+    if !chat_composer_framed(state) || !state.sidebar() || state.body_rows() < CHAT_ASK_ROWS {
+        return None;
+    }
+    let bot = state.chat_view.bot.as_ref()?;
+    state
+        .inbox
+        .rows
+        .iter()
+        .find(|item| item.state == ItemState::Open && item.bot_id == bot.0)
+}
+
+/// The rows above the transcript's window: the caption with the blank row under it, then the row
+/// the folded ask takes.
+fn chat_head_rows(state: &State) -> usize {
+    let caption = if chat_captioned(state) { 2 } else { 0 };
+    caption + usize::from(chat_ask_item(state).is_some())
+}
+
+/// The rows the composer takes with a one-row draft: its two rules and the line between them, or
+/// its one bare row under the height the rules need.
+fn chat_composer_rows(state: &State) -> usize {
+    if chat_composer_framed(state) {
+        3
+    } else {
+        1
+    }
+}
+
+/// The rows the transcript draws in: the body less the caption, the composer as it draws and the
+/// folded ask.
+pub fn chat_transcript_rows(state: &State) -> usize {
+    let composer = if chat_composer_framed(state) {
+        chat_draft_drawn_rows(state) + 2
+    } else {
+        1
+    };
+    state
+        .body_rows()
+        .saturating_sub(chat_head_rows(state) + composer)
+}
+
+/// The transcript window's rows: the transcript's rows less the blank row above the composer and
+/// one row less again for each draft row the composer draws past its first.
 pub fn chat_window_rows(state: &State) -> usize {
     chat_window_rows_one_row(state)
         .saturating_sub(chat_draft_drawn_rows(state).saturating_sub(1))
@@ -3749,9 +3815,15 @@ pub fn chat_window_rows(state: &State) -> usize {
 }
 
 /// The transcript window's rows with a one-row composer, which is what the draft rows come out of.
+///
+/// One blank row sets the transcript off from the composer's rule and the ask above it, and is kept
+/// while the body can spare it, so a body of two rows gives both to the newest lines.
 fn chat_window_rows_one_row(state: &State) -> usize {
-    let taken = if chat_composer_framed(state) { 5 } else { 4 };
-    state.body_rows().saturating_sub(taken).max(1)
+    let room = state
+        .body_rows()
+        .saturating_sub(chat_head_rows(state) + chat_composer_rows(state));
+    let rows = if room > 2 { room - 1 } else { room };
+    rows.max(1)
 }
 
 /// The columns one draft row holds: the composer width less the two the prompt takes.
@@ -3946,15 +4018,20 @@ fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
     rows
 }
 
-/// A message's text as drawn lines: split on each line feed, made printable, wrapped and indented four columns.
+/// The widest the transcript's text column grows, so a line stays readable on a wide terminal.
+const CHAT_TEXT_MAX: usize = 100;
+
+/// A message's text as the lines its turn draws: split on each line feed, made printable and
+/// wrapped to the text column, with the indent each line came with kept inside that column.
+///
+/// The column leaves two cells for the turn's mark and never grows past its own widest measure,
+/// so a reply reads as one column on a terminal of any width.
 pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
-    let budget = width.saturating_sub(4).max(1);
+    let budget = width.saturating_sub(2).clamp(1, CHAT_TEXT_MAX);
     let mut lines = Vec::new();
     for piece in text.split('\n') {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
-        for line in wrap(&crate::text::printable(piece), budget) {
-            lines.push(format!("    {line}"));
-        }
+        lines.extend(wrap(&crate::text::printable(piece), budget));
     }
     lines
 }
@@ -4003,16 +4080,26 @@ pub fn elapsed_label(ms: i64) -> String {
 }
 
 /// Every display line of the transcript in file order, with the working line and the stale note after it.
+///
+/// A turn is its text lines and the facts line under them, and one blank line stands between two
+/// turns, so a reply never sits against the message above it.
 pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
     let mut lines = Vec::new();
     for (index, message) in state.chat.rows.messages.iter().enumerate() {
         if index > 0 {
             lines.push(ChatLine::Blank);
         }
-        lines.push(ChatLine::Label(index));
-        for line in chat_text_lines(&message.text, width) {
-            lines.push(ChatLine::Text(line));
+        for (at, line) in chat_text_lines(&message.text, width)
+            .into_iter()
+            .enumerate()
+        {
+            lines.push(ChatLine::Text(TextLine {
+                index,
+                line,
+                first: at == 0,
+            }));
         }
+        lines.push(ChatLine::Meta(index));
     }
     if state.chat_view.sending_to_chosen().is_some() {
         if !lines.is_empty() {
@@ -4045,14 +4132,14 @@ fn chat_marker_rows(rows: usize) -> usize {
 /// The lines the transcript window draws, top first, never more than its rows.
 ///
 /// Scroll counts display lines up from the bottom. When the lines above the window's end do not
-/// fit, whole messages are dropped from the top and the marker and a blank take their place, so
-/// no message is drawn without its label. While the window is scrolled up the marker for the
-/// messages below it takes its last row, under a blank row when there is room for one. A window
-/// that does not fit its lines and is either short, three rows or fewer for messages, or scrolled
-/// ends on a message text line, a working line or a stale note, so it never ends on a label or a
-/// blank. A window whose cut would drop only status lines draws its last lines instead. The scroll
-/// stops where the first line reaches the top of the window, and a transcript that fits its window
-/// whole does not scroll at all.
+/// fit, whole turns are dropped from the top and the marker and a blank take their place, so no
+/// turn is drawn without its mark. While the window is scrolled up the marker for the turns below
+/// it takes its last row, under a blank row when there is room for one. A window that does not fit
+/// its lines and is either short, three rows or fewer for turns, or scrolled ends on a line of a
+/// turn, a working line or a stale note, so it never ends on a blank. A window whose cut would
+/// drop only status lines draws its last lines instead. The scroll stops where the first line
+/// reaches the top of the window, and a transcript that fits its window whole does not scroll at
+/// all.
 pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
     let lines = chat_lines(state, width);
     let len = lines.len();
@@ -4070,7 +4157,7 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         let keeps = |line: &ChatLine| {
             matches!(
                 line,
-                ChatLine::Text(_) | ChatLine::Working | ChatLine::StaleNote
+                ChatLine::Text(_) | ChatLine::Meta(_) | ChatLine::Working | ChatLine::StaleNote
             )
         };
         let first = lines.iter().position(keeps);
@@ -4081,14 +4168,14 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
                 .map_or(first + 1, |at| at + 1);
         }
     }
-    let labels: Vec<usize> = lines
+    let turns: Vec<usize> = lines
         .iter()
         .enumerate()
-        .filter(|(_, line)| matches!(line, ChatLine::Label(_)))
+        .filter(|(_, line)| matches!(line, ChatLine::Text(TextLine { first: true, .. })))
         .map(|(index, _)| index)
         .collect();
-    let before: Vec<usize> = labels.iter().copied().filter(|at| *at < end).collect();
-    let dropped = |at: usize| before.iter().filter(|label| **label < at).count();
+    let before: Vec<usize> = turns.iter().copied().filter(|at| *at < end).collect();
+    let dropped = |at: usize| before.iter().filter(|turn| **turn < at).count();
     let (mut window, stop) = if room <= 3 && len > rows {
         (lines[end.saturating_sub(room)..end].to_vec(), end)
     } else if end <= room {
@@ -4104,7 +4191,7 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
             end - room <= *at
                 && !lines[at + room - 2..end]
                     .iter()
-                    .any(|line| matches!(line, ChatLine::Text(_)))
+                    .any(|line| matches!(line, ChatLine::Text(_) | ChatLine::Meta(_)))
         })
         .is_some()
     {
@@ -4117,7 +4204,7 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         (lines[end - room..end].to_vec(), end)
     };
     if tail > 0 {
-        let newer = labels.iter().filter(|at| **at >= stop).count();
+        let newer = turns.iter().filter(|at| **at >= stop).count();
         if tail > 1 {
             window.push(ChatLine::Blank);
         }
@@ -6519,9 +6606,43 @@ mod on_chat_action {
         assert!(state.chat_view.draft.is_empty());
     }
 
-    /// A window that cannot hold every line drops whole messages and marks how many it dropped.
+    /// A message's text wraps to the pane less the two columns of the turn's mark and keeps the
+    /// indent each of its own lines came with, so a list item and a code line hang inside the
+    /// reply's column.
     #[test]
-    fn window_drops_whole_messages_and_marks_them() {
+    fn text_lines_keep_the_column_and_their_own_indent() {
+        assert_eq!(
+            chat_text_lines("a reply:\n- a list item\n\n    cargo test", 80),
+            vec![
+                "a reply:".to_string(),
+                "- a list item".to_string(),
+                String::new(),
+                "    cargo test".to_string(),
+            ]
+        );
+    }
+
+    /// The text column stops growing at 100 columns, so a line on a wide terminal never runs the
+    /// whole width of the pane and a narrow one still gives the mark its two cells.
+    #[test]
+    fn text_lines_stop_at_the_text_column() {
+        let long = "word ".repeat(60);
+        for (width, most) in [(200, 100), (30, 28)] {
+            let lines = chat_text_lines(&long, width);
+            assert!(lines.len() > 1, "the text wraps at {width} columns");
+            for line in lines {
+                assert!(
+                    UnicodeWidthStr::width(line.as_str()) <= most,
+                    "a line of {width} columns draws {} cells",
+                    UnicodeWidthStr::width(line.as_str())
+                );
+            }
+        }
+    }
+
+    /// A window that cannot hold every line drops whole turns and marks how many it dropped.
+    #[test]
+    fn window_drops_whole_turns_and_marks_them() {
         let mut state = state_on_chat();
         state.chat.rows.messages = (0..5)
             .map(|index| message(Role::Human, &format!("m{index}")))
@@ -6538,10 +6659,68 @@ mod on_chat_action {
         let window = chat_window(&state, chat_width(&state), rows);
         assert_eq!(window[0], ChatLine::Earlier(1));
         assert_eq!(window[1], ChatLine::Blank);
-        assert_eq!(window[2], ChatLine::Label(1));
+        assert_eq!(
+            window[2],
+            ChatLine::Text(TextLine {
+                index: 1,
+                line: "m1".to_string(),
+                first: true,
+            })
+        );
         assert_eq!(window[window.len() - 2], ChatLine::Blank);
         assert_eq!(window[window.len() - 1], ChatLine::Working);
         assert!(window.len() <= rows);
+    }
+
+    /// The caption and the composer's rules cost the transcript their own rows, and the blank row
+    /// above the composer is kept only while the body can spare it, so a body too short for the
+    /// frame gives every row it has to the newest lines.
+    #[test]
+    fn window_rows_leave_room_for_the_caption_and_the_composer() {
+        let mut state = state_on_chat();
+        state.chat.last_ok_at = Some(0);
+        // Twenty-four terminal rows leave nineteen body rows: the caption's two, the composer's
+        // three, the blank row above the composer and thirteen rows of transcript.
+        assert_eq!(state.body_rows(), 19);
+        assert_eq!(chat_window_rows(&state), 13);
+
+        // A phone in landscape leaves seven body rows, which is under the height the caption and
+        // the rules need, so the composer keeps one bare row and the transcript takes the rest.
+        state.size = Size { cols: 92, rows: 12 };
+        assert!(!chat_composer_framed(&state));
+        assert!(!chat_captioned(&state));
+        assert_eq!(chat_window_rows(&state), 5);
+    }
+
+    /// The folded ask costs the transcript one row while the sidebar holds and the body is tall
+    /// enough for the long form, and none anywhere else.
+    #[test]
+    fn the_folded_ask_costs_the_transcript_one_row() {
+        let mut state = State {
+            size: Size {
+                cols: 140,
+                rows: 40,
+            },
+            ..State::default()
+        };
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state.status.rows = status_with(&["hello"]);
+        state.chat.last_ok_at = Some(0);
+        state.inbox.rows = vec![InboxItem {
+            id: ItemId("i1".to_string()),
+            bot_id: "hello".to_string(),
+            question: "Ship the release?".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        }];
+        // Forty terminal rows leave thirty-five body rows: the caption's two, the composer's three,
+        // the ask's one and the blank row above the composer leave twenty-eight for the transcript.
+        assert_eq!(state.body_rows(), 35);
+        assert_eq!(chat_window_rows(&state), 28);
+
+        // The same body with the item answered keeps the ask's row for the transcript.
+        state.inbox.rows[0].state = ItemState::Answered;
+        assert_eq!(chat_window_rows(&state), 29);
     }
 
     /// The scroll stops at the lines above the window and comes back to the bottom.
