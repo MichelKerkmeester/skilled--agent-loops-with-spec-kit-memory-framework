@@ -23,18 +23,15 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::state::{BotId, Size, State, Verb};
+use crate::style::metrics::{
+    CHROME_ROWS, MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING,
+};
 use crate::theme::Theme;
 use crate::Options;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
-
-/// The narrowest terminal the shell draws in.
-pub const MIN_COLS: u16 = 24;
-
-/// The shortest terminal the shell draws in.
-pub const MIN_ROWS: u16 = 8;
 
 /// The one line the shell draws when the terminal is below the floor.
 pub const TOO_SMALL: &str = "Too small · Ctrl+D exit";
@@ -88,7 +85,7 @@ pub fn bands(area: Rect) -> Bands {
             area.x,
             area.y.saturating_add(3),
             area.width,
-            h.saturating_sub(7),
+            h.saturating_sub(CHROME_ROWS),
         ),
         banner: Rect::new(
             area.x,
@@ -120,7 +117,7 @@ fn body_rect(state: &State) -> Rect {
 
 /// The panel's rectangle: the body's whole height, centred across it and never wider than the body allows.
 pub fn palette_rect(body: Rect) -> Rect {
-    let width = body.width.saturating_sub(2).min(100);
+    let width = body.width.saturating_sub(PANEL_MARGIN).min(PANEL_MAX_COLS);
     let x = body.x.saturating_add(body.width.saturating_sub(width) / 2);
     Rect::new(x, body.y, width, body.height)
 }
@@ -128,7 +125,7 @@ pub fn palette_rect(body: Rect) -> Rect {
 /// The panel's inner rectangle: the border and its one-column padding taken off.
 fn palette_inner(rect: Rect) -> Rect {
     Block::bordered()
-        .padding(Padding::horizontal(1))
+        .padding(Padding::horizontal(PANEL_PADDING))
         .inner(rect)
 }
 
@@ -386,7 +383,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
     let block = Block::bordered()
         .title(" Commands ")
         .title_top(Line::from(position).right_aligned())
-        .padding(Padding::horizontal(1))
+        .padding(Padding::horizontal(PANEL_PADDING))
         .style(text);
     let inner = palette_inner(rect);
     let visible = (inner.height as usize).saturating_sub(2);
@@ -478,7 +475,7 @@ pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     let below = lines.len().saturating_sub(end);
     let mut block = Block::bordered()
         .title(format!(" {} ", crate::state::help_title(state)))
-        .padding(Padding::horizontal(1))
+        .padding(Padding::horizontal(PANEL_PADDING))
         .style(Style::default().fg(theme.colors().text));
     // A hidden row is counted on the border, so the panel says what it does not draw.
     if above > 0 {

@@ -23,6 +23,7 @@ use crate::state::{
     picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode,
     EpochMs, Outcome, PaneState, PickerRow, State, Tab,
 };
+use crate::style::metrics::{DETAIL_BAND, DETAIL_WIDTH, ROUTINE_LINES, WIDE};
 use crate::text::age::{age, clock, instant};
 use crate::text::{clip, count, pad, printable, tail};
 use crate::theme::{marker, state_color, Theme};
@@ -32,20 +33,8 @@ use crate::view::{banner, window_start};
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// The narrowest body that draws the detail column beside the list.
-const WIDE: u16 = 120;
-
-/// The columns the rule and the detail column take from a wide body.
-const DETAIL_BAND: u16 = 48;
-
-/// The columns a detail line is cut to.
-const DETAIL_WIDTH: usize = 47;
-
 /// The line the inbox pane draws under its items once one of them has expired.
 const EXPIRED_NOTE: &str = "Expired items stay listed and cannot be answered.";
-
-/// The display lines one routine takes, so a routine's first line is four times its index.
-const ROUTINE_LINES: usize = 4;
 
 /// The three lines the routines pane draws when the payload holds no routine.
 const ROUTINE_EMPTY_LINES: [&str; 3] = [

@@ -15,6 +15,10 @@ use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
 };
+use crate::style::metrics::{
+    CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_BAND, HELP_CELL, MIN_COLS,
+    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, WIDE,
+};
 use crate::view::overlay::ListLayout;
 
 // ───────────────────────────────────────────────────────────────────
@@ -857,12 +861,12 @@ impl State {
 
     /// Whether the terminal is too small to draw the screen.
     pub fn too_small(&self) -> bool {
-        self.size.cols < 24 || self.size.rows < 8
+        self.size.cols < MIN_COLS || self.size.rows < MIN_ROWS
     }
 
     /// The rows left for the body once the bands are taken.
     pub fn body_rows(&self) -> usize {
-        usize::from(self.size.rows).saturating_sub(7)
+        usize::from(self.size.rows).saturating_sub(usize::from(CHROME_ROWS))
     }
 
     /// The list rows a pane can draw, at least one.
@@ -872,7 +876,7 @@ impl State {
 
     /// Whether the terminal is wide enough for the detail column.
     pub fn wide(&self) -> bool {
-        self.size.cols >= 120
+        self.size.cols >= WIDE
     }
 }
 
@@ -1687,11 +1691,11 @@ pub fn help_title(state: &State) -> String {
 pub fn help_lines(state: &State) -> Vec<String> {
     // The panel is the command menu's rectangle, less its two borders and its one padding column on each side.
     let width = usize::from(state.size.cols)
-        .saturating_sub(2)
-        .min(100)
-        .saturating_sub(4);
+        .saturating_sub(usize::from(PANEL_MARGIN))
+        .min(usize::from(PANEL_MAX_COLS))
+        .saturating_sub(2 + 2 * usize::from(PANEL_PADDING));
     // One cell holds a label at 24 columns, so a narrow panel still keeps one label per row.
-    let cells = (width.saturating_sub(2) / 24).max(1);
+    let cells = (width.saturating_sub(2) / HELP_CELL).max(1);
     let mut rows: Vec<String> = Vec::new();
     for (heading, labels) in help_groups(state) {
         if !heading.is_empty() {
@@ -1701,7 +1705,7 @@ pub fn help_lines(state: &State) -> Vec<String> {
             let mut row = String::from("  ");
             for label in chunk {
                 row.push_str(label);
-                row.push_str(&" ".repeat(24usize.saturating_sub(UnicodeWidthStr::width(*label))));
+                row.push_str(&" ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(*label))));
             }
             rows.push(row.trim_end().to_string());
         }
@@ -2990,7 +2994,7 @@ fn inbox_line(index: usize) -> usize {
 
 /// The first display line of one routine, four lines per routine.
 fn routine_line(index: usize) -> usize {
-    4 * index
+    ROUTINE_LINES * index
 }
 
 /// One row of the prompt's numbered list.
@@ -3651,7 +3655,7 @@ fn chat_on_paste(state: &mut State, text: &str) {
 /// The columns the transcript and the composer draw in: the list column when the detail column is drawn.
 pub fn chat_width(state: &State) -> usize {
     if state.wide() {
-        usize::from(state.size.cols).saturating_sub(48)
+        usize::from(state.size.cols).saturating_sub(usize::from(DETAIL_BAND))
     } else {
         usize::from(state.size.cols)
     }
@@ -3659,7 +3663,7 @@ pub fn chat_width(state: &State) -> usize {
 
 /// Whether the chat composer draws its two rules: a body of six rows or more with a bot chosen.
 pub fn chat_composer_framed(state: &State) -> bool {
-    state.body_rows() >= 6
+    state.body_rows() >= COMPOSER_FRAMED_ROWS
         && state.chat_view.bot.is_some()
         && state.chat_view.mode != ChatMode::Picking
         && !matches!(
@@ -3698,7 +3702,11 @@ pub fn chat_draft_drawn_rows(state: &State) -> usize {
         return 1;
     }
     let room = 1 + chat_window_rows_one_row(state).saturating_sub(3);
-    chat_draft_rows(state).len().min(5).min(room).max(1)
+    chat_draft_rows(state)
+        .len()
+        .min(COMPOSER_MAX_ROWS)
+        .min(room)
+        .max(1)
 }
 
 /// Wraps a draft at a display width, breaking at each line feed and at the last space that fits.

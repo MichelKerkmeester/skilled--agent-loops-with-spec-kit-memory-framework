@@ -19,6 +19,8 @@ pub mod keys;
 pub mod model;
 /// The screen state.
 pub mod state;
+/// How the app looks and the sizes it draws at.
+pub mod style;
 /// The terminal guard.
 pub mod terminal;
 /// Pure functions over strings.

@@ -17,6 +17,9 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::model::{parse_utc, InboxItem, ItemState};
 use crate::state::{wrap, Overlay, Phase, State};
+use crate::style::metrics::{
+    PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, PROMPT_LABEL, PROMPT_MAX_ROWS,
+};
 use crate::text::age::age_label;
 use crate::text::{clip, head_within, printable, tail_within};
 use crate::theme::Theme;
@@ -24,9 +27,6 @@ use crate::theme::Theme;
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
-
-/// The columns a field's key takes, so every value in the panel starts in the same column.
-pub const LABEL_WIDTH: usize = 9;
 
 /// The two cells the cursor mark takes at the start of a content line.
 const MARK: &str = "\u{276f} ";
@@ -53,13 +53,13 @@ pub struct ListLayout {
 
 /// One field line: a fixed key, then the value the caller already made printable.
 pub fn field(key: &str, value: &str) -> String {
-    format!("{key:<9}{value}")
+    format!("{key:<width$}{value}", width = PROMPT_LABEL)
 }
 
 /// The panel's rectangle, centred in the body and never wider than the body allows.
 pub fn overlay_rect(body: Rect) -> Rect {
-    let width = body.width.saturating_sub(2).min(100);
-    let height = body.height.min(17);
+    let width = body.width.saturating_sub(PANEL_MARGIN).min(PANEL_MAX_COLS);
+    let height = body.height.min(PROMPT_MAX_ROWS);
     let x = body.x.saturating_add(body.width.saturating_sub(width) / 2);
     let y = body
         .y
@@ -107,7 +107,7 @@ pub fn grant_confirm_text(state: &State, overlay: &Overlay) -> Option<String> {
 /// middle of a long answer stays visible.
 pub fn answer_value(buffer: &str, caret: usize, width: usize) -> (String, usize) {
     let text = printable(buffer);
-    let budget = width.saturating_sub(LABEL_WIDTH + 2);
+    let budget = width.saturating_sub(PROMPT_LABEL + 2);
     let total = text.chars().count();
     let caret = caret.min(total);
     if UnicodeWidthStr::width(text.as_str()) <= budget {
@@ -133,7 +133,7 @@ pub fn view_size(state: &State) -> (usize, usize) {
     let body = crate::view::bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
     let rect = overlay_rect(body);
     (
-        usize::from(rect.width.saturating_sub(4)),
+        usize::from(rect.width.saturating_sub(2 + 2 * PANEL_PADDING)),
         usize::from(rect.height.saturating_sub(3)),
     )
 }
@@ -316,7 +316,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     };
     let mut block = Block::bordered()
         .title(title)
-        .padding(Padding::horizontal(1))
+        .padding(Padding::horizontal(PANEL_PADDING))
         .style(style);
     if hidden_above > 0 {
         block = block.title_top(Line::from(format!(" \u{2191}{hidden_above} ")).right_aligned());
@@ -366,7 +366,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
             let (_, column) = answer_value(&overlay.buffer, overlay.caret, width);
             let x = inner
                 .x
-                .saturating_add(u16::try_from(LABEL_WIDTH + column).unwrap_or(u16::MAX));
+                .saturating_add(u16::try_from(PROMPT_LABEL + column).unwrap_or(u16::MAX));
             let y = inner
                 .y
                 .saturating_add(u16::try_from(index - top).unwrap_or(u16::MAX));
