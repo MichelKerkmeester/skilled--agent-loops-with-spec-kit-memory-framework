@@ -112,6 +112,8 @@ _memory:
 | Q076 | The redesign covers all four areas: layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing. | The operator ticked all four in one multi-select question on 2026-12-02, which scopes the redesign. | None | `009-visual-redesign/spec.md` D1 and `design/visual-spec.md` sections 6 to 9 |
 | Q077 | The redesign builds first among the 020 crate children, after 019.003 and before 020.002. | It touches the same view files as 020.002 to 020.007. The operator chose "First, after 019.003 (Recommended)" on 2026-12-02. Q084 later puts 020.010 cut 1 before it. | Last, after 020.007 and Right after 020.005 | `009-visual-redesign/spec.md` D3 and the 020 `spec.md` PD-1 |
 | Q078 | The 020.009 work runs in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work. The operator chose "A) Create a git worktree (Recommended)" on 2026-12-02. | Work on current branch | `020-terminal-ux-build/009-visual-redesign`, built in worktree 639 |
+| Q079 | The 15 lines the 020.008 real-window runs wrote into the operator's `~/.zsh_history` are removed, after a backup to `~/.zsh_history.bak-bots-cap`. | The before-set review r2 found 15 `window-bots-cap-` lines the capture harness had written. The coordinator asked, and the operator chose "Remove them (Recommended)" on 2026-12-02 at 13:36. The file went from 555 to 540 lines. | Leave them | `020-terminal-ux-build/008-screen-captures`, whose window launcher now writes no history line, and the operator's home folder outside the repository |
+| Q080 | The 163 `bots-cap` lines the capture harness left in Terminal's per-session history files under `~/.zsh_sessions/`, and the empty `.historynew` files it made, are removed, after a backup to `~/.zsh_sessions.bak-bots-cap.tgz`. | Asked while the 020.008 before set closed, with `~/.zsh_history` already clean. The operator chose "Remove them (Recommended)" on 2026-12-02 at 14:04. | Leave them | `020-terminal-ux-build/008-screen-captures` and the operator's home folder outside the repository |
 | Q081 | 019.003 builds twelve of the thirteen ranked rows: every row except PF-05. Building PF-07 and PF-09 also approves the change to 019.003's D3 they need. | The performance ranking passed its review with `Final verdict: PASS`. The operator ticked the rows on 2026-12-02 in four multi-select questions. Q075 to Q080 are held for decisions of 020.008 and 020.009 not yet recorded. | PF-05, left unticked | `019-performance-audit/002-synthesis/research/research.md` Operator approval |
 | Q082 | The 020.009 design is approved, and the approve guard of OX-06 (DV-42) is folded into VR-10: `y` approves only when the approval panel shows the ask. This one guard amends the unit's no-key-change limit. `keys.rs` is not edited, and 020.001's key map reads the guard as already made. | The operator saw eight before and after pairs and chose "Approve, fold guard in" on 2026-12-03 at 06:03. | Approve (Recommended) and Not yet | `009-visual-redesign/design/visual-spec.md` approval record and DV-42, and `spec.md` VR-10 and D2 |
 | Q083 | The 020.010 design is approved with the readable Rust style sheet, `src/style/sheet.rs`, and not the plain JSON style file. | The operator chose "Approve, Rust sheet (Recommended)" on 2026-12-03 at 06:03. | Approve, JSON style file and Not yet | The 020 `spec.md` phase map row 10, and section 5 and the approval record of 020.010's design once that child merges |
@@ -123,6 +125,16 @@ _memory:
 | Q089 | The footer rows of the 020.001 key-map delta are approved: PH-02 and PH-05 build, and a prompt keeps opening with no chosen reply, so 020.001's ADR-006 stands. | The coordinator asked question 4 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Approve, open on first reply and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 5, 6 and 7, and `020-terminal-ux-build/001-key-map-delta/decision-record.md` |
 | Q090 | Every set under `.skilled/skills/system-skilled-bots/assets/screenshots/` gets `desktop/` and `mobile/` subfolders. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. The 94 current captures move to `terminal-screen/desktop/emulated/` and `terminal-screen/desktop/window/`, 020.009's phone after set fills `terminal-screen/mobile/` and 020.010's gallery writes `components/desktop/` and `components/mobile/`. Research and review logs keep their old paths. | The operator asked on 2026-12-03 for the screenshots to be split into mobile and desktop subfolders. The coordinator stated this reading in the workspace question and the operator chose "A) Create a git worktree (Recommended)" on 2026-12-03, which approves the reading. 020.008 carries it as an operator amendment. | Work on current branch | `020-terminal-ux-build/008-screen-captures/decision-record.md` ADR-001, its D2 and T014, 020.009's VR-19 and 020.010's REQ-009, built in worktree 645 |
 | Q091 | 020.009's no-key-change rule compares `src/keys.rs` only above its test module, so the one keys test that pins the page distance moves from 15 to 17 rows and from 4 to 2, while every binding stays as it is. | VR-02 makes the screen body two rows taller, so PageDown and PageUp move two rows further, and the unit's rule forbade any edit to `src/keys.rs`. The coordinator asked, and the operator chose "Update the one test (Recommended)" on 2026-12-03. | Keep the old page size and Pause the build | `020-terminal-ux-build/009-visual-redesign/spec.md` D2 and REQ-009, built in worktree 639 |
+| Q092 | The 020.009 redesign moves toward Orca, the terminal app the operator works in, and takes note of Orca's mobile app, so the first mockups were not approved and the design was redone. | Asked to approve the first 020.009 mockups, the operator answered under Other on 2026-12-02 at 16:07: "Can we have it look more like ORCA.dev the current clli app were wroking in", then added "Also take not of their mobile cli app". | Approve (Recommended), Approve with changes and Rework the design | `020-terminal-ux-build/009-visual-redesign/spec.md` D1 and SC-001 |
+| Q093 | One expansive deep-research fan-out reads Orca, desktop and mobile, and looks for further UI and UX gains in other terminal apps, preferably OpenBot-style ones, over four lineages: Luna xhigh fast on `cli-codex`, DeepSeek Flash max on `cli-mistral-vibe`, SWE-2 on `cli-devin` and Opus medium. | The operator asked on 2026-12-02 at 16:08: "do deep research on it using luna xhigh fast cli codex, deepseek flash max cli vibe, SWE 2 cli devin, opus medium". Asked whether to run it, the operator answered under Other at 16:16: "expanded research mode, and not only how orca looks but also finding further ui/ux improvements by researching / finding terminal cli apps, preferably openbot style termina lapps". | B) Step through setup and C) No loop, one pass. The answer widened the topic of A) Run it | `020-terminal-ux-build/009-visual-redesign/research/`, whose 20 ranked OX rows the design reads |
+| Q094 | The Opus medium lineage of that research runs as a fourth lineage from inside Claude Code, with `SPECKIT_ALLOW_HOST_SESSION_EXECUTOR=1` set for that one run. | The runner refuses a Claude lineage started from inside Claude Code. The coordinator asked, and the operator chose "Allow the switch (Recommended)" on 2026-12-02 at 16:23. | Opus writes the synthesis and Leave Opus out | The `opus` lineage of `020-terminal-ux-build/009-visual-redesign/research/fanout-config.json` |
+| Q095 | Orca's open-source desktop and mobile app are checked out in full into the context repos at the pin the research cites, and the redesign may use literal UI and UX parts of Orca, including Orca bots, under the MIT notice. The Orca name and logo are not read as included. | The operator said on 2026-12-02 at 18:42: "yo orca is opensource we should download the opensource desktop and mobile app and place in context", then "and use literal ui/ux parts of it, including orca bots". No question was asked. It replaced the coordinator's own research limit that no Orca artwork or wording is copied. | None | `020-terminal-ux-build/009-visual-redesign/spec.md` D10 and REQ-016, and the Orca section of `THIRD_PARTY_NOTICES.md` |
+| Q096 | No Claude Opus sub-agent runs at max, extra high or high effort. Sub-agents are Opus medium or Fable medium, mainly Opus medium, with Fable only for important review, and the rule carries into later sessions through each handover. | The operator said on 2026-12-02 at 18:49: "btw never use claude opus max, extra high or high in this session as sub agents", then "only opus medium or fable medium sub-agents are allowed, mainly opus medium. fable only for improtant review" and at 18:50 "also next sessions if handing over". No question was asked. Agents running at Opus max or high were stopped and sent again at medium. | None | The coordinator's unit brief and every handover note, and 019.002's ranking writer, moved to Opus medium by `019-performance-audit/002-synthesis/decision-record.md` ADR-002 |
+| Q097 | DeepSeek Flash max agent swarms stay the first choice for most implementation and context-heavy work. | The operator said on 2026-12-02 at 18:59: "We still prefer deepseek flash max agent swarm for most implementation and context heavy work". No question was asked. | None | The coordinator's unit brief and every unit task file written after it |
+| Q098 | The terminal app works seamlessly when opened as a terminal in the Orca mobile app. | The operator said on 2026-12-02 at 19:17: "Our app should also work seamlessly when opened as terminal in orca mobile app". No question was asked. | None | `020-terminal-ux-build/009-visual-redesign/spec.md` D1, VR-16 and REQ-018, and the phone table of `020-terminal-ux-build/001-key-map-delta/spec.md` |
+| Q099 | App screenshots are saved inside the skill folder, not only in a spec scratch folder. | The operator said on 2026-12-02 at 22:20: "Be sure we save the app screenshots inside skill folder and gnot just some spec scratch", with "Check last session conversation end part so you Know what i asked". No question was asked. The coordinator read the end of the previous session's transcript and found no request missed. | None | `.skilled/skills/system-skilled-bots/assets/screenshots/`, and `020-terminal-ux-build/008-screen-captures/spec.md` D2 and REQ-007, which carry it as an operator amendment |
+| Q100 | Until 06:00 on 2026-12-03 the build goes on without asking the operator. Ordinary choices take the recommended option and are logged as AUTO-DECISIONs. The 020.009 design approval and any irreversible step are not inferred from it. | The operator said on 2026-12-02 at 23:20: "Im going to sleep untill 06;00 comtinue autonomously and dont stop waiting for me answering questions". No question was asked. The reading is the coordinator's. | None | The night's AUTO-DECISIONs, among them the home of 020.010 (Q101). The 020.009 and 020.010 approvals waited for 06:03 (Q082 to Q085) |
+| Q101 | A dedicated child, `020-terminal-ux-build/010-ui-architecture`, researches and builds a terminal app that is easy to style, with a proper component library of its visual parts and clear file names, folder structure and component and logic architecture. Its home as a 020 child, worktree 643 and a research run of five Vibe and five `cli-pi` DeepSeek iterations were AUTO-DECISIONs under Q100. | The operator asked on 2026-12-02 at 23:26: "Ps we need it easy to style the html / css of our terminal app, and also have proper component library of visual components used in terminal app", and said that if HTML and CSS are not literally relevant a dedicated phase should still research and optimize it. No question was asked. | None | `020-terminal-ux-build/010-ui-architecture/spec.md` and the 020 `spec.md` phase map row 10. Its design approval is Q083 to Q085 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1670,6 +1682,44 @@ Answer:
 A) Create a git worktree (Recommended)
 ```
 
+### Q079
+<!-- source: claude:78d373de-0ebd-4af2-8c66-14b19bc02b52:toolu_01WyZE7sPt2TZiU8GoFgChm2:0. Answered 2026-12-02T12:36:39Z, 13:36 local -->
+
+Question:
+```text
+The screenshot harness's real-window runs wrote 15 lines into your ~/.zsh_history, each of the form `/tmp/bc.XXXX/window-bots-cap-….command ; exit;`. The harness is being fixed so it writes none. Should I remove those 15 lines from your history file?
+```
+
+Options:
+```text
+Remove them (Recommended)
+Leave them
+```
+
+Answer:
+```text
+Remove them (Recommended)
+```
+
+### Q080
+<!-- source: claude:34ea20a1-c9e4-4960-9d1e-0364d001e453:toolu_01NjFD4bx2Fo4WRQv2uFVKmP:0. Answered 2026-12-02T13:04:25Z, 14:04 local -->
+
+Question:
+```text
+Earlier screenshot runs left 163 'bots-cap' command lines in Terminal's per-session history files under ~/.zsh_sessions/ (43 .historynew files and 15 .history files), plus 7 new empty .historynew files from the latest run. A restored Terminal tab could show them in its up-arrow history. ~/.zsh_history itself is clean (0). What should I do with them?
+```
+
+Options:
+```text
+Remove them (Recommended)
+Leave them
+```
+
+Answer:
+```text
+Remove them (Recommended)
+```
+
 ### Q081
 <!-- source: AskUserQuestion answer of 2026-12-02 on the performance rows 019.003 builds. 019.002 research.md carries it -->
 
@@ -1913,6 +1963,175 @@ Pause the build
 Answer:
 ```text
 Update the one test (Recommended)
+```
+
+### Q092
+<!-- source: claude:34ea20a1-c9e4-4960-9d1e-0364d001e453:toolu_01RDztSsnkuBNCJPeJYzsDCB:0. Answered 2026-12-02T15:07:57Z, 16:07 local, under Other. The follow-up line was queued in the same session at 15:08:04Z -->
+
+Question:
+```text
+Do you approve this redesign of the bots-ui terminal app for building? The images I just sent show before (left) and after (right) for 8 screens: Activity, Inbox detail, Routines, Chat, approval overlay, first run, the 24x8 floor and the help panel. Design review passed; the reviewer's note: cleaner, but on a large terminal with little data the empty space is mostly unchanged.
+```
+
+Options:
+```text
+Approve (Recommended)
+Approve with changes
+Rework the design
+```
+
+Answer:
+```text
+Can we have it look more like ORCA.dev the current clli app were wroking in
+```
+
+Follow-up, typed by the operator right after:
+```text
+Also take not of their mobile cli app
+```
+
+### Q093
+<!-- source: claude:34ea20a1-c9e4-4960-9d1e-0364d001e453:toolu_01AW8GLuKnS4N3RW4XpySc2p:0. Answered 2026-12-02T15:16:23Z, 16:16 local, under Other. The request before it was queued in the same session at 15:08:38Z -->
+
+Question:
+```text
+Run a deep research loop on "How Orca (stablyai/orca, MIT, desktop and mobile app) looks and behaves, and which of it should shape the bots-ui terminal redesign"? Spec folder: 020-terminal-ux-build/009-visual-redesign (this session's packet). You named four executors and no iteration count, so the default of 10 each applies, and a lineage stops earlier when it converges. Type a number under Other to change the count.
+```
+
+Options:
+```text
+A) Run it (Recommended)
+B) Step through setup
+C) No loop, one pass
+```
+
+Answer:
+```text
+expanded research mode, and not only how orca looks but also finding further ui/ux improvements by researching / finding terminal cli apps, preferably openbot style termina lapps
+```
+
+The request that started it, typed by the operator:
+```text
+do deep research on it using luna xhigh fast cli codex, deepseek flash max cli vibe, SWE 2 cli devin, opus medium
+```
+
+### Q094
+<!-- source: claude:34ea20a1-c9e4-4960-9d1e-0364d001e453:toolu_01Y2tt846VCEV1xHRcMN4w2z:0. Answered 2026-12-02T15:23:14Z, 16:23 local -->
+
+Question:
+```text
+How should the Opus medium lineage of the Orca and terminal-app research run? The runner normally refuses a Claude lineage started from inside Claude Code (recursion guard). The other three lineages (Luna xhigh fast, DeepSeek Flash max, SWE-2 Max) start either way, in expansive mode with 10 iterations each and the wider topic you described.
+```
+
+Options:
+```text
+Allow the switch (Recommended)
+Opus writes the synthesis
+Leave Opus out
+```
+
+Answer:
+```text
+Allow the switch (Recommended)
+```
+
+### Q095
+<!-- source: claude:998c59e0-2249-4d34-be55-921a3694e1eb, the typed message of 2026-12-02T17:42:17Z (18:42 local) and the line queued at 17:42:29Z. No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: download Orca's open-source desktop and mobile app into the context repos, and use literal UI and UX parts of it, including Orca bots.
+```
+
+Answer:
+```text
+yo orca is opensource we should download the opensource desktop and mobile app and place in context
+and use literal ui/ux parts of it, including orca bots
+```
+
+### Q096
+<!-- source: claude:998c59e0-2249-4d34-be55-921a3694e1eb, the typed message of 2026-12-02T17:49:26Z (18:49 local) and the lines queued at 17:49:45Z and 17:50:00Z. No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: which Claude sub-agents may this session and the next ones use?
+```
+
+Answer:
+```text
+btw never use claude opus max, extra high or high in this session as sub agents
+only opus medium or fable medium sub-agents are allowed, mainly opus medium. fable only for improtant review
+also next sessions if handing over
+```
+
+### Q097
+<!-- source: claude:998c59e0-2249-4d34-be55-921a3694e1eb, the typed message of 2026-12-02T17:59:29Z (18:59 local). No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: which workers carry implementation and context-heavy work?
+```
+
+Answer:
+```text
+We still prefer deepseek flash max agent swarm for most implementation and context heavy work
+```
+
+### Q098
+<!-- source: claude:998c59e0-2249-4d34-be55-921a3694e1eb, the typed message of 2026-12-02T18:17:19Z (19:17 local). No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: where must the terminal app work besides a desktop terminal?
+```
+
+Answer:
+```text
+Our app should also work seamlessly when opened as terminal in orca mobile app
+```
+
+### Q099
+<!-- source: claude:d1135d11-a942-4fbd-9668-8958cae4a492, the typed messages of 2026-12-02T21:20:31Z and 21:20:32Z (22:20 local). No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: where are the app screenshots kept, and was anything from the last session missed?
+```
+
+Answer:
+```text
+Be sure we save the app screenshots inside skill folder and gnot just some spec scratch
+Check last session conversation end part so you
+Know what i asked
+```
+
+### Q100
+<!-- source: claude:d1135d11-a942-4fbd-9668-8958cae4a492, the typed message of 2026-12-02T22:20:54Z (23:20 local). No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: how does the build go on while the operator sleeps?
+```
+
+Answer:
+```text
+Im going to sleep untill 06;00 comtinue autonomously and dont stop waiting for me answering questions
+```
+
+### Q101
+<!-- source: claude:d1135d11-a942-4fbd-9668-8958cae4a492, the typed message of 2026-12-02T22:26:19Z (23:26 local). No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: make the terminal app easy to style, with a component library and a clear file, folder and component architecture.
+```
+
+Answer:
+```text
+Ps we need it easy to style the html / css of our terminal app, and also have proper component library of visual components used in terminal app
+
+If html / css is not
+Literally relevant still create dedicated phase that researchs and optimizes that as much as possible also really clear file names, folder structure and component / logic architecture
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
