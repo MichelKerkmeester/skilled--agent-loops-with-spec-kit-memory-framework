@@ -1,0 +1,777 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Component Gallery
+// ───────────────────────────────────────────────────────────────────
+
+//! Draws every component of the library in every state from a fixture, so one run with
+//! `-- --nocapture` shows the whole library in a real terminal.
+//! A test proves no component, no state and no sheet key goes unread, and the same output lands
+//! under the target folder, so two runs can be compared.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. MODULES
+// ───────────────────────────────────────────────────────────────────
+
+// The pane and chat tests each own a support module that builds their states, and the gallery
+// entries read the same fixtures. Both reach the shared helpers through `super`, so this file
+// loads them as its own modules and sits beside `common` as their crate root.
+#[path = "chat/support.rs"]
+mod chat_support;
+mod common;
+#[path = "panes/support.rs"]
+mod pane_support;
+
+// One module per group of components, each returning the entries it owns.
+#[path = "gallery/chat.rs"]
+mod chat;
+#[path = "gallery/frame.rs"]
+mod frame;
+#[path = "gallery/lists.rs"]
+mod lists;
+#[path = "gallery/panels.rs"]
+mod panels;
+#[path = "gallery/states.rs"]
+mod states;
+
+// ───────────────────────────────────────────────────────────────────
+// 2. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
+use std::fmt::Debug;
+use std::path::Path;
+
+use ratatui::backend::TestBackend;
+use ratatui::buffer::{Buffer, Cell};
+use ratatui::layout::Rect;
+use ratatui::style::{Color, Modifier};
+use ratatui::Frame;
+use ratatui::Terminal;
+
+use bots_tui::style::look::{
+    idx, BorderKind, Borders, Colour, Glyph, Glyphs, Inks, Look, Role, Roles, Sheet, Spacing, Tier,
+};
+use bots_tui::style::sheet::SHEET;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
+///
+/// A component is a file under `src/components`, named without its `.rs`, and its count is the
+/// number of gallery entries it holds. The counts add up to the library's 122 states.
+const STATES: [(&str, usize); 29] = [
+    ("activity_row", 9),
+    ("banner", 2),
+    ("composer", 7),
+    ("detail_block", 6),
+    ("empty_state", 8),
+    ("error_body", 2),
+    ("first_run", 2),
+    ("footer_keys", 8),
+    ("group_heading", 2),
+    ("header", 5),
+    ("help_panel", 2),
+    ("inbox_row", 5),
+    ("loading", 1),
+    ("overlay_panel", 10),
+    ("palette_confirm", 2),
+    ("palette_panel", 5),
+    ("panel", 4),
+    ("pane_frame", 2),
+    ("pane_title", 3),
+    ("picker_row", 4),
+    ("routine_row", 2),
+    ("rule", 1),
+    ("scroll_marker", 4),
+    ("status_line", 7),
+    ("status_mark", 8),
+    ("tab_bar", 3),
+    ("too_small", 1),
+    ("turn", 6),
+    ("working_line", 1),
+];
+
+/// The columns and rows a draw gets beyond its own area, a margin in which a draw that escapes the
+/// area lands in a cell a test can see.
+const MARGIN: u16 = 2;
+
+/// The sequence that ends a row, so no colour or weight runs past the row that set it.
+const RESET: &str = "\u{1b}[0m";
+
+/// The SGR code of each weight the gallery prints, in the order a terminal reads them.
+const WEIGHTS: [(Modifier, &str); 5] = [
+    (Modifier::BOLD, "1"),
+    (Modifier::DIM, "2"),
+    (Modifier::ITALIC, "3"),
+    (Modifier::UNDERLINED, "4"),
+    (Modifier::REVERSED, "7"),
+];
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// Draws one state of one component into an area with a look, from a fixture and a fixed clock.
+type Draw = Box<dyn Fn(&mut Frame, Rect, &Look)>;
+
+/// One state of one component, with the fixture behind it and the area it draws in.
+pub struct Entry {
+    /// The component's file name without `.rs`, so an entry and a module cannot drift apart.
+    pub component: &'static str,
+    /// The state this entry draws, unique within its component.
+    pub state: &'static str,
+    /// The columns the component draws in.
+    pub cols: u16,
+    /// The rows the component draws in.
+    pub rows: u16,
+    /// Draws this state into the given area with the given look, from a fixture and a fixed clock.
+    pub draw: Draw,
+}
+
+/// One line of a sheet struct: the name a failure reads, the value the sheet holds and the pick
+/// that reaches that one line.
+type Line<T, S> = (&'static str, T, fn(&mut S) -> &mut T);
+
+/// One sheet key with a copy of the sheet that moves it alone.
+struct Key {
+    /// The name a failure reads, made of the sheet struct's name and the line's own.
+    name: String,
+    /// The sheet whose one line differs from the sheet the gallery draws with.
+    sheet: Sheet,
+    /// Draw the copy with the ASCII stand-ins, because the line this key moves is a stand-in.
+    ascii: bool,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. ENTRIES AND DRAWS
+// ───────────────────────────────────────────────────────────────────
+
+/// Every gallery entry, in the order the five files list their components.
+fn all() -> Vec<Entry> {
+    frame::entries()
+        .into_iter()
+        .chain(lists::entries())
+        .chain(chat::entries())
+        .chain(states::entries())
+        .chain(panels::entries())
+        .collect()
+}
+
+/// The look the gallery draws with: the sheet, the 16-colour tier and neither flag set.
+fn default_look() -> Look {
+    Look::new(&SHEET, Tier::C16, false, false)
+}
+
+/// The same look with the ASCII stand-ins on, so a stand-in has a cell to reach.
+fn ascii_look() -> Look {
+    Look::new(&SHEET, Tier::C16, false, true)
+}
+
+/// The component file names under `src/components`, less `mod.rs`, so a new file cannot go unseen.
+fn component_files() -> Vec<String> {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/components");
+    let entries = std::fs::read_dir(&folder).expect("the component folder reads");
+    let mut files: Vec<String> = Vec::new();
+    for entry in entries {
+        let path = entry.expect("the component folder entry reads").path();
+        let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
+            continue;
+        };
+        let Some(component) = name.strip_suffix(".rs") else {
+            continue;
+        };
+        if component == "mod" {
+            continue;
+        }
+        files.push(component.to_string());
+    }
+    files.sort();
+    files
+}
+
+/// One entry drawn into a test terminal a margin larger than its area, so a draw that reaches past
+/// its area lands in a cell the caller can see.
+fn draw_entry(entry: &Entry, look: &Look) -> Buffer {
+    let cols = entry.cols + MARGIN;
+    let rows = entry.rows + MARGIN;
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    let area = Rect::new(0, 0, entry.cols, entry.rows);
+    terminal
+        .draw(|frame| (entry.draw)(frame, area, look))
+        .expect("the gallery frame draws");
+    terminal.backend().buffer().clone()
+}
+
+/// Every entry drawn with one look, in the order the gallery lists them.
+fn draw_all(entries: &[Entry], look: &Look) -> Vec<Buffer> {
+    entries
+        .iter()
+        .map(|entry| draw_entry(entry, look))
+        .collect()
+}
+
+/// Every cell one entry gets wrong: an area that stays blank, or a draw that lands outside it.
+fn draw_problems(entry: &Entry, look: &Look) -> Vec<String> {
+    let buffer = draw_entry(entry, look);
+    let mut problems: Vec<String> = Vec::new();
+    let mut drawn: usize = 0;
+    for y in 0..buffer.area.height {
+        for x in 0..buffer.area.width {
+            let blank = buffer[(x, y)] == Cell::EMPTY;
+            let inside = x < entry.cols && y < entry.rows;
+            if inside && !blank {
+                drawn += 1;
+            }
+            if !inside && !blank {
+                problems.push(format!(
+                    "{} {}: the cell ({x}, {y}) lies outside the {}x{} area",
+                    entry.component, entry.state, entry.cols, entry.rows
+                ));
+            }
+        }
+    }
+    if drawn == 0 {
+        problems.push(format!(
+            "{} {}: no cell of the {}x{} area draws",
+            entry.component, entry.state, entry.cols, entry.rows
+        ));
+    }
+    problems
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 6. SHEET KEYS
+// ───────────────────────────────────────────────────────────────────
+
+/// Fails when a pick reaches a line other than the value beside it, so a copy that moves one line
+/// cannot quietly move a second.
+fn pick_reaches<T: Copy + Debug + PartialEq, S: Copy>(lines: &[Line<T, S>], sheet: S) {
+    for (name, value, pick) in lines {
+        let mut copy = sheet;
+        assert_eq!(
+            *pick(&mut copy),
+            *value,
+            "the {name} pick reaches its own line"
+        );
+    }
+}
+
+/// Every ink line of the sheet, destructured so an ink the sheet gains fails to compile here.
+fn every_ink() -> [Line<Colour, Inks>; 13] {
+    let Inks {
+        text,
+        dim,
+        accent,
+        stale,
+        error,
+        needs_you,
+        working,
+        scheduled,
+        done,
+        stopped,
+        failed,
+        recurring,
+        unknown,
+    } = SHEET.colors;
+    let lines: [Line<Colour, Inks>; 13] = [
+        ("text", text, |inks| &mut inks.text),
+        ("dim", dim, |inks| &mut inks.dim),
+        ("accent", accent, |inks| &mut inks.accent),
+        ("stale", stale, |inks| &mut inks.stale),
+        ("error", error, |inks| &mut inks.error),
+        ("needs_you", needs_you, |inks| &mut inks.needs_you),
+        ("working", working, |inks| &mut inks.working),
+        ("scheduled", scheduled, |inks| &mut inks.scheduled),
+        ("done", done, |inks| &mut inks.done),
+        ("stopped", stopped, |inks| &mut inks.stopped),
+        ("failed", failed, |inks| &mut inks.failed),
+        ("recurring", recurring, |inks| &mut inks.recurring),
+        ("unknown", unknown, |inks| &mut inks.unknown),
+    ];
+    pick_reaches(&lines, SHEET.colors);
+    lines
+}
+
+/// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
+fn every_role() -> [Line<Role, Roles>; 35] {
+    let Roles {
+        app_title,
+        flag_failed,
+        flag_stale,
+        tab,
+        tab_active,
+        rule,
+        pane_title,
+        divider,
+        group_heading,
+        row,
+        row_closed,
+        row_selected,
+        detail,
+        mark_needs_you,
+        mark_working,
+        mark_scheduled,
+        mark_done,
+        mark_stopped,
+        mark_failed,
+        mark_recurring,
+        mark_unknown,
+        turn_label,
+        turn_text,
+        composer,
+        composer_rule,
+        composer_rule_typing,
+        hint,
+        note,
+        banner,
+        status,
+        status_failed,
+        footer,
+        panel,
+        panel_sending,
+        panel_refused,
+    } = SHEET.roles;
+    let lines: [Line<Role, Roles>; 35] = [
+        ("app_title", app_title, |roles| &mut roles.app_title),
+        ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
+        ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
+        ("tab", tab, |roles| &mut roles.tab),
+        ("tab_active", tab_active, |roles| &mut roles.tab_active),
+        ("rule", rule, |roles| &mut roles.rule),
+        ("pane_title", pane_title, |roles| &mut roles.pane_title),
+        ("divider", divider, |roles| &mut roles.divider),
+        ("group_heading", group_heading, |roles| {
+            &mut roles.group_heading
+        }),
+        ("row", row, |roles| &mut roles.row),
+        ("row_closed", row_closed, |roles| &mut roles.row_closed),
+        ("row_selected", row_selected, |roles| {
+            &mut roles.row_selected
+        }),
+        ("detail", detail, |roles| &mut roles.detail),
+        ("mark_needs_you", mark_needs_you, |roles| {
+            &mut roles.mark_needs_you
+        }),
+        ("mark_working", mark_working, |roles| {
+            &mut roles.mark_working
+        }),
+        ("mark_scheduled", mark_scheduled, |roles| {
+            &mut roles.mark_scheduled
+        }),
+        ("mark_done", mark_done, |roles| &mut roles.mark_done),
+        ("mark_stopped", mark_stopped, |roles| {
+            &mut roles.mark_stopped
+        }),
+        ("mark_failed", mark_failed, |roles| &mut roles.mark_failed),
+        ("mark_recurring", mark_recurring, |roles| {
+            &mut roles.mark_recurring
+        }),
+        ("mark_unknown", mark_unknown, |roles| {
+            &mut roles.mark_unknown
+        }),
+        ("turn_label", turn_label, |roles| &mut roles.turn_label),
+        ("turn_text", turn_text, |roles| &mut roles.turn_text),
+        ("composer", composer, |roles| &mut roles.composer),
+        ("composer_rule", composer_rule, |roles| {
+            &mut roles.composer_rule
+        }),
+        ("composer_rule_typing", composer_rule_typing, |roles| {
+            &mut roles.composer_rule_typing
+        }),
+        ("hint", hint, |roles| &mut roles.hint),
+        ("note", note, |roles| &mut roles.note),
+        ("banner", banner, |roles| &mut roles.banner),
+        ("status", status, |roles| &mut roles.status),
+        ("status_failed", status_failed, |roles| {
+            &mut roles.status_failed
+        }),
+        ("footer", footer, |roles| &mut roles.footer),
+        ("panel", panel, |roles| &mut roles.panel),
+        ("panel_sending", panel_sending, |roles| {
+            &mut roles.panel_sending
+        }),
+        ("panel_refused", panel_refused, |roles| {
+            &mut roles.panel_refused
+        }),
+    ];
+    pick_reaches(&lines, SHEET.roles);
+    lines
+}
+
+/// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
+fn every_glyph() -> [Line<Glyph, Glyphs>; 20] {
+    let Glyphs {
+        needs_you,
+        working,
+        scheduled,
+        done,
+        stopped,
+        failed,
+        recurring,
+        unknown,
+        focus_mark,
+        overlay_mark,
+        composer_prompt,
+        rule,
+        divider,
+        separator,
+        arrow_to,
+        arrow_up,
+        arrow_down,
+        ellipsis,
+        tab_open,
+        tab_close,
+    } = SHEET.glyphs;
+    let lines: [Line<Glyph, Glyphs>; 20] = [
+        ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
+        ("working", working, |glyphs| &mut glyphs.working),
+        ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
+        ("done", done, |glyphs| &mut glyphs.done),
+        ("stopped", stopped, |glyphs| &mut glyphs.stopped),
+        ("failed", failed, |glyphs| &mut glyphs.failed),
+        ("recurring", recurring, |glyphs| &mut glyphs.recurring),
+        ("unknown", unknown, |glyphs| &mut glyphs.unknown),
+        ("focus_mark", focus_mark, |glyphs| &mut glyphs.focus_mark),
+        ("overlay_mark", overlay_mark, |glyphs| {
+            &mut glyphs.overlay_mark
+        }),
+        ("composer_prompt", composer_prompt, |glyphs| {
+            &mut glyphs.composer_prompt
+        }),
+        ("rule", rule, |glyphs| &mut glyphs.rule),
+        ("divider", divider, |glyphs| &mut glyphs.divider),
+        ("separator", separator, |glyphs| &mut glyphs.separator),
+        ("arrow_to", arrow_to, |glyphs| &mut glyphs.arrow_to),
+        ("arrow_up", arrow_up, |glyphs| &mut glyphs.arrow_up),
+        ("arrow_down", arrow_down, |glyphs| &mut glyphs.arrow_down),
+        ("ellipsis", ellipsis, |glyphs| &mut glyphs.ellipsis),
+        ("tab_open", tab_open, |glyphs| &mut glyphs.tab_open),
+        ("tab_close", tab_close, |glyphs| &mut glyphs.tab_close),
+    ];
+    pick_reaches(&lines, SHEET.glyphs);
+    lines
+}
+
+/// Every column width of the sheet, destructured so a width the sheet gains fails to compile here.
+fn every_spacing() -> [Line<usize, Spacing>; 7] {
+    let Spacing {
+        bot_column,
+        activity_state_column,
+        inbox_state_column,
+        inbox_time_column,
+        detail_label,
+        chat_detail_label,
+        palette_name,
+    } = SHEET.spacing;
+    let lines: [Line<usize, Spacing>; 7] = [
+        ("bot_column", bot_column, |spacing| &mut spacing.bot_column),
+        ("activity_state_column", activity_state_column, |spacing| {
+            &mut spacing.activity_state_column
+        }),
+        ("inbox_state_column", inbox_state_column, |spacing| {
+            &mut spacing.inbox_state_column
+        }),
+        ("inbox_time_column", inbox_time_column, |spacing| {
+            &mut spacing.inbox_time_column
+        }),
+        ("detail_label", detail_label, |spacing| {
+            &mut spacing.detail_label
+        }),
+        ("chat_detail_label", chat_detail_label, |spacing| {
+            &mut spacing.chat_detail_label
+        }),
+        ("palette_name", palette_name, |spacing| {
+            &mut spacing.palette_name
+        }),
+    ];
+    pick_reaches(&lines, SHEET.spacing);
+    lines
+}
+
+/// Every key of the sheet with a copy of it that a drawn frame can show, one copy per key.
+///
+/// A copy moves one line only, so a cell that moves with it is a cell that reads that line.
+fn every_key() -> Vec<Key> {
+    let mut keys: Vec<Key> = Vec::new();
+
+    for (name, _, pick) in every_ink() {
+        let mut sheet = SHEET;
+        *pick(&mut sheet.colors) = idx(201);
+        keys.push(Key {
+            name: format!("ink {name}"),
+            sheet,
+            ascii: false,
+        });
+    }
+
+    for (name, _, pick) in every_role() {
+        let mut sheet = SHEET;
+        pick(&mut sheet.roles).weights |= Modifier::ITALIC;
+        keys.push(Key {
+            name: format!("role {name}"),
+            sheet,
+            ascii: false,
+        });
+    }
+
+    for (name, _, pick) in every_glyph() {
+        let mut glyph_sheet = SHEET;
+        pick(&mut glyph_sheet.glyphs).glyph = "Z";
+        keys.push(Key {
+            name: format!("glyph {name}"),
+            sheet: glyph_sheet,
+            ascii: false,
+        });
+
+        // The ellipsis stands for cut text, so its stand-in is the three dots `clip` measures.
+        let stand_in = if name == "ellipsis" { "ZZZ" } else { "Z" };
+        let mut stand_in_sheet = SHEET;
+        pick(&mut stand_in_sheet.glyphs).stand_in = stand_in;
+        keys.push(Key {
+            name: format!("stand-in {name}"),
+            sheet: stand_in_sheet,
+            ascii: true,
+        });
+    }
+
+    for (name, _, pick) in every_spacing() {
+        let mut sheet = SHEET;
+        *pick(&mut sheet.spacing) += 3;
+        keys.push(Key {
+            name: format!("spacing {name}"),
+            sheet,
+            ascii: false,
+        });
+    }
+
+    // One border kind exists, so no copy can differ. A second kind adds its line here.
+    let Borders { panel } = SHEET.borders;
+    assert!(
+        matches!(panel, BorderKind::Plain),
+        "the gallery copies the one border kind the sheet holds"
+    );
+
+    keys
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 7. TERMINAL OUTPUT
+// ───────────────────────────────────────────────────────────────────
+
+/// The sequence that sets one cell's colours and weights whole, so no earlier cell's style runs
+/// into it and a cell with no style still resets both colours.
+fn sgr(cell: &Cell) -> String {
+    let mut codes = vec![code(cell.fg, false), code(cell.bg, true)];
+    for (weight, number) in WEIGHTS {
+        if cell.modifier.contains(weight) {
+            codes.push(number.to_string());
+        }
+    }
+    format!("\u{1b}[{}m", codes.join(";"))
+}
+
+/// The SGR code of one colour, as a foreground or a background, so a printed frame reads the way
+/// the sheet drew it.
+fn code(colour: Color, background: bool) -> String {
+    let base: i32 = match colour {
+        Color::Reset => 39,
+        Color::Black => 30,
+        Color::Red => 31,
+        Color::Green => 32,
+        Color::Yellow => 33,
+        Color::Blue => 34,
+        Color::Magenta => 35,
+        Color::Cyan => 36,
+        Color::Gray => 37,
+        Color::DarkGray => 90,
+        Color::LightRed => 91,
+        Color::LightGreen => 92,
+        Color::LightYellow => 93,
+        Color::LightBlue => 94,
+        Color::LightMagenta => 95,
+        Color::LightCyan => 96,
+        Color::White => 97,
+        Color::Indexed(index) => return format!("{};5;{index}", if background { 48 } else { 38 }),
+        Color::Rgb(red, green, blue) => {
+            return format!(
+                "{};2;{red};{green};{blue}",
+                if background { 48 } else { 38 }
+            );
+        }
+    };
+    (base + if background { 10 } else { 0 }).to_string()
+}
+
+/// One row of cells as ANSI, each change of style written once and a reset at the row's end.
+fn ansi_row(buffer: &Buffer, y: u16, cols: u16) -> String {
+    let mut row = String::new();
+    let mut held = String::new();
+    for x in 0..cols {
+        let cell = &buffer[(x, y)];
+        let style = sgr(cell);
+        if style != held {
+            row.push_str(&style);
+            held = style;
+        }
+        row.push_str(cell.symbol());
+    }
+    row.push_str(RESET);
+    row
+}
+
+/// One row of cells as the symbols they draw, with the trailing blanks taken off.
+fn plain_row(buffer: &Buffer, y: u16, cols: u16) -> String {
+    let mut row = String::new();
+    for x in 0..cols {
+        row.push_str(buffer[(x, y)].symbol());
+    }
+    row.trim_end().to_string()
+}
+
+/// The lines as one file body, so a written gallery reads like the printed one.
+fn body(lines: &[String]) -> String {
+    let mut text = lines.join("\n");
+    text.push('\n');
+    text
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 8. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+/// Every component file has a row of state counts, every row names a file, every component holds
+/// the number of entries its row names and no two entries draw the same state.
+#[test]
+fn every_component_has_every_state() {
+    let entries = all();
+    let files = component_files();
+    let mut problems: Vec<String> = Vec::new();
+
+    for file in &files {
+        match STATES.iter().find(|row| row.0 == file.as_str()) {
+            None => problems.push(format!("src/components/{file}.rs has no row in STATES")),
+            Some((_, states)) => {
+                let drawn = entries
+                    .iter()
+                    .filter(|entry| entry.component == file.as_str())
+                    .count();
+                if drawn != *states {
+                    problems.push(format!(
+                        "{file} draws {drawn} states, and STATES names {states}"
+                    ));
+                }
+            }
+        }
+    }
+
+    for (component, _) in STATES {
+        if !files.iter().any(|file| file == component) {
+            problems.push(format!(
+                "STATES names {component}, which no file under src/components holds"
+            ));
+        }
+    }
+
+    for (index, entry) in entries.iter().enumerate() {
+        if !STATES
+            .iter()
+            .any(|(component, _)| *component == entry.component)
+        {
+            problems.push(format!(
+                "{} {} has no row in STATES",
+                entry.component, entry.state
+            ));
+        }
+        let seen = entries[..index]
+            .iter()
+            .any(|seen| seen.component == entry.component && seen.state == entry.state);
+        if seen {
+            problems.push(format!(
+                "{} draws the state {:?} twice",
+                entry.component, entry.state
+            ));
+        }
+    }
+
+    assert!(
+        problems.is_empty(),
+        "the gallery's state table:\n{}",
+        problems.join("\n")
+    );
+}
+
+/// Every entry draws a cell inside its area and none outside it, so a blank state and a draw that
+/// escapes its area both fail.
+#[test]
+fn every_state_draws() {
+    let look = default_look();
+    let mut problems: Vec<String> = Vec::new();
+    for entry in all() {
+        problems.extend(draw_problems(&entry, &look));
+    }
+    assert!(
+        problems.is_empty(),
+        "the gallery's drawn states:\n{}",
+        problems.join("\n")
+    );
+}
+
+/// Every key of the sheet moves a cell of some drawn state, so a key no component reads fails and
+/// the failure names that key.
+#[test]
+fn every_key_reaches_a_cell() {
+    let entries = all();
+    let plain = draw_all(&entries, &default_look());
+    let ascii = draw_all(&entries, &ascii_look());
+    let mut missing: Vec<String> = Vec::new();
+
+    for key in every_key() {
+        let look = Look::new(Box::leak(Box::new(key.sheet)), Tier::C16, false, key.ascii);
+        let before = if key.ascii { &ascii } else { &plain };
+        let moved = entries
+            .iter()
+            .enumerate()
+            .any(|(index, entry)| draw_entry(entry, &look) != before[index]);
+        if !moved {
+            missing.push(key.name);
+        }
+    }
+
+    assert!(
+        missing.is_empty(),
+        "these keys reach no cell of any drawn state:\n{}",
+        missing.join("\n")
+    );
+}
+
+/// Every component and every state of it printed as ANSI, so `-- --nocapture` shows the library in
+/// the terminal, and the same frames written under the target folder for a later comparison.
+#[test]
+fn gallery_shows_every_component() {
+    let entries = all();
+    let look = default_look();
+    let folder = Path::new(env!("CARGO_TARGET_TMPDIR")).join("gallery");
+    std::fs::create_dir_all(&folder).expect("the gallery folder is made under the target tmpdir");
+
+    for (component, _) in STATES {
+        let mut ansi: Vec<String> = vec![component.to_string()];
+        let mut plain: Vec<String> = vec![component.to_string()];
+        for entry in entries.iter().filter(|entry| entry.component == component) {
+            let buffer = draw_entry(entry, &look);
+            ansi.push(format!("  {}", entry.state));
+            plain.push(format!("  {}", entry.state));
+            for y in 0..entry.rows {
+                ansi.push(ansi_row(&buffer, y, entry.cols));
+                plain.push(plain_row(&buffer, y, entry.cols));
+            }
+        }
+        for line in &ansi {
+            println!("{line}");
+        }
+        let ansi_path = folder.join(format!("{component}.ans"));
+        std::fs::write(&ansi_path, body(&ansi)).expect("the gallery ansi file writes");
+        let plain_path = folder.join(format!("{component}.txt"));
+        std::fs::write(&plain_path, body(&plain)).expect("the gallery text file writes");
+    }
+}

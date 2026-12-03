@@ -1,0 +1,347 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Frame Gallery Entries
+// ───────────────────────────────────────────────────────────────────
+
+//! The bands and frames around a pane: `header`, `tab_bar`, `rule`, `too_small`, `pane_frame`,
+//! `pane_title`, `banner`, `status_line` and `footer_keys`.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
+use ratatui::layout::Rect;
+use ratatui::text::Line;
+use ratatui::widgets::Paragraph;
+use ratatui::Frame;
+
+use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
+use bots_tui::components::pane_title::{chat_title, filtered_title, stale_title};
+use bots_tui::components::{banner, footer_keys, header, rule, status_line, tab_bar, too_small};
+use bots_tui::keys::ExitKey;
+use bots_tui::model::{InboxItem, ItemState, ListenerRow};
+use bots_tui::state::{
+    BotId, ChatMode, ExitHint, Help, ItemId, Overlay, Palette, Payload, Phase, Source, State,
+    StatusLine, Surface, Tab,
+};
+use bots_tui::style::look::Look;
+
+use crate::{chat_support, pane_support, Entry};
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// Every state of the bands this file owns, one entry per state of each component.
+pub fn entries() -> Vec<Entry> {
+    vec![
+        entry("header", "plain", 80, 1, |frame, area, look| {
+            header::draw_header(frame, area, &state_on(Tab::Activity), look)
+        }),
+        entry("header", "stale", 80, 1, |frame, area, look| {
+            let mut state = state_on(Tab::Activity);
+            state.status.rows.stale = true;
+            header::draw_header(frame, area, &state, look)
+        }),
+        entry("header", "status failed", 80, 1, |frame, area, look| {
+            let mut state = state_on(Tab::Activity);
+            state.status.error = Some("bots: status --json exited 1: index locked".to_string());
+            header::draw_header(frame, area, &state, look)
+        }),
+        entry("header", "listener down", 80, 1, |frame, area, look| {
+            let mut state = state_on(Tab::Activity);
+            state.status.rows.listeners = vec![listener("telegram", "down")];
+            header::draw_header(frame, area, &state, look)
+        }),
+        // The flag is the row's warning, so a row too narrow for both keeps the flag and drops the
+        // title whole.
+        entry("header", "flag alone", 20, 1, |frame, area, look| {
+            let mut state = state_on(Tab::Activity);
+            state.status.rows.stale = true;
+            header::draw_header(frame, area, &state, look)
+        }),
+        entry("tab_bar", "first active", 47, 1, |frame, area, look| {
+            tab_bar::draw_tabs(frame, area, &state_on(Tab::Activity), look)
+        }),
+        entry("tab_bar", "last active", 46, 1, |frame, area, look| {
+            tab_bar::draw_tabs(frame, area, &state_on(Tab::Chat), look)
+        }),
+        // The segments before the active tab give way until its bracketed label ends inside the row.
+        entry("tab_bar", "shortened", 34, 1, |frame, area, look| {
+            tab_bar::draw_tabs(frame, area, &state_on(Tab::Chat), look)
+        }),
+        entry("rule", "one", 80, 1, rule::draw),
+        entry("too_small", "one", 23, 1, too_small::draw),
+        entry("pane_frame", "narrow", 80, 10, |frame, area, look| {
+            let separator = look.glyph(|glyphs| glyphs.separator);
+            let divider = look.glyph(|glyphs| glyphs.divider);
+            let body = Body {
+                title: Line::from(format!("Inbox {separator} 2 open {separator} 1 expired")),
+                lines: vec![
+                    Line::from("  \u{203a} ! hello     needs_you   2m ago"),
+                    Line::from("    ! digest    needs_you   9m ago"),
+                    Line::from("    \u{b7} archive   running     now"),
+                    Line::from("  \u{25cb} nightly   scheduled   in 4h"),
+                ],
+                detail: Vec::new(),
+            };
+            let composer = Composer {
+                top: Some(Line::from(divider.repeat(usize::from(area.width)))),
+                lines: vec![Line::from("  is the release ready?")],
+                caret_row: 0,
+                caret: 2,
+                bottom: Some(Line::from(divider.repeat(usize::from(area.width)))),
+            };
+            paint(frame, area, look, body, Some(composer), false);
+        }),
+        entry("pane_frame", "wide", 120, 10, |frame, area, look| {
+            let separator = look.glyph(|glyphs| glyphs.separator);
+            let body = Body {
+                title: Line::from(format!("Activity {separator} 7 groups {separator} 10 rows")),
+                lines: vec![
+                    Line::from("Needs you"),
+                    Line::from("  \u{203a} ! hello     needs_you   2m ago"),
+                    Line::from("    ! digest    needs_you   9m ago"),
+                    Line::from("Working"),
+                    Line::from("    \u{b7} archive   working     now"),
+                ],
+                detail: vec![
+                    Line::from("bot       hello"),
+                    Line::from("state     needs_you"),
+                    Line::from("identity  skilled-scratch/hello"),
+                ],
+            };
+            paint(frame, area, look, body, None, false);
+        }),
+        entry("pane_title", "plain", 48, 1, |frame, area, look| {
+            let mut state = chat_support::base(80, 24);
+            chat_support::land_chat(&mut state, "chat-transcript.json");
+            let bot = state.chat_view.bot.clone();
+            let title = chat_title(
+                &state,
+                bot.as_ref(),
+                state.chat.pane_state(),
+                look.glyph(|glyphs| glyphs.ellipsis),
+                look,
+            );
+            title_row(frame, area, &title, look);
+        }),
+        entry("pane_title", "stale", 48, 1, |frame, area, look| {
+            let state = state_on(Tab::Inbox);
+            let pane = Pane {
+                name: "Inbox",
+                verb: "inbox",
+            };
+            let title = stale_title(&state, &pane, Some(state.now - 150_000), look);
+            title_row(frame, area, &title, look);
+        }),
+        // The filter is appended, so a narrowed list says why it is short.
+        entry("pane_title", "filtered", 48, 1, |frame, area, look| {
+            let separator = look.glyph(|glyphs| glyphs.separator);
+            let title = format!("Inbox {separator} 2 open {separator} 0 expired");
+            let title = filtered_title(&title, "hello", look);
+            title_row(frame, area, &title, look);
+        }),
+        entry("banner", "one item", 40, 1, |frame, area, look| {
+            let mut state = state_on(Tab::Inbox);
+            pane_support::land(&mut state, Payload::Inbox(vec![item("a", ItemState::Open)]));
+            banner::draw(frame, area, &state, look)
+        }),
+        entry("banner", "several", 40, 1, |frame, area, look| {
+            let mut state = state_on(Tab::Inbox);
+            let items = vec![
+                item("a", ItemState::Open),
+                item("b", ItemState::Open),
+                item("c", ItemState::Expired),
+            ];
+            pane_support::land(&mut state, Payload::Inbox(items));
+            banner::draw(frame, area, &state, look)
+        }),
+        entry(
+            "status_line",
+            "working count",
+            80,
+            1,
+            |frame, area, look| status_line::draw_status(frame, area, &activity_state(), look),
+        ),
+        entry("status_line", "failure", 80, 1, |frame, area, look| {
+            let mut state = activity_state();
+            state.last_error = Some(StatusLine {
+                source: Source::Read(Surface::Inbox),
+                text: "bots: inbox --json exited 1: index locked".to_string(),
+            });
+            status_line::draw_status(frame, area, &state, look)
+        }),
+        // The re-run command is drawn only while the whole line fits the row.
+        entry(
+            "status_line",
+            "failure with re-run",
+            120,
+            1,
+            |frame, area, look| {
+                let mut state = activity_state();
+                state.last_error = Some(StatusLine {
+                    source: Source::Answer,
+                    text: "bots-ui: answer timed out after 1s, it may have landed".to_string(),
+                });
+                state.overlay = Some(Overlay {
+                    rerun: Some("bots answer -- a approve --scope once".to_string()),
+                    ..overlay()
+                });
+                status_line::draw_status(frame, area, &state, look)
+            },
+        ),
+        // A send's removal notice is not a failure, so it draws in the plain status role.
+        entry("status_line", "notice", 80, 1, |frame, area, look| {
+            let mut state = activity_state();
+            state.last_error = Some(StatusLine {
+                source: Source::ChatSend,
+                text: "Removed 2 hidden characters before sending.".to_string(),
+            });
+            status_line::draw_status(frame, area, &state, look)
+        }),
+        entry("status_line", "exit hint", 80, 1, |frame, area, look| {
+            let mut state = activity_state();
+            state.exit_hint = Some(ExitHint {
+                key: ExitKey::CtrlC,
+                ticks: 1,
+            });
+            status_line::draw_status(frame, area, &state, look)
+        }),
+        entry(
+            "status_line",
+            "exit hint with a draft",
+            80,
+            1,
+            |frame, area, look| {
+                let mut state = activity_state();
+                state.exit_hint = Some(ExitHint {
+                    key: ExitKey::CtrlC,
+                    ticks: 1,
+                });
+                state.chat_view.bot = Some(BotId("hello".to_string()));
+                state.chat_view.draft = "is the release ready?".to_string();
+                status_line::draw_status(frame, area, &state, look)
+            },
+        ),
+        // The row keeps its failure ink and draws no character, which is what a failure whose
+        // message arrived empty leaves on screen.
+        entry("status_line", "blank", 80, 1, |frame, area, look| {
+            let mut state = activity_state();
+            state.last_error = Some(StatusLine {
+                source: Source::Shell,
+                text: String::new(),
+            });
+            status_line::draw_status(frame, area, &state, look)
+        }),
+        entry("footer_keys", "list", 80, 2, |frame, area, look| {
+            footer_keys::draw(frame, area, &state_on(Tab::Routines), look)
+        }),
+        entry("footer_keys", "inbox", 80, 2, |frame, area, look| {
+            footer_keys::draw(frame, area, &state_on(Tab::Inbox), look)
+        }),
+        entry("footer_keys", "chat", 80, 2, |frame, area, look| {
+            footer_keys::draw(frame, area, &state_on(Tab::Chat), look)
+        }),
+        entry("footer_keys", "typing", 80, 2, |frame, area, look| {
+            let mut state = state_on(Tab::Chat);
+            state.chat_view.mode = ChatMode::Typing;
+            footer_keys::draw(frame, area, &state, look)
+        }),
+        entry("footer_keys", "answer panel", 80, 2, |frame, area, look| {
+            let mut state = state_on(Tab::Inbox);
+            state.overlay = Some(overlay());
+            footer_keys::draw(frame, area, &state, look)
+        }),
+        entry("footer_keys", "palette", 80, 2, |frame, area, look| {
+            let mut state = state_on(Tab::Inbox);
+            state.palette = Some(Palette::default());
+            footer_keys::draw(frame, area, &state, look)
+        }),
+        entry("footer_keys", "help", 80, 2, |frame, area, look| {
+            let mut state = state_on(Tab::Inbox);
+            state.help = Some(Help::default());
+            footer_keys::draw(frame, area, &state, look)
+        }),
+        // A label that does not fit is dropped whole, so a narrow row keeps the keys that matter.
+        entry("footer_keys", "shortened", 30, 2, |frame, area, look| {
+            footer_keys::draw(frame, area, &state_on(Tab::Activity), look)
+        }),
+    ]
+}
+
+/// One entry: the component's file name, the state it draws, the area it draws in and its draw.
+fn entry(
+    component: &'static str,
+    state: &'static str,
+    cols: u16,
+    rows: u16,
+    draw: impl Fn(&mut Frame, Rect, &Look) + 'static,
+) -> Entry {
+    Entry {
+        component,
+        state,
+        cols,
+        rows,
+        draw: Box::new(draw),
+    }
+}
+
+/// A state at the mockup frame with the status fixture landed, so a band reads real values.
+///
+/// Its size stays a frame the shell draws, because a band drawn at a narrow row still reads the
+/// context of a whole screen.
+fn state_on(tab: Tab) -> State {
+    pane_support::base(80, 24, tab)
+}
+
+/// A state on the activity tab whose read landed twelve seconds before the fixture instant, so the
+/// status row names an age rather than the moment the read landed.
+fn activity_state() -> State {
+    let mut state = state_on(Tab::Activity);
+    state.now -= 12_000;
+    pane_support::land(
+        &mut state,
+        Payload::Activity(pane_support::activity_fixture()),
+    );
+    state.now += 12_000;
+    state
+}
+
+/// One inbox item in the given state, named so an id is never taken from the clock.
+fn item(id: &str, state: ItemState) -> InboxItem {
+    InboxItem {
+        id: ItemId(id.to_string()),
+        state,
+        ..InboxItem::default()
+    }
+}
+
+/// One configured channel's listener in the state the header reads.
+fn listener(channel: &str, state: &str) -> ListenerRow {
+    ListenerRow {
+        channel: channel.to_string(),
+        state: state.to_string(),
+        ..ListenerRow::default()
+    }
+}
+
+/// An answer panel open on one open item, with no options so it takes the decision shape.
+fn overlay() -> Overlay {
+    Overlay {
+        item_id: ItemId("a".to_string()),
+        options: Vec::new(),
+        item: item("a", ItemState::Open),
+        phase: Phase::Idle,
+        buffer: String::new(),
+        caret: 0,
+        rerun: None,
+    }
+}
+
+/// A pane title drawn in the title role, which is the role every pane names it in.
+fn title_row(frame: &mut Frame, area: Rect, title: &str, look: &Look) {
+    frame.render_widget(
+        Paragraph::new(title.to_string()).style(look.role(|roles| roles.pane_title)),
+        area,
+    );
+}
