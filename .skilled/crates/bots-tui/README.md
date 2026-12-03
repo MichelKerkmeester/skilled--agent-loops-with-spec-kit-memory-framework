@@ -16,6 +16,10 @@ version: 1.2.0.0
 
 `.skilled/crates/bots-tui/` builds `bots-ui`, a Rust binary that draws the bots CLI's JSON reads and answers a needs-you item. It reads `status`, `activity`, `inbox` and `routines`, each called as `<verb> --json --repo <checkout>`, and it answers an item with `answer`. The Chat tab reads a conversation with `bots chat <bot> --transcript --json` and sends a line with `bots chat <bot> --message -`, which reads the line from stdin so it never sits in a process table.
 
+When the inbox and at least one other surface are due in one poll, the screen answers them with one child: `bots inbox --json --with <names> --repo <checkout>` prints one document that carries each named verb's own code, stdout and stderr, with the inbox part first and the names as given. A surface that is the only one due keeps its plain `<verb> --json` call, and the chat tab keeps its own `chat --transcript` child beside it. A child that fails, or a document that does not parse, marks every surface it asked for, while a failed part marks only its own.
+
+The screen polls every 5 seconds while something changes and every 10 once a poll found nothing new. A key, a paste, a landed answer, verb or chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away.
+
 Current state:
 
 - The binary opens no state file. It reads `NO_COLOR` and `TERM` to decide whether to draw mono, and every other choice comes from argv.
@@ -189,7 +193,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 
 | Call | Argv | When | Deadline |
 |---|---|---|---|
-| Read | `bots chat --transcript --json --repo <checkout> -- <bot>` | On opening the tab, on choosing a bot, every 5 seconds while the tab is open and after each send | 10 seconds |
+| Read | `bots chat --transcript --json --repo <checkout> -- <bot>` | On opening the tab, on choosing a bot, on every refresh poll and after each send | 10 seconds |
 | List | `bots chat --list --json --repo <checkout> -- <bot>` | On opening the bot picker | 10 seconds |
 | Send | `bots chat --message - --repo <checkout> -- <bot>`, with the line on stdin | `Enter` while typing | None, the bot run's own bound ends it |
 
@@ -239,12 +243,12 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/lib.rs` | The argument parser, the version line and the run entry |
 | `src/main.rs` | Passes argv in and the exit code out |
 | `src/app.rs` | The loop that draws a frame and reads the next message |
-| `src/state.rs` | The screen state and the key dispatch |
+| `src/state.rs` | The screen state, the key dispatch and the merged refresh the reducer plans as one `Effect::FetchRefresh` |
 | `src/keys.rs` | The key table, its seven contexts and the label each row draws |
 | `src/theme.rs` | The System and Mono palettes and the glyph table |
 | `src/model.rs` | The four payload shapes, the chat transcript and the conversation list |
-| `src/cli.rs` | Runs the bots verbs as child processes, the chat calls and the verb writes included |
-| `src/data.rs` | The worker thread that runs every read, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
+| `src/cli.rs` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included |
+| `src/data.rs` | The worker thread that runs every read, the merged refresh as `Job::FetchRefresh`, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
 | `src/view/` | The frame: banner, header, tabs, panes, footer and overlay |

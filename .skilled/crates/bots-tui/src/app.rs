@@ -154,6 +154,7 @@ impl<'t, B: Backend> App<'t, B> {
                     }
                 }
                 Effect::Fetch { .. }
+                | Effect::FetchRefresh { .. }
                 | Effect::FetchConversation { .. }
                 | Effect::Answer { .. }
                 | Effect::Verb { .. }

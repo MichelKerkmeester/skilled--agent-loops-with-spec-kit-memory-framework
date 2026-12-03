@@ -1722,3 +1722,61 @@ describe('PF-08 an empty plain drain', () => {
     expect(run.stdout).toBe(`${requestId} ran\n`);
   }, 120_000);
 });
+
+// ───────────────────────────────────────────────────────────────────
+// ONE CALL ANSWERS SEVERAL READS
+// ───────────────────────────────────────────────────────────────────
+//
+// The screen draws its panes from one spawn rather than one per pane, so the
+// refresh form answers the inbox and each named read in one process. Every
+// part is the bytes its own verb prints, so a pane reads the same either way.
+
+describe('PF-06 one call answers several reads', () => {
+  it('answers the inbox and each named read from one process', async () => {
+    const world = botWorld();
+    writeItem(world, 'digest');
+    const completed = await runBot(world.input('manual-ok', { actor: 'ada' }));
+    expect(completed.kind).toBe('completed');
+
+    const refresh = runCli(world, ['inbox', '--json', '--with', 'status,activity,routines']);
+    expect(refresh.status).toBe(0);
+    const payload = JSON.parse(refresh.stdout) as { version: number; parts: Record<string, { code: number; stdout: string; stderr: string }> };
+    expect(payload.version).toBe(1);
+    expect(Object.keys(payload.parts)).toEqual(['inbox', 'status', 'activity', 'routines']);
+    for (const name of ['inbox', 'status', 'activity', 'routines']) {
+      const own = runCli(world, [name, '--json']);
+      expect(own.status, name).toBe(0);
+      expect(payload.parts[name], name).toEqual({ code: own.status, stdout: own.stdout, stderr: own.stderr });
+    }
+  }, 120_000);
+
+  it('refuses a --with it cannot answer', () => {
+    const world = botWorld();
+    const cases: Array<[string[], string]> = [
+      [['inbox', '--with', 'status'], 'bots: --with needs --json'],
+      [['inbox', '--json', '--all', '--with', 'status'], 'bots: --with takes no --all'],
+      [['inbox', '--json', '--with', ''], 'bots: --with needs at least one name'],
+      [['inbox', '--json', '--with', 'status,'], 'bots: --with needs at least one name'],
+      [['inbox', '--json', '--with', 'status,runs'], 'bots: --with names status, activity or routines: runs'],
+      [['inbox', '--json', '--with', 'status,status'], 'bots: --with names each part once: status'],
+    ];
+    for (const [args, line] of cases) {
+      const refused = runCli(world, args);
+      expect(refused.status, args.join(' ')).toBe(2);
+      expect(firstLine(refused.stderr), args.join(' ')).toBe(line);
+    }
+  }, 60_000);
+
+  it('stays open inside a bot run', () => {
+    const world = botWorld();
+    const child = { ...world, env: { ...world.env, SKILLED_BOT_RUN_ID: 'r1' } };
+
+    const run = runCli(child, ['inbox', '--json', '--with', 'status']);
+    expect(run.status).toBe(0);
+    expect(run.stderr).not.toContain('child-write-refused');
+    const payload = JSON.parse(run.stdout) as { version: number; parts: Record<string, { code: number }> };
+    expect(Object.keys(payload.parts)).toEqual(['inbox', 'status']);
+    expect(payload.parts.inbox.code).toBe(0);
+    expect(payload.parts.status.code).toBe(0);
+  }, 60_000);
+});

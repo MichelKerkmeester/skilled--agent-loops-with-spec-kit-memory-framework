@@ -57,6 +57,8 @@ The fd lines test `/dev/fd/1` and `/dev/fd/2` against `/dev/null` on the descrip
 
 A `chat --message` send also appends to `chat-appended.jsonl`, in the folder that holds the log. Each send writes a human message and the bot reply, both with `schemaVersion` 1 and an id built from the line count. A later `chat --transcript` call reads that file back. It takes `chat-transcript.json` minus its closing bracket lines, splices the appended lines in as array entries and closes the array, so a test sees what it sent on the next call. With no log there is no append file, and the transcript is the payload unchanged.
 
+An `inbox` read that carries `--with` answers the refresh document instead of the inbox payload. It runs itself once per part, the inbox part first and then one part per named verb, each without the log, so the call is logged once. Each part holds the exit code, stdout and stderr that verb's own `--json` call would give, with every string JSON-escaped.
+
 ---
 
 ## 4. SCENARIOS
@@ -73,6 +75,7 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 | `refuse-REASON` | Exits 4 with `bots: REASON` when the verb is `answer`. |
 | `empty` | The read verbs print empty payloads. |
 | `warn` | `inbox` prints its payload plus a did-not-read warning on stderr. |
+| `refresh-garbage` | `inbox --with` prints `not json` instead of the document. |
 | `chat-empty` | `chat --transcript` prints the empty transcript. |
 | `chat-refuse-REASON` | `chat --message` exits 4 with `bots: REASON`. |
 | `chat-usage` | `chat --message` exits 2 with an empty-message error. |
@@ -94,6 +97,7 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 | `status` | `payloads/status.json` |
 | `activity` | `payloads/activity.json` |
 | `inbox` | `payloads/inbox.json` |
+| `inbox --with <names>` | The refresh document: the `inbox` part first, then one part per named verb, each the answer that verb's own `--json` call would give |
 | `routines` | `payloads/routines.json` |
 | `answer` | `bots: answered` on stdout, exit 0 |
 | `chat --transcript` | `payloads/chat-empty.json` under `empty` or `chat-empty`, else `payloads/chat-transcript.json` with the appended lines spliced in |

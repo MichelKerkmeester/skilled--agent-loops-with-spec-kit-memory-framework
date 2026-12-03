@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # Bot Status and Inbox
@@ -68,6 +68,8 @@ open	20261125T211204Z-7c1e9a40	hello	post	kind	-	created 2026-11-25T21:12:04.000
 ```
 
 `bots inbox --json` carries the same object as a `grants` key on each item row, or `null` when the item has no grant. `grants.kind` is the kind of action the question asks about, not the item's review `kind`.
+
+`bots inbox --json --with <names>` answers several reads in one process. The names are a comma list of `status`, `activity` and `routines`, each at most once, and the document holds `version` and a `parts` object with `inbox` first and the names as given after it, each part carrying the `code`, `stdout` and `stderr` that verb's own `--json` call would give, so a part that fails keeps its own code and its stderr line. The terminal screen answers one refresh with this call, and a request that is not `--json`, that carries `--all`, that names no part, that names another word or that names one part twice is refused at exit 2 with nothing on stdout.
 
 ### The Routines Row
 

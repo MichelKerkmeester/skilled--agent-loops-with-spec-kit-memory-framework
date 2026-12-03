@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.9.0
+version: 1.0.10.0
 ---
 
 # Terminal screen
@@ -15,7 +15,7 @@ version: 1.0.9.0
 
 Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JSON verbs and answers a needs-you item without leaving the screen.
 
-`bots ui` opens the screen in the checkout it runs from. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own, so what it draws is what the CLI reports. An operator who wants to see what every bot is doing, or answer a question a bot parked, stays in one window instead of running four verbs and reading four documents.
+`bots ui` opens the screen in the checkout it runs from. The screen reads `status`, `activity`, `inbox` and `routines` through `--json` and opens no state file of its own, so what it draws is what the CLI reports. A refresh that finds the inbox and another surface due answers them from one `inbox --json --with` call, and the chat tab keeps its own child. An operator who wants to see what every bot is doing, or answer a question a bot parked, stays in one window instead of running four verbs and reading four documents.
 
 ---
 
@@ -33,7 +33,7 @@ Four tabs read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. `Alt+1` to `A
 
 Each data pane draws one of five states: loading, error, empty, rows and stale. A failed read never blanks a pane that holds rows, because a screen that empties itself on a transient failure tells the operator their bots vanished. The header reads `bots · <n> bots · index <age>` and carries one flag on the right, in priority order: `status failed` when the read failed, the stale label `stale <age>` when the index is behind, then `listener down: <channels>` naming each channel whose listener is down in sorted order. The listener flag draws in the error colour and draws nothing while every listener is up. The banner counts the items waiting on an answer and names the inbox key it reads from the key table.
 
-The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload, and the chat surface only when a bot is chosen. The input thread sends a tick each second and the reducer issues the reads every 5 seconds, so the header's index age moves in whole seconds.
+The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload, and the chat surface only when a bot is chosen. The input thread sends a tick each second and the reducer issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new, so the header's index age moves in whole seconds.
 
 ### The answer path
 

@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.65.0
+version: 1.0.66.0
 ---
 
 # Architecture: system-skilled-bots
@@ -90,6 +90,7 @@ The CLI has 24 verbs (`.skilled/bin/bots.cjs:234`). `main` runs four bars, parse
 | `bots secret` | Sets, lists or forgets a vault secret | `set` and `forget` are refused. `list` stays open | `.skilled/bin/bots.cjs:2386` |
 | `bots status` | Shows installed bots, last runs, deliveries and open items | `--rebuild` and `--unregister` are refused. The reads stay open | `.skilled/bin/bots.cjs:2662` |
 | `bots inbox` | Lists needs-you items | Open, a read | `.skilled/bin/bots.cjs:3239` |
+| `bots inbox --json --with` | Answers the screen's refresh: the inbox and the named reads from one process | Open, a read | `.skilled/bin/bots.cjs:2796` |
 | `bots activity` | Groups what every bot is doing | Open, a read | `.skilled/bin/bots.cjs:2719` |
 | `bots routines` | Lists every bot with a routine block | Open, a read | `.skilled/bin/bots.cjs:2807` |
 | `bots runs` | Lists every run record newest first with its bot, exit, duration and cost | Open, a read | `.skilled/bin/bots.cjs:2763` |
@@ -98,7 +99,7 @@ The CLI has 24 verbs (`.skilled/bin/bots.cjs:234`). `main` runs four bars, parse
 Three facts hold for every verb:
 
 - **One environment decides the state root.** Every verb except `bots schedule` resolves the identity and the state root under the environment launchd gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:3196`, `runtime/lib/installer.ts:1064`). A run still executes under the shell's environment.
-- **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:682`). The five read verbs, `status`, `activity`, `runs`, `routines` and `inbox`, load three modules through `loadLight` instead, four for `inbox` (`.skilled/bin/bots.cjs:716`, `.skilled/bin/bots.cjs:726`). A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:671`).
+- **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:682`). The five read verbs, `status`, `activity`, `runs`, `routines` and `inbox`, load three modules through `loadLight` instead, four for `inbox` (`.skilled/bin/bots.cjs:716`, `.skilled/bin/bots.cjs:726`). The `--with` form of `inbox` loads the same light set and never the runner. A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:671`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:176`, `runtime/lib/run-context.ts:39`).
 
 **Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so with the `intake`, `grants` and `setup` keys the CLI has 24 verbs (`.skilled/bin/bots.cjs:234`).
@@ -666,6 +667,7 @@ The boundary is the CLI and nothing else. The crate reads no state file and impo
 | Direction | Call | Evidence |
 |---|---|---|
 | Read | `bots status --json`, `bots activity --json`, `bots inbox --json`, `bots routines --json`, each with `--repo` | `.skilled/crates/bots-tui/src/cli.rs:85` |
+| Read | `bots inbox --json --with <tab>,status`, with `--repo`, when the inbox and a surface beside it are due together | `.skilled/crates/bots-tui/src/cli.rs:491` |
 | Read | `bots chat <id> --transcript --json`, with `--conversation` for a named one | `.skilled/crates/bots-tui/src/cli.rs:125`, `.skilled/crates/bots-tui/src/cli.rs:138` |
 | Read | `bots chat <id> --list --json` | `.skilled/crates/bots-tui/src/cli.rs:153` |
 | Write | `bots answer --scope once`, `--scope deny` or `--scope always --expires <hours>` | `.skilled/crates/bots-tui/src/cli.rs:95` |
@@ -675,6 +677,8 @@ The boundary is the CLI and nothing else. The crate reads no state file and impo
 - **One contract number.** Every `--json` payload carries `PAYLOAD_CONTRACT`, and the crate holds the same number as `CONTRACT`. `bots ui` refuses to start a binary that disagrees (`runtime/lib/contract.ts:15`, `.skilled/crates/bots-tui/src/lib.rs:43`).
 - **The bar still holds.** A child of the screen inherits the screen's environment unchanged, so a screen opened inside a bot run meets the CLI's refusal on every write (`.skilled/crates/bots-tui/src/cli.rs:247`).
 - **Four tabs.** Activity, Inbox, Routines and Chat (`.skilled/crates/bots-tui/src/state.rs:69`).
+- **One child per refresh.** A poll's fetches merge into one `Effect::FetchRefresh` in the reducer and run as one `Job::FetchRefresh` on the read worker, so a refresh that owes the inbox and a surface beside it costs one child. The chat tab keeps its own `chat --transcript` child beside it, a surface that is the only one due keeps its plain read, a failed call or a document that does not parse marks every surface it asked for and a failed part marks only its own (`.skilled/crates/bots-tui/src/state.rs:1035`, `.skilled/crates/bots-tui/src/cli.rs:491`).
+- **A quiet screen polls slower.** The screen polls every 5 seconds while something changes and every 10 once a poll found nothing new. A key, a paste, a landed answer, verb or chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away (`.skilled/crates/bots-tui/src/state.rs:324`).
 
 The answer overlay draws one numbered list with a `❯` cursor, picks a row with Up, Down, Enter or the digits in both list shapes, ends every list with `Type an answer…` that `t` opens in both shapes, wraps its text to the panel width and pages with PgUp and PgDn, counting hidden lines as `↑n` and `↓n` (`.skilled/crates/bots-tui/src/state.rs:2892`, `.skilled/crates/bots-tui/src/view/overlay.rs:293`, `.skilled/crates/bots-tui/src/keys.rs:506`) `[built: trust-gates]`.
 

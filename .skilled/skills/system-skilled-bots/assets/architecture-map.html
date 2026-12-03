@@ -208,6 +208,7 @@
         <ul>
           <li>A bot run that calls a write verb of the CLI is refused with exit 2. Figure 6 shows where.</li>
           <li>The terminal app reads four JSON payloads, a conversation list and a transcript. It writes only through <code>bots answer</code>, <code>bots chat</code> and five verbs on one bot.</li>
+          <li>The terminal app answers one refresh with one child. When the inbox and a surface beside it are due, it calls <code>bots inbox --json --with &lt;names&gt;</code>, and the chat tab keeps its own transcript read beside it. A single due surface keeps its plain read.</li>
           <li>The terminal app's command menu lists <code>filter</code>, the read commands <code>open</code> and <code>bot</code> and the five verbs <code>run</code>, <code>pause</code>, <code>resume</code>, <code>enable</code> and <code>disable</code>. Each verb sends only after a confirm line <span class="tag">[built: screen-commands]</span>.</li>
           <li><code>bots channel setup &lt;channel&gt;</code> takes one channel from nothing to a linked chat. It is a sub of the <code>channel</code> verb, so the CLI has 24 verbs, the intake and setup verbs among them <span class="tag">[built: channel-setup]</span>.</li>
         </ul>
