@@ -96,4 +96,9 @@ and findings belong here.
 | Waived verdict | The coordinator's ruling after the fourth review: a row whose loads still differ after a second attempt reads `waived`, so criterion 1 counts `(better\|waived)` |
 | PF-15 built | The coordinator's ruling of 2026-12-03 builds the row by markers. `ADR-005` |
 | PF-07 waived | The seedcheck ratio is 1.63, at most 2, so the row ends by its stop rule with no product change and its pinning test. A quiet second reading follows with T004. `ADR-006` |
+| PF-08 empty check | AUTO-DECISION, operator asleep: the scheduled pass resolves the bot context again for its empty check, so it reads the folders the drain would read, and a refused context still runs the drain and keeps its refusal line |
+| PF-06 command hints | AUTO-DECISION, operator asleep: the `/bots:status` argument hint and its `command-metadata.json` row stay as they are, because `--with` is the screen's read form and not one an operator types |
+| PF-06 usage line | The one added usage line reaches `--help` and the usage errors, so 16 of the 109 captured calls differ by that line alone. Every JSON document and exit code is the same |
+| PF-06 fixture escape | The orchestrator replaced the fixture's JSON escape by one awk pass by hand, three lines, since the shell substitution took 0.8 s per call on bash 3.2 |
+| PF-11 second split | Open: T104 moves the installer describes only when `installer.vitest.ts` sets the wall in the `pf11` reading, which T013 takes in the quiet window |
 <!-- /ANCHOR:log -->
