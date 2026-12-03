@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.9.0
+version: 1.0.11.0
 ---
 
 # Bots Terminal Screen
@@ -43,8 +43,10 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 ### Key Sources
 
 - `.skilled/crates/bots-tui/src/keys.rs` - the key table, the eight contexts and the menu entries.
-- `.skilled/crates/bots-tui/src/theme.rs` - the glyph table, the two palettes and the sanitiser.
-- `.skilled/crates/bots-tui/src/view/` - the bands, the header, the tab bar, the footer, the panes, the banner and the overlay.
+- `.skilled/crates/bots-tui/src/style/` - the style sheet, the glyph table and the two palettes.
+- `.skilled/crates/bots-tui/src/text/` - the sanitiser.
+- `.skilled/crates/bots-tui/src/screens/` - the frame bands and the four pane bodies.
+- `.skilled/crates/bots-tui/src/components/` - the header, the tab bar, the footer, the banner and the overlay panel.
 - `.skilled/crates/bots-tui/src/state.rs` - the reducer, the context stack, the pane states and the answer path.
 - `.skilled/crates/bots-tui/src/data.rs` and `.skilled/crates/bots-tui/src/cli.rs` - the two workers and the calls they run.
 - `.skilled/crates/bots-tui/src/model.rs` - the payload types and the timestamp parser.
@@ -536,7 +538,7 @@ An enum value the screen does not know is kept as its raw text and drawn with th
 
 | Thread | Runs | Owns | Never does |
 |--------|------|------|------------|
-| The draw thread | `app.rs`, `state.rs`, `keys.rs`, `view/` and `theme.rs` | The terminal and its guard, the state, the receiving end of the message channel and the sending end of the job channel | Start a process, open a file or block on anything but the message channel |
+| The draw thread | `app.rs`, `state.rs`, `keys.rs`, `screens/`, `components/`, `layout/` and `style/` | The terminal and its guard, the state, the receiving end of the message channel and the sending end of the job channel | Start a process, open a file or block on anything but the message channel |
 | The input thread | `event.rs` | The crossterm reader, the tick timer and the signal flag | Touch the state or draw |
 | The read worker | `data.rs` and `cli.rs` | The job queue and the one running read, answer or verb child | Touch the state or draw |
 | The chat worker | `data.rs` and `cli.rs` | Its own job queue and the one running chat send | Touch the state or draw |
@@ -571,9 +573,11 @@ A read that exits 0 and writes stderr still returns its payload, with the first 
 
 ### The Tick and the Poll
 
-The input thread sends a `Tick` each second, and the reducer's own cadence issues the reads every 5 seconds. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. The tick is once a second rather than once every 5 seconds so the header's index age moves in whole seconds.
+The input thread sends a `Tick` each second, and the reducer's own cadence issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. A key, a paste, a landed answer, a verb or a chat send, a failed read and a read whose rows changed all bring the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. The tick is once a second rather than once every 5 seconds so the header's index age moves in whole seconds.
 
 The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload. The chat surface is read only when a bot is chosen.
+
+When the inbox and at least one other surface are due, the refresh issues one `inbox --json --with <tab>,status` call, so one child answers them all and a refresh costs one process rather than one per surface. The chat tab keeps its own `chat --transcript` child beside it, and a surface that is the only one due keeps its plain read.
 
 ### The Chat Read
 

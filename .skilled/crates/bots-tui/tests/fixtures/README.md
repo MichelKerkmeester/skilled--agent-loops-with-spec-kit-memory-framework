@@ -44,9 +44,10 @@ Both flags are read before the verb and only before it. The loop stops at the fi
 | Line | Written when |
 |---|---|
 | `<verb> <args>` | Every call, first. |
-| `fixture-fds stdout=open stderr=open` | `hold-answer` or `slow-hold-answer` on `answer`, before the sleep. Each field reads `open` or `null`. |
-| `fixture-answer-started` | The same scenarios, before the sleep. |
-| `fixture-answer-done` | The same scenarios, after the sleep. |
+| `fixture-fds stdout=open stderr=open` | `hold-answer` or `slow-hold-answer` on `answer`, before the wait. Each field reads `open` or `null`. |
+| `fixture-answer-started` | The same scenarios, before the wait. |
+| `fixture-answer-done` | The same scenarios, once `release-answer` exists beside the log or after 10 s. |
+| `fixture-read-held` | `slow-hold-answer` on a read while `hold-reads` exists beside the log, before it waits. |
 | `fixture-chat-pgid <pgid> <pid>` | `chat --message`, before the stdin read. |
 | `fixture-chat-fds stdout=open` | `chat --message`, before the stdin read. The field reads `open` or `null`. |
 | `fixture-chat-stdin <text>` | `chat --message`, after the stdin read. |
@@ -55,6 +56,8 @@ Both flags are read before the verb and only before it. The loop stops at the fi
 The fd lines test `/dev/fd/1` and `/dev/fd/2` against `/dev/null` on the descriptor itself, never inside a command substitution, which would make stdout a pipe of its own.
 
 A `chat --message` send also appends to `chat-appended.jsonl`, in the folder that holds the log. Each send writes a human message and the bot reply, both with `schemaVersion` 1 and an id built from the line count. A later `chat --transcript` call reads that file back. It takes `chat-transcript.json` minus its closing bracket lines, splices the appended lines in as array entries and closes the array, so a test sees what it sent on the next call. With no log there is no append file, and the transcript is the payload unchanged.
+
+An `inbox` read that carries `--with` answers the refresh document instead of the inbox payload. It runs itself once per part, the inbox part first and then one part per named verb, each without the log, so the call is logged once. Each part holds the exit code, stdout and stderr that verb's own `--json` call would give, with every string JSON-escaped.
 
 ---
 
@@ -66,12 +69,13 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 |---|---|
 | `ok` | Answers normally. This is the default. |
 | `slow` | Sleeps two seconds, then answers normally. |
-| `hold-answer` | On `answer`, logs how its stdout and stderr are open, sleeps two seconds, then answers. |
-| `slow-hold-answer` | The `answer` verb holds as in `hold-answer`, with no first sleep. Every other verb sleeps two seconds, then answers as `ok`. |
+| `hold-answer` | On `answer`, logs how its stdout and stderr are open, waits until `release-answer` exists beside the log, at most 10 s, then answers. |
+| `slow-hold-answer` | The `answer` verb holds as in `hold-answer`. Every other verb waits while `hold-reads` exists beside the log, at most 10 s, then answers as `ok`. |
 | `fail-VERB` | Exits 1 with `bots: index locked` for that one verb. |
 | `refuse-REASON` | Exits 4 with `bots: REASON` when the verb is `answer`. |
 | `empty` | The read verbs print empty payloads. |
 | `warn` | `inbox` prints its payload plus a did-not-read warning on stderr. |
+| `refresh-garbage` | `inbox --with` prints `not json` instead of the document. |
 | `chat-empty` | `chat --transcript` prints the empty transcript. |
 | `chat-refuse-REASON` | `chat --message` exits 4 with `bots: REASON`. |
 | `chat-usage` | `chat --message` exits 2 with an empty-message error. |
@@ -93,6 +97,7 @@ A `chat --message` send also appends to `chat-appended.jsonl`, in the folder tha
 | `status` | `payloads/status.json` |
 | `activity` | `payloads/activity.json` |
 | `inbox` | `payloads/inbox.json` |
+| `inbox --with <names>` | The refresh document: the `inbox` part first, then one part per named verb, each the answer that verb's own `--json` call would give |
 | `routines` | `payloads/routines.json` |
 | `answer` | `bots: answered` on stdout, exit 0 |
 | `chat --transcript` | `payloads/chat-empty.json` under `empty` or `chat-empty`, else `payloads/chat-transcript.json` with the appended lines spliced in |

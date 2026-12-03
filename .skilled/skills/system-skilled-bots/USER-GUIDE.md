@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.2.0
+version: 1.2.3.0
 ---
 
 # Skilled Bots User Guide
@@ -1054,7 +1054,7 @@ The failure stop raises a second item. `bots/config.json` sets `fatigueThreshold
 
 ## 6. THE TERMINAL APP
 
-The screen draws the same status, activity, inbox and routines reads the CLI prints, in one frame that refreshes every 5 seconds, and it answers a needs-you item without leaving the terminal. This section builds it, names every key and walks one answer and one chat message.
+The screen draws the same status, activity, inbox and routines reads the CLI prints, in one frame that refreshes every 5 seconds while something changes and every 10 seconds once nothing has for a poll, and it answers a needs-you item without leaving the terminal. A refresh costs one process, because one child answers every surface it asks for. This section builds it, names every key and walks one answer and one chat message.
 
 ### 6.1 Build and open it
 
@@ -1284,7 +1284,7 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 You get the item answered without leaving the screen, and the row keeps the outcome word until the next poll.
 
 1. Press `Alt+2` to open the Inbox tab. `]` cycles to it where Alt does not reach the terminal.
-2. Press `Up` or `Down` to select the item. The selection is the item's id rather than a row number, so the 5-second refresh can reorder rows without moving the selection under your finger.
+2. Press `Up` or `Down` to select the item. The selection is the item's id rather than a row number, so the next refresh can reorder rows without moving the selection under your finger.
 3. Press `Enter` to open the overlay. It captures the item's id, its options and the item as it stood, so a refresh cannot retarget the answer.
 4. Answer with one key. `y` approves once, `n` denies, `1` to `9` picks that option and `t` starts a typed answer that `Enter` sends. On a decision that carries a grant, `1` to `9` on the grant row opens its confirm line instead of sending.
 
@@ -1313,7 +1313,7 @@ The first visit chooses the bot for you when the status read lists one and opens
 
 Each send is one `bots chat <bot> --message -` call with the line on stdin, so the message never sits in a process table. The send runs on a thread of its own, so the other tabs keep reading while a run lasts minutes. A send that exits 0, 1 or 5 appended a reply, so the pane reads the conversation again. A send that exits 2 or 4 appended nothing, so the line goes back into the draft and its first stderr line shows in the status row. Quitting never waits for a send: the run goes on and its reply lands in the conversation file.
 
-The pane reads the conversation when the tab opens, when you choose a bot, every 5 seconds while the tab is open and after each send, each with a 10-second deadline, and it reads the conversation list when the picker opens. A read that fails keeps the messages from the last successful read on screen and says so.
+The pane reads the conversation when the tab opens, when you choose a bot, on every refresh while the tab is open and after each send, each with a 10-second deadline, and it reads the conversation list when the picker opens. A read that fails keeps the messages from the last successful read on screen and says so.
 
 Two things to know before you rely on it. A send in flight stays bound to the bot and the conversation it was sent to, so that bot's title carries `sending… <t>` and its transcript ends with `working… <t>` until the reply lands, and switching bots leaves the new bot's title without either. The picker selects by bot id, so a status refresh that adds or removes a bot keeps the selection on the same bot.
 

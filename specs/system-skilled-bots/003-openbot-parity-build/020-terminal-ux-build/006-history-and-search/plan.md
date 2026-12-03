@@ -104,8 +104,8 @@ This phase changes six crate source files, three crate test files, the crate REA
 | `$SK/ARCHITECTURE.md` and `$SK/assets/architecture-map.html` | Show how the parts connect | update only when a row changes a connection | Z5, read by the reviewer |
 
 Required inventories:
-- Same-class producers: `rg -n 'PgDn' $CR/src/view/panes.rs` names the newer marker TX-12 changes, and `rg -n 'search|history' $CR/src/state.rs` names every place a search state is held.
-- Consumers of changed symbols: `rg -n 'scroll|follow' $CR/src/state.rs $CR/src/view/panes.rs` names every reader of the transcript scroll that TX-12, TX-16 and TX-18 move.
+- Same-class producers: `rg -n 'PgDn' $CR/src/components/scroll_marker.rs` names the newer marker TX-12 changes, and `rg -n 'search|history' $CR/src/state.rs` names every place a search state is held.
+- Consumers of changed symbols: `rg -n 'scroll|follow' $CR/src/state.rs $CR/src/screens/chat.rs $CR/src/components/scroll_marker.rs` names every reader of the transcript scroll that TX-12, TX-16 and TX-18 move.
 - Matrix axes: the terminal width from 80 by 24 up, the Chat tab against the other tabs, typing against not typing, and a transcript with a match against one without. The required rows are `ct tx_05_`, `ct tx_12_`, `ct tx_16_`, `ct tx_18_`, `ct tx_22_` and `ct tx_25_`.
 - Algorithm invariant: a search never changes the transcript, `Esc` restores the draft or the scroll it started from, and `print` writes only after the guard restores the terminal. The adversarial cases are a search with no match, a viewer opened on an empty transcript and a `print` with no shown conversation.
 <!-- /ANCHOR:affected-surfaces -->

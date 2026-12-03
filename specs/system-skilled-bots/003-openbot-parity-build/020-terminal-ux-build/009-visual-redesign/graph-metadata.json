@@ -58,9 +58,9 @@
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
-      ".skilled/crates/bots-tui/src/theme.rs",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
-      ".skilled/crates/bots-tui/design/mockups.md"
+      ".skilled/crates/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md"
     ],
     "entities": [
       {
@@ -142,12 +142,6 @@
         "source": "derived"
       },
       {
-        "name": "theme.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/theme.rs",
-        "source": "derived"
-      },
-      {
         "name": "THIRD_PARTY_NOTICES.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
@@ -157,6 +151,12 @@
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-03T05:48:53.379Z",
+    "last_save_at": "2026-12-03T12:14:21.336Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,12 +222,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:5064e323eeb3a10d5451c44e6d13b716d488664185d2831edc81999dc55b720d",
+    "source_fingerprint": "sha256:a041e19ffca82c3a0e4429f1dbd3fbb0cf7f1c27654e5761b5b5e22655e99eb2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ee47dbfbb8c9156793cdf32d6f8210487661d89bf5afdba6391b16696920e0ed",
-      "plan.md": "aa724057f9a712f66d59b8efa2523d5af332f5ba5997c2644d08089036d192c7",
-      "tasks.md": "5599c6b333c55535a40f42d21888a9fef85d896a576c1ae61ff176f2bc432d2e",
+      "spec.md": "111c635de9fdbdfeb20fa122ffcf84431a7de9c13d67332bd2c0b10690c45ce5",
+      "plan.md": "b9207dd5ffd3672539e36758c8dc67d97fbd218197a4aa42a1f42a5227e30095",
+      "tasks.md": "ad441f50940b4f1ba66eb0e5a0656d8d168bcb73c132bdc3c9e09a8c0964ed14",
       "implementation-summary.md": "7ce121f4316cfee470dd2d008a92b1a4bf6fa6851c22685bc872283877c2eddf",
       "research/research.md": "8b79fd7b04b43a96562a2d4f3a714fb32e3d2913195002bab3ea3096418a7856"
     },

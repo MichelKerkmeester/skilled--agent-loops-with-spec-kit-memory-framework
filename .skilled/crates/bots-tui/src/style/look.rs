@@ -1,0 +1,802 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Look
+// ───────────────────────────────────────────────────────────────────
+
+//! The sheet's types, their const builders and the resolver.
+//!
+//! A colour carries its three tiers so one value can draw differently per terminal, and a role
+//! names an ink rather than a colour, so a palette is a change to the inks alone. Every builder
+//! is `const fn`, so a bad hex or a missing field fails the build at the line that holds it.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::widgets::{Block, Padding};
+
+use super::metrics::PANEL_PADDING;
+
+/// The ink names, so a sheet line reads `role(Text)` rather than `role(Ink::Text)`.
+pub use self::Ink::*;
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The terminal's own foreground, which keeps the reader's palette.
+pub const DEFAULT: Colour = word(Color::Reset);
+
+/// The terminal's black.
+pub const BLACK: Colour = word(Color::Black);
+
+/// The terminal's red.
+pub const RED: Colour = word(Color::Red);
+
+/// The terminal's green.
+pub const GREEN: Colour = word(Color::Green);
+
+/// The terminal's yellow.
+pub const YELLOW: Colour = word(Color::Yellow);
+
+/// The terminal's blue.
+pub const BLUE: Colour = word(Color::Blue);
+
+/// The terminal's magenta.
+pub const MAGENTA: Colour = word(Color::Magenta);
+
+/// The terminal's cyan.
+pub const CYAN: Colour = word(Color::Cyan);
+
+/// The terminal's grey, which most palettes draw close to the plain foreground.
+pub const GRAY: Colour = word(Color::Gray);
+
+/// The terminal's dark grey, the usual shade for secondary text.
+pub const DARK_GRAY: Colour = word(Color::DarkGray);
+
+/// The terminal's bright red.
+pub const LIGHT_RED: Colour = word(Color::LightRed);
+
+/// The terminal's bright green.
+pub const LIGHT_GREEN: Colour = word(Color::LightGreen);
+
+/// The terminal's bright yellow.
+pub const LIGHT_YELLOW: Colour = word(Color::LightYellow);
+
+/// The terminal's bright blue.
+pub const LIGHT_BLUE: Colour = word(Color::LightBlue);
+
+/// The terminal's bright magenta.
+pub const LIGHT_MAGENTA: Colour = word(Color::LightMagenta);
+
+/// The terminal's bright cyan.
+pub const LIGHT_CYAN: Colour = word(Color::LightCyan);
+
+/// The terminal's white.
+pub const WHITE: Colour = word(Color::White);
+
+/// The plain border, one unbroken line on each side.
+pub const PLAIN: BorderKind = BorderKind::Plain;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// A colour of three tiers, so one name can draw on a plain terminal and a rich one alike.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Colour {
+    /// The 16-colour tier, the one a plain terminal takes.
+    pub c16: Color,
+    /// The 256-colour tier.
+    pub c256: Color,
+    /// The truecolor tier.
+    pub rgb: Color,
+}
+
+/// A named colour a role draws in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Ink {
+    /// Ordinary text.
+    Text,
+    /// Secondary text, quieter than the foreground.
+    Dim,
+    /// The accented part of a line, such as the composer while a key is in it.
+    Accent,
+    /// A reading the shell could not refresh.
+    Stale,
+    /// Something that went wrong.
+    Error,
+    /// A run waiting for an answer from the operator.
+    NeedsYou,
+    /// A run in progress.
+    Working,
+    /// A run that has not started.
+    Scheduled,
+    /// A run that finished.
+    Done,
+    /// A run that was stopped.
+    Stopped,
+    /// A run that failed.
+    Failed,
+    /// A run that repeats on a schedule.
+    Recurring,
+    /// A state word this build does not know.
+    Unknown,
+}
+
+/// One colour per ink, so a role names a meaning and the palette decides the value.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Inks {
+    /// Ordinary text.
+    pub text: Colour,
+    /// Secondary text.
+    pub dim: Colour,
+    /// The accent the shell uses for focus.
+    pub accent: Colour,
+    /// The header's stale warning.
+    pub stale: Colour,
+    /// An error.
+    pub error: Colour,
+    /// A run waiting for an answer.
+    pub needs_you: Colour,
+    /// A run in progress.
+    pub working: Colour,
+    /// A run that has not started.
+    pub scheduled: Colour,
+    /// A run that finished.
+    pub done: Colour,
+    /// A run that was stopped.
+    pub stopped: Colour,
+    /// A run that failed.
+    pub failed: Colour,
+    /// A run that repeats on a schedule.
+    pub recurring: Colour,
+    /// A state word this build does not know.
+    pub unknown: Colour,
+}
+
+/// What part of the screen is drawn in: an ink, a background and the weights it adds.
+///
+/// A role with no ink patches the colours of what it lies on, which is how a selected row keeps
+/// the ink of the row beneath it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Role {
+    /// The ink the part draws in, or none when it only patches what it lies on.
+    pub ink: Option<Ink>,
+    /// The ink behind the part, or none to keep the background it lies on.
+    pub on: Option<Ink>,
+    /// The weights added at every tier.
+    pub weights: Modifier,
+    /// The weights added at the 16-colour tier, where a colour alone cannot carry a meaning.
+    pub weights16: Modifier,
+}
+
+/// One role per part of the screen, so a component names a part and the sheet decides its look.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Roles {
+    /// The product name at the top of the frame.
+    pub app_title: Role,
+    /// The header's flag for a failed run.
+    pub flag_failed: Role,
+    /// The header's warning that the readings are stale.
+    pub flag_stale: Role,
+    /// A tab the frame is not showing.
+    pub tab: Role,
+    /// The tab the frame is showing.
+    pub tab_active: Role,
+    /// A horizontal rule between two bands.
+    pub rule: Role,
+    /// The title of a pane.
+    pub pane_title: Role,
+    /// The column between two panes.
+    pub divider: Role,
+    /// A heading over a group of rows.
+    pub group_heading: Role,
+    /// A row of a list.
+    pub row: Role,
+    /// A row for a run that has ended.
+    pub row_closed: Role,
+    /// The row the cursor is on, which patches the row it lies over.
+    pub row_selected: Role,
+    /// A line of a detail column.
+    pub detail: Role,
+    /// The mark for a run waiting for an answer.
+    pub mark_needs_you: Role,
+    /// The mark for a run in progress.
+    pub mark_working: Role,
+    /// The mark for a run that has not started.
+    pub mark_scheduled: Role,
+    /// The mark for a run that finished.
+    pub mark_done: Role,
+    /// The mark for a run that was stopped.
+    pub mark_stopped: Role,
+    /// The mark for a run that failed.
+    pub mark_failed: Role,
+    /// The mark for a run that repeats on a schedule.
+    pub mark_recurring: Role,
+    /// The mark for a state word this build does not know.
+    pub mark_unknown: Role,
+    /// The label over a turn of the transcript.
+    pub turn_label: Role,
+    /// The words of a turn of the transcript.
+    pub turn_text: Role,
+    /// The line the operator types on.
+    pub composer: Role,
+    /// The rule above the composer while it rests.
+    pub composer_rule: Role,
+    /// The rule above the composer while a key is in it.
+    pub composer_rule_typing: Role,
+    /// A hint under a list or a prompt.
+    pub hint: Role,
+    /// A note beside the shell.
+    pub note: Role,
+    /// The band a warning is drawn in.
+    pub banner: Role,
+    /// The status line.
+    pub status: Role,
+    /// The status line when the last reading failed.
+    pub status_failed: Role,
+    /// The footer key line.
+    pub footer: Role,
+    /// A panel's border and body.
+    pub panel: Role,
+    /// A panel while its line is on its way.
+    pub panel_sending: Role,
+    /// A panel whose line was refused.
+    pub panel_refused: Role,
+}
+
+/// A glyph and the stand-in an ASCII terminal draws in its place.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Glyph {
+    /// The glyph a Unicode terminal draws.
+    pub glyph: &'static str,
+    /// The ASCII stand-in a terminal draws where it cannot take the glyph.
+    pub stand_in: &'static str,
+}
+
+/// One glyph per mark, rule and bracket the screen draws.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Glyphs {
+    /// A run waiting for an answer.
+    pub needs_you: Glyph,
+    /// A run in progress.
+    pub working: Glyph,
+    /// A run that has not started.
+    pub scheduled: Glyph,
+    /// A run that finished.
+    pub done: Glyph,
+    /// A run that was stopped.
+    pub stopped: Glyph,
+    /// A run that failed.
+    pub failed: Glyph,
+    /// A run that repeats on a schedule.
+    pub recurring: Glyph,
+    /// A state word this build does not know.
+    pub unknown: Glyph,
+    /// The mark in front of the focused row.
+    pub focus_mark: Glyph,
+    /// The mark in front of the chosen line of a panel list.
+    pub overlay_mark: Glyph,
+    /// The prompt in front of the composer.
+    pub composer_prompt: Glyph,
+    /// A horizontal rule.
+    pub rule: Glyph,
+    /// The column between two panes.
+    pub divider: Glyph,
+    /// The dot between two pieces of one line.
+    pub separator: Glyph,
+    /// An arrow pointing at a result.
+    pub arrow_to: Glyph,
+    /// An arrow pointing up.
+    pub arrow_up: Glyph,
+    /// An arrow pointing down.
+    pub arrow_down: Glyph,
+    /// The mark that stands for text cut short, which `clip` measures.
+    pub ellipsis: Glyph,
+    /// The bracket that opens a tab's name.
+    pub tab_open: Glyph,
+    /// The bracket that closes a tab's name.
+    pub tab_close: Glyph,
+}
+
+/// The border a panel draws.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BorderKind {
+    /// One unbroken line on each side.
+    Plain,
+}
+
+/// The border every panel draws.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Borders {
+    /// The border of the panels the shell draws.
+    pub panel: BorderKind,
+}
+
+/// The column widths the drawing code reads.
+///
+/// Sizes the key logic also reads stay in `metrics`, because a width the keys measure with has to
+/// move with the key that reads it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Spacing {
+    /// The columns the bot name takes in a list.
+    pub bot_column: usize,
+    /// The columns the state word takes on the activity tab.
+    pub activity_state_column: usize,
+    /// The columns the state word takes on the inbox tab.
+    pub inbox_state_column: usize,
+    /// The columns the time takes on the inbox tab.
+    pub inbox_time_column: usize,
+    /// The columns a detail line's label takes.
+    pub detail_label: usize,
+    /// The columns a chat detail's label takes.
+    pub chat_detail_label: usize,
+    /// The columns a palette entry's name takes.
+    pub palette_name: usize,
+}
+
+/// Every value the screen draws with, one entry per line.
+///
+/// The structs inside are closed lists, so a role, a glyph or a width that the sheet does not
+/// name does not compile.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Sheet {
+    /// The named colours every role draws in.
+    pub colors: Inks,
+    /// The ink and weights of every part that draws.
+    pub roles: Roles,
+    /// The marks, rules and brackets, each with its ASCII stand-in.
+    pub glyphs: Glyphs,
+    /// The border each panel draws.
+    pub borders: Borders,
+    /// The column widths the drawing code reads.
+    pub spacing: Spacing,
+}
+
+/// The colour tier a terminal can take.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tier {
+    /// The 16 terminal words.
+    C16,
+    /// The 256-colour table.
+    C256,
+    /// 24-bit colour.
+    Rgb,
+}
+
+/// What one frame draws with: a sheet, a tier and the two drawing flags.
+///
+/// A component takes a look and never a value, so every colour, glyph and width it draws comes
+/// from the sheet.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Look {
+    /// The sheet every value comes from.
+    sheet: &'static Sheet,
+    /// The colour tier the terminal takes.
+    tier: Tier,
+    /// Draw without colour.
+    mono: bool,
+    /// Draw with the ASCII stand-ins.
+    ascii: bool,
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// A colour whose three tiers are the same terminal word.
+const fn word(color: Color) -> Colour {
+    Colour {
+        c16: color,
+        c256: color,
+        rgb: color,
+    }
+}
+
+/// A colour from the 256-colour table, drawn at that index at every tier.
+pub const fn idx(n: u8) -> Colour {
+    word(Color::Indexed(n))
+}
+
+/// A colour from `#rrggbb`, read at compile time so a bad hex fails the build at its line.
+///
+/// # Panics
+///
+/// Panics when the text is not a `#` and six hex digits.
+pub const fn hex(text: &str) -> Colour {
+    let bytes = text.as_bytes();
+    if bytes.len() != 7 || bytes[0] != b'#' {
+        panic!("a colour is #RRGGBB, with hex digits only");
+    }
+    let mut channels = [0u8; 3];
+    let mut at = 0;
+    while at < 3 {
+        let high = hex_digit(bytes[1 + at * 2]);
+        let low = hex_digit(bytes[2 + at * 2]);
+        channels[at] = (high << 4) | low;
+        at += 1;
+    }
+    word(Color::Rgb(channels[0], channels[1], channels[2]))
+}
+
+/// One hex digit's value, refusing anything a colour may not hold.
+const fn hex_digit(byte: u8) -> u8 {
+    match byte {
+        b'0'..=b'9' => byte - b'0',
+        b'a'..=b'f' => byte - b'a' + 10,
+        b'A'..=b'F' => byte - b'A' + 10,
+        _ => panic!("a colour is #RRGGBB, with hex digits only"),
+    }
+}
+
+/// A colour with each tier taken from its argument, for a value that draws differently per tier.
+pub const fn tiers(c16: Colour, c256: Colour, rgb: Colour) -> Colour {
+    Colour {
+        c16: c16.c16,
+        c256: c256.c256,
+        rgb: rgb.rgb,
+    }
+}
+
+/// A role drawn in one ink, with no weights and no background.
+pub const fn role(ink: Ink) -> Role {
+    Role {
+        ink: Some(ink),
+        on: None,
+        weights: Modifier::empty(),
+        weights16: Modifier::empty(),
+    }
+}
+
+/// A role with no ink of its own, which patches the colours of what it lies on.
+pub const fn on_top() -> Role {
+    Role {
+        ink: None,
+        on: None,
+        weights: Modifier::empty(),
+        weights16: Modifier::empty(),
+    }
+}
+
+/// A glyph and the ASCII stand-in that draws where a terminal cannot take the glyph.
+pub const fn glyph(glyph: &'static str, stand_in: &'static str) -> Glyph {
+    Glyph { glyph, stand_in }
+}
+
+impl Inks {
+    /// The colour for an ink, so a caller can reach every ink without naming each field.
+    pub const fn get(&self, ink: Ink) -> Colour {
+        match ink {
+            Ink::Text => self.text,
+            Ink::Dim => self.dim,
+            Ink::Accent => self.accent,
+            Ink::Stale => self.stale,
+            Ink::Error => self.error,
+            Ink::NeedsYou => self.needs_you,
+            Ink::Working => self.working,
+            Ink::Scheduled => self.scheduled,
+            Ink::Done => self.done,
+            Ink::Stopped => self.stopped,
+            Ink::Failed => self.failed,
+            Ink::Recurring => self.recurring,
+            Ink::Unknown => self.unknown,
+        }
+    }
+}
+
+impl Tier {
+    /// The value this tier takes out of a colour.
+    const fn of(self, colour: Colour) -> Color {
+        match self {
+            Tier::C16 => colour.c16,
+            Tier::C256 => colour.c256,
+            Tier::Rgb => colour.rgb,
+        }
+    }
+}
+
+impl Role {
+    /// This role with one more weight at every tier.
+    const fn weigh(self, weight: Modifier) -> Role {
+        Role {
+            ink: self.ink,
+            on: self.on,
+            weights: self.weights.union(weight),
+            weights16: self.weights16,
+        }
+    }
+
+    /// This role with one more weight at the 16-colour tier only.
+    const fn narrow(self, weight: Modifier) -> Role {
+        Role {
+            ink: self.ink,
+            on: self.on,
+            weights: self.weights,
+            weights16: self.weights16.union(weight),
+        }
+    }
+
+    /// Adds bold at every tier.
+    pub const fn bold(self) -> Role {
+        self.weigh(Modifier::BOLD)
+    }
+
+    /// Adds dim at every tier.
+    pub const fn dim(self) -> Role {
+        self.weigh(Modifier::DIM)
+    }
+
+    /// Adds italic at every tier.
+    pub const fn italic(self) -> Role {
+        self.weigh(Modifier::ITALIC)
+    }
+
+    /// Adds an underline at every tier.
+    pub const fn underlined(self) -> Role {
+        self.weigh(Modifier::UNDERLINED)
+    }
+
+    /// Adds reverse video at every tier.
+    pub const fn reversed(self) -> Role {
+        self.weigh(Modifier::REVERSED)
+    }
+
+    /// Adds bold at the 16-colour tier only, where a colour alone cannot carry the meaning.
+    pub const fn bold16(self) -> Role {
+        self.narrow(Modifier::BOLD)
+    }
+
+    /// Adds dim at the 16-colour tier only.
+    pub const fn dim16(self) -> Role {
+        self.narrow(Modifier::DIM)
+    }
+
+    /// Adds italic at the 16-colour tier only.
+    pub const fn italic16(self) -> Role {
+        self.narrow(Modifier::ITALIC)
+    }
+
+    /// Adds an underline at the 16-colour tier only.
+    pub const fn underlined16(self) -> Role {
+        self.narrow(Modifier::UNDERLINED)
+    }
+
+    /// Adds reverse video at the 16-colour tier only.
+    pub const fn reversed16(self) -> Role {
+        self.narrow(Modifier::REVERSED)
+    }
+
+    /// Draws the role on one background ink.
+    pub const fn on(self, ink: Ink) -> Role {
+        Role {
+            ink: self.ink,
+            on: Some(ink),
+            weights: self.weights,
+            weights16: self.weights16,
+        }
+    }
+}
+
+impl Look {
+    /// A look over one sheet, at one tier, with the two drawing flags.
+    pub const fn new(sheet: &'static Sheet, tier: Tier, mono: bool, ascii: bool) -> Look {
+        Look {
+            sheet,
+            tier,
+            mono,
+            ascii,
+        }
+    }
+
+    /// The style for one role.
+    ///
+    /// The picker names the field, `|roles| roles.tab_active`, so no lookup by string exists and a
+    /// role the sheet does not hold does not compile.
+    pub fn role(&self, pick: impl Fn(&Roles) -> Role) -> Style {
+        let role = pick(&self.sheet.roles);
+        let mut style = Style::new();
+        if let Some(ink) = role.ink {
+            style = style.fg(self.tier.of(self.sheet.colors.get(ink)));
+        }
+        if let Some(ink) = role.on {
+            style = style.bg(self.tier.of(self.sheet.colors.get(ink)));
+        }
+        style = style.add_modifier(role.weights);
+        if self.tier == Tier::C16 {
+            style = style.add_modifier(role.weights16);
+        }
+        if self.mono {
+            // Mono drops every colour after the sheet is resolved, so no value can put one back,
+            // and it keeps both weight sets, so a meaning colour carried still shows.
+            style = Style::new()
+                .add_modifier(role.weights)
+                .add_modifier(role.weights16);
+        }
+        style
+    }
+
+    /// The glyph for one sheet entry, or its ASCII stand-in under `ascii`.
+    pub fn glyph(&self, pick: impl Fn(&Glyphs) -> Glyph) -> &'static str {
+        let glyph = pick(&self.sheet.glyphs);
+        if self.ascii {
+            glyph.stand_in
+        } else {
+            glyph.glyph
+        }
+    }
+
+    /// The column widths the drawing code reads.
+    pub fn spacing(&self) -> &'static Spacing {
+        &self.sheet.spacing
+    }
+
+    /// The bordered box a panel draws its rows inside.
+    ///
+    /// The match names every border kind the sheet holds, so a new kind cannot reach a panel
+    /// without a shape of its own. The padding is the one the palette measures its inner rows
+    /// with, so the box and the arithmetic that stands in for it cannot drift apart.
+    pub fn panel_box(&self) -> Block<'static> {
+        match self.sheet.borders.panel {
+            BorderKind::Plain => Block::bordered().padding(Padding::horizontal(PANEL_PADDING)),
+        }
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::style::sheet::SHEET;
+
+    /// A hex reads six digits of either case into one colour at all three tiers, so a palette line
+    /// cannot depend on which tier the terminal takes.
+    #[test]
+    fn hex_reads_six_digits() {
+        let grey = hex("#808080");
+        assert_eq!(
+            Tier::C16.of(grey),
+            Color::Rgb(128, 128, 128),
+            "the grey at the 16-colour tier"
+        );
+        assert_eq!(
+            Tier::C256.of(grey),
+            Color::Rgb(128, 128, 128),
+            "the grey at the 256-colour tier"
+        );
+        assert_eq!(
+            Tier::Rgb.of(grey),
+            Color::Rgb(128, 128, 128),
+            "the grey at the truecolor tier"
+        );
+        assert_eq!(
+            Tier::Rgb.of(hex("#0A0b0C")),
+            Color::Rgb(10, 11, 12),
+            "upper and lower case digits read alike"
+        );
+    }
+
+    /// A colour of the wrong length panics at the line that holds it, so a truncated value cannot
+    /// reach a frame as a colour of its own.
+    #[test]
+    #[should_panic(expected = "a colour is #RRGGBB")]
+    fn hex_refuses_a_short_value() {
+        let _ = hex("#80808");
+    }
+
+    /// A digit outside the hex set panics at the line that holds it, so a typo cannot reach a frame
+    /// as a colour of its own.
+    #[test]
+    #[should_panic(expected = "a colour is #RRGGBB")]
+    fn hex_refuses_a_bad_digit() {
+        let _ = hex("#80808g");
+    }
+
+    /// Each tier takes its own argument, so one value can draw as a terminal word, a table index
+    /// or a channel triple, which is the whole reason the three arguments exist.
+    #[test]
+    fn tiers_reads_one_value_per_tier() {
+        let colour = tiers(RED, idx(244), hex("#808080"));
+        assert_eq!(
+            Tier::C16.of(colour),
+            Color::Red,
+            "the 16-colour tier takes the terminal word"
+        );
+        assert_eq!(
+            Tier::C256.of(colour),
+            Color::Indexed(244),
+            "the 256-colour tier takes the table index"
+        );
+        assert_eq!(
+            Tier::Rgb.of(colour),
+            Color::Rgb(128, 128, 128),
+            "the truecolor tier takes the channel triple"
+        );
+    }
+
+    /// A role resolves its colours at the look's own tier, so a sheet line that names three values
+    /// draws the one each terminal can show and never the 16-colour word everywhere.
+    #[test]
+    fn role_resolves_each_tier() {
+        let mut copy = SHEET;
+        copy.colors.dim = tiers(RED, idx(244), hex("#808080"));
+        let sheet: &'static Sheet = Box::leak(Box::new(copy));
+        for (tier, want) in [
+            (Tier::C16, Color::Red),
+            (Tier::C256, Color::Indexed(244)),
+            (Tier::Rgb, Color::Rgb(128, 128, 128)),
+        ] {
+            let look = Look::new(sheet, tier, false, false);
+            assert_eq!(
+                look.role(|_| role(Ink::Dim)).fg,
+                Some(want),
+                "the foreground at {tier:?}"
+            );
+            assert_eq!(
+                look.role(|_| role(Ink::Text).on(Ink::Dim)).bg,
+                Some(want),
+                "the background at {tier:?}"
+            );
+        }
+    }
+
+    /// A weight the 16-colour tier holds alone carries a meaning its colour cannot, while the
+    /// richer tiers leave it off so a weight and an ink never say the same thing twice.
+    #[test]
+    fn sixteen_colour_weights_hold_only_at_sixteen() {
+        let dim = role(Ink::Dim).dim16();
+        let sixteen = Look::new(&SHEET, Tier::C16, false, false).role(|_| dim);
+        let table = Look::new(&SHEET, Tier::C256, false, false).role(|_| dim);
+        let truecolor = Look::new(&SHEET, Tier::Rgb, false, false).role(|_| dim);
+        assert!(
+            sixteen.add_modifier.contains(Modifier::DIM),
+            "the 16-colour tier drops the weight its colour cannot carry"
+        );
+        assert_eq!(
+            table.fg,
+            Some(SHEET.colors.dim.c256),
+            "the dim ink does not reach the 256-colour tier"
+        );
+        assert!(
+            !table.add_modifier.contains(Modifier::DIM),
+            "the 256-colour tier takes a weight its colour already carries"
+        );
+        assert!(
+            !truecolor.add_modifier.contains(Modifier::DIM),
+            "the truecolor tier takes a weight its colour already carries"
+        );
+    }
+
+    /// A background a role names reaches the style, so a part can patch the colours of what it
+    /// lies on.
+    #[test]
+    fn on_sets_the_background() {
+        let style =
+            Look::new(&SHEET, Tier::C256, false, false).role(|_| role(Ink::Text).on(Ink::Dim));
+        assert_eq!(
+            style.bg,
+            Some(SHEET.colors.dim.c256),
+            "the dim ink drawn behind text"
+        );
+    }
+
+    /// Mono drops both colours at every tier and keeps the 16-colour weights, so a meaning never
+    /// rides on a colour that a mono terminal cannot draw.
+    #[test]
+    fn mono_drops_colour_at_every_tier() {
+        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+            let style =
+                Look::new(&SHEET, tier, true, false).role(|_| role(Ink::Dim).on(Ink::Text).dim16());
+            assert_eq!(style.fg, None, "a foreground survives mono at {tier:?}");
+            assert_eq!(style.bg, None, "a background survives mono at {tier:?}");
+            assert!(
+                style.add_modifier.contains(Modifier::DIM),
+                "the 16-colour weight is lost under mono at {tier:?}"
+            );
+        }
+    }
+}

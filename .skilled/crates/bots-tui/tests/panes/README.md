@@ -69,7 +69,7 @@ The headings this target compares are the rows of the `frames!` table in `snapsh
 #[ignore = "a timing check the operator runs locally, so a loaded runner cannot fail the gate"]
 ```
 
-The test lands the payload of 2,000 rows on the activity tab, draws one warm-up frame, then times ten draws of the whole frame through `view::draw` on a `TestBackend` at 120x40. It asserts the slowest draw stays under `Duration::from_millis(16)`, the budget for one 60 Hz frame, and prints every sample so a slow run shows which draw went over.
+The test lands the payload of 2,000 rows on the activity tab, draws one warm-up frame, then times ten draws of the whole frame through `screens::draw` on a `TestBackend` at 120x40. It asserts the slowest draw stays under `Duration::from_millis(16)`, the budget for one 60 Hz frame, and prints every sample so a slow run shows which draw went over.
 
 Run it on a quiet machine. A loaded runner can push a draw past the budget without the screen being slower.
 

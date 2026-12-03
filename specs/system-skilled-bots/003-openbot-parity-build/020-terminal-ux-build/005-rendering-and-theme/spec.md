@@ -76,12 +76,14 @@ Captured on 2026-12-02 at `31e19203852`, from the repository root, with `CR=.ski
 $ rg -c 'fn tx_(04|17|19)_' $CR/tests
 (exit 1)
 
-$ rg -n 'pub const SYSTEM' $CR/src/theme.rs
-21:pub const SYSTEM: Colors = Colors {
+$ rg -n 'pub const SHEET' $CR/src/style/sheet.rs
+7:pub const SHEET: Sheet = Sheet {
 
 $ rg -n -- '--theme|Alt\+T|Alt\+H' $CR/src $B
 (exit 1)
 ```
+
+Re-pointed after 020.010 cut 1, which moved `src/theme.rs` and `src/view/` into `src/style/`, `src/layout/`, `src/components/` and `src/screens/`: the check that read a moved path reads its new home and was re-run at `c705341a768`.
 
 No `tx_04_`, `tx_17_` or `tx_19_` test exists, so none of the three rows is built. `theme.rs` holds one System palette and one Mono palette, and the third command prints nothing, so the screen has no theme flag, no theme list and no highlight toggle.
 <!-- /ANCHOR:measured-behavior -->

@@ -53,20 +53,19 @@ import { EXECUTOR_ADAPTER_CAPABILITIES } from '../../../system-deep-loop/runtime
 import { PINNED_OPERATOR_ENV, resolveActor } from './actor.js';
 import { approveDefinition, digestOf } from './approval.js';
 import { readWorkflowWithDigest, workflowFilePath } from './chain.js';
-import { WHATSAPP_LISTEN_PORT } from './channel-whatsapp.js';
 import { translateCron, translateCronStarts } from './cron-translator.js';
-import { BOT_ID_PATTERN, parseDefinition } from './definition.js';
+import { BOT_ID_PATTERN, definitionPath, parseDefinition } from './definition.js';
 import { DEFAULT_INTAKE_PORT, pollStartExpressions } from './event-intake.js';
 import { CLICKUP_TEAM_ID_PATTERN } from './event-poll-clickup.js';
 import { findOnPath, HOST_TOOLS } from './host-tools.js';
 import { identityGuard, identityKey, PINNED_IDENTITY_ENV } from './identity.js';
 import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, buildListenLabel, buildTunnelLabel, LABEL_PREFIX, parseLabel, RESERVED_BOT_IDS } from './label.js';
-import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN } from './plist-render.js';
+import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN, WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
-import { drainQueue } from './request-drain.js';
+import { listClaimed, listInbox, queueFolders } from './request-queue.js';
 import { checkStartsFloor, cronExpressions } from './routine.js';
-import { definitionPath } from './runner.js';
+import { resolveBotContext } from './run-context.js';
 import { loadSkills } from './skills.js';
 import { schedulePeriodSeconds } from './slot-accounting.js';
 import {
@@ -1957,11 +1956,23 @@ export async function scheduledDrain(input: DrainInput & { now?: Date; drain?: (
     }
   }
 
+  // An empty pass would load the drain and the job environment only to report nothing.
+  if (input.drain === undefined && context.ok) {
+    const resolved = resolveBotContext({ checkoutRoot: input.checkoutRoot, skilledTree: input.skilledTree, env: resolveEnv });
+    if (resolved.ok) {
+      const folders = queueFolders(resolved.value.stateRoot, resolved.value.identity);
+      if (listClaimed(folders).length === 0 && listInbox(folders).length === 0) {
+        rmSync(drainBackoffFile(context.value.stateRoot, context.value.identity), { force: true });
+        return { kind: 'drained', report: { lines: [], claimedAtStart: [], remaining: 0 } };
+      }
+    }
+  }
+
   // launchd starts the drain job with a bare PATH, so the runs it dispatches get the executors pinned at install.
   const record = context.ok ? readInstallRecord(context.value.stateRoot, context.value.identity, DRAIN_ID) : null;
   const pinnedFolders = (record?.executors ?? []).flatMap((pin) => (pin.path !== null ? [dirname(pin.path)] : []));
   const env = record !== null && pinnedFolders.length > 0 ? withPathFirst(input.env ?? process.env, [...pinnedFolders, dirname(record.interpreter)]) : input.env;
-  const result = await (input.drain ?? drainQueue)({ ...input, ...(env !== undefined ? { env } : {}), resolveEnv });
+  const result = await (input.drain ?? (await import('./request-drain.js')).drainQueue)({ ...input, ...(env !== undefined ? { env } : {}), resolveEnv });
   if (!context.ok) {
     // No identity, no state folder to remember a fault in; the throttle alone bounds the starts.
     return result.ok ? { kind: 'drained', report: result.value } : { kind: 'refused', reason: result.reason, detail: result.detail ?? null, backoffUntil: null };

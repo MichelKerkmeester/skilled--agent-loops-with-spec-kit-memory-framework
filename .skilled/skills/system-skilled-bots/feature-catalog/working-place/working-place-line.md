@@ -6,7 +6,7 @@ trigger_phrases:
   - "which branch a bot runs on"
   - "bot branch and worktree"
   - "where a bot run works"
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # Working place line

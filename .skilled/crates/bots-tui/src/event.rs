@@ -20,9 +20,6 @@ use crate::state::{EpochMs, Msg};
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// How long one poll waits for an event before the loop looks at its other work.
-const POLL_INTERVAL: Duration = Duration::from_millis(100);
-
 /// How much time passes between two ticks.
 const TICK_INTERVAL: Duration = Duration::from_secs(1);
 
@@ -45,7 +42,7 @@ pub trait Clock: Send {
 /// The production clock, read from the system time.
 pub struct SystemClock;
 
-/// The production event source, crossterm polled at a fixed interval.
+/// The production event source, crossterm polled until the next tick.
 pub struct TerminalEvents {
     clock: Box<dyn Clock>,
 }
@@ -92,42 +89,74 @@ impl EventSource for TerminalEvents {
         {
             return;
         }
-        // The tick is measured on the monotonic clock, so a wall clock jump cannot stall it
-        // or flood it.
-        let mut last_tick = Instant::now();
-        loop {
-            if let Some(message) = signal_message() {
-                let _ = tx.send(message);
-                return;
-            }
-            match crossterm::event::poll(POLL_INTERVAL) {
-                Ok(true) => {
-                    let Ok(event) = crossterm::event::read() else {
-                        let _ = tx.send(Msg::InputClosed);
-                        return;
-                    };
-                    if map_event(event).is_some_and(|message| tx.send(message).is_err()) {
-                        return;
-                    }
-                }
-                Ok(false) => {}
-                // A poll error means the terminal went away, so the loop reports closed input.
-                Err(_) => {
+        // A screen whose keys arrive from a pipe or a file has no terminal to hang up, so the watch
+        // is asked for only when the keys come from a terminal.
+        let watched = crate::terminal::input_is_terminal();
+        pump(
+            &tx,
+            self.clock.as_ref(),
+            watched,
+            crossterm::event::poll,
+            crossterm::event::read,
+        );
+    }
+}
+
+/// How long the poll waits for an event, so the wait ends at the next tick.
+fn poll_wait(elapsed: Duration) -> Duration {
+    TICK_INTERVAL.saturating_sub(elapsed)
+}
+
+/// Runs the loop until the input closes, a signal arrives or the receiver is gone. The poll and the
+/// read come in as arguments, so a test can watch how long each wait is.
+fn pump(
+    tx: &Sender<Msg>,
+    clock: &dyn Clock,
+    watched: bool,
+    mut poll: impl FnMut(Duration) -> std::io::Result<bool>,
+    mut read: impl FnMut() -> std::io::Result<Event>,
+) {
+    // The tick is measured on the monotonic clock, so a wall clock jump cannot stall it
+    // or flood it.
+    let mut last_tick = Instant::now();
+    loop {
+        if let Some(message) = signal_message() {
+            let _ = tx.send(message);
+            return;
+        }
+        // A hung-up terminal leaves the read below spinning forever, so the hang-up is
+        // reported as the signal it stands for and the loop ends before that read starts.
+        if watched && crate::terminal::hung_up() {
+            let _ = tx.send(Msg::Terminate {
+                signal: libc::SIGHUP,
+            });
+            return;
+        }
+        // The wait ends at the next tick, so the tick timer is the loop's only timer. A
+        // due tick makes the wait zero and is sent in this same pass, so a zero wait never
+        // spins.
+        match poll(poll_wait(last_tick.elapsed())) {
+            Ok(true) => {
+                let Ok(event) = read() else {
                     let _ = tx.send(Msg::InputClosed);
                     return;
-                }
-            }
-            if last_tick.elapsed() >= TICK_INTERVAL {
-                if tx
-                    .send(Msg::Tick {
-                        now: self.clock.now(),
-                    })
-                    .is_err()
-                {
+                };
+                if map_event(event).is_some_and(|message| tx.send(message).is_err()) {
                     return;
                 }
-                last_tick = Instant::now();
             }
+            Ok(false) => {}
+            // A poll error means the terminal went away, so the loop reports closed input.
+            Err(_) => {
+                let _ = tx.send(Msg::InputClosed);
+                return;
+            }
+        }
+        if last_tick.elapsed() >= TICK_INTERVAL {
+            if tx.send(Msg::Tick { now: clock.now() }).is_err() {
+                return;
+            }
+            last_tick = Instant::now();
         }
     }
 }
@@ -204,6 +233,45 @@ pub fn signal_message() -> Option<Msg> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pf_12_the_wait_ends_at_the_next_tick() {
+        assert_eq!(poll_wait(Duration::ZERO), Duration::from_secs(1));
+        assert_eq!(
+            poll_wait(Duration::from_millis(700)),
+            Duration::from_millis(300)
+        );
+        assert_eq!(poll_wait(Duration::from_secs(2)), Duration::ZERO);
+    }
+
+    #[test]
+    fn pf_12_the_loop_waits_until_the_next_tick() {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let waits = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let recorded = std::sync::Arc::clone(&waits);
+        let poll = move |wait: Duration| -> std::io::Result<bool> {
+            recorded.lock().unwrap().push(wait);
+            std::thread::sleep(wait);
+            Ok(false)
+        };
+        let read = || -> std::io::Result<Event> { Err(std::io::Error::other("no input")) };
+        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, poll, read));
+        let mut ticks = 0;
+        while ticks < 2 {
+            match rx.recv_timeout(Duration::from_secs(5)) {
+                Ok(Msg::Tick { .. }) => ticks += 1,
+                Ok(_) => {}
+                Err(_) => panic!("the loop did not tick twice within five seconds"),
+            }
+        }
+        drop(rx);
+        source.join().unwrap();
+        // A loop that went back to a fixed short poll would record many waits of that short length.
+        let waits = waits.lock().unwrap();
+        assert!(!waits.is_empty());
+        assert!(waits.iter().all(|wait| *wait > Duration::from_millis(500)));
+        assert!(waits.len() <= 4);
+    }
 
     #[test]
     fn closed_input_is_one_event() {

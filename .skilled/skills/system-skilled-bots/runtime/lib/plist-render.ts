@@ -48,6 +48,9 @@ export const SIGNAL_DAEMON_ADDRESS = '127.0.0.1:8080';
 /** The loopback URL the WhatsApp listener serves, the one a quick tunnel forwards to. */
 export const WHATSAPP_LOCAL_URL = 'http://127.0.0.1:8787';
 
+/** The port the listener binds when its caller names none. */
+export const WHATSAPP_LISTEN_PORT = 8787;
+
 /** A named tunnel's name: a letter or digit, then up to 62 letters, digits, underscores or hyphens. */
 export const TUNNEL_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$/;
 

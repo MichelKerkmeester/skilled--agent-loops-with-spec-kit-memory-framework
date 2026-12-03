@@ -1,0 +1,18 @@
+{
+  "executors": [
+    {
+      "kind": "cli-mistral-vibe",
+      "model": "deepseek-flash",
+      "iterations": 5,
+      "label": "vibe"
+    },
+    {
+      "kind": "cli-pi",
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoningEffort": "max",
+      "iterations": 5,
+      "label": "pi"
+    }
+  ],
+  "concurrency": 2
+}

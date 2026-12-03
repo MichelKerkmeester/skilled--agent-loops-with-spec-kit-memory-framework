@@ -12,6 +12,8 @@ fn assert_frame(heading: &str, cols: u16, rows: u16) {
     let state = frame_state(heading, cols, rows);
     let drawn = draw_frame(&state, cols, rows, Options::default());
     let size = format!("{cols}x{rows}");
+    // The writer runs first, so a write pass compares against the rows it just wrote.
+    write_frame(heading, &size, &drawn, 0..=usize::from(rows) - 1);
     let expected = expected_frame(heading, &size);
     for row in 0..usize::from(rows) {
         assert_eq!(drawn[row], expected[row], "{heading} at {size} row {row}");

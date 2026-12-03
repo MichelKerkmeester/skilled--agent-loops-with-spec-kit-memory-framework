@@ -1,0 +1,54 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Frame Metrics
+// ───────────────────────────────────────────────────────────────────
+
+//! The sizes a frame is drawn at, held once so the frame and the key logic cannot drift apart.
+
+// ───────────────────────────────────────────────────────────────────
+// 1. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The narrowest frame the shell draws, read by the key logic so no key acts on the resize line.
+pub const MIN_COLS: u16 = 24;
+
+/// The shortest frame the shell draws, read beside `MIN_COLS` by the frame and the key logic.
+pub const MIN_ROWS: u16 = 8;
+
+/// The rows the six bands around the body take, read by the key logic to work out the body rows.
+pub const CHROME_ROWS: u16 = 7;
+
+/// The width from which the detail column shows, read by the key logic so a key knows it is drawn.
+pub const WIDE: u16 = 120;
+
+/// The columns the detail column and its rule take, read by the key logic to size the transcript.
+pub const DETAIL_BAND: u16 = 48;
+
+/// The columns a detail line is cut to, which is the band less the rule column in front of it.
+pub const DETAIL_WIDTH: usize = 47;
+
+/// A panel's widest width, read by the key logic to measure the help panel's inner width.
+pub const PANEL_MAX_COLS: u16 = 100;
+
+/// The columns a panel gives up to the body, read by the key logic for that same inner width.
+pub const PANEL_MARGIN: u16 = 2;
+
+/// The columns of padding inside a panel border, read by the key logic to fit each help label.
+pub const PANEL_PADDING: u16 = 1;
+
+/// The rows a prompt covers at its tallest, read by the key logic through the layout it pages.
+pub const PROMPT_MAX_ROWS: u16 = 17;
+
+/// The columns a prompt field's key takes, so the typed line wraps at the width the key logic pages.
+pub const PROMPT_LABEL: usize = 9;
+
+/// The display lines one routine takes, read by the key logic to find where a routine starts.
+pub const ROUTINE_LINES: usize = 4;
+
+/// The body rows from which the composer draws its rules, read by the key logic to size the view.
+pub const COMPOSER_FRAMED_ROWS: usize = 6;
+
+/// The rows the composer grows to at most, read by the key logic to size the transcript window.
+pub const COMPOSER_MAX_ROWS: usize = 5;
+
+/// The columns one help label holds, read by the key logic to fit the labels into a row.
+pub const HELP_CELL: usize = 24;

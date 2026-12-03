@@ -10,10 +10,11 @@ use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
 use super::support::*;
+use bots_tui::layout::frame::bands;
 use bots_tui::model::{InboxItem, ItemState};
+use bots_tui::screens;
 use bots_tui::state::{ItemId, Payload, State, Tab};
-use bots_tui::theme::Theme;
-use bots_tui::view;
+use bots_tui::style::Theme;
 use bots_tui::Options;
 
 /// The frame width every case draws at.
@@ -59,8 +60,8 @@ fn draw_buffer(state: &State, opts: Options) -> Buffer {
         Terminal::new(TestBackend::new(COLS, ROWS)).expect("the test terminal opens");
     terminal
         .draw(|frame| {
-            let body = view::bands(frame.area()).body;
-            view::panes::draw(frame, body, state, &Theme::new(&opts));
+            let body = bands(frame.area()).body;
+            screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");
     terminal.backend().buffer().clone()

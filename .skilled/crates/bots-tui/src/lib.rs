@@ -9,22 +9,28 @@
 pub mod app;
 /// The bots CLI client.
 pub mod cli;
+/// The component library, one visual part per file.
+pub mod components;
 /// The data workers.
 pub mod data;
 /// The terminal events and the clock.
 pub mod event;
 /// The key table.
 pub mod keys;
+/// Where things go on the screen.
+pub mod layout;
 /// The payload model.
 pub mod model;
+/// What stands where on the screen.
+pub mod screens;
 /// The screen state.
 pub mod state;
+/// How the app looks and the sizes it draws at.
+pub mod style;
 /// The terminal guard.
 pub mod terminal;
-/// The theme.
-pub mod theme;
-/// The frame view.
-pub mod view;
+/// Pure functions over strings.
+pub mod text;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -286,7 +292,7 @@ mod args {
         .expect("the flags parse");
         let options = parsed.options();
         assert!(options.ascii);
-        assert!(theme::Theme::new(&options).ascii);
+        assert!(style::Theme::new(&options).ascii);
     }
 
     #[test]

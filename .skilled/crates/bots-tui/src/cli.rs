@@ -8,12 +8,15 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::collections::HashMap;
 use std::io::{Read as _, Write as _};
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
+
+use serde::Deserialize;
 
 use crate::model::{
     ActivityPayload, ConversationList, InboxPayload, RoutinesPayload, StatusPayload, Transcript,
@@ -26,9 +29,6 @@ use crate::state::{
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
-
-/// How often the wait loop looks at a child.
-const POLL: Duration = Duration::from_millis(10);
 
 /// The number of chat sends this process has started, so two sends never share a stderr file.
 static CHAT_SEND_COUNT: AtomicU64 = AtomicU64::new(0);
@@ -60,6 +60,38 @@ enum Stop {
     Timeout,
     /// The quit flag was set first.
     Cancel,
+}
+
+/// One read child's output and how it stopped.
+struct ReadOutput {
+    /// Everything the child wrote to stdout.
+    stdout: String,
+    /// Everything the child wrote to stderr.
+    stderr: String,
+    /// How the child stopped.
+    stop: Stop,
+}
+
+/// The document one refresh call prints: the inbox part and one part per named verb.
+#[derive(Debug, Deserialize)]
+struct RefreshDocument {
+    /// The document contract major.
+    version: u32,
+    /// One part per verb name, the inbox part included.
+    parts: HashMap<String, RefreshPart>,
+}
+
+/// One part of a refresh document: what that verb's own call would print and exit with.
+#[derive(Debug, Deserialize)]
+struct RefreshPart {
+    /// The exit code that call would give.
+    code: i32,
+    /// The stdout that call would print.
+    #[serde(default)]
+    stdout: String,
+    /// The stderr that call would write.
+    #[serde(default)]
+    stderr: String,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -254,9 +286,33 @@ fn command(program: &Program, argv: &[String]) -> Command {
     command
 }
 
+/// How long the wait loop sleeps before it looks at a child again.
+///
+/// The wait backs off because a read that lasts a few hundred milliseconds is
+/// checked fewer times, while the first checks stay quick for a child that ends
+/// at once.
+fn poll_step(round: u32) -> Duration {
+    match round {
+        0 => Duration::from_millis(10),
+        1 => Duration::from_millis(25),
+        _ => Duration::from_millis(50),
+    }
+}
+
 /// Waits for one child, polling so a deadline and a quit flag are both seen.
 fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
+    wait_with(child, timeout, cancel, std::thread::sleep)
+}
+
+/// The same wait, with the sleep passed in so a test can see each step.
+fn wait_with(
+    child: &mut Child,
+    timeout: Duration,
+    cancel: &AtomicBool,
+    mut sleep: impl FnMut(Duration),
+) -> Stop {
     let started = Instant::now();
+    let mut round = 0;
     loop {
         match child.try_wait() {
             Ok(Some(status)) => return Stop::Exited(status.code().unwrap_or(-1)),
@@ -272,10 +328,14 @@ fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
         if cancel.load(Ordering::Relaxed) {
             return Stop::Cancel;
         }
-        if started.elapsed() >= timeout {
+        let elapsed = started.elapsed();
+        if elapsed >= timeout {
             return Stop::Timeout;
         }
-        std::thread::sleep(POLL);
+        // A round never sleeps past the deadline, so a kill lands within one
+        // step of it rather than a whole step after it.
+        sleep(poll_step(round).min(timeout - elapsed));
+        round = round.saturating_add(1);
     }
 }
 
@@ -295,23 +355,18 @@ fn kill_tree(child: &mut Child) {
     let _ = child.wait();
 }
 
-/// Runs one read on the read worker and parses its payload.
+/// Spawns one read, waits for it under the read deadline and drains both pipes.
 ///
-/// Both reads share this path, so a deadline, a quit and a killed process
-/// group behave the same for the transcript as for a surface. The spawn and
-/// exit lines name the whole call, the timeout and quit lines name its verb.
-fn read_call<F>(
+/// Every read shares this path, so a deadline, a quit and a killed process
+/// group behave the same for a refresh as for one surface. The spawn line
+/// names the whole call.
+fn read_output(
     program: &Program,
-    argv: Vec<String>,
+    argv: &[String],
     call: &str,
-    verb: &str,
     cancel: &AtomicBool,
-    parse: F,
-) -> Result<Read, ReadError>
-where
-    F: FnOnce(&str) -> Result<Payload, String>,
-{
-    let mut child = command(program, &argv)
+) -> Result<ReadOutput, ReadError> {
+    let mut child = command(program, argv)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .process_group(0)
@@ -356,10 +411,32 @@ where
         (stdout, stderr, stop)
     });
 
-    let stdout = String::from_utf8_lossy(&stdout).into_owned();
-    let stderr = String::from_utf8_lossy(&stderr).into_owned();
+    Ok(ReadOutput {
+        stdout: String::from_utf8_lossy(&stdout).into_owned(),
+        stderr: String::from_utf8_lossy(&stderr).into_owned(),
+        stop,
+    })
+}
 
-    match stop {
+/// Runs one read on the read worker and parses its payload.
+///
+/// Both reads share this path, so a deadline, a quit and a killed process
+/// group behave the same for the transcript as for a surface. The spawn and
+/// exit lines name the whole call, the timeout and quit lines name its verb.
+fn read_call<F>(
+    program: &Program,
+    argv: Vec<String>,
+    call: &str,
+    verb: &str,
+    cancel: &AtomicBool,
+    parse: F,
+) -> Result<Read, ReadError>
+where
+    F: FnOnce(&str) -> Result<Payload, String>,
+{
+    let output = read_output(program, &argv, call, cancel)?;
+
+    match output.stop {
         Stop::Timeout => Err(ReadError {
             kind: FailKind::Timeout,
             line: format!(
@@ -371,10 +448,10 @@ where
             kind: FailKind::Cancelled,
             line: format!("bots-ui: {verb} stopped at quit"),
         }),
-        Stop::Exited(0) => match parse(&stdout) {
+        Stop::Exited(0) => match parse(&output.stdout) {
             Ok(payload) => Ok(Read {
                 payload,
-                warning: first_line(&stderr),
+                warning: first_line(&output.stderr),
             }),
             Err(line) => Err(ReadError {
                 kind: FailKind::Parse,
@@ -383,7 +460,7 @@ where
         },
         Stop::Exited(code) => Err(ReadError {
             kind: FailKind::Exit(code),
-            line: exit_line(call, code, &stderr),
+            line: exit_line(call, code, &output.stderr),
         }),
     }
 }
@@ -413,6 +490,153 @@ pub fn read(program: &Program, surface: Surface, cancel: &AtomicBool) -> Result<
         cancel,
         |stdout| parse_payload(surface, stdout),
     )
+}
+
+/// Runs one refresh read: the inbox call that answers every surface it names.
+///
+/// The surfaces are in the order inbox first, then the others, and the chat surface never
+/// appears because it is read for one bot. One child answers them all, so a refresh costs one
+/// process rather than one per surface. A child that fails, or a document that does not parse,
+/// gives every surface the same error, because none of them was answered. A merged read that
+/// passes its deadline reads the inbox alone once, because a slow part must not keep needs-you
+/// items off the inbox.
+pub fn read_refresh(
+    program: &Program,
+    surfaces: &[Surface],
+    cancel: &AtomicBool,
+) -> Vec<(Surface, Result<Read, ReadError>)> {
+    debug_assert!(
+        !surfaces.contains(&Surface::Chat),
+        "the chat surface is read for one bot"
+    );
+    let names = surfaces
+        .iter()
+        .skip(1)
+        .map(|surface| verb(*surface))
+        .collect::<Vec<&str>>()
+        .join(",");
+    let call = format!("inbox --json --with {names}");
+    let mut argv = program.leading.clone();
+    argv.push("inbox".to_string());
+    argv.push("--json".to_string());
+    argv.push("--with".to_string());
+    argv.push(names);
+    argv.push("--repo".to_string());
+    argv.push(program.repo.to_string_lossy().into_owned());
+
+    let failed = |error: ReadError| -> Vec<(Surface, Result<Read, ReadError>)> {
+        surfaces
+            .iter()
+            .map(|surface| (*surface, Err(error.clone())))
+            .collect()
+    };
+
+    let output = match read_output(program, &argv, &call, cancel) {
+        Ok(output) => output,
+        Err(error) => return failed(error),
+    };
+
+    match output.stop {
+        Stop::Timeout => {
+            let error = ReadError {
+                kind: FailKind::Timeout,
+                line: format!(
+                    "bots-ui: inbox timed out after {}s",
+                    program.read_timeout.as_secs()
+                ),
+            };
+            // A slow part must not keep needs-you items off the inbox, so the inbox is read
+            // alone once when the merged read times out.
+            surfaces
+                .iter()
+                .map(|surface| {
+                    let outcome = if *surface == Surface::Inbox {
+                        read(program, Surface::Inbox, cancel)
+                    } else {
+                        Err(error.clone())
+                    };
+                    (*surface, outcome)
+                })
+                .collect()
+        }
+        Stop::Cancel => failed(ReadError {
+            kind: FailKind::Cancelled,
+            line: "bots-ui: inbox stopped at quit".to_string(),
+        }),
+        Stop::Exited(0) => match parse_refresh(&call, &output.stdout) {
+            Ok(document) => match missing_part(&call, surfaces, &document) {
+                Some(line) => failed(ReadError {
+                    kind: FailKind::Parse,
+                    line,
+                }),
+                None => surfaces
+                    .iter()
+                    .map(|surface| {
+                        let part = document
+                            .parts
+                            .get(verb(*surface))
+                            .expect("every requested part was checked");
+                        (*surface, part_read(*surface, part))
+                    })
+                    .collect(),
+            },
+            Err(line) => failed(ReadError {
+                kind: FailKind::Parse,
+                line,
+            }),
+        },
+        Stop::Exited(code) => failed(ReadError {
+            kind: FailKind::Exit(code),
+            line: exit_line(&call, code, &output.stderr),
+        }),
+    }
+}
+
+/// Parses one refresh document and checks its version.
+///
+/// # Errors
+///
+/// Returns an error when the stdout does not parse as the document or speaks a contract
+/// version newer than this build reads.
+fn parse_refresh(call: &str, stdout: &str) -> Result<RefreshDocument, String> {
+    let document: RefreshDocument =
+        serde_json::from_str(stdout).map_err(|error| no_payload_for(call, &error))?;
+    check_version_for(call, document.version)?;
+    Ok(document)
+}
+
+/// The line a refresh document composes when it omits a requested part.
+fn missing_part(call: &str, surfaces: &[Surface], document: &RefreshDocument) -> Option<String> {
+    surfaces
+        .iter()
+        .map(|surface| verb(*surface))
+        .find(|name| !document.parts.contains_key(*name))
+        .map(|name| format!("bots-ui: {call} printed no {name} part"))
+}
+
+/// The result one surface takes from its part of a refresh document.
+///
+/// A part is the answer that verb's own call would give, so a zero code parses the payload and
+/// keeps the first stderr line as its warning, and a non-zero code composes the exit line.
+fn part_read(surface: Surface, part: &RefreshPart) -> Result<Read, ReadError> {
+    let verb = verb(surface);
+    if part.code == 0 {
+        match parse_payload(surface, &part.stdout) {
+            Ok(payload) => Ok(Read {
+                payload,
+                warning: first_line(&part.stderr),
+            }),
+            Err(line) => Err(ReadError {
+                kind: FailKind::Parse,
+                line,
+            }),
+        }
+    } else {
+        Err(ReadError {
+            kind: FailKind::Exit(part.code),
+            line: exit_line(&format!("{verb} --json"), part.code, &part.stderr),
+        })
+    }
 }
 
 /// Reads the chosen bot's conversation on the read worker, under the read deadline.
@@ -912,14 +1136,24 @@ pub fn parse_conversations(bot: &BotId, stdout: &str) -> Result<Payload, String>
 
 /// The line a read composes when its stdout does not parse.
 fn no_payload(verb: &str, error: &serde_json::Error) -> String {
-    format!("bots-ui: {verb} --json printed no payload: {error}")
+    no_payload_for(&format!("{verb} --json"), error)
+}
+
+/// The line a call composes when its stdout does not parse, named by its whole call.
+fn no_payload_for(call: &str, error: &serde_json::Error) -> String {
+    format!("bots-ui: {call} printed no payload: {error}")
 }
 
 /// Rejects a payload whose contract major is newer than this build reads.
 fn check_version(verb: &str, version: u32) -> Result<(), String> {
+    check_version_for(&format!("{verb} --json"), version)
+}
+
+/// Rejects a document whose contract major is newer than this build reads, named by its whole call.
+fn check_version_for(call: &str, version: u32) -> Result<(), String> {
     if version > crate::CONTRACT {
         Err(format!(
-            "bots-ui: {verb} --json speaks version {version}, the screen reads version {}",
+            "bots-ui: {call} speaks version {version}, the screen reads version {}",
             crate::CONTRACT
         ))
     } else {
@@ -1163,6 +1397,175 @@ mod tests {
         assert_eq!(error.kind, FailKind::Timeout);
         assert_eq!(error.line, "bots-ui: status timed out after 1s");
         assert!(elapsed < Duration::from_millis(1900), "{elapsed:?}");
+    }
+
+    /// One refresh call answers every surface it names, and the call is logged once.
+    #[test]
+    fn pf_06_refresh_reads_every_part() {
+        let dir = test_dir("pf-06-refresh-reads-every-part");
+        let log = dir.join("calls.log");
+        let program = test_program(&log, "ok");
+        let cancel = AtomicBool::new(false);
+        let surfaces = [Surface::Inbox, Surface::Activity, Surface::Status];
+        let reads = read_refresh(&program, &surfaces, &cancel);
+        assert_eq!(reads.len(), 3);
+        let mut answered = Vec::new();
+        for (surface, outcome) in reads {
+            answered.push(surface);
+            let read = outcome.expect("the fixture answers every part");
+            match (surface, read.payload) {
+                (Surface::Inbox, Payload::Inbox(items)) => assert_eq!(items.len(), 3),
+                (Surface::Activity, Payload::Activity(groups)) => assert_eq!(groups.len(), 7),
+                (Surface::Status, Payload::Status(payload)) => assert_eq!(payload.rows.len(), 7),
+                (surface, payload) => panic!("expected a {surface:?} payload, got {payload:?}"),
+            }
+        }
+        assert_eq!(
+            answered,
+            vec![Surface::Inbox, Surface::Activity, Surface::Status]
+        );
+        let calls = std::fs::read_to_string(&log).expect("the fixture logs its call");
+        let lines: Vec<&str> = calls.lines().collect();
+        assert_eq!(lines.len(), 1, "{calls}");
+        assert!(
+            lines[0].starts_with("inbox --json --with activity,status"),
+            "{calls}"
+        );
+    }
+
+    /// A part that fails keeps its failure on its own surface, and the others still land.
+    #[test]
+    fn pf_06_refresh_part_failure_stays_on_its_surface() {
+        let dir = test_dir("pf-06-refresh-part-failure-stays-on-its-surface");
+        let program = test_program(&dir.join("calls.log"), "fail-status");
+        let cancel = AtomicBool::new(false);
+        let surfaces = [Surface::Inbox, Surface::Activity, Surface::Status];
+        let reads = read_refresh(&program, &surfaces, &cancel);
+        assert_eq!(reads.len(), 3);
+        assert!(reads[0].1.is_ok(), "{:?}", reads[0].1);
+        assert!(reads[1].1.is_ok(), "{:?}", reads[1].1);
+        let error = reads[2].1.as_ref().expect_err("the status part fails");
+        assert_eq!(error.kind, FailKind::Exit(1));
+        assert_eq!(error.line, "bots: status --json exited 1: index locked");
+    }
+
+    /// A document that is not JSON fails every surface, because none of them was answered.
+    #[test]
+    fn pf_06_refresh_bad_document_fails_every_surface() {
+        let dir = test_dir("pf-06-refresh-bad-document-fails-every-surface");
+        let program = test_program(&dir.join("calls.log"), "refresh-garbage");
+        let cancel = AtomicBool::new(false);
+        let surfaces = [Surface::Inbox, Surface::Activity, Surface::Status];
+        let reads = read_refresh(&program, &surfaces, &cancel);
+        assert_eq!(reads.len(), 3);
+        let mut lines = Vec::new();
+        for (_, outcome) in reads {
+            let error = outcome.expect_err("the document does not parse");
+            assert_eq!(error.kind, FailKind::Parse);
+            lines.push(error.line);
+        }
+        assert_eq!(lines.len(), 3);
+        assert!(lines.windows(2).all(|pair| pair[0] == pair[1]), "{lines:?}");
+        assert!(
+            lines[0]
+                .starts_with("bots-ui: inbox --json --with activity,status printed no payload:"),
+            "{}",
+            lines[0]
+        );
+    }
+
+    /// A refresh that passes the read deadline fails every surface when the inbox read alone also passes it.
+    #[test]
+    fn pf_06_refresh_timeout_fails_every_surface() {
+        let dir = test_dir("pf-06-refresh-timeout-fails-every-surface");
+        let mut program = test_program(&dir.join("calls.log"), "slow");
+        program.read_timeout = Duration::from_secs(1);
+        let cancel = AtomicBool::new(false);
+        let surfaces = [Surface::Inbox, Surface::Activity, Surface::Status];
+        let started = Instant::now();
+        let reads = read_refresh(&program, &surfaces, &cancel);
+        let elapsed = started.elapsed();
+        assert_eq!(reads.len(), 3);
+        for (_, outcome) in reads {
+            let error = outcome.expect_err("the fixture is slow");
+            assert_eq!(error.kind, FailKind::Timeout);
+            assert_eq!(error.line, "bots-ui: inbox timed out after 1s");
+        }
+        assert!(elapsed < Duration::from_millis(2900), "{elapsed:?}");
+    }
+
+    /// A refresh that times out still reads the inbox alone, so needs-you items still reach it.
+    #[test]
+    fn pf_06_refresh_timeout_still_reads_the_inbox() {
+        let dir = test_dir("pf-06-refresh-timeout-still-reads-the-inbox");
+        let log = dir.join("calls.log");
+        let mut program = test_program(&log, "refresh-slow");
+        program.read_timeout = Duration::from_secs(1);
+        let cancel = AtomicBool::new(false);
+        let surfaces = [Surface::Inbox, Surface::Activity, Surface::Status];
+        let reads = read_refresh(&program, &surfaces, &cancel);
+        assert_eq!(reads.len(), 3);
+        let answered: Vec<Surface> = reads.iter().map(|(surface, _)| *surface).collect();
+        assert_eq!(
+            answered,
+            vec![Surface::Inbox, Surface::Activity, Surface::Status]
+        );
+        let inbox = reads[0].1.as_ref().expect("the inbox answers at once");
+        match &inbox.payload {
+            Payload::Inbox(items) => assert_eq!(items.len(), 3),
+            payload => panic!("expected an inbox payload, got {payload:?}"),
+        }
+        for (_, outcome) in &reads[1..] {
+            let error = outcome.as_ref().expect_err("the slow part fails");
+            assert_eq!(error.kind, FailKind::Timeout);
+            assert_eq!(error.line, "bots-ui: inbox timed out after 1s");
+        }
+        let calls = std::fs::read_to_string(&log).expect("the fixture logs its calls");
+        let lines: Vec<&str> = calls.lines().collect();
+        assert_eq!(lines.len(), 2, "{calls}");
+        assert!(
+            lines[0].starts_with("inbox --json --with activity,status"),
+            "{calls}"
+        );
+        assert!(lines[1].starts_with("inbox --json"), "{calls}");
+        assert!(!lines[1].contains("--with"), "{calls}");
+    }
+
+    #[test]
+    fn pf_13_the_wait_backs_off_from_ten_to_fifty_milliseconds() {
+        assert_eq!(poll_step(0), Duration::from_millis(10));
+        assert_eq!(poll_step(1), Duration::from_millis(25));
+        assert_eq!(poll_step(2), Duration::from_millis(50));
+        assert_eq!(poll_step(9), Duration::from_millis(50));
+    }
+
+    /// A wait that went back to a fixed sleep would record the same short step every round.
+    #[test]
+    fn pf_13_the_child_wait_sleeps_by_the_back_off() {
+        let mut child = std::process::Command::new("sleep")
+            .arg("0.3")
+            .spawn()
+            .expect("the test spawns a child to wait on");
+        let mut steps = Vec::new();
+        let stop = wait_with(
+            &mut child,
+            Duration::from_secs(10),
+            &AtomicBool::new(false),
+            |step| {
+                steps.push(step);
+                std::thread::sleep(step);
+            },
+        );
+        assert!(
+            matches!(stop, Stop::Exited(0)),
+            "the wait reports the child's own exit"
+        );
+        assert!(steps.len() >= 3, "{steps:?}");
+        assert_eq!(steps[0], Duration::from_millis(10));
+        assert_eq!(steps[1], Duration::from_millis(25));
+        for step in &steps[2..] {
+            assert_eq!(*step, Duration::from_millis(50));
+        }
     }
 
     #[test]

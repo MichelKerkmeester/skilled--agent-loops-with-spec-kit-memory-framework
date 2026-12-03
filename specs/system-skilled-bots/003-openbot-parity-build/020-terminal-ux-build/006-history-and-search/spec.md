@@ -75,10 +75,12 @@ Captured on 2026-12-02 at `31e19203852`, from the repository root, with `P=specs
 ```text
 $ rg -c 'fn tx_(05|12|16|18|22|25)_' $CR/tests
 (exit 1)
-$ rg -n 'PgDn' $CR/src/view/panes.rs
-1539:        "  \u{2193} {} \u{b7} PgDn",
-1545:    let short = format!("  \u{2193} {n} newer \u{b7} PgDn");
+$ rg -n 'PgDn' $CR/src/components/scroll_marker.rs
+30:        "  {down} {} {separator} PgDn",
+36:    let short = format!("  {down} {n} newer {separator} PgDn");
 ```
+
+Re-pointed after 020.010 cut 1, which moved `src/theme.rs` and `src/view/` into `src/style/`, `src/layout/`, `src/components/` and `src/screens/`: the check that read a moved path reads its new home and was re-run at `c705341a768`.
 
 No `tx_` test exists at `31e19203852`, so every row's check fails today, and the only newer-messages hint the transcript draws names `PgDn`.
 <!-- /ANCHOR:measured-behavior -->

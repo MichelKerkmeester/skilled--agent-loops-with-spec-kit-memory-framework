@@ -15,7 +15,9 @@ version: 1.0.0.0
 
 `src/` holds every module of the `bots-ui` binary. `lib.rs` parses argv and opens the terminal, `app.rs` runs the loop that draws a frame and reduces the next message and `state.rs` owns the screen state and the reducer that turns a message into an effect. The folder reads the bots CLI's JSON verbs and writes one answer, so it opens no state file of its own.
 
-The modules split along one axis: what a module is allowed to touch. `cli.rs` is the only module that starts a child process, `terminal.rs` is the only one that changes a terminal mode, `keys.rs` is the only one that defines a key row and `view/` is the only one that renders a widget. Every other module passes data between those edges.
+The modules split along one axis: what a module is allowed to touch. `cli.rs` is the only module that starts a child process, `terminal.rs` is the only one that changes a terminal mode, `keys.rs` is the only one that defines a key row and only `components/` and `screens/` draw a cell. Every other module passes data between those edges.
+
+Five folders hold the screen's own layers. `text/` holds the pure string functions, `style/` decides every colour, glyph and size, `layout/` measures the rectangles and rows, `components/` builds one visual part per file and `screens/` puts the parts where they stand.
 
 ---
 
@@ -28,23 +30,23 @@ The modules split along one axis: what a module is allowed to touch. `cli.rs` is
                      lib.rs  parse_args, run
                         |  Args, Options
                         v
-   event.rs  ------->  app.rs  app::run  ------->  view/  draw
+   event.rs  ------->  app.rs  app::run  ------->  screens/  draw
    TerminalEvents       |                             |
    Msg                  |  Msg                        v
-                        v                        theme.rs  Theme
+                        v                        style/  Theme, Look
                      state.rs  update
                         |  Effect
                         v
                      data.rs  Worker, ChatWorker
                         |  Job
                         v
-                     cli.rs  read, answer, chat_send
+                     cli.rs  read, read_refresh, answer, chat_send
                         |  stdout
                         v
                      model.rs  payload types
 ```
 
-The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs` and `view/` import its types, and `state.rs` imports `keys.rs`, `model.rs`, `theme.rs` and `view/`. The reducer needs the prompt's list layout from `view/overlay.rs` (`ListLayout` and `layout`) to tell whether a picked row is in full view and to page the list, so `state.rs` and `view/` import each other.
+The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, a merged refresh, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `screens::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs`, `layout/`, `components/` and `screens/` import its types, and `state.rs` imports `keys.rs`, `model.rs`, `layout::overlay` and `style::metrics`. The reducer needs the prompt's list layout from `layout/overlay.rs` (`ListLayout` and `layout`) to tell whether a picked row is in full view and to page the list, and `overlay.rs` calls `state::wrap`, so `state.rs` and `layout/` import each other.
 
 ---
 
@@ -62,8 +64,11 @@ src/
 ├── model.rs        # the payload shapes and the chat transcript
 ├── state.rs        # the screen state, the message set and the reducer
 ├── terminal.rs     # the terminal guard and the signal handler
-├── theme.rs        # the two palettes and the glyph table
-└── view/           # the frame drawing modules
+├── text/           # the pure string functions
+├── style/          # the style sheet, its resolver, the theme and the sizes
+├── layout/         # the bands, the rectangles and the measured rows
+├── components/     # the visual parts of the screen, one part per file
+└── screens/        # what stands where and the order the frame draws in
 ```
 
 ---
@@ -75,16 +80,22 @@ src/
 | `main.rs` | Passes argv in and the exit code out. | `main` |
 | `lib.rs` | The argument parser, the version line and the run entry. | `CONTRACT`, `Args`, `Options`, `version_line`, `parse_args`, `run`, `main_with` |
 | `app.rs` | The loop that draws a frame and reads the next message. | `App`, `App::new`, `App::sender`, `App::handle`, `App::settle`, `App::draw`, `run` |
-| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `OverlayView`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `ListRow`, `update`, `on_key`, `apply`, `refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond`, `list_rows`, `row_label`, `wrap` |
+| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Effect::FetchRefresh`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `OverlayView`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `ListRow`, `update`, `on_key`, `apply`, `refresh`, `merge_refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond`, `list_rows`, `row_label`, `wrap` |
 | `keys.rs` | The key table, its contexts and the label each row draws. | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `Action`, `Action::PickRow`, `Cond`, `SHELL_ROWS`, `LIST_ROWS`, `OVERLAY_ROWS`, `CHAT_ROWS`, `rows`, `resolve`, `row_holds`, `palette_filtered`, `palette_action` |
-| `theme.rs` | The System and Mono palettes and the glyph table. | `Theme`, `Colors`, `SYSTEM`, `MONO`, `Glyph`, `GLYPHS`, `marker`, `state_color`, `printable` |
 | `model.rs` | The payload shapes, the chat transcript and the conversation list. | `StatusPayload`, `StatusRow`, `ListenerRow`, `ActivityPayload`, `ActivityGroup`, `ActivityRow`, `InboxPayload`, `InboxItem`, `Grant`, `RoutinesPayload`, `Routine`, `Start`, `Transcript`, `ConversationList`, `ConversationSummary`, `Message`, `Role`, `RunState`, `ItemState`, `parse_utc` |
-| `cli.rs` | Runs the bots verbs as child processes, the chat calls and the verb writes included. | `Program`, `Program::verb_argv`, `Program::chat_transcript_in_argv`, `Program::chat_list_argv`, `Program::chat_send_in_argv`, `verb`, `read`, `chat_transcript`, `chat_transcript_in`, `chat_list`, `answer`, `send_verb`, `send_verb_unbounded`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `first_line`, `refusal_name` |
-| `data.rs` | The worker thread that runs every read and the two writes, and the chat worker that runs each send. | `Job`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
+| `cli.rs` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included. | `Program`, `Program::verb_argv`, `Program::chat_transcript_in_argv`, `Program::chat_list_argv`, `Program::chat_send_in_argv`, `verb`, `read`, `read_refresh`, `chat_transcript`, `chat_transcript_in`, `chat_list`, `answer`, `send_verb`, `send_verb_unbounded`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `first_line`, `refusal_name` |
+| `data.rs` | The worker thread that runs every read, the merged refresh and the two writes, and the chat worker that runs each send. | `Job`, `Job::FetchRefresh`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
 | `event.rs` | The terminal events and the clock. | `EventSource`, `Clock`, `SystemClock`, `TerminalEvents`, `ScriptedEvents`, `map_key`, `map_event`, `signal_message` |
 | `terminal.rs` | The terminal guard, the signal handling and the suspend. | `Mode`, `Modes`, `CrosstermModes`, `Guard`, `suspend`, `install_signal_handler`, `take_signal` |
+| `text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms. | `printable`, `strip_hidden`, `clip`, `pad`, `count`, `tail`, `head_within`, `tail_within`, `age::span`, `age::age_label`, `age::stale_label`, `age::instant`, `age::age`, `age::clock` |
+| `style/` | The style sheet, its types and resolver, the theme, the sizes and the ASCII table. | `SHEET`, `Sheet`, `Inks`, `Roles`, `Glyphs`, `Spacing`, `Borders`, `Colour`, `Ink`, `Role`, `Glyph`, `Look`, `Tier`, `BorderKind`, `idx`, `hex`, `role`, `glyph`, `Theme`, `Colors`, `MIN_COLS`, `MIN_ROWS`, `CHROME_ROWS`, `WIDE`, `DETAIL_WIDTH`, `PROMPT_MAX_ROWS`, `ascii_symbol` |
+| `layout/` | The bands, a pane's geometry, the answer panel's rows and the palette's fit. | `Bands`, `bands`, `body_rect`, `Geometry`, `geometry`, `ListLayout`, `layout`, `content`, `overlay_rect`, `palette_rect`, `palette_window`, `confirm_fit` |
+| `components/` | The 29 visual parts of the screen, one part per file. | `clip_spans` and one draw or line builder per part, such as `header::draw_header`, `activity_row::activity_row_line` and `overlay_panel::draw` |
+| `screens/` | The band split, the draw order, the ASCII pass and the four pane screens. | `draw`, `draw_shell`, `ascii_pass`, `body::draw`, `activity::activity_pane`, `inbox::inbox_pane`, `routines::routines_pane`, `chat::chat_pane` |
 
-`view/` holds the frame drawing modules: `mod.rs` splits the frame into bands and draws the shell, the command menu and the help panel, `banner.rs` counts the items waiting on an answer, `header.rs` draws the title and its age, `tabs.rs` draws the tab bar, `panes.rs` draws the four pane bodies, `footer.rs` draws the key line and the status row and `overlay.rs` draws the decision and choice panel.
+`style/` holds the sheet the frame draws with. `sheet.rs` holds one line per ink, role, glyph, border and column width, `look.rs` holds the types behind those lines and the resolver, `mod.rs` holds the theme, `metrics.rs` holds the sizes the key logic reads beside the frame and `ascii.rs` maps a drawn symbol to its ASCII stand-in. [`style/README.md`](style/README.md) is the guide to changing a look.
+
+`components/` holds the parts, from the header row to the answer panel. `screens/` holds the frame: `mod.rs` splits the bands and fixes the draw order, `body.rs` picks the active tab's pane and the four pane files build the Activity, Inbox, Routines and Chat bodies.
 
 ---
 
@@ -95,12 +106,17 @@ src/
 | Child processes | Only `cli.rs` builds a `Command` and spawns a child. `data.rs` asks it for a call and never starts one itself. |
 | Terminal modes | Only `terminal.rs` turns raw mode, the alternate screen, bracketed paste and the hidden cursor on and off, and only it installs the signal handler. |
 | Terminal events | Only `event.rs` polls and reads crossterm events and reads the terminal size. |
-| Key table | Only `keys.rs` defines a `Row`. `state.rs` resolves a press through `keys::resolve`, and `view/footer.rs` and `view/banner.rs` read the same table for their labels. |
+| Key table | Only `keys.rs` defines a `Row`. `state.rs` resolves a press through `keys::resolve`, and `components/footer_keys.rs` and `components/banner.rs` read the same table for their labels. |
 | Payload shapes | Only `model.rs` derives `Deserialize` for a payload struct. `state.rs` derives it on the `ItemId` and `BotId` newtypes those payloads carry. |
-| Drawing | Only `view/` renders a widget. `app.rs` owns the `Terminal` and calls `view::draw` once per frame. |
+| Drawing | Only `screens/` decides what draws and in what order. `app.rs` owns the `Terminal` and calls `screens::draw` once per frame, and a component draws only into the area a screen hands it. |
+| Style | Only `style/` names a colour, a weight, a border or a glyph. A file that draws takes a `Look`, which resolves a role and a glyph from the sheet, so no colour or glyph is spelled at the drawing site. |
+| Measurement | Only `layout/` measures. A component asks for a rectangle or a line list and draws into it. |
+| Import direction | `components/` never names `screens/`, and a screen names the parts it draws. `text/` names `model` and `state` only, and `layout/` takes only `style::metrics` from `style/`. `tests/architecture.rs` holds these rows in its import table and fails on a new edge. |
 | Threads | `app.rs` starts the input thread. `data.rs` starts the read worker and the chat worker. `cli.rs` starts a stderr reader thread per write child, so the call returns while the child still runs and the child's first stderr line is kept. |
 
-The loop thread never starts a process and never blocks on one. A read, a write and a chat send each leave through a worker, and a reply comes back as a `Msg` on the same channel the input thread uses.
+The loop thread never starts a process and never blocks on one. A read, a write and a chat send each leave through a worker, and a reply comes back as a `Msg` on the same channel the input thread uses. A poll that owes the inbox and a surface beside it leaves as one `Job::FetchRefresh`, so one child answers them all, while the chat read keeps its own child beside it. The reducer waits 5 seconds before the next poll while something changes and 10 once a poll found nothing new.
+
+`tests/architecture.rs` holds both rules. It reads every file under `src/`, cuts each one at its first test-only module and drops the comments, then scans the code. The import scanner compares every `crate::` name against a table of the crate modules each folder may name, and the look scanner fails on a colour, a weight, a border, a glyph or a non-ASCII byte in a file under `components/` or `screens/`. Both debt lists are empty today, so a new edge or a drawn literal fails the target.
 
 ---
 
@@ -121,5 +137,9 @@ The last command runs the unit tests inside `src/`. Expected result: the run pri
 ## 7. RELATED
 
 - [`../README.md`](../README.md) the crate: build, run, keys and exit codes
-- [`view/README.md`](view/README.md) the frame drawing modules
+- [`style/README.md`](style/README.md) the style sheet and the steps to change a look
+- [`text/README.md`](text/README.md) the pure string functions
+- [`layout/README.md`](layout/README.md) the bands, rectangles and measured rows
+- [`components/README.md`](components/README.md) the visual parts of the screen
+- [`screens/README.md`](screens/README.md) what stands where and the draw order
 - [`../tests/README.md`](../tests/README.md) the integration tests

@@ -11,11 +11,11 @@ use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
 use bots_tui::model::{parse_utc, InboxItem, InboxPayload, StatusPayload, Transcript};
+use bots_tui::screens;
 use bots_tui::state::{
     on_fetched, BotId, ChatMode, ChatSending, FailKind, Payload, Read, ReadError, Size, Source,
     State, StatusLine, Surface, Tab,
 };
-use bots_tui::view;
 use bots_tui::Options;
 
 /// The instant every fixture is written against.
@@ -246,7 +246,7 @@ pub fn draw_frame(state: &State, cols: u16, rows: u16) -> Vec<String> {
     let mut terminal =
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, state, &Options::default()))
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     (0..rows)

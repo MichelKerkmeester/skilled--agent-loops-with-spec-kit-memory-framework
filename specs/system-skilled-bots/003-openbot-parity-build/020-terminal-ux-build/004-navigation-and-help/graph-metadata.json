@@ -49,9 +49,6 @@
       "implementation-summary.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/mod.rs",
-      ".skilled/crates/bots-tui/src/view/tabs.rs",
       ".skilled/crates/bots-tui/src/terminal.rs",
       ".skilled/crates/bots-tui/src/event.rs",
       ".skilled/crates/bots-tui/src/lib.rs",
@@ -60,7 +57,10 @@
       ".skilled/crates/bots-tui/tests/pty_smoke.rs",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-      ".skilled/skills/system-skilled-bots/USER-GUIDE.md"
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/crates/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".github/workflows/bots-runtime.yml"
     ],
     "entities": [
       {
@@ -109,24 +109,6 @@
         "name": "state.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
-        "name": "mod.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
-        "source": "derived"
-      },
-      {
-        "name": "tabs.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/tabs.rs",
         "source": "derived"
       },
       {
@@ -184,6 +166,24 @@
         "source": "derived"
       },
       {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:35Z",
-    "last_save_at": "2026-12-03T05:39:56.425Z",
+    "last_save_at": "2026-12-03T12:13:55.565Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:a3b9e031e4902ee5b9c55ad9da0e2fdad018ae2148f94d516f44a9521ecef8a5",
+    "source_fingerprint": "sha256:715af47ff21a27e8a2b10929afc3e5462acd36be3d543ed1df47ca5c7e05da2f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "03ddcc2285c98032d5f6fa6a244b2634298a89bcedc3d3b2f2d2143655eb7696",
-      "plan.md": "2c416ec5beb57d94cee80c0c6b01d2c028caf02b6ac2a6e5b0c13f66f1a16d30",
-      "tasks.md": "80e89429ef2234213ef3af53217591d1456f0dadc595439e0264f799adc47f27",
+      "spec.md": "acbe8e01f076150ef18b9d3c6f6e8d874ce1ed65573f0b3c1db73bc3cd506582",
+      "plan.md": "a0c5027f71e5cbe2209350965333709c5867a2f16122a43464ab92a27d0d635a",
+      "tasks.md": "f117606c39bcb90aa6944ee3364eab9927e8c5bf933db1b9051e2e80c3e31ab0",
       "implementation-summary.md": "8772311e7337e933320d07384bdf907e4f014ae1db9898cdf944547e256e3d75"
     },
     "last_active_at": null

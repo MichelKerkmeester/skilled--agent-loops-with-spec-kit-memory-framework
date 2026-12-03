@@ -108,10 +108,10 @@ This child adds a capture harness and two sets of shots, so every file it create
 | `$CA/contact-sheet.html` | The after set's self-contained page | create | REQ-009, the REQ-006 check with `$CA` |
 | `$F/evidence/review.md` | The Fable review rows | create | REQ-010, `rg -c '\| fable \| medium \| pass \|$'` prints at least `2` and no row reads `fail` |
 | `.skilled/` | The product tree | none, read only (D2) | REQ-007, the commit check prints nothing |
-| `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` | The skill folder's capture set | replace with the after set in the closing change (D2, operator amendment) | T014, the PNG lists match |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` | The skill folder's capture set, desktop grids in `desktop/` and phone grids in `mobile/` | replace `desktop/emulated/`, `desktop/window/`, `index.md` and `contact-sheet.html` with the after set in the closing change (D2, operator amendment, ADR-001) | T014, the PNG lists match |
 
 Required inventories:
-- Same-class producers: the four drawing modules under `$CR/src/view/*.rs` and `$CR/src/app.rs`, which the inventory reads for its `Source` column, so `rg -n 'pub const MIN_COLS|pub const MIN_ROWS|^const WIDE|^const DETAIL_BAND' $CR/src/view` names the size constants the size rows cite.
+- Same-class producers: the drawing modules under `$CR/src/components/`, `$CR/src/screens/` and `$CR/src/layout/` and `$CR/src/app.rs`, which the inventory reads for its `Source` column, so `rg -n 'pub const MIN_COLS|pub const MIN_ROWS|pub const WIDE|pub const DETAIL_BAND' $CR/src/style/metrics.rs` names the size constants the size rows cite.
 - Consumers of changed symbols: none. Nothing reads the captures except the set's `index.md` and `contact-sheet.html`, and no crate file changes.
 - Matrix axes: the set, before or after, the size, 140x40, 100x30, 23x8 or the 24x8 tight layouts, the args, `-`, `--ascii` or `--mono`, the env, `-`, `NO_COLOR=1` or `TERM=dumb` and the method, emulated or window. The required rows are one per `yes` row of each set's table.
 - Algorithm invariant: one PNG per `yes` row, and a frame is saved only after its expected text shows and two reads match, or as soon as the text shows for a nosettle shot (D8).

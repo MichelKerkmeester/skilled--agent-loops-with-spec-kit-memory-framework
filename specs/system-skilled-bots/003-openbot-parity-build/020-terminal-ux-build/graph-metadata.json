@@ -12,7 +12,8 @@
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
-    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign"
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
   ],
   "manual": {
     "depends_on": [],
@@ -51,6 +52,9 @@
       ".skilled/crates/bots-tui/Cargo.toml",
       "009-visual-redesign/design/visual-spec.md",
       ".github/workflows/bots-runtime.yml",
+      "010-ui-architecture/design/ui-architecture.md",
+      "001-key-map-delta/design/key-map.md",
+      "001-key-map-delta/evidence/review.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
       ".skilled/crates/bots-tui/README.md",
@@ -62,10 +66,7 @@
       ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".skilled/crates/bots-tui/src/model.rs",
-      "009-visual-redesign/spec.md",
-      "008-screen-captures/inventory.md",
-      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
-      "001-key-map-delta/goal.md"
+      "009-visual-redesign/spec.md"
     ],
     "entities": [
       {
@@ -96,6 +97,24 @@
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "ui-architecture.md",
+        "kind": "doc",
+        "path": "010-ui-architecture/design/ui-architecture.md",
+        "source": "derived"
+      },
+      {
+        "name": "key-map.md",
+        "kind": "doc",
+        "path": "001-key-map-delta/design/key-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "001-key-map-delta/evidence/review.md",
         "source": "derived"
       },
       {
@@ -165,18 +184,6 @@
         "source": "derived"
       },
       {
-        "name": "inventory.md",
-        "kind": "doc",
-        "path": "008-screen-captures/inventory.md",
-        "source": "derived"
-      },
-      {
-        "name": "validate.sh",
-        "kind": "script",
-        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -205,27 +212,21 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Claude Code",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-03T05:49:00.238Z",
+    "last_save_at": "2026-12-03T12:13:37.937Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:6c6fb10c9124ef937390fc6f9f3f2b597f864c7dda0a5b6aa8d06a5154f6602d",
+    "source_fingerprint": "sha256:e8ff749b1d36e49cbcb2d0bd162d85d724d1bb6db3bf29745f3b501d2d7e9ee2",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "ea021d4e0d0e73edfef25bc942a1ad01cdb782deb83df7c4d4303dd0b375bd91"
+      "spec.md": "118079cfce7791b88c8643d7314c7cd74accd0101274903562e06e73e35c54af"
     },
     "last_active_at": null
   }

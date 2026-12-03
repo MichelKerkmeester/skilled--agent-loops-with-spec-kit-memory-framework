@@ -11,6 +11,10 @@
 # A chat list read prints chat-list.json, the two conversations of the hello bot,
 # newest first.
 #
+# An inbox read that carries --with answers the refresh document: the inbox part
+# first, then one part per named verb, each the answer that verb's own --json
+# call would give.
+#
 # Usage:
 #   bash bots [--fixture-log FILE] [--fixture-scenario NAME] VERB [ARGS...]
 #
@@ -18,13 +22,15 @@
 #   ok                answer normally, the default
 #   slow              sleep two seconds then answer normally
 #   run-slow          run sleeps three seconds then prints "bots: run done"
-#   hold-answer       answer logs how its stdout and stderr are open, sleeps two seconds, then answers
-#   slow-hold-answer  reads sleep two seconds first, answer as in hold-answer
+#   hold-answer       answer logs how its stdout and stderr are open, waits for release-answer, then answers
+#   slow-hold-answer  a read waits while hold-reads exists, answer as in hold-answer
 #   fail-VERB         exit 1 with "bots: index locked" for that one verb
 #   refuse-REASON     exit 4 with "bots: REASON" when the verb is answer
 #   verb-refuse-REASON  exit 4 with "bots: REASON" when the verb is run, pause, resume, enable or disable
 #   empty             the four read verbs print empty payloads
 #   warn              inbox prints its payload plus a did-not-read warning
+#   refresh-garbage   inbox --with prints "not json" instead of the document
+#   refresh-slow      only inbox --with sleeps two seconds, so a plain inbox read answers at once
 #   chat-empty        chat --transcript prints the empty transcript
 #   chat-refuse-REASON  chat --message exits 4 with "bots: REASON"
 #   chat-usage        chat --message exits 2 with an empty-message error
@@ -60,6 +66,22 @@ while [ "$#" -gt 0 ]; do
 done
 
 VERB="${1-}"
+
+# `--with` takes the argument after it, so that one is read here and never as a verb.
+WITH=""
+WITH_NEXT=0
+for ARG in "$@"; do
+  if [ "$WITH_NEXT" = "1" ]; then
+    WITH="$ARG"
+    WITH_NEXT=0
+    continue
+  fi
+  case "$ARG" in
+    --with)
+      WITH_NEXT=1
+      ;;
+  esac
+done
 
 # Record the call before anything can fail or stall, so a test still sees
 # what was asked for.
@@ -98,6 +120,13 @@ ok_answer() {
 }
 
 if [ "$SCENARIO" = "hold-answer" ] || [ "$SCENARIO" = "slow-hold-answer" ]; then
+  # The markers sit beside the log, so a test writes one file to hold a call and
+  # another to let it go. A call with no log has no folder to watch, so it answers
+  # at once.
+  HOLD_DIR=""
+  if [ -n "$LOG" ]; then
+    HOLD_DIR="$(dirname "$LOG")"
+  fi
   if [ "$VERB" = "answer" ]; then
     # Tested on the fd itself, never inside a command substitution, which would
     # make stdout a pipe of its own.
@@ -107,15 +136,28 @@ if [ "$SCENARIO" = "hold-answer" ] || [ "$SCENARIO" = "slow-hold-answer" ]; then
       printf 'fixture-fds stdout=%s stderr=%s\n' "$OUT_FD" "$ERR_FD" >> "$LOG"
       printf 'fixture-answer-started\n' >> "$LOG"
     fi
-    sleep 2
+    # The answer waits for the test to write release-answer, so a test that holds
+    # it open costs no fixed sleep. The bound stops a test that never writes it.
+    WAITED=0
+    while [ -n "$HOLD_DIR" ] && [ ! -e "$HOLD_DIR/release-answer" ] && [ "$WAITED" -lt 200 ]; do
+      sleep 0.05
+      WAITED=$((WAITED + 1))
+    done
     if [ -n "$LOG" ]; then
       printf 'fixture-answer-done\n' >> "$LOG"
     fi
     printf 'bots: answered\n'
     exit 0
   fi
-  if [ "$SCENARIO" = "slow-hold-answer" ]; then
-    sleep 2
+  # A read waits only while the test holds hold-reads, so the reads before it are
+  # answered at once. The bound stops a test that never removes it.
+  if [ "$SCENARIO" = "slow-hold-answer" ] && [ -n "$HOLD_DIR" ] && [ -e "$HOLD_DIR/hold-reads" ]; then
+    printf 'fixture-read-held\n' >> "$LOG"
+    HELD=0
+    while [ -e "$HOLD_DIR/hold-reads" ] && [ "$HELD" -lt 200 ]; do
+      sleep 0.05
+      HELD=$((HELD + 1))
+    done
   fi
   SCENARIO="ok"
 fi
@@ -125,9 +167,57 @@ if [ "$SCENARIO" = "slow" ]; then
   SCENARIO="ok"
 fi
 
+# Only the refresh call sleeps here, so a plain inbox read still answers at once.
+if [ "$SCENARIO" = "refresh-slow" ] && [ "$VERB" = "inbox" ] && [ -n "$WITH" ]; then
+  sleep 2
+fi
+
 # Only the run verb sleeps here, so every read and every other verb answers at once.
 if [ "$SCENARIO" = "run-slow" ] && [ "$VERB" = "run" ]; then
   sleep 3
+fi
+
+# One string as a JSON string body, so a payload's quotes and newlines survive
+# inside the document. awk escapes in one pass, where a shell substitution
+# grows with the square of the length on the bash macOS ships.
+json_escape() {
+  printf '%s' "$1" | LC_ALL=C awk 'BEGIN { ORS = "" } { gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\r/, "\\r"); if (NR > 1) print "\\n"; print }'
+}
+
+# An inbox read that names parts answers the refresh document. Each part runs
+# this script again without the log, so the call is logged once, by the line
+# every call writes first. A slow scenario has already slept, so the parts
+# answer at once, and fail-VERB, empty and warn pass through so a part keeps
+# its own behaviour.
+if [ "$VERB" = "inbox" ] && [ -n "$WITH" ]; then
+  if [ "$SCENARIO" = "refresh-garbage" ]; then
+    printf 'not json\n'
+    exit 0
+  fi
+  PART_SCENARIO="ok"
+  case "$SCENARIO" in
+    fail-*|empty|warn)
+      PART_SCENARIO="$SCENARIO"
+      ;;
+  esac
+  printf '{\n  "version": 1,\n  "parts": {\n'
+  PART_FIRST=1
+  for PART_NAME in inbox ${WITH//,/ }; do
+    PART_ERR_FILE="$(mktemp)"
+    PART_OUT="$(bash "${BASH_SOURCE[0]}" --fixture-scenario "$PART_SCENARIO" "$PART_NAME" --json 2>"$PART_ERR_FILE")"
+    PART_CODE=$?
+    PART_ERR="$(cat "$PART_ERR_FILE")"
+    rm -f "$PART_ERR_FILE"
+    if [ "$PART_FIRST" = "1" ]; then
+      PART_FIRST=0
+    else
+      printf ',\n'
+    fi
+    printf '    "%s": {\n      "code": %s,\n      "stdout": "%s",\n      "stderr": "%s"\n    }' \
+      "$PART_NAME" "$PART_CODE" "$(json_escape "$PART_OUT")" "$(json_escape "$PART_ERR")"
+  done
+  printf '\n  }\n}\n'
+  exit 0
 fi
 
 if [ "$SCENARIO" = "fail-$VERB" ]; then

@@ -1,0 +1,242 @@
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Text
+// ───────────────────────────────────────────────────────────────────
+
+//! Pure functions over strings: the sanitizers, the cut, the padding and the count.
+//! Nothing here draws a cell, so a module can reach a helper without reaching the frame.
+
+/// The age formatters.
+pub mod age;
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────
+
+use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+
+// ───────────────────────────────────────────────────────────────────
+// 2. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// Replaces every control character and every bidirectional override with a question mark.
+///
+/// Runtime text passes through here before it is drawn, so a payload cannot move the cursor
+/// or reorder a cell.
+pub fn printable(text: &str) -> String {
+    text.chars()
+        .map(|c| {
+            if c.is_control() || matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}') {
+                '?'
+            } else {
+                c
+            }
+        })
+        .collect()
+}
+
+/// Removes the characters a draft must not carry into a send, and counts what it removed.
+///
+/// A line feed is kept, so a multi-line draft still sends its lines. The zero-width joiner stays
+/// because emoji are joined with it.
+pub fn strip_hidden(text: &str) -> (String, usize) {
+    let mut kept = String::with_capacity(text.len());
+    let mut removed = 0;
+    for c in text.chars() {
+        let hidden = (c.is_control() && c != '\n')
+            || matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
+            || matches!(c, '\u{200b}' | '\u{200c}' | '\u{2060}' | '\u{feff}')
+            || matches!(c, '\u{e0000}'..='\u{e007f}');
+        if hidden {
+            removed += 1;
+        } else {
+            kept.push(c);
+        }
+    }
+    (kept, removed)
+}
+
+/// Cuts text to a display width, marking the cut with the ellipsis the caller draws.
+///
+/// The walk stops at the first character that does not fit, so a double-width character is
+/// never split across two cells and a combining mark is dropped with the base it modifies.
+pub fn clip(text: &str, width: usize, ellipsis: &str) -> String {
+    if UnicodeWidthStr::width(text) <= width {
+        return text.to_string();
+    }
+    let ellipsis_width = UnicodeWidthStr::width(ellipsis);
+    if width < ellipsis_width {
+        return ellipsis.chars().take(width).collect();
+    }
+    let budget = width - ellipsis_width;
+    let mut drawn = String::new();
+    let mut used: usize = 0;
+    for c in text.chars() {
+        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+        if used.saturating_add(step) > budget {
+            break;
+        }
+        drawn.push(c);
+        used += step;
+    }
+    drawn.push_str(ellipsis);
+    drawn
+}
+
+/// Pads text with spaces to a display width, always adding at least one.
+pub fn pad(text: &str, width: usize) -> String {
+    let mut out = String::from(text);
+    let fill = width.saturating_sub(UnicodeWidthStr::width(text)).max(1);
+    out.push_str(&" ".repeat(fill));
+    out
+}
+
+/// A count with its singular or plural noun.
+pub fn count(n: usize, one: &str, many: &str) -> String {
+    if n == 1 {
+        format!("1 {one}")
+    } else {
+        format!("{n} {many}")
+    }
+}
+
+/// The tail of a text that fits a display width, so the newest typed character stays on screen.
+pub fn tail(text: &str, width: usize) -> String {
+    let mut used = 0usize;
+    let mut kept: Vec<char> = Vec::new();
+    for c in text.chars().rev() {
+        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+        if used.saturating_add(step) > width {
+            break;
+        }
+        used += step;
+        kept.push(c);
+    }
+    kept.iter().rev().collect()
+}
+
+/// The head of a line that fits a display width, so the text after the caret stops at the edge.
+pub fn head_within(text: &str, width: usize) -> String {
+    let mut kept = String::new();
+    let mut used: usize = 0;
+    for c in text.chars() {
+        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+        if used.saturating_add(step) > width {
+            break;
+        }
+        kept.push(c);
+        used += step;
+    }
+    kept
+}
+
+/// The tail of a line that fits a display width, so the end of a long line stays in view.
+pub fn tail_within(text: &str, width: usize) -> String {
+    if UnicodeWidthStr::width(text) <= width {
+        return text.to_string();
+    }
+    let mut kept: Vec<char> = Vec::new();
+    let mut used: usize = 0;
+    for c in text.chars().rev() {
+        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+        if used.saturating_add(step) > width {
+            break;
+        }
+        used += step;
+        kept.push(c);
+    }
+    kept.iter().rev().collect()
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Control characters and bidirectional overrides become question marks, the rest stays.
+    #[test]
+    fn printable_replaces_control_characters() {
+        assert_eq!(printable("bots: bad\u{1b}[2Jvalue"), "bots: bad?[2Jvalue");
+        assert_eq!(printable("a\nb\rc\td"), "a?b?c?d");
+        assert_eq!(printable("x\u{202e}y\u{2066}z"), "x?y?z");
+        assert_eq!(printable("caf\u{e9} \u{2713}"), "caf\u{e9} \u{2713}");
+    }
+
+    /// A draft loses the hidden characters and keeps the line feed and the zero-width joiner.
+    #[test]
+    fn strip_hidden_removes_the_hidden_characters() {
+        assert_eq!(strip_hidden("hi\u{200b}there"), ("hithere".to_string(), 1));
+        assert_eq!(
+            strip_hidden("a\u{200c}b\u{2060}c\u{feff}d"),
+            ("abcd".to_string(), 3)
+        );
+        assert_eq!(strip_hidden("x\u{202e}y\u{2066}z"), ("xyz".to_string(), 2));
+        assert_eq!(
+            strip_hidden("t\u{e0001}u\u{e007f}v"),
+            ("tuv".to_string(), 2)
+        );
+        assert_eq!(strip_hidden("a\u{1}b\tc\rd"), ("abcd".to_string(), 3));
+        assert_eq!(strip_hidden("one\ntwo"), ("one\ntwo".to_string(), 0));
+        assert_eq!(strip_hidden("a\u{200d}b"), ("a\u{200d}b".to_string(), 0));
+        assert_eq!(strip_hidden(""), (String::new(), 0));
+    }
+
+    /// A clipped string keeps its text when it fits and never draws wider than its width.
+    #[test]
+    fn clips_by_display_width() {
+        let ellipsis = "\u{2026}";
+        let dots = "...";
+        assert_eq!(clip("hello", 5, ellipsis), "hello");
+        assert_eq!(clip("hello", 9, dots), "hello");
+
+        assert_eq!(clip("hello world", 8, ellipsis), "hello w\u{2026}");
+        assert_eq!(clip("hello world", 8, dots), "hello...");
+
+        // A double-width character is dropped whole rather than split across two cells.
+        assert_eq!(
+            clip(
+                "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
+                7,
+                ellipsis
+            ),
+            "\u{65e5}\u{672c}\u{8a9e}\u{2026}"
+        );
+        assert_eq!(
+            clip(
+                "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
+                6,
+                ellipsis
+            ),
+            "\u{65e5}\u{672c}\u{2026}"
+        );
+        assert_eq!(clip("ab\u{1f680}cd", 4, ellipsis), "ab\u{2026}");
+
+        // A combining mark stays with the base character it modifies.
+        assert_eq!(
+            clip("e\u{301}e\u{301}e\u{301}xyz", 3, ellipsis),
+            "e\u{301}e\u{301}\u{2026}"
+        );
+
+        assert_eq!(clip("hello", 0, ellipsis), "");
+        assert_eq!(clip("hello world", 2, dots), "..");
+
+        for width in 0..=12 {
+            for text in [
+                "hello world",
+                "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
+                "ab\u{1f680}cd",
+                "e\u{301}e\u{301}e\u{301}xyz",
+            ] {
+                for end in [ellipsis, dots] {
+                    let drawn = clip(text, width, end);
+                    assert!(
+                        UnicodeWidthStr::width(drawn.as_str()) <= width,
+                        "{text:?} at {width} with {end:?} drew {drawn:?}"
+                    );
+                }
+            }
+        }
+    }
+}

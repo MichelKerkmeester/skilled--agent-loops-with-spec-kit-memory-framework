@@ -8,18 +8,20 @@
 use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
+// The resize line's module, under the name the resize cases read it by.
+use bots_tui::components::too_small as view;
 use bots_tui::keys::{self, Action, Cond, Context, FooterLine, Key, KeyMatch, Row, When};
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, ListenerRow, Routine,
     RunState, StatusPayload, StatusRow,
 };
+use bots_tui::screens;
 use bots_tui::state::{
     on_fetched, update, BotId, ChatMode, ChatSending, Command, Effect, FailKind, Help, ItemId, Msg,
     Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
     Surface, Tab, Verb,
 };
-use bots_tui::theme::Theme;
-use bots_tui::view;
+use bots_tui::style::Theme;
 use bots_tui::Options;
 
 /// The instant a test names, parsed so a bad literal fails loudly.
@@ -72,7 +74,7 @@ fn draw(state: &State, cols: u16, rows: u16) -> Vec<String> {
     let mut terminal =
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, state, &Options::default()))
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     (0..rows)
@@ -88,7 +90,7 @@ fn drawn_buffer(state: &State, cols: u16, rows: u16) -> ratatui::buffer::Buffer 
     let mut terminal =
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, state, &Options::default()))
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
         .expect("the frame draws");
     terminal.backend().buffer().clone()
 }
@@ -483,10 +485,10 @@ fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
     state.chat_view.bot = Some(BotId("hello".to_string()));
     assert_eq!(state.chat_view.mode, ChatMode::Main);
 
-    let narrow = bots_tui::view::footer::key_line(&state, FooterLine::Two, 30);
+    let narrow = bots_tui::components::footer_keys::key_line(&state, FooterLine::Two, 30);
     assert!(narrow.contains("Ctrl+D exit"), "at 30 columns: {narrow:?}");
     assert_eq!(
-        bots_tui::view::footer::key_line(&state, FooterLine::Two, 40),
+        bots_tui::components::footer_keys::key_line(&state, FooterLine::Two, 40),
         "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit"
     );
 
@@ -1293,19 +1295,18 @@ fn ui_23_the_palette_blanks_the_body_beside_it() {
 /// Refreshing reads the visible tab now instead of waiting for the next poll.
 #[test]
 fn io_25_refresh_reads_the_visible_tab_now() {
+    let reads = |effects: &[Effect], wanted: Surface| {
+        effects.iter().any(|effect| match effect {
+            Effect::Fetch { surface, .. } => *surface == wanted,
+            Effect::FetchRefresh { reads } => reads.iter().any(|(surface, _)| *surface == wanted),
+            _ => false,
+        })
+    };
+
     let mut state = shell(80, 24);
     state.next_poll_at = state.now + 60_000;
     let effects = press(&mut state, Key::Char('r'));
-    assert!(
-        effects.iter().any(|effect| matches!(
-            effect,
-            Effect::Fetch {
-                surface: Surface::Activity,
-                ..
-            }
-        )),
-        "{effects:?}"
-    );
+    assert!(reads(&effects, Surface::Activity), "{effects:?}");
 
     let mut inbox = State {
         active_tab: Tab::Inbox,
@@ -1313,16 +1314,7 @@ fn io_25_refresh_reads_the_visible_tab_now() {
     };
     inbox.next_poll_at = inbox.now + 60_000;
     let effects = press(&mut inbox, Key::Char('r'));
-    assert!(
-        effects.iter().any(|effect| matches!(
-            effect,
-            Effect::Fetch {
-                surface: Surface::Inbox,
-                ..
-            }
-        )),
-        "{effects:?}"
-    );
+    assert!(reads(&effects, Surface::Inbox), "{effects:?}");
 }
 
 /// Enter on a needs-you activity row opens that bot's inbox item.

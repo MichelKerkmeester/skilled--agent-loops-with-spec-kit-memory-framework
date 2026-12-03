@@ -1085,8 +1085,11 @@ struct HeldScreen {
 /// holder thread are all set up here, so a test only waits for a frame and then hangs up.
 ///
 /// `stderr_on_terminal` puts stderr on the pseudo-terminal too, so a case can prove nothing
-/// written on the way out panics on the hung-up terminal.
-fn start_held_screen(dir: &Path, stderr_on_terminal: bool) -> HeldScreen {
+/// written on the way out panics on the hung-up terminal. `own_session` gives the child a session
+/// of its own with the slave as its controlling terminal, so the kernel sends the hang-up signal
+/// itself. A child left in the test's own session takes no signal from the hang-up, so only the
+/// screen's own watch on its input can end it.
+fn start_held_screen(dir: &Path, stderr_on_terminal: bool, own_session: bool) -> HeldScreen {
     let tree = dir.join("tree");
     let repo = dir.join("repo");
     std::fs::create_dir_all(&repo).expect("the repo folder is created");
@@ -1119,18 +1122,20 @@ fn start_held_screen(dir: &Path, stderr_on_terminal: bool) -> HeldScreen {
     } else {
         command.stderr(Stdio::null());
     }
-    // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
-    // two async-signal-safe calls that give the child the slave as its controlling terminal.
-    unsafe {
-        command.pre_exec(|| {
-            if libc::setsid() < 0 {
-                return Err(std::io::Error::last_os_error());
-            }
-            if libc::ioctl(0, libc::TIOCSCTTY as _, 0) < 0 {
-                return Err(std::io::Error::last_os_error());
-            }
-            Ok(())
-        });
+    if own_session {
+        // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
+        // two async-signal-safe calls that give the child the slave as its controlling terminal.
+        unsafe {
+            command.pre_exec(|| {
+                if libc::setsid() < 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
+                if libc::ioctl(0, libc::TIOCSCTTY as _, 0) < 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
+                Ok(())
+            });
+        }
     }
     let child = command.spawn().expect("the screen starts");
     let running = Running { child };
@@ -1239,7 +1244,7 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let mut held = start_held_screen(&dir, false);
+    let mut held = start_held_screen(&dir, false, true);
 
     // The banner's count comes from the inbox read, so the first frame has landed.
     wait_screen(&held.output, "pending approval", Duration::from_secs(15));
@@ -1274,7 +1279,7 @@ fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let mut held = start_held_screen(&dir, false);
+    let mut held = start_held_screen(&dir, false, true);
 
     // The banner's count comes from the inbox read, so the first frame has landed.
     wait_screen(&held.output, "pending approval", Duration::from_secs(15));
@@ -1315,7 +1320,7 @@ fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
     }
     std::fs::create_dir_all(&dir).expect("the temp folder is created");
 
-    let mut held = start_held_screen(&dir, true);
+    let mut held = start_held_screen(&dir, true, true);
 
     // The banner's count comes from the inbox read, so the first frame has landed.
     wait_screen(&held.output, "pending approval", Duration::from_secs(15));
@@ -1336,6 +1341,42 @@ fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
         status.code(),
         Some(128 + libc::SIGHUP),
         "the screen quits through the hang-up signal, not through a panic on the dead terminal"
+    );
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves a closed terminal ends the screen with the hang-up code even when the kernel sends no
+/// signal, because the child keeps the test's own session and only the screen's own watch sees it.
+#[test]
+fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-closed-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut held = start_held_screen(&dir, false, false);
+
+    // The banner's count comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+
+    // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
+    // terminal.
+    std::thread::sleep(Duration::from_secs(1));
+
+    // The holder owned the only copy of the master, so ending it closes the master and the
+    // terminal hangs up with no signal, because the child never left the test's own session.
+    held.stop.store(true, Ordering::SeqCst);
+    held.holder.join().expect("the holder thread ends");
+
+    let Some(status) = wait_exit(&mut held.running, HANGUP_LIMIT) else {
+        kill_and_fail(&mut held.running, "its terminal closed without a signal")
+    };
+    assert_eq!(
+        status.code(),
+        Some(128 + libc::SIGHUP),
+        "the screen quits through its own hang-up watch"
     );
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");

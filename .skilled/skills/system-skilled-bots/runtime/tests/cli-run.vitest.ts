@@ -28,10 +28,10 @@ import { writeRunRecord } from '../lib/run-record.js';
 import { EXIT_CODES, newRunId, runBot } from '../lib/runner.js';
 import { proposalFile } from '../lib/skill-proposal.js';
 import { recordScheduledFire } from '../lib/slot-accounting.js';
-import { identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, slotSnapshotFile } from '../lib/state-root.js';
+import { drainBackoffFile, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, slotSnapshotFile, writeStateFile } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
-import { botWorld, BOTS_CLI, filesUnder, IDENTITY, runCli, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
+import { approveBots, botWorld, BOTS_CLI, filesUnder, IDENTITY, runCli, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
 import { writeRecord } from './status-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
@@ -1682,5 +1682,101 @@ describe('IO-09 empty states teach', () => {
     const empty = lines.indexOf('no bots and no open needs-you items');
     expect(empty).toBeGreaterThanOrEqual(0);
     expect(lines[empty + 1]).toBe('A bot appears here once it has run or its schedule is installed.');
+  }, 60_000);
+});
+
+describe('PF-08 an empty plain drain', () => {
+  it('exits 0 with nothing to say and leaves the queue folders made', () => {
+    const world = botWorld();
+
+    const run = runCli(world, ['drain']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe('');
+    expect(run.stderr).toBe('');
+    expect(existsSync(queueOf(world).inbox)).toBe(true);
+    expect(existsSync(queueOf(world).claimed)).toBe(true);
+  }, 60_000);
+
+  it('still prints the line of a queued request', () => {
+    const world = botWorld();
+    approveBots(world);
+    const sent = runCli(world, ['enqueue', 'manual-ok', '--source', 'manual', '--event-id', '1']);
+    expect(sent.status).toBe(0);
+    const requestId = /rq-[0-9a-f]{32}/.exec(sent.stdout)?.[0] as string;
+
+    const run = runCli(world, ['drain']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe(`${requestId} ran\n`);
+  }, 120_000);
+
+  it('drains a queued request with a back-off stamp in the future', () => {
+    const world = botWorld();
+    approveBots(world);
+    const sent = runCli(world, ['enqueue', 'manual-ok', '--source', 'manual', '--event-id', '2']);
+    expect(sent.status).toBe(0);
+    const requestId = /rq-[0-9a-f]{32}/.exec(sent.stdout)?.[0] as string;
+    writeStateFile(drainBackoffFile(world.stateRoot, IDENTITY), { failures: 1, until: new Date(Date.now() + 3_600_000).toISOString(), reason: 'x' });
+
+    const run = runCli(world, ['drain']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe(`${requestId} ran\n`);
+  }, 120_000);
+});
+
+// ───────────────────────────────────────────────────────────────────
+// ONE CALL ANSWERS SEVERAL READS
+// ───────────────────────────────────────────────────────────────────
+//
+// The screen draws its panes from one spawn rather than one per pane, so the
+// refresh form answers the inbox and each named read in one process. Every
+// part is the bytes its own verb prints, so a pane reads the same either way.
+
+describe('PF-06 one call answers several reads', () => {
+  it('answers the inbox and each named read from one process', async () => {
+    const world = botWorld();
+    writeItem(world, 'digest');
+    const completed = await runBot(world.input('manual-ok', { actor: 'ada' }));
+    expect(completed.kind).toBe('completed');
+
+    const refresh = runCli(world, ['inbox', '--json', '--with', 'status,activity,routines']);
+    expect(refresh.status).toBe(0);
+    const payload = JSON.parse(refresh.stdout) as { version: number; parts: Record<string, { code: number; stdout: string; stderr: string }> };
+    expect(payload.version).toBe(1);
+    expect(Object.keys(payload.parts)).toEqual(['inbox', 'status', 'activity', 'routines']);
+    for (const name of ['inbox', 'status', 'activity', 'routines']) {
+      const own = runCli(world, [name, '--json']);
+      expect(own.status, name).toBe(0);
+      expect(payload.parts[name], name).toEqual({ code: own.status, stdout: own.stdout, stderr: own.stderr });
+    }
+  }, 120_000);
+
+  it('refuses a --with it cannot answer', () => {
+    const world = botWorld();
+    const cases: Array<[string[], string]> = [
+      [['inbox', '--with', 'status'], 'bots: --with needs --json'],
+      [['inbox', '--json', '--all', '--with', 'status'], 'bots: --with takes no --all'],
+      [['inbox', '--json', '--with', ''], 'bots: --with needs at least one name'],
+      [['inbox', '--json', '--with', 'status,'], 'bots: --with needs at least one name'],
+      [['inbox', '--json', '--with', 'status,runs'], 'bots: --with names status, activity or routines: runs'],
+      [['inbox', '--json', '--with', 'status,status'], 'bots: --with names each part once: status'],
+    ];
+    for (const [args, line] of cases) {
+      const refused = runCli(world, args);
+      expect(refused.status, args.join(' ')).toBe(2);
+      expect(firstLine(refused.stderr), args.join(' ')).toBe(line);
+    }
+  }, 60_000);
+
+  it('stays open inside a bot run', () => {
+    const world = botWorld();
+    const child = { ...world, env: { ...world.env, SKILLED_BOT_RUN_ID: 'r1' } };
+
+    const run = runCli(child, ['inbox', '--json', '--with', 'status']);
+    expect(run.status).toBe(0);
+    expect(run.stderr).not.toContain('child-write-refused');
+    const payload = JSON.parse(run.stdout) as { version: number; parts: Record<string, { code: number }> };
+    expect(Object.keys(payload.parts)).toEqual(['inbox', 'status']);
+    expect(payload.parts.inbox.code).toBe(0);
+    expect(payload.parts.status.code).toBe(0);
   }, 60_000);
 });

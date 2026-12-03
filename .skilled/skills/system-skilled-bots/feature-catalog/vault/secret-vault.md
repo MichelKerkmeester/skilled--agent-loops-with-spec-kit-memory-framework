@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots secret"
   - "store a bot secret"
   - "redact a secret from run output"
-version: 1.0.0.0
+version: 1.0.2.0
 ---
 
 # Secret vault (bots secret set, list, forget)

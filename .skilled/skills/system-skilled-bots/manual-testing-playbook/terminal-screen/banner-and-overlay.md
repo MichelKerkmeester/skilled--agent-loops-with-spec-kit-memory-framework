@@ -1,7 +1,7 @@
 ---
 title: "BOT-045 -- Every bound key is drawn in the frame that binds it"
 description: "This scenario proves that the footer names `Alt+1..4`, `[` `]`, `/` and `Ctrl+D`, that the inbox footer names `Enter open`, that both overlays name `↑↓`, `Enter`, `1-9`, `t`, `n` and `Esc` and the decision overlay adds `y`, with `n deny` drawn before any approve key, and that the tab bar holds the four tabs."
-version: 1.0.5.0
+version: 1.0.6.0
 ---
 
 # BOT-045 -- Every bound key is drawn in the frame that binds it
@@ -63,7 +63,7 @@ rg -o 'Enter open|↑↓ move|Enter pick|t type|n deny|y approve once|1-9 pick|E
 diff "$W/overlay.txt" "$W/overlay-seen.txt"; echo "exit=$?"
 rg -n 'label: "n deny"|label: "y approve once"' "$REPO_ROOT/.skilled/crates/bots-tui/src/keys.rs"; echo "exit=$?"
 # 5. Turn 5: read the tab labels in the tab bar.
-rg -n '\(Tab::(Activity|Inbox|Routines|Chat), "' "$REPO_ROOT/.skilled/crates/bots-tui/src/view/tabs.rs"; echo "exit=$?"
+rg -n '\(Tab::(Activity|Inbox|Routines|Chat), "' "$REPO_ROOT/.skilled/crates/bots-tui/src/components/tab_bar.rs"; echo "exit=$?"
 # Last. Remove the throwaway world.
 rm -rf "$W"
 ```

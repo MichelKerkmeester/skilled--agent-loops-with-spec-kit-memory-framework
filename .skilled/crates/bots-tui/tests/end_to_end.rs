@@ -49,6 +49,13 @@ fn scripted_loop_draws_frame_one() {
         }
 
         let drawn = buffer_rows(&terminal, cols, rows);
+        // The writer runs first, so a write pass compares against the rows it just wrote.
+        support::write_frame(
+            "Shell, Activity tab, rows",
+            &format!("{cols}x{rows}"),
+            &drawn,
+            0..=usize::from(rows) - 1,
+        );
         let expected =
             support::expected_frame("Shell, Activity tab, rows", &format!("{cols}x{rows}"));
         for row in 0..usize::from(rows) {
@@ -99,6 +106,13 @@ fn scripted_answer_draws_frame_27() {
         );
 
         let drawn = buffer_rows(&terminal, cols, rows);
+        // The writer runs first, so a write pass compares against the rows it just wrote.
+        support::write_frame(
+            "Inbox, answered row",
+            &format!("{cols}x{rows}"),
+            &drawn,
+            0..=usize::from(rows) - 1,
+        );
         let expected = support::expected_frame("Inbox, answered row", &format!("{cols}x{rows}"));
         for row in 0..usize::from(rows) {
             assert_eq!(
@@ -293,5 +307,49 @@ fn ui_27_ctrl_l_repaints_a_cell_the_terminal_lost() {
         terminal.backend().buffer()[(0, 0)].symbol(),
         own,
         "Ctrl+L did not repaint the cell the terminal lost"
+    );
+}
+
+/// Proves one refresh answers the surfaces it has due with one child, so the status read is not
+/// asked for again beside the inbox call.
+#[test]
+fn pf_06_one_child_per_refresh() {
+    let fx = common::fixture::fixture("pf-06-one-child-per-refresh", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        assert_eq!(
+            app.handle(Msg::Tick {
+                now: support::now()
+            }),
+            None
+        );
+        assert!(app.settle(Duration::from_secs(10)), "the first reads land");
+        assert_eq!(
+            app.handle(Msg::Tick {
+                now: support::now() + 5_000
+            }),
+            None
+        );
+        assert!(app.settle(Duration::from_secs(10)), "the refresh lands");
+    }
+
+    let logged = fx.logged();
+    assert!(
+        logged
+            .iter()
+            .any(|line| line.starts_with("inbox --json --with activity,status")),
+        "{logged:?}"
+    );
+    let first_status = logged
+        .iter()
+        .position(|line| line.starts_with("status --json"))
+        .expect("the first refresh reads the status alone");
+    assert!(
+        !logged[first_status + 1..]
+            .iter()
+            .any(|line| line.starts_with("status --json")),
+        "{logged:?}"
     );
 }

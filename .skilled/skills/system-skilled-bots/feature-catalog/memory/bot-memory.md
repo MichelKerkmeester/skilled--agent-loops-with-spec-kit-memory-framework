@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots remember"
   - "shared memory file"
   - "memory proposal"
-version: 1.0.1.0
+version: 1.0.3.0
 ---
 
 # Bot memory
