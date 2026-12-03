@@ -22,9 +22,9 @@ use crate::layout::palette::window_start;
 use crate::layout::pane::geometry;
 use crate::model::{InboxItem, ItemState};
 use crate::state::{PaneState, State, Tab};
+use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::clip;
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -63,7 +63,7 @@ fn inbox_selected_line(state: &State) -> usize {
 }
 
 /// Builds the inbox pane's body for whichever state its remote derives.
-pub fn inbox_pane(state: &State, theme: &Theme, area: Rect) -> Body {
+pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
     let pane = INBOX;
     let items = &state.inbox.rows;
     let open = items.iter().filter(|item| is_open(state, item)).count();
@@ -72,34 +72,38 @@ pub fn inbox_pane(state: &State, theme: &Theme, area: Rect) -> Body {
         .filter(|item| item.state == ItemState::Expired)
         .count();
     let filter = crate::state::tab_filter(state, Tab::Inbox);
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let title = filtered_title(
-        &format!("{} \u{b7} {open} open \u{b7} {expired} expired", pane.name),
+        &format!(
+            "{} {separator} {open} open {separator} {expired} expired",
+            pane.name
+        ),
         filter,
-        &theme.look(),
+        look,
     );
     let stale = filtered_title(
-        &stale_title(state, &pane, state.inbox.last_ok_at, &theme.look()),
+        &stale_title(state, &pane, state.inbox.last_ok_at, look),
         filter,
-        &theme.look(),
+        look,
     );
     // A filter that keeps no item says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && items.is_empty();
     match state.inbox.pane_state() {
-        PaneState::Loading => loading_body(&theme.look(), area, &pane),
-        PaneState::Error => error_body(&theme.look(), area, &pane, state.inbox.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(&theme.look(), area, &title, filter),
-        PaneState::Empty => inbox_empty_body(&theme.look(), area, pane.name),
-        PaneState::Rows => inbox_body(state, theme, area, &title),
-        PaneState::Stale if miss => filter_miss_body(&theme.look(), area, &stale, filter),
-        PaneState::Stale if items.is_empty() => inbox_empty_body(&theme.look(), area, &stale),
-        PaneState::Stale => inbox_body(state, theme, area, &stale),
+        PaneState::Loading => loading_body(look, area, &pane),
+        PaneState::Error => error_body(look, area, &pane, state.inbox.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
+        PaneState::Empty => inbox_empty_body(look, area, pane.name),
+        PaneState::Rows => inbox_body(state, look, area, &title),
+        PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
+        PaneState::Stale if items.is_empty() => inbox_empty_body(look, area, &stale),
+        PaneState::Stale => inbox_body(state, look, area, &stale),
     }
 }
 
 /// Builds the inbox pane's visible item lines and its detail column under the given title.
-fn inbox_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body {
+fn inbox_body(state: &State, look: &Look, area: Rect, title: &str) -> Body {
     let g = geometry(area);
-    let ascii = theme.ascii;
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let items = &state.inbox.rows;
     let expired = items
         .iter()
@@ -118,20 +122,20 @@ fn inbox_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body {
     let mut lines: Vec<Line<'static>> = Vec::new();
     for line_no in start..end {
         if let Some(item) = items.get(line_no) {
-            lines.push(inbox_row_line(state, &theme.look(), item, g.width));
+            lines.push(inbox_row_line(state, look, item, g.width));
         } else if line_no == items.len() {
             lines.push(Line::from(""));
         } else {
-            lines.push(Line::from(clip(EXPIRED_NOTE, g.width, ascii)));
+            lines.push(Line::from(clip(EXPIRED_NOTE, g.width, ellipsis)));
         }
     }
 
     let detail = match selected_item(state) {
-        Some(item) => inbox_detail(state, item, DETAIL_WIDTH, &theme.look()),
+        Some(item) => inbox_detail(state, item, DETAIL_WIDTH, look),
         None => Vec::new(),
     };
     Body {
-        title: Line::from(clip(title, g.width, ascii)),
+        title: Line::from(clip(title, g.width, ellipsis)),
         lines,
         detail,
     }

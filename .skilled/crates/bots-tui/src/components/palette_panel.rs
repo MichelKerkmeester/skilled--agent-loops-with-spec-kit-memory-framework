@@ -9,7 +9,6 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::{Modifier, Style};
 use ratatui::text::Line;
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
@@ -19,22 +18,21 @@ use crate::layout::palette::{
     confirm_fit, confirm_text, palette_inner, palette_rect, palette_window, ConfirmFit,
 };
 use crate::state::State;
-use crate::theme::Theme;
+use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// Draws the command menu panel over the body.
-pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
+pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     let Some(palette) = state.palette.as_ref() else {
         return;
     };
     let rect = palette_rect(body);
     // The body outside the panel draws blank, so no pane cell shows beside the panel.
     frame.render_widget(Clear, body);
-    let colors = theme.colors();
-    let text = Style::default().fg(colors.text);
+    let text = look.role(|roles| roles.panel);
     let entries = crate::state::palette_listed(state);
     let armed = crate::state::palette_armed(state);
     // The border carries the position, so the panel says where the selection sits without a scrollbar.
@@ -44,8 +42,8 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         matches if !armed => format!(" {matches} matches "),
         matches => format!(" {} of {} ", palette.selected + 1, matches),
     };
-    let block =
-        panel::block(" Commands ", 0, 0, text).title_top(Line::from(position).right_aligned());
+    let block = panel::block(look, " Commands ", 0, 0, text)
+        .title_top(Line::from(position).right_aligned());
     let inner = palette_inner(rect);
     let visible = (inner.height as usize).saturating_sub(2);
     let (start, end) = palette_window(palette.selected, palette.scroll, visible, entries.len());
@@ -73,22 +71,23 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
             text,
         ));
     }
+    let name_width = look.spacing().palette_name;
     for (i, entry) in entries.iter().enumerate().take(end).skip(start) {
         if armed && i == palette.selected {
             // The mark sits beside the reverse video, so the selection still reads without it.
             lines.push(Line::styled(
                 format!(
-                    "{} {:<9}{}",
-                    theme.focus_mark(),
+                    "{} {:<name_width$}{}",
+                    look.glyph(|glyphs| glyphs.focus_mark),
                     entry.command.name(),
                     crate::text::printable(&entry.detail)
                 ),
-                text.add_modifier(Modifier::REVERSED),
+                text.patch(look.role(|roles| roles.row_selected)),
             ));
         } else {
             lines.push(Line::styled(
                 format!(
-                    "  {:<9}{}",
+                    "  {:<name_width$}{}",
                     entry.command.name(),
                     crate::text::printable(&entry.detail)
                 ),

@@ -13,6 +13,9 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::style::{Color, Modifier, Style};
+use ratatui::widgets::{Block, Padding};
+
+use super::metrics::PANEL_PADDING;
 
 /// The ink names, so a sheet line reads `role(Text)` rather than `role(Ink::Text)`.
 pub use self::Ink::*;
@@ -631,6 +634,17 @@ impl Look {
     /// The borders the panels draw.
     pub fn borders(&self) -> &'static Borders {
         &self.sheet.borders
+    }
+
+    /// The bordered box a panel draws its rows inside.
+    ///
+    /// The match names every border kind the sheet holds, so a new kind cannot reach a panel
+    /// without a shape of its own. The padding is the one the palette measures its inner rows
+    /// with, so the box and the arithmetic that stands in for it cannot drift apart.
+    pub fn panel_box(&self) -> Block<'static> {
+        match self.sheet.borders.panel {
+            BorderKind::Plain => Block::bordered().padding(Padding::horizontal(PANEL_PADDING)),
+        }
     }
 
     /// Whether this look draws without colour.

@@ -14,19 +14,10 @@ use ratatui::Frame;
 
 use crate::style::look::Look;
 
-// ───────────────────────────────────────────────────────────────────
-// 2. CONSTANTS
-// ───────────────────────────────────────────────────────────────────
-
-/// The one line the shell draws when the terminal is below the floor.
-///
-/// The separator stays inside the sentence because the frame's tests compare the drawn row against
-/// this text, and the frame's ASCII pass draws the stand-in of a terminal that cannot take the
-/// glyph.
-pub const TOO_SMALL: &str = "Too small · Ctrl+D exit";
+pub use crate::layout::frame::TOO_SMALL;
 
 // ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// Draws the one line on the first row of an area too small to hold the shell.

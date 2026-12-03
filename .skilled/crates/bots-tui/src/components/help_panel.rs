@@ -9,7 +9,6 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::Style;
 use ratatui::text::Line;
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
@@ -17,14 +16,14 @@ use ratatui::Frame;
 use crate::components::panel;
 use crate::layout::palette::palette_rect;
 use crate::state::State;
-use crate::theme::Theme;
+use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// Draws the help panel over the body, its border naming the tab and the rows it hides.
-pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
+pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     let rect = palette_rect(body);
     // The body outside the panel draws blank, so no pane cell shows beside the panel.
     frame.render_widget(Clear, body);
@@ -36,10 +35,11 @@ pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     let above = start;
     let below = lines.len().saturating_sub(end);
     let block = panel::block(
+        look,
         format!(" {} ", crate::state::help_title(state)),
         above,
         below,
-        Style::default().fg(theme.colors().text),
+        look.role(|roles| roles.panel),
     );
     let inner = block.inner(rect);
     frame.render_widget(block, rect);

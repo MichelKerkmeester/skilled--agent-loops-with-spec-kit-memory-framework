@@ -72,6 +72,7 @@ pub fn routine_line(
     selected: Option<&BotId>,
     width: usize,
 ) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let is_selected = selected == Some(&routine.bot_id);
     let row = look.role(|roles| roles.row);
     match offset {
@@ -94,20 +95,20 @@ pub fn routine_line(
                     style,
                 )],
                 width,
-                look.ascii(),
+                ellipsis,
             )
         }
         1 => {
             let separator = look.glyph(|glyphs| glyphs.separator);
             Line::styled(
-                clip(&routine_sentence(routine, separator), width, look.ascii()),
+                clip(&routine_sentence(routine, separator), width, ellipsis),
                 row,
             )
         }
         2 => {
             let separator = look.glyph(|glyphs| glyphs.separator);
             Line::styled(
-                clip(&routine_state_line(routine, separator), width, look.ascii()),
+                clip(&routine_state_line(routine, separator), width, ellipsis),
                 row,
             )
         }

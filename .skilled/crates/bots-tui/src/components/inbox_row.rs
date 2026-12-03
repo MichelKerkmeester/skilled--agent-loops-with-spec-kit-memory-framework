@@ -105,6 +105,6 @@ pub fn inbox_row_line(state: &State, look: &Look, item: &InboxItem, width: usize
             Span::styled(columns, text),
         ],
         width,
-        look.ascii(),
+        look.glyph(|glyphs| glyphs.ellipsis),
     )
 }

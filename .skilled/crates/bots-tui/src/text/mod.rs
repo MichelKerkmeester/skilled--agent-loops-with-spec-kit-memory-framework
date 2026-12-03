@@ -55,15 +55,14 @@ pub fn strip_hidden(text: &str) -> (String, usize) {
     (kept, removed)
 }
 
-/// Cuts text to a display width, marking the cut so a clipped line never reads as complete.
+/// Cuts text to a display width, marking the cut with the ellipsis the caller draws.
 ///
 /// The walk stops at the first character that does not fit, so a double-width character is
 /// never split across two cells and a combining mark is dropped with the base it modifies.
-pub fn clip(text: &str, width: usize, ascii: bool) -> String {
+pub fn clip(text: &str, width: usize, ellipsis: &str) -> String {
     if UnicodeWidthStr::width(text) <= width {
         return text.to_string();
     }
-    let ellipsis = if ascii { "..." } else { "\u{2026}" };
     let ellipsis_width = UnicodeWidthStr::width(ellipsis);
     if width < ellipsis_width {
         return ellipsis.chars().take(width).collect();
@@ -187,18 +186,20 @@ mod tests {
     /// A clipped string keeps its text when it fits and never draws wider than its width.
     #[test]
     fn clips_by_display_width() {
-        assert_eq!(clip("hello", 5, false), "hello");
-        assert_eq!(clip("hello", 9, true), "hello");
+        let ellipsis = "\u{2026}";
+        let dots = "...";
+        assert_eq!(clip("hello", 5, ellipsis), "hello");
+        assert_eq!(clip("hello", 9, dots), "hello");
 
-        assert_eq!(clip("hello world", 8, false), "hello w\u{2026}");
-        assert_eq!(clip("hello world", 8, true), "hello...");
+        assert_eq!(clip("hello world", 8, ellipsis), "hello w\u{2026}");
+        assert_eq!(clip("hello world", 8, dots), "hello...");
 
         // A double-width character is dropped whole rather than split across two cells.
         assert_eq!(
             clip(
                 "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
                 7,
-                false
+                ellipsis
             ),
             "\u{65e5}\u{672c}\u{8a9e}\u{2026}"
         );
@@ -206,20 +207,20 @@ mod tests {
             clip(
                 "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
                 6,
-                false
+                ellipsis
             ),
             "\u{65e5}\u{672c}\u{2026}"
         );
-        assert_eq!(clip("ab\u{1f680}cd", 4, false), "ab\u{2026}");
+        assert_eq!(clip("ab\u{1f680}cd", 4, ellipsis), "ab\u{2026}");
 
         // A combining mark stays with the base character it modifies.
         assert_eq!(
-            clip("e\u{301}e\u{301}e\u{301}xyz", 3, false),
+            clip("e\u{301}e\u{301}e\u{301}xyz", 3, ellipsis),
             "e\u{301}e\u{301}\u{2026}"
         );
 
-        assert_eq!(clip("hello", 0, false), "");
-        assert_eq!(clip("hello world", 2, true), "..");
+        assert_eq!(clip("hello", 0, ellipsis), "");
+        assert_eq!(clip("hello world", 2, dots), "..");
 
         for width in 0..=12 {
             for text in [
@@ -228,11 +229,11 @@ mod tests {
                 "ab\u{1f680}cd",
                 "e\u{301}e\u{301}e\u{301}xyz",
             ] {
-                for ascii in [false, true] {
-                    let drawn = clip(text, width, ascii);
+                for end in [ellipsis, dots] {
+                    let drawn = clip(text, width, end);
                     assert!(
                         UnicodeWidthStr::width(drawn.as_str()) <= width,
-                        "{text:?} at {width} ascii {ascii} drew {drawn:?}"
+                        "{text:?} at {width} with {end:?} drew {drawn:?}"
                     );
                 }
             }

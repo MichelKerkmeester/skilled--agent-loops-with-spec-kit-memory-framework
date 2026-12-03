@@ -14,7 +14,18 @@ use crate::state::State;
 use crate::style::metrics::CHROME_ROWS;
 
 // ───────────────────────────────────────────────────────────────────
-// 2. TYPES
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The one line the shell draws when the terminal is below the floor.
+///
+/// The separator stays inside the sentence because the frame's tests compare the drawn row against
+/// this text, and the frame's ASCII pass draws the stand-in of a terminal that cannot take the
+/// glyph.
+pub const TOO_SMALL: &str = "Too small · Ctrl+D exit";
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
 // ───────────────────────────────────────────────────────────────────
 
 /// The seven rows the shell splits the frame into.
@@ -37,7 +48,7 @@ pub struct Bands {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// Splits the frame into the seven bands, with the body taking the rows the other six leave.
@@ -82,7 +93,7 @@ pub fn body_rect(state: &State) -> Rect {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 5. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]

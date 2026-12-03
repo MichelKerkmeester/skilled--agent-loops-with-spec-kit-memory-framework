@@ -27,9 +27,9 @@ pub fn loading_body(look: &Look, area: Rect, pane: &Pane) -> Body {
     let verb = pane.verb;
     let line = format!("  Loading{ellipsis}  bots {verb} --json");
     Body {
-        title: Line::from(clip(pane.name, g.width, look.ascii())),
+        title: Line::from(clip(pane.name, g.width, ellipsis)),
         lines: vec![Line::styled(
-            clip(&line, g.width, look.ascii()),
+            clip(&line, g.width, ellipsis),
             look.role(|roles| roles.note),
         )],
         detail: Vec::new(),

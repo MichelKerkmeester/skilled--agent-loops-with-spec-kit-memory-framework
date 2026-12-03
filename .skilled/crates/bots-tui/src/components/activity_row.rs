@@ -82,6 +82,6 @@ pub fn activity_row_line(
             Span::styled(columns, text),
         ],
         width,
-        look.ascii(),
+        look.glyph(|glyphs| glyphs.ellipsis),
     )
 }

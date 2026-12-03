@@ -31,7 +31,7 @@ use crate::components::{
 use crate::layout::frame::bands;
 use crate::state::{Size, State};
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
-use crate::theme::Theme;
+use crate::style::{ascii_symbol, Theme};
 use crate::Options;
 
 // ───────────────────────────────────────────────────────────────────
@@ -73,13 +73,13 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     body::draw(frame, b.body, state, theme);
     banner::draw(frame, b.banner, state, &look);
     // The overlay draws after the pane, so it covers the body.
-    overlay_panel::draw(frame, b.body, state, theme);
+    overlay_panel::draw(frame, b.body, state, &look);
     if state.palette.is_some() {
-        crate::components::palette_panel::draw_palette(frame, b.body, state, theme);
+        crate::components::palette_panel::draw_palette(frame, b.body, state, &look);
     }
     // The panel draws over the palette, so the keys it lists never sit under another panel.
     if state.help.is_some() {
-        crate::components::help_panel::draw_help(frame, b.body, state, theme);
+        crate::components::help_panel::draw_help(frame, b.body, state, &look);
     }
 }
 
@@ -95,7 +95,7 @@ fn ascii_pass(frame: &mut Frame, area: Rect) {
                 continue;
             }
             let symbol = buffer[(x, y)].symbol().to_string();
-            let Some(fallback) = crate::theme::ascii_symbol(&symbol) else {
+            let Some(fallback) = ascii_symbol(&symbol) else {
                 continue;
             };
             let covered = UnicodeWidthStr::width(symbol.as_str()).max(1);

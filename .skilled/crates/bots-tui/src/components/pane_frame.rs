@@ -101,7 +101,7 @@ pub fn paint(
     } else {
         g.list
     };
-    let title = clip_spans(title.spans, g.width, look.ascii());
+    let title = clip_spans(title.spans, g.width, look.glyph(|glyphs| glyphs.ellipsis));
     // A one-row body holds the composer alone, so the title gives way to it.
     if !has_composer || area.height > 1 {
         frame.render_widget(

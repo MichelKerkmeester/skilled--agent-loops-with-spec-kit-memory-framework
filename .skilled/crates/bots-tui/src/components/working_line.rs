@@ -49,6 +49,6 @@ pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'stat
             )),
         ],
         width,
-        look.ascii(),
+        look.glyph(|glyphs| glyphs.ellipsis),
     )
 }

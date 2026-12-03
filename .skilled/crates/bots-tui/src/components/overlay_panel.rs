@@ -9,7 +9,6 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::Style;
 use ratatui::text::Line;
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
@@ -19,51 +18,44 @@ use crate::layout::overlay::{
     answer_value, field, grant_confirm_text, layout, overlay_rect, status_text, view_size,
 };
 use crate::state::{Phase, State};
+use crate::style::look::Look;
 use crate::style::metrics::PROMPT_LABEL;
 use crate::text::clip;
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CONSTANTS
-// ───────────────────────────────────────────────────────────────────
-
-/// The two cells the cursor mark takes at the start of a content line.
-const MARK: &str = "\u{276f} ";
-
-// ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// Puts the cursor mark at the start of one content line, in place of its first two cells.
-fn mark_line(lines: &mut [String], at: usize) {
+fn mark_line(lines: &mut [String], at: usize, look: &Look) {
     if let Some(line) = lines.get_mut(at) {
+        let mark = look.glyph(|glyphs| glyphs.overlay_mark);
         let rest: String = line.chars().skip(2).collect();
-        *line = format!("{MARK}{rest}");
+        *line = format!("{mark} {rest}");
     }
 }
 
 /// Draws the panel over the body, or nothing when no overlay is open.
-pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
+pub fn draw(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     let Some(overlay) = state.overlay.as_ref() else {
         return;
     };
     // The body outside the panel draws blank, so no pane row shows under the overlay.
     frame.render_widget(Clear, body);
     let rect = overlay_rect(body);
-    let colors = theme.colors();
-    let base = if overlay.phase == Phase::Sending {
-        colors.dim
+    let style = if overlay.phase == Phase::Sending {
+        look.role(|roles| roles.panel_sending)
     } else {
-        colors.text
+        look.role(|roles| roles.panel)
     };
-    let style = Style::default().fg(base);
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let width = view_size(state).0;
     let layout = layout(state, overlay);
     // The mark takes cells the line already had, so marking before the view measures the lines
     // leaves every count below unchanged.
     let mut lines = layout.lines;
     if let Some(at) = layout.mark {
-        mark_line(&mut lines, at);
+        mark_line(&mut lines, at, look);
     }
     let max_top = lines.len().saturating_sub(layout.room);
     let top = state.overlay_view.top.min(max_top);
@@ -75,7 +67,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     } else {
         " Question "
     };
-    let block = panel::block(title, hidden_above, hidden_below, style);
+    let block = panel::block(look, title, hidden_above, hidden_below, style);
     let inner = block.inner(rect);
     frame.render_widget(block, rect);
     if inner.width == 0 || inner.height == 0 {
@@ -88,7 +80,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
         .iter()
         .skip(top)
         .take(room)
-        .map(|line| Line::styled(clip(line, width, theme.ascii), style))
+        .map(|line| Line::styled(clip(line, width, ellipsis), style))
         .collect();
     frame.render_widget(
         Paragraph::new(drawn).style(style),
@@ -97,17 +89,21 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     // A confirm line waits on Enter, so the status says that nothing has been written yet.
     let confirming = grant_confirm_text(state, overlay).is_some();
     let status = if confirming {
-        field("status", "waiting for Enter \u{b7} nothing is written yet")
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        field(
+            "status",
+            &format!("waiting for Enter {separator} nothing is written yet"),
+        )
     } else {
         status_text(overlay)
     };
     let status_style = if matches!(overlay.phase, Phase::Refused(_)) && !confirming {
-        Style::default().fg(colors.error)
+        look.role(|roles| roles.panel_refused)
     } else {
         style
     };
     frame.render_widget(
-        Paragraph::new(clip(&status, width, theme.ascii)).style(status_style),
+        Paragraph::new(clip(&status, width, ellipsis)).style(status_style),
         Rect::new(inner.x, inner.y.saturating_add(rows), inner.width, 1),
     );
     if overlay.phase == Phase::Typing {
@@ -379,7 +375,11 @@ mod tests {
         assert_eq!(drawn[22].trim(), "Esc close");
 
         let rect = overlay_rect(bands(Rect::new(0, 0, 80, 24)).body);
-        let dim = Theme::new(&Options::default()).colors().dim;
+        let look = crate::style::Theme::new(&Options::default()).look();
+        let dim = look
+            .role(|roles| roles.panel_sending)
+            .fg
+            .expect("the sending panel draws an ink");
         for y in (rect.y + 1)..=(rect.y + rect.height - 2) {
             for x in (rect.x + 2)..=(rect.x + rect.width - 3) {
                 let cell = &buffer[(x, y)];

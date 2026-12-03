@@ -49,7 +49,7 @@ fn chat_composer(
     rows: &[String],
     drawn: usize,
 ) -> (Vec<Line<'static>>, (usize, usize)) {
-    let ascii = look.ascii();
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let composer = look.role(|roles| roles.composer);
     let prompt = look.glyph(|glyphs| glyphs.composer_prompt);
     let prefix = if framed {
@@ -59,7 +59,7 @@ fn chat_composer(
     };
     if state.chat_view.mode != ChatMode::Typing {
         let line = Line::styled(
-            clip(&format!("{prefix}(Enter to type)"), width, ascii),
+            clip(&format!("{prefix}(Enter to type)"), width, ellipsis),
             composer,
         );
         let caret = line.width();
@@ -78,7 +78,7 @@ fn chat_composer(
         .map(|(index, row)| {
             let lead = if index == 0 { prefix.as_str() } else { "  " };
             Line::styled(
-                clip(&format!("{lead}{}", printable(row)), width, ascii),
+                clip(&format!("{lead}{}", printable(row)), width, ellipsis),
                 composer,
             )
         })
@@ -94,7 +94,7 @@ fn chat_composer(
         if let Some(first) = lines.first_mut() {
             let mut spans = std::mem::take(&mut first.spans);
             spans.push(hint);
-            *first = clip_spans(spans, width, ascii).patch_style(composer);
+            *first = clip_spans(spans, width, ellipsis).patch_style(composer);
         }
     }
     (lines, caret)
@@ -125,7 +125,7 @@ fn chat_bare_composer(
     width: usize,
     hint: Option<Span<'static>>,
 ) -> (Vec<Line<'static>>, (usize, usize)) {
-    let ascii = look.ascii();
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let composer = look.role(|roles| roles.composer);
     let lead = UnicodeWidthStr::width(prefix);
     let room = width.saturating_sub(lead);
@@ -136,9 +136,9 @@ fn chat_bare_composer(
         let text = format!("{prefix}{body}");
         let line = match hint {
             Some(hint) => {
-                clip_spans(vec![Span::raw(text), hint], width, ascii).patch_style(composer)
+                clip_spans(vec![Span::raw(text), hint], width, ellipsis).patch_style(composer)
             }
-            None => Line::styled(clip(&text, width, ascii), composer),
+            None => Line::styled(clip(&text, width, ellipsis), composer),
         };
         return (vec![line], (0, caret));
     }
@@ -163,7 +163,7 @@ fn chat_bare_composer(
     }
     text.push_str(&field);
     (
-        vec![Line::styled(clip(&text, width, ascii), composer)],
+        vec![Line::styled(clip(&text, width, ellipsis), composer)],
         (0, caret),
     )
 }
@@ -200,7 +200,10 @@ fn chat_rule(
     let used = UnicodeWidthStr::width(text.as_str()) + UnicodeWidthStr::width(tail.as_str());
     text.push_str(&glyph.repeat(width.saturating_sub(used)));
     text.push_str(&tail);
-    Line::styled(clip(&text, width, look.ascii()), style)
+    Line::styled(
+        clip(&text, width, look.glyph(|glyphs| glyphs.ellipsis)),
+        style,
+    )
 }
 
 /// The composer and, in a tall body, the two rules that frame it.

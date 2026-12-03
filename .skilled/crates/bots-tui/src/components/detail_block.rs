@@ -31,6 +31,7 @@ fn field(key: &str, value: &str, label: usize) -> String {
 
 /// The detail column of the selected activity row.
 pub fn activity_detail(row: &ActivityRow, width: usize, look: &Look) -> Vec<Line<'static>> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let label = look.spacing().detail_label;
     let word = state_word(row);
     let at = instant(&row.at);
@@ -44,16 +45,9 @@ pub fn activity_detail(row: &ActivityRow, width: usize, look: &Look) -> Vec<Line
         ("actor", actor),
         ("runId", run_id),
     ];
-    let mut lines = vec![
-        Line::from(clip("Detail", width, look.ascii())),
-        Line::from(""),
-    ];
+    let mut lines = vec![Line::from(clip("Detail", width, ellipsis)), Line::from("")];
     for (key, value) in fields {
-        lines.push(Line::from(clip(
-            &field(key, value, label),
-            width,
-            look.ascii(),
-        )));
+        lines.push(Line::from(clip(&field(key, value, label), width, ellipsis)));
     }
     lines
 }
@@ -65,6 +59,7 @@ pub fn inbox_detail(
     width: usize,
     look: &Look,
 ) -> Vec<Line<'static>> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let label = look.spacing().detail_label;
     let separator = look.glyph(|glyphs| glyphs.separator);
     let word = item_word(state, item);
@@ -85,16 +80,9 @@ pub fn inbox_detail(
         ("expiresAt", expires_at.as_str()),
         ("options", options.as_str()),
     ];
-    let mut lines = vec![
-        Line::from(clip("Detail", width, look.ascii())),
-        Line::from(""),
-    ];
+    let mut lines = vec![Line::from(clip("Detail", width, ellipsis)), Line::from("")];
     for (key, value) in fields {
-        lines.push(Line::from(clip(
-            &field(key, value, label),
-            width,
-            look.ascii(),
-        )));
+        lines.push(Line::from(clip(&field(key, value, label), width, ellipsis)));
     }
     // A grant line sits under the options, so the reader sees what the answer would grant.
     if let Some(grant) = item.grants.as_ref() {
@@ -102,7 +90,7 @@ pub fn inbox_detail(
         lines.push(Line::from(clip(
             &field("grant", &value, label),
             width,
-            look.ascii(),
+            ellipsis,
         )));
     }
     lines.push(Line::from(""));
@@ -112,12 +100,13 @@ pub fn inbox_detail(
     } else {
         "Enter shows it is no longer open."
     };
-    lines.push(Line::from(clip(hint, width, look.ascii())));
+    lines.push(Line::from(clip(hint, width, ellipsis)));
     lines
 }
 
 /// The detail column of the selected routine.
 pub fn routines_detail(routine: &Routine, width: usize, look: &Look) -> Vec<Line<'static>> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let label = look.spacing().detail_label;
     let start = routine_start(routine);
     let until = routine.until.as_deref().unwrap_or("-");
@@ -166,24 +155,18 @@ pub fn routines_detail(routine: &Routine, width: usize, look: &Look) -> Vec<Line
         ("missed", missed.as_str()),
         ("switch", routine.switch.as_str()),
     ];
-    let mut lines = vec![
-        Line::from(clip("Detail", width, look.ascii())),
-        Line::from(""),
-    ];
+    let mut lines = vec![Line::from(clip("Detail", width, ellipsis)), Line::from("")];
     for (key, value) in fields {
-        lines.push(Line::from(clip(
-            &field(key, value, label),
-            width,
-            look.ascii(),
-        )));
+        lines.push(Line::from(clip(&field(key, value, label), width, ellipsis)));
     }
     lines
 }
 
 /// One chat detail line, cut to the detail column's width.
 fn chat_detail_line(key: &str, value: &str, width: usize, look: &Look) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let text = field(key, value, look.spacing().chat_detail_label);
-    Line::from(clip(&text, width, look.ascii()))
+    Line::from(clip(&text, width, ellipsis))
 }
 
 /// The conversation file a bot's messages are stored in.
@@ -211,12 +194,10 @@ pub fn chat_detail(
     width: usize,
     look: &Look,
 ) -> Vec<Line<'static>> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let separator = look.glyph(|glyphs| glyphs.separator);
     let messages = &state.chat.rows.messages;
-    let mut lines = vec![
-        Line::from(clip("Detail", width, look.ascii())),
-        Line::from(""),
-    ];
+    let mut lines = vec![Line::from(clip("Detail", width, ellipsis)), Line::from("")];
     if state.chat_view.mode == ChatMode::Picking {
         let bots = chat_bots(state);
         let selected = state

@@ -45,6 +45,7 @@ fn row_style(look: &Look, marked: bool) -> Style {
 /// One picker row: the focus mark and the bot id when it is the highlighted bot, two spaces and
 /// the id otherwise.
 fn chat_picker_row(look: &Look, bot: &BotId, marked: bool, width: usize) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let name = printable(&bot.0);
     let style = row_style(look, marked);
     if marked {
@@ -54,10 +55,10 @@ fn chat_picker_row(look: &Look, bot: &BotId, marked: bool, width: usize) -> Line
                 style,
             )],
             width,
-            look.ascii(),
+            ellipsis,
         );
     }
-    Line::styled(clip(&format!("  {name}"), width, look.ascii()), style)
+    Line::styled(clip(&format!("  {name}"), width, ellipsis), style)
 }
 
 /// One conversation row of the picker: the name indented under its bot, with the focus mark and
@@ -68,6 +69,7 @@ fn chat_picker_conversation_row(
     marked: bool,
     width: usize,
 ) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let name = printable(conversation);
     let style = row_style(look, marked);
     if marked {
@@ -78,10 +80,10 @@ fn chat_picker_conversation_row(
                 style,
             )],
             width,
-            look.ascii(),
+            ellipsis,
         );
     }
-    Line::styled(clip(&format!("    {name}"), width, look.ascii()), style)
+    Line::styled(clip(&format!("    {name}"), width, ellipsis), style)
 }
 
 /// One row of the picker, drawn as its kind and marked when it is the highlighted row.
@@ -97,12 +99,10 @@ fn chat_picker_line(look: &Look, row: &PickerRow, marked: bool, width: usize) ->
 /// The row a body of one row gives the picker: the highlighted row, so the conversation Enter picks
 /// is the conversation on screen.
 pub fn chat_picker_row_title(state: &State, look: &Look, width: usize) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let rows = picker_rows(state);
     let Some(first) = rows.first() else {
-        return Line::styled(
-            clip(CHAT_NO_BOTS, width, look.ascii()),
-            row_style(look, false),
-        );
+        return Line::styled(clip(CHAT_NO_BOTS, width, ellipsis), row_style(look, false));
     };
     let row = picker_highlighted_row(state)
         .filter(|highlighted| rows.contains(highlighted))
@@ -120,10 +120,11 @@ pub fn chat_picker_lines(
     width: usize,
     list_rows: usize,
 ) -> Vec<Line<'static>> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let rows = picker_rows(state);
     if rows.is_empty() {
         return vec![Line::styled(
-            clip(CHAT_NO_BOTS, width, look.ascii()),
+            clip(CHAT_NO_BOTS, width, ellipsis),
             row_style(look, false),
         )];
     }
@@ -145,7 +146,7 @@ pub fn chat_picker_lines(
     if note {
         lines.push(Line::from(""));
         lines.push(Line::styled(
-            clip(PICKER_NOTE, width, look.ascii()),
+            clip(PICKER_NOTE, width, ellipsis),
             row_style(look, false),
         ));
     }

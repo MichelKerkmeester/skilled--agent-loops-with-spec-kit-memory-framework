@@ -23,19 +23,20 @@ use crate::text::{clip, printable};
 
 /// The body a pane draws when its first read failed, with the failure's first line.
 pub fn error_body(look: &Look, area: Rect, pane: &Pane, error: Option<&str>) -> Body {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let g = geometry(area);
     let note = look.role(|roles| roles.note);
     let first = error
         .and_then(|line| line.lines().next())
         .unwrap_or_default();
     // The two spaces that indent the line come out of the list width, so the line still fits.
-    let text = clip(&printable(first), g.width.saturating_sub(2), look.ascii());
+    let text = clip(&printable(first), g.width.saturating_sub(2), ellipsis);
     Body {
-        title: Line::from(clip(pane.name, g.width, look.ascii())),
+        title: Line::from(clip(pane.name, g.width, ellipsis)),
         lines: vec![
             Line::styled(format!("  {text}"), note),
             Line::from(""),
-            Line::styled(clip(ERROR_NOTE, g.width, look.ascii()), note),
+            Line::styled(clip(ERROR_NOTE, g.width, ellipsis), note),
         ],
         detail: Vec::new(),
     }

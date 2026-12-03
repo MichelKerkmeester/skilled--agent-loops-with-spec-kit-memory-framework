@@ -55,43 +55,12 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
 
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
-const IMPORT_DEBT: &[&str] = &[
-    "components/help_panel.rs -> theme",
-    "components/overlay_panel.rs -> theme",
-    "components/palette_panel.rs -> theme",
-    "screens/activity.rs -> theme",
-    "screens/body.rs -> theme",
-    "screens/chat.rs -> theme",
-    "screens/inbox.rs -> theme",
-    "screens/mod.rs -> theme",
-    "screens/routines.rs -> theme",
-    "style/mod.rs -> components",
-    "style/mod.rs -> model",
-];
+const IMPORT_DEBT: &[&str] = &["style/mod.rs -> components", "style/mod.rs -> model"];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.
 /// The split shrinks this list, and a line leaves it only when the file behind it no longer
 /// spells the look.
-const LOOK_DEBT: &[&str] = &[
-    "components/help_panel.rs: .fg(",
-    "components/help_panel.rs: Style::default(",
-    "components/mod.rs: \\u{",
-    "components/overlay_panel.rs: .fg(",
-    "components/overlay_panel.rs: Style::default(",
-    "components/overlay_panel.rs: \\u{",
-    "components/palette_panel.rs: .fg(",
-    "components/palette_panel.rs: Modifier::",
-    "components/palette_panel.rs: Style::default(",
-    "components/palette_panel.rs: add_modifier",
-    "components/panel.rs: Block::bordered(",
-    "components/panel.rs: Padding::",
-    "components/panel.rs: \\u{",
-    "components/too_small.rs: non-ascii",
-    "screens/activity.rs: \\u{",
-    "screens/chat.rs: \\u{",
-    "screens/inbox.rs: \\u{",
-    "screens/routines.rs: \\u{",
-];
+const LOOK_DEBT: &[&str] = &[];
 
 /// The words a drawing file may not hold: a colour, a weight, a border or a glyph.
 /// Each one is a look, and every look belongs to the style sheet rather than to the file that draws.

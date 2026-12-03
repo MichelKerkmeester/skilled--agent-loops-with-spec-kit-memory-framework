@@ -49,7 +49,7 @@ pub fn earlier_line(n: usize, width: usize, look: &Look) -> Line<'static> {
         count(n, "earlier message", "earlier messages")
     );
     Line::styled(
-        clip(&text, width, look.ascii()),
+        clip(&text, width, look.glyph(|glyphs| glyphs.ellipsis)),
         look.role(|roles| roles.note),
     )
 }

@@ -36,6 +36,7 @@ pub fn title(look: &Look) -> String {
 /// The body the three list panes draw while no bot is installed, naming the setup command, what
 /// answered and what is still missing.
 pub fn first_run_body(state: &State, look: &Look, area: Rect) -> Body {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let g = geometry(area);
     let note = look.role(|roles| roles.note);
     let ok = marker(&RunState::Done, look);
@@ -56,15 +57,15 @@ pub fn first_run_body(state: &State, look: &Look, area: Rect) -> Body {
     ];
     let lines = text
         .iter()
-        .map(|line| Line::styled(clip(line, g.width, look.ascii()), note))
+        .map(|line| Line::styled(clip(line, g.width, ellipsis), note))
         .collect();
     let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, look.ascii())),
+        Line::from(clip("Detail", DETAIL_WIDTH, ellipsis)),
         Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, look.ascii())),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, ellipsis)),
     ];
     Body {
-        title: Line::from(clip(&title(look), g.width, look.ascii())),
+        title: Line::from(clip(&title(look), g.width, ellipsis)),
         lines,
         detail,
     }

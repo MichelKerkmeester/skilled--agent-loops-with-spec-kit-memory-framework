@@ -21,9 +21,9 @@ use crate::components::routine_row::routine_line;
 use crate::layout::palette::window_start;
 use crate::layout::pane::geometry;
 use crate::state::{PaneState, State, Tab};
+use crate::style::look::Look;
 use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
 use crate::text::{clip, count};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -40,42 +40,43 @@ const ROUTINES: Pane = Pane {
 // ───────────────────────────────────────────────────────────────────
 
 /// Builds the routines pane's body for whichever state its remote derives.
-pub fn routines_pane(state: &State, theme: &Theme, area: Rect) -> Body {
+pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
     let pane = ROUTINES;
     let routines = &state.routines.rows;
     let filter = crate::state::tab_filter(state, Tab::Routines);
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let title = filtered_title(
         &format!(
-            "{} \u{b7} {}",
+            "{} {separator} {}",
             pane.name,
             count(routines.len(), "routine", "routines")
         ),
         filter,
-        &theme.look(),
+        look,
     );
     let stale = filtered_title(
-        &stale_title(state, &pane, state.routines.last_ok_at, &theme.look()),
+        &stale_title(state, &pane, state.routines.last_ok_at, look),
         filter,
-        &theme.look(),
+        look,
     );
     // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && routines.is_empty();
     match state.routines.pane_state() {
-        PaneState::Loading => loading_body(&theme.look(), area, &pane),
-        PaneState::Error => error_body(&theme.look(), area, &pane, state.routines.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(&theme.look(), area, &title, filter),
-        PaneState::Empty => routines_empty_body(&theme.look(), area, pane.name),
-        PaneState::Rows => routines_body(state, theme, area, &title),
-        PaneState::Stale if miss => filter_miss_body(&theme.look(), area, &stale, filter),
-        PaneState::Stale if routines.is_empty() => routines_empty_body(&theme.look(), area, &stale),
-        PaneState::Stale => routines_body(state, theme, area, &stale),
+        PaneState::Loading => loading_body(look, area, &pane),
+        PaneState::Error => error_body(look, area, &pane, state.routines.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
+        PaneState::Empty => routines_empty_body(look, area, pane.name),
+        PaneState::Rows => routines_body(state, look, area, &title),
+        PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
+        PaneState::Stale if routines.is_empty() => routines_empty_body(look, area, &stale),
+        PaneState::Stale => routines_body(state, look, area, &stale),
     }
 }
 
 /// Builds the routines pane's visible routine lines and its detail column under the given title.
-fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body {
+fn routines_body(state: &State, look: &Look, area: Rect, title: &str) -> Body {
     let g = geometry(area);
-    let ascii = theme.ascii;
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let routines = &state.routines.rows;
     let selected = state.routines_view.selected.as_ref();
     let selected_line = selected
@@ -92,7 +93,7 @@ fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body 
             continue;
         };
         lines.push(routine_line(
-            &theme.look(),
+            look,
             routine,
             line_no % ROUTINE_LINES,
             selected,
@@ -102,11 +103,11 @@ fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body 
 
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
-            Some(routine) => routines_detail(routine, DETAIL_WIDTH, &theme.look()),
+            Some(routine) => routines_detail(routine, DETAIL_WIDTH, look),
             None => Vec::new(),
         };
     Body {
-        title: Line::from(clip(title, g.width, ascii)),
+        title: Line::from(clip(title, g.width, ellipsis)),
         lines,
         detail,
     }

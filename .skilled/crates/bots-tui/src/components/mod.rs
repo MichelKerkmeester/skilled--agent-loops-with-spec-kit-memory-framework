@@ -78,7 +78,7 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 ///
 /// A span that does not fit is cut with the same character walk `clip` uses, so a wide cell
 /// is never split and every later span is dropped rather than drawn past the width.
-pub fn clip_spans(spans: Vec<Span<'static>>, width: usize, ascii: bool) -> Line<'static> {
+pub fn clip_spans(spans: Vec<Span<'static>>, width: usize, ellipsis: &str) -> Line<'static> {
     let total: usize = spans
         .iter()
         .map(|span| UnicodeWidthStr::width(span.content.as_ref()))
@@ -86,7 +86,6 @@ pub fn clip_spans(spans: Vec<Span<'static>>, width: usize, ascii: bool) -> Line<
     if total <= width {
         return Line::from(spans);
     }
-    let ellipsis = if ascii { "..." } else { "\u{2026}" };
     let ellipsis_width = UnicodeWidthStr::width(ellipsis);
     if width < ellipsis_width {
         return Line::from(ellipsis.chars().take(width).collect::<String>());

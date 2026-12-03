@@ -23,9 +23,9 @@ use crate::layout::palette::window_start;
 use crate::layout::pane::geometry;
 use crate::model::{ActivityGroup, ActivityRow};
 use crate::state::{activity_key, ActivityKey, PaneState, State, Tab};
+use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::{clip, count};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -52,50 +52,51 @@ fn kept_groups(state: &State) -> Vec<&ActivityGroup> {
 }
 
 /// Builds the activity pane's body for whichever state its remote derives.
-pub fn activity_pane(state: &State, theme: &Theme, area: Rect) -> Body {
+pub fn activity_pane(state: &State, look: &Look, area: Rect) -> Body {
     let pane = ACTIVITY;
     let kept = kept_groups(state);
     let rows: usize = kept.iter().map(|group| group.rows.len()).sum();
     let filter = crate::state::tab_filter(state, Tab::Activity);
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let title = filtered_title(
         &format!(
-            "{} \u{b7} {} \u{b7} {}",
+            "{} {separator} {} {separator} {}",
             pane.name,
             count(kept.len(), "group", "groups"),
             count(rows, "row", "rows")
         ),
         filter,
-        &theme.look(),
+        look,
     );
     let stale = filtered_title(
-        &stale_title(state, &pane, state.activity.last_ok_at, &theme.look()),
+        &stale_title(state, &pane, state.activity.last_ok_at, look),
         filter,
-        &theme.look(),
+        look,
     );
     // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && rows == 0;
     match state.activity.pane_state() {
-        PaneState::Loading => loading_body(&theme.look(), area, &pane),
-        PaneState::Error => error_body(&theme.look(), area, &pane, state.activity.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(&theme.look(), area, &title, filter),
-        PaneState::Empty => activity_empty_body(&theme.look(), area, pane.name),
-        PaneState::Rows => activity_body(state, theme, area, &title, &kept),
-        PaneState::Stale if miss => filter_miss_body(&theme.look(), area, &stale, filter),
-        PaneState::Stale if rows == 0 => activity_empty_body(&theme.look(), area, &stale),
-        PaneState::Stale => activity_body(state, theme, area, &stale, &kept),
+        PaneState::Loading => loading_body(look, area, &pane),
+        PaneState::Error => error_body(look, area, &pane, state.activity.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
+        PaneState::Empty => activity_empty_body(look, area, pane.name),
+        PaneState::Rows => activity_body(state, look, area, &title, &kept),
+        PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
+        PaneState::Stale if rows == 0 => activity_empty_body(look, area, &stale),
+        PaneState::Stale => activity_body(state, look, area, &stale, &kept),
     }
 }
 
 /// Builds the activity pane's visible row lines and its detail column under the given title.
 fn activity_body(
     state: &State,
-    theme: &Theme,
+    look: &Look,
     area: Rect,
     title: &str,
     kept: &[&ActivityGroup],
 ) -> Body {
     let g = geometry(area);
-    let ascii = theme.ascii;
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let selected = state.activity_view.selected.as_ref();
     let start = window_start(
         activity_selected_line(kept, selected),
@@ -117,7 +118,7 @@ fn activity_body(
             if lines.len() >= g.visible {
                 break;
             }
-            lines.push(group_heading::line(&group.title, g.width, &theme.look()));
+            lines.push(group_heading::line(&group.title, g.width, look));
         }
         let first_row = line_no.saturating_add(1);
         let skip = start.saturating_sub(first_row);
@@ -126,12 +127,7 @@ fn activity_body(
                 break;
             }
             lines.push(activity_row_line(
-                state,
-                &theme.look(),
-                group,
-                row,
-                selected,
-                g.width,
+                state, look, group, row, selected, g.width,
             ));
         }
         line_no += group_len;
@@ -141,11 +137,11 @@ fn activity_body(
     }
 
     let detail = match selected.and_then(|key| find_row(kept, key)) {
-        Some(row) => activity_detail(row, DETAIL_WIDTH, &theme.look()),
+        Some(row) => activity_detail(row, DETAIL_WIDTH, look),
         None => Vec::new(),
     };
     Body {
-        title: Line::from(clip(title, g.width, ascii)),
+        title: Line::from(clip(title, g.width, ellipsis)),
         lines,
         detail,
     }

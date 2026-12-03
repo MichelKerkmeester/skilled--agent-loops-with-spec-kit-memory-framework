@@ -26,6 +26,6 @@ pub fn line(title: &str, width: usize, look: &Look) -> Line<'static> {
             look.role(|roles| roles.group_heading),
         )],
         width,
-        look.ascii(),
+        look.glyph(|glyphs| glyphs.ellipsis),
     )
 }

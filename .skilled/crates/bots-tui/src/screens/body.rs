@@ -19,7 +19,8 @@ use crate::screens::chat::chat_pane;
 use crate::screens::inbox::inbox_pane;
 use crate::screens::routines::routines_pane;
 use crate::state::{first_run, ChatMode, State, Tab};
-use crate::theme::Theme;
+use crate::style::look::Look;
+use crate::style::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -27,24 +28,25 @@ use crate::theme::Theme;
 
 /// Draws the active tab's pane into the body and returns the list lines it built.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usize {
+    let look: &Look = &theme.look();
     // The three list panes draw the filtered lists, so a row the filter hides never draws beside a
     // selection that walked past it.
     let shown = crate::state::filtered_view(state);
     // A repository with no bot has no list to draw, so the three list panes show what is missing.
     let check = first_run(state);
     let (body, composer) = match state.active_tab {
-        Tab::Activity if check => (first_run_body(state, &theme.look(), area), None),
-        Tab::Activity => (activity_pane(&shown, theme, area), None),
-        Tab::Inbox if check => (first_run_body(state, &theme.look(), area), None),
-        Tab::Inbox => (inbox_pane(&shown, theme, area), None),
-        Tab::Routines if check => (first_run_body(state, &theme.look(), area), None),
-        Tab::Routines => (routines_pane(&shown, theme, area), None),
-        Tab::Chat => chat_pane(state, theme, area),
+        Tab::Activity if check => (first_run_body(state, look, area), None),
+        Tab::Activity => (activity_pane(&shown, look, area), None),
+        Tab::Inbox if check => (first_run_body(state, look, area), None),
+        Tab::Inbox => (inbox_pane(&shown, look, area), None),
+        Tab::Routines if check => (first_run_body(state, look, area), None),
+        Tab::Routines => (routines_pane(&shown, look, area), None),
+        Tab::Chat => chat_pane(state, look, area),
     };
     // The caret marks where typing lands, so an open overlay or palette keeps it hidden.
     let caret = composer.is_some()
         && state.chat_view.mode == ChatMode::Typing
         && state.overlay.is_none()
         && state.palette.is_none();
-    paint(frame, area, &theme.look(), body, composer, caret)
+    paint(frame, area, look, body, composer, caret)
 }

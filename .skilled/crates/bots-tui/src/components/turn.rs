@@ -24,6 +24,7 @@ use crate::text::{clip, printable};
 
 /// The label line of one message: who wrote it, to which bot and when.
 pub fn chat_label(state: &State, look: &Look, index: usize, width: usize) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let label = look.role(|roles| roles.turn_label);
     let separator = look.glyph(|glyphs| glyphs.separator);
     let Some(message) = state.chat.rows.messages.get(index) else {
@@ -41,7 +42,7 @@ pub fn chat_label(state: &State, look: &Look, index: usize, width: usize) -> Lin
             if chat_unanswered(state, index) {
                 text.push_str(&format!(" {separator} no reply yet"));
             }
-            Line::styled(clip(&text, width, look.ascii()), label)
+            Line::styled(clip(&text, width, ellipsis), label)
         }
         Role::Bot => {
             let state_word = if message.text.starts_with("needs you: ") {
@@ -60,7 +61,7 @@ pub fn chat_label(state: &State, look: &Look, index: usize, width: usize) -> Lin
                     ),
                 ],
                 width,
-                look.ascii(),
+                ellipsis,
             )
         }
         Role::Unknown(raw) => Line::styled(
@@ -71,7 +72,7 @@ pub fn chat_label(state: &State, look: &Look, index: usize, width: usize) -> Lin
                     printable(&message.bot_id)
                 ),
                 width,
-                look.ascii(),
+                ellipsis,
             ),
             label,
         ),
@@ -80,8 +81,9 @@ pub fn chat_label(state: &State, look: &Look, index: usize, width: usize) -> Lin
 
 /// One line of message text, cut to the body width in the look's own measure.
 pub fn text_line(text: &str, width: usize, look: &Look) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     Line::styled(
-        clip(text, width, look.ascii()),
+        clip(text, width, ellipsis),
         look.role(|roles| roles.turn_text),
     )
 }
