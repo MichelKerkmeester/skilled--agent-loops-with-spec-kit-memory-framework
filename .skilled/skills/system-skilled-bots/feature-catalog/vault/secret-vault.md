@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots secret"
   - "store a bot secret"
   - "redact a secret from run output"
-version: 1.0.0.0
+version: 1.0.1.0
 ---
 
 # Secret vault (bots secret set, list, forget)
@@ -25,7 +25,7 @@ A bot body never holds a credential. The operator stores the value once and the 
 
 The keychain holds one item per name under the service `skilled-bots`, filed under the account `<name>@<scope>` where the scope is a hash of the secrets folder's real path, so two identities never read each other's item. The value is stored as the lowercase hex of its UTF-8 bytes, because the macOS read prints a printable password as it is and any other as hex. The file store writes `<name>.value` at 0600 inside the identity's `secrets` folder, and the 0600 `index.json` beside it records the backend, both timestamps and who set the entry. A set writes the value, reads it back and only then records it, so a row never claims a value the backend did not keep. Both writers hold `index.lock`, and a lock whose owner is gone or older than a minute is reclaimed. Every keychain call is killed after ten seconds, and a macOS value whose keychain line would pass 4095 bytes is refused with a pointer to `--store file`.
 
-`secrets` in a `BOT.md` names one entry. The runner resolves it after the precheck and passes the value to the child as `SKILLED_BOT_SECRET_<NAME>`, the name upper-cased with each hyphen turned into an underscore. It records the name on `posture.secretsUsed` and never the value. A name the store does not hold is refused `secret-unknown` before dispatch, and a name outside the grammar is refused `secret-name-invalid` when the definition is read. After the run, every stored value is searched for in the child's two streams, in every file of the run and receipt folders and in the decoded answer. The search covers the plain, hex, base64, URL-encoded and JSON-escaped forms, and each stretch becomes `[redacted: <name>]`. A run that matched records `secret-in-output` and its delivery is withheld. A body, a memory block or a resumed question that holds a stored value is refused `body-secret` before any child starts. A value shorter than eight characters is never searched for, and a bot child may run `bots secret list` but not `set` or `forget`, which exit 2 with `child-write-refused`.
+`secrets` in a `BOT.md` names one entry. The runner resolves it after the precheck and passes the value to the child as `SKILLED_BOT_SECRET_<NAME>`, the name upper-cased with each hyphen turned into an underscore. It records the name on `posture.secretsUsed` and never the value. A name the store does not hold is refused `secret-unknown` before dispatch, and a name outside the grammar is refused `secret-name-invalid` when the definition is read. After the run, every stored value is searched for in the child's two streams, in every file of the run and receipt folders and in the decoded answer. The search covers the plain, hex, base64, URL-encoded and JSON-escaped forms, and each stretch becomes `[redacted: <name>]`. A run that matched records `secret-in-output` and its delivery is withheld. A body, a memory block or a resumed question that holds a stored value is refused `body-secret` before any child starts. A value shorter than eight characters is never searched for, and a bot child may run `bots secret list` but not `set` or `forget`, which exit 2 with `child-write-refused`. A drain pass reads the vault once and reads it again whenever the index changes, so a value stored during the pass still guards the next run.
 
 ---
 

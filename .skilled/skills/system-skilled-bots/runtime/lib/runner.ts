@@ -120,6 +120,7 @@ import type { NeedsYouItem } from './needs-you.js';
 import type { RepoConfig, Result } from './repo-config.js';
 import type { BotContext, RefusalCause } from './run-context.js';
 import type { EvidenceLocations, FailureClass, HeldSlot, HonoredPosture, PostRunCause, RequestGrant, RunRecord, SkippedSlotSummary, UntilObservation, WorktreeEvidence } from './run-record.js';
+import type { VaultReader } from './secrets.js';
 import type { LoadedSkill } from './skills.js';
 
 // ───────────────────────────────────────────────────────────────────
@@ -218,6 +219,8 @@ export interface RunBotInput {
   namingScript?: string;
   /** Replaces the real delivery channel senders; tests always pass stubs. */
   senders?: DeliverySenders;
+  /** The reader the vault is read through, so one drain pass reads it once. */
+  vault?: VaultReader;
 }
 
 /** The outcome of one run, which is a refusal, a failure, a completed run or a parked run. */
@@ -517,6 +520,7 @@ function deliverTerminal(input: RunBotInput, stateRoot: string, identity: string
       env: input.env ?? process.env,
       checkoutRoot: input.checkoutRoot,
       ...(input.senders !== undefined ? { senders: input.senders } : {}),
+      ...(input.vault !== undefined ? { vault: input.vault } : {}),
     });
   } catch {
     // An entry left claimed by a throw reads as an uncertain send; it is never retried.
@@ -1343,7 +1347,7 @@ async function runSeeded(
       }
     }
     // Every stored value guards every body, a bot that declares no secret included, because its body could still carry one.
-    const allKnown = collectAllKnownSecrets(env, context.checkoutRoot, context.stateRoot, context.identity);
+    const allKnown = collectAllKnownSecrets(env, context.checkoutRoot, context.stateRoot, context.identity, input.vault);
     if (!allKnown.ok) return refusalRecord(context.stateRoot, seed, 'secret-store-unreadable', allKnown.detail ?? null, null, nonce);
     const known = allKnown.value;
     const texts: Array<[string, string]> = [['body', definition.body]];

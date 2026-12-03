@@ -11,7 +11,7 @@
 // file and deletes it again.
 
 import { execFileSync, spawn } from 'node:child_process';
-import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -22,6 +22,7 @@ import { parseDefinition } from '../lib/definition.js';
 import { collectAllKnownSecrets } from '../lib/dispatch.js';
 import {
   KEYCHAIN_LINE_MAX_BYTES,
+  createVaultReader,
   forgetSecret,
   hostKeychainProgram,
   isSecretName,
@@ -42,7 +43,7 @@ import { readRunRecord } from '../lib/run-record.js';
 import { botWorld, filesUnder, IDENTITY, stubRunCount, writeBot } from './runner-support.js';
 
 import type { Result } from '../lib/repo-config.js';
-import type { SecretStoreOptions } from '../lib/secrets.js';
+import type { SecretStoreOptions, VaultReader } from '../lib/secrets.js';
 import type { CommandBuilder } from '../lib/dispatch.js';
 import type { DeliveryMessage, DeliverySenders, SendResult } from '../lib/delivery.js';
 import type { RunRecord } from '../lib/run-record.js';
@@ -1300,5 +1301,157 @@ describe('secret index', () => {
       expect(read.ok ? read.value.entries.old?.setBy : 'refused').toBeNull();
     },
     90_000,
+  );
+});
+
+// ───────────────────────────────────────────────────────────────────
+// ONE VAULT READ PER DRAIN PASS
+// ───────────────────────────────────────────────────────────────────
+//
+// A drain pass reads the vault once and reads it again whenever the index
+// changes, so a value stored during the pass still guards the next run.
+
+import { enqueueFromCheckout } from '../lib/request-queue.js';
+import { requestIdFor } from '../lib/request-record.js';
+import { drain, records } from './queue-support.js';
+
+import type { RunBotInput, RunOutcome } from '../lib/runner.js';
+
+/** The value a case stores in the middle of a pass, a plain word so no credential shape sits in the repository. */
+const LATE_VALUE = 'skilled-late-value-9c4d';
+
+/** A reader over the real store that counts how often the values were read. */
+function countingReader(): { reader: VaultReader; count(): number } {
+  let calls = 0;
+  const reader = createVaultReader((stateRoot, identity, options) => {
+    calls += 1;
+    return knownSecretValues(stateRoot, identity, options);
+  });
+  return { reader, count: () => calls };
+}
+
+/** Queue one request for the fixture bot under one event id. */
+function enqueue(world: BotWorld, eventId: string, prompt: string): string {
+  const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'webhook', eventId, prompt }, world.env);
+  if (!sent.ok) throw new Error(sent.reason);
+  return sent.value.requestId;
+}
+
+/** A stub run that reads the vault the way the runner does and records what it saw. */
+function vaultStub(world: BotWorld, seen: Array<Map<string, string>>, during?: (run: number) => void) {
+  let runs = 0;
+  return async (input: RunBotInput): Promise<RunOutcome> => {
+    runs += 1;
+    const known = collectAllKnownSecrets(world.env, world.checkoutRoot, world.stateRoot, IDENTITY, input.vault);
+    if (!known.ok) throw new Error(known.reason);
+    seen.push(known.value);
+    during?.(runs);
+    return { kind: 'completed', runId: `run-${runs}`, recordPath: null, answer: null };
+  };
+}
+
+describe('PF-09 one vault read per drain pass and every value kept', () => {
+  it(
+    'reads the vault once for ten queued requests',
+    async () => {
+      const world = vaultWorld();
+      const { reader, count } = countingReader();
+      const seen: Array<Map<string, string>> = [];
+      for (let index = 0; index < 10; index += 1) enqueue(world, `evt-${index}`, `Request ${index}.`);
+      const drained = await drain(world, { runBot: vaultStub(world, seen), runOptions: { vault: reader } });
+      if (!drained.ok) throw new Error(drained.reason);
+      expect(drained.value.lines).toHaveLength(10);
+      expect(drained.value.lines.every((line) => line.outcome === 'ran')).toBe(true);
+      expect(count()).toBe(1);
+      expect(seen).toHaveLength(10);
+      for (const known of seen) expect(known.get('vault:demo')).toBe(VALUE);
+    },
+    120_000,
+  );
+
+  it(
+    'reads again when a run stores a value in the middle of the pass',
+    async () => {
+      const world = vaultWorld();
+      const { reader, count } = countingReader();
+      const seen: Array<Map<string, string>> = [];
+      const stub = vaultStub(world, seen, (run) => {
+        if (run !== 5) return;
+        valueOf(setSecret({ stateRoot: world.stateRoot, identity: IDENTITY, name: 'late', value: LATE_VALUE, store: 'file', setBy: 'ada' }));
+      });
+      for (let index = 0; index < 10; index += 1) enqueue(world, `evt-${index}`, `Request ${index}.`);
+      const drained = await drain(world, { runBot: stub, runOptions: { vault: reader } });
+      if (!drained.ok) throw new Error(drained.reason);
+      expect(count()).toBe(2);
+      // The fifth run read before it stored, so only the sixth run's map holds the new value.
+      expect(seen[4]?.has('vault:late')).toBe(false);
+      expect(seen[5]?.get('vault:late')).toBe(LATE_VALUE);
+      expect(seen[5]?.get('vault:demo')).toBe(VALUE);
+    },
+    120_000,
+  );
+
+  it('never holds a failed read', () => {
+    const v = vault();
+    valueOf(setSecret({ stateRoot: v.root, identity: v.identity, name: 'demo', value: VALUE, store: 'file', setBy: null }));
+    let calls = 0;
+    const reader = createVaultReader((stateRoot, identity, options) => {
+      calls += 1;
+      if (calls === 1) return { ok: false, reason: 'secret-store-unreadable', detail: 'planted' };
+      return knownSecretValues(stateRoot, identity, options);
+    });
+    expect(reader(v.root, v.identity)).toMatchObject({ ok: false, reason: 'secret-store-unreadable' });
+    expect(calls).toBe(1);
+    expect(valueOf(reader(v.root, v.identity)).get('vault:demo')).toBe(VALUE);
+    expect(calls).toBe(2);
+    // The second read is held, so a third call answers from it without reading the values again.
+    expect(valueOf(reader(v.root, v.identity)).get('vault:demo')).toBe(VALUE);
+    expect(calls).toBe(2);
+  });
+
+  it('holds nothing when the index is missing', () => {
+    const v = vault();
+    valueOf(setSecret({ stateRoot: v.root, identity: v.identity, name: 'demo', value: VALUE, store: 'file', setBy: null }));
+    let calls = 0;
+    const reader = createVaultReader((stateRoot, identity, options) => {
+      calls += 1;
+      return knownSecretValues(stateRoot, identity, options);
+    });
+    expect(valueOf(reader(v.root, v.identity)).get('vault:demo')).toBe(VALUE);
+    expect(calls).toBe(1);
+    rmSync(join(v.folder, 'index.json'));
+    expect(valueOf(reader(v.root, v.identity)).size).toBe(0);
+    expect(calls).toBe(2);
+    expect(valueOf(reader(v.root, v.identity)).size).toBe(0);
+    expect(calls).toBe(3);
+  });
+
+  it(
+    'refuses a value stored after the first run of a pass',
+    async () => {
+      const world = vaultWorld();
+      // The inbox is read in id order, so the event whose id sorts first carries the plain prompt.
+      const events = ['evt-plain', 'evt-late'].sort((a, b) =>
+        requestIdFor('manual-ok', `webhook:${a}`) < requestIdFor('manual-ok', `webhook:${b}`) ? -1 : 1,
+      );
+      enqueue(world, events[0] as string, 'First request, nothing stored yet.');
+      enqueue(world, events[1] as string, `Second request uses ${LATE_VALUE}.`);
+      let runs = 0;
+      const storing = async (input: RunBotInput): Promise<RunOutcome> => {
+        const outcome = await runBot(input);
+        runs += 1;
+        if (runs === 1) {
+          valueOf(setSecret({ stateRoot: world.stateRoot, identity: IDENTITY, name: 'late', value: LATE_VALUE, store: 'file', setBy: 'ada' }));
+        }
+        return outcome;
+      };
+      const drained = await drain(world, { runBot: storing });
+      if (!drained.ok) throw new Error(drained.reason);
+      expect(drained.value.lines[0]).toMatchObject({ outcome: 'ran' });
+      expect(drained.value.lines[1]).toMatchObject({ outcome: 'quarantined', reason: 'body-secret' });
+      expect(drained.value.lines[1]?.run).toMatchObject({ kind: 'refused', cause: 'body-secret' });
+      expect(JSON.stringify(records(world))).not.toContain(LATE_VALUE);
+    },
+    120_000,
   );
 });
