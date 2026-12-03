@@ -15,7 +15,7 @@
      ✗ Run failed 7d ago      │   digest · 7d ago                                                                                           
                               │                                                                                                             
                               │ ❯ is the release ready?                                                                                     
-                              │   ada → hello · 21:20                                                                                       
+                              │   ada → hello · now                                                                                         
                               │                                                                                                             
                               │ ◑ hello is working… 0s                                                                                      
                               │                                                                                                             

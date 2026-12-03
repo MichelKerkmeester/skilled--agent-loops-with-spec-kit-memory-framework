@@ -8,7 +8,9 @@ Version 2 of the design, toward Orca and for the Orca mobile app's terminal, was
 
 Version 3, toward Claude Code's conversation, was written at `7ab69faba83` with the app's screenshots at `a536dd0a499`. A Fable 5.2 medium review read it at `a536dd0a499`. It returned VERDICT revise with 0 P0, 3 P1 and 13 P2, and a list of what still read as vibecoded. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r1.md`. Each finding was confirmed against the frames, the crate or the Orca fixture and has a `v3-` row below with its fix. Those rows read `open` until a re-check reads the fix. The pass row of that re-check is the reviewer's to add.
 
-A Fable 5.2 medium re-read of the version 3 fixes at `1abef0280c0` returned VERDICT pass with 0 P0, 0 P1 and 8 P2: every v3 row is fixed or held for a reason that holds. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r2.md`. A 10-iteration deep review by two lineages, `gpt-6-luna` through cli-codex and `swe-2-max` through cli-devin, read the same commit. Its report is `review/review-report.md`, with 0 P0, 7 P1 and 11 P2 after the merge. The rows `v3r2-` and `dr-` below answer both in one round at the next commit. No review has read that round yet, so those rows read `open`.
+A Fable 5.2 medium re-read of the version 3 fixes at `1abef0280c0` returned VERDICT pass with 0 P0, 0 P1 and 8 P2: every v3 row is fixed or held for a reason that holds. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r2.md`. A 10-iteration deep review by two lineages, `gpt-6-luna` through cli-codex and `swe-2-max` through cli-devin, read the same commit. Its report is `review/review-report.md`, with 0 P0, 7 P1 and 11 P2 after the merge. The rows `v3r2-` and `dr-` below answer both in one round at the next commit.
+
+A narrow Fable 5.2 medium re-check of that round at `11811d0321a` returned VERDICT revise with 0 P0, 1 P1 and 6 P2. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r3.md`. It confirmed the rows `v3r2-1` to `v3r2-8` and all 18 deep review findings, so those rows and the `dr` row read `pass`. The `v3r2-left` row stays `open`: M16 and M26 still drew a clock time on a turn, which is r3's P1-1. Each r3 finding has a `v3r3-` row below with its fix. No review has read that round yet, so those rows read `open`.
 
 | Finding | Fix in round 2 | Model | Effort | Verdict |
 |---------|----------------|-------|--------|---------|
@@ -61,13 +63,20 @@ A Fable 5.2 medium re-read of the version 3 fixes at `1abef0280c0` returned VERD
 | v3-16: the band and the secondary text on light | Muted is `#808080`, 3.78 on light and 4.22 on dark (DV-38). No band is quiet on both, so the light pair waits for 005 and section 3 says why (DV-40, M55, M58) | fable | medium | pass |
 | v3-17: the approval shows no chosen reply | A change of what two keys do, so it is named for 020.001 (section 11.3, T007) and the frames stay as the app is | fable | medium | pass |
 | v3 design: the version 3 design re-read at `1abef0280c0`, VERDICT pass with 0 P0, 0 P1 and 8 P2 | The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r2.md`. The deep review of the same commit is `review/review-report.md`. The eight P2 and the deep review findings are the rows below | fable | medium | pass |
-| v3r2-1 P2: M28's notice ends three columns short | Three spaces added, the notice ends at the last column but one | fable | medium | open |
-| v3r2-2 P2: the grant's facts give one rung of five | Section 10 gives one phrase for each of the five rungs | fable | medium | open |
-| v3r2-3 P2: VR-10's local expiry only in spec.md | Copied to plan.md and tasks.md | fable | medium | open |
-| v3r2-4 P2: M47 row 3 blank | `2 need you · 1 expired` drawn on it | fable | medium | open |
-| v3r2-5 P2: the folded ask's short form unstated | The folded ask draws only beside the sidebar, so its long form always fits (DV-46) | fable | medium | open |
-| v3r2-6 P2: stated words never drawn | Named in the tests of VR-07 and VR-10 | fable | medium | open |
-| v3r2-7 P2: panel compaction mixes two criteria | A panel that still does not fit pages with the existing `↓N` | fable | medium | open |
-| v3r2-8 P2: M04 and M56 give nightly-report two ages | No change: section 15 states why the two frames differ | fable | medium | open |
+| v3r2-1 P2: M28's notice ends three columns short | Three spaces added, the notice ends at the last column but one | fable | medium | pass |
+| v3r2-2 P2: the grant's facts give one rung of five | Section 10 gives one phrase for each of the five rungs | fable | medium | pass |
+| v3r2-3 P2: VR-10's local expiry only in spec.md | Copied to plan.md and tasks.md | fable | medium | pass |
+| v3r2-4 P2: M47 row 3 blank | `2 need you · 1 expired` drawn on it | fable | medium | pass |
+| v3r2-5 P2: the folded ask's short form unstated | The folded ask draws only beside the sidebar, so its long form always fits (DV-46) | fable | medium | pass |
+| v3r2-6 P2: stated words never drawn | Named in the tests of VR-07 and VR-10 | fable | medium | pass |
+| v3r2-7 P2: panel compaction mixes two criteria | A panel that still does not fit pages with the existing `↓N` | fable | medium | pass |
+| v3r2-8 P2: M04 and M56 give nightly-report two ages | No change: section 15 states why the two frames differ | fable | medium | pass |
 | v3r2-left: dated turn facts, paths, repeated Routines lines, the ask twice on the phone | DV-43 to DV-46 and 32 frames drawn again. The footer's two rows and the two held items stay as held | fable | medium | open |
-| dr: the deep review's 7 P1 and 11 P2 | Each answered in `review/review-report.md`: 17 fixed and 1 carried with its reason | fable | medium | open |
+| dr: the deep review's 7 P1 and 11 P2 | Each answered in `review/review-report.md`: 17 fixed and 1 carried with its reason | fable | medium | pass |
+| v3r3-1 P1: the chat turn's time rule contradicts itself, and M16 and M26 draw a clock time | Every turn gives an age only, today's turns too, never a clock time or a date (section 10, P11, DV-43). M16 and M26 drawn again with `7d ago` and `now` | fable | medium | open |
+| v3r3-2 P2: the Routines detail cell still lists the lines its row shows | The old list dropped: the detail holds the description, the last run and the last fire (DV-45) | fable | medium | open |
+| v3r3-3 P2: plan.md names DV-01 to DV-41 | DV-01 to DV-46 | fable | medium | open |
+| v3r3-4 P2: T107 lacks two clauses of VR-07 | No file path and on Routines no line the selected row already shows, as in spec.md and plan.md | fable | medium | open |
+| v3r3-5 P2: T010 does not write the Q id into the Answer row | T010 writes it, as AC-006 needs | fable | medium | open |
+| v3r3-6 P2: the carried approve guard is not in the approval question | T010's question, `design/operator-pairs.md` and goal.md name it as carried (DV-42) | fable | medium | open |
+| v3r3-7 P2: goal.md and tasks.md test the approval with a bare `tail -n 1` | Both use AC-006's command | fable | medium | open |

@@ -2,6 +2,8 @@
 
 Eight pairs from design version 3, drawn in SF Mono Medium 15 at line height 1, the face of the operator's Orca terminal. Before is the app today, captured at `f34615e45da`. After is the target frame. Every pair sits with the rest in `compare.html` beside it, with the matching Orca screen and Claude Code shape in words.
 
+One finding is carried and not fixed. The approve key `y` acts whatever the approval panel shows, while a numbered pick checks that its row is shown. The guard OX-06 asks for changes what `y` does, so it is named for 020.001 and not built here (DV-42). The approval question names it, and you may fold it into VR-10 in your answer.
+
 | Screen | Before | After | What changes |
 |--------|--------|-------|--------------|
 | Inbox rows, 140x40 | `/Users/michelkerkmeester/worktrees/public/639-openbot-020-009-visual-redesign/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/before/10-inbox-rows.png` | `/Users/michelkerkmeester/worktrees/public/639-openbot-020-009-visual-redesign/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/M02-inbox-rows.png` | Approvals, then questions, then expired under muted headings, the whole question in the detail text and no box |

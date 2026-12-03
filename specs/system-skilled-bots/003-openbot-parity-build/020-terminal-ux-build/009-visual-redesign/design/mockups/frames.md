@@ -703,7 +703,7 @@ Claude: Claude Code: the operator turn is a band behind its own text with the ma
  {m|1}  {b|2}  {m|3}  {m|4 }{b|Chat}
 {m|─────────}{b|━━━━━━━━}{m|───────}
  • Two threads wait on…
-   {m|digest · 21:04}
+   {m|digest · 7d ago}
  {m|❯ Enter to type}
    {q|● }2 need you{m| · Alt+2}
  {m|Alt+1..4 tabs}
@@ -1159,7 +1159,7 @@ Claude: Claude Code: one line with a glyph, a word and the elapsed time in the m
      {f|✗}{m| Run failed 7d ago}      {m|│} {m|  digest · 7d ago}
                               {m|│}
                               {m|│} {#a8a8a8/#3a3a3a|❯ }{#e6e6e6/#3a3a3a|is the release ready? }
-                              {m|│} {m|  ada → hello · 21:20}
+                              {m|│} {m|  ada → hello · now}
                               {m|│}
                               {m|│} {w|◑ }{m|hello is working… 0s}
                               {m|│}

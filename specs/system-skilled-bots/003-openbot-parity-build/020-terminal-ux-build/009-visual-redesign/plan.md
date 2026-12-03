@@ -57,7 +57,7 @@ The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.h
 The look lives in `theme.rs` (roles and glyphs) and the `view/` modules
 
 ### Key Components
-- **`design/visual-spec.md`**: the design. It holds the palette roles, the glyphs, the frame grammar, the four areas each with a Current, a Target and a Change section, DV-01 to DV-41, and the approval record whose last line reads `| **Approved** | Pending |` until the coordinator sets `Met`
+- **`design/visual-spec.md`**: the design. It holds the palette roles, the glyphs, the frame grammar, the four areas each with a Current, a Target and a Change section, DV-01 to DV-46, and the approval record whose last line reads `| **Approved** | Pending |` until the coordinator sets `Met`
 - **`design/mockups/frames.md`**: the 58 tagged target frames, M01 to M58, each at its size and each naming its before shot or `none`. M29 is declined and M33 weighed
 - **`design/mockups/build.py`**: the Python 3 build script. It turns each frame into `.ans`, `.txt` and `.png` through this unit's `render_sfmono.py`, and writes `compare.html`
 - **`design/mockups/compare.html`**: the approval page. Each of the 58 targets sits between its before shot on the left and the matching Orca screen in words with its source path on the right, and the after shot joins at VR-13. The Claude Code shape in words stands under it. No screenshot of either is embedded
