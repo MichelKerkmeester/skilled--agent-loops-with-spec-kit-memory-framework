@@ -87,7 +87,7 @@ No new edge closes a cycle. The edges that come closest, checked by hand:
 - `definition` imports `routine`, and `routine` imports `definition` for types only, which the compiler erases.
 - `status` imports `routine` for `describeStart`, and `routine` imports neither `status` nor `activity`.
 - `runner` imports `request-queue` to queue the resume of a question a standing grant answered [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:84]. `request-queue` once imported `runner` for `definitionPath`, which closed a cycle, so the path now lives in `definition` and `request-queue` imports it from there [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:29] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:437]. `runner` still re-exports it for its older callers, and `definition` imports neither `runner` nor `request-queue`. The case `the runtime library imports form no cycle` in `request-queue.vitest.ts` fails on any value-import cycle.
-- The read verbs load `run-context`, which holds the exit codes, the refusal causes and the context `runner` used to hold, so `status`, `activity`, `runs`, `routines` and `inbox` never load `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:1]. `installer` and `event-intake` import `definitionPath` from `definition`, so neither reaches `runner` for it [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/import-closure.vitest.ts:111].
+- The read verbs load `run-context`, which holds the exit codes, the refusal causes and the context `runner` used to hold, so `status`, `activity`, `runs`, `routines` and `inbox` never load `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:1]. `installer` and `event-intake` import `definitionPath` from `definition`, so neither reaches `runner` for it [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/import-closure.vitest.ts:114].
 
 ---
 
@@ -155,7 +155,7 @@ Folder modes are 0700, the mode the state root gives every folder it makes. [SOU
 | Request and marker files 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:52] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:162-165] |
 | Switch files and the `completed` kind | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:25] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/switches.ts:42] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
 | Items and records | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:333] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:503] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:178-185] |
-| Delivery claims 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:255] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:292] |
+| Delivery claims 0600 | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:258] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/delivery.ts:295] |
 | Approvals, installs, slots, drain backoff, agent logs, generation | [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:322-678] |
 | `routines/` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/plan.md, section "Key Components"] |
 | `memory/` both places, 0700 and 0600 | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-001 and REQ-002] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/005-memory/spec.md, REQ-012] |
@@ -179,7 +179,7 @@ Evidence a child may read without harm lives in the Skilled tree, under its giti
     utcp.json                                   umask         007
 ```
 
-[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:687-693] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:422-426] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1605] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
+[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:687-693] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:346-350] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1530] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
 
 A worktree run also gets `<worktree>/.utcp_config.json`, the filtered config the project pin reads, restored after the child exits. That file is in the run's tree, not in either root. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Key Components"]
 
