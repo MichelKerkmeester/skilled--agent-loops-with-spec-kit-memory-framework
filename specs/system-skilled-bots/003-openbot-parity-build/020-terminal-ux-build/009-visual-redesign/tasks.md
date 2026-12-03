@@ -107,9 +107,9 @@ The W4 rows build in the order of the Build rows of spec.md, not in task number 
 - [x] Z1 (Orchestrator) Strict validation on `$F`, `check-goal.cjs` on `$F`, commit, then stop at HANDOFF DESIGN. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
 - [x] Z2 (Fable 5.2 medium, sent by the coordinator) Review the design against the sheet, the constraints and the before set, writing `$F/evidence/review.md` with rows ending `| fable | medium | pass |` or `| fail |`. The verdict on version 2 is the row that starts `| v2 design: ` and the verdict on version 3 the row that starts `| v3 design: `. Verify: REQ-007.
 - [x] T010 HANDOFF APPROVAL (coordinator) Ask the operator through AskUserQuestion with `compare.html`. The question says that switching tabs on the phone stays slow until 020.001 lands. It also says that the approve guard of OX-06 (DV-42) is carried to 020.001 and not built here, and that the operator may fold it into VR-10 in the answer. On approval a Vibe worker records the answer as the next free Q row in `$P/decision-record.md`, writes that Q id into the `| **Answer** |` row of `$F/design/visual-spec.md` and sets the last line to `| **Approved** | Met |`. Verify: REQ-006. Answered 2026-12-03 at 06:03: "Approve, fold guard in", recorded as Q082, and the guard joins VR-10.
-- [ ] Z3 Fix commits for any review finding, each re-read by Fable. Verify: no `| fail |` row.
+- [x] Z3 Fix commits for any review finding, each re-read by Fable. Verify: no `| fail |` row.
 - [x] Z4 (Orchestrator) Run the gates, mark each acceptance row Met with its evidence, fill `implementation-summary.md`. Verify: REQ-015.
-- [ ] Z5 (Fable 5.2 medium, sent by the coordinator) Review the build diff before merge, writing the row that starts `| build: ` in `$F/evidence/review.md`, ending `| fable | medium | pass |` or `| fail |`. Verify: REQ-007, `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
+- [x] Z5 (Fable 5.2 medium, sent by the coordinator) Review the build diff before merge, writing the row that starts `| build: ` in `$F/evidence/review.md`, ending `| fable | medium | pass |` or `| fail |`. Verify: REQ-007, `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -137,10 +137,10 @@ The criteria in goal.md decide done. In helper form they are:
 - [x] `Q=$(sed -n 's/^[|] [*][*]Answer[*][*] [|] \(Q[0-9]*\) [|]$/\1/p' $F/design/visual-spec.md); test -n "$Q" && rg -q "^### $Q$" $P/decision-record.md && tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |` (AC-006).
 - [x] `rg -c 'class="pair( declined| weighed)?"' $F/design/mockups/compare.html` prints `58`.
 - [x] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" $CR/src $CR/tests || echo "no test vr_$n"; done` prints nothing.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
+- [x] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
 - [x] `ls $F/captures/after/emulated/*.png | wc -l` prints `87`.
 - [x] `rg -c '^### Q07[5-8]$' $P/decision-record.md` prints `4` and the other checks of REQ-022 pass.
-- [ ] `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
+- [x] `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -204,7 +204,7 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open. A P2
 - [x] CHK-005 [P0] Each build row has its passing test: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null || echo "no test vr_$n"; done` prints nothing (REQ-008).
 - [x] CHK-008 [P0] Mono and ASCII still draw every meaning: `ct vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` and `ct vr_10_ascii_draws_a_stand_in_for_every_new_glyph` each print `1` (REQ-010).
 - [x] CHK-009 [P0] The playbook still validates at 58 scenarios: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` (REQ-013).
-- [ ] CHK-010 [P0] The review rows read pass: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (REQ-007).
+- [x] CHK-010 [P0] The review rows read pass: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (REQ-007).
 - [x] CHK-012 [P1] The after set exists: `ls $F/captures/after/emulated/*.png | wc -l` prints `87` (REQ-014).
 <!-- /ANCHOR:testing -->
 
@@ -229,7 +229,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-013 [P1] Strict validation passes and no acceptance row reads `Unmet`: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing (REQ-015).
+- [x] CHK-013 [P1] Strict validation passes and no acceptance row reads `Unmet`: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing (REQ-015).
 <!-- /ANCHOR:docs -->
 
 ---
@@ -247,14 +247,14 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 11 | 10/11, CHK-010 open: the build pass row is Opus 5.5 medium, not Fable |
-| P1 Items | 2 | 1/2, CHK-013 open on AC-007 |
+| P0 Items | 11 | 11/11 |
+| P1 Items | 2 | 2/2 |
 | P2 Items | 1 | 1/1 |
-| Tasks | 49 | 46 of 49 done, T021 (operator), Z3 and Z5 open |
-| REQ rows | 22 | 19 Met, 1 Waived (REQ-020), 2 Unmet (REQ-007, REQ-015) |
-| Acceptance rows | 22 | 19 Met, 1 Waived (AC-020), 2 Unmet (AC-007, AC-015) |
+| Tasks | 49 | 48 of 49 done, T021 open as an operator task (ADR-001) |
+| REQ rows | 22 | 21 Met, 1 Waived (REQ-020) |
+| Acceptance rows | 22 | 21 Met, 1 Waived (AC-020, ADR-001) |
 
-**Verification Date**: 2026-12-03, after the build re-check Z2 round 3 (Opus 5.5 medium, PASS 0/0/0)
+**Verification Date**: 2026-12-03, after the Fable 5.2 medium build pass Z5 (PASS 0/0/1)
 <!-- /ANCHOR:summary -->
 
 ---
