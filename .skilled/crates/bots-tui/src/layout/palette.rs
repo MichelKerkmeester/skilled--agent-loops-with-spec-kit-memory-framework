@@ -147,7 +147,9 @@ pub fn palette_confirm_shown(state: &State) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ratatui::widgets::{Block, Padding};
+
+    use crate::style::look::{Look, Tier};
+    use crate::style::sheet::SHEET;
 
     /// The panel is centred across the body, as tall as the body and capped at a hundred columns.
     #[test]
@@ -173,10 +175,11 @@ mod tests {
         assert_eq!(window_start(7, 1, 0), 0);
     }
 
-    /// The plain arithmetic hands back the rectangle the bordered block hands back, at every size.
+    /// The plain arithmetic hands back the rectangle the panel's own box hands back, at every
+    /// size, so a change to that box fails here rather than leaving the arithmetic behind.
     #[test]
     fn palette_inner_matches_the_bordered_block() {
-        let block = Block::bordered().padding(Padding::horizontal(PANEL_PADDING));
+        let block = Look::new(&SHEET, Tier::C16, false, false).panel_box();
         for (x, y) in [(0, 0), (3, 2)] {
             for width in 0..=120 {
                 for height in 0..=40 {
