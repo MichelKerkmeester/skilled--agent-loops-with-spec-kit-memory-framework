@@ -135,6 +135,9 @@ _memory:
 | Q099 | App screenshots are saved inside the skill folder, not only in a spec scratch folder. | The operator said on 2026-12-02 at 22:20: "Be sure we save the app screenshots inside skill folder and gnot just some spec scratch", with "Check last session conversation end part so you Know what i asked". No question was asked. The coordinator read the end of the previous session's transcript and found no request missed. | None | `.skilled/skills/system-skilled-bots/assets/screenshots/`, and `020-terminal-ux-build/008-screen-captures/spec.md` D2 and REQ-007, which carry it as an operator amendment |
 | Q100 | Until 06:00 on 2026-12-03 the build goes on without asking the operator. Ordinary choices take the recommended option and are logged as AUTO-DECISIONs. The 020.009 design approval and any irreversible step are not inferred from it. | The operator said on 2026-12-02 at 23:20: "Im going to sleep untill 06;00 comtinue autonomously and dont stop waiting for me answering questions". No question was asked. The reading is the coordinator's. | None | The night's AUTO-DECISIONs, among them the home of 020.010 (Q101). The 020.009 and 020.010 approvals waited for 06:03 (Q082 to Q085) |
 | Q101 | A dedicated child, `020-terminal-ux-build/010-ui-architecture`, researches and builds a terminal app that is easy to style, with a proper component library of its visual parts and clear file names, folder structure and component and logic architecture. Its home as a 020 child, worktree 643 and a research run of five Vibe and five `cli-pi` DeepSeek iterations were AUTO-DECISIONs under Q100. | The operator asked on 2026-12-02 at 23:26: "Ps we need it easy to style the html / css of our terminal app, and also have proper component library of visual components used in terminal app", and said that if HTML and CSS are not literally relevant a dedicated phase should still research and optimize it. No question was asked. | None | `020-terminal-ux-build/010-ui-architecture/spec.md` and the 020 `spec.md` phase map row 10. Its design approval is Q083 to Q085 |
+| Q102 | The final-close doc lane starts now beside the 020.009 build, and the 020.009 build also runs more workers at once: up to 4 on separate write sets, with `sheet.rs`, `look.rs`, the golden and `keys.rs` each kept to one writer at a time, under a load cap of 9. | The coordinator asked whether to start the final-close doc work alongside the 020.009 build. The operator chose "Also more crate workers" on 2026-12-03 at 17:01, which the coordinator's ledger logs as about 16:50. | Start doc lane now (Recommended) and Keep it serial | The coordinator's `unit-final-close-docs-task.md` and the worker limits of the `020-terminal-ux-build/009-visual-redesign` build in worktree 639 |
+| Q103 | The second 020.009 design was not approved. All screenshots are recaptured, and a deep review of 10 iterations on Luna max fast through `cli-codex` and SWE-2 max through `cli-devin` runs first. The mascot of frame M29, VR-18, is left out. | Asked to approve the second set of 020.009 mockups (options Approve (Recommended), Approve with changes and Not yet), the operator answered under Other on 2026-12-02 at 20:47: "Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex". In the same question set the operator chose "Leave it out (Recommended)" for the mascot. This row comes after Q101 in number only: the answer came before Q099. | Approve (Recommended), Approve with changes and Not yet. For the mascot: Include it | `020-terminal-ux-build/009-visual-redesign/review/` and its archived first run, and `020-terminal-ux-build/009-visual-redesign/spec.md` VR-18 and D11 |
+| Q104 | The type, the conversation text and the rest of the 020.009 look move closer to Claude Code, because the design still read as vibe-coded. | The operator said on 2026-12-02 at 22:17: "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded". No question was asked. The design was redone as its third version. This row comes after Q101 in number only: the request came before Q099. | None | `020-terminal-ux-build/009-visual-redesign/spec.md` SC-001 and its objective, and `020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2132,6 +2135,75 @@ Ps we need it easy to style the html / css of our terminal app, and also have pr
 
 If html / css is not
 Literally relevant still create dedicated phase that researchs and optimizes that as much as possible also really clear file names, folder structure and component / logic architecture
+```
+
+### Q102
+<!-- source: claude:97901a40-0ce7-4c18-9adc-01a9d40dd9f8:toolu_01MuFusrpfPz3fkZGetZQHYJ:0. Answered 2026-12-03T16:01:40Z, 17:01 local -->
+
+Question:
+```text
+Start the final-close doc work now, alongside the 020.009 build? It would fix the Draft/Pending statuses of phases 001–016 and 018, add the owed decision rows and close the 10 old handoff notes. It touches only spec docs and state files, and leaves the epic map's row 20 and phase 020 alone. The crate units stay one at a time.
+```
+
+Options:
+```text
+Start doc lane now (Recommended)
+Keep it serial
+Also more crate workers
+```
+
+Answer:
+```text
+Also more crate workers
+```
+
+### Q103
+<!-- source: claude:4bbb8bb4-6332-4bcc-81a1-32e0a4be5b8f:toolu_01PF8kbSHWpndzL51jfhaP6L:0. Answered 2026-12-02T19:47:59Z, 20:47 local. Two questions in one call; the first was answered under Other -->
+
+Question:
+```text
+The new terminal look (020.009) is ready to approve: a bots sidebar from 132 columns, a bot page card, one top bar, bottom-docked approvals, Orca's colours and words, and layouts for the Orca phone terminal. I sent three before/after images; all 53 pairs are in /Users/michelkerkmeester/worktrees/public/639-openbot-020-009-visual-redesign/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/compare.html. The Fable review passed. Known weak points: phone tab switching takes 3 to 5 taps until the key map unit (020.001), and outside Activity the sidebar shows each bot's last result rather than who is working. Approve this design for the build?
+```
+
+Options:
+```text
+Approve (Recommended)
+Approve with changes
+Not yet
+```
+
+Answer:
+```text
+Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex
+```
+
+Question:
+```text
+The first-run page can show one of Orca's MIT-licensed mascot portraits beside the setup steps (image 3, frame M29, build row VR-18). It is optional. Include it?
+```
+
+Options:
+```text
+Leave it out (Recommended)
+Include it
+```
+
+Answer:
+```text
+Leave it out (Recommended)
+```
+
+### Q104
+<!-- source: claude:4bbb8bb4-6332-4bcc-81a1-32e0a4be5b8f, the typed message of 2026-12-02T21:17:15Z (22:17 local). No AskUserQuestion was asked, so no option list exists. The question below paraphrases the request -->
+
+Question:
+```text
+Request: how close to Claude Code do the type and conversation text of the redesign come?
+```
+
+Answer:
+```text
+Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
