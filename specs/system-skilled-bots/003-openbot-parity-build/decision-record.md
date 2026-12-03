@@ -121,6 +121,7 @@ _memory:
 | Q087 | The reading rows of the 020.001 key-map delta are approved: TX-12, TX-16, TX-17, TX-18 and TX-19 build. K1 is decided: on the Chat tab, with search results open after a drill, `Esc` closes the search first and only then returns to the drill origin. | The coordinator asked question 2 as written. The operator chose "Approve, search Esc first" on 2026-12-03 at about 08:30. No row is struck. | Approve, drill Esc first and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1, 3 and 7 |
 | Q088 | The navigation rows of the 020.001 key-map delta are approved: PH-01, TX-03, TX-24 and TX-26 build. | The coordinator asked question 3 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1 and 7 |
 | Q089 | The footer rows of the 020.001 key-map delta are approved: PH-02 and PH-05 build, and a prompt keeps opening with no chosen reply, so 020.001's ADR-006 stands. | The coordinator asked question 4 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Approve, open on first reply and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 5, 6 and 7, and `020-terminal-ux-build/001-key-map-delta/decision-record.md` |
+| Q090 | Every set under `.skilled/skills/system-skilled-bots/assets/screenshots/` gets `desktop/` and `mobile/` subfolders. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. The 94 current captures move to `terminal-screen/desktop/emulated/` and `terminal-screen/desktop/window/`, 020.009's phone after set fills `terminal-screen/mobile/` and 020.010's gallery writes `components/desktop/` and `components/mobile/`. Research and review logs keep their old paths. | The operator asked on 2026-12-03 for the screenshots to be split into mobile and desktop subfolders. The coordinator stated this reading in the workspace question and the operator chose "A) Create a git worktree (Recommended)" on 2026-12-03, which approves the reading. 020.008 carries it as an operator amendment. | Work on current branch | `020-terminal-ux-build/008-screen-captures/decision-record.md` ADR-001, its D2 and T014, 020.009's VR-19 and 020.010's REQ-009, built in worktree 645 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1873,6 +1874,24 @@ Approve | Approve, open on first reply | Strike
 Answer:
 ```text
 Approve
+```
+
+### Q090
+<!-- source: the operator's request of 2026-12-03 and the AskUserQuestion answer on the 020.008 split workspace, both as the coordinator's task file records them. The task file gives the request and the answer verbatim and the reading in the coordinator's words, so the question below is that reading and not a copy of the question as shown. Worktree 645 carries it -->
+
+Request:
+```text
+Screenshots should be split into mobile vs desktop subfolders
+```
+
+Question:
+```text
+Every set under .skilled/skills/system-skilled-bots/assets/screenshots/ gets desktop/ and mobile/ subfolders. The 94 current captures, all of them desktop, move to terminal-screen/desktop/emulated/ and terminal-screen/desktop/window/. 020.009's phone-size after shots fill terminal-screen/mobile/. 020.010's component gallery follows the same split. The live docs of 008, 009, 010 and the 020 parent that name those paths are updated. Research and review logs keep their old paths, because they record history. Where should that work happen?
+```
+
+Answer:
+```text
+A) Create a git worktree (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

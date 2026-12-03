@@ -95,7 +95,7 @@ The W4 rows build in the order of the Build rows of spec.md, not in task number 
 - [ ] T116 [W4] VR-16: The phone key rail reaches every needed action of section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36, with `0c` (Ctrl+L, the redraw) among them. Files, tests and breaks: the VR-16 row of spec.md. Verify: `ct vr_16_` prints at least `1` (REQ-018).
 - [ ] T117 [W4] VR-17: The after set at the phone grids: 020.008's harness takes Activity, Inbox, Routines, Chat, an approval, the composer while typing and an empty state at 46x36 and at 92x12. Files, tests and breaks: the VR-17 row of spec.md. Verify: `ls $F/captures/after-phone/*.png | wc -l` prints `14` (REQ-019).
 - [x] T118 [W4] VR-18 is declined by the operator (2026-12-02, verbatim "Leave it out (Recommended)"), so there is nothing to build. Verify: `rg -c '^[|] VR-18 [|] DECLINED' $F/spec.md` prints `1`.
-- [ ] T119 [W4] VR-19: Replace the skill folder's set with the after set of VR-13 in the same change. Verify: REQ-021.
+- [ ] T119 [W4] VR-19: Replace the skill folder's `desktop/` set with the after set of VR-13 and put VR-17's phone after set in `mobile/`, in the same change. Verify: REQ-021.
 - [ ] T021 (Operator) Open the app in the Orca mobile app on a real phone: portrait, landscape, keyboard open, `More` open, reconnect after a lost connection. Read the cell size, the glyphs `● ◑ ◌ ⊘ ❯ ▌ • ⎿`, the rows left above the keyboard and the taps of section 11.3. The coordinator writes one line under `### Gates` in the form `Phone check: <device>, portrait <cols>x<rows> and landscape <cols>x<rows>, <pass, or fail and what failed>`. Verify: REQ-020.
 <!-- /ANCHOR:phase-2 -->
 

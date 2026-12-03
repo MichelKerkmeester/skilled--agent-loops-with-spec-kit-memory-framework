@@ -508,7 +508,7 @@ The states add up to 122. What the survey calls absent today (sidebar, tile, toa
 - **In the terminal.** The same run writes ANSI to stdout, so `-- --nocapture` shows all of it in the real font. This is the visible library from cut 1 on.
 - **Files.** The same run writes one `.ans` and one `.txt` per component into `CARGO_TARGET_TMPDIR/gallery/`. The run writes nothing under the repository.
 - **Reference document.** `.skilled/skills/system-skilled-bots/assets/screenshots/components/index.md` is the one component reference: a table of the 29 with its file, inputs, states and roles, the head and the font. Cut 1 writes it with its picture column reading "after 020.009" and links it once from `.skilled/skills/system-skilled-bots/README.md`. No second document says the same. The folder is under `assets`, because the skill checker refuses a `screenshots` folder at a hub root and 020.009 put its shots at `assets/screenshots/terminal-screen`.
-- **PNG, in cut 2.** `scratch/gallery/shoot.sh` runs the gallery, then `scratch/gallery/render.py`, then copies 29 PNG files into the same folder and fills the picture column. `render.py` is this child's own copy of 020.008's renderer, because 008's D2 keeps 008's harness out of `.skilled/`. Shot after 020.009's build, so the pictures show the redesign and are not redone.
+- **PNG, in cut 2.** `scratch/gallery/shoot.sh` runs the gallery, then `scratch/gallery/render.py`, then copies 29 PNG files into `components/mobile/` when the entry's grid is a phone grid and into `components/desktop/` otherwise, and fills the picture column. `render.py` is this child's own copy of 020.008's renderer, because 008's D2 keeps 008's harness out of `.skilled/`. Shot after 020.009's build, so the pictures show the redesign and are not redone.
 - A PNG is a picture and not a proof, because a font differs by machine. The golden is the proof.
 
 ### 8.2 The frame writer
@@ -684,7 +684,7 @@ A **move** step cuts by line range with a script and never retypes a body, so a 
 | C2-01 | Re-read every range of sections 10 and 11 on this base and place the items 020.002 to 020.007 added. Write `Base of cut 2: <sha>` into `implementation-summary.md` and this head's test names into `scratch/base-tests-cut2.txt` | `design/ui-architecture.md` sections 10 and 11 | the script's item count equals `rg -c` of top-level items |
 | C2-02 | Re-take the golden at this base and add the key table dump | `T/golden/`, `T/golden/keys.txt` | `golden_` passes twice, swapping two rows in a scratch copy fails `keys.txt` |
 | C2-03 | The import rows of the moved modules with today's debt | `T/architecture.rs` | the debt count is recorded |
-| C2-04 | The 29 pictures and the picture column | `scratch/gallery/`, the skill's `assets/screenshots/components/` | `ls .../components/*.png \| wc -l` prints `29` |
+| C2-04 | The 29 pictures and the picture column | `scratch/gallery/`, the skill's `assets/screenshots/components/desktop/` and `components/mobile/` | `find .../components/desktop .../components/mobile -name '*.png' \| wc -l` prints `29` |
 | **I. Leaves** | | | |
 | C2-05 | `EpochMs`, `ItemId`, `BotId`, `Tab`, `Surface`, `impl Tab`. `model.rs` and `keys.rs` import it, `state` re-exports | `S/ids.rs` | CG, two cycles off the debt list |
 | C2-06 | `wrap`, `elapsed_label`, then the draft functions | `S/text/mod.rs`, `S/text/age.rs`, `S/text/draft.rs` | CG |
