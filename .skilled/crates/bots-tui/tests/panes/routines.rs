@@ -71,7 +71,7 @@ fn routine_row_draws_bot_id_sentence_and_state() {
     assert!(name.ends_with("every 6h"), "{name}");
     assert_eq!(name.chars().count(), 79, "{name}");
     assert_eq!(row(&drawn, 5), "     tell \u{b7} until the digest is sent");
-    assert_eq!(row(&drawn, 6), "     next in 5d");
+    assert_eq!(row(&drawn, 6), "     next in 5d \u{b7} 1 Dec 00:15");
     assert_eq!(row(&drawn, 7), "     enabled \u{b7} last run completed");
 
     // A start with no summary draws its expression, a routine with no stop condition draws no
@@ -123,7 +123,7 @@ fn two_routines_at_92x12_draw_one_whole_routine_and_the_next_started() {
     assert!(name.ends_with("every 6h"), "{name}");
     assert_eq!(name.chars().count(), 91, "{name}");
     assert_eq!(row(&drawn, 4), "     tell \u{b7} until the digest is sent");
-    assert_eq!(row(&drawn, 5), "     next in 5d");
+    assert_eq!(row(&drawn, 5), "     next in 5d \u{b7} 1 Dec 00:15");
     assert_eq!(row(&drawn, 6), "     enabled \u{b7} last run completed");
 
     // The second routine follows at once, because a blank row would take one of its two lines.

@@ -18,6 +18,10 @@ pub const MIN_ROWS: u16 = 8;
 /// footer rows, read by the key logic to work out the body rows.
 pub const CHROME_ROWS: u16 = 5;
 
+/// The width from which a list tab draws its detail text beside the list, so a body narrower
+/// than this one draws the list alone.
+pub const DETAIL_FROM: u16 = 100;
+
 /// The width from which the detail column shows, read by the key logic so a key knows it is drawn.
 pub const WIDE: u16 = 120;
 

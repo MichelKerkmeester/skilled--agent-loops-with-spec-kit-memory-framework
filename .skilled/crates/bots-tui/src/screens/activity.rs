@@ -20,7 +20,7 @@ use crate::components::group_heading;
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::{filtered_title, stale_title};
-use crate::layout::pane::{geometry, rhythm};
+use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{ActivityGroup, ActivityRow, RunState};
 use crate::state::{activity_key, ActivityKey, PaneState, State, Tab};
 use crate::style::look::Look;
@@ -179,7 +179,7 @@ fn activity_body(
     header: Header,
     kept: &[&ActivityGroup],
 ) -> Body {
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::List);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let selected = state.activity_view.selected.as_ref();
     // A caption takes the body's first row, so the list draws every row the body holds. A title
@@ -284,15 +284,20 @@ fn activity_body(
             window.add(heading + heights[block] + gap, Line::default());
         }
     }
+    // The page is laid out in the column the pane paints it into, so a wide body keeps a fact on
+    // one line and the split's own edge never cuts one.
+    let detail_width = g
+        .detail
+        .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     let detail = match selected.and_then(|key| find_row(kept, key)) {
-        Some(row) => activity_detail(row, DETAIL_WIDTH, look),
+        Some(row) => activity_detail(state, row, detail_width, look),
         None => Vec::new(),
     };
     Body {
         title,
         lines: window.lines,
         detail,
-        margin: true,
+        kind: PaneKind::List,
     }
 }
 

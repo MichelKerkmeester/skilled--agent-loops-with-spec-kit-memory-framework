@@ -9,8 +9,8 @@ use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, RunState
 use bots_tui::state::{ItemId, Payload, Tab};
 use bots_tui::Options;
 
-/// The column the detail column starts in on a wide body.
-const DETAIL_COLUMN: usize = 73;
+/// The column the detail text starts in on a wide body.
+const DETAIL_COLUMN: usize = 63;
 
 /// One activity group whose title and row carry control characters.
 fn evil_activity() -> Vec<ActivityGroup> {
@@ -42,7 +42,7 @@ fn evil_inbox() -> Vec<InboxItem> {
     }]
 }
 
-/// The detail column of a wide body, every row joined by a newline.
+/// The detail text of a wide body, every row joined by a newline.
 fn detail_column(rows: &[String]) -> String {
     let mut text = String::new();
     for row in rows {
@@ -82,12 +82,12 @@ fn control_characters_never_reach_the_buffer() {
     );
     let detail = detail_column(&drawn);
     assert!(
-        detail.contains("x?y"),
-        "the identity field draws with the null replaced: {detail:?}"
+        detail.contains("[E]  evil?[2J"),
+        "the page names the bot with the escape replaced: {detail:?}"
     );
     assert!(
-        detail.contains("a?b"),
-        "the actor field draws with the control replaced: {detail:?}"
+        detail.contains("by a?b"),
+        "the actor line draws with the control replaced: {detail:?}"
     );
     assert_clean(&drawn, "activity");
 
@@ -101,6 +101,11 @@ fn control_characters_never_reach_the_buffer() {
     assert!(
         drawn.iter().any(|row| row.contains("Ship?it?now??")),
         "the inbox row draws its question with every control replaced: {drawn:?}"
+    );
+    let detail = detail_column(&drawn);
+    assert!(
+        detail.contains("Ship?it?now??"),
+        "the inbox page asks with every control replaced: {detail:?}"
     );
     assert_clean(&drawn, "inbox");
 }

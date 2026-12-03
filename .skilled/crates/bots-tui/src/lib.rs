@@ -41,6 +41,7 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use crate::state::EpochMs;
 use crate::style::look::Tier;
 
 // ───────────────────────────────────────────────────────────────────
@@ -200,6 +201,25 @@ fn next_value<'a>(
     match rest.next() {
         Some(value) if !value.starts_with("--") => Ok(value.as_str()),
         _ => Err(format!("{option} needs a value")),
+    }
+}
+
+/// The offset from UTC in seconds of an instant in the machine's own time zone.
+///
+/// The binary installs this function on its state, so every clock the screen draws is the one the
+/// operator reads. A test hands the state a fixed offset instead, because a zone read from the
+/// machine would make the same test draw differently on two hosts.
+pub fn local_offset(at: EpochMs) -> i64 {
+    // SAFETY: `localtime_r` writes into the `tm` handed to it and returns a pointer to that same
+    // struct, so the pointer is never read and the struct outlives the call. A null return means
+    // the instant could not be broken down, which reads as UTC.
+    unsafe {
+        let seconds = at.div_euclid(1_000) as libc::time_t;
+        let mut tm: libc::tm = std::mem::zeroed();
+        if libc::localtime_r(&seconds, &mut tm).is_null() {
+            return 0;
+        }
+        tm.tm_gmtoff
     }
 }
 

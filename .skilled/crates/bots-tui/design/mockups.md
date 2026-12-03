@@ -116,41 +116,41 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
- 2 need you · 1 working · 1 failed                                      │Detail
-                                                                        │
- Needs you 2                                                            │bot       hello
- ❯ ● hello                                                       2m ago │identity  skilled-scratch/hello
-     Ship the release?                                                  │state     needs_you
-   ● digest                                                      9m ago │at        2026-11-25T21:12:04Z
-     Which channel?                                                     │actor     ada
-                                                                        │runId     20261125T211204Z-7c1e9a40
- Working 1                                                              │
-   ◑ nightly-report                                                 now │
-                                                                        │
- Scheduled 2                                                            │
-   ◌ digest                                                       in 3h │
-   ◌ nightly-report                                               in 4h │
-                                                                        │
- Done 1                                                                 │
-   ✓ hello                                                      12m ago │
-                                                                        │
- Stopped 1                                                              │
-   ⊘ archive                                                     1h ago │
-                                                                        │
- Failed 1                                                               │
-   ✗ nightly-report                                              4m ago │
-                                                                        │
- Recurring 2                                                            │
-   ↻ digest                                                    every 6h │
-   ↻ nightly-report                                         daily 02:00 │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+ 2 need you · 1 working · 1 failed                             [H]  hello  ● 1 needs you
+
+ Needs you 2                                                   Ship the release?
+ ❯ ● hello                                            2m ago   Wants your approval · Alt+2 → inbox
+     Ship the release?
+   ● digest                                           9m ago   asked 2m ago · 21:12
+     Which channel?                                            by ada
+
+ Working 1                                                     Activity 1
+   ◑ nightly-report                                      now     ✓ Done · 12m ago
+
+ Scheduled 2
+   ◌ digest                                            in 3h
+   ◌ nightly-report                                    in 4h
+
+ Done 1
+   ✓ hello                                           12m ago
+
+ Stopped 1
+   ⊘ archive                                          1h ago
+
+ Failed 1
+   ✗ nightly-report                                   4m ago
+
+ Recurring 2
+   ↻ digest                                         every 6h
+   ↻ nightly-report                              daily 02:00
+
+
+
+
+
+
+
+
  1 working · read 0s ago                                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -192,41 +192,41 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
- 2 need you · 1 expired                                                 │Detail
-                                                                        │
- Permission needed 2                                                    │id        20261125T211204Z-7c1e9a40
- ❯ ● Ship the release?                                           2m ago │botId     hello
-     hello                                                              │kind      decision
-   ● Which channel?                                              9m ago │state     open
-     digest                                                             │at        2026-11-25T21:12:04Z
-                                                                        │expiresAt 2026-11-26T21:12:04Z
- Expired 1                                                              │options   none
-     Delete the old runs?                                        1d ago │
-     archive                                                            │Enter opens the overlay.
-                                                                        │
-     Expired items stay listed and cannot be answered.                  │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+ 2 need you · 1 expired                                        [H]  hello  Wants your approval
+
+ Permission needed 2                                           Ship the release?
+ ❯ ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+   ● Which channel?                                   9m ago   expires in 23h · 26 Nov 21:12
+     digest
+                                                               Enter answers it.
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
+
+     Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -243,12 +243,12 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 
  ❯ ✓ digest                                                            every 6h
      tell · until the digest is sent
-     next in 5d
+     next in 5d · 1 Dec 00:15
      enabled · last run completed
 
    ✗ nightly-report                                                 daily 02:00
      act · until the report is filed
-     next in 5d
+     next in 5d · 1 Dec 02:00
      enabled · last run failed · 1 slot missed
 
 
@@ -268,41 +268,41 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
- 2 routines                                                             │Detail
-                                                                        │
- ❯ ✓ digest                                                    every 6h │botId     digest
-     tell · until the digest is sent                                    │what      the morning digest
-     next in 5d                                                         │starts    every 6h
-     enabled · last run completed                                       │does      tell
-                                                                        │until     the digest is sent
-   ✗ nightly-report                                         daily 02:00 │untilMetAt -
-     act · until the report is filed                                    │streak    0
-     next in 5d                                                         │nextFire  2026-12-01T00:15:00Z
-     enabled · last run failed · 1 slot missed                          │lastRun   20261130T181500Z-digest completed
-                                                                        │lastFire  2026-11-30T18:15:00Z on-time
-                                                                        │missed    0
-                                                                        │switch    enabled
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+ 2 routines                                                    [D]  digest  every 6h
+
+ ❯ ✓ digest                                         every 6h   the morning digest
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15                                  last run completed in 4d · 30 Nov 18:15
+     enabled · last run completed                              last fire 30 Nov 18:15 · on time
+
+   ✗ nightly-report                              daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -420,41 +420,41 @@ Activity
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity                                                                │
-                                                                        │
-   Loading…  bots activity --json                                       │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Activity
+
+   Loading…  bots activity --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -496,41 +496,41 @@ Activity
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity                                                                │Detail
-                                                                        │
-   No activity yet.                                                     │No row selected.
-   A run appears here once a bot has run.                               │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Activity
+
+   No activity yet.
+   A run appears here once a bot has run.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  Activity read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -572,41 +572,41 @@ Activity · stale 2m
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity · stale 2m                                                     │Detail
-                                                                        │
- Needs you 2                                                            │bot       hello
- ❯ ● hello                                                       2m ago │identity  skilled-scratch/hello
-     Ship the release?                                                  │state     needs_you
-   ● digest                                                      9m ago │at        2026-11-25T21:12:04Z
-     Which channel?                                                     │actor     ada
-                                                                        │runId     20261125T211204Z-7c1e9a40
- Working 1                                                              │
-   ◑ nightly-report                                                 now │
-                                                                        │
- Scheduled 1                                                            │
-   ◌ digest                                                       in 3h │
-                                                                        │
- Done 1                                                                 │
-   ✓ hello                                                      12m ago │
-                                                                        │
- Stopped 1                                                              │
-   ⊘ archive                                                     1h ago │
-                                                                        │
- Failed 1                                                               │
-   ✗ nightly-report                                              4m ago │
-                                                                        │
- Recurring 1                                                            │
-   ↻ digest                                                    every 6h │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Activity · stale 2m                                            [H]  hello  ● 1 needs you
+
+ Needs you 2                                                   Ship the release?
+ ❯ ● hello                                            2m ago   Wants your approval · Alt+2 → inbox
+     Ship the release?
+   ● digest                                           9m ago   asked 2m ago · 21:12
+     Which channel?                                            by ada
+
+ Working 1                                                     Activity 1
+   ◑ nightly-report                                      now     ✓ Done · 12m ago
+
+ Scheduled 1
+   ◌ digest                                            in 3h
+
+ Done 1
+   ✓ hello                                           12m ago
+
+ Stopped 1
+   ⊘ archive                                          1h ago
+
+ Failed 1
+   ✗ nightly-report                                   4m ago
+
+ Recurring 1
+   ↻ digest                                         every 6h
+
+
+
+
+
+
+
+
+
+
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -648,41 +648,41 @@ Activity
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity                                                                │
-                                                                        │
-   bots: activity --json exited 1: index locked                         │
-                                                                        │
-   No rows yet. The last read failed.                                   │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Activity
+
+   bots: activity --json exited 1: index locked
+
+   No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -724,41 +724,41 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
-Inbox                                                                   │
-                                                                        │
-   Loading…  bots inbox --json                                          │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Inbox
+
+   Loading…  bots inbox --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -800,41 +800,41 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
-Inbox                                                                   │
-                                                                        │
-   No open or expired items.                                            │
-   A bot that needs an answer appears here.                             │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Inbox
+
+   No open or expired items.
+   A bot that needs an answer appears here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -876,41 +876,41 @@ Inbox · stale 2m
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
-Inbox · stale 2m                                                        │Detail
-                                                                        │
- Permission needed 2                                                    │id        20261125T211204Z-7c1e9a40
- ❯ ● Ship the release?                                           2m ago │botId     hello
-     hello                                                              │kind      decision
-   ● Which channel?                                              9m ago │state     open
-     digest                                                             │at        2026-11-25T21:12:04Z
-                                                                        │expiresAt 2026-11-26T21:12:04Z
- Expired 1                                                              │options   none
-     Delete the old runs?                                        1d ago │
-     archive                                                            │Enter opens the overlay.
-                                                                        │
-     Expired items stay listed and cannot be answered.                  │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Inbox · stale 2m                                               [H]  hello  Wants your approval
+
+ Permission needed 2                                           Ship the release?
+ ❯ ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+   ● Which channel?                                   9m ago   expires in 23h · 26 Nov 21:12
+     digest
+                                                               Enter answers it.
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
+
+     Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  ✗ bots: inbox --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -952,41 +952,41 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
-Inbox                                                                   │
-                                                                        │
-   bots: inbox --json exited 1: index locked                            │
-                                                                        │
-   No rows yet. The last read failed.                                   │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Inbox
+
+   bots: inbox --json exited 1: index locked
+
+   No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  ✗ bots: inbox --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1028,41 +1028,41 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines                                                                │
-                                                                        │
-   Loading…  bots routines --json                                       │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Routines
+
+   Loading…  bots routines --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1104,41 +1104,41 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines                                                                │
-                                                                        │
-   No routine yet.                                                      │
-   A routine is the four-part block in a BOT.md: what it does,          │
-   when it starts, whether it acts or tells, and when it is done.       │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Routines
+
+   No routine yet.
+   A routine is the four-part block in a BOT.md: what it does,
+   when it starts, whether it acts or tells, and when it is done.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1155,12 +1155,12 @@ Routines · stale 2m
 
  ❯ ✓ digest                                                            every 6h
      tell · until the digest is sent
-     next in 5d
+     next in 5d · 1 Dec 00:15
      enabled · last run completed
 
    ✗ nightly-report                                                 daily 02:00
      act · until the report is filed
-     next in 5d
+     next in 5d · 1 Dec 02:00
      enabled · last run failed · 1 slot missed
 
 
@@ -1180,41 +1180,41 @@ Routines · stale 2m
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines · stale 2m                                                     │Detail
-                                                                        │
- ❯ ✓ digest                                                    every 6h │botId     digest
-     tell · until the digest is sent                                    │what      the morning digest
-     next in 5d                                                         │starts    every 6h
-     enabled · last run completed                                       │does      tell
-                                                                        │until     the digest is sent
-   ✗ nightly-report                                         daily 02:00 │untilMetAt -
-     act · until the report is filed                                    │streak    0
-     next in 5d                                                         │nextFire  2026-12-01T00:15:00Z
-     enabled · last run failed · 1 slot missed                          │lastRun   20261130T181500Z-digest completed
-                                                                        │lastFire  2026-11-30T18:15:00Z on-time
-                                                                        │missed    0
-                                                                        │switch    enabled
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Routines · stale 2m                                            [D]  digest  every 6h
+
+ ❯ ✓ digest                                         every 6h   the morning digest
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15                                  last run completed in 4d · 30 Nov 18:15
+     enabled · last run completed                              last fire 30 Nov 18:15 · on time
+
+   ✗ nightly-report                              daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -1256,41 +1256,41 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines                                                                │
-                                                                        │
-   bots: routines --json exited 1: index locked                         │
-                                                                        │
-   No rows yet. The last read failed.                                   │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+Routines
+
+   bots: routines --json exited 1: index locked
+
+   No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  ✗ bots: routines --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -2030,41 +2030,41 @@ Too small · Ctrl+D exit
 ```text
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                                                           4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
- 1 needs you · 1 expired · 1 closed                                     │Detail
-                                                                        │
- Permission needed 1                                                    │id        20261125T211204Z-7c1e9a40
-   ● Which channel?                                              9m ago │botId     hello
-     digest                                                             │kind      decision
-                                                                        │state     approved
- Expired 1                                                              │at        2026-11-25T21:12:04Z
-     Delete the old runs?                                        1d ago │expiresAt 2026-11-26T21:12:04Z
-     archive                                                            │options   none
-                                                                        │
- Closed 1                                                               │Enter shows it is no longer open.
- ❯   Ship the release?                                         approved │
-     hello                                                              │
-                                                                        │
-     Expired items stay listed and cannot be answered.                  │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
+ 1 needs you · 1 expired · 1 closed                            [H]  hello  approved
+
+ Permission needed 1                                           Ship the release?
+   ● Which channel?                                   9m ago
+     digest                                                    asked 2m ago · 21:12
+
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
+
+ Closed 1
+ ❯   Ship the release?                              approved
+     hello
+
+     Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  1 working · read 0s ago
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
  / commands · ? help · Ctrl+C exit · Ctrl+D exit

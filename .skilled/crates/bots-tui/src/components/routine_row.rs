@@ -16,7 +16,7 @@ use crate::components::status_mark::{marker, state_color};
 use crate::model::{parse_utc, Routine, RunState};
 use crate::state::{BotId, EpochMs};
 use crate::style::look::Look;
-use crate::text::age::age;
+use crate::text::age::{age, when};
 use crate::text::{clip, count, printable};
 
 // ───────────────────────────────────────────────────────────────────
@@ -147,16 +147,29 @@ fn sentence_line(look: &Look, routine: &Routine, width: usize) -> Line<'static> 
     under(&text, look, width)
 }
 
-/// The line after it: how far the next fire is, or how long ago it passed.
+/// The line after it: how far the next fire is, or how long ago it passed, and the local time it
+/// falls on.
 ///
 /// A fire still ahead reads as the wait that is left and one that has passed reads as due, so the
-/// two never read alike.
-fn next_line(named: &str, now: EpochMs, look: &Look, width: usize) -> Line<'static> {
+/// two never read alike, and the time beside either one says when that is on the reader's clock.
+fn next_line(
+    named: &str,
+    now: EpochMs,
+    zone: fn(EpochMs) -> i64,
+    look: &Look,
+    width: usize,
+) -> Line<'static> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let word = match parse_utc(named) {
         Some(at) if at > now => "next",
         _ => "due",
     };
-    under(&format!("{word} {}", age(now, named)), look, width)
+    let text = match when(now, named, zone) {
+        Some((wait, date)) => format!("{word} {wait} {separator} {date}"),
+        // A fire whose timestamp does not parse has no time to name, so the line keeps the bare age.
+        None => format!("{word} {}", age(now, named)),
+    };
+    under(&text, look, width)
 }
 
 /// The last line: the switch, what the last run did and the slots the routine missed.
@@ -195,13 +208,14 @@ pub fn routine_line(
     selected: Option<&BotId>,
     width: usize,
     now: EpochMs,
+    zone: fn(EpochMs) -> i64,
 ) -> Line<'static> {
     let is_selected = selected == Some(&routine.bot_id);
     match (offset, routine.next_fire_at.as_deref()) {
         (0, _) => name_line(look, routine, is_selected, width),
         (1, _) => sentence_line(look, routine, width),
         // A routine with a next fire names it on the line its switch takes when it has none.
-        (2, Some(next)) => next_line(next, now, look, width),
+        (2, Some(next)) => next_line(next, now, zone, look, width),
         _ => switch_line(look, routine, width),
     }
 }
@@ -234,6 +248,16 @@ mod tests {
     /// The fixture instant the ages are read against.
     const NOW: EpochMs = 1_796_000_000_000;
 
+    /// The zone every case reads unless it names another.
+    fn utc(_: EpochMs) -> i64 {
+        0
+    }
+
+    /// One hour ahead of UTC, the zone that moves a late evening into the next day.
+    fn plus_hour(_: EpochMs) -> i64 {
+        3_600
+    }
+
     /// A routine that fired, so its switch has an outcome to name.
     fn fired() -> Routine {
         Routine {
@@ -264,24 +288,43 @@ mod tests {
         routine.next_fire_at = None;
         assert_eq!(routine_height(&routine), 3);
         assert_eq!(
-            text(&routine_line(&look(), &routine, 2, None, 40, NOW)),
+            text(&routine_line(&look(), &routine, 2, None, 40, NOW, utc)),
             "    enabled \u{b7} last run completed"
         );
     }
 
     /// A next fire still ahead reads as a wait and one that has passed reads as due, so the row
-    /// never says a fire is coming after it went by.
+    /// never says a fire is coming after it went by, and either one names the time it falls on.
     #[test]
     fn the_next_fire_reads_as_a_wait_or_as_due() {
         let ahead = fired();
-        let drawn = text(&routine_line(&look(), &ahead, 2, None, 40, NOW));
+        let drawn = text(&routine_line(&look(), &ahead, 2, None, 40, NOW, utc));
         assert!(drawn.starts_with("    next in "), "{drawn}");
+        assert!(drawn.ends_with(" \u{b7} 1 Dec 00:15"), "{drawn}");
 
         let mut passed = fired();
         passed.next_fire_at = Some("2026-11-24T18:15:00.000Z".to_string());
-        let drawn = text(&routine_line(&look(), &passed, 2, None, 40, NOW));
+        let drawn = text(&routine_line(&look(), &passed, 2, None, 40, NOW, utc));
         assert!(drawn.starts_with("    due "), "{drawn}");
-        assert!(drawn.ends_with(" ago"), "{drawn}");
+        assert!(drawn.ends_with(" ago \u{b7} 24 Nov 18:15"), "{drawn}");
+    }
+
+    /// The zone the row is read in decides the day the date names, so a fire late in the UTC day
+    /// draws the day it lands on at home.
+    #[test]
+    fn the_next_fire_names_the_local_day() {
+        let ahead = Routine {
+            next_fire_at: Some("2026-12-01T23:30:00.000Z".to_string()),
+            ..fired()
+        };
+        assert_eq!(
+            text(&routine_line(&look(), &ahead, 2, None, 60, NOW, utc)),
+            "    next in 1d \u{b7} 1 Dec 23:30"
+        );
+        assert_eq!(
+            text(&routine_line(&look(), &ahead, 2, None, 60, NOW, plus_hour)),
+            "    next in 1d \u{b7} 2 Dec 00:30"
+        );
     }
 
     /// The selection bolds the focus mark and the name alone, so the marker keeps the ink its own
@@ -293,7 +336,7 @@ mod tests {
         let row = look.role(|roles| roles.row);
         let selected = row.patch(look.role(|roles| roles.row_selected));
 
-        let drawn = routine_line(&look, &routine, 0, Some(&routine.bot_id), 40, NOW);
+        let drawn = routine_line(&look, &routine, 0, Some(&routine.bot_id), 40, NOW, utc);
         assert_eq!(drawn.spans[0].style, selected, "the focus mark");
         assert_eq!(
             drawn.spans[1].style,
@@ -307,7 +350,7 @@ mod tests {
             "the start at the row's end"
         );
 
-        let drawn = routine_line(&look, &routine, 0, None, 40, NOW);
+        let drawn = routine_line(&look, &routine, 0, None, 40, NOW, utc);
         assert_eq!(drawn.spans[0].style, row, "the blank in front of a row");
         assert_eq!(drawn.spans[2].style, row, "a name that is not selected");
     }
@@ -318,7 +361,7 @@ mod tests {
     fn the_switch_line_names_the_streak_and_the_missed_slots() {
         let mut routine = fired();
         assert_eq!(
-            text(&routine_line(&look(), &routine, 3, None, 60, NOW)),
+            text(&routine_line(&look(), &routine, 3, None, 60, NOW, utc)),
             "    enabled \u{b7} last run completed"
         );
 
@@ -328,7 +371,7 @@ mod tests {
             ..Missed::default()
         });
         assert_eq!(
-            text(&routine_line(&look(), &routine, 3, None, 60, NOW)),
+            text(&routine_line(&look(), &routine, 3, None, 60, NOW, utc)),
             "    enabled \u{b7} last 3 runs failed \u{b7} 1 slot missed"
         );
 
@@ -336,7 +379,7 @@ mod tests {
         unrun.last_run = None;
         unrun.missed = None;
         assert_eq!(
-            text(&routine_line(&look(), &unrun, 3, None, 60, NOW)),
+            text(&routine_line(&look(), &unrun, 3, None, 60, NOW, utc)),
             "    enabled"
         );
     }

@@ -8,158 +8,531 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::text::Line;
+use ratatui::style::Style;
+use ratatui::text::{Line, Span};
+use unicode_width::UnicodeWidthStr;
 
 use crate::components::activity_row::state_word;
 use crate::components::banner;
+use crate::components::clip_spans;
+use crate::components::group_heading;
 use crate::components::inbox_row::{is_open, item_word};
 use crate::components::routine_row::routine_start;
-use crate::model::{ActivityRow, InboxItem, Role, Routine};
-use crate::state::{chat_bots, chat_unanswered, BotId, ChatMode, PaneState, State};
+use crate::components::status_mark::{marker, state_color};
+use crate::model::{ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
+use crate::state::{chat_bots, chat_unanswered, wrap, BotId, ChatMode, PaneState, State};
 use crate::style::look::Look;
-use crate::text::age::{clock, instant};
-use crate::text::{clip, printable};
+use crate::text::age::{clock, when};
+use crate::text::{clip, count, printable};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// One detail line: a fixed key padded to the label column, then the sanitized value.
-fn field(key: &str, value: &str, label: usize) -> String {
-    format!("{key:<label$} {}", printable(value))
+/// The weight a page's own name takes: the row's text with the selected row's weight added, so a
+/// name reads as the heading of the page it opens.
+fn strong(look: &Look) -> Style {
+    look.role(|roles| roles.row)
+        .patch(look.role(|roles| roles.row_selected))
 }
 
-/// The detail column of the selected activity row.
-pub fn activity_detail(row: &ActivityRow, width: usize, look: &Look) -> Vec<Line<'static>> {
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let label = look.spacing().detail_label;
-    let word = state_word(row);
-    let at = instant(&row.at);
-    let actor = row.actor.as_deref().unwrap_or("-");
-    let run_id = row.run_id.as_deref().unwrap_or("-");
-    let fields = [
-        ("bot", row.bot_id.as_str()),
-        ("identity", row.identity.as_str()),
-        ("state", word.as_str()),
-        ("at", at.as_str()),
-        ("actor", actor),
-        ("runId", run_id),
+/// The bot's initial on the sheet's tile.
+///
+/// A tier that holds a band draws the letter with a column of air at each side, and a tier without
+/// one brackets the same letter, so both forms take the same three columns.
+fn tile(bot: &str, look: &Look) -> Span<'static> {
+    // Only an ASCII letter is uppercased, so the tile stays one cell whatever the id holds.
+    let letter = bot
+        .chars()
+        .next()
+        .map(|first| first.to_ascii_uppercase())
+        .unwrap_or(' ');
+    if look.filled(|roles| roles.tile) {
+        Span::styled(format!(" {letter} "), look.role(|roles| roles.tile))
+    } else {
+        Span::styled(format!("[{letter}]"), strong(look))
+    }
+}
+
+/// The first line of a bot page: the tile, the bot's id and the line saying what the bot does now.
+fn header_line(bot: &str, now: Vec<Span<'static>>, width: usize, look: &Look) -> Line<'static> {
+    let mut spans = vec![
+        tile(bot, look),
+        Span::styled(format!("  {}", printable(bot)), strong(look)),
     ];
-    let mut lines = vec![Line::from(clip("Detail", width, ellipsis)), Line::from("")];
-    for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value, label), width, ellipsis)));
+    if !now.is_empty() {
+        spans.push(Span::raw("  "));
+        spans.extend(now);
+    }
+    clip_spans(spans, width, look.glyph(|glyphs| glyphs.ellipsis))
+}
+
+/// The words an ask takes: a decision asks for a permission and every other kind waits on an
+/// answer, so the reader knows what the item wants before opening it.
+fn ask_word(kind: Option<&str>) -> &'static str {
+    match kind {
+        None | Some("decision") => "Wants your approval",
+        _ => "Waiting for your answer",
+    }
+}
+
+/// The first open item of one bot, in payload order, which is the ask the page answers.
+fn open_item<'a>(state: &'a State, bot: &str) -> Option<&'a InboxItem> {
+    state
+        .inbox
+        .rows
+        .iter()
+        .find(|item| item.bot_id == bot && is_open(state, item))
+}
+
+/// Whether the activity read holds a run of this bot at work.
+fn working(state: &State, bot: &str) -> bool {
+    state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter())
+        .any(|row| row.bot_id == bot && row.state == RunState::Working)
+}
+
+/// One piece of prose wrapped to the column, so a question or a phrase keeps every word it holds.
+fn prose(text: &str, width: usize, style: Style, look: &Look) -> Vec<Line<'static>> {
+    let text = printable(text);
+    if text.trim().is_empty() {
+        return Vec::new();
+    }
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    wrap(&text, width.max(1))
+        .into_iter()
+        .map(|line| Line::styled(clip(&line, width, ellipsis), style))
+        .collect()
+}
+
+/// One fact line as the display lines it takes.
+///
+/// The parts of a fact share a line while they fit. A part that does not fit opens the next line
+/// without the separator that would have joined it, because a separator at the break would end the
+/// line with a word that belongs to the line under it. A part wider than the column wraps at a
+/// word, so a long schedule loses nothing.
+fn fact_lines(parts: &[String], width: usize, look: &Look) -> Vec<Line<'static>> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let style = look.role(|roles| roles.row_meta);
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let room = width.max(1);
+    let mut rows: Vec<String> = Vec::new();
+    let mut row = String::new();
+    for part in parts
+        .iter()
+        .map(|part| part.trim())
+        .filter(|part| !part.is_empty())
+    {
+        let joined = if row.is_empty() {
+            part.to_string()
+        } else {
+            format!("{row} {separator} {part}")
+        };
+        if UnicodeWidthStr::width(joined.as_str()) <= room {
+            row = joined;
+            continue;
+        }
+        if !row.is_empty() {
+            rows.push(std::mem::take(&mut row));
+        }
+        let mut wrapped = wrap(part, room);
+        row = wrapped.pop().unwrap_or_default();
+        rows.extend(wrapped);
+    }
+    if !row.is_empty() {
+        rows.push(row);
+    }
+    rows.into_iter()
+        .map(|row| Line::styled(clip(&row, width, ellipsis), style))
+        .collect()
+}
+
+/// The rows the activity read holds for this bot, split into what it already did and what it will
+/// do. The selected row is left out, because the page above it already draws that row.
+fn bot_runs<'a>(
+    state: &'a State,
+    selected: &ActivityRow,
+) -> (Vec<&'a ActivityRow>, Vec<&'a ActivityRow>) {
+    let mut done = Vec::new();
+    let mut next = Vec::new();
+    for row in state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter())
+    {
+        if row.bot_id != selected.bot_id || row == selected {
+            continue;
+        }
+        match row.state {
+            RunState::Working | RunState::Done | RunState::Stopped | RunState::Failed => {
+                done.push(row);
+            }
+            RunState::Scheduled | RunState::Recurring => next.push(row),
+            // A needs-you row is the ask above, and a state this build does not know says nothing
+            // about what the bot did or will do.
+            _ => {}
+        }
+    }
+    (done, next)
+}
+
+/// A section of the page: its heading with the count of its rows, then the rows themselves.
+fn section(
+    title: &str,
+    rows: &[&ActivityRow],
+    state: &State,
+    width: usize,
+    look: &Look,
+) -> Vec<Line<'static>> {
+    let mut lines = vec![group_heading::line(title, rows.len(), width, look)];
+    lines.extend(rows.iter().map(|row| section_row(state, row, width, look)));
+    lines
+}
+
+/// One row of a section: the marker of its state two columns in, then the words that name it.
+fn section_row(state: &State, row: &ActivityRow, width: usize, look: &Look) -> Line<'static> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    // A repeating row is named by its start phrase, which is what the reader came for, and its own
+    // instant is the next fire rather than something that has happened.
+    let mut parts = match row.state {
+        RunState::Recurring => row
+            .schedule
+            .as_deref()
+            .map(printable)
+            .filter(|schedule| !schedule.trim().is_empty())
+            .map_or_else(|| vec![state_title(row)], |schedule| vec![schedule]),
+        _ => vec![state_title(row)],
+    };
+    if row.state != RunState::Recurring {
+        if let Some((age, _)) = when(state.now, &row.at, state.local_offset) {
+            parts.push(age);
+        }
+    }
+    let words = parts.join(&format!(" {separator} "));
+    clip_spans(
+        vec![
+            Span::raw("  "),
+            Span::styled(marker(&row.state, look), state_color(look, &row.state)),
+            Span::styled(format!(" {words}"), look.role(|roles| roles.row)),
+        ],
+        width,
+        ellipsis,
+    )
+}
+
+/// The state word a section row capitalises, so a row under a heading reads as a sentence.
+fn state_title(row: &ActivityRow) -> String {
+    let word = state_word(row);
+    let mut chars = word.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+        None => String::new(),
+    }
+}
+
+/// The words a lateness class reads, because the class names the code's own state rather than a
+/// reader's words for it.
+fn lateness_word(class: &str) -> String {
+    match class {
+        "on-time" => "on time".to_string(),
+        "catch-up" => "caught up".to_string(),
+        other => printable(other),
+    }
+}
+
+/// The phrase a grant's rung reads: a rung is a word of the bot's own vocabulary, so the page says
+/// what it means rather than naming it.
+fn grant_phrase(rung: &str) -> String {
+    match rung {
+        "kind" => "asks because of its kind".to_string(),
+        "rule" => "asks because of a rule".to_string(),
+        "auto-review" => "asks after an auto-review".to_string(),
+        "extra-vigilant" => "asks because it is extra vigilant".to_string(),
+        "bot" => "asks because its bot always asks".to_string(),
+        other => printable(other),
+    }
+}
+
+/// The page lines: every block after one blank line, and a block holding nothing leaves no blank
+/// line behind it.
+fn page(blocks: Vec<Vec<Line<'static>>>) -> Vec<Line<'static>> {
+    let mut lines: Vec<Line<'static>> = Vec::new();
+    for block in blocks.into_iter().filter(|block| !block.is_empty()) {
+        if !lines.is_empty() {
+            lines.push(Line::default());
+        }
+        lines.extend(block);
     }
     lines
 }
 
-/// The detail column of the selected inbox item.
+/// The detail column of the selected activity row: the bot's page.
+pub fn activity_detail(
+    state: &State,
+    row: &ActivityRow,
+    width: usize,
+    look: &Look,
+) -> Vec<Line<'static>> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let arrow = look.glyph(|glyphs| glyphs.arrow_to);
+    let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![activity_header(state, row, width, look)]];
+    // The ask is what the page exists to answer, so it stands above the facts that explain it.
+    if let Some(item) = open_item(state, &row.bot_id) {
+        let mut ask = prose(&item.question, width, look.role(|roles| roles.row), look);
+        let words = format!(
+            "{} {separator} {} {arrow} inbox",
+            ask_word(item.kind.as_deref()),
+            banner::inbox_key()
+        );
+        ask.extend(prose(
+            &words,
+            width,
+            look.role(|roles| roles.row_meta),
+            look,
+        ));
+        blocks.push(ask);
+    }
+    let mut parts: Vec<String> = Vec::new();
+    match row.state {
+        // A run at work has no outcome yet, so the one fact about it is that it works now.
+        RunState::Working => {
+            parts.push("working".to_string());
+            parts.push("now".to_string());
+        }
+        // An ask is dated from its own question, so the state word the ask already names is not
+        // repeated in front of it.
+        RunState::NeedsYou => {
+            if let Some((age, date)) = when(state.now, &row.at, state.local_offset) {
+                parts.push(format!("asked {age}"));
+                parts.push(date);
+            }
+        }
+        _ => {
+            parts.push(state_word(row));
+            if let Some((age, date)) = when(state.now, &row.at, state.local_offset) {
+                parts.push(age);
+                parts.push(date);
+            }
+            if let Some(schedule) = row
+                .schedule
+                .as_deref()
+                .map(printable)
+                .filter(|schedule| !schedule.trim().is_empty())
+            {
+                parts.push(schedule);
+            }
+        }
+    }
+    let mut facts = fact_lines(&parts, width, look);
+    // The actor ran the work the facts describe, so it stands on the line under them.
+    if let Some(actor) = row
+        .actor
+        .as_deref()
+        .map(printable)
+        .filter(|actor| !actor.trim().is_empty())
+    {
+        facts.extend(fact_lines(&[format!("by {actor}")], width, look));
+    }
+    blocks.push(facts);
+    let (done, next) = bot_runs(state, row);
+    if !done.is_empty() {
+        blocks.push(section("Activity", &done, state, width, look));
+    }
+    if !next.is_empty() {
+        blocks.push(section("Upcoming", &next, state, width, look));
+    }
+    page(blocks)
+}
+
+/// The first line of the activity detail: the tile, the bot's id and what the bot does now.
+fn activity_header(state: &State, row: &ActivityRow, width: usize, look: &Look) -> Line<'static> {
+    let open = state
+        .inbox
+        .rows
+        .iter()
+        .filter(|item| item.bot_id == row.bot_id && is_open(state, item))
+        .count();
+    let now = if open > 0 {
+        vec![
+            Span::styled(
+                look.glyph(|glyphs| glyphs.needs_you),
+                state_color(look, &RunState::NeedsYou),
+            ),
+            Span::styled(
+                format!(" {}", count(open, "needs you", "need you")),
+                look.role(|roles| roles.row_meta),
+            ),
+        ]
+    } else if working(state, &row.bot_id) {
+        vec![
+            Span::styled(
+                look.glyph(|glyphs| glyphs.working),
+                state_color(look, &RunState::Working),
+            ),
+            Span::styled(" Working", look.role(|roles| roles.row_meta)),
+        ]
+    } else {
+        Vec::new()
+    };
+    header_line(&row.bot_id, now, width, look)
+}
+
+/// The detail column of the selected inbox item: the bot's page with the ask it waits on.
 pub fn inbox_detail(
     state: &State,
     item: &InboxItem,
     width: usize,
     look: &Look,
 ) -> Vec<Line<'static>> {
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let label = look.spacing().detail_label;
-    let separator = look.glyph(|glyphs| glyphs.separator);
-    let word = item_word(state, item);
-    let kind = item.kind.as_deref().unwrap_or("decision");
-    let at = instant(&item.at);
-    let expires_at = instant(&item.expires_at);
-    let options = if item.options.is_empty() {
-        "none".to_string()
-    } else {
-        item.options.join(", ")
-    };
-    let fields = [
-        ("id", item.id.0.as_str()),
-        ("botId", item.bot_id.as_str()),
-        ("kind", kind),
-        ("state", word.as_str()),
-        ("at", at.as_str()),
-        ("expiresAt", expires_at.as_str()),
-        ("options", options.as_str()),
-    ];
-    let mut lines = vec![Line::from(clip("Detail", width, ellipsis)), Line::from("")];
-    for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value, label), width, ellipsis)));
+    let open = is_open(state, item);
+    let mut blocks: Vec<Vec<Line<'static>>> =
+        vec![vec![inbox_header(state, item, open, width, look)]];
+    let mut ask = prose(&item.question, width, strong(look), look);
+    for (index, option) in item.options.iter().enumerate() {
+        let line = format!("  {}. {}", index + 1, printable(option));
+        ask.extend(prose(&line, width, look.role(|roles| roles.row), look));
     }
-    // A grant line sits under the options, so the reader sees what the answer would grant.
+    blocks.push(ask);
+    let mut facts: Vec<Line<'static>> = Vec::new();
+    if let Some((age, date)) = when(state.now, &item.at, state.local_offset) {
+        facts.extend(fact_lines(&[format!("asked {age}"), date], width, look));
+    }
+    if let Some((age, date)) = when(state.now, &item.expires_at, state.local_offset) {
+        // An item still waiting names the time it has left, and one past its expiry names how long
+        // ago it stopped taking an answer. A closed item's own expiry decided nothing.
+        if !age.starts_with("in ") {
+            facts.extend(fact_lines(&[format!("expired {age}")], width, look));
+        } else if open {
+            facts.extend(fact_lines(&[format!("expires {age}"), date], width, look));
+        }
+    }
+    // The first line already says an approval or a choice, so only a kind that says more earns a
+    // line of its own.
+    if let Some(kind) = item
+        .kind
+        .as_deref()
+        .map(printable)
+        .filter(|kind| !kind.trim().is_empty() && kind != "decision" && kind != "choice")
+    {
+        facts.extend(fact_lines(&[kind], width, look));
+    }
     if let Some(grant) = item.grants.as_ref() {
-        let value = format!("kind {} {separator} rung {}", grant.kind, grant.rung);
-        lines.push(Line::from(clip(
-            &field("grant", &value, label),
-            width,
-            ellipsis,
-        )));
+        let kind = printable(&grant.kind);
+        let mut parts: Vec<String> = Vec::new();
+        if !kind.trim().is_empty() {
+            parts.push(kind);
+        }
+        parts.push(grant_phrase(&printable(&grant.rung)));
+        facts.extend(fact_lines(&parts, width, look));
     }
-    lines.push(Line::from(""));
-    // The hint says what Enter does, so a row that cannot be answered offers no answer key.
-    let hint = if is_open(state, item) {
-        "Enter opens the overlay."
-    } else {
-        "Enter shows it is no longer open."
-    };
-    lines.push(Line::from(clip(hint, width, ellipsis)));
-    lines
+    blocks.push(facts);
+    // The key that answers the item is worth naming only while the item still takes an answer.
+    if open {
+        blocks.push(prose(
+            "Enter answers it.",
+            width,
+            look.role(|roles| roles.row),
+            look,
+        ));
+    }
+    page(blocks)
 }
 
-/// The detail column of the selected routine.
-pub fn routines_detail(routine: &Routine, width: usize, look: &Look) -> Vec<Line<'static>> {
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let label = look.spacing().detail_label;
-    let start = routine_start(routine);
-    let until = routine.until.as_deref().unwrap_or("-");
-    let until_met_at = routine
-        .until_met_at
-        .as_deref()
-        .map_or_else(|| "-".to_string(), instant);
-    let streak = routine.failure_streak.to_string();
-    let next_fire = routine
-        .next_fire_at
-        .as_deref()
-        .map_or_else(|| "-".to_string(), instant);
-    let last_run = routine.last_run.as_ref().map_or_else(
-        || "-".to_string(),
-        |run| format!("{} {}", printable(&run.run_id), printable(&run.outcome)),
-    );
-    let last_fire = routine.last_fire.as_ref().map_or_else(
-        || "-".to_string(),
-        |fire| {
-            let scheduled = fire
-                .scheduled_at
-                .as_deref()
-                .map_or_else(|| "-".to_string(), instant);
-            let class = fire
+/// The first line of the inbox detail: the tile, the bot's id and the state the item is in.
+fn inbox_header(
+    state: &State,
+    item: &InboxItem,
+    open: bool,
+    width: usize,
+    look: &Look,
+) -> Line<'static> {
+    let words = if open {
+        ask_word(item.kind.as_deref()).to_string()
+    } else if item.state == ItemState::Expired {
+        "Expired".to_string()
+    } else {
+        item_word(state, item)
+    };
+    let now = if words.is_empty() {
+        Vec::new()
+    } else {
+        vec![Span::styled(words, look.role(|roles| roles.row_meta))]
+    };
+    header_line(&item.bot_id, now, width, look)
+}
+
+/// The detail column of the selected routine: the bot's page with what the routine does.
+pub fn routines_detail(
+    state: &State,
+    routine: &Routine,
+    width: usize,
+    look: &Look,
+) -> Vec<Line<'static>> {
+    let mut blocks: Vec<Vec<Line<'static>>> = vec![vec![routines_header(routine, width, look)]];
+    blocks.push(prose(
+        &routine.what,
+        width,
+        look.role(|roles| roles.row),
+        look,
+    ));
+    // The row a routine draws already names its switch and its next fire, so the page keeps only
+    // what happened: the last run, the last fire and the met condition.
+    let mut facts: Vec<Line<'static>> = Vec::new();
+    if let Some(run) = routine.last_run.as_ref() {
+        let outcome = printable(&run.outcome);
+        let parts = match when(state.now, &run.at, state.local_offset) {
+            Some((age, date)) => vec![format!("last run {outcome} {age}"), date],
+            None => vec![format!("last run {outcome}")],
+        };
+        facts.extend(fact_lines(&parts, width, look));
+    }
+    if let Some(fire) = routine.last_fire.as_ref() {
+        if let Some((_, date)) = when(state.now, &fire.fired_at, state.local_offset) {
+            let mut parts = vec![format!("last fire {date}")];
+            if let Some(class) = fire
                 .lateness_class
                 .as_deref()
-                .map_or_else(|| "-".to_string(), printable);
-            format!("{scheduled} {class}")
-        },
-    );
-    let missed = routine
-        .missed
-        .as_ref()
-        .map_or_else(|| "-".to_string(), |missed| missed.count.to_string());
-    let fields = [
-        ("botId", routine.bot_id.0.as_str()),
-        ("what", routine.what.as_str()),
-        ("starts", start.as_str()),
-        ("does", routine.does.as_str()),
-        ("until", until),
-        ("untilMetAt", until_met_at.as_str()),
-        ("streak", streak.as_str()),
-        ("nextFire", next_fire.as_str()),
-        ("lastRun", last_run.as_str()),
-        ("lastFire", last_fire.as_str()),
-        ("missed", missed.as_str()),
-        ("switch", routine.switch.as_str()),
-    ];
-    let mut lines = vec![Line::from(clip("Detail", width, ellipsis)), Line::from("")];
-    for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value, label), width, ellipsis)));
+                .map(printable)
+                .filter(|class| !class.trim().is_empty())
+            {
+                parts.push(lateness_word(&class));
+            }
+            facts.extend(fact_lines(&parts, width, look));
+        }
     }
-    lines
+    if let Some((age, date)) = routine
+        .until_met_at
+        .as_deref()
+        .and_then(|at| when(state.now, at, state.local_offset))
+    {
+        facts.extend(fact_lines(&[format!("until met {age}"), date], width, look));
+    }
+    blocks.push(facts);
+    page(blocks)
+}
+
+/// The first line of the routines detail: the tile, the bot's id and the phrase the routine starts
+/// on.
+fn routines_header(routine: &Routine, width: usize, look: &Look) -> Line<'static> {
+    // A routine with no start repeats on nothing, and a start that names nothing draws no phrase,
+    // so the line says nothing rather than a dash.
+    let start = routine_start(routine);
+    let now = if routine.starts.is_empty() || start.trim().is_empty() {
+        Vec::new()
+    } else {
+        vec![Span::styled(start, look.role(|roles| roles.row_meta))]
+    };
+    header_line(&routine.bot_id.0, now, width, look)
+}
+
+/// One detail line: a fixed key padded to the label column, then the sanitized value.
+fn field(key: &str, value: &str, label: usize) -> String {
+    format!("{key:<label$} {}", printable(value))
 }
 
 /// One chat detail line, cut to the detail column's width.
@@ -299,4 +672,429 @@ pub fn chat_detail(
     }
     lines.push(chat_detail_line("file", &file, width, look));
     lines
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::model::{ActivityGroup, Grant, LastFire, LastRun, Start};
+    use crate::state::{EpochMs, Remote};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The instant every case is written against, so a case reads a day it names.
+    const NOW: EpochMs = 1_795_641_244_000;
+
+    /// The 16-colour look, whose tier holds no band behind the tile.
+    fn bare() -> Look {
+        Look::new(&SHEET, Tier::C16, false, false)
+    }
+
+    /// The truecolor look, whose tier holds the tile's band.
+    fn band() -> Look {
+        Look::new(&SHEET, Tier::Rgb, false, false)
+    }
+
+    /// One activity row of one bot in one state, asked at the instant the cases share.
+    fn row(bot: &str, state: RunState) -> ActivityRow {
+        ActivityRow {
+            bot_id: bot.to_string(),
+            identity: format!("skilled-scratch/{bot}"),
+            state,
+            at: "2026-11-18T21:12:00.000Z".to_string(),
+            ..ActivityRow::default()
+        }
+    }
+
+    /// One open inbox item of one bot, with the kind and the expiry a case names.
+    fn item(bot: &str, question: &str, kind: Option<&str>, expires: &str) -> InboxItem {
+        InboxItem {
+            bot_id: bot.to_string(),
+            question: question.to_string(),
+            kind: kind.map(str::to_string),
+            state: ItemState::Open,
+            at: "2026-11-18T21:05:00.000Z".to_string(),
+            expires_at: expires.to_string(),
+            options: Vec::new(),
+            ..InboxItem::default()
+        }
+    }
+
+    /// One activity group holding the rows a case names.
+    fn group(title: &str, rows: Vec<ActivityRow>) -> ActivityGroup {
+        ActivityGroup {
+            id: title.to_lowercase().replace(' ', "_"),
+            title: title.to_string(),
+            rows,
+        }
+    }
+
+    /// A state at the case clock, holding the reads a case draws.
+    fn state(groups: Vec<ActivityGroup>, items: Vec<InboxItem>) -> State {
+        State {
+            now: NOW,
+            activity: Remote {
+                rows: groups,
+                ..Remote::default()
+            },
+            inbox: Remote {
+                rows: items,
+                ..Remote::default()
+            },
+            ..State::default()
+        }
+    }
+
+    /// One routine that ran, fired and met its condition on the instants a case names.
+    fn digest_routine() -> Routine {
+        Routine {
+            bot_id: BotId("digest".to_string()),
+            what: "the morning digest".to_string(),
+            starts: vec![Start {
+                kind: "cron".to_string(),
+                summary: Some("every 6h".to_string()),
+                ..Start::default()
+            }],
+            last_run: Some(LastRun {
+                run_id: "20261125T181500Z-digest".to_string(),
+                at: "2026-11-25T18:15:00.000Z".to_string(),
+                outcome: "completed".to_string(),
+            }),
+            last_fire: Some(LastFire {
+                fired_at: "2026-11-25T18:15:04.000Z".to_string(),
+                lateness_class: Some("on-time".to_string()),
+                ..LastFire::default()
+            }),
+            until_met_at: Some("2026-11-25T19:00:00.000Z".to_string()),
+            switch: "enabled".to_string(),
+            ..Routine::default()
+        }
+    }
+
+    /// The cells one line draws, with its spans read in order.
+    fn said(line: &Line<'static>) -> String {
+        line.spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect()
+    }
+
+    /// The cells of a whole page, one string per line.
+    fn drawn(lines: &[Line<'static>]) -> Vec<String> {
+        lines.iter().map(said).collect()
+    }
+
+    /// The first line is the bot's initial on the sheet tile, its id and what it does now, and a
+    /// tier with no band brackets the same initial instead.
+    #[test]
+    fn the_first_line_holds_the_tile_the_id_and_the_now_line() {
+        let look = bare();
+        let mark = look.glyph(|glyphs| glyphs.needs_you);
+        let asks = row("hello", RunState::NeedsYou);
+        let state = state(
+            vec![group("Needs you", vec![asks.clone()])],
+            vec![item(
+                "hello",
+                "Ship the release?",
+                None,
+                "2026-11-26T17:44:04.000Z",
+            )],
+        );
+        let bracketed = drawn(&activity_detail(&state, &asks, 47, &look));
+        assert_eq!(bracketed[0], format!("[H]  hello  {mark} 1 needs you"));
+        let filled = drawn(&activity_detail(&state, &asks, 47, &band()));
+        assert_eq!(filled[0], format!(" H   hello  {mark} 1 needs you"));
+    }
+
+    /// The page is one block under another with a blank line between them, so the ask, the facts
+    /// and the sections read apart from each other.
+    #[test]
+    fn the_page_is_the_header_the_ask_the_facts_and_the_sections() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let arrow = look.glyph(|glyphs| glyphs.arrow_to);
+        let asks = row("hello", RunState::NeedsYou);
+        let done = row("hello", RunState::Done);
+        let state = state(
+            vec![group("Needs you", vec![asks.clone(), done])],
+            vec![item(
+                "hello",
+                "Ship the release?",
+                None,
+                "2026-11-26T17:44:04.000Z",
+            )],
+        );
+        let expected = [
+            format!(
+                "[H]  hello  {} 1 needs you",
+                look.glyph(|glyphs| glyphs.needs_you)
+            ),
+            String::new(),
+            "Ship the release?".to_string(),
+            format!(
+                "Wants your approval {separator} {} {arrow} inbox",
+                banner::inbox_key()
+            ),
+            String::new(),
+            format!("asked 7d ago {separator} 18 Nov 21:12"),
+            String::new(),
+            "Activity 1".to_string(),
+            format!(
+                "  {} Done {separator} 7d ago",
+                look.glyph(|glyphs| glyphs.done)
+            ),
+        ];
+        let lines = drawn(&activity_detail(&state, &asks, 47, &look));
+        assert_eq!(lines[..], expected[..]);
+    }
+
+    /// An ask says it wants an approval for a decision and an answer for every other kind.
+    #[test]
+    fn the_ask_word_follows_the_kind() {
+        assert_eq!(ask_word(None), "Wants your approval");
+        assert_eq!(ask_word(Some("decision")), "Wants your approval");
+        assert_eq!(ask_word(Some("choice")), "Waiting for your answer");
+        assert_eq!(ask_word(Some("permission")), "Waiting for your answer");
+    }
+
+    /// A run at work says it works now and carries the actor under it, because the work has no
+    /// outcome the page could name yet.
+    #[test]
+    fn a_working_row_says_it_works_now() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let at_work = ActivityRow {
+            actor: Some("ada".to_string()),
+            ..row("nightly-report", RunState::Working)
+        };
+        let state = state(vec![group("Working", vec![at_work.clone()])], Vec::new());
+        let expected = [
+            format!(
+                "[N]  nightly-report  {} Working",
+                look.glyph(|glyphs| glyphs.working)
+            ),
+            String::new(),
+            format!("working {separator} now"),
+            "by ada".to_string(),
+        ];
+        let lines = drawn(&activity_detail(&state, &at_work, 47, &look));
+        assert_eq!(lines[..], expected[..]);
+    }
+
+    /// A fact too wide for the column breaks at its last separator, and the separator at the break
+    /// is dropped so no line ends with a word that belongs to the line under it.
+    #[test]
+    fn a_fact_breaks_at_the_last_separator_that_fits() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let parts = [
+            "scheduled".to_string(),
+            "6d ago".to_string(),
+            "26 Nov 00:15".to_string(),
+            "every 6h".to_string(),
+        ];
+        assert_eq!(
+            drawn(&fact_lines(&parts, 24, &look)),
+            vec![
+                format!("scheduled {separator} 6d ago"),
+                format!("26 Nov 00:15 {separator} every 6h"),
+            ]
+        );
+    }
+
+    /// A part wider than the column wraps at a word, so a long phrase loses nothing to the cut.
+    #[test]
+    fn a_part_wider_than_the_column_wraps() {
+        let look = bare();
+        let parts = ["every 6h while the repository is idle".to_string()];
+        assert_eq!(
+            drawn(&fact_lines(&parts, 16, &look)),
+            vec![
+                "every 6h while".to_string(),
+                "the repository".to_string(),
+                "is idle".to_string(),
+            ]
+        );
+    }
+
+    /// A section holds this bot's other runs and leaves out the selected row, another bot's rows
+    /// and a state that says nothing about what the bot did or will do.
+    #[test]
+    fn the_sections_hold_the_bots_other_runs() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let asks = row("hello", RunState::NeedsYou);
+        let scheduled = ActivityRow {
+            at: "2026-11-26T00:15:00.000Z".to_string(),
+            ..row("hello", RunState::Scheduled)
+        };
+        let recurring = ActivityRow {
+            schedule: Some("every 6h".to_string()),
+            at: "2026-11-26T00:15:00.000Z".to_string(),
+            ..row("hello", RunState::Recurring)
+        };
+        let state = state(
+            vec![group(
+                "All",
+                vec![
+                    asks.clone(),
+                    row("hello", RunState::Done),
+                    row("hello", RunState::Stopped),
+                    row("hello", RunState::Failed),
+                    scheduled,
+                    recurring,
+                    row("digest", RunState::Done),
+                ],
+            )],
+            Vec::new(),
+        );
+        let tail = [
+            "Activity 3".to_string(),
+            format!(
+                "  {} Done {separator} 7d ago",
+                look.glyph(|glyphs| glyphs.done)
+            ),
+            format!(
+                "  {} Stopped {separator} 7d ago",
+                look.glyph(|glyphs| glyphs.stopped)
+            ),
+            format!(
+                "  {} Failed {separator} 7d ago",
+                look.glyph(|glyphs| glyphs.failed)
+            ),
+            String::new(),
+            "Upcoming 2".to_string(),
+            format!(
+                "  {} Scheduled {separator} in 3h",
+                look.glyph(|glyphs| glyphs.scheduled)
+            ),
+            format!("  {} every 6h", look.glyph(|glyphs| glyphs.recurring)),
+        ];
+        let lines = drawn(&activity_detail(&state, &asks, 47, &look));
+        assert_eq!(lines[lines.len() - tail.len()..], tail[..]);
+    }
+
+    /// The inbox page names the wait, asks in the page's own weight, numbers the options and keeps
+    /// the expiry only while the item still takes an answer.
+    #[test]
+    fn the_inbox_page_numbers_the_options_and_keeps_the_expiry() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let mut asks = item(
+            "digest",
+            "Which channel?",
+            Some("choice"),
+            "2026-11-26T17:44:04.000Z",
+        );
+        asks.options = vec!["email".to_string(), "chat".to_string()];
+        let state = state(Vec::new(), vec![asks.clone()]);
+        let expected = [
+            "[D]  digest  Waiting for your answer".to_string(),
+            String::new(),
+            "Which channel?".to_string(),
+            "  1. email".to_string(),
+            "  2. chat".to_string(),
+            String::new(),
+            format!("asked 7d ago {separator} 18 Nov 21:05"),
+            format!("expires in 20h {separator} 26 Nov 17:44"),
+            String::new(),
+            "Enter answers it.".to_string(),
+        ];
+        let lines = inbox_detail(&state, &asks, 47, &look);
+        assert_eq!(drawn(&lines)[..], expected[..]);
+        assert_eq!(lines[2].style, strong(&look));
+    }
+
+    /// A grant names its kind and the phrase its rung reads, so a reader learns why the bot asks.
+    #[test]
+    fn a_grant_names_its_kind_and_the_phrase_of_its_rung() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let mut granted = item(
+            "hello",
+            "Ship the release?",
+            None,
+            "2026-11-26T17:44:04.000Z",
+        );
+        granted.grants = Some(Grant {
+            kind: "post".to_string(),
+            rung: "kind".to_string(),
+        });
+        let state = state(Vec::new(), Vec::new());
+        let lines = drawn(&inbox_detail(&state, &granted, 47, &look));
+        assert!(lines.contains(&format!("post {separator} asks because of its kind")));
+        assert_eq!(grant_phrase("rule"), "asks because of a rule");
+        assert_eq!(grant_phrase("auto-review"), "asks after an auto-review");
+        assert_eq!(
+            grant_phrase("extra-vigilant"),
+            "asks because it is extra vigilant"
+        );
+        assert_eq!(grant_phrase("bot"), "asks because its bot always asks");
+        assert_eq!(grant_phrase("other"), "other");
+    }
+
+    /// A closed item drops the answer key and says how long ago it stopped taking an answer,
+    /// while the kind line it carries stands whether or not the item still takes one.
+    #[test]
+    fn a_closed_item_offers_no_answer_key() {
+        let look = bare();
+        let mut gone = item(
+            "archive",
+            "Delete the old runs?",
+            Some("permission"),
+            "2026-11-19T20:14:04.000Z",
+        );
+        gone.state = ItemState::Expired;
+        let state = state(Vec::new(), vec![gone.clone()]);
+        let lines = drawn(&inbox_detail(&state, &gone, 47, &look));
+        assert_eq!(lines[0], "[A]  archive  Expired");
+        assert!(!lines.iter().any(|line| line == "Enter answers it."));
+        assert!(lines.iter().any(|line| line == "permission"));
+        assert!(lines.iter().any(|line| line.starts_with("expired 6d ago")));
+    }
+
+    /// A page whose blocks hold nothing draws only the line that holds something, so no blank line
+    /// stands over an empty section.
+    #[test]
+    fn a_block_with_nothing_in_it_leaves_no_blank_line() {
+        let look = bare();
+        let quiet = ActivityRow {
+            at: String::new(),
+            ..row("archive", RunState::NeedsYou)
+        };
+        let state = state(vec![group("Needs you", vec![quiet.clone()])], Vec::new());
+        assert_eq!(
+            drawn(&activity_detail(&state, &quiet, 47, &look)),
+            vec!["[A]  archive".to_string()]
+        );
+    }
+
+    /// A routine's page keeps what its row does not already show: the last run with its age and
+    /// time, the last fire with its lateness word and the met condition.
+    #[test]
+    fn a_routine_page_holds_what_its_row_does_not() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let routine = digest_routine();
+        let state = state(Vec::new(), Vec::new());
+        let expected = [
+            "[D]  digest  every 6h".to_string(),
+            String::new(),
+            "the morning digest".to_string(),
+            String::new(),
+            format!("last run completed 2h ago {separator} 18:15"),
+            format!("last fire 18:15 {separator} on time"),
+            format!("until met 2h ago {separator} 19:00"),
+        ];
+        let lines = drawn(&routines_detail(&state, &routine, 47, &look));
+        assert_eq!(lines[..], expected[..]);
+        assert!(!lines
+            .iter()
+            .any(|line| line.contains("next") || line.contains("enabled")));
+    }
 }

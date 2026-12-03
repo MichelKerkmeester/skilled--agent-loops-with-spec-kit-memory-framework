@@ -20,6 +20,12 @@ use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::state::{ItemId, Msg, Payload, Read, Surface};
 use bots_tui::Options;
 
+/// The zone every clock a frame draws is read in, so the same frame draws on every host and the
+/// rows compared here are the rows the design fixes.
+fn utc(_: i64) -> i64 {
+    0
+}
+
 /// The rows a terminal's buffer holds, each row's cell symbols joined.
 fn buffer_rows(terminal: &Terminal<TestBackend>, cols: u16, rows: u16) -> Vec<String> {
     let buffer = terminal.backend().buffer();
@@ -37,6 +43,7 @@ fn scripted_loop_draws_frame_one() {
             Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
         {
             let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+            app.state.local_offset = utc;
             assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
             assert_eq!(
                 app.handle(Msg::Tick {
@@ -76,6 +83,7 @@ fn scripted_answer_draws_frame_27() {
             Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
         {
             let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+            app.state.local_offset = utc;
             assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
             assert_eq!(
                 app.handle(Msg::Tick {

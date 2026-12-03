@@ -13,6 +13,9 @@ use bots_tui::Options;
 /// it, so one marker column holds on every row.
 const MARKER_COLUMN: usize = 3;
 
+/// The column the detail text starts in on a body of a hundred and twenty columns.
+const DETAIL_COLUMN: usize = 63;
+
 /// One group per state word, each holding one row, so every marker lands on its own line.
 fn groups_of(raws: &[&str]) -> Vec<ActivityGroup> {
     raws.iter()
@@ -72,7 +75,7 @@ fn panes_draw_the_ascii_markers() {
 }
 
 /// The scheduled, recurring and unknown states keep their own glyph, and an empty state reads
-/// missing in the detail column, the list holding no column for the word.
+/// missing on the page beside the list, the row holding no column for the word.
 #[test]
 fn scheduled_recurring_and_unknown_carry_their_own_glyph() {
     let mut state = base(80, 24, Tab::Activity);
@@ -88,10 +91,13 @@ fn scheduled_recurring_and_unknown_carry_their_own_glyph() {
     assert!(drawn[11].contains("b2"), "{}", drawn[11]);
     assert!(drawn[14].contains("b3"), "{}", drawn[14]);
 
-    // The detail column of the empty state names the word the row can no longer carry.
+    // The page of the empty state names the word the row can no longer carry.
     let mut state = base(120, 40, Tab::Activity);
     land(&mut state, Payload::Activity(groups_of(&[""])));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
-    let word: String = drawn[6].chars().skip(73).collect();
-    assert!(word.contains("missing"), "{word:?}");
+    let page: String = drawn[2..]
+        .iter()
+        .map(|row| row.chars().skip(DETAIL_COLUMN).collect::<String>())
+        .collect();
+    assert!(page.contains("missing"), "{page:?}");
 }

@@ -18,7 +18,9 @@ use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
 use bots_tui::components::pane_title::{chat_title, filtered_title, stale_title};
 use bots_tui::components::{banner, footer_keys, header, rule, status_line, too_small};
 use bots_tui::keys::ExitKey;
+use bots_tui::layout::pane::PaneKind;
 use bots_tui::model::{InboxItem, ItemState, ListenerRow};
+use bots_tui::screens::activity::activity_pane;
 use bots_tui::state::{
     BotId, ChatMode, ExitHint, Help, ItemId, Overlay, Palette, Payload, Phase, Source, State,
     StatusLine, Surface, Tab,
@@ -109,7 +111,7 @@ pub fn entries() -> Vec<Entry> {
                     Line::from("  \u{25cb} nightly   scheduled   in 4h"),
                 ],
                 detail: Vec::new(),
-                margin: true,
+                kind: PaneKind::List,
             };
             let composer = Composer {
                 top: Some(Line::from(divider.repeat(usize::from(area.width)))),
@@ -120,23 +122,33 @@ pub fn entries() -> Vec<Entry> {
             };
             paint(frame, area, look, body, Some(composer), false);
         }),
-        entry("pane_frame", "wide", 120, 10, |frame, area, look| {
+        // The list tab's body at a width that splits: the rows at the left and the selected row's
+        // page beside them, which is where the tile, the ask and the facts are drawn.
+        entry("pane_frame", "wide list", 120, 14, |frame, area, look| {
+            let mut state = pane_support::base(area.width, area.height, Tab::Activity);
+            pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+            pane_support::land(
+                &mut state,
+                Payload::Activity(pane_support::activity_fixture()),
+            );
+            let body = activity_pane(&state, look, area);
+            paint(frame, area, look, body, None, false);
+        }),
+        // The one body that still sets a rule between its halves, so the divider is drawn here.
+        entry("pane_frame", "wide chat", 120, 10, |frame, area, look| {
             let separator = look.glyph(|glyphs| glyphs.separator);
             let body = Body {
-                title: Line::from(format!("Activity {separator} 7 groups {separator} 10 rows")),
+                title: Line::from(format!("Chat {separator} hello {separator} 4 messages")),
                 lines: vec![
-                    Line::from("Needs you"),
-                    Line::from("  \u{203a} ! hello     needs_you   2m ago"),
-                    Line::from("    ! digest    needs_you   9m ago"),
-                    Line::from("Working"),
-                    Line::from("    \u{b7} archive   working     now"),
+                    Line::from("hello  Is the release ready?"),
+                    Line::from("       Shipping it now."),
                 ],
                 detail: vec![
-                    Line::from("bot       hello"),
-                    Line::from("state     needs_you"),
-                    Line::from("identity  skilled-scratch/hello"),
+                    Line::from("conversation  hello"),
+                    Line::from("default bot   hello"),
+                    Line::from("messages      4"),
                 ],
-                margin: true,
+                kind: PaneKind::Chat,
             };
             paint(frame, area, look, body, None, false);
         }),

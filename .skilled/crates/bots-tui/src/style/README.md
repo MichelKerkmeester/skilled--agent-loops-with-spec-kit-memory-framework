@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
 
-The sheet has five parts: 13 inks, 35 roles, 20 glyphs, one border and three column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+The sheet has five parts: 13 inks, 35 roles, 20 glyphs, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
 
 The sheet is a `const`, so no file is read at run time. There is no parse of a value and no start-up error, and a bad value fails the build at the line that holds it. `Theme::look()` returns the one look a frame draws with, and today that look takes the 16-colour tier.
 
@@ -45,7 +45,7 @@ The run prints all 29 components in all 122 states with colour, and writes the s
 
 ### 2.3 A column width
 
-`detail_label: 9,` becomes `12,`, then run the gallery. Only a width that the drawing code reads by itself belongs in `spacing`. A size the key logic also reads stays in `metrics.rs` (section 4).
+`chat_detail_label: 13,` becomes `16,`, then run the gallery. Only a width that the drawing code reads by itself belongs in `spacing`. A size the key logic also reads stays in `metrics.rs` (section 4).
 
 ### 2.4 A glyph
 

@@ -14,7 +14,7 @@ use ratatui::text::Line;
 use crate::components::empty_state::NO_ROW_SELECTED;
 use crate::components::pane_frame::Body;
 use crate::components::status_mark::marker;
-use crate::layout::pane::geometry;
+use crate::layout::pane::{geometry, PaneKind};
 use crate::model::RunState;
 use crate::state::State;
 use crate::style::look::Look;
@@ -37,7 +37,7 @@ pub fn title(look: &Look) -> String {
 /// answered and what is still missing.
 pub fn first_run_body(state: &State, look: &Look, area: Rect) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::Page);
     let note = look.role(|roles| roles.note);
     let ok = marker(&RunState::Done, look);
     let miss = marker(&RunState::Failed, look);
@@ -68,6 +68,6 @@ pub fn first_run_body(state: &State, look: &Look, area: Rect) -> Body {
         title: Line::from(clip(&title(look), g.width, ellipsis)),
         lines,
         detail,
-        margin: true,
+        kind: PaneKind::Page,
     }
 }

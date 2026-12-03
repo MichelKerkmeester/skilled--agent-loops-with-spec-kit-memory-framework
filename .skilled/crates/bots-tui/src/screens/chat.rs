@@ -22,7 +22,7 @@ use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title};
 use crate::components::scroll_marker;
 use crate::components::turn;
 use crate::components::working_line;
-use crate::layout::pane::geometry;
+use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_window, chat_window_rows, BotId,
     ChatLine, ChatMode, PaneState, State,
@@ -63,7 +63,7 @@ fn chat_line(
 
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
 pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Composer>) {
-    let g = geometry(area, false);
+    let g = geometry(area, PaneKind::Chat);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let bot = state.chat_view.bot.as_ref();
     let mode = state.chat_view.mode;
@@ -155,7 +155,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             detail: chat_detail(state, bot, pane, DETAIL_WIDTH, look),
             // A transcript line runs the whole band, so the chat list takes every column of it
             // and keeps no inset for a focus mark or a column of meta.
-            margin: false,
+            kind: PaneKind::Chat,
         },
         composer,
     )

@@ -122,6 +122,10 @@ pub enum Ink {
     Recurring,
     /// A state word this build does not know.
     Unknown,
+    /// The letter on a bot's initial tile.
+    TileInk,
+    /// The band behind a bot's initial.
+    TileBand,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -153,6 +157,11 @@ pub struct Inks {
     pub recurring: Colour,
     /// A state word this build does not know.
     pub unknown: Colour,
+    /// The letter on a bot's initial tile.
+    pub tile_ink: Colour,
+    /// The band behind a bot's initial, which the 16-colour tier leaves to the terminal's own
+    /// background, so no band shows there.
+    pub tile_band: Colour,
 }
 
 /// What part of the screen is drawn in: an ink, a background and the weights it adds.
@@ -200,6 +209,8 @@ pub struct Roles {
     pub row_closed: Role,
     /// A row's age and the muted second lines under it.
     pub row_meta: Role,
+    /// The initial tile a bot is named by, one letter on its band.
+    pub tile: Role,
     /// The row the cursor is on, which patches the row it lies over.
     pub row_selected: Role,
     /// A line of a detail column.
@@ -322,8 +333,6 @@ pub struct Borders {
 /// move with the key that reads it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Spacing {
-    /// The columns a detail line's label takes.
-    pub detail_label: usize,
     /// The columns a chat detail's label takes.
     pub chat_detail_label: usize,
     /// The columns a palette entry's name takes.
@@ -476,6 +485,8 @@ impl Inks {
             Ink::Failed => self.failed,
             Ink::Recurring => self.recurring,
             Ink::Unknown => self.unknown,
+            Ink::TileInk => self.tile_ink,
+            Ink::TileBand => self.tile_band,
         }
     }
 }
@@ -609,6 +620,19 @@ impl Look {
                 .add_modifier(role.weights16);
         }
         style
+    }
+
+    /// Whether a role draws a background at this look's tier.
+    ///
+    /// A part that needs a background to read, such as the initial tile, draws a bracketed
+    /// stand-in where the tier has none, because mono drops every background and a tier can leave
+    /// a band to the terminal's own.
+    pub fn filled(&self, pick: impl Fn(&Roles) -> Role) -> bool {
+        let role = pick(&self.sheet.roles);
+        !self.mono
+            && role
+                .on
+                .is_some_and(|ink| self.tier.of(self.sheet.colors.get(ink)) != Color::Reset)
     }
 
     /// The glyph for one sheet entry, or its ASCII stand-in under `ascii`.
@@ -776,6 +800,36 @@ mod tests {
             style.bg,
             Some(SHEET.colors.dim.c256),
             "the dim ink drawn behind text"
+        );
+    }
+
+    /// A part that needs a band behind it reads the tier's own background, so the tile draws its
+    /// bracketed stand-in where the tier holds none: past the sixteen words, and never under mono.
+    #[test]
+    fn filled_reads_the_band_a_tier_holds() {
+        let tile_band = |look: &Look| look.filled(|roles| roles.tile);
+        assert!(
+            !tile_band(&Look::new(&SHEET, Tier::C16, false, false)),
+            "the 16-colour tier holds no band for the tile"
+        );
+        assert!(
+            tile_band(&Look::new(&SHEET, Tier::C256, false, false)),
+            "the 256-colour tier holds the band"
+        );
+        assert!(
+            tile_band(&Look::new(&SHEET, Tier::Rgb, false, false)),
+            "the truecolor tier holds the band"
+        );
+        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+            assert!(
+                !tile_band(&Look::new(&SHEET, tier, true, false)),
+                "mono drops the band at {tier:?}"
+            );
+        }
+        // A role with no background at all asks for the stand-in at every tier.
+        assert!(
+            !Look::new(&SHEET, Tier::Rgb, false, false).filled(|roles| roles.row),
+            "a role on no background fills no band"
         );
     }
 

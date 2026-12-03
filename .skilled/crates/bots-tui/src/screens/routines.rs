@@ -18,7 +18,7 @@ use crate::components::loading::loading_body;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::{filtered_title, stale_title};
 use crate::components::routine_row::{routine_height, routine_line};
-use crate::layout::pane::{geometry, rhythm};
+use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::state::{PaneState, State, Tab};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
@@ -77,7 +77,7 @@ pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
 /// A body that names itself nowhere else carries the count as the list's first line, so the
 /// caption scrolls with the list it heads.
 fn routines_body(state: &State, look: &Look, area: Rect, title: Option<&str>) -> Body {
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::List);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let routines = &state.routines.rows;
     let selected = state.routines_view.selected.as_ref();
@@ -137,6 +137,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, title: Option<&str>) ->
                         selected,
                         g.width,
                         state.now,
+                        state.local_offset,
                     ));
                 }
             }
@@ -152,9 +153,14 @@ fn routines_body(state: &State, look: &Look, area: Rect, title: Option<&str>) ->
         }
     }
 
+    // The page is laid out in the column the pane paints it into, so a wide body keeps a fact on
+    // one line and the split's own edge never cuts one.
+    let detail_width = g
+        .detail
+        .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
-            Some(routine) => routines_detail(routine, DETAIL_WIDTH, look),
+            Some(routine) => routines_detail(state, routine, detail_width, look),
             None => Vec::new(),
         };
     Body {
@@ -163,7 +169,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, title: Option<&str>) ->
         }),
         lines,
         detail,
-        margin: true,
+        kind: PaneKind::List,
     }
 }
 

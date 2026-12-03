@@ -24,11 +24,11 @@ const MARK: u16 = 3;
 /// The column a row's question starts in, four columns in from the list's first column.
 const QUESTION: u16 = 5;
 
-/// The column the detail column starts in on a wide body.
-const DETAIL: u16 = 73;
+/// The column the detail text starts in on a body of a hundred and twenty columns.
+const DETAIL: u16 = 63;
 
-/// The list's width at 100 columns, the body's width less its one-column margin at each side.
-const LIST_WIDTH: usize = 98;
+/// The list's width at 100 columns, which is the half the split leaves it.
+const LIST_WIDTH: usize = 49;
 
 /// Draws the pane body at one size and returns the buffer it wrote.
 fn draw_buffer(state: &State, cols: u16, rows: u16, opts: Options) -> Buffer {
@@ -48,12 +48,13 @@ fn row_text(buffer: &Buffer, y: u16, cols: u16) -> String {
     (0..cols).map(|x| buffer[(x, y)].symbol()).collect()
 }
 
-/// The list side of one 100-column frame row, from the list's first column and without its
-/// trailing blanks.
+/// The list side of one 100-column frame row, from the list's first column to its last and
+/// without its trailing blanks.
 fn list_row(buffer: &Buffer, y: u16, cols: u16) -> String {
     row_text(buffer, y, cols)
         .chars()
         .skip(1)
+        .take(LIST_WIDTH)
         .collect::<String>()
         .trim_end()
         .to_string()
@@ -146,7 +147,8 @@ fn inbox_groups_draw_below_their_caption_in_order() {
         with_age("    Delete the old runs?", "1h ago"),
         "    archive".to_string(),
         String::new(),
-        "    Expired items stay listed and cannot be answered.".to_string(),
+        "    Expired items stay listed and cannot be".to_string(),
+        "    answered.".to_string(),
     ];
     let drawn: Vec<String> = (0..expected.len())
         .map(|offset| {
@@ -179,11 +181,8 @@ fn expired_item_draws_dimmed_without_answer_key() {
     );
 
     let detail = detail_text(&buffer, 120, 40);
-    assert!(
-        detail.contains("Enter shows it is no longer open."),
-        "{detail}"
-    );
-    assert!(!detail.contains("Enter opens the overlay."), "{detail}");
+    assert!(detail.contains("expired 1h ago"), "{detail}");
+    assert!(!detail.contains("Enter answers it."), "{detail}");
 
     assert_eq!(buffer[(MARK, 5)].symbol(), "\u{25cf}");
     assert!(
@@ -217,7 +216,7 @@ fn answered_row_draws_its_outcome_word() {
     );
 
     let detail = detail_text(&buffer, 120, 40);
-    assert!(detail.contains("state     approved"), "{detail}");
+    assert!(detail.contains("approved"), "{detail}");
 }
 
 /// A state word this build does not know draws under the closed heading, dimmed, with no mark.
@@ -251,8 +250,5 @@ fn unknown_state_draws_dimmed_without_answer_key() {
 
     let detail = detail_text(&buffer, 120, 40);
     assert!(detail.contains("some-new-state"), "{detail}");
-    assert!(
-        detail.contains("Enter shows it is no longer open."),
-        "{detail}"
-    );
+    assert!(!detail.contains("Enter answers it."), "{detail}");
 }

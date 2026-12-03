@@ -13,9 +13,10 @@ use bots_tui::model::ActivityGroup;
 use bots_tui::state::{update, Msg, Payload, Tab};
 use bots_tui::Options;
 
-/// The list side of one drawn row, the columns left of the rule.
+/// The list side of one drawn row at a hundred and twenty columns, the columns left of the
+/// three blank columns that stand before the detail text.
 fn left(line: &str) -> String {
-    line.chars().take(72).collect()
+    line.chars().take(60).collect()
 }
 
 /// One list row of the 80-wide body: its text, then its age at the right end of the 78 columns the
@@ -186,7 +187,7 @@ fn activity_scrolls_the_heading_off_the_top() {
     );
 }
 
-/// Down moves the mark to the next row and the detail column follows it.
+/// Down moves the mark to the next row and the page beside the list follows it.
 #[test]
 fn down_moves_the_mark_and_the_detail() {
     let mut state = frame_state("Shell, Activity tab, rows", 120, 40);
@@ -198,6 +199,6 @@ fn down_moves_the_mark_and_the_detail() {
         drawn[7]
     );
     assert!(drawn[5].starts_with("   \u{25cf} hello"), "{}", drawn[5]);
-    let detail: String = drawn[4].chars().skip(73).collect();
-    assert!(detail.starts_with("bot       digest"), "{detail}");
+    let detail: String = drawn[2].chars().skip(63).collect();
+    assert!(detail.starts_with("[D]  digest"), "{detail}");
 }

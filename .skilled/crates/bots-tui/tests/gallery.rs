@@ -77,7 +77,7 @@ const STATES: [(&str, usize); 29] = [
     ("palette_confirm", 2),
     ("palette_panel", 5),
     ("panel", 4),
-    ("pane_frame", 2),
+    ("pane_frame", 3),
     ("pane_title", 3),
     ("picker_row", 4),
     ("routine_row", 2),
@@ -157,14 +157,19 @@ fn all() -> Vec<Entry> {
         .collect()
 }
 
-/// The look the gallery draws with: the sheet, the 16-colour tier and neither flag set.
-fn default_look() -> Look {
-    Look::new(&SHEET, Tier::C16, false, false)
+/// The three colour tiers a frame is drawn at, so no value is proved unread by the one tier a
+/// terminal without richer colour takes.
+const TIERS: [Tier; 3] = [Tier::C16, Tier::C256, Tier::Rgb];
+
+/// One look over the sheet at a tier, with the ASCII stand-ins on when a stand-in has a cell to
+/// reach.
+fn look_at(tier: Tier, ascii: bool) -> Look {
+    Look::new(&SHEET, tier, false, ascii)
 }
 
-/// The same look with the ASCII stand-ins on, so a stand-in has a cell to reach.
-fn ascii_look() -> Look {
-    Look::new(&SHEET, Tier::C16, false, true)
+/// The look the gallery draws with: the sheet, the 16-colour tier and neither flag set.
+fn default_look() -> Look {
+    look_at(Tier::C16, false)
 }
 
 /// The component file names under `src/components`, less `mod.rs`, so a new file cannot go unseen.
@@ -258,7 +263,7 @@ fn pick_reaches<T: Copy + Debug + PartialEq, S: Copy>(lines: &[Line<T, S>], shee
 }
 
 /// Every ink line of the sheet, destructured so an ink the sheet gains fails to compile here.
-fn every_ink() -> [Line<Colour, Inks>; 13] {
+fn every_ink() -> [Line<Colour, Inks>; 15] {
     let Inks {
         text,
         dim,
@@ -273,8 +278,10 @@ fn every_ink() -> [Line<Colour, Inks>; 13] {
         failed,
         recurring,
         unknown,
+        tile_ink,
+        tile_band,
     } = SHEET.colors;
-    let lines: [Line<Colour, Inks>; 13] = [
+    let lines: [Line<Colour, Inks>; 15] = [
         ("text", text, |inks| &mut inks.text),
         ("dim", dim, |inks| &mut inks.dim),
         ("accent", accent, |inks| &mut inks.accent),
@@ -288,13 +295,15 @@ fn every_ink() -> [Line<Colour, Inks>; 13] {
         ("failed", failed, |inks| &mut inks.failed),
         ("recurring", recurring, |inks| &mut inks.recurring),
         ("unknown", unknown, |inks| &mut inks.unknown),
+        ("tile_ink", tile_ink, |inks| &mut inks.tile_ink),
+        ("tile_band", tile_band, |inks| &mut inks.tile_band),
     ];
     pick_reaches(&lines, SHEET.colors);
     lines
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 37] {
+fn every_role() -> [Line<Role, Roles>; 38] {
     let Roles {
         app_title,
         flag_failed,
@@ -309,6 +318,7 @@ fn every_role() -> [Line<Role, Roles>; 37] {
         row,
         row_closed,
         row_meta,
+        tile,
         row_selected,
         detail,
         mark_needs_you,
@@ -334,7 +344,7 @@ fn every_role() -> [Line<Role, Roles>; 37] {
         panel_sending,
         panel_refused,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 37] = [
+    let lines: [Line<Role, Roles>; 38] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -352,6 +362,7 @@ fn every_role() -> [Line<Role, Roles>; 37] {
         ("row", row, |roles| &mut roles.row),
         ("row_closed", row_closed, |roles| &mut roles.row_closed),
         ("row_meta", row_meta, |roles| &mut roles.row_meta),
+        ("tile", tile, |roles| &mut roles.tile),
         ("row_selected", row_selected, |roles| {
             &mut roles.row_selected
         }),
@@ -460,16 +471,12 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 19] {
 }
 
 /// Every column width of the sheet, destructured so a width the sheet gains fails to compile here.
-fn every_spacing() -> [Line<usize, Spacing>; 3] {
+fn every_spacing() -> [Line<usize, Spacing>; 2] {
     let Spacing {
-        detail_label,
         chat_detail_label,
         palette_name,
     } = SHEET.spacing;
-    let lines: [Line<usize, Spacing>; 3] = [
-        ("detail_label", detail_label, |spacing| {
-            &mut spacing.detail_label
-        }),
+    let lines: [Line<usize, Spacing>; 2] = [
         ("chat_detail_label", chat_detail_label, |spacing| {
             &mut spacing.chat_detail_label
         }),
@@ -709,22 +716,34 @@ fn every_state_draws() {
     );
 }
 
-/// Every key of the sheet moves a cell of some drawn state, so a key no component reads fails and
-/// the failure names that key.
+/// Every key of the sheet moves a cell of some drawn state at some tier the app draws at, so a
+/// key no component reads fails and the failure names that key.
+///
+/// The three tiers are swept because a value can be resolved at one and hidden at another: the
+/// 16-colour tier leaves the tile's band to the terminal and draws the stand-in beside it, so a
+/// role that only the richer tiers resolve would read as a key nothing draws.
 #[test]
 fn every_key_reaches_a_cell() {
     let entries = all();
-    let plain = draw_all(&entries, &default_look());
-    let ascii = draw_all(&entries, &ascii_look());
+    let plain: Vec<Vec<Buffer>> = TIERS
+        .iter()
+        .map(|tier| draw_all(&entries, &look_at(*tier, false)))
+        .collect();
+    let ascii: Vec<Vec<Buffer>> = TIERS
+        .iter()
+        .map(|tier| draw_all(&entries, &look_at(*tier, true)))
+        .collect();
     let mut missing: Vec<String> = Vec::new();
 
     for key in every_key() {
-        let look = Look::new(Box::leak(Box::new(key.sheet)), Tier::C16, false, key.ascii);
-        let before = if key.ascii { &ascii } else { &plain };
-        let moved = entries
-            .iter()
-            .enumerate()
-            .any(|(index, entry)| draw_entry(entry, &look) != before[index]);
+        let moved = TIERS.iter().enumerate().any(|(at, tier)| {
+            let look = Look::new(Box::leak(Box::new(key.sheet)), *tier, false, key.ascii);
+            let before = if key.ascii { &ascii[at] } else { &plain[at] };
+            entries
+                .iter()
+                .enumerate()
+                .any(|(index, entry)| draw_entry(entry, &look) != before[index])
+        });
         if !moved {
             missing.push(key.name);
         }

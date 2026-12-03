@@ -22,6 +22,8 @@ pub const SHEET: Sheet = Sheet {
         failed: tiers(RED, idx(160), hex("#e40014")),
         recurring: tiers(DEFAULT, idx(244), hex("#808080")),
         unknown: DEFAULT,
+        tile_ink: tiers(BLACK, idx(16), hex("#000000")),
+        tile_band: tiers(DEFAULT, idx(153), hex("#b3dbf4")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -39,7 +41,8 @@ pub const SHEET: Sheet = Sheet {
         row: role(Text),
         row_closed: role(Dim).dim(),
         row_meta: role(Dim).dim16(),
-        row_selected: on_top().bold(), // no ink: it patches the row it lies on
+        tile: role(TileInk).on(TileBand).bold(), // Orca's avatar sky blue, MIT, see THIRD_PARTY_NOTICES.md.
+        row_selected: on_top().bold(),           // no ink: it patches the row it lies on
         detail: role(Text),
         mark_needs_you: role(NeedsYou).bold16(),
         mark_working: role(Working),
@@ -92,7 +95,6 @@ pub const SHEET: Sheet = Sheet {
 
     // Spacing: column widths, read by drawing only. Sizes the keys read are in metrics.rs.
     spacing: Spacing {
-        detail_label: 9,
         chat_detail_label: 13,
         palette_name: 9,
     },
@@ -156,7 +158,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 37] {
+    fn every_role() -> [(&'static str, Role); 38] {
         let Roles {
             app_title,
             flag_failed,
@@ -171,6 +173,7 @@ mod tests {
             row,
             row_closed,
             row_meta,
+            tile,
             row_selected,
             detail,
             mark_needs_you,
@@ -210,6 +213,7 @@ mod tests {
             ("row", row),
             ("row_closed", row_closed),
             ("row_meta", row_meta),
+            ("tile", tile),
             ("row_selected", row_selected),
             ("detail", detail),
             ("mark_needs_you", mark_needs_you),

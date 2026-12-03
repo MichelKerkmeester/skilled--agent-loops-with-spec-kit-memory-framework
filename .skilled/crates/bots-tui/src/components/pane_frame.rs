@@ -14,7 +14,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::components::clip_spans;
-use crate::layout::pane::geometry;
+use crate::layout::pane::{geometry, PaneKind};
 use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
@@ -38,10 +38,12 @@ pub struct Body {
     pub lines: Vec<Line<'static>>,
     /// The detail lines, drawn from the body's first row when the body is wide.
     pub detail: Vec<Line<'static>>,
-    /// Whether the list keeps a column free at each side of its band. The list panes and the
-    /// first-run page keep it and the chat pane draws edge to edge until its own redesign, so a
-    /// pane that fills every column of its cell says so here rather than in the geometry.
-    pub margin: bool,
+    /// What the body holds, which decides how much room its list keeps and whether a detail
+    /// column stands beside it. The list panes keep a column at each side and draw their detail
+    /// text beside the rows, the pages keep the same column and draw no detail, and the chat
+    /// draws edge to edge until its own redesign, so a pane that fills every column of its cell
+    /// says so here rather than in the geometry.
+    pub kind: PaneKind,
 }
 
 /// The chat composer's rows and, in a tall body, the two rules that frame them.
@@ -78,10 +80,10 @@ pub fn paint(
         title,
         lines,
         detail,
-        margin,
+        kind,
     } = body;
     let count = lines.len();
-    let g = geometry(area, margin);
+    let g = geometry(area, kind);
     // A body that names itself elsewhere carries no caption, so its list takes the caption row
     // and the gap row under it as well and starts on the body's own first row.
     let captioned = !title.spans.is_empty();
@@ -207,7 +209,7 @@ mod tests {
             title: Line::from(""),
             lines: vec![Line::from("first"), Line::from("second")],
             detail: Vec::new(),
-            margin: true,
+            kind: PaneKind::List,
         };
         terminal
             .draw(|frame| {
@@ -229,7 +231,7 @@ mod tests {
             title: Line::from("Activity"),
             lines: vec![Line::from("first")],
             detail: Vec::new(),
-            margin: true,
+            kind: PaneKind::List,
         };
         terminal
             .draw(|frame| {
@@ -256,7 +258,7 @@ mod tests {
                 Line::from("four"),
             ],
             detail: Vec::new(),
-            margin: true,
+            kind: PaneKind::List,
         };
         let composer = Composer {
             top: None,

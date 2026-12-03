@@ -19,7 +19,7 @@ use crate::components::inbox_row::{inbox_bot_line, inbox_row_line, is_open};
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::{filtered_title, stale_title};
-use crate::layout::pane::{geometry, rhythm};
+use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{InboxItem, ItemState};
 use crate::state::{wrap, PaneState, State, Tab};
 use crate::style::look::Look;
@@ -252,7 +252,7 @@ pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
 
 /// Builds the inbox pane's grouped item lines and its detail column under the given header.
 fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &str) -> Body {
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::List);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let meta = look.role(|roles| roles.row_meta);
     let listing = Listing::of(state, &state.inbox.rows);
@@ -377,14 +377,19 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         Header::Caption => Line::default(),
         Header::Title(text) => Line::from(clip(text, g.width, ellipsis)),
     };
+    // The page is laid out in the column the pane paints it into, so a wide body keeps a fact on
+    // one line and the split's own edge never cuts one.
+    let detail_width = g
+        .detail
+        .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     let detail = match selected_item(state) {
-        Some(item) => inbox_detail(state, item, DETAIL_WIDTH, look),
+        Some(item) => inbox_detail(state, item, detail_width, look),
         None => Vec::new(),
     };
     Body {
         title,
         lines,
         detail,
-        margin: true,
+        kind: PaneKind::List,
     }
 }

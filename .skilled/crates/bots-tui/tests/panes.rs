@@ -44,9 +44,11 @@ mod wide;
 // The whole frame under `--ascii`, swept for a byte at or above 0x80.
 
 use bots_tui::components::header;
-use bots_tui::model::{LastRun, Routine, Start};
+use bots_tui::model::{
+    ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, Routine, RunState, Start,
+};
 use bots_tui::state::{
-    BotId, ChatMode, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
+    BotId, ChatMode, ItemId, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
 };
 use bots_tui::Options;
 
@@ -366,13 +368,14 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
 
 // The Routines tab draws each routine's next fire and its last run.
 
-/// A routine draws its next fire and its last run, and the detail column repeats both.
+/// A routine draws its next fire and its last run, and the page beside it names what the row
+/// cannot: the last run with its age and time, and the last fire with its lateness word.
 #[test]
 fn io_11_routines_tab_draws_next_fire_and_last_run() {
     let mut state = base(120, 40, Tab::Routines);
     land(&mut state, Payload::Routines(routines_fixture()));
 
-    // The wide body cuts the routine's lines at the detail rule, so their tails are read from the
+    // The wide body cuts the routine's lines at the detail text, so their tails are read from the
     // narrow body, which draws the same lines whole.
     let (narrow, _) = draw_body(&state, 80, 24, Options::default());
     let narrow = narrow.join("\n");
@@ -383,15 +386,18 @@ fn io_11_routines_tab_draws_next_fire_and_last_run() {
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     let wide = drawn.join("\n");
     assert!(wide.contains("next in 5d"), "{wide}");
-    assert!(wide.contains("nextFire  2026-12-01T00:15:00Z"), "{wide}");
     assert!(
-        wide.contains("lastRun   20261130T181500Z-digest completed"),
+        wide.contains("last run completed in 4d \u{b7} 30 Nov 18:15"),
+        "{wide}"
+    );
+    assert!(
+        wide.contains("last fire 30 Nov 18:15 \u{b7} on time"),
         "{wide}"
     );
 }
 
 /// A routine whose only start is an event has no next fire, so its block draws no next line and
-/// the detail column draws a dash.
+/// its page names what happened rather than naming the dash a missing field used to draw.
 #[test]
 fn io_11_event_start_draws_no_next_fire() {
     let routine = Routine {
@@ -431,7 +437,9 @@ fn io_11_event_start_draws_no_next_fire() {
     land(&mut state, Payload::Routines(vec![routine]));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     let wide = drawn.join("\n");
-    assert!(wide.contains("nextFire  -"), "{wide}");
+    assert!(wide.contains("[T]  ticket-triage"), "{wide}");
+    assert!(wide.contains("last run completed"), "{wide}");
+    assert!(!wide.contains("next"), "{wide}");
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -736,4 +744,237 @@ fn vr_06_selected_row_reads_by_its_mark_not_reverse_video() {
     for x in first..=last {
         assert_role(&cells, (x, selected), meta);
     }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Detail Text
+// ───────────────────────────────────────────────────────────────────
+
+// The selected row's page beside the list: plain text, with no rule, no field column and no id.
+
+/// The column the detail text starts in on a body of a hundred columns.
+const DETAIL_AT_100: u16 = 53;
+
+/// The column the detail text starts in on a body of a hundred and twenty columns.
+const DETAIL_AT_120: u16 = 63;
+
+/// The box-edge glyphs a framed part draws, none of which the detail text may hold.
+const EDGES: [char; 9] = [
+    '\u{2502}', '\u{250c}', '\u{2510}', '\u{2514}', '\u{2518}', '\u{256d}', '\u{256e}', '\u{2570}',
+    '\u{256f}',
+];
+
+/// The zone a case reads unless it names another.
+fn utc(_: i64) -> i64 {
+    0
+}
+
+/// One hour ahead of UTC, the zone that moves a late evening into the next day.
+fn plus_hour(_: i64) -> i64 {
+    3_600
+}
+
+/// The page one frame draws beside its list, every body row read from the detail column.
+fn page(drawn: &[String], cols: u16, rows: u16, from: u16) -> String {
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+    let mut text = String::new();
+    for row in &drawn[usize::from(body.top())..usize::from(body.bottom())] {
+        text.extend(row.chars().skip(usize::from(from)));
+        text.push('\n');
+    }
+    text
+}
+
+/// One activity row whose ask was a day before the fixture instant.
+fn asked_yesterday() -> ActivityRow {
+    ActivityRow {
+        bot_id: "hello".to_string(),
+        state: RunState::NeedsYou,
+        at: "2026-11-24T21:14:04.000Z".to_string(),
+        ..ActivityRow::default()
+    }
+}
+
+/// One group holding the rows a case names.
+fn needs_you(rows: Vec<ActivityRow>) -> ActivityGroup {
+    ActivityGroup {
+        id: "needs_you".to_string(),
+        title: "Needs you".to_string(),
+        rows,
+    }
+}
+
+/// One routine of one bot, with the switch and the start a case reads.
+fn routine_of(bot: &str) -> Routine {
+    Routine {
+        bot_id: BotId(bot.to_string()),
+        what: "the morning digest".to_string(),
+        starts: vec![Start {
+            kind: "cron".to_string(),
+            summary: Some("every 6h".to_string()),
+            ..Start::default()
+        }],
+        switch: "enabled".to_string(),
+        ..Routine::default()
+    }
+}
+
+/// The page is plain text: no body cell frames an edge and no row names a field, an id or a path,
+/// so what stands beside the rows reads as the bot's own page rather than as a table.
+#[test]
+fn vr_07_detail_is_text_with_no_border() {
+    let (cols, rows) = (120u16, 40u16);
+    let state = frame_state("Shell, Activity tab, rows", cols, rows);
+    let cells = drawn_cells(&state, cols, rows, &Options::default());
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+
+    for y in body.top()..body.bottom() {
+        let row = row_at(&cells, y, cols);
+        for edge in EDGES {
+            assert!(
+                !row.contains(edge),
+                "the body frames an edge at row {y}: {row:?}"
+            );
+        }
+        for word in ["Detail", "runId", "identity", "/"] {
+            assert!(
+                !row.contains(word),
+                "the body names {word:?} at row {y}: {row:?}"
+            );
+        }
+    }
+
+    // The page opens on the bot's tile, its id and the line saying what it does now.
+    let drawn: Vec<String> = (0..rows).map(|y| row_at(&cells, y, cols)).collect();
+    let text = page(&drawn, cols, rows, DETAIL_AT_120);
+    let opening = text.lines().next().unwrap_or_default();
+    assert!(opening.starts_with("[H]  hello"), "{opening:?}");
+    assert!(opening.trim_end().ends_with("1 needs you"), "{opening:?}");
+}
+
+/// The page sits three blank columns past the list from a hundred columns, and a body one column
+/// short of that width draws the list alone.
+#[test]
+fn vr_07_detail_sits_beside_the_list_from_100_columns() {
+    let (narrow, rows) = (99u16, 30u16);
+    let state = frame_state("Shell, Activity tab, rows", narrow, rows);
+    let drawn = draw_frame(&state, narrow, rows, Options::default());
+    let body = bands(Rect::new(0, 0, narrow, rows)).body;
+    for y in body.top()..body.bottom() {
+        assert!(
+            !drawn[usize::from(y)].contains("asked "),
+            "a body below the split draws a page at row {y}: {:?}",
+            drawn[usize::from(y)]
+        );
+    }
+
+    for (cols, from) in [(100u16, DETAIL_AT_100), (120u16, DETAIL_AT_120)] {
+        let state = frame_state("Shell, Activity tab, rows", cols, rows);
+        let cells = drawn_cells(&state, cols, rows, &Options::default());
+        let body = bands(Rect::new(0, 0, cols, rows)).body;
+        assert_eq!(
+            column_of(&row_at(&cells, body.top(), cols), "[H]"),
+            from,
+            "the page starts at column {from} on a {cols}-column body"
+        );
+        for y in body.top()..body.bottom() {
+            let row = row_at(&cells, y, cols);
+            for x in from - 3..from {
+                assert_eq!(
+                    cells[(x, y)].symbol(),
+                    " ",
+                    "the gap before the page is drawn at ({x},{y}): {row:?}"
+                );
+            }
+        }
+    }
+}
+
+/// Every time a page draws is an age and the local date, so a reader sees how long ago a thing
+/// happened and when that was on the clock they keep.
+#[test]
+fn vr_07_times_read_as_an_age_and_a_local_date() {
+    let (cols, rows) = (120u16, 40u16);
+
+    let mut state = base(cols, rows, Tab::Activity);
+    state.local_offset = utc;
+    land(
+        &mut state,
+        Payload::Activity(vec![needs_you(vec![asked_yesterday()])]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let at_home = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(
+        at_home.contains("asked 1d ago \u{b7} 24 Nov 21:14"),
+        "{at_home:?}"
+    );
+
+    // The same instant one hour ahead is the same age on another clock, so the date moves alone.
+    state.local_offset = plus_hour;
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let ahead = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(
+        ahead.contains("asked 1d ago \u{b7} 24 Nov 22:14"),
+        "{ahead:?}"
+    );
+
+    // An ask past its expiry says how long ago it stopped taking an answer.
+    let mut state = base(cols, rows, Tab::Inbox);
+    land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            id: ItemId("i1".to_string()),
+            bot_id: "archive".to_string(),
+            question: "Delete the old runs?".to_string(),
+            state: ItemState::Expired,
+            at: NOW.to_string(),
+            expires_at: "2026-11-19T21:14:04.000Z".to_string(),
+            ..InboxItem::default()
+        }]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let expired = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(expired.contains("expired 6d ago"), "{expired:?}");
+
+    // An ask that names no expiry has no wait to draw, so no line says when it ends.
+    let mut state = base(cols, rows, Tab::Inbox);
+    land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            id: ItemId("i2".to_string()),
+            bot_id: "hello".to_string(),
+            question: "Ship the release?".to_string(),
+            state: ItemState::Open,
+            at: NOW.to_string(),
+            expires_at: String::new(),
+            ..InboxItem::default()
+        }]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let open = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(!open.contains("expire"), "{open:?}");
+
+    // A fire that went by reads as due, a streak is counted rather than named run by run, and a
+    // last run in another year keeps its year so the date still places it.
+    let mut state = base(cols, rows, Tab::Routines);
+    land(
+        &mut state,
+        Payload::Routines(vec![Routine {
+            next_fire_at: Some("2026-11-24T21:14:04.000Z".to_string()),
+            failure_streak: 3,
+            last_run: Some(LastRun {
+                run_id: "20251125T211200Z-digest".to_string(),
+                at: "2025-11-25T21:12:00.000Z".to_string(),
+                outcome: "failed".to_string(),
+            }),
+            ..routine_of("digest")
+        }]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let frame = drawn.join("\n");
+    assert!(frame.contains("due 1d ago"), "{frame}");
+    assert!(frame.contains("last 3 runs failed"), "{frame}");
+    let digest = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(digest.contains("last run failed"), "{digest:?}");
+    assert!(digest.contains("25 Nov 2025 21:12"), "{digest:?}");
 }

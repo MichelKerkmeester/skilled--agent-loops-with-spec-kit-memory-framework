@@ -12,7 +12,7 @@ use ratatui::layout::Rect;
 use ratatui::text::Line;
 
 use crate::components::pane_frame::Body;
-use crate::layout::pane::geometry;
+use crate::layout::pane::{geometry, PaneKind};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::{clip, printable};
@@ -96,7 +96,7 @@ pub fn no_row_detail(look: &Look) -> Vec<Line<'static>> {
 /// The body a pane draws when its tab's filter hides every row of a payload that landed.
 pub fn filter_miss_body(look: &Look, area: Rect, title: &str, filter: &str) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::Page);
     let note = look.role(|roles| roles.note);
     let line = format!("  Nothing matches {}.", printable(filter));
     // The detail column is the one an empty list draws, so the widened body keeps its shape.
@@ -105,14 +105,14 @@ pub fn filter_miss_body(look: &Look, area: Rect, title: &str, filter: &str) -> B
         title: Line::from(clip(title, g.width, ellipsis)),
         lines: vec![Line::styled(clip(&line, g.width, ellipsis), note)],
         detail,
-        margin: true,
+        kind: PaneKind::Page,
     }
 }
 
 /// Builds the activity pane's empty lines and the detail column's own note.
 pub fn activity_empty_body(look: &Look, area: Rect, title: &str) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::Page);
     let note = look.role(|roles| roles.note);
     let lines = ACTIVITY_EMPTY_LINES
         .iter()
@@ -123,14 +123,14 @@ pub fn activity_empty_body(look: &Look, area: Rect, title: &str) -> Body {
         title: Line::from(clip(title, g.width, ellipsis)),
         lines,
         detail,
-        margin: true,
+        kind: PaneKind::Page,
     }
 }
 
 /// Builds the inbox pane's empty lines, which say what lands in it.
 pub fn inbox_empty_body(look: &Look, area: Rect, title: &str) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::Page);
     let note = look.role(|roles| roles.note);
     let lines = INBOX_EMPTY_LINES
         .iter()
@@ -140,14 +140,14 @@ pub fn inbox_empty_body(look: &Look, area: Rect, title: &str) -> Body {
         title: Line::from(clip(title, g.width, ellipsis)),
         lines,
         detail: Vec::new(),
-        margin: true,
+        kind: PaneKind::Page,
     }
 }
 
 /// Builds the routines pane's empty lines, which say what a routine is.
 pub fn routines_empty_body(look: &Look, area: Rect, title: &str) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let g = geometry(area, true);
+    let g = geometry(area, PaneKind::Page);
     let note = look.role(|roles| roles.note);
     let lines = ROUTINE_EMPTY_LINES
         .iter()
@@ -157,6 +157,6 @@ pub fn routines_empty_body(look: &Look, area: Rect, title: &str) -> Body {
         title: Line::from(clip(title, g.width, ellipsis)),
         lines,
         detail: Vec::new(),
-        margin: true,
+        kind: PaneKind::Page,
     }
 }
