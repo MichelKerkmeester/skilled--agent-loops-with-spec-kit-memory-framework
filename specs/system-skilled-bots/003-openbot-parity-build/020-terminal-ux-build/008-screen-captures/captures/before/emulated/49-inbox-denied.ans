@@ -5,7 +5,7 @@ bots · 4 bots · index 6d ago
                                                                                             [38;5;8m│[39m
 [2;7m[38;5;8m  ›   hello            denied   6d ago   Ship the release?[0m                                  [38;5;8m│[39mid        20261125T211204Z-7c1e9a40
     [38;5;3m![39m digest           open     6d ago   Which channel?                                     [38;5;8m│[39mbotId     hello
-[2m[38;5;8m      archive          expired  6d ago   Delete the old runs?[0m                               [38;5;8m│[39mkind      decision
+[2m[38;5;8m      archive          expired  7d ago   Delete the old runs?[0m                               [38;5;8m│[39mkind      decision
                                                                                             [38;5;8m│[39mstate     denied
 Expired items stay listed and cannot be answered.                                           [38;5;8m│[39mat        2026-11-25T21:12:04Z
                                                                                             [38;5;8m│[39mexpiresAt 2026-11-26T21:12:04Z

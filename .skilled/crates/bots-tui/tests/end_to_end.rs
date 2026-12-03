@@ -295,3 +295,47 @@ fn ui_27_ctrl_l_repaints_a_cell_the_terminal_lost() {
         "Ctrl+L did not repaint the cell the terminal lost"
     );
 }
+
+/// Proves one refresh answers the surfaces it has due with one child, so the status read is not
+/// asked for again beside the inbox call.
+#[test]
+fn pf_06_one_child_per_refresh() {
+    let fx = common::fixture::fixture("pf-06-one-child-per-refresh", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    {
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        assert_eq!(
+            app.handle(Msg::Tick {
+                now: support::now()
+            }),
+            None
+        );
+        assert!(app.settle(Duration::from_secs(10)), "the first reads land");
+        assert_eq!(
+            app.handle(Msg::Tick {
+                now: support::now() + 5_000
+            }),
+            None
+        );
+        assert!(app.settle(Duration::from_secs(10)), "the refresh lands");
+    }
+
+    let logged = fx.logged();
+    assert!(
+        logged
+            .iter()
+            .any(|line| line.starts_with("inbox --json --with activity,status")),
+        "{logged:?}"
+    );
+    let first_status = logged
+        .iter()
+        .position(|line| line.starts_with("status --json"))
+        .expect("the first refresh reads the status alone");
+    assert!(
+        !logged[first_status + 1..]
+            .iter()
+            .any(|line| line.starts_with("status --json")),
+        "{logged:?}"
+    );
+}

@@ -11,7 +11,9 @@
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras",
-    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures"
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
   ],
   "manual": {
     "depends_on": [],
@@ -43,12 +45,16 @@
       "tx-28"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "goal.md",
       ".skilled/crates/bots-tui/Cargo.toml",
+      "009-visual-redesign/design/visual-spec.md",
       ".github/workflows/bots-runtime.yml",
+      "010-ui-architecture/design/ui-architecture.md",
+      "001-key-map-delta/design/key-map.md",
+      "001-key-map-delta/evidence/review.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
       ".skilled/crates/bots-tui/README.md",
@@ -59,12 +65,8 @@
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
       ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
-      "001-key-map-delta/goal.md",
-      "002-status-signals/goal.md",
-      "003-composer-editing/goal.md",
-      "004-navigation-and-help/goal.md",
-      "005-rendering-and-theme/goal.md"
+      ".skilled/crates/bots-tui/src/model.rs",
+      "009-visual-redesign/spec.md"
     ],
     "entities": [
       {
@@ -86,9 +88,33 @@
         "source": "derived"
       },
       {
+        "name": "visual-spec.md",
+        "kind": "doc",
+        "path": "009-visual-redesign/design/visual-spec.md",
+        "source": "derived"
+      },
+      {
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "ui-architecture.md",
+        "kind": "doc",
+        "path": "010-ui-architecture/design/ui-architecture.md",
+        "source": "derived"
+      },
+      {
+        "name": "key-map.md",
+        "kind": "doc",
+        "path": "001-key-map-delta/design/key-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "001-key-map-delta/evidence/review.md",
         "source": "derived"
       },
       {
@@ -152,9 +178,9 @@
         "source": "derived"
       },
       {
-        "name": "validate.sh",
-        "kind": "script",
-        "path": ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
+        "name": "model.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/model.rs",
         "source": "derived"
       },
       {
@@ -186,45 +212,21 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Claude Code",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Decisions Frozen",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
-      },
-      {
-        "name": "One Fable",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
-      },
-      {
-        "name": "No Opus",
-        "kind": "proper_noun",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-02T10:21:18.032Z",
+    "last_save_at": "2026-12-03T08:04:50.116Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:95f43e94abaf026857539860144c8468f16cf9969e721c770e379a93b6c5ebe6",
+    "source_fingerprint": "sha256:2fbb2e797cda1426b0a88f3a6c369d4818c4db8b4f6b4bfc7921b17218edb6eb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "776a83e3567efd63b3eabba2a92c6bd130fc089eb0be6747ddeccff949e9691a"
+      "spec.md": "6ec3cd08f7bb3cb503a84ee4bad980b7836c631681981e79fa98efa7faded8f5"
     },
     "last_active_at": null
   }

@@ -1,0 +1,1 @@
+The Orca Look table and the direction frames: one row per trait with its desktop and mobile source, its terminal translation and whether it keeps without colour, then the Activity, Inbox and Chat screens drawn at 100 columns in the proposed look.

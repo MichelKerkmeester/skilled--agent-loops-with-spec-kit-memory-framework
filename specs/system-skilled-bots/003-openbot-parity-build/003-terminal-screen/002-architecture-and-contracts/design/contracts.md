@@ -587,6 +587,10 @@ The ten item keys are packet 001's. [SOURCE: specs/system-skilled-bots/003-openb
 
 Selection key: `id`.
 
+### The refresh call
+
+When the inbox and at least one other surface are due, the screen answers the whole refresh with one child: `inbox --json --with <tab>,status`, where `<tab>` is `activity` or `routines`. The chat tab keeps its own `chat --transcript` child beside it, and a single due surface keeps its plain read. A failed call or a document that does not parse marks every surface it asked for with the same error, and a failed part marks only its own surface. [SOURCE: .skilled/crates/bots-tui/src/state.rs:1035] [SOURCE: .skilled/crates/bots-tui/src/cli.rs:491]
+
 ---
 
 ## 7. `bots routines --json`
@@ -743,6 +747,8 @@ An identity whose stamp did not move costs one stamp read, which status already 
 The rewrite gap is closed by packet 001 (`001-activity-and-actor/design/data-model.md` section 6). A record is rewritten under the same id after its terminal write, by delivery and by the answer's `answeredBy` stamp, and neither rewrite changes a summary field. `indexRunRecord` keeps an existing run row and replaces its delivery rows, so step 2 passes every listed record through it and needs no insert-or-replace.
 
 **The proof packet 001 owes.** With an index built, a run finishes, and the next `bots activity --json`, with no `--rebuild`, lists that run's row while `bots status --json` prints `"stale": false`. The criterion is in section 13.1.
+
+**How often the screen reads.** The screen polls every 5 seconds while something changes and every 10 seconds once a poll found nothing new. A key, a paste, a landed answer, a verb send, a chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. [SOURCE: .skilled/crates/bots-tui/src/state.rs:324]
 
 ---
 

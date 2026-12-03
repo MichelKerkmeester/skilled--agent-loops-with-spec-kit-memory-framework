@@ -162,6 +162,12 @@ tests/
 | `workflow.vitest.ts` | The workflow file shape and its refusals, the cross-file step check, the `bots workflow check` verb with its exit codes and `--json` document, and the precheck gate that starts no run. |
 | `cli-ui.vitest.ts` | `bots ui` handing the screen binary the resolved repo and the Skilled tree, passing its exit code through, `--mono` under `NO_COLOR`, `--ascii`, the `ui-unavailable`, `ui-not-built` and `ui-contract-mismatch` refusals and the unknown-option exit. |
 
+### Suite Shape
+
+| File | Responsibility |
+|---|---|
+| `suite-shape.vitest.ts` | The two projects the config declares. Both hold a numeric worker cap and `process` never gets more than `light`. The group orders are 0 and 1. Every .vitest.ts file in this folder is matched by exactly one project. |
+
 ---
 
 ## 4. VALIDATION
@@ -173,6 +179,8 @@ cd .skilled/skills/system-skilled-bots/runtime && npm test
 ```
 
 Expected result: every suite passes and Vitest exits 0.
+
+The suite runs as two projects. `light` holds the files that start no process and runs first with 8 workers. `process` holds every other suite file and runs after it with 6. Whether a file starts a process decides the split, and `suite-shape.vitest.ts` holds the split to a partition.
 
 The hook harness is a separate script. It prints one `PASS:` or `FAIL:` line per row and exits 0 only when every row passes.
 

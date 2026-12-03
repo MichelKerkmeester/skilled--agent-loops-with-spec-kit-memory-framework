@@ -44,6 +44,7 @@ const USAGE = [
   '  pause <id>     hold a bot\'s runs after the lease until resumed',
   '  resume <id>    lift a pause (not the resume of a parked run)',
   '  inbox [--json] [--all]',
+  '  inbox --json --with <status,activity,routines>',
   '                 list open and expired needs-you items, each with the kind of',
   '                 action it approves, the rung that made the bot ask and the',
   '                 scope granted; --all adds the answered ones, --json prints one document',
@@ -191,6 +192,8 @@ const SKILL_ACTIONS = ['propose'];
 const SKILL_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const ENQUEUE_OPTIONS = ['source', 'event-id', 'key', 'prompt', 'origin', 'fired-slot', 'git-commit'];
 const STATUS_OPTIONS = ['rebuild', 'json', 'all', 'unregister'];
+// The reads --with may name, in the order the screen draws them.
+const WITH_NAMES = ['status', 'activity', 'routines'];
 const REMEMBER_OPTIONS = ['bot', 'type', 'as', 'list', 'json', 'forget'];
 // The transports a channel verb can name, mirroring CONFIGURED_CHANNELS in the runtime's channel
 // module. The list is repeated here because these refusals run before the runtime loads.
@@ -237,7 +240,7 @@ const VERB_SPECS = {
   enable: { ids: 1, options: [] },
   pause: { ids: 1, options: [] },
   resume: { ids: 1, options: [] },
-  inbox: { ids: 0, options: ['json', 'all'] },
+  inbox: { ids: 0, options: ['json', 'all', 'with'] },
   enqueue: { ids: 1, options: ENQUEUE_OPTIONS },
   drain: { ids: 0, options: ['scheduled'] },
   answer: { ids: 2, options: ['as', 'scope', 'expires'] },
@@ -259,7 +262,7 @@ const VERB_SPECS = {
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', 'with', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -301,9 +304,9 @@ function missingValue(name, value) {
   return value === '--' || value === '-h' || value === '--help' || (value.startsWith('--') && KNOWN_OPTIONS.has(value.slice(2)));
 }
 
-function usageExit(message) {
-  if (message) process.stderr.write(`bots: ${message}\n`);
-  process.stderr.write(`${USAGE}\n`);
+function usageExit(message, stream = process.stderr) {
+  if (message) stream.write(`bots: ${message}\n`);
+  stream.write(`${USAGE}\n`);
   return 2;
 }
 
@@ -370,6 +373,24 @@ function checkRemember(parsed) {
   if (options.json === true && !list) return '--json needs --list';
   if (options.type !== undefined && !MEMORY_TYPES.includes(options.type)) return '--type takes user, general, feedback or reference';
   if (forget && !/^[0-9a-f]{8}$/.test(options.forget)) return '--forget takes an entry id';
+  return null;
+}
+
+// The refusals a refresh request gets before any file is read. They run here, before the runtime
+// loads, so a malformed request never reaches a read.
+function checkWith(parsed) {
+  const { options } = parsed;
+  if (options.json !== true) return '--with needs --json';
+  if (options.all === true) return '--with takes no --all';
+  const names = options.with.split(',');
+  if (names.some((name) => name === '')) return '--with needs at least one name';
+  const unknown = names.find((name) => !WITH_NAMES.includes(name));
+  if (unknown !== undefined) return `--with names status, activity or routines: ${unknown}`;
+  const seen = new Set();
+  for (const name of names) {
+    if (seen.has(name)) return `--with names each part once: ${name}`;
+    seen.add(name);
+  }
   return null;
 }
 
@@ -672,11 +693,19 @@ function runtimeModule(name) {
   return import(pathToFileURL(path.join(RUNTIME, 'lib', `${name}.ts`)).href);
 }
 
-async function loadRuntimeOnce() {
-  // A global loader, not a namespaced import: the runtime requires the deep-loop
-  // CommonJS scripts, which a namespaced loader cannot resolve.
+// A global loader, not a namespaced import: the runtime requires the deep-loop
+// CommonJS scripts, which a namespaced loader cannot resolve. It registers once per process,
+// because every registration stacks another hook on each later import.
+let loaderRegistered = false;
+function registerLoader() {
+  if (loaderRegistered) return;
   const { register } = require(require.resolve('tsx/esm/api', { paths: [RUNTIME] }));
   register();
+  loaderRegistered = true;
+}
+
+async function loadRuntimeOnce() {
+  registerLoader();
   const load = runtimeModule;
   const [runner, switches, needsYou, queue, drain, answer, installer, memory, actor, dispatch, repoConfig, stateRoot, identity, secrets, skillProposal, conversation] = await Promise.all([
     load('runner'),
@@ -706,12 +735,35 @@ function loadRuntime() {
   return runtimeLoad;
 }
 
+// The verbs that only read a state root. Each names the extra module it needs beyond the context,
+// the repository config and the installer, so a read never loads the runner, its dispatch or its
+// delivery.
+const LIGHT_VERBS = new Map([
+  ['status', []],
+  ['activity', []],
+  ['runs', []],
+  ['routines', []],
+  ['inbox', [['needsYou', 'needs-you']]],
+]);
+
+// The same shape loadRuntime answers, filled from the modules a read verb uses. `runner` is the
+// context module, which holds the exit codes, the refusal causes and the context resolver.
+async function loadLight(names) {
+  registerLoader();
+  const [runner, repoConfig, installer] = await Promise.all([runtimeModule('run-context'), runtimeModule('repo-config'), runtimeModule('installer')]);
+  const extra = await Promise.all(names.map(([, module]) => runtimeModule(module)));
+  const rt = { runner, repoConfig, installer };
+  names.forEach(([key], index) => {
+    rt[key] = extra[index];
+  });
+  return rt;
+}
+
 // The payload contract the screen binary must speak. It is read from the runtime
 // module rather than repeated here, so the verb and the binary cannot drift apart
 // on a number this file would have to remember.
 async function readPayloadContract() {
-  const { register } = require(require.resolve('tsx/esm/api', { paths: [RUNTIME] }));
-  register();
+  registerLoader();
   const contract = await runtimeModule('contract');
   return contract.PAYLOAD_CONTRACT;
 }
@@ -807,7 +859,13 @@ async function drainVerb(rt, checkoutRoot, skilledTree, scheduled, resolveEnv) {
       ? { ok: true, value: outcome.report }
       : { ok: false, reason: outcome.reason, ...(outcome.detail !== null ? { detail: outcome.detail } : {}) };
   } else {
-    result = await rt.drain.drainQueue({ checkoutRoot, skilledTree, env: process.env, resolveEnv });
+    // An empty pass would load the runner and the job environment only to report nothing.
+    const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
+    if (context.ok) {
+      const folders = rt.queue.queueFolders(context.value.stateRoot, context.value.identity);
+      if (rt.queue.listClaimed(folders).length === 0 && rt.queue.listInbox(folders).length === 0) return 0;
+    }
+    result = await (rt.drain ?? await runtimeModule('request-drain')).drainQueue({ checkoutRoot, skilledTree, env: process.env, resolveEnv });
   }
   if (!result.ok) {
     process.stderr.write(`${describeRefusal(result)}\n`);
@@ -817,7 +875,11 @@ async function drainVerb(rt, checkoutRoot, skilledTree, scheduled, resolveEnv) {
   for (const name of claimedAtStart) {
     process.stderr.write(`bots: ${name} was already claimed when this pass began; it is not redispatched\n`);
   }
-  for (const line of lines) process.stdout.write(`${rt.drain.formatDrainLine(line)}\n`);
+  if (lines.length > 0) {
+    // A light load leaves the drain module out, so the line formatter is resolved only when a line prints.
+    const drain = rt.drain ?? await runtimeModule('request-drain');
+    for (const line of lines) process.stdout.write(`${drain.formatDrainLine(line)}\n`);
+  }
   if (remaining > 0) {
     process.stderr.write(`bots: ${remaining} request(s) remain in the watched folder for the next pass\n`);
     return rt.runner.EXIT_CODES.runFailure;
@@ -1694,7 +1756,7 @@ async function listenVerb(rt, ctx, io) {
         knownSecrets: () => rt.dispatch.collectAllKnownSecrets(io.env, checkoutRoot, stateRoot, identity),
         // The same request drain the chat verb runs, so a terminal message is one run.
         drainRequest: async (requestId) => {
-          const drained = await rt.drain.drainQueue({
+          const drained = await (rt.drain ?? await runtimeModule('request-drain')).drainQueue({
             checkoutRoot,
             skilledTree: io.skilledTree,
             env: io.env,
@@ -2128,7 +2190,13 @@ async function runChannelVerb(argv, transports, io = {}) {
   if (!read && isBotChild(env)) { stderr.write('bots: child-write-refused: channel runs no write inside a bot run\n'); return 2; }
   const actorProblem = checkActorOptions(parsed);
   if (actorProblem) { stderr.write(`bots: ${actorProblem.message}\n`); stderr.write(`${USAGE}\n`); return 2; }
-  const rt = await loadRuntime();
+  // A listener on a chat channel reads the queue, the secret check and the actor, so it loads those
+  // three and never the runner. The terminal channel answers in place and drains a request, so it
+  // takes the full load.
+  const lightListen = parsed.args[0] === 'listen' && parsed.args[1] !== 'terminal';
+  const rt = lightListen
+    ? await loadLight([['queue', 'request-queue'], ['dispatch', 'dispatch'], ['actor', 'actor']])
+    : await loadRuntime();
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   const resolveEnv = rt.installer.jobEnv({ checkoutRoot, botId: rt.installer.DRAIN_ID, env });
   try {
@@ -2321,7 +2389,7 @@ async function runIntakeVerb(argv, io = {}) {
   const problem = parsed.error ?? (parsed.verb === 'intake' ? null : 'runIntakeVerb takes the intake verb');
   if (problem) { stderr.write(`bots: ${problem}\n`); stderr.write(`${USAGE}\n`); return 2; }
   const provider = parsed.args[1];
-  const rt = await loadRuntime();
+  const rt = await loadLight([]);
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   // Identity and the state root resolve under the intake job's own environment, so the requests it
   // queues are the ones the drain job reads.
@@ -2657,9 +2725,109 @@ async function schedulePreviewVerb(rt, parsed, checkoutRoot) {
 // 11. STATUS & SCREEN VERBS
 // ─────────────────────────────────────────────────────────────────────────────
 
+// The inbox read resolves the context itself, so a refresh part captures the same refusal line and
+// exit code the plain verb prints. It writes only to io, so one process can answer several reads.
+async function inboxVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv, io = { stdout: process.stdout, stderr: process.stderr }) {
+  const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
+  if (!context.ok) {
+    writeRefusal(io.stderr, rt, context, parsed.options.json === true, `bots: ${context.reason}${context.detail ? `: ${context.detail}` : ''}`);
+    return rt.runner.EXIT_CODES.refused;
+  }
+  const { stateRoot, identity } = context.value;
+  const { items, unreadable, listError } = rt.needsYou.listNeedsYouItems(stateRoot, identity);
+  // An inbox that cannot be listed is not an empty inbox: it may hide open items.
+  if (listError !== null) {
+    io.stderr.write(`bots: read failed: the needs-you folder (${listError}); open items may be hidden\n`);
+    return rt.runner.EXIT_CODES.runFailure;
+  }
+  const all = parsed.options.all === true;
+  const shown = items.filter((listing) => listing.state !== 'answered' || all);
+  if (parsed.options.json === true) {
+    // One document, grouped by state: what still needs a person, then what lapsed,
+    // then what was answered. Newest first inside a group, so the top row is the
+    // one to act on, and the id breaks a tie so the order never depends on the
+    // order the folder was listed.
+    const newestFirst = (left, right) => {
+      if (left.item.createdAt !== right.item.createdAt) return left.item.createdAt < right.item.createdAt ? 1 : -1;
+      if (left.item.id === right.item.id) return 0;
+      return left.item.id < right.item.id ? -1 : 1;
+    };
+    const inState = (state) => shown.filter((listing) => listing.state === state).sort(newestFirst);
+    const ordered = [...inState('open'), ...inState('expired'), ...(all ? inState('answered') : [])];
+    const payload = ordered.map(({ item, state }) => ({
+      id: item.id,
+      botId: item.botId,
+      kind: item.kind ?? null,
+      question: item.question,
+      state,
+      at: item.createdAt,
+      options: item.options,
+      createdAt: item.createdAt,
+      expiresAt: item.expiresAt,
+      answer: item.answer,
+      grants: item.grants ?? null,
+    }));
+    io.stdout.write(`${JSON.stringify({ version: 1, items: payload }, null, 2)}\n`);
+  } else {
+    if (shown.length === 0 && unreadable.length === 0) {
+      io.stdout.write(all ? 'bots: no needs-you items\n' : 'bots: no open or expired needs-you items\n');
+      io.stdout.write(`${EMPTY_TEACHING.inbox}\n`);
+    }
+    for (const { item, state } of shown) {
+      // The grant sits after the bot id, so a field search still finds a bot's items and the next one finds a kind's.
+      const grant = item.grants ?? null;
+      const grantKind = grant === null ? '-' : grant.kind;
+      const grantRung = grant === null ? '-' : grant.rung;
+      const grantScope = grant === null || grant.scope === null ? '-' : grant.scope;
+      io.stdout.write(`${state}\t${item.id}\t${item.botId}\t${grantKind}\t${grantRung}\t${grantScope}\tcreated ${item.createdAt}\texpires ${item.expiresAt}\n`);
+      io.stdout.write(`\t${item.question}\n`);
+      for (const option of item.options ?? []) io.stdout.write(`\t- ${option}\n`);
+      // An answer a standing grant gave names that grant, so the operator can tell it from one they typed.
+      if (state === 'answered') io.stdout.write(`\tanswered ${item.answer.answeredAt} by ${item.answer.by ?? '-'} scope ${item.answer.scope}${item.answer.grantId ? ` grant ${item.answer.grantId}` : ''}\n`);
+    }
+  }
+  for (const id of unreadable) io.stderr.write(`bots: read failed: item ${id}\n`);
+  return 0;
+}
+
+// One process answers several reads for the terminal screen, so the screen draws its panes from one
+// spawn instead of one per pane. Each part runs into its own capture, so a part's bytes are the
+// bytes its own verb prints, and a part that throws is reported the way the entry point reports one.
+async function refreshVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+  const options = { json: true };
+  if (parsed.options.repo !== undefined) options.repo = parsed.options.repo;
+  if (parsed.options['skilled-tree'] !== undefined) options['skilled-tree'] = parsed.options['skilled-tree'];
+  const part = { ...parsed, options };
+  const parts = {};
+  const capture = async (name, verb) => {
+    let stdout = '';
+    let stderr = '';
+    const io = {
+      stdout: { write: (text) => { stdout += text; return true; } },
+      stderr: { write: (text) => { stderr += text; return true; } },
+    };
+    let code;
+    try {
+      code = await verb(io);
+    } catch (error) {
+      code = 1;
+      stderr += `bots: ${error instanceof Error ? error.message : String(error)}\n`;
+    }
+    parts[name] = { code, stdout, stderr };
+  };
+  await capture('inbox', (io) => inboxVerb(rt, part, checkoutRoot, skilledTree, resolveEnv, io));
+  for (const name of parsed.options.with.split(',')) {
+    if (name === 'status') await capture('status', (io) => statusVerb(rt, part, checkoutRoot, resolveEnv, io));
+    else if (name === 'activity') await capture('activity', (io) => activityVerb(rt, part, checkoutRoot, resolveEnv, io));
+    else if (name === 'routines') await capture('routines', (io) => routinesVerb(rt, part, checkoutRoot, skilledTree, resolveEnv, io));
+  }
+  process.stdout.write(`${JSON.stringify({ version: 1, parts }, null, 2)}\n`);
+  return 0;
+}
+
 // The status modules are loaded here and nowhere else, so a native SQLite binding
 // that fails to load can only break status, never a kill switch such as disable.
-async function statusVerb(rt, parsed, checkoutRoot, resolveEnv) {
+async function statusVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: process.stdout, stderr: process.stderr }) {
   const { options } = parsed;
   let status;
   let repoConfig;
@@ -2667,48 +2835,48 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv) {
   try {
     [status, repoConfig, stateRootModule] = await Promise.all([runtimeModule('status'), runtimeModule('repo-config'), runtimeModule('state-root')]);
   } catch (error) {
-    process.stderr.write(`bots: the status modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
+    io.stderr.write(`bots: the status modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
     return rt.runner.EXIT_CODES.runFailure;
   }
   const config = repoConfig.readRepoConfig(checkoutRoot);
   if (!config.ok) {
-    writeRefusal(process.stderr, rt, config, options.json === true);
+    writeRefusal(io.stderr, rt, config, options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   // The state root the installed jobs use, resolved under the job's environment like every other verb.
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const input = { stateRoot, env: process.env, includeRetired: options.all === true };
   const indexFailure = (result) => {
-    writeRefusal(process.stderr, rt, result, options.json === true, `bots: ${result.reason}${result.detail ? `: ${result.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, result, options.json === true, `bots: ${result.reason}${result.detail ? `: ${result.detail}` : ''}`);
     return rt.runner.EXIT_CODES.runFailure;
   };
   if (options.unregister !== undefined) {
     const result = status.unregisterIdentity({ ...input, identity: options.unregister });
-    if (!result.ok) return result.reason === 'identity-invalid' ? usageExit(`--unregister takes owner/name: ${options.unregister}`) : indexFailure(result);
+    if (!result.ok) return result.reason === 'identity-invalid' ? usageExit(`--unregister takes owner/name: ${options.unregister}`, io.stderr) : indexFailure(result);
     const { identity, createdFile, hidden } = result.value;
-    process.stdout.write(
+    io.stdout.write(
       hidden === null
         ? `bots: ${identity} unregistered: its rows are hidden from status; no status index exists yet, so none were counted; nothing was deleted\n`
         : `bots: ${identity} unregistered: ${hidden} row(s) hidden from status; nothing was deleted\n`,
     );
-    if (createdFile) process.stdout.write('bots: no registered-roots file existed, so this wrote the first one\n');
+    if (createdFile) io.stdout.write('bots: no registered-roots file existed, so this wrote the first one\n');
     return 0;
   }
-  const info = options.json === true ? process.stderr : process.stdout;
+  const info = options.json === true ? io.stderr : io.stdout;
   if (options.rebuild === true) {
     const built = status.rebuildStatusIndex(input);
     if (!built.ok) return indexFailure(built);
     const { runs, items, skipped } = built.value;
     info.write(`bots: rebuilt ${built.value.path}: ${runs} run row(s), ${items} item row(s)\n`);
-    for (const file of skipped) process.stderr.write(`bots: ${file} did not read and was left out\n`);
+    for (const file of skipped) io.stderr.write(`bots: ${file} did not read and was left out\n`);
   }
   const report = status.statusReport(input);
   if (!report.ok) return indexFailure(report);
   if (options.json === true) {
-    process.stdout.write(`${JSON.stringify(report.value, null, 2)}\n`);
+    io.stdout.write(`${JSON.stringify(report.value, null, 2)}\n`);
   } else {
-    for (const line of status.formatStatus(report.value)) process.stdout.write(`${line}\n`);
-    if (report.value.rows.length === 0) process.stdout.write(`${EMPTY_TEACHING.status}\n`);
+    for (const line of status.formatStatus(report.value)) io.stdout.write(`${line}\n`);
+    if (report.value.rows.length === 0) io.stdout.write(`${EMPTY_TEACHING.status}\n`);
   }
   return 0;
 }
@@ -2716,7 +2884,7 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv) {
 // The activity read reads the same index status builds, so it loads the status
 // modules the same way and formats through the pure activity module, which keeps
 // the grouping rules out of this file.
-async function activityVerb(rt, parsed, checkoutRoot, resolveEnv) {
+async function activityVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: process.stdout, stderr: process.stderr }) {
   const { options } = parsed;
   let status;
   let repoConfig;
@@ -2730,31 +2898,31 @@ async function activityVerb(rt, parsed, checkoutRoot, resolveEnv) {
       runtimeModule('activity'),
     ]);
   } catch (error) {
-    process.stderr.write(`bots: the status modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
+    io.stderr.write(`bots: the status modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
     return rt.runner.EXIT_CODES.runFailure;
   }
   const config = repoConfig.readRepoConfig(checkoutRoot);
   if (!config.ok) {
-    writeRefusal(process.stderr, rt, config, options.json === true);
+    writeRefusal(io.stderr, rt, config, options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   // The state root the installed jobs use, resolved under the job's environment like every other verb.
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const report = status.activityReport({ stateRoot, env: process.env });
   if (!report.ok) {
-    writeRefusal(process.stderr, rt, report, options.json === true, `bots: ${report.reason}${report.detail ? `: ${report.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, report, options.json === true, `bots: ${report.reason}${report.detail ? `: ${report.detail}` : ''}`);
     return rt.runner.EXIT_CODES.runFailure;
   }
   if (options.json === true) {
-    process.stdout.write(`${JSON.stringify(report.value, null, 2)}\n`);
+    io.stdout.write(`${JSON.stringify(report.value, null, 2)}\n`);
     return 0;
   }
   const lines = activityModule.formatActivity(report.value);
   if (lines.length === 0) {
-    process.stdout.write('bots: no activity\n');
+    io.stdout.write('bots: no activity\n');
     return 0;
   }
-  for (const line of lines) process.stdout.write(`${line}\n`);
+  for (const line of lines) io.stdout.write(`${line}\n`);
   return 0;
 }
 
@@ -2804,7 +2972,7 @@ async function runsVerb(rt, parsed, checkoutRoot, resolveEnv) {
 // itself, so a routine that does not read can only break this verb. It reads
 // the state root and never creates one: a bot with no state yet is a bot whose
 // routine has not run, which is a row and not an error.
-async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
+async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv, io = { stdout: process.stdout, stderr: process.stderr }) {
   const { options } = parsed;
   const fs = require('node:fs');
   let definition;
@@ -2823,12 +2991,12 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
       runtimeModule('slot-accounting'),
     ]);
   } catch (error) {
-    process.stderr.write(`bots: the routine modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
+    io.stderr.write(`bots: the routine modules did not load: ${error instanceof Error ? error.message : String(error)}\n`);
     return rt.runner.EXIT_CODES.runFailure;
   }
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    writeRefusal(process.stderr, rt, context, options.json === true);
+    writeRefusal(io.stderr, rt, context, options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -2845,7 +3013,7 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   for (const botId of botIds) {
     const read = definition.readDefinition(rt.runner.definitionPath(checkoutRoot, botId));
     if (!read.ok) {
-      process.stderr.write(`bots: read failed: ${botId} BOT.md: ${read.reason}\n`);
+      io.stderr.write(`bots: read failed: ${botId} BOT.md: ${read.reason}\n`);
       readFailed = true;
       continue;
     }
@@ -2855,7 +3023,7 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
     // alone and never claims an outcome was reached.
     const { state, damaged } = routineState.readRoutineState(stateRoot, identity, botId);
     if (damaged) {
-      process.stderr.write(`bots: read failed: routine state ${botId}\n`);
+      io.stderr.write(`bots: read failed: routine state ${botId}\n`);
       readFailed = true;
       damagedIds.add(botId);
     }
@@ -2884,20 +3052,20 @@ async function routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) {
   const streaks = routineState.failureStreaks(stateRoot, identity, rows.map((row) => row.botId), context.value.config.fatigueThreshold);
   for (const row of rows) row.failureStreak = streaks.get(row.botId) ?? 0;
   if (options.json === true) {
-    process.stdout.write(`${JSON.stringify({ version: contract.PAYLOAD_CONTRACT, routines: rows }, null, 2)}\n`);
+    io.stdout.write(`${JSON.stringify({ version: contract.PAYLOAD_CONTRACT, routines: rows }, null, 2)}\n`);
     return 0;
   }
   // A read that failed is not an empty list, so the empty line is printed only when every read worked.
   if (rows.length === 0) {
     if (!readFailed) {
-      process.stdout.write('bots: no routines\n');
-      process.stdout.write(`${EMPTY_TEACHING.routines}\n`);
+      io.stdout.write('bots: no routines\n');
+      io.stdout.write(`${EMPTY_TEACHING.routines}\n`);
     }
     return 0;
   }
   for (const row of rows) {
     const fields = [row.botId, row.what, row.starts[0].summary ?? '-', row.does, row.until ?? '-', damagedIds.has(row.botId) ? 'unknown' : (row.untilMetAt ?? '-'), row.switch, `streak ${row.failureStreak}`];
-    process.stdout.write(`${fields.join('\t')}\n`);
+    io.stdout.write(`${fields.join('\t')}\n`);
   }
   return 0;
 }
@@ -3123,6 +3291,11 @@ async function main(argv) {
     return 0;
   }
   if (parsed.error) return usageExit(parsed.error);
+  // A refresh answers several reads from one process, so it needs the machine form and no --all.
+  if (parsed.options.with !== undefined) {
+    const problem = checkWith(parsed);
+    if (problem) return usageExit(problem);
+  }
   // The screen starts a separate binary and reads no bot state, so it runs before
   // the child refusals and before the runtime loads.
   if (parsed.verb === 'ui') return uiVerb(parsed);
@@ -3181,8 +3354,11 @@ async function main(argv) {
     return usageExit('--full-access needs a tty');
   }
 
-  const rt = await loadRuntime();
-  const { runner, switches, needsYou } = rt;
+  // A drain reads the queue folders before it decides whether a pass has anything to do, so it loads
+  // the queue beside the context instead of the whole runtime.
+  const light = parsed.verb === 'drain' ? [['queue', 'request-queue']] : LIGHT_VERBS.get(parsed.verb);
+  const rt = light !== undefined ? await loadLight(light) : await loadRuntime();
+  const { runner, switches } = rt;
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   const skilledTree = skilledTreeFor(rt, parsed, checkoutRoot);
 
@@ -3203,6 +3379,7 @@ async function main(argv) {
   if (parsed.verb === 'skill') return skillVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
   if (parsed.verb === 'remember') return rememberVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'secret') return secretVerb(rt, parsed, checkoutRoot, resolveEnv);
+  if (parsed.verb === 'inbox') return parsed.options.with === undefined ? inboxVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv) : refreshVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
   if (parsed.verb === 'status') return statusVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'activity') return activityVerb(rt, parsed, checkoutRoot, resolveEnv);
   if (parsed.verb === 'routines') return routinesVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv);
@@ -3234,63 +3411,6 @@ async function main(argv) {
     return runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
-
-  if (parsed.verb === 'inbox') {
-    const { items, unreadable, listError } = needsYou.listNeedsYouItems(stateRoot, identity);
-    // An inbox that cannot be listed is not an empty inbox: it may hide open items.
-    if (listError !== null) {
-      process.stderr.write(`bots: read failed: the needs-you folder (${listError}); open items may be hidden\n`);
-      return runner.EXIT_CODES.runFailure;
-    }
-    const all = parsed.options.all === true;
-    const shown = items.filter((listing) => listing.state !== 'answered' || all);
-    if (parsed.options.json === true) {
-      // One document, grouped by state: what still needs a person, then what lapsed,
-      // then what was answered. Newest first inside a group, so the top row is the
-      // one to act on, and the id breaks a tie so the order never depends on the
-      // order the folder was listed.
-      const newestFirst = (left, right) => {
-        if (left.item.createdAt !== right.item.createdAt) return left.item.createdAt < right.item.createdAt ? 1 : -1;
-        if (left.item.id === right.item.id) return 0;
-        return left.item.id < right.item.id ? -1 : 1;
-      };
-      const inState = (state) => shown.filter((listing) => listing.state === state).sort(newestFirst);
-      const ordered = [...inState('open'), ...inState('expired'), ...(all ? inState('answered') : [])];
-      const payload = ordered.map(({ item, state }) => ({
-        id: item.id,
-        botId: item.botId,
-        kind: item.kind ?? null,
-        question: item.question,
-        state,
-        at: item.createdAt,
-        options: item.options,
-        createdAt: item.createdAt,
-        expiresAt: item.expiresAt,
-        answer: item.answer,
-        grants: item.grants ?? null,
-      }));
-      process.stdout.write(`${JSON.stringify({ version: 1, items: payload }, null, 2)}\n`);
-    } else {
-      if (shown.length === 0 && unreadable.length === 0) {
-        process.stdout.write(all ? 'bots: no needs-you items\n' : 'bots: no open or expired needs-you items\n');
-        process.stdout.write(`${EMPTY_TEACHING.inbox}\n`);
-      }
-      for (const { item, state } of shown) {
-        // The grant sits after the bot id, so a field search still finds a bot's items and the next one finds a kind's.
-        const grant = item.grants ?? null;
-        const grantKind = grant === null ? '-' : grant.kind;
-        const grantRung = grant === null ? '-' : grant.rung;
-        const grantScope = grant === null || grant.scope === null ? '-' : grant.scope;
-        process.stdout.write(`${state}\t${item.id}\t${item.botId}\t${grantKind}\t${grantRung}\t${grantScope}\tcreated ${item.createdAt}\texpires ${item.expiresAt}\n`);
-        process.stdout.write(`\t${item.question}\n`);
-        for (const option of item.options ?? []) process.stdout.write(`\t- ${option}\n`);
-        // An answer a standing grant gave names that grant, so the operator can tell it from one they typed.
-        if (state === 'answered') process.stdout.write(`\tanswered ${item.answer.answeredAt} by ${item.answer.by ?? '-'} scope ${item.answer.scope}${item.answer.grantId ? ` grant ${item.answer.grantId}` : ''}\n`);
-      }
-    }
-    for (const id of unreadable) process.stderr.write(`bots: read failed: item ${id}\n`);
-    return 0;
-  }
 
   // The drain job, a channel listener's job and a service job have no bot definition, so enable and disable act on the job alone.
   const isJobOnly = !rt.installer.isBotId(parsed.id);

@@ -17,12 +17,11 @@ import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { translateCronStarts } from './cron-translator.js';
-import { readDefinition } from './definition.js';
+import { definitionPath, readDefinition } from './definition.js';
 import { adapterFor, checkTimestamp, readEventId, readEventName, timestampSignedSources, verifySignature } from './event-adapters.js';
 import { enqueueRequest, pruneSeenMarkers, queueContext, queueFolders } from './request-queue.js';
 import { buildRequest, deriveIdempotencyKey, eventDigest, eventMatchesStart, renderEventFields, seenMarkerText } from './request-record.js';
 import { checkStartsFloor, cronExpressions } from './routine.js';
-import { definitionPath } from './runner.js';
 import { resolveSecret } from './secrets.js';
 import { schedulePeriodSeconds } from './slot-accounting.js';
 import { isSafeSegment } from './state-root.js';

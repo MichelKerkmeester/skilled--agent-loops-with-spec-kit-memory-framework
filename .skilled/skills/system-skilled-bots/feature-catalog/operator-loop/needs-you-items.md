@@ -6,7 +6,7 @@ trigger_phrases:
   - "bot needs a decision"
   - "parked bot run"
   - "NEEDS-DECISION marker"
-version: 1.0.0.3
+version: 1.0.2.0
 ---
 
 # Needs-you items

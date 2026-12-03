@@ -1,0 +1,2 @@
+[{"id":"E-R4-P2-008-dim","relation":"EVIDENCE_FOR","sourceId":"finding:R4-P2-008","targetId":"dimension:maintainability"},
+{"id":"E-R4-P2-008-file","relation":"IN_FILE","sourceId":"finding:R4-P2-008","targetId":"file:specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/tasks.md"}]

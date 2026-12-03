@@ -43,7 +43,7 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | A before set at the `Base:` sha, before any 020 crate change, and an after set once 020.007 has merged (Q071). The child closes only after the after set. |
-| D2 | No file under `.skilled/` is written. The harness lives in `scratch/capture/`, reads the crate and runs its release binary. |
+| D2 | No file under `.skilled/` is written, except the skill folder's capture set, which the closing change replaces with the after set (operator amendment). The harness lives in `scratch/capture/`, reads the crate and runs its release binary. |
 | D3 | Both methods (Q072): the real binary in tmux, each frame rendered to PNG, and one Terminal.app window shot with `screencapture -l` (Q073). Keys go through `tmux send-keys`. No computer use. |
 | D4 | Data comes only from a harness shim over the crate's fake bots CLI, never the real `bots.cjs`, with temp `HOME`, `XDG_STATE_HOME`, `SKILLED_BOTS_STATE_ROOT` and `TMPDIR` and a fake `security` first on `PATH`, all on the `bots-ui` command alone. A state the shim cannot serve is listed as unreachable with its reason. |
 | D5 | No `launchctl`, `brew`, keychain or network call. tmux runs on a private socket. Kill only the harness's own tmux server, never a process by pid, name or pattern, and close only the recorded window id. |
@@ -64,7 +64,7 @@ Frozen choices. Changing one is an amendment.
 - [ ] `ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/*/window/*.png | rg -c .` prints `14`, or AC-005 and AC-009 read `Waived` against a decision row.
 - [x] `/usr/bin/python3 $PWD/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/scratch/capture/render.py --self-test` prints `self-test ok`.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints at least `2`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/evidence/review.md` prints nothing.
-- [x] `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' | while read c; do git show --name-only --format= $c; done | rg -c '^\.skilled/'` prints nothing.
+- [ ] `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' | while read c; do git show --name-only --format= $c; done | rg -v '^\.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/' | rg -c '^\.skilled/'` prints nothing, and `diff <(ls specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures/captures/after/emulated | rg '\.png$') <(ls .skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/desktop/emulated | rg '\.png$')` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -89,4 +89,6 @@ and findings belong here.
 | Item | Note |
 |------|------|
 | Operator answers | Q070 to Q074 in `../../decision-record.md` fix the home, the timing, the method, the window fallback and the worktree |
+| Operator amendment of 2026-12-03 | App screenshots live in the skill folder. D2, REQ-007, AC-007, criterion 6, the plan and the tasks now copy the after set to `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` in the change that closes this child, replacing the set there. Criterion 6 is open again until that copy lands |
+| Second operator amendment of 2026-12-03 | The skill folder's captures split into `desktop/` and `mobile/` (Q090, ADR-001). The 94 current captures moved to `terminal-screen/desktop/emulated/` and `terminal-screen/desktop/window/`, and `mobile/` waits for 020.009's phone after set. D2, T014, the plan and criterion 6 now name `desktop/emulated/`. The directive is unchanged |
 <!-- /ANCHOR:log -->

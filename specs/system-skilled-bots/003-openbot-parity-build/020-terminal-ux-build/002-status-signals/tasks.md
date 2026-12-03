@@ -117,7 +117,7 @@ The criteria in `goal.md` decide done. In helper form they are:
 - **Plan**: `plan.md` holds the architecture, the affected surfaces, the wave table and the testing strategy.
 - **Acceptance**: `acceptance-criteria.md` holds the acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the durable directive, the decisions and the completion criteria that decide done.
-- **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map for the eight children and the shared files table.
+- **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map for the ten children and the shared files table.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map and the shared records.
 <!-- /ANCHOR:cross-refs -->
 

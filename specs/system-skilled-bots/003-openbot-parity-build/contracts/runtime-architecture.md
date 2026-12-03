@@ -81,12 +81,13 @@ Today's group membership is the README's file table. [SOURCE: .skilled/skills/sy
 No new edge closes a cycle. The edges that come closest, checked by hand:
 
 - `answer` imports `skill-proposal`, which imports `dispatch`. `answer` already imports `dispatch` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:46], and neither `skill-proposal` nor `dispatch` imports `answer`.
-- A transport imports `answer`, which imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:53], which imports `delivery`. `delivery` imports `channel-queue` and never a transport, so the loop through a transport does not close.
+- A transport imports `answer`, which takes the generation stamp from `state-root` and no longer imports `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/answer.ts:54], so a chat listener loads no runner. `runner` imports `delivery`, which imports `channel-queue` and never a transport, so no loop through a transport closes.
 - `answer` imports `channel-link`, which imports only `channel`, `state-root` and `actor`.
 - `conversation` imports `dispatch` for the literal check and `definition` for the bot-exists test. Neither imports `conversation`, and `request-drain` imports `conversation` beside `runner`, which already reaches `dispatch`.
 - `definition` imports `routine`, and `routine` imports `definition` for types only, which the compiler erases.
 - `status` imports `routine` for `describeStart`, and `routine` imports neither `status` nor `activity`.
 - `runner` imports `request-queue` to queue the resume of a question a standing grant answered [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:84]. `request-queue` once imported `runner` for `definitionPath`, which closed a cycle, so the path now lives in `definition` and `request-queue` imports it from there [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts:29] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/definition.ts:437]. `runner` still re-exports it for its older callers, and `definition` imports neither `runner` nor `request-queue`. The case `the runtime library imports form no cycle` in `request-queue.vitest.ts` fails on any value-import cycle.
+- The read verbs load `run-context`, which holds the exit codes, the refusal causes and the context `runner` used to hold, so `status`, `activity`, `runs`, `routines` and `inbox` never load `runner` [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/run-context.ts:1]. `installer` and `event-intake` import `definitionPath` from `definition`, so neither reaches `runner` for it [SOURCE: .skilled/skills/system-skilled-bots/runtime/tests/import-closure.vitest.ts:114].
 
 ---
 
@@ -178,7 +179,7 @@ Evidence a child may read without harm lives in the Skilled tree, under its giti
     utcp.json                                   umask         007
 ```
 
-[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:687-693] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:422-426] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1605] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
+[SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:38] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:687-693] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:343-347] [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/runner.ts:1526] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Data Flow"]
 
 A worktree run also gets `<worktree>/.utcp_config.json`, the filtered config the project pin reads, restored after the child exits. That file is in the run's tree, not in either root. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/007-per-bot-apps/plan.md, section "Key Components"]
 

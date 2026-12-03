@@ -8,8 +8,8 @@ First run · no bot in this repository yet                                      
   ✗ status index   not built yet: bots status --rebuild builds it                           │
   ✗ bot            none installed: /bots:create writes the first one                        │
                                                                                             │
+  bots setup sets up this repository and its first bot.                                     │
   The tabs fill in once a bot is installed.                                                 │
-                                                                                            │
                                                                                             │
                                                                                             │
                                                                                             │

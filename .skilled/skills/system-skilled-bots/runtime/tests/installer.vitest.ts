@@ -12,7 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { osActor, PINNED_OPERATOR_ENV } from '../lib/actor.js';
 import { installerJobs, setupChannel } from '../lib/channel-setup.js';
@@ -53,9 +53,9 @@ import { resolveBotContext } from '../lib/runner.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { defaultRepoConfig } from '../lib/repo-config.js';
-import { checkRunFolder, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, runRoot, userStateRoot } from '../lib/state-root.js';
+import { checkRunFolder, drainBackoffFile, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, runRoot, userStateRoot, writeStateFile } from '../lib/state-root.js';
 import { entries, queueOf } from './queue-support.js';
-import { botWorld, BOTS_CLI, filesUnder } from './runner-support.js';
+import { approveBots, botWorld, BOTS_CLI, filesUnder } from './runner-support.js';
 import { cleanupTemp, isolatedEnv, tempDir, tempRepo, tempSkilledTree, writeConfig } from './support.js';
 
 import type { SpawnSyncReturns } from 'node:child_process';
@@ -912,6 +912,59 @@ describe('drain job', () => {
     expect(drained.kind).toBe('drained');
     expect(entries(queueOf(world).inbox)).toEqual([]);
     expect(readDrainBackoff(world.stateRoot, IDENTITY)).toBeNull();
+  }, 120_000);
+});
+
+describe('PF-08 an empty scheduled drain', () => {
+  it('clears the stamp and loads no drain', async () => {
+    const world = botWorld();
+    const now = new Date('2026-11-23T09:00:00Z');
+    writeStateFile(drainBackoffFile(world.stateRoot, IDENTITY), { failures: 1, until: new Date(now.getTime() - 60_000).toISOString(), reason: 'x' });
+    let loads = 0;
+    vi.doMock('../lib/request-drain.js', () => {
+      loads += 1;
+      return {
+        drainQueue: () => {
+          throw new Error('an empty pass must not load the drain');
+        },
+      };
+    });
+    try {
+      const outcome = await scheduledDrain({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, env: world.env, now });
+      expect(outcome).toEqual({ kind: 'drained', report: { lines: [], claimedAtStart: [], remaining: 0 } });
+      expect(loads).toBe(0);
+      expect(readDrainBackoff(world.stateRoot, IDENTITY)).toBeNull();
+    } finally {
+      vi.doUnmock('../lib/request-drain.js');
+    }
+  }, 60_000);
+
+  it('a held stamp still waits', async () => {
+    const world = botWorld();
+    const now = new Date('2026-11-23T09:00:00Z');
+    writeStateFile(drainBackoffFile(world.stateRoot, IDENTITY), { failures: 1, until: new Date(now.getTime() + 60_000).toISOString(), reason: 'x' });
+
+    const outcome = await scheduledDrain({ checkoutRoot: world.checkoutRoot, skilledTree: world.skilledTree, env: world.env, now });
+    expect(outcome.kind).toBe('backing-off');
+  }, 60_000);
+
+  it('a queued request still drains', async () => {
+    const world = botWorld();
+    approveBots(world);
+    const sent = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'test', eventId: 'evt-1', prompt: '' }, world.env);
+    expect(sent.ok).toBe(true);
+
+    const outcome = await scheduledDrain({
+      checkoutRoot: world.checkoutRoot,
+      skilledTree: world.skilledTree,
+      env: world.env,
+      now: new Date('2026-11-23T09:00:00Z'),
+      runOptions: { guard: { ancestryCmdlines: [], statePaths: [] } },
+    });
+    expect(outcome.kind).toBe('drained');
+    if (outcome.kind !== 'drained') throw new Error(outcome.kind);
+    expect(outcome.report.lines).toHaveLength(1);
+    expect(outcome.report.lines[0]?.outcome).toBe('ran');
   }, 120_000);
 });
 

@@ -1,0 +1,950 @@
+{
+  "sessionId": "fanout-swe-1796225077167-4ecsfd",
+  "parentSessionId": null,
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "terminalStop": null,
+  "keyQuestions": [
+    {
+      "id": "question-1-which-terminal-chat-inbox-and-approval-surfaces-do-openbot-and-the-other-context",
+      "inboxId": "F-1-003",
+      "text": "Which terminal, chat, inbox and approval surfaces do OpenBot and the other context repos have, and what do they do better than bots-ui?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-2-how-do-openbot-s-sidebar-bots-panel-section-strip-and-needs-you-rows-compose-per",
+      "inboxId": "F-2-004",
+      "text": "How do OpenBot's sidebar bots-panel, section-strip and needs-you rows compose per-bot status (orb, name, waiting dot, unread semibold) and which rows map to the bots-ui Inbox and Activity tabs?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-3-what-do-openhuman-tui-s-state-viewport-actions-and-cockpit-modules-add-beyond-re",
+      "inboxId": "F-2-005",
+      "text": "What do openhuman-tui's state, viewport, actions and cockpit modules add beyond render.rs (entry expansion, hit-test routing, overlays, command palette) that bots-tui's state.rs and overlay.rs lack?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 4,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-4-how-do-openghost-s-stream-view-split-view-side-panels-and-composer-render-chat-t",
+      "inboxId": "F-2-006",
+      "text": "How do OpenGhost's stream-view, split-view, side-panels and composer render chat, tool calls and approvals, and which patterns survive a character grid?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 5,
+      "frontierStatus": "answered",
+      "resolved": true
+    },
+    {
+      "id": "question-5-what-inbox-notification-and-routine-surfaces-do-rakazo-buzz-hermes-muse-tinychan",
+      "inboxId": "F-2-007",
+      "text": "What inbox, notification and routine surfaces do rakazo, buzz, hermes-muse, tinychannels and turnstone's console expose, and what do they place in wide empty layouts?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 6,
+      "frontierStatus": "answered",
+      "resolved": true
+    }
+  ],
+  "openQuestions": [],
+  "resolvedQuestions": [
+    {
+      "id": "question-1-which-terminal-chat-inbox-and-approval-surfaces-do-openbot-and-the-other-context",
+      "inboxId": "F-1-003",
+      "text": "Which terminal, chat, inbox and approval surfaces do OpenBot and the other context repos have, and what do they do better than bots-ui?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 0,
+      "promotedQuestionId": null,
+      "addedAtIteration": 0,
+      "resolvedAtIteration": 2,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-2-how-do-openbot-s-sidebar-bots-panel-section-strip-and-needs-you-rows-compose-per",
+      "inboxId": "F-2-004",
+      "text": "How do OpenBot's sidebar bots-panel, section-strip and needs-you rows compose per-bot status (orb, name, waiting dot, unread semibold) and which rows map to the bots-ui Inbox and Activity tabs?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 3,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-3-what-do-openhuman-tui-s-state-viewport-actions-and-cockpit-modules-add-beyond-re",
+      "inboxId": "F-2-005",
+      "text": "What do openhuman-tui's state, viewport, actions and cockpit modules add beyond render.rs (entry expansion, hit-test routing, overlays, command palette) that bots-tui's state.rs and overlay.rs lack?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 4,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-4-how-do-openghost-s-stream-view-split-view-side-panels-and-composer-render-chat-t",
+      "inboxId": "F-2-006",
+      "text": "How do OpenGhost's stream-view, split-view, side-panels and composer render chat, tool calls and approvals, and which patterns survive a character grid?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 5,
+      "frontierStatus": "answered"
+    },
+    {
+      "id": "question-5-what-inbox-notification-and-routine-surfaces-do-rakazo-buzz-hermes-muse-tinychan",
+      "inboxId": "F-2-007",
+      "text": "What inbox, notification and routine surfaces do rakazo, buzz, hermes-muse, tinychannels and turnstone's console expose, and what do they place in wide empty layouts?",
+      "origin": "frontier",
+      "source": "frontier",
+      "injectedAtIteration": 1,
+      "promotedQuestionId": null,
+      "addedAtIteration": 1,
+      "resolvedAtIteration": 6,
+      "frontierStatus": "answered"
+    }
+  ],
+  "carriedForwardOpenQuestions": [],
+  "uncoveredQuestions": [],
+  "keyFindings": [
+    {
+      "id": "finding-1-1-bots-tui-draws-a-fixed-seven-band-frame-header-1-tabs-1-rule-1-body-flex-banner-",
+      "text": "bots-tui draws a fixed seven-band frame — header(1), tabs(1), rule(1), body(flex), banner(1), status(1), footer(2) — and a 13-token palette keyed to RunState (working/stale/error/needs_you/scheduled/done/stopped/failed/recurring) plus a unicode/ascii glyph table; MIN floor is 24x8 with a one-line \"Too small · Ctrl+D exit\" fallback. [SOURCE: .skilled/crates/bots-tui/src/view/mod.rs:47-112] [SOURCE: .skilled/crates/bots-tui/src/theme.rs:21-96]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-1-2-openbot-copilotkit-mit-models-needs-you-as-two-quietness-tiers-waiting-on-you-qu",
+      "text": "OpenBot (CopilotKit, MIT) models \"needs you\" as two quietness tiers — WAITING ON YOU (question, allow/deny, review; each decided on its row) vs FROM CHECK-INS (finds that do not count in the badge), grouped bot-first with orb+name; one server-owned count (`waitingOnYou`) feeds both the board and the sidebar badge so surfaces never disagree. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-56]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-1-4-openbot-approvals-use-a-four-answer-card-allow-once-allow-for-this-conversation-",
+      "text": "OpenBot approvals use a four-answer card — Allow once / Allow for this conversation (same bot+tool+place+account) / Always allow here (saved as a rule) / Deny — gated per action kind (pay, credential, delete, send, share, post), with a \"handed to you\" variant for credentials offering \"I did it myself\" / \"Don't do it\"; admins can close kinds to Allow-once-only or member-does-it. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:21-62]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-1-3-openbot-s-sidebar-unread-model-each-channel-row-shows-title-time-with-a-trailing",
+      "text": "OpenBot's sidebar unread model: each channel row shows title+time with a trailing unread dot, and the row's title switches to semibold when unread; the open channel never shows a dot (\"unseen activity somewhere you are not looking\"); bot rows end in a dot when something waits on the person. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:42-126] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/conversations-panel.tsx:128-157] [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-1-5-openghost-mit-approval-cards-lead-with-the-step-s-purpose-in-plain-words-state-w",
+      "text": "OpenGhost (MIT) approval cards lead with the step's purpose in plain words, state what the action does to the computer (computed by the app \"so a harmless-sounding sentence can't hide a deletion\") and where, with command/diff details one click away and the open-state remembered across cards; its ask-card morphs the composer into a question deck (≤4 questions × ≤4 options plus a free-answer line) that returns to a composer when done and leaves answered cards in chat as a short record. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:2-10] [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:2-10]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-1-6-openhuman-tui-is-the-closest-terminal-comparator-a-ratatui-chat-first-frame-bold",
+      "text": "openhuman-tui is the closest terminal comparator: a ratatui chat-first frame — bold title + right-aligned nav buttons + full-width ─ rule; transcript at x+1/width-2; a Borders::ALL composer box whose border turns accent on focus, holding slash-command matches, an agent selector \"name ▾\", model selector, Commands/Queue/Stop/Send ↵ buttons; a single muted status line \" Ready · auth Ctrl+P commands · Ctrl+J newline · Ctrl+D exit\" with a 4-frame spinner [\"·\",\"•\",\"●\",\"•\"]+\" Working\"; an empty state (\"What would you like to work on?\" bold + muted hint); \"! Pending approval · Review\" and \"Jump to latest ↓\" pinned above the composer; and cell-based mouse hit targets per row. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:37-108] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:142-261] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:264-401]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-1-7-openhuman-tui-s-palette-is-semantic-not-state-keyed-9-tokens-background-surface-",
+      "text": "openhuman-tui's palette is semantic, not state-keyed: 9 tokens (background, surface, text, muted, border, accent, success, warning, error) in 4 themes — System (terminal ANSI defaults incl. Gray/DarkGray/Cyan), Dark and Light (true RGB, e.g. dark bg rgb(17,19,21), surface rgb(27,30,34), accent rgb(121,168,242)), Mono (all Reset); entry colors map User→accent, Thinking/System→muted, Error→error, activity status→success/error/warning; first line of user/assistant bold. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:20-80] [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:173-193]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-1-8-openmausbot-apache-2-0-ask-cards-land-a-bot-s-question-in-its-own-conversation-a",
+      "text": "OpenMausBot (Apache-2.0) ask-cards land a bot's question in its own conversation AND as a copy in the person's inbox (answerable in either place), auto-close when the work ends or a newer question replaces them (\"nothing stale waits on the person\"), and at Full access say \"who decides and what was picked\" without blocking; its per-turn chat-tool-approval issues \"permission\"|\"question\" cards whose `grant` field is what \"Always allow this session\" would keep allowed. [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-8] [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-20]",
+      "addedAtIteration": 1,
+      "sources": [
+        ".skilled/crates/bots-tui/src/view/mod.rs:47-112",
+        ".skilled/crates/bots-tui/src/theme.rs:21-96",
+        ".skilled/crates/bots-tui/README.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/app-guidelines.md:1-60",
+        "specs/system-skilled-bots/context/OpenBot-main/docs/approvals.md:1-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board.tsx:32-80",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-126",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:100-122",
+        "specs/system-skilled-bots/context/OpenGhost-main/approval-card.js:1-40",
+        "specs/system-skilled-bots/context/OpenGhost-main/ask-card.js:1-40",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/render.rs:1-406",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/theme.rs:1-93",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/host/ask-cards.ts:1-40",
+        "specs/system-skilled-bots/context/OpenMausBot-main/server/drivers/chat-tool-approval.ts:1-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60"
+      ]
+    },
+    {
+      "id": "finding-2-8-against-bots-tui-our-inbox-lists-needs-you-rows-but-has-no-unread-seen-model-no-",
+      "text": "Against bots-tui: our Inbox lists needs-you rows but has no unread/seen model, no card-in-chat surface (answers go through a separate `answer` flow), no feed facets, no auto-close-on-stale, and the frame's banner+status+2-line footer is heavier than openhuman's single status line; on a wide terminal the body stays mostly empty because no aggregate or grouped-list content fills it. [INFERENCE: based on .skilled/crates/bots-tui/src/view/mod.rs:47-112 and findings 2-7]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-2-2-buzz-cli-s-feed-is-an-agent-first-inbox-surface-one-command-queries-the-activity",
+      "text": "buzz-cli's `feed` is an agent-first inbox surface: one command queries the activity feed filtered by type — `mentions`, `needs_action`, `activity`, `agent_activity` — matching events that p-tag the caller's pubkey, capped 20-50 rows. bots-tui's Inbox has no type facets. [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-20]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-2-6-hermes-muse-ships-only-a-plugin-dashboard-dist-plus-plugin-api-py-a-thin-status-",
+      "text": "hermes-muse ships only a plugin `dashboard/dist` plus `plugin_api.py` — a thin status page, the weakest surface of the set; its strength is proactive follow-ups, not UI. [SOURCE: specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-2-3-rakazo-s-approval-ask-binds-the-card-to-an-effect-id-redacts-secrets-out-of-the-",
+      "text": "rakazo's approval ask binds the card to an effect id, redacts secrets out of the shown arguments, caps the summary at 500 chars and detail at 4000, refuses fetch URLs over 2048 chars \"so an approval card always shows the whole URL it sends\", marks purchases `onceOnly` (never offers Always allow) and can carry a payment `receipt` instead of lines; a separate expiry job closes an unattended run's card while \"a run someone is watching keeps its card open until answered\". [SOURCE: specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:30-50] [SOURCE: specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-2-1-the-full-inventory-openbot-mit-web-desktop-mobile-needs-you-board-unread-sidebar",
+      "text": "The full inventory: OpenBot (MIT) web/desktop/mobile — needs-you board, unread sidebar, approval cards; OpenGhost (MIT) web desktop — approval cards, ask-card question deck, stream/split views; OpenMausBot (Apache-2.0) — ask-cards + per-turn chat-tool-approval; openhuman (MIT) — openhuman-tui, the only real TUI; rakazo (Apache-2.0) — chat-ui package + approvals adapter (web/desktop/mobile); buzz (Apache-2.0) — buzz-cli feed/huddles, agent-first CLI; tinychannels (GPL-3.0) — typed client library with in-chat approval prompts, no UI of its own; hermes-muse (MIT) — plugin with a small dashboard dist; turnstone (Apache-2.0) — web cluster console over SSE. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/package.json:3] [SOURCE: specs/system-skilled-bots/context/OpenMausBot-main/LICENSE:1-2] [SOURCE: specs/system-skilled-bots/context/rakazo-main/LICENSE:1-2] [SOURCE: specs/system-skilled-bots/context/tinychannels-main/LICENSE:1-2] [SOURCE: specs/system-skilled-bots/context/turnstone-main/pyproject.toml:license]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-2-7-the-recurring-better-than-ours-pattern-across-repos-a-a-question-or-approval-is-",
+      "text": "The recurring better-than-ours pattern across repos: (a) a question or approval is a CARD inside the conversation stream — OpenGhost ask-deck, OpenMausBot ask-cards, tinychannels in-chat prompts — never a separate screen; (b) the inbox holds COPIES of live cards that auto-close when the work ends or is replaced (OpenMausBot), or copies answerable in place (rakazo inbox copies); (c) the feed facets by type (buzz mentions/needs_action/activity/agent_activity); (d) badges and dots share one server-owned count (OpenBot waitingOnYou); (e) snapshot-then-delta keeps a big view current without polling storms (turnstone). [INFERENCE: synthesis of findings 2-8 across iterations 1-2]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-2-4-tinychannels-puts-approvals-inside-the-chat-stream-src-approvals-sends-in-chat-a",
+      "text": "tinychannels puts approvals inside the chat stream: `src/approvals/` sends in-chat approval prompts for every provider declaring the `chat_approvals` capability — the question lives in the conversation the user already watches, not on a separate screen. [SOURCE: specs/system-skilled-bots/context/tinychannels-main/README.md:30-40]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-2-5-turnstone-s-console-aggregates-a-cluster-view-the-way-a-wide-empty-terminal-shou",
+      "text": "turnstone's console aggregates a cluster view the way a wide empty terminal should be filled: one atomic snapshot (per-node workstreams + health + aggregate metrics) serves both the REST read and the first SSE event, then delta events stream; 50k-workstream scale is the stated bound. [SOURCE: specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-50]",
+      "addedAtIteration": 2,
+      "sources": [
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-40",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-ask.ts:1-50",
+        "specs/system-skilled-bots/context/rakazo-main/packages/adapters/src/approvals/approval-expiry.ts:1-15",
+        "specs/system-skilled-bots/context/tinychannels-main/README.md:25-40",
+        "specs/system-skilled-bots/context/turnstone-main/docs/console.md:1-60",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/manifest.json",
+        "LICENSE files: OpenBot MIT, OpenGhost MIT, OpenMausBot Apache-2.0, rakazo Apache-2.0, buzz Apache-2.0, tinychannels GPL-3.0, hermes-muse MIT, turnstone Apache-2.0, openhuman MIT (crate `license.workspace = true` under repo LICENSE)"
+      ]
+    },
+    {
+      "id": "finding-3-5-boardrow-is-one-row-shape-for-every-needs-you-item-kind-question-action-task-che",
+      "text": "BoardRow is ONE row shape for every needs-you item kind (question, action, task, check-in): icon in a size-7 bordered square — tinted amber (border-warning/30 bg-warning/10) when the row waits on the person — title + one line of detail truncated until opened, a muted meta line of pieces joined by \"·\" (where + when), actions on the right. Narrow/wide decided by the ROW's own width via container query (@container/board-row, 40rem breakpoint): narrow stacks the meta full-width and puts actions on their own line indented past the icon. Secondary actions are measured on the drawn row and fold into a \"More actions\" menu only when they overflow — nothing is ever cut off. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx:24-175]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx",
+        ".skilled/crates/bots-tui/src/view/panes.rs:541-610,624,863-980 | view/tabs.rs:18-85"
+      ]
+    },
+    {
+      "id": "finding-3-1-botrow-orb-24px-truncated-name-a-single-primary-color-dot-whose-aria-label-carri",
+      "text": "BotRow = orb(24px) + truncated name + a single primary-color dot whose aria-label carries the waiting summary in words + a separate square caret button (transparent until hover, rotates -90° collapsed). Two adjacent hit targets: name → bot page, caret → expand conversations. Expanded children indent under a border-l at ml-[21px], drawn as compact Channel rows, pinned first, paged in place with \"Show more\". Panel top: name search + New Bot header action; top three bots open by default; a failed read renders the error with Retry, never an empty list. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx:121-181,184-285]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx",
+        ".skilled/crates/bots-tui/src/view/panes.rs:541-610,624,863-980 | view/tabs.rs:18-85"
+      ]
+    },
+    {
+      "id": "finding-3-7-bots-tui-already-matches-openbot-s-failure-contract-panestate-loading-error-empt",
+      "text": "bots-tui already matches OpenBot's failure contract: PaneState Loading/Error/Empty/Stale per pane, filter-miss body so a narrowed list never reads as empty payload, expired items collapse into a 2-line note, windowed rows so long inbox = short inbox cost. Parity, not gap — keep. [SOURCE: .skilled/crates/bots-tui/src/view/panes.rs:541-566,863-935]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx",
+        ".skilled/crates/bots-tui/src/view/panes.rs:541-610,624,863-980 | view/tabs.rs:18-85"
+      ]
+    },
+    {
+      "id": "finding-3-3-botsnavbadge-one-count-on-the-bots-icon-s-corner-waitingacross-bots-in-a-16px-pr",
+      "text": "BotsNavBadge = one count on the Bots icon's corner: waitingAcross(bots) in a 16px primary circle (tabular-nums, aria-label \"N things need you\"); falls back to a plain dot when only unread exist; renders NOTHING when quiet — \"a quiet day costs the sidebar nothing\". It is also the app's notification owner (always-on-screen reader emits browser pings). [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx",
+        ".skilled/crates/bots-tui/src/view/panes.rs:541-610,624,863-980 | view/tabs.rs:18-85"
+      ]
+    },
+    {
+      "id": "finding-3-2-channel-row-status-grammar-channel-item-content-tsx-unread-title-font-semibold-d",
+      "text": "Channel-row status grammar (channel-item-content.tsx): unread → title font-semibold + dot at right; busy → the relative time swaps to an indigo accent color plus a typing indicator; pinned → pin glyph at right. Three independent signals, each one glyph or one weight change. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx:11-92]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx",
+        ".skilled/crates/bots-tui/src/view/panes.rs:541-610,624,863-980 | view/tabs.rs:18-85"
+      ]
+    },
+    {
+      "id": "finding-3-6-mapping-into-bots-tui-botrow-activity-tab-s-per-bot-group-header-rows-bot-id-col",
+      "text": "Mapping into bots-tui: BotRow → Activity tab's per-bot group header rows (bot id column already exists); waiting dot → the Inbox \"!\" gutter mark (already needs_you-colored); Channel unread semibold → NO analog in bots-tui (REVERSED is selection, not unread — a real gap); busy indigo time → activity row status accent; BoardRow → inbox_row_line (bot_id|word|time|question columns already = title·meta pattern); row actions → the answer/allow key overlay, not inline buttons; BotsNavBadge → tab-strip label could carry \"2 Inbox·3\" style count; section-strip ↔ the existing horizontal tab strip (1-4 keys). [INFERENCE: panes.rs inbox_row_line:939-972, activity_body:624+, tabs.rs:18-78]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx",
+        ".skilled/crates/bots-tui/src/view/panes.rs:541-610,624,863-980 | view/tabs.rs:18-85"
+      ]
+    },
+    {
+      "id": "finding-3-4-section-strip-vertical-icon-rail-homeorb-product-mark-goes-home-each-panelitem-o",
+      "text": "section-strip = vertical icon rail: HomeOrb (product mark) goes home; each PanelItem opens/closes its panel without leaving the page (click open panel → hide panel); the Bots item carries the badge on its icon corner; live recording shows a RecordingDot. [SOURCE: specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx:45-90,226]",
+      "addedAtIteration": 3,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/bots-panel.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/channel-item-content.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar/section-strip.tsx",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/bot-profile/attention.tsx:280-320",
+        "specs/system-skilled-bots/context/OpenBot-main/app/src/components/needs-you/board-row.tsx",
+        ".skilled/crates/bots-tui/src/view/panes.rs:541-610,624,863-980 | view/tabs.rs:18-85"
+      ]
+    },
+    {
+      "id": "finding-4-3-actions-rs-38-lines-shares-one-action-enum-command-static-str-view-apptab-send-q",
+      "text": "actions.rs (38 lines) shares one `Action` enum — Command(&'static str), View(AppTab), Send, Queue, Stop, Latest, Entry(usize), OverlayRow(usize), OverlayKey(KeyCode), ConfigRow(usize), SettingsRow(usize), Composer, Complete(&'static str) — plus `Hit{area, action}` and `hit_at()` which scans hits in reverse so the topmost drawn target wins. The same action vocabulary serves keyboard and mouse. bots-tui has NO mouse hit-testing — no Hit type, no MouseEvent handling found in state.rs/keys.rs/overlay.rs. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/actions.rs:1-38]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs (133 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/actions.rs (38 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs:28-245",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/viewport.rs:8-50",
+        ".skilled/crates/bots-tui/src/state.rs:148-230 | view/overlay.rs:1-53"
+      ]
+    },
+    {
+      "id": "finding-4-2-cockpit-carries-control-plane-structs-pendingapproval-and-pendingplanreview-appr",
+      "text": "cockpit carries control-plane structs `PendingApproval` and `PendingPlanReview` — approvals and plan review are first-class overlay CONTENT (kind=Approvals/PlanReview), not a different widget family. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs:84-96]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs (133 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/actions.rs (38 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs:28-245",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/viewport.rs:8-50",
+        ".skilled/crates/bots-tui/src/state.rs:148-230 | view/overlay.rs:1-53"
+      ]
+    },
+    {
+      "id": "finding-4-1-cockpit-rs-is-one-generic-overlay-shell-overlay-kind-title-rows-vec-overlayrow-i",
+      "text": "cockpit.rs is ONE generic overlay shell — `Overlay { kind, title, rows: Vec<OverlayRow{id,label,detail,payload}>, selected, filter, status, input }` — driven by a 22-variant `OverlayKind`: Help, Threads, Rename, ConfirmDelete, Model, Permissions, Status, Usage, Agents, Skills, Mcp, Artifacts, Approvals, PlanReview, Diff, HistorySearch, Files, Themes, Login, Tools, Subagents, ToolDetail. Every list surface in the app reuses one row-list widget with selection, filter and optional input. bots-tui instead has three bespoke view structs: `Overlay` (inbox answer flow only: item_id/options/item/phase/buffer/caret/rerun), `Palette` (command menu), `Help` (scroll offset). [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs:8-77] [SOURCE: .skilled/crates/bots-tui/src/state.rs:148-215]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs (133 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/actions.rs (38 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs:28-245",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/viewport.rs:8-50",
+        ".skilled/crates/bots-tui/src/state.rs:148-230 | view/overlay.rs:1-53"
+      ]
+    },
+    {
+      "id": "finding-4-4-state-rs-entry-carries-expanded-bool-and-revision-u64-beside-kind-text-activity-",
+      "text": "state.rs Entry carries `expanded: bool` and `revision: u64` beside kind/text/activity: tool-call and long entries collapse/expand in place, and per-entry revisions drive incremental re-render. EntryKind spans User, Assistant, Thinking (rendered dimmed), Tool, Error, System — a six-kind grammar vs bots-tui chat lines. TranscriptState also owns begin_user_turn, push_system, apply_event (stream deltas accumulate into text), export_markdown. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs:28-245]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs (133 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/actions.rs (38 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs:28-245",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/viewport.rs:8-50",
+        ".skilled/crates/bots-tui/src/state.rs:148-230 | view/overlay.rs:1-53"
+      ]
+    },
+    {
+      "id": "finding-4-5-viewport-rs-is-a-real-virtual-scroll-cache-viewportcache-blocks-vec-cachedblock-",
+      "text": "viewport.rs is a real virtual-scroll cache: `ViewportCache { blocks: Vec<CachedBlock{revision,height,rows}>, heights: HeightIndex, resident: BTreeSet<usize> }` where HeightIndex is a dynamic Fenwick tree giving O(log n) prefix-height/row lookup across thousands of wrapped lines; `wrap_cells` wraps to display cells; `resolved_offset` + anchor keep the view pinned to the bottom unless the user scrolled. bots-tui windows rows by selected index (window_start in panes.rs) but recomputes wrapping per frame with no persistent block cache. [SOURCE: specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/viewport.rs:8-50]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs (133 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/actions.rs (38 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs:28-245",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/viewport.rs:8-50",
+        ".skilled/crates/bots-tui/src/state.rs:148-230 | view/overlay.rs:1-53"
+      ]
+    },
+    {
+      "id": "finding-4-6-what-bots-tui-already-has-parity-on-a-palette-command-menu-with-filter-selected-",
+      "text": "What bots-tui already has parity on: a `Palette` command menu with filter/selected/scroll/confirm (≈ cockpit's overlay-with-filter), Phase state machine for the answer flow (Idle/Typing/Sending/Refused/Gone), and per-pane Remote<T>/PaneState. Missing vs openhuman: generic overlay reuse, mouse hit targets, per-entry expand/collapse, thinking-kind dimming, virtualized transcript cache, transcript export. [INFERENCE: state.rs:179-230, panes.rs:939-972 vs cockpit.rs/actions.rs/state.rs/viewport.rs]",
+      "addedAtIteration": 4,
+      "sources": [
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/cockpit.rs (133 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/actions.rs (38 lines, whole file)",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs:28-245",
+        "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/viewport.rs:8-50",
+        ".skilled/crates/bots-tui/src/state.rs:148-230 | view/overlay.rs:1-53"
+      ]
+    },
+    {
+      "id": "finding-5-6-character-grid-survivors-a-virtualized-transcript-first-block-anchor-bottom-foll",
+      "text": "Character-grid survivors: (a) virtualized transcript + first-block anchor + bottom-follower — same shape as openhuman's ViewportCache, adoptable as CachedBlock+Fenwick; (b) NO_FRAME-style rule → TUI: when a frame is skipped the reply lands whole (never animate under --ascii/NO_COLOR or a starved frame budget); (c) wanted-vs-room split → bots-tui's detail column should fold under the body at narrow widths and return only if not user-dismissed; (d) peek-overlay keeps 96px context → bots-tui overlays already float over the body; (e) settings toggles get a one-line live preview, not prose; (f) seeded deterministic decoration → any decorative accent derives from content hash, stable across redraws. Does NOT survive: WAVE highlight animation, drag-resize gestures (keyboard width keys instead), MiniChat pop-out. [INFERENCE: synthesis of findings 1-5 against bots-tui's panes.rs/overlay.rs]",
+      "addedAtIteration": 5,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenGhost-main/thread-window.js:1-60",
+        "specs/system-skilled-bots/context/OpenGhost-main/stream-view.js:1-110",
+        "specs/system-skilled-bots/context/OpenGhost-main/split-view.js:1-80",
+        "specs/system-skilled-bots/context/OpenGhost-main/side-panels.js:1-70",
+        "specs/system-skilled-bots/context/OpenGhost-main/settings-composer.js (whole file)"
+      ]
+    },
+    {
+      "id": "finding-5-5-settings-composer-js-a-settings-page-shows-the-feature-working-instead-of-explai",
+      "text": "settings-composer.js: a settings page shows the feature working instead of explaining it — one switch plus a small looping demo where ghost words arrive and Tab writes them; switched off, the demo field stands empty. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/settings-composer.js:1-49]",
+      "addedAtIteration": 5,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenGhost-main/thread-window.js:1-60",
+        "specs/system-skilled-bots/context/OpenGhost-main/stream-view.js:1-110",
+        "specs/system-skilled-bots/context/OpenGhost-main/split-view.js:1-80",
+        "specs/system-skilled-bots/context/OpenGhost-main/side-panels.js:1-70",
+        "specs/system-skilled-bots/context/OpenGhost-main/settings-composer.js (whole file)"
+      ]
+    },
+    {
+      "id": "finding-5-4-side-panels-js-collapses-chrome-in-priority-order-as-width-shrinks-sidebar-steps",
+      "text": "side-panels.js collapses chrome in priority order as width shrinks — sidebar steps out first, then the browser panel narrows to its least and steps out — while the chat keeps CHAT.least=440px always. A stepped-out panel still opens as a PEEK overlay below the chat's top bar leaving 96px of chat visible; panels auto-return once room exists UNLESS the user dismissed them — \"the user's own wish for the sidebar, kept apart from whether the window has room for it\" (`wanted` vs `docked`). Drag the edge past 100px and it snaps shut like Finder; width persists to localStorage. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/side-panels.js:3-50]",
+      "addedAtIteration": 5,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenGhost-main/thread-window.js:1-60",
+        "specs/system-skilled-bots/context/OpenGhost-main/stream-view.js:1-110",
+        "specs/system-skilled-bots/context/OpenGhost-main/split-view.js:1-80",
+        "specs/system-skilled-bots/context/OpenGhost-main/side-panels.js:1-70",
+        "specs/system-skilled-bots/context/OpenGhost-main/settings-composer.js (whole file)"
+      ]
+    },
+    {
+      "id": "finding-5-3-split-view-js-s-splitpane-clones-the-chat-template-strips-plan-island-update-pil",
+      "text": "split-view.js's SplitPane clones the chat template, strips plan-island/update-pill/lock-screen/thread-wait, and shares the same conversations — \"never a second copy of their messages or running agents\"; the empty pane reuses the main chat's welcome ghost; close is a dedicated button; MiniChat reachable from a mini-toggle in the pane's top tools. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/split-view.js:3-45]",
+      "addedAtIteration": 5,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenGhost-main/thread-window.js:1-60",
+        "specs/system-skilled-bots/context/OpenGhost-main/stream-view.js:1-110",
+        "specs/system-skilled-bots/context/OpenGhost-main/split-view.js:1-80",
+        "specs/system-skilled-bots/context/OpenGhost-main/side-panels.js:1-70",
+        "specs/system-skilled-bots/context/OpenGhost-main/settings-composer.js (whole file)"
+      ]
+    },
+    {
+      "id": "finding-5-2-stream-view-js-streams-markdown-with-deliberate-pacing-pace-lag-drain-40-2400ms-",
+      "text": "stream-view.js streams markdown with deliberate pacing (PACE lag/drain 40-2400ms window, WAVE highlight spread 220ms) over an Intl.Segmenter grapheme walk (surrogate-safe); the NO_FRAME=300ms rule lays the whole reply down at once when no frame is drawing — \"the writing out is for one who watches\"; prefers-reduced-motion is honored and per-message tone shuffle is SEEDED by the source so the same reply always colors the same. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/stream-view.js:1-106]",
+      "addedAtIteration": 5,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenGhost-main/thread-window.js:1-60",
+        "specs/system-skilled-bots/context/OpenGhost-main/stream-view.js:1-110",
+        "specs/system-skilled-bots/context/OpenGhost-main/split-view.js:1-80",
+        "specs/system-skilled-bots/context/OpenGhost-main/side-panels.js:1-70",
+        "specs/system-skilled-bots/context/OpenGhost-main/settings-composer.js (whole file)"
+      ]
+    },
+    {
+      "id": "finding-5-1-thread-window-js-is-message-virtualization-with-a-hand-held-scroll-anchor-only-m",
+      "text": "thread-window.js is message virtualization with a hand-held scroll anchor: only messages within a screen above/below the view are live, parked ones stand as intrinsic-height blocks; the anchor tracks the FIRST VISIBLE BLOCK (a paragraph, not a whole message — a message can be many screens tall) plus its depth, and re-seats the scroll by exactly the measured shift. Bottom-follower keeps the end pinned unless the user scrolled. \"A chat of a thousand messages costs a frame what a chat of a few does.\" Second repo (with openhuman's ViewportCache/Fenwick) where virtualization+anchoring is a dedicated module — strong cross-repo signal. [SOURCE: specs/system-skilled-bots/context/OpenGhost-main/thread-window.js:2-60]",
+      "addedAtIteration": 5,
+      "sources": [
+        "specs/system-skilled-bots/context/OpenGhost-main/thread-window.js:1-60",
+        "specs/system-skilled-bots/context/OpenGhost-main/stream-view.js:1-110",
+        "specs/system-skilled-bots/context/OpenGhost-main/split-view.js:1-80",
+        "specs/system-skilled-bots/context/OpenGhost-main/side-panels.js:1-70",
+        "specs/system-skilled-bots/context/OpenGhost-main/settings-composer.js (whole file)"
+      ]
+    },
+    {
+      "id": "finding-6-2-buzz-cli-s-inbox-surfaces-are-feed-channel-unread-feed-facets-by-type-mentions-n",
+      "text": "buzz-cli's inbox surfaces are feed + channel_unread: feed facets by type (mentions/needs_action/activity/agent_activity over the caller's p-tag), channel_unread gives the per-channel unread count — the CLI's two queries are \"what needs me\" and \"how much is unread\", matching OpenBot's board/badge pair. [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/feed.rs:1-20] [SOURCE: specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/channel_unread.rs]",
+      "addedAtIteration": 6,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/packages/db/prisma/migrations/ (routine_* series)",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/routines/ (dir listing)",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/{feed,channel_unread}.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/{app.js,style.css,index.html}",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/dist/index.js"
+      ]
+    },
+    {
+      "id": "finding-6-5-hermes-muse-s-dashboard-is-a-single-bundled-dist-index-js-over-a-plugin-api-stat",
+      "text": "hermes-muse's dashboard is a single bundled `dist/index.js` over a plugin API — status page only; its real surface is proactive in-chat follow-ups (no separate inbox at all). tinychannels likewise: `src/approvals/` sends in-chat approval prompts where the provider has the capability — in both repos the \"inbox\" IS the chat. [SOURCE: specs/system-skilled-bots/context/hermes-muse-main/dashboard/dist/index.js] [SOURCE: specs/system-skilled-bots/context/tinychannels-main/README.md:30-40]",
+      "addedAtIteration": 6,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/packages/db/prisma/migrations/ (routine_* series)",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/routines/ (dir listing)",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/{feed,channel_unread}.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/{app.js,style.css,index.html}",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/dist/index.js"
+      ]
+    },
+    {
+      "id": "finding-6-1-rakazo-puts-routines-in-the-chat-20261228120000-routine-in-chat-migration-plus-p",
+      "text": "rakazo puts ROUTINES IN THE CHAT: `20261228120000_routine_in_chat` migration plus `packages/core/src/routines/` — routine-runs, inbound-routine, routine-dispatch, schedule, routine-mention-batcher, routine-draft. Routines are first-class objects (multi-schedule, webhook+github triggers, owner computer, watch mode) that pause on failure (`routine_failure_paused_at`) and resume on restore; mentions from routines get BATCHED (routine-mention-batcher) so a routine can't flood the inbox. [SOURCE: specs/system-skilled-bots/context/rakazo-main/packages/db/prisma/migrations/20261228120000_routine_in_chat] [SOURCE: specs/system-skilled-bots/context/rakazo-main/packages/core/src/routines/]",
+      "addedAtIteration": 6,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/packages/db/prisma/migrations/ (routine_* series)",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/routines/ (dir listing)",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/{feed,channel_unread}.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/{app.js,style.css,index.html}",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/dist/index.js"
+      ]
+    },
+    {
+      "id": "finding-6-3-turnstone-s-console-home-is-a-launcher-not-a-dashboard-a-composer-with-four-cach",
+      "text": "turnstone's console HOME is a launcher, not a dashboard: a composer with four cached dropdowns (skills, models, projects, personas) that fail-open pre-auth and re-warm on login; a rail that groups saved coordinators by project; active coordinators arrive over SSE via the \"console\" pseudo-node's workstream list — the wide empty layout is filled by a start-something composer + grouped rail, never by decoration. [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/app.js:1-30]",
+      "addedAtIteration": 6,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/packages/db/prisma/migrations/ (routine_* series)",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/routines/ (dir listing)",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/{feed,channel_unread}.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/{app.js,style.css,index.html}",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/dist/index.js"
+      ]
+    },
+    {
+      "id": "finding-6-4-turnstone-s-dashboard-table-declares-a-fixed-column-grid-dash-grid-68px-110px-1f",
+      "text": "turnstone's dashboard table declares a fixed-column grid `--dash-grid: 68px 110px 1fr 56px 44px` — status/name/context cells keep fixed terminal-like widths, only the name flexes; the saved table reuses the same CTX cell class. The wide-layout answer is a compact FIXED-COLUMN TABLE, not stretched content — directly translatable to TUI column widths. [SOURCE: specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/style.css:371-390]",
+      "addedAtIteration": 6,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/packages/db/prisma/migrations/ (routine_* series)",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/routines/ (dir listing)",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/{feed,channel_unread}.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/{app.js,style.css,index.html}",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/dist/index.js"
+      ]
+    },
+    {
+      "id": "finding-6-6-wide-empty-layout-answer-across-all-five-fixed-column-tables-turnstone-dash-grid",
+      "text": "Wide-empty-layout answer across all five: fixed-column tables (turnstone dash-grid), grouped rails (turnstone by-project), a launcher composer with cached pickers (turnstone home), feed rows faceted by type (buzz), or — the dominant pattern — THE CHAT ITSELF widened with cards inside it (rakazo routines, tinychannels approvals, hermes-muse follow-ups). Nobody stretches one column to fill width; everybody fills with grouped lists, aggregates, or in-stream cards. [INFERENCE: synthesis of findings 1-5]",
+      "addedAtIteration": 6,
+      "sources": [
+        "specs/system-skilled-bots/context/rakazo-main/packages/db/prisma/migrations/ (routine_* series)",
+        "specs/system-skilled-bots/context/rakazo-main/packages/core/src/routines/ (dir listing)",
+        "specs/system-skilled-bots/context/buzz-main/crates/buzz-cli/src/commands/{feed,channel_unread}.rs",
+        "specs/system-skilled-bots/context/turnstone-main/turnstone/console/static/{app.js,style.css,index.html}",
+        "specs/system-skilled-bots/context/hermes-muse-main/dashboard/dist/index.js"
+      ]
+    }
+  ],
+  "ruledOutDirections": [
+    {
+      "id": "ruled-out-0c8a35445ff8",
+      "text": "None yet; every repo checked exists on disk and carries at least one relevant surface.",
+      "contentHash": "0c8a35445ff8",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-fdc5ebd26d5b",
+      "text": "Reading every context repo end-to-end this pass: nine repos × thousands of files cannot fit one 24-call iteration; the inventory pass chose the two densest surfaces (OpenBot needs-you/approvals, openhuman-tui render) for depth and deferred the rest to child nodes.",
+      "contentHash": "fdc5ebd26d5b",
+      "addedAtIteration": 1
+    },
+    {
+      "id": "ruled-out-b67ff36c787d",
+      "text": "Reading hermes-muse's desktop folder: the dashboard dist + plugin API already show the whole surface; desktop is a separate shell, not a chat/inbox surface.",
+      "contentHash": "b67ff36c787d",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-3fa1004b66fa",
+      "text": "tinychannels-main has no UI at all — it is a typed client library; its only surface contribution is the in-chat approval pattern named in its README.",
+      "contentHash": "3fa1004b66fa",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-60024a6f4986",
+      "text": "Treating turnstone's console as a terminal UI: it is a browser dashboard; only its snapshot/delta aggregation pattern transfers.",
+      "contentHash": "60024a6f4986",
+      "addedAtIteration": 2
+    },
+    {
+      "id": "ruled-out-d9b934f587a6",
+      "text": "A vertical icon rail: the terminal already has a horizontal tab strip; a rail would burn a column for no gain at 80-100 chars.",
+      "contentHash": "d9b934f587a6",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-976715700232",
+      "text": "Inline action buttons on terminal inbox rows: TUI rows are key-driven; the mapping keeps actions in the overlay, preserving BoardRow's \"primary actions visible\" intent through the footer key hints.",
+      "contentHash": "976715700232",
+      "addedAtIteration": 3
+    },
+    {
+      "id": "ruled-out-1b60577fc539",
+      "text": "Adopting openhuman's 22-kind overlay catalog wholesale: bots-ui's surface set is smaller (answer overlay, palette, help, settings); the lesson is one shell, not the kind list.",
+      "contentHash": "1b60577fc539",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-ea3ac7e1e3aa",
+      "text": "Full mouse support as a redesign requirement: hit-testing is valuable (Entry/OverlayRow/Composer targets) but optional; record as stretch, not core — the terminal must stay keyboard-first per the approved key map.",
+      "contentHash": "ea3ac7e1e3aa",
+      "addedAtIteration": 4
+    },
+    {
+      "id": "ruled-out-820895d0cff1",
+      "text": "Drag-resizable side panels: character grids snap to integer columns; the transferable part is the priority-collapse ORDER, not the drag.",
+      "contentHash": "820895d0cff1",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-7334331e8095",
+      "text": "Typewriter pacing (PACE/WAVE) as a feature: a terminal stream should lay text as it arrives; only the grapheme-safety and show-whole-when-unwatched rules transfer.",
+      "contentHash": "7334331e8095",
+      "addedAtIteration": 5
+    },
+    {
+      "id": "ruled-out-850fe6428095",
+      "text": "A standalone Notifications screen: no repo in scope has one; notifications are rows in inbox/feed surfaces (buzz feed, OpenBot board, rakazo inbox copies) or OS-level (OpenBot's BotsNavBadge-owned browser pings).",
+      "contentHash": "850fe6428095",
+      "addedAtIteration": 6
+    },
+    {
+      "id": "ruled-out-0fd9f5ab0075",
+      "text": "hermes-muse as a UI donor: one bundled status page; its contribution is the pattern \"no inbox — follow-ups arrive in chat\".",
+      "contentHash": "0fd9f5ab0075",
+      "addedAtIteration": 6
+    }
+  ],
+  "rejectedPatterns": [],
+  "rejectedPatternIndex": {
+    "maxEntries": 100,
+    "fuzzyThreshold": 0.85,
+    "entries": []
+  },
+  "rejectedPatternWarnings": [],
+  "suppressedCandidates": [],
+  "minIdeaObservations": 2,
+  "observedIdeas": [],
+  "promotedIdeas": [],
+  "suppressedIdeas": [],
+  "blockedStopHistory": [],
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": "",
+    "activePivotId": null,
+    "activeSourceIteration": null
+  },
+  "metrics": {
+    "iterationsCompleted": 6,
+    "openQuestions": 0,
+    "resolvedQuestions": 5,
+    "carriedForwardOpenQuestions": 0,
+    "keyFindings": 41,
+    "sourceFindings": 41,
+    "rejectedPatterns": 0,
+    "suppressedCandidates": 0,
+    "observedIdeas": 0,
+    "promotedIdeas": 0,
+    "suppressedIdeas": 0,
+    "convergenceScore": 0.84,
+    "coverageBySources": {
+      "code": 29,
+      "other": 55
+    },
+    "completedPivots": 0,
+    "failedPivots": 0,
+    "pivotOverrides": 0
+  },
+  "frontier": {
+    "nodes": [
+      {
+        "nodeId": "F-1-003",
+        "parentId": "root",
+        "depth": 1,
+        "scope": "specs/system-skilled-bots/context/OpenBot-main, OpenGhost-main, OpenMausBot-main, turnstone-main, rakazo-main, buzz-main, hermes-muse-main, openhuman-main, tinychannels-main",
+        "question": "Which terminal, chat, inbox and approval surfaces do OpenBot and the other context repos have, and what do they do better than bots-ui?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 2
+      },
+      {
+        "nodeId": "F-2-004",
+        "parentId": "F-1-003",
+        "depth": 2,
+        "scope": "specs/system-skilled-bots/context/OpenBot-main/app/src/components/app-sidebar, needs-you, notifications",
+        "question": "How do OpenBot's sidebar bots-panel, section-strip and needs-you rows compose per-bot status (orb, name, waiting dot, unread semibold) and which rows map to the bots-ui Inbox and Activity tabs?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 3
+      },
+      {
+        "nodeId": "F-2-005",
+        "parentId": "F-1-003",
+        "depth": 2,
+        "scope": "specs/system-skilled-bots/context/openhuman-main/crates/openhuman-tui/src/state.rs viewport.rs actions.rs cockpit",
+        "question": "What do openhuman-tui's state, viewport, actions and cockpit modules add beyond render.rs (entry expansion, hit-test routing, overlays, command palette) that bots-tui's state.rs and overlay.rs lack?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 4
+      },
+      {
+        "nodeId": "F-2-006",
+        "parentId": "F-1-003",
+        "depth": 2,
+        "scope": "specs/system-skilled-bots/context/OpenGhost-main stream-view.js split-view.js side-panels.js settings-composer.js thread-window.js",
+        "question": "How do OpenGhost's stream-view, split-view, side-panels and composer render chat, tool calls and approvals, and which patterns survive a character grid?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 5
+      },
+      {
+        "nodeId": "F-2-007",
+        "parentId": "F-1-003",
+        "depth": 2,
+        "scope": "specs/system-skilled-bots/context/rakazo-main buzz-main hermes-muse-main tinychannels-main turnstone-main/turnstone/console/static",
+        "question": "What inbox, notification and routine surfaces do rakazo, buzz, hermes-muse, tinychannels and turnstone's console expose, and what do they place in wide empty layouts?",
+        "status": "answered",
+        "reason": null,
+        "iteration": 6
+      }
+    ],
+    "stats": {
+      "total": 5,
+      "open": 0,
+      "active": 0,
+      "answered": 5,
+      "blocked": 0,
+      "exhausted": 0,
+      "abstained": 0,
+      "pruned": 0
+    },
+    "activeNodeId": null,
+    "budget": {
+      "depth1": {
+        "allotted": 5,
+        "spent": 2
+      },
+      "depth2": {
+        "allotted": 6.5,
+        "spent": 4
+      },
+      "depth3": {
+        "allotted": 4,
+        "spent": 0
+      }
+    }
+  },
+  "corruptionWarnings": [],
+  "inboxPath": "/Users/michelkerkmeester/worktrees/public/639-openbot-020-009-visual-redesign/specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/lineages/swe/inbox.jsonl",
+  "inboxWarnings": [],
+  "status": "INITIALIZED",
+  "advisoryEvents": [],
+  "strategyWarnings": []
+}

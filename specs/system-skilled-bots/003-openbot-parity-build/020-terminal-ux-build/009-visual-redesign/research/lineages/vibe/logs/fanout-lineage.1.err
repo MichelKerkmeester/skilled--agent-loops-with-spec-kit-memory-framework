@@ -1,0 +1,7 @@
+Error: Response validation failed: 3 validation errors for Unmarshaller
+body.data.id
+  Field required [type=missing, input_value={'error': {'object': 'err...'raw_status_code': 502}}, input_type=dict]
+body.data.model
+  Field required [type=missing, input_value={'error': {'object': 'err...'raw_status_code': 502}}, input_type=dict]
+body.data.choices
+  Field required [type=missing, input_value={'error': {'object': 'err...'raw_status_code': 502}}, input_type=dict]

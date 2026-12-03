@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+  "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "visual redesign",
+      "phase 20 visual redesign",
+      "bots ui look redesign",
+      "visual redesign plan",
+      "phase 20 visual redesign plan",
+      "visual redesign tasks",
+      "phase 20 visual redesign tasks",
+      "visual redesign acceptance criteria",
+      "phase 20 visual redesign criteria",
+      "visual redesign goal",
+      "phase 20 visual redesign approval",
+      "bots ui redesign goal"
+    ],
+    "key_topics": [
+      "visual",
+      "redesign",
+      "phase",
+      "bots",
+      "look",
+      "plan",
+      "tasks",
+      "acceptance",
+      "criteria",
+      "goal",
+      "approval",
+      "operator"
+    ],
+    "importance_tier": "normal",
+    "status": "draft",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md",
+      "design/visual-spec.md",
+      "design/mockups/render_sfmono.py",
+      "review/review-report.md",
+      "design/operator-pairs.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/render_sfmono.py",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
+      ".skilled/crates/bots-tui/src/theme.rs",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+      ".skilled/crates/bots-tui/design/mockups.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "acceptance-criteria.md",
+        "kind": "doc",
+        "path": "acceptance-criteria.md",
+        "source": "derived"
+      },
+      {
+        "name": "goal.md",
+        "kind": "doc",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
+        "name": "visual-spec.md",
+        "kind": "doc",
+        "path": "design/visual-spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "render_sfmono.py",
+        "kind": "file",
+        "path": "design/mockups/render_sfmono.py",
+        "source": "derived"
+      },
+      {
+        "name": "review-report.md",
+        "kind": "doc",
+        "path": "review/review-report.md",
+        "source": "derived"
+      },
+      {
+        "name": "operator-pairs.md",
+        "kind": "doc",
+        "path": "design/operator-pairs.md",
+        "source": "derived"
+      },
+      {
+        "name": "frames.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "theme.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/theme.rs",
+        "source": "derived"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Spec",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Parent Packet",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Claude Code",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
+    "created_at": "2026-12-02T12:26:06Z",
+    "last_save_at": "2026-12-03T08:00:12.925Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "acceptance-criteria.md",
+      "goal.md",
+      "implementation-summary.md",
+      "research/research.md"
+    ],
+    "source_fingerprint": "sha256:dca8fc61ada2e8dffec23147dfb9b075a2c476b2260c997b281df56c0668313c",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "2292420349e482ea5da98b75e93364de563782623b005ca53166c8ca8baa69c6",
+      "plan.md": "20e55e73ff13d1473a89a0fcbdeb4613f5f197c822adfcd185255bbaee098700",
+      "tasks.md": "ad441f50940b4f1ba66eb0e5a0656d8d168bcb73c132bdc3c9e09a8c0964ed14",
+      "implementation-summary.md": "7ce121f4316cfee470dd2d008a92b1a4bf6fa6851c22685bc872283877c2eddf",
+      "research/research.md": "8b79fd7b04b43a96562a2d4f3a714fb32e3d2913195002bab3ea3096418a7856"
+    },
+    "last_active_at": null
+  }
+}

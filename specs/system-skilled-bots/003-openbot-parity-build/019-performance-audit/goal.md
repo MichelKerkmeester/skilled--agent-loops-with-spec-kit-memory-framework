@@ -79,11 +79,11 @@ string, not these files.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit --recursive --strict` prints `RESULT: PASSED`.
-- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit && node -e "const g=p=>require('./research/'+p+'findings-registry.json').metrics.iterationsCompleted;console.log(g(''),g('lineages/fable/'))" && for s in runtime jobs screen suites; do rg -c "^\| [a-z0-9-]+ \| $s \|" scratch/baseline.md; done` prints `13 1`, then four counts each at least `1`.
-- [ ] `cd specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research && rg -c --sort path -e '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' -e '^Final verdict: PASS$' -e '^Approved rows: ' research.md peer-review.md` prints `peer-review.md:1` and `research.md:2`.
-- [ ] `rg -l '\| Unmet \|' -g acceptance-criteria.md specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit | rg -c --include-zero .` prints `0`.
-- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/evidence/review.md` prints at least `1`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit --recursive --strict` prints `RESULT: PASSED`.
+- [x] `cd specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit && node -e "const g=p=>require('./research/'+p+'findings-registry.json').metrics.iterationsCompleted;console.log(g(''),g('lineages/fable/'))" && for s in runtime jobs screen suites; do rg -c "^\| [a-z0-9-]+ \| $s \|" scratch/baseline.md; done` prints `13 1`, then four counts each at least `1`.
+- [x] `cd specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research && rg -c --sort path -e '^\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|$' -e '^Final verdict: PASS$' -e '^Approved rows: ' research.md peer-review.md` prints `peer-review.md:1` and `research.md:2`.
+- [x] `rg -l '\| Unmet \|' -g acceptance-criteria.md specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit | rg -c --include-zero .` prints `0`.
+- [x] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/evidence/review.md` prints at least `1`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -116,4 +116,5 @@ and findings belong here.
 | Budget cuts | The first fill measured 4,639 characters against the 4,000 limit. By the cut order, criterion 3 now runs from the research folder, the objective and D5 are shorter, and two decisions that child goals already hold left the parent: the executor split (001 D4) and the suite-lock rule (001 D7, 002 D3, 003 D4). The four decided rows D1 to D4 and every criterion stay. The slice measured 3,976 after the cuts |
 | Criterion 5 dropped | It ran the runtime and crate suites. 003's AC-005 runs the same suites through the suite lock, and criterion 4 fails while that row is `Unmet`. A review fix by the coordinator on 2026-12-01 |
 | D4's verdict basis | The coordinator's amendment after review, not the operator's: a row reads `better` only against 002's re-measure past the noise margin, with 001's baseline kept beside it |
+| Closed | All three children merged into `system-skilled-bots` (003 as `1107828b8a3`, 2026-12-03). The five criteria were run on that head and each holds: recursive strict PASSED, `13 1` with four baseline counts, the ranked table, approval and verdict lines, no `Unmet` row and 8 review pass rows |
 <!-- /ANCHOR:log -->

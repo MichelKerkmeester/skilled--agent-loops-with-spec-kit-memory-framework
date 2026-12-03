@@ -38,13 +38,13 @@ The modules split along one axis: what a module is allowed to touch. `cli.rs` is
                      data.rs  Worker, ChatWorker
                         |  Job
                         v
-                     cli.rs  read, answer, chat_send
+                     cli.rs  read, read_refresh, answer, chat_send
                         |  stdout
                         v
                      model.rs  payload types
 ```
 
-The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs` and `view/` import its types, and `state.rs` imports `keys.rs`, `model.rs`, `theme.rs` and `view/`. The reducer needs the prompt's list layout from `view/overlay.rs` (`ListLayout` and `layout`) to tell whether a picked row is in full view and to page the list, so `state.rs` and `view/` import each other.
+The diagram follows the control path, not the imports. `state.rs` returns an `Effect`, and `app.rs` hands a fetch, a merged refresh, an answer or a chat send to the workers in `data.rs`, which run the bots CLI through `cli.rs`. `app.rs` also calls `view::draw` once per frame, and `state.rs` calls `keys::resolve` for every key press. `event.rs` sends its messages to `app.rs` and reads the pending signal through `terminal::take_signal`. On the import side `state.rs` is the shared base: `data.rs`, `cli.rs`, `model.rs` and `view/` import its types, and `state.rs` imports `keys.rs`, `model.rs`, `theme.rs` and `view/`. The reducer needs the prompt's list layout from `view/overlay.rs` (`ListLayout` and `layout`) to tell whether a picked row is in full view and to page the list, so `state.rs` and `view/` import each other.
 
 ---
 
@@ -75,12 +75,12 @@ src/
 | `main.rs` | Passes argv in and the exit code out. | `main` |
 | `lib.rs` | The argument parser, the version line and the run entry. | `CONTRACT`, `Args`, `Options`, `version_line`, `parse_args`, `run`, `main_with` |
 | `app.rs` | The loop that draws a frame and reads the next message. | `App`, `App::new`, `App::sender`, `App::handle`, `App::settle`, `App::draw`, `run` |
-| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `OverlayView`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `ListRow`, `update`, `on_key`, `apply`, `refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond`, `list_rows`, `row_label`, `wrap` |
+| `state.rs` | The screen state, the message set and the reducer. | `State`, `Msg`, `Effect`, `Effect::FetchRefresh`, `Payload`, `Remote`, `PaneView`, `Tab`, `Surface`, `PaneState`, `Overlay`, `OverlayView`, `Palette`, `ChatView`, `ChatMode`, `FailKind`, `Scope`, `ListRow`, `update`, `on_key`, `apply`, `refresh`, `merge_refresh`, `on_fetched`, `on_answered`, `context_stack`, `cond`, `list_rows`, `row_label`, `wrap` |
 | `keys.rs` | The key table, its contexts and the label each row draws. | `Context`, `Key`, `KeyMatch`, `When`, `FooterLine`, `Row`, `Action`, `Action::PickRow`, `Cond`, `SHELL_ROWS`, `LIST_ROWS`, `OVERLAY_ROWS`, `CHAT_ROWS`, `rows`, `resolve`, `row_holds`, `palette_filtered`, `palette_action` |
 | `theme.rs` | The System and Mono palettes and the glyph table. | `Theme`, `Colors`, `SYSTEM`, `MONO`, `Glyph`, `GLYPHS`, `marker`, `state_color`, `printable` |
 | `model.rs` | The payload shapes, the chat transcript and the conversation list. | `StatusPayload`, `StatusRow`, `ListenerRow`, `ActivityPayload`, `ActivityGroup`, `ActivityRow`, `InboxPayload`, `InboxItem`, `Grant`, `RoutinesPayload`, `Routine`, `Start`, `Transcript`, `ConversationList`, `ConversationSummary`, `Message`, `Role`, `RunState`, `ItemState`, `parse_utc` |
-| `cli.rs` | Runs the bots verbs as child processes, the chat calls and the verb writes included. | `Program`, `Program::verb_argv`, `Program::chat_transcript_in_argv`, `Program::chat_list_argv`, `Program::chat_send_in_argv`, `verb`, `read`, `chat_transcript`, `chat_transcript_in`, `chat_list`, `answer`, `send_verb`, `send_verb_unbounded`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `first_line`, `refusal_name` |
-| `data.rs` | The worker thread that runs every read and the two writes, and the chat worker that runs each send. | `Job`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
+| `cli.rs` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included. | `Program`, `Program::verb_argv`, `Program::chat_transcript_in_argv`, `Program::chat_list_argv`, `Program::chat_send_in_argv`, `verb`, `read`, `read_refresh`, `chat_transcript`, `chat_transcript_in`, `chat_list`, `answer`, `send_verb`, `send_verb_unbounded`, `answer_detached`, `send_verb_detached`, `chat_send`, `chat_send_in`, `parse_payload`, `parse_transcript`, `parse_transcript_as`, `parse_conversations`, `first_line`, `refusal_name` |
+| `data.rs` | The worker thread that runs every read, the merged refresh and the two writes, and the chat worker that runs each send. | `Job`, `Job::FetchRefresh`, `Worker`, `ChatJob`, `ChatWorker`, `ThreadGuard` |
 | `event.rs` | The terminal events and the clock. | `EventSource`, `Clock`, `SystemClock`, `TerminalEvents`, `ScriptedEvents`, `map_key`, `map_event`, `signal_message` |
 | `terminal.rs` | The terminal guard, the signal handling and the suspend. | `Mode`, `Modes`, `CrosstermModes`, `Guard`, `suspend`, `install_signal_handler`, `take_signal` |
 
@@ -100,7 +100,7 @@ src/
 | Drawing | Only `view/` renders a widget. `app.rs` owns the `Terminal` and calls `view::draw` once per frame. |
 | Threads | `app.rs` starts the input thread. `data.rs` starts the read worker and the chat worker. `cli.rs` starts a stderr reader thread per write child, so the call returns while the child still runs and the child's first stderr line is kept. |
 
-The loop thread never starts a process and never blocks on one. A read, a write and a chat send each leave through a worker, and a reply comes back as a `Msg` on the same channel the input thread uses.
+The loop thread never starts a process and never blocks on one. A read, a write and a chat send each leave through a worker, and a reply comes back as a `Msg` on the same channel the input thread uses. A poll that owes the inbox and a surface beside it leaves as one `Job::FetchRefresh`, so one child answers them all, while the chat read keeps its own child beside it. The reducer waits 5 seconds before the next poll while something changes and 10 once a poll found nothing new.
 
 ---
 

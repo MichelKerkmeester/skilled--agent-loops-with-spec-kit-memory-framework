@@ -39,11 +39,12 @@
       "binding"
     ],
     "importance_tier": "important",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "goal.md",
       "001-measure-and-audit/scratch/baseline.md",
+      "002-synthesis/scratch/remeasure.md",
       "001-measure-and-audit/goal.md",
       "002-synthesis/goal.md",
       "003-improvements-build/goal.md",
@@ -66,6 +67,12 @@
         "name": "baseline.md",
         "kind": "doc",
         "path": "001-measure-and-audit/scratch/baseline.md",
+        "source": "derived"
+      },
+      {
+        "name": "remeasure.md",
+        "kind": "doc",
+        "path": "002-synthesis/scratch/remeasure.md",
         "source": "derived"
       },
       {
@@ -117,6 +124,12 @@
         "source": "derived"
       },
       {
+        "name": "four",
+        "kind": "key_phrase",
+        "path": "goal.md",
+        "source": "derived"
+      },
+      {
         "name": "1. DURABLE DIRECTIVE",
         "kind": "heading",
         "path": "goal.md",
@@ -133,27 +146,21 @@
         "kind": "heading",
         "path": "goal.md",
         "source": "derived"
-      },
-      {
-        "name": "3. COMPLETION CRITERIA",
-        "kind": "heading",
-        "path": "goal.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "No phase has measured how much memory and CPU skilled bots spends",
     "created_at": "2026-12-01T13:38:55Z",
-    "last_save_at": "2026-12-02T17:58:31.509Z",
+    "last_save_at": "2026-12-03T08:26:55.502Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:c445d5abdf74c15c0b43b9f4bf4bcf14730a05d9c6d1ed25c0b26c46364db973",
+    "source_fingerprint": "sha256:54e3501d87c27a1b76a55c9fb4be3b117e95852269e9203117a3d136bade5886",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d57af0b84f503e8a2e79c8373d4a755877c6a46ade079953fb4ba5a08c1a48df"
+      "spec.md": "054b72b8efddefd45409f4a78f0b75f60285c18dfd8db43340b7f87a0c5f2d6c"
     },
     "last_active_at": null
   }

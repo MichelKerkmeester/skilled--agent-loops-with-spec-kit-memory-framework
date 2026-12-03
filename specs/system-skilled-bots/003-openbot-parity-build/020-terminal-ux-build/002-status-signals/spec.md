@@ -26,7 +26,7 @@ contextType: "general"
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
 | **Parent Packet** | `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build` |
-| **Phase** | 2 of 8 |
+| **Phase** | 2 of 10 |
 | **Predecessor** | `001-key-map-delta` |
 | **Successor** | `003-composer-editing` |
 | **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, the crate gate passes through `suite-lock.sh`, the playbook still validates with 58 scenarios and this child has merged into `system-skilled-bots`. |
@@ -37,13 +37,14 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 2** of the 020 terminal UX build, a phase parent with eight children, seven of them themed.
+This is **Phase 2** of the 020 terminal UX build, a phase parent with ten children, seven of them themed.
 
 **Scope Boundary**: The five status-signal rows of the 016.006 research, TX-01, TX-07, TX-08, TX-21 and TX-23, so the screen notifies on a rising open count, moves its working marker, reports a finished run and draws no colour off a terminal. No key changes, so this child does not wait for `001-key-map-delta`.
 
 **Dependencies**:
 - D2 of the phase: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged, so no file is shared with a unit in flight.
 - 019.003 closed as a whole unit: merged, with no `Unmet` row in its `acceptance-criteria.md`. Two escape clauses: the operator approves no 019 row (019.002's `research/research.md` reads `Approved rows: none`), or 019.003's approved rows name no crate file (its Phase 2 tasks, T101 upward, name no `bots-tui` path). In either case this child waits only for 019.002's approval record, its `Approved rows:` line (PD-15).
+- 020.009 merged, the crate unit before this one, which itself follows 020.010 cut 1 (PD-1, Q084).
 - 019.001 merged for the TX-07 idle check of PD-21 and the TX-21 task, because both run its harness, and 019.003 closed for the TX-21 task in every case, because 019.003 measures with that harness (PD-16).
 
 **Deliverables**:

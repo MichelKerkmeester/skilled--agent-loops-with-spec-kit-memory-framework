@@ -49,7 +49,7 @@ The operator wants a picture of every screen and UI part of the `bots-ui` termin
 - [ ] REQ-004: the emulated before set holds one PNG per `yes` row of the before table, each with its `.ans` and a `.txt` ending in a `cursor` line
 - [ ] REQ-005: `ls $CB/window/*.png | rg -c .` prints `7`, or the permission failure is recorded and the row stays `Unmet` (D9)
 - [ ] REQ-006: `$CB/index.md` holds one row per shot and `$CB/contact-sheet.html` shows every PNG by relative path with no script and no external URL
-- [ ] REQ-007: no commit of this child writes a file under `.skilled/` (D2)
+- [ ] REQ-007: no commit of this child writes a file under `.skilled/` outside the skill folder's capture set (D2)
 - [ ] REQ-008: the `## After set` table is re-derived at the 020.007 merge head and the emulated after set holds one PNG per `yes` row with its `.ans` and `.txt`
 - [ ] REQ-009: the after set has its seven window shots, its `index.md` and its `contact-sheet.html`, held to the REQ-005 and REQ-006 checks
 - [ ] REQ-010: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and no row reads `fail`
@@ -108,6 +108,7 @@ This child adds a capture harness and two sets of shots, so every file it create
 | `$CA/contact-sheet.html` | The after set's self-contained page | create | REQ-009, the REQ-006 check with `$CA` |
 | `$F/evidence/review.md` | The Fable review rows | create | REQ-010, `rg -c '\| fable \| medium \| pass \|$'` prints at least `2` and no row reads `fail` |
 | `.skilled/` | The product tree | none, read only (D2) | REQ-007, the commit check prints nothing |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` | The skill folder's capture set, desktop grids in `desktop/` and phone grids in `mobile/` | replace `desktop/emulated/`, `desktop/window/`, `index.md` and `contact-sheet.html` with the after set in the closing change (D2, operator amendment, ADR-001) | T014, the PNG lists match |
 
 Required inventories:
 - Same-class producers: the four drawing modules under `$CR/src/view/*.rs` and `$CR/src/app.rs`, which the inventory reads for its `Source` column, so `rg -n 'pub const MIN_COLS|pub const MIN_ROWS|^const WIDE|^const DETAIL_BAND' $CR/src/view` names the size constants the size rows cite.
@@ -138,7 +139,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | W10 | 1 | T012, rebuild the release binary at the merge head and run `bash $H/capture.sh --set after` | REQ-008 and REQ-009 |
 | W11 | 1 | T013, `/usr/bin/python3 $PWD/$H/sheet.py --set after` | REQ-009 |
 | W12 | 1 | Z4, one narrow Fable 5.2 medium re-review of the after set | REQ-010 |
-| W13 | 1 | Z5, close: every acceptance row `Met`, strict validation, the 020 map row for 008 set to `Done` | REQ-011 |
+| W13 | 1 | T014, the after set copied to the skill folder, then Z5, close: every acceptance row `Met`, strict validation, the 020 map row for 008 set to `Done` | REQ-007 and REQ-011 |
 
 The after-set shot list is written fresh against the crate at the 020.007 merge head, because 63 of the 87 before rows send keys or wait on labels of the current key map and footer. `capture.sh`, `render.py`, `window.sh` and `sheet.py` run unchanged on that head.
 
@@ -158,7 +159,7 @@ W1 runs four workers on disjoint files, so no two of them touch one file. The af
 | REQ-004 | `$CB/emulated/` | None. The check reads the files | `ls $CB/emulated/*.png \| rg -c .` equals `rg -c '^\| B[0-9]{2} \|.*\| yes \|$' $F/inventory.md`, `for p in $CB/emulated/*.png; do b=${p%.png}; test -s $b.ans && tail -1 $b.txt \| rg -q '^cursor [0-9]+ [0-9]+ [01]$' \|\| echo "missing $b"; done` prints nothing, `rg -c '\| failed \|' $CB/index.md` prints nothing and `git grep -c 'fn tx_' $(sed -n 's/^Base: //p' $F/implementation-summary.md) -- $CR/tests` prints nothing |
 | REQ-005 | `$CB/window/` | None. The check reads the files | `ls $CB/window/*.png \| rg -c .` prints `7` and `rg '^\| [0-9]{2} \|' $CB/index.md \| rg 'window/' \| rg -v -c '\([0-9]+x[0-9]+\)'` prints nothing, or AC-005 reads `Waived` with a decision row in its Waiver cell and `rg -c '^window: no (Screen Recording\|Automation) permission' $CB/index.md` prints `1` |
 | REQ-006 | `$CB/index.md` and `$CB/contact-sheet.html` | None. The check reads the files | `rg -c '^Head: [0-9a-f]{40}$' $CB/index.md` and `rg -c '^bots-ui: ' $CB/index.md` each print `1`, `rg -c '^\| [0-9]{2} \|' $CB/index.md` equals the emulated PNG count, `rg -o '<img src="(emulated\|window)/[^"]+\.png"' $CB/contact-sheet.html \| rg -c .` equals `ls $CB/emulated/*.png $CB/window/*.png 2>/dev/null \| rg -c .`, and `rg -c 'src="(/\|https?:)\|<script' $CB/contact-sheet.html` prints nothing |
-| REQ-007 | The child's commits | None. The check reads the files | `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -c '^\.skilled/'` prints nothing |
+| REQ-007 | The child's commits | None. The check reads the files | `git log --no-merges --format=%H --grep='^Spec: system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures$' \| while read c; do git show --name-only --format= $c; done \| rg -v '^\.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/' \| rg -c '^\.skilled/'` prints nothing |
 | REQ-008 | `$F/inventory.md` and `$CA/emulated/` | None. The check reads the files | `After base:` under `### Gates` names that head, `git merge-base --is-ancestor <020.007 merge sha> <After base>` exits 0, and the REQ-004 checks with `$CA` for `$CB`, `A` for `B` and `After base:` for `Base:` |
 | REQ-009 | `$CA/window/`, `$CA/index.md` and `$CA/contact-sheet.html` | None. The check reads the files | The REQ-005 and REQ-006 checks with `$CA` for `$CB` (and AC-009 for AC-005) |
 | REQ-010 | `$F/evidence/review.md` | None. The check reads the files | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |

@@ -15,7 +15,7 @@ bots · 4 bots · index 6d ago
                     │ Ship the release?                                                                                │
                     │                                                                                                  │
                     │   1. Approve once                                                                                │
-                    │   2. Approve and stop asking for post from hello until 13:26 UTC                                 │
+                    │   2. Approve and stop asking for post from hello until 21:54 UTC                                 │
                     │   3. Deny                                                                                        │
                     │   4. Type an answer…                                                                             │
                     │                                                                                                  │

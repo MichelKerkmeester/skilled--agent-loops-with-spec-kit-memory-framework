@@ -108,7 +108,20 @@ _memory:
 | Q072 | The screens are captured both ways: emulation runs the real `bots-ui` binary in tmux on fixture data in a temporary state root and renders each frame to PNG, and a real Terminal window is shot as well. | The operator asked for screenshots "through computer use or emulation" and chose "Both" on 2026-12-02 over the recommended emulation alone. | Emulation via tmux alone | `020-terminal-ux-build/008-screen-captures/spec.md` D3 |
 | Q073 | The real-window part uses the `screencapture` fallback: one Terminal.app window attached to the same tmux session and shot by its window id, with keys sent through tmux. | Computer-use tools were not connected in the session. The operator chose "screencapture fallback (Recommended)" on 2026-12-02. | Computer use for the real-window part | `020-terminal-ux-build/008-screen-captures/spec.md` D3 and D9 |
 | Q074 | The 020.008 work runs in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work. The operator chose "A) Create a git worktree (Recommended)" on 2026-12-02. | Work on current branch | `020-terminal-ux-build/008-screen-captures`, built in worktree 638 |
+| Q075 | The terminal app's look is fixed by a visual redesign child, `020-terminal-ux-build/009-visual-redesign`, not folded into 020.005 and not left as planned. | The planned 020 build is mostly behaviour, and only 020.005 changes the look, with no row for layout, framing, palette, header, tab bar or footer. The operator asked while reading the 020.008 before shots and chose "Add a visual redesign child (Recommended)" on 2026-12-02. | Fold it into 020.005 and Keep 020 as planned | `020-terminal-ux-build/009-visual-redesign/spec.md` D1 and the 020 `spec.md` phase map row 9 |
+| Q076 | The redesign covers all four areas: layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing. | The operator ticked all four in one multi-select question on 2026-12-02, which scopes the redesign. | None | `009-visual-redesign/spec.md` D1 and `design/visual-spec.md` sections 6 to 9 |
+| Q077 | The redesign builds first among the 020 crate children, after 019.003 and before 020.002. | It touches the same view files as 020.002 to 020.007. The operator chose "First, after 019.003 (Recommended)" on 2026-12-02. Q084 later puts 020.010 cut 1 before it. | Last, after 020.007 and Right after 020.005 | `009-visual-redesign/spec.md` D3 and the 020 `spec.md` PD-1 |
+| Q078 | The 020.009 work runs in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work. The operator chose "A) Create a git worktree (Recommended)" on 2026-12-02. | Work on current branch | `020-terminal-ux-build/009-visual-redesign`, built in worktree 639 |
 | Q081 | 019.003 builds twelve of the thirteen ranked rows: every row except PF-05. Building PF-07 and PF-09 also approves the change to 019.003's D3 they need. | The performance ranking passed its review with `Final verdict: PASS`. The operator ticked the rows on 2026-12-02 in four multi-select questions. Q075 to Q080 are held for decisions of 020.008 and 020.009 not yet recorded. | PF-05, left unticked | `019-performance-audit/002-synthesis/research/research.md` Operator approval |
+| Q082 | The 020.009 design is approved, and the approve guard of OX-06 (DV-42) is folded into VR-10: `y` approves only when the approval panel shows the ask. This one guard amends the unit's no-key-change limit. `keys.rs` is not edited, and 020.001's key map reads the guard as already made. | The operator saw eight before and after pairs and chose "Approve, fold guard in" on 2026-12-03 at 06:03. | Approve (Recommended) and Not yet | `009-visual-redesign/design/visual-spec.md` approval record and DV-42, and `spec.md` VR-10 and D2 |
+| Q083 | The 020.010 design is approved with the readable Rust style sheet, `src/style/sheet.rs`, and not the plain JSON style file. | The operator chose "Approve, Rust sheet (Recommended)" on 2026-12-03 at 06:03. | Approve, JSON style file and Not yet | The 020 `spec.md` phase map row 10, and section 5 and the approval record of 020.010's design once that child merges |
+| Q084 | 020.010 cut 1 builds before 020.009, so the crate order is 019.003, then 020.010 cut 1, then 020.009, then 020.002 to 020.007, then 020.010 cut 2. | The redesign then restyles the app through the sheet and the components instead of drawing the same views twice. The operator chose "010 cut 1 first (Recommended)" on 2026-12-03 at 06:03. | 009 build first | The 020 `spec.md` PD-1 and the 003 `spec.md` BUILD ORCHESTRATION rows for 020.009 and 020.010 |
+| Q085 | 020.010 cut 2, the split of `state.rs`, `keys.rs` and `cli.rs`, builds after 020.007. | Built after the TX rows, cut 2 reads `state.rs` once in its last shape and no TX row has to translate its paths. The operator chose "After 020.007 (Recommended)" on 2026-12-03 at 06:03. | Straight after 020.009 | The 020 `spec.md` PD-1, and section 12.3 of 020.010's design once that child merges |
+| Q086 | The typing rows of the 020.001 key-map delta are approved: TX-02, TX-05, TX-06, TX-11, TX-13, TX-15, TX-27, TX-28 and PH-03 build as section 1 of the delta writes them. | The coordinator asked question 1 of the delta's approval question as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1 and 7 |
+| Q087 | The reading rows of the 020.001 key-map delta are approved: TX-12, TX-16, TX-17, TX-18 and TX-19 build. K1 is decided: on the Chat tab, with search results open after a drill, `Esc` closes the search first and only then returns to the drill origin. | The coordinator asked question 2 as written. The operator chose "Approve, search Esc first" on 2026-12-03 at about 08:30. No row is struck. | Approve, drill Esc first and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1, 3 and 7 |
+| Q088 | The navigation rows of the 020.001 key-map delta are approved: PH-01, TX-03, TX-24 and TX-26 build. | The coordinator asked question 3 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1 and 7 |
+| Q089 | The footer rows of the 020.001 key-map delta are approved: PH-02 and PH-05 build, and a prompt keeps opening with no chosen reply, so 020.001's ADR-006 stands. | The coordinator asked question 4 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Approve, open on first reply and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 5, 6 and 7, and `020-terminal-ux-build/001-key-map-delta/decision-record.md` |
+| Q090 | Every set under `.skilled/skills/system-skilled-bots/assets/screenshots/` gets `desktop/` and `mobile/` subfolders. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. The 94 current captures move to `terminal-screen/desktop/emulated/` and `terminal-screen/desktop/window/`, 020.009's phone after set fills `terminal-screen/mobile/` and 020.010's gallery writes `components/desktop/` and `components/mobile/`. Research and review logs keep their old paths. | The operator asked on 2026-12-03 for the screenshots to be split into mobile and desktop subfolders. The coordinator stated this reading in the workspace question and the operator chose "A) Create a git worktree (Recommended)" on 2026-12-03, which approves the reading. 020.008 carries it as an operator amendment. | Work on current branch | `020-terminal-ux-build/008-screen-captures/decision-record.md` ADR-001, its D2 and T014, 020.009's VR-19 and 020.010's REQ-009, built in worktree 645 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1584,6 +1597,78 @@ Answer:
 A) Create a git worktree (Recommended)
 ```
 
+### Q075
+<!-- source: AskUserQuestion answer of 2026-12-02 on the visual fix. 020.009 spec.md D1 carries it -->
+
+Question:
+```text
+The planned 020 terminal UX build is mostly behavior (keys, search, notifications, composer). Only 020.005 changes the look, with markdown, a --theme flag and code colouring. Nothing targets layout, framing, palette, header, tab bar or footer design. How should the 'looks pretty bad' problem be handled?
+```
+
+Options:
+```text
+Add a visual redesign child (Recommended) | Fold it into 020.005 | Keep 020 as planned
+```
+
+Answer:
+```text
+Add a visual redesign child (Recommended)
+```
+
+### Q076
+<!-- source: AskUserQuestion answer of 2026-12-02 on the worst parts, a multi-select with all four ticked. 020.009 spec.md D1 carries it -->
+
+Question:
+```text
+Which parts look worst to you? This scopes the redesign. Pick all that apply.
+```
+
+Options:
+```text
+Layout and empty space | Header and tab bar | Footer and key hints | Colour, borders and framing
+```
+
+Answer:
+```text
+Layout and empty space, Header and tab bar, Footer and key hints, Colour, borders and framing
+```
+
+### Q077
+<!-- source: AskUserQuestion answer of 2026-12-02 on the build order. 020.009 spec.md D3 carries it -->
+
+Question:
+```text
+The visual redesign touches the same view files as 020.002 to 020.007 (panes, header, tabs, footer, theme). Its design spec can be written now. Where should its build go in the one-at-a-time crate order?
+```
+
+Options:
+```text
+First, after 019.003 (Recommended) | Last, after 020.007 | Right after 020.005
+```
+
+Answer:
+```text
+First, after 019.003 (Recommended)
+```
+
+### Q078
+<!-- source: AskUserQuestion answer of 2026-12-02 on the 020.009 workspace. Worktree 639 carries it -->
+
+Question:
+```text
+The redesign child (020.009) needs a git workspace for its plan and design spec, and later its build. Where should that work happen?
+```
+
+Options:
+```text
+A) Create a git worktree (Recommended) | B) Work on current branch
+```
+
+Answer:
+```text
+A) Create a git worktree (Recommended)
+```
+
 ### Q081
 <!-- source: AskUserQuestion answer of 2026-12-02 on the performance rows 019.003 builds. 019.002 research.md carries it -->
 
@@ -1645,6 +1730,168 @@ PF-08 early drain exit | PF-07 bound status read | PF-09 read vault once
 Answer 4:
 ```text
 PF-08 early drain exit, PF-07 bound status read, PF-09 read vault once
+```
+
+### Q082
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the 020.009 approval, sent with the eight before and after pairs. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+020.009 approval.
+```
+
+Options:
+```text
+Approve (Recommended) | Approve, fold guard in | Not yet
+```
+
+Answer:
+```text
+Approve, fold guard in
+```
+
+### Q083
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the 020.010 approval. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+020.010 approval.
+```
+
+Options:
+```text
+Approve, Rust sheet (Recommended) | Approve, JSON style file | Not yet
+```
+
+Answer:
+```text
+Approve, Rust sheet (Recommended)
+```
+
+### Q084
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the build order. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+Build order.
+```
+
+Options:
+```text
+010 cut 1 first (Recommended) | 009 build first
+```
+
+Answer:
+```text
+010 cut 1 first (Recommended)
+```
+
+### Q085
+<!-- source: AskUserQuestion answer of 2026-12-03 at 06:03 on the place of 020.010 cut 2. The coordinator recorded the question by its heading only, so the heading stands as the question -->
+
+Question:
+```text
+Cut 2.
+```
+
+Options:
+```text
+After 020.007 (Recommended) | Straight after 020.009
+```
+
+Answer:
+```text
+After 020.007 (Recommended)
+```
+
+### Q086
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 1 of the 020.001 key-map delta approval, headed `Typing keys`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the typing rows of the key-map delta? TX-02 readline keys (`Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y`, `Alt+B`, `Alt+F`, `Alt+D`). TX-05 `Ctrl+R` history search. TX-06 `Enter` queues one line while a reply is out. TX-11 `Shift+Enter` and `Alt+Enter` add a line feed where the terminal reports the modifier. Where it does not they send the draft: `Shift+Enter` in macOS Terminal and in tmux without `extended-keys`, and `Alt+Enter` in a terminal that does not send Option as Meta. A backslash then `Enter` adds a line in every terminal, and `Ctrl+J` stays a new-line key. TX-13 `Ctrl+S` draft stash. TX-15 `Ctrl+G` external editor. TX-27 `Backspace` removes a whole paste chip. TX-28 `@` at a word start opens a file list. PH-03 a draft guard: `Up` and `Down` walk the message history only in an empty composer or an unedited recalled line, so a drag on the phone never replaces typed text. To strike only some rows, choose `Other` and name their ids.
+```
+
+Options:
+```text
+Approve | Strike
+```
+
+Answer:
+```text
+Approve
+```
+
+### Q087
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 2 of the 020.001 key-map delta approval, headed `Reading keys`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the reading rows? TX-12 `Home` and `End` jump to the first and the newest message on the Chat tab. TX-16 `Ctrl+F` transcript search with `n` and `N`. TX-17 `Alt+T` theme list with live preview. TX-18 `Ctrl+O` full-screen transcript viewer. TX-19 `Alt+H` toggles code highlighting. K1: if TX-16 and the TX-24 row of question 3 both build, which `Esc` acts first on the Chat tab when search results are open after a drill? The first option closes the search first and the second returns to the drill origin first. To strike only some rows, choose `Other`, name their ids and say which `Esc` goes first.
+```
+
+Options:
+```text
+Approve, search Esc first | Approve, drill Esc first | Strike
+```
+
+Answer:
+```text
+Approve, search Esc first
+```
+
+### Q088
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 3 of the 020.001 key-map delta approval, headed `Navigation`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the navigation rows? PH-01 `Tab` and `Shift+Tab` switch tabs, so the phone switches in 2 taps instead of 5. TX-03 `d` opens a row's detail over the body below 120 columns, and `d` or `Esc` closes it. TX-24 `Esc` returns to the tab and row a drill left. TX-26 under the `--mouse` flag the wheel scrolls and a click selects a tab or a row. On the phone the flag costs the tap that opens the keyboard. To strike only some rows, choose `Other` and name their ids.
+```
+
+Options:
+```text
+Approve | Strike
+```
+
+Answer:
+```text
+Approve
+```
+
+### Q089
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 4 of the 020.001 key-map delta approval, headed `Footer`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the footer rows? PH-02 new label tiers, so at 46 columns `Enter open`, `Enter type`, `n deny` and `y approve once` stay drawn. PH-05 (OX-13) `[ ] cycle`, `PgUp/PgDn page` and `Ctrl+C exit` move to the help panel, so line 1 of Activity reads `Alt+1..4 tabs · Tab cycle · ↑↓ jk select`. Decided in the design and shown here: `Ctrl+C` stays unbound in the new modes, where `Esc` closes (K2). A prompt keeps opening with no chosen reply (PH-04, ADR-006), so a double tap on `Enter` cannot approve and the first reply stays 2 taps. The second option reopens that decision. To strike only PH-02 or only PH-05, choose `Other`, name it and say whether a prompt opens on its first reply.
+```
+
+Options:
+```text
+Approve | Approve, open on first reply | Strike
+```
+
+Answer:
+```text
+Approve
+```
+
+### Q090
+<!-- source: the operator's request of 2026-12-03 and the AskUserQuestion answer on the 020.008 split workspace, both as the coordinator's task file records them. The task file gives the request and the answer verbatim and the reading in the coordinator's words, so the question below is that reading and not a copy of the question as shown. Worktree 645 carries it -->
+
+Request:
+```text
+Screenshots should be split into mobile vs desktop subfolders
+```
+
+Question:
+```text
+Every set under .skilled/skills/system-skilled-bots/assets/screenshots/ gets desktop/ and mobile/ subfolders. The 94 current captures, all of them desktop, move to terminal-screen/desktop/emulated/ and terminal-screen/desktop/window/. 020.009's phone-size after shots fill terminal-screen/mobile/. 020.010's component gallery follows the same split. The live docs of 008, 009, 010 and the 020 parent that name those paths are updated. Research and review logs keep their old paths, because they record history. Where should that work happen?
+```
+
+Answer:
+```text
+A) Create a git worktree (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
