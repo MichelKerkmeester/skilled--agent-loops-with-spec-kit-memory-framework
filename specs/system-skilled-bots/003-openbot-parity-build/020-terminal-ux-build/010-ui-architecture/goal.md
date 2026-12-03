@@ -87,6 +87,7 @@ and findings belong here.
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` |
 | Stage 1 research | Done | `research/research.md`, ten iterations, two lineages. The build waits for the design and the operator |
 | Stage 2 design | Third version approved by the operator on 2026-12-03 with the Rust sheet, cut 1 before the 020.009 build and cut 2 after 020.007 (Q083 to Q085) | `design/ui-architecture.md` ends `\| **Approved** \| Met \|` |
+| Cut 1 build | Done at 87f448f4a6b | C1-01 to C1-31 committed, whole suite 496 passed through the lock, golden unchanged since C1-03 |
 
 ### Deviations and findings
 
@@ -96,4 +97,8 @@ and findings belong here.
 | Review r1 worked by the orchestrator | Two Vibe workers did the read-only checks (sibling checks, move map). The orchestrator decided and wrote the docs, because each edit was a decision a brief would have had to spell out |
 | Scaffold written by the orchestrator | The draft docs were shorter than a worker brief |
 | Operator amendment of 2026-12-03: screenshots split into desktop and mobile (Q090) | The 29 component PNGs go to `components/desktop/` or `components/mobile/` by their grid, so the completion criterion counts both folders. `components/index.md` stays where it was |
+| `screens/body.rs` calls the pane screens | The architecture test allows it, because body is the dispatcher that picks the pane. The design's rule named only the screens root |
+| `TOO_SMALL` lives in `src/layout/frame.rs` | It sits beside the floor, with a `pub use` in `components/too_small.rs` that keeps the move map's path, because a component file may hold no glyph |
+| Five unit tests replaced at C1-26 | They only read the removed theme tables. `mono_resets_every_colour`, `ascii_glyphs_are_ascii`, `every_marker_has_an_ascii_counterpart`, `focus_mark_and_rule_follow_ascii` and `mono_draws_the_same_symbols` gave way to `colors_match_the_sheet_inks`, `sheet_stand_ins_are_ascii`, `sheet_glyphs_are_one_cell`, `sheet_mono_holds_no_colour` and the golden's ascii and mono frames |
+| The orchestrator made four small edits by hand | The T009 base record and the section 11 cites, one tense in the component reference and two lines of the copied capture harness |
 <!-- /ANCHOR:log -->

@@ -1,0 +1,41 @@
+bots · 4 bots · index 7d ago
+  1 Activity   2 Inbox   3 Routines  [4 Chat]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Chat · hello · 12 messages                                                                  │Detail
+                                                                                            │
+                                                                                            │conversation  hello
+  ↑ 3 earlier messages · PgUp                                                               │default bot   hello
+                                                                                            │messages      12
+✓ digest · 21:04                                                                            │last reply    hello · 21:14
+    Two threads wait on you: the release notes and the cache key.                           │run           20261125T211404Z-0f1e2d3c
+                                                                                            │file          conversations/hello.jsonl
+  ada → hello · 21:14                                                                       │
+    one                                                                                     │
+                                                                                            │
+✓ hello · 21:14                                                                             │
+    fixture reply                                                                           │
+                                                                                            │
+  ada → hello · 21:14                                                                       │
+    two                                                                                     │
+                                                                                            │
+✓ hello · 21:14                                                                             │
+    fixture reply                                                                           │
+                                                                                            │
+  ada → hello · 21:14                                                                       │
+    three                                                                                   │
+                                                                                            │
+✓ hello · 21:14                                                                             │
+    fixture reply                                                                           │
+                                                                                            │
+  ada → hello · 21:14                                                                       │
+    four                                                                                    │
+                                                                                            │
+  ↓ 1 newer message · PgDn                                                                  │
+── hello ───────────────────────────────────────────────────────────────────────────────────│
+> (Enter to type)                                                                           │
+────────────────────────────────────────────────────────────────────────────────────────────│
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 26 32 0
