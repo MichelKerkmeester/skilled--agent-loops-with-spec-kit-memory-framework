@@ -47,7 +47,7 @@ _memory:
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-12-01 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | `../spec.md` |
@@ -110,9 +110,9 @@ Every write lands under the three children's own folders, except the product fil
 
 | Phase | Folder | Focus | Status |
 |-------|--------|-------|--------|
-| 1 | 001-measure-and-audit/ | A measurement harness and a baseline over the runtime, the long-lived jobs, the screen and the suites, then 13 research iterations, Vibe x12 beside Fable 5.2 high x1, ids `PF-01` upward | Pending |
-| 2 | 002-synthesis/ | A re-measure on the head 003 builds from, an Opus 5.5 medium ranking by value and cost, a fresh Fable 5.2 medium review and the operator's approval | Pending |
-| 3 | 003-improvements-build/ | The approved `PF-` rows, built by Vibe workers and each shown better than 002's re-measure past the noise margin with the same harness case, with 001's baseline kept beside it | Pending |
+| 1 | 001-measure-and-audit/ | A measurement harness and a baseline over the runtime, the long-lived jobs, the screen and the suites, then 13 research iterations, Vibe x12 beside Fable 5.2 high x1, ids `PF-01` upward | Complete |
+| 2 | 002-synthesis/ | A re-measure on the head 003 builds from, an Opus 5.5 medium ranking by value and cost, a fresh Fable 5.2 medium review and the operator's approval | Complete |
+| 3 | 003-improvements-build/ | The approved `PF-` rows, built by Vibe workers and each shown better than 002's re-measure past the noise margin with the same harness case, with 001's baseline kept beside it | Complete |
 
 ### Phase Transition Rules
 
