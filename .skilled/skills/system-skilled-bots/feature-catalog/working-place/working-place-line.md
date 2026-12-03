@@ -6,7 +6,7 @@ trigger_phrases:
   - "which branch a bot runs on"
   - "bot branch and worktree"
   - "where a bot run works"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Working place line
@@ -48,7 +48,7 @@ A resumed run keeps its parked prompt, so the runner places the current line int
 | File | Type | Role |
 |---|---|---|
 | `.skilled/skills/system-skilled-bots/runtime/tests/dispatch.vitest.ts` | Vitest | Both line shapes, the absent case and the line's position in the prompt |
-| `.skilled/skills/system-skilled-bots/runtime/tests/runner-parking.vitest.ts` | Vitest | The shared branch, a detached HEAD, an unreadable branch, a refusal and the three resume cases |
+| `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts` | Vitest | The shared branch, a detached HEAD, an unreadable branch, a refusal and the three resume cases |
 | `.skilled/skills/system-skilled-bots/runtime/tests/isolation.vitest.ts` | Vitest | A worktree run's line and the tree a refusal keeps |
 | `.skilled/skills/system-skilled-bots/runtime/tests/run-record.vitest.ts` | Vitest | A record carrying both fields round-trips |
 | `.skilled/skills/system-skilled-bots/runtime/tests/status.vitest.ts` | Vitest | The two row parts, the two JSON keys and an index built before the fields |

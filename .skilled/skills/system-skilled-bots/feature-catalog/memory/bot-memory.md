@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots remember"
   - "shared memory file"
   - "memory proposal"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Bot memory
@@ -51,7 +51,7 @@ A run whose definition sets `memory: true` receives the shared file's block and 
 | `.skilled/skills/system-skilled-bots/runtime/tests/memory.vitest.ts` | Vitest | The line grammar, the two bounds, the entry id, the owner-only modes, the block and the two race seams |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts` | Vitest | The `remember` verb through the CLI: append, list, forget, the refusals and the child-write bar |
 | `.skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts` | Vitest | The proposal review: confirm appends, reject appends nothing and a full file refuses |
-| `.skilled/skills/system-skilled-bots/runtime/tests/runner-context.vitest.ts` | Vitest | The `[REMEMBER]` line a completed run turns into a proposal and the runs that propose nothing |
+| `.skilled/skills/system-skilled-bots/runtime/tests/runner.vitest.ts` | Vitest | The `[REMEMBER]` line a completed run turns into a proposal and the runs that propose nothing |
 | `.skilled/skills/system-skilled-bots/runtime/tests/dispatch.vitest.ts` | Vitest | The memory block against the golden prompts and its position in the joined prompt |
 | `.skilled/skills/system-skilled-bots/runtime/tests/definition.vitest.ts` | Vitest | The `memory` key: absent reads true and any other value is refused |
 
