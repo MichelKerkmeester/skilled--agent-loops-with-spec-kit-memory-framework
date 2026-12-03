@@ -55,7 +55,7 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
 
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
-const IMPORT_DEBT: &[&str] = &["style/mod.rs -> components", "style/mod.rs -> model"];
+const IMPORT_DEBT: &[&str] = &[];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.
 /// The split shrinks this list, and a line leaves it only when the file behind it no longer

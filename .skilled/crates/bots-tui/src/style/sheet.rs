@@ -108,8 +108,7 @@ mod tests {
     use unicode_width::UnicodeWidthStr;
 
     use super::SHEET;
-    use crate::style::look::{Glyph, Glyphs, Inks, Look, Role, Roles, Tier};
-    use crate::style::{Colors, Theme, GLYPHS, SYSTEM};
+    use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
     fn every_glyph() -> [(&'static str, Glyph); 20] {
@@ -309,94 +308,6 @@ mod tests {
                 held,
                 colour.role(|_| role).add_modifier,
                 "the {name} role at 16 colours"
-            );
-        }
-    }
-
-    /// The sheet's 16-colour tier is the palette and the glyph table the components read today, so
-    /// switching them to the sheet draws the same cells.
-    #[test]
-    fn sheet_matches_the_consts() {
-        let Inks {
-            text,
-            dim,
-            accent,
-            stale,
-            error,
-            needs_you,
-            working,
-            scheduled,
-            done,
-            stopped,
-            failed,
-            recurring,
-            unknown,
-        } = SHEET.colors;
-        let Colors {
-            text: text_word,
-            dim: dim_word,
-            accent: accent_word,
-            stale: stale_word,
-            error: error_word,
-            needs_you: needs_you_word,
-            working: working_word,
-            scheduled: scheduled_word,
-            done: done_word,
-            stopped: stopped_word,
-            failed: failed_word,
-            recurring: recurring_word,
-            unknown: unknown_word,
-        } = SYSTEM;
-        let inks = [
-            ("text", text, text_word),
-            ("dim", dim, dim_word),
-            ("accent", accent, accent_word),
-            ("stale", stale, stale_word),
-            ("error", error, error_word),
-            ("needs_you", needs_you, needs_you_word),
-            ("working", working, working_word),
-            ("scheduled", scheduled, scheduled_word),
-            ("done", done, done_word),
-            ("stopped", stopped, stopped_word),
-            ("failed", failed, failed_word),
-            ("recurring", recurring, recurring_word),
-            ("unknown", unknown, unknown_word),
-        ];
-        for (name, ink, word) in inks {
-            assert_eq!(ink.c16, word, "the {name} ink at 16 colours");
-        }
-
-        for entry in GLYPHS {
-            let found = every_glyph()
-                .into_iter()
-                .find_map(|(name, glyph)| (name == entry.state).then_some(glyph));
-            let Some(glyph) = found else {
-                panic!("the sheet holds no {} glyph", entry.state);
-            };
-            assert_eq!(
-                glyph.glyph, entry.unicode,
-                "the {} unicode glyph",
-                entry.state
-            );
-            assert_eq!(
-                glyph.stand_in, entry.ascii,
-                "the {} ascii glyph",
-                entry.state
-            );
-        }
-
-        for ascii in [false, true] {
-            let theme = Theme { mono: false, ascii };
-            let look = Look::new(&SHEET, Tier::C16, false, ascii);
-            assert_eq!(
-                look.glyph(|glyphs| glyphs.focus_mark),
-                theme.focus_mark(),
-                "the focus mark at ascii {ascii}"
-            );
-            assert_eq!(
-                look.glyph(|glyphs| glyphs.rule),
-                theme.rule(),
-                "the rule at ascii {ascii}"
             );
         }
     }

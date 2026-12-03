@@ -30,8 +30,9 @@ use crate::components::{
 };
 use crate::layout::frame::bands;
 use crate::state::{Size, State};
+use crate::style::ascii::ascii_symbol;
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
-use crate::style::{ascii_symbol, Theme};
+use crate::style::Theme;
 use crate::Options;
 
 // ───────────────────────────────────────────────────────────────────

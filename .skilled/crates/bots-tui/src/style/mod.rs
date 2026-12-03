@@ -4,6 +4,8 @@
 
 //! How bots-ui looks: the sheet, its resolver, the theme and the sizes the keys read.
 
+/// The last ASCII pass's symbol table.
+pub mod ascii;
 /// The sheet's types, their const builders and the resolver.
 pub mod look;
 /// Sizes the drawing code and the key logic both read.
@@ -17,7 +19,6 @@ pub mod sheet;
 
 use ratatui::style::Color;
 
-use crate::model::RunState;
 use crate::style::look::{Look, Tier};
 use crate::style::sheet::SHEET;
 use crate::Options;
@@ -26,25 +27,9 @@ use crate::Options;
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// The palette a colour terminal draws.
-pub const SYSTEM: Colors = Colors {
-    text: Color::Reset,
-    dim: Color::DarkGray,
-    accent: Color::Cyan,
-    stale: Color::Yellow,
-    error: Color::Red,
-    needs_you: Color::Yellow,
-    working: Color::Cyan,
-    scheduled: Color::Blue,
-    done: Color::Green,
-    stopped: Color::DarkGray,
-    failed: Color::Red,
-    recurring: Color::Magenta,
-    unknown: Color::Reset,
-};
-
-/// In Mono every colour resets, so the glyph and the word carry every meaning.
-pub const MONO: Colors = Colors {
+/// The palette a mono screen draws, where every colour resets so the glyph and the word carry
+/// every meaning.
+const NO_COLOUR: Colors = Colors {
     text: Color::Reset,
     dim: Color::Reset,
     accent: Color::Reset,
@@ -60,55 +45,11 @@ pub const MONO: Colors = Colors {
     unknown: Color::Reset,
 };
 
-/// The one glyph table, so the markers and their fallback are defined once.
-pub const GLYPHS: [Glyph; 8] = [
-    Glyph {
-        state: "working",
-        unicode: "\u{b7}",
-        ascii: "*",
-    },
-    Glyph {
-        state: "done",
-        unicode: "\u{2713}",
-        ascii: "+",
-    },
-    Glyph {
-        state: "failed",
-        unicode: "\u{2717}",
-        ascii: "x",
-    },
-    Glyph {
-        state: "needs_you",
-        unicode: "!",
-        ascii: "!",
-    },
-    Glyph {
-        state: "stopped",
-        unicode: "\u{2013}",
-        ascii: "-",
-    },
-    Glyph {
-        state: "scheduled",
-        unicode: "\u{25cb}",
-        ascii: "o",
-    },
-    Glyph {
-        state: "recurring",
-        unicode: "\u{21bb}",
-        ascii: "r",
-    },
-    Glyph {
-        state: "unknown",
-        unicode: "?",
-        ascii: "?",
-    },
-];
-
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
 
-/// The two drawing flags, and the palettes and glyphs they select.
+/// The two drawing flags and the look they select.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Theme {
     /// Draw without colour.
@@ -148,17 +89,6 @@ pub struct Colors {
     pub unknown: Color,
 }
 
-/// One row state's marker in both glyph columns.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Glyph {
-    /// The state word the row belongs to.
-    pub state: &'static str,
-    /// The marker a Unicode terminal draws.
-    pub unicode: &'static str,
-    /// The marker an ASCII terminal draws.
-    pub ascii: &'static str,
-}
-
 // ───────────────────────────────────────────────────────────────────
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
@@ -175,40 +105,34 @@ impl Theme {
     /// The look a component draws with, so a component holds a look and never a value.
     ///
     /// The sheet is the one source of every colour, glyph and width, and today's terminals take
-    /// the 16-colour tier, which draws the words the palettes above spell.
+    /// the 16-colour tier.
     pub fn look(&self) -> Look {
         Look::new(&SHEET, Tier::C16, self.mono, self.ascii)
     }
 
     /// The palette this theme draws with.
+    ///
+    /// The sheet decides every colour, so the palette is its inks at the 16-colour tier and a
+    /// mono screen resets all thirteen.
     pub fn colors(&self) -> Colors {
         if self.mono {
-            MONO
-        } else {
-            SYSTEM
+            return NO_COLOUR;
         }
-    }
-
-    /// The marker glyph for a row state, in this theme's glyph column.
-    pub fn marker(&self, state: &RunState) -> &'static str {
-        crate::components::status_mark::marker(state, &self.look())
-    }
-
-    /// The glyph that marks the focused row.
-    pub fn focus_mark(&self) -> &'static str {
-        if self.ascii {
-            ">"
-        } else {
-            "\u{203a}"
-        }
-    }
-
-    /// The glyph that draws a horizontal rule.
-    pub fn rule(&self) -> &'static str {
-        if self.ascii {
-            "-"
-        } else {
-            "\u{2500}"
+        let inks = SHEET.colors;
+        Colors {
+            text: inks.text.c16,
+            dim: inks.dim.c16,
+            accent: inks.accent.c16,
+            stale: inks.stale.c16,
+            error: inks.error.c16,
+            needs_you: inks.needs_you.c16,
+            working: inks.working.c16,
+            scheduled: inks.scheduled.c16,
+            done: inks.done.c16,
+            stopped: inks.stopped.c16,
+            failed: inks.failed.c16,
+            recurring: inks.recurring.c16,
+            unknown: inks.unknown.c16,
         }
     }
 }
@@ -234,36 +158,6 @@ impl Colors {
     }
 }
 
-/// The ASCII fallback for one drawn cell symbol, or `None` when the symbol is already ASCII.
-///
-/// This is the last pass of an ASCII frame. The per-site choices pick the glyphs they know, and
-/// this maps whatever is left, so a border or a payload cannot put a byte at or above 0x80 on
-/// the screen. Every fallback is itself ASCII, so one pass is enough.
-pub fn ascii_symbol(symbol: &str) -> Option<&'static str> {
-    if symbol.is_ascii() {
-        return None;
-    }
-    Some(match symbol {
-        "\u{b7}" => "-",
-        "\u{2026}" => ".",
-        "\u{2192}" => ">",
-        "\u{2190}" => "<",
-        "\u{2191}" => "^",
-        "\u{2193}" => "v",
-        "\u{276f}" => ">",
-        "\u{203a}" => ">",
-        "\u{2500}" => "-",
-        "\u{2502}" => "|",
-        other => {
-            let mut chars = other.chars();
-            match (chars.next(), chars.next()) {
-                (Some(c), None) if ('\u{2500}'..='\u{257f}').contains(&c) => "+",
-                _ => "?",
-            }
-        }
-    })
-}
-
 // ───────────────────────────────────────────────────────────────────
 // 5. TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -272,239 +166,71 @@ pub fn ascii_symbol(symbol: &str) -> Option<&'static str> {
 mod tests {
     use super::*;
 
-    /// Every row state the screen can draw, so a sweep covers the whole table.
-    fn every_state() -> [RunState; 8] {
-        [
-            RunState::NeedsYou,
-            RunState::Working,
-            RunState::Scheduled,
-            RunState::Done,
-            RunState::Stopped,
-            RunState::Failed,
-            RunState::Recurring,
-            RunState::Unknown("some-new-state".to_string()),
-        ]
-    }
-
-    /// Mono resets all thirteen colours and the colour palette keeps at least one.
+    /// The palette a caller reads is the sheet's inks at the 16-colour tier, and a mono screen
+    /// resets all thirteen, so the sheet stays the one place a colour is decided.
     #[test]
-    fn mono_resets_every_colour() {
-        for color in MONO.all() {
-            assert_eq!(color, Color::Reset);
-        }
-        assert_eq!(
-            Theme::new(&crate::Options {
-                mono: true,
-                ascii: false,
-            })
-            .colors(),
-            MONO
-        );
-        assert_eq!(
-            Theme::new(&crate::Options {
-                mono: false,
-                ascii: false,
-            })
-            .colors(),
-            SYSTEM
-        );
-        assert!(SYSTEM.all().iter().any(|color| *color != Color::Reset));
-    }
-
-    /// The ASCII column holds one ASCII character per row, in table order.
-    #[test]
-    fn ascii_glyphs_are_ascii() {
-        for glyph in GLYPHS {
-            assert!(glyph.ascii.is_ascii(), "{} must be ASCII", glyph.state);
-            assert_eq!(
-                glyph.ascii.chars().count(),
-                1,
-                "{} must be one char",
-                glyph.state
-            );
-        }
-        let joined: String = GLYPHS.iter().map(|glyph| glyph.ascii).collect();
-        assert_eq!(joined, "*+x!-or?");
-    }
-
-    /// Every Unicode marker is one distinct character with an ASCII fallback beside it.
-    #[test]
-    fn every_marker_has_an_ascii_counterpart() {
-        assert_eq!(GLYPHS.len(), 8);
-        for glyph in GLYPHS {
-            assert!(!glyph.unicode.is_empty(), "{} has no marker", glyph.state);
-            assert_eq!(
-                glyph.unicode.chars().count(),
-                1,
-                "{} must be one char",
-                glyph.state
-            );
-            assert!(!glyph.ascii.is_empty(), "{} has no fallback", glyph.state);
-        }
-        let joined: String = GLYPHS.iter().map(|glyph| glyph.unicode).collect();
-        assert_eq!(joined, "\u{b7}\u{2713}\u{2717}!\u{2013}\u{25cb}\u{21bb}?");
-        for (index, glyph) in GLYPHS.iter().enumerate() {
-            for other in GLYPHS.iter().skip(index + 1) {
-                assert_ne!(glyph.unicode, other.unicode);
-            }
-        }
-    }
-
-    /// Every symbol the frame can draw maps to an ASCII fallback, and an ASCII symbol is left
-    /// alone so the pass can run over every cell.
-    #[test]
-    fn ascii_symbol_maps_every_drawn_glyph() {
-        assert_eq!(ascii_symbol("\u{b7}"), Some("-"));
-        assert_eq!(ascii_symbol("\u{2026}"), Some("."));
-        assert_eq!(ascii_symbol("\u{2192}"), Some(">"));
-        assert_eq!(ascii_symbol("\u{2190}"), Some("<"));
-        assert_eq!(ascii_symbol("\u{2191}"), Some("^"));
-        assert_eq!(ascii_symbol("\u{2193}"), Some("v"));
-        assert_eq!(ascii_symbol("\u{276f}"), Some(">"));
-        assert_eq!(ascii_symbol("\u{203a}"), Some(">"));
-        assert_eq!(ascii_symbol("\u{2500}"), Some("-"));
-        assert_eq!(ascii_symbol("\u{2502}"), Some("|"));
-        assert_eq!(ascii_symbol("\u{250c}"), Some("+"));
-        assert_eq!(ascii_symbol("\u{2514}"), Some("+"));
-        assert_eq!(ascii_symbol("\u{257f}"), Some("+"));
-        assert_eq!(ascii_symbol("\u{2713}"), Some("?"));
-        assert_eq!(ascii_symbol("\u{1f680}"), Some("?"));
-        assert_eq!(ascii_symbol("caf\u{e9}"), Some("?"));
-
-        assert_eq!(ascii_symbol(""), None);
-        assert_eq!(ascii_symbol(" "), None);
-        assert_eq!(ascii_symbol("a"), None);
-        assert_eq!(ascii_symbol("..."), None);
-        for glyph in GLYPHS {
-            assert!(
-                ascii_symbol(glyph.ascii).is_none(),
-                "{} is already ASCII",
-                glyph.state
-            );
-        }
-
-        // Every fallback is itself ASCII, so one pass over the frame is enough.
-        for symbol in [
-            "\u{b7}",
-            "\u{2026}",
-            "\u{2192}",
-            "\u{2190}",
-            "\u{2191}",
-            "\u{2193}",
-            "\u{276f}",
-            "\u{203a}",
-            "\u{2500}",
-            "\u{2502}",
-            "\u{250c}",
-            "\u{2713}",
-            "\u{1f680}",
-        ] {
-            let fallback = ascii_symbol(symbol).expect("a non-ASCII symbol has a fallback");
-            assert!(fallback.is_ascii(), "{symbol} falls back to {fallback}");
-        }
-    }
-
-    /// The focus mark and the rule follow the ASCII flag and nothing else.
-    #[test]
-    fn focus_mark_and_rule_follow_ascii() {
-        let unicode = Theme {
+    fn colors_match_the_sheet_inks() {
+        let inks = SHEET.colors;
+        let drawn = Theme {
             mono: false,
             ascii: false,
-        };
-        assert_eq!(unicode.focus_mark(), "\u{203a}");
-        assert_eq!(unicode.rule(), "\u{2500}");
-        let ascii = Theme {
-            mono: false,
-            ascii: true,
-        };
-        assert_eq!(ascii.focus_mark(), ">");
-        assert_eq!(ascii.rule(), "-");
-    }
+        }
+        .colors();
+        let pairs = [
+            ("text", drawn.text, inks.text.c16),
+            ("dim", drawn.dim, inks.dim.c16),
+            ("accent", drawn.accent, inks.accent.c16),
+            ("stale", drawn.stale, inks.stale.c16),
+            ("error", drawn.error, inks.error.c16),
+            ("needs_you", drawn.needs_you, inks.needs_you.c16),
+            ("working", drawn.working, inks.working.c16),
+            ("scheduled", drawn.scheduled, inks.scheduled.c16),
+            ("done", drawn.done, inks.done.c16),
+            ("stopped", drawn.stopped, inks.stopped.c16),
+            ("failed", drawn.failed, inks.failed.c16),
+            ("recurring", drawn.recurring, inks.recurring.c16),
+            ("unknown", drawn.unknown, inks.unknown.c16),
+        ];
+        for (name, drawn, ink) in pairs {
+            assert_eq!(drawn, ink, "the {name} colour");
+        }
 
-    /// Mono changes colour only, so the System and Mono frames draw the same symbols and no
-    /// meaning rides on colour alone.
-    #[test]
-    fn mono_draws_the_same_symbols() {
-        let colour = Theme {
-            mono: false,
-            ascii: false,
-        };
-        let mono = Theme {
+        let Colors {
+            text,
+            dim,
+            accent,
+            stale,
+            error,
+            needs_you,
+            working,
+            scheduled,
+            done,
+            stopped,
+            failed,
+            recurring,
+            unknown,
+        } = Theme {
             mono: true,
             ascii: false,
-        };
-        for state in every_state() {
-            assert_eq!(mono.marker(&state), colour.marker(&state));
         }
-        assert_eq!(mono.focus_mark(), colour.focus_mark());
-        assert_eq!(mono.rule(), colour.rule());
-
-        // A sized state on the activity tab, with a stale index and one failure line, so the
-        // frame draws every band the shell owns rather than an empty screen.
-        let state = crate::state::State {
-            size: crate::state::Size { cols: 80, rows: 24 },
-            active_tab: crate::state::Tab::Activity,
-            status: crate::state::Remote {
-                rows: crate::model::StatusPayload {
-                    updated_at: Some("2026-11-25T21:13:52.000Z".to_string()),
-                    stale: true,
-                    rows: vec![
-                        crate::model::StatusRow {
-                            kind: "bot".to_string(),
-                            ..crate::model::StatusRow::default()
-                        },
-                        crate::model::StatusRow {
-                            kind: "bot".to_string(),
-                            ..crate::model::StatusRow::default()
-                        },
-                    ],
-                    ..crate::model::StatusPayload::default()
-                },
-                ..crate::state::Remote::default()
-            },
-            now: crate::model::parse_utc("2026-11-25T21:15:52.000Z").expect("the clock parses"),
-            last_error: Some(crate::state::StatusLine {
-                source: crate::state::Source::Read(crate::state::Surface::Status),
-                text: "bots: index locked".to_string(),
-            }),
-            ..crate::state::State::default()
-        };
-
-        let drawn = |options: crate::Options| {
-            let mut terminal = ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24))
-                .expect("the test terminal opens");
-            terminal
-                .draw(|frame| crate::screens::draw(frame, &state, &options))
-                .expect("the frame draws");
-            terminal.backend().buffer().clone()
-        };
-        let system = drawn(crate::Options {
-            mono: false,
-            ascii: false,
-        });
-        let plain = drawn(crate::Options {
-            mono: true,
-            ascii: false,
-        });
-
-        let mut coloured = false;
-        for y in 0..24u16 {
-            for x in 0..80u16 {
-                assert_eq!(
-                    plain[(x, y)].symbol(),
-                    system[(x, y)].symbol(),
-                    "the symbol at {x},{y}"
-                );
-                assert_eq!(plain[(x, y)].fg, Color::Reset, "the fg at {x},{y}");
-                assert_eq!(plain[(x, y)].bg, Color::Reset, "the bg at {x},{y}");
-                if system[(x, y)].fg != Color::Reset {
-                    coloured = true;
-                }
-            }
+        .colors();
+        let fields = [
+            ("text", text),
+            ("dim", dim),
+            ("accent", accent),
+            ("stale", stale),
+            ("error", error),
+            ("needs_you", needs_you),
+            ("working", working),
+            ("scheduled", scheduled),
+            ("done", done),
+            ("stopped", stopped),
+            ("failed", failed),
+            ("recurring", recurring),
+            ("unknown", unknown),
+        ];
+        for (name, color) in fields {
+            assert_eq!(color, Color::Reset, "the {name} colour under mono");
         }
-        assert!(coloured, "the System frame draws at least one colour");
-
-        let header: String = (0..80u16).map(|x| system[(x, 0)].symbol()).collect();
-        assert!(header.contains("stale 2m"), "{header}");
     }
 }
