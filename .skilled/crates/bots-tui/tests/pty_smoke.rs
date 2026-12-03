@@ -24,6 +24,32 @@ const COLS: usize = 80;
 /// The rows the pseudo-terminal is set to, so the screen draws a full frame.
 const ROWS: usize = 24;
 
+/// The columns the Orca phone app's key rail draws its terminal at.
+const PHONE_COLS: usize = 46;
+
+/// The rows the Orca phone app's key rail draws its terminal at.
+const PHONE_ROWS: usize = 36;
+
+/// The row the frame draws its top bar on, where the active tab's label stands.
+const TOP_ROW: usize = 0;
+
+/// The row the frame draws its status row on, three rows above the frame's last because the status
+/// row and the two key rows are the rows under the body.
+const STATUS_ROW: usize = PHONE_ROWS - 3;
+
+/// How long a press of the phone rail may take to show on the screen.
+const PHONE_LIMIT: Duration = Duration::from_secs(15);
+
+/// The clear a repaint asks the terminal for, which leaves every cell of the frame to draw again.
+const CLEAR: &[u8] = b"\x1b[2J";
+
+/// The character the selection mark is drawn with.
+const MARK: char = '❯';
+
+/// The two ways the answer panel opens its first line, one for each shape an ask takes, with the
+/// facts that date it standing two spaces after the title where a group heading has a count.
+const PANEL_TITLES: [&str; 2] = ["Permission needed  ", "Question  "];
+
 /// How often a wait looks at the screen or at the child.
 const POLL: Duration = Duration::from_millis(50);
 
@@ -124,13 +150,20 @@ fn open_pty() -> (RawFd, RawFd) {
     (master, slave)
 }
 
-/// Sets the pseudo-terminal to the size the screen reads, so it draws a full frame.
+/// Sets the pseudo-terminal to the size the other cases read, so the screen draws a full frame.
 ///
 /// Without this the screen reads a zero size and draws nothing at all.
 fn set_size(slave: RawFd) {
+    set_size_to(slave, COLS, ROWS);
+}
+
+/// Sets the pseudo-terminal to `cols` by `rows`, so a case can draw the frame at a size of its own.
+///
+/// Without this the screen reads a zero size and draws nothing at all.
+fn set_size_to(slave: RawFd, cols: usize, rows: usize) {
     let size = libc::winsize {
-        ws_row: ROWS as libc::c_ushort,
-        ws_col: COLS as libc::c_ushort,
+        ws_row: rows as libc::c_ushort,
+        ws_col: cols as libc::c_ushort,
         ws_xpixel: 0,
         ws_ypixel: 0,
     };
@@ -215,14 +248,21 @@ fn number(param: Option<&str>) -> usize {
         .unwrap_or(1)
 }
 
-/// Reads the drawn screen out of the bytes the terminal wrote.
+/// Reads the drawn screen out of the bytes the terminal wrote, at the size the other cases run at.
+fn screen(bytes: &[u8]) -> Vec<String> {
+    screen_at(bytes, COLS, ROWS)
+}
+
+/// Reads the drawn screen out of the bytes the terminal wrote, drawn at `cols` by `rows`.
 ///
 /// The model is deliberately small. The crossterm backend moves the cursor with a `CSI`
 /// cursor-position sequence whose two parameters are the row and the column, clears with a
-/// `CSI 2 J` and styles with a `CSI ... m`, so those three are all a frame needs.
-fn screen(bytes: &[u8]) -> Vec<String> {
+/// `CSI 2 J` and styles with a `CSI ... m`, so those three are all a frame needs. The grid is the
+/// size the terminal was set to, so a character past the last cell of a frame is dropped rather
+/// than carried onto a row the terminal never wrote it to.
+fn screen_at(bytes: &[u8], cols: usize, rows: usize) -> Vec<String> {
     let text = String::from_utf8_lossy(bytes);
-    let mut grid = vec![vec![' '; COLS]; ROWS];
+    let mut grid = vec![vec![' '; cols]; rows];
     let mut row = 0usize;
     let mut col = 0usize;
     let mut chars = text.chars().peekable();
@@ -246,7 +286,7 @@ fn screen(bytes: &[u8]) -> Vec<String> {
                             col = number(parts.next()).saturating_sub(1);
                         }
                         Some('J') if params == "2" => {
-                            grid = vec![vec![' '; COLS]; ROWS];
+                            grid = vec![vec![' '; cols]; rows];
                         }
                         _ => {}
                     }
@@ -269,7 +309,7 @@ fn screen(bytes: &[u8]) -> Vec<String> {
             '\n' => row = row.saturating_add(1),
             ch if (ch as u32) < 0x20 => {}
             ch => {
-                if row < ROWS && col < COLS {
+                if row < rows && col < cols {
                     grid[row][col] = ch;
                 }
                 col = col.saturating_add(1);
@@ -286,24 +326,78 @@ fn screen(bytes: &[u8]) -> Vec<String> {
 /// The panic prints every row of the last screen, so a timeout names what was on the screen
 /// rather than only what was missing.
 fn wait_screen(output: &Arc<Mutex<Vec<u8>>>, text: &str, limit: Duration) -> Vec<String> {
+    let what = format!("{text:?}");
+    wait_screen_from(output, 0, COLS, ROWS, &what, limit, |rows| {
+        rows.iter().any(|row| row.contains(text))
+    })
+}
+
+/// Waits until the screen drawn from the bytes after `from` passes `ready`, and returns it.
+///
+/// `from` is the byte the frame to read starts at. Zero reads the session whole, because a screen
+/// holds every cell the frames so far wrote, while the byte past a clear reads the frame that clear
+/// left to draw. The panic names what the wait wanted and prints every row of the last screen, so a
+/// timeout says what the terminal drew rather than only which condition never held.
+fn wait_screen_from(
+    output: &Arc<Mutex<Vec<u8>>>,
+    from: usize,
+    cols: usize,
+    rows: usize,
+    what: &str,
+    limit: Duration,
+    ready: impl Fn(&[String]) -> bool,
+) -> Vec<String> {
     let started = Instant::now();
     loop {
-        let rows = {
-            let bytes = output
-                .lock()
-                .unwrap_or_else(|poisoned| poisoned.into_inner());
-            screen(&bytes)
-        };
-        if rows.iter().any(|row| row.contains(text)) {
-            return rows;
+        let drawn = screen_at(&after(output, from), cols, rows);
+        if ready(&drawn) {
+            return drawn;
         }
         assert!(
             started.elapsed() < limit,
-            "the screen never drew {text:?} within {limit:?}. Last screen:\n{}",
-            rows.join("\n")
+            "the screen never drew {what} within {limit:?}. Last screen:\n{}",
+            drawn.join("\n")
         );
         std::thread::sleep(POLL);
     }
+}
+
+/// Waits until the top bar names `tab` as the active one, and returns the screen it found.
+///
+/// The bar draws the active tab's label in every form it takes, so the label is what a press of a
+/// tab key is read back by.
+fn wait_top_tab(output: &Arc<Mutex<Vec<u8>>>, tab: &str) -> Vec<String> {
+    let what = format!("the {tab} tab in the top bar");
+    wait_screen_from(
+        output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        &what,
+        PHONE_LIMIT,
+        |rows| row_holds(rows, TOP_ROW, tab),
+    )
+}
+
+/// Whether `rows` draws `text` on `row`, so one band of the frame is read where the frame draws it.
+fn row_holds(rows: &[String], row: usize, text: &str) -> bool {
+    rows.get(row).is_some_and(|line| line.contains(text))
+}
+
+/// Whether any row of `rows` draws `text`.
+fn holds(rows: &[String], text: &str) -> bool {
+    rows.iter().any(|line| line.contains(text))
+}
+
+/// The row the selection mark stands on, absent while no row draws one.
+fn mark_row(rows: &[String]) -> Option<usize> {
+    rows.iter().position(|line| line.contains(MARK))
+}
+
+/// Whether the answer panel is open, which the two spaces between its title and its facts prove:
+/// a group heading in the list puts one space between a word and its count.
+fn panel_open(rows: &[String]) -> bool {
+    PANEL_TITLES.iter().any(|title| holds(rows, title))
 }
 
 /// Waits until some row of the drawn screen holds the composer prompt with `first` and the row
@@ -472,6 +566,15 @@ fn fixture_open_items() -> usize {
 /// The temp folder, the shim, the pseudo-terminal and the reader thread are all set up here, so a
 /// test only presses keys and reads the bytes.
 fn start_screen(dir: &Path) -> Screen {
+    start_screen_at(dir, COLS, ROWS)
+}
+
+/// Starts the screen on a pseudo-terminal of `cols` by `rows` over the fixture CLI and returns what
+/// drives it.
+///
+/// The frame is drawn at the size the terminal is set to, so a case that reads a phone's own frame
+/// sets that size here instead of drawing a wide one and cutting it.
+fn start_screen_at(dir: &Path, cols: usize, rows: usize) -> Screen {
     let tree = dir.join("tree");
     let repo = dir.join("repo");
     std::fs::create_dir_all(&repo).expect("the repo folder is created");
@@ -479,7 +582,7 @@ fn start_screen(dir: &Path) -> Screen {
     write_shim(&tree.join(".skilled/bin/bots.cjs"), &log);
 
     let (master, slave) = open_pty();
-    set_size(slave);
+    set_size_to(slave, cols, rows);
 
     let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
     command.arg("--repo").arg(&repo);
@@ -1379,5 +1482,289 @@ fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
         "the screen quits through its own hang-up watch"
     );
 
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Proves every byte the Orca phone app's key rail sends reaches the action the operator needs with
+/// the screen running in the phone's own 46 by 36 terminal.
+///
+/// The rail is drawn by the phone, so a key the screen stops binding is a button that still looks
+/// live and does nothing at all. Each sequence is pressed through a real pseudo-terminal and the
+/// screen has to show its effect before the next one is sent, so a press that lost its action fails
+/// here instead of on a phone.
+#[test]
+fn vr_16_phone_rail_bytes_reach_every_action() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-phone-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen_at(&dir, PHONE_COLS, PHONE_ROWS);
+    // The waits read the bytes through a handle of their own, so a press can hold the session while
+    // the frame it caused is read.
+    let output = Arc::clone(&session.output);
+
+    // The status row's notice comes from the inbox read, so waiting for it beside the top bar
+    // proves the first frame landed whole at the phone's size.
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the first frame at the phone's size",
+        PHONE_LIMIT,
+        |rows| row_holds(rows, TOP_ROW, "Activity") && row_holds(rows, STATUS_ROW, "need you"),
+    );
+
+    // Alt plus a digit is what the rail sends for the four tab keys. The Chat tab opens its bot
+    // picker on the first visit and an open picker holds every key, so its own arrows and Enter pick
+    // the bot before the last digit is pressed. The picker lists the bots in the status order, so two
+    // Downs reach hello, the one bot whose conversation the fixture prints.
+    press(&mut session.keys, b"\x1b2");
+    wait_top_tab(&output, "Inbox");
+    press(&mut session.keys, b"\x1b3");
+    wait_top_tab(&output, "Routines");
+    press(&mut session.keys, b"\x1b4");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the Chat tab with its bot picker",
+        PHONE_LIMIT,
+        |rows| row_holds(rows, TOP_ROW, "Chat") && holds(rows, "choose a bot"),
+    );
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the Chat composer at rest",
+        PHONE_LIMIT,
+        |rows| holds(rows, "Enter to type"),
+    );
+    press(&mut session.keys, b"\x1b1");
+    wait_top_tab(&output, "Activity");
+
+    // The two brackets step one tab either way. Neither press lands on Chat, where an open composer
+    // would take the bracket as a typed character instead of a tab step.
+    press(&mut session.keys, b"]");
+    wait_top_tab(&output, "Inbox");
+    press(&mut session.keys, b"[");
+    wait_top_tab(&output, "Activity");
+
+    // The two arrows move the list's selection, which only the selected row's own mark shows, so the
+    // row the mark stands on is what proves the press reached the list.
+    let screen = wait_top_tab(&output, "Activity");
+    let Some(marked) = mark_row(&screen) else {
+        panic!(
+            "the Activity list marks no selected row. Last screen:\n{}",
+            screen.join("\n")
+        );
+    };
+    press(&mut session.keys, b"\x1b[B");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the selection mark on another row",
+        PHONE_LIMIT,
+        |rows| mark_row(rows) != Some(marked),
+    );
+    press(&mut session.keys, b"\x1b[A");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the selection mark back on the first row",
+        PHONE_LIMIT,
+        |rows| mark_row(rows) == Some(marked),
+    );
+
+    // The two paging keys page the same list. The status row keeps the notice it draws while nothing
+    // has failed, so a page that raised a failure is caught by the line it would have replaced.
+    press(&mut session.keys, b"\x1b[5~");
+    press(&mut session.keys, b"\x1b[6~");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the paged list with no failure in the status row",
+        PHONE_LIMIT,
+        |rows| mark_row(rows) != Some(marked) && row_holds(rows, STATUS_ROW, "need you"),
+    );
+    press(&mut session.keys, b"\x1b[5~");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the list back on its first row",
+        PHONE_LIMIT,
+        |rows| mark_row(rows) == Some(marked) && row_holds(rows, STATUS_ROW, "need you"),
+    );
+
+    // Enter on the inbox opens the answer panel, whose first line puts two spaces between the ask and
+    // the facts that date it, and Esc closes it again. The two spaces are what tells the panel from
+    // the group heading the list draws with the same word.
+    press(&mut session.keys, b"]");
+    wait_top_tab(&output, "Inbox");
+    press(&mut session.keys, b"\r");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the answer panel",
+        PHONE_LIMIT,
+        panel_open,
+    );
+    press(&mut session.keys, b"\x1b");
+    // A lone Esc is one byte, so the pause keeps it out of the read that carries the next key, where
+    // the parser would read the pair as Alt with that key.
+    std::thread::sleep(Duration::from_millis(250));
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the inbox list with the panel closed",
+        PHONE_LIMIT,
+        |rows| !panel_open(rows),
+    );
+
+    // Enter on Chat opens the composer, which the pane words with Enter sends once a line is being
+    // written. The typed line, its last character removed and the draft the clear key empties all
+    // land on the composer row, where the phone shows them.
+    press(&mut session.keys, b"\x1b4");
+    wait_top_tab(&output, "Chat");
+    press(&mut session.keys, b"\r");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the composer taking a line",
+        PHONE_LIMIT,
+        |rows| holds(rows, "Enter sends"),
+    );
+    press(&mut session.keys, b"hi");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the typed draft",
+        PHONE_LIMIT,
+        |rows| holds(rows, "❯ hi"),
+    );
+    press(&mut session.keys, b"\x7f");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the draft with its last character removed",
+        PHONE_LIMIT,
+        |rows| holds(rows, "❯ h") && !holds(rows, "❯ hi"),
+    );
+    press(&mut session.keys, b"\x15");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the draft cleared",
+        PHONE_LIMIT,
+        |rows| holds(rows, "Enter sends") && !holds(rows, "❯ h"),
+    );
+    // A bracketed paste arrives as one event, so its five letters land in the draft together.
+    press(&mut session.keys, b"\x1b[200~hello\x1b[201~");
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the pasted draft",
+        PHONE_LIMIT,
+        |rows| holds(rows, "❯ hello"),
+    );
+    press(&mut session.keys, b"\x1b");
+    std::thread::sleep(Duration::from_millis(250));
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the composer at rest with the draft kept",
+        PHONE_LIMIT,
+        |rows| holds(rows, "Enter to type") && !holds(rows, "❯ hello"),
+    );
+
+    // The redraw asks the terminal to clear and then draws the frame whole, so the bytes past that
+    // clear have to hold a band of the frame on their own. It is pressed on Activity, the tab this
+    // session started on, where the status row carries the notice the check reads back.
+    press(&mut session.keys, b"\x1b1");
+    wait_top_tab(&output, "Activity");
+    let before = written(&output);
+    press(&mut session.keys, &[0x0c]);
+    let tail = wait_bytes(&output, before, CLEAR, PHONE_LIMIT);
+    let cleared = before + find(&tail, CLEAR).expect("the tail holds the clear") + CLEAR.len();
+    wait_screen_from(
+        &output,
+        cleared,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the top bar the redraw draws again",
+        PHONE_LIMIT,
+        |rows| row_holds(rows, TOP_ROW, "Activity"),
+    );
+    wait_screen_from(
+        &output,
+        cleared,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the status row the redraw draws again",
+        PHONE_LIMIT,
+        |rows| row_holds(rows, STATUS_ROW, "need you"),
+    );
+
+    // The first Ctrl+C draws the exit hint and the second one leaves. The chat draft is kept when the
+    // composer closed, so the hint names the draft the second press would drop.
+    press(&mut session.keys, &[0x03]);
+    wait_screen_from(
+        &output,
+        0,
+        PHONE_COLS,
+        PHONE_ROWS,
+        "the exit hint",
+        PHONE_LIMIT,
+        |rows| holds(rows, "Ctrl+C again drops draft"),
+    );
+    press(&mut session.keys, &[0x03]);
+    let started = Instant::now();
+    let status = loop {
+        match session.running.child.try_wait() {
+            Ok(Some(status)) => break status,
+            Ok(None) => {}
+            Err(error) => panic!("waiting for the screen failed: {error}"),
+        }
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the screen did not exit after the second Ctrl+C"
+        );
+        std::thread::sleep(POLL);
+    };
+    assert_eq!(status.code(), Some(0), "the screen exits cleanly");
+
+    let _ = session.reader.join();
+    drop(session.keys);
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
