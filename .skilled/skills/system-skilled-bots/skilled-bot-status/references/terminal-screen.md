@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.12.0
+version: 1.0.13.0
 ---
 
 # Bots Terminal Screen
@@ -392,7 +392,7 @@ The detail beside the list is the selected row's bot page, as text with no borde
 
 ### The Inbox Pane
 
-The list opens on a caption of counts, each named only while it is above zero: `2 need you · 1 expired`. The groups follow in four fixed blocks, `Permission needed`, `Waiting for you`, `Expired` and `Closed`, and both open blocks share one block so no blank row stands between a permission and the questions that wait beside it. Each group draws its heading with the count of its items, then two lines per item: the focus mark, the `●` mark on an open item, the question and the age at the row's right end, then the bot id indented four columns under the question.
+The list opens on a caption of counts, each named only while it is above zero: `2 need you · 1 expired`. The groups follow in four fixed blocks, `Permission needed`, `Waiting for you`, `Expired` and `Closed`, and both open blocks share one block so no blank row stands between a permission and the questions that wait beside it. A decision that offers no replies goes under `Permission needed`, and one that offers replies goes under `Waiting for you` with every other kind, the same test that titles the answer panel `Question`. Each group draws its heading with the count of its items, then two lines per item: the focus mark, the `●` mark on an open item, the question and the age at the row's right end, then the bot id indented four columns under the question.
 
 An item's time is the age of `at`, and an answered item draws its outcome word in the age's place, `approved`, `denied` or `answered`, until the next successful inbox read, so the operator sees the key took effect. An expired or answered row is dimmed and its gutter is blank.
 

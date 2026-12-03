@@ -165,7 +165,7 @@ impl<'a> Listing<'a> {
     }
 }
 
-/// The group an item draws under, read from its state and from its kind.
+/// The group an item draws under, read from its state, its kind and the replies it offers.
 fn group_of(state: &State, item: &InboxItem) -> Group {
     if item.state == ItemState::Expired {
         return Group::Expired;
@@ -173,9 +173,10 @@ fn group_of(state: &State, item: &InboxItem) -> Group {
     if !is_open(state, item) {
         return Group::Closed;
     }
-    // An item that names no kind asks a decision, so it waits beside the items that name one.
-    match item.kind.as_deref() {
-        None | Some("decision") => Group::Permission,
+    // The runtime writes a question with replies as a decision too, so the replies, not the kind,
+    // tell a permission from a question, the way the answer panel's title does.
+    match (item.kind.as_deref(), item.options.is_empty()) {
+        (None | Some("decision"), true) => Group::Permission,
         _ => Group::Waiting,
     }
 }
