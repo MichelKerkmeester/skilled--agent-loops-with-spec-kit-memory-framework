@@ -1,0 +1,98 @@
+---
+title: "Goal: Phase 10: ui-architecture"
+description: "What the ui-architecture child must deliver: research, a design and a build that make the terminal app easy to style, with a component library and a clear module layout."
+trigger_phrases:
+  - "ui architecture goal"
+importance_tier: "important"
+contextType: "planning"
+_memory:
+  continuity:
+    packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
+    last_updated_at: "2026-12-02T23:23:00Z"
+    last_updated_by: "scaffold"
+    recent_action: "Second version of the design after review r1"
+    next_safe_action: "Design review, then the operator approval"
+    blockers: []
+    key_files: []
+    session_dedup:
+      fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      session_id: "020-010-goal"
+      parent_session_id: null
+    completion_pct: 0
+    open_questions: []
+    answered_questions: []
+---
+<!-- SPECKIT_TEMPLATE_SOURCE: goal | v2.2 -->
+# Goal: Phase 10: ui-architecture
+
+<!-- HVR_REFERENCE: .skilled/skills/sk-doc/sk-create-with-human-voice/references/hvr-rules.md -->
+<!-- GOAL_AUTHORING: .skilled/skills/sk-doc/sk-create-goal/SKILL.md -->
+
+---
+
+<!-- ANCHOR:directive -->
+## 1. DURABLE DIRECTIVE
+
+**Objective:** Make the bots-ui terminal app easy to style from one place, give it a library of named components with a gallery, and give its files and modules a clear layout, with no drawn byte and no key changed.
+
+### Decisions
+
+Frozen choices. Changing one is an amendment.
+
+| ID | Decision |
+|----|----------|
+| D1 | Three stages: research, then design, then a build the coordinator dispatches after the design review and the operator's word. Stages 1 and 2 write no product code. |
+| D2 | No new dependency in `Cargo.toml` (PD-3). |
+| D3 | The restructure changes no drawn byte and no key. The new look stays 020.009's and the keys stay 020.001's. |
+| D4 | 020.005's TX-17 owns the four palettes and `--theme`. This child owns the shape they fill. `NO_COLOR`, `--ascii`, `TERM=dumb` and the 16, 256 and truecolor tiers keep working. |
+| D5 | A style file under the state root, if the design has one, stays owner only and is never executed. |
+| D6 | No option, trait or layer without a present user. |
+| D7 | Build order: cut 1 after 019.003 and before 020.009's build (AD-2), cut 2 after 020.007 (AD-4), each reversible until it starts. |
+| D8 | Nothing lets a bot start, queue, schedule or answer another bot. |
+| D9 | The look lives in one readable Rust sheet, `src/style/sheet.rs`, unless the operator picks the JSON file at approval (design section 5). |
+| D10 | A whole-cell golden is taken before each cut's first move and the key table dump before cut 2's, and no other step of this unit rewrites them. |
+| D11 | The gallery is a test target. It adds no screen, flag or key. |
+| D12 | Cut 1 is the golden, the sheet, the components, the screens, the gallery, the frame writer and their import check. Cut 2 is the split of `state.rs`, `keys.rs` and `cli.rs` and the component PNGs. |
+
+<!-- /ANCHOR:directive -->
+
+---
+
+
+<!-- ANCHOR:completion -->
+## 3. COMPLETION CRITERIA
+
+- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture --strict` prints `RESULT: PASSED`.
+- [ ] `test -s specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/research/research.md && echo yes` prints `yes`.
+- [x] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md` prints `| **Approved** | Met |`.
+- [ ] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden --test architecture --test gallery` exits 0, and `test ! -e .skilled/crates/bots-tui/src/state.rs -a ! -e .skilled/crates/bots-tui/src/theme.rs -a ! -d .skilled/crates/bots-tui/src/view && echo yes` prints `yes`, and `ls .skilled/skills/system-skilled-bots/assets/screenshots/components/*.png | wc -l` prints `29`.
+- [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
+- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/evidence/review.md` prints nothing.
+- [ ] `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/acceptance-criteria.md` prints nothing.
+<!-- /ANCHOR:completion -->
+
+---
+
+<!-- ANCHOR:log -->
+## 4. LOG
+
+Everything below is VOLATILE. It is not part of the directive, it is not copied
+into the objective, and it is expected to grow. Progress, evidence, deviations
+and findings belong here.
+
+### Progress
+
+| Item | State | Evidence |
+|------|-------|----------|
+| Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` |
+| Stage 1 research | Done | `research/research.md`, ten iterations, two lineages. The build waits for the design and the operator |
+| Stage 2 design | Third version approved by the operator on 2026-12-03 with the Rust sheet, cut 1 before the 020.009 build and cut 2 after 020.007 (Q083 to Q085) | `design/ui-architecture.md` ends `\| **Approved** \| Met \|` |
+
+### Deviations and findings
+
+| Item | Note |
+|------|------|
+| The style form changed between versions | The first version picked the JSON file. The coordinator's ruling on review r1 recommends a readable Rust sheet and keeps the file as the operator's alternative |
+| Review r1 worked by the orchestrator | Two Vibe workers did the read-only checks (sibling checks, move map). The orchestrator decided and wrote the docs, because each edit was a decision a brief would have had to spell out |
+| Scaffold written by the orchestrator | The draft docs were shorter than a worker brief |
+<!-- /ANCHOR:log -->

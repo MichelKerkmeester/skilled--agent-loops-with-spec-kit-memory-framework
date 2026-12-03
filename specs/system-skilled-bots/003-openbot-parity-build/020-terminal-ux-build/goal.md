@@ -74,6 +74,7 @@ phase and binds as if written here.
 | 007-composer-extras | `007-composer-extras/goal.md` |
 | 008-screen-captures | `008-screen-captures/goal.md` |
 | 009-visual-redesign | `009-visual-redesign/goal.md` |
+| 010-ui-architecture | `010-ui-architecture/goal.md` |
 
 **Precedence.** Decisions above outrank child detail. Child detail outranks any
 summary of it. Name a conflict rather than resolving it silently.
@@ -111,7 +112,7 @@ and findings belong here.
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` and `goal.cjs packet` prints `packet_budget=ok` |
 | Seven children planned | Done | Each child holds spec, plan, tasks, acceptance criteria, goal and implementation summary |
 | Child 008 added | Done | Q070 to Q074. The binding table names `008-screen-captures/goal.md`, criterion 2 now prints `8` then `28` and the objective names the screen captures. `goal.cjs packet` prints `packet_durable_chars=4000` and `packet_budget=ok` |
-| Children 009 and 010 added | Done | Q075 to Q078 and Q082 to Q085. The binding table names `009-visual-redesign/goal.md`. The row for `010-ui-architecture/goal.md` is added when the coordinator merges that child, since strict validation refuses a row whose goal is not in the packet. Criterion 2 prints `10` then `28` once 010's folder has merged, D4 holds the crate order and the objective names both children |
+| Children 009 and 010 added | Done | Q075 to Q078 and Q082 to Q085. The binding table names `009-visual-redesign/goal.md`. The coordinator added the row for `010-ui-architecture/goal.md` when that child merged, since strict validation refuses a row whose goal is not in the packet. Criterion 2 prints `10` then `28`, D4 holds the crate order and the objective names both children |
 | Build | Pending | Nothing is built at `31e19203852` |
 
 ### Deviations and findings

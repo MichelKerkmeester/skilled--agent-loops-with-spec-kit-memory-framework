@@ -12,7 +12,8 @@
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/006-history-and-search",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras",
     "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/008-screen-captures",
-    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign"
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
+    "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
   ],
   "manual": {
     "depends_on": [],
@@ -51,6 +52,7 @@
       ".skilled/crates/bots-tui/Cargo.toml",
       "009-visual-redesign/design/visual-spec.md",
       ".github/workflows/bots-runtime.yml",
+      "010-ui-architecture/design/ui-architecture.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
       ".skilled/crates/bots-tui/README.md",
@@ -64,8 +66,7 @@
       ".skilled/crates/bots-tui/src/model.rs",
       "009-visual-redesign/spec.md",
       "008-screen-captures/inventory.md",
-      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh",
-      "001-key-map-delta/goal.md"
+      ".skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh"
     ],
     "entities": [
       {
@@ -96,6 +97,12 @@
         "name": "bots-runtime.yml",
         "kind": "config",
         "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
+        "name": "ui-architecture.md",
+        "kind": "doc",
+        "path": "010-ui-architecture/design/ui-architecture.md",
         "source": "derived"
       },
       {
@@ -205,24 +212,18 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Claude Code",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-03T05:49:00.238Z",
+    "last_save_at": "2026-12-03T05:57:57.014Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:6c6fb10c9124ef937390fc6f9f3f2b597f864c7dda0a5b6aa8d06a5154f6602d",
+    "source_fingerprint": "sha256:15083e49dd45bf74b3b787c1bc7d20c352a69cc1ab73b65dc9a0bcfc9915ba44",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "ea021d4e0d0e73edfef25bc942a1ad01cdb782deb83df7c4d4303dd0b375bd91"
