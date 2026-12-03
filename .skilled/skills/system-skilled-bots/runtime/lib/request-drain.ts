@@ -54,7 +54,6 @@ import { readNeedsYouItem } from './needs-you.js';
 import { buildRequest } from './request-record.js';
 import { RESULT_EVENT_UNRECORDED, setRunWorkflow } from './run-record.js';
 import { resolveBotContext, runBot as defaultRunBot } from './runner.js';
-import { createVaultReader } from './secrets.js';
 import { readWorkflowApproval } from './state-root.js';
 
 import type { ChainLink, ChainProgress, WorkflowRead } from './chain.js';
@@ -101,7 +100,7 @@ export interface DrainInput {
   /** The environment identity and the state root are resolved under; defaults to `env`. */
   resolveEnv?: NodeJS.ProcessEnv;
   /** Options passed through to every run; tests pin the recursion guard's host reads here. */
-  runOptions?: Pick<RunBotInput, 'guard' | 'buildCommand' | 'minuteMs' | 'vault'>;
+  runOptions?: Pick<RunBotInput, 'guard' | 'buildCommand' | 'minuteMs'>;
   /** Replaces the bot runner; only tests use it. */
   runBot?: (input: RunBotInput) => Promise<RunOutcome>;
   /** When given, the pass handles only these request ids and leaves every other entry in the watched folder untouched. A chat message drains exactly the one request it queued. */
@@ -367,8 +366,6 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     lines.push({ requestId, outcome: 'quarantined', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
   }
   const wanted = input.requestIds === undefined ? null : new Set(input.requestIds);
-  // One reader per pass, so ten queued requests read the vault once and a value stored mid-pass is read again.
-  const vault = input.runOptions?.vault ?? createVaultReader();
   for (const name of listInbox(folders)) {
     if (wanted !== null && !wanted.has(name.replace(/\.json$/, ''))) continue;
     const claimed = claimRequest(folders, name);
@@ -408,7 +405,6 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
           ? { kind: 'resume', requestId: request.id, itemId: request.idempotencyKey, conversationId: request.conversationId ?? null }
           : { kind: 'queued', requestId: request.id, source: request.source, firedSlot: request.firedSlot, prompt: request.prompt, delivery: request.delivery, conversationId: request.conversationId ?? null, eventKey: request.idempotencyKey },
         ...input.runOptions,
-        vault,
       });
     } catch {
       // The runner closes its own throws with a record; one that escapes it is still a failure, not a crash of the pass.

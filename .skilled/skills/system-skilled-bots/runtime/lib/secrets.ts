@@ -6,9 +6,8 @@
 // lives in the OS keychain or in a 0600 file under the identity's secrets
 // folder, and the index beside it records which backend holds each name,
 // when it last changed and who set it. Nothing this module returns carries
-// a value except resolveSecret, knownSecretValues and the reader
-// createVaultReader builds, so a listing, a refusal and a warning are all
-// safe to print, log or deliver.
+// a value except resolveSecret and knownSecretValues, so a listing, a
+// refusal and a warning are all safe to print, log or deliver.
 //
 // A set writes the value, reads it back and only then records it, so an
 // index row never claims a value the backend did not keep. A forget drops
@@ -80,9 +79,6 @@ export interface SecretStoreOptions {
   /** A scratch keychain file only tests pass, never the CLI. */
   keychainPath?: string;
 }
-
-/** A function that reads every stored value, so one drain pass can read the vault once. */
-export type VaultReader = (stateRoot: string, identity: string, options?: SecretStoreOptions) => Result<Map<string, string>>;
 
 /** The keychain program a host offers. */
 export interface KeychainProgram {
@@ -990,52 +986,4 @@ export function knownSecretValues(
     else if (read.kind === 'error') return unreadable(read.detail);
   }
   return { ok: true, value: values };
-}
-
-/** What one good read held, so the next call can tell whether the index changed since. */
-interface HeldVault {
-  stateRoot: string;
-  identity: string;
-  bytes: Buffer;
-  values: Map<string, string>;
-}
-
-/**
- * The bytes of one identity's index file, or null when it is missing or unreadable.
- *
- * A missing index is never held, because a store with no index holds no value
- * and the next call must read again rather than answer from a held map.
- */
-function indexBytes(stateRoot: string, identity: string): Buffer | null {
-  try {
-    return readFileSync(join(secretsFolderOf(stateRoot, identity), INDEX_FILE));
-  } catch {
-    return null;
-  }
-}
-
-/**
- * A reader that answers from the last good read while the index is unchanged,
- * so one drain pass reads the vault once.
- *
- * The index bytes are read before the values, so a value stored between the two
- * reads makes the bytes differ on the next call and the values are read again.
- * A failed read is returned as it is and clears what was held, and a missing
- * index is never held.
- */
-export function createVaultReader(read: VaultReader = knownSecretValues): VaultReader {
-  let held: HeldVault | null = null;
-  return (stateRoot, identity, options = {}) => {
-    const bytes = indexBytes(stateRoot, identity);
-    if (bytes !== null && held !== null && held.stateRoot === stateRoot && held.identity === identity && held.bytes.equals(bytes)) {
-      return { ok: true, value: new Map(held.values) };
-    }
-    const result = read(stateRoot, identity, options);
-    if (!result.ok) {
-      held = null;
-      return result;
-    }
-    held = bytes === null ? null : { stateRoot, identity, bytes, values: new Map(result.value) };
-    return result;
-  };
 }

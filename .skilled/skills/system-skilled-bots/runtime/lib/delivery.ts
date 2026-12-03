@@ -40,7 +40,6 @@ import type { Delivery } from './definition.js';
 import type { NeedsYouItem } from './needs-you.js';
 import type { Result } from './repo-config.js';
 import type { DeliveryEntry, DeliveryState, RunExit, RunRecord } from './run-record.js';
-import type { VaultReader } from './secrets.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES & CONSTANTS
@@ -118,8 +117,6 @@ export interface DeliverInput {
   env?: NodeJS.ProcessEnv;
   /** The checkout whose dotenv values a body must not hold. */
   checkoutRoot?: string | null;
-  /** The reader the vault is read through, so one drain pass reads it once. */
-  vault?: VaultReader;
 }
 
 /** What one delivery pass reports: the updated record and the number of senders it called. */
@@ -349,7 +346,7 @@ export function deliverRecord(input: DeliverInput): Result<DeliverOutcome> {
   // environment alone. The message's own literal is checked first, because
   // naming the key the message holds is the evidence an operator acts on.
   const leaked = postRunCausesOf(record).some((row) => row.cause === 'secret-in-output');
-  const allKnown = collectAllKnownSecrets(env, input.checkoutRoot ?? null, input.stateRoot, input.identity, input.vault);
+  const allKnown = collectAllKnownSecrets(env, input.checkoutRoot ?? null, input.stateRoot, input.identity);
   // The check always runs over the text form whatever a channel draws, so the
   // only label a chat can show is one the check saw, and a hit withholds the
   // whole prompt.

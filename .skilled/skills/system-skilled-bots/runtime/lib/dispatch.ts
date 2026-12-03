@@ -35,7 +35,6 @@ import type {
 } from '../../../system-deep-loop/runtime/lib/deep-loop/executor-config.js';
 import type { Result } from './repo-config.js';
 import type { FailureClass } from './run-record.js';
-import type { VaultReader } from './secrets.js';
 
 // ───────────────────────────────────────────────────────────────────
 // 1. TYPES & CONSTANTS
@@ -305,21 +304,14 @@ export function collectKnownSecrets(env: NodeJS.ProcessEnv, checkoutRoot: string
  * @param checkoutRoot - The repository checkout whose dotenv files are read.
  * @param stateRoot - The resolved user-level state root.
  * @param identity - The repository identity, or null when none resolved, which has no vault.
- * @param vault - The reader the vault is read through, so one drain pass reads it once.
  * @returns The merged map, or secret-store-unreadable.
  */
-export function collectAllKnownSecrets(
-  env: NodeJS.ProcessEnv,
-  checkoutRoot: string | null,
-  stateRoot: string,
-  identity: string | null,
-  vault: VaultReader = knownSecretValues,
-): Result<Map<string, string>> {
+export function collectAllKnownSecrets(env: NodeJS.ProcessEnv, checkoutRoot: string | null, stateRoot: string, identity: string | null): Result<Map<string, string>> {
   const known = collectKnownSecrets(env, checkoutRoot);
   if (identity === null) return { ok: true, value: known };
-  const read = vault(stateRoot, identity, { env });
-  if (!read.ok) return read;
-  for (const [key, value] of read.value) known.set(key, value);
+  const vault = knownSecretValues(stateRoot, identity, { env });
+  if (!vault.ok) return vault;
+  for (const [key, value] of vault.value) known.set(key, value);
   return { ok: true, value: known };
 }
 

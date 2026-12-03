@@ -26,7 +26,7 @@ Two records hold a closed key list: the needs-you item and the request record. [
 
 - **A refused item** is listed as unreadable. `bots inbox` prints `bots: read failed: item <id>` and keeps going. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:438-440] [SOURCE: .skilled/bin/bots.cjs:2789]
 - **A refused item holds a bot.** `holdForBot` holds the bot the damaged file still names in `botId`, and holds any bot when no `botId` can be read. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/needs-you.ts:492-507] So an answered or expired item still holds its bot after a revert, until the file reads again.
-- **A refused request** is quarantined as malformed and never run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:383-389]
+- **A refused request** is quarantined as malformed and never run. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts:380-386]
 - **The run record and every new state file** are not refused for an added key. A file an older runtime has no reader for is left alone.
 
 | Phase | Closed-list key it adds | What an older runtime does | Manual step a revert needs |
