@@ -30,6 +30,7 @@
 #   empty             the four read verbs print empty payloads
 #   warn              inbox prints its payload plus a did-not-read warning
 #   refresh-garbage   inbox --with prints "not json" instead of the document
+#   refresh-slow      only inbox --with sleeps two seconds, so a plain inbox read answers at once
 #   chat-empty        chat --transcript prints the empty transcript
 #   chat-refuse-REASON  chat --message exits 4 with "bots: REASON"
 #   chat-usage        chat --message exits 2 with an empty-message error
@@ -164,6 +165,11 @@ fi
 if [ "$SCENARIO" = "slow" ]; then
   sleep 2
   SCENARIO="ok"
+fi
+
+# Only the refresh call sleeps here, so a plain inbox read still answers at once.
+if [ "$SCENARIO" = "refresh-slow" ] && [ "$VERB" = "inbox" ] && [ -n "$WITH" ]; then
+  sleep 2
 fi
 
 # Only the run verb sleeps here, so every read and every other verb answers at once.

@@ -487,7 +487,9 @@ pub fn read(program: &Program, surface: Surface, cancel: &AtomicBool) -> Result<
 /// The surfaces are in the order inbox first, then the others, and the chat surface never
 /// appears because it is read for one bot. One child answers them all, so a refresh costs one
 /// process rather than one per surface. A child that fails, or a document that does not parse,
-/// gives every surface the same error, because none of them was answered.
+/// gives every surface the same error, because none of them was answered. A merged read that
+/// passes its deadline reads the inbox alone once, because a slow part must not keep needs-you
+/// items off the inbox.
 pub fn read_refresh(
     program: &Program,
     surfaces: &[Surface],
@@ -525,13 +527,28 @@ pub fn read_refresh(
     };
 
     match output.stop {
-        Stop::Timeout => failed(ReadError {
-            kind: FailKind::Timeout,
-            line: format!(
-                "bots-ui: inbox timed out after {}s",
-                program.read_timeout.as_secs()
-            ),
-        }),
+        Stop::Timeout => {
+            let error = ReadError {
+                kind: FailKind::Timeout,
+                line: format!(
+                    "bots-ui: inbox timed out after {}s",
+                    program.read_timeout.as_secs()
+                ),
+            };
+            // A slow part must not keep needs-you items off the inbox, so the inbox is read
+            // alone once when the merged read times out.
+            surfaces
+                .iter()
+                .map(|surface| {
+                    let outcome = if *surface == Surface::Inbox {
+                        read(program, Surface::Inbox, cancel)
+                    } else {
+                        Err(error.clone())
+                    };
+                    (*surface, outcome)
+                })
+                .collect()
+        }
         Stop::Cancel => failed(ReadError {
             kind: FailKind::Cancelled,
             line: "bots-ui: inbox stopped at quit".to_string(),
@@ -1447,7 +1464,7 @@ mod tests {
         );
     }
 
-    /// A refresh that passes the read deadline fails every surface, because its one child was killed.
+    /// A refresh that passes the read deadline fails every surface when the inbox read alone also passes it.
     #[test]
     fn pf_06_refresh_timeout_fails_every_surface() {
         let dir = test_dir("pf-06-refresh-timeout-fails-every-surface");
@@ -1464,7 +1481,44 @@ mod tests {
             assert_eq!(error.kind, FailKind::Timeout);
             assert_eq!(error.line, "bots-ui: inbox timed out after 1s");
         }
-        assert!(elapsed < Duration::from_millis(1900), "{elapsed:?}");
+        assert!(elapsed < Duration::from_millis(2900), "{elapsed:?}");
+    }
+
+    /// A refresh that times out still reads the inbox alone, so needs-you items still reach it.
+    #[test]
+    fn pf_06_refresh_timeout_still_reads_the_inbox() {
+        let dir = test_dir("pf-06-refresh-timeout-still-reads-the-inbox");
+        let log = dir.join("calls.log");
+        let mut program = test_program(&log, "refresh-slow");
+        program.read_timeout = Duration::from_secs(1);
+        let cancel = AtomicBool::new(false);
+        let surfaces = [Surface::Inbox, Surface::Activity, Surface::Status];
+        let reads = read_refresh(&program, &surfaces, &cancel);
+        assert_eq!(reads.len(), 3);
+        let answered: Vec<Surface> = reads.iter().map(|(surface, _)| *surface).collect();
+        assert_eq!(
+            answered,
+            vec![Surface::Inbox, Surface::Activity, Surface::Status]
+        );
+        let inbox = reads[0].1.as_ref().expect("the inbox answers at once");
+        match &inbox.payload {
+            Payload::Inbox(items) => assert_eq!(items.len(), 3),
+            payload => panic!("expected an inbox payload, got {payload:?}"),
+        }
+        for (_, outcome) in &reads[1..] {
+            let error = outcome.as_ref().expect_err("the slow part fails");
+            assert_eq!(error.kind, FailKind::Timeout);
+            assert_eq!(error.line, "bots-ui: inbox timed out after 1s");
+        }
+        let calls = std::fs::read_to_string(&log).expect("the fixture logs its calls");
+        let lines: Vec<&str> = calls.lines().collect();
+        assert_eq!(lines.len(), 2, "{calls}");
+        assert!(
+            lines[0].starts_with("inbox --json --with activity,status"),
+            "{calls}"
+        );
+        assert!(lines[1].starts_with("inbox --json"), "{calls}");
+        assert!(!lines[1].contains("--with"), "{calls}");
     }
 
     #[test]
