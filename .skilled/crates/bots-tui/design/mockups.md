@@ -47,30 +47,29 @@ Trailing blanks are trimmed in this document. Each frame is exactly 24, 40 or 7 
 | 1 | Shell, Activity tab, rows | Header, tab bar, activity, banner, footer | The seven groups in order, one glyph per group, the detail column at 120. The list is 17 lines against a 15-line page at 80x24, so that frame shows the first 15 and the two Recurring rows sit one page-step below. The 120x40 frame shows all 17 |
 | 2 | Shell, Inbox tab, open and expired items | Header, tab bar, inbox, banner, footer | An open item and an expired item side by side, the expired row with no glyph, `Enter open` in the footer |
 | 3 | Shell, Routines tab, rows | Header, tab bar, routines, banner, footer | The four-part sentence on two lines, the state line under it |
-| 4 | Shell, Chat tab, placeholder | Header, tab bar, chat | One line naming phase 010, no state |
-| 5 | Activity, loading | Activity | The first read, before any row exists |
-| 6 | Activity, empty | Activity, detail column | The empty message, and the detail column with no selection |
-| 7 | Activity, stale with the rows kept | Header, activity, status row | The pane title's `stale 2m`, the kept rows, the stderr line |
-| 8 | Activity, error with no rows | Header, activity, status row | The stderr line in the body, no rows |
-| 9 | Inbox, loading | Inbox | The first read of the inbox, before any item exists |
-| 10 | Inbox, empty, banner hidden | Inbox, banner | A blank banner row, so the body does not move when an item arrives |
-| 11 | Inbox, stale with the rows kept | Header, inbox, status row | The kept items, the pane title's `stale 2m`, the stderr line |
-| 12 | Inbox, error with no rows | Header, inbox, status row | The stderr line in the body, no items |
-| 13 | Routines, loading | Routines | The first read of the routines, before any routine exists |
-| 14 | Routines, empty | Routines | The empty message that says what a routine is |
-| 15 | Routines, stale with the rows kept | Header, routines, status row | The kept routines, the pane title's `stale 2m`, the stderr line |
-| 16 | Routines, error with no rows | Header, routines, status row | The stderr line in the body, no routines |
-| 17 | Header, status failed, rows kept | Header, activity, status row | `status failed` in the header, the rows kept, the stderr line |
-| 18 | Decision overlay, idle | Decision overlay, footer | The no-options shape: `t`, `n`, `y`, `Esc`, and no grant line |
-| 19 | Decision overlay, typing | Decision overlay, footer | The typed answer, the shortcuts paused, `Enter` and `Bksp` |
-| 20 | Decision overlay, sending | Decision overlay, footer | The in-flight lock: every answer key dimmed, `sending…` in the panel |
-| 21 | Decision overlay, refused | Decision overlay, status row | The refusal line, the keys unlocked |
-| 22 | Decision overlay, gone | Decision overlay, footer | The item closed under the overlay, every key but `Esc` and `Ctrl+C` disabled |
-| 23 | Decision overlay, grant present | Decision overlay, footer | The grant kind and rung drawn because the item carries them |
-| 24 | Choice overlay, numbered options | Choice overlay, footer | `1` to `9` pick, `n` denies, no `y` |
-| 25 | Palette and help, filtered | Palette | The filter line, the commands it matches, the menu keys |
-| 26 | Too-small screen, below 24 columns or 8 rows | Too-small screen | The one message drawn below 24 columns or 8 rows |
-| 27 | Inbox, answered row | Header, tab bar, inbox, banner, footer | The answered row's outcome word in place of its state word and no `!` mark, kept until the next successful inbox read. The row is not counted as open, so the pane title and the banner count one open item |
+| 4 | Activity, loading | Activity | The first read, before any row exists |
+| 5 | Activity, empty | Activity, detail column | The empty message, and the detail column with no selection |
+| 6 | Activity, stale with the rows kept | Header, activity, status row | The pane title's `stale 2m`, the kept rows, the stderr line |
+| 7 | Activity, error with no rows | Header, activity, status row | The stderr line in the body, no rows |
+| 8 | Inbox, loading | Inbox | The first read of the inbox, before any item exists |
+| 9 | Inbox, empty, banner hidden | Inbox, banner | A blank banner row, so the body does not move when an item arrives |
+| 10 | Inbox, stale with the rows kept | Header, inbox, status row | The kept items, the pane title's `stale 2m`, the stderr line |
+| 11 | Inbox, error with no rows | Header, inbox, status row | The stderr line in the body, no items |
+| 12 | Routines, loading | Routines | The first read of the routines, before any routine exists |
+| 13 | Routines, empty | Routines | The empty message that says what a routine is |
+| 14 | Routines, stale with the rows kept | Header, routines, status row | The kept routines, the pane title's `stale 2m`, the stderr line |
+| 15 | Routines, error with no rows | Header, routines, status row | The stderr line in the body, no routines |
+| 16 | Header, status failed, rows kept | Header, activity, status row | `status failed` in the header, the rows kept, the stderr line |
+| 17 | Decision overlay, idle | Decision overlay, footer | The no-options shape: `t`, `n`, `y`, `Esc`, and no grant line |
+| 18 | Decision overlay, typing | Decision overlay, footer | The typed answer, the shortcuts paused, `Enter` and `Bksp` |
+| 19 | Decision overlay, sending | Decision overlay, footer | The in-flight lock: every answer key dimmed, `sending…` in the panel |
+| 20 | Decision overlay, refused | Decision overlay, status row | The refusal line, the keys unlocked |
+| 21 | Decision overlay, gone | Decision overlay, footer | The item closed under the overlay, every key but `Esc` and `Ctrl+C` disabled |
+| 22 | Decision overlay, grant present | Decision overlay, footer | The grant kind and rung drawn because the item carries them |
+| 23 | Choice overlay, numbered options | Choice overlay, footer | `1` to `9` pick, `n` denies, no `y` |
+| 24 | Palette and help, filtered | Palette | The filter line, the commands it matches, the menu keys |
+| 25 | Too-small screen, below 24 columns or 8 rows | Too-small screen | The one message drawn below 24 columns or 8 rows |
+| 26 | Inbox, answered row | Header, tab bar, inbox, banner, footer | The answered row's outcome word in place of its state word and no `!` mark, kept until the next successful inbox read. The row is not counted as open, so the pane title and the banner count one open item |
 
 ---
 
@@ -306,82 +305,6 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
-```
-
-### Shell, Chat tab, placeholder
-
-**80x24**
-
-```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
-Chat
-
-  The chat pane lands with phase 010 (`bots chat <id>`).
-  This tab holds no state until then.
-
-
-
-
-
-
-
-
-
-
-
-
-
-● 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
-```
-
-**120x40**
-
-```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-Chat                                                                    │
-                                                                        │
-  The chat pane lands with phase 010 (`bots chat <id>`).                │
-  This tab holds no state until then.                                   │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-● 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, loading
@@ -1301,75 +1224,75 @@ Alt+1..4 tabs · [ ] cycle
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago                                      status failed
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
-Activity · 7 groups · 10 rows
-
-Needs you
-❯ ● hello            needs_you   2m ago
-  ● digest           needs_you   9m ago
-Working
-  ◑ nightly-report   working     now
-Scheduled
-  ◌ digest           scheduled   in 3h
-  ◌ nightly-report   scheduled   in 5h
-Done
-  ✓ hello            done        12m ago
-Stopped
-  ⊘ archive          stopped     1h ago
-Failed
-  ✗ nightly-report   failed      4m ago
-Recurring
-● 2 pending approvals · Alt+2 → inbox
-bots: status --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat            status failed
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
+ 2 need you · 1 working · 1 failed
+ Needs you 2
+ ❯ ● hello                                                               2m ago
+     Ship the release?
+   ● digest                                                              9m ago
+     Which channel?
+ Working 1
+   ◑ nightly-report                                                         now
+ Scheduled 2
+   ◌ digest                                                               in 3h
+   ◌ nightly-report                                                       in 4h
+ Done 1
+   ✓ hello                                                              12m ago
+ Stopped 1
+   ⊘ archive                                                             1h ago
+ Failed 1
+   ✗ nightly-report                                                      4m ago
+ Recurring 2
+   ↻ digest                                                            every 6h
+ ✗ bots: status --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago                                                                              status failed
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity · 7 groups · 10 rows                                           
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                    status failed
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 working · 1 failed                             [H]  hello  ● 1 needs you
 
-Needs you                                                               │Detail
-❯ ● hello            needs_you   2m ago                                 │
-  ● digest           needs_you   9m ago                                 │bot       hello
-Working                                                                 │identity  skilled-scratch/hello
-  ◑ nightly-report   working     now                                    │state     needs_you
-Scheduled                                                               │at        2026-11-25T21:12:04Z
-  ◌ digest           scheduled   in 3h                                  │actor     ada
-  ◌ nightly-report   scheduled   in 5h                                  │runId     20261125T211204Z-7c1e9a40
-Done                                                                    │
-  ✓ hello            done        12m ago                                │
-Stopped                                                                 │
-  ⊘ archive          stopped     1h ago                                 │
-Failed                                                                  │
-  ✗ nightly-report   failed      4m ago                                 │
-Recurring                                                               │
-  ↻ digest           recurring   every 6h                               │
-  ↻ nightly-report   recurring   daily 02:00                            │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-                                                                        │
-● 2 pending approvals · Alt+2 → inbox
-bots: status --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Needs you 2                                                   Ship the release?
+ ❯ ● hello                                            2m ago   Wants your approval · Alt+2 → inbox
+     Ship the release?
+   ● digest                                           9m ago   asked 2m ago · 21:12
+     Which channel?                                            by ada
+
+ Working 1                                                     Activity 1
+   ◑ nightly-report                                      now     ✓ Done · 12m ago
+
+ Scheduled 2
+   ◌ digest                                            in 3h
+   ◌ nightly-report                                    in 4h
+
+ Done 1
+   ✓ hello                                           12m ago
+
+ Stopped 1
+   ⊘ archive                                          1h ago
+
+ Failed 1
+   ✗ nightly-report                                   4m ago
+
+ Recurring 2
+   ↻ digest                                         every 6h
+   ↻ nightly-report                              daily 02:00
+
+
+
+
+
+
+
+
+ ✗ bots: status --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Decision overlay, idle
@@ -1406,34 +1329,22 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                                        [H]  hello  Wants your approval
 
+ Permission needed 1                                           Ship the release?
+   ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago
+     digest                                                    Enter answers it.
 
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
 
-
-
-
-
-
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
-          │ hello · open · 2m ago                                                                            │
-          │                                                                                                  │
-          │ Ship the release?                                                                                │
-          │                                                                                                  │
-          │   1. Approve once                                                                                │
-          │   2. Deny                                                                                        │
-          │   3. Type an answer…                                                                             │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │ status   ready                                                                                   │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -1443,9 +1354,21 @@ bots · 4 bots · index 12s ago
 
 
 
-1 working · read 0s ago
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
+
+ Ship the release?
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ 1 working · read 0s ago
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, typing
@@ -1482,9 +1405,22 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                                        [H]  hello  Wants your approval
+
+ Permission needed 1                                           Ship the release?
+   ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago
+     digest                                                    Enter answers it.
+
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
+
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -1493,35 +1429,22 @@ bots · 4 bots · index 12s ago
 
 
 
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
-          │ hello · open · 2m ago                                                                            │
-          │                                                                                                  │
-          │ Ship the release?                                                                                │
-          │                                                                                                  │
-          │   1. Approve once                                                                                │
-          │   2. Deny                                                                                        │
-          │   3. Type an answer…                                                                             │
-          │                                                                                                  │
-          │ answer   > ship it after the freeze                                                              │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │ status   typing · single-key shortcuts paused                                                    │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
 
+ Ship the release?
 
+   1. Approve once
+   2. Deny
+   3. Type an answer…
 
+ typing · single-key shortcuts paused
 
+ > ship it after the freeze
 
-
-
-
-
-1 working · read 0s ago
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ 1 working · read 0s ago
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, sending
@@ -1558,34 +1481,22 @@ type answer · Enter send · Bksp delete · Esc close
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                                        [H]  hello  Wants your approval
 
+ Permission needed 1                                           Ship the release?
+   ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago
+     digest                                                    Enter answers it.
 
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
 
-
-
-
-
-
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
-          │ hello · open · 2m ago                                                                            │
-          │                                                                                                  │
-          │ Ship the release?                                                                                │
-          │                                                                                                  │
-          │   1. Approve once                                                                                │
-          │   2. Deny                                                                                        │
-          │   3. Type an answer…                                                                             │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │ status   sending…  keys locked                                                                   │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -1595,9 +1506,21 @@ bots · 4 bots · index 12s ago
 
 
 
-1 working · read 0s ago
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
+
+ Ship the release?
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ sending…  keys locked
+
+ 1 working · read 0s ago
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, refused
@@ -1605,9 +1528,9 @@ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+ 2 need you · 1 expired
  Permission needed 1
    ● Ship the release?                                                   2m ago
      hello
@@ -1626,42 +1549,30 @@ bots · 4 bots · index 12s ago
    3. Type an answer…
 
  bots: answer-not-approver
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                                        [H]  hello  Wants your approval
 
+ Permission needed 1                                           Ship the release?
+   ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago
+     digest                                                    Enter answers it.
 
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
 
-
-
-
-
-
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
-          │ hello · open · 2m ago                                                                            │
-          │                                                                                                  │
-          │ Ship the release?                                                                                │
-          │                                                                                                  │
-          │   1. Approve once                                                                                │
-          │   2. Deny                                                                                        │
-          │   3. Type an answer…                                                                             │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │ status   bots: answer-not-approver                                                               │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -1671,9 +1582,21 @@ bots · 4 bots · index 12s ago
 
 
 
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
+
+ Ship the release?
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ bots: answer-not-approver
+
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, gone
@@ -1710,34 +1633,22 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                                        [H]  hello  Wants your approval
 
+ Permission needed 1                                           Ship the release?
+   ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago
+     digest                                                    Enter answers it.
 
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
 
-
-
-
-
-
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
-          │ hello · open · 2m ago                                                                            │
-          │                                                                                                  │
-          │ Ship the release?                                                                                │
-          │                                                                                                  │
-          │ options  none                                                                                    │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │ status   This item is no longer open. Esc closes.                                                │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -1747,9 +1658,21 @@ bots · 4 bots · index 12s ago
 
 
 
-1 working · read 0s ago
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
+
+ Ship the release?
+
+ none
+
+ This item is no longer open. Esc closes.
+
+ ✗ bots: item-answered-differently
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Decision overlay, grant present
@@ -1757,63 +1680,51 @@ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │ hello · open · 2m ago                                                      │
- │                                                                            │
- │ Ship the release?                                                          │
- │                                                                            │
- │   1. Approve once                                                          │
- │   2. Deny                                                                  │
- │   3. Type an answer…                                                       │
- │                                                                            │
- │ grant    kind send · rung kind                                             │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   ready                                                             │
- └────────────────────────────────────────────────────────────────────────────┘
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+ 2 need you · 1 expired
+ Permission needed 1
+   ● Ship the release?                                                   2m ago
+     hello
+ Waiting for you 1
+   ● Which channel?                                                      9m ago
+     digest
 
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ Ship the release?
+
+   1. Approve once
+   2. Approve and stop asking for send from hello until 22:14
+   3. Deny
+   4. Type an answer…
+
+ send · asks because of its kind
+ 1 working · read 0s ago
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                                        [H]  hello  Wants your approval
 
+ Permission needed 1                                           Ship the release?
+   ● Ship the release?                                2m ago
+     hello                                                     asked 2m ago · 21:12
+ Waiting for you 1                                             expires in 23h · 26 Nov 21:12
+   ● Which channel?                                   9m ago   send · asks because of its kind
+     digest
+                                                               Enter answers it.
+ Expired 1
+     Delete the old runs?                             1d ago
+     archive
 
-
-
-
-
-
-
-          ┌ Approval ────────────────────────────────────────────────────────────────────────────────────────┐
-          │ hello · open · 2m ago                                                                            │
-          │                                                                                                  │
-          │ Ship the release?                                                                                │
-          │                                                                                                  │
-          │   1. Approve once                                                                                │
-          │   2. Deny                                                                                        │
-          │   3. Type an answer…                                                                             │
-          │                                                                                                  │
-          │ grant    kind send · rung kind                                                                   │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │ status   ready                                                                                   │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -1823,9 +1734,21 @@ bots · 4 bots · index 12s ago
 
 
 
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ Ship the release?
+
+   1. Approve once
+   2. Approve and stop asking for send from hello until 22:14
+   3. Deny
+   4. Type an answer…
+
+ send · asks because of its kind
+
+ 1 working · read 0s ago
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Choice overlay, numbered options
@@ -1862,34 +1785,22 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+ 2 need you · 1 expired                                        [D]  digest  Waiting for your answer
 
+ Permission needed 1                                           Which channel?
+   ● Ship the release?                                2m ago     1. email
+     hello                                                       2. chat
+ Waiting for you 1
+   ● Which channel?                                   9m ago   asked 9m ago · 21:05
+     digest                                                    expires in 23h · 26 Nov 21:05
 
+ Expired 1                                                     Enter answers it.
+     Delete the old runs?                             1d ago
+     archive
 
-
-
-
-
-
-          ┌ Question ────────────────────────────────────────────────────────────────────────────────────────┐
-          │ digest · open · 9m ago                                                                           │
-          │                                                                                                  │
-          │ Which channel?                                                                                   │
-          │                                                                                                  │
-          │   1. email                                                                                       │
-          │   2. chat                                                                                        │
-          │   3. Deny                                                                                        │
-          │   4. Type an answer…                                                                             │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │ status   ready                                                                                   │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -1899,9 +1810,21 @@ bots · 4 bots · index 12s ago
 
 
 
-1 working · read 0s ago
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Question  digest · 9m ago
+
+ Which channel?
+
+   1. email
+   2. chat
+   3. Deny
+   4. Type an answer…
+
+ 1 working · read 0s ago
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 ### Palette and help, filtered
@@ -2083,8 +2006,8 @@ Too small · Ctrl+D exit
 | A 2,000-row list | The frame shows 15 list lines at 80x24 and 31 at 120x40. The list scrolls, and the selection stays visible. The frame is the window, not the list. |
 | The too-small screen at 20 columns | The message is drawn truncated to the frame width, so at 20 columns it reads `Too small · Ctrl+D e`. It fits whole from 23 columns up. |
 | The overlay over a scrolled list | The panel clears its own area, so the rows behind it are not drawn. The header, the tabs and the footer stay visible, which is how the operator keeps their place. |
-| A grant the item does not carry | The overlay and the detail column draw a grant's kind and rung only when the item carries them. Frame 18's item carries none, so no grant line is drawn. Frame 23's item carries one, so the line is. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-001] |
-| The detail column's grant lines | Frame 2's item carries no grant, so the detail column draws none. When an item carries one, the detail column draws the same grant line frame 23 draws in the overlay. |
+| A grant the item does not carry | The overlay and the detail column draw a grant's kind and rung only when the item carries them. Frame 17's item carries none, so no grant line is drawn. Frame 22's item carries one, so the line is. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-001] |
+| The detail column's grant lines | Frame 2's item carries no grant, so the detail column draws none. When an item carries one, the detail column draws the same grant line frame 22 draws in the overlay. |
 
 ---
 
@@ -2096,7 +2019,7 @@ The frames above are drawn from the payload shapes and the reference sources, no
 |-----------|---------------|------------------------------|
 | `context/screenshots/openmaus-approval-card.png` | A question card with lettered choices and a free-text field | The choice overlay's order: the question, then the numbered options |
 | `context/screenshots/openmaus-moca-282-expired-card-ios.jpg` | A schedule proposal card after it expired: still visible, no longer answerable | The expired inbox row: the word `expired`, dimmed, its keys disabled |
-| `context/screenshots/openmaus-tasks-routines.png` | The empty Tasks and routines page: a one-line definition of a routine, a calendar toolbar and one empty message with one action | The Routines empty frame (frame 14): say what a routine is in one line |
+| `context/screenshots/openmaus-tasks-routines.png` | The empty Tasks and routines page: a one-line definition of a routine, a calendar toolbar and one empty message with one action | The Routines empty frame (frame 13): say what a routine is in one line |
 | `context/screenshots/rakazo-routines.png` | One routine's detail panel whose trigger reads as a schedule sentence | The trigger summary's order, schedules first |
 | `context/screenshots/openhuman-demo/` | 28 captures of openhuman's own TUI, 8 at 80x24 and 20 at 120x40, each as a `.txt` and an `.ansi` | The frame grammar: the header, the tab bar, the rule, the body, the footer, and the minimum-size screen |
 
@@ -2134,6 +2057,5 @@ Every pointer below resolves in a checkout that has the gitignored `specs/system
 | The activity row shape the pane draws | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-002] |
 | The routine row shape the pane draws | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/002-routine-layer/spec.md, REQ-007] |
 | The inbox item shape, and the grant the overlay shows | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/001-activity-and-actor/spec.md, REQ-003] [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/006-approval-grants/spec.md, REQ-001] |
-| The chat verb the placeholder names | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/010-conversations/002-conversation-runtime-and-chat-verb/spec.md, REQ-001] |
 | The banner's key, corrected from `Ctrl+P` | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:250] |
 | The three glyphs this phase adds | [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/spec.md:249] |

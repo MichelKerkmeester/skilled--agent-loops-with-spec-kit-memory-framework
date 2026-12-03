@@ -41,8 +41,8 @@ use bots_tui::state::{
 };
 use bots_tui::Options;
 use support::{
-    answer_line, answers, draw, draw_at, flow, inject_inbox, line_row, open, phase, press,
-    rows_without, DIGEST, HELLO, SETTLE,
+    answer_line, answers, assert_frame, assert_frame_at, draw, draw_at, draw_wide, flow,
+    inject_inbox, line_row, open, phase, press, rows_without, DIGEST, HELLO, SETTLE,
 };
 use unicode_width::UnicodeWidthStr;
 
@@ -462,6 +462,14 @@ fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
             drawn[approve + 3].trim_end(),
             "   4. Type an answer…",
             "the typed row does not end the list: {drawn:#?}"
+        );
+        assert_frame("Decision overlay, grant present", &drawn, &[]);
+        assert_frame_at(
+            "Decision overlay, grant present",
+            120,
+            40,
+            &draw_wide(app),
+            &[],
         );
 
         assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");

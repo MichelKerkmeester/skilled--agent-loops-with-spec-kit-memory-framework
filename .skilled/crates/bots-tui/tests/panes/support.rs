@@ -271,6 +271,14 @@ pub fn frame_state(heading: &str, cols: u16, rows: u16) -> State {
             fail(&mut state, Surface::Routines);
             state
         }
+        "Header, status failed, rows kept" => {
+            // The rows stay when the status read fails, so the header says so over a whole list.
+            let mut state = base(cols, rows, Tab::Activity);
+            land(&mut state, Payload::Inbox(inbox_fixture()));
+            land(&mut state, Payload::Activity(activity_fixture()));
+            fail(&mut state, Surface::Status);
+            state
+        }
         "Inbox, answered row" => {
             let mut state = base(cols, rows, Tab::Inbox);
             land(&mut state, Payload::Inbox(inbox_fixture()));

@@ -42,13 +42,8 @@ fn refusal_shows_stderr_and_keeps_item() {
                 draw(app)[21].trim_end(),
                 " \u{2717} bots: answer-not-approver"
             );
-            // The design's refused frame still draws the chrome the redesign replaced, so the
-            // comparison covers the panel it settles.
-            assert_frame(
-                "Decision overlay, refused",
-                &draw(app),
-                &[0, 1, 2, 21, 22, 23],
-            );
+            assert_frame("Decision overlay, refused", &draw(app), &[]);
+            assert_frame_at("Decision overlay, refused", 120, 40, &draw_wide(app), &[]);
             assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "approve")]);
         },
     );
@@ -102,6 +97,8 @@ fn gone_class_refusal_moves_to_gone() {
             let mut skip = above_panel(&drawn);
             skip.push(21);
             assert_frame("Decision overlay, gone", &drawn, &skip);
+            // Only this case compares the wide frame, so the list behind the panel is part of it.
+            assert_frame_at("Decision overlay, gone", 120, 40, &draw_wide(app), &[]);
 
             for key in [
                 Key::Char('y'),

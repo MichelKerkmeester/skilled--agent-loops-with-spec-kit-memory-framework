@@ -20,6 +20,7 @@ fn second_press_writes_nothing() {
             .expect("the overlay is open")
             .phase = Phase::Sending;
         assert_frame("Decision overlay, sending", &draw(app), &[]);
+        assert_frame_at("Decision overlay, sending", 120, 40, &draw_wide(app), &[]);
 
         for key in [
             Key::Char('y'),

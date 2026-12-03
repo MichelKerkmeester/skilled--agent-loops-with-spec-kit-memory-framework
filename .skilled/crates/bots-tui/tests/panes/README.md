@@ -66,7 +66,7 @@ The six `vr_` tests in `wide.rs` prove, one line each:
 
 The frames come from `../../design/mockups.md`, loaded through `../common/frames.rs`. `load_frame` finds a frame by its `### <heading>` line and its `**<cols>x<rows>**` size line, checks the block holds exactly that many rows and that no line is wider than the column count and pads every line to the full width. `expected_frame` then applies the `CORRECTIONS` rows for that heading and size before the comparison.
 
-The headings this target compares are the fifteen shell and state frames and the filtered command menu from the `frames!` table in `snapshot.rs`, and the answered inbox row `inbox.rs` compares through `assert_body`. `support.rs` lists the fifteen frames and the answered row in `PANE_FRAMES`, and the `golden` target adds the palette frame to those sixteen. `chat-mockups.md` is not read here, because `chat.rs` checks the drawn text rather than a whole frame.
+The headings this target compares are the sixteen shell and state frames and the filtered command menu from the `frames!` table in `snapshot.rs`, and the answered inbox row `inbox.rs` compares through `assert_body`. `support.rs` lists the fifteen frames and the answered row in `PANE_FRAMES`, and the `golden` target adds the palette frame to those sixteen. `chat-mockups.md` is not read here, because `chat.rs` checks the drawn text rather than a whole frame.
 
 ---
 
