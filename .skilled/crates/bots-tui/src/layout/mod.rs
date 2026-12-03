@@ -8,5 +8,7 @@
 pub mod frame;
 /// The answer panel's lines, rows, mark and view.
 pub mod overlay;
+/// The palette's rectangle, its window and the confirm line fit, shared by help.
+pub mod palette;
 /// The list and detail geometry of a pane.
 pub mod pane;
