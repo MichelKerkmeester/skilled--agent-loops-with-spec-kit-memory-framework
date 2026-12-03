@@ -242,6 +242,8 @@ fn shots() -> Vec<(u16, u16, Mode)> {
         (24, 8, Mode::Color),
         (80, 24, Mode::Mono),
         (80, 24, Mode::Ascii),
+        (120, 40, Mode::Mono),
+        (120, 40, Mode::Ascii),
     ]
 }
 
