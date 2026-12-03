@@ -35,6 +35,11 @@ pub enum Job {
         /// The generation the read is issued at.
         generation: u64,
     },
+    /// One call that reads several surfaces, each with the generation it was issued at.
+    FetchRefresh {
+        /// The surfaces to read, in the order the call names them.
+        reads: Vec<(Surface, u64)>,
+    },
     /// One read of a named conversation.
     FetchConversation {
         /// The bot the conversation belongs to.
@@ -138,6 +143,9 @@ impl Worker {
                 surface: *surface,
                 bot: bot.clone(),
                 generation: *generation,
+            },
+            Effect::FetchRefresh { reads } => Job::FetchRefresh {
+                reads: reads.clone(),
             },
             Effect::Answer { id, text, scope } => Job::Answer {
                 id: id.clone(),
@@ -256,6 +264,17 @@ fn run_job(program: &Program, tx: &Sender<Msg>, shutting_down: &Arc<AtomicBool>,
                 outcome,
             });
         }
+        Job::FetchRefresh { reads } => {
+            let surfaces: Vec<Surface> = reads.iter().map(|(surface, _)| *surface).collect();
+            let answered = cli::read_refresh(program, &surfaces, shutting_down.as_ref());
+            for ((surface, generation), (_, outcome)) in reads.iter().zip(answered) {
+                let _ = tx.send(Msg::Fetched {
+                    surface: *surface,
+                    generation: *generation,
+                    outcome,
+                });
+            }
+        }
         Job::Answer { id, text, scope } => {
             let outcome = cli::answer(program, &id, &text, scope, shutting_down.as_ref());
             let _ = tx.send(Msg::Answered {
@@ -342,7 +361,10 @@ fn abandon(program: &Program, queue: VecDeque<Job>) {
             Job::Verb { verb, bot } => {
                 let _ = cli::send_verb_detached(program, verb, &bot);
             }
-            Job::Fetch { .. } | Job::FetchConversation { .. } | Job::Conversations { .. } => {}
+            Job::Fetch { .. }
+            | Job::FetchRefresh { .. }
+            | Job::FetchConversation { .. }
+            | Job::Conversations { .. } => {}
         }
     }
 }

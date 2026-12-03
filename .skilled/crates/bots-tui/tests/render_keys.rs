@@ -1293,19 +1293,18 @@ fn ui_23_the_palette_blanks_the_body_beside_it() {
 /// Refreshing reads the visible tab now instead of waiting for the next poll.
 #[test]
 fn io_25_refresh_reads_the_visible_tab_now() {
+    let reads = |effects: &[Effect], wanted: Surface| {
+        effects.iter().any(|effect| match effect {
+            Effect::Fetch { surface, .. } => *surface == wanted,
+            Effect::FetchRefresh { reads } => reads.iter().any(|(surface, _)| *surface == wanted),
+            _ => false,
+        })
+    };
+
     let mut state = shell(80, 24);
     state.next_poll_at = state.now + 60_000;
     let effects = press(&mut state, Key::Char('r'));
-    assert!(
-        effects.iter().any(|effect| matches!(
-            effect,
-            Effect::Fetch {
-                surface: Surface::Activity,
-                ..
-            }
-        )),
-        "{effects:?}"
-    );
+    assert!(reads(&effects, Surface::Activity), "{effects:?}");
 
     let mut inbox = State {
         active_tab: Tab::Inbox,
@@ -1313,16 +1312,7 @@ fn io_25_refresh_reads_the_visible_tab_now() {
     };
     inbox.next_poll_at = inbox.now + 60_000;
     let effects = press(&mut inbox, Key::Char('r'));
-    assert!(
-        effects.iter().any(|effect| matches!(
-            effect,
-            Effect::Fetch {
-                surface: Surface::Inbox,
-                ..
-            }
-        )),
-        "{effects:?}"
-    );
+    assert!(reads(&effects, Surface::Inbox), "{effects:?}");
 }
 
 /// Enter on a needs-you activity row opens that bot's inbox item.

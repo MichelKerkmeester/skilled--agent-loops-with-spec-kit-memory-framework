@@ -56,7 +56,7 @@ runtime/
 ├── package.json         # @skilled-bots/runtime manifest and scripts
 ├── package-lock.json
 ├── tsconfig.json        # Strict compile of lib/ and tests/
-└── vitest.config.ts     # Collects the .vitest.ts files under tests/
+└── vitest.config.ts     # Two projects, light and process, split by whether a file starts a process
 ```
 
 The `node_modules/` folder is the installed dependency root and is not part of the source surface.
@@ -69,7 +69,7 @@ The `node_modules/` folder is the installed dependency root and is not part of t
 |---|---|
 | `package.json` | Declares the dependency root and two scripts: `typecheck` runs the system-spec-kit `tsc` with `--noEmit`, and `test` runs `vitest run --no-coverage`. |
 | `tsconfig.json` | Strict ES2022 settings over every TypeScript file in `lib/` and `tests/`. Type roots come from the system-spec-kit dependency root. |
-| `vitest.config.ts` | Node environment, a 30 second test timeout and an include pattern that collects only the .vitest.ts files under `tests/`. |
+| `vitest.config.ts` | Node environment and a 30 second test timeout, inherited by two projects. `light` holds the files that start no process and runs first with 8 workers. `process` holds every other suite file and runs after it with 6. Whether a file starts a process decides the split. |
 | `package-lock.json` | Locks the dependency tree for reproducible installs. |
 
 <!-- readme-check

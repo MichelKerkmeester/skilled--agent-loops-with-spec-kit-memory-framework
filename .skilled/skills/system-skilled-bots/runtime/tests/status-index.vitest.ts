@@ -22,6 +22,7 @@ import { applyRetention, identityRowCount, indexRunRecord, openIndex, readIndex,
 import { statusCheckout, statusWorld, writeRecord, writeStatusItem } from './status-support.js';
 import { cleanupTemp, tempDir } from './support.js';
 
+import type { BotStatusRow, StatusReport } from '../lib/status.js';
 import type { IndexSnapshot, RunSummary } from '../lib/status-index.js';
 
 afterEach(cleanupTemp);
@@ -529,5 +530,61 @@ describe('IO-34 the rows an identity shows are counted', () => {
     } finally {
       opened.value.close();
     }
+  });
+});
+
+/** The report without its two build times, which differ between two builds. */
+function withoutReportTimes(report: StatusReport): Omit<StatusReport, 'builtAt' | 'updatedAt'> {
+  const { builtAt: _builtAt, updatedAt: _updatedAt, ...rest } = report;
+  return rest;
+}
+
+describe('PF-07 the status read names the newest run of each bot', () => {
+  it('names the newest run of each bot by dispatch time, keeps every run and reads the same after a rebuild', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, IDENTITY);
+
+    // Forty records over two bots, each taking a time from a scrambled walk of the hour, so the write
+    // order is neither the dispatch order nor its reverse.
+    const written: Array<{ botId: string; runId: string; dispatchedAt: string }> = [];
+    for (let n = 1; n <= 40; n += 1) {
+      const botId = n % 2 === 0 ? 'weekly' : 'nightly';
+      const dispatchedAt = at((((n - 1) * 7) % 40) + 1);
+      writeRecord(world.stateRoot, { identity: IDENTITY, botId, runId: runId(n), dispatchedAt, repositoryPath: checkout, skilledTree: world.skilledTree });
+      written.push({ botId, runId: runId(n), dispatchedAt });
+    }
+
+    const newest = new Map<string, { runId: string; dispatchedAt: string }>();
+    for (const record of written) {
+      const held = newest.get(record.botId);
+      if (held === undefined || Date.parse(record.dispatchedAt) > Date.parse(held.dispatchedAt)) newest.set(record.botId, record);
+    }
+    // The last record written is the newest of neither bot, so a row cannot name it by write order alone.
+    expect(newest.size).toBe(2);
+    expect([...newest.values()].map((record) => record.runId)).not.toContain(runId(40));
+
+    const first = statusReport({ stateRoot: world.stateRoot, seams: world.seams });
+    if (!first.ok) throw new Error(`${first.reason} ${first.detail ?? ''}`);
+    const rows = first.value.rows.filter((row): row is BotStatusRow => row.kind === 'bot');
+    expect(first.value.rows).toHaveLength(2);
+    expect(rows.map((row) => row.botId).sort()).toEqual(['nightly', 'weekly']);
+    for (const row of rows) {
+      const expected = newest.get(row.botId);
+      if (expected === undefined) throw new Error(`no record for ${row.botId}`);
+      expect(row.lastRun).toMatchObject({ runId: expected.runId, dispatchedAt: expected.dispatchedAt });
+    }
+
+    const opened = openIndex(world.stateRoot);
+    if (!opened.ok) throw new Error(`${opened.reason} ${opened.detail ?? ''}`);
+    try {
+      expect(readIndex(opened.value).runs).toHaveLength(40);
+    } finally {
+      opened.value.close();
+    }
+
+    rebuildOrThrow(world.stateRoot);
+    const second = statusReport({ stateRoot: world.stateRoot, seams: world.seams });
+    if (!second.ok) throw new Error(`${second.reason} ${second.detail ?? ''}`);
+    expect(withoutReportTimes(second.value)).toEqual(withoutReportTimes(first.value));
   });
 });

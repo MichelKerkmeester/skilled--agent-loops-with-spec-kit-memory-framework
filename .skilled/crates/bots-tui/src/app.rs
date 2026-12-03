@@ -154,6 +154,7 @@ impl<'t, B: Backend> App<'t, B> {
                     }
                 }
                 Effect::Fetch { .. }
+                | Effect::FetchRefresh { .. }
                 | Effect::FetchConversation { .. }
                 | Effect::Answer { .. }
                 | Effect::Verb { .. }
@@ -287,6 +288,9 @@ pub fn run<B: Backend>(
     // The guard has entered title mode, so the screen names itself before the first read lands.
     app.write_title(0);
     let tx = app.sender();
+    // A terminal that hangs up leaves no message behind, so the loop watches its own input when
+    // the keys arrive from a terminal.
+    let watched = crate::terminal::input_is_terminal();
     // The input thread ends with the process, so it is never joined.
     let input = std::thread::Builder::new()
         .name("bots-ui-input".to_string())
@@ -304,11 +308,15 @@ pub fn run<B: Backend>(
     }
     loop {
         // A hung-up terminal can leave the input thread stuck inside its read, so the loop wakes
-        // on its own and takes a pending termination signal itself.
+        // on its own and takes a pending termination signal itself. A hang-up that arrives with no
+        // signal is taken as the hang-up signal, because nothing else would end the screen.
         let msg = match app.rx.recv_timeout(Duration::from_millis(250)) {
             Ok(msg) => msg,
             Err(mpsc::RecvTimeoutError::Timeout) => match crate::event::signal_message() {
                 Some(msg) => msg,
+                None if watched && crate::terminal::hung_up() => Msg::Terminate {
+                    signal: libc::SIGHUP,
+                },
                 None => continue,
             },
             Err(mpsc::RecvTimeoutError::Disconnected) => {
