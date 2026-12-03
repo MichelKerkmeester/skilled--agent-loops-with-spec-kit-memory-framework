@@ -129,7 +129,8 @@ fn activity_body_reads_the_counts_over_its_rows() {
 }
 
 /// The blank rows between blocks are as many as fit from the top, so a 25-row body spaces the
-/// caption and three groups and a 31-row body spaces every group but the last. A window whose last
+/// caption and three groups, and so does a 31-row phone body, whose last six rows hold the docked
+/// detail of the selected row. A window whose last
 /// line lands on a heading draws that line blank rather than a heading with no row under it.
 #[test]
 fn activity_blank_rows_follow_the_blocks_that_fit() {
@@ -141,10 +142,7 @@ fn activity_blank_rows_follow_the_blocks_that_fit() {
     let state = frame_state("Shell, Activity tab, rows", 46, 36);
     assert_eq!(state.body_rows(), 31, "46x36 leaves a body of 31 rows");
     let (drawn, _) = draw_body(&state, 46, 36, Options::default());
-    assert_eq!(
-        blank_rows(&drawn, 2..=32),
-        vec![3, 9, 12, 16, 19, 22, 25, 29, 30, 31, 32]
-    );
+    assert_eq!(blank_rows(&drawn, 2..=32), vec![3, 9, 12, 16, 26, 32]);
 
     // At 18 body rows the window's last line falls on the Recurring heading, so the heading gives
     // way to a blank line rather than naming a group whose rows the window hides.

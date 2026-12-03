@@ -8138,8 +8138,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
+ ------------------------------------------------------------------------------
+ b0  working - now
 
 
 
@@ -8186,6 +8186,9 @@ style 23:3-3 fg=Reset bg=Reset mod=DIM
 style 23:7-78 fg=Reset bg=Reset mod=DIM
 style 25:1-9 fg=Reset bg=Reset mod=DIM
 style 26:7-78 fg=Reset bg=Reset mod=DIM
+style 31:1-78 fg=Reset bg=Reset mod=DIM
+style 32:1-2 fg=Reset bg=Reset mod=BOLD
+style 32:5-17 fg=Reset bg=Reset mod=DIM
 style 38:1-79 fg=Reset bg=Reset mod=DIM
 style 39:1-79 fg=Reset bg=Reset mod=DIM
 

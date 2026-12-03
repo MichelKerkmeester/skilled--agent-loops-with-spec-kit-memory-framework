@@ -5,13 +5,17 @@
 //! The detail text beside the list at a hundred and twenty columns, and the column of bots beside
 //! the pane from a hundred and thirty-two.
 
+use ratatui::backend::TestBackend;
+use ratatui::Terminal;
+
 use super::support::*;
 use bots_tui::keys::Key;
 use bots_tui::model::{
     ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, RunState, StatusLastRun,
     StatusPayload, StatusRow,
 };
-use bots_tui::state::{ItemId, Payload, State, Tab};
+use bots_tui::screens;
+use bots_tui::state::{BotId, ItemId, Payload, State, Tab};
 use bots_tui::style::metrics::SIDEBAR_WIDTH;
 use bots_tui::Options;
 
@@ -446,4 +450,306 @@ fn vr_14_sidebar_never_claims_work_from_an_old_read() {
             "a fresh Activity read says the bot works on {tab:?}"
         );
     }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Phone Grids
+// ───────────────────────────────────────────────────────────────────
+
+// The portrait and landscape phone frames: the four detail lines a narrow tall list body docks
+// under a rule, the screens a short frame must draw without cutting a key, and the frame a redraw
+// leaves behind after the terminal changes size.
+
+/// The columns of the portrait phone frame the docked detail is measured in.
+const PORTRAIT_COLS: u16 = 46;
+
+/// The rows of the portrait phone frame.
+const PORTRAIT_ROWS: u16 = 36;
+
+/// The rows a phone keyboard leaves visible at the bottom of the portrait frame.
+const KEYBOARD_ROWS: usize = 16;
+
+/// The columns of the landscape phone frame.
+const LANDSCAPE_COLS: u16 = 92;
+
+/// The rows of the landscape phone frame, which is too short to spare the rows a dock takes.
+const LANDSCAPE_ROWS: u16 = 12;
+
+/// The columns a docked line and the rule above it draw in: the pane's width less one column at
+/// each side.
+const DOCKED_COLUMNS: usize = PORTRAIT_COLS as usize - 2;
+
+/// The glyph of the rule the dock draws above its four lines.
+const DOCK_RULE: char = '\u{2500}';
+
+/// The dot between two facts of one line, which the frame's own fixtures read.
+const SEPARATOR: char = '\u{b7}';
+
+/// The glyph a line cut at its width ends on.
+const ELLIPSIS: char = '\u{2026}';
+
+/// The row of a drawn frame whose whole text is a phrase, with the padding trimmed off both ends.
+fn row_of(drawn: &[String], phrase: &str) -> Option<usize> {
+    drawn.iter().position(|row| row.trim() == phrase)
+}
+
+/// Both key lines of a drawn frame hold whole labels and end no label on an ellipsis, so a phone
+/// reader never loses a key to a line that was cut to fit.
+fn assert_whole_footer(drawn: &[String], rows: u16, first_label: &str, second_label: &str) {
+    let first = usize::from(rows) - 2;
+    for (y, row) in drawn.iter().enumerate().skip(first) {
+        assert!(
+            !row.contains(ELLIPSIS),
+            "the key line on row {y} cuts a label: {row:?}"
+        );
+    }
+    assert!(
+        drawn[first].contains(first_label),
+        "the first key line lost its label {first_label:?}: {:?}",
+        drawn[first]
+    );
+    assert!(
+        drawn[first + 1].contains(second_label),
+        "the second key line lost its label {second_label:?}: {:?}",
+        drawn[first + 1]
+    );
+}
+
+/// The bottom sixteen rows of the portrait frame, which is what a phone shows with its keyboard
+/// open, hold the selected row with its docked detail on the three list tabs, the composer and the
+/// newest reply's facts on Chat, the first reply of an open approval and the title of an empty
+/// Activity page.
+#[test]
+fn vr_15_portrait_keeps_the_selected_row_in_the_bottom_rows() {
+    let opts = Options::default();
+    let (cols, rows) = (PORTRAIT_COLS, PORTRAIT_ROWS);
+    let first_kept = usize::from(rows) - KEYBOARD_ROWS;
+    let dock_rule = DOCK_RULE.to_string().repeat(DOCKED_COLUMNS);
+
+    // Each list tab docks the selected row's first line under one rule, and both stand inside the
+    // rows a keyboard leaves alone.
+    for (heading, head) in [
+        (
+            "Shell, Activity tab, rows",
+            format!("hello  needs you {SEPARATOR} 2m ago"),
+        ),
+        (
+            "Shell, Inbox tab, open and expired items",
+            "hello  Wants your approval".to_string(),
+        ),
+        ("Shell, Routines tab, rows", "digest  every 6h".to_string()),
+    ] {
+        let state = frame_state(heading, cols, rows);
+        let drawn = draw_frame(&state, cols, rows, opts);
+        let line = row_of(&drawn, &head)
+            .unwrap_or_else(|| panic!("{heading} docks no \"{head}\": {drawn:?}"));
+        assert!(
+            line >= first_kept,
+            "{heading} docks \"{head}\" on row {line}, above the rows a keyboard leaves"
+        );
+        assert_eq!(
+            drawn[line - 1].trim(),
+            dock_rule,
+            "{heading} draws no rule over its docked line: {:?}",
+            drawn[line - 1]
+        );
+    }
+
+    // Chat keeps its composer and the newest reply's facts line in the same rows, because a reply
+    // the reader cannot reach is worse than a transcript that scrolls.
+    let mut chat = base(cols, rows, Tab::Chat);
+    chat.chat_view.bot = Some(BotId("hello".to_string()));
+    land(&mut chat, Payload::Inbox(inbox_fixture()));
+    land(&mut chat, Payload::Chat(chat_fixture()));
+    let drawn = draw_frame(&chat, cols, rows, opts);
+    let composer = drawn
+        .iter()
+        .position(|row| row.contains("Enter to type"))
+        .expect("the chat draws no composer");
+    assert!(
+        composer >= first_kept,
+        "the composer stands on row {composer}, above the rows a keyboard leaves"
+    );
+    let newest = drawn
+        .iter()
+        .position(|row| row.contains("Two threads wait on you"))
+        .expect("the chat draws no newest reply");
+    assert!(
+        newest + 1 >= first_kept,
+        "the newest reply's facts stand on row {}, above the rows a keyboard leaves",
+        newest + 1
+    );
+
+    // An open approval draws its first reply in the same rows, so the key that sends it is never
+    // hidden behind the keyboard.
+    let mut approval = base(cols, rows, Tab::Inbox);
+    land(&mut approval, Payload::Inbox(inbox_fixture()));
+    press(&mut approval, Key::Enter);
+    assert!(
+        approval.overlay.is_some(),
+        "the Enter key opens no approval"
+    );
+    let drawn = draw_frame(&approval, cols, rows, opts);
+    let reply = drawn
+        .iter()
+        .position(|row| row.contains("1. Approve once"))
+        .expect("the approval draws no first reply");
+    assert!(
+        reply >= first_kept,
+        "the approval's first reply stands on row {reply}, above the rows a keyboard leaves"
+    );
+
+    // An empty Activity page names itself, so a phone with no rows to show says why.
+    let empty = frame_state("Activity, empty", cols, rows);
+    let drawn = draw_frame(&empty, cols, rows, opts);
+    assert!(
+        row_of(&drawn, "No items yet").is_some(),
+        "the empty Activity page names nothing: {drawn:?}"
+    );
+}
+
+/// At 92x12 every screen draws without cutting a key: no list tab docks its detail, the chat
+/// composer is one bare row, the approval drops the title its question already says and both key
+/// lines keep whole labels.
+#[test]
+fn vr_15_landscape_draws_every_screen_without_a_cut_key() {
+    let opts = Options::default();
+    let (cols, rows) = (LANDSCAPE_COLS, LANDSCAPE_ROWS);
+    let last_body = usize::from(rows) - 4;
+
+    // A body of seven rows is too short to spare the six a dock takes, so no row is a rule and no
+    // row holds a docked first line.
+    for (heading, head) in [
+        (
+            "Shell, Activity tab, rows",
+            format!("hello  needs you {SEPARATOR} 2m ago"),
+        ),
+        (
+            "Shell, Inbox tab, open and expired items",
+            "hello  Wants your approval".to_string(),
+        ),
+        ("Shell, Routines tab, rows", "digest  every 6h".to_string()),
+    ] {
+        let state = frame_state(heading, cols, rows);
+        let drawn = draw_frame(&state, cols, rows, opts);
+        for (y, row) in drawn.iter().enumerate().take(last_body + 1).skip(2) {
+            assert!(
+                !row.contains(DOCK_RULE),
+                "{heading} draws a dock rule on body row {y}: {row:?}"
+            );
+        }
+        assert!(
+            row_of(&drawn, &head).is_none(),
+            "{heading} docks \"{head}\" in a frame too short for a dock"
+        );
+        assert_whole_footer(&drawn, rows, "Alt+1..4 tabs", "? help");
+    }
+
+    // The chat composer takes the body's last row alone, with no rule above it and no caption.
+    let mut chat = base(cols, rows, Tab::Chat);
+    chat.chat_view.bot = Some(BotId("hello".to_string()));
+    land(&mut chat, Payload::Inbox(inbox_fixture()));
+    land(&mut chat, Payload::Chat(chat_fixture()));
+    let drawn = draw_frame(&chat, cols, rows, opts);
+    let composer = drawn
+        .iter()
+        .position(|row| row.contains("Enter to type"))
+        .expect("the chat draws no composer");
+    assert_eq!(
+        composer, last_body,
+        "the composer is not the body's one bare row: {composer} of {last_body}"
+    );
+    for (y, row) in drawn.iter().enumerate().take(last_body + 1).skip(2) {
+        assert!(
+            !row.contains(DOCK_RULE),
+            "the chat draws a rule over its bare composer on row {y}: {row:?}"
+        );
+    }
+    assert_whole_footer(&drawn, rows, "Alt+1..4 tabs", "? help");
+
+    // A panel this short drops its title, because the question and its facts already say the shape
+    // of the ask, and the replies it keeps still reach the reader.
+    let mut approval = base(cols, rows, Tab::Inbox);
+    land(&mut approval, Payload::Inbox(inbox_fixture()));
+    press(&mut approval, Key::Enter);
+    assert!(
+        approval.overlay.is_some(),
+        "the Enter key opens no approval"
+    );
+    let drawn = draw_frame(&approval, cols, rows, opts);
+    assert!(
+        !drawn.iter().any(|row| row.contains("Permission needed")),
+        "the approval keeps a title line a 12-row frame cannot hold: {drawn:?}"
+    );
+    assert!(
+        drawn.iter().any(|row| row.contains("Ship the release?")),
+        "the approval draws no question: {drawn:?}"
+    );
+    assert!(
+        drawn.iter().any(|row| row.contains("1. Approve once")),
+        "the approval draws no first reply: {drawn:?}"
+    );
+    assert_whole_footer(&drawn, rows, "\u{2191}\u{2193} move", "Enter pick");
+
+    // An empty page still names itself in the landscape frame.
+    let empty = frame_state("Activity, empty", cols, rows);
+    let drawn = draw_frame(&empty, cols, rows, opts);
+    assert!(
+        row_of(&drawn, "No items yet").is_some(),
+        "the empty Activity page names nothing: {drawn:?}"
+    );
+    assert_whole_footer(&drawn, rows, "Alt+1..4 tabs", "? help");
+}
+
+/// Draws one state into a terminal the case owns and returns every row's cells, so a case can
+/// redraw the same backend at another size.
+fn draw_into(terminal: &mut Terminal<TestBackend>, state: &State, opts: &Options) -> Vec<String> {
+    terminal
+        .backend_mut()
+        .resize(state.size.cols, state.size.rows);
+    terminal
+        .draw(|frame| screens::draw(frame, state, opts))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    let area = buffer.area;
+    (area.y..area.bottom())
+        .map(|y| {
+            (area.x..area.right())
+                .map(|x| buffer[(x, y)].symbol())
+                .collect()
+        })
+        .collect()
+}
+
+/// A redraw after the frame changes size paints every cell again, so the screen that returns to
+/// the portrait size draws exactly what a fresh draw of that size draws and no cell of the wider
+/// frame survives the turn.
+#[test]
+fn vr_15_a_turn_redraws_the_whole_frame() {
+    let opts = Options::default();
+    let at = |cols: u16, rows: u16| {
+        let mut state = base(cols, rows, Tab::Activity);
+        land(&mut state, Payload::Inbox(inbox_fixture()));
+        land(&mut state, Payload::Activity(activity_fixture()));
+        state
+    };
+    let mut turn = Terminal::new(TestBackend::new(PORTRAIT_COLS, PORTRAIT_ROWS))
+        .expect("the test terminal opens");
+    let first = draw_into(&mut turn, &at(PORTRAIT_COLS, PORTRAIT_ROWS), &opts);
+    let landscape = draw_into(&mut turn, &at(LANDSCAPE_COLS, LANDSCAPE_ROWS), &opts);
+    assert_ne!(
+        first, landscape,
+        "the landscape frame draws the portrait frame"
+    );
+    let again = draw_into(&mut turn, &at(PORTRAIT_COLS, PORTRAIT_ROWS), &opts);
+    let fresh = draw_frame(
+        &at(PORTRAIT_COLS, PORTRAIT_ROWS),
+        PORTRAIT_COLS,
+        PORTRAIT_ROWS,
+        opts,
+    );
+    assert_eq!(
+        again, fresh,
+        "the frame a turn redraws differs from a fresh one"
+    );
 }

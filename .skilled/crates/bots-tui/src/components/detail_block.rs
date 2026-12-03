@@ -2,7 +2,8 @@
 // MODULE: Detail Block
 // ───────────────────────────────────────────────────────────────────
 
-//! The detail column every pane draws for its selected row.
+//! The detail column every pane draws for its selected row, in the form beside a wide list and in
+//! the four-line form a phone docks under it.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -12,17 +13,18 @@ use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::activity_row::state_word;
+use crate::components::activity_row::{activity_time, state_word};
 use crate::components::banner;
 use crate::components::clip_spans;
 use crate::components::group_heading;
 use crate::components::inbox_row::{is_open, item_word};
 use crate::components::routine_row::routine_start;
 use crate::components::status_mark::{marker, state_color};
-use crate::model::{ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
+use crate::model::{parse_utc, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
 use crate::state::{chat_bots, chat_unanswered, wrap, BotId, ChatMode, PaneState, State};
 use crate::style::look::Look;
-use crate::text::age::{clock, when};
+use crate::style::metrics::DOCK_LINES;
+use crate::text::age::{age, clock, when};
 use crate::text::{clip, count, printable};
 
 // ───────────────────────────────────────────────────────────────────
@@ -225,6 +227,12 @@ fn section_row(state: &State, row: &ActivityRow, width: usize, look: &Look) -> L
     )
 }
 
+/// The state word a dock reads: the payload's own word with the underscore opened out, because the
+/// dock is a sentence under a rule rather than a field of the payload.
+fn state_said(row: &ActivityRow) -> String {
+    state_word(row).replace('_', " ")
+}
+
 /// The state word a section row capitalises, so a row under a heading reads as a sentence.
 fn state_title(row: &ActivityRow) -> String {
     let word = state_word(row);
@@ -382,6 +390,112 @@ fn activity_header(state: &State, row: &ActivityRow, width: usize, look: &Look) 
     header_line(&row.bot_id, now, width, look)
 }
 
+/// One dock line: the bot in the weight a page's name takes, then the rest of the line muted, so
+/// the bot a docked row is about leads every line it heads.
+fn dock_head(bot: &str, rest: &str, width: usize, look: &Look) -> Line<'static> {
+    let mut spans = vec![Span::styled(printable(bot), strong(look))];
+    if !rest.is_empty() {
+        spans.push(Span::raw("  "));
+        spans.push(Span::styled(
+            rest.to_string(),
+            look.role(|roles| roles.row_meta),
+        ));
+    }
+    clip_spans(spans, width, look.glyph(|glyphs| glyphs.ellipsis))
+}
+
+/// One dock line drawn whole in one role, cut at the dock's width with the ellipsis.
+fn dock_said(text: &str, style: Style, width: usize, look: &Look) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    Line::styled(clip(text, width, ellipsis), style)
+}
+
+/// A dock line a row may have nothing to say for, which stays blank rather than pulling the line
+/// under it up into the place a reader looks for it.
+fn or_blank(line: Option<Line<'static>>) -> Line<'static> {
+    line.unwrap_or_default()
+}
+
+/// The four lines a dock holds: what the row has to say, then blank lines to the dock's own
+/// height, so the status row under it never moves with the row a reader stands on.
+fn docked(lines: Vec<Line<'static>>) -> Vec<Line<'static>> {
+    let mut lines: Vec<Line<'static>> = lines.into_iter().take(usize::from(DOCK_LINES)).collect();
+    lines.resize(usize::from(DOCK_LINES), Line::default());
+    lines
+}
+
+/// The docked detail of the selected activity row: the bot with its state and age, the ask it
+/// waits on, the words that name that ask and the actor with the date, in the four lines a phone
+/// has under the list.
+///
+/// The four lines keep their places whether or not the row has something to say on each of them,
+/// because a line that moves with the payload would put the same fact in a different row of the
+/// dock as the reader walks the list.
+pub fn activity_dock(
+    state: &State,
+    row: &ActivityRow,
+    width: usize,
+    look: &Look,
+) -> Vec<Line<'static>> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let arrow = look.glyph(|glyphs| glyphs.arrow_to);
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let meta = look.role(|roles| roles.row_meta);
+    // The dock dates the row the way the row dates itself, so the two never disagree about when
+    // the bot last did this.
+    let head = format!(
+        "{} {separator} {}",
+        state_said(row),
+        activity_time(state, row)
+    );
+    let item = open_item(state, &row.bot_id);
+    let ask = item.map(|item| {
+        clip_spans(
+            vec![
+                Span::styled(
+                    format!("{} ", look.glyph(|glyphs| glyphs.needs_you)),
+                    state_color(look, &RunState::NeedsYou),
+                ),
+                Span::styled(printable(&item.question), look.role(|roles| roles.row)),
+            ],
+            width,
+            ellipsis,
+        )
+    });
+    let words = item.map(|item| {
+        dock_said(
+            &format!(
+                "{} {separator} {} {arrow} inbox",
+                ask_word(item.kind.as_deref()),
+                banner::inbox_key()
+            ),
+            meta,
+            width,
+            look,
+        )
+    });
+    // The actor ran the work the row describes, so it stands with the date the row happened on
+    // rather than with the date of the ask above it.
+    let actor = row
+        .actor
+        .as_deref()
+        .map(printable)
+        .filter(|actor| !actor.trim().is_empty())
+        .map(|actor| {
+            let text = match when(state.now, &row.at, state.local_offset) {
+                Some((_, date)) => format!("by {actor} {separator} {date}"),
+                None => format!("by {actor}"),
+            };
+            dock_said(&text, meta, width, look)
+        });
+    docked(vec![
+        dock_head(&row.bot_id, &head, width, look),
+        or_blank(ask),
+        or_blank(words),
+        or_blank(actor),
+    ])
+}
+
 /// The detail column of the selected inbox item: the bot's page with the ask it waits on.
 pub fn inbox_detail(
     state: &State,
@@ -466,6 +580,48 @@ fn inbox_header(
     header_line(&item.bot_id, now, width, look)
 }
 
+/// The docked detail of the selected inbox item: the bot with the words that name the wait, the
+/// question, the expiry and the key that answers it, in the four lines a phone has under the list.
+pub fn inbox_dock(
+    state: &State,
+    item: &InboxItem,
+    width: usize,
+    look: &Look,
+) -> Vec<Line<'static>> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let open = is_open(state, item);
+    let meta = look.role(|roles| roles.row_meta);
+    let word = look.role(|roles| roles.row);
+    // The words are the ones the item's own page opens on, so the dock and the page never name
+    // the same wait two ways.
+    let words = if open {
+        ask_word(item.kind.as_deref()).to_string()
+    } else if item.state == ItemState::Expired {
+        "Expired".to_string()
+    } else {
+        item_word(state, item)
+    };
+    // An item still waiting names the time it has left and one past its expiry says how long ago
+    // it stopped taking an answer, which is the pair its page draws.
+    let expiry = when(state.now, &item.expires_at, state.local_offset).and_then(|(age, date)| {
+        if !age.starts_with("in ") {
+            Some(dock_said(&format!("expired {age}"), meta, width, look))
+        } else if open {
+            let text = format!("expires {age} {separator} {date}");
+            Some(dock_said(&text, meta, width, look))
+        } else {
+            None
+        }
+    });
+    docked(vec![
+        dock_head(&item.bot_id, &words, width, look),
+        dock_said(&printable(&item.question), word, width, look),
+        or_blank(expiry),
+        // The key that answers the item is worth naming only while the item still takes one.
+        or_blank(open.then(|| dock_said("Enter answers it.", word, width, look))),
+    ])
+}
+
 /// The detail column of the selected routine: the bot's page with what the routine does.
 pub fn routines_detail(
     state: &State,
@@ -528,6 +684,54 @@ fn routines_header(routine: &Routine, width: usize, look: &Look) -> Line<'static
         vec![Span::styled(start, look.role(|roles| roles.row_meta))]
     };
     header_line(&routine.bot_id.0, now, width, look)
+}
+
+/// The docked detail of the selected routine: the bot with its start, what it does, its next fire
+/// and its last run, in the four lines a phone has under the list.
+pub fn routines_dock(
+    state: &State,
+    routine: &Routine,
+    width: usize,
+    look: &Look,
+) -> Vec<Line<'static>> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let meta = look.role(|roles| roles.row_meta);
+    let word = look.role(|roles| roles.row);
+    // A routine with no start repeats on nothing, and a start that names nothing draws no phrase,
+    // so the line says the bot alone rather than a dash.
+    let start = routine_start(routine);
+    let head = if routine.starts.is_empty() || start.trim().is_empty() {
+        String::new()
+    } else {
+        start
+    };
+    // A fire still ahead reads as the wait left and one that has passed reads as due, so the two
+    // never read alike and the dock says what the row above it says.
+    let next = routine.next_fire_at.as_deref().map(|next| {
+        let word = match parse_utc(next) {
+            Some(at) if at > state.now => "next",
+            _ => "due",
+        };
+        let text = match when(state.now, next, state.local_offset) {
+            Some((wait, date)) => format!("{word} {wait} {separator} {date}"),
+            None => format!("{word} {}", age(state.now, next)),
+        };
+        dock_said(&text, meta, width, look)
+    });
+    let run = routine.last_run.as_ref().map(|run| {
+        let outcome = printable(&run.outcome);
+        let text = match when(state.now, &run.at, state.local_offset) {
+            Some((wait, _)) => format!("last run {outcome} {wait}"),
+            None => format!("last run {outcome}"),
+        };
+        dock_said(&text, meta, width, look)
+    });
+    docked(vec![
+        dock_head(&routine.bot_id.0, &head, width, look),
+        dock_said(&printable(&routine.what), word, width, look),
+        or_blank(next),
+        or_blank(run),
+    ])
 }
 
 /// One detail line: a fixed key padded to the label column, then the sanitized value.
@@ -1096,5 +1300,176 @@ mod tests {
         assert!(!lines
             .iter()
             .any(|line| line.contains("next") || line.contains("enabled")));
+    }
+
+    /// The activity dock reads the bot with its state and age, the ask it waits on, the words that
+    /// name that ask and the actor with the date, and it says nothing on a line the row has
+    /// nothing for.
+    #[test]
+    fn the_activity_dock_reads_the_bot_the_ask_and_the_actor() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let arrow = look.glyph(|glyphs| glyphs.arrow_to);
+        let mark = look.glyph(|glyphs| glyphs.needs_you);
+        let asks = ActivityRow {
+            actor: Some("ada".to_string()),
+            ..row("hello", RunState::NeedsYou)
+        };
+        let case = state(
+            vec![group("Needs you", vec![asks.clone()])],
+            vec![item(
+                "hello",
+                "Ship the release?",
+                None,
+                "2026-11-26T17:44:04.000Z",
+            )],
+        );
+        let lines = activity_dock(&case, &asks, 44, &look);
+        let said: Vec<String> = drawn(&lines);
+        assert_eq!(
+            said[..],
+            [
+                format!("hello  needs you {separator} 7d ago"),
+                format!("{mark} Ship the release?"),
+                format!(
+                    "Wants your approval {separator} {} {arrow} inbox",
+                    banner::inbox_key()
+                ),
+                format!("by ada {separator} 18 Nov 21:12"),
+            ][..]
+        );
+        assert_eq!(
+            lines[0].spans[0].style,
+            strong(&look),
+            "the bot's own weight"
+        );
+        assert_eq!(lines[0].spans[1].content.as_ref(), "  ", "the gap under it");
+        assert_eq!(
+            lines[0].spans[2].style,
+            look.role(|roles| roles.row_meta),
+            "the state and age beside it"
+        );
+        assert_eq!(
+            lines[1].spans[0].style,
+            look.role(|roles| roles.mark_needs_you),
+            "the mark of the ask"
+        );
+
+        // A row whose bot waits on nothing keeps the two ask lines blank, so the actor stays on
+        // the dock's last line and no fact moves up under the bot.
+        let quiet = ActivityRow {
+            actor: Some("ada".to_string()),
+            ..row("archive", RunState::Done)
+        };
+        let case = state(Vec::new(), Vec::new());
+        let said = drawn(&activity_dock(&case, &quiet, 44, &look));
+        assert_eq!(said[1], "");
+        assert_eq!(said[2], "");
+        assert_eq!(said[3], format!("by ada {separator} 18 Nov 21:12"));
+    }
+
+    /// The inbox dock names the wait, the question, the expiry and the key that answers it, and a
+    /// closed item says how long ago it stopped taking an answer and offers no key.
+    #[test]
+    fn the_inbox_dock_names_the_wait_the_expiry_and_the_key() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let asks = item(
+            "digest",
+            "Which channel?",
+            Some("choice"),
+            "2026-11-26T17:44:04.000Z",
+        );
+        let case = state(Vec::new(), vec![asks.clone()]);
+        assert_eq!(
+            drawn(&inbox_dock(&case, &asks, 44, &look))[..],
+            [
+                "digest  Waiting for your answer".to_string(),
+                "Which channel?".to_string(),
+                format!("expires in 20h {separator} 26 Nov 17:44"),
+                "Enter answers it.".to_string(),
+            ][..]
+        );
+
+        let mut gone = item(
+            "archive",
+            "Delete the old runs?",
+            Some("permission"),
+            "2026-11-19T20:14:04.000Z",
+        );
+        gone.state = ItemState::Expired;
+        let case = state(Vec::new(), vec![gone.clone()]);
+        assert_eq!(
+            drawn(&inbox_dock(&case, &gone, 44, &look))[..],
+            [
+                "archive  Expired".to_string(),
+                "Delete the old runs?".to_string(),
+                "expired 6d ago".to_string(),
+                String::new(),
+            ][..]
+        );
+    }
+
+    /// The routines dock names the bot with its start, what it does, its next fire and its last
+    /// run, and a routine with none of the last three keeps the dock's four lines.
+    #[test]
+    fn the_routines_dock_names_the_start_the_next_fire_and_the_last_run() {
+        let look = bare();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let mut routine = digest_routine();
+        routine.next_fire_at = Some("2026-11-26T00:15:00.000Z".to_string());
+        let case = state(Vec::new(), Vec::new());
+        assert_eq!(
+            drawn(&routines_dock(&case, &routine, 44, &look))[..],
+            [
+                "digest  every 6h".to_string(),
+                "the morning digest".to_string(),
+                format!("next in 3h {separator} 26 Nov 00:15"),
+                "last run completed 2h ago".to_string(),
+            ][..]
+        );
+
+        let quiet = Routine {
+            bot_id: BotId("archive".to_string()),
+            ..Routine::default()
+        };
+        let said = drawn(&routines_dock(&case, &quiet, 44, &look));
+        assert_eq!(said[0], "archive");
+        assert_eq!(said[1], "");
+        assert_eq!(said[2], "");
+        assert_eq!(said[3], "");
+    }
+
+    /// A dock line too wide for the width it draws in is cut at the ellipsis, so it never runs
+    /// under the pane's edge or over the last cell of the rule the dock draws above it.
+    #[test]
+    fn a_dock_line_is_cut_at_the_width_it_draws_in() {
+        let look = bare();
+        let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+        let asks = ActivityRow {
+            actor: Some("ada".to_string()),
+            ..row("hello", RunState::NeedsYou)
+        };
+        let case = state(
+            vec![group("Needs you", vec![asks.clone()])],
+            vec![item(
+                "hello",
+                "Ship the release?",
+                None,
+                "2026-11-26T17:44:04.000Z",
+            )],
+        );
+        let said = drawn(&activity_dock(&case, &asks, 12, &look));
+        assert_eq!(said.len(), 4);
+        for line in &said {
+            assert!(
+                UnicodeWidthStr::width(line.as_str()) <= 12,
+                "{line:?} is wider than the dock"
+            );
+        }
+        assert!(
+            said.iter().any(|line| line.ends_with(ellipsis)),
+            "no line names the cut: {said:?}"
+        );
     }
 }

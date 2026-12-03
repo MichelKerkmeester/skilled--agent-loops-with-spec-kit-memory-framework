@@ -43,6 +43,19 @@ pub const DETAIL_BAND: u16 = 48;
 /// The columns a detail line is cut to, which is the band less the rule column in front of it.
 pub const DETAIL_WIDTH: usize = 47;
 
+/// The body rows from which a list tab too narrow for the detail column docks four lines of it
+/// under a rule above the status row, read by the geometry so a phone keeps the selected row's
+/// facts on screen where the keyboard hides the top of the frame.
+pub const DOCK_FROM_ROWS: u16 = 28;
+
+/// The rows a docked detail takes at the pane's bottom: the rule row, the four lines under it and
+/// the blank row that keeps the status row off the last of them.
+pub const DOCK_ROWS: u16 = 6;
+
+/// The detail lines a docked detail holds, so a row with nothing left to say keeps its blank line
+/// and every dock is the same height as the next.
+pub const DOCK_LINES: u16 = 4;
+
 /// A panel's widest width, read by the key logic to measure the help panel's inner width.
 pub const PANEL_MAX_COLS: u16 = 100;
 

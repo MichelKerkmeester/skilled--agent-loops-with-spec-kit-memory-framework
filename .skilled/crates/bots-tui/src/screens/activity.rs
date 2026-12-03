@@ -13,7 +13,7 @@ use ratatui::text::{Line, Span};
 
 use crate::components::activity_row::{activity_row_line, activity_row_lines};
 use crate::components::clip_spans;
-use crate::components::detail_block::activity_detail;
+use crate::components::detail_block::{activity_detail, activity_dock};
 use crate::components::empty_state::{activity_empty_body, filter_miss_body, title_weight};
 use crate::components::error_body::error_body;
 use crate::components::group_heading;
@@ -236,7 +236,7 @@ fn activity_body(
         Header::Counts(text) => (text, look.role(|roles| roles.row_meta)),
         Header::Stale(text) => (text, title_weight(look)),
     };
-    let visible = usize::from(area.height);
+    let visible = usize::from(area.height).saturating_sub(g.docked_rows());
     // One block per part of the list: the caption, then each group's heading and its own rows.
     let mut heights: Vec<usize> = Vec::with_capacity(kept.len() + 1);
     heights.push(1);
@@ -334,6 +334,9 @@ fn activity_body(
         .detail
         .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     let detail = match selected.and_then(|key| find_row(kept, key)) {
+        // A body too narrow for the column and tall enough to spare the bottom rows draws four
+        // lines of the same page in the dock there, so the selected row's facts stay on screen.
+        Some(row) if g.dock.is_some() => activity_dock(state, row, g.width, look),
         Some(row) => activity_detail(state, row, detail_width, look),
         None => Vec::new(),
     };
@@ -386,7 +389,7 @@ fn find_row<'a>(groups: &[&'a ActivityGroup], selected: &ActivityKey) -> Option<
 mod tests {
     use super::*;
 
-    use crate::model::{StatusPayload, StatusRow};
+    use crate::model::{InboxItem, ItemState, StatusPayload, StatusRow};
     use crate::state::{Remote, Size};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
@@ -518,6 +521,77 @@ mod tests {
         assert!(
             body.title.spans.is_empty(),
             "the caption is the list's own row"
+        );
+    }
+
+    /// A body too narrow for the detail column and tall enough to spare the bottom rows docks four
+    /// lines of the selected row's page there, so the facts of the row a reader stands on stay on
+    /// screen while the list keeps the rows above them.
+    #[test]
+    fn a_narrow_tall_body_docks_the_selected_rows_page() {
+        let look = look();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let arrow = look.glyph(|glyphs| glyphs.arrow_to);
+        let mark = look.glyph(|glyphs| glyphs.needs_you);
+        let at = "2026-11-25T21:12:04.000Z";
+        let counted = ActivityGroup {
+            id: "needs_you".to_string(),
+            title: "Needs you".to_string(),
+            rows: vec![ActivityRow {
+                bot_id: "hello".to_string(),
+                state: RunState::NeedsYou,
+                at: at.to_string(),
+                actor: Some("ada".to_string()),
+                ..ActivityRow::default()
+            }],
+        };
+        let mut state = state_at(46, 36, vec![counted]);
+        // The fixture instant every payload is written at, so the dock reads the ages the frames do.
+        state.now = 1_795_641_244_000;
+        let key = activity_key(&state.activity.rows[0], &state.activity.rows[0].rows[0]);
+        state.activity_view.selected = Some(key);
+        state.inbox.rows = vec![InboxItem {
+            id: crate::state::ItemId("item".to_string()),
+            bot_id: "hello".to_string(),
+            question: "Ship the release?".to_string(),
+            state: ItemState::Open,
+            at: at.to_string(),
+            expires_at: "2026-11-26T17:44:04.000Z".to_string(),
+            ..InboxItem::default()
+        }];
+
+        let body = activity_pane(&state, &look, Rect::new(0, 0, 46, 31));
+        assert_eq!(body.kind, PaneKind::List);
+        assert_eq!(body.detail.len(), 4, "the dock holds four lines");
+        let head = format!("hello  needs you {separator} 2m ago");
+        assert_eq!(words(&body.detail[0]), head);
+        let ask = format!("{mark} Ship the release?");
+        assert_eq!(words(&body.detail[1]), ask);
+        let words_line = format!(
+            "Wants your approval {separator} {} {arrow} inbox",
+            crate::components::banner::inbox_key()
+        );
+        assert_eq!(words(&body.detail[2]), words_line);
+        let actor = format!("by ada {separator} 21:12");
+        assert_eq!(words(&body.detail[3]), actor);
+        assert!(
+            body.lines.len() <= 25,
+            "the list built {} lines over a dock of six rows",
+            body.lines.len()
+        );
+
+        // A body one row short of the dock height draws the list alone, so no row is given to a
+        // dock the pane cannot hold.
+        let short = activity_pane(&state, &look, Rect::new(0, 0, 46, 27));
+        assert!(
+            short.detail.len() > 4,
+            "a body below the dock height docks {} lines",
+            short.detail.len()
+        );
+        assert!(
+            short.lines.len() <= 27,
+            "the list built {} lines over a body of 27 rows",
+            short.lines.len()
         );
     }
 }

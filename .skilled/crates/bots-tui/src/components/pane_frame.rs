@@ -16,6 +16,7 @@ use ratatui::Frame;
 use crate::components::clip_spans;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::style::look::Look;
+use crate::style::metrics::DOCK_LINES;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -36,7 +37,9 @@ pub struct Body {
     pub title: Line<'static>,
     /// The list lines, drawn below the title and the gap under it.
     pub lines: Vec<Line<'static>>,
-    /// The detail lines, drawn from the body's first row when the body is wide.
+    /// The detail lines, drawn from the body's first row when the body is wide enough to hold a
+    /// column beside the list, and in the dock under the list when it is narrow and tall enough
+    /// for the four lines that fit there.
     pub detail: Vec<Line<'static>>,
     /// What the body holds, which decides how much room its list keeps and whether a detail
     /// column stands beside it. The list panes keep a column at each side and draw their detail
@@ -108,6 +111,11 @@ pub fn paint(
         g.list.width,
         area.height.saturating_sub(caption),
     );
+    // A docked detail takes the bottom of the pane, so the list keeps the rows above it and never
+    // draws a row the rule would cover.
+    list.height = list
+        .height
+        .saturating_sub(u16::try_from(g.docked_rows()).unwrap_or(u16::MAX));
     if has_composer {
         list.height = list
             .height
@@ -133,10 +141,28 @@ pub fn paint(
             }
         }
     }
+    // The detail draws in the column beside a wide list, or under a narrow one in the dock its
+    // geometry reserved, never in both places at once.
     if let Some(rect) = g.detail {
         frame.render_widget(
             Paragraph::new(detail).style(look.role(|roles| roles.detail)),
             rect,
+        );
+    } else if let Some(dock) = g.dock {
+        // The rule sets the docked detail off from the list above it, and the blank row under the
+        // four lines keeps them off the status row that follows the pane.
+        let rule = look.glyph(|glyphs| glyphs.rule);
+        let style = look.role(|roles| roles.rule);
+        let buffer = frame.buffer_mut();
+        for column in dock.x..dock.x.saturating_add(dock.width) {
+            if let Some(cell) = buffer.cell_mut((column, dock.y)) {
+                cell.set_symbol(rule);
+                cell.set_style(style);
+            }
+        }
+        frame.render_widget(
+            Paragraph::new(detail).style(look.role(|roles| roles.detail)),
+            Rect::new(dock.x, dock.y.saturating_add(1), dock.width, DOCK_LINES),
         );
     }
     if let Some(composer) = composer {
@@ -284,5 +310,64 @@ mod tests {
         assert_eq!(drawn_row(&terminal, 1, 20).trim(), "two");
         assert_eq!(drawn_row(&terminal, 2, 20).trim(), "three");
         assert_eq!(drawn_row(&terminal, 3, 20).trim(), "draft");
+    }
+
+    /// A narrow and tall list body draws its detail in the dock under the rule, and the list keeps
+    /// every row above that rule, so the facts a phone reader came for stand under the row they
+    /// belong to rather than in a column the body never had.
+    #[test]
+    fn a_narrow_tall_body_docks_its_detail_under_a_rule() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        let rule = look.glyph(|glyphs| glyphs.rule);
+        let body = || Body {
+            title: Line::from(""),
+            lines: (0..27).map(|at| Line::from(format!("line {at}"))).collect(),
+            detail: vec![
+                Line::from("first fact"),
+                Line::from("second fact"),
+                Line::from("third fact"),
+                Line::from("fourth fact"),
+            ],
+            kind: PaneKind::List,
+        };
+        let mut terminal =
+            Terminal::new(TestBackend::new(20, 30)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, Rect::new(0, 0, 20, 30), &look, body(), None, false);
+            })
+            .expect("the frame draws");
+        // The rule stands one column in from each edge of the pane, like every line it separates.
+        assert_eq!(
+            drawn_row(&terminal, 24, 20),
+            format!(" {} ", rule.repeat(18))
+        );
+        assert_eq!(drawn_row(&terminal, 23, 20).trim(), "line 23");
+        assert_eq!(drawn_row(&terminal, 25, 20).trim(), "first fact");
+        assert_eq!(drawn_row(&terminal, 26, 20).trim(), "second fact");
+        assert_eq!(drawn_row(&terminal, 27, 20).trim(), "third fact");
+        assert_eq!(drawn_row(&terminal, 28, 20).trim(), "fourth fact");
+        assert_eq!(drawn_row(&terminal, 29, 20).trim(), "");
+
+        // One row short of the dock height the same body draws no rule and no fact, and the list
+        // keeps the rows the dock would have taken.
+        let mut terminal =
+            Terminal::new(TestBackend::new(20, 27)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, Rect::new(0, 0, 20, 27), &look, body(), None, false);
+            })
+            .expect("the frame draws");
+        assert_eq!(drawn_row(&terminal, 26, 20).trim(), "line 26");
+        for y in 0..27 {
+            assert!(
+                !drawn_row(&terminal, y, 20).contains(rule),
+                "row {y} holds a dock rule below the dock height"
+            );
+            assert!(
+                !drawn_row(&terminal, y, 20).contains("fact"),
+                "row {y} holds a docked fact below the dock height"
+            );
+        }
     }
 }

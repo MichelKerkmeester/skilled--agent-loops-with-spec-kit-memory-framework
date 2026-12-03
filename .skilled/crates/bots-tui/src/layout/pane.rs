@@ -10,7 +10,7 @@
 
 use ratatui::layout::Rect;
 
-use crate::style::metrics::{DETAIL_FROM, SIDEBAR_LIST};
+use crate::style::metrics::{DETAIL_FROM, DOCK_FROM_ROWS, DOCK_ROWS, SIDEBAR_LIST};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -56,6 +56,9 @@ pub struct Geometry {
     /// The rectangle the detail lines draw into, present where the body has a detail column: a list
     /// body wide enough to put its detail text beside the list.
     pub detail: Option<Rect>,
+    /// The rectangle a docked detail draws into, present where the body has no room for a column
+    /// and the rows to spare for the dock: one rule row, the detail lines and a blank row.
+    pub dock: Option<Rect>,
     /// How many list lines fit below the title and its blank row.
     pub visible: usize,
     /// The display width the list lines are cut to.
@@ -74,7 +77,8 @@ pub struct Geometry {
 /// text once the body reaches `DETAIL_FROM`, and a transcript never splits, because it reads as one
 /// column of turns at every width. A body beside the bots sidebar keeps none of that inset, because
 /// the blank column and the divider in front of the pane already hold a row off the screen's own
-/// edge.
+/// edge. A list body too narrow for that column and tall enough to spare the bottom rows docks four
+/// lines of the same detail there instead.
 pub fn geometry(area: Rect, kind: PaneKind) -> Geometry {
     if kind == PaneKind::SidebarList {
         return beside_the_sidebar_list(area);
@@ -85,18 +89,39 @@ pub fn geometry(area: Rect, kind: PaneKind) -> Geometry {
     if kind == PaneKind::List && area.width >= DETAIL_FROM {
         return beside_the_list(area);
     }
+    // A list body too narrow for the detail column and tall enough to spare the bottom rows docks
+    // its detail there instead, because a reader whose keyboard covers the top of the frame cannot
+    // page to a column the body never had.
+    let docked = kind == PaneKind::List && area.height >= DOCK_FROM_ROWS;
     let list_width = area.width.saturating_sub(2);
+    let dock = if docked { DOCK_ROWS } else { 0 };
     Geometry {
         list: Rect::new(
             area.x.saturating_add(1),
             area.y.saturating_add(2),
             list_width,
-            area.height.saturating_sub(2),
+            area.height.saturating_sub(2).saturating_sub(dock),
         ),
         rule: None,
         detail: None,
-        visible: usize::from(area.height.saturating_sub(2)),
+        dock: docked.then(|| {
+            Rect::new(
+                area.x.saturating_add(1),
+                area.y.saturating_add(area.height).saturating_sub(DOCK_ROWS),
+                list_width,
+                DOCK_ROWS,
+            )
+        }),
+        visible: usize::from(area.height.saturating_sub(2).saturating_sub(dock)),
         width: usize::from(list_width),
+    }
+}
+
+impl Geometry {
+    /// The rows of the body a dock takes, which the list window gives up so the selected row can
+    /// never scroll under the rule it draws.
+    pub fn docked_rows(&self) -> usize {
+        self.dock.map_or(0, |dock| usize::from(dock.height))
     }
 }
 
@@ -124,6 +149,7 @@ fn beside_the_list(area: Rect) -> Geometry {
         list,
         rule: None,
         detail: Some(detail),
+        dock: None,
         visible: usize::from(area.height.saturating_sub(2)),
         width: usize::from(list_width),
     }
@@ -153,6 +179,7 @@ fn beside_the_sidebar_list(area: Rect) -> Geometry {
         list,
         rule: None,
         detail: Some(detail),
+        dock: None,
         visible: usize::from(area.height.saturating_sub(2)),
         width: usize::from(SIDEBAR_LIST),
     }
@@ -172,6 +199,7 @@ fn beside_the_sidebar_page(area: Rect) -> Geometry {
         ),
         rule: None,
         detail: None,
+        dock: None,
         visible: usize::from(area.height.saturating_sub(2)),
         width: usize::from(area.width),
     }
@@ -275,6 +303,59 @@ mod tests {
         assert_eq!(g.width, 97);
         assert_eq!(g.rule, None);
         assert_eq!(g.detail, None);
+    }
+
+    /// A list body too narrow for the column and tall enough to spare the bottom rows docks its
+    /// detail there: the list keeps the rows above the rule and the dock takes the six under it, so
+    /// a phone shows the selected row's facts where its keyboard leaves the room.
+    #[test]
+    fn geometry_list_docks_its_detail_on_a_phone() {
+        let g = geometry(Rect::new(0, 0, 46, 36), PaneKind::List);
+        assert_eq!(g.list, Rect::new(1, 2, 44, 28));
+        assert_eq!(g.width, 44);
+        assert_eq!(g.visible, 28);
+        assert_eq!(g.rule, None);
+        assert_eq!(g.detail, None);
+        assert_eq!(g.dock, Some(Rect::new(1, 30, 44, 6)));
+        assert_eq!(g.docked_rows(), 6);
+    }
+
+    /// One row short of the dock height, a list body draws the list alone, because the rows a dock
+    /// would take are worth more to a list that is still short of the room to hold it.
+    #[test]
+    fn geometry_list_below_the_dock_height_draws_the_list_alone() {
+        let g = geometry(Rect::new(0, 0, 46, 27), PaneKind::List);
+        assert_eq!(g.list, Rect::new(1, 2, 44, 25));
+        assert_eq!(g.dock, None);
+        assert_eq!(g.docked_rows(), 0);
+
+        let g = geometry(Rect::new(0, 0, 46, 28), PaneKind::List);
+        assert_eq!(g.dock, Some(Rect::new(1, 22, 44, 6)));
+    }
+
+    /// A body from the split width up never docks, because the column beside the list already
+    /// holds the same detail and a rule across the bottom would frame a second copy of it.
+    #[test]
+    fn geometry_list_from_the_split_width_draws_the_column_alone() {
+        let g = geometry(Rect::new(0, 0, 100, 36), PaneKind::List);
+        assert_eq!(g.dock, None);
+        assert_eq!(g.docked_rows(), 0);
+        assert_eq!(g.detail, Some(Rect::new(53, 0, 45, 36)));
+    }
+
+    /// A page and a transcript hold no rows to dock a detail for, so neither takes the bottom rows
+    /// of the body however narrow and tall it is.
+    #[test]
+    fn geometry_page_and_chat_never_dock() {
+        for kind in [PaneKind::Page, PaneKind::Chat] {
+            let g = geometry(Rect::new(0, 0, 46, 36), kind);
+            assert_eq!(g.dock, None, "a {kind:?} body docks a detail");
+            assert_eq!(
+                g.docked_rows(),
+                0,
+                "a {kind:?} body gives up rows to a dock"
+            );
+        }
     }
 
     /// A list body at the split width gives its right-hand half to the detail text, three blank
