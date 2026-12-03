@@ -225,7 +225,7 @@
     ],
     "causal_summary": "Skilled bots already holds the hard half of a bot runtime: approved definitions, an atomic file queue, exact cron, worktree isolation, needs-you decisions, run records and a status index",
     "created_at": "2026-11-25T07:13:37Z",
-    "last_save_at": "2026-12-03T19:34:29.250Z",
+    "last_save_at": "2026-12-03T19:47:47.886Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -233,11 +233,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:63b784d29b38f0ef19ca17a4f6aed3791f74c66e6f4533cabea1d69de72ed038",
+    "source_fingerprint": "sha256:60b217928055b8594c118410e7ce44a3854a8ab2feb36bf3349cd245510a0660",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "1a1633ec6b5fc708bb1fdd2b265c6d2134c117823970d888ad28e743b971b95f",
-      "decision-record.md": "117fd36462d52e0ca2dbceea02196340c160cf4c639860c30afc9f1d560d2982"
+      "decision-record.md": "ace29a5840e5863de612d3493510b77b83f17932efe50962e7e7cb7e27277043"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/018-improvements-build",
     "last_active_at": "2026-12-01T12:45:40.578Z"

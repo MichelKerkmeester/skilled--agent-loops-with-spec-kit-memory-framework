@@ -2234,6 +2234,9 @@ Questions and answers:
 Where should the new research phase live? -> 020.011 child (Recommended)
 How should the research run? -> DeepSeek x12 + Fable synth (Recommended)
 What should the phase deliver? -> Research, design and build
+Where should the new 020.011 desktop-grade look phase be worked? -> A) Create a git worktree (Recommended)
 ```
+
+sk-git cut worktree 646 (`worktrees/646-openbot-020-011-desktop-grade-look`) at `115075a478c`.
 
 <!-- /ANCHOR:operator-answers-verbatim -->
