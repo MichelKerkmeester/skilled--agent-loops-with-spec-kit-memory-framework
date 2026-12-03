@@ -1,0 +1,40 @@
+bots · 4 bots · index 7d ago
+  1 Activity   2 Inbox   3 Routines  [7m[4 Chat][0m
+[38;5;8m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[39mChat · hello · 12 messages                                                                  [38;5;8m│[39mDetail
+                                                                                            [38;5;8m│[39m
+                                                                                            [38;5;8m│[39mconversation  hello
+  ↑ 3 earlier messages · PgUp                                                               [38;5;8m│[39mdefault bot   hello
+                                                                                            [38;5;8m│[39mmessages      12
+[38;5;2m✓[39m digest · 21:04                                                                            [38;5;8m│[39mlast reply    hello · 21:14
+    Two threads wait on you: the release notes and the cache key.                           [38;5;8m│[39mrun           20261125T211404Z-0f1e2d3c
+                                                                                            [38;5;8m│[39mfile          conversations/hello.jsonl
+  ada → hello · 21:14                                                                       [38;5;8m│[39m
+    one                                                                                     [38;5;8m│[39m
+                                                                                            [38;5;8m│[39m
+[38;5;2m✓[39m hello · 21:14                                                                             [38;5;8m│[39m
+    fixture reply                                                                           [38;5;8m│[39m
+                                                                                            [38;5;8m│[39m
+  ada → hello · 21:14                                                                       [38;5;8m│[39m
+    two                                                                                     [38;5;8m│[39m
+                                                                                            [38;5;8m│[39m
+[38;5;2m✓[39m hello · 21:14                                                                             [38;5;8m│[39m
+    fixture reply                                                                           [38;5;8m│[39m
+                                                                                            [38;5;8m│[39m
+  ada → hello · 21:14                                                                       [38;5;8m│[39m
+    three                                                                                   [38;5;8m│[39m
+                                                                                            [38;5;8m│[39m
+[38;5;2m✓[39m hello · 21:14                                                                             [38;5;8m│[39m
+    fixture reply                                                                           [38;5;8m│[39m
+                                                                                            [38;5;8m│[39m
+  ada → hello · 21:14                                                                       [38;5;8m│[39m
+    four                                                                                    [38;5;8m│[39m
+                                                                                            [38;5;8m│[39m
+  ↓ 1 newer message · PgDn                                                                  [38;5;8m│[39m
+[38;5;8m── hello ───────────────────────────────────────────────────────────────────────────────────│[39m
+> (Enter to type)                                                                           [38;5;8m│[39m
+[38;5;8m────────────────────────────────────────────────────────────────────────────────────────────│[39m
+[38;5;3m! 2 pending approvals · Alt+2 → inbox
+
+[39mAlt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit

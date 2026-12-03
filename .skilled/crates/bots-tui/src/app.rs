@@ -261,7 +261,7 @@ impl<'t, B: Backend> App<'t, B> {
         let opts = &self.opts;
         match self
             .terminal
-            .draw(|frame| crate::view::draw(frame, state, opts))
+            .draw(|frame| crate::screens::draw(frame, state, opts))
         {
             Ok(_) => Ok(()),
             Err(error) => Err(std::io::Error::other(error.to_string())),

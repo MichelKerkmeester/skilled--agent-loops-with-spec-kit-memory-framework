@@ -11,11 +11,15 @@
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key};
+use crate::layout::overlay::ListLayout;
 use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
 };
-use crate::view::overlay::ListLayout;
+use crate::style::metrics::{
+    CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_BAND, HELP_CELL, MIN_COLS,
+    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, WIDE,
+};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -857,12 +861,12 @@ impl State {
 
     /// Whether the terminal is too small to draw the screen.
     pub fn too_small(&self) -> bool {
-        self.size.cols < 24 || self.size.rows < 8
+        self.size.cols < MIN_COLS || self.size.rows < MIN_ROWS
     }
 
     /// The rows left for the body once the bands are taken.
     pub fn body_rows(&self) -> usize {
-        usize::from(self.size.rows).saturating_sub(7)
+        usize::from(self.size.rows).saturating_sub(usize::from(CHROME_ROWS))
     }
 
     /// The list rows a pane can draw, at least one.
@@ -872,7 +876,7 @@ impl State {
 
     /// Whether the terminal is wide enough for the detail column.
     pub fn wide(&self) -> bool {
-        self.size.cols >= 120
+        self.size.cols >= WIDE
     }
 }
 
@@ -1143,7 +1147,7 @@ pub fn on_fetched(
             // The banner, the bell and the title count the same rows, so the count is taken once
             // the read's rows are final.
             if surface == Surface::Inbox {
-                state.open_count = Some(crate::view::banner::open_count(state));
+                state.open_count = Some(open_count(state));
             }
         }
         Err(error) => {
@@ -1687,11 +1691,11 @@ pub fn help_title(state: &State) -> String {
 pub fn help_lines(state: &State) -> Vec<String> {
     // The panel is the command menu's rectangle, less its two borders and its one padding column on each side.
     let width = usize::from(state.size.cols)
-        .saturating_sub(2)
-        .min(100)
-        .saturating_sub(4);
+        .saturating_sub(usize::from(PANEL_MARGIN))
+        .min(usize::from(PANEL_MAX_COLS))
+        .saturating_sub(2 + 2 * usize::from(PANEL_PADDING));
     // One cell holds a label at 24 columns, so a narrow panel still keeps one label per row.
-    let cells = (width.saturating_sub(2) / 24).max(1);
+    let cells = (width.saturating_sub(2) / HELP_CELL).max(1);
     let mut rows: Vec<String> = Vec::new();
     for (heading, labels) in help_groups(state) {
         if !heading.is_empty() {
@@ -1701,7 +1705,7 @@ pub fn help_lines(state: &State) -> Vec<String> {
             let mut row = String::from("  ");
             for label in chunk {
                 row.push_str(label);
-                row.push_str(&" ".repeat(24usize.saturating_sub(UnicodeWidthStr::width(*label))));
+                row.push_str(&" ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(*label))));
             }
             rows.push(row.trim_end().to_string());
         }
@@ -2273,7 +2277,7 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                 return Vec::new();
             };
             // A line the operator cannot read whole must not send.
-            if !crate::view::palette_confirm_shown(state) {
+            if !crate::layout::palette::palette_confirm_shown(state) {
                 return Vec::new();
             }
             state.palette = None;
@@ -2648,7 +2652,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::SendText => {
                 // The hidden characters leave the draft before the send, so the line that goes out
                 // and the line the history keeps are the one the reader can see.
-                let (cleaned, removed) = crate::theme::strip_hidden(&state.chat_view.draft);
+                let (cleaned, removed) = crate::text::strip_hidden(&state.chat_view.draft);
                 state.chat_view.draft = cleaned;
                 state.chat_view.caret = state.chat_view.draft.chars().count();
                 if removed > 0 {
@@ -2990,7 +2994,7 @@ fn inbox_line(index: usize) -> usize {
 
 /// The first display line of one routine, four lines per routine.
 fn routine_line(index: usize) -> usize {
-    4 * index
+    ROUTINE_LINES * index
 }
 
 /// One row of the prompt's numbered list.
@@ -3050,12 +3054,12 @@ pub fn row_label(overlay: &Overlay, row: ListRow, now: EpochMs) -> String {
                 .map_or("", |grant| grant.kind.as_str());
             format!(
                 "Approve and stop asking for {} from {} until {}",
-                crate::theme::printable(kind),
-                crate::theme::printable(&overlay.item.bot_id),
+                crate::text::printable(kind),
+                crate::text::printable(&overlay.item.bot_id),
                 crate::model::until_label(now, grant_expiry(now))
             )
         }
-        ListRow::Choice(index) => crate::theme::printable(&overlay.options[index]),
+        ListRow::Choice(index) => crate::text::printable(&overlay.options[index]),
         ListRow::Deny => "Deny".to_string(),
         ListRow::Type => "Type an answer\u{2026}".to_string(),
     }
@@ -3126,7 +3130,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 }
                 Action::Pick(k) if listing => {
                     if let Some(index) = usize::from(k).checked_sub(1) {
-                        let layout = crate::view::overlay::layout(state, &overlay);
+                        let layout = crate::layout::overlay::layout(state, &overlay);
                         if row_shown(&layout, index, state.overlay_view.top) {
                             if list_rows(&overlay).get(index) == Some(&ListRow::Grant) {
                                 open_grant_confirm(state, &overlay, index);
@@ -3142,7 +3146,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 }
                 Action::PickRow if listing => {
                     if let Some(index) = state.overlay_view.cursor {
-                        let layout = crate::view::overlay::layout(state, &overlay);
+                        let layout = crate::layout::overlay::layout(state, &overlay);
                         if row_shown(&layout, index, state.overlay_view.top) {
                             if list_rows(&overlay).get(index) == Some(&ListRow::Grant) {
                                 open_grant_confirm(state, &overlay, index);
@@ -3156,7 +3160,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                     }
                 }
                 Action::GrantConfirm if answerable && state.overlay_view.confirm => {
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     if let Some(range) = layout.confirm {
                         if range_shown(&layout, range, state.overlay_view.top) {
                             state.overlay_view.confirm = false;
@@ -3175,7 +3179,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         .position(|row| *row == ListRow::Grant)
                     {
                         state.overlay_view.cursor = Some(index);
-                        let layout = crate::view::overlay::layout(state, &overlay);
+                        let layout = crate::layout::overlay::layout(state, &overlay);
                         reveal_row(state, &layout, index);
                     }
                 }
@@ -3185,7 +3189,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         None => 0,
                         Some(index) => (index + 1).min(last),
                     });
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     if let Some(index) = state.overlay_view.cursor {
                         reveal_row(state, &layout, index);
                     }
@@ -3196,17 +3200,17 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         None => last,
                         Some(index) => index.saturating_sub(1),
                     });
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     if let Some(index) = state.overlay_view.cursor {
                         reveal_row(state, &layout, index);
                     }
                 }
                 Action::PageDown => {
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     page_view(state, &layout, true);
                 }
                 Action::PageUp => {
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     page_view(state, &layout, false);
                 }
                 Action::EnterText
@@ -3253,7 +3257,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             // The typed line is the last content line, so entering text mode brings it into view.
             if overlay.phase == Phase::Typing && !typing_before {
-                let layout = crate::view::overlay::layout(state, &overlay);
+                let layout = crate::layout::overlay::layout(state, &overlay);
                 state.overlay_view.top = state
                     .overlay_view
                     .top
@@ -3347,7 +3351,7 @@ fn reveal_row(state: &mut State, layout: &ListLayout, index: usize) {
 fn open_grant_confirm(state: &mut State, overlay: &Overlay, index: usize) {
     state.overlay_view.confirm = true;
     state.overlay_view.cursor = Some(index);
-    let layout = crate::view::overlay::layout(state, overlay);
+    let layout = crate::layout::overlay::layout(state, overlay);
     let (Some(&(row_start, _)), Some((start, end))) = (layout.rows.get(index), layout.confirm)
     else {
         return;
@@ -3651,7 +3655,7 @@ fn chat_on_paste(state: &mut State, text: &str) {
 /// The columns the transcript and the composer draw in: the list column when the detail column is drawn.
 pub fn chat_width(state: &State) -> usize {
     if state.wide() {
-        usize::from(state.size.cols).saturating_sub(48)
+        usize::from(state.size.cols).saturating_sub(usize::from(DETAIL_BAND))
     } else {
         usize::from(state.size.cols)
     }
@@ -3659,7 +3663,7 @@ pub fn chat_width(state: &State) -> usize {
 
 /// Whether the chat composer draws its two rules: a body of six rows or more with a bot chosen.
 pub fn chat_composer_framed(state: &State) -> bool {
-    state.body_rows() >= 6
+    state.body_rows() >= COMPOSER_FRAMED_ROWS
         && state.chat_view.bot.is_some()
         && state.chat_view.mode != ChatMode::Picking
         && !matches!(
@@ -3698,7 +3702,11 @@ pub fn chat_draft_drawn_rows(state: &State) -> usize {
         return 1;
     }
     let room = 1 + chat_window_rows_one_row(state).saturating_sub(3);
-    chat_draft_rows(state).len().min(5).min(room).max(1)
+    chat_draft_rows(state)
+        .len()
+        .min(COMPOSER_MAX_ROWS)
+        .min(room)
+        .max(1)
 }
 
 /// Wraps a draft at a display width, breaking at each line feed and at the last space that fits.
@@ -3876,7 +3884,7 @@ pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
     let mut lines = Vec::new();
     for piece in text.split('\n') {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
-        for line in wrap(&crate::theme::printable(piece), budget) {
+        for line in wrap(&crate::text::printable(piece), budget) {
             lines.push(format!("    {line}"));
         }
     }
@@ -4088,6 +4096,46 @@ pub fn chat_unanswered(state: &State, index: usize) -> bool {
         }
     }
     true
+}
+
+// Counts the screen draws, kept with the data they count.
+
+/// The items in the inbox that are open and carry no answer mark.
+pub fn open_count(state: &State) -> usize {
+    state
+        .inbox
+        .rows
+        .iter()
+        .filter(|item| item.state == ItemState::Open)
+        .filter(|item| !state.answered.iter().any(|mark| mark.id == item.id))
+        .count()
+}
+
+/// The number of bot rows, which is what the header counts.
+pub fn bot_count(state: &State) -> usize {
+    state
+        .status
+        .rows
+        .rows
+        .iter()
+        .filter(|row| row.kind == "bot")
+        .count()
+}
+
+/// The rows in state working across every group of the last good Activity read.
+pub fn working_count(state: &State) -> usize {
+    state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter())
+        .filter(|row| row.state == RunState::Working)
+        .count()
+}
+
+/// Whether the screen draws the first-run page: a status read has landed and it names no bot.
+pub fn first_run(state: &State) -> bool {
+    state.status.last_ok_at.is_some() && !state.status.rows.rows.iter().any(|row| row.kind == "bot")
 }
 
 // ───────────────────────────────────────────────────────────────────

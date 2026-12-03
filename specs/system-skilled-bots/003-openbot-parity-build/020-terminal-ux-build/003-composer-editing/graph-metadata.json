@@ -52,7 +52,6 @@
       ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/crates/bots-tui/src/terminal.rs",
       ".skilled/crates/bots-tui/src/lib.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
       ".skilled/crates/bots-tui/tests/chat.rs",
       ".skilled/crates/bots-tui/tests/answer_flow.rs",
       ".skilled/crates/bots-tui/tests/pty_smoke.rs",
@@ -60,7 +59,8 @@
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
-      ".skilled/crates/bots-tui/design/mockups.md"
+      ".skilled/crates/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -130,12 +130,6 @@
         "source": "derived"
       },
       {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
         "name": "chat.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/tests/chat.rs",
@@ -184,6 +178,12 @@
         "source": "derived"
       },
       {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:34Z",
-    "last_save_at": "2026-12-03T05:39:52.883Z",
+    "last_save_at": "2026-12-03T12:13:50.358Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,11 +221,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5abcbc705413128a8c88155a43894637f24f7ce85df103b890e2e2692fc5d6c1",
+    "source_fingerprint": "sha256:6d65995671bd80811dffc32c0b13a8416a4280479d9d5c0c4cb584718704fad6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "9c65cb03c9ebfcad368a33964caf3bd35cc21a783bf28286f00548c904b9b22c",
-      "plan.md": "4d30a6c0dbc0caa48f71ea47a5d0d626a28deff360a6d8a3bce83688f4707137",
+      "plan.md": "e860532b968cce5f1b9eaac1f705f665b54c5a30572a5ff364077705ebb831c1",
       "tasks.md": "0699a7bab6a80ab9efa192e2d19661cfa20311079fe58d5959b6e427f39a6368",
       "implementation-summary.md": "6f91895519d40ba7702bcc6a7dbd2636741ab7970774a229f6aa182204f86e52"
     },

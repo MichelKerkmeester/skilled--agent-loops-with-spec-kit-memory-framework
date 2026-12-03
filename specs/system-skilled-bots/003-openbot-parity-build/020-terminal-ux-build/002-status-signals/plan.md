@@ -113,7 +113,7 @@ This child changes the screen's status signals, so every producer of the open co
 | `$CR/design/mockups.md` and `$CR/design/chat-mockups.md` with their packet copies | Read by the CI design guard | update only when a row changes a frame, both copies in one commit (PD-11) | REQ-002 `ct tx_07_`, plus the guard diff in `.github/workflows/bots-runtime.yml` |
 
 Required inventories:
-- Same-class producers: `rg -n 'const TICK_INTERVAL' $CR/src/event.rs` names the one tick interval TX-07 changes, and `rg -n 'pub const SYSTEM' $CR/src/theme.rs` names the palette the spinner frames join.
+- Same-class producers: `rg -n 'const TICK_INTERVAL' $CR/src/event.rs` names the one tick interval TX-07 changes, and `rg -n 'pub const SHEET' $CR/src/style/sheet.rs` names the style sheet the spinner frames join.
 - Consumers of changed symbols: `rg -n 'TICK_INTERVAL' $CR/src` names every reader of the tick, and `rg -n 'NO_COLOR' $CR/src` names the colour choice TX-23 extends.
 - Matrix axes: stdout a terminal and stdout not a terminal, `--bell` on and off and a send or run working and nothing working. The required rows are `ct tx_01_`, `ct tx_07_` and `ct tx_23_`.
 - Algorithm invariant: a read that leaves the open count where it was writes no sequence, the tick returns to the idle tick when nothing works and a non-tty stdout draws no SGR sequence. The adversarial cases are a second read at the same count, a run that fails rather than finishes and a tmux terminal.

@@ -11,10 +11,11 @@ use ratatui::Terminal;
 
 use super::support::*;
 use bots_tui::keys::Key;
+use bots_tui::layout::frame::bands;
 use bots_tui::model::{InboxItem, ItemState};
+use bots_tui::screens;
 use bots_tui::state::{update, ItemId, Msg, Payload, State, Tab};
-use bots_tui::theme::Theme;
-use bots_tui::view;
+use bots_tui::style::Theme;
 use bots_tui::Options;
 
 /// The column the needs-you gutter draws in, the one cell that says a row can be answered.
@@ -29,8 +30,8 @@ fn draw_buffer(state: &State, cols: u16, rows: u16, opts: Options) -> Buffer {
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
         .draw(|frame| {
-            let body = view::bands(frame.area()).body;
-            view::panes::draw(frame, body, state, &Theme::new(&opts));
+            let body = bands(frame.area()).body;
+            screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");
     terminal.backend().buffer().clone()

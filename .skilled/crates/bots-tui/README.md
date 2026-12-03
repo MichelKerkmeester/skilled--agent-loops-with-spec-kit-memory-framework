@@ -37,33 +37,45 @@ The crate folder holds the binary's own files, and nothing the bots runtime or t
 | The crate manifest and lock file, `Cargo.toml` and `Cargo.lock`, and this README. | The `target/` build output, which git ignores. |
 | The binary's Rust source under `src/`. | The bots runtime TypeScript, which lives under `../../skills/system-skilled-bots/runtime/`. |
 | Integration tests and their fixtures under `tests/`. | The bots CLI, which lives at `../../bin/bots.cjs`. |
-| `design/` holds the frame fixtures the tests read, `mockups.md` and `chat-mockups.md`, plus a `README.md`. | A design change made only here. The `design/` files are copies, and the bots CI workflow diffs them against their source, so the source changes first and the copy in the same change. |
+| `design/` holds the frame fixtures the tests read, `mockups.md` and `chat-mockups.md`, the `write-frames.sh` script and a `README.md`. | A design change made only here. The `design/` files are copies, and the bots CI workflow diffs them against their source, so the source changes first and the copy in the same change. |
 | Nothing else. | Run-time state. The binary reads the bots CLI's JSON output and opens no state file of its own. |
 
 ---
 
 ## 3. STRUCTURE
 
-The crate folder holds three folders, and `tests/` holds five more.
+The crate folder holds three folders, and `tests/` holds seven more.
 
 ```text
 bots-tui/
-+-- design/                  # the frame fixtures the tests read, mockups.md and chat-mockups.md, plus a README.md
++-- design/                  # the frame fixtures the tests read, mockups.md and chat-mockups.md, write-frames.sh and a README.md
 +-- src/                     # the binary's modules, listed in KEY FILES below
-|   `-- view/                # the frame drawing modules: banner, header, tabs, panes, footer and overlay
-`-- tests/                   # one integration test target per top-level .rs file: answer_flow, chat, cli_client, end_to_end, panes, pty_smoke and render_keys
+|   +-- text/                # the pure string functions
+|   +-- style/               # the style sheet, its resolver, the theme and the sizes
+|   +-- layout/              # the bands, the rectangles and the measured rows
+|   +-- components/          # the visual parts of the screen, one part per file
+|   `-- screens/             # what stands where and the order the frame draws in
+`-- tests/                   # one integration test target per top-level .rs file: answer_flow, architecture, chat, cli_client, end_to_end, gallery, golden, panes, pty_smoke and render_keys
     +-- answer_flow/         # the modules of the target with the same name, loaded by that target's .rs file
     +-- chat/                # the modules of the target with the same name, loaded by that target's .rs file
+    +-- gallery/             # the five entry modules the gallery target loads: chat, frame, lists, panels and states
+    +-- golden/              # the three whole-cell golden files: lists.txt, chat.txt and panels.txt
     +-- panes/               # the modules of the target with the same name, loaded by that target's .rs file
     +-- common/              # helpers the targets share through mod common
     `-- fixtures/            # the bots file, a fake bots CLI the answer_flow, chat, cli_client, end_to_end and pty_smoke targets run instead of the real one
         `-- payloads/        # sample JSON payloads. CI diffs status, activity, inbox and routines against the payload contract samples, and the chat and grant samples feed the chat and answer tests
 ```
 
+A colour, a weight, a border or a glyph is decided once in `src/style/sheet.rs`, and a file that draws takes it from the sheet. [`src/style/README.md`](src/style/README.md) is the styling guide: the five parts of the sheet, the resolver and the steps to change a look.
+
 Each code folder carries its own README:
 
 - [`src/README.md`](src/README.md): the binary's modules
-- [`src/view/README.md`](src/view/README.md): the frame drawing modules
+- [`src/text/README.md`](src/text/README.md): the pure string functions
+- [`src/style/README.md`](src/style/README.md): the style sheet and its resolver
+- [`src/layout/README.md`](src/layout/README.md): the bands, the rectangles and the measured rows
+- [`src/components/README.md`](src/components/README.md): the visual parts of the screen
+- [`src/screens/README.md`](src/screens/README.md): what stands where and the draw order
 - [`tests/README.md`](tests/README.md): the integration test targets
 - [`tests/answer_flow/README.md`](tests/answer_flow/README.md): the answer flow test modules
 - [`tests/chat/README.md`](tests/chat/README.md): the chat tab test modules
@@ -218,6 +230,8 @@ The command menu's five verbs call `bots <verb> --repo <checkout> -- <bot>`. The
 | `recurring` | `↻` | `r` |
 | `unknown` | `?` | `?` |
 
+These eight rows are the state glyphs of `SHEET.glyphs` in [`src/style/sheet.rs`](src/style/sheet.rs), each with its `--ascii` stand-in beside it. The sheet holds twelve more glyphs: the two selection marks, the composer prompt, the rule, the divider, the separator, the three arrows, the ellipsis and the two tab brackets.
+
 ---
 
 ## 10. EXIT CODES
@@ -245,13 +259,16 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/app.rs` | The loop that draws a frame and reads the next message |
 | `src/state.rs` | The screen state, the key dispatch and the merged refresh the reducer plans as one `Effect::FetchRefresh` |
 | `src/keys.rs` | The key table, its seven contexts and the label each row draws |
-| `src/theme.rs` | The System and Mono palettes and the glyph table |
 | `src/model.rs` | The four payload shapes, the chat transcript and the conversation list |
 | `src/cli.rs` | Runs the bots verbs as child processes, the one refresh call `read_refresh`, the chat calls and the verb writes included |
 | `src/data.rs` | The worker thread that runs every read, the merged refresh as `Job::FetchRefresh`, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
-| `src/view/` | The frame: banner, header, tabs, panes, footer and overlay |
+| `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
+| `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border and column widths, `look.rs` the types and the resolver, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
+| `src/layout/` | The seven bands, a pane's geometry, the answer panel's rows and the palette's fit |
+| `src/components/` | The 29 visual parts of the screen, one part per file |
+| `src/screens/` | The band split, the draw order, the ASCII pass and the four pane screens |
 
 ---
 
@@ -266,7 +283,9 @@ cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke
 ```
 
-The last command runs the release binary in a pseudo-terminal and approves one item. The `answer_flow`, `chat`, `cli_client`, `end_to_end` and `pty_smoke` targets run the fake bots CLI at `tests/fixtures/bots` instead of the real one, and `panes` and `render_keys` draw from states the tests build, so they start no CLI at all.
+The last command runs the release binary in a pseudo-terminal and approves one item. The `answer_flow`, `chat`, `cli_client`, `end_to_end` and `pty_smoke` targets run the fake bots CLI at `tests/fixtures/bots` instead of the real one. The `panes`, `render_keys`, `golden` and `gallery` targets draw from states the tests build, and `architecture` reads the crate's own sources, so none of them starts a CLI at all.
+
+The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` turns the `panes`, `chat`, `answer_flow` and `end_to_end` comparisons into writes of `design/mockups.md` and `design/chat-mockups.md`, and `BOTS_GOLDEN_WRITE=1` rewrites the files under `tests/golden/`. [`design/write-frames.sh`](design/write-frames.sh) runs the first pass, copies each design document to the file CI diffs and then runs its test targets again plainly, so a test that spells a glyph in its own assertion is named rather than silently rewritten. Neither variable is set in CI, and the script never runs there.
 
 ---
 

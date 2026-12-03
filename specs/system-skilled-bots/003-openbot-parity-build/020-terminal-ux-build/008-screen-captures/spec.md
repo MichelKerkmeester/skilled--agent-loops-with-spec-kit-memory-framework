@@ -76,12 +76,14 @@ $ find specs/system-skilled-bots/003-openbot-parity-build -name '*.png' | rg -c 
 (exit 1)
 $ rg -c 'fn tx_' .skilled/crates/bots-tui/tests
 (exit 1)
-$ rg -n 'pub const MIN_COLS|pub const MIN_ROWS|^const WIDE|^const DETAIL_BAND' .skilled/crates/bots-tui/src/view
-.skilled/crates/bots-tui/src/view/mod.rs:34:pub const MIN_COLS: u16 = 24;
-.skilled/crates/bots-tui/src/view/mod.rs:37:pub const MIN_ROWS: u16 = 8;
-.skilled/crates/bots-tui/src/view/panes.rs:36:const WIDE: u16 = 120;
-.skilled/crates/bots-tui/src/view/panes.rs:39:const DETAIL_BAND: u16 = 48;
+$ rg -n 'pub const MIN_COLS|pub const MIN_ROWS|pub const WIDE|pub const DETAIL_BAND' .skilled/crates/bots-tui/src/style/metrics.rs
+12:pub const MIN_COLS: u16 = 24;
+15:pub const MIN_ROWS: u16 = 8;
+21:pub const WIDE: u16 = 120;
+24:pub const DETAIL_BAND: u16 = 48;
 ```
+
+Re-pointed after 020.010 cut 1, which moved `src/theme.rs` and `src/view/` into `src/style/`, `src/layout/`, `src/components/` and `src/screens/`: the check that read a moved path reads its new home and was re-run at `c705341a768`.
 
 No picture of the screen exists in the packet, and no 020 row is built yet, so a before set taken now shows the screen as the 020 build finds it. The crate's `design/mockups.md` frames are hand-drawn text and its tests assert text, never pixels.
 <!-- /ANCHOR:measured-behavior -->

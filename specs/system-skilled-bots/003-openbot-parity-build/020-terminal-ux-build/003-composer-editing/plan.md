@@ -111,7 +111,7 @@ This child changes the composer, so every producer of the draft, the stash and t
 
 Required inventories:
 - Same-class producers: `rg -n 'Ctrl\+J new line|Ctrl\+U clear' $CR/src/keys.rs` names the two composer keys the rows sit beside, and `rg -n 'draft' $CR/src/state.rs` names every reader of the draft field.
-- Consumers of changed symbols: `rg -n 'draft|composer' $CR/src/view/panes.rs $CR/src/app.rs` names every drawer and router of the draft, and `rg -n 'EnableBracketedPaste' $CR/src/terminal.rs` names the guard that gains the keyboard enhancement flags.
+- Consumers of changed symbols: `rg -n 'draft|composer' $CR/src/components/composer.rs $CR/src/app.rs` names every drawer and router of the draft, and `rg -n 'EnableBracketedPaste' $CR/src/terminal.rs` names the guard that gains the keyboard enhancement flags.
 - Matrix axes: the draft empty and non-empty, the stash empty and holding text, a paste of ten lines or fewer and one over ten, plus Option sent as Meta and not sent. The required rows are `ct tx_02_`, `ct tx_13_` and `ct tx_27_`.
 - Algorithm invariant: a paste burst inserts once, so the draft holds the burst's characters in order and no character twice, and the keyboard enhancement flags are popped on every exit path. The adversarial cases are a burst split across two ticks, a paste chip with the caret just after it and an exit while the flags are pushed.
 <!-- /ANCHOR:affected-surfaces -->

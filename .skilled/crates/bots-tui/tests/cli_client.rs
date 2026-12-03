@@ -19,8 +19,8 @@ use bots_tui::cli::{
     answer, chat_list, chat_send_in, chat_transcript_in, read, send_verb, send_verb_unbounded,
 };
 use bots_tui::model::{StatusPayload, StatusRow};
+use bots_tui::screens;
 use bots_tui::state::{BotId, FailKind, Payload, Remote, Scope, Size, State, Surface, Verb};
-use bots_tui::view;
 use bots_tui::Options;
 use common::fixture::{fixture, Fixture};
 use common::frames::load_frame;
@@ -264,7 +264,7 @@ fn assert_no_colour(opts: &Options) {
     let state = landed_state();
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &state, opts))
+        .draw(|frame| screens::draw(frame, &state, opts))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     for y in 0..24 {

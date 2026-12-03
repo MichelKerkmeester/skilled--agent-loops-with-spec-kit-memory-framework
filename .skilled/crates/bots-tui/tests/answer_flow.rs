@@ -34,11 +34,11 @@ use bots_tui::cli::{answer, chat_transcript, read, Program};
 use bots_tui::keys::Key;
 use bots_tui::model::Grant;
 use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
+use bots_tui::screens;
 use bots_tui::state::{
     on_answered, update, BotId, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read,
     Scope, Size, State, Surface, Tab,
 };
-use bots_tui::view;
 use bots_tui::Options;
 use support::{
     answer_line, answers, draw, flow, inject_inbox, open, phase, press, rows_without, DIGEST,
@@ -159,7 +159,7 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
 
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .draw(|frame| screens::draw(frame, &state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     let rows: Vec<String> = (0..24)
@@ -199,7 +199,7 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
     type_answer(&mut state, "hold");
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .draw(|frame| screens::draw(frame, &state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     let rows: Vec<String> = (0..24)
@@ -220,7 +220,7 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
     type_answer(&mut narrow, "hold");
     let mut terminal = Terminal::new(TestBackend::new(60, 14)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &narrow, &Options::default()))
+        .draw(|frame| screens::draw(frame, &narrow, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     let rows: Vec<String> = (0..14)
@@ -402,7 +402,7 @@ fn io_16_f109_the_first_poll_draws_no_foreign_rows() {
 
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .draw(|frame| screens::draw(frame, &state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     let rows: Vec<String> = (0..24)

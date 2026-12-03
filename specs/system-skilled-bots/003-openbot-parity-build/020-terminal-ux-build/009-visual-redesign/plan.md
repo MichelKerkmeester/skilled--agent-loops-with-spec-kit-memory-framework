@@ -96,7 +96,7 @@ This child changes how the screen draws and nothing else, so the surfaces here a
 | `F/design/visual-spec.md`, the mockups and `compare.html` | Own the design and the approval record | create | REQ-001 to REQ-006 |
 
 Required inventories:
-- Same-class producers: `rg -n 'Theme::muted|Theme::state_style' $CR/src` names every call site the role change reaches, and `rg -n '❯|━' $CR/src` names every glyph the framing change reaches.
+- Same-class producers: `rg -n 'look\.role' $CR/src` names every call site the role change reaches, because the roles live in `$CR/src/style/sheet.rs` and are read through `look.role`, and `rg -n '❯|━' $CR/src` names every glyph the framing change reaches.
 - Consumers of changed symbols: `rg -n 'body_rows|composer|panel' $CR/src/state.rs` names the three geometry numbers and their readers in the view.
 - Matrix axes: the 58 frames, each at its size, against the before set. The required rows are REQ-003 for the frame files, REQ-004 for the pairs and REQ-011 for the frame copies.
 - Algorithm invariant: a row is padded to its `cols` and a frame to its `rows`, and every colour repeats a glyph or a word. The adversarial cases are the 24x8 floor, a warning flag that does not fit the top bar, a panel taller than the body and an empty pane.

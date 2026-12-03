@@ -11,6 +11,14 @@ fn assert_frame(heading: &str, cols: u16, rows: u16) {
     let state = frame_state(heading, cols, rows);
     let drawn = draw_frame(&state, cols, rows);
     let size = format!("{cols}x{rows}");
+    // The writer runs first, so a write pass compares against the rows it just wrote.
+    super::common::frames::write_rows(
+        "chat-mockups.md",
+        heading,
+        &size,
+        &drawn,
+        &(0..usize::from(rows)).collect::<Vec<usize>>(),
+    );
     let frame = expected(heading, &size);
     for row in 0..usize::from(rows) {
         assert_eq!(drawn[row], frame[row], "{heading} at {size} row {row}");

@@ -1,0 +1,13 @@
+bots · 4 bots · index 7d ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Send bots run -- hello? Nothing is sent before Enter or y.
+
+
+
+
+
+
+Enter confirm · Esc back
+Ctrl+C close · Ctrl+D exit
+cursor 67 10 0

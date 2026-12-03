@@ -12,8 +12,8 @@ use ratatui::Terminal;
 use super::support::*;
 use bots_tui::keys::Key;
 use bots_tui::model::{ActivityGroup, ActivityRow, RunState};
+use bots_tui::screens;
 use bots_tui::state::{update, ActivityKey, Msg, Payload, State, Tab};
-use bots_tui::view;
 use bots_tui::Options;
 
 /// The body rows a 120x40 terminal leaves for the pane.
@@ -152,14 +152,14 @@ fn two_thousand_rows_draw_under_16ms() {
     let opts = Options::default();
     let mut terminal = Terminal::new(TestBackend::new(120, 40)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &state, &opts))
+        .draw(|frame| screens::draw(frame, &state, &opts))
         .expect("the warm up frame draws");
 
     let mut times = Vec::new();
     for _ in 0..10 {
         let start = Instant::now();
         terminal
-            .draw(|frame| view::draw(frame, &state, &opts))
+            .draw(|frame| screens::draw(frame, &state, &opts))
             .expect("the timed frame draws");
         times.push(start.elapsed());
     }

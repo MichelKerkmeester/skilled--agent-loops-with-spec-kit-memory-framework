@@ -115,8 +115,8 @@ This child changes how a reply draws and how the screen picks its colours, so ev
 | `$SK/manual-testing-playbook/` | Holds the 58 scenarios | update only by editing an existing scenario | REQ-007 |
 
 Required inventories:
-- Same-class producers: `rg -n 'pub const SYSTEM|pub const MONO' $CR/src/theme.rs` names the two palettes the four themes extend, and `rg -n 'Colors' $CR/src/theme.rs` names the palette type every theme is built from.
-- Consumers of changed symbols: `rg -n 'pub fn draw' $CR/src/view/mod.rs $CR/src/view/panes.rs $CR/src/view/overlay.rs` names the three drawers that gain the theme list, the rendered reply and the coloured block, and `rg -n 'pub fn parse_args' $CR/src/lib.rs` names the flag parser that gains `--theme`.
+- Same-class producers: `rg -n 'pub const SHEET' $CR/src/style/sheet.rs` names the one style sheet whose inks the four themes extend (Mono is applied after the sheet, by `Look::role`), and `rg -n 'Colors' $CR/src/style/mod.rs` names the palette type every theme is built from.
+- Consumers of changed symbols: `rg -n 'pub fn draw' $CR/src/screens/mod.rs $CR/src/screens/body.rs $CR/src/components/overlay_panel.rs` names the three drawers that gain the theme list, the rendered reply and the coloured block, and `rg -n 'pub fn parse_args' $CR/src/lib.rs` names the flag parser that gains `--theme`.
 - Matrix axes: the four themes `system`, `dark`, `light` and `mono`, a tagged fenced block and an untagged one, highlighting on and off, and a terminal that draws colour and one that does not. The required rows are `ct tx_04_`, `ct tx_17_` and `ct tx_19_`.
 - Algorithm invariant: a reply's marker text never reaches the drawn line, so a heading draws no hash and a fenced block draws no fence backtick, and no theme drops a glyph or a label meaning. The adversarial cases are an untagged fenced block, a reply with no markdown and a light theme cell that would otherwise draw in DarkGray.
 <!-- /ANCHOR:affected-surfaces -->

@@ -50,16 +50,15 @@
       ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/crates/bots-tui/src/lib.rs",
       ".skilled/crates/bots-tui/src/event.rs",
-      ".skilled/crates/bots-tui/src/theme.rs",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/footer.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
       ".skilled/crates/bots-tui/tests/panes.rs",
       ".skilled/crates/bots-tui/README.md",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
-      ".skilled/crates/bots-tui/design/mockups.md"
+      ".skilled/crates/bots-tui/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".github/workflows/bots-runtime.yml"
     ],
     "entities": [
       {
@@ -123,33 +122,21 @@
         "source": "derived"
       },
       {
-        "name": "theme.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/theme.rs",
-        "source": "derived"
-      },
-      {
         "name": "state.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/state.rs",
         "source": "derived"
       },
       {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
-        "name": "footer.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/footer.rs",
-        "source": "derived"
-      },
-      {
         "name": "end_to_end.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
+        "source": "derived"
+      },
+      {
+        "name": "panes.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/panes.rs",
         "source": "derived"
       },
       {
@@ -174,6 +161,18 @@
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
         "source": "derived"
       },
       {
@@ -209,7 +208,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-03T05:48:23.418Z",
+    "last_save_at": "2026-12-03T12:13:45.522Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -220,11 +219,11 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ff8fcc683ac22bd707b73a75744e12b69b26b239d2a1655a3ec167c040890cf0",
+    "source_fingerprint": "sha256:6140474c5c59d19d7c284d269c3c29456ba173c97b43bc2542a53a78e7c290ce",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "4135b50d85d50b781da4d6e62083be00520ee620651c9107091d413fa444f7b2",
-      "plan.md": "299015318d506329fd3e5e0a5e5cd19ff426833042e7bde052b048c248a65b1c",
+      "plan.md": "c46d05992e3201be7302a449d79cc9c88294a3d8321db3b2023a761d6b41a264",
       "tasks.md": "fa2e773f6740320f499ac1d2fe1213970f15df298c625a9301627d38ebecde9d",
       "implementation-summary.md": "5909a35689590ac9d047f500fb54527f0906c79a15bc0ed5aa54c13efbf103d7"
     },

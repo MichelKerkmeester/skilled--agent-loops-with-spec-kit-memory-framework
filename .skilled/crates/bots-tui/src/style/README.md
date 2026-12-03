@@ -1,0 +1,252 @@
+---
+title: "bots-tui src/style: the style sheet and its resolver"
+description: "How bots-ui looks: the sheet that decides every colour, weight, glyph, border and column width, the resolver that turns a role into a style, the sizes the keys read and the steps to change a look."
+trigger_phrases:
+  - "bots-ui style sheet"
+  - "change a colour a weight or a glyph"
+  - "terminal style inks and roles"
+version: 1.0.0.0
+---
+
+# bots-tui src/style: the style sheet and its resolver
+
+---
+
+## 1. OVERVIEW
+
+`style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
+
+The sheet has five parts: 13 inks, 35 roles, 20 glyphs, one border and seven column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+
+The sheet is a `const`, so no file is read at run time. There is no parse of a value and no start-up error, and a bad value fails the build at the line that holds it. `Theme::look()` returns the one look a frame draws with, and today that look takes the 16-colour tier.
+
+---
+
+## 2. CHANGE A LOOK
+
+Every change starts in `sheet.rs`, which holds one line per entry. Change the value, look at it in the gallery, then rewrite what the change moved. Each case below is one line.
+
+### 2.1 A colour
+
+1. Find the ink under `colors` in `src/style/sheet.rs`. The line `dim: DARK_GRAY,` becomes `dim: hex("#808080"),`.
+2. Every role drawn in `Dim` follows, because a role names an ink and never a value. `rule`, `divider`, `hint`, `row_closed`, `composer_rule` and `panel_sending` read `Dim` today.
+
+See the result in every component:
+
+```bash
+cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
+```
+
+The run prints all 29 components in all 122 states with colour, and writes the same frames under the target folder so two runs can be compared.
+
+### 2.2 A weight
+
+`tab_active: role(Text).reversed(),` becomes `role(Text).bold(),`. The weight methods are `bold`, `dim`, `italic`, `underlined` and `reversed`, and each has a `16` form such as `bold16`, which adds the weight at the 16-colour tier only.
+
+### 2.3 A column width
+
+`bot_column: 17,` becomes `20,`, then run the gallery. Only a width that the drawing code reads by itself belongs in `spacing`. A size the key logic also reads stays in `metrics.rs` (section 4).
+
+### 2.4 A glyph
+
+`focus_mark: glyph("›", ">"),` becomes `glyph("❯", ">"),`. The first argument is the glyph a Unicode terminal draws and the second is its ASCII stand-in.
+
+### 2.5 A slip
+
+A bad hex, a missing or unknown field, an unknown ink and an unknown weight are a compile error at the line that holds them. A bad hex fails while the constant is evaluated, with `a colour is #RRGGBB, with hex digits only` reported at the `hex(...)` call.
+
+A glyph wider than one cell or a stand-in with a non-ASCII byte compiles, and the sheet's own tests name the key:
+
+```bash
+cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib sheet_
+```
+
+- `sheet_glyphs_are_one_cell` names a glyph that draws wider or narrower than one cell.
+- `sheet_stand_ins_are_ascii` names a stand-in that holds a byte at or above 0x80, or the wrong number of characters.
+
+The same filter runs two tests of the Mono rule, `sheet_mono_holds_no_colour` and `sheet_mono_keeps_the_16_colour_weights`, which hold that Mono drops every colour and background and keeps every weight. It also runs `colors_match_the_sheet_inks`, which proves `Theme::colors()` reads the inks at the 16-colour tier and resets all thirteen under Mono.
+
+A key that nothing draws fails in the gallery. `every_key_reaches_a_cell` changes one key of a copy of the sheet at a time and fails with the name of every key that moves no cell of any state.
+
+### 2.6 Keep the change
+
+A colour or a weight changes the cells of a frame, so the golden is rewritten on purpose:
+
+```bash
+BOTS_GOLDEN_WRITE=1 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden
+git diff
+```
+
+The golden records each frame's rows and then the styled run of every row, so a colour or a weight that moved fails it even where the symbols stay the same. Read `git diff` of `tests/golden/` for the cells and the runs that changed, and keep the rewrite in a diff of its own.
+
+A glyph or a column width also moves the frame documents under `design/`:
+
+```bash
+bash .skilled/crates/bots-tui/design/write-frames.sh
+```
+
+The script turns the frame comparisons into writes, copies each document over the source document it mirrors, then runs those tests plain and prints `still failing: <name>` for each one that is red. It never runs in CI, because a writer in a check would make a design regression pass as a rewrite.
+
+The script does not own a test that spells a glyph or a width in its own assertion. Those tests are the lines it names at the end of its run, and each one is yours to change. Rewrite the golden afterwards, in its own diff.
+
+### 2.7 See it in the app
+
+```bash
+cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
+node .skilled/bin/bots.cjs ui
+```
+
+The `bots ui` verb runs the built binary, and it refuses with `ui-not-built` while `target/release/bots-ui` is missing.
+
+---
+
+## 3. THE MODEL
+
+### 3.1 Inks
+
+An ink is a `Colour`, which holds a `Color` for each of the three tiers: `c16` for the 16 terminal words, `c256` for the 256-colour table and `rgb` for 24-bit colour. One name can then draw on a plain terminal and a rich one.
+
+A value is a terminal word such as `CYAN`, `DEFAULT` for the reader's own foreground, `idx(n)` for the 256 table or `hex("#rrggbb")`. The builders are `const fn`, so a value is checked while the crate builds.
+
+`word` and `idx` set all three tiers to the same value, and `hex` sets all three to a 24-bit value, so a tier that cannot take truecolor receives that value and the terminal decides what to draw. `tiers(c16, c256, rgb)` is the builder for a colour that must differ per tier.
+
+There are 13 inks, one per meaning: `text`, `dim`, `accent`, `stale`, `error`, the seven run states and `unknown`.
+
+### 3.2 Roles
+
+A `Role` is four things: the ink it draws in, the ink behind it, the weights it adds at every tier and the weights it adds at the 16-colour tier only.
+
+- `role(ink)` is one ink with no background and no weights.
+- `bold`, `dim`, `italic`, `underlined` and `reversed` add a weight at every tier. The same five with `16` add it at the 16-colour tier only.
+- `on(ink)` draws the part on a background ink.
+- `on_top()` takes no ink, so the role patches the colours of what it lies on. `row_selected` is `on_top().reversed()`, which is how a selected row keeps the ink of the row beneath it and still reads with no colour.
+
+The 16-colour weights exist because a colour alone cannot carry a meaning at that tier. A role that has to stay apart from its neighbour adds bold or reverse video there as well, and Mono keeps both weight sets so the same meaning survives with no colour at all.
+
+### 3.3 Tiers, backgrounds and Mono
+
+`Look::role(|roles| roles.tab_active)` takes the tier's value out of the ink, then adds `weights` at every tier and `weights16` at the 16-colour tier. `Tier` has three values: `C16`, `C256` and `Rgb`.
+
+Mono is a rule and not a table. Under `--mono`, which the binary also sets when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, the style is built again with both weight sets and no colour and no background. This happens after the sheet is resolved, so no value in the sheet can put a colour back.
+
+### 3.4 ASCII and the stand-ins
+
+`look.glyph(|glyphs| glyphs.focus_mark)` returns the glyph, or its `stand_in` under `--ascii`.
+
+A glyph is exactly one cell. A stand-in is one ASCII character, and `ellipsis` is the one stand-in of three characters, because `clip` measures the ellipsis to decide where it cuts. That measurement is why the three dots stay three.
+
+The per-site choices are not the last word. `ascii::ascii_symbol` is the last pass of an ASCII frame and maps every symbol still at or above 0x80, so a payload or a border cannot put one on the screen. Each fallback is itself ASCII, so one pass is enough.
+
+### 3.5 The closed lists
+
+`Inks`, `Roles`, `Glyphs`, `Borders` and `Spacing` are closed lists, and a missing or unknown entry does not compile. The resolver names the field, `|roles| roles.tab_active`, so there is no lookup by string and no enum of roles. Adding a role is its field in `Roles` and its line in `sheet.rs`.
+
+A new `BorderKind` also needs its arm in `Look::panel_box`, which names every kind the sheet holds, so a new border cannot reach a panel without a shape of its own.
+
+### 3.6 Words are not style
+
+A sentence, a label and a key label stay in the file that holds them. A glyph inside a sentence that `state`, `layout` or `keys` builds stays in that sentence, so the ASCII pass draws the same cells it drew before. The sheet decides a look, and a word is not a look.
+
+---
+
+## 4. SIZES THE KEYS READ
+
+`metrics.rs` holds the sizes that stay in Rust rather than in the sheet, because the key logic reads them as well as the drawing code. A width the keys measure with has to move with the key that reads it.
+
+| Constant | Value | What it measures |
+|---|---|---|
+| `MIN_COLS` | 24 | The narrowest frame the shell draws. |
+| `MIN_ROWS` | 8 | The shortest frame the shell draws. |
+| `CHROME_ROWS` | 7 | The rows the bands around the body take. |
+| `WIDE` | 120 | The width from which the detail column shows. |
+| `DETAIL_BAND` | 48 | The columns the detail column and its rule take. |
+| `DETAIL_WIDTH` | 47 | The columns a detail line is cut to. |
+| `PANEL_MAX_COLS` | 100 | A panel's widest width. |
+| `PANEL_MARGIN` | 2 | The columns a panel gives up to the body. |
+| `PANEL_PADDING` | 1 | The columns of padding inside a panel border. |
+| `PROMPT_MAX_ROWS` | 17 | The rows a prompt covers at its tallest. |
+| `PROMPT_LABEL` | 9 | The columns a prompt field's key takes. |
+| `ROUTINE_LINES` | 4 | The display lines one routine takes. |
+| `COMPOSER_FRAMED_ROWS` | 6 | The body rows from which the composer draws its rules. |
+| `COMPOSER_MAX_ROWS` | 5 | The rows the composer grows to at most. |
+| `HELP_CELL` | 24 | The columns one help label holds. |
+
+These sizes stay out of the sheet because the key logic reads them. A size the keys measure with has to move with the key that measures it. A wrong value here changes what a key does and not only what a frame shows, so such a change needs its own test. Twelve of the fifteen are named in `state.rs` beside the key logic. The other three are read by `layout/` and the drawing code that calls it, so a key pages through the same value the frame draws. `DETAIL_WIDTH` is the detail band less the rule column in front of it, so it moves with `DETAIL_BAND` and not on its own. `PANEL_PADDING` is also read by `Look::panel_box`, so a border's padding and the arithmetic that stands in for it cannot drift apart. `state.rs` names `style::metrics` and nothing else of `style`, so no ink, role or glyph reaches the state.
+
+The indent is not a key. Two columns are written into the row strings in `components/activity_row.rs` and `components/composer.rs`. Two more come out of a line's width in `components/error_body.rs` and `screens/chat.rs`. `state::chat_text_lines` gives a turn four columns, which decides how many lines the turn takes and so how far a key scrolls. A key in the sheet would change some of those places and not others, and no test would see the half it missed. Changing the indent is a code change with its tests.
+
+---
+
+## 5. DIRECTORY TREE
+
+```text
+style/
+├── ascii.rs      # the last ASCII pass's symbol table
+├── look.rs       # the sheet's types, their const builders and the resolver
+├── metrics.rs    # the sizes the drawing code and the key logic both read
+├── mod.rs        # the theme, the palette and the Mono rule
+├── sheet.rs      # the values: inks, roles, glyphs, borders and column widths
+└── README.md
+```
+
+The folder is flat and holds no subfolder.
+
+---
+
+## 6. KEY FILES
+
+| File | Responsibility |
+|---|---|
+| `sheet.rs` | `SHEET`, the one value every frame draws with: its `colors`, `roles`, `glyphs`, `borders` and `spacing` blocks. Its tests sweep every glyph and every role. |
+| `look.rs` | The types: `Colour`, `Ink`, `Inks`, `Role`, `Roles`, `Glyph`, `Glyphs`, `BorderKind`, `Borders`, `Spacing`, `Sheet`, `Tier` and `Look`. The 17 colour constants and `PLAIN`. The builders `idx`, `hex`, `tiers`, `role`, `on_top` and `glyph`, plus the weight and background methods on `Role`. The resolver `Look::new`, `role`, `glyph`, `spacing`, `borders`, `panel_box`, `mono` and `ascii`. |
+| `metrics.rs` | The 15 frame sizes the key logic reads beside the drawing code (section 4). |
+| `mod.rs` | `Theme` with its `mono` and `ascii` flags. The methods `Theme::new`, `Theme::look` and `Theme::colors`. `Colors`, the 13-colour palette with `Colors::all`. `NO_COLOUR`, the palette a Mono screen draws. |
+| `ascii.rs` | `ascii_symbol`, the last ASCII pass of a frame, with its fallback table. |
+
+---
+
+## 7. BOUNDARIES
+
+| Boundary | Rule |
+|---|---|
+| Values | Only `sheet.rs` holds a value. A file that draws may not spell a colour, a weight, a border or a glyph, and `components_hold_no_look` fails on the first one that does. |
+| Imports | `style/` names only `crate::Options` from the crate, through the `lib` row of the import table. `state.rs` names `style::metrics` alone. |
+| Exports | `SHEET`, `Look`, `Theme`, `Colors` and the metric constants. A screen asks the theme for a look and passes `&Look` to the components under it. |
+| Run time | The sheet is a `const`. No path is opened, no value is parsed and no start-up error exists. |
+| Words | A sentence, a label and a key label stay in the file that holds them, so the sheet holds no word of the app. |
+
+`Look` borrows the sheet as `&'static Sheet` and copies the tier and the two flags, so a frame can hand the same look to every component without a clone and without a lookup.
+
+---
+
+## 8. VALIDATION
+
+Run from the repository root.
+
+```bash
+cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings
+cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib sheet_
+cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
+cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden
+cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test architecture
+```
+
+| Check | What it proves |
+|---|---|
+| `--lib sheet_` | Every glyph draws one cell. Every stand-in is ASCII and the right length. Mono holds no colour and keeps the 16-colour weights. `Theme::colors()` reads the sheet. |
+| `--test gallery` | Every component draws every state. Every drawn state stays inside its area. Every key of the sheet moves a cell of some state. |
+| `--test golden` | Every cell and every styled run of the recorded frames, so a colour, a weight, a glyph or a width cannot move unnoticed. |
+| `--test architecture` | The import table holds. No drawing file spells a look of its own. |
+
+Expected result: each command exits 0, and the gallery's `-- --nocapture` run prints the component names above their frames.
+
+---
+
+## 9. RELATED
+
+- [`../README.md`](../README.md) the modules of the bots-ui binary
+- [`../../README.md`](../../README.md) the crate: build, run, keys and exit codes
+- [`../screens/README.md`](../screens/README.md) the screens that build a look and hand it to the components
+- [`../../design/README.md`](../../design/README.md) the frame fixtures the frame tests read, with `write-frames.sh` beside them
+- [`ui-architecture.md`](../../../../../specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md) the style model this folder builds
