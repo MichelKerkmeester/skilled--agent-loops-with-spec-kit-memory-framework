@@ -45,6 +45,8 @@
       "goal.md",
       "decision-record.md",
       "implementation-summary.md",
+      "scratch/after.jsonl",
+      "scratch/after.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".skilled/crates/bots-tui/src/terminal.rs",
       "tests/README.md",
@@ -55,9 +57,7 @@
       "runtime/lib/README.md",
       "scratch/harness/measure.mjs",
       "lib/README.md",
-      ".skilled/crates/bots-tui/src/event.rs",
-      ".skilled/crates/bots-tui/src/cli.rs",
-      ".skilled/commands/bots/status.md"
+      ".skilled/crates/bots-tui/src/event.rs"
     ],
     "entities": [
       {
@@ -103,6 +103,18 @@
         "source": "derived"
       },
       {
+        "name": "after.jsonl",
+        "kind": "file",
+        "path": "scratch/after.jsonl",
+        "source": "derived"
+      },
+      {
+        "name": "after.md",
+        "kind": "doc",
+        "path": "scratch/after.md",
+        "source": "derived"
+      },
+      {
         "name": "ARCHITECTURE.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
@@ -142,18 +154,6 @@
         "name": "event.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/event.rs",
-        "source": "derived"
-      },
-      {
-        "name": "cli.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/cli.rs",
-        "source": "derived"
-      },
-      {
-        "name": "status.md",
-        "kind": "doc",
-        "path": ".skilled/commands/bots/status.md",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The 002 ranking names RAM and CPU costs with a measured baseline and a plan seed each, and none is built",
     "created_at": "2026-12-01T13:38:58Z",
-    "last_save_at": "2026-12-03T01:16:22.044Z",
+    "last_save_at": "2026-12-03T06:42:45.112Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:9391a5d763a34f552d7d86e6a246352e7e8eb92a39edee984637f69dd2c8f8cb",
+    "source_fingerprint": "sha256:a1d605f3c930ec88b5291662c0e8736a56981ccfca2fbf83bd26d7c12e3af583",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "be031e3a968b800227f247e032461d0b87739dd6b35fd5310b1144d9e66b01ae",
+      "spec.md": "0d7dff3547721c957e4708acb73d30b991c69546b2107d969db13fdee68aa611",
       "plan.md": "29a02970006488456a269f5765e8db0d943dad63b8d5a3f4c5860ef3d81e4b6e",
-      "tasks.md": "3c7b8048b93d5056153642c97701834670f9a968af06114100ab5078f459c990",
-      "decision-record.md": "ac9fe314df33845a55da42369ca80e5454f2d64ab10fcd31fa36ea1229b49a68",
-      "implementation-summary.md": "223775057529a43aa014b1758d78107992cb493bd24989f141472d7172f7ef3e"
+      "tasks.md": "96ae27b003fb8cadb6a445ea84416e9b9fc4cd418a5e291d565e7784bbbbc2d8",
+      "decision-record.md": "33188e689c27d2ef598538ca930b8cce380048cb36643da926b13c0c6ee4785b",
+      "implementation-summary.md": "a270bee6dd8dfdacc7bb0bf6b0d89cb3b570042c461e96c274219066aa1f2b39"
     },
     "last_active_at": null
   }

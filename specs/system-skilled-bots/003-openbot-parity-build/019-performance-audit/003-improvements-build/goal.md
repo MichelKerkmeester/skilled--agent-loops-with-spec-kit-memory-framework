@@ -100,5 +100,11 @@ and findings belong here.
 | PF-06 command hints | AUTO-DECISION, operator asleep: the `/bots:status` argument hint and its `command-metadata.json` row stay as they are, because `--with` is the screen's read form and not one an operator types |
 | PF-06 usage line | The one added usage line reaches `--help` and the usage errors, so 16 of the 109 captured calls differ by that line alone. Every JSON document and exit code is the same |
 | PF-06 fixture escape | The orchestrator replaced the fixture's JSON escape by one awk pass by hand, three lines, since the shell substitution took 0.8 s per call on bash 3.2 |
-| PF-11 second split | Open: T104 moves the installer describes only when `installer.vitest.ts` sets the wall in the `pf11` reading, which T013 takes in the quiet window |
+| PF-11 second split | Not taken. In the `pf11` reading `installer.vitest.ts` takes 0.327 to 0.390 of each run's wall and no file passes 0.52, so it does not set the wall and T104's condition does not hold |
+| Readings | T013 and T004 ran 02:20 to 07:41 on 2026-12-03 in detached worktrees of each named commit, one case at a time. Verdicts: PF-01, PF-03, PF-04, PF-06, PF-08, PF-13 and PF-15 `better`, PF-07 `waived`, PF-02, PF-09, PF-11 and PF-12 `not better`. Those four wait on the coordinator's word, since the operator approved them |
+| PF-07 quiet reading | `seedcheck-2` on `4cde0025d48` gives 198 / 134 = 1.48, at most 2, so `ADR-006` stands |
+| Coordinator load window | The coordinator raised the load between 06:50 and 07:02. Every case with a run in that window (`after` `npm-suite`, `cargo-suite`, `chain-file` and the first vault pair) was taken again as a back-to-back pair on `4cde0025d48` and the head |
+| AUTO-DECISION, quiet seedcheck name | The second reading is named `seedcheck-2`, so its runs do not merge into the first reading's report |
+| AUTO-DECISION, crate prebuild | `cargo test --no-run` runs under the lock in a fresh detached worktree before its `cargo-suite` runs, so the first run does not count a cold build |
+| Docs by hand | The orchestrator wrote the readings into the docs by hand, because a worker brief carrying every number would take longer than the edits |
 <!-- /ANCHOR:log -->

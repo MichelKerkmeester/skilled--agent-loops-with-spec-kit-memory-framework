@@ -538,6 +538,16 @@ T111 as planned reads `seedcheck` first. The stop rule the operator approved wit
 
 The ratio 227.1 / 139.4 is 1.63, at most 2, so the row ends.
 
+The second reading, `seedcheck-2`, was taken in the quiet window on the same head and is recorded in `scratch/seedcheck-2.md`.
+
+| Case | Median | Runs | Spread (max minus min) | Median load |
+|------|--------|------|------------------------|-------------|
+| `cli-status-seed-200` | 134 | 134.5, 134, 132 | 2.5 | 3.56 |
+| `cli-status-seed-2000` | 135.4 | 136.3, 134.8, 135.4 | 1.5 | 2.21 |
+| `cli-status-seed-20000` | 198 | 199.5, 198, 192.9 | 6.6 | 2.88 |
+
+The ratio 198 / 134 is 1.48, at most 2, so this record stands.
+
 ### Constraints
 
 - No product file changes for the row.

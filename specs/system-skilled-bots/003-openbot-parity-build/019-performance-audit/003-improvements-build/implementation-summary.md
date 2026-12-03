@@ -65,6 +65,53 @@ Nothing is built yet. The 019 plan unit wrote this folder's docs on 2026-12-01 a
 | PF-02 worker cap 8, one `npm test` through the lock | wall 327 s, 72 files and 1577 tests passed, 1-minute load 8.03 before and 4.28 after |
 | PF-02 cap chosen | 6, the lowest wall, 5.9 percent under the wall of 4, so the 5 percent tie rule does not apply. No run failed or timed out and every load was under 10 |
 | Hang-up poll on this macOS, a C program | A closed pty gives `POLLHUP` only when `events` holds it. `isatty` still reads 1 after the hang-up |
+| Quiet window | 2026-12-03 02:20:31 to 07:40:52, one case at a time, each run under the lock `measure.mjs` takes. Each reading of a commit ran in a detached worktree of that commit, which was removed when its reading ended |
+| `seedcheck-2` on `4cde0025d48`, wall median, spread, load | `cli-status-seed-200` 134, 2.5, 3.56. `cli-status-seed-2000` 135.4, 1.5, 2.21. `cli-status-seed-20000` 198, 6.6, 2.88. The ratio 198 / 134 is 1.48. The first reading's file `seedcheck.md` stays as it was, so the quiet reading has its own name |
+| `pf02` on `3b64e81fb53` | `npm-suite` wall 269777.4, 54733.9, 3.07, timeouts 0, failed 0, 1577 tests, `runner.vitest.ts` 0.748 to 0.990 of each run's wall. `chain-file` wall 23264.7, 1329.8, 3.94 |
+| `pf11` on `6bdeacf7169` | `npm-suite` wall 315348.4, 37847.4, 3.91, failed 0, 1579 tests. The largest file is `runner-grants.vitest.ts` at 0.465 to 0.523 of each run's wall and `installer.vitest.ts` at 0.327 to 0.390 |
+| `pf03` on `ed0de1d90ed` | `cli-status-json` max-rss 130.9, 5.7, 4.43, cpu 300, 10, wall 190, 16.5, stdout the same as 002's with temp paths and times masked. `cli-drain-empty` cpu 470, 10, 4.23, wall 277, 17.4. rss of `soak-intake-idle` 93.9, 0.4, 1.59 with idle-wakeups 0.27, `soak-listener-idle` 103.6, 0.3, 1.58, `soak-listener-slack` 103.6, `soak-listener-whatsapp` 103.9 |
+| `pf12` on `05dc9abe0cc` | `ui-idle` idle-wakeups 10.18, 0.05, 2.92, treeCpuMs 7770.2. `ui-redraw` cpu-per-key 0.65, 0.05, 1.25. `ui-dead-tty` exited 1 in 3 of 3, exit-after-close 0.19 s, cpu-after-close 130 |
+| `pf13` on `0ff57f753e1` | `ui-idle` idle-wakeups 9.32, 0.01, 1.37 |
+| `pf08` on `204dfd5c102` | `cli-drain-empty` cpu 270, 30, 3.34, wall 175.1, 61 |
+| `after` on `db4be5a53a3` | Every case in `after.md`. The scored ones: `ui-dead-tty` cpu-after-close 130, 10, 3.06 with exited 1 in 3 of 3. `ui-idle` treeCpuMs 3612.9, 467.7, 3.85 and idle-wakeups 8.41. `soak-listener-idle` rss 99.7, 0.4, 2.19. `soak-intake-idle` rss 88.9 with idle-wakeups 0.28. `cargo-suite` wall 21080.2, 879.3, 5.5. `cli-status-seed-20000` wall 165.2, 3.5, 1.99 |
+| Load during the coordinator's work, 06:50 to 07:02 | The 1-minute load reached 9.59 at 06:50:49 and 11.36 at 07:00:49 by the 30 s samples, never above 8 for five minutes. It touched runs 2 and 3 of `after` `npm-suite`, `after` `cargo-suite`, `after` `chain-file` and the first vault pair, so each was taken again by the re-run procedure |
+| `rerun-1` and `after-1` | `queue-drain-10-vault` wall 5431.7 and 5544.1, taken inside that window and kept only as a record. `cargo-suite` wall 32552.8, 2272.4, 3.5 on `4cde0025d48` and 21383.1, 1218.9, 3.42 on the head. `chain-file` 23928.3 and 24239.8. `npm-suite` 277242.1, 18580.8, 5.19 on `4cde0025d48` and 332490.3, 33564, 5.63 on the head |
+| `rerun-2` and `after-2` | `queue-drain-10-vault` wall 5528, 18.6, 4.36 on `4cde0025d48` and 5502.9, 62.8, 3.96 on the head |
+| Crate tests before a cargo pair | `cargo test --no-run` ran under the lock in the detached worktree before its `cargo-suite` runs, so no run counted a cold build |
+
+### Verdicts
+
+The Case cell names the reading each median comes from, Re-measure first. Each margin is the larger max-minus-min spread of the two sets.
+
+| ID | Case | Metric | Re-measure median | After median | Margin | Re-measure load | After load | Verdict |
+|----|------|--------|-------------------|--------------|--------|-----------------|------------|---------|
+| PF-01 | `ui-dead-tty`, remeasure and after | cpu-after-close | 30010 | 130 | 20 | 4.26 | 3.06 | better |
+| PF-02 | `npm-suite`, remeasure and pf02 | wall | 284695.2 | 269777.4 | 54733.9 | 4.64 | 3.07 | not better |
+| PF-03 | `cli-status-json`, remeasure and pf03 | max-rss | 141 | 130.9 | 5.7 | 6.33 | 4.43 | better |
+| PF-04 | `soak-listener-idle`, pf03 and after | rss | 103.6 | 99.7 | 0.4 | 1.58 | 2.19 | better |
+| PF-06 | `ui-idle`, remeasure and after | treeCpuMs | 7828.5 | 3612.9 | 467.7 | 4.26 | 3.85 | better |
+| PF-07 | `cli-status-seed-20000`, seedcheck-2 and after | wall | 198 | 165.2 | 6.6 | 2.88 | 1.99 | waived |
+| PF-08 | `cli-drain-empty`, pf03 and pf08 | cpu | 470 | 270 | 30 | 4.23 | 3.34 | better |
+| PF-09 | `queue-drain-10-vault`, rerun-2 and after-2 | wall | 5528 | 5502.9 | 62.8 | 4.36 | 3.96 | not better |
+| PF-11 | `npm-suite`, pf02 and pf11 | wall | 269777.4 | 315348.4 | 54733.9 | 3.07 | 3.91 | not better |
+| PF-12 | `ui-idle`, remeasure and pf12 | idle-wakeups | 15 | 10.18 | 0.11 | 4.26 | 2.92 | not better |
+| PF-13 | `ui-idle`, pf12 and pf13 | idle-wakeups | 10.18 | 9.32 | 0.05 | 2.92 | 1.37 | better |
+| PF-15 | `cargo-suite`, rerun-1 and after-1 | wall | 32552.8 | 21383.1 | 2272.4 | 3.5 | 3.42 | better |
+
+The other bars of each First check:
+
+- PF-01: exited 1 in each of three runs, exit-after-close 0.19 s and cpu-after-close 130 ms, all under their bars.
+- PF-02: the fall of 14917.8 ms lies inside the 54733.9 ms spread of its own reading, so the row is not better. Timeouts and failures read 0 and 1577 tests ran.
+- PF-03: cpu 300 ms is under 350, and stdout is the same with temp paths and times masked.
+- PF-04: it also beats 002's 102.8 by more than 0.3. `soak-intake-idle` stays level, rss 93.9 to 88.9 and idle-wakeups 0.27 to 0.28 inside a spread of 0.01 each side.
+- PF-06: the crate test that counts one child per refresh is the build's.
+- PF-07: the quiet ratio is 1.48, at most 2, so `ADR-006` stands and no product change follows.
+- PF-08: it also beats 002's 490 by more than 60, cpu 270 is under 400, and wall falls 277 to 175.1 against a spread of 61.
+- PF-09: the fall of 25.1 ms lies inside the 62.8 ms spread. The first pair, inside the window of raised load, read 5431.7 and 5544.1.
+- PF-11: no file is above 0.9 of the wall, which passes, but the wall rose 45571 ms over `pf02`. In the back-to-back pair the head's suite took 332490.3 ms against 277242.1 ms on `4cde0025d48`.
+- PF-12: idle-wakeups fall past the spread, but 10.18 is not under 10 and `ui-redraw` cpu-per-key reads 0.65, above 0.6, so the First check is missed. `ui-dead-tty` passes PF-01's check.
+- PF-13: it also beats 002's 15 by more than 0.11.
+- PF-15: the `after` reading's load of 5.5 lay 2.19 from 002's 3.31, so the pair replaces both columns.
 
 ### Phase 19.3: improvements-build
 
