@@ -1,96 +1,134 @@
 ---
-title: "bots-tui src/view: the frame drawing modules"
-description: "The frame drawing modules of the bots-ui binary: the band split, the header, tab bar, panes, banner, status row, footer and the panels."
+title: "bots-tui src/screens: what stands where and the order the frame draws in"
+description: "The screen layer of the bots-ui terminal: the band split, the draw order, the final ASCII pass, the body that picks the active tab's pane and the four pane screens."
 trigger_phrases:
-  - "bots-tui view frame drawing"
-  - "terminal frame bands and panes"
+  - "bots-tui screens"
+  - "terminal frame draw order"
+  - "pane screen"
 version: 1.0.0.0
 ---
 
-# bots-tui src/view: the frame drawing modules
+# bots-tui src/screens: what stands where and the order the frame draws in
 
 ---
 
 ## 1. OVERVIEW
 
-`view/` owns every cell the bots-ui binary paints. It reads a `State` and an `Options`, and it writes the frame into a ratatui `Frame`. It opens no file, starts no process and changes no state.
+`screens/` decides what stands where on the frame and in which order the frame is drawn. It reads a `State` and the `Options`, splits the terminal area into seven bands, draws each band and hands the body to the pane of the active tab. Nothing here holds state, opens a file or starts a process.
 
-`mod.rs` is the entry the rest of the crate calls. `crate::screens::draw` takes the frame, the state and the options, splits the terminal area with `bands` and hands each band to the module that draws it. `app.rs` calls it once per loop pass through `try_draw`. `theme.rs` calls it from its own tests, and `keys.rs` calls `crate::components::footer_keys::labels` to prove every bound key reaches a footer line.
-
-The folder is flat. Each module owns one region of the screen. A region module calls a sibling only for a label or a clip helper, never to draw. `panes.rs` calls `header::age_label`, `header::stale_label` and `banner::inbox_key`, and `overlay.rs` calls `panes::clip`, so a label and a cut are written once and used in both places.
+`mod.rs` holds the draw order and the ASCII pass. `body.rs` picks the pane of the active tab. `activity.rs`, `inbox.rs`, `routines.rs` and `chat.rs` each build one pane from the parts in `components/`, and each returns the lines it built rather than drawing them.
 
 ---
 
-## 2. FRAME LAYOUT
+## 2. ARCHITECTURE
 
-`bands` places the regions in a fixed order and gives the body the rows the other regions leave. The row numbers below are for a terminal of height `h`.
+The seven bands are fixed. The body takes the rows the other six leave, so a frame of height `h` places the bands like this.
 
 ```text
-row 0            header    the title on the left, the failed, stale or listener flag on the right
-row 1            tabs      the tab labels, the active one bracketed
-row 2            rule      one horizontal rule across the width
-rows 3 .. h-5    body      the active tab's pane, then the overlay, then the command menu, then the help panel
-row h-4          banner    the count of items waiting on an answer
-row h-3          status    the first stderr line of the newest failure
-rows h-2, h-1    footer    the key lines
+band      rows            what draws there
+header    row 0           the bot count, the index age and the failed, stale or listener flag
+tabs      row 1           the four tab labels, the active one bracketed
+rule      row 2           one rule across the width
+body      rows 3 .. h-5   the pane of the active tab
+banner    row h-4         the count of items waiting on an answer
+status    row h-3         the exit hint, the newest failure or the working count
+footer    rows h-2, h-1   the two key lines
 ```
 
-`draw` paints in a different order than the regions stack, so a panel covers what sits under it. It clears the area, draws the header, the tabs, the rule, the status row and the footer, then the pane, then the banner, then the overlay, then the command menu, then the help panel. The pane draws before the command menu and the overlay draws after the pane, so an open panel always wins the body. The help panel draws last, so the keys it lists never sit under another panel.
+`draw_shell` fixes the order, and that order is not the band order. A later draw covers an earlier one, so the order is the rule that keeps a panel readable.
 
-Below `MIN_COLS` of 24 or `MIN_ROWS` of 8 the shell draws `TOO_SMALL` on a single row and nothing else. A state that has seen no resize draws nothing at all, because the frame before the loop knows its size stays empty.
+```text
+ 1  header row
+ 2  tab bar
+ 3  rule
+ 4  status row
+ 5  footer key lines
+ 6  the body's pane
+ 7  the banner row
+ 8  the answer panel, when one is open
+ 9  the command menu, when one is open
+10  the help panel, when one is open
+```
+
+The pane draws before the command menu, so an open menu covers the body. The answer panel draws after the pane, so it covers the body too. The help panel draws last, so the keys it lists never sit under another panel.
+
+`draw` runs a fixed sequence before any band draws. It clears the whole area, which leaves a band that draws nothing as a blank row. It returns while `state.size` is still `Size::default()`, so the frame before the loop learns its size stays empty. It builds a `Theme` from the `Options`. It draws the one `TOO_SMALL` line and nothing else below `MIN_COLS` of 24 or `MIN_ROWS` of 8. Otherwise it calls `draw_shell`.
+
+`ascii_pass` is the last step, and it runs only when the theme asks for ASCII. It walks every cell of the area and gives each non-ASCII symbol the stand-in `style::ascii::ascii_symbol` holds. A symbol that covered more than one cell leaves a space in each cell to its right, so the row keeps its width. One pass is enough because every stand-in is itself ASCII.
+
+`body.rs` takes the body band and returns the number of list lines the pane built. It reads `filtered_view`, so the three list panes draw the lists the tab filter leaves, and a hidden row never draws beside a selection that walked past it. It reads `first_run`, so the three list panes draw the first-run page while the repository holds no bot. It hands the body and the optional composer to `pane_frame::paint`. The caret is allowed only in `ChatMode::Typing` with no answer panel and no command menu open, so a panel never hides a cursor behind itself.
 
 ---
 
-## 3. FILES
+## 3. DIRECTORY TREE
 
-| File | What it draws | Key functions and types |
+```text
+src/screens/
+├── mod.rs       # the band split, the draw order, the size floor and the ASCII pass
+├── body.rs      # picks the pane of the active tab and paints it
+├── activity.rs  # the activity pane: grouped rows, their heading lines and the detail column
+├── inbox.rs     # the inbox pane: open and expired items and the detail column
+├── routines.rs  # the routines pane: four lines per routine and the detail column
+├── chat.rs      # the chat pane: picker, transcript window, composer and detail column
+└── README.md
+```
+
+---
+
+## 4. KEY FILES
+
+| File | Item | What it owns |
 |---|---|---|
-| `mod.rs` | The band split, the rule, the command menu, the help panel and the draw order | `draw`, `bands`, `draw_palette`, `draw_help`, `palette_rect`, `palette_confirm_shown`, `window_start`, `Bands`, `MIN_COLS`, `MIN_ROWS`, `TOO_SMALL` |
-| `header.rs` | The title row: the bot count, the age of the index and the failed, stale or listener warning on the right | `draw`, `title`, `flag`, `listener_flag`, `age_label`, `stale_label`, `bot_count` |
-| `tabs.rs` | The tab bar: the labels in bar order, the active one bracketed and reversed | `draw`, `segments`, `tab_line`, `TABS` |
-| `panes.rs` | The body: the Activity, Inbox, Routines and Chat pane bodies, the first-run check page, their detail column and the clip helpers | `draw`, `first_run`, `clip` |
-| `banner.rs` | The row above the status row: the count of items waiting on an answer | `draw`, `text`, `open_count`, `inbox_key` |
-| `footer.rs` | The status row and the key lines, built from the key table | `draw`, `draw_status`, `labels`, `key_line`, `status_text`, `SEPARATOR` |
-| `overlay.rs` | The Approval panel: the item, its options, its grant, the typed line and the phase | `draw`, `content`, `layout`, `view_size`, `field`, `overlay_rect`, `status_text`, `answer_value`, `ListLayout`, `LABEL_WIDTH` |
+| `mod.rs` | `draw` | Clears the area, waits for the first size, builds the theme, draws the size floor or the shell and runs the ASCII pass last. |
+| `mod.rs` | `draw_shell` | Draws the six shell bands, the body, the banner and the three panels in the order above. |
+| `mod.rs` | `ascii_pass` | Gives every non-ASCII cell its stand-in and blanks the cells a wide symbol covered. |
+| `body.rs` | `draw` | Picks the pane of the active tab, allows the caret and calls `pane_frame::paint`, and returns the list line count. |
+| `activity.rs` | `activity_pane` | Builds the title from the group count and the row count, appends the tab filter and picks the loading, error, empty, filter miss, stale or rows body. `activity_body` builds only the lines inside the window, so a payload of thousands of rows costs what a screenful costs. |
+| `inbox.rs` | `inbox_pane` | Builds the title from the open count and the expired count, appends the tab filter and picks the body for the pane state. `EXPIRED_NOTE` is drawn under the items once one of them has expired, and the window counts its two lines. |
+| `routines.rs` | `routines_pane` | Builds the title from the routine count, appends the tab filter and picks the body for the pane state. Each routine takes `ROUTINE_LINES` display lines, so the selected line is the routine index times four. |
+| `chat.rs` | `chat_pane` | Builds the title, the picker rows or the transcript window, the composer and the detail column, and returns them as a `Body` and an optional `Composer`. |
+| `chat.rs` | `chat_line`, `STALE_NOTE` | Turns one `ChatLine` into a line through the scroll marker, the turn, the working line or the stale note. |
 
-`panes::draw` is the only draw function in the folder that returns a value. It answers the number of list lines it built, which the pane budget test reads to prove a long payload costs no more than a short one.
+A pane screen builds a `Body` and never draws it. `pane_frame::Body` carries the title, the list lines and the detail lines of one pane, and `pane_frame::Composer` carries the draft rows, the caret and the two rules around them.
 
 ---
 
-## 4. BOUNDARIES
+## 5. BOUNDARIES
 
 | Boundary | Rule |
 |---|---|
-| Reads | `&State` and `&Options` only. Every module takes the state by shared reference, so no draw can change what the next draw sees. |
-| Writes | The ratatui `Frame`. Nothing here writes a file, a socket or a child process. |
-| Side effects | None. No module in this folder spawns a process, opens a file, reads an environment variable or starts a thread. |
-| Imports | `crate::state`, `crate::model`, `crate::keys`, `crate::style` and `crate::Options`, plus `ratatui` and `unicode_width`. |
-| Shared labels | `panes.rs` calls `header::age_label`, `header::stale_label` and `banner::inbox_key`, and `overlay.rs` calls `header::age_label` and `panes::clip`, so a label and a cut are written once and used in both places. |
-| Sanitizing | Every runtime string passes through `theme::printable` before it reaches a cell, so a control character cannot move the cursor. |
-| Clipping | `panes::clip` and `clip_spans` cut to a display width and mark the cut, so a wide cell is never split across two cells. |
+| Reads | `&State` and `&Options` at the root, a `&State` and a `&Look` in a pane screen, and a `&State` and a `&Theme` in `body.rs`. Every read is shared, so no draw can change what the next draw sees. |
+| Writes | The ratatui `Frame` at the root and in `body.rs`, and the lines a pane screen returns. No screen writes a file, a socket or a child process. |
+| Sibling calls | A `crate::screens` path appears only in `mod.rs` and `body.rs`. A pane screen calls the parts in `components/` and never another pane screen. |
+| Draw calls | Only `mod.rs` calls the shell parts and the three panels, and only `body.rs` calls `pane_frame::paint`. A pane screen returns lines. |
+| Imports | The architecture test's row for `screens` allows `model`, `keys`, `state`, `layout`, `text`, `style`, `components`, `screens` and the crate root. The root item it names is `Options`. |
+| Look | The look comes from `Theme`, which the root builds from the `Options`. A pane screen receives the resolved `&Look` and never builds one. |
+| Text | A runtime string passes `text::printable` before it joins a line. A pane screen that draws a message cuts it with `text::clip` or the shared `clip_spans`. |
+| Glyphs | A screen names a sheet glyph and never a stand-in. The ASCII pass is the one place a non-ASCII byte is replaced. |
 
-The folder owns the drawing and nothing else. The key table, the palettes, the glyphs and the payload shapes live in `keys.rs`, `theme.rs` and `model.rs`, and the reducer that fills the state lives in `state.rs`. A change to what a key does belongs there, not here.
+A change to what a key does belongs in the key table, and a change to what a payload means belongs in the reducer. This folder answers one question only: where a line stands, and in which order it is painted.
 
 ---
 
-## 5. VALIDATION
+## 6. VALIDATION
 
 Run from the repository root.
 
 ```bash
-cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes
 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys
+cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --lib
 ```
 
-Expected result: every target prints a `test result: ok` line and cargo exits 0.
+Expected result: each target prints a `test result: ok` line and cargo exits 0. The pane target holds one ignored timing check, which the operator runs locally.
 
-All three targets exercise the view. `--lib` runs the unit tests each view file carries in its own `mod tests`, which draw a frame through `TestBackend` and read the cells back. `--test panes` calls `view::bands`, `view::panes::draw` and `view::draw` to compare the drawn pane bodies against the frame fixtures. `--test render_keys` calls `view::draw` and reads `view::TOO_SMALL` to prove the shell draws every bound key and holds its bands at both sizes.
+All three targets exercise this folder. `--test panes` draws the pane bodies and whole frames at both sizes and compares them against the frames the design fixes, and it reads the line count `body::draw` returns to prove a large payload stays inside the body height. `--test render_keys` draws the whole shell at both sizes, proves every bound key reaches a footer line and reads the size floor line. `--lib` runs the unit tests inside `mod.rs`, which draw one frame and read its rows back.
 
 ---
 
-## 6. RELATED
+## 7. RELATED
 
-- [`../README.md`](../README.md) the binary modules that call the view
-- [`../../README.md`](../../README.md) the crate
-- [`../../design/README.md`](../../design/README.md) the frame fixtures the drawn frames must match
+- [`../README.md`](../README.md) the binary modules that call the screens
+- [`../components/README.md`](../components/README.md) the parts a pane is built from
+- [`../../README.md`](../../README.md) the crate: build, run, keys and exit codes
+- [`../../design/README.md`](../../design/README.md) the frame fixtures the pane tests read

@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # Terminal screen
@@ -77,13 +77,14 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | `.skilled/crates/bots-tui/src/app.rs` | Shared | The loop that draws a frame and reads the next message |
 | `.skilled/crates/bots-tui/src/state.rs` | Shared | The reducer, the context stack, the pane states and the answer path |
 | `.skilled/crates/bots-tui/src/keys.rs` | Shared | The key table, its seven contexts and the label each row draws |
-| `.skilled/crates/bots-tui/src/theme.rs` | Shared | The System and Mono palettes and the glyph table |
+| `.skilled/crates/bots-tui/src/style/` | Shared | The style sheet, the System and Mono palettes and the glyph table |
 | `.skilled/crates/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
 | `.skilled/crates/bots-tui/src/cli.rs` | Shared | Runs the bots verbs as child processes, the three chat calls included |
 | `.skilled/crates/bots-tui/src/data.rs` | Shared | The read worker and the chat worker with the job queues they drain |
 | `.skilled/crates/bots-tui/src/event.rs` | Shared | The terminal events and the clock |
 | `.skilled/crates/bots-tui/src/terminal.rs` | Shared | The terminal guard and the signal handling |
-| `.skilled/crates/bots-tui/src/view/` | Shared | The frame: header, tabs, panes, banner, footer and overlay |
+| `.skilled/crates/bots-tui/src/screens/` | Shared | The frame bands and the Activity, Inbox, Routines and Chat pane bodies |
+| `.skilled/crates/bots-tui/src/components/` | Shared | The header, the tab bar, the footer, the banner and the overlay panel |
 | `.skilled/crates/bots-tui/Cargo.toml` | Shared | The crate manifest, the `bots-ui` binary and the MIT licence |
 
 ### Validation And Tests

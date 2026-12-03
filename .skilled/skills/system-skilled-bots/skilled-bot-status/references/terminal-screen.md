@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.10.0
+version: 1.0.11.0
 ---
 
 # Bots Terminal Screen
@@ -43,8 +43,10 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 ### Key Sources
 
 - `.skilled/crates/bots-tui/src/keys.rs` - the key table, the eight contexts and the menu entries.
-- `.skilled/crates/bots-tui/src/theme.rs` - the glyph table, the two palettes and the sanitiser.
-- `.skilled/crates/bots-tui/src/view/` - the bands, the header, the tab bar, the footer, the panes, the banner and the overlay.
+- `.skilled/crates/bots-tui/src/style/` - the style sheet, the glyph table and the two palettes.
+- `.skilled/crates/bots-tui/src/text/` - the sanitiser.
+- `.skilled/crates/bots-tui/src/screens/` - the frame bands and the four pane bodies.
+- `.skilled/crates/bots-tui/src/components/` - the header, the tab bar, the footer, the banner and the overlay panel.
 - `.skilled/crates/bots-tui/src/state.rs` - the reducer, the context stack, the pane states and the answer path.
 - `.skilled/crates/bots-tui/src/data.rs` and `.skilled/crates/bots-tui/src/cli.rs` - the two workers and the calls they run.
 - `.skilled/crates/bots-tui/src/model.rs` - the payload types and the timestamp parser.
@@ -536,7 +538,7 @@ An enum value the screen does not know is kept as its raw text and drawn with th
 
 | Thread | Runs | Owns | Never does |
 |--------|------|------|------------|
-| The draw thread | `app.rs`, `state.rs`, `keys.rs`, `view/` and `theme.rs` | The terminal and its guard, the state, the receiving end of the message channel and the sending end of the job channel | Start a process, open a file or block on anything but the message channel |
+| The draw thread | `app.rs`, `state.rs`, `keys.rs`, `screens/`, `components/`, `layout/` and `style/` | The terminal and its guard, the state, the receiving end of the message channel and the sending end of the job channel | Start a process, open a file or block on anything but the message channel |
 | The input thread | `event.rs` | The crossterm reader, the tick timer and the signal flag | Touch the state or draw |
 | The read worker | `data.rs` and `cli.rs` | The job queue and the one running read, answer or verb child | Touch the state or draw |
 | The chat worker | `data.rs` and `cli.rs` | Its own job queue and the one running chat send | Touch the state or draw |
