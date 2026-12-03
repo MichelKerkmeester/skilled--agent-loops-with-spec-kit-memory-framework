@@ -39,6 +39,8 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -131,6 +133,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 24x8 color
  1  2  3  4 Chat
@@ -150,6 +154,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -191,6 +197,8 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -232,6 +240,8 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -324,6 +334,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, loading 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -416,6 +428,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -459,6 +473,8 @@ style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -551,6 +567,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 24x8 color
  1  2  3  4 Chat
@@ -570,6 +588,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -613,6 +633,8 @@ style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -656,6 +678,8 @@ style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -748,6 +772,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, empty 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -840,6 +866,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -885,6 +913,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -979,6 +1009,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 24x8 color
  1  2  3  4 Chat
@@ -998,6 +1030,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -1043,6 +1077,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -1088,6 +1124,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -1182,6 +1220,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, loaded 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -1276,6 +1316,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, composing 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -1321,6 +1363,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === Chat, composing 120x40 color
@@ -1418,6 +1462,8 @@ style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-71 fg=Reset bg=Reset mod=BOLD
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 cursor 2,35
 
 === Chat, composing 24x8 color
@@ -1438,6 +1484,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 cursor 10,4
 
 === Chat, composing 80x24 mono
@@ -1484,6 +1532,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === Chat, composing 80x24 ascii
@@ -1530,6 +1580,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === Chat, composing 120x40 mono
@@ -1627,6 +1679,8 @@ style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-71 fg=Reset bg=Reset mod=BOLD
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 cursor 2,35
 
 === Chat, composing 120x40 ascii
@@ -1724,6 +1778,8 @@ style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-71 fg=Reset bg=Reset mod=BOLD
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 cursor 2,35
 
 === Chat, sending 80x24 color
@@ -1770,6 +1826,8 @@ style 17:0-0 fg=Yellow bg=Reset mod=NONE
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === Chat, sending 120x40 color
@@ -1868,6 +1926,8 @@ style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-71 fg=Reset bg=Reset mod=BOLD
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 cursor 2,35
 
 === Chat, sending 24x8 color
@@ -1888,6 +1948,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 cursor 10,4
 
 === Chat, sending 80x24 mono
@@ -1933,6 +1995,8 @@ style 11:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === Chat, sending 80x24 ascii
@@ -1979,6 +2043,8 @@ style 17:0-0 fg=Yellow bg=Reset mod=NONE
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === Chat, sending 120x40 mono
@@ -2076,6 +2142,8 @@ style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-71 fg=Reset bg=Reset mod=BOLD
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 cursor 2,35
 
 === Chat, sending 120x40 ascii
@@ -2174,6 +2242,8 @@ style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-71 fg=Reset bg=Reset mod=BOLD
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 cursor 2,35
 
 === Chat, reply arrived 80x24 color
@@ -2220,6 +2290,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -2315,6 +2387,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 24x8 color
  1  2  3  4 Chat
@@ -2334,6 +2408,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -2379,6 +2455,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -2424,6 +2502,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -2519,6 +2599,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, reply arrived 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -2614,6 +2696,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -2659,6 +2743,8 @@ style 16:0-0 fg=Yellow bg=Reset mod=BOLD
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -2754,6 +2840,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 24x8 color
  1  2  3  4 Chat
@@ -2773,6 +2861,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -2818,6 +2908,8 @@ style 16:0-0 fg=Reset bg=Reset mod=BOLD
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -2863,6 +2955,8 @@ style 16:0-0 fg=Yellow bg=Reset mod=BOLD
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -2958,6 +3052,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, parked with its item id 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -3053,6 +3149,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -3098,6 +3196,8 @@ style 16:0-0 fg=Red bg=Reset mod=NONE
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -3193,6 +3293,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 24x8 color
  1  2  3  4 Chat
@@ -3212,6 +3314,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:1-1 fg=Red bg=Reset mod=NONE
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -3255,6 +3359,8 @@ style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 10:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -3300,6 +3406,8 @@ style 16:0-0 fg=Red bg=Reset mod=NONE
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -3393,6 +3501,8 @@ style 33:72-72 fg=Reset bg=Reset mod=DIM
 style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, failed with its reason 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -3488,6 +3598,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -3533,6 +3645,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -3628,6 +3742,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 24x8 color
  1  2  3  4 Chat
@@ -3647,6 +3763,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -3692,6 +3810,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -3737,6 +3857,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -3832,6 +3954,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, redacted reply 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -3927,6 +4051,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -3972,6 +4098,8 @@ style 13:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -4066,6 +4194,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 24x8 color
  1  2  3  4 Chat
@@ -4085,6 +4215,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -4130,6 +4262,8 @@ style 13:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -4175,6 +4309,8 @@ style 13:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -4269,6 +4405,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, unanswered message 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -4363,6 +4501,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -4408,6 +4548,8 @@ style 14:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -4502,6 +4644,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 24x8 color
  1  2  3  4 Chat
@@ -4521,6 +4665,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:1-1 fg=Red bg=Reset mod=NONE
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -4565,6 +4711,8 @@ style 8:0-0 fg=Reset bg=Reset mod=DIM
 style 14:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -4610,6 +4758,8 @@ style 14:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -4703,6 +4853,8 @@ style 33:72-72 fg=Reset bg=Reset mod=DIM
 style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, stale with the rows kept 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -4797,6 +4949,8 @@ style 34:0-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:0-72 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -4838,6 +4992,8 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -4930,6 +5086,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 24x8 color
  1  2  3  4 Chat
@@ -4949,6 +5107,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 5:1-1 fg=Red bg=Reset mod=NONE
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -4989,6 +5149,8 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -5030,6 +5192,8 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -5121,6 +5285,8 @@ style 33:72-72 fg=Reset bg=Reset mod=DIM
 style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, load error with no rows 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -5213,6 +5379,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -5255,6 +5423,8 @@ style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 6:0-6 fg=Reset bg=Reset mod=REVERSED
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -5348,6 +5518,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 24x8 color
  1  2  3  4 Chat
@@ -5368,6 +5540,8 @@ style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 4:0-6 fg=Reset bg=Reset mod=REVERSED
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -5410,6 +5584,8 @@ style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 6:0-6 fg=Reset bg=Reset mod=REVERSED
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -5452,6 +5628,8 @@ style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 6:0-6 fg=Reset bg=Reset mod=REVERSED
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -5545,6 +5723,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Chat, bot picker 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
@@ -5638,6 +5818,8 @@ style 34:72-72 fg=Reset bg=Reset mod=DIM
 style 35:72-72 fg=Reset bg=Reset mod=DIM
 style 36:72-72 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
+style 38:1-119 fg=Reset bg=Reset mod=DIM
+style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === chat: three bots and no bot chosen 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       3 bots
@@ -5677,6 +5859,8 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the empty draft hint 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -5723,6 +5907,8 @@ style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 19:2-12 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === chat: the draft after one character 80x24 color
@@ -5769,6 +5955,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 3,19
 
 === chat: a send in flight with no draft 80x24 color
@@ -5816,6 +6004,8 @@ style 17:0-0 fg=Yellow bg=Reset mod=NONE
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === chat: the picker on twelve bots 80x16 color
@@ -5849,6 +6039,8 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 10:0-6 fg=Reset bg=Reset mod=REVERSED
+style 14:1-79 fg=Reset bg=Reset mod=DIM
+style 15:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the picker on twelve bots 24x8 color
  1  2  3  4 Chat
@@ -5868,6 +6060,8 @@ style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
 style 4:0-6 fg=Reset bg=Reset mod=REVERSED
+style 6:1-23 fg=Reset bg=Reset mod=DIM
+style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === chat: typing zq7 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -5913,6 +6107,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 5,19
 
 === chat: typing hi 80x24 color
@@ -5959,6 +6155,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 4,19
 
 === chat: typing left with hi kept 80x24 color
@@ -6005,6 +6203,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: typing under the palette 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6046,6 +6246,8 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 5:3-30 fg=Reset bg=Reset mod=REVERSED
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: typing on another tab 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6087,6 +6289,8 @@ style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the picker lists conversations 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       2 bots
@@ -6127,6 +6331,8 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 5:0-6 fg=Reset bg=Reset mod=REVERSED
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the picker over an empty list 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       2 bots
@@ -6167,6 +6373,8 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 5:0-6 fg=Reset bg=Reset mod=REVERSED
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the picker on the bot row 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       2 bots
@@ -6207,6 +6415,8 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 5:0-6 fg=Reset bg=Reset mod=REVERSED
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the transcript fixture 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6252,6 +6462,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the transcript fixture 80x15 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6287,6 +6499,8 @@ style 7:0-0 fg=Reset bg=Reset mod=DIM
 style 9:0-79 fg=Reset bg=Reset mod=DIM
 style 11:0-79 fg=Reset bg=Reset mod=DIM
 style 12:51-51 fg=Yellow bg=Reset mod=BOLD
+style 13:1-79 fg=Reset bg=Reset mod=DIM
+style 14:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the transcript fixture 80x16 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6323,6 +6537,8 @@ style 8:0-0 fg=Reset bg=Reset mod=DIM
 style 10:0-79 fg=Reset bg=Reset mod=DIM
 style 12:0-79 fg=Reset bg=Reset mod=DIM
 style 13:51-51 fg=Yellow bg=Reset mod=BOLD
+style 14:1-79 fg=Reset bg=Reset mod=DIM
+style 15:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: the transcript fixture 80x17 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6360,6 +6576,8 @@ style 9:0-0 fg=Reset bg=Reset mod=DIM
 style 11:0-79 fg=Reset bg=Reset mod=DIM
 style 13:0-79 fg=Reset bg=Reset mod=DIM
 style 14:51-51 fg=Yellow bg=Reset mod=BOLD
+style 15:1-79 fg=Reset bg=Reset mod=DIM
+style 16:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: typing an empty draft 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6406,6 +6624,8 @@ style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 19:2-12 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === chat: typing ac 80x24 color
@@ -6452,6 +6672,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 4,19
 
 === chat: typing abc 80x24 color
@@ -6498,6 +6720,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 5,19
 
 === chat: typing hello 80x24 color
@@ -6544,6 +6768,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 7,19
 
 === chat: the working line three seconds in 80x24 ascii
@@ -6591,6 +6817,8 @@ style 17:0-0 fg=Yellow bg=Reset mod=NONE
 style 18:0-79 fg=Reset bg=Reset mod=BOLD
 style 20:0-79 fg=Reset bg=Reset mod=BOLD
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 cursor 2,19
 
 === chat: ten messages 80x24 color
@@ -6637,6 +6865,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: a three line transcript 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6681,6 +6911,8 @@ style 13:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: a transcript with a fourth line 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6725,6 +6957,8 @@ style 10:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: a four line transcript that fits 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6770,6 +7004,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: one numbered message 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6813,6 +7049,8 @@ style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: two numbered messages 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6857,6 +7095,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: three numbered messages 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6901,6 +7141,8 @@ style 13:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: four numbered messages 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6946,6 +7188,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: five numbered messages 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -6991,6 +7235,8 @@ style 13:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: six numbered messages 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -7036,6 +7282,8 @@ style 16:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === chat: a long message among three 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
@@ -7080,4 +7328,6 @@ style 11:0-0 fg=Reset bg=Reset mod=DIM
 style 18:0-79 fg=Reset bg=Reset mod=DIM
 style 20:0-79 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
 

@@ -58,7 +58,7 @@ pub const SHEET: Sheet = Sheet {
         banner: role(Text),
         status: role(Text),
         status_failed: role(Text),
-        footer: role(Text),
+        footer: role(Dim).dim16(),
         panel: role(Text),
         panel_sending: role(Dim).dim16(),
         panel_refused: role(Error),

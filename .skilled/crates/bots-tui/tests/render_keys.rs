@@ -6,6 +6,7 @@
 //! The body rows are skipped, because the panes own them.
 
 use ratatui::backend::TestBackend;
+use ratatui::style::Modifier;
 use ratatui::Terminal;
 
 // The resize line's module, under the name the resize cases read it by.
@@ -21,6 +22,8 @@ use bots_tui::state::{
     Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
     Surface, Tab, Verb,
 };
+use bots_tui::style::look::{Look, Tier};
+use bots_tui::style::sheet::SHEET;
 use bots_tui::style::Theme;
 use bots_tui::Options;
 
@@ -483,6 +486,55 @@ fn chat_footer_draws_the_four_lines() {
             assert!(
                 line.chars().count() <= 80,
                 "{mode:?} draws {line:?} wider than the footer row"
+            );
+        }
+    }
+}
+
+/// Both key lines draw in the one muted weight, so a footer reads as one voice and no label comes
+/// out lighter or heavier than its neighbour while the lines are redrawn.
+#[test]
+fn vr_05_footer_keeps_every_label_in_one_muted_weight() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+
+    let lines = [
+        " type message \u{b7} Enter send \u{b7} \u{2191}\u{2193} history \u{b7} Bksp delete \u{b7} Esc leave \u{b7} Ctrl+U clear",
+        " Ctrl+J new line \u{b7} \u{2190}\u{2192} Home End move \u{b7} Ctrl+C leave \u{b7} Ctrl+D exit",
+    ];
+    let footer = Look::new(&SHEET, Tier::C16, false, false).role(|roles| roles.footer);
+    assert!(
+        footer.add_modifier.contains(Modifier::DIM),
+        "the footer role drops the muted weight: {footer:?}"
+    );
+    assert!(
+        !footer.add_modifier.contains(Modifier::BOLD),
+        "the footer role carries a second weight: {footer:?}"
+    );
+
+    // A cell holds a colour rather than an option, so a role with no background leaves the default.
+    let fg = footer.fg.unwrap_or_default();
+    let bg = footer.bg.unwrap_or_default();
+    let buffer = drawn_buffer(&state, 80, 24);
+    for (row, line) in [(22u16, lines[0]), (23, lines[1])] {
+        let drawn: String = (0..80).map(|x| buffer[(x, row)].symbol()).collect();
+        assert_eq!(drawn, format!("{line:<80}"), "footer row {row}");
+        for x in 0..80u16 {
+            let cell = &buffer[(x, row)];
+            if cell.symbol().trim().is_empty() {
+                continue;
+            }
+            assert_eq!(cell.fg, fg, "the {:?} cell at {x}", cell.symbol());
+            assert_eq!(cell.bg, bg, "the {:?} cell at {x}", cell.symbol());
+            assert_eq!(
+                cell.modifier,
+                footer.add_modifier,
+                "the {:?} cell at {x} carries another weight",
+                cell.symbol()
             );
         }
     }
