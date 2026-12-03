@@ -12,6 +12,8 @@ A Fable 5.2 medium re-read of the version 3 fixes at `1abef0280c0` returned VERD
 
 A narrow Fable 5.2 medium re-check of that round at `11811d0321a` returned VERDICT revise with 0 P0, 1 P1 and 6 P2. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r3.md`. It confirmed the rows `v3r2-1` to `v3r2-8` and all 18 deep review findings, so those rows and the `dr` row read `pass`. The `v3r2-left` row stays `open`: M16 and M26 still drew a clock time on a turn, which is r3's P1-1. Each r3 finding has a `v3r3-` row below with its fix. No review has read that round yet, so those rows read `open`.
 
+A narrow Opus 5.5 medium re-check of that round at `254effc8fec` returned VERDICT pass with 0 P0, 0 P1 and 1 P2. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r4.md`. It confirmed every `v3r3-` fix and the dated-turn part of `v3r2-left`, so those rows read `pass`. Its one P2, three summaries of VR-09 that said an age and no date, is fixed after the pass: they now say an age only and no clock time or date, as the test note in the same row already did.
+
 | Finding | Fix in round 2 | Model | Effort | Verdict |
 |---------|----------------|-------|--------|---------|
 | r1-1 P1: the margin drops a label at 80 columns | Footer rows keep a left margin only, so the 79-column typing line fits 80 columns (section 5, DV-16, M19) | fable | medium | pass |
@@ -71,12 +73,12 @@ A narrow Fable 5.2 medium re-check of that round at `11811d0321a` returned VERDI
 | v3r2-6 P2: stated words never drawn | Named in the tests of VR-07 and VR-10 | fable | medium | pass |
 | v3r2-7 P2: panel compaction mixes two criteria | A panel that still does not fit pages with the existing `↓N` | fable | medium | pass |
 | v3r2-8 P2: M04 and M56 give nightly-report two ages | No change: section 15 states why the two frames differ | fable | medium | pass |
-| v3r2-left: dated turn facts, paths, repeated Routines lines, the ask twice on the phone | DV-43 to DV-46 and 32 frames drawn again. The footer's two rows and the two held items stay as held | fable | medium | open |
+| v3r2-left: dated turn facts, paths, repeated Routines lines, the ask twice on the phone | DV-43 to DV-46 and 32 frames drawn again. The footer's two rows and the two held items stay as held | fable | medium | pass |
 | dr: the deep review's 7 P1 and 11 P2 | Each answered in `review/review-report.md`: 17 fixed and 1 carried with its reason | fable | medium | pass |
-| v3r3-1 P1: the chat turn's time rule contradicts itself, and M16 and M26 draw a clock time | Every turn gives an age only, today's turns too, never a clock time or a date (section 10, P11, DV-43). M16 and M26 drawn again with `7d ago` and `now` | fable | medium | open |
-| v3r3-2 P2: the Routines detail cell still lists the lines its row shows | The old list dropped: the detail holds the description, the last run and the last fire (DV-45) | fable | medium | open |
-| v3r3-3 P2: plan.md names DV-01 to DV-41 | DV-01 to DV-46 | fable | medium | open |
-| v3r3-4 P2: T107 lacks two clauses of VR-07 | No file path and on Routines no line the selected row already shows, as in spec.md and plan.md | fable | medium | open |
-| v3r3-5 P2: T010 does not write the Q id into the Answer row | T010 writes it, as AC-006 needs | fable | medium | open |
-| v3r3-6 P2: the carried approve guard is not in the approval question | T010's question, `design/operator-pairs.md` and goal.md name it as carried (DV-42) | fable | medium | open |
-| v3r3-7 P2: goal.md and tasks.md test the approval with a bare `tail -n 1` | Both use AC-006's command | fable | medium | open |
+| v3r3-1 P1: the chat turn's time rule contradicts itself, and M16 and M26 draw a clock time | Every turn gives an age only, today's turns too, never a clock time or a date (section 10, P11, DV-43). M16 and M26 drawn again with `7d ago` and `now` | fable | medium | pass |
+| v3r3-2 P2: the Routines detail cell still lists the lines its row shows | The old list dropped: the detail holds the description, the last run and the last fire (DV-45) | fable | medium | pass |
+| v3r3-3 P2: plan.md names DV-01 to DV-41 | DV-01 to DV-46 | fable | medium | pass |
+| v3r3-4 P2: T107 lacks two clauses of VR-07 | No file path and on Routines no line the selected row already shows, as in spec.md and plan.md | fable | medium | pass |
+| v3r3-5 P2: T010 does not write the Q id into the Answer row | T010 writes it, as AC-006 needs | fable | medium | pass |
+| v3r3-6 P2: the carried approve guard is not in the approval question | T010's question, `design/operator-pairs.md` and goal.md name it as carried (DV-42) | fable | medium | pass |
+| v3r3-7 P2: goal.md and tasks.md test the approval with a bare `tail -n 1` | Both use AC-006's command | fable | medium | pass |
