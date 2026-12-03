@@ -22,7 +22,7 @@ The screen polls every 5 seconds while something changes and every 10 once a pol
 
 Current state:
 
-- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` to pick the palette and the colour tier, and every other choice comes from argv.
+- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
 - Licence MIT.
 
@@ -126,7 +126,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 |---|---|
 | `--repo <path>` | The checkout the screen reads. Required unless `--version` is given. |
 | `--skilled-tree <path>` | The skilled tree the screen runs `bots` from. Required unless `--version` is given. |
-| `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. |
+| `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. It draws mono as well when stdout is not a terminal, so a piped or redirected screen writes no colour. |
 | `--ascii` | Draws every cell from the ASCII set. |
 | `--bell` | Rings the terminal bell once when a read finds more open inbox items than the read before. Off by default. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
@@ -247,6 +247,12 @@ These eight rows are the state glyphs of `SHEET.glyphs` in [`src/style/sheet.rs`
 | `…` | `...` | The end of a line cut to its width |
 | `┬` and `┯` | `+` | The tee where the sidebar's divider meets the rule |
 
+The working line in Chat moves while a send is out. Its mark steps through `SHEET.spinner` every 250 ms, and the screen ticks at that rate only while a send is out:
+
+| Frames | Fallback frames | Where it draws |
+|---|---|---|
+| `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` | `\| / - \` | The mark of the chat working line |
+
 ---
 
 ## 10. EXIT CODES
@@ -338,7 +344,7 @@ The palette is decided once in the sheet and the tier is read once at start:
 | Failed | red | 160 | #e40014 | none |
 | Done and the quiet states | default | 244 | #808080 | dim at 16 colours |
 
-A `COLORTERM` of `truecolor` or `24bit` takes the RGB values, a `TERM` that holds `256color` the indexed ones, and every other terminal takes the 16 words. Mono comes from `--mono`, from a `NO_COLOR` set to a value that is not empty or from `TERM=dumb`: every colour and background is dropped and every weight is kept, so the glyph, the weight and the word still carry the meaning.
+A `COLORTERM` of `truecolor` or `24bit` takes the RGB values, a `TERM` that holds `256color` the indexed ones, and every other terminal takes the 16 words. Mono comes from `--mono`, from a `NO_COLOR` set to a value that is not empty or from `TERM=dumb`, or from a stdout that is not a terminal: every colour and background is dropped and every weight is kept, so the glyph, the weight and the word still carry the meaning.
 
 The bots sidebar draws from 132 columns while a bot is installed. It takes the frame's columns 0 to 28, its divider draws in column 30 and the main pane starts at column 32. It opens with the count of bots, then two lines per bot while the column has the rows for them, and it marks the bot the main pane draws with `▌` in the first column of both lines. No key acts on it.
 
