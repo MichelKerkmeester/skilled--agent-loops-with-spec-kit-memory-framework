@@ -54,6 +54,7 @@
       ".github/workflows/bots-runtime.yml",
       "010-ui-architecture/design/ui-architecture.md",
       "001-key-map-delta/design/key-map.md",
+      "001-key-map-delta/evidence/review.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
       ".skilled/crates/bots-tui/README.md",
@@ -65,8 +66,7 @@
       ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".skilled/crates/bots-tui/src/model.rs",
-      "009-visual-redesign/spec.md",
-      "008-screen-captures/inventory.md"
+      "009-visual-redesign/spec.md"
     ],
     "entities": [
       {
@@ -109,6 +109,12 @@
         "name": "key-map.md",
         "kind": "doc",
         "path": "001-key-map-delta/design/key-map.md",
+        "source": "derived"
+      },
+      {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "001-key-map-delta/evidence/review.md",
         "source": "derived"
       },
       {
@@ -178,12 +184,6 @@
         "source": "derived"
       },
       {
-        "name": "inventory.md",
-        "kind": "doc",
-        "path": "008-screen-captures/inventory.md",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -216,17 +216,17 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-03T07:04:40.581Z",
+    "last_save_at": "2026-12-03T07:43:54.620Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:eb2959bf2088793ddf56a59f99a0982f40bbdc40ef628d818359f5f89d6198c1",
+    "source_fingerprint": "sha256:700e0591dbba5b768e20b9726afd19ba26dc21fabe22f4e1c14807a790fd3d66",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "cb97dd45d3c57e00e5535bba59b42c64467226de5357eb8f540656e81c945e72"
+      "spec.md": "411c0dff517a7d992a12673251df75d97455986b0d3a959dd7c60687f7c1ca94"
     },
     "last_active_at": null
   }

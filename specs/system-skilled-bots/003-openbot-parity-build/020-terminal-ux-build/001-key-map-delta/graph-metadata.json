@@ -50,17 +50,17 @@
       "implementation-summary.md",
       "design/key-map.md",
       "design/approval-question.md",
+      "evidence/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/approval-question.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/decision-record.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/decision-record.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
       ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
-      ".skilled/crates/bots-tui/README.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md",
-      ".skilled/bin/bots.cjs"
+      ".skilled/crates/bots-tui/README.md"
     ],
     "entities": [
       {
@@ -118,6 +118,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "app.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/app.rs",
@@ -136,25 +142,7 @@
         "source": "derived"
       },
       {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "bots.cjs",
-        "kind": "file",
-        "path": ".skilled/bin/bots.cjs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -184,6 +172,12 @@
         "source": "derived"
       },
       {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "The Measured Behavior",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 16 rows that change or add a key, and the key map the screen follows today is an approved contract of 84 rows that binds none of them",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-03T07:05:15.413Z",
+    "last_save_at": "2026-12-03T07:43:39.813Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:7f531099a75f81559becc2e46b10a60009d0257ed6e4684c886f45400039db85",
+    "source_fingerprint": "sha256:9df38bb40a4ae13fc893dc056c37d5bd97ae4f229c49b60e197c1e22acb7b890",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a63409241209b33c452362aba1de4805ae5184ce43496acd7c0e265d520a61a7",
-      "plan.md": "2441f6b7c6062353c8481b3c5dad27407e330c87070453eafa8d5ed75f07aad7",
-      "tasks.md": "934786e5460d9fcf95c2b57f509cb1387166c1214eb4b95786c72060253e1ccf",
+      "spec.md": "d91c3e450e8cd29ead42344cf740305c451d3dba694e6d99bf9955b915ea1697",
+      "plan.md": "7006aaea1134d0f7994252c340f31cf4d71b1dcc71b25e9a0cc7e203a6206d85",
+      "tasks.md": "3f5b71b6feb2ce9f35b7b25788e83fae94567ce0c70245cb03b5a354174e4e7f",
       "decision-record.md": "2e969f25db9a1cd5407688ea66e0cd6594dba2f9c3af63d21e08664fdf5cf72f",
-      "implementation-summary.md": "e624a422f11f9dfc219e1a61d79b912864ac435d6a3bb1f34c504a3fda9a3db3"
+      "implementation-summary.md": "e4157f809b842d1adcfb37409756e8f47c951fad9a9a42c16d05f0b1df79aa81"
     },
     "last_active_at": null
   }

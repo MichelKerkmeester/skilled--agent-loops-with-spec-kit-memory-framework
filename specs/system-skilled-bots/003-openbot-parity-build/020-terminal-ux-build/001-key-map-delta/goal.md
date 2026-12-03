@@ -10,17 +10,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta"
-    last_updated_at: "2026-12-03T13:00:00Z"
-    last_updated_by: "020-001-design"
-    recent_action: "Fixed the findings of design review r1"
-    next_safe_action: "Coordinator runs the narrow Fable re-check, then asks the operator"
+    last_updated_at: "2026-12-03T09:00:00Z"
+    last_updated_by: "020-001-close"
+    recent_action: "Recorded the operator approval Q086 to Q089 and closed the unit"
+    next_safe_action: "Coordinator merges the unit, the key-changing children may open on the approved delta"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-001-goal"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -59,11 +59,11 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `rg -o 'TX-[0-9]{2}' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md | sort -u | tr '\n' ' '` prints `TX-02 TX-03 TX-05 TX-06 TX-11 TX-12 TX-13 TX-15 TX-16 TX-17 TX-18 TX-19 TX-24 TX-26 TX-27 TX-28 `.
-- [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `| **Approved** | Met |`.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints nothing.
-- [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/acceptance-criteria.md` prints nothing.
+- [x] `rg -o 'TX-[0-9]{2}' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md | sort -u | tr '\n' ' '` prints `TX-02 TX-03 TX-05 TX-06 TX-11 TX-12 TX-13 TX-15 TX-16 TX-17 TX-18 TX-19 TX-24 TX-26 TX-27 TX-28 `.
+- [x] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `| **Approved** | Met |`.
+- [x] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` prints nothing.
+- [x] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` prints `1`.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -81,7 +81,10 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta` prints `RESULT: PASSED` |
 | Design | Done, awaiting review and approval | `design/key-map.md` and `design/approval-question.md` written on base `f5bc7034bd4`. The approval line reads `\| **Approved** \| Pending \|` |
-| Design review r1 | Fixed, awaiting the narrow Fable re-check | Fable medium REVISE with 0 P0, 3 P1 and 10 P2. F1 to F13 are fixed: PH-03 is a draft guard, question 1 names where `Shift+Enter` and `Alt+Enter` still send, K1 is two options of question 2, K2 is decided and ADR-006 records the first reply with its reopen condition |
+| Design review r1 | Fixed | Fable medium REVISE with 0 P0, 3 P1 and 10 P2. F1 to F13 are fixed: PH-03 is a draft guard, question 1 names where `Shift+Enter` and `Alt+Enter` still send, K1 is two options of question 2, K2 is decided and ADR-006 records the first reply with its reopen condition |
+| Design re-checks r2 and r3 | Done | r2 at `bfb386da517`: Fable medium revise with 0 P0, 2 P1 and 6 P2, fixed at `8df940e8af0`. r3 at `8df940e8af0`: Fable medium pass with 0 P0, 0 P1 and 2 P2. R1 fixed at the close, R2 settled by Q087. Rows in `evidence/review.md` |
+| Operator approval | Done | 2026-12-03, all four questions approved with no strike: Q086 to Q089 of the 003 `decision-record.md`. K1 decided as search `Esc` first. ADR-006 stands. The last line of the delta reads `\| **Approved** \| Met \|` |
+| Close | Done | Every acceptance row Met. Validate strict on this folder prints `RESULT: PASSED`. All five criteria above hold |
 
 ### Deviations and findings
 
@@ -104,4 +107,5 @@ and findings belong here.
 | A6 PH-03 draft guard | The coordinator's ruling on review r1 F1 replaced the burst trigger: `Up` and `Down` walk the history only in an empty composer or an unedited recalled line. In `chat` typing `Esc` leaves and keeps the draft (AM:122), so the design names `Ctrl+U` and `Down` past the newest line as the ways to clear a recalled line, in place of the ruling's `Esc` |
 | A7 row-level strike | A partial strike of a group arrives as the question's `Other` answer naming the row ids, because a group of up to nine rows cannot carry an option per row within four options |
 | A8 parent lines | The coordinator authorized two lines of the 020 parent `spec.md` in this unit's commit: PD-17 now holds an empty `Struck rows:` line until the operator answers, as ADR-005 says, and PD-12 also names the `ph_NN_` prefix of the phone rows' tests |
+| A9 close parent lines | At the close the coordinator authorized three more lines of the 020 parent `spec.md`, 85, 141 and 202, so each line that cites PD-12 also names `ph_NN_` (review r3 R1) |
 <!-- /ANCHOR:log -->

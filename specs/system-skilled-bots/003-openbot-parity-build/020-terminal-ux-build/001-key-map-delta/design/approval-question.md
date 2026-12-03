@@ -58,3 +58,7 @@ The operator's requirement of 2026-12-02 is the reason for the phone rows: "Our 
 | 4 | PH-02, PH-05 |
 
 Every row of section 1 of `design/key-map.md` is in exactly one question. PH-04 has no row, because section 6 decides it with no key change, and its reopening rides on the second option of question 4. K1 rides on the options of question 2.
+
+### The operator's answer
+
+The coordinator asked the four questions as written on 2026-12-03. The operator chose `Approve` for question 1, `Approve, search Esc first` for question 2, `Approve` for question 3 and `Approve` for question 4. No row is struck. K1 is decided: the search `Esc` acts first. A prompt keeps opening with no chosen reply, so ADR-006 stands. The answers are Q086 to Q089 of `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md`.

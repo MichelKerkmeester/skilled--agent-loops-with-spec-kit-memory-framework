@@ -150,7 +150,7 @@ Each new key, and each key that gains a case, against the 84 rows of `specs/syst
 | `Ctrl+F`, `Ctrl+O`, `Alt+H` | `main`, Chat tab | None | No clash |
 | Printable keys, `Backspace`, `Enter`, `Esc` | the transcript search line | None, the mode is new and exclusive | No clash |
 | `n`, `N` | `main`, Chat tab, search results | None. `n deny` binds in `overlay` only | No clash |
-| `Esc` | `main`, Chat tab, search results | None in the approved map. TX-24 also binds `Esc` in `main` while a drill is pending | Clash K1, open for the operator |
+| `Esc` | `main`, Chat tab, search results | None in the approved map. TX-24 also binds `Esc` in `main` while a drill is pending | Clash K1, decided by the operator: the search `Esc` acts first (Q087) |
 | `Alt+T` | `main` | None | No clash |
 | `Up`, `Down`, `Enter`, `Esc` | the theme list | None, the context is new | No clash |
 | `Up`, `Down`, `PgUp`, `PgDn`, `Home`, `End`, `Esc`, `Ctrl+O` | the transcript viewer | None, the context is new | No clash |
@@ -163,9 +163,9 @@ Each new key, and each key that gains a case, against the 84 rows of `specs/syst
 | `Up`, `Down`, a typed draft | `chat` typing | AM:114, AM:115, `Up` and `Down` move the caret or recall history | No clash, a change of those two rows split by the draft state |
 | `Ctrl+C` | each new mode and context | None. No row of the 16 or of PH-01 to PH-05 binds `Ctrl+C` there | Item K2, decided below: it stays unbound |
 
-One item is open for the operator and one is decided.
+Both items are decided: K1 by the operator and K2 in the design.
 
-- **K1, open.** On the Chat tab, after a drill that landed there, with transcript search results open, `Esc` has two new rows: TX-16 closes the search and TX-24 returns to the drill origin. Question 2 of `design/approval-question.md` asks which `Esc` acts first as two of its options, `Approve, search Esc first` and `Approve, drill Esc first`. Until that answer the child that builds the second of the two asks before it builds.
+- **K1, decided.** On the Chat tab, after a drill that landed there, with transcript search results open, `Esc` has two new rows: TX-16 closes the search and TX-24 returns to the drill origin. Question 2 of `design/approval-question.md` asked which `Esc` acts first, and the operator chose `Approve, search Esc first` on 2026-12-03 (Q087). So the first `Esc` closes the search and keeps the drill origin, and the next `Esc` returns to it. The child that builds the second of the two rows builds that order and asks nothing.
 - **K2, decided.** The approved map says `Esc` and `Ctrl+C` close, leave or go back one step (AM:167). `Ctrl+C` stays unbound in `detail`, the two search lines, the theme list, the viewer and the file list, so there it does nothing and only `Esc` closes. Why: binding it there is a new key outside the 16 rows and PH-01 to PH-05, which D1 keeps out, and `Esc` already closes each of those modes at the same cost on the phone, `More` and one key. A `Ctrl+C` that does nothing there also cannot carry a second press into the exit guard of `main`. Question 4 tells the operator and needs no answer for it.
 
 Two costs the operator should know, which are not clashes. `Alt+B`, `Alt+F`, `Alt+D`, `Alt+T` and `Alt+H` need the terminal to send Option as Meta. Without it macOS sends a printable character, which a typed line inserts as text and `main` ignores. The fallbacks are `Left` and `Right` for `Alt+B` and `Alt+F`, `Ctrl+K` as the nearest for `Alt+D`, the `--theme` launch flag for `Alt+T` and none for `Alt+H`. The approved `Alt+1..4` carries the same dependence. Under `--mouse` the Orca app sends a drag as wheel reports instead of arrows and a tap no longer opens the soft keyboard, so a drag never reaches the PH-03 guard and typing on the phone takes one more step (`visual-spec.md` section 11.4).
@@ -273,10 +273,13 @@ A row-level strike arrives as a question's `Other` answer naming the row ids, an
 
 Struck rows:
 
+Nothing was struck. The operator approved all four questions on 2026-12-03 (Q086 to Q089), so the line above stays empty and section 5 stands as written.
+
 | Field | Value |
 |-------|-------|
-| **Approved by** | Pending |
-| **Approved on** | Pending |
+| **Approved by** | The operator, through AskUserQuestion, asked by the coordinator with the four questions of `design/approval-question.md` as written: "Approve", "Approve, search Esc first", "Approve" and "Approve" |
+| **Approved on** | 2026-12-03 |
 | **Key set approved** | The lines of section 1, less any struck row, with the rulings of section 2 and the tiers of section 5 |
-| **Q row** | Pending |
-| **Approved** | Pending |
+| **Q row** | Q086 to Q089 |
+| **Answer** | Q086 to Q089 |
+| **Approved** | Met |
