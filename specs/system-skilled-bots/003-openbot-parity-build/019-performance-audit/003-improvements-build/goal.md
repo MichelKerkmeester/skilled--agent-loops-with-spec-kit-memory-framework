@@ -95,4 +95,5 @@ and findings belong here.
 | Plan | T000 to T002 done, twelve tasks T101 to T112, seeds corrected in `plan.md` |
 | Waived verdict | The coordinator's ruling after the fourth review: a row whose loads still differ after a second attempt reads `waived`, so criterion 1 counts `(better\|waived)` |
 | PF-15 built | The coordinator's ruling of 2026-12-03 builds the row by markers. `ADR-005` |
+| PF-07 waived | The seedcheck ratio is 1.63, at most 2, so the row ends by its stop rule with no product change and its pinning test. A quiet second reading follows with T004. `ADR-006` |
 <!-- /ANCHOR:log -->

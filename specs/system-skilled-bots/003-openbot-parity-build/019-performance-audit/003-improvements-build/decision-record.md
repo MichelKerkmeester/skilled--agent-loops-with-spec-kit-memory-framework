@@ -510,3 +510,109 @@ T112 as planned ended the row by its own stop rule, because `pty_smoke` is not t
 <!-- /ANCHOR:adr-005-impl -->
 <!-- /ANCHOR:adr-005 -->
 
+---
+
+<!-- ANCHOR:adr-006 -->
+## ADR-006: PF-07 ends by its stop rule
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-03 |
+| **Deciders** | The stop rule the operator approved with the row (Q081 in `../../decision-record.md`), applied by the orchestrator |
+
+---
+
+<!-- ANCHOR:adr-006-context -->
+### Context
+
+T111 as planned reads `seedcheck` first. The stop rule the operator approved with the row says that when the wall median of `cli-status-seed-20000` is at most 2 times that of `cli-status-seed-200`, the row ends, its Verdict reads `waived` against this record with the numbers and no product file changes for it. The reading was taken in W0 with the harness copy on head `4cde0025d48`, 3 runs per case. It is recorded in `scratch/seedcheck.md`. Wall is in ms.
+
+| Case | Median | Runs | Spread (max minus min) | Median load |
+|------|--------|------|------------------------|-------------|
+| `cli-status-seed-200` | 139.4 | 139.4, 217.3, 137 | 80.3 | 6.21 |
+| `cli-status-seed-2000` | 145.8 | 145.8, 145, 147.9 | 2.9 | 5.55 |
+| `cli-status-seed-20000` | 227.1 | 262.7, 205.4, 227.1 | 57.3 | 4.52 |
+
+The ratio 227.1 / 139.4 is 1.63, at most 2, so the row ends.
+
+### Constraints
+
+- No product file changes for the row.
+- The pinning test is the only code change.
+- A ratio above 2 in the quiet reading needs a new record, not an edit of this one.
+<!-- /ANCHOR:adr-006-context -->
+
+---
+
+<!-- ANCHOR:adr-006-decision -->
+### Decision
+
+**We chose**: the row ends by its stop rule.
+
+**How it works**: The Verdict reads `waived` in the Approved rows table of `spec.md` and under `### Verdicts` of `implementation-summary.md`, with the medians, spreads and loads above. No product file changes for the row. The only code change is `describe('PF-07 the status read names the newest run of each bot'` in `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts`, which holds the read to one row per bot with the newest run id and the same report as a full read. `plan.md` section 3 reads `seedcheck` again in the quiet window when its first ratio lies between 1.5 and 2.5. 1.63 lies there, so the coordinator takes that second reading with T004. If that reading gives a ratio above 2, a new record supersedes this one and the row is built as T111 (a) to (c) set out. Until then the verdict is `waived`.
+<!-- /ANCHOR:adr-006-decision -->
+
+---
+
+<!-- ANCHOR:adr-006-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **End by the rule (chosen)** | no product change and the row closes on a reading already taken | the 20000-row read keeps its 87.7 ms over the 200-row case | 8/10 |
+| Build the bounded read anyway | the read gets faster | cost with no measured need, since 20000 rows add under 90 ms | 4/10 |
+| Wait for the quiet reading before deciding | the decision rests on the quieter number | holds the build for a reading the coordinator takes later anyway | 5/10 |
+
+**Why this one**: it follows the decision named in the metadata. The scores are the orchestrator's judgment and not the operator's.
+<!-- /ANCHOR:adr-006-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-006-consequences -->
+### Consequences
+
+**What improves**:
+- the row closes on a reading already taken, and no product file changes for it.
+
+**What it costs**:
+- the 20000-row status read keeps its 87.7 ms over the 200-row case. Mitigation: the second quiet reading and a new record if the ratio exceeds 2.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The quiet reading gives a ratio above 2 | M | a new record supersedes this one and the row is built as T111 (a) to (c) set out |
+| The 200-row median carries an 80.3 spread on 139.4 | M | the ratio is read on medians of three runs, and the quiet reading is taken again |
+<!-- /ANCHOR:adr-006-consequences -->
+
+---
+
+<!-- ANCHOR:adr-006-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the operator approved the stop rule with the row and the reading meets it |
+| 2 | **Beyond Local Maxima?** | PASS | three options were weighed |
+| 3 | **Sufficient?** | PASS | no product file and no verdict margin changes |
+| 4 | **Fits Goal?** | PASS | it serves D3 and criterion 1 |
+| 5 | **Open Horizons?** | PASS | a later reading can replace it by a new record |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-006-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-006-impl -->
+### Implementation
+
+**What changes**:
+- the PF-07 row of the Approved rows table in `spec.md`, the log of `goal.md` and `describe('PF-07 the status read names the newest run of each bot'` in `.skilled/skills/system-skilled-bots/runtime/tests/status-index.vitest.ts`.
+
+**How to roll back**: revert the commit that carries this record.
+<!-- /ANCHOR:adr-006-impl -->
+<!-- /ANCHOR:adr-006 -->
+

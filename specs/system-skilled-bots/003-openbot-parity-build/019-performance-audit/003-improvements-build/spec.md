@@ -106,7 +106,7 @@ T001 fills this table from the `Approved rows:` line of `../002-synthesis/resear
 | PF-03 | Load only the modules a verb needs by cutting the import edges that pull in the runner | `cli-status-json` max-rss | 146.5 | 141 | - | MB | - |
 | PF-04 | Start kept-alive listeners with only their channel's modules | `soak-listener-idle` rss | 102.4 | 102.8 | - | MB | - |
 | PF-06 | Serve one screen refresh from one child process and skip it when nothing changed | `ui-idle` treeCpuMs | 6385.2 | 7828.5 | - | ms | - |
-| PF-07 | Bound the status read and relax the index's sync mode | `cli-status-seed-20000` wall | none | - | - | ms | - |
+| PF-07 | Bound the status read and relax the index's sync mode | `cli-status-seed-20000` wall | none | 227.1 | - | ms | waived |
 | PF-08 | Exit an empty or held drain before the runtime and job environment load | `cli-drain-empty` cpu | 560 | 490 | - | ms | - |
 | PF-09 | Read the secret vault once per drain process and keep every value | `queue-drain-10-vault` wall | none | - | - | ms | - |
 | PF-11 | Split `runner.vitest.ts` into several files, since it sets the suite wall by itself | `npm-suite` wall | 206114.9 | 284695.2 | - | ms | - |
