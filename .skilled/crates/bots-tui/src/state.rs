@@ -2648,7 +2648,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::SendText => {
                 // The hidden characters leave the draft before the send, so the line that goes out
                 // and the line the history keeps are the one the reader can see.
-                let (cleaned, removed) = crate::theme::strip_hidden(&state.chat_view.draft);
+                let (cleaned, removed) = crate::text::strip_hidden(&state.chat_view.draft);
                 state.chat_view.draft = cleaned;
                 state.chat_view.caret = state.chat_view.draft.chars().count();
                 if removed > 0 {
@@ -3050,12 +3050,12 @@ pub fn row_label(overlay: &Overlay, row: ListRow, now: EpochMs) -> String {
                 .map_or("", |grant| grant.kind.as_str());
             format!(
                 "Approve and stop asking for {} from {} until {}",
-                crate::theme::printable(kind),
-                crate::theme::printable(&overlay.item.bot_id),
+                crate::text::printable(kind),
+                crate::text::printable(&overlay.item.bot_id),
                 crate::model::until_label(now, grant_expiry(now))
             )
         }
-        ListRow::Choice(index) => crate::theme::printable(&overlay.options[index]),
+        ListRow::Choice(index) => crate::text::printable(&overlay.options[index]),
         ListRow::Deny => "Deny".to_string(),
         ListRow::Type => "Type an answer\u{2026}".to_string(),
     }
@@ -3876,7 +3876,7 @@ pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
     let mut lines = Vec::new();
     for piece in text.split('\n') {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
-        for line in wrap(&crate::theme::printable(piece), budget) {
+        for line in wrap(&crate::text::printable(piece), budget) {
             lines.push(format!("    {line}"));
         }
     }

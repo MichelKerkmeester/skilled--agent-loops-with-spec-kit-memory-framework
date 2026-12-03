@@ -111,14 +111,14 @@ fn working_count(state: &State) -> usize {
 /// The row draws only the first line, so a runtime message cannot move the cursor.
 pub fn status_text(state: &State) -> String {
     if let Some(line) = &state.last_error {
-        return crate::theme::printable(line.text.lines().next().unwrap_or(""));
+        return crate::text::printable(line.text.lines().next().unwrap_or(""));
     }
     match state.activity.last_ok_at {
         None => String::new(),
         Some(at) => format!(
             "{} working{SEPARATOR}read {}",
             working_count(state),
-            crate::view::header::age_label(state.now, at)
+            crate::text::age::age_label(state.now, at)
         ),
     }
 }

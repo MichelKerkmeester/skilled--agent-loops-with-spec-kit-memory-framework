@@ -157,7 +157,7 @@ fn confirm_text(verb: Verb, bot: &BotId, labelled: bool) -> String {
     let line = format!(
         "Send bots {} -- {}? Nothing is sent before Enter or y.",
         verb.word(),
-        crate::theme::printable(&bot.0)
+        crate::text::printable(&bot.0)
     );
     if labelled {
         format!("confirm  {line}")
@@ -402,7 +402,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
     frame.render_widget(block, rect);
 
     let mut lines = vec![
-        Line::from(format!("/{}", crate::theme::printable(&palette.filter))),
+        Line::from(format!("/{}", crate::text::printable(&palette.filter))),
         Line::from(""),
     ];
     // A filter that matches nothing says so, so an empty panel never reads as a slow one.
@@ -410,7 +410,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         lines.push(Line::styled(
             format!(
                 "Nothing matches {}.",
-                crate::theme::printable(&palette.filter)
+                crate::text::printable(&palette.filter)
             ),
             text,
         ));
@@ -423,7 +423,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
                     "{} {:<9}{}",
                     theme.focus_mark(),
                     entry.command.name(),
-                    crate::theme::printable(&entry.detail)
+                    crate::text::printable(&entry.detail)
                 ),
                 text.add_modifier(Modifier::REVERSED),
             ));
@@ -432,7 +432,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
                 format!(
                     "  {:<9}{}",
                     entry.command.name(),
-                    crate::theme::printable(&entry.detail)
+                    crate::text::printable(&entry.detail)
                 ),
                 text,
             ));
@@ -491,7 +491,7 @@ pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     frame.render_widget(block, rect);
     let rows: Vec<Line> = lines[start..end]
         .iter()
-        .map(|line| Line::from(crate::theme::printable(line)))
+        .map(|line| Line::from(crate::text::printable(line)))
         .collect();
     frame.render_widget(Paragraph::new(rows), inner);
 }

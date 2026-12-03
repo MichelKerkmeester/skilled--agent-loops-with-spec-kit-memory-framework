@@ -250,43 +250,6 @@ pub fn state_color(colors: &Colors, state: &RunState) -> Color {
     }
 }
 
-/// Replaces every control character and every bidirectional override with a question mark.
-///
-/// Runtime text passes through here before it is drawn, so a payload cannot move the cursor
-/// or reorder a cell.
-pub fn printable(text: &str) -> String {
-    text.chars()
-        .map(|c| {
-            if c.is_control() || matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}') {
-                '?'
-            } else {
-                c
-            }
-        })
-        .collect()
-}
-
-/// Removes the characters a draft must not carry into a send, and counts what it removed.
-///
-/// A line feed is kept, so a multi-line draft still sends its lines. The zero-width joiner stays
-/// because emoji are joined with it.
-pub fn strip_hidden(text: &str) -> (String, usize) {
-    let mut kept = String::with_capacity(text.len());
-    let mut removed = 0;
-    for c in text.chars() {
-        let hidden = (c.is_control() && c != '\n')
-            || matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
-            || matches!(c, '\u{200b}' | '\u{200c}' | '\u{2060}' | '\u{feff}')
-            || matches!(c, '\u{e0000}'..='\u{e007f}');
-        if hidden {
-            removed += 1;
-        } else {
-            kept.push(c);
-        }
-    }
-    (kept, removed)
-}
-
 /// The ASCII fallback for one drawn cell symbol, or `None` when the symbol is already ASCII.
 ///
 /// This is the last pass of an ASCII frame. The per-site choices pick the glyphs they know, and
@@ -433,34 +396,6 @@ mod tests {
             marker(&RunState::Unknown("some-new-state".to_string()), true),
             "?"
         );
-    }
-
-    /// Control characters and bidirectional overrides become question marks, the rest stays.
-    #[test]
-    fn printable_replaces_control_characters() {
-        assert_eq!(printable("bots: bad\u{1b}[2Jvalue"), "bots: bad?[2Jvalue");
-        assert_eq!(printable("a\nb\rc\td"), "a?b?c?d");
-        assert_eq!(printable("x\u{202e}y\u{2066}z"), "x?y?z");
-        assert_eq!(printable("caf\u{e9} \u{2713}"), "caf\u{e9} \u{2713}");
-    }
-
-    /// A draft loses the hidden characters and keeps the line feed and the zero-width joiner.
-    #[test]
-    fn strip_hidden_removes_the_hidden_characters() {
-        assert_eq!(strip_hidden("hi\u{200b}there"), ("hithere".to_string(), 1));
-        assert_eq!(
-            strip_hidden("a\u{200c}b\u{2060}c\u{feff}d"),
-            ("abcd".to_string(), 3)
-        );
-        assert_eq!(strip_hidden("x\u{202e}y\u{2066}z"), ("xyz".to_string(), 2));
-        assert_eq!(
-            strip_hidden("t\u{e0001}u\u{e007f}v"),
-            ("tuv".to_string(), 2)
-        );
-        assert_eq!(strip_hidden("a\u{1}b\tc\rd"), ("abcd".to_string(), 3));
-        assert_eq!(strip_hidden("one\ntwo"), ("one\ntwo".to_string(), 0));
-        assert_eq!(strip_hidden("a\u{200d}b"), ("a\u{200d}b".to_string(), 0));
-        assert_eq!(strip_hidden(""), (String::new(), 0));
     }
 
     /// Every symbol the frame can draw maps to an ASCII fallback, and an ASCII symbol is left

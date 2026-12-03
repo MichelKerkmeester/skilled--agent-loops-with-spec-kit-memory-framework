@@ -14,40 +14,13 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::model::parse_utc;
-use crate::state::{EpochMs, State};
+use crate::state::State;
+use crate::text::age::{age_label, stale_label};
 use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
-
-/// The largest whole unit a duration fits, rounded down.
-fn span(ms: i64) -> String {
-    let s = ms.unsigned_abs() / 1000;
-    if s < 60 {
-        format!("{s}s")
-    } else if s < 3_600 {
-        format!("{}m", s / 60)
-    } else if s < 86_400 {
-        format!("{}h", s / 3_600)
-    } else {
-        format!("{}d", s / 86_400)
-    }
-}
-
-/// How long ago an instant was, or how far ahead it is.
-pub fn age_label(now: EpochMs, at: EpochMs) -> String {
-    if now >= at {
-        format!("{} ago", span(now - at))
-    } else {
-        format!("in {}", span(at - now))
-    }
-}
-
-/// The one age formatter for a stale flag, which the header draws and every pane title calls.
-pub fn stale_label(now: EpochMs, last_ok_at: EpochMs) -> String {
-    format!("stale {}", span(now - last_ok_at))
-}
 
 /// The number of bot rows, which is what the header counts.
 pub fn bot_count(state: &State) -> usize {
@@ -148,23 +121,6 @@ mod tests {
     use super::*;
     use crate::model::{StatusPayload, StatusRow};
     use crate::state::Remote;
-
-    /// Every unit boundary the span formatter rounds down at.
-    #[test]
-    fn stale_label_formats_the_age() {
-        assert_eq!(stale_label(1_000_120_000, 1_000_000_000), "stale 2m");
-        assert_eq!(stale_label(1_000_059_000, 1_000_000_000), "stale 59s");
-        assert_eq!(stale_label(1_000_119_999, 1_000_000_000), "stale 1m");
-        assert_eq!(age_label(1_000_012_000, 1_000_000_000), "12s ago");
-        assert_eq!(
-            age_label(1_000_000_000, 1_000_000_000 + 10_856_000),
-            "in 3h"
-        );
-        assert_eq!(
-            age_label(1_000_000_000 + 2 * 86_400_000 + 5_000, 1_000_000_000),
-            "2d ago"
-        );
-    }
 
     /// The header counts bot rows only, and the flag follows the read that filled them.
     #[test]

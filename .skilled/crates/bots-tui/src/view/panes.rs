@@ -16,17 +16,17 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
-use crate::model::{
-    parse_utc, ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState,
-};
+use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
     picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode,
     EpochMs, Outcome, PaneState, PickerRow, State, Tab,
 };
-use crate::theme::{marker, printable, state_color, Theme};
-use crate::view::{banner, header, window_start};
+use crate::text::age::{age, clock, instant};
+use crate::text::{clip, count, pad, printable, tail};
+use crate::theme::{marker, state_color, Theme};
+use crate::view::{banner, window_start};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -165,34 +165,6 @@ struct Geometry {
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// Cuts text to a display width, marking the cut so a clipped line never reads as complete.
-///
-/// The walk stops at the first character that does not fit, so a double-width character is
-/// never split across two cells and a combining mark is dropped with the base it modifies.
-pub fn clip(text: &str, width: usize, ascii: bool) -> String {
-    if UnicodeWidthStr::width(text) <= width {
-        return text.to_string();
-    }
-    let ellipsis = if ascii { "..." } else { "\u{2026}" };
-    let ellipsis_width = UnicodeWidthStr::width(ellipsis);
-    if width < ellipsis_width {
-        return ellipsis.chars().take(width).collect();
-    }
-    let budget = width - ellipsis_width;
-    let mut drawn = String::new();
-    let mut used: usize = 0;
-    for c in text.chars() {
-        let step = UnicodeWidthChar::width(c).unwrap_or(0);
-        if used.saturating_add(step) > budget {
-            break;
-        }
-        drawn.push(c);
-        used += step;
-    }
-    drawn.push_str(ellipsis);
-    drawn
-}
-
 /// Cuts a line of styled spans to a display width, keeping each span's own style.
 ///
 /// A span that does not fit is cut with the same character walk `clip` uses, so a wide cell
@@ -238,45 +210,9 @@ fn clip_spans(spans: Vec<Span<'static>>, width: usize, ascii: bool) -> Line<'sta
     Line::from(kept)
 }
 
-/// Pads text with spaces to a display width, always adding at least one.
-fn pad(text: &str, width: usize) -> String {
-    let mut out = String::from(text);
-    let fill = width.saturating_sub(UnicodeWidthStr::width(text)).max(1);
-    out.push_str(&" ".repeat(fill));
-    out
-}
-
-/// Drops the fraction from a timestamp or draws a question mark when it does not parse.
-fn instant(text: &str) -> String {
-    if parse_utc(text).is_none() {
-        return "?".to_string();
-    }
-    match text.split_once('.') {
-        Some((head, _)) => format!("{head}Z"),
-        None => text.to_string(),
-    }
-}
-
-/// The age of a timestamp or a question mark when it does not parse.
-fn age(state: &State, text: &str) -> String {
-    match parse_utc(text) {
-        Some(at) => header::age_label(state.now, at),
-        None => "?".to_string(),
-    }
-}
-
 /// One detail line: a fixed key, then the sanitized value.
 fn field(key: &str, value: &str) -> String {
     format!("{key:<9} {}", printable(value))
-}
-
-/// A count with its singular or plural noun.
-fn count(n: usize, one: &str, many: &str) -> String {
-    if n == 1 {
-        format!("1 {one}")
-    } else {
-        format!("{n} {many}")
-    }
 }
 
 /// Splits the body band into the title row, the list window and the detail column.
@@ -462,7 +398,7 @@ fn stale_title(state: &State, pane: &Pane, last_ok_at: Option<EpochMs>) -> Strin
         Some(at) => format!(
             "{} \u{b7} {}",
             pane.name,
-            header::stale_label(state.now, at)
+            crate::text::age::stale_label(state.now, at)
         ),
         None => pane.name.to_string(),
     }
@@ -731,9 +667,9 @@ fn activity_time(state: &State, row: &ActivityRow) -> String {
         RunState::Working => "now".to_string(),
         RunState::Recurring => match row.schedule.as_deref() {
             Some(schedule) => printable(schedule),
-            None => age(state, &row.at),
+            None => age(state.now, &row.at),
         },
-        _ => age(state, &row.at),
+        _ => age(state.now, &row.at),
     }
 }
 
@@ -827,9 +763,9 @@ fn item_word(state: &State, item: &InboxItem) -> String {
 /// The time column of an inbox row, the expiry on an item that can no longer be answered.
 fn item_time(state: &State, item: &InboxItem) -> String {
     if item.state == ItemState::Expired {
-        age(state, &item.expires_at)
+        age(state.now, &item.expires_at)
     } else {
-        age(state, &item.at)
+        age(state.now, &item.at)
     }
 }
 
@@ -1233,17 +1169,6 @@ fn routines_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
     }
 }
 
-/// The UTC hour and minute of a timestamp or a question mark when it does not parse.
-fn clock(at: &str) -> String {
-    match parse_utc(at) {
-        Some(at) => {
-            let minutes = at.div_euclid(60_000).rem_euclid(1_440);
-            format!("{:02}:{:02}", minutes / 60, minutes % 60)
-        }
-        None => "?".to_string(),
-    }
-}
-
 /// One chat detail line: a fixed key, then the sanitized value.
 fn chat_field(key: &str, value: &str) -> String {
     format!("{key:<13} {}", printable(value))
@@ -1271,21 +1196,6 @@ fn redacted_name(text: &str) -> Option<String> {
     Some(rest.split_once(']')?.0.to_string())
 }
 
-/// The tail of a text that fits a display width, so the newest typed character stays on screen.
-fn tail(text: &str, width: usize) -> String {
-    let mut used = 0usize;
-    let mut kept: Vec<char> = Vec::new();
-    for c in text.chars().rev() {
-        let step = UnicodeWidthChar::width(c).unwrap_or(0);
-        if used.saturating_add(step) > width {
-            break;
-        }
-        used += step;
-        kept.push(c);
-    }
-    kept.iter().rev().collect()
-}
-
 /// The chat pane's title, which names the conversation, its message count and its read state.
 fn chat_title(state: &State, bot: Option<&BotId>, pane: PaneState, ellipsis: &str) -> String {
     if state.chat_view.mode == ChatMode::Picking {
@@ -1310,7 +1220,10 @@ fn chat_title(state: &State, bot: Option<&BotId>, pane: PaneState, ellipsis: &st
     }
     if pane == PaneState::Stale {
         if let Some(at) = state.chat.last_ok_at {
-            title.push_str(&format!(" \u{b7} {}", header::stale_label(state.now, at)));
+            title.push_str(&format!(
+                " \u{b7} {}",
+                crate::text::age::stale_label(state.now, at)
+            ));
         }
     }
     title
@@ -1984,68 +1897,4 @@ fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Composer
         },
         composer,
     )
-}
-
-// ───────────────────────────────────────────────────────────────────
-// 5. TESTS
-// ───────────────────────────────────────────────────────────────────
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    /// A clipped string keeps its text when it fits and never draws wider than its width.
-    #[test]
-    fn clips_by_display_width() {
-        assert_eq!(clip("hello", 5, false), "hello");
-        assert_eq!(clip("hello", 9, true), "hello");
-
-        assert_eq!(clip("hello world", 8, false), "hello w\u{2026}");
-        assert_eq!(clip("hello world", 8, true), "hello...");
-
-        // A double-width character is dropped whole rather than split across two cells.
-        assert_eq!(
-            clip(
-                "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
-                7,
-                false
-            ),
-            "\u{65e5}\u{672c}\u{8a9e}\u{2026}"
-        );
-        assert_eq!(
-            clip(
-                "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
-                6,
-                false
-            ),
-            "\u{65e5}\u{672c}\u{2026}"
-        );
-        assert_eq!(clip("ab\u{1f680}cd", 4, false), "ab\u{2026}");
-
-        // A combining mark stays with the base character it modifies.
-        assert_eq!(
-            clip("e\u{301}e\u{301}e\u{301}xyz", 3, false),
-            "e\u{301}e\u{301}\u{2026}"
-        );
-
-        assert_eq!(clip("hello", 0, false), "");
-        assert_eq!(clip("hello world", 2, true), "..");
-
-        for width in 0..=12 {
-            for text in [
-                "hello world",
-                "\u{65e5}\u{672c}\u{8a9e}\u{30c6}\u{30ad}\u{30b9}\u{30c8}",
-                "ab\u{1f680}cd",
-                "e\u{301}e\u{301}e\u{301}xyz",
-            ] {
-                for ascii in [false, true] {
-                    let drawn = clip(text, width, ascii);
-                    assert!(
-                        UnicodeWidthStr::width(drawn.as_str()) <= width,
-                        "{text:?} at {width} ascii {ascii} drew {drawn:?}"
-                    );
-                }
-            }
-        }
-    }
 }

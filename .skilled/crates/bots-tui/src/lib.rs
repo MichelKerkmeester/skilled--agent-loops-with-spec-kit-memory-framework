@@ -21,6 +21,8 @@ pub mod model;
 pub mod state;
 /// The terminal guard.
 pub mod terminal;
+/// Pure functions over strings.
+pub mod text;
 /// The theme.
 pub mod theme;
 /// The frame view.

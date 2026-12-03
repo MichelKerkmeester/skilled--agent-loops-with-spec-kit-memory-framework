@@ -13,12 +13,13 @@ use ratatui::style::Style;
 use ratatui::text::Line;
 use ratatui::widgets::{Block, Clear, Padding, Paragraph};
 use ratatui::Frame;
-use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
+use unicode_width::UnicodeWidthStr;
 
 use crate::model::{parse_utc, InboxItem, ItemState};
 use crate::state::{wrap, Overlay, Phase, State};
-use crate::theme::{self, Theme};
-use crate::view::{header, panes};
+use crate::text::age::age_label;
+use crate::text::{clip, head_within, printable, tail_within};
+use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -72,7 +73,7 @@ pub fn status_text(overlay: &Overlay) -> String {
         Phase::Idle => "ready".to_string(),
         Phase::Typing => "typing \u{b7} single-key shortcuts paused".to_string(),
         Phase::Sending => "sending\u{2026}  keys locked".to_string(),
-        Phase::Refused(line) => theme::printable(line.lines().next().unwrap_or("")),
+        Phase::Refused(line) => printable(line.lines().next().unwrap_or("")),
         Phase::Gone => "This item is no longer open. Esc closes.".to_string(),
     };
     field("status", &value)
@@ -92,8 +93,8 @@ pub fn grant_confirm_text(state: &State, overlay: &Overlay) -> Option<String> {
     let grant = overlay.item.grants.as_ref()?;
     Some(format!(
         "Approve this and stop asking for {} from {} until {}?",
-        theme::printable(&grant.kind),
-        theme::printable(&overlay.item.bot_id),
+        printable(&grant.kind),
+        printable(&overlay.item.bot_id),
         crate::model::until_label(state.now, crate::state::grant_expiry(state.now))
     ))
 }
@@ -105,7 +106,7 @@ pub fn grant_confirm_text(state: &State, overlay: &Overlay) -> Option<String> {
 /// text before the caret keeps its tail and the text after it keeps its head, so an edit in the
 /// middle of a long answer stays visible.
 pub fn answer_value(buffer: &str, caret: usize, width: usize) -> (String, usize) {
-    let text = theme::printable(buffer);
+    let text = printable(buffer);
     let budget = width.saturating_sub(LABEL_WIDTH + 2);
     let total = text.chars().count();
     let caret = caret.min(total);
@@ -125,39 +126,6 @@ pub fn answer_value(buffer: &str, caret: usize, width: usize) -> (String, usize)
     let after: String = text.chars().skip(caret).collect();
     let rest = head_within(&after, budget.saturating_sub(kept));
     (format!("> {tail}{rest}"), 2 + kept)
-}
-
-/// The head of a line that fits a display width, so the text after the caret stops at the edge.
-fn head_within(text: &str, width: usize) -> String {
-    let mut kept = String::new();
-    let mut used: usize = 0;
-    for c in text.chars() {
-        let step = UnicodeWidthChar::width(c).unwrap_or(0);
-        if used.saturating_add(step) > width {
-            break;
-        }
-        kept.push(c);
-        used += step;
-    }
-    kept
-}
-
-/// The tail of a line that fits a display width, so the end of a long line stays in view.
-fn tail_within(text: &str, width: usize) -> String {
-    if UnicodeWidthStr::width(text) <= width {
-        return text.to_string();
-    }
-    let mut kept: Vec<char> = Vec::new();
-    let mut used: usize = 0;
-    for c in text.chars().rev() {
-        let step = UnicodeWidthChar::width(c).unwrap_or(0);
-        if used.saturating_add(step) > width {
-            break;
-        }
-        kept.push(c);
-        used += step;
-    }
-    kept.iter().rev().collect()
 }
 
 /// The panel's inner width and its view height for the state's current terminal size.
@@ -214,7 +182,7 @@ fn content_rows(
     let mut lines: Vec<String> = Vec::new();
     lines.extend(wrap(&head(state, item), width));
     lines.push(String::new());
-    lines.extend(wrap(&theme::printable(&item.question), width));
+    lines.extend(wrap(&printable(&item.question), width));
     lines.push(String::new());
     let mut rows: Vec<(usize, usize)> = Vec::new();
     if overlay.phase == Phase::Gone {
@@ -247,8 +215,8 @@ fn content_rows(
                 "grant",
                 &format!(
                     "kind {} \u{b7} rung {}",
-                    theme::printable(&grant.kind),
-                    theme::printable(&grant.rung)
+                    printable(&grant.kind),
+                    printable(&grant.rung)
                 ),
             ),
             width,
@@ -284,7 +252,7 @@ fn gone_options(overlay: &Overlay) -> String {
     let joined: Vec<String> = overlay
         .options
         .iter()
-        .map(|option| theme::printable(option))
+        .map(|option| printable(option))
         .collect();
     field("options", &joined.join(", "))
 }
@@ -305,13 +273,13 @@ fn head(state: &State, item: &InboxItem) -> String {
         &item.at
     };
     let age = match parse_utc(at) {
-        Some(at) => header::age_label(state.now, at),
+        Some(at) => age_label(state.now, at),
         None => "?".to_string(),
     };
     format!(
         "{} \u{b7} {} \u{b7} {}",
-        theme::printable(&item.bot_id),
-        theme::printable(item.state.as_str()),
+        printable(&item.bot_id),
+        printable(item.state.as_str()),
         age
     )
 }
@@ -369,7 +337,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
         .iter()
         .skip(top)
         .take(room)
-        .map(|line| Line::styled(panes::clip(line, width, theme.ascii), style))
+        .map(|line| Line::styled(clip(line, width, theme.ascii), style))
         .collect();
     frame.render_widget(
         Paragraph::new(drawn).style(style),
@@ -388,7 +356,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
         style
     };
     frame.render_widget(
-        Paragraph::new(panes::clip(&status, width, theme.ascii)).style(status_style),
+        Paragraph::new(clip(&status, width, theme.ascii)).style(status_style),
         Rect::new(inner.x, inner.y.saturating_add(rows), inner.width, 1),
     );
     if overlay.phase == Phase::Typing {
