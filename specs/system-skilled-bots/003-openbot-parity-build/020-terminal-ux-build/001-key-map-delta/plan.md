@@ -1,6 +1,6 @@
 ---
 title: "Implementation Plan: Phase 1: key-map-delta"
-description: "Plans the key-map delta for the 16 key-changing rows of the terminal UX research: one Vibe worker writes its four sections, one Fable 5.2 medium review passes it, and the operator's approval through AskUserQuestion is the last gate before any key-changing child of phase 20 opens."
+description: "Plans the key-map delta for the 16 key-changing rows of the terminal UX research: DeepSeek workers write its seven sections, one Fable 5.2 medium review passes it, and the operator's approval through AskUserQuestion is the last gate before any key-changing child of phase 20 opens."
 trigger_phrases:
   - "key map delta plan"
   - "phase 20 key map delta plan"
@@ -62,13 +62,13 @@ The 16 rows are TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, T
 Delta against an approved contract
 
 ### Key Components
-- **`design/key-map.md`**: the delta in seven sections: 1 the key table `| Today | Key | Context | Action and label | Row |`, 2 the rulings of the approved map it reverses with the one-meaning cases, 3 the clash check against the 84 rows with K1 and K2 left open for the operator, 4 the phone table, 5 the label priority at 46, 100 and 140 columns, 6 the first-reply decision and 7 the approval record, which holds an empty `Struck rows:` line and ends with `| **Approved** | Pending |` until the operator answers (PD-17)
-- **`design/approval-question.md`**: the per-row approval question, the rows grouped into at most four AskUserQuestion questions with the options `Approve` and `Strike`
-- **This folder's `decision-record.md`**: ADR-001 to ADR-005, the decisions taken when the design was written
+- **`design/key-map.md`**: the delta in seven sections: 1 the key table `| Today | Key | Context | Action and label | Row |`, 2 the rulings of the approved map it reverses with the one-meaning cases, 3 the clash check against the 84 rows with K1 left open for the operator and K2 decided, 4 the phone table, 5 the label priority at 46, 100 and 140 columns, 6 the first-reply decision and 7 the approval record, which holds an empty `Struck rows:` line and ends with `| **Approved** | Pending |` until the operator answers (PD-17)
+- **`design/approval-question.md`**: the per-row approval question, the rows grouped into at most four AskUserQuestion questions with two to four options each, `Approve` and `Strike` among them, and K1 and the first-reply reopening carried as options
+- **This folder's `decision-record.md`**: ADR-001 to ADR-006, the decisions taken when the design was written and revised
 - **`evidence/review.md`**: the Fable 5.2 medium review rows of the delta, one row per finding, with no row reading `fail` at the close
 - **The approved map of `016.004`**: read-only. It stays as it is and stays approved, and its 84 rows are the input to the clash check
 - **`decision-record.md`**: holds the operator's answer as a new Q row, written where REQ-006 says
-- **The Vibe `deepseek-flash` worker**: writes the four sections of the delta and the fix commits, one change per brief. The fallback is cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. This run used cli-pi, because `vibe-worker.sh` reads the keychain, which the host rules forbid (ADR-005)
+- **The Vibe `deepseek-flash` worker**: writes the seven sections of the delta and the fix commits, one change per brief. The fallback is cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. This run used cli-pi, because `vibe-worker.sh` reads the keychain, which the host rules forbid (ADR-005)
 - **The Fable 5.2 medium reviewer**: one pass over the delta before the approval handoff and a narrow re-review per fix commit. No Opus stand-in
 - **This folder's docs**: `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md`
 
@@ -87,7 +87,7 @@ This child writes two documents and changes no product file, so the surfaces her
 |---------|--------------|--------|--------------|
 | `design/key-map.md` | Owns the key table, the reversed rulings, the clash check and the approval record | create | REQ-001 C1, REQ-002 to REQ-004 C2 to C4, REQ-006 C6 |
 | `design/approval-question.md` | Owns the per-row approval question the coordinator asks | create | REQ-009 C9 |
-| This folder's `decision-record.md` | Owns ADR-001 to ADR-005 | create | Read at the review |
+| This folder's `decision-record.md` | Owns ADR-001 to ADR-006 | create | Read at the review |
 | `evidence/review.md` | Owns the Fable 5.2 medium review rows of the delta | create | REQ-005 C5 |
 | `016.004`'s `design/key-map.md` | Owns the approved 84-row key map the delta is written against | unchanged | REQ-007 C7 prints `1` |
 | `decision-record.md` | Holds the operator's answer as a new Q row | update | REQ-006, the Q row names the approval |
@@ -129,7 +129,7 @@ Z5, the architecture map, does not run, because this child changes no connection
 |-----|-----------|-----------|-------|
 | REQ-001 | `design/key-map.md` | C1 | The sorted unique row ids print the 16 ids in order |
 | REQ-002 | `design/key-map.md` | C2 | Every key a row's Target names has a key-table line with its context, its action and label and its row |
-| REQ-003 | `design/key-map.md` | C3 | The four reversed rulings and the three one-meaning cases are listed, and so is the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11) |
+| REQ-003 | `design/key-map.md` | C3 | The eight reversed rulings and rows and the five one-meaning cases are listed. The printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, is among the rulings, and the delta reverses it for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11) |
 | REQ-004 | `design/key-map.md` | C4 | Each new key is checked against the 84 approved rows in the same context, and every clash is left for the operator |
 | REQ-005 | `evidence/review.md` | C5 | One `fable` and `medium` row reads `pass` and no row reads `fail` |
 | REQ-006 | `design/key-map.md` | C6 | The last line reads `\| **Approved** \| Met \|` and the Q row is in `decision-record.md`. The operator approves the delta row by row. A row the operator strikes is removed from the delta and listed as struck in the approval record, and it does not build: its child skips it, closes its REQ and AC rows `Waived` against the same Q row, records the skip and amends the goals that name the row to drop it (PD-17) |

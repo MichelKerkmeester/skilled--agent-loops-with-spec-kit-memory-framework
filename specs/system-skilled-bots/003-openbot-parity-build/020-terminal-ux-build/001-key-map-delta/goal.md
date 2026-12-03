@@ -10,10 +10,10 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta"
-    last_updated_at: "2026-12-03T09:00:00Z"
+    last_updated_at: "2026-12-03T13:00:00Z"
     last_updated_by: "020-001-design"
-    recent_action: "Wrote the key-map delta design and the approval question"
-    next_safe_action: "Coordinator runs the Fable review, then asks the operator"
+    recent_action: "Fixed the findings of design review r1"
+    next_safe_action: "Coordinator runs the narrow Fable re-check, then asks the operator"
     blockers: []
     key_files: []
     session_dedup:
@@ -81,6 +81,7 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta` prints `RESULT: PASSED` |
 | Design | Done, awaiting review and approval | `design/key-map.md` and `design/approval-question.md` written on base `f5bc7034bd4`. The approval line reads `\| **Approved** \| Pending \|` |
+| Design review r1 | Fixed, awaiting the narrow Fable re-check | Fable medium REVISE with 0 P0, 3 P1 and 10 P2. F1 to F13 are fixed: PH-03 is a draft guard, question 1 names where `Shift+Enter` and `Alt+Enter` still send, K1 is two options of question 2, K2 is decided and ADR-006 records the first reply with its reopen condition |
 
 ### Deviations and findings
 
@@ -100,4 +101,6 @@ and findings belong here.
 | A3 approve guard | Built in 020.009's VR-10 by the operator's answer Q082, so the delta lists it as made and gives it no row. ADR-003 |
 | A4 reviews | The full review and the narrow re-reviews are Fable 5.2 medium, because D5 names Fable. The coordinator dispatches them. ADR-004 |
 | A5 executor and wording | Workers ran on cli-pi because vibe-worker.sh reads the keychain. The approval line reads Pending and `Struck rows:` is empty until the operator answers, and the answer takes the next free Q id. ADR-005 |
+| A6 PH-03 draft guard | The coordinator's ruling on review r1 F1 replaced the burst trigger: `Up` and `Down` walk the history only in an empty composer or an unedited recalled line. In `chat` typing `Esc` leaves and keeps the draft (AM:120), so the design names `Ctrl+U` and `Down` past the newest line as the ways to clear a recalled line, in place of the ruling's `Esc` |
+| A7 row-level strike | A partial strike of a group arrives as the question's `Other` answer naming the row ids, because a group of up to nine rows cannot carry an option per row within four options |
 <!-- /ANCHOR:log -->

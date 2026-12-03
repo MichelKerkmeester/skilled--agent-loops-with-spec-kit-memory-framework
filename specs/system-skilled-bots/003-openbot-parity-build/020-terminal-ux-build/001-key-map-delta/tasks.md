@@ -1,6 +1,6 @@
 ---
 title: "Tasks: Phase 1: key-map-delta"
-description: "Eight tasks that write the key-map delta for the 16 key-changing rows, review it on Fable 5.2 medium and stop at the operator's approval handoff."
+description: "Nine tasks that write the key-map delta for the 16 key-changing rows, review it on Fable 5.2 medium and stop at the operator's approval handoff."
 trigger_phrases:
   - "key map delta tasks"
   - "phase 20 key map delta tasks"
@@ -65,7 +65,7 @@ F=$N/001-key-map-delta
 <!-- ANCHOR:phase-3 -->
 ## Phase 3: Verification
 
-- [ ] Z2 (Fable 5.2 medium, one pass) Read the delta against the eight REQ rows of `spec.md`, the build goal's D1 to D6, every D-row of this child and the section 6 rulings of the approved map. Write `$F/evidence/review.md`, creating the folder, with rows `| Finding | Where | Model | Effort | Verdict |`, one row per finding, each ending `| fable | medium | pass |` or `| fail |`. No Opus stand-in: a Fable usage limit stops the review and is reported. Verify: `ls $F/evidence/review.md` exits 0 (REQ-005).
+- [ ] Z2 (Fable 5.2 medium, one pass) Read the delta against the nine REQ rows of `spec.md`, the build goal's D1 to D6, every D-row of this child and the section 6 rulings of the approved map. Write `$F/evidence/review.md`, creating the folder, with rows `| Finding | Where | Model | Effort | Verdict |`, one row per finding, each ending `| fable | medium | pass |` or `| fail |`. No Opus stand-in: a Fable usage limit stops the review and is reported. Verify: `ls $F/evidence/review.md` exits 0 (REQ-005).
 - [ ] Z3 (Vibe, one worker per file group) One commit per finding, revising the delta. Fable 5.2 medium re-reads each fix commit and adds its row. Verify: `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing and `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` (REQ-005).
 - [ ] T004 HANDOFF (coordinator, then Vibe) The coordinator asks the operator through AskUserQuestion with `$F/design/approval-question.md`, and the operator approves it row by row. On approve, a Vibe worker sets the approval record and the last line to `| **Approved** | Met |` and adds the answer as the next free Q row in `$P/decision-record.md` and names it on the approval record's `**Q row**` line. On a partial approval a Vibe worker removes each struck row's key lines from the delta, lists the struck rows on the `Struck rows:` line, records the answer in the Q row and sets the last line to `| **Approved** | Met |`. The children skip the struck rows and close them `Waived`, and the goals that name them are amended (PD-17). On change requests, the delta is revised, re-reviewed by Z3 and asked again (`$F/design/key-map.md`, `$P/decision-record.md`). Verify: `tail -n 1 $F/design/key-map.md` prints `| **Approved** | Met |` and the `**Q row**` line of `$F/design/key-map.md` names a Q id (REQ-006).
 - [ ] Z4 (Orchestrator) Run the gates, mark each acceptance row `Met` with its evidence, write `$F/implementation-summary.md` and set the 020 map status. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing (REQ-008).
@@ -105,9 +105,9 @@ The criteria in goal.md decide done. In helper form they are:
 <!-- ANCHOR:cross-refs -->
 ## Cross-References
 
-- **Specification**: `spec.md` holds the problem, the 16 key-changing rows, the seven decisions, the eight REQ rows and the files.
-- **Plan**: `plan.md` holds the delta's four sections, the affected surfaces, the wave table and the testing strategy.
-- **Acceptance**: `acceptance-criteria.md` holds the eight acceptance rows that decide closure.
+- **Specification**: `spec.md` holds the problem, the 16 key-changing rows, the seven decisions, the nine REQ rows and the files.
+- **Plan**: `plan.md` holds the delta's seven sections, the affected surfaces, the wave table and the testing strategy.
+- **Acceptance**: `acceptance-criteria.md` holds the nine acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the durable directive, the decisions and the completion criteria that decide done.
 - **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map for the ten children and the shared files table.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map and the shared records.
@@ -181,7 +181,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-015 [P0] No key or token sits in `$F`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $F` prints nothing. Open: as written the pattern matches this line itself, so it prints `tasks.md:1`. Every other file of `$F` prints nothing.
+- [x] CHK-015 [P0] No key or token sits in `$F`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY[=]' $F` prints nothing. The bracket keeps the pattern from matching its own line. Met 2026-12-03 at the r2 fix: it printed nothing and exited 1.
 - [ ] CHK-016 [P1] No network call, no credential and no product file, so NFR-S01 holds: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff --name-only "$BASE"..HEAD -- .skilled` prints nothing.
 <!-- /ANCHOR:security -->
 
@@ -210,7 +210,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 13 | 5/13 |
+| P0 Items | 13 | 6/13 |
 | P1 Items | 6 | 2/6 |
 | P2 Items | 1 | 0/1 |
 | Tasks | 9 | 5 of 9 done |

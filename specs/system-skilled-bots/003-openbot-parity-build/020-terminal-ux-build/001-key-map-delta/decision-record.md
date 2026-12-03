@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 1: key-map-delta"
-description: "The decisions the key-map delta of phase 20 took when its design was written: the amended scope and crate order, the approve guard listed as made, the review model, the executor and the approval wording."
+description: "The decisions the key-map delta of phase 20 took when its design was written and revised: the amended scope and crate order, the approve guard listed as made, the review model, the executor, the approval wording and the first-reply decision."
 trigger_phrases:
   - "key map delta decisions"
   - "phase 20 key map adr"
@@ -11,7 +11,7 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta"
     last_updated_at: "2026-12-03T09:00:00Z"
     last_updated_by: "020-001-design"
-    recent_action: "Recorded the five design-stage decisions"
+    recent_action: "Recorded ADR-006, the first-reply decision"
     next_safe_action: "Coordinator runs the Fable review"
     blockers: []
     key_files: []
@@ -514,6 +514,103 @@ The workers ran on an external CLI, and the approval record needed a wording tha
 **How to roll back**: Revert this child's commit.
 <!-- /ANCHOR:adr-005-impl -->
 <!-- /ANCHOR:adr-005 -->
+
+---
+
+<!-- ANCHOR:adr-006 -->
+## ADR-006: The first reply stays unchosen
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-03 |
+| **Deciders** | The 020.001 orchestrator, on design review r1 and the coordinator's rulings |
+
+---
+
+<!-- ANCHOR:adr-006-context -->
+### Context
+
+Section 11.3 of the 020.009 visual spec handed this child the choice of whether a prompt opens on its first reply, as Claude Code's list does. Today the cursor is on no row when a prompt opens (`overlay_view.cursor` in `src/state.rs`). The first `Enter` does nothing (AM:131) and the first `↓` puts the cursor on the first reply (AM:130).
+
+### Constraints
+
+- On the phone `Enter` is the rail key that also opens the item from the inbox list.
+- The operator's guard in VR-10 (Q082) covers `y` only, not `Enter`.
+<!-- /ANCHOR:adr-006-context -->
+
+---
+
+<!-- ANCHOR:adr-006-decision -->
+### Decision
+
+**We chose**: A prompt keeps opening with no chosen reply, and no key changes.
+
+**How it works**: Two quick taps on the rail's `Enter` open the item and then do nothing, so no reply is picked before the ask is read. The habit `↓` then `Enter` keeps picking the first reply. Section 6 of `design/key-map.md` holds the decision and its cost.
+<!-- /ANCHOR:adr-006-decision -->
+
+---
+
+<!-- ANCHOR:adr-006-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Keep no chosen reply** | No approval by a double tap, and the `↓` then `Enter` habit holds | The first reply costs two taps | 8/10 |
+| Open on the first reply | The first reply costs one tap, as in Claude Code | A double tap on the rail's `Enter` approves, and `↓` then `Enter` picks the second reply | 4/10 |
+| Open on the first reply with an `Enter` guard like VR-10 | One tap and no accidental approval | A new key rule outside this delta's rows that the operator has not seen | 5/10 |
+
+**Why this one**: It is the only option that keeps a double tap from approving with no new rule.
+<!-- /ANCHOR:adr-006-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-006-consequences -->
+### Consequences
+
+**What improves**:
+- A double tap on the rail's `Enter` cannot approve.
+
+**What it costs**:
+- The first reply costs two taps, `↓` then `Enter`. Mitigation: every other reply costs what it costs today.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The operator wants the first reply in one tap | L | The second option of question 4 of `design/approval-question.md` reopens this ADR |
+<!-- /ANCHOR:adr-006-consequences -->
+
+---
+
+<!-- ANCHOR:adr-006-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | 020.009 handed the choice to this child |
+| 2 | **Beyond Local Maxima?** | PASS | Three options were weighed |
+| 3 | **Sufficient?** | PASS | No key change is needed |
+| 4 | **Fits Goal?** | PASS | The phone reaches every reply without an accidental approval |
+| 5 | **Open Horizons?** | PASS | A named reopen condition stays |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-006-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-006-impl -->
+### Implementation
+
+**What changes**: Nothing in the key table. Section 6 of `design/key-map.md` records the decision.
+
+**Reopen when**: the operator picks `Approve, open on first reply` in question 4 of `design/approval-question.md`, or 020.009's task T021 shows on a real phone that the rail's `Enter` cannot land twice before the ask is drawn. Reopened, the first `Enter` picks the first reply and the first `↓` moves to the second, and that change becomes a row of section 1 of `design/key-map.md` for the operator.
+
+**How to roll back**: Revert this ADR's commit.
+<!-- /ANCHOR:adr-006-impl -->
+<!-- /ANCHOR:adr-006 -->
 
 ---
 

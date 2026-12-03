@@ -53,7 +53,7 @@ The design is written. On 2026-12-03 cli-pi workers wrote `design/key-map.md`, `
 
 The screen follows an approved key map of 84 rows today, and 16 of the 28 rows the terminal UX research passed change or add a key that map does not bind. This child writes the delta the operator approves, so no key-changing child of phase 20 opens on a key the operator has not seen.
 
-`design/key-map.md` holds seven sections: the key table `| Today | Key | Context | Action and label | Row |` with one line per changed or new key for the 16 rows and the five phone items PH-01 to PH-05, the rulings of the approved map it reverses with the one-meaning cases, the clash check with K1 and K2 left open for the operator, the phone table for the Orca mobile app, the label priority at 46, 100 and 140 columns, the first-reply decision and the approval record, which holds an empty `Struck rows:` line and ends with `| **Approved** | Pending |`. `design/approval-question.md` groups the rows into four questions with the options `Approve` and `Strike`. `evidence/review.md` will hold the Fable 5.2 medium review rows. The approved map of `016.004` stays as it is and stays approved.
+`design/key-map.md` holds seven sections: the key table `| Today | Key | Context | Action and label | Row |` with one line per changed or new key for the 16 rows and the five phone items PH-01 to PH-05, the rulings of the approved map it reverses with the one-meaning cases, the clash check with K1 left open for the operator and K2 decided, the phone table for the Orca mobile app, the label priority at 46, 100 and 140 columns, the first-reply decision and the approval record, which holds an empty `Struck rows:` line and ends with `| **Approved** | Pending |`. `design/approval-question.md` groups the rows into four questions of two or three options, with K1 in question 2 and the first-reply reopening in question 4. `evidence/review.md` will hold the Fable 5.2 medium review rows. The approved map of `016.004` stays as it is and stays approved.
 
 The 16 rows are TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, TX-17, TX-18, TX-19, TX-24, TX-26, TX-27 and TX-28. This child writes no product file, so no crate source file, no crate test, no CLI file and no skill doc moves.
 
@@ -86,7 +86,7 @@ Base: f5bc7034bd4b50d44f5f00ce89d75939236cb0b6
 |------|--------|---------|
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` | Created | The delta: the key table, the reversed rulings, the clash check and the approval record |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/approval-question.md` | Created | The per-row approval question the coordinator asks |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/decision-record.md` | Created | ADR-001 to ADR-005, the design-stage decisions |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/decision-record.md` | Created | ADR-001 to ADR-006, the design-stage decisions |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` | Planned | The Fable 5.2 medium review rows of the delta |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Planned | This folder's own docs, filled as the child runs |
 <!-- /ANCHOR:what-built -->
@@ -97,6 +97,8 @@ Base: f5bc7034bd4b50d44f5f00ce89d75939236cb0b6
 ## How It Was Delivered
 
 The design stage ran on 2026-12-03. Wave A ran four cli-pi workers at once on `design/key-map.md`, `design/approval-question.md`, `decision-record.md` and `goal.md`, and wave B ran four on `spec.md`, `plan.md`, `tasks.md` and `acceptance-criteria.md`. The orchestrator diffed both design files against its sheet and ran every verify command. The review, the approval and the close fill the rest.
+
+Design review r1 (Fable medium, REVISE with 0 P0, 3 P1 and 10 P2) was fixed on 2026-12-03 by cli-pi workers from the orchestrator's change sheet, in three waves of file-disjoint briefs. PH-03 became a draft guard, question 1 names where `Shift+Enter` and `Alt+Enter` still send, K1 became options of question 2, K2 was decided and ADR-006 records the first-reply decision.
 
 The waves to come, from `plan.md`:
 
@@ -146,7 +148,7 @@ The plan unit wrote these docs from the 020 plan and recorded this deviation fro
 |-------|--------|
 | C1, REQ-001: the sorted unique row ids of the delta print the 16 ids in order | Passed 2026-12-03: prints the 16 ids in order. |
 | C2, REQ-002: every key a row's Target names has a key-table line with its context, its action and label and its row | Not run. It is a hand check at the review. |
-| C3, REQ-003: the four reversed rulings and the three one-meaning cases are listed, and so is the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for @ at a word start (TX-28) and a backslash before Enter (TX-11) | Not run. It is a hand check at the review. |
+| C3, REQ-003: the eight reversed rulings and rows and the five one-meaning cases are listed, and so is the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for @ at a word start (TX-28) and a backslash before Enter (TX-11) | Not run. It is a hand check at the review. |
 | C4, REQ-004: each new key is checked against the 84 approved rows in the same context, and every clash is left for the operator | Not run. It is a hand check at the review. |
 | C5, REQ-005: a `fable` and `medium` row reads `pass` and no row reads `fail` | Not run. `evidence/review.md` does not exist yet. |
 | C6, REQ-006: the last line of the delta reads `\| **Approved** \| Met \|`, the Q row is in `decision-record.md`, and the approval record's `Struck rows:` line lists each row the operator struck, reading `Struck rows: none` until the operator answers (PD-17) | Not run. The operator has not been asked. |
@@ -167,7 +169,7 @@ C1, C7 and the product-file check pass at the design handoff. C2 to C6 and C8 wa
 1. **The design waits on review and approval.** The delta is written, and the Fable review, the operator's answer and the close are still to come, so no key-changing child of phase 20 can open yet.
 2. **The operator's answer is the last gate.** Until T004 asks through AskUserQuestion and the answer lands as a Q row, the last line of the delta reads `| **Approved** | Pending |` and 003 to 007 wait.
 3. **REQ-006 writes a file the design sheet's file list does not name.** The Q row goes in `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md`, and section 4 of the design sheet names only the delta, its review and this folder's docs. The row is written where REQ-006 says.
-4. **Two items are left for the operator.** K1: which `Esc` acts first on the Chat tab when search results are open after a drill. K2: `Ctrl+C` stays unbound in the new modes. The writer resolved neither.
+4. **One item is left for the operator.** K1: which `Esc` acts first on the Chat tab when search results are open after a drill, asked as two options of question 2. K2 is decided: `Ctrl+C` stays unbound in the new modes, where `Esc` closes.
 5. **Fable usage.** A Fable 5.2 usage limit stops the review and is reported, with no Opus stand-in, so REQ-005 waits.
 6. **No playbook gap is recorded.** This child changes no behaviour, so it adds no manual testing scenario and has no gap to record. A playbook gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13).
 <!-- /ANCHOR:limitations -->

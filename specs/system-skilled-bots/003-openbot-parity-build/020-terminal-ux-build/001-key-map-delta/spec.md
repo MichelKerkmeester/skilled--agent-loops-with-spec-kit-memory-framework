@@ -49,7 +49,7 @@ This is **Phase 20.1** of the OpenBot parity build: the first of ten children of
 **Deliverables**:
 - `design/key-map.md`, holding the key table, the reversed rulings, the clash check, the phone table, the label priority, the first-reply decision and the approval record.
 - `design/approval-question.md`, holding the per-row approval question the coordinator asks, in at most four questions.
-- `decision-record.md`, holding ADR-001 to ADR-005, the decisions taken when the design was written.
+- `decision-record.md`, holding ADR-001 to ADR-006, the decisions taken when the design was written and revised.
 - `evidence/review.md`, holding the Fable 5.2 medium review rows of the delta.
 - The operator's answer as a new Q row in `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md`.
 - This folder's docs.
@@ -97,7 +97,7 @@ No delta exists yet, so no key-changing child can open. The approved map of 016.
 - Write the phone table: each action a phone user needs in the Orca mobile app, the bytes its key rail sends and the taps it costs today and after the delta.
 - Write the label priority at 46, 100 and 140 columns.
 - Decide the first-reply choice with its cost and its effect on the first `Enter` and the first `↓`.
-- Write `design/approval-question.md`: the rows grouped into at most four questions, each with the options `Approve` and `Strike`.
+- Write `design/approval-question.md`: the rows grouped into at most four questions, each with two to four options, `Approve` and `Strike` among them.
 - Stop at the operator's approval handoff, so no key-changing child opens before it.
 
 ### Notes from 020.009
@@ -126,13 +126,13 @@ The 16 key-changing rows of research.md section 7 and the five phone items, one 
 | `Ctrl+Y` | `chat` typing, `overlay` typing | Put back the text the last `Ctrl+K` or `Ctrl+W` removed | TX-02 |
 | `Alt+B`, `Alt+F` | `chat` typing, `overlay` typing | Move by word, where the terminal sends Option as Meta | TX-02 |
 | `Alt+D` | `chat` typing, `overlay` typing | Delete the word after the caret, under the same setting | TX-02 |
-| `d` | `list` | Open the selected row's detail over the body at any width | TX-03 |
+| `d` | `list`, below 120 columns | Open the selected row's detail over the body. From 120 columns the side column already draws it | TX-03 |
 | `d` | `main` on the Chat tab | Open the chat fields as a docked panel at every width (PD-6) | TX-03 |
 | `d`, `Esc` | `detail`, a new context | Close the detail view | TX-03 |
 | `Ctrl+R` | `chat` typing | Open a reverse search over the seeded in-memory history | TX-05 |
 | Typed text, `Backspace`, `Ctrl+R`, `Enter`, `Esc` | the history search line | Narrow to the newest line holding the text, remove the last typed character, step to older matches, put the match in the draft, restore the draft | TX-05 |
 | `Enter` | `chat` typing while a send is out | Hold the draft as one queued line to the same bot and conversation | TX-06 |
-| `Shift+Enter`, `Alt+Enter` | `chat` typing | Add a line feed where the terminal sends disambiguated keys | TX-11 |
+| `Shift+Enter`, `Alt+Enter` | `chat` typing | Add a line feed where the terminal reports the modifier. Elsewhere both still send the draft | TX-11 |
 | A backslash then `Enter` | `chat` typing | Add a line feed in every terminal | TX-11 |
 | `Home`, `End` | `main` on the Chat tab | Jump to the first message and to the newest | TX-12 |
 | `Ctrl+S` | `chat` typing | Move the draft to the stash, restore it or swap the two | TX-13 |
@@ -152,7 +152,7 @@ The 16 key-changing rows of research.md section 7 and the five phone items, one 
 | `Up`, `Down`, `Enter`, `Esc` | the file list | Move the highlight, insert the highlighted relative path as draft text, or close the list | TX-28 |
 | `Tab`, `Shift+Tab` | `main`, `inbox` | Select the next tab and the previous tab, wrapping | PH-01 |
 | `Enter`, `y`, `n` and the movement labels | every context | Same actions, with their labels in the new tiers 2 and 5 | PH-02 |
-| `Up`, `Down`, two or more in one input read | `chat` typing | Scroll the transcript and leave the draft and the history alone | PH-03 |
+| `Up`, `Down`, a typed draft | `chat` typing | The draft guard: walk the history only in an empty composer or an unedited recalled line, and with a typed draft move the caret between draft rows only | PH-03 |
 | `[`, `]`, `PgUp`, `PgDn`, `Ctrl+C` | `main`, `inbox`, `list` | Same actions, with `[ ] cycle`, `PgUp/PgDn page` and `Ctrl+C exit` listed in help only (OX-13) | PH-05 |
 
 ### Decisions
@@ -184,7 +184,7 @@ The 16 key-changing rows of research.md section 7 and the five phone items, one 
 |-----------|-------------|-------------|
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` | Create | The delta: the key table, the reversed rulings, the clash check and the approval record |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/approval-question.md` | Create | The per-row approval question the coordinator asks |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/decision-record.md` | Create | ADR-001 to ADR-005, the design-stage decisions |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/decision-record.md` | Create | ADR-001 to ADR-006, the design-stage decisions |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/evidence/review.md` | Create | The Fable 5.2 medium review rows of the delta |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Modify | This folder's own docs, filled as the child runs |
 <!-- /ANCHOR:scope -->
@@ -202,13 +202,13 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 |----|-------------|------------------|
 | REQ-001 | The delta names exactly the 16 key-changing rows: TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, TX-17, TX-18, TX-19, TX-24, TX-26, TX-27 and TX-28. | The sorted unique row ids of the delta print those 16 ids in order (C1) |
 | REQ-002 | Every key a key-changing row's Target names has a line in the key table, and that line names the key's context, its action and label and the row behind it. | Checked by hand at the review, and by the Fable review of REQ-005 |
-| REQ-003 | The section 6 rulings of the approved map that the delta reverses are listed: `Esc` in `main` and `inbox` (TX-03, TX-24), `Ctrl+R` (TX-05), `Shift+Enter` (TX-11) and the mouse (TX-26), with the one-meaning cases of TX-06 `Enter` during a send, TX-27 `Backspace` after a chip and PD-6 for `Esc`, and the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11). | Checked by hand at the review, and by the Fable review of REQ-005 |
+| REQ-003 | The eight rulings and rows of the approved map that the delta reverses are listed: `Esc` in `main` and `inbox` (TX-03, TX-24), `Tab` and `Shift+Tab` (PH-01), `Shift+Enter` (TX-11), `Ctrl+R` (TX-05), the mouse (TX-26), the printable-key rule of line 171 of the approved map, that every printable key is text in a typed line, which the delta reverses for `@` at a word start (TX-28) and a backslash before `Enter` (TX-11), the footer lines and priority rule (PH-02, PH-05) and `Up` and `Down` on the first and last draft row with a typed draft (PH-03). The five one-meaning cases are listed too: TX-06 `Enter` during a send, TX-27 `Backspace` after a chip, PH-03 `Up` and `Down` by the draft state, PD-6 for `Esc` and TX-16 `n` and `N`. | Checked by hand at the review, and by the Fable review of REQ-005 |
 | REQ-004 | The clash check is written: each new key against the 84 rows of the approved map in the same context, and a clash is listed for the operator and never resolved by the writer. | Checked by hand at the review, and by the Fable review of REQ-005 |
 | REQ-005 | A Fable 5.2 medium review of the delta records a pass and no open fail. | The review rows of `evidence/review.md` hold a `fable` and `medium` row reading `pass` and no row reading `fail` (C5) |
 | REQ-006 | The operator approves through AskUserQuestion, asked by the coordinator, and the answer is recorded as a new Q row in `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md` and in the approval record, and only then does the last line read `\| **Approved** \| Met \|`. Until then the last line reads `\| **Approved** \| Pending \|` and the `Struck rows:` line is empty. The operator approves the delta row by row. A row the operator strikes is removed from the delta and listed on the approval record's `Struck rows:` line, and it does not build: its child skips it, closes its REQ and AC rows `Waived` against the same Q row, records the skip, and the goals that name the row are amended to drop it (PD-17). | The last line of the delta reads `\| **Approved** \| Met \|` (C6) |
 | REQ-007 | The approved map of 016.004 is unchanged and still reads `\| **Approved** \| Met \|`. | The approval line of that map prints `1` (C7) |
 | REQ-008 | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | C8 prints `RESULT: PASSED` and no `Unmet` row |
-| REQ-009 | The delta writes the five phone items as PH-01 to PH-05, the phone table, the label priority at 46, 100 and 140 columns and the first-reply decision, and `design/approval-question.md` groups every row into at most four questions with the options `Approve` and `Strike`. | C9 prints nothing and the approval question exists (C9) |
+| REQ-009 | The delta writes the five phone items as PH-01 to PH-05, the phone table, the label priority at 46, 100 and 140 columns and the first-reply decision, and `design/approval-question.md` groups every row into at most four questions with two to four options each, `Approve` and `Strike` among them. | C9 prints nothing and the approval question exists (C9) |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -337,8 +337,8 @@ The first prints nothing and the second exits 0.
 
 | Dimension | Score | Notes |
 |-----------|-------|-------|
-| Scope | 6/25 | Two files this child creates, `design/key-map.md` and `evidence/review.md`, plus this folder's docs. No product file |
-| Risk | 8/25 | The delta reverses four rulings of an approved map and lists the line 171 printable-key rule beside them, so the operator's approval is the gate every key-changing child waits on |
+| Scope | 6/25 | Four files this child creates, `design/key-map.md`, `design/approval-question.md`, `decision-record.md` and `evidence/review.md`, plus this folder's docs. No product file |
+| Risk | 8/25 | The delta reverses eight rulings and rows of an approved map, the line 171 printable-key rule among them, so the operator's approval is the gate every key-changing child waits on |
 | Research | 4/20 | The 16 rows, their Targets and the 84 rows of the approved map are already written |
 | **Total** | **18/70** | **Level 2** |
 <!-- /ANCHOR:complexity -->

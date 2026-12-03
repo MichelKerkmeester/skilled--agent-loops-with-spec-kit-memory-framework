@@ -44,7 +44,7 @@ One line per changed or new key. `Today` is the key that does the job now, or `N
 | None | `Ctrl+K` | `chat` typing, `overlay` typing | Delete from the caret to the line end. Label `Ctrl+K delete to end`, help only | TX-02 |
 | None | `Ctrl+Y` | `chat` typing, `overlay` typing | Put back the text the last `Ctrl+K` or `Ctrl+W` removed. Label `Ctrl+Y put back`, help only | TX-02 |
 | `Left`, `Right` by character | `Alt+B`, `Alt+F` | `chat` typing, `overlay` typing | Move the caret one word back or forward, where the terminal sends Option as Meta. Without it macOS sends a plain character, which is inserted as text. Label `Alt+B/F word`, help only | TX-02 |
-| None | `Alt+D` | `chat` typing, `overlay` typing | Delete the word after the caret, under the same setting. Label `Alt+D delete next word`, help only | TX-02 |
+| None | `Alt+D` | `chat` typing, `overlay` typing | Delete the word after the caret, under the same setting. Without it there is no fallback key, and `Ctrl+K` deletes to the line end as the nearest. Label `Alt+D delete next word`, help only | TX-02 |
 | None, no detail below 120 columns | `d` | `list`, below 120 columns | Open the selected row's detail over the body. From 120 columns `d` does nothing, because the side column already draws the detail. Label `d detail`, help only | TX-03 |
 | None | `d` | `main`, Chat tab | Open the chat fields as a docked panel at every width (PD-6). Label `d detail`, help only | TX-03 |
 | None | `d`, `Esc` | `detail`, a new context | Close the detail and return to the row that opened it. Label `d/Esc close`, line 1 | TX-03 |
@@ -55,9 +55,9 @@ One line per changed or new key. `Today` is the key that does the job now, or `N
 | None | `Enter` | the history search line | Put the match in the draft and close the search line, sending nothing. Label `Enter use`, line 1 | TX-05 |
 | None | `Esc` | the history search line | Close the search line and restore the draft as it stood. Label `Esc cancel`, line 1 | TX-05 |
 | Unbound while a send is out | `Enter` | `chat` typing, a send out, no line queued | Hold the draft as one queued line to the same bot and conversation, drawn dim under the working line, and send it when the operator's own send returns. With a line already queued, `Enter` does nothing, the draft stays and the label is not drawn. The queued line is sent as typed and no key edits it. Label `Enter queue`, line 1 | TX-06 |
-| `Ctrl+J`, and `Shift+Enter` arrives as `Enter` and sends | `Shift+Enter` | `chat` typing, where the terminal sends disambiguated keys | Insert a line feed at the caret. The screen asks for disambiguated keys through crossterm's keyboard enhancement flags where the terminal supports them. Label `Shift+Enter new line`, help only | TX-11 |
-| `Ctrl+J`, and `Alt+Enter` sends today | `Alt+Enter` | `chat` typing | Insert a line feed at the caret. It works wherever the terminal sends `ESC` then `CR` for it, which Orca's `Alt` key does. Label `Alt+Enter new line`, help only | TX-11 |
-| `Ctrl+J` | A backslash then `Enter` | `chat` typing, the character before the caret is a backslash | Remove that backslash and insert a line feed, in every terminal. Label `\ Enter new line`, help only | TX-11 |
+| `Ctrl+J`, and `Shift+Enter` arrives as `Enter` and sends | `Shift+Enter` | `chat` typing, where the terminal sends disambiguated keys | Insert a line feed at the caret. The screen asks for disambiguated keys through crossterm's keyboard enhancement flags where the terminal supports them. It pops them on exit, on `Ctrl+Z` and before the `Ctrl+G` editor runs and pushes them again on return. Where the terminal does not grant them `Shift+Enter` arrives as plain `Enter` and sends the draft, as in macOS Terminal and in tmux without `extended-keys`. Label `Shift+Enter new line`, help only, and help lists it only when the terminal granted the flags | TX-11 |
+| `Ctrl+J`, and `Alt+Enter` sends today | `Alt+Enter` | `chat` typing | Insert a line feed at the caret. It works wherever the terminal sends `ESC` then `CR` for it, which Orca's `Alt` key does. Where Option is not sent as Meta, macOS sends a plain `CR` and the draft is sent. Label `Alt+Enter new line`, help only | TX-11 |
+| `Ctrl+J` | A backslash then `Enter` | `chat` typing, the character before the caret is a backslash | Remove that backslash and insert a line feed, in every terminal. Cost: a draft whose caret sits just after a backslash cannot be sent with `Enter`. `Left` then `Enter`, or a space after the backslash, sends it. Label `\ Enter new line`, help only | TX-11 |
 | None | `Home` | `main`, Chat tab | Jump to the first message. Label `Home End jump`, help only | TX-12 |
 | `PgDn` until the newest | `End` | `main`, Chat tab | Jump to the newest message and follow new ones again. The marker under a scrolled window names `End`. Label `Home End jump`, help only | TX-12 |
 | None | `Ctrl+S` | `chat` typing | With no stash, move the draft to the stash and empty the composer. With a stash and an empty draft, restore it. With a stash and a draft, swap the two. The composer frame title shows a dim `stash` while it holds text. Label `Ctrl+S stash`, help only | TX-13 |
@@ -69,14 +69,14 @@ One line per changed or new key. `Today` is the key that does the job now, or `N
 | None | `Esc` | the transcript search line, typing | Close the search and restore the scroll. Label `Esc close`, line 1 | TX-16 |
 | None | `n`, `N` | `main`, Chat tab, the search results after `Enter` | Move to the next match and to the previous one. Label `n N match`, line 1, first on the line | TX-16 |
 | None | `Esc` | `main`, Chat tab, the search results after `Enter` | Close the search and restore the scroll. Label `Esc end search`, line 1 | TX-16 |
-| None, the theme is set by a flag only | `Alt+T` | `main` | Open the theme list. Label `Alt+T theme`, help only | TX-17 |
+| None, the theme is set by a flag only | `Alt+T` | `main` | Open the theme list. Without Option as Meta the key arrives as a plain character that `main` ignores, and the fallback is the `--theme` launch flag. Label `Alt+T theme`, help only | TX-17 |
 | None | `Up`, `Down` | the theme list | Move the cursor and preview that theme. Label `↑↓ preview`, line 1 | TX-17 |
 | None | `Enter` | the theme list | Keep the previewed theme. Label `Enter keep`, line 1 | TX-17 |
 | None | `Esc` | the theme list | Restore the theme the screen opened with. Label `Esc restore`, line 1 | TX-17 |
 | None | `Ctrl+O` | `main`, Chat tab | Open a full-screen read-only view of the whole transcript. Label `Ctrl+O transcript`, help only | TX-18 |
 | None | `Up`, `Down`, `PgUp`, `PgDn`, `Home`, `End` | the transcript viewer | Scroll by a line or a window, or jump to the first or the newest message. Labels `↑↓ scroll`, `PgUp/PgDn page` and `Home End jump`, line 1 | TX-18 |
 | None | `Esc`, `Ctrl+O` | the transcript viewer | Close the viewer and restore the Chat scroll. Label `Esc/Ctrl+O close`, line 1 | TX-18 |
-| None | `Alt+H` | `main`, Chat tab | Toggle code highlighting off and on. Label `Alt+H highlight`, help only | TX-19 |
+| None | `Alt+H` | `main`, Chat tab | Toggle code highlighting off and on. Without Option as Meta it has no fallback in this delta. Label `Alt+H highlight`, help only | TX-19 |
 | `Alt+1..4`, `[` or `]`, with no way back | `Esc` | `main`, `inbox`, a drill pending | Return to the tab and row the drill left. The tab bar shows the origin as a short crumb until then. With no drill pending `Esc` still does nothing (PD-6). Label `Esc back`, line 1 | TX-24 |
 | None, the screen reads no mouse event | Wheel | under `--mouse` | Scroll the list, the transcript or the panel under the pointer one step. No footer label. Help lists `wheel scroll` while the flag is on | TX-26 |
 | None | Click | under `--mouse` | Select the tab or the row under the pointer. No footer label. Help lists `click select` while the flag is on | TX-26 |
@@ -84,19 +84,21 @@ One line per changed or new key. `Today` is the key that does the job now, or `N
 | None, `@` is text | `@` | `chat` typing, at a word start | Insert `@` and open a file list that narrows as the operator types. Label `@ file`, help only | TX-28 |
 | None | Printable keys, `Backspace` | the file list | Edit the text after `@` in the draft and narrow the list. A space, or a `Backspace` that removes the `@`, closes the list. No new label | TX-28 |
 | None | `Up`, `Down` | the file list | Move the highlight. Label `↑↓ move`, line 1 | TX-28 |
-| None | `Enter` | the file list | Replace the `@` and its text with the highlighted relative path as draft text, sending nothing. Label `Enter insert`, line 1 | TX-28 |
+| None | `Enter` | the file list | Replace the `@` and its text with the highlighted relative path as draft text, sending nothing. With no match the list shows `no files` and `Enter` closes it, keeps the typed text and sends nothing. While the list is open `Enter` never sends, so a draft that holds `@name` is sent after `Esc` or a space closes the list. Label `Enter insert`, line 1 | TX-28 |
 | None | `Esc` | the file list | Close the list and keep the typed `@` and its text. Label `Esc close`, line 1 | TX-28 |
-| `Alt+1..4`, `[`, `]` | `Tab` | `main`, `inbox` | Select the next tab, wrapping from the last to the first, as `]` does. Label `Tab cycle`, line 1 | PH-01 |
+| `Alt+1..4`, `[`, `]` | `Tab` | `main`, `inbox` | Select the next tab, wrapping from the last to the first, as `]` does. `Tab` and `Ctrl+I` are one byte, and nothing binds `Ctrl+I`. Label `Tab cycle`, line 1 | PH-01 |
 | `[` | `Shift+Tab` | `main`, `inbox` | Select the previous tab, wrapping from the first to the last, as `[` does. Label `Shift+Tab cycle`, help only | PH-01 |
 | `Enter`, its label in the last tier | `Enter` | every context where it acts | Same action. Every `Enter` label (`Enter open`, `Enter type`, `Enter send`, `Enter queue`, `Enter choose`, `Enter pick`, `Enter select`, `Enter confirm` and the `Enter` labels above) moves to tier 2 of section 5 | PH-02 |
 | `y`, `n`, their labels in the last tier | `y`, `n` | `overlay`, list | Same action. `y approve once` and `n deny` move to tier 2 of section 5 | PH-02 |
 | Movement labels in the last tier | The same keys | every context | Same action. Labels that start with `↑↓` or `←→`, and `Tab cycle`, `Ctrl+R older` and `n N match`, move to tier 5 of section 5 | PH-02 |
-| `Up`, `Down` walk the draft rows and the history | `Up`, `Down`, two or more arrows in one input read | `chat` typing | Scroll the transcript one line per arrow, as `Up` and `Down` do on the Chat tab, and leave the draft, the caret and the history as they are. A lone arrow keeps its approved meaning (AM:114, AM:115). No label | PH-03 |
+| `Up`, `Down` walk the draft rows and then the history, whatever the draft holds | `Up`, `Down`, a typed draft | `chat` typing | The draft guard. `Up` and `Down` walk the history only when the composer is empty, or when it holds a recalled line the operator has not edited (AM:114, AM:115). With a typed draft they move the caret between the draft's rows and do nothing on its first or last row, so a one-row draft stays as it is. Any change to the text after a recall, a paste included, makes it a typed draft, and a caret move does not. A drag on the phone then never replaces typed text. In an empty composer it walks the history, and `Ctrl+U` clears the recalled line or `Down` walks back past the newest line to the empty composer. No new label, `↑↓ history` stays | PH-03 |
 | `[`, `]`, label `[ ] cycle` on line 1 | `[`, `]` | `main`, `inbox` | Same action. Label `[ ] cycle`, help only | PH-05 |
 | `PgUp`, `PgDn`, label `PgUp/PgDn page` on line 1 | `PgUp`, `PgDn` | `list`, and `main` on the Chat tab | Same action. Label `PgUp/PgDn page`, help only | PH-05 |
 | `Ctrl+C`, label `Ctrl+C exit` on line 2 | `Ctrl+C` | `main`, `inbox` | Same action, still two presses. Label `Ctrl+C exit`, help only | PH-05 |
 
-Unchanged on purpose: `Ctrl+U` keeps its approved clear-draft action, `Ctrl+J` stays a new-line key, `Up` keeps only its approved meaning in a typed message apart from the PH-03 guard, `Tab` stays unbound in `chat`, `overlay`, `palette` and `help`, and `Ctrl+Enter` stays unbound.
+Unchanged on purpose: `Ctrl+U` keeps its approved clear-draft action, `Ctrl+J` stays a new-line key, `Tab` stays unbound in `chat`, `overlay`, `palette` and `help` and `Ctrl+Enter` stays unbound. `Up` and `Down` keep their approved meaning in an empty composer and in an unedited recalled line, and the PH-03 guard limits them with a typed draft.
+
+Tests the build child of PH-03 needs, named here and written by that child. `ph_03_drag_burst_keeps_typed_draft` sends 32 `Up` and then 32 `Down` to a one-row typed draft and finds the draft, the caret and the history position unchanged. `ph_03_typed_multirow_draft_moves_caret_only` finds `Up` on the first row of a typed draft doing nothing. `ph_03_empty_composer_walks_history` finds `Up` in an empty composer recalling the newest sent line. `ph_03_unedited_recall_keeps_walking` finds a second `Up` recalling the line before it. `ph_03_edited_recall_stops_walking` finds `Up` doing nothing once a recalled one-row line is edited. `ph_03_paste_counts_as_edit` finds the same after a paste into a recalled line. PD-12 of the 020 parent names `tx_NN_` and `vr_NN_` only, so the `ph_03_` prefix waits on the coordinator.
 
 ---
 
@@ -108,17 +110,18 @@ Each ruling below is in the approved map. The approval of section 7 covers each 
 |----------------------------|---------------------|-----|
 | AM:247, `Esc` in `main` and `inbox` is not bound | `Esc` returns to the drill origin while a drill is pending, and does nothing with none. TX-03's `Esc` binds in the new context `detail`, not in `main` or `inbox` | TX-24, TX-03 |
 | AM:248, `Tab` and `Shift+Tab` are not bound | Both select a tab in `main` and `inbox`. `Tab` stays unbound in `palette`, so the research's ruling against `Tab` to accept a menu row holds | PH-01 |
-| AM:249, `Shift+Enter` is not bound | `Shift+Enter` and `Alt+Enter` insert a line feed in `chat` typing. `Ctrl+Enter` stays unbound | TX-11 |
+| AM:249, `Shift+Enter` is not bound | `Shift+Enter` and `Alt+Enter` insert a line feed in `chat` typing where the terminal reports the modifier. Elsewhere both still send the draft. `Ctrl+Enter` stays unbound | TX-11 |
 | AM:252, `Ctrl+R` is not bound | `Ctrl+R` opens the history search in `chat` typing. A double `Esc` and `Ctrl+D` as delete stay out | TX-05 |
 | AM:253, the mouse is not bound | The wheel and a click bind under the `--mouse` flag only. `q`, `Delete` and `Ctrl+Tab` stay unbound | TX-26 |
 | AM:171 (line 171 of the approved map), every printable key is text in a typed line | Two cases leave the rule in `chat` typing: `@` at a word start opens the file list, and a backslash before `Enter` becomes a line feed. In a typed answer and the menu's filter line every printable key stays text | TX-28, TX-11 |
+| AM:114 and AM:115, `Up` on the first draft row and `Down` on the last put a sent line in the draft | With a typed draft neither walks the history. Both still do in an empty composer and in an unedited recalled line | PH-03 |
 | AM:221 to AM:235 and AM:217, the footer lines and the priority rule of UI-24 | Section 5 replaces the priority tiers and moves `[ ] cycle`, `PgUp/PgDn page` and `Ctrl+C exit` to help only in the contexts section 1 names. The rule of AM:28 that a bound key is drawn in its footer or listed in help still holds | PH-02, PH-05 |
 
 The one-meaning rule of AM:167 holds. Where a key gains a second job in one context, a condition splits the two, so each key still has one meaning per context and mode:
 
 - TX-06: `Enter` in `chat` typing sends while no send is out and queues while one is out.
 - TX-27: `Backspace` in `chat` typing removes the whole chip when the caret is just after one, and one character otherwise.
-- PH-03: `Up` and `Down` in `chat` typing scroll the transcript when two or more arrive in one input read, and keep their approved meaning when one arrives alone.
+- PH-03: `Up` and `Down` in `chat` typing walk the history when the composer is empty or holds an unedited recalled line, and with a typed draft move the caret between draft rows only.
 - PD-6: `Esc` closes `detail` in `detail`, returns to the drill origin in `main` and `inbox` while a drill is pending, and does nothing there with none.
 - TX-16: `n` and `N` bind only while transcript search results are open, so they never meet `n deny`, which binds in `overlay` only.
 
@@ -132,7 +135,7 @@ Each new key, and each key that gains a case, against the 84 rows of `specs/syst
 
 | Key | Context | Approved rows with that key in that context | Result |
 |-----|---------|---------------------------------------------|--------|
-| `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y` | `chat` typing, `overlay` typing | None. The control rows there are `Ctrl+U`, `Ctrl+J`, `Ctrl+C`, `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` | No clash |
+| `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y` | `chat` typing, `overlay` typing | None. The control rows of `chat` typing are `Ctrl+U`, `Ctrl+J`, `Ctrl+C`, `Ctrl+D`, `Ctrl+L` and `Ctrl+Z`, and those of `overlay` typing are `Ctrl+C`, `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` | No clash |
 | `Alt+B`, `Alt+F`, `Alt+D` | `chat` typing, `overlay` typing | None. The `Alt` rows are `Alt+1` to `Alt+4`, in `main` and `inbox` only | No clash |
 | `d` | `list`, and `main` on the Chat tab | None. `Ctrl+D` is another key | No clash |
 | `d`, `Esc` | `detail` | None, the context is new | No clash |
@@ -157,21 +160,23 @@ Each new key, and each key that gains a case, against the 84 rows of `specs/syst
 | `@` | `chat` typing, at a word start | AM:111, printable keys are text | No clash, a reversal of AM:171 |
 | Printable keys, `Backspace`, `Up`, `Down`, `Enter`, `Esc` | the file list | None, the mode is new and exclusive | No clash |
 | `Tab`, `Shift+Tab` | `main`, `inbox` | None. AM:248 leaves both unbound | No clash, a reversal of AM:248 |
-| `Up`, `Down`, a burst | `chat` typing | AM:114, AM:115, `Up` and `Down` move the caret or recall history | No clash, split by how the arrows arrive |
-| `Ctrl+C` | each new mode and context | None. No row of the 16 or of PH-01 to PH-05 binds `Ctrl+C` there | Item K2, open for the operator |
+| `Up`, `Down`, a typed draft | `chat` typing | AM:114, AM:115, `Up` and `Down` move the caret or recall history | No clash, a change of those two rows split by the draft state |
+| `Ctrl+C` | each new mode and context | None. No row of the 16 or of PH-01 to PH-05 binds `Ctrl+C` there | Item K2, decided below: it stays unbound |
 
-Two items are open for the operator. The writer orders neither.
+One item is open for the operator and one is decided.
 
-- **K1.** On the Chat tab, after a drill that landed there, with transcript search results open, `Esc` has two new rows: TX-16 closes the search and TX-24 returns to the drill origin. If the operator approves both rows, the operator names which `Esc` acts first. Until then the child that builds the second of the two asks before it builds.
-- **K2.** The approved map says `Esc` and `Ctrl+C` close, leave or go back one step (AM:167). No row in this delta binds `Ctrl+C` in `detail`, the two search lines, the theme list, the viewer or the file list, so there it does nothing and only `Esc` closes. Binding it there is a new key, so it needs a new approval and is not in this delta.
+- **K1, open.** On the Chat tab, after a drill that landed there, with transcript search results open, `Esc` has two new rows: TX-16 closes the search and TX-24 returns to the drill origin. Question 2 of `design/approval-question.md` asks which `Esc` acts first as two of its options, `Approve, search Esc first` and `Approve, drill Esc first`. Until that answer the child that builds the second of the two asks before it builds.
+- **K2, decided.** The approved map says `Esc` and `Ctrl+C` close, leave or go back one step (AM:167). `Ctrl+C` stays unbound in `detail`, the two search lines, the theme list, the viewer and the file list, so there it does nothing and only `Esc` closes. Why: binding it there is a new key outside the 16 rows and PH-01 to PH-05, which D1 keeps out, and `Esc` already closes each of those modes at the same cost on the phone, `More` and one key. A `Ctrl+C` that does nothing there also cannot carry a second press into the exit guard of `main`. Question 4 tells the operator and needs no answer for it.
 
-Two costs the operator should know, which are not clashes. `Alt+B`, `Alt+F`, `Alt+D`, `Alt+T` and `Alt+H` need the terminal to send Option as Meta. Without it macOS sends a printable character, which a typed line inserts as text and `main` ignores. Under `--mouse` the Orca app sends a drag as wheel reports instead of arrows and a tap no longer opens the soft keyboard, so PH-03 never fires and typing on the phone takes one more step (`visual-spec.md` section 11.4).
+Two costs the operator should know, which are not clashes. `Alt+B`, `Alt+F`, `Alt+D`, `Alt+T` and `Alt+H` need the terminal to send Option as Meta. Without it macOS sends a printable character, which a typed line inserts as text and `main` ignores. The fallbacks are `Left` and `Right` for `Alt+B` and `Alt+F`, `Ctrl+K` as the nearest for `Alt+D`, the `--theme` launch flag for `Alt+T` and none for `Alt+H`. The approved `Alt+1..4` carries the same dependence. Under `--mouse` the Orca app sends a drag as wheel reports instead of arrows and a tap no longer opens the soft keyboard, so a drag never reaches the PH-03 guard and typing on the phone takes one more step (`visual-spec.md` section 11.4).
+
+Keys a terminal or a multiplexer may take. crossterm's raw mode is `cfmakeraw`, which clears `IXON`, `ISIG` and `IEXTEN`, so `Ctrl+S` (flow control), `Ctrl+Y` (dsusp on macOS), `Ctrl+O` (discard), `Ctrl+W` (werase) and `Ctrl+R` (reprint) all reach the screen. A multiplexer or an editor's terminal can still take a key before the screen sees it. `Ctrl+A` is the prefix of GNU screen and of a common tmux setup, where `Home` does the same job. Zellij takes `Ctrl+G`, `Ctrl+O` and `Ctrl+S` in its default keys. The VS Code terminal on Linux and Windows takes `Ctrl+F` and `Ctrl+K`. tmux's default prefix `Ctrl+B` is not bound by this delta. The keyboard enhancement flags of TX-11 are popped on exit, on `Ctrl+Z` and before the `Ctrl+G` editor runs. They are pushed again on return, so a shell or an editor never inherits them.
 
 ---
 
 ## 4. THE PHONE TABLE
 
-The Orca mobile app's terminal at 46x36 in portrait. The key rail holds Paste, `↑`, `↓`, `⌫`, `Enter` and `More`. `More` holds `Esc`, `Tab`, `Ctrl`, `Alt`, `←`, `→`, `Shift+Tab`, `Home`, `End`, `PgUp`, `PgDn` and the Ctrl keys C, D, Z, R, A, E, W, U and L (`visual-spec.md` section 11.1). Taps are counted as `visual-spec.md` section 11.3 counts them, with `More` closing after each key. A real phone confirms the count in 020.009's task T021.
+The Orca mobile app's terminal at 46x36 in portrait. The key rail holds Paste, `↑`, `↓`, `⌫`, `Enter` and `More`. `More` holds `Esc`, `Tab`, `Ctrl`, `Alt`, `←`, `→`, `Shift+Tab`, `Home`, `End`, `PgUp`, `PgDn` and the Ctrl keys C, D, Z, R, A, E, W, U and L (`visual-spec.md` section 11.1). Taps are counted as `visual-spec.md` section 11.3 counts them: an action opens `More` once, and the leave-the-app row keeps `More` open between its two presses, as section 11.3 counts it. If `More` closes after each key, that row costs four. A real phone settles both in 020.009's task T021.
 
 | Action | Keys and the bytes the app sends | Taps today | Taps after the delta | Row |
 |--------|----------------------------------|------------|----------------------|-----|
@@ -184,12 +189,14 @@ The Orca mobile app's terminal at 46x36 in portrait. The key rail holds Paste, `
 | Type and send | `Enter` to open the composer, the keyboard, `Enter` (`0d`) to send | 2 plus the text | 2 plus the text | None |
 | Send the next line while a reply is out | `Enter` (`0d`) queues one line | Wait for the reply | 1 | TX-06 |
 | A new line in the composer | Today `More`, `Ctrl`, tap the screen, `j` (`0a`). After: `More`, `Alt`, `Enter` (`1b 0d`) | 4 | 3 | TX-11 |
-| Scroll the transcript by a drag while typing | A drag sends up to 32 arrows in one write | Walks up to 32 history lines into the draft | Scrolls the transcript and leaves the draft | PH-03 |
+| A drag in the composer | Each touch move writes as many arrows as rows crossed, up to 32 in one write. A slow drag or its momentum tail writes one arrow at a time | With a typed draft it walks the history into the draft and sets the typed text aside until `Down` passes the newest line | With a typed draft it moves the caret between draft rows or does nothing, so the text stays. In an empty composer it walks the history, which `Ctrl+U` clears | PH-03 |
 | Leave a panel or the composer | `More`, `Esc` (`1b`) | 2 | 2 | None |
 | Go back after a drill | Today a tab switch. After: `More`, `Esc` (`1b`) | 5 | 2 | TX-24 |
-| Leave the app | `More`, `Ctrl`, `C` (`03`), twice, by the exit guard | 3 | 3 | None |
+| Leave the app | `More`, then Orca's single `Ctrl+C` key (`03`) twice, by the exit guard | 3, or 4 if `More` closes after each key | The same | None |
 
-The bytes are Orca's: `Tab`, `Shift+Tab`, `Esc`, `Enter`, `⌫` and the arrows from `mobile/src/terminal/key-input/terminal-key-definitions.ts:136-169`, `Home`, `End`, `PgUp` and `PgDn` from `mobile/src/terminal/key-input/terminal-accessory-keys.ts:92-119`, and the drag from `mobile/src/terminal/document/surface-input/mouse-input-encoding.ts:202-221`, which repeats one arrow up to 32 times in one string. All three files are under `specs/system-skilled-bots/context/orca-main/`. Every action is within two taps after the delta except leaving the app, which keeps its guard, and a new line, which takes three.
+The bytes are Orca's: `Tab`, `Shift+Tab`, `Esc`, `Enter`, `⌫` and the arrows from `mobile/src/terminal/key-input/terminal-key-definitions.ts:136-169`, `Home`, `End`, `PgUp` and `PgDn` from `mobile/src/terminal/key-input/terminal-accessory-keys.ts:92-119`, and the drag from `mobile/src/terminal/document/surface-input/mouse-input-encoding.ts:202-221`, which repeats one arrow up to 32 times in one string, and `mobile/src/terminal/document/surface-input/surface-touch-gestures.ts:207-212`, which writes one arrow per row crossed in each touch move. All four files are under `specs/system-skilled-bots/context/orca-main/`. Every action in the table is within two taps after the delta except leaving the app, which keeps its guard, and a new line, which takes three.
+
+Keys the table does not list cost more. `More` holds nine Ctrl keys as one key each, C, D, Z, R, A, E, W, U and L, so `Ctrl+R`, `Ctrl+A`, `Ctrl+E` and `Ctrl+W` cost two taps. `Ctrl+F`, `Ctrl+O`, `Ctrl+S`, `Ctrl+G`, `Ctrl+K`, `Ctrl+Y`, `Alt+T` and `Alt+H` each cost four: `More`, `Ctrl` or `Alt`, a tap on the screen for the keyboard, then the letter.
 
 ---
 
@@ -254,11 +261,15 @@ Why. On the phone `Enter` is the rail key that opens the item from the inbox lis
 
 Cost. The first reply costs two taps, `↓` then `Enter`, where it could cost one. Every other reply costs what it costs today. The 020.009 frames M06, M41, M47 and M53 draw the app's own state, with no chosen reply.
 
+The decision is ADR-006 of `decision-record.md`. It reopens if the operator picks `Approve, open on first reply` in question 4 of `design/approval-question.md`, or if 020.009's task T021 shows on a real phone that the rail's `Enter` cannot land twice before the ask is drawn. Reopened, the first `Enter` and the first `↓` change as the right column of the table above says, and that change becomes a row of section 1 for the operator.
+
 ---
 
 ## 7. THE APPROVAL RECORD
 
-The operator approves this delta row by row through AskUserQuestion, asked by the coordinator with `design/approval-question.md`. A struck row is removed from section 1 and listed on the line below, and it does not build: its child skips it and closes its REQ and AC rows `Waived` against the same Q row (PD-17). The answer becomes the next free Q row of `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md`, and the operator's ruling on K1 is recorded with it.
+The operator approves this delta row by row through AskUserQuestion, asked by the coordinator with `design/approval-question.md`. A struck row is removed from section 1 and listed on the `Struck rows:` line, and it does not build: its child skips it and closes its REQ and AC rows `Waived` against the same Q row (PD-17). The answer becomes the next free Q row of `specs/system-skilled-bots/003-openbot-parity-build/decision-record.md`, and the operator's ruling on K1 is recorded with it.
+
+A row-level strike arrives as a question's `Other` answer naming the row ids, and K1 arrives as the option chosen in question 2. Section 5 assumes every row approved. After the answer a worker rewrites section 5 to drop the labels of each struck row, such as `Tab cycle` with PH-01 or `Ctrl+R older` with TX-05, and to redraw every line a struck PH-02 or PH-05 changes.
 
 Struck rows:
 
