@@ -15,13 +15,13 @@ use super::common::fixture::{fixture, Fixture};
 use super::support::*;
 use bots_tui::app::App;
 use bots_tui::cli::{chat_send, chat_transcript};
+use bots_tui::components::footer_keys;
 use bots_tui::keys::{self, FooterLine, Key};
 use bots_tui::model::{Message, Role, Transcript};
 use bots_tui::state::{
     cond, context_stack, draft_caret, elapsed_label, update, ChatMode, ChatOk, ChatSending, Effect,
     Msg, Payload, Size, Source, State, StatusLine, Surface, Tab,
 };
-use bots_tui::view::footer;
 use bots_tui::Options;
 
 /// A state at one size on the chat tab with the transcript fixture landed, so a flow test starts
@@ -213,8 +213,8 @@ fn exit_4_puts_the_draft_back_and_sends_once_more() {
 #[test]
 fn keys_main_lines() {
     let state = chat_state(80, 24);
-    let one = footer::key_line(&state, FooterLine::One, 80);
-    let two = footer::key_line(&state, FooterLine::Two, 80);
+    let one = footer_keys::key_line(&state, FooterLine::One, 80);
+    let two = footer_keys::key_line(&state, FooterLine::Two, 80);
     assert_eq!(
         one,
         "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type"
@@ -231,8 +231,8 @@ fn keys_main_lines() {
 fn keys_typing_lines() {
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Typing;
-    let one = footer::key_line(&state, FooterLine::One, 80);
-    let two = footer::key_line(&state, FooterLine::Two, 80);
+    let one = footer_keys::key_line(&state, FooterLine::One, 80);
+    let two = footer_keys::key_line(&state, FooterLine::Two, 80);
     assert_eq!(
         one,
         "type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear"
@@ -255,8 +255,8 @@ fn keys_sending_lines() {
         removed: 0,
         started_at: now(),
     });
-    let one = footer::key_line(&state, FooterLine::One, 80);
-    let two = footer::key_line(&state, FooterLine::Two, 80);
+    let one = footer_keys::key_line(&state, FooterLine::One, 80);
+    let two = footer_keys::key_line(&state, FooterLine::Two, 80);
     assert_eq!(
         one,
         "type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear"
@@ -273,8 +273,8 @@ fn keys_sending_lines() {
 fn keys_picking_lines() {
     let mut state = chat_state(80, 24);
     state.chat_view.mode = ChatMode::Picking;
-    let one = footer::key_line(&state, FooterLine::One, 80);
-    let two = footer::key_line(&state, FooterLine::Two, 80);
+    let one = footer_keys::key_line(&state, FooterLine::One, 80);
+    let two = footer_keys::key_line(&state, FooterLine::Two, 80);
     assert_eq!(one, "↑↓ select · Enter choose · Esc close");
     assert_eq!(two, "Ctrl+C close · Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
@@ -586,7 +586,7 @@ fn ui_19_a_paste_keeps_its_line_feeds() {
 fn cursor_cell(state: &State) -> (u16, u16) {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| bots_tui::view::draw(frame, state, &Options::default()))
+        .draw(|frame| bots_tui::screens::draw(frame, state, &Options::default()))
         .expect("the frame draws");
     let cursor = terminal.backend().cursor_position();
     (cursor.x, cursor.y)
@@ -813,7 +813,7 @@ fn draw_with(state: &State, cols: u16, rows: u16, opts: Options) -> Vec<String> 
     let mut terminal =
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
-        .draw(|frame| bots_tui::view::draw(frame, state, &opts))
+        .draw(|frame| bots_tui::screens::draw(frame, state, &opts))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     (0..rows)

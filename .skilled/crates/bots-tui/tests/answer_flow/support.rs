@@ -17,8 +17,8 @@ use super::common::frames;
 use bots_tui::app::App;
 use bots_tui::keys::Key;
 use bots_tui::model::{InboxItem, ItemState};
+use bots_tui::screens;
 use bots_tui::state::{ItemId, Msg, Payload, Phase, Read, Surface};
-use bots_tui::view;
 use bots_tui::Options;
 
 /// The instant every fixture payload is written against, 2026-11-25T21:14:04Z.
@@ -176,7 +176,7 @@ pub fn review_item() -> InboxItem {
 pub fn draw(app: &App<'_, TestBackend>) -> Vec<String> {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &app.state, &Options::default()))
+        .draw(|frame| screens::draw(frame, &app.state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     (0..24)

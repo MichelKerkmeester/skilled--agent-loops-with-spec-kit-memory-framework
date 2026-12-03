@@ -15,12 +15,12 @@ mod support;
 
 use bots_tui::keys::Key;
 use bots_tui::model::{ConversationSummary, StatusPayload, StatusRow};
+use bots_tui::screens;
 use bots_tui::state::{
     update, BotId, ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Read,
     Size, Source, State, StatusLine, Surface, Tab,
 };
-use bots_tui::theme::Theme;
-use bots_tui::view;
+use bots_tui::style::Theme;
 use bots_tui::Options;
 use ratatui::backend::TestBackend;
 use ratatui::style::Color;
@@ -63,7 +63,7 @@ fn state_on_chat() -> State {
 fn draw_cells(state: &State) -> (Vec<String>, Vec<Vec<Color>>) {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, state, &Options::default()))
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     let rows = (0..24u16)
@@ -225,7 +225,7 @@ fn io_06_f110_typing_places_the_cursor_after_the_draft() {
 
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .draw(|frame| screens::draw(frame, &state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     let rows: Vec<String> = (0..24u16)
@@ -248,7 +248,7 @@ fn io_06_f110_typing_places_the_cursor_after_the_draft() {
 
     state.chat_view.draft = String::new();
     terminal
-        .draw(|frame| view::draw(frame, &state, &Options::default()))
+        .draw(|frame| screens::draw(frame, &state, &Options::default()))
         .expect("the frame draws");
     let cursor = terminal.backend().cursor_position();
     assert_eq!(cursor.x, u16::try_from(x0).expect("the column fits a row"));
@@ -263,7 +263,7 @@ fn io_06_f110_typing_places_the_cursor_after_the_draft() {
 fn draw_cursor(state: &State) -> (Vec<String>, (u16, u16), bool) {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, state, &Options::default()))
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     let rows = (0..24u16)

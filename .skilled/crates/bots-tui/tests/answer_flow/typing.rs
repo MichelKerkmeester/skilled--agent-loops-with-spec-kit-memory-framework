@@ -7,7 +7,7 @@
 use super::support::*;
 use bots_tui::app::App;
 use bots_tui::keys::Key;
-use bots_tui::view;
+use bots_tui::screens;
 use bots_tui::Options;
 use ratatui::backend::TestBackend;
 use ratatui::Terminal;
@@ -35,7 +35,7 @@ fn caret(app: &App<'_, TestBackend>) -> usize {
 fn cursor_column(app: &App<'_, TestBackend>) -> u16 {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &app.state, &Options::default()))
+        .draw(|frame| screens::draw(frame, &app.state, &Options::default()))
         .expect("the frame draws");
     terminal.backend().cursor_position().x
 }

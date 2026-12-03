@@ -43,11 +43,11 @@ mod wide;
 
 // The whole frame under `--ascii`, swept for a byte at or above 0x80.
 
+use bots_tui::components::header;
 use bots_tui::model::{LastRun, Routine, Start};
 use bots_tui::state::{
     BotId, ChatMode, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
 };
-use bots_tui::view::header;
 use bots_tui::Options;
 use unicode_width::UnicodeWidthStr;
 

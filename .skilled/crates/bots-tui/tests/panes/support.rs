@@ -13,16 +13,17 @@ use unicode_width::UnicodeWidthStr;
 
 use super::common::frames;
 use bots_tui::keys::Key;
+use bots_tui::layout::frame::bands;
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityPayload, InboxItem, InboxPayload, Routine, RoutinesPayload,
     RunState, StatusPayload, Transcript,
 };
+use bots_tui::screens;
 use bots_tui::state::{
     on_answered, on_fetched, update, AnswerOk, FailKind, Msg, Payload, Read, ReadError, Scope,
     Size, State, Surface, Tab,
 };
-use bots_tui::theme::Theme;
-use bots_tui::view;
+use bots_tui::style::Theme;
 use bots_tui::Options;
 
 /// The instant every fixture is written against.
@@ -308,8 +309,8 @@ pub fn draw_body(state: &State, cols: u16, rows: u16, opts: Options) -> (Vec<Str
     let mut count = 0usize;
     terminal
         .draw(|frame| {
-            let body = view::bands(frame.area()).body;
-            count = view::panes::draw(frame, body, state, &Theme::new(&opts));
+            let body = bands(frame.area()).body;
+            count = screens::body::draw(frame, body, state, &Theme::new(&opts));
         })
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
@@ -324,7 +325,7 @@ pub fn draw_frame(state: &State, cols: u16, rows: u16, opts: Options) -> Vec<Str
     let mut terminal =
         Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, state, &opts))
+        .draw(|frame| screens::draw(frame, state, &opts))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
     (0..rows)

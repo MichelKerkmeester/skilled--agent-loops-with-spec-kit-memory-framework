@@ -31,28 +31,6 @@ pub mod style;
 pub mod terminal;
 /// Pure functions over strings.
 pub mod text;
-/// The old theme path, kept until every caller names the style module.
-pub use crate::style as theme;
-
-/// The old view paths, kept until every caller names the new ones.
-pub mod view {
-    /// The footer key lines.
-    pub use crate::components::footer_keys as footer;
-    /// The header band.
-    pub use crate::components::header;
-    /// The one line the too-small screen draws.
-    pub use crate::components::too_small::TOO_SMALL;
-    /// The band split and its bands.
-    pub use crate::layout::frame::{bands, Bands};
-    /// The panel geometry the palette and the lists share.
-    pub use crate::layout::palette::{palette_confirm_shown, palette_rect, window_start};
-    /// The frame draw.
-    pub use crate::screens::draw;
-    /// The old pane body path.
-    pub mod panes {
-        pub use crate::screens::body::draw;
-    }
-}
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -314,7 +292,7 @@ mod args {
         .expect("the flags parse");
         let options = parsed.options();
         assert!(options.ascii);
-        assert!(theme::Theme::new(&options).ascii);
+        assert!(style::Theme::new(&options).ascii);
     }
 
     #[test]

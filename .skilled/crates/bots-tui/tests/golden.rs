@@ -37,12 +37,12 @@ use bots_tui::model::{
     LastRun, ListenerRow, Message, Role, Routine, RunState, Start, StatusPayload, StatusRow,
     Transcript,
 };
+use bots_tui::screens;
 use bots_tui::state::{
     on_answered, on_fetched, update, AnswerError, AnsweredRow, BotId, ChatMode, ChatSending,
     FailKind, ItemId, Msg, Outcome, Overlay, Palette, Payload, Phase, Read, ReadError, Remote,
     Scope, Size, Source, State, StatusLine, Surface, Tab,
 };
-use bots_tui::view;
 use bots_tui::Options;
 
 // ───────────────────────────────────────────────────────────────────
@@ -314,7 +314,7 @@ fn record(text: &mut String, entry: &Entry, cols: u16, rows: u16, mode: Mode) {
     let mut terminal =
         Terminal::new(TestBackend::new(cols, rows)).expect("the golden terminal opens");
     terminal
-        .draw(|frame| view::draw(frame, &state, &mode.options()))
+        .draw(|frame| screens::draw(frame, &state, &mode.options()))
         .expect("the golden frame draws");
     let backend = terminal.backend();
     let buffer = backend.buffer();
