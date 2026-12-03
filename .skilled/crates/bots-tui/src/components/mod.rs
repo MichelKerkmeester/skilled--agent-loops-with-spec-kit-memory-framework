@@ -20,12 +20,18 @@ pub mod footer_keys;
 pub mod group_heading;
 /// The header row.
 pub mod header;
+/// One inbox row: the focus mark, the needs-you gutter and the four columns.
+pub mod inbox_row;
 /// The body a pane draws before its first read lands.
 pub mod loading;
 /// One pane's frame: the title row, the list, the detail column and the composer's rows.
 pub mod pane_frame;
 /// The pane titles: the stale title, the filtered title and the chat title.
 pub mod pane_title;
+/// The chat picker's rows and the note under them.
+pub mod picker_row;
+/// One routine's four display lines, the first carrying the focus mark.
+pub mod routine_row;
 /// The rule under the tab bar.
 pub mod rule;
 /// The status row under the key lines.

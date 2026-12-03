@@ -10,7 +10,7 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::{Color, Modifier, Style};
+use ratatui::style::{Color, Style};
 use ratatui::text::{Line, Span};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
@@ -23,9 +23,12 @@ use crate::components::empty_state::{
 use crate::components::error_body::error_body;
 use crate::components::first_run::first_run_body;
 use crate::components::group_heading;
+use crate::components::inbox_row::{inbox_row_line, is_open, item_word};
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{paint, Body, Composer, Pane};
 use crate::components::pane_title::{chat_title, filtered_title, stale_title};
+use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title};
+use crate::components::routine_row::{routine_line, routine_start};
 use crate::components::status_mark::{marker, state_color};
 use crate::components::{banner, clip_spans};
 use crate::layout::pane::geometry;
@@ -33,12 +36,11 @@ use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routi
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
-    first_run, picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine,
-    ChatMode, Outcome, PaneState, PickerRow, State, Tab,
+    first_run, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode, PaneState, State, Tab,
 };
 use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
-use crate::text::age::{age, clock, instant};
-use crate::text::{clip, count, pad, printable, tail};
+use crate::text::age::{clock, instant};
+use crate::text::{clip, count, printable, tail};
 use crate::theme::Theme;
 use crate::view::window_start;
 
@@ -48,9 +50,6 @@ use crate::view::window_start;
 
 /// The line the inbox pane draws under its items once one of them has expired.
 const EXPIRED_NOTE: &str = "Expired items stay listed and cannot be answered.";
-
-/// The line the picker draws under its bots, so the reader knows what a pick does.
-const PICKER_NOTE: &str = "  The bot you pick is the default bot of its own conversation.";
 
 /// The note a stale transcript draws under its messages.
 const STALE_NOTE: &str = "  Messages from the last successful read stay on screen.";
@@ -260,41 +259,6 @@ fn activity_detail(row: &ActivityRow, width: usize, ascii: bool) -> Vec<Line<'st
     lines
 }
 
-/// The outcome word an answered item draws, when a mark still names it.
-fn answered_word(state: &State, item: &InboxItem) -> Option<&'static str> {
-    state
-        .answered
-        .iter()
-        .find(|mark| mark.id == item.id)
-        .map(|mark| match mark.outcome {
-            Outcome::Approved => "approved",
-            Outcome::Denied => "denied",
-            Outcome::Answered => "answered",
-        })
-}
-
-/// Whether an item still waits for an answer, so its row draws the gutter mark.
-fn is_open(state: &State, item: &InboxItem) -> bool {
-    item.state == ItemState::Open && answered_word(state, item).is_none()
-}
-
-/// The word an inbox row draws for its state, the answered word when one is marked.
-fn item_word(state: &State, item: &InboxItem) -> String {
-    match answered_word(state, item) {
-        Some(word) => word.to_string(),
-        None => printable(item.state.as_str()),
-    }
-}
-
-/// The time column of an inbox row, the expiry on an item that can no longer be answered.
-fn item_time(state: &State, item: &InboxItem) -> String {
-    if item.state == ItemState::Expired {
-        age(state.now, &item.expires_at)
-    } else {
-        age(state.now, &item.at)
-    }
-}
-
 /// The inbox item the selection names, when the payload still holds it.
 fn selected_item(state: &State) -> Option<&InboxItem> {
     let selected = state.inbox_view.selected.as_ref()?;
@@ -384,47 +348,6 @@ fn inbox_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body {
     }
 }
 
-/// One inbox row line: the focus mark, the needs-you gutter and the four columns.
-fn inbox_row_line(state: &State, theme: &Theme, item: &InboxItem, width: usize) -> Line<'static> {
-    let colors = theme.colors();
-    let open = is_open(state, item);
-    let is_selected = state.inbox_view.selected.as_ref() == Some(&item.id);
-    let mut text = Style::default();
-    if !open {
-        // A row that cannot be answered is dimmed, so the gutter alone says which rows can.
-        text = text.fg(colors.dim).add_modifier(Modifier::DIM);
-    }
-    if is_selected {
-        text = text.add_modifier(Modifier::REVERSED);
-    }
-    let mut gutter = if open {
-        Style::default().fg(colors.needs_you)
-    } else {
-        text
-    };
-    if is_selected {
-        gutter = gutter.add_modifier(Modifier::REVERSED);
-    }
-    let focus = if is_selected { theme.focus_mark() } else { " " };
-    let mark = if open { "!" } else { " " };
-    let columns = format!(
-        " {}{}{}{}",
-        pad(&printable(&item.bot_id), 17),
-        pad(&item_word(state, item), 9),
-        pad(&item_time(state, item), 9),
-        printable(&item.question)
-    );
-    clip_spans(
-        vec![
-            Span::styled(format!("  {focus} "), text),
-            Span::styled(mark, gutter),
-            Span::styled(columns, text),
-        ],
-        width,
-        theme.ascii,
-    )
-}
-
 /// The detail column of the selected inbox item.
 fn inbox_detail(state: &State, item: &InboxItem, width: usize, ascii: bool) -> Vec<Line<'static>> {
     let word = item_word(state, item);
@@ -463,81 +386,6 @@ fn inbox_detail(state: &State, item: &InboxItem, width: usize, ascii: bool) -> V
     };
     lines.push(Line::from(clip(hint, width, ascii)));
     lines
-}
-
-/// The start a routine draws, its summary first, then its expression, then its kind.
-fn routine_start(routine: &Routine) -> String {
-    let Some(start) = routine.starts.first() else {
-        return "-".to_string();
-    };
-    let text = start
-        .summary
-        .as_deref()
-        .or(start.expression.as_deref())
-        .unwrap_or(start.kind.as_str());
-    printable(text)
-}
-
-/// The second line of a routine: when it starts, what it does and when it is done.
-fn routine_sentence(routine: &Routine) -> String {
-    let mut line = format!(
-        "    starts  {} \u{b7} does {}",
-        routine_start(routine),
-        printable(&routine.does)
-    );
-    if let Some(until) = routine.until.as_deref() {
-        line.push_str(&format!(" \u{b7} until \"{}\"", printable(until)));
-    }
-    line
-}
-
-/// The third line of a routine: its switch, its failure streak, its next fire and its last run.
-fn routine_state_line(routine: &Routine) -> String {
-    let next = routine
-        .next_fire_at
-        .as_deref()
-        .map_or_else(|| "-".to_string(), instant);
-    let last = routine
-        .last_run
-        .as_ref()
-        .map_or_else(|| "-".to_string(), |run| printable(&run.outcome));
-    format!(
-        "    state   {} \u{b7} streak {} \u{b7} next {next} \u{b7} last {last}",
-        printable(&routine.switch),
-        routine.failure_streak
-    )
-}
-
-/// One of a routine's four display lines, the first carrying the focus mark and the reverse video.
-fn routine_line(
-    theme: &Theme,
-    routine: &Routine,
-    offset: usize,
-    selected: Option<&BotId>,
-    width: usize,
-) -> Line<'static> {
-    let is_selected = selected == Some(&routine.bot_id);
-    match offset {
-        0 => {
-            let mut style = Style::default();
-            if is_selected {
-                // The reverse video marks the whole first line, so the row reads without colour.
-                style = style.add_modifier(Modifier::REVERSED);
-            }
-            let focus = if is_selected { theme.focus_mark() } else { " " };
-            clip_spans(
-                vec![Span::styled(
-                    format!("  {focus} {}", printable(&routine.bot_id.0)),
-                    style,
-                )],
-                width,
-                theme.ascii,
-            )
-        }
-        1 => Line::from(clip(&routine_sentence(routine), width, theme.ascii)),
-        2 => Line::from(clip(&routine_state_line(routine), width, theme.ascii)),
-        _ => Line::from(""),
-    }
 }
 
 /// The detail column of the selected routine.
@@ -692,107 +540,6 @@ fn item_id(text: &str) -> Option<String> {
 fn redacted_name(text: &str) -> Option<String> {
     let rest = text.split_once("[redacted: ")?.1;
     Some(rest.split_once(']')?.0.to_string())
-}
-
-/// One picker row: the focus mark and the bot id when it is the highlighted bot, two spaces and
-/// the id otherwise.
-fn chat_picker_row(theme: &Theme, bot: &BotId, marked: bool, width: usize) -> Line<'static> {
-    let name = printable(&bot.0);
-    if marked {
-        // The reverse video marks the selected row, so the picker reads without colour.
-        return clip_spans(
-            vec![Span::styled(
-                format!("{} {name}", theme.focus_mark()),
-                Style::default().add_modifier(Modifier::REVERSED),
-            )],
-            width,
-            theme.ascii,
-        );
-    }
-    Line::from(clip(&format!("  {name}"), width, theme.ascii))
-}
-
-/// One conversation row of the picker: the name indented under its bot, with the focus mark and
-/// the reverse video a marked bot row uses when the row is the highlighted one.
-fn chat_picker_conversation_row(
-    theme: &Theme,
-    conversation: &str,
-    marked: bool,
-    width: usize,
-) -> Line<'static> {
-    let name = printable(conversation);
-    if marked {
-        // The same mark and reverse video as a bot row, so a row reads the same whichever kind it is.
-        return clip_spans(
-            vec![Span::styled(
-                format!("  {} {name}", theme.focus_mark()),
-                Style::default().add_modifier(Modifier::REVERSED),
-            )],
-            width,
-            theme.ascii,
-        );
-    }
-    Line::from(clip(&format!("    {name}"), width, theme.ascii))
-}
-
-/// One row of the picker, drawn as its kind and marked when it is the highlighted row.
-fn chat_picker_line(theme: &Theme, row: &PickerRow, marked: bool, width: usize) -> Line<'static> {
-    match row {
-        PickerRow::Bot(bot) => chat_picker_row(theme, bot, marked, width),
-        PickerRow::Conversation(_, conversation) => {
-            chat_picker_conversation_row(theme, conversation, marked, width)
-        }
-    }
-}
-
-/// The row a body of one row gives the picker: the highlighted row, so the conversation Enter picks
-/// is the conversation on screen.
-fn chat_picker_row_title(state: &State, theme: &Theme, width: usize) -> Line<'static> {
-    let rows = picker_rows(state);
-    let Some(first) = rows.first() else {
-        return Line::from(clip(CHAT_NO_BOTS, width, theme.ascii));
-    };
-    let row = picker_highlighted_row(state)
-        .filter(|highlighted| rows.contains(highlighted))
-        .unwrap_or_else(|| first.clone());
-    chat_picker_line(theme, &row, true, width)
-}
-
-/// The picker's rows and the note under them, with the highlighted row marked.
-///
-/// Only the window that holds the highlighted row is built, so a list longer than the body keeps
-/// the highlight on screen and costs the same as a short one.
-fn chat_picker_lines(
-    state: &State,
-    theme: &Theme,
-    width: usize,
-    list_rows: usize,
-) -> Vec<Line<'static>> {
-    let ascii = theme.ascii;
-    let rows = picker_rows(state);
-    if rows.is_empty() {
-        return vec![Line::from(clip(CHAT_NO_BOTS, width, ascii))];
-    }
-    // The blank row and the note take two rows, so a body that short draws the rows alone.
-    let (visible, note) = if list_rows >= 3 {
-        (list_rows - 2, true)
-    } else {
-        (list_rows, false)
-    };
-    let selected = picker_highlighted_row(state)
-        .and_then(|highlighted| rows.iter().position(|row| row == &highlighted))
-        .unwrap_or(0);
-    let start = window_start(selected, 0, visible);
-    let end = start.saturating_add(visible).min(rows.len());
-    let mut lines: Vec<Line<'static>> = Vec::new();
-    for (position, row) in rows.iter().enumerate().take(end).skip(start) {
-        lines.push(chat_picker_line(theme, row, position == selected, width));
-    }
-    if note {
-        lines.push(Line::from(""));
-        lines.push(Line::from(clip(PICKER_NOTE, width, ascii)));
-    }
-    lines
 }
 
 /// The label line of one message: who wrote it, to which bot and when.
