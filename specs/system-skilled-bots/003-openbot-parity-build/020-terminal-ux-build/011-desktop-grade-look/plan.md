@@ -84,7 +84,23 @@ N/A. This child is new research, design and build work, not a fix, and the build
 
 Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state.
 
-Setup scaffolds this child, amends the 020 parent and the epic row 20, and runs the research (stage 1). Implementation writes the synthesis (stage 2), the design to the operator's approval (stage 3) and the build after 020.010 cut 2 (stage 4). Verification runs the strict validation, the epic goal counts and the crate gate.
+Setup scaffolds this child, amends the 020 parent and the epic row 20, and runs the research (stage 1). Implementation writes the synthesis and fixes its review (stage 2), the design to the operator's approval (stage 3) and the build after 020.010 cut 2 (stage 4). Verification runs the strict validation, the epic goal counts and the crate gate.
+
+### Stage 4 build order
+
+The build rows are the table of `spec.md` section 3, the one copy. They land one per commit, in this order:
+
+1. DL-01, the surface pairs and the surface-scoped look. Every later fill row needs it.
+2. DL-02, the background query, so the pairs have a polarity before anything draws on them.
+3. DL-03, synchronized output, which changes no cell.
+4. DL-04 and DL-05, the chrome top bar, then its tab cut-out.
+5. DL-06 and DL-07, the raised panels, then the raised detail.
+6. DL-08, the selection band, then DL-09 the chips and DL-10 the filled ask.
+7. DL-11, links.
+8. DL-12, `--theme`, which waits for TX-17 of 020.005 if it has not merged.
+9. DL-13, the docs, in PD-1's owner order, then DL-14, the after shots.
+
+Each code row runs its own `ct dl_NN_` test and the crate suite through `suite-lock.sh` before its commit.
 <!-- /ANCHOR:phases -->
 
 ---

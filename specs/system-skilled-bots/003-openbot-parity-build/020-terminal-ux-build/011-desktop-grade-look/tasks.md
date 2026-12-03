@@ -73,10 +73,10 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 ## Phase 2: Implementation
 
 - [x] T006 Write the ranked synthesis through Fable 5.2 medium, dispatched by the coordinator (`$F/research/research.md`). Verify: `rg -c '^\| DG-[0-9]{2} \|' $F/research/research.md` prints at least `1`. Observed: it prints `15`, the ranked rows DG-01 to DG-24 less the nine merged or dropped ids.
-- [ ] T007 Peer-review the synthesis through Opus medium and answer each finding (`$F/research/review.md`). Verify: `rg -c '\| (P0|P1) \|.*\| open \|' $F/research/review.md` prints nothing.
-- [ ] T008 Write the visual spec, mockups and VR-style build rows (`$F/design/visual-spec.md`). Verify: `rg -c '^\| VR-[0-9]{2} \|' $F/design/visual-spec.md` prints at least `1`.
+- [x] T007 Peer-review the synthesis through Opus medium and answer each finding (`$F/research/review.md`). Verify: `rg -c '\| (P0|P1) \|.*\| open \|' $F/research/review.md` prints nothing. Observed: it prints nothing, and the nine rows read `fixed`.
+- [x] T008 Write the visual spec, the 12 mockups and the DL build rows (`$F/design/visual-spec.md`, `$F/design/mockups/`, `$F/spec.md`). The build rows sit in `spec.md`, the one copy, as 009's VR rows do, so the check reads `spec.md`. Verify: `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `14`, and `/usr/bin/python3 $F/design/mockups/build.py --check` prints `checked=12 stale=0`. Observed: `14` and `checked=12 stale=0`.
 - [ ] T009 Record the operator's approval as a Q row and set the approval line (`$F/design/visual-spec.md`). Verify: `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] T010 Build each approved row in its own commit with its test, after 020.010 cut 2 has merged (`.skilled/crates/bots-tui/src/`). Verify: each row's `ct <test prefix>` prints at least `1` passed and `0` failed.
+- [ ] T010 Build DL-01 to DL-14 in order, each approved row in its own commit with its test, after 020.010 cut 2 has merged (`.skilled/crates/bots-tui/src/`). Verify: each row's Verify cell in `spec.md` section 3 prints what it names.
 <!-- /ANCHOR:phase-2 -->
 
 ---

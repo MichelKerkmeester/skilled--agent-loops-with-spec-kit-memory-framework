@@ -47,18 +47,18 @@
       "decision-record.md",
       "implementation-summary.md",
       "research/research.md",
+      "research/review.md",
+      "design/visual-spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/review.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/visual-spec.md",
       ".skilled/crates/bots-tui/README.md",
+      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       "research/frontier-seed.json",
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/goal.md",
       "research/deep-research-config.json",
-      ".skilled/crates/bots-tui/src/style/sheet.rs",
-      ".skilled/crates/bots-tui/src/components/header.rs",
-      ".skilled/crates/bots-tui/src/layout/frame.rs",
-      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research/research/research.md",
-      "research/lineages/pi/research.md"
+      "design/mockups/build.py",
+      ".skilled/crates/bots-tui/src/style/sheet.rs"
     ],
     "entities": [
       {
@@ -110,9 +110,27 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "research/review.md",
+        "source": "derived"
+      },
+      {
+        "name": "visual-spec.md",
+        "kind": "doc",
+        "path": "design/visual-spec.md",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "terminal-screen.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
         "source": "derived"
       },
       {
@@ -128,27 +146,15 @@
         "source": "derived"
       },
       {
+        "name": "build.py",
+        "kind": "file",
+        "path": "design/mockups/build.py",
+        "source": "derived"
+      },
+      {
         "name": "sheet.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/style/sheet.rs",
-        "source": "derived"
-      },
-      {
-        "name": "header.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/components/header.rs",
-        "source": "derived"
-      },
-      {
-        "name": "frame.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/layout/frame.rs",
-        "source": "derived"
-      },
-      {
-        "name": "visual-spec.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
         "source": "derived"
       },
       {
@@ -198,17 +204,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Overview The",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The terminal app draws its screens as plain text regions: a header line, lists, a composer and a footer, with a small truecolor palette and no window chrome, cards, elevation, mouse or rich terminal protocol",
     "created_at": "2026-12-03T19:45:16Z",
-    "last_save_at": "2026-12-03T22:24:05.681Z",
+    "last_save_at": "2026-12-03T22:46:12.193Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,15 +221,15 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:291a6796d15b6f7c4b5cc9f675ee8bc1a21531035b7c081a74c401cd6e328b0f",
+    "source_fingerprint": "sha256:01dcc94fa298c35af1f8530a965a7eabbefe66b35557f652949abee14dab4522",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4a24c07fd2b1850353f804b755e4d3297c130b5bceac187e631bbec92372fcb7",
-      "plan.md": "9e7916a56002daf968ce94c8e27d304bc384de31d8fb49cb67a3fea678d5f8e8",
-      "tasks.md": "ed95a51b662dca462211ca26546e4e1615c564b2f99cc4b4dd42dc4b6fbde923",
-      "decision-record.md": "19fa586afbcf6963447e2c30f985d7003ca430bede917bfa4fc7a329e4a4cd12",
-      "implementation-summary.md": "b2e6d13e3c61b7f606d707adb2e45aa53063f4df3181c7ab243476e71b70a530",
-      "research/research.md": "40e7795181b3c56b1b2a4b2563deffb60de25be9ac9d0021e966e29539510ee7"
+      "spec.md": "624f16439865f21829f355bf1c6a2da72ef429082d2eb60bd52a96e73c1aa2e3",
+      "plan.md": "ec51eb2caed4f87bd681c77246151ba21be7fd5e2f88abd62b3e1665ee5d3c47",
+      "tasks.md": "cd7e47aea1fe27b8533788137d924d4870452cc67c1a27a018ee78138eb93c10",
+      "decision-record.md": "017a869c756270810d300f834d6bb023c0a77d81fc0bc2a21d7ac0a9a2e3bc22",
+      "implementation-summary.md": "61cb8e6b4c81e635f265f503f11642cc42de786ee7e82928e236afd1fe3dc8f7",
+      "research/research.md": "ddc75e8780f664a7a18b0a793c80077eb7a68d710ced2684b3ec85aefbe1afb7"
     },
     "last_active_at": null
   }

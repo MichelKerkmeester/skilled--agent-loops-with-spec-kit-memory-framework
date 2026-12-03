@@ -36,7 +36,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 011-desktop-grade-look |
-| **Completed** | Not yet. Stage 1 handed off on 2026-12-03 |
+| **Completed** | Not yet. Stage 1 handed off on 2026-12-03, stages 2 and 3 on 2026-12-04, awaiting the operator's design approval |
 | **Level** | 3 |
 <!-- /ANCHOR:metadata -->
 
@@ -45,7 +45,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Stage 1 only. The child exists, the 020 parent and the epic's row 20 name it, and the research run has gathered cited opportunities for a desktop-grade look. Nothing in the crate has changed.
+Stages 1 to 3. The child exists, the 020 parent and the epic's row 20 name it, the research run gathered cited opportunities, the synthesis ranked them and was fixed after its peer review, and the design turns them into values, rules, 12 mockups and 14 build rows. Nothing in the crate has changed.
 
 ### Desktop-grade look for the terminal app
 
@@ -59,6 +59,12 @@ You get a research base for making the terminal app read like a dedicated deskto
 | `research/` | Created | The research topic, matrix, frontier seed, root config and the `pi` lineage's state |
 | `../spec.md` | Modified | Phase map row 11, PD-1's crate order and eleven children |
 | `../../spec.md` | Modified | Row 20's Focus names 011 and eleven children |
+| `research/research.md` | Modified | The nine peer review findings fixed |
+| `research/review.md` | Created | One row per finding with its fix and status |
+| `design/visual-spec.md` | Created | The design: surface pairs, the scoped look, the background query, sync output, chrome, fills, selection, chips and links |
+| `design/mockups/` | Created | `frames.md`, `build.py`, the renderer copy and the frames D01 to D12 |
+| `decision-record.md` | Modified | ADR-002 to ADR-009 under Q110 |
+| `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md` | Modified | The DL build rows, the stage 4 order and the stage 4 acceptance rows |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -76,6 +82,8 @@ You get a research base for making the terminal app read like a dedicated deskto
 
 | Decision | Why |
 |----------|-----|
+| The seven open questions settled under the overnight order Q110 (ADR-002 to ADR-008) | The coordinator's rulings, each the recommendation of the synthesis and its review, saved for the operator at 07:00 |
+| Frames laid over 009's built bodies by a script (ADR-009) | No word or glyph can drift from 009, so the mockups show only the fills |
 | One `pi` lineage through `--only-lineage` (ADR-001) | It keeps 019.001's lineage layout the coordinator asked for, and this stage stops before the synthesis Fable writes |
 | Six seed nodes over our crate, Warp, two halves of the context repos, the online survey and the protocols | Each context repo sits in exactly one node, and every topic the order names has a node |
 <!-- /ANCHOR:decisions -->
@@ -90,6 +98,9 @@ You get a research base for making the terminal app read like a dedicated deskto
 | Research run | `ls research/lineages/pi/iterations/iteration-*.md \| wc -l` printed `12`; the runner exited 0 with `succeeded`, and `findings-registry.json` reads `COMPLETE` with 117 key findings |
 | Strict validation of this child and the 020 parent | `validate.sh --strict --quiet` printed `RESULT: PASSED` for each at the handoff commit |
 | Epic goal counts | The counts command of the epic goal printed `20`, `20`, `20` and `19` |
+| Synthesis review | `rg -c '\| (P0\|P1) \|.*\| open \|' research/review.md` printed nothing, and the nine rows read `fixed` |
+| Mockups | `/usr/bin/python3 design/mockups/build.py --check` printed `checked=12 stale=0` |
+| Build rows | `rg -c '^\| DL-[0-9]{2} \|' spec.md` printed `14` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -97,5 +108,6 @@ You get a research base for making the terminal app read like a dedicated deskto
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The frontier cannot grow past depth 1.** The six seed nodes fill the node cap of six at 12 iterations, so leaves record follow-up questions without new nodes. The synthesis reads them from the registry.
+1. **Nothing is rendered in a real window.** The contrast figures are computed, and macOS Terminal was not checked (ADR-007).
+2. **The frontier cannot grow past depth 1.** The six seed nodes fill the node cap of six at 12 iterations, so leaves record follow-up questions without new nodes. The synthesis reads them from the registry.
 <!-- /ANCHOR:limitations -->
