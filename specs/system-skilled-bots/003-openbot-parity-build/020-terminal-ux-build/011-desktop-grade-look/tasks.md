@@ -72,7 +72,7 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 <!-- ANCHOR:phase-2 -->
 ## Phase 2: Implementation
 
-- [ ] T006 Write the ranked synthesis through Fable 5.2 medium, dispatched by the coordinator (`$F/research/research.md`). Verify: `rg -c '^\| DG-[0-9]{2} \|' $F/research/research.md` prints at least `1`.
+- [x] T006 Write the ranked synthesis through Fable 5.2 medium, dispatched by the coordinator (`$F/research/research.md`). Verify: `rg -c '^\| DG-[0-9]{2} \|' $F/research/research.md` prints at least `1`. Observed: it prints `15`, the ranked rows DG-01 to DG-24 less the nine merged or dropped ids.
 - [ ] T007 Peer-review the synthesis through Opus medium and answer each finding (`$F/research/review.md`). Verify: `rg -c '\| (P0|P1) \|.*\| open \|' $F/research/review.md` prints nothing.
 - [ ] T008 Write the visual spec, mockups and VR-style build rows (`$F/design/visual-spec.md`). Verify: `rg -c '^\| VR-[0-9]{2} \|' $F/design/visual-spec.md` prints at least `1`.
 - [ ] T009 Record the operator's approval as a Q row and set the approval line (`$F/design/visual-spec.md`). Verify: `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
