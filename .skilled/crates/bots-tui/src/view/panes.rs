@@ -16,6 +16,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
+use crate::layout::pane::geometry;
 use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
@@ -23,7 +24,7 @@ use crate::state::{
     first_run, picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine,
     ChatMode, EpochMs, Outcome, PaneState, PickerRow, State, Tab,
 };
-use crate::style::metrics::{DETAIL_BAND, DETAIL_WIDTH, ROUTINE_LINES, WIDE};
+use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
 use crate::text::age::{age, clock, instant};
 use crate::text::{clip, count, pad, printable, tail};
 use crate::theme::{marker, state_color, Theme};
@@ -136,20 +137,6 @@ struct Composer {
     bottom: Option<Line<'static>>,
 }
 
-/// Where one pane's title, list window and detail column sit inside the body band.
-struct Geometry {
-    /// The rectangle the list lines draw into.
-    list: Rect,
-    /// The column the vertical rule draws in, present only when the body is wide.
-    rule: Option<u16>,
-    /// The rectangle the detail lines draw into, present only when the body is wide.
-    detail: Option<Rect>,
-    /// How many list lines fit below the title and its blank row.
-    visible: usize,
-    /// The display width the list lines are cut to.
-    width: usize,
-}
-
 // ───────────────────────────────────────────────────────────────────
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
@@ -202,44 +189,6 @@ fn clip_spans(spans: Vec<Span<'static>>, width: usize, ascii: bool) -> Line<'sta
 /// One detail line: a fixed key, then the sanitized value.
 fn field(key: &str, value: &str) -> String {
     format!("{key:<9} {}", printable(value))
-}
-
-/// Splits the body band into the title row, the list window and the detail column.
-fn geometry(area: Rect) -> Geometry {
-    let wide = area.width >= WIDE;
-    let list_width = if wide {
-        area.width.saturating_sub(DETAIL_BAND)
-    } else {
-        area.width
-    };
-    let list = Rect::new(
-        area.x,
-        area.y.saturating_add(2),
-        list_width,
-        area.height.saturating_sub(2),
-    );
-    let (rule, detail) = if wide {
-        let column = area.x.saturating_add(list_width);
-        let width = area.width.saturating_sub(list_width).saturating_sub(1);
-        (
-            Some(column),
-            Some(Rect::new(
-                column.saturating_add(1),
-                area.y,
-                width,
-                area.height,
-            )),
-        )
-    } else {
-        (None, None)
-    };
-    Geometry {
-        list,
-        rule,
-        detail,
-        visible: usize::from(area.height.saturating_sub(2)),
-        width: usize::from(list_width),
-    }
 }
 
 /// Draws one pane body and returns the number of list lines it built.

@@ -15,6 +15,8 @@ pub mod data;
 pub mod event;
 /// The key table.
 pub mod keys;
+/// Where things go on the screen.
+pub mod layout;
 /// The payload model.
 pub mod model;
 /// The screen state.

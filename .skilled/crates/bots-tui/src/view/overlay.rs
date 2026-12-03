@@ -15,6 +15,7 @@ use ratatui::widgets::{Block, Clear, Padding, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
+use crate::layout::frame::bands;
 use crate::model::{parse_utc, InboxItem, ItemState};
 use crate::state::{wrap, Overlay, Phase, State};
 use crate::style::metrics::{
@@ -130,7 +131,7 @@ pub fn answer_value(buffer: &str, caret: usize, width: usize) -> (String, usize)
 
 /// The panel's inner width and its view height for the state's current terminal size.
 pub fn view_size(state: &State) -> (usize, usize) {
-    let body = crate::view::bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
+    let body = bands(Rect::new(0, 0, state.size.cols, state.size.rows)).body;
     let rect = overlay_rect(body);
     (
         usize::from(rect.width.saturating_sub(2 + 2 * PANEL_PADDING)),
@@ -625,7 +626,7 @@ mod tests {
         );
         assert_eq!(drawn[22].trim(), "Esc close");
 
-        let rect = overlay_rect(crate::view::bands(Rect::new(0, 0, 80, 24)).body);
+        let rect = overlay_rect(bands(Rect::new(0, 0, 80, 24)).body);
         let dim = Theme::new(&Options::default()).colors().dim;
         for y in (rect.y + 1)..=(rect.y + rect.height - 2) {
             for x in (rect.x + 2)..=(rect.x + rect.width - 3) {
