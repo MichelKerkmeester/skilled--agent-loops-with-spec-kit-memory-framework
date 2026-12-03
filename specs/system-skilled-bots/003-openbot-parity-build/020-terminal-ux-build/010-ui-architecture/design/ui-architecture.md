@@ -418,7 +418,7 @@ pub const SHEET: Sheet = Sheet {
 6. `Inks`, `Roles`, `Glyphs`, `Borders` and `Spacing` are the closed lists. A missing or unknown entry does not compile.
 7. Components take `&Look`, which `theme.look()` returns. `look.role(|r| r.tab_active)` is a ratatui `Style`, `look.glyph(|g| g.focus_mark)` a `&'static str` and `look.spacing().bot_column` a number. There is no lookup by string and no enum of roles. Adding a role is its field in `Roles` and its line in the sheet.
 8. `Colors` and `Theme::colors()` stay, filled from the sheet's inks at the theme's tier, because four test lines read them (`T/render_keys.rs:616`, `741`, `750`, `T/chat.rs:341`) and 005's PD-5 and `VS:80` name the type.
-9. Words are not style. A sentence, a label and a key label stay where they are, and a glyph inside a sentence that `state`, `layout` or `keys` builds stays in that sentence. Two of those carry an ellipsis that the ASCII pass turns into one dot and not three: `sending…` of the answer panel's status line (`S/view/overlay.rs:74`) and `Type an answer…` (`S/state.rs:2940`). They stay as they are, so ASCII draws the same cells.
+9. Words are not style. A sentence, a label and a key label stay where they are, and a glyph inside a sentence that `state`, `layout` or `keys` builds stays in that sentence. Two of those carry an ellipsis that the ASCII pass turns into one dot and not three: `sending…` of the answer panel's status line (`S/view/overlay.rs:74`) and `Type an answer…` (`S/state.rs:2940`). They stay as they are, so ASCII draws the same cells. The status line's `·` and `…` stay because `status_text` (`S/view/overlay.rs:70`) moves to `layout/overlay.rs` at C1-09 with the panel's other sentences and not into component 26, which only draws the line it returns. So `components_hold_no_look` never reads them and needs no exemption.
 
 Tests, each named for what it catches:
 
@@ -486,7 +486,7 @@ The indent is not a key. Its two columns stand at the start of 40 strings in `S/
 | 23 | `status_line.rs` | `view/footer.rs` `status_text` 112, `rerun_of` 130, `status_row` 143, `status_color` 164, `draw_status` 202 | state, width | working count, failure, failure with re-run, notice, exit hint, exit hint with a draft, blank (7) | status, status_failed |
 | 24 | `footer_keys.rs` | `view/footer.rs` `label_rows` 34, `labels` 57, `drawn_width` 65, `key_line` 76, `row` 176, `draw` 186 | state, width | list, inbox, chat, typing, answer panel, palette, help, shortened (8) | footer, separator |
 | 25 | `panel.rs` | **extract**: the three `Block::bordered()` of `view/mod.rs:386`, `479` and `view/overlay.rs:349` | title, hidden rows above and below | plain, above, below, both (4) | panel, borders.panel, arrow_up, arrow_down |
-| 26 | `overlay_panel.rs` | `view/overlay.rs` `MARK` 31, `status_text` 70, `mark_line` 293, `draw` 320 | overlay, layout | decision, choice, typing, sending, refused, gone, grant, grant confirm, re-run, scrolled (10) | panel, panel_sending, panel_refused, overlay_mark |
+| 26 | `overlay_panel.rs` | `view/overlay.rs` `MARK` 31, `mark_line` 293, `draw` 320. It draws the line of `layout::overlay::status_text` and does not own it | overlay, layout | decision, choice, typing, sending, refused, gone, grant, grant confirm, re-run, scrolled (10) | panel, panel_sending, panel_refused, overlay_mark |
 | 27 | `palette_panel.rs` | `view/mod.rs` `draw_palette` 368 | state | all, filtered, no match, none armed, scrolled (5) | panel, row_selected, focus_mark, palette_name |
 | 28 | `palette_confirm.rs` | `view/mod.rs` `draw_confirm_line` 455. It calls `layout::palette::confirm_text` and does not own it | verb, bot | in the palette, compact (2) | panel |
 | 29 | `help_panel.rs` | `view/mod.rs` `draw_help` 468 | state | whole, scrolled (2) | panel, arrow_up, arrow_down |
@@ -591,7 +591,7 @@ Cut 1 maps every item of `S/view/` and `S/theme.rs`. Section 7 holds the compone
 | `view/mod.rs` `ConfirmFit` 67, `palette_rect` 122, `palette_inner` 129 (as arithmetic, with a test that it equals `Block::inner` for every size from 0x0 to 120x40), `palette_window` 136, `window_start` 142, `confirm_text` 156, `confirm_view` 170, `confirm_fit` 179, `palette_confirm_shown` 203 | `layout/palette.rs`. `confirm_text` stays with `confirm_fit`, because `confirm_fit` measures it (`view/mod.rs:188`, `194`) and that decides whether a key sends (`state.rs:2156`) |
 | `view/mod.rs` `draw` 214, `draw_shell` 234, `ascii_pass` 343 | `screens/mod.rs` |
 | `view/overlay.rs` `LABEL_WIDTH` 28 | `style/metrics.rs` as `PROMPT_LABEL` |
-| `view/overlay.rs` `ListLayout` 38 (gains `mark: Option<usize>`), `field` 54, `overlay_rect` 59, `grant_confirm_text` 85, `answer_value` 107, `view_size` 164, `layout` 174, `content` 195, `content_rows` 208, `gone_options` 280, `head` 301 | `layout/overlay.rs`. `content_rows` calls `head` (`view/overlay.rs:215`) and `gone_options` (`:221`), so both stay with it. `layout` and `content` compute the marked line and no longer write the mark |
+| `view/overlay.rs` `ListLayout` 38 (gains `mark: Option<usize>`), `field` 54, `overlay_rect` 59, `status_text` 70, `grant_confirm_text` 85, `answer_value` 107, `view_size` 164, `layout` 174, `content` 195, `content_rows` 208, `gone_options` 280, `head` 301 | `layout/overlay.rs`. `content_rows` calls `head` (`view/overlay.rs:215`) and `gone_options` (`:221`), so both stay with it. `layout` and `content` compute the marked line and no longer write the mark |
 | `view/overlay.rs` `head_within` 131, `tail_within` 146 | `text/mod.rs` |
 | `view/panes.rs` `WIDE` 36, `DETAIL_BAND` 39, `DETAIL_WIDTH` 42, `ROUTINE_LINES` 48 | `style/metrics.rs` |
 | `view/panes.rs` `Pane` 119 | `components/pane_frame.rs`, its two fields `pub`, because components 6, 18 and 19 take `&Pane` (`panes.rs:460`, `428`, `441`) and a component imports no screen |
@@ -628,7 +628,7 @@ Cut 2:
 
 ## 12. MIGRATION
 
-One brief, one change, one worker in the crate at a time. `CG` is the guard every step runs, in this order, from the repository root: `cargo fmt --check --manifest-path $CR/Cargo.toml`, `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings`, `cargo test --locked --manifest-path $CR/Cargo.toml --lib --test golden --test architecture --test panes --test chat --test render_keys --test answer_flow --test cli_client`. At the end of each group the whole suite runs through `suite-lock.sh`. A step that breaks `CG` is fixed or reverted before the next. `B1`, `E1` and `B2` are the shas `tasks.md` reads from `implementation-summary.md`: the base of cut 1 (T009), its end (C1-32) and the base of cut 2 (C2-01). Every proof against a base reads that cut's base and that cut's end.
+One brief, one change, one worker in the crate at a time. `CG` is the guard every step runs, in this order, from the repository root: `cargo fmt --check --manifest-path $CR/Cargo.toml`, `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings`, `cargo test --locked --manifest-path $CR/Cargo.toml --lib --test golden --test architecture --test panes --test chat --test render_keys --test answer_flow --test cli_client`. At the end of each group the whole suite runs through `suite-lock.sh`. A step that breaks `CG` is fixed or reverted before the next. `BASE1`, `END1` and `BASE2` are the shas `tasks.md` reads from `implementation-summary.md`: the base of cut 1 (T009), its end (C1-32) and the base of cut 2 (C2-01). Every proof against a base reads that cut's base and that cut's end.
 
 A **move** step cuts by line range with a script and never retypes a body, so a worker's brief stays short whatever the number of lines. An **extract** step cuts a part out of a larger body or changes a signature, and the golden proves it. No step renames an item. Every step leaves a `pub use` at each old path a test names (`view::draw`, `view::bands`, `view::TOO_SMALL`, `view::panes::draw`, `view::footer::key_line`, `view::footer::labels`, `view::header`, `theme::Theme` in cut 1, and the `state::` paths of 13.2 in cut 2), so no test goes red between steps. The close step of each cut moves the tests to the new paths and removes the re-exports.
 
@@ -647,7 +647,7 @@ A **move** step cuts by line range with a script and never retypes a body, so a 
 | **C. Measurement out of view** | | | |
 | C1-07 | `open_count`, `bot_count`, `working_count`, `first_run` | the counts block at the end of `S/state.rs` | CG |
 | C1-08 | `Bands`, `bands`, `body_rect`, then `Geometry`, `geometry` | `S/layout/frame.rs`, `S/layout/pane.rs` | CG |
-| C1-09 | The answer panel's layout (section 11). `ListLayout` gains `mark` and the panel draws it (**extract**) | `S/layout/overlay.rs` | CG, the golden's scrolled answer panel states pass |
+| C1-09 | The answer panel's layout and its status line (section 11). `ListLayout` gains `mark` and the panel draws it (**extract**) | `S/layout/overlay.rs` | CG, the golden's scrolled answer panel states pass |
 | C1-10 | The palette's rectangle, window and confirm fit, `confirm_text` with them. `palette_inner` is arithmetic on `PANEL_PADDING` with its test (**extract**) | `S/layout/palette.rs` | CG, `rg -n 'crate::view' $S/state.rs` prints nothing |
 | **D. Components and screens** | | | |
 | C1-11 | `clip_spans` and the list, `header`, `tab_bar`, `too_small`, then `rule` (**extract**) | `S/components/` | CG |
@@ -674,7 +674,7 @@ A **move** step cuts by line range with a script and never retypes a body, so a 
 | **G. Close of cut 1** | | | |
 | C1-30 | Tests import the new paths, the `view` and `theme` re-exports go, both cut-1 debt lists are empty | `T/*.rs`, `S/lib.rs` | CG, `rg -n 'crate::(view\|theme)\b\|bots_tui::(view\|theme)\b' $S $T` prints nothing |
 | C1-31 | A code README for each new folder, the styling guide among them, the crate and `src` READMEs, and every live document that names `src/view/` or `src/theme.rs`. The durable directory manifest is written again by its own script | `S/*/README.md`, `CR/README.md`, `S/README.md`, `T/README.md`, the skill's references, catalog and playbook, `ARCHITECTURE.md`, `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | `rg -n 'src/(view/\|theme\.rs)' $CR/README.md $CR/src $CR/tests $SK --glob '!*.png'` prints nothing, `test_readme_manifest.py` prints no `FAILURES` |
-| C1-32 | Whole gate, the 87 shots of `$B1` and of this head compared, `End of cut 1: <sha>` and the summary of cut 1 | `implementation-summary.md`, `scratch/capture/` | every cut-1 acceptance row's command |
+| C1-32 | Whole gate, the 87 shots of `$BASE1` and of this head compared, `End of cut 1: <sha>` and the summary of cut 1 | `implementation-summary.md`, `scratch/capture/` | every cut-1 acceptance row's command |
 
 ### 12.2 Cut 2: 31 steps
 
@@ -716,7 +716,7 @@ A **move** step cuts by line range with a script and never retypes a body, so a 
 | **M. Close of cut 2** | | | |
 | C2-29 | Tests import the new paths, every temporary re-export and every debt line goes | `T/*.rs`, `S/lib.rs`, `S/state/mod.rs` | CG, `rg -n 'pub use crate::' $S` prints nothing, both debt lists are empty |
 | C2-30 | The READMEs of the new folders and every live document that names `src/state.rs`, `src/keys.rs` or `src/cli.rs`, among them `ARCHITECTURE.md` lines 130, 131, 159, 663 and 667 to 684, 735 and 839 at the base. The manifest again | the same set as C1-31 | the scan of T019 prints nothing, playbook 58/0, `test_readme_manifest.py` prints no `FAILURES` |
-| C2-31 | Whole gate, the 87 shots of `$B2` and of this head compared, and the summary | `implementation-summary.md`, `scratch/capture/` | every acceptance row's command |
+| C2-31 | Whole gate, the 87 shots of `$BASE2` and of this head compared, and the summary | `implementation-summary.md`, `scratch/capture/` | every acceptance row's command |
 
 ### 12.3 The place of each cut in the crate order
 
@@ -953,7 +953,7 @@ A Measured Behavior line among them records what was true when its spec was writ
 
 ---
 
-## 20. ANSWERS TO THE TWO REVIEWS OF 2026-12-03
+## 20. ANSWERS TO THE THREE REVIEWS OF 2026-12-03
 
 Each finding was checked against the source before it was answered.
 
@@ -982,7 +982,7 @@ Each finding was checked against the source before it was answered.
 | Finding | Held | Answer |
 |---------|------|--------|
 | N1 `Pane` lands in `screens/` | Yes: `panes.rs:428`, `441`, `460` take `&Pane` | `Pane` goes to `components/pane_frame.rs`, and each pane constant to the one screen that names it (section 11) |
-| N2 one build base for two cuts | Yes: T009, AC-012 to AC-014, REQ-013 and T020 | A base per cut, `B1` at T009 and `B2` at C2-01, and the end of cut 1, `E1`, at C1-32. Each proof reads that cut's base and that cut's end (9, 12, `tasks.md`, `acceptance-criteria.md`, `spec.md`) |
+| N2 one build base for two cuts | Yes: T009, AC-012 to AC-014, REQ-013 and T020 | A base per cut, `BASE1` at T009 and `BASE2` at C2-01, and the end of cut 1, `END1`, at C1-32. Each proof reads that cut's base and that cut's end (9, 12, `tasks.md`, `acceptance-criteria.md`, `spec.md`) |
 | N3 debt lines the cut-1 check cannot hold | Yes: `state.rs` is not checked in cut 1 | C1-05 and C1-10 check `state.rs` with `rg` for `crate::theme` and `crate::view` (4, 12.1) |
 | N4 stale requirement range | Yes: REQ-017 at `spec.md:194` | REQ-006 to REQ-017 in `spec.md`, `plan.md` and `tasks.md` |
 | N5 four gallery tests against three | Yes: 8.1 names three | Three tests (C1-27, T015) |
@@ -991,6 +991,13 @@ Each finding was checked against the source before it was answered.
 | N8 two line cites off | Yes: `lib.rs:220`, `175`, `185` | Corrected in 5.2 and in the table above |
 | `ellipsis` half-applies | Yes: `panes.rs:176`, `208`, `430`, `1484` and `1893` each write their own | The sheet owns it. `clip` and `clip_spans` take it as an argument at C1-25, and `text/` reads no style (6.2 rule 5, 11, 12.1) |
 | Prototype measurements not verifiable | Yes: the prototypes were not kept | Marked as estimates in sections 1, 5.1, 8.2 and 9, measured again at C1-03, C1-22 and C1-28 |
+
+### The third review
+
+| Finding | Held | Answer |
+|---------|------|--------|
+| R1 `B1` and `B2` name a boundary and a sha | Yes: `spec.md:124-125` against `tasks.md:28` | The shas are `BASE1`, `END1` and `BASE2` in `tasks.md`, `acceptance-criteria.md` and section 12. `B1` and `B2` name only the boundaries |
+| Rule 9 keeps `sending…` while component 26 takes `status_text` | Yes: `S/view/overlay.rs:72` and `:74` hold `\u{b7}` and `\u{2026}`, which `components_hold_no_look` bars | `status_text` goes to `layout/overlay.rs` at C1-09 and component 26 draws its line. Reading the glyphs from the sheet would change ASCII bytes, because the ASCII pass draws `…` as `.` and the sheet's `ellipsis` stand-in is three dots (6.2 rule 9, 11, 12.1) |
 
 ---
 

@@ -82,6 +82,8 @@ Review r1: every finding was checked against the crate before it was answered (d
 
 Review r2: its eight findings, the `ellipsis` item and the unverified prototype measurements were checked against the crate before they were answered (design section 20). DeepSeek V4.1 Flash workers wrote the doc edits from the orchestrator's fix sheet, and the orchestrator verified each diff. The three prototype rows of design section 1 are now marked as estimates, because their scratch copies were not kept, and C1-03, C1-22 and C1-28 measure them again.
 
+Review r3: its one P2 and the rule 9 item were answered in design section 20. The commit shas became `BASE1`, `END1` and `BASE2` so they no longer share a name with boundaries B1 and B2. `status_text` moves to `layout/overlay.rs` and not into component 26, so the status line keeps its glyphs and no drawn byte changes.
+
 The downloaded web pages of the pi lineage (4.4 MB of third-party HTML under its `.work/web`) were moved to the session scratch folder and are not committed.
 <!-- /ANCHOR:how-delivered -->
 

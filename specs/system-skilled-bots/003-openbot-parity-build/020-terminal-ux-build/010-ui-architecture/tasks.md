@@ -25,7 +25,7 @@ contextType: "general"
 
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
-Every command runs from the repository root, with `C` as this folder, `V=.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh`, `CR=.skilled/crates/bots-tui`, `SK=.skilled/skills/system-skilled-bots`, `L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh` and `B1=$(sed -n 's/^Base of cut 1: //p' $C/implementation-summary.md)`, with `E1` and `B2` read the same way from the lines `End of cut 1: ` and `Base of cut 2: `. `CG`, `C1-` and `C2-` steps are design section 12.
+Every command runs from the repository root, with `C` as this folder, `V=.skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh`, `CR=.skilled/crates/bots-tui`, `SK=.skilled/skills/system-skilled-bots`, `L=/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh` and `BASE1=$(sed -n 's/^Base of cut 1: //p' $C/implementation-summary.md)`, with `END1` and `BASE2` read the same way from the lines `End of cut 1: ` and `Base of cut 2: `. `CG`, `C1-` and `C2-` steps are design section 12.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -68,7 +68,7 @@ Every command runs from the repository root, with `C` as this folder, `V=.skille
 
 - [x] T007 Run strict validation on this folder. Verify: `bash $V $C --strict` prints `RESULT: PASSED`.
 - [x] T008 Run the goal check. Verify: `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs $C` prints `RESULT: PASSED`.
-- [ ] T020 [B] Build review, one Fable 5.2 medium pass: read `git diff $B1..$E1` and `git diff $B2..HEAD` against REQ-006 to REQ-017, design sections 3, 4, 6, 7 and 12, the move map and the child-write bar, with the golden diff and the whole gate's output in hand. Write `$C/evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`, the last three cells being `fable`, `medium` and `pass` or `fail`. Verify: `rg -c '\| fable \| medium \| pass \|$' $C/evidence/review.md` prints at least `1` (REQ-016).
+- [ ] T020 [B] Build review, one Fable 5.2 medium pass: read `git diff $BASE1..$END1` and `git diff $BASE2..HEAD` against REQ-006 to REQ-017, design sections 3, 4, 6, 7 and 12, the move map and the child-write bar, with the golden diff and the whole gate's output in hand. Write `$C/evidence/review.md` with rows `| Commit | Finding | Regression test | Fails when reverted | Model | Effort | Verdict |`, the last three cells being `fable`, `medium` and `pass` or `fail`. Verify: `rg -c '\| fable \| medium \| pass \|$' $C/evidence/review.md` prints at least `1` (REQ-016).
 - [ ] T021 [B] One commit per finding with a test that fails when the fix is reverted. The same review re-reads each fix and adds its row. Verify: `rg -c '\| fail \|$' $C/evidence/review.md` prints nothing (REQ-016).
 - [ ] T022 [B] Final gates: `cargo fmt --check`, clippy with `-D warnings`, the whole suite through `$L`, the release build, the golden and the key dump diff, the 87 shots, the playbook check and strict. Mark the acceptance rows with what was read. Verify: `bash $V $C --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing (REQ-005, REQ-011 to REQ-014).
 <!-- /ANCHOR:phase-3 -->
