@@ -85,6 +85,7 @@ const LOOK_DEBT: &[&str] = &[
     "components/banner.rs: .fg(",
     "components/banner.rs: Style::default(",
     "components/banner.rs: \\u{",
+    "components/detail_block.rs: \\u{",
     "components/first_run.rs: \\u{",
     "components/footer_keys.rs: .fg(",
     "components/footer_keys.rs: Style::default(",

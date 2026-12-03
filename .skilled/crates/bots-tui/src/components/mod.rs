@@ -8,6 +8,8 @@
 pub mod activity_row;
 /// The row that counts the items waiting on an answer.
 pub mod banner;
+/// The detail column every pane draws for its selected row.
+pub mod detail_block;
 /// The empty pane lines, the filter miss note and the detail columns' own note.
 pub mod empty_state;
 /// The body a pane draws when its first read failed.

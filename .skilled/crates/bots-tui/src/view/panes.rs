@@ -15,7 +15,11 @@ use ratatui::text::{Line, Span};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::activity_row::{activity_row_line, state_word};
+use crate::components::activity_row::activity_row_line;
+use crate::components::clip_spans;
+use crate::components::detail_block::{
+    activity_detail, chat_detail, inbox_detail, routines_detail,
+};
 use crate::components::empty_state::{
     activity_empty_body, filter_miss_body, inbox_empty_body, routines_empty_body, CHAT_EMPTY_NOTE,
     CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS,
@@ -23,23 +27,22 @@ use crate::components::empty_state::{
 use crate::components::error_body::error_body;
 use crate::components::first_run::first_run_body;
 use crate::components::group_heading;
-use crate::components::inbox_row::{inbox_row_line, is_open, item_word};
+use crate::components::inbox_row::{inbox_row_line, is_open};
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{paint, Body, Composer, Pane};
 use crate::components::pane_title::{chat_title, filtered_title, stale_title};
 use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title};
-use crate::components::routine_row::{routine_line, routine_start};
+use crate::components::routine_row::routine_line;
 use crate::components::status_mark::{marker, state_color};
-use crate::components::{banner, clip_spans};
 use crate::layout::pane::geometry;
-use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
+use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, RunState};
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
     first_run, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode, PaneState, State, Tab,
 };
 use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
-use crate::text::age::{clock, instant};
+use crate::text::age::clock;
 use crate::text::{clip, count, printable, tail};
 use crate::theme::Theme;
 use crate::view::window_start;
@@ -75,11 +78,6 @@ const ROUTINES: Pane = Pane {
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
-
-/// One detail line: a fixed key, then the sanitized value.
-fn field(key: &str, value: &str) -> String {
-    format!("{key:<9} {}", printable(value))
-}
 
 /// Draws the active tab's pane into the body and returns the list lines it built.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usize {
@@ -238,27 +236,6 @@ fn find_row<'a>(groups: &[&'a ActivityGroup], selected: &ActivityKey) -> Option<
     None
 }
 
-/// The detail column of the selected activity row.
-fn activity_detail(row: &ActivityRow, width: usize, ascii: bool) -> Vec<Line<'static>> {
-    let word = state_word(row);
-    let at = instant(&row.at);
-    let actor = row.actor.as_deref().unwrap_or("-");
-    let run_id = row.run_id.as_deref().unwrap_or("-");
-    let fields = [
-        ("bot", row.bot_id.as_str()),
-        ("identity", row.identity.as_str()),
-        ("state", word.as_str()),
-        ("at", at.as_str()),
-        ("actor", actor),
-        ("runId", run_id),
-    ];
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
-    for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value), width, ascii)));
-    }
-    lines
-}
-
 /// The inbox item the selection names, when the payload still holds it.
 fn selected_item(state: &State) -> Option<&InboxItem> {
     let selected = state.inbox_view.selected.as_ref()?;
@@ -348,102 +325,6 @@ fn inbox_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body {
     }
 }
 
-/// The detail column of the selected inbox item.
-fn inbox_detail(state: &State, item: &InboxItem, width: usize, ascii: bool) -> Vec<Line<'static>> {
-    let word = item_word(state, item);
-    let kind = item.kind.as_deref().unwrap_or("decision");
-    let at = instant(&item.at);
-    let expires_at = instant(&item.expires_at);
-    let options = if item.options.is_empty() {
-        "none".to_string()
-    } else {
-        item.options.join(", ")
-    };
-    let fields = [
-        ("id", item.id.0.as_str()),
-        ("botId", item.bot_id.as_str()),
-        ("kind", kind),
-        ("state", word.as_str()),
-        ("at", at.as_str()),
-        ("expiresAt", expires_at.as_str()),
-        ("options", options.as_str()),
-    ];
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
-    for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value), width, ascii)));
-    }
-    // A grant line sits under the options, so the reader sees what the answer would grant.
-    if let Some(grant) = item.grants.as_ref() {
-        let value = format!("kind {} \u{b7} rung {}", grant.kind, grant.rung);
-        lines.push(Line::from(clip(&field("grant", &value), width, ascii)));
-    }
-    lines.push(Line::from(""));
-    // The hint says what Enter does, so a row that cannot be answered offers no answer key.
-    let hint = if is_open(state, item) {
-        "Enter opens the overlay."
-    } else {
-        "Enter shows it is no longer open."
-    };
-    lines.push(Line::from(clip(hint, width, ascii)));
-    lines
-}
-
-/// The detail column of the selected routine.
-fn routines_detail(routine: &Routine, width: usize, ascii: bool) -> Vec<Line<'static>> {
-    let start = routine_start(routine);
-    let until = routine.until.as_deref().unwrap_or("-");
-    let until_met_at = routine
-        .until_met_at
-        .as_deref()
-        .map_or_else(|| "-".to_string(), instant);
-    let streak = routine.failure_streak.to_string();
-    let next_fire = routine
-        .next_fire_at
-        .as_deref()
-        .map_or_else(|| "-".to_string(), instant);
-    let last_run = routine.last_run.as_ref().map_or_else(
-        || "-".to_string(),
-        |run| format!("{} {}", printable(&run.run_id), printable(&run.outcome)),
-    );
-    let last_fire = routine.last_fire.as_ref().map_or_else(
-        || "-".to_string(),
-        |fire| {
-            let scheduled = fire
-                .scheduled_at
-                .as_deref()
-                .map_or_else(|| "-".to_string(), instant);
-            let class = fire
-                .lateness_class
-                .as_deref()
-                .map_or_else(|| "-".to_string(), printable);
-            format!("{scheduled} {class}")
-        },
-    );
-    let missed = routine
-        .missed
-        .as_ref()
-        .map_or_else(|| "-".to_string(), |missed| missed.count.to_string());
-    let fields = [
-        ("botId", routine.bot_id.0.as_str()),
-        ("what", routine.what.as_str()),
-        ("starts", start.as_str()),
-        ("does", routine.does.as_str()),
-        ("until", until),
-        ("untilMetAt", until_met_at.as_str()),
-        ("streak", streak.as_str()),
-        ("nextFire", next_fire.as_str()),
-        ("lastRun", last_run.as_str()),
-        ("lastFire", last_fire.as_str()),
-        ("missed", missed.as_str()),
-        ("switch", routine.switch.as_str()),
-    ];
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
-    for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value), width, ascii)));
-    }
-    lines
-}
-
 /// Builds the routines pane's body for whichever state its remote derives.
 fn routines_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     let pane = ROUTINES;
@@ -513,33 +394,6 @@ fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body 
         lines,
         detail,
     }
-}
-
-/// One chat detail line: a fixed key, then the sanitized value.
-fn chat_field(key: &str, value: &str) -> String {
-    format!("{key:<13} {}", printable(value))
-}
-
-/// One chat detail line, cut to the detail column's width.
-fn chat_detail_line(key: &str, value: &str, width: usize, ascii: bool) -> Line<'static> {
-    Line::from(clip(&chat_field(key, value), width, ascii))
-}
-
-/// The conversation file a bot's messages are stored in.
-fn chat_file(bot: &BotId) -> String {
-    format!("conversations/{}.jsonl", bot.0)
-}
-
-/// The item id inside the first `(item ...)` of a parked message's text.
-fn item_id(text: &str) -> Option<String> {
-    let rest = text.split_once("(item ")?.1;
-    Some(rest.split_once(')')?.0.to_string())
-}
-
-/// The secret's name inside the first `[redacted: ...]` of a message's text.
-fn redacted_name(text: &str) -> Option<String> {
-    let rest = text.split_once("[redacted: ")?.1;
-    Some(rest.split_once(']')?.0.to_string())
 }
 
 /// The label line of one message: who wrote it, to which bot and when.
@@ -896,119 +750,6 @@ fn chat_composer_block(
             color,
         )),
     }
-}
-
-/// The chat pane's detail column: the conversation, its newest reply and what it holds.
-fn chat_detail(
-    state: &State,
-    bot: Option<&BotId>,
-    pane: PaneState,
-    width: usize,
-    ascii: bool,
-) -> Vec<Line<'static>> {
-    let messages = &state.chat.rows.messages;
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
-    if state.chat_view.mode == ChatMode::Picking {
-        let bots = chat_bots(state);
-        let selected = state
-            .chat_view
-            .picker_selected
-            .as_ref()
-            .filter(|selected| bots.contains(*selected));
-        if let Some(selected) = selected {
-            lines.push(chat_detail_line("bot", &selected.0, width, ascii));
-            lines.push(chat_detail_line("conversation", &selected.0, width, ascii));
-            // The count belongs to the chosen conversation, so it is drawn only for that row.
-            if Some(selected) == bot && state.chat.last_ok_at.is_some() {
-                lines.push(chat_detail_line(
-                    "messages",
-                    &messages.len().to_string(),
-                    width,
-                    ascii,
-                ));
-            }
-        }
-        return lines;
-    }
-    let Some(bot) = bot else {
-        return lines;
-    };
-    lines.push(chat_detail_line("conversation", &bot.0, width, ascii));
-    lines.push(chat_detail_line("default bot", &bot.0, width, ascii));
-    if matches!(pane, PaneState::Loading | PaneState::Error) {
-        return lines;
-    }
-    lines.push(chat_detail_line(
-        "messages",
-        &messages.len().to_string(),
-        width,
-        ascii,
-    ));
-    let file = chat_file(bot);
-    if state.chat_view.sending_to_chosen().is_some() {
-        let since = messages.iter().rfind(|message| message.role == Role::Human);
-        let value = match since {
-            Some(message) => format!("to {}, since {}", bot.0, clock(&message.at)),
-            None => format!("to {}", bot.0),
-        };
-        lines.push(chat_detail_line("sending", &value, width, ascii));
-        lines.push(chat_detail_line("file", &file, width, ascii));
-        return lines;
-    }
-    if messages
-        .last()
-        .is_some_and(|message| message.role == Role::Human)
-    {
-        let unanswered: Vec<usize> = (0..messages.len())
-            .filter(|index| chat_unanswered(state, *index))
-            .collect();
-        let newest = unanswered.last().and_then(|index| messages.get(*index));
-        let value = match newest {
-            Some(message) => format!(
-                "{}, {} \u{b7} {}",
-                unanswered.len(),
-                message.by,
-                clock(&message.at)
-            ),
-            None => unanswered.len().to_string(),
-        };
-        lines.push(chat_detail_line("unanswered", &value, width, ascii));
-        lines.push(chat_detail_line("file", &file, width, ascii));
-        return lines;
-    }
-    if let Some(reply) = messages
-        .iter()
-        .rev()
-        .find(|message| message.role == Role::Bot)
-    {
-        let mut value = format!("{} \u{b7} {}", reply.bot_id, clock(&reply.at));
-        if reply.text.starts_with("needs you: ") {
-            value.push_str(" \u{b7} needs you");
-        } else if reply.text.starts_with("failed: ") {
-            value.push_str(" \u{b7} failed");
-        }
-        lines.push(chat_detail_line("last reply", &value, width, ascii));
-        if let Some(run_id) = reply.run_id.as_deref() {
-            lines.push(chat_detail_line("run", run_id, width, ascii));
-        }
-        if reply.text.starts_with("needs you: ") {
-            if let Some(item) = item_id(&reply.text) {
-                lines.push(chat_detail_line("item", &item, width, ascii));
-            }
-            let answer = format!("Inbox, {}", banner::inbox_key());
-            lines.push(chat_detail_line("answer in", &answer, width, ascii));
-        } else if let Some(reason) = reply.text.strip_prefix("failed: ") {
-            let first = reason.lines().next().unwrap_or_default();
-            lines.push(chat_detail_line("reason", first, width, ascii));
-        } else if let Some(name) = redacted_name(&reply.text) {
-            lines.push(chat_detail_line("redacted", &name, width, ascii));
-        } else {
-            lines.push(chat_detail_line("file", &file, width, ascii));
-        }
-        return lines;
-    }
-    lines.push(chat_detail_line("file", &file, width, ascii));
-    lines
 }
 
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
