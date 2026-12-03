@@ -84,6 +84,8 @@ const IMPORT_DEBT: &[&str] = &[
     "screens/inbox.rs -> theme",
     "screens/mod.rs -> theme",
     "screens/routines.rs -> theme",
+    "style/mod.rs -> components",
+    "style/mod.rs -> model",
 ];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.

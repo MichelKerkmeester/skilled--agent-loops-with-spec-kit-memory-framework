@@ -31,8 +31,8 @@ pub mod style;
 pub mod terminal;
 /// Pure functions over strings.
 pub mod text;
-/// The theme.
-pub mod theme;
+/// The old theme path, kept until every caller names the style module.
+pub use crate::style as theme;
 
 /// The old view paths, kept until every caller names the new ones.
 pub mod view {
