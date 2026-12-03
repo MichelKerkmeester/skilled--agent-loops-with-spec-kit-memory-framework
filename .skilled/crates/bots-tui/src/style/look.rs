@@ -390,7 +390,7 @@ pub struct Sheet {
     pub roles: Roles,
     /// The marks, rules and brackets, each with its ASCII stand-in.
     pub glyphs: Glyphs,
-    /// The frames the working mark steps through while a send or a run is working.
+    /// The frames the working mark steps through while a chat send is out.
     pub spinner: Frames,
     /// The border each panel draws.
     pub borders: Borders,

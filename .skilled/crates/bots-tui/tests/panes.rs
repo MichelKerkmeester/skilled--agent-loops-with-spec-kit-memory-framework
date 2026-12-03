@@ -50,7 +50,7 @@ use bots_tui::model::{
     RunState, Start, Transcript,
 };
 use bots_tui::state::{
-    anything_working, BotId, ChatMode, ChatSending, ItemId, Msg, Overlay, Palette, Payload, Phase,
+    spinner_moving, BotId, ChatMode, ChatSending, ItemId, Msg, Overlay, Palette, Payload, Phase,
     Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::Options;
@@ -1626,14 +1626,29 @@ fn tx_07_two_frames_a_quarter_second_apart_show_different_marks() {
     let second = working_mark(&draw_frame(&state, 80, 24, Options::default()));
     assert_ne!(first, second, "a quarter second on draws the same mark");
 
-    assert!(anything_working(&state), "the send out counts as working");
+    assert!(spinner_moving(&state), "the send out counts as working");
     state.chat_view.sending = None;
-    assert!(
-        !anything_working(&state),
-        "nothing works once the send lands"
-    );
+    assert!(!spinner_moving(&state), "nothing works once the send lands");
     assert_eq!(tick_interval(false), Duration::from_secs(1));
     assert_eq!(tick_interval(true), Duration::from_millis(250));
+
+    land(
+        &mut state,
+        Payload::Activity(vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows: vec![ActivityRow {
+                bot_id: "nightly-report".to_string(),
+                state: RunState::Working,
+                run_id: Some("r1".to_string()),
+                ..ActivityRow::default()
+            }],
+        }]),
+    );
+    assert!(
+        !spinner_moving(&state),
+        "a working Activity run alone leaves the clock at one second"
+    );
 }
 
 // ───────────────────────────────────────────────────────────────────

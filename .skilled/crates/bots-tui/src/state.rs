@@ -4349,10 +4349,11 @@ pub fn finished_run(
         })
 }
 
-/// Whether a chat send is out or the last good Activity read holds a working run, which is
-/// when the working mark moves and the clock ticks faster.
-pub fn anything_working(state: &State) -> bool {
-    state.chat_view.sending.is_some() || working_count(state) > 0
+/// Whether the working mark is moving, which is while a chat send is out. The clock ticks
+/// faster only then, because a faster tick with nothing moving costs wake-ups and draws
+/// nothing new.
+pub fn spinner_moving(state: &State) -> bool {
+    state.chat_view.sending.is_some()
 }
 
 /// Whether the screen draws the first-run page: a status read has landed and it names no bot.

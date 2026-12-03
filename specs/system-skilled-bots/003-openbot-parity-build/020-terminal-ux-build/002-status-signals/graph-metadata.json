@@ -20,6 +20,7 @@
       "status signals acceptance criteria",
       "status signals goal",
       "phase 2 status signals goal",
+      "status signals decision record",
       "status signals implementation summary",
       "phase 2 status signals summary"
     ],
@@ -33,9 +34,9 @@
       "acceptance",
       "criteria",
       "goal",
-      "implementation",
-      "summary",
-      "research"
+      "decision",
+      "record",
+      "implementation"
     ],
     "importance_tier": "normal",
     "status": "draft",
@@ -45,6 +46,7 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/crates/bots-tui/src/app.rs",
@@ -58,8 +60,7 @@
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
       "scratch/tx21.md",
       ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".github/workflows/bots-runtime.yml"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -90,6 +91,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -177,12 +184,6 @@
         "source": "derived"
       },
       {
-        "name": "bots-runtime.yml",
-        "kind": "config",
-        "path": ".github/workflows/bots-runtime.yml",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -209,7 +210,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-03T22:55:39.497Z",
+    "last_save_at": "2026-12-03T23:36:37.406Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,14 +219,16 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:b7c223bcd6b5ad6c75c2a0bc2e40de0d64da7baff25febbcd8d06ecd5aaf0274",
+    "source_fingerprint": "sha256:aea44ef59648d48137f765366ef5c62fc74b15e848c6883857501e7d6694e2ab",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "4135b50d85d50b781da4d6e62083be00520ee620651c9107091d413fa444f7b2",
       "plan.md": "c46d05992e3201be7302a449d79cc9c88294a3d8321db3b2023a761d6b41a264",
       "tasks.md": "fa2e773f6740320f499ac1d2fe1213970f15df298c625a9301627d38ebecde9d",
+      "decision-record.md": "58e1c2fcbea1daefe2b800e1d47b12bde6224d6d39400e2821efc30f8b2f1921",
       "implementation-summary.md": "f0257851a5b106b025e0ad786a5084451228ba83c583f9d538168c6481c7d702"
     },
     "last_active_at": null

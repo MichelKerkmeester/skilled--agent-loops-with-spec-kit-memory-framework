@@ -24,11 +24,11 @@ use crate::state::{EpochMs, Msg};
 /// How much time passes between two ticks while nothing works.
 const TICK_INTERVAL: Duration = Duration::from_secs(1);
 
-/// How much time passes between two ticks while a send or a run is working, one spinner step.
+/// How much time passes between two ticks while the working mark moves, one spinner step.
 const WORKING_TICK: Duration = Duration::from_millis(250);
 
-/// Whether a send or a run is working. The draw loop sets it after every message and the
-/// event source reads it before every wait, so the faster tick stops as soon as nothing works.
+/// Whether the working mark is moving. The draw loop sets it after every message and the event
+/// source reads it before every wait, so the faster tick stops as soon as the send returns.
 static WORKING: AtomicBool = AtomicBool::new(false);
 
 // ───────────────────────────────────────────────────────────────────
@@ -80,7 +80,7 @@ impl TerminalEvents {
     }
 }
 
-/// Tells the event source whether a send or a run is working.
+/// Tells the event source whether the working mark is moving.
 pub fn set_working(on: bool) {
     WORKING.store(on, Ordering::Relaxed);
 }
