@@ -1608,7 +1608,7 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  1 needs you · 1 expired
 
- Permission needed 1
+ Waiting for you 1
    ● Which channel?                                                      9m ago
      digest
 

@@ -124,12 +124,9 @@ fn gone_item_disables_keys() {
         let rows = rows_without(app, HELLO);
         inject_inbox(app, rows);
         assert_eq!(phase(app), Some(Phase::Gone));
-        // The row this test does not land leaves one item fewer in the list behind the panel, so
-        // the panel's own rows are what the design fixes.
-        let drawn = draw(app);
-        let mut skip = above_panel(&drawn);
-        skip.push(21);
-        assert_frame("Decision overlay, gone", &drawn, &skip);
+        // This case owns the whole frame, the list behind the panel and the status row included,
+        // so a grouping change above the panel shows up as a changed row in the design.
+        assert_frame("Decision overlay, gone", &draw(app), &[]);
 
         for key in [
             Key::Char('y'),
