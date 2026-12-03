@@ -381,7 +381,7 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     if (!parsed.ok) {
       const moved = quarantineRequest(folders, name, null, MALFORMED_REQUEST_REASON, parsed.reason);
       if (!moved.ok) return moved;
-      lines.push({ requestId: name, outcome: 'quarantined', reason: MALFORMED_REQUEST_REASON, runId: null, run: null, reply: null });
+      lines.push({ requestId: name.replace(/\.json$/, ''), outcome: 'quarantined', reason: MALFORMED_REQUEST_REASON, runId: null, run: null, reply: null });
       continue;
     }
     const request = parsed.value;
