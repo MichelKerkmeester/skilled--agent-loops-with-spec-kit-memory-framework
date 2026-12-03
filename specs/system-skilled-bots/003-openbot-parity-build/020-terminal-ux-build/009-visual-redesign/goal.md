@@ -96,7 +96,7 @@ and findings belong here.
 | Operator's answer, 2026-12-02 | Not approved | "Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex". Mascot: "Leave it out (Recommended)" |
 | Deep review of version 3 | Answered | `review/review-report.md`: two lineages, 0 P0, 7 P1 and 11 P2, answered in one round with the eight P2 of the Fable re-read: 17 fixed and one carried, the approve guard of OX-06 (DV-42), which the operator folded into VR-10 at the approval (Q082) |
 | Operator approval | Done | 2026-12-03 at 06:03, "Approve, fold guard in" (Q082). The approval line reads Met and the approve guard joins VR-10 |
-| Build (Phase 3) | Pending | Waits for the approval line `Met` |
+| Build (Phase 3) | Built, review pending | VR-01 to VR-17 and VR-19 committed one per row, `9cfc4ac56b1` to `f35f360e3b1`. Crate suite 721 passed, 0 failed, 1 ignored. npm 1614 passed. Playbook 58 scenarios, 0 violations. The build review (Z5) and the phone check (T021, not a blocker by Q106) remain |
 
 ### Deviations and findings
 
