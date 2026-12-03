@@ -4,8 +4,6 @@
 
 //! The frame: banner, header, tabs, panes, footer and overlay.
 
-pub mod banner;
-pub mod footer;
 pub mod overlay;
 pub mod panes;
 
@@ -20,7 +18,7 @@ use ratatui::widgets::{Block, Clear, Padding, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::{rule, tab_bar, too_small};
+use crate::components::{banner, footer_keys, rule, status_line, tab_bar, too_small};
 use crate::layout::palette::{
     confirm_fit, confirm_text, confirm_view, palette_inner, palette_window, ConfirmFit,
 };
@@ -37,6 +35,9 @@ pub use crate::layout::palette::{palette_confirm_shown, palette_rect, window_sta
 pub use crate::components::header;
 // A test under `tests/` names the too-small line through the view, so the old path stays here.
 pub use crate::components::too_small::TOO_SMALL;
+// A test under `tests/` and one in `keys.rs` name the footer key lines through the view, so the
+// old path stays here.
+pub use crate::components::footer_keys as footer;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -70,8 +71,8 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     header::draw_header(frame, b.header, state, theme);
     tab_bar::draw_tabs(frame, b.tabs, state, theme);
     rule::draw(frame, b.rule, theme);
-    footer::draw_status(frame, b.status, state, theme);
-    footer::draw(frame, b.footer, state, theme);
+    status_line::draw_status(frame, b.status, state, theme);
+    footer_keys::draw(frame, b.footer, state, theme);
     // The pane draws before the palette, so an open palette covers the body.
     panes::draw(frame, b.body, state, theme);
     banner::draw(frame, b.banner, state, theme);

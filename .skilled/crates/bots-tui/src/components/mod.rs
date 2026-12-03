@@ -4,10 +4,16 @@
 
 //! The component library: one visual part of the screen per file.
 
+/// The row that counts the items waiting on an answer.
+pub mod banner;
+/// The two key lines under the body.
+pub mod footer_keys;
 /// The header row.
 pub mod header;
 /// The rule under the tab bar.
 pub mod rule;
+/// The status row under the key lines.
+pub mod status_line;
 /// The tab bar.
 pub mod tab_bar;
 /// The line drawn below the size floor.

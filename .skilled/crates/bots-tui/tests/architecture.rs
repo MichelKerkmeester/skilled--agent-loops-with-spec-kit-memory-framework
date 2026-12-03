@@ -56,8 +56,11 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
 const IMPORT_DEBT: &[&str] = &[
+    "components/banner.rs -> theme",
+    "components/footer_keys.rs -> theme",
     "components/header.rs -> theme",
     "components/rule.rs -> theme",
+    "components/status_line.rs -> theme",
     "components/tab_bar.rs -> theme",
 ];
 
@@ -65,23 +68,25 @@ const IMPORT_DEBT: &[&str] = &[
 /// The split shrinks this list, and a line leaves it only when the file behind it no longer
 /// spells the look.
 const LOOK_DEBT: &[&str] = &[
+    "components/banner.rs: .fg(",
+    "components/banner.rs: Style::default(",
+    "components/banner.rs: \\u{",
+    "components/footer_keys.rs: .fg(",
+    "components/footer_keys.rs: Style::default(",
+    "components/footer_keys.rs: \\u{",
     "components/header.rs: .fg(",
     "components/header.rs: Style::default(",
     "components/header.rs: \\u{",
     "components/mod.rs: \\u{",
     "components/rule.rs: .fg(",
     "components/rule.rs: Style::default(",
+    "components/status_line.rs: .fg(",
+    "components/status_line.rs: Style::default(",
     "components/tab_bar.rs: .fg(",
     "components/tab_bar.rs: Modifier::",
     "components/tab_bar.rs: Style::default(",
     "components/tab_bar.rs: add_modifier",
     "components/too_small.rs: non-ascii",
-    "view/banner.rs: .fg(",
-    "view/banner.rs: Style::default(",
-    "view/banner.rs: \\u{",
-    "view/footer.rs: .fg(",
-    "view/footer.rs: Style::default(",
-    "view/footer.rs: \\u{",
     "view/mod.rs: .fg(",
     "view/mod.rs: Block::bordered(",
     "view/mod.rs: Modifier::",

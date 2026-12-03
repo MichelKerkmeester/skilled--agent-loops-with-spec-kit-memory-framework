@@ -16,7 +16,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::clip_spans;
+use crate::components::{banner, clip_spans};
 use crate::layout::pane::geometry;
 use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
 use crate::state::{
@@ -29,7 +29,7 @@ use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
 use crate::text::age::{age, clock, instant};
 use crate::text::{clip, count, pad, printable, tail};
 use crate::theme::{marker, state_color, Theme};
-use crate::view::{banner, window_start};
+use crate::view::window_start;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
