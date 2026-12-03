@@ -90,15 +90,16 @@ Setup scaffolds this child, amends the 020 parent and the epic row 20, and runs 
 
 The build rows are the table of `spec.md` section 3, the one copy. They land one per commit, in this order:
 
-1. DL-01, the surface pairs and the surface-scoped look. Every later fill row needs it.
-2. DL-02, the background query, so the pairs have a polarity before anything draws on them.
-3. DL-03, synchronized output, which changes no cell.
-4. DL-04 and DL-05, the chrome top bar, then its tab cut-out.
-5. DL-06 and DL-07, the raised panels, then the raised detail.
-6. DL-08, the selection band, then DL-09 the chips and DL-10 the filled ask.
-7. DL-11, links.
-8. DL-12, `--theme`, which waits for TX-17 of 020.005 if it has not merged.
-9. DL-13, the docs, in PD-1's owner order, then DL-14, the after shots.
+1. DL-01, the surface pairs, their derivation from a reported background and the surface-scoped look. Every later fill row needs it.
+2. DL-02, the background query with its late-reply rule and skip switch, so the pairs have a polarity before anything draws on them.
+3. DL-12, `--theme`, right after the query, so `--theme light` never draws light page inks under dark surfaces. It waits for TX-17 of 020.005 if that has not merged, and the rest go on.
+4. DL-03, synchronized output, which changes no cell.
+5. DL-04 and DL-05, the chrome top bar, then its tab cut-out.
+6. DL-06 and DL-07, the raised panels, then the raised detail.
+7. DL-08, the selection band, then DL-09 the chips and DL-10 the filled ask.
+8. DL-15 and DL-16, the Warp rows: the composer as an input editor, then Chat exchanges as blocks. If the operator approves the design without them, both drop.
+9. DL-11, links.
+10. DL-13, the docs, in PD-1's owner order, then DL-14, the after shots.
 
 Each code row runs its own `ct dl_NN_` test and the crate suite through `suite-lock.sh` before its commit.
 <!-- /ANCHOR:phases -->

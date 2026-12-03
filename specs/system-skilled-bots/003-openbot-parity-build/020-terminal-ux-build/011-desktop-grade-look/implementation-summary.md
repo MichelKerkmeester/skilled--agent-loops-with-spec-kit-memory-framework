@@ -45,7 +45,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Stages 1 to 3. The child exists, the 020 parent and the epic's row 20 name it, the research run gathered cited opportunities, the synthesis ranked them and was fixed after its peer review, and the design turns them into values, rules, 12 mockups and 14 build rows. Nothing in the crate has changed.
+Stages 1 to 3. The child exists, the 020 parent and the epic's row 20 name it, the research run gathered cited opportunities, the synthesis ranked them and was fixed after its peer review, and the design turns them into values, rules, 18 mockups and 16 build rows, fixed after its own review. Nothing in the crate has changed.
 
 ### Desktop-grade look for the terminal app
 
@@ -65,6 +65,9 @@ You get a research base for making the terminal app read like a dedicated deskto
 | `design/mockups/` | Created | `frames.md`, `build.py`, the renderer copy and the frames D01 to D12 |
 | `decision-record.md` | Modified | ADR-002 to ADR-009 under Q110 |
 | `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md` | Modified | The DL build rows, the stage 4 order and the stage 4 acceptance rows |
+| `design/review.md` | Created | The design review's 13 findings, each with its fix and status |
+| `design/visual-spec.md`, `design/mockups/` | Modified | The review fixes: the late-reply rule and skip switch, derived fills, the 0.18 threshold, the ask on the chrome pair, the band role, the Warp composer and Chat blocks with a parity table, and the frames D13 to D18 |
+| `decision-record.md` | Modified | ADR-007 and ADR-009 reasons corrected, ADR-010 to ADR-014 added under Q110 |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -85,6 +88,7 @@ You get a research base for making the terminal app read like a dedicated deskto
 | The seven open questions settled under the overnight order Q110 (ADR-002 to ADR-008) | The coordinator's rulings, each the recommendation of the synthesis and its review, saved for the operator at 07:00 |
 | Frames laid over 009's built bodies by a script (ADR-009) | No word or glyph can drift from 009, so the mockups show only the fills |
 | One `pi` lineage through `--only-lineage` (ADR-001) | It keeps 019.001's lineage layout the coordinator asked for, and this stage stops before the synthesis Fable writes |
+| The design review's choices under Q110 (ADR-010 to ADR-014) | The coordinator's rulings on the review: swallow a late reply, derive the fills, split the ask from the band, take Warp's composer and blocks, and draw the missing frames |
 | Six seed nodes over our crate, Warp, two halves of the context repos, the online survey and the protocols | Each context repo sits in exactly one node, and every topic the order names has a node |
 <!-- /ANCHOR:decisions -->
 
@@ -99,8 +103,10 @@ You get a research base for making the terminal app read like a dedicated deskto
 | Strict validation of this child and the 020 parent | `validate.sh --strict --quiet` printed `RESULT: PASSED` for each at the handoff commit |
 | Epic goal counts | The counts command of the epic goal printed `20`, `20`, `20` and `19` |
 | Synthesis review | `rg -c '\| (P0\|P1) \|.*\| open \|' research/review.md` printed nothing, and the nine rows read `fixed` |
-| Mockups | `/usr/bin/python3 design/mockups/build.py --check` printed `checked=12 stale=0` |
-| Build rows | `rg -c '^\| DL-[0-9]{2} \|' spec.md` printed `14` |
+| Mockups | `/usr/bin/python3 design/mockups/build.py --check` printed `checked=18 stale=0` after the design review's fixes |
+| Build rows | `rg -c '^\| DL-[0-9]{2} \|' spec.md` printed `16` |
+| Design review | `rg -c '\| fixed \|' design/review.md` printed `13` |
+| Worker checks | Two read-only DeepSeek workers through `pi-worker.sh`: every one of the 65 paths in the build table exists (`MISSING_COUNT=0`), and an independent recompute of the 15 derived fills and 75 ink figures matched section 3.5 with `FLOOR_FAILS=0` |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -108,6 +114,6 @@ You get a research base for making the terminal app read like a dedicated deskto
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Nothing is rendered in a real window.** The contrast figures are computed, and macOS Terminal was not checked (ADR-007).
+1. **Nothing is rendered in a real window.** The contrast figures are computed, and macOS Terminal was not checked (ADR-007). AC-011 carries the check into the build.
 2. **The frontier cannot grow past depth 1.** The six seed nodes fill the node cap of six at 12 iterations, so leaves record follow-up questions without new nodes. The synthesis reads them from the registry.
 <!-- /ANCHOR:limitations -->

@@ -26,6 +26,15 @@ contextType: "general"
 **Task Format**: `T### [P?] Description (file path). Verify: <command> prints <expected output>`
 
 `$F` is `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look` and `$P` is its parent `020-terminal-ux-build`.
+
+The build rows' Verify cells use `ct`, copied from `004-navigation-and-help/tasks.md`. Run from the repository root:
+
+```bash
+CR=.skilled/crates/bots-tui
+ct() { out=$(cargo test --locked --manifest-path "$CR/Cargo.toml" "$1" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed'; }
+```
+
+`ct <prefix>` prints how many test binaries ran at least one passing test whose name holds the prefix, so two tests in one binary print `1`.
 <!-- /ANCHOR:notation -->
 
 ---
@@ -74,9 +83,10 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 
 - [x] T006 Write the ranked synthesis through Fable 5.2 medium, dispatched by the coordinator (`$F/research/research.md`). Verify: `rg -c '^\| DG-[0-9]{2} \|' $F/research/research.md` prints at least `1`. Observed: it prints `15`, the ranked rows DG-01 to DG-24 less the nine merged or dropped ids.
 - [x] T007 Peer-review the synthesis through Opus medium and answer each finding (`$F/research/review.md`). Verify: `rg -c '\| (P0|P1) \|.*\| open \|' $F/research/review.md` prints nothing. Observed: it prints nothing, and the nine rows read `fixed`.
-- [x] T008 Write the visual spec, the 12 mockups and the DL build rows (`$F/design/visual-spec.md`, `$F/design/mockups/`, `$F/spec.md`). The build rows sit in `spec.md`, the one copy, as 009's VR rows do, so the check reads `spec.md`. Verify: `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `14`, and `/usr/bin/python3 $F/design/mockups/build.py --check` prints `checked=12 stale=0`. Observed: `14` and `checked=12 stale=0`.
+- [x] T008 Write the visual spec, the mockups and the DL build rows (`$F/design/visual-spec.md`, `$F/design/mockups/`, `$F/spec.md`). The build rows sit in `spec.md`, the one copy, as 009's VR rows do, so the check reads `spec.md`. Verify: `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `14`, and `/usr/bin/python3 $F/design/mockups/build.py --check` prints `checked=12 stale=0`. Observed at `cf0c61c26f5`: `14` and `checked=12 stale=0`.
+- [x] T014 Fix the 13 findings of the design review, round 1 (`$F/design/review.md`, `$F/design/`, `$F/spec.md`, `$F/decision-record.md`). Verify: `rg -c '\| fixed \|' $F/design/review.md` prints `13`, `rg -c '^\| DL-[0-9]{2} \|' $F/spec.md` prints `16`, and `build.py --check` prints `checked=18 stale=0`.
 - [ ] T009 Record the operator's approval as a Q row and set the approval line (`$F/design/visual-spec.md`). Verify: `tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |`.
-- [ ] T010 Build DL-01 to DL-14 in order, each approved row in its own commit with its test, after 020.010 cut 2 has merged (`.skilled/crates/bots-tui/src/`). Verify: each row's Verify cell in `spec.md` section 3 prints what it names.
+- [ ] T010 Build DL-01 to DL-16 in the order of `spec.md` section 3, each approved row in its own commit with its test, after 020.010 cut 2 has merged (`.skilled/crates/bots-tui/src/`). Verify: each row's Verify cell in `spec.md` section 3 prints what it names.
 <!-- /ANCHOR:phase-2 -->
 
 ---

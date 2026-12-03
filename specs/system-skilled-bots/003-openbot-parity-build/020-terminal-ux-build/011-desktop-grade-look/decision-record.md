@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 11: desktop-grade-look"
-description: "Why the research runs as one pi lineage, the seven open questions of the synthesis settled under the overnight order Q110 and awaiting the operator, and the design's own choices."
+description: "Why the research runs as one pi lineage, the seven open questions of the synthesis settled under the overnight order Q110 and awaiting the operator, the design's own choices and the choices of its review round."
 trigger_phrases:
   - "desktop grade look decision record"
 importance_tier: "normal"
@@ -647,7 +647,7 @@ Question 6 offered a check of macOS Terminal with 020.008's capture harness. The
 | **Skip and save** | Nothing touches the operator's desktop overnight | Truecolor and mode 2026 in macOS Terminal stay unknown | 8/10 |
 | Run the window harness | Settles the unknowns | Drives the operator's windows while they sleep, which the order rules out | 2/10 |
 
-**Why this one**: it is the recommendation of the synthesis and its peer review, and the coordinator ruled it under Q110.
+**Why this one**: the coordinator's choice under Q110, because the only harness that opens macOS Terminal drives the operator's own windows, and the order rules that out while the operator sleeps. The synthesis offered the check and did not recommend skipping it. AC-011 carries the check so the build cannot close without it.
 <!-- /ANCHOR:adr-007-alternatives -->
 
 ---
@@ -837,7 +837,7 @@ The order left four things to the design: the values of the pairs, which Low and
 | **Computed values, script-laid frames** | Every figure checkable, frames identical to 009 apart from fills | The frames show no new layout | 8/10 |
 | Hand-written frames by workers | Freer compositions | Text drift from 009, and each frame needs a cell-by-cell check | 5/10 |
 
-**Why this one**: it is the recommendation of the synthesis and its peer review, and the coordinator ruled it under Q110.
+**Why this one**: the coordinator's choice under Q110, because computed values can be checked figure by figure overnight, and laying fills over 009's built frames keeps every word and glyph identical to the approved redesign. The synthesis recommended none of these values or the method.
 <!-- /ANCHOR:adr-009-alternatives -->
 
 ---
@@ -888,13 +888,492 @@ The order left four things to the design: the values of the pairs, which Low and
 
 ---
 
+<!-- ANCHOR:adr-010 -->
+## ADR-010: A late background reply is swallowed, type-ahead in the window is lost, and a switch skips the query
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted under Q110, awaiting the operator's confirmation at 07:00 on 2026-12-04 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The coordinator's ruling on the design review, under the epic's overnight order Q110 (nothing waits for the operator), recorded by the unit orchestrator |
+
+---
+
+<!-- ANCHOR:adr-010-context -->
+### Context
+
+The design review (P1-1) found that a reply arriving after the 200 ms window reaches the keys: crossterm has no OSC parser, so `ESC ] 11 ; rgb:...` becomes Alt+`]`, digits, `r` and `/`, which pick tabs, refresh and open the command menu. It also found the loss of type-ahead unstated, and that every pty test would pay 200 ms against a terminal that never answers.
+
+### Constraints
+
+- The epic's overnight order Q110: each open choice is taken on its sound option and saved for the operator at 07:00 in the coordinator's question list.
+- P14 of the design: a query is sent once, before the key loop, and its silence picks the safe answer.
+<!-- /ANCHOR:adr-010-context -->
+
+---
+
+<!-- ANCHOR:adr-010-decision -->
+### Decision
+
+**We chose**: A swallow rule in `src/event.rs`: armed only when the startup read timed out, it drops one OSC sequence, from Alt+`]` to Alt+`\` or BEL, at most 64 events, within 2 seconds of the loop's start, and starts open when the window ended inside a reply. Bytes read inside the window that are not a reply are dropped, and the design says so. `BOTS_NO_BG_QUERY=1` skips the query and takes the no-reply path.
+
+**How it works**: `design/visual-spec.md` section 5 and DL-02 in `spec.md`.
+<!-- /ANCHOR:adr-010-decision -->
+
+---
+
+<!-- ANCHOR:adr-010-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Swallow one sequence, drop type-ahead, add a skip switch** | The garbled menu cannot happen, and tests start fast | A key pressed in the first 200 ms is lost, and an Alt+`]` typed in the first 2 seconds after a timeout is eaten | 8/10 |
+| Replay type-ahead bytes into crossterm | No key lost | A second input path beside crossterm's reader, for a 200 ms window | 4/10 |
+| Wait longer, 1 second | Fewer late replies | Every start on a silent terminal pays a second | 3/10 |
+
+**Why this one**: the coordinator's ruling under Q110: it closes the one way a reply can reach the keys with the least new code, and it states the window's cost instead of hiding it.
+<!-- /ANCHOR:adr-010-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-010-consequences -->
+### Consequences
+
+**What improves**:
+- A slow link cannot turn the background reply into tab switches or an open command menu.
+
+**What it costs**:
+- Type-ahead in the first 200 ms is lost. Mitigation: the window is short and the design says so in plain words.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The operator picks another option at 07:00 | L | Nothing is built before the approval line reads Met, so only the design text changes |
+<!-- /ANCHOR:adr-010-consequences -->
+
+---
+
+<!-- ANCHOR:adr-010-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | A finding of the design review names the gap this closes |
+| 2 | **Beyond Local Maxima?** | PASS | The alternatives above were weighed |
+| 3 | **Sufficient?** | PASS | `design/review.md` marks the finding fixed |
+| 4 | **Fits Goal?** | PASS | Stage 3 of `spec.md` |
+| 5 | **Open Horizons?** | PASS | Each other option is named with what it changes |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-010-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-010-impl -->
+### Implementation
+
+**What changes**:
+- `design/visual-spec.md` section 5, DL-02 in `spec.md`.
+
+**How to roll back**: rewrite the named sections and rows before the build opens. No crate file changes at stage 3.
+<!-- /ANCHOR:adr-010-impl -->
+<!-- /ANCHOR:adr-010 -->
+
+---
+
+<!-- ANCHOR:adr-011 -->
+## ADR-011: Fills derive from the reported background, and the light threshold is 0.18
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted under Q110, awaiting the operator's confirmation at 07:00 on 2026-12-04 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The coordinator's ruling on the design review, under the epic's overnight order Q110 (nothing waits for the operator), recorded by the unit orchestrator |
+
+---
+
+<!-- ANCHOR:adr-011-context -->
+### Context
+
+The design review (P2-3) measured the fixed greys on Gruvbox, Dracula, One Dark and Solarized dark and found the raised fill darker than the page, or level with it, on each. P2-4 found the 0.5 light threshold calls mid greys dark. The query already returns the real background.
+
+### Constraints
+
+- The epic's overnight order Q110: each open choice is taken on its sound option and saved for the operator at 07:00 in the coordinator's question list.
+- P12 and P13 of the design: every fill carries its own inks, and colour only repeats meaning.
+<!-- /ANCHOR:adr-011-context -->
+
+---
+
+<!-- ANCHOR:adr-011-decision -->
+### Decision
+
+**We chose**: At truecolor each fill is the reported background mixed toward white on a dark page, or black on a light one, by the least amount that reaches its target step (raised 1.10, chrome 1.26, selection 1.46 on dark; 1.21, 1.33 and 1.47 on light). The inks stay fixed. A guard turns every surface off when any pair misses its floors. At 256 the fixed greys stand under the same guard, because the grey ramp fails the hue floor on three of the four themes. A background of relative luminance 0.18 or above is light, the point where black and white text tie, with no hysteresis band because the reply is read once per start.
+
+**How it works**: `design/visual-spec.md` sections 3.5 and 5, DL-01 and DL-02 in `spec.md`.
+<!-- /ANCHOR:adr-011-decision -->
+
+---
+
+<!-- ANCHOR:adr-011-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Derive at truecolor, fixed greys at 256 under a guard, threshold 0.18** | Every themed dark page gets fills above it, each ink figure recomputed and passing | At 256 the four themes draw today's frame | 8/10 |
+| Keep the fixed greys and state the limit | No new rule | Raised reads darker than the page on four common themes | 4/10 |
+| Keep 0.5 with a hysteresis band | Matches the first draft | Mid greys get light inks on a light page that reads better with dark ones, and a band guards a second reading that never happens | 3/10 |
+
+**Why this one**: the coordinator's ruling under Q110: the reply is already read, so using its colour costs one function, and 0.18 is the threshold the contrast formula itself gives.
+<!-- /ANCHOR:adr-011-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-011-consequences -->
+### Consequences
+
+**What improves**:
+- Surfaces stand above the page on the operator's own theme, not only on two backgrounds.
+
+**What it costs**:
+- A theme near the guard may draw no surface. Mitigation: the guard falls back to today's frame, which loses nothing.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The operator picks another option at 07:00 | L | Nothing is built before the approval line reads Met, so only the design text changes |
+<!-- /ANCHOR:adr-011-consequences -->
+
+---
+
+<!-- ANCHOR:adr-011-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | A finding of the design review names the gap this closes |
+| 2 | **Beyond Local Maxima?** | PASS | The alternatives above were weighed |
+| 3 | **Sufficient?** | PASS | `design/review.md` marks the finding fixed |
+| 4 | **Fits Goal?** | PASS | Stage 3 of `spec.md` |
+| 5 | **Open Horizons?** | PASS | Each other option is named with what it changes |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-011-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-011-impl -->
+### Implementation
+
+**What changes**:
+- `design/visual-spec.md` sections 3.5 and 5, DL-01 and DL-02 in `spec.md`.
+
+**How to roll back**: rewrite the named sections and rows before the build opens. No crate file changes at stage 3.
+<!-- /ANCHOR:adr-011-impl -->
+<!-- /ANCHOR:adr-011 -->
+
+---
+
+<!-- ANCHOR:adr-012 -->
+## ADR-012: The ask takes the chrome pair one column in, and the band is its own role
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted under Q110, awaiting the operator's confirmation at 07:00 on 2026-12-04 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The coordinator's ruling on the design review, under the epic's overnight order Q110 (nothing waits for the operator), recorded by the unit orchestrator |
+
+---
+
+<!-- ANCHOR:adr-012-context -->
+### Context
+
+The design review found the filled ask and the selection band sharing one fill and touching (P2-7), and that a fill on `row_selected` would band five parts that use it as plain bold (P2-2).
+
+### Constraints
+
+- The epic's overnight order Q110: each open choice is taken on its sound option and saved for the operator at 07:00 in the coordinator's question list.
+- P5 of the design: no box and no new rule.
+<!-- /ANCHOR:adr-012-context -->
+
+---
+
+<!-- ANCHOR:adr-012-decision -->
+### Decision
+
+**We chose**: The open ask draws on the chrome pair, one column in from each edge of the detail column, so what needs an answer and where the cursor is take two fills that never meet. A new `row_band` role carries the selection fill, and `row_selected` stays weight only. The band follows the `❯`, so a list whose mark is gone while a panel holds the keys draws none, and the sidebar's shown bot keeps its band because its `▌` stays.
+
+**How it works**: `design/visual-spec.md` sections 8.3 and 9, DL-08 and DL-10 in `spec.md`, frames D01 to D03, D05 and D13 to D16.
+<!-- /ANCHOR:adr-012-decision -->
+
+---
+
+<!-- ANCHOR:adr-012-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Chrome pair, inset one column, new band role** | Two meanings, two fills, and no stepped shape | The ask's step over raised is small, 1.15 | 8/10 |
+| Inset only, same selection fill | One change | One fill still carries two meanings | 5/10 |
+| A fourth pair for the ask | Free choice of value | A pair to measure and keep for one block | 4/10 |
+
+**Why this one**: the coordinator's ruling under Q110, taking both of the review's fixes at once: the chrome pair is already measured, and the inset keeps the shapes apart.
+<!-- /ANCHOR:adr-012-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-012-consequences -->
+### Consequences
+
+**What improves**:
+- The eye reads the ask and the cursor as two things.
+
+**What it costs**:
+- The ask stands less far from the raised column than the band does. Mitigation: the operator sees it in D01 and D13 before approving.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The operator picks another option at 07:00 | L | Nothing is built before the approval line reads Met, so only the design text changes |
+<!-- /ANCHOR:adr-012-consequences -->
+
+---
+
+<!-- ANCHOR:adr-012-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | A finding of the design review names the gap this closes |
+| 2 | **Beyond Local Maxima?** | PASS | The alternatives above were weighed |
+| 3 | **Sufficient?** | PASS | `design/review.md` marks the finding fixed |
+| 4 | **Fits Goal?** | PASS | Stage 3 of `spec.md` |
+| 5 | **Open Horizons?** | PASS | Each other option is named with what it changes |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-012-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-012-impl -->
+### Implementation
+
+**What changes**:
+- `design/visual-spec.md` sections 8.3 and 9, DL-08 and DL-10.
+
+**How to roll back**: rewrite the named sections and rows before the build opens. No crate file changes at stage 3.
+<!-- /ANCHOR:adr-012-impl -->
+<!-- /ANCHOR:adr-012 -->
+
+---
+
+<!-- ANCHOR:adr-013 -->
+## ADR-013: Warp's input editor and blocks are in: a raised composer and Chat exchanges as blocks
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted under Q110, awaiting the operator's confirmation at 07:00 on 2026-12-04 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The coordinator's ruling on the design review, under the epic's overnight order Q110 (nothing waits for the operator), recorded by the unit orchestrator |
+
+---
+
+<!-- ANCHOR:adr-013-context -->
+### Context
+
+The operator asked for a look "kinda like warp also" (Q108). The design review (P1-3) found the input editor's look in no row, Chat blocks forgotten, and the approval record silent about it. The coordinator ruled that both rows be added, or a block row held with a reason.
+
+### Constraints
+
+- The epic's overnight order Q110: each open choice is taken on its sound option and saved for the operator at 07:00 in the coordinator's question list.
+- P5 of the design: fills yes, new rules no. No row may cost a row or a column on the phone grids.
+<!-- /ANCHOR:adr-013-context -->
+
+---
+
+<!-- ANCHOR:adr-013-decision -->
+### Decision
+
+**We chose**: Both in. DL-15 puts the composer, its two existing rules and its input rows, on the raised pair with the bold `❯` and the `Enter sends` hint. DL-16 puts each exchange, an operator turn with the replies that answer it, on the raised pair, with the blank row between exchanges left on the page as the divider. A Warp parity table in the approval record names each Warp trait, in or out, and the approval question offers the design with or without the two rows.
+
+**How it works**: `design/visual-spec.md` sections 8.5, 8.6 and 15, DL-15 and DL-16 in `spec.md`, frames D04 and D09.
+<!-- /ANCHOR:adr-013-decision -->
+
+---
+
+<!-- ANCHOR:adr-013-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Both rows in, with a choice at approval** | Chat reads like Warp, at no row or column, and the operator sees both answers | Two more rows in the build | 8/10 |
+| Composer in, blocks held | Smaller build | Chat, the screen nearest to Warp, stays as it is | 5/10 |
+| Both held, named in section 14 only | No build change | The request's Warp half stays mostly out | 3/10 |
+
+**Why this one**: the coordinator's ruling under Q110: blocks and the input editor are Warp's two marks the request names, both cost no row or column and both fall away in mono, so nothing in P5 or P13 holds them back.
+<!-- /ANCHOR:adr-013-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-013-consequences -->
+### Consequences
+
+**What improves**:
+- The Chat screen gains Warp's two marks, and the approval shows what is in and what is out.
+
+**What it costs**:
+- DL-16 must group turns into exchanges. Mitigation: its test pins a reply with no operator turn as its own block.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The operator approves without the Warp rows | L | DL-15 and DL-16 drop, and D04 and D09 return to 009's M19 and M46 with the chrome top bar |
+<!-- /ANCHOR:adr-013-consequences -->
+
+---
+
+<!-- ANCHOR:adr-013-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | A finding of the design review names the gap this closes |
+| 2 | **Beyond Local Maxima?** | PASS | The alternatives above were weighed |
+| 3 | **Sufficient?** | PASS | `design/review.md` marks the finding fixed |
+| 4 | **Fits Goal?** | PASS | Stage 3 of `spec.md` |
+| 5 | **Open Horizons?** | PASS | Each other option is named with what it changes |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-013-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-013-impl -->
+### Implementation
+
+**What changes**:
+- `design/visual-spec.md` sections 8.5, 8.6, 14 and 15, DL-15 and DL-16.
+
+**How to roll back**: rewrite the named sections and rows before the build opens. No crate file changes at stage 3.
+<!-- /ANCHOR:adr-013-impl -->
+<!-- /ANCHOR:adr-013 -->
+
+---
+
+<!-- ANCHOR:adr-014 -->
+## ADR-014: The mockup set grows to 18 frames, still laid over the base frames by script
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted under Q110, awaiting the operator's confirmation at 07:00 on 2026-12-04 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The coordinator's ruling on the design review, under the epic's overnight order Q110 (nothing waits for the operator), recorded by the unit orchestrator |
+
+---
+
+<!-- ANCHOR:adr-014-context -->
+### Context
+
+The design review (P1-2) found no frame of the operator's desktop window with fills, no command menu, help panel or picker frame and no 24x8 frame, which the synthesis's frame list asked for.
+
+### Constraints
+
+- The epic's overnight order Q110: each open choice is taken on its sound option and saved for the operator at 07:00 in the coordinator's question list.
+- P13 of the design: mono, 16 colours and `--ascii` keep today's frames.
+<!-- /ANCHOR:adr-014-context -->
+
+---
+
+<!-- ANCHOR:adr-014-decision -->
+### Decision
+
+**We chose**: Six frames are added with `build.py`: D13 and D14 (Activity at 140x40, dark and light, sidebar, list and raised detail), D15 (command menu), D16 (help panel), D17 (picker, on the crate's golden picker frame) and D18 (24x8). Each lays fills over a 009 frame or the golden frame, as the first twelve do. The frames were drawn by the script, so no CLI worker drew them. CLI workers checked the file lists and the recomputed contrast figures instead (the coordinator's order of 00:30).
+
+**How it works**: `design/mockups/frames.md`, `design/visual-spec.md` section 12.
+<!-- /ANCHOR:adr-014-decision -->
+
+---
+
+<!-- ANCHOR:adr-014-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Script-laid frames, workers as checkers** | No text drift from the base frames, and each figure checked twice | The frames show no layout of their own | 8/10 |
+| Frames drawn by workers | More hands | Text drift, and each frame needs a cell-by-cell check | 4/10 |
+
+**Why this one**: the coordinator's ruling under Q110: the overlay method already passed the review, and a new frame costs one Fills line.
+<!-- /ANCHOR:adr-014-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-014-consequences -->
+### Consequences
+
+**What improves**:
+- The operator sees the desktop window, every raised panel and the floor before approving.
+
+**What it costs**:
+- Eighteen frames to keep fresh. Mitigation: `build.py --check` finds a stale one.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The operator picks another option at 07:00 | L | Nothing is built before the approval line reads Met, so only the design text changes |
+<!-- /ANCHOR:adr-014-consequences -->
+
+---
+
+<!-- ANCHOR:adr-014-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | A finding of the design review names the gap this closes |
+| 2 | **Beyond Local Maxima?** | PASS | The alternatives above were weighed |
+| 3 | **Sufficient?** | PASS | `design/review.md` marks the finding fixed |
+| 4 | **Fits Goal?** | PASS | Stage 3 of `spec.md` |
+| 5 | **Open Horizons?** | PASS | Each other option is named with what it changes |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-014-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-014-impl -->
+### Implementation
+
+**What changes**:
+- `design/mockups/frames.md`, `design/visual-spec.md` section 12, REQ-008 and AC-008.
+
+**How to roll back**: rewrite the named sections and rows before the build opens. No crate file changes at stage 3.
+<!-- /ANCHOR:adr-014-impl -->
+<!-- /ANCHOR:adr-014 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 
 | ID | Decided | Why | Supersedes | Carried by |
 |----|---------|-----|------------|------------|
 | Q108 | A new child `020-terminal-ux-build/011-desktop-grade-look` researches how to make the terminal app look like a dedicated desktop app, like the context repos and Warp, while it stays a terminal app, then writes a design for the operator to approve and builds it. The research is 12 DeepSeek flash max iterations through `cli-pi`, then a Fable 5.2 medium synthesis peer-reviewed by Opus medium. The build joins the crate order after 020.010 cut 2. | The operator asked on 2026-12-03 at about 20:55 and chose the three recommended answers the coordinator offered. The epic decision record holds the full row. | None | `spec.md`, REQ-001 to REQ-004, the 020 parent's phase map and PD-1 |
-| Q110 | The epic's overnight order: autonomous work until 07:00 on 2026-12-04, with every open choice taken on its sound option, recorded as an ADR and saved for the operator. | The operator is asleep and ordered the night's work to continue. The epic decision record holds the full row. | None | ADR-002 to ADR-009 |
+| Q110 | The epic's overnight order: autonomous work until 07:00 on 2026-12-04, with every open choice taken on its sound option, recorded as an ADR and saved for the operator. | The operator is asleep and ordered the night's work to continue. The epic decision record holds the full row. | None | ADR-002 to ADR-014 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
