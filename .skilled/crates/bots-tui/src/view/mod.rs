@@ -11,19 +11,14 @@ pub mod panes;
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::{Modifier, Style};
-use ratatui::text::Line;
-use ratatui::widgets::{Clear, Paragraph};
+use ratatui::widgets::Clear;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::{
-    banner, footer_keys, overlay_panel, panel, rule, status_line, tab_bar, too_small,
+    banner, footer_keys, overlay_panel, rule, status_line, tab_bar, too_small,
 };
-use crate::layout::palette::{
-    confirm_fit, confirm_text, confirm_view, palette_inner, palette_window, ConfirmFit,
-};
-use crate::state::{BotId, Size, State, Verb};
+use crate::state::{Size, State};
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
 use crate::theme::Theme;
 use crate::Options;
@@ -80,11 +75,11 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     // The overlay draws after the pane, so it covers the body.
     overlay_panel::draw(frame, b.body, state, theme);
     if state.palette.is_some() {
-        draw_palette(frame, b.body, state, theme);
+        crate::components::palette_panel::draw_palette(frame, b.body, state, theme);
     }
     // The panel draws over the palette, so the keys it lists never sit under another panel.
     if state.help.is_some() {
-        draw_help(frame, b.body, state, theme);
+        crate::components::help_panel::draw_help(frame, b.body, state, theme);
     }
 }
 
@@ -114,130 +109,6 @@ fn ascii_pass(frame: &mut Frame, area: Rect) {
             }
         }
     }
-}
-
-/// Draws the command menu panel over the body.
-pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
-    let Some(palette) = state.palette.as_ref() else {
-        return;
-    };
-    let rect = palette_rect(body);
-    // The body outside the panel draws blank, so no pane cell shows beside the panel.
-    frame.render_widget(Clear, body);
-    let colors = theme.colors();
-    let text = Style::default().fg(colors.text);
-    let entries = crate::state::palette_listed(state);
-    let armed = crate::state::palette_armed(state);
-    // The border carries the position, so the panel says where the selection sits without a scrollbar.
-    // A list where no row is armed names the match count instead, because the position would name a row Enter ignores.
-    let position = match entries.len() {
-        0 => " 0 matches ".to_string(),
-        matches if !armed => format!(" {matches} matches "),
-        matches => format!(" {} of {} ", palette.selected + 1, matches),
-    };
-    let block =
-        panel::block(" Commands ", 0, 0, text).title_top(Line::from(position).right_aligned());
-    let inner = palette_inner(rect);
-    let visible = (inner.height as usize).saturating_sub(2);
-    let (start, end) = palette_window(palette.selected, palette.scroll, visible, entries.len());
-    // A confirm line the panel cannot hold whole takes the whole view instead, so the command it
-    // names is read in full before the next key sends it.
-    if let Some(confirm) = &palette.confirm {
-        if !matches!(confirm_fit(state, body), Some(ConfirmFit::Panel)) {
-            draw_confirm_line(frame, body, confirm, text);
-            return;
-        }
-    }
-    frame.render_widget(block, rect);
-
-    let mut lines = vec![
-        Line::from(format!("/{}", crate::text::printable(&palette.filter))),
-        Line::from(""),
-    ];
-    // A filter that matches nothing says so, so an empty panel never reads as a slow one.
-    if entries.is_empty() && !palette.filter.is_empty() {
-        lines.push(Line::styled(
-            format!(
-                "Nothing matches {}.",
-                crate::text::printable(&palette.filter)
-            ),
-            text,
-        ));
-    }
-    for (i, entry) in entries.iter().enumerate().take(end).skip(start) {
-        if armed && i == palette.selected {
-            // The mark sits beside the reverse video, so the selection still reads without it.
-            lines.push(Line::styled(
-                format!(
-                    "{} {:<9}{}",
-                    theme.focus_mark(),
-                    entry.command.name(),
-                    crate::text::printable(&entry.detail)
-                ),
-                text.add_modifier(Modifier::REVERSED),
-            ));
-        } else {
-            lines.push(Line::styled(
-                format!(
-                    "  {:<9}{}",
-                    entry.command.name(),
-                    crate::text::printable(&entry.detail)
-                ),
-                text,
-            ));
-        }
-    }
-    // A command that acts on a bot says so before it runs, so the panel names what the next key sends.
-    if let Some((verb, bot)) = &palette.confirm {
-        lines.push(Line::from(""));
-        for row in crate::state::wrap(&confirm_text(*verb, bot, true), usize::from(inner.width)) {
-            lines.push(Line::styled(row, text));
-        }
-    }
-    frame.render_widget(Paragraph::new(lines), inner);
-}
-
-/// Draws the confirm line alone over the view a short panel covers, with no frame and no label.
-///
-/// The view is the body and the two rows under it, because a panel's own inner rows are gone at the
-/// smallest sizes and the line must still be read whole before the next key sends it.
-fn draw_confirm_line(frame: &mut Frame, body: Rect, confirm: &(Verb, BotId), style: Style) {
-    let view = confirm_view(body);
-    frame.render_widget(Clear, view);
-    let (verb, bot) = confirm;
-    let rows: Vec<Line> =
-        crate::state::wrap(&confirm_text(*verb, bot, false), usize::from(view.width))
-            .into_iter()
-            .map(|row| Line::styled(row, style))
-            .collect();
-    frame.render_widget(Paragraph::new(rows), view);
-}
-
-/// Draws the help panel over the body, its border naming the tab and the rows it hides.
-pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
-    let rect = palette_rect(body);
-    // The body outside the panel draws blank, so no pane cell shows beside the panel.
-    frame.render_widget(Clear, body);
-    let lines = crate::state::help_lines(state);
-    let visible = crate::state::help_visible(state);
-    let scroll = state.help.as_ref().map_or(0, |help| help.scroll);
-    let start = scroll.min(lines.len());
-    let end = start.saturating_add(visible).min(lines.len());
-    let above = start;
-    let below = lines.len().saturating_sub(end);
-    let block = panel::block(
-        format!(" {} ", crate::state::help_title(state)),
-        above,
-        below,
-        Style::default().fg(theme.colors().text),
-    );
-    let inner = block.inner(rect);
-    frame.render_widget(block, rect);
-    let rows: Vec<Line> = lines[start..end]
-        .iter()
-        .map(|line| Line::from(crate::text::printable(line)))
-        .collect();
-    frame.render_widget(Paragraph::new(rows), inner);
 }
 
 // ───────────────────────────────────────────────────────────────────
