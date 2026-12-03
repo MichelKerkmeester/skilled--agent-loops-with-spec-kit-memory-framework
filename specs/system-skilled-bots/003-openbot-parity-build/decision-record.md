@@ -138,6 +138,7 @@ _memory:
 | Q102 | The final-close doc lane starts now beside the 020.009 build, and the 020.009 build also runs more workers at once: up to 4 on separate write sets, with `sheet.rs`, `look.rs`, the golden and `keys.rs` each kept to one writer at a time, under a load cap of 9. | The coordinator asked whether to start the final-close doc work alongside the 020.009 build. The operator chose "Also more crate workers" on 2026-12-03 at 17:01, which the coordinator's ledger logs as about 16:50. | Start doc lane now (Recommended) and Keep it serial | The coordinator's `unit-final-close-docs-task.md` and the worker limits of the `020-terminal-ux-build/009-visual-redesign` build in worktree 639 |
 | Q103 | The second 020.009 design was not approved. All screenshots are recaptured, and a deep review of 10 iterations on Luna max fast through `cli-codex` and SWE-2 max through `cli-devin` runs first. The mascot of frame M29, VR-18, is left out. | Asked to approve the second set of 020.009 mockups (options Approve (Recommended), Approve with changes and Not yet), the operator answered under Other on 2026-12-02 at 20:47: "Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex". In the same question set the operator chose "Leave it out (Recommended)" for the mascot. This row comes after Q101 in number only: the answer came before Q099. | Approve (Recommended), Approve with changes and Not yet. For the mascot: Include it | `020-terminal-ux-build/009-visual-redesign/review/` and its archived first run, and `020-terminal-ux-build/009-visual-redesign/spec.md` VR-18 and D11 |
 | Q104 | The type, the conversation text and the rest of the 020.009 look move closer to Claude Code, because the design still read as vibe-coded. | The operator said on 2026-12-02 at 22:17: "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded". No question was asked. The design was redone as its third version. This row comes after Q101 in number only: the request came before Q099. | None | `020-terminal-ux-build/009-visual-redesign/spec.md` SC-001 and its objective, and `020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md` |
+| Q105 | The 020.009 build reaches `system-skilled-bots` once per committed wave of rows, not once after its review. After each wave the coordinator merges the worktree head, runs the crate tests, fmt, clippy and strict validation, and pushes. The Fable review still covers the whole build diff before the unit closes, and its fixes land as follow-up merges. Committed build rows are never amended or rebased. | The operator said on 2026-12-03 at about 17:45: "make sure we commit push frequently to skilled bots branch". The coordinator asked how the build should reach the branch more often, and the operator chose "Merge each wave, review after (Recommended)". This amends the 020 BUILD ORCHESTRATION row's "review before it merges" for 020.009. | Keep review-first merging and Merge every single row | `020-terminal-ux-build/009-visual-redesign`, first applied in merge `9f5bab0efb6` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2204,6 +2205,23 @@ Request: how close to Claude Code do the type and conversation text of the redes
 Answer:
 ```text
 Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded
+```
+
+### Q105
+
+Question:
+```text
+How should the 020.009 build reach system-skilled-bots more often? Today its rows merge only once, after the Fable review. The 020 rule says each child is reviewed before it merges.
+```
+
+Options:
+```text
+Merge each wave, review after (Recommended) | Keep review-first merging | Merge every single row
+```
+
+Answer:
+```text
+Merge each wave, review after (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
