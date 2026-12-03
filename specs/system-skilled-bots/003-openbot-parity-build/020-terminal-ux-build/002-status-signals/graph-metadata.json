@@ -56,6 +56,7 @@
       ".skilled/crates/bots-tui/README.md",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
+      "scratch/tx21.md",
       ".skilled/crates/bots-tui/design/mockups.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
       ".github/workflows/bots-runtime.yml"
@@ -158,6 +159,12 @@
         "source": "derived"
       },
       {
+        "name": "tx21.md",
+        "kind": "doc",
+        "path": "scratch/tx21.md",
+        "source": "derived"
+      },
+      {
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
@@ -198,17 +205,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-03T12:13:45.522Z",
+    "last_save_at": "2026-12-03T22:55:39.497Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +220,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:6140474c5c59d19d7c284d269c3c29456ba173c97b43bc2542a53a78e7c290ce",
+    "source_fingerprint": "sha256:b7c223bcd6b5ad6c75c2a0bc2e40de0d64da7baff25febbcd8d06ecd5aaf0274",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "4135b50d85d50b781da4d6e62083be00520ee620651c9107091d413fa444f7b2",
       "plan.md": "c46d05992e3201be7302a449d79cc9c88294a3d8321db3b2023a761d6b41a264",
       "tasks.md": "fa2e773f6740320f499ac1d2fe1213970f15df298c625a9301627d38ebecde9d",
-      "implementation-summary.md": "5909a35689590ac9d047f500fb54527f0906c79a15bc0ed5aa54c13efbf103d7"
+      "implementation-summary.md": "f0257851a5b106b025e0ad786a5084451228ba83c583f9d538168c6481c7d702"
     },
     "last_active_at": null
   }
