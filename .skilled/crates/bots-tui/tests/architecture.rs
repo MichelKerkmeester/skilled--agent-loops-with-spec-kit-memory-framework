@@ -58,6 +58,7 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
 const IMPORT_DEBT: &[&str] = &[
     "components/activity_row.rs -> theme",
     "components/banner.rs -> theme",
+    "components/composer.rs -> theme",
     "components/empty_state.rs -> theme",
     "components/error_body.rs -> theme",
     "components/first_run.rs -> theme",
@@ -87,6 +88,9 @@ const LOOK_DEBT: &[&str] = &[
     "components/banner.rs: .fg(",
     "components/banner.rs: Style::default(",
     "components/banner.rs: \\u{",
+    "components/composer.rs: .fg(",
+    "components/composer.rs: Style::default(",
+    "components/composer.rs: \\u{",
     "components/detail_block.rs: \\u{",
     "components/first_run.rs: \\u{",
     "components/footer_keys.rs: .fg(",
@@ -140,8 +144,6 @@ const LOOK_DEBT: &[&str] = &[
     "view/overlay.rs: Padding::",
     "view/overlay.rs: Style::default(",
     "view/overlay.rs: \\u{",
-    "view/panes.rs: .fg(",
-    "view/panes.rs: Style::default(",
     "view/panes.rs: \\u{",
 ];
 
