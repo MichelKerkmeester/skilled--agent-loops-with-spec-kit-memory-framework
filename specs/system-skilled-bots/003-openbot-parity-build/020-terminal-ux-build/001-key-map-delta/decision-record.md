@@ -448,7 +448,7 @@ The workers ran on an external CLI, and the approval record needed a wording tha
 <!-- ANCHOR:adr-005-decision -->
 ### Decision
 
-**We chose**: The workers ran on cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, not Vibe. The approval record ends with `| **Approved** | Pending |` and holds an empty `Struck rows:` line until the operator answers.
+**We chose**: The workers ran on cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, not Vibe. The approval record ends with `| **Approved** | Pending |` and holds an empty `Struck rows:` line until the operator answers. PD-17 of the 020 parent now reads the same.
 
 **How it works**: `vibe-worker.sh` reads the macOS keychain through `security find-generic-password` at its line 12, and the host rules forbid a keychain call. The approval wording follows the coordinator's task file in place of the plan and PD-17. The answer takes the next free Q id of the parity build's decision record, since `Q059`, which the plan named, is long taken, because the record reaches Q085.
 <!-- /ANCHOR:adr-005-decision -->
