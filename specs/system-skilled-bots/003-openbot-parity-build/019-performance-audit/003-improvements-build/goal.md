@@ -107,4 +107,9 @@ and findings belong here.
 | AUTO-DECISION, quiet seedcheck name | The second reading is named `seedcheck-2`, so its runs do not merge into the first reading's report |
 | AUTO-DECISION, crate prebuild | `cargo test --no-run` runs under the lock in a fresh detached worktree before its `cargo-suite` runs, so the first run does not count a cold build |
 | Docs by hand | The orchestrator wrote the readings into the docs by hand, because a worker brief carrying every number would take longer than the edits |
+| Not-better rows | The operator handed PF-02, PF-09, PF-11 and PF-12 to the Z2 reviewer, whose ruling binds: PF-02 and PF-12 kept and waived, PF-09 and PF-11 reverted. `ADR-007` to `ADR-010` |
+| Reverted rows and criterion 2 | The tests of PF-09 and PF-11 left with their code. Criterion 2 and AC-003 still list those two ids as `no test for`, and the ADRs name each row as reverted. Open for the coordinator at the close |
+| Z2 fixes | The CLI's light loads are held by a module log test, the closure test walks the drain and listener entries, a timed-out refresh reads the inbox alone, a landed write brings the next poll in to five seconds, and the PF-12 and PF-13 tests watch the loop and the wait themselves. Each test was seen failing with its change reverted |
+| Settling reading | The suite leans slower after the PF-11 revert, 306099.3 to 383135.5, inside a margin of 90816.7, with `runner.vitest.ts` setting the wall again. Open for the coordinator, since the ruling reverted the row on the reading that it did not help |
+| Real state root touched | One probe of `bots status --json` ran without a temp state root at 08:13 on 2026-12-03. It opened the real `status.sqlite`, whose content and time stayed the same, and only its folder's time moved. Every later probe and test ran in a temp world |
 <!-- /ANCHOR:log -->

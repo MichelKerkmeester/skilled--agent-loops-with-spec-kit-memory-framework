@@ -45,6 +45,7 @@
       "goal.md",
       "decision-record.md",
       "implementation-summary.md",
+      "scratch/settle-files.md",
       "scratch/after.jsonl",
       "scratch/after.md",
       ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
@@ -56,8 +57,7 @@
       ".skilled/bin/bots.cjs",
       "runtime/lib/README.md",
       "scratch/harness/measure.mjs",
-      "lib/README.md",
-      ".skilled/crates/bots-tui/src/event.rs"
+      "lib/README.md"
     ],
     "entities": [
       {
@@ -100,6 +100,12 @@
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "settle-files.md",
+        "kind": "doc",
+        "path": "scratch/settle-files.md",
         "source": "derived"
       },
       {
@@ -148,12 +154,6 @@
         "name": "measure.mjs",
         "kind": "file",
         "path": "scratch/harness/measure.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "event.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/event.rs",
         "source": "derived"
       },
       {
@@ -207,7 +207,7 @@
     ],
     "causal_summary": "The 002 ranking names RAM and CPU costs with a measured baseline and a plan seed each, and none is built",
     "created_at": "2026-12-01T13:38:58Z",
-    "last_save_at": "2026-12-03T07:23:52.246Z",
+    "last_save_at": "2026-12-03T08:03:30.712Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,14 +219,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2db2dd43c5f83b059674ae0f5ceded5828c0be7a230fc339aef5df0c15d1bd94",
+    "source_fingerprint": "sha256:b63b6929fe42eb5cd8e7ce75e9a0a9ceed53c4210269bae6ab53d059847f0f99",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "90f94409064a46779c6ad7714b9a88f335a10444223a3bcb5b7d4d22a7113188",
       "plan.md": "29a02970006488456a269f5765e8db0d943dad63b8d5a3f4c5860ef3d81e4b6e",
       "tasks.md": "96ae27b003fb8cadb6a445ea84416e9b9fc4cd418a5e291d565e7784bbbbc2d8",
       "decision-record.md": "6e97d1082b4e73b2fe886f633f50111f82a0cd25d760732dc77d286842e4a54d",
-      "implementation-summary.md": "a270bee6dd8dfdacc7bb0bf6b0d89cb3b570042c461e96c274219066aa1f2b39"
+      "implementation-summary.md": "082625dbef35372353f51961141e383a2354b8f08a64c3a82523d786c14be89d"
     },
     "last_active_at": null
   }
