@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ hello · 12 messages
+                              │
+  A  archive                  │   ↑ 4 earlier messages · PgUp
+     Run ended 7d ago         │
+                              │ ❯ one
+  D  digest            7d ago │   ada → hello · 7d ago
+     ● Which channel?         │
+                              │ • fixture reply
+▌ H  hello             7d ago │   hello · 7d ago
+▌    ● Ship the release?      │
+                              │ ❯ two
+  N  nightly-report           │   ada → hello · 7d ago
+     ✗ Run failed 7d ago      │
+                              │ • fixture reply
+                              │   hello · 7d ago
+                              │
+                              │ ❯ three
+                              │   ada → hello · 7d ago
+                              │
+                              │ • fixture reply
+                              │   hello · 7d ago
+                              │
+                              │ ❯ four
+                              │   ada → hello · 7d ago
+                              │
+                              │ • fixture reply
+                              │
+                              │   ↓ 0 newer messages · PgDn
+                              │
+                              │
+                              │
+                              │ ● hello asks: Ship the release? · Alt+2 → inbox
+                              │ ───────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+                              │ ❯ Enter to type
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 48 31 0

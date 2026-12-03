@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+───────━━━━━━━━━━━━───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ Loading activity…  bots activity --json
+                              │
+  A  archive                  │
+     Run ended 7d ago         │
+                              │
+  D  digest            7d ago │
+     ● Which channel?         │
+                              │
+  H  hello             7d ago │
+     ● Ship the release?      │
+                              │
+  N  nightly-report           │
+     ✗ Run failed 7d ago      │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 24 11 0

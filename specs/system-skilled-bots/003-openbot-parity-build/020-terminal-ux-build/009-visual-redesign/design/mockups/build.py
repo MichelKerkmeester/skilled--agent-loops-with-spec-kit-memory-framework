@@ -3,8 +3,10 @@
 
 Every frame in the frame document becomes an ANSI file, a plain text file carrying its caret line
 and a PNG drawn by the capture renderer. The page beside them pairs each target with the before
-shot of the same screen and the matching Orca screen in words. --check compares the files already
-on disk with that output and writes nothing.
+shot of the same screen, the after shot the app drew of that screen and the matching Orca screen
+in words. --after-dir names the folder the after shots are copied from and holds the app's own
+after set beside this script by default. --check compares the files already on disk with that
+output and writes nothing.
 """
 
 import argparse
@@ -92,8 +94,14 @@ FRAME_FILE = 'frames.md'
 PAGE_FILE = 'compare.html'
 BEFORE_FOLDER = 'before'
 NONE_BEFORE = 'none'
+AFTER_FOLDER = 'after'
+NO_AFTER = 'no after shot'
 META_FILE = 'run-meta.txt'
 TITLE = 'bots-ui redesign: before and after'
+
+# The after shots sit beside this unit's captures, so the default resolves against the script and
+# not against the directory a build happens to be started from.
+AFTER_DIR_DEFAULT = os.path.join('..', '..', 'captures', 'after', 'emulated')
 
 
 def parse_fields(text):
@@ -276,6 +284,31 @@ def copy_before(before_dir, name, out_dir, copied):
     copied.add(name)
 
 
+def after_names(frames, after_dir):
+    """Returns the before shot names the after set holds, so only those pairs draw an after image."""
+    names = set()
+    for frame in frames:
+        name = frame['fields']['before']
+        if name == NONE_BEFORE or name in names:
+            continue
+        if os.path.exists(os.path.join(after_dir, name + '.png')):
+            names.add(name)
+    return names
+
+
+def copy_after(after_dir, name, out_dir, copied):
+    """Copies one after shot beside the page, once per distinct name."""
+    if name in copied:
+        return
+    source = os.path.join(after_dir, name + '.png')
+    if not os.path.exists(source):
+        raise SystemExit('build: no after shot at %s' % source)
+    folder = os.path.join(out_dir, AFTER_FOLDER)
+    os.makedirs(folder, exist_ok=True)
+    shutil.copyfile(source, os.path.join(folder, name + '.png'))
+    copied.add(name)
+
+
 def render_frame(render, ans_path, png_path):
     """Runs the capture renderer on one ANSI file."""
     try:
@@ -293,6 +326,14 @@ def read_text(path):
         return handle.read()
 
 
+def read_bytes(path):
+    """Reads a file's bytes, or returns None when it is not on disk."""
+    if not os.path.exists(path):
+        return None
+    with open(path, 'rb') as handle:
+        return handle.read()
+
+
 def png_size(path):
     """Reads a PNG's pixel width and height, or returns None when it is not on disk."""
     if not os.path.exists(path):
@@ -304,7 +345,7 @@ def png_size(path):
     return struct.unpack('>II', header[PNG_SIZE_AT:PNG_SIZE_AT + 8])
 
 
-def check_frames(frames, out_dir):
+def check_frames(frames, out_dir, after_dir):
     """Reports every frame whose files on disk differ from what a build would write."""
     stale = 0
     for frame in frames:
@@ -334,11 +375,32 @@ def check_frames(frames, out_dir):
         if found:
             stale += 1
             print('stale %s %s' % (stem, ' and '.join(found)))
+    stale += check_after_copies(frames, out_dir, after_dir)
     print('checked=%d stale=%d' % (len(frames), stale))
     return 1 if stale else 0
 
 
-def page_text(head, frames):
+def check_after_copies(frames, out_dir, after_dir):
+    """Reports every copied after shot that is missing or differs from the after set."""
+    stale = 0
+    held = after_names(frames, after_dir)
+    seen = set()
+    for frame in frames:
+        name = frame['fields']['before']
+        if name not in held or name in seen:
+            continue
+        seen.add(name)
+        disk = read_bytes(os.path.join(out_dir, AFTER_FOLDER, name + '.png'))
+        if disk is None:
+            stale += 1
+            print('stale after/%s.png is not on disk' % name)
+        elif disk != read_bytes(os.path.join(after_dir, name + '.png')):
+            stale += 1
+            print('stale after/%s.png differs from the after set' % name)
+    return stale
+
+
+def page_text(head, frames, after_set):
     """Builds the before and after page."""
     lines = [
         '<!DOCTYPE html>',
@@ -363,13 +425,14 @@ def page_text(head, frames):
         '</head>',
         '<body>',
         '<h1>%s</h1>' % TITLE,
-        '<p>Left: the app today, captured at %s. Middle: the 020.009 v3 target frame. '
-        'Right: the matching Orca screen in words, read from '
+        '<p>Left: the app today, captured at %s. Second: the 020.009 v3 target frame. '
+        'Third: the app after the work, its after shot of the same screen. Right: the matching '
+        'Orca screen in words, read from '
         'specs/system-skilled-bots/context/orca-main at pin 5c723d9c7a6f, and the Claude Code shape '
         'the frame follows, from research/claude-code-shapes.md. No screenshot of either is '
-        'embedded. Each pair shows the same screen at the same size. A frame with no before shot '
-        'says so on the left. Both sides are drawn by the same renderer in SF Mono '
-        'Medium 15 at line height 1, at two pixels to the point.</p>'
+        'embedded. Each pair shows the same screen at the same size. A pair with no before shot or '
+        'no after shot in the set says so in that cell. The before and target sides are drawn by '
+        'the same renderer in SF Mono Medium 15 at line height 1, at two pixels to the point.</p>'
         % html.escape(head),
     ]
     for frame in frames:
@@ -405,6 +468,13 @@ def page_text(head, frames):
         lines.append('<figure><img src="%s-%s.png" alt="After: %s %s">'
                      '<figcaption>After · %s</figcaption></figure>'
                      % (ident, name, ident, name, ident))
+        if fields['before'] in after_set:
+            lines.append('<figure><img src="after/%s.png" alt="After (app): %s">'
+                         '<figcaption>after (app) · %s</figcaption></figure>'
+                         % (before, before, before))
+        else:
+            lines.append('<figure><p class="none">%s</p>'
+                         '<figcaption>after (app) · none</figcaption></figure>' % NO_AFTER)
         words = ('<figure class="orca"><figcaption>Orca · anatomy in words</figcaption>'
                  '<p class="note">%s</p>' % html.escape(frame['orca']))
         if frame['claude']:
@@ -424,10 +494,15 @@ def main(argv):
         description='Build the target mockups from the tagged frames beside this script.')
     parser.add_argument('--render', help='path to the capture renderer')
     parser.add_argument('--before-dir', help='folder of before PNGs')
+    parser.add_argument('--after-dir', default=AFTER_DIR_DEFAULT,
+                        help='folder of after PNGs, the app after set beside this script by default')
     parser.add_argument('--check', action='store_true',
                         help='compare the files on disk with the frames and write nothing')
     args = parser.parse_args(argv)
     out_dir = os.path.dirname(os.path.abspath(__file__))
+    after_dir = args.after_dir
+    if not os.path.isabs(after_dir):
+        after_dir = os.path.join(out_dir, after_dir)
     frames_path = os.path.join(out_dir, FRAME_FILE)
     if not os.path.exists(frames_path):
         raise SystemExit('build: no frame document at %s' % frames_path)
@@ -436,11 +511,13 @@ def main(argv):
     if not frames:
         raise SystemExit('build: no frame in %s' % frames_path)
     if args.check:
-        return check_frames(frames, out_dir)
+        return check_frames(frames, out_dir, after_dir)
     if not args.render or not args.before_dir:
         raise SystemExit('build: a build needs --render and --before-dir, or --check')
     head = read_head(args.before_dir)
+    held = after_names(frames, after_dir)
     copied = set()
+    after_copied = set()
     for frame in frames:
         fields = frame['fields']
         stem = '%s-%s' % (fields['id'], fields['name'])
@@ -452,8 +529,10 @@ def main(argv):
         write_text(txt_path, '\n'.join(plain + [caret_line(fields['caret'])]) + '\n')
         render_frame(args.render, ans_path, png_path)
         copy_before(args.before_dir, fields['before'], out_dir, copied)
+        if fields['before'] in held:
+            copy_after(after_dir, fields['before'], out_dir, after_copied)
         print('%s ok' % fields['id'])
-    write_text(os.path.join(out_dir, PAGE_FILE), page_text(head, frames))
+    write_text(os.path.join(out_dir, PAGE_FILE), page_text(head, frames, held))
     print('frames=%d' % len(frames))
     return 0
 

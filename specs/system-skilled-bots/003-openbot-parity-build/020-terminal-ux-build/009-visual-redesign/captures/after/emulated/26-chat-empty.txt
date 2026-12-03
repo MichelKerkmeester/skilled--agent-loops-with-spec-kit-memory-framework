@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ hello · 0 messages
+                              │
+  A  archive                  │   No messages yet.
+     Run ended 7d ago         │   Press Enter, type a line and press Enter to send it to hello.
+                              │
+  D  digest            7d ago │
+     ● Which channel?         │
+                              │
+▌ H  hello             7d ago │
+▌    ● Ship the release?      │
+                              │
+  N  nightly-report           │
+     ✗ Run failed 7d ago      │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │ ● hello asks: Ship the release? · Alt+2 → inbox
+                              │ ───────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+                              │ ❯ Enter to type
+                              │ ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 138 36 0
