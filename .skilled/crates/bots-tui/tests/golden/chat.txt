@@ -6252,9 +6252,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === chat: typing on another tab 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
-Activity
+ Loading activity…  bots activity --json
 
-   Loading…  bots activity --json
+
 
 
 
@@ -6288,6 +6288,8 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
+style 2:1-17 fg=Reset bg=Reset mod=BOLD
+style 2:18-39 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM

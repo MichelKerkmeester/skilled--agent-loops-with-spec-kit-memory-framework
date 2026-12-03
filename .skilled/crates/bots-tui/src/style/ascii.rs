@@ -32,6 +32,7 @@ pub fn ascii_symbol(symbol: &str) -> Option<&'static str> {
         "\u{25d1}" => "*",
         "\u{25cc}" => "o",
         "\u{2298}" => "-",
+        "\u{23bf}" => "\\",
         other => {
             let mut chars = other.chars();
             match (chars.next(), chars.next()) {
@@ -68,6 +69,7 @@ mod tests {
         assert_eq!(ascii_symbol("\u{25d1}"), Some("*"));
         assert_eq!(ascii_symbol("\u{25cc}"), Some("o"));
         assert_eq!(ascii_symbol("\u{2298}"), Some("-"));
+        assert_eq!(ascii_symbol("\u{23bf}"), Some("\\"));
         assert_eq!(ascii_symbol("\u{250c}"), Some("+"));
         assert_eq!(ascii_symbol("\u{2514}"), Some("+"));
         assert_eq!(ascii_symbol("\u{257f}"), Some("+"));
@@ -96,6 +98,7 @@ mod tests {
             "\u{25d1}",
             "\u{25cc}",
             "\u{2298}",
+            "\u{23bf}",
             "\u{250c}",
             "\u{2713}",
             "\u{1f680}",

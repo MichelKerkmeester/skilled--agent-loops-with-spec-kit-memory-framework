@@ -84,6 +84,7 @@ pub const SHEET: Sheet = Sheet {
         rule: glyph("─", "-"),
         divider: glyph("│", "|"),
         separator: glyph("·", "-"),
+        nested: glyph("⎿", "\\"),
         arrow_to: glyph("→", ">"),
         arrow_up: glyph("↑", "^"),
         arrow_down: glyph("↓", "v"),
@@ -115,7 +116,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 22] {
+    fn every_glyph() -> [(&'static str, Glyph); 23] {
         let Glyphs {
             needs_you,
             working,
@@ -131,6 +132,7 @@ mod tests {
             rule,
             divider,
             separator,
+            nested,
             arrow_to,
             arrow_up,
             arrow_down,
@@ -155,6 +157,7 @@ mod tests {
             ("rule", rule),
             ("divider", divider),
             ("separator", separator),
+            ("nested", nested),
             ("arrow_to", arrow_to),
             ("arrow_up", arrow_up),
             ("arrow_down", arrow_down),

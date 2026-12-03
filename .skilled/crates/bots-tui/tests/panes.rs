@@ -987,3 +987,230 @@ fn vr_07_times_read_as_an_age_and_a_local_date() {
     assert!(digest.contains("last run failed"), "{digest:?}");
     assert!(digest.contains("25 Nov 2025 21:12"), "{digest:?}");
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Page Bodies
+// ───────────────────────────────────────────────────────────────────
+
+// A page opens on its own title in the body's first row and holds no centred line.
+
+use std::ops::Range;
+
+use bots_tui::model::StatusPayload;
+
+/// The frame row a body's first row draws on, which the top bar and the rule under it leave free.
+const BODY_TOP: u16 = 2;
+
+/// The body band's rows at one size, so a page is read inside its band rather than off the top bar.
+fn body_band(cols: u16, rows: u16) -> Range<u16> {
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+    body.top()..body.bottom()
+}
+
+/// A state on one tab whose status read landed and names no bot, which draws the first-run page.
+fn no_bot_state(cols: u16, rows: u16, tab: Tab) -> State {
+    let mut state = State {
+        size: Size { cols, rows },
+        now: now(),
+        active_tab: tab,
+        ..State::default()
+    };
+    land(&mut state, Payload::Status(StatusPayload::default()));
+    state
+}
+
+/// Asserts a page draws its title in the body's first row at the body's own first column, bold.
+fn assert_page_title(cells: &Buffer, cols: u16, name: &str, title: &str) {
+    let first = row_at(cells, BODY_TOP, cols);
+    assert!(
+        first.contains(title),
+        "{name} does not open on {title:?} in the body's first row: {first:?}"
+    );
+    assert_eq!(
+        column_of(&first, title),
+        1,
+        "{name} starts {title:?} away from the body's first column: {first:?}"
+    );
+    assert!(
+        cells[(1, BODY_TOP)].modifier.contains(Modifier::BOLD),
+        "{name} draws {title:?} with no bold weight: {first:?}"
+    );
+}
+
+/// Asserts no row of a page's prose opens with more than the one column the pane keeps as its
+/// margin, which is what a line centred in the body breaks.
+///
+/// `stop` names the line a column under the prose starts on, so a list drawn under a page's words
+/// is left out of the check.
+fn assert_no_centring(
+    cells: &Buffer,
+    cols: u16,
+    band: &Range<u16>,
+    name: &str,
+    stop: Option<&str>,
+) {
+    for y in band.clone() {
+        let row = row_at(cells, y, cols);
+        if stop.is_some_and(|marker| row.contains(marker)) {
+            return;
+        }
+        // A blank row carries no word to place, so only a row with a first character is read.
+        if row.trim().is_empty() {
+            continue;
+        }
+        let indent = row.chars().take_while(|cell| *cell == ' ').count();
+        assert!(
+            indent <= 1,
+            "{name} centres a body line at row {y}: {row:?}"
+        );
+    }
+}
+
+/// The pages draw their title where the first row of the list they replace would stand rather than
+/// under a title bar or in the middle of the body.
+///
+/// Catches a page that keeps a caption row above its words, a title drawn from a column the pane's
+/// rows do not start at, a title left in the quiet weight and a body line indented to centre it.
+/// It catches too a body too narrow for the bots sidebar that no longer names its bots.
+#[test]
+fn vr_08_empty_panes_start_where_the_first_row_would() {
+    let (cols, rows) = (80u16, 24u16);
+    let band = body_band(cols, rows);
+    let pages = [
+        ("Activity, empty", "No items yet"),
+        ("Inbox, empty, banner hidden", "Nothing needs you"),
+        ("Routines, empty", "No routine yet"),
+        (
+            "Activity, loading",
+            "Loading activity\u{2026}  bots activity --json",
+        ),
+        ("Inbox, loading", "Loading inbox\u{2026}  bots inbox --json"),
+        (
+            "Routines, loading",
+            "Loading routines\u{2026}  bots routines --json",
+        ),
+        (
+            "Activity, error with no rows",
+            "No rows yet. The last read failed.",
+        ),
+    ];
+    for (heading, title) in pages {
+        let cells = drawn_cells(
+            &frame_state(heading, cols, rows),
+            cols,
+            rows,
+            &Options::default(),
+        );
+        assert_page_title(&cells, cols, heading, title);
+        // The empty activity page carries the bots under its sentence, so only the words above
+        // that column are the page's own.
+        let stop = (heading == "Activity, empty").then_some("Bots ");
+        assert_no_centring(&cells, cols, &band, heading, stop);
+    }
+
+    // A filter that keeps no row says so on the same row, so a miss reads where every page reads.
+    let mut state = base(cols, rows, Tab::Activity);
+    land(&mut state, Payload::Activity(activity_fixture()));
+    state.filters.activity = "zzz".to_string();
+    let cells = drawn_cells(&state, cols, rows, &Options::default());
+    assert_page_title(
+        &cells,
+        cols,
+        "Activity, filter miss",
+        "Nothing matches zzz.",
+    );
+    assert_no_centring(&cells, cols, &band, "Activity, filter miss", None);
+
+    // A body too narrow for the bots sidebar names the bots under the page's sentence instead of
+    // leaving them off the screen.
+    let bots = status_fixture()
+        .rows
+        .iter()
+        .filter(|row| row.kind == "bot")
+        .count();
+    let caption = format!(" Bots {bots}");
+    let cells = drawn_cells(
+        &frame_state("Activity, empty", cols, rows),
+        cols,
+        rows,
+        &Options::default(),
+    );
+    // The page's rows are read from the body's first row, so the bots' row is counted from there.
+    let drawn: Vec<String> = band
+        .clone()
+        .map(|y| row_at(&cells, y, cols).trim_end().to_string())
+        .collect();
+    let at = drawn
+        .iter()
+        .position(|row| *row == caption)
+        .unwrap_or_else(|| panic!("the empty activity tab draws no {caption:?}: {drawn:?}"));
+    assert!(at >= 2, "the bots leave no page above them: {drawn:?}");
+    assert!(
+        drawn[at - 2].starts_with(" with what it is doing"),
+        "the bots do not follow the page's sentence: {drawn:?}"
+    );
+    assert_eq!(
+        drawn[at - 1],
+        "",
+        "no blank row separates the sentence from the bots: {drawn:?}"
+    );
+}
+
+/// The first-run page names the one gap the reader can close and hangs the command that closes it
+/// under the check. It keeps that command when the body is too short to preview the tabs.
+///
+/// Catches a page that starts under a title bar, an index check that loses its setup command, a
+/// setup command dropped at a short height and a tab preview drawn in a body too short to hold it.
+#[test]
+fn vr_08_first_run_names_the_next_command() {
+    let setup = "bots setup sets up this repository and its first bot.";
+
+    let (cols, rows) = (140u16, 40u16);
+    let state = no_bot_state(cols, rows, Tab::Activity);
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let page: Vec<String> = body_band(cols, rows)
+        .map(|y| drawn[usize::from(y)].trim_end().to_string())
+        .collect();
+    assert_eq!(
+        page.first().map(String::as_str),
+        Some(" Your AI teammate"),
+        "the page does not open on its own name in the body's first row: {page:?}"
+    );
+    assert!(
+        page.iter().any(|line| line.trim() == setup),
+        "the page does not name the setup command: {page:?}"
+    );
+    let nested = page
+        .iter()
+        .position(|line| line.contains("\u{23bf}  bots status --rebuild"))
+        .unwrap_or_else(|| panic!("the page hangs no setup command under its check: {page:?}"));
+    assert!(
+        page[nested - 1].contains("status index") && page[nested - 1].contains("not built yet"),
+        "the command does not hang under the check it closes: {page:?}"
+    );
+    for tab in ["1 Activity", "2 Inbox", "3 Routines", "4 Chat"] {
+        assert!(
+            page.iter().any(|line| line.trim_start().starts_with(tab)),
+            "the page does not preview the {tab} tab: {page:?}"
+        );
+    }
+
+    // Below the height the tab preview needs, the command the reader acts on still draws and the
+    // preview is what gives way.
+    let (cols, rows) = (80u16, 16u16);
+    let state = no_bot_state(cols, rows, Tab::Activity);
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let short: Vec<String> = body_band(cols, rows)
+        .map(|y| drawn[usize::from(y)].trim_end().to_string())
+        .collect();
+    assert!(
+        short.iter().any(|line| line.trim() == setup),
+        "a short body drops the command the reader acts on: {short:?}"
+    );
+    for tab in ["1 Activity", "2 Inbox", "3 Routines", "4 Chat"] {
+        assert!(
+            !short.iter().any(|line| line.trim_start().starts_with(tab)),
+            "a short body still previews the {tab} tab: {short:?}"
+        );
+    }
+}

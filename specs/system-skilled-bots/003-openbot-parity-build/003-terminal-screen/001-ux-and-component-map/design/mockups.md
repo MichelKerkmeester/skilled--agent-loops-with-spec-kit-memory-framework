@@ -391,9 +391,9 @@ Alt+1..4 tabs · [ ] cycle
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
-Activity
+ Loading activity…  bots activity --json
 
-   Loading…  bots activity --json
+
 
 
 
@@ -420,9 +420,9 @@ Activity
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity
+ Loading activity…  bots activity --json
 
-   Loading…  bots activity --json
+
 
 
 
@@ -467,23 +467,23 @@ Activity
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
-Activity
+ No items yet
+ When a bot takes on something for you, it shows up here
+ with what it is doing and what it needs from you.
 
-   No activity yet.
-   A run appears here once a bot has run.
+ Bots 4
 
+ [A] archive
+     Run ended 1h ago
 
+ [D] digest
+     Run ended 9m ago
 
+ [H] hello
+     Run ended 2m ago
 
-
-
-
-
-
-
-
-
-
+ [N] nightly-report
+     ✗ Run failed 4m ago
 
 
  Activity read 0s ago
@@ -496,23 +496,23 @@ Activity
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity
+ No items yet
+ When a bot takes on something for you, it shows up here
+ with what it is doing and what it needs from you.
 
-   No activity yet.
-   A run appears here once a bot has run.
+ Bots 4
 
+ [A] archive
+     Run ended 1h ago
 
+ [D] digest
+     Run ended 9m ago
 
+ [H] hello
+     Run ended 2m ago
 
-
-
-
-
-
-
-
-
-
+ [N] nightly-report
+     ✗ Run failed 4m ago
 
 
 
@@ -543,8 +543,7 @@ Activity
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
-Activity · stale 2m
-
+ stale 2m
  Needs you 2
  ❯ ● hello                                                               2m ago
      Ship the release?
@@ -562,6 +561,7 @@ Activity · stale 2m
    ✗ nightly-report                                                      4m ago
  Recurring 1
    ↻ digest                                                            every 6h
+
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -572,7 +572,7 @@ Activity · stale 2m
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity · stale 2m                                            [H]  hello  ● 1 needs you
+ stale 2m                                                      [H]  hello  ● 1 needs you
 
  Needs you 2                                                   Ship the release?
  ❯ ● hello                                            2m ago   Wants your approval · Alt+2 → inbox
@@ -619,11 +619,11 @@ Activity · stale 2m                                            [H]  hello  ● 
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
-Activity
+ No rows yet. The last read failed.
+ bots: activity --json exited 1: index locked
 
-   bots: activity --json exited 1: index locked
 
-   No rows yet. The last read failed.
+
 
 
 
@@ -648,11 +648,11 @@ Activity
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity
+ No rows yet. The last read failed.
+ bots: activity --json exited 1: index locked
 
-   bots: activity --json exited 1: index locked
 
-   No rows yet. The last read failed.
+
 
 
 
@@ -695,9 +695,9 @@ Activity
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
-Inbox
+ Loading inbox…  bots inbox --json
 
-   Loading…  bots inbox --json
+
 
 
 
@@ -724,9 +724,9 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
-Inbox
+ Loading inbox…  bots inbox --json
 
-   Loading…  bots inbox --json
+
 
 
 
@@ -771,10 +771,10 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
-Inbox
+ Nothing needs you
+ A bot that needs an answer appears here.
 
-   No open or expired items.
-   A bot that needs an answer appears here.
+
 
 
 
@@ -800,10 +800,10 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
-Inbox
+ Nothing needs you
+ A bot that needs an answer appears here.
 
-   No open or expired items.
-   A bot that needs an answer appears here.
+
 
 
 
@@ -847,7 +847,7 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
-Inbox · stale 2m
+ stale 2m
 
  Permission needed 2
  ❯ ● Ship the release?                                                   2m ago
@@ -876,7 +876,7 @@ Inbox · stale 2m
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
-Inbox · stale 2m                                               [H]  hello  Wants your approval
+ stale 2m                                                      [H]  hello  Wants your approval
 
  Permission needed 2                                           Ship the release?
  ❯ ● Ship the release?                                2m ago
@@ -923,11 +923,11 @@ Inbox · stale 2m                                               [H]  hello  Want
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
-Inbox
+ No rows yet. The last read failed.
+ bots: inbox --json exited 1: index locked
 
-   bots: inbox --json exited 1: index locked
 
-   No rows yet. The last read failed.
+
 
 
 
@@ -952,11 +952,11 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
-Inbox
+ No rows yet. The last read failed.
+ bots: inbox --json exited 1: index locked
 
-   bots: inbox --json exited 1: index locked
 
-   No rows yet. The last read failed.
+
 
 
 
@@ -999,9 +999,9 @@ Inbox
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
-Routines
+ Loading routines…  bots routines --json
 
-   Loading…  bots routines --json
+
 
 
 
@@ -1028,9 +1028,9 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines
+ Loading routines…  bots routines --json
 
-   Loading…  bots routines --json
+
 
 
 
@@ -1075,11 +1075,11 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
-Routines
+ No routine yet
+ A routine is the four-part block in a BOT.md: what it
+ does, when it starts, whether it acts or tells, and when
+ it is done.
 
-   No routine yet.
-   A routine is the four-part block in a BOT.md: what it does,
-   when it starts, whether it acts or tells, and when it is done.
 
 
 
@@ -1104,11 +1104,11 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines
+ No routine yet
+ A routine is the four-part block in a BOT.md: what it
+ does, when it starts, whether it acts or tells, and when
+ it is done.
 
-   No routine yet.
-   A routine is the four-part block in a BOT.md: what it does,
-   when it starts, whether it acts or tells, and when it is done.
 
 
 
@@ -1151,7 +1151,7 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
-Routines · stale 2m
+ stale 2m
 
  ❯ ✓ digest                                                            every 6h
      tell · until the digest is sent
@@ -1180,7 +1180,7 @@ Routines · stale 2m
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines · stale 2m                                            [D]  digest  every 6h
+ stale 2m                                                      [D]  digest  every 6h
 
  ❯ ✓ digest                                         every 6h   the morning digest
      tell · until the digest is sent
@@ -1227,11 +1227,11 @@ Routines · stale 2m                                            [D]  digest  eve
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
-Routines
+ No rows yet. The last read failed.
+ bots: routines --json exited 1: index locked
 
-   bots: routines --json exited 1: index locked
 
-   No rows yet. The last read failed.
+
 
 
 
@@ -1256,11 +1256,11 @@ Routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines
+ No rows yet. The last read failed.
+ bots: routines --json exited 1: index locked
 
-   bots: routines --json exited 1: index locked
 
-   No rows yet. The last read failed.
+
 
 
 

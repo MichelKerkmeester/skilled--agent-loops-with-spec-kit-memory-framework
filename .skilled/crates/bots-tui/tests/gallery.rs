@@ -418,7 +418,7 @@ fn every_role() -> [Line<Role, Roles>; 38] {
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 22] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 23] {
     let Glyphs {
         needs_you,
         working,
@@ -434,6 +434,7 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 22] {
         rule,
         divider,
         separator,
+        nested,
         arrow_to,
         arrow_up,
         arrow_down,
@@ -443,7 +444,7 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 22] {
         divider_tee,
         underline_tee,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 22] = [
+    let lines: [Line<Glyph, Glyphs>; 23] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -462,6 +463,7 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 22] {
         ("rule", rule, |glyphs| &mut glyphs.rule),
         ("divider", divider, |glyphs| &mut glyphs.divider),
         ("separator", separator, |glyphs| &mut glyphs.separator),
+        ("nested", nested, |glyphs| &mut glyphs.nested),
         ("arrow_to", arrow_to, |glyphs| &mut glyphs.arrow_to),
         ("arrow_up", arrow_up, |glyphs| &mut glyphs.arrow_up),
         ("arrow_down", arrow_down, |glyphs| &mut glyphs.arrow_down),

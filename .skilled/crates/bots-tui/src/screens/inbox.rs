@@ -12,18 +12,19 @@ use ratatui::layout::Rect;
 use ratatui::text::Line;
 
 use crate::components::detail_block::inbox_detail;
-use crate::components::empty_state::{filter_miss_body, inbox_empty_body};
+use crate::components::empty_state::{filter_miss_body, inbox_empty_body, title_weight};
 use crate::components::error_body::error_body;
 use crate::components::group_heading;
 use crate::components::inbox_row::{inbox_bot_line, inbox_row_line, is_open};
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{Body, Pane};
-use crate::components::pane_title::{filtered_title, stale_title};
+use crate::components::pane_title::filtered_title;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{InboxItem, ItemState};
 use crate::state::{wrap, PaneState, State, Tab};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
+use crate::text::age::stale_label;
 use crate::text::{clip, count};
 
 // ───────────────────────────────────────────────────────────────────
@@ -63,8 +64,9 @@ enum Group {
 enum Header<'a> {
     /// The caption of counts, which the body builds from the groups it sorts.
     Caption,
-    /// The pane title with the age of its read, which a stale pane keeps on the body's first row.
-    Title(&'a str),
+    /// The age of the last good read, which a stale pane keeps in the counts' place and in the
+    /// weight the page's own name takes.
+    Stale(&'a str),
 }
 
 /// The items of the inbox, sorted into the groups the pane draws, each keeping the payload's order.
@@ -216,23 +218,14 @@ fn selected_item(state: &State) -> Option<&InboxItem> {
 pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
     let pane = INBOX;
     let items = &state.inbox.rows;
-    let open = items.iter().filter(|item| is_open(state, item)).count();
-    let expired = items
-        .iter()
-        .filter(|item| item.state == ItemState::Expired)
-        .count();
     let filter = crate::state::tab_filter(state, Tab::Inbox);
-    let separator = look.glyph(|glyphs| glyphs.separator);
-    let title = filtered_title(
-        &format!(
-            "{} {separator} {open} open {separator} {expired} expired",
-            pane.name
-        ),
-        filter,
-        look,
-    );
+    // A stale list keeps its items, so its own first line dates them: the age of the last good
+    // read in the counts' place, then the tab's filter, so a short list still says why.
     let stale = filtered_title(
-        &stale_title(state, &pane, state.inbox.last_ok_at, look),
+        &state
+            .inbox
+            .last_ok_at
+            .map_or_else(String::new, |at| stale_label(state.now, at)),
         filter,
         look,
     );
@@ -241,12 +234,12 @@ pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
     let body = match state.inbox.pane_state() {
         PaneState::Loading => loading_body(look, area, &pane),
         PaneState::Error => error_body(look, area, &pane, state.inbox.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
+        PaneState::Empty if miss => filter_miss_body(look, area, pane.name, filter),
         PaneState::Empty => inbox_empty_body(look, area, pane.name),
         PaneState::Rows => inbox_body(state, look, area, Header::Caption, filter),
-        PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
-        PaneState::Stale if items.is_empty() => inbox_empty_body(look, area, &stale),
-        PaneState::Stale => inbox_body(state, look, area, Header::Title(&stale), filter),
+        PaneState::Stale if miss => filter_miss_body(look, area, pane.name, filter),
+        PaneState::Stale if items.is_empty() => inbox_empty_body(look, area, pane.name),
+        PaneState::Stale => inbox_body(state, look, area, Header::Stale(&stale), filter),
     };
     // A page beside the bots sidebar starts at the pane's own first column, because the divider in
     // front of it is the margin a page keeps at its sides.
@@ -270,18 +263,13 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let meta = look.role(|roles| roles.row_meta);
     let listing = Listing::of(state, &state.inbox.rows);
-    // The caption is the list's own first line, so a captioned body leaves the pane's first row to
-    // the list and names its counts there.
-    let caption = match &header {
-        Header::Caption => Some(filtered_title(&listing.caption(look), filter, look)),
-        Header::Title(_) => None,
+    // The caption heads the list as its own first line, so the body leaves the pane's first row to
+    // the list and names its counts or the age of its read there.
+    let (caption, weight) = match &header {
+        Header::Caption => (filtered_title(&listing.caption(look), filter, look), meta),
+        Header::Stale(age) => ((*age).to_string(), title_weight(look)),
     };
-    // A titled body keeps the title row and the blank row under it, so the list loses those two
-    // rows of room.
-    let visible = match &header {
-        Header::Caption => usize::from(area.height),
-        Header::Title(_) => g.visible,
-    };
+    let visible = usize::from(area.height);
     // An expired item is the only reason to say what an expired item cannot do.
     let note: Vec<String> = if listing.expired.is_empty() {
         Vec::new()
@@ -296,9 +284,7 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
     let expired_height = group_height(&listing.expired);
     let closed_height = group_height(&listing.closed);
     let mut heights: Vec<usize> = Vec::new();
-    if caption.is_some() {
-        heights.push(1);
-    }
+    heights.push(1);
     for height in [open_height, expired_height, closed_height] {
         if height > 0 {
             heights.push(height);
@@ -311,10 +297,8 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
 
     let mut entries: Vec<Entry> = Vec::new();
     let mut block = 0usize;
-    if caption.is_some() {
-        entries.push(Entry::Caption);
-        block = push_gap(&mut entries, &gaps, block);
-    }
+    entries.push(Entry::Caption);
+    block = push_gap(&mut entries, &gaps, block);
     // Both open groups share one block, so no blank row stands between a permission and the
     // questions that wait beside it.
     if open_height > 0 {
@@ -368,10 +352,7 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
             continue;
         }
         lines.push(match entry {
-            Entry::Caption => Line::styled(
-                clip(caption.as_deref().unwrap_or_default(), g.width, ellipsis),
-                meta,
-            ),
+            Entry::Caption => Line::styled(clip(&caption, g.width, ellipsis), weight),
             Entry::Gap => Line::from(""),
             Entry::Heading(title, rows) => group_heading::line(title, *rows, g.width, look),
             Entry::Question(item) => inbox_row_line(state, look, item, g.width),
@@ -387,10 +368,7 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         });
     }
 
-    let title = match &header {
-        Header::Caption => Line::default(),
-        Header::Title(text) => Line::from(clip(text, g.width, ellipsis)),
-    };
+    let title = Line::default();
     // The page is laid out in the column the pane paints it into, so a wide body keeps a fact on
     // one line and the split's own edge never cuts one.
     let detail_width = g
@@ -405,5 +383,85 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         lines,
         detail,
         kind,
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::state::{Remote, Size};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// A look over the sheet at the colour tier a terminal with colour draws at.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C256, false, false)
+    }
+
+    /// The words of one line, as the pane draws them.
+    fn words(line: &Line<'static>) -> String {
+        line.spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect()
+    }
+
+    /// A state at one size whose inbox read landed now and holds these items.
+    fn state_with(items: Vec<InboxItem>, cols: u16, rows: u16) -> State {
+        State {
+            size: Size { cols, rows },
+            inbox: Remote {
+                rows: items,
+                last_ok_at: Some(0),
+                ..Remote::default()
+            },
+            ..State::default()
+        }
+    }
+
+    /// An empty inbox page names what lands in it on its own first row, so the pane opens on its
+    /// words rather than under a title bar.
+    #[test]
+    fn the_empty_inbox_page_names_what_lands_in_it() {
+        let look = look();
+        let state = state_with(Vec::new(), 100, 30);
+        let body = inbox_pane(&state, &look, Rect::new(0, 0, 100, 25));
+        assert_eq!(words(&body.lines[0]), "Nothing needs you");
+        assert_eq!(body.lines[0].style, title_weight(&look));
+        assert_eq!(
+            words(&body.lines[1]),
+            "A bot that needs an answer appears here."
+        );
+    }
+
+    /// A stale inbox keeps its items and dates them on its own first line, in the weight the
+    /// page's own name takes, in place of the counts it drew while the read was good.
+    #[test]
+    fn a_stale_inbox_dates_itself_in_place_of_the_counts() {
+        let look = look();
+        let mut state = state_with(
+            vec![InboxItem {
+                id: crate::state::ItemId("item".to_string()),
+                bot_id: "hello".to_string(),
+                state: ItemState::Open,
+                ..InboxItem::default()
+            }],
+            100,
+            30,
+        );
+        state.inbox.error = Some("bots: inbox --json exited 1: index locked".to_string());
+        state.inbox.last_ok_at = Some(state.now - 90_000);
+        let body = inbox_pane(&state, &look, Rect::new(0, 0, 100, 25));
+        assert_eq!(words(&body.lines[0]), "stale 1m");
+        assert_eq!(body.lines[0].style, title_weight(&look));
+        assert!(
+            body.title.spans.is_empty(),
+            "the caption is the list's own row"
+        );
     }
 }

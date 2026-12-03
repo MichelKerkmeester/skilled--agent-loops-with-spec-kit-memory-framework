@@ -301,6 +301,8 @@ pub struct Glyphs {
     pub divider: Glyph,
     /// The dot between two pieces of one line.
     pub separator: Glyph,
+    /// The mark that hangs a detail under the line it belongs to.
+    pub nested: Glyph,
     /// An arrow pointing at a result.
     pub arrow_to: Glyph,
     /// An arrow pointing up.

@@ -200,6 +200,16 @@ fn tile(look: &Look, row: &StatusRow) -> Span<'static> {
     )
 }
 
+/// The column a bot's name starts in: past the mark, the tile and the space after it, or past the
+/// mark and one space where the form draws no tile.
+fn name_column(tiles: bool) -> usize {
+    if tiles {
+        TEXT_COLUMNS
+    } else {
+        MARK_COLUMNS + 1
+    }
+}
+
 /// A bot's first line: the mark, the tile, the name and, while the newest line speaks about now,
 /// the age of what it says at the column's right edge.
 fn first_line(
@@ -208,15 +218,16 @@ fn first_line(
     news: &News,
     marked: bool,
     width: usize,
+    tiles: bool,
 ) -> Line<'static> {
     let meta = look.role(|roles| roles.row_meta);
     let name = printable(&row.bot_id);
-    let mut spans = vec![
-        mark(look, marked),
-        tile(look, row),
-        Span::raw(" "),
-        Span::styled(name.clone(), look.role(|roles| roles.row)),
-    ];
+    let mut spans = vec![mark(look, marked)];
+    if tiles {
+        spans.push(tile(look, row));
+    }
+    spans.push(Span::raw(" "));
+    spans.push(Span::styled(name.clone(), look.role(|roles| roles.row)));
     let age = match news {
         News::NeedsYou { age, .. } => Some(age.as_str()),
         News::Working => Some("now"),
@@ -225,8 +236,9 @@ fn first_line(
     if let Some(age) = age {
         // One blank is kept at least, so the age never runs into the name it belongs to and a cut
         // line shows a gap rather than one word made of two.
-        let used =
-            TEXT_COLUMNS + UnicodeWidthStr::width(name.as_str()) + UnicodeWidthStr::width(age);
+        let used = name_column(tiles)
+            + UnicodeWidthStr::width(name.as_str())
+            + UnicodeWidthStr::width(age);
         let gap = width.saturating_sub(used).max(1);
         spans.push(Span::styled(format!("{}{age}", " ".repeat(gap)), meta));
     }
@@ -263,16 +275,33 @@ fn second_line(look: &Look, news: &News, marked: bool, width: usize) -> Line<'st
 /// The whole sidebar column: the count of bots, then each bot's two lines and a blank, each cut to
 /// the width the column is given.
 ///
-/// `shown` names the bot the main pane draws, which the mark in the first column marks. A region
-/// tall enough holds two lines and a blank for every bot, a shorter one holds a line for each, and
-/// one too short even for that holds a line for each bot that fits and then the count of the bots
-/// it could not draw.
+/// The shell's own column keeps every tile, which is the form the design gives it. A pane that
+/// draws the column inside its own width asks for the form below instead.
 pub fn sidebar_lines(
     state: &State,
     look: &Look,
     shown: Option<&str>,
     width: usize,
     rows: usize,
+) -> Vec<Line<'static>> {
+    sidebar_lines_with_tiles(state, look, shown, width, rows, true)
+}
+
+/// The whole sidebar column, with the tiles of its one-line overflow form kept or dropped.
+///
+/// `shown` names the bot the main pane draws, which the mark in the first column marks. A region
+/// tall enough holds two lines and a blank for every bot, a shorter one holds a line for each, and
+/// one too short even for that holds a line for each bot that fits and then the count of the bots
+/// it could not draw. `tiles_in_overflow` decides that last form alone: a column with less room
+/// per bot than the shell's own drops the tile and starts each name two columns in, where the
+/// shell's column starts it five in.
+pub fn sidebar_lines_with_tiles(
+    state: &State,
+    look: &Look,
+    shown: Option<&str>,
+    width: usize,
+    rows: usize,
+    tiles_in_overflow: bool,
 ) -> Vec<Line<'static>> {
     let bots = bot_rows(state);
     if bots.is_empty() {
@@ -298,14 +327,14 @@ pub fn sidebar_lines(
     if whole <= rows {
         for (row, news) in bots.iter().zip(news.iter()) {
             let marked = shown == Some(row.bot_id.as_str());
-            lines.push(first_line(look, row, news, marked, width));
+            lines.push(first_line(look, row, news, marked, width, true));
             lines.push(second_line(look, news, marked, width));
             lines.push(Line::default());
         }
     } else if 2 + bots.len() <= rows {
         for (row, news) in bots.iter().zip(news.iter()) {
             let marked = shown == Some(row.bot_id.as_str());
-            lines.push(first_line(look, row, news, marked, width));
+            lines.push(first_line(look, row, news, marked, width, true));
         }
     } else {
         // The count of the bots the column hides takes a line of its own, so the bots drawn are the
@@ -314,12 +343,19 @@ pub fn sidebar_lines(
         let drawn = bots.len().min(rows.saturating_sub(3));
         for (row, news) in bots.iter().zip(news.iter()).take(drawn) {
             let marked = shown == Some(row.bot_id.as_str());
-            lines.push(first_line(look, row, news, marked, width));
+            lines.push(first_line(
+                look,
+                row,
+                news,
+                marked,
+                width,
+                tiles_in_overflow,
+            ));
         }
         let more = bots.len() - drawn;
         lines.push(clip_spans(
             vec![Span::styled(
-                format!("{}{more} more", " ".repeat(TEXT_COLUMNS)),
+                format!("{}{more} more", " ".repeat(name_column(tiles_in_overflow))),
                 meta,
             )],
             width,
@@ -797,6 +833,42 @@ mod tests {
         assert_eq!(column.len(), 5);
         assert_eq!(column[3], " [D] digest                  ");
         assert_eq!(column[4], "     2 more                  ");
+    }
+
+    /// A column asked for without tiles drops them in the one-line overflow form alone, so each
+    /// hidden bot's name starts two columns in and the count of the hidden ones lines up with it,
+    /// while the two-line form keeps the tiles that say which bot is which.
+    #[test]
+    fn a_one_line_overflow_drops_its_tiles_where_the_caller_asks() {
+        let look = look_at(Tier::C16, true);
+        let state = state_of(vec![
+            bot("archive", "ok", Some(run(None, Some("disabled")))),
+            bot("digest", "ok", Some(run(None, Some("disabled")))),
+            bot("hello", "ok", Some(run(None, Some("disabled")))),
+            bot("nightly-report", "ok", Some(run(None, Some("disabled")))),
+        ]);
+        let with_tiles = drawn(
+            &sidebar_lines_with_tiles(&state, &look, None, 29, 5, true),
+            29,
+        );
+        assert_eq!(with_tiles[2], " [A] archive                 ");
+        assert_eq!(with_tiles[4], "     2 more                  ");
+
+        let without = drawn(
+            &sidebar_lines_with_tiles(&state, &look, None, 29, 5, false),
+            29,
+        );
+        assert_eq!(without[2], "  archive                    ");
+        assert_eq!(without[3], "  digest                     ");
+        assert_eq!(without[4], "  2 more                     ");
+
+        // The two-line form keeps the tile, because a bot named twice needs the tile more than it
+        // needs the column the tile costs.
+        let whole = drawn(
+            &sidebar_lines_with_tiles(&state, &look, None, 29, 40, false),
+            29,
+        );
+        assert_eq!(whole[2], " [A] archive                 ");
     }
 
     /// A status read that names no bot draws no column at all, so the frame keeps the rows.

@@ -93,12 +93,15 @@ fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &L
     let Some(area) = column else {
         return;
     };
-    let lines = sidebar::sidebar_lines(
+    // The shell's own column keeps every tile, because the design names a bot by it wherever the
+    // column has the width to spend on one.
+    let lines = sidebar::sidebar_lines_with_tiles(
         state,
         look,
         shown_bot(state),
         usize::from(area.width),
         usize::from(area.height),
+        true,
     );
     frame.render_widget(Paragraph::new(lines), area);
 }
