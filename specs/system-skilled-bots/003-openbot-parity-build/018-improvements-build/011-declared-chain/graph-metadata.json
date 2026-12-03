@@ -206,7 +206,7 @@
     ],
     "causal_summary": "An operator has no declared chain for the drain to follow",
     "created_at": "2026-11-29T18:41:05Z",
-    "last_save_at": "2026-12-01T15:31:39.370Z",
+    "last_save_at": "2026-12-03T16:05:19.414Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,7 +217,7 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c5c289b9befe0911045e1f2aee76f1358bec2cc308f92c6739ca3e94c1ecfe9b",
+    "source_fingerprint": "sha256:95ae6aabe408cec6bd929a6d1e44bc38f94b96964c39c7251b7a122ab9fa92cb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "bb7ff1b307425c62c51ea51f200e2aa154e1682d2fcb08ea52416538b75e744a",

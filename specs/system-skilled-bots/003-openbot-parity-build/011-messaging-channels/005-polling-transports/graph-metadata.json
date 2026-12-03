@@ -38,7 +38,7 @@
       "listen"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -203,7 +203,7 @@
     ],
     "causal_summary": "The contract, the index and the queue exist after children 003 and 004 and nothing speaks to a real provider",
     "created_at": "2026-11-26T00:00:20Z",
-    "last_save_at": "2026-11-28T13:26:20.549Z",
+    "last_save_at": "2026-12-03T16:04:56.087Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -214,10 +214,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e1d5efb5ace89e3feb9dd644a707f5da3a0e9978ad45658d2954d20b10e22187",
+    "source_fingerprint": "sha256:ef2a52285675cce55c6f26220feb33d7034b4976365288ea2d24b4c89e5ef5cc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "6c479f975c5aed1c590374aee099fb26ef6ba3b38be0191b5539e333c143996c",
+      "spec.md": "a09910370b02971dfbeea952cfd84cdd97ad019d9873dc271865f0970f314ae7",
       "plan.md": "07e3ef6a228963b540f7cb4a9e47cb2808e230e00057654dc24e61a718d3a559",
       "tasks.md": "04a4e87651ee556bee7a6ab4077255b6ff0a8cb28dc9dd01945bc8d91bd6efcd",
       "implementation-summary.md": "ff39fa50622c963e68d026199d72767e9bbece87a65f23f9857a02c80e1f6d0a"

@@ -39,7 +39,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -48,16 +48,9 @@
       "goal.md",
       "implementation-summary.md",
       ".skilled/crates/bots-tui/src/keys.rs",
-      ".skilled/crates/bots-tui/src/theme.rs",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/view/mod.rs",
-      ".skilled/crates/bots-tui/src/view/header.rs",
-      ".skilled/crates/bots-tui/src/view/tabs.rs",
-      ".skilled/crates/bots-tui/src/view/footer.rs",
       ".skilled/crates/bots-tui/tests/render_keys.rs",
-      ".skilled/crates/bots-tui/src/app.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/overlay.rs"
+      ".skilled/crates/bots-tui/src/app.rs"
     ],
     "entities": [
       {
@@ -103,39 +96,9 @@
         "source": "derived"
       },
       {
-        "name": "theme.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/theme.rs",
-        "source": "derived"
-      },
-      {
         "name": "state.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
-        "name": "mod.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
-        "source": "derived"
-      },
-      {
-        "name": "header.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/header.rs",
-        "source": "derived"
-      },
-      {
-        "name": "tabs.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/tabs.rs",
-        "source": "derived"
-      },
-      {
-        "name": "footer.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/footer.rs",
         "source": "derived"
       },
       {
@@ -148,18 +111,6 @@
         "name": "app.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/app.rs",
-        "source": "derived"
-      },
-      {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
-        "name": "overlay.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
         "source": "derived"
       },
       {
@@ -203,11 +154,53 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Phase 002 leaves an empty frame: the crate builds, the loop runs and the terminal is restored, but no key is bound and nothing on screen says which key does what",
     "created_at": "2026-11-25T20:22:33Z",
-    "last_save_at": "2026-11-28T11:13:16.112Z",
+    "last_save_at": "2026-12-03T16:04:29.662Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,13 +211,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0889683428f6370f33d2fee774da4634bcd5fc9005fceec3bde5ec43aa059aad",
+    "source_fingerprint": "sha256:2c94fd4dca62fad63739036630afa6b9aeae9eb15d92c1530e7a16bdfe8fce0b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "0bd529853d998ead9e05fd1ae6af1dec04f1080e23aee27710aa90fe7e46525a",
+      "spec.md": "8420828d0978b0405a14936dcc1e5ccf5781cac42bd36811555e205c805ea9da",
       "plan.md": "1d24bb7e70221c42a30195ee1de00eca1a1c5b109da4f74c84c393ce5bb23283",
       "tasks.md": "27d4c7c2370be6b71b46302327708535c5eb0c6d80e48a5694e745f245120e9b",
-      "implementation-summary.md": "30702522983bf94926b0edacf303e0369f513c221fbcacca92be2ece4e4bcc99"
+      "implementation-summary.md": "ff16d63decd4a93ded0b7f000a0bf1615a299058e8eab849d6003d7da71d9f07"
     },
     "last_active_at": null
   }

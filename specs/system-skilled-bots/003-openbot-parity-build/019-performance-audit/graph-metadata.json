@@ -150,17 +150,17 @@
     ],
     "causal_summary": "No phase has measured how much memory and CPU skilled bots spends",
     "created_at": "2026-12-01T13:38:55Z",
-    "last_save_at": "2026-12-03T08:26:55.502Z",
+    "last_save_at": "2026-12-03T16:05:31.460Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:54e3501d87c27a1b76a55c9fb4be3b117e95852269e9203117a3d136bade5886",
+    "source_fingerprint": "sha256:a4fbf9676986a7c119fde8c14518cfc7f23217017fb347fb5ec9cad7d7c52086",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "054b72b8efddefd45409f4a78f0b75f60285c18dfd8db43340b7f87a0c5f2d6c"
+      "spec.md": "f49194a384e0fb01547f3ef8ee439b3e7de57e2afb6e9433b243410cea5c3306"
     },
     "last_active_at": null
   }

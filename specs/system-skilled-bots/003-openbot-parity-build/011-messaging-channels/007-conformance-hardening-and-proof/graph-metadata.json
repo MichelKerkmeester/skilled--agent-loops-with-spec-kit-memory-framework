@@ -36,7 +36,7 @@
       "tasks"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -48,8 +48,6 @@
       ".skilled/skills/system-skilled-bots/runtime/tests/channel-conformance.vitest.ts",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/skills/system-skilled-bots/runtime/lib/README.md",
-      ".skilled/skills/system-skilled-bots/bots-run/references/messaging-channels.md",
-      ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
       ".skilled/skills/system-skilled-bots/SKILL.md",
       ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/messaging-channels.md",
       ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md",
@@ -119,15 +117,15 @@
         "source": "derived"
       },
       {
-        "name": "messaging-channels.md",
+        "name": "SKILL.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/references/messaging-channels.md",
+        "path": ".skilled/skills/system-skilled-bots/SKILL.md",
         "source": "derived"
       },
       {
-        "name": "SKILL.md",
+        "name": "messaging-channels.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-run/SKILL.md",
+        "path": ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/messaging-channels.md",
         "source": "derived"
       },
       {
@@ -205,7 +203,7 @@
     ],
     "causal_summary": "Each transport child proves its own transport",
     "created_at": "2026-11-26T00:00:21Z",
-    "last_save_at": "2026-11-28T15:02:39.260Z",
+    "last_save_at": "2026-12-03T16:04:59.439Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,10 +214,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ddd7a385c099f592a8e135e4a997d0e99062d165d5507473100ecdaba5571961",
+    "source_fingerprint": "sha256:8fdc68c974e72a34ed6a99d7ea5cdc6585801530fb7a396850042ad4b661e5bc",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7c2392806faf23235d160f23a1bdd44af2171c1b5142ec154f2374669c1b3af0",
+      "spec.md": "9654012ee0d25c1784515a720ef7420679e476dc93caa4e664016b31f03df9df",
       "plan.md": "8ee4341c17a7e1177e038a39ec9f187f5a925773ed1d031b1ceee6f6544d41fc",
       "tasks.md": "fdb86b92117eec87ec4017cdf5624a34e8ddf866b05fe28dbed200dbb8e4dc26",
       "implementation-summary.md": "43832ba6bb78261dcc0e8e78307908a2a18014c373bfdb8cde45296186b79a91"

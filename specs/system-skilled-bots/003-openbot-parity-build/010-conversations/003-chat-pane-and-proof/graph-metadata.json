@@ -35,7 +35,7 @@
       "implementation"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -49,14 +49,13 @@
       ".skilled/crates/bots-tui/src/cli.rs",
       ".skilled/crates/bots-tui/src/data.rs",
       ".skilled/crates/bots-tui/src/app.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/footer.rs",
       ".skilled/crates/bots-tui/tests/chat.rs",
       ".skilled/crates/bots-tui/tests/common/frames.rs",
       ".skilled/crates/bots-tui/design/chat-mockups.md",
       ".skilled/crates/bots-tui/tests/panes/chat.rs",
       ".skilled/crates/bots-tui/tests/render_keys.rs",
-      ".skilled/crates/bots-tui/README.md"
+      ".skilled/crates/bots-tui/README.md",
+      ".skilled/bin/bots.cjs"
     ],
     "entities": [
       {
@@ -132,18 +131,6 @@
         "source": "derived"
       },
       {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
-        "name": "footer.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/footer.rs",
-        "source": "derived"
-      },
-      {
         "name": "chat.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/tests/chat.rs",
@@ -171,6 +158,12 @@
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/README.md",
+        "source": "derived"
+      },
+      {
+        "name": "bots.cjs",
+        "kind": "file",
+        "path": ".skilled/bin/bots.cjs",
         "source": "derived"
       },
       {
@@ -202,11 +195,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Problem Statement Phase",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Phase 003 draws a Chat tab whose body is a placeholder naming phase 010, so a person who opens `bots ui` sees the tab and cannot read or send a message there",
     "created_at": "2026-11-25T23:17:49Z",
-    "last_save_at": "2026-11-28T13:03:13.366Z",
+    "last_save_at": "2026-12-03T16:04:47.196Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,10 +216,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:2f9576d7857f1289a552a1565402dfce4ecbefb461b192286efa8f3df9e78d0b",
+    "source_fingerprint": "sha256:0c66fee834c0da3f934754b070be6883c393da14dfbe507e452200418d8de9ae",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "028c9d5a44117820dd8d166156a480f45e01ae32836cc8c89fb328c1ce06e900",
+      "spec.md": "3e19906b184d6d6b194f4128468870b49d39b216c3c463806473cc8f0ba98a4c",
       "plan.md": "fdc70c0ea0cdcd6d91dd4ad724dc13e153f4803df74a88311cec5a300ba034db",
       "tasks.md": "a73904c2215d9c305dee0de9ed8a6b953d2a283f5e648058be7ffcd45e494e60",
       "implementation-summary.md": "bf26905efaa78bb62dfe7de1805e1c6d95f35a76f825e1e82078ac6ce186f67f"

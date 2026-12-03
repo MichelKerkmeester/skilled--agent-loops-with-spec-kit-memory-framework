@@ -28,7 +28,7 @@ _memory:
       savedAt: "2026-11-26T08:25:57Z"
       locatorKind: "transcript_path"
       version: 1
-    completion_pct: 70
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---

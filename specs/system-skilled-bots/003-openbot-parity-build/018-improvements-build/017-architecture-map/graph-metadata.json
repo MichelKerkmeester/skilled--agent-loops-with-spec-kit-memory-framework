@@ -204,7 +204,7 @@
     ],
     "causal_summary": "An operator has no single place that shows the whole of skilled bots and how the parts connect",
     "created_at": "2026-11-29T19:49:43Z",
-    "last_save_at": "2026-11-30T04:59:06.573Z",
+    "last_save_at": "2026-12-03T16:05:29.845Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,7 +215,7 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:54bd53d703d41808e0fa45a620c4726aa2420950390a821af3d1da40eb4ebe0c",
+    "source_fingerprint": "sha256:6af5316f425daa9aa61ed60e1f0253b4043a2ecaf2e9e97bbdcebc73fc1bb6bb",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "52ea4f0d1ced8c87993bea5223601bf287eb75c212f1d6b49ef871d1f589f3a1",

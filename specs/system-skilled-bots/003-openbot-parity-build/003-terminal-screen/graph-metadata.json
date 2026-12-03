@@ -63,10 +63,10 @@
       ".skilled/crates/bots-tui/src/model.rs",
       ".skilled/crates/bots-tui/src/terminal.rs",
       ".skilled/crates/bots-tui/src/keys.rs",
-      ".skilled/crates/bots-tui/src/theme.rs",
-      ".skilled/crates/bots-tui/src/view/header.rs",
-      ".skilled/crates/bots-tui/src/view/tabs.rs",
-      ".skilled/crates/bots-tui/src/view/footer.rs"
+      ".skilled/crates/bots-tui/tests/end_to_end.rs",
+      ".skilled/crates/bots-tui/tests/pty_smoke.rs",
+      ".skilled/crates/bots-tui/tests/cli_client.rs",
+      ".skilled/crates/bots-tui/tests/render_keys.rs"
     ],
     "entities": [
       {
@@ -166,27 +166,27 @@
         "source": "derived"
       },
       {
-        "name": "theme.rs",
+        "name": "end_to_end.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/theme.rs",
+        "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
         "source": "derived"
       },
       {
-        "name": "header.rs",
+        "name": "pty_smoke.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/header.rs",
+        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
         "source": "derived"
       },
       {
-        "name": "tabs.rs",
+        "name": "cli_client.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/tabs.rs",
+        "path": ".skilled/crates/bots-tui/tests/cli_client.rs",
         "source": "derived"
       },
       {
-        "name": "footer.rs",
+        "name": "render_keys.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/footer.rs",
+        "path": ".skilled/crates/bots-tui/tests/render_keys.rs",
         "source": "derived"
       },
       {
@@ -216,7 +216,7 @@
     ],
     "causal_summary": "The runtime answers every question an operator has as text: `bots status` prints rows, `bots inbox` prints tab-separated items and phases 001 and 002 add `bots activity` and `bots routines` in the same shape",
     "created_at": "2026-11-25T07:13:39Z",
-    "last_save_at": "2026-11-28T11:12:38.184Z",
+    "last_save_at": "2026-12-03T16:04:23.447Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -224,11 +224,11 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:20de5fe9959b0b37706eb647b21e91e5c12e7d2c5c1642fc87fe079de01306fb",
+    "source_fingerprint": "sha256:7abb9d8e10010dd3823ad4e58c14fe860dbedc042e911db004a3ec695448d34d",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "1f39f6bae0d11a9a4134c32ef1f1ba020d353227dfe6a57768e1d1e3c024dd51",
-      "decision-record.md": "83697caf4575af8710a2a6efc40b224a0d03e0b8f849d473449379ff86e8155b"
+      "spec.md": "34b4d600c857a024e2b3d9852999c8137fde35876dcef7b909c3dcc65cc0c1c0",
+      "decision-record.md": "b0dffbf06e88f8373822933e542622da508dfd60b6fddf078b67f3e9c36a3c8b"
     },
     "last_active_child_id": "system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map",
     "last_active_at": "2026-11-26T08:25:57.857Z"

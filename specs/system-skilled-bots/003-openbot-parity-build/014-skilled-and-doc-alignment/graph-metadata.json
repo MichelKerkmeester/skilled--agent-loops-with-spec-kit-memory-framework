@@ -39,7 +39,7 @@
       "phases"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -49,7 +49,6 @@
       "decision-record.md",
       "implementation-summary.md",
       ".skilled/commands/assets/local-doc-alignment/topics.json",
-      ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/crates/README.md",
       "runtime/vitest.config.ts",
@@ -60,7 +59,8 @@
       "scratch/review-intake.md",
       "runtime/lib/README.md",
       ".skilled/skills/system-spec-kit/runtime/ENV-REFERENCE.md",
-      "design/records.md"
+      "design/records.md",
+      "evidence/README.md"
     ],
     "entities": [
       {
@@ -109,12 +109,6 @@
         "name": "topics.json",
         "kind": "config",
         "path": ".skilled/commands/assets/local-doc-alignment/topics.json",
-        "source": "derived"
-      },
-      {
-        "name": "terminal-screen.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/bots-status/references/terminal-screen.md",
         "source": "derived"
       },
       {
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "Phases 001 to 013 change the bots CLI, the runtime modules and the skill's own docs, and nothing in the packet checks either against the standard it is held to",
     "created_at": "2026-11-25T19:32:29Z",
-    "last_save_at": "2026-11-29T08:25:04.840Z",
+    "last_save_at": "2026-12-03T16:05:01.325Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,10 +222,10 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:abee9695cd19c25654911fdb8b281b1930bb3bfbb46a3a9efa39cf69a61e08e6",
+    "source_fingerprint": "sha256:43f6451c9354779f1f89dbcaf4f5848347c74c945b1003e230f62c1c9fcf95ba",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "744753b2794f4cef781ac57cfb3080e6dde2aa9c129d17eed815155b832352a4",
+      "spec.md": "03f1dd79aea7666bead952dd72683723fd74b11f5bfe6e9a80838fc214df5c48",
       "plan.md": "49af01fc3fd6be9cd3bbfa782e9d74a0bf8c22903c50a955f9de2ba0dd3dc001",
       "tasks.md": "8116913b4a2f9defe1d796b3316afc61f3818521af7c848a266662c2e52f8f02",
       "decision-record.md": "d4db6bf7c8ef691222ea27ae4f0987b75be068e50f71f250d6ea069de089b370",

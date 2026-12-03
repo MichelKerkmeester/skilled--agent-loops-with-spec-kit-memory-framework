@@ -39,7 +39,7 @@
       "shell"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -47,15 +47,9 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/banner.rs",
-      ".skilled/crates/bots-tui/src/view/mod.rs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/tests/panes.rs",
-      ".skilled/crates/bots-tui/src/theme.rs",
-      ".skilled/crates/bots-tui/src/view/header.rs",
-      ".skilled/crates/bots-tui/src/view/overlay.rs"
+      ".skilled/crates/bots-tui/tests/panes.rs"
     ],
     "entities": [
       {
@@ -95,24 +89,6 @@
         "source": "derived"
       },
       {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
-        "name": "banner.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/banner.rs",
-        "source": "derived"
-      },
-      {
-        "name": "mod.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
-        "source": "derived"
-      },
-      {
         "name": "keys.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/keys.rs",
@@ -125,21 +101,9 @@
         "source": "derived"
       },
       {
-        "name": "theme.rs",
+        "name": "panes.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/theme.rs",
-        "source": "derived"
-      },
-      {
-        "name": "header.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/header.rs",
-        "source": "derived"
-      },
-      {
-        "name": "overlay.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
+        "path": ".skilled/crates/bots-tui/tests/panes.rs",
         "source": "derived"
       },
       {
@@ -201,11 +165,41 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Waves Seven",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The shell 003 lands draws a header, a tab bar, a footer and an empty body",
     "created_at": "2026-11-25T20:22:34Z",
-    "last_save_at": "2026-11-28T11:13:20.171Z",
+    "last_save_at": "2026-12-03T16:04:31.961Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,13 +210,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c88a6fea8766188366cb2588cee1b959d69cd77076a214f2c320f75b8567134d",
+    "source_fingerprint": "sha256:f6e4c0ed7f82a9e6cee358e3a37f7cdf593f625c298ca61ffd5d56cc1e4eb1c6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "7a6ade54406b3efb89237b8441926a2053b65bdfbd816207310cbeffc0c27e7d",
+      "spec.md": "0d6e7fb1a4c9df4f5f5b02826bd8607fb95371e1df340a7ba4f52845bbc0da9b",
       "plan.md": "36cc8acc4afd15a71f907718ca5fde39abed456cc14363deef399987ef23f118",
       "tasks.md": "fe19047b0873ef903a98b195c97186c1c0de0e5e27bf13e4cd3ee4c307973c77",
-      "implementation-summary.md": "c1a2a7a353fcd79c1e8bc7a2853d443c3b82d4d4d4a4d7407407b7739e94e2f7"
+      "implementation-summary.md": "792df20383452fbfbf05b7ada11f0e0c4dccca465c6b2eef085bbc3cff08e830"
     },
     "last_active_at": null
   }

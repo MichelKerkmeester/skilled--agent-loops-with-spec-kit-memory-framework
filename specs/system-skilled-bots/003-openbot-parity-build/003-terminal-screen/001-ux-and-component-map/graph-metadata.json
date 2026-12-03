@@ -39,7 +39,7 @@
       "criteria"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -204,7 +204,7 @@
     ],
     "causal_summary": "The screen has no agreed shape",
     "created_at": "2026-11-25T20:22:31Z",
-    "last_save_at": "2026-11-28T11:13:07.412Z",
+    "last_save_at": "2026-12-03T16:04:25.966Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -216,14 +216,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:538487df0cf30bf37ec7c34c8287e87b4a13be04870ec237ccd33bd1a70b5ff8",
+    "source_fingerprint": "sha256:2020b26bdf3a37f6ff05283fa76796344d0ea89f314bc7a2396da97c4a550d92",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "98d090c7cf0fb4e1c461022e679040ddf455bc75aeef4e9b06b0b31209d340ce",
+      "spec.md": "8e44e96ee17de31f273afa0d95e8c6bdcfa1492cb9c9d681126420b057a3b139",
       "plan.md": "8e0d959c337ac7cc0f63e90f8231b41e683bfd4dcdb6210b11eb35b4363c8fbe",
       "tasks.md": "aff9910030ca74dd4d39491eee790691a03fb9660917ee6fa82ec4b93c7563da",
-      "decision-record.md": "d401bf9dc87d128b1178336772db0a71a6799e1c82e0e3a1f7aca6665041a006",
-      "implementation-summary.md": "36ab0eebd586c38c1d8a809c39331799ec668f9e9f5c7afb1b8057b3a026d76f"
+      "decision-record.md": "479dd1baedf822e8ad7dbf6df7b72f1befb5e78e7a72ba27c6c7623a885dda33",
+      "implementation-summary.md": "f0d7089acdd3401c4ed749767807ff4bceb3f9f2a4d324b2481b31aa9daaba13"
     },
     "last_active_at": null
   }

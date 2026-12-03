@@ -22,7 +22,7 @@ _memory:
       fingerprint: "sha256:5c1d945f2b8841f7132049d2b74ef11cde78a69699b0d1b6d1063135960a141c"
       session_id: "019-plan-001-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---

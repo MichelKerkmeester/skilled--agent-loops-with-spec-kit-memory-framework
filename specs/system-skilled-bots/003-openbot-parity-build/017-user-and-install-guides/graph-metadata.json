@@ -3,6 +3,7 @@
   "packet_id": "system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides",
   "spec_folder": "system-skilled-bots/003-openbot-parity-build/017-user-and-install-guides",
   "parent_id": "system-skilled-bots/003-openbot-parity-build",
+  "status_review_required": true,
   "children_ids": [],
   "manual": {
     "depends_on": [],
@@ -37,7 +38,7 @@
       "goal"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -208,7 +209,7 @@
     ],
     "causal_summary": "The skill has a `README.md` and mode references written for agents, but no install guide and no task-led user guide",
     "created_at": "2026-11-29T13:50:20Z",
-    "last_save_at": "2026-12-01T17:04:12.326Z",
+    "last_save_at": "2026-12-03T16:05:07.319Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,10 +220,10 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5bc19e36e31791420d180e0bea4f738735dbdfe511a6b12c50519f144e6b107f",
+    "source_fingerprint": "sha256:c29d411d168899448f4120d0df62248430c7a026dccc3f29ea2439d7ac16f2a5",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "654e9c02f57b8cba716f84a7771a6aab3c8f3a022fd91f090a4ecc214c8c1e7e",
+      "spec.md": "d3f95d6404b5a78174da9aa9ec7ba3f02383f8920db75575d6d0334973fe545a",
       "plan.md": "7348cccbad039198946211eba35b7d804e1fb5c9541ba787ccd70abdfa78dca8",
       "tasks.md": "ba0549f03093ddb24acff4e1bd0420187532574695aaeb54007d5dfcc35298ef",
       "implementation-summary.md": "489876b1fc90418351897a4dfcdb8f339498d52c281efd4fbb5baac70c86259a"

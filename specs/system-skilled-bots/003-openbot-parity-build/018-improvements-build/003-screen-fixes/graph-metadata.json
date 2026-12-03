@@ -52,11 +52,11 @@
       ".skilled/bin/bots.cjs",
       ".skilled/crates/bots-tui/src/cli.rs",
       ".skilled/crates/bots-tui/src/model.rs",
-      ".skilled/crates/bots-tui/src/theme.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/overlay.rs",
-      ".skilled/crates/bots-tui/src/view/mod.rs",
-      ".skilled/crates/bots-tui/src/view/footer.rs"
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/crates/bots-tui/src/terminal.rs",
+      ".skilled/crates/bots-tui/design/chat-mockups.md",
+      ".skilled/crates/bots-tui/design/mockups.md"
     ],
     "entities": [
       {
@@ -150,33 +150,33 @@
         "source": "derived"
       },
       {
-        "name": "theme.rs",
+        "name": "lib.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/theme.rs",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
         "source": "derived"
       },
       {
-        "name": "panes.rs",
+        "name": "app.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
         "source": "derived"
       },
       {
-        "name": "overlay.rs",
+        "name": "terminal.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
+        "path": ".skilled/crates/bots-tui/src/terminal.rs",
         "source": "derived"
       },
       {
-        "name": "mod.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
+        "name": "chat-mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/chat-mockups.md",
         "source": "derived"
       },
       {
-        "name": "footer.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/footer.rs",
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/design/mockups.md",
         "source": "derived"
       },
       {
@@ -206,7 +206,7 @@
     ],
     "causal_summary": "Eleven screen findings were deferred, so the chat tab loses its place and the screen can draw wrong data",
     "created_at": "2026-11-29T18:40:58Z",
-    "last_save_at": "2026-11-30T17:27:33.446Z",
+    "last_save_at": "2026-12-03T16:05:12.932Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -217,7 +217,7 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:e1dd6264eb03faca5a4d5765acb8e459634bd537cdbcbf4880947f039fb43a11",
+    "source_fingerprint": "sha256:9e0b90b7902718e4868c5bbe4918cf5674a38ff3da1f6de696efd4ef7ec3cd82",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "defc86c1cc089b3ba1ca0cbb3e987af45f9d300883405bda88bcef02b83db152",

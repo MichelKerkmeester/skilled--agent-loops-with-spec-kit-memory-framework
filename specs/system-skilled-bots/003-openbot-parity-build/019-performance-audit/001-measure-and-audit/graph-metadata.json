@@ -51,7 +51,6 @@
       "scratch/harness/cases.json",
       "scratch/baseline.jsonl",
       "scratch/baseline.md",
-      "research/lineages/vibe/vibe-output/export.json",
       "research/findings-registry.json",
       "research/fanout-attribution.md",
       "research/orchestration-summary.json",
@@ -59,7 +58,8 @@
       ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/skills/system-skilled-bots/runtime/vitest.config.ts",
       "runtime/package.json",
-      ".skilled/bin/bots.cjs"
+      ".skilled/bin/bots.cjs",
+      "runtime/tsconfig.json"
     ],
     "entities": [
       {
@@ -129,12 +129,6 @@
         "source": "derived"
       },
       {
-        "name": "export.json",
-        "kind": "config",
-        "path": "research/lineages/vibe/vibe-output/export.json",
-        "source": "derived"
-      },
-      {
         "name": "findings-registry.json",
         "kind": "config",
         "path": "research/findings-registry.json",
@@ -183,6 +177,12 @@
         "source": "derived"
       },
       {
+        "name": "tsconfig.json",
+        "kind": "config",
+        "path": "runtime/tsconfig.json",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -209,7 +209,7 @@
     ],
     "causal_summary": "Seven orphaned `bots-ui` processes from a review's pty tests ran at about 90% CPU each for 5.5 hours and ignored SIGTERM",
     "created_at": "2026-12-01T13:38:56Z",
-    "last_save_at": "2026-12-02T03:57:59.318Z",
+    "last_save_at": "2026-12-03T16:05:34.711Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,13 +221,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:e8f03bb7ce2370279c193ded7378b0b4bb35a96399a35322f818f306df776470",
+    "source_fingerprint": "sha256:abc79414ebb0ea98fb52ec3f7dcaf620af68d793a16a31e85597f2a3b0100ac0",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "140fb03d83c9146a34352080a15ab002dea007da80f1c6597e9bd24e1916c88e",
       "plan.md": "223beb25035d62db9fd54636cc1f5eda80dd17f69774f29911d313d2401f6f6b",
       "tasks.md": "ff880b79ed6c8ee549da77148f39adac52ac6c43d88e2ab7bd498ddf93a43ae4",
-      "implementation-summary.md": "c68eecb782c86046207352845acfc75298d0ab668eac4307ab0a6276a96f39f7",
+      "implementation-summary.md": "5cb6e90426ff2fe957c4544d85b84a6c424d1a5b698dd2f46cb3715f5dce6712",
       "research/research.md": "0333f9e7e3425f3d7186942465281faf047989f9902e6e642597797ac5447d46"
     },
     "last_active_at": null

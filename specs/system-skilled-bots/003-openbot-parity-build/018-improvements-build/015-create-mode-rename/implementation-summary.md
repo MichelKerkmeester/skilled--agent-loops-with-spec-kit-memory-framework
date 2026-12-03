@@ -29,7 +29,7 @@ _memory:
       savedAt: "2026-12-01T12:45:40Z"
       locatorKind: "transcript_path"
       version: 1
-    completion_pct: 85
+    completion_pct: 100
     open_questions: []
     answered_questions:
       - "Q52"

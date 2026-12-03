@@ -39,7 +39,7 @@
       "durable"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The five children before this one each add a surface, and each one's own tests prove only its own surface",
     "created_at": "2026-11-25T20:22:35Z",
-    "last_save_at": "2026-11-29T08:32:39.045Z",
+    "last_save_at": "2026-12-03T16:04:36.187Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,13 +219,13 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:ae9f12cbea911387316268bf9ed24498c91ce8c13aac346d52c019166eea0af7",
+    "source_fingerprint": "sha256:9846a876e09f371b62621539c0dbc5b4325b70cf601be6501de9501b49a955d7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "a434d888de88e28da934ad3dfd652a035f50f6393d1579b1b018e8dc5365dd83",
+      "spec.md": "7b752ce9fdae94a673f092f36c855d364624fc6795e8de79d23530c7e338a97b",
       "plan.md": "00f074a2d4aa47befa306caa578cc05493d39c38ff624f9b34250d9552184a6f",
       "tasks.md": "2e76da7c29151e317cc6800bea310353f7f290028d75fcc48f56797473f702da",
-      "implementation-summary.md": "fa220f15e20a0a777b357772fd4bdd0dbe07f81528d9febd09a64c8b39908119"
+      "implementation-summary.md": "b876f32105f775e987d280bdca5d78c16adfd624cdcc2d1a9f6b14c17c4549b6"
     },
     "last_active_at": null
   }
