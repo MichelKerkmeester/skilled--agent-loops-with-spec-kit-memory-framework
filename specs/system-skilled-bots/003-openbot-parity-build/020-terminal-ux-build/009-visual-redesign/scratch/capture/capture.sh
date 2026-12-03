@@ -128,7 +128,19 @@ if (value === 'hang') {
   // The screen's own timeout ends this call, so the shim only has to outlast it.
   setTimeout(() => process.exit(1), 60000);
 } else {
-  const scenario = value === 'fail' ? 'fail-' + verb : value;
+  // One refresh is one inbox call that names the other surfaces after --with, so a surface set to
+  // fail fails its own part of that call, which is the only call that ever reads it.
+  let scenario = value === 'fail' ? 'fail-' + verb : value;
+  const withAt = argv.indexOf('--with');
+  if (verb === 'inbox' && withAt !== -1 && withAt + 1 < argv.length && (value === 'ok' || value === 'fail')) {
+    const parts = ['inbox'].concat(argv[withAt + 1].split(','));
+    for (let i = 0; i < parts.length; i += 1) {
+      if (map[parts[i]] === 'fail') {
+        scenario = 'fail-' + parts[i];
+        break;
+      }
+    }
+  }
   const result = spawnSync(
     'bash',
     [path.join(CRATE, 'tests', 'fixtures', 'bots'), '--fixture-log', path.join(dir, 'log'), '--fixture-scenario', scenario].concat(argv),

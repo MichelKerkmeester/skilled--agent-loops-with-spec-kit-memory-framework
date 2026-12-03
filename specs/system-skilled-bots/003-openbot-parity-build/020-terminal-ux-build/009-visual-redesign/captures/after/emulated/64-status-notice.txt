@@ -1,6 +1,6 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
 ──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
- Bots 4                       │ hello · 4 messages
+ Bots 4                       │ hello · 6 messages
                               │
   A  archive                  │ ❯ what changed on main since yesterday?
      Run ended 7d ago         │   ada → hello · 7d ago
@@ -14,11 +14,11 @@
   N  nightly-report           │ • Two threads wait on you: the release notes and the cache key.
      ✗ Run failed 7d ago      │   digest · 7d ago
                               │
+                              │ ❯ hi
+                              │   ada → hello · 7d ago
                               │
-                              │
-                              │
-                              │
-                              │
+                              │ • fixture reply
+                              │   hello · 7d ago
                               │
                               │
                               │

@@ -2,19 +2,19 @@
 ────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots 4                       │ 2 need you · 1 expired                              H   hello  Wants your approval
                               │
-  A  archive                  │ Permission needed 2                                Ship the release?
+  A  archive                  │ Permission needed 1                                Ship the release?
      Run ended 7d ago         │   ● Ship the release?                     7d ago
                               │     hello                                          asked 7d ago · 25 Nov 22:12
-  D  digest            7d ago │   ● Which channel?                        7d ago   expired 6d ago
-     ● Which channel?         │     digest
-                              │                                                    Enter answers it.
-▌ H  hello             7d ago │ Expired 1
-▌    ● Ship the release?      │     Delete the old runs?                  8d ago
-                              │     archive
-  N  nightly-report           │
-     ✗ Run failed 7d ago      │     Expired items stay listed and cannot be
+  D  digest            7d ago │ Waiting for you 1                                  expired 6d ago
+     ● Which channel?         │   ● Which channel?                        7d ago
+                              │     digest                                         Enter answers it.
+▌ H  hello             7d ago │
+▌    ● Ship the release?      │ Expired 1
+                              │     Delete the old runs?                  8d ago
+  N  nightly-report           │     archive
+     ✗ Run failed 7d ago      │
+                              │     Expired items stay listed and cannot be
                               │     answered.
-                              │
                               │
                               │
                               │
@@ -31,11 +31,11 @@
                               │    2. Deny
                               │    3. Type an answer…
                               │
-                              │  Re-run: bots answer --scope once --repo /tmp/bc.2Fh5FX/repo -- 20261125T211204Z-7c1e9a40 approve
+                              │  Re-run: bots answer --scope once --repo /tmp/bc.XyJX0R/repo -- 20261125T211204Z-7c1e9a40 approve
                               │
                               │  bots-ui: answer timed out after 30s, it may have landed
                               │
- ✗ bots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.2Fh5FX/repo -- 20261125T211204Z-7c1e9a40 approve
+ ✗ bots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.XyJX0R/repo -- 20261125T211204Z-7c1e9a40 approve
  ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 cursor 57 39 0

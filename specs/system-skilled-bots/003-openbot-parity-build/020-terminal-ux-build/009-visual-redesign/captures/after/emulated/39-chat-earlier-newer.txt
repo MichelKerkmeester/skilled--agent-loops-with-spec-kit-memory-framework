@@ -27,7 +27,7 @@
                               │
                               │ • fixture reply
                               │
-                              │   ↓ 0 newer messages · PgDn
+                              │
                               │
                               │
                               │

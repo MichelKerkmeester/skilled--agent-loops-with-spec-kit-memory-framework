@@ -2,9 +2,10 @@
 ───━━━━━━━━━━━━━──────────────────────────────
  2 need you · 1 expired
 
- Permission needed 2
+ Permission needed 1
  ❯ ● Ship the release?                 7d ago
      hello
+ Waiting for you 1
    ● Which channel?                    7d ago
      digest
 
@@ -14,7 +15,6 @@
 
      Expired items stay listed and cannot be
      answered.
-
 
 
 
