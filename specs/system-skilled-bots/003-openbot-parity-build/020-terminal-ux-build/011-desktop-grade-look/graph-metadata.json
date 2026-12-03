@@ -49,16 +49,16 @@
       "research/research.md",
       "research/review.md",
       "design/visual-spec.md",
+      "design/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/research/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/visual-spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/011-desktop-grade-look/design/review.md",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       "research/frontier-seed.json",
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/goal.md",
-      "research/deep-research-config.json",
-      "design/mockups/build.py",
-      ".skilled/crates/bots-tui/src/style/sheet.rs"
+      "research/deep-research-config.json"
     ],
     "entities": [
       {
@@ -146,18 +146,6 @@
         "source": "derived"
       },
       {
-        "name": "build.py",
-        "kind": "file",
-        "path": "design/mockups/build.py",
-        "source": "derived"
-      },
-      {
-        "name": "sheet.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/style/sheet.rs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -204,11 +192,23 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Overview The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern Gated",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The terminal app draws its screens as plain text regions: a header line, lists, a composer and a footer, with a small truecolor palette and no window chrome, cards, elevation, mouse or rich terminal protocol",
     "created_at": "2026-12-03T19:45:16Z",
-    "last_save_at": "2026-12-03T22:46:12.193Z",
+    "last_save_at": "2026-12-03T23:12:04.266Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,14 +221,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:01dcc94fa298c35af1f8530a965a7eabbefe66b35557f652949abee14dab4522",
+    "source_fingerprint": "sha256:268958a19d24af0abc387eed05e4ad797b38790988303a58009ca84ec68674bf",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "624f16439865f21829f355bf1c6a2da72ef429082d2eb60bd52a96e73c1aa2e3",
-      "plan.md": "ec51eb2caed4f87bd681c77246151ba21be7fd5e2f88abd62b3e1665ee5d3c47",
-      "tasks.md": "cd7e47aea1fe27b8533788137d924d4870452cc67c1a27a018ee78138eb93c10",
-      "decision-record.md": "017a869c756270810d300f834d6bb023c0a77d81fc0bc2a21d7ac0a9a2e3bc22",
-      "implementation-summary.md": "61cb8e6b4c81e635f265f503f11642cc42de786ee7e82928e236afd1fe3dc8f7",
+      "spec.md": "c0cc15714296efc835a17faa3eabc1de952e157ef44775c37249ddf90afb763b",
+      "plan.md": "8b313b03fe6016136f53ea4909ddeeb4537d18d083c3c80daf0bd4ebd12d42ae",
+      "tasks.md": "9515e83c4dd9dc65803dcbca8726e2cd64e3e4b907fbd65f65462fd2fe2fab79",
+      "decision-record.md": "51a34fbfea5b9c02393cf75265e9ca6953cafa7d942978440bff3923bffbc3f2",
+      "implementation-summary.md": "21e2d6e2dd1332e74120d6d4e6e31f63f11e7718ff3957281f3e12726d7b2862",
       "research/research.md": "ddc75e8780f664a7a18b0a793c80077eb7a68d710ced2684b3ec85aefbe1afb7"
     },
     "last_active_at": null
