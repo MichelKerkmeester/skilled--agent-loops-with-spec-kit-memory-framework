@@ -1,0 +1,14 @@
+01	phone-activity	46	36	-	-	-	no	2 need you · 1 working · 1 failed	-
+02	phone-inbox	46	36	-	-	-	no	2 need you · 1 expired	key M-2
+03	phone-routines	46	36	-	-	-	no	2 routines	key M-3
+04	phone-chat	46	36	-	-	-	no	what changed on main since yesterday?	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter
+05	phone-approval	46	36	-	-	-	yes	Approve once	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once
+06	phone-typing	46	36	-	-	-	no	Enter sends	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter
+07	phone-empty	46	36	activity=empty	-	-	no	No items yet	-
+08	wide-activity	92	12	-	-	-	no	2 need you · 1 working · 1 failed	-
+09	wide-inbox	92	12	-	-	-	no	2 need you · 1 expired	key M-2
+10	wide-routines	92	12	-	-	-	no	2 routines	key M-3
+11	wide-chat	92	12	-	-	-	no	Two threads wait on you	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter
+12	wide-approval	92	12	-	-	-	yes	Approve once	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once
+13	wide-typing	92	12	-	-	-	no	Enter sends	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait Two threads wait on you ; key Enter
+14	wide-empty	92	12	activity=empty	-	-	no	No items yet	-

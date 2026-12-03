@@ -1,0 +1,14 @@
+01	phone-activity	-	-	-	46x36	settled	01-phone-activity.png	-
+02	phone-inbox	-	-	key M-2	46x36	settled	02-phone-inbox.png	-
+03	phone-routines	-	-	key M-3	46x36	settled	03-phone-routines.png	-
+04	phone-chat	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter	46x36	settled	04-phone-chat.png	-
+05	phone-approval	-	-	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once	46x36	settled	05-phone-approval.png	-
+06	phone-typing	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter	46x36	settled	06-phone-typing.png	-
+07	phone-empty	-	-	-	46x36	settled	07-phone-empty.png	-
+08	wide-activity	-	-	-	92x12	settled	08-wide-activity.png	-
+09	wide-inbox	-	-	key M-2	92x12	settled	09-wide-inbox.png	-
+10	wide-routines	-	-	key M-3	92x12	settled	10-wide-routines.png	-
+11	wide-chat	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter	92x12	settled	11-wide-chat.png	-
+12	wide-approval	-	-	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once	92x12	settled	12-wide-approval.png	-
+13	wide-typing	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait Two threads wait on you ; key Enter	92x12	settled	13-wide-typing.png	-
+14	wide-empty	-	-	-	92x12	settled	14-wide-empty.png	-

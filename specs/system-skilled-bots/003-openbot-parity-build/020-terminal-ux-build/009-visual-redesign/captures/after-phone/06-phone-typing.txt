@@ -1,0 +1,37 @@
+ 1  2  3  4 Chat                       4 bots
+─────────━━━━━━━━─────────────────────────────
+ hello · 4 messages
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ❯ what changed on main since yesterday?
+   ada → hello · 7d ago
+
+ • Three merges: the lint fix, the changelog
+   and the CI cache bump.
+   hello · 7d ago
+
+ ❯ @digest summarize the open review threads
+   ada → digest · 7d ago
+
+ • Two threads wait on you: the release
+   notes and the cache key.
+   digest · 7d ago
+
+ ─────────────────────────────────── hello ──
+ ❯   Enter sends
+ ────────────────────────────────────────────
+                 ● 2 need you · Alt+2 → inbox
+ type message · Enter send · Esc leave
+ Ctrl+J new line · Ctrl+C leave · Ctrl+D exit
+cursor 3 31 1

@@ -1,0 +1,13 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                               4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────
+
+   ↑ 3 earlier messages · PgUp
+
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 7d ago
+
+ ❯ Enter to type
+                                                               ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 16 8 0

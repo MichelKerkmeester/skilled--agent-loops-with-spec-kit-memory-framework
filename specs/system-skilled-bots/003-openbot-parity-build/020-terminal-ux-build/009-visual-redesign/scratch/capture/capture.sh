@@ -1,6 +1,8 @@
 #!/bin/bash
 # Drives one capture set: builds a temp world, runs each shot in its own private tmux
 # session, saves the frame, renders it and records the run for the sheet writer.
+# A desktop set keeps its pictures under an emulated folder, while the phone set writes each
+# picture, its text and its escapes directly in that set's own folder.
 #
 # The temp environment is set on the screen command alone, so nothing here reaches the
 # caller's shell or the real state root. Every tmux call names the shot's own socket.
@@ -21,7 +23,7 @@ WINDOW_BLOCKED=0
 FAILED_SHOTS=0
 
 usage() {
-  printf 'usage: bash capture.sh --set before|after [--only <nn>] [--no-window]\n' >&2
+  printf 'usage: bash capture.sh --set before|after|after-phone [--only <nn>] [--no-window]\n' >&2
   exit 2
 }
 
@@ -335,7 +337,7 @@ run_shot() {
     failed=1
   fi
 
-  base="$OUT/emulated/$nn-$state"
+  base="$OUT/$PICSUBDIR$nn-$state"
   tmux -L "$SOCK" capture-pane -e -p -t shot > "$base.ans" 2>/dev/null || true
   tmux -L "$SOCK" capture-pane -p -t shot > "$base.txt" 2>/dev/null || true
   cursor="$(tmux -L "$SOCK" display -p -t shot '#{cursor_x} #{cursor_y} #{cursor_flag}' 2>/dev/null || true)"
@@ -390,7 +392,7 @@ run_shot() {
 
   printf '%s\t%s\t%s\t%s\t%s\t%dx%d\t%s\t%s\t%s\n' \
     "$nn" "$state" "$argsf" "$envf" "$steps" "$cols" "$rows" "$settle" \
-    "emulated/$nn-$state.png" "$window_cell" >> "$ROOT/run.new"
+    "$PICSUBDIR$nn-$state.png" "$window_cell" >> "$ROOT/run.new"
 
   if [ "$failed" -eq 1 ]; then
     FAILED_SHOTS=$((FAILED_SHOTS + 1))
@@ -421,8 +423,8 @@ while [ "$#" -gt 0 ]; do
 done
 
 case "$SET" in
-  before|after) ;;
-  *) printf 'capture: --set before or --set after is required\n' >&2; usage ;;
+  before|after|after-phone) ;;
+  *) printf 'capture: --set before, after or after-phone is required\n' >&2; usage ;;
 esac
 
 if [ -n "$ONLY" ]; then
@@ -440,6 +442,12 @@ CR="$R/.skilled/crates/bots-tui"
 BIN="$CR/target/release/bots-ui"
 SHOTS="$H/shots-$SET.tsv"
 OUT="$F/captures/$SET"
+# The picture folder, relative to the set's own folder. A desktop frame is kept apart from the run
+# record it belongs to, and a phone frame sits beside it because that set is nothing but pictures.
+case "$SET" in
+  after-phone) PICSUBDIR="" ;;
+  *) PICSUBDIR="emulated/" ;;
+esac
 
 if [ -n "$(git -C "$R" status --porcelain -- .skilled/crates/bots-tui)" ]; then
   printf 'capture: the crate has uncommitted changes, so the set would not match a sha\n' >&2
@@ -481,7 +489,7 @@ if [ ! -x "$NODEDIR/node" ]; then
   exit 2
 fi
 
-mkdir -p "$OUT/emulated" "$OUT/window" || {
+mkdir -p "$OUT/$PICSUBDIR" "$OUT/window" || {
   printf 'capture: the output folder could not be made: %s\n' "$OUT" >&2
   exit 2
 }
