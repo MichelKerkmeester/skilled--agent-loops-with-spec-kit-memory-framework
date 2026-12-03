@@ -8,7 +8,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::style::{Color, Style};
+use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
@@ -18,8 +18,8 @@ use crate::state::{
     chat_draft_drawn_rows, chat_draft_rows, chat_draft_width, draft_caret, wrap_draft, BotId,
     ChatMode, State,
 };
+use crate::style::look::Look;
 use crate::text::{clip, printable, tail};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -27,14 +27,11 @@ use crate::theme::Theme;
 
 /// The dim hint an empty draft draws after the prompt, absent while a send is out because Enter
 /// is unbound then.
-fn chat_hint(state: &State, theme: &Theme) -> Option<Span<'static>> {
+fn chat_hint(state: &State, look: &Look) -> Option<Span<'static>> {
     if !state.chat_view.draft.is_empty() || state.chat_view.sending.is_some() {
         return None;
     }
-    Some(Span::styled(
-        "Enter sends",
-        Style::default().fg(theme.colors().dim),
-    ))
+    Some(Span::styled("Enter sends", look.role(|roles| roles.hint)))
 }
 
 /// The composer's rows and the row and column its caret sits at.
@@ -45,27 +42,32 @@ fn chat_hint(state: &State, theme: &Theme) -> Option<Span<'static>> {
 /// after the prompt, and the caret stays on the hint's first cell.
 fn chat_composer(
     state: &State,
-    theme: &Theme,
+    look: &Look,
     bot: &BotId,
     width: usize,
     framed: bool,
     rows: &[String],
     drawn: usize,
 ) -> (Vec<Line<'static>>, (usize, usize)) {
-    let ascii = theme.ascii;
+    let ascii = look.ascii();
+    let composer = look.role(|roles| roles.composer);
+    let prompt = look.glyph(|glyphs| glyphs.composer_prompt);
     let prefix = if framed {
-        "> ".to_string()
+        format!("{prompt} ")
     } else {
-        format!("[{}] > ", printable(&bot.0))
+        format!("[{}] {prompt} ", printable(&bot.0))
     };
     if state.chat_view.mode != ChatMode::Typing {
-        let line = Line::from(clip(&format!("{prefix}(Enter to type)"), width, ascii));
+        let line = Line::styled(
+            clip(&format!("{prefix}(Enter to type)"), width, ascii),
+            composer,
+        );
         let caret = line.width();
         return (vec![line], (0, caret));
     }
-    let hint = chat_hint(state, theme);
+    let hint = chat_hint(state, look);
     if !framed {
-        return chat_bare_composer(state, theme, &prefix, width, hint);
+        return chat_bare_composer(state, look, &prefix, width, hint);
     }
     let start = draft_start(state, rows, drawn);
     let mut lines: Vec<Line<'static>> = rows
@@ -74,8 +76,11 @@ fn chat_composer(
         .skip(start)
         .take(drawn)
         .map(|(index, row)| {
-            let lead = if index == 0 { "> " } else { "  " };
-            Line::from(clip(&format!("{lead}{}", printable(row)), width, ascii))
+            let lead = if index == 0 { prefix.as_str() } else { "  " };
+            Line::styled(
+                clip(&format!("{lead}{}", printable(row)), width, ascii),
+                composer,
+            )
         })
         .collect();
     let (caret_row, column) = draft_caret(
@@ -89,7 +94,7 @@ fn chat_composer(
         if let Some(first) = lines.first_mut() {
             let mut spans = std::mem::take(&mut first.spans);
             spans.push(hint);
-            *first = clip_spans(spans, width, ascii);
+            *first = clip_spans(spans, width, ascii).patch_style(composer);
         }
     }
     (lines, caret)
@@ -115,12 +120,13 @@ fn draft_start(state: &State, rows: &[String], drawn: usize) -> usize {
 /// left and a draft that fits draws as it always has.
 fn chat_bare_composer(
     state: &State,
-    theme: &Theme,
+    look: &Look,
     prefix: &str,
     width: usize,
     hint: Option<Span<'static>>,
 ) -> (Vec<Line<'static>>, (usize, usize)) {
-    let ascii = theme.ascii;
+    let ascii = look.ascii();
+    let composer = look.role(|roles| roles.composer);
     let lead = UnicodeWidthStr::width(prefix);
     let room = width.saturating_sub(lead);
     if wrap_draft(&state.chat_view.draft, room).len() <= 1 {
@@ -129,8 +135,10 @@ fn chat_bare_composer(
         let caret = lead + column;
         let text = format!("{prefix}{body}");
         let line = match hint {
-            Some(hint) => clip_spans(vec![Span::raw(text), hint], width, ascii),
-            None => Line::from(clip(&text, width, ascii)),
+            Some(hint) => {
+                clip_spans(vec![Span::raw(text), hint], width, ascii).patch_style(composer)
+            }
+            None => Line::styled(clip(&text, width, ascii), composer),
         };
         return (vec![line], (0, caret));
     }
@@ -154,21 +162,24 @@ fn chat_bare_composer(
         text.push_str(&" ".repeat(4 - field_width));
     }
     text.push_str(&field);
-    (vec![Line::from(clip(&text, width, ascii))], (0, caret))
+    (
+        vec![Line::styled(clip(&text, width, ascii), composer)],
+        (0, caret),
+    )
 }
 
 /// One full-width rule, titled with the bot id on the composer's top rule and ending with the
 /// count of draft rows the composer does not draw, above it on the top rule and below it on the
 /// bottom one.
 fn chat_rule(
-    theme: &Theme,
+    look: &Look,
     title: Option<&str>,
     hidden: Option<usize>,
     down: bool,
     width: usize,
-    color: Color,
+    style: Style,
 ) -> Line<'static> {
-    let glyph = theme.rule();
+    let glyph = look.glyph(|glyphs| glyphs.rule);
     let mut text = String::new();
     if let Some(title) = title {
         text.push_str(glyph);
@@ -177,12 +188,11 @@ fn chat_rule(
         text.push_str(title);
         text.push(' ');
     }
-    let (up_glyph, down_glyph) = if theme.ascii {
-        ("^", "v")
+    let arrow = if down {
+        look.glyph(|glyphs| glyphs.arrow_down)
     } else {
-        ("\u{2191}", "\u{2193}")
+        look.glyph(|glyphs| glyphs.arrow_up)
     };
-    let arrow = if down { down_glyph } else { up_glyph };
     let tail = match hidden {
         Some(n) => format!(" {arrow}{n} {glyph}"),
         None => String::new(),
@@ -190,29 +200,25 @@ fn chat_rule(
     let used = UnicodeWidthStr::width(text.as_str()) + UnicodeWidthStr::width(tail.as_str());
     text.push_str(&glyph.repeat(width.saturating_sub(used)));
     text.push_str(&tail);
-    Line::from(Span::styled(
-        clip(&text, width, theme.ascii),
-        Style::default().fg(color),
-    ))
+    Line::styled(clip(&text, width, look.ascii()), style)
 }
 
 /// The composer and, in a tall body, the two rules that frame it.
 pub fn chat_composer_block(
     state: &State,
-    theme: &Theme,
+    look: &Look,
     bot: &BotId,
     width: usize,
     framed: bool,
 ) -> Composer {
-    let colors = theme.colors();
-    let color = if state.chat_view.mode == ChatMode::Typing {
-        colors.accent
+    let style = if state.chat_view.mode == ChatMode::Typing {
+        look.role(|roles| roles.composer_rule_typing)
     } else {
-        colors.dim
+        look.role(|roles| roles.composer_rule)
     };
     let rows = chat_draft_rows(state);
     let drawn = chat_draft_drawn_rows(state);
-    let (lines, (caret_row, caret)) = chat_composer(state, theme, bot, width, framed, &rows, drawn);
+    let (lines, (caret_row, caret)) = chat_composer(state, look, bot, width, framed, &rows, drawn);
     if !framed {
         return Composer {
             top: None,
@@ -227,23 +233,23 @@ pub fn chat_composer_block(
     let below = rows.len().saturating_sub(start).saturating_sub(drawn);
     Composer {
         top: Some(chat_rule(
-            theme,
+            look,
             Some(&name),
             Some(start).filter(|n| *n > 0),
             false,
             width,
-            color,
+            style,
         )),
         lines,
         caret_row,
         caret,
         bottom: Some(chat_rule(
-            theme,
+            look,
             None,
             Some(below).filter(|n| *n > 0),
             true,
             width,
-            color,
+            style,
         )),
     }
 }

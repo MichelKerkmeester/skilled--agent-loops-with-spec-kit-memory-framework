@@ -13,30 +13,33 @@ use ratatui::text::Line;
 
 use crate::components::empty_state::NO_ROW_SELECTED;
 use crate::components::pane_frame::Body;
+use crate::components::status_mark::marker;
 use crate::layout::pane::geometry;
 use crate::model::RunState;
 use crate::state::State;
+use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::clip;
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CONSTANTS
+// 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// The title the three list panes draw while the repository holds no bot.
-pub const FIRST_RUN_TITLE: &str = "First run \u{b7} no bot in this repository yet";
-
-// ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
-// ───────────────────────────────────────────────────────────────────
+pub fn title(look: &Look) -> String {
+    format!(
+        "First run {} no bot in this repository yet",
+        look.glyph(|glyphs| glyphs.separator)
+    )
+}
 
 /// The body the three list panes draw while no bot is installed, naming the setup command, what
 /// answered and what is still missing.
-pub fn first_run_body(state: &State, theme: &Theme, area: Rect) -> Body {
+pub fn first_run_body(state: &State, look: &Look, area: Rect) -> Body {
     let g = geometry(area);
-    let ok = theme.marker(&RunState::Done);
-    let miss = theme.marker(&RunState::Failed);
+    let note = look.role(|roles| roles.note);
+    let ok = marker(&RunState::Done, look);
+    let miss = marker(&RunState::Failed, look);
     // A missing index is the one gap the reader can close before the first bot exists.
     let index = match state.status.rows.built_at {
         Some(_) => format!("  {ok} status index   built"),
@@ -53,15 +56,15 @@ pub fn first_run_body(state: &State, theme: &Theme, area: Rect) -> Body {
     ];
     let lines = text
         .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
+        .map(|line| Line::styled(clip(line, g.width, look.ascii()), note))
         .collect();
     let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
+        Line::from(clip("Detail", DETAIL_WIDTH, look.ascii())),
         Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, look.ascii())),
     ];
     Body {
-        title: Line::from(clip(FIRST_RUN_TITLE, g.width, theme.ascii)),
+        title: Line::from(clip(&title(look), g.width, look.ascii())),
         lines,
         detail,
     }

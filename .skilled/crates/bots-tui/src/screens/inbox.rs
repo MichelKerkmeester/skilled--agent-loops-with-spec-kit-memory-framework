@@ -85,13 +85,13 @@ pub fn inbox_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     // A filter that keeps no item says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && items.is_empty();
     match state.inbox.pane_state() {
-        PaneState::Loading => loading_body(theme, area, &pane),
-        PaneState::Error => error_body(theme, area, &pane, state.inbox.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
-        PaneState::Empty => inbox_empty_body(theme, area, pane.name),
+        PaneState::Loading => loading_body(&theme.look(), area, &pane),
+        PaneState::Error => error_body(&theme.look(), area, &pane, state.inbox.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(&theme.look(), area, &title, filter),
+        PaneState::Empty => inbox_empty_body(&theme.look(), area, pane.name),
         PaneState::Rows => inbox_body(state, theme, area, &title),
-        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
-        PaneState::Stale if items.is_empty() => inbox_empty_body(theme, area, &stale),
+        PaneState::Stale if miss => filter_miss_body(&theme.look(), area, &stale, filter),
+        PaneState::Stale if items.is_empty() => inbox_empty_body(&theme.look(), area, &stale),
         PaneState::Stale => inbox_body(state, theme, area, &stale),
     }
 }
@@ -118,7 +118,7 @@ fn inbox_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body {
     let mut lines: Vec<Line<'static>> = Vec::new();
     for line_no in start..end {
         if let Some(item) = items.get(line_no) {
-            lines.push(inbox_row_line(state, theme, item, g.width));
+            lines.push(inbox_row_line(state, &theme.look(), item, g.width));
         } else if line_no == items.len() {
             lines.push(Line::from(""));
         } else {
@@ -127,7 +127,7 @@ fn inbox_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body {
     }
 
     let detail = match selected_item(state) {
-        Some(item) => inbox_detail(state, item, DETAIL_WIDTH, ascii),
+        Some(item) => inbox_detail(state, item, DETAIL_WIDTH, &theme.look()),
         None => Vec::new(),
     };
     Body {

@@ -8,16 +8,15 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
-use crate::components::status_mark::state_color;
+use crate::components::status_mark::{marker, state_color};
 use crate::model::{ActivityGroup, ActivityRow, RunState};
 use crate::state::{activity_key, ActivityKey, State};
+use crate::style::look::Look;
 use crate::text::age::age;
 use crate::text::{pad, printable};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -48,38 +47,41 @@ pub fn activity_time(state: &State, row: &ActivityRow) -> String {
 /// One activity row line: the focus mark, the state marker and the three columns.
 pub fn activity_row_line(
     state: &State,
-    theme: &Theme,
+    look: &Look,
     group: &ActivityGroup,
     row: &ActivityRow,
     selected: Option<&ActivityKey>,
     width: usize,
 ) -> Line<'static> {
     let is_selected = selected == Some(&activity_key(group, row));
-    let mut mark = state_color(&theme.look(), &row.state);
-    let mut text = Style::default();
+    let mut mark = state_color(look, &row.state);
+    let mut text = look.role(|roles| roles.row);
     if is_selected {
-        // The reverse video sits on top of the mark, so the row still reads without colour.
-        mark = mark.add_modifier(Modifier::REVERSED);
-        text = text.add_modifier(Modifier::REVERSED);
+        // The selected role carries no ink, so the reverse video sits over the row's own ink and
+        // the row still reads without colour.
+        let over = look.role(|roles| roles.row_selected);
+        mark = mark.patch(over);
+        text = text.patch(over);
     }
     let prefix = if is_selected {
-        format!("{} ", theme.focus_mark())
+        format!("{} ", look.glyph(|glyphs| glyphs.focus_mark))
     } else {
         "  ".to_string()
     };
+    let spacing = look.spacing();
     let columns = format!(
         " {}{}{}",
-        pad(&printable(&row.bot_id), 17),
-        pad(&state_word(row), 12),
+        pad(&printable(&row.bot_id), spacing.bot_column),
+        pad(&state_word(row), spacing.activity_state_column),
         activity_time(state, row)
     );
     clip_spans(
         vec![
             Span::styled(prefix, text),
-            Span::styled(theme.marker(&row.state), mark),
+            Span::styled(marker(&row.state, look), mark),
             Span::styled(columns, text),
         ],
         width,
-        theme.ascii,
+        look.ascii(),
     )
 }

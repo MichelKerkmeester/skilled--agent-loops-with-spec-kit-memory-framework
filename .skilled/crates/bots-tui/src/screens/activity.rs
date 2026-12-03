@@ -75,13 +75,13 @@ pub fn activity_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && rows == 0;
     match state.activity.pane_state() {
-        PaneState::Loading => loading_body(theme, area, &pane),
-        PaneState::Error => error_body(theme, area, &pane, state.activity.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
-        PaneState::Empty => activity_empty_body(theme, area, pane.name),
+        PaneState::Loading => loading_body(&theme.look(), area, &pane),
+        PaneState::Error => error_body(&theme.look(), area, &pane, state.activity.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(&theme.look(), area, &title, filter),
+        PaneState::Empty => activity_empty_body(&theme.look(), area, pane.name),
         PaneState::Rows => activity_body(state, theme, area, &title, &kept),
-        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
-        PaneState::Stale if rows == 0 => activity_empty_body(theme, area, &stale),
+        PaneState::Stale if miss => filter_miss_body(&theme.look(), area, &stale, filter),
+        PaneState::Stale if rows == 0 => activity_empty_body(&theme.look(), area, &stale),
         PaneState::Stale => activity_body(state, theme, area, &stale, &kept),
     }
 }
@@ -126,7 +126,12 @@ fn activity_body(
                 break;
             }
             lines.push(activity_row_line(
-                state, theme, group, row, selected, g.width,
+                state,
+                &theme.look(),
+                group,
+                row,
+                selected,
+                g.width,
             ));
         }
         line_no += group_len;
@@ -136,7 +141,7 @@ fn activity_body(
     }
 
     let detail = match selected.and_then(|key| find_row(kept, key)) {
-        Some(row) => activity_detail(row, DETAIL_WIDTH, ascii),
+        Some(row) => activity_detail(row, DETAIL_WIDTH, &theme.look()),
         None => Vec::new(),
     };
     Body {

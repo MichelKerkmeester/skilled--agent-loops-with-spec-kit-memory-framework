@@ -13,9 +13,9 @@ use ratatui::text::Line;
 
 use crate::components::pane_frame::Body;
 use crate::layout::pane::geometry;
+use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::{clip, printable};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -63,64 +63,68 @@ pub const NO_ROW_SELECTED: &str = "No row selected.";
 // ───────────────────────────────────────────────────────────────────
 
 /// The body a pane draws when its tab's filter hides every row of a payload that landed.
-pub fn filter_miss_body(theme: &Theme, area: Rect, title: &str, filter: &str) -> Body {
+pub fn filter_miss_body(look: &Look, area: Rect, title: &str, filter: &str) -> Body {
     let g = geometry(area);
+    let note = look.role(|roles| roles.note);
     let line = format!("  Nothing matches {}.", printable(filter));
     // The detail column is the one an empty list draws, so the widened body keeps its shape.
     let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
+        Line::from(clip("Detail", DETAIL_WIDTH, look.ascii())),
         Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, look.ascii())),
     ];
     Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
-        lines: vec![Line::from(clip(&line, g.width, theme.ascii))],
+        title: Line::from(clip(title, g.width, look.ascii())),
+        lines: vec![Line::styled(clip(&line, g.width, look.ascii()), note)],
         detail,
     }
 }
 
 /// Builds the activity pane's empty lines and the detail column's own note.
-pub fn activity_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
+pub fn activity_empty_body(look: &Look, area: Rect, title: &str) -> Body {
     let g = geometry(area);
+    let note = look.role(|roles| roles.note);
     let lines = ACTIVITY_EMPTY_LINES
         .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
+        .map(|line| Line::styled(clip(line, g.width, look.ascii()), note))
         .collect();
     let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
+        Line::from(clip("Detail", DETAIL_WIDTH, look.ascii())),
         Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
+        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, look.ascii())),
     ];
     Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
+        title: Line::from(clip(title, g.width, look.ascii())),
         lines,
         detail,
     }
 }
 
 /// Builds the inbox pane's empty lines, which say what lands in it.
-pub fn inbox_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
+pub fn inbox_empty_body(look: &Look, area: Rect, title: &str) -> Body {
     let g = geometry(area);
+    let note = look.role(|roles| roles.note);
     let lines = INBOX_EMPTY_LINES
         .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
+        .map(|line| Line::styled(clip(line, g.width, look.ascii()), note))
         .collect();
     Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
+        title: Line::from(clip(title, g.width, look.ascii())),
         lines,
         detail: Vec::new(),
     }
 }
 
 /// Builds the routines pane's empty lines, which say what a routine is.
-pub fn routines_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
+pub fn routines_empty_body(look: &Look, area: Rect, title: &str) -> Body {
     let g = geometry(area);
+    let note = look.role(|roles| roles.note);
     let lines = ROUTINE_EMPTY_LINES
         .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
+        .map(|line| Line::styled(clip(line, g.width, look.ascii()), note))
         .collect();
     Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
+        title: Line::from(clip(title, g.width, look.ascii())),
         lines,
         detail: Vec::new(),
     }

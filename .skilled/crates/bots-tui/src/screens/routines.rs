@@ -61,13 +61,13 @@ pub fn routines_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && routines.is_empty();
     match state.routines.pane_state() {
-        PaneState::Loading => loading_body(theme, area, &pane),
-        PaneState::Error => error_body(theme, area, &pane, state.routines.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(theme, area, &title, filter),
-        PaneState::Empty => routines_empty_body(theme, area, pane.name),
+        PaneState::Loading => loading_body(&theme.look(), area, &pane),
+        PaneState::Error => error_body(&theme.look(), area, &pane, state.routines.error.as_deref()),
+        PaneState::Empty if miss => filter_miss_body(&theme.look(), area, &title, filter),
+        PaneState::Empty => routines_empty_body(&theme.look(), area, pane.name),
         PaneState::Rows => routines_body(state, theme, area, &title),
-        PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
-        PaneState::Stale if routines.is_empty() => routines_empty_body(theme, area, &stale),
+        PaneState::Stale if miss => filter_miss_body(&theme.look(), area, &stale, filter),
+        PaneState::Stale if routines.is_empty() => routines_empty_body(&theme.look(), area, &stale),
         PaneState::Stale => routines_body(state, theme, area, &stale),
     }
 }
@@ -92,7 +92,7 @@ fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body 
             continue;
         };
         lines.push(routine_line(
-            theme,
+            &theme.look(),
             routine,
             line_no % ROUTINE_LINES,
             selected,
@@ -102,7 +102,7 @@ fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body 
 
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
-            Some(routine) => routines_detail(routine, DETAIL_WIDTH, ascii),
+            Some(routine) => routines_detail(routine, DETAIL_WIDTH, &theme.look()),
             None => Vec::new(),
         };
     Body {

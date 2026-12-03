@@ -50,11 +50,11 @@ fn chat_line(
 ) -> Line<'static> {
     let ascii = theme.ascii;
     match line {
-        ChatLine::Earlier(n) => scroll_marker::earlier_line(*n, width, ascii),
-        ChatLine::Newer(n) => scroll_marker::newer_line(*n, width),
-        ChatLine::Label(index) => turn::chat_label(state, theme, *index, width),
-        ChatLine::Text(text) => turn::text_line(text, width, ascii),
-        ChatLine::Working => working_line::line(state, theme, bot, width),
+        ChatLine::Earlier(n) => scroll_marker::earlier_line(*n, width, &theme.look()),
+        ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, &theme.look()),
+        ChatLine::Label(index) => turn::chat_label(state, &theme.look(), *index, width),
+        ChatLine::Text(text) => turn::text_line(text, width, &theme.look()),
+        ChatLine::Working => working_line::line(state, &theme.look(), bot, width),
         ChatLine::StaleNote => Line::from(clip(STALE_NOTE, width, ascii)),
         ChatLine::Blank => Line::from(""),
     }
@@ -77,7 +77,7 @@ pub fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Comp
     // A body of one row gives its only row to the picker's highlighted bot, so the bot Enter picks
     // is the bot on screen.
     let title = if mode == ChatMode::Picking && area.height == 1 {
-        chat_picker_row_title(state, theme, g.width)
+        chat_picker_row_title(state, &theme.look(), g.width)
     } else {
         Line::from(clip(
             &chat_title(state, bot, pane, ellipsis, &theme.look()),
@@ -89,7 +89,7 @@ pub fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Comp
     let mut lines: Vec<Line<'static>> = Vec::new();
     let mut composer: Option<Composer> = None;
     if mode == ChatMode::Picking {
-        lines.extend(chat_picker_lines(state, theme, g.width, list_rows));
+        lines.extend(chat_picker_lines(state, &theme.look(), g.width, list_rows));
     } else if let Some(bot) = bot {
         match pane {
             PaneState::Loading => {
@@ -124,7 +124,13 @@ pub fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Comp
                 while lines.len() < list_height {
                     lines.push(Line::from(""));
                 }
-                composer = Some(chat_composer_block(state, theme, bot, g.width, framed));
+                composer = Some(chat_composer_block(
+                    state,
+                    &theme.look(),
+                    bot,
+                    g.width,
+                    framed,
+                ));
             }
             _ => {
                 let window = chat_window(state, g.width, window_rows);
@@ -138,7 +144,13 @@ pub fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Comp
                 if !framed {
                     lines.push(Line::from(""));
                 }
-                composer = Some(chat_composer_block(state, theme, bot, g.width, framed));
+                composer = Some(chat_composer_block(
+                    state,
+                    &theme.look(),
+                    bot,
+                    g.width,
+                    framed,
+                ));
             }
         }
     } else {
@@ -154,7 +166,7 @@ pub fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Comp
         Body {
             title,
             lines,
-            detail: chat_detail(state, bot, pane, DETAIL_WIDTH, ascii),
+            detail: chat_detail(state, bot, pane, DETAIL_WIDTH, &theme.look()),
         },
         composer,
     )

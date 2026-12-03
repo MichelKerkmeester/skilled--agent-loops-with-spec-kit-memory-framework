@@ -8,15 +8,14 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
 use crate::model::{InboxItem, ItemState};
 use crate::state::{Outcome, State};
+use crate::style::look::Look;
 use crate::text::age::age;
 use crate::text::{pad, printable};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -58,38 +57,45 @@ fn item_time(state: &State, item: &InboxItem) -> String {
 }
 
 /// One inbox row line: the focus mark, the needs-you gutter and the four columns.
-pub fn inbox_row_line(
-    state: &State,
-    theme: &Theme,
-    item: &InboxItem,
-    width: usize,
-) -> Line<'static> {
-    let colors = theme.colors();
+pub fn inbox_row_line(state: &State, look: &Look, item: &InboxItem, width: usize) -> Line<'static> {
     let open = is_open(state, item);
     let is_selected = state.inbox_view.selected.as_ref() == Some(&item.id);
-    let mut text = Style::default();
-    if !open {
-        // A row that cannot be answered is dimmed, so the gutter alone says which rows can.
-        text = text.fg(colors.dim).add_modifier(Modifier::DIM);
-    }
+    // A row that cannot be answered draws in the closed role, so the gutter alone says which rows
+    // can still take an answer.
+    let mut text = if open {
+        look.role(|roles| roles.row)
+    } else {
+        look.role(|roles| roles.row_closed)
+    };
     if is_selected {
-        text = text.add_modifier(Modifier::REVERSED);
+        text = text.patch(look.role(|roles| roles.row_selected));
     }
     let mut gutter = if open {
-        Style::default().fg(colors.needs_you)
+        look.role(|roles| roles.mark_needs_you)
     } else {
         text
     };
     if is_selected {
-        gutter = gutter.add_modifier(Modifier::REVERSED);
+        // The gutter keeps the mark's own ink and takes only the selection's weight, so the two
+        // read as one row.
+        gutter = gutter.patch(look.role(|roles| roles.row_selected));
     }
-    let focus = if is_selected { theme.focus_mark() } else { " " };
-    let mark = if open { "!" } else { " " };
+    let focus = if is_selected {
+        look.glyph(|glyphs| glyphs.focus_mark)
+    } else {
+        " "
+    };
+    let mark = if open {
+        look.glyph(|glyphs| glyphs.needs_you)
+    } else {
+        " "
+    };
+    let spacing = look.spacing();
     let columns = format!(
         " {}{}{}{}",
-        pad(&printable(&item.bot_id), 17),
-        pad(&item_word(state, item), 9),
-        pad(&item_time(state, item), 9),
+        pad(&printable(&item.bot_id), spacing.bot_column),
+        pad(&item_word(state, item), spacing.inbox_state_column),
+        pad(&item_time(state, item), spacing.inbox_time_column),
         printable(&item.question)
     );
     clip_spans(
@@ -99,6 +105,6 @@ pub fn inbox_row_line(
             Span::styled(columns, text),
         ],
         width,
-        theme.ascii,
+        look.ascii(),
     )
 }

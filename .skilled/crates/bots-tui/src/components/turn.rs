@@ -8,24 +8,24 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
 use crate::components::status_mark::{marker, state_color};
 use crate::model::{Role, RunState};
 use crate::state::{chat_unanswered, State};
+use crate::style::look::Look;
 use crate::text::age::clock;
 use crate::text::{clip, printable};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// The label line of one message: who wrote it, to which bot and when.
-pub fn chat_label(state: &State, theme: &Theme, index: usize, width: usize) -> Line<'static> {
-    let ascii = theme.ascii;
+pub fn chat_label(state: &State, look: &Look, index: usize, width: usize) -> Line<'static> {
+    let label = look.role(|roles| roles.turn_label);
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let Some(message) = state.chat.rows.messages.get(index) else {
         return Line::from("");
     };
@@ -33,14 +33,15 @@ pub fn chat_label(state: &State, theme: &Theme, index: usize, width: usize) -> L
     match &message.role {
         Role::Human => {
             let mut text = format!(
-                "  {} \u{2192} {} \u{b7} {at}",
+                "  {} {} {} {separator} {at}",
                 printable(&message.by),
+                look.glyph(|glyphs| glyphs.arrow_to),
                 printable(&message.bot_id)
             );
             if chat_unanswered(state, index) {
-                text.push_str(" \u{b7} no reply yet");
+                text.push_str(&format!(" {separator} no reply yet"));
             }
-            Line::from(clip(&text, width, ascii))
+            Line::styled(clip(&text, width, look.ascii()), label)
         }
         Role::Bot => {
             let state_word = if message.text.starts_with("needs you: ") {
@@ -52,32 +53,35 @@ pub fn chat_label(state: &State, theme: &Theme, index: usize, width: usize) -> L
             };
             clip_spans(
                 vec![
+                    Span::styled(marker(&state_word, look), state_color(look, &state_word)),
                     Span::styled(
-                        marker(&state_word, &theme.look()),
-                        state_color(&theme.look(), &state_word),
-                    ),
-                    Span::styled(
-                        format!(" {} \u{b7} {at}", printable(&message.bot_id)),
-                        Style::default(),
+                        format!(" {} {separator} {at}", printable(&message.bot_id)),
+                        label,
                     ),
                 ],
                 width,
-                ascii,
+                look.ascii(),
             )
         }
-        Role::Unknown(raw) => Line::from(clip(
-            &format!(
-                "? {} \u{b7} {} \u{b7} {at}",
-                printable(raw),
-                printable(&message.bot_id)
+        Role::Unknown(raw) => Line::styled(
+            clip(
+                &format!(
+                    "? {} {separator} {} {separator} {at}",
+                    printable(raw),
+                    printable(&message.bot_id)
+                ),
+                width,
+                look.ascii(),
             ),
-            width,
-            ascii,
-        )),
+            label,
+        ),
     }
 }
 
-/// One line of message text, cut to the body width in the theme's own measure.
-pub fn text_line(text: &str, width: usize, ascii: bool) -> Line<'static> {
-    Line::from(clip(text, width, ascii))
+/// One line of message text, cut to the body width in the look's own measure.
+pub fn text_line(text: &str, width: usize, look: &Look) -> Line<'static> {
+    Line::styled(
+        clip(text, width, look.ascii()),
+        look.role(|roles| roles.turn_text),
+    )
 }

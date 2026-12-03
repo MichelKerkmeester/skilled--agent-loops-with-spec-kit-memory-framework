@@ -16,6 +16,7 @@ use crate::components::inbox_row::{is_open, item_word};
 use crate::components::routine_row::routine_start;
 use crate::model::{ActivityRow, InboxItem, Role, Routine};
 use crate::state::{chat_bots, chat_unanswered, BotId, ChatMode, PaneState, State};
+use crate::style::look::Look;
 use crate::text::age::{clock, instant};
 use crate::text::{clip, printable};
 
@@ -23,13 +24,14 @@ use crate::text::{clip, printable};
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// One detail line: a fixed key, then the sanitized value.
-fn field(key: &str, value: &str) -> String {
-    format!("{key:<9} {}", printable(value))
+/// One detail line: a fixed key padded to the label column, then the sanitized value.
+fn field(key: &str, value: &str, label: usize) -> String {
+    format!("{key:<label$} {}", printable(value))
 }
 
 /// The detail column of the selected activity row.
-pub fn activity_detail(row: &ActivityRow, width: usize, ascii: bool) -> Vec<Line<'static>> {
+pub fn activity_detail(row: &ActivityRow, width: usize, look: &Look) -> Vec<Line<'static>> {
+    let label = look.spacing().detail_label;
     let word = state_word(row);
     let at = instant(&row.at);
     let actor = row.actor.as_deref().unwrap_or("-");
@@ -42,9 +44,16 @@ pub fn activity_detail(row: &ActivityRow, width: usize, ascii: bool) -> Vec<Line
         ("actor", actor),
         ("runId", run_id),
     ];
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
+    let mut lines = vec![
+        Line::from(clip("Detail", width, look.ascii())),
+        Line::from(""),
+    ];
     for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value), width, ascii)));
+        lines.push(Line::from(clip(
+            &field(key, value, label),
+            width,
+            look.ascii(),
+        )));
     }
     lines
 }
@@ -54,8 +63,10 @@ pub fn inbox_detail(
     state: &State,
     item: &InboxItem,
     width: usize,
-    ascii: bool,
+    look: &Look,
 ) -> Vec<Line<'static>> {
+    let label = look.spacing().detail_label;
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let word = item_word(state, item);
     let kind = item.kind.as_deref().unwrap_or("decision");
     let at = instant(&item.at);
@@ -74,14 +85,25 @@ pub fn inbox_detail(
         ("expiresAt", expires_at.as_str()),
         ("options", options.as_str()),
     ];
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
+    let mut lines = vec![
+        Line::from(clip("Detail", width, look.ascii())),
+        Line::from(""),
+    ];
     for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value), width, ascii)));
+        lines.push(Line::from(clip(
+            &field(key, value, label),
+            width,
+            look.ascii(),
+        )));
     }
     // A grant line sits under the options, so the reader sees what the answer would grant.
     if let Some(grant) = item.grants.as_ref() {
-        let value = format!("kind {} \u{b7} rung {}", grant.kind, grant.rung);
-        lines.push(Line::from(clip(&field("grant", &value), width, ascii)));
+        let value = format!("kind {} {separator} rung {}", grant.kind, grant.rung);
+        lines.push(Line::from(clip(
+            &field("grant", &value, label),
+            width,
+            look.ascii(),
+        )));
     }
     lines.push(Line::from(""));
     // The hint says what Enter does, so a row that cannot be answered offers no answer key.
@@ -90,12 +112,13 @@ pub fn inbox_detail(
     } else {
         "Enter shows it is no longer open."
     };
-    lines.push(Line::from(clip(hint, width, ascii)));
+    lines.push(Line::from(clip(hint, width, look.ascii())));
     lines
 }
 
 /// The detail column of the selected routine.
-pub fn routines_detail(routine: &Routine, width: usize, ascii: bool) -> Vec<Line<'static>> {
+pub fn routines_detail(routine: &Routine, width: usize, look: &Look) -> Vec<Line<'static>> {
+    let label = look.spacing().detail_label;
     let start = routine_start(routine);
     let until = routine.until.as_deref().unwrap_or("-");
     let until_met_at = routine
@@ -143,21 +166,24 @@ pub fn routines_detail(routine: &Routine, width: usize, ascii: bool) -> Vec<Line
         ("missed", missed.as_str()),
         ("switch", routine.switch.as_str()),
     ];
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
+    let mut lines = vec![
+        Line::from(clip("Detail", width, look.ascii())),
+        Line::from(""),
+    ];
     for (key, value) in fields {
-        lines.push(Line::from(clip(&field(key, value), width, ascii)));
+        lines.push(Line::from(clip(
+            &field(key, value, label),
+            width,
+            look.ascii(),
+        )));
     }
     lines
 }
 
-/// One chat detail line: a fixed key, then the sanitized value.
-fn chat_field(key: &str, value: &str) -> String {
-    format!("{key:<13} {}", printable(value))
-}
-
 /// One chat detail line, cut to the detail column's width.
-fn chat_detail_line(key: &str, value: &str, width: usize, ascii: bool) -> Line<'static> {
-    Line::from(clip(&chat_field(key, value), width, ascii))
+fn chat_detail_line(key: &str, value: &str, width: usize, look: &Look) -> Line<'static> {
+    let text = field(key, value, look.spacing().chat_detail_label);
+    Line::from(clip(&text, width, look.ascii()))
 }
 
 /// The conversation file a bot's messages are stored in.
@@ -183,10 +209,14 @@ pub fn chat_detail(
     bot: Option<&BotId>,
     pane: PaneState,
     width: usize,
-    ascii: bool,
+    look: &Look,
 ) -> Vec<Line<'static>> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let messages = &state.chat.rows.messages;
-    let mut lines = vec![Line::from(clip("Detail", width, ascii)), Line::from("")];
+    let mut lines = vec![
+        Line::from(clip("Detail", width, look.ascii())),
+        Line::from(""),
+    ];
     if state.chat_view.mode == ChatMode::Picking {
         let bots = chat_bots(state);
         let selected = state
@@ -195,15 +225,15 @@ pub fn chat_detail(
             .as_ref()
             .filter(|selected| bots.contains(*selected));
         if let Some(selected) = selected {
-            lines.push(chat_detail_line("bot", &selected.0, width, ascii));
-            lines.push(chat_detail_line("conversation", &selected.0, width, ascii));
+            lines.push(chat_detail_line("bot", &selected.0, width, look));
+            lines.push(chat_detail_line("conversation", &selected.0, width, look));
             // The count belongs to the chosen conversation, so it is drawn only for that row.
             if Some(selected) == bot && state.chat.last_ok_at.is_some() {
                 lines.push(chat_detail_line(
                     "messages",
                     &messages.len().to_string(),
                     width,
-                    ascii,
+                    look,
                 ));
             }
         }
@@ -212,8 +242,8 @@ pub fn chat_detail(
     let Some(bot) = bot else {
         return lines;
     };
-    lines.push(chat_detail_line("conversation", &bot.0, width, ascii));
-    lines.push(chat_detail_line("default bot", &bot.0, width, ascii));
+    lines.push(chat_detail_line("conversation", &bot.0, width, look));
+    lines.push(chat_detail_line("default bot", &bot.0, width, look));
     if matches!(pane, PaneState::Loading | PaneState::Error) {
         return lines;
     }
@@ -221,7 +251,7 @@ pub fn chat_detail(
         "messages",
         &messages.len().to_string(),
         width,
-        ascii,
+        look,
     ));
     let file = chat_file(bot);
     if state.chat_view.sending_to_chosen().is_some() {
@@ -230,8 +260,8 @@ pub fn chat_detail(
             Some(message) => format!("to {}, since {}", bot.0, clock(&message.at)),
             None => format!("to {}", bot.0),
         };
-        lines.push(chat_detail_line("sending", &value, width, ascii));
-        lines.push(chat_detail_line("file", &file, width, ascii));
+        lines.push(chat_detail_line("sending", &value, width, look));
+        lines.push(chat_detail_line("file", &file, width, look));
         return lines;
     }
     if messages
@@ -244,15 +274,15 @@ pub fn chat_detail(
         let newest = unanswered.last().and_then(|index| messages.get(*index));
         let value = match newest {
             Some(message) => format!(
-                "{}, {} \u{b7} {}",
+                "{}, {} {separator} {}",
                 unanswered.len(),
                 message.by,
                 clock(&message.at)
             ),
             None => unanswered.len().to_string(),
         };
-        lines.push(chat_detail_line("unanswered", &value, width, ascii));
-        lines.push(chat_detail_line("file", &file, width, ascii));
+        lines.push(chat_detail_line("unanswered", &value, width, look));
+        lines.push(chat_detail_line("file", &file, width, look));
         return lines;
     }
     if let Some(reply) = messages
@@ -260,32 +290,32 @@ pub fn chat_detail(
         .rev()
         .find(|message| message.role == Role::Bot)
     {
-        let mut value = format!("{} \u{b7} {}", reply.bot_id, clock(&reply.at));
+        let mut value = format!("{} {separator} {}", reply.bot_id, clock(&reply.at));
         if reply.text.starts_with("needs you: ") {
-            value.push_str(" \u{b7} needs you");
+            value.push_str(&format!(" {separator} needs you"));
         } else if reply.text.starts_with("failed: ") {
-            value.push_str(" \u{b7} failed");
+            value.push_str(&format!(" {separator} failed"));
         }
-        lines.push(chat_detail_line("last reply", &value, width, ascii));
+        lines.push(chat_detail_line("last reply", &value, width, look));
         if let Some(run_id) = reply.run_id.as_deref() {
-            lines.push(chat_detail_line("run", run_id, width, ascii));
+            lines.push(chat_detail_line("run", run_id, width, look));
         }
         if reply.text.starts_with("needs you: ") {
             if let Some(item) = item_id(&reply.text) {
-                lines.push(chat_detail_line("item", &item, width, ascii));
+                lines.push(chat_detail_line("item", &item, width, look));
             }
             let answer = format!("Inbox, {}", banner::inbox_key());
-            lines.push(chat_detail_line("answer in", &answer, width, ascii));
+            lines.push(chat_detail_line("answer in", &answer, width, look));
         } else if let Some(reason) = reply.text.strip_prefix("failed: ") {
             let first = reason.lines().next().unwrap_or_default();
-            lines.push(chat_detail_line("reason", first, width, ascii));
+            lines.push(chat_detail_line("reason", first, width, look));
         } else if let Some(name) = redacted_name(&reply.text) {
-            lines.push(chat_detail_line("redacted", &name, width, ascii));
+            lines.push(chat_detail_line("redacted", &name, width, look));
         } else {
-            lines.push(chat_detail_line("file", &file, width, ascii));
+            lines.push(chat_detail_line("file", &file, width, look));
         }
         return lines;
     }
-    lines.push(chat_detail_line("file", &file, width, ascii));
+    lines.push(chat_detail_line("file", &file, width, look));
     lines
 }

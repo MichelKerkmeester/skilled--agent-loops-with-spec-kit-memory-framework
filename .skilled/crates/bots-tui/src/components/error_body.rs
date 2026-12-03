@@ -14,27 +14,28 @@ use ratatui::text::Line;
 use crate::components::empty_state::ERROR_NOTE;
 use crate::components::pane_frame::{Body, Pane};
 use crate::layout::pane::geometry;
+use crate::style::look::Look;
 use crate::text::{clip, printable};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// The body a pane draws when its first read failed, with the failure's first line.
-pub fn error_body(theme: &Theme, area: Rect, pane: &Pane, error: Option<&str>) -> Body {
+pub fn error_body(look: &Look, area: Rect, pane: &Pane, error: Option<&str>) -> Body {
     let g = geometry(area);
+    let note = look.role(|roles| roles.note);
     let first = error
         .and_then(|line| line.lines().next())
         .unwrap_or_default();
     // The two spaces that indent the line come out of the list width, so the line still fits.
-    let text = clip(&printable(first), g.width.saturating_sub(2), theme.ascii);
+    let text = clip(&printable(first), g.width.saturating_sub(2), look.ascii());
     Body {
-        title: Line::from(clip(pane.name, g.width, theme.ascii)),
+        title: Line::from(clip(pane.name, g.width, look.ascii())),
         lines: vec![
-            Line::from(format!("  {text}")),
+            Line::styled(format!("  {text}"), note),
             Line::from(""),
-            Line::from(clip(ERROR_NOTE, g.width, theme.ascii)),
+            Line::styled(clip(ERROR_NOTE, g.width, look.ascii()), note),
         ],
         detail: Vec::new(),
     }

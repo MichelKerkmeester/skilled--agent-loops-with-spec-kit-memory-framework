@@ -8,15 +8,15 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::style::{Modifier, Style};
+use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
 use crate::components::empty_state::CHAT_NO_BOTS;
 use crate::layout::palette::window_start;
 use crate::state::{picker_highlighted_row, picker_rows, BotId, PickerRow, State};
+use crate::style::look::Look;
 use crate::text::{clip, printable};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -29,68 +29,85 @@ const PICKER_NOTE: &str = "  The bot you pick is the default bot of its own conv
 // 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// The row's own ink, with the selection's weight over it when the row is marked.
+///
+/// The selected role carries no ink, so a marked row keeps the ink of the row it lies over and
+/// reads without colour.
+fn row_style(look: &Look, marked: bool) -> Style {
+    let row = look.role(|roles| roles.row);
+    if marked {
+        row.patch(look.role(|roles| roles.row_selected))
+    } else {
+        row
+    }
+}
+
 /// One picker row: the focus mark and the bot id when it is the highlighted bot, two spaces and
 /// the id otherwise.
-fn chat_picker_row(theme: &Theme, bot: &BotId, marked: bool, width: usize) -> Line<'static> {
+fn chat_picker_row(look: &Look, bot: &BotId, marked: bool, width: usize) -> Line<'static> {
     let name = printable(&bot.0);
+    let style = row_style(look, marked);
     if marked {
-        // The reverse video marks the selected row, so the picker reads without colour.
         return clip_spans(
             vec![Span::styled(
-                format!("{} {name}", theme.focus_mark()),
-                Style::default().add_modifier(Modifier::REVERSED),
+                format!("{} {name}", look.glyph(|glyphs| glyphs.focus_mark)),
+                style,
             )],
             width,
-            theme.ascii,
+            look.ascii(),
         );
     }
-    Line::from(clip(&format!("  {name}"), width, theme.ascii))
+    Line::styled(clip(&format!("  {name}"), width, look.ascii()), style)
 }
 
 /// One conversation row of the picker: the name indented under its bot, with the focus mark and
-/// the reverse video a marked bot row uses when the row is the highlighted one.
+/// the marking a marked bot row uses when the row is the highlighted one.
 fn chat_picker_conversation_row(
-    theme: &Theme,
+    look: &Look,
     conversation: &str,
     marked: bool,
     width: usize,
 ) -> Line<'static> {
     let name = printable(conversation);
+    let style = row_style(look, marked);
     if marked {
-        // The same mark and reverse video as a bot row, so a row reads the same whichever kind it is.
+        // The same mark and weight as a bot row, so a row reads the same whichever kind it is.
         return clip_spans(
             vec![Span::styled(
-                format!("  {} {name}", theme.focus_mark()),
-                Style::default().add_modifier(Modifier::REVERSED),
+                format!("  {} {name}", look.glyph(|glyphs| glyphs.focus_mark)),
+                style,
             )],
             width,
-            theme.ascii,
+            look.ascii(),
         );
     }
-    Line::from(clip(&format!("    {name}"), width, theme.ascii))
+    Line::styled(clip(&format!("    {name}"), width, look.ascii()), style)
 }
 
 /// One row of the picker, drawn as its kind and marked when it is the highlighted row.
-fn chat_picker_line(theme: &Theme, row: &PickerRow, marked: bool, width: usize) -> Line<'static> {
+fn chat_picker_line(look: &Look, row: &PickerRow, marked: bool, width: usize) -> Line<'static> {
     match row {
-        PickerRow::Bot(bot) => chat_picker_row(theme, bot, marked, width),
+        PickerRow::Bot(bot) => chat_picker_row(look, bot, marked, width),
         PickerRow::Conversation(_, conversation) => {
-            chat_picker_conversation_row(theme, conversation, marked, width)
+            chat_picker_conversation_row(look, conversation, marked, width)
         }
     }
 }
 
 /// The row a body of one row gives the picker: the highlighted row, so the conversation Enter picks
 /// is the conversation on screen.
-pub fn chat_picker_row_title(state: &State, theme: &Theme, width: usize) -> Line<'static> {
+pub fn chat_picker_row_title(state: &State, look: &Look, width: usize) -> Line<'static> {
     let rows = picker_rows(state);
     let Some(first) = rows.first() else {
-        return Line::from(clip(CHAT_NO_BOTS, width, theme.ascii));
+        return Line::styled(
+            clip(CHAT_NO_BOTS, width, look.ascii()),
+            row_style(look, false),
+        );
     };
     let row = picker_highlighted_row(state)
         .filter(|highlighted| rows.contains(highlighted))
         .unwrap_or_else(|| first.clone());
-    chat_picker_line(theme, &row, true, width)
+    chat_picker_line(look, &row, true, width)
 }
 
 /// The picker's rows and the note under them, with the highlighted row marked.
@@ -99,14 +116,16 @@ pub fn chat_picker_row_title(state: &State, theme: &Theme, width: usize) -> Line
 /// the highlight on screen and costs the same as a short one.
 pub fn chat_picker_lines(
     state: &State,
-    theme: &Theme,
+    look: &Look,
     width: usize,
     list_rows: usize,
 ) -> Vec<Line<'static>> {
-    let ascii = theme.ascii;
     let rows = picker_rows(state);
     if rows.is_empty() {
-        return vec![Line::from(clip(CHAT_NO_BOTS, width, ascii))];
+        return vec![Line::styled(
+            clip(CHAT_NO_BOTS, width, look.ascii()),
+            row_style(look, false),
+        )];
     }
     // The blank row and the note take two rows, so a body that short draws the rows alone.
     let (visible, note) = if list_rows >= 3 {
@@ -121,11 +140,14 @@ pub fn chat_picker_lines(
     let end = start.saturating_add(visible).min(rows.len());
     let mut lines: Vec<Line<'static>> = Vec::new();
     for (position, row) in rows.iter().enumerate().take(end).skip(start) {
-        lines.push(chat_picker_line(theme, row, position == selected, width));
+        lines.push(chat_picker_line(look, row, position == selected, width));
     }
     if note {
         lines.push(Line::from(""));
-        lines.push(Line::from(clip(PICKER_NOTE, width, ascii)));
+        lines.push(Line::styled(
+            clip(PICKER_NOTE, width, look.ascii()),
+            row_style(look, false),
+        ));
     }
     lines
 }

@@ -8,24 +8,23 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
 use crate::components::status_mark::{marker, state_color};
 use crate::model::{Role, RunState};
 use crate::state::{elapsed_label, BotId, State};
+use crate::style::look::Look;
 use crate::text::printable;
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// The working line: the working marker, the bot the turn went to and the time since the send.
-pub fn line(state: &State, theme: &Theme, bot: &BotId, width: usize) -> Line<'static> {
-    let ascii = theme.ascii;
-    let ellipsis = if ascii { "..." } else { "\u{2026}" };
+pub fn line(state: &State, look: &Look, bot: &BotId, width: usize) -> Line<'static> {
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let separator = look.glyph(|glyphs| glyphs.separator);
     let name = state
         .chat
         .rows
@@ -40,19 +39,16 @@ pub fn line(state: &State, theme: &Theme, bot: &BotId, width: usize) -> Line<'st
     clip_spans(
         vec![
             Span::styled(
-                marker(&RunState::Working, &theme.look()),
-                state_color(&theme.look(), &RunState::Working),
+                marker(&RunState::Working, look),
+                state_color(look, &RunState::Working),
             ),
-            Span::styled(
-                format!(
-                    " {} \u{b7} working{ellipsis} {}",
-                    printable(&name),
-                    elapsed_label(elapsed)
-                ),
-                Style::default(),
-            ),
+            Span::raw(format!(
+                " {} {separator} working{ellipsis} {}",
+                printable(&name),
+                elapsed_label(elapsed)
+            )),
         ],
         width,
-        ascii,
+        look.ascii(),
     )
 }

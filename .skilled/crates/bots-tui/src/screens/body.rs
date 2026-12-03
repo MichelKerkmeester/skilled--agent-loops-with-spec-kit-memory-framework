@@ -33,11 +33,11 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usiz
     // A repository with no bot has no list to draw, so the three list panes show what is missing.
     let check = first_run(state);
     let (body, composer) = match state.active_tab {
-        Tab::Activity if check => (first_run_body(state, theme, area), None),
+        Tab::Activity if check => (first_run_body(state, &theme.look(), area), None),
         Tab::Activity => (activity_pane(&shown, theme, area), None),
-        Tab::Inbox if check => (first_run_body(state, theme, area), None),
+        Tab::Inbox if check => (first_run_body(state, &theme.look(), area), None),
         Tab::Inbox => (inbox_pane(&shown, theme, area), None),
-        Tab::Routines if check => (first_run_body(state, theme, area), None),
+        Tab::Routines if check => (first_run_body(state, &theme.look(), area), None),
         Tab::Routines => (routines_pane(&shown, theme, area), None),
         Tab::Chat => chat_pane(state, theme, area),
     };
