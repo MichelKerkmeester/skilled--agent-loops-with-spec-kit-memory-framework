@@ -53,6 +53,12 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
     ),
 ];
 
+/// The ratatui column of the import table: per module, the one `ratatui::` path prefix its files
+/// may name, with `None` for a module that may name no ratatui path at all. A module with no row
+/// here may name any ratatui path.
+const RATATUI_TABLE: &[(&str, Option<&str>)] =
+    &[("text", None), ("layout", Some("ratatui::layout"))];
+
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
 const IMPORT_DEBT: &[&str] = &[];
@@ -98,8 +104,13 @@ const COLOR_SHORTHANDS: &[&str] = &[
     "white",
 ];
 
-/// The folders that hold drawing files. `view` stays here until the split moves its files away.
-const DRAWING_FOLDERS: &[&str] = &["components/", "screens/", "view/"];
+/// The folders that hold drawing files.
+const DRAWING_FOLDERS: &[&str] = &["components/", "screens/"];
+
+/// The folders that build sentences. A glyph inside a sentence stays in it, so these folders are
+/// read for every look word but not for the two glyph rules, a character at or above U+0080 and a
+/// `\u{` escape.
+const SENTENCE_FOLDERS: &[&str] = &["layout/", "text/"];
 
 // ───────────────────────────────────────────────────────────────────
 // 3. READING THE SOURCES
@@ -240,6 +251,12 @@ fn import_breaches(path: &str, source: &str) -> Vec<String> {
     let Some(allowed) = import_row(module) else {
         return Vec::new();
     };
+    // A row of `None` says the module may name no ratatui path at all, so only an absent row
+    // leaves it free and the two cases never collapse into one.
+    let ratatui_allowed = RATATUI_TABLE
+        .iter()
+        .find(|(name, _)| *name == module)
+        .map(|(_, allowed)| *allowed);
     let is_mod = file_name(path) == "mod.rs";
     // The screens root and the body pick which pane screen draws, so they alone may call one.
     let other_screen =
@@ -275,6 +292,11 @@ fn import_breaches(path: &str, source: &str) -> Vec<String> {
                 breaches.push(breach(path, word));
             }
         }
+        if let Some(allowed) = ratatui_allowed {
+            for word in ratatui_breaches(&line, allowed) {
+                breaches.push(breach(path, &word));
+            }
+        }
     }
     breaches.sort();
     breaches.dedup();
@@ -305,6 +327,51 @@ fn starts_upper(word: &str) -> bool {
     word.chars().next().is_some_and(char::is_uppercase)
 }
 
+/// The ratatui paths one line names that its module may not, as `ratatui` or `ratatui::<segment>`.
+/// `None` allows no ratatui path at all, so every path the line opens is a breach. A prefix names
+/// a family rather than a run of text, so `ratatui::layout` admits `ratatui::layout::Rect` and
+/// refuses `ratatui::layouts`.
+fn ratatui_breaches(line: &str, allowed: Option<&str>) -> Vec<String> {
+    let mut words = Vec::new();
+    let mut rest = line;
+    while let Some(at) = rest.find("ratatui") {
+        let from = &rest[at..];
+        let tail = &from["ratatui".len()..];
+        rest = tail;
+        // Only a word that opens a path counts. `::` opens one, and the bare `use ratatui` form a
+        // file writes to name the crate root opens one at its terminator.
+        if !tail.starts_with("::") && !tail.starts_with(';') {
+            continue;
+        }
+        let Some(prefix) = allowed else {
+            words.push("ratatui".to_string());
+            continue;
+        };
+        // The character after the prefix has to end the family rather than extend its name, or
+        // every module whose name merely starts with the allowed one would pass.
+        let inside = from.strip_prefix(prefix).is_some_and(|after| {
+            after.starts_with("::")
+                || after
+                    .chars()
+                    .next()
+                    .is_some_and(|ch| !ch.is_alphanumeric() && ch != '_')
+        });
+        if inside {
+            continue;
+        }
+        let opened = from.strip_prefix("ratatui::").unwrap_or("");
+        let len = opened
+            .find(|ch: char| !ch.is_alphanumeric() && ch != '_')
+            .unwrap_or(opened.len());
+        match &opened[..len] {
+            "" if opened.starts_with('{') => words.push("ratatui::{".to_string()),
+            "" => words.push("ratatui".to_string()),
+            segment => words.push(format!("ratatui::{segment}")),
+        }
+    }
+    words
+}
+
 /// One import breach line.
 fn breach(path: &str, word: &str) -> String {
     format!("{path} -> {word}")
@@ -316,8 +383,13 @@ fn breach(path: &str, word: &str) -> String {
 
 /// The breaches a drawing file makes, as `<path>: <word>`, sorted and without repeats.
 /// One line per file and word, so a look used five times is still one thing to move.
-fn look_breaches(path: &str, source: &str) -> Vec<String> {
-    let words = look_words();
+/// `glyphs` adds the two glyph rules, which a sentence folder keeps out of because a glyph inside
+/// a sentence belongs to that sentence.
+fn look_breaches(path: &str, source: &str, glyphs: bool) -> Vec<String> {
+    let words: Vec<String> = look_words()
+        .into_iter()
+        .filter(|word| glyphs || word.as_str() != "\\u{")
+        .collect();
     let mut breaches = Vec::new();
     for line in code_lines(source) {
         for word in &words {
@@ -325,7 +397,7 @@ fn look_breaches(path: &str, source: &str) -> Vec<String> {
                 breaches.push(format!("{path}: {word}"));
             }
         }
-        if !line.is_ascii() {
+        if glyphs && !line.is_ascii() {
             breaches.push(format!("{path}: non-ascii"));
         }
     }
@@ -373,9 +445,19 @@ fn imports_follow_the_table() {
 fn components_hold_no_look() {
     let mut found = Vec::new();
     for (path, source) in source_files() {
-        if draws(&path) {
-            found.extend(look_breaches(&path, &source));
-        }
+        // A sentence folder keeps its glyphs, so it is read for every look word and for neither
+        // glyph rule.
+        let glyphs = if draws(&path) {
+            true
+        } else if SENTENCE_FOLDERS
+            .iter()
+            .any(|folder| path.starts_with(folder))
+        {
+            false
+        } else {
+            continue;
+        };
+        found.extend(look_breaches(&path, &source, glyphs));
     }
     found.sort();
     found.dedup();
@@ -473,6 +555,25 @@ fn import_scanner_names_a_bad_import() {
         "crate alias missed: {alias:?}"
     );
 
+    let colour = import_breaches("layout/x.rs", "use ratatui::style::Color;\n");
+    assert!(
+        colour
+            .iter()
+            .any(|line| line.as_str() == "layout/x.rs -> ratatui::style"),
+        "ratatui outside the row missed: {colour:?}"
+    );
+
+    let crate_only = import_breaches("text/x.rs", "use ratatui::text::Line;\n");
+    assert!(
+        crate_only
+            .iter()
+            .any(|line| line.as_str() == "text/x.rs -> ratatui"),
+        "a module that may name no ratatui path missed: {crate_only:?}"
+    );
+
+    let row = import_breaches("layout/x.rs", "use ratatui::layout::Rect;\n");
+    assert!(row.is_empty(), "the layout row named {row:?}");
+
     for source in [
         "#[cfg(test)]\nuse crate::cli::Program;\n",
         "// use crate::cli::Program;\n",
@@ -492,6 +593,7 @@ fn look_scanner_names_a_literal() {
 let ellipsis = "\u{2026}";
 let glyph = "…";
 "#,
+        true,
     );
     for word in ["Style::default(", ".fg(", "Color::", "\\u{", "non-ascii"] {
         let wanted = format!("components/x.rs: {word}");
@@ -507,6 +609,26 @@ let glyph = "…";
 // let ellipsis = "\u{2026}";
 // let glyph = "…";
 "#,
+        true,
     );
+
+    let sentence = look_breaches(
+        "layout/x.rs",
+        "let c = Color::Red;\nlet s = \"a · b\";\n",
+        false,
+    );
+    assert!(
+        sentence
+            .iter()
+            .any(|line| line.as_str() == "layout/x.rs: Color::"),
+        "a colour in a sentence file missed: {sentence:?}"
+    );
+    for word in ["non-ascii", "\\u{"] {
+        let unwanted = format!("layout/x.rs: {word}");
+        assert!(
+            !sentence.iter().any(|line| line.as_str() == unwanted),
+            "a glyph rule named {unwanted}: {sentence:?}"
+        );
+    }
     assert!(commented.is_empty(), "comment named {commented:?}");
 }
