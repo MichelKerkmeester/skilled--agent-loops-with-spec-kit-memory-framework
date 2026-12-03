@@ -46,11 +46,19 @@
       "goal.md",
       "decision-record.md",
       "implementation-summary.md",
+      "research/research.md",
       ".skilled/crates/bots-tui/README.md",
       "research/frontier-seed.json",
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/goal.md",
-      "research/deep-research-config.json"
+      "research/deep-research-config.json",
+      ".skilled/crates/bots-tui/src/style/sheet.rs",
+      ".skilled/crates/bots-tui/src/components/header.rs",
+      ".skilled/crates/bots-tui/src/layout/frame.rs",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/016-improvement-research/006-terminal-ux-research/research/research.md",
+      "research/lineages/pi/research.md"
     ],
     "entities": [
       {
@@ -96,6 +104,12 @@
         "source": "derived"
       },
       {
+        "name": "research.md",
+        "kind": "doc",
+        "path": "research/research.md",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/README.md",
@@ -111,6 +125,30 @@
         "name": "deep-research-config.json",
         "kind": "config",
         "path": "research/deep-research-config.json",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/style/sheet.rs",
+        "source": "derived"
+      },
+      {
+        "name": "header.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/header.rs",
+        "source": "derived"
+      },
+      {
+        "name": "frame.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/layout/frame.rs",
+        "source": "derived"
+      },
+      {
+        "name": "visual-spec.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
         "source": "derived"
       },
       {
@@ -166,41 +204,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Pattern Gated",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Key Components",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Data Flow Sources",
-        "kind": "proper_noun",
-        "path": "plan.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Format",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The terminal app draws its screens as plain text regions: a header line, lists, a composer and a footer, with a small truecolor palette and no window chrome, cards, elevation, mouse or rich terminal protocol",
     "created_at": "2026-12-03T19:45:16Z",
-    "last_save_at": "2026-12-03T20:02:16.903Z",
+    "last_save_at": "2026-12-03T22:24:05.681Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -210,16 +218,18 @@
       "acceptance-criteria.md",
       "goal.md",
       "decision-record.md",
-      "implementation-summary.md"
+      "implementation-summary.md",
+      "research/research.md"
     ],
-    "source_fingerprint": "sha256:0428188597a732f3b45c6cab0b7219c4a3b12250e5322f2cd38bd241c31e25fc",
+    "source_fingerprint": "sha256:291a6796d15b6f7c4b5cc9f675ee8bc1a21531035b7c081a74c401cd6e328b0f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "4a24c07fd2b1850353f804b755e4d3297c130b5bceac187e631bbec92372fcb7",
       "plan.md": "9e7916a56002daf968ce94c8e27d304bc384de31d8fb49cb67a3fea678d5f8e8",
-      "tasks.md": "5115e9cac4fda86e75d32c1196d977d9f9739d2a52c18c1f98e710a3314dfd19",
+      "tasks.md": "ed95a51b662dca462211ca26546e4e1615c564b2f99cc4b4dd42dc4b6fbde923",
       "decision-record.md": "19fa586afbcf6963447e2c30f985d7003ca430bede917bfa4fc7a329e4a4cd12",
-      "implementation-summary.md": "b2e6d13e3c61b7f606d707adb2e45aa53063f4df3181c7ab243476e71b70a530"
+      "implementation-summary.md": "b2e6d13e3c61b7f606d707adb2e45aa53063f4df3181c7ab243476e71b70a530",
+      "research/research.md": "40e7795181b3c56b1b2a4b2563deffb60de25be9ac9d0021e966e29539510ee7"
     },
     "last_active_at": null
   }
