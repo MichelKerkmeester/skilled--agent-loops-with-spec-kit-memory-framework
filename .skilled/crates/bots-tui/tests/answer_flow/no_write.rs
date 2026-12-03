@@ -126,6 +126,7 @@ fn typing_pauses_single_key_shortcuts() {
         assert_eq!(press(app, Key::Char('t')), None);
         type_text(app, "ship it after the freeze");
         assert_frame("Decision overlay, typing", &draw(app), &[]);
+        assert_frame_at("Decision overlay, typing", 120, 40, &draw_wide(app), &[]);
         type_text(app, " no y");
         assert_eq!(phase(app), Some(Phase::Typing));
         let buffer = app

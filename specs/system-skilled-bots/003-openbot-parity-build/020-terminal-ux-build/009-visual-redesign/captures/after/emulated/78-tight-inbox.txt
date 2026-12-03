@@ -2,8 +2,8 @@
 ───━━━━━━━━━━━━━────────
  ❯ ● Ship the r… 7d ago
      hello
-   ● Which chan… 7d ago
+
 
  Alt+1..4 tabs
  ? help · Ctrl+D exit
-cursor 23 4 0
+cursor 10 3 0

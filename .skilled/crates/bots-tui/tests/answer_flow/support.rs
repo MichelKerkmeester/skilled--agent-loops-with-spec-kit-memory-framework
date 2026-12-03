@@ -191,6 +191,24 @@ pub fn draw(app: &App<'_, TestBackend>) -> Vec<String> {
     draw_at(app, 80, 24)
 }
 
+/// Draws the whole shell at 120x40 and puts the app back to 80x24, so a case reads the wide frame
+/// and goes on drawing the narrow one.
+///
+/// The shell lays itself out from the size the app was told about, so the resize comes before the
+/// draw and the restore after it. The detail column a wide frame draws names clock times, so the
+/// zone is set to UTC first: a row read off the host's own zone would only compare on the machine
+/// that wrote it.
+pub fn draw_wide(app: &mut App<'_, TestBackend>) -> Vec<String> {
+    app.state.local_offset = super::utc;
+    app.handle(Msg::Resize {
+        cols: 120,
+        rows: 40,
+    });
+    let drawn = draw_at(app, 120, 40);
+    app.handle(Msg::Resize { cols: 80, rows: 24 });
+    drawn
+}
+
 /// The row that draws this line whole, its trailing cells aside.
 pub fn line_row(drawn: &[String], line: &str) -> usize {
     drawn
@@ -224,22 +242,38 @@ pub fn above_panel(drawn: &[String]) -> Vec<usize> {
 
 /// Compares the drawn rows against one 80x24 frame, leaving the skipped rows alone.
 pub fn assert_frame(heading: &str, drawn: &[String], skip: &[usize]) {
+    assert_frame_at(heading, 80, 24, drawn, skip);
+}
+
+/// Compares the drawn rows against one frame at one size, leaving the skipped rows alone.
+///
+/// The size label is read off the two numbers, so a case cannot hand the writer one size and read
+/// the frame of another. Every row the case does not skip goes to the writer, so a write pass
+/// regenerates the frame from what the screen drew there.
+pub fn assert_frame_at(heading: &str, cols: u16, rows: u16, drawn: &[String], skip: &[usize]) {
+    let size = format!("{cols}x{rows}");
+    assert_eq!(
+        drawn.len(),
+        usize::from(rows),
+        "{heading} at {size}: the case drew {} rows",
+        drawn.len()
+    );
     // The writer runs first, so a write pass compares against the rows it just wrote.
     frames::write_rows(
         "mockups.md",
         heading,
-        "80x24",
+        &size,
         drawn,
-        &(0..24)
+        &(0..usize::from(rows))
             .filter(|row| !skip.contains(row))
             .collect::<Vec<usize>>(),
     );
-    let expected = frames::load_frame(heading, "80x24");
-    for row in 0..24 {
+    let expected = frames::load_frame(heading, &size);
+    for row in 0..usize::from(rows) {
         if skip.contains(&row) {
             continue;
         }
-        assert_eq!(drawn[row], expected[row], "{heading} row {row}");
+        assert_eq!(drawn[row], expected[row], "{heading} at {size} row {row}");
     }
 }
 

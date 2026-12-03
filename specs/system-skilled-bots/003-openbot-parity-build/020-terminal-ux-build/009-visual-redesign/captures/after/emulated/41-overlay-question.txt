@@ -1,20 +1,20 @@
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
 ────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
- Bots 4                       │ 2 need you · 1 expired                              D   digest  Wants your approval
+ Bots 4                       │ 2 need you · 1 expired                              D   digest  Waiting for your answer
                               │
-  A  archive                  │ Permission needed 2                                Which channel?
+  A  archive                  │ Permission needed 1                                Which channel?
      Run ended 7d ago         │   ● Ship the release?                     7d ago     1. email
                               │     hello                                            2. chat
-▌ D  digest            7d ago │   ● Which channel?                        7d ago
-▌    ● Which channel?         │     digest                                         asked 7d ago · 25 Nov 22:05
-                              │                                                    expired 6d ago
-  H  hello             7d ago │ Expired 1
-     ● Ship the release?      │     Delete the old runs?                  8d ago   Enter answers it.
-                              │     archive
-  N  nightly-report           │
-     ✗ Run failed 7d ago      │     Expired items stay listed and cannot be
+▌ D  digest            7d ago │ Waiting for you 1
+▌    ● Which channel?         │   ● Which channel?                        7d ago   asked 7d ago · 25 Nov 22:05
+                              │     digest                                         expired 6d ago
+  H  hello             7d ago │
+     ● Ship the release?      │ Expired 1                                          Enter answers it.
+                              │     Delete the old runs?                  8d ago
+  N  nightly-report           │     archive
+     ✗ Run failed 7d ago      │
+                              │     Expired items stay listed and cannot be
                               │     answered.
-                              │
                               │
                               │
                               │

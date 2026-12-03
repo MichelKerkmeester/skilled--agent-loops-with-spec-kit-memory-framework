@@ -17,6 +17,7 @@ fn argv_is_exactly_answer_id_text_scope() {
         |app, fx| {
             open(app, HELLO);
             assert_frame("Decision overlay, idle", &draw(app), &[]);
+            assert_frame_at("Decision overlay, idle", 120, 40, &draw_wide(app), &[]);
             assert_eq!(
                 press(app, Key::Char('n')),
                 None,
@@ -62,6 +63,13 @@ fn digit_picks_option_inside_overlay_only() {
             let overlay = app.state.overlay.as_ref().expect("the overlay opens");
             assert_eq!(overlay.item_id, ItemId(DIGEST.to_string()));
             assert_frame("Choice overlay, numbered options", &draw(app), &[]);
+            assert_frame_at(
+                "Choice overlay, numbered options",
+                120,
+                40,
+                &draw_wide(app),
+                &[],
+            );
 
             assert_eq!(press(app, Key::Char('2')), None, "the pick sends no quit");
             assert!(app.settle(SETTLE), "the pick lands");

@@ -2,19 +2,19 @@
 ────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots 4                       │ 2 need you · 1 expired                              A   archive  Expired
                               │
-▌ A  archive                  │ Permission needed 2                                Delete the old runs?
+▌ A  archive                  │ Permission needed 1                                Delete the old runs?
 ▌    Run ended 7d ago         │   ● Ship the release?                     7d ago
                               │     hello                                          asked 8d ago · 24 Nov 21:14
-  D  digest            7d ago │   ● Which channel?                        7d ago   expired 7d ago
-     ● Which channel?         │     digest
-                              │
-  H  hello             7d ago │ Expired 1
-     ● Ship the release?      │     Delete the old runs?                  8d ago
-                              │     archive
-  N  nightly-report           │
-     ✗ Run failed 7d ago      │     Expired items stay listed and cannot be
+  D  digest            7d ago │ Waiting for you 1                                  expired 7d ago
+     ● Which channel?         │   ● Which channel?                        7d ago
+                              │     digest
+  H  hello             7d ago │
+     ● Ship the release?      │ Expired 1
+                              │     Delete the old runs?                  8d ago
+  N  nightly-report           │     archive
+     ✗ Run failed 7d ago      │
+                              │     Expired items stay listed and cannot be
                               │     answered.
-                              │
                               │
                               │
                               │

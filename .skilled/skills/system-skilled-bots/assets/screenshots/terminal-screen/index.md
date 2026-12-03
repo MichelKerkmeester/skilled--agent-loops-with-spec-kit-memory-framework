@@ -6,12 +6,12 @@ trigger_phrases:
   - "bots ui screenshots"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.2.0
+version: 1.0.3.0
 ---
 
 # Terminal screen captures
 
-Head: b33ceb7d9b1129d2d1b2eb59cb4a37c1b5b5105a
+Head: b4e7556ac74c84a2efa783300ac1d46132159e73
 bots-ui: bots-ui 0.1.0 contract 1
 font: SF Mono Medium 15, line height 1
 window: skipped
@@ -22,7 +22,7 @@ Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is 
 |---|---|---|---|---|---|---|---|---|
 | 01 | activity-loading | - | - | `wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/emulated/01-activity-loading.png | - |
 | 02 | activity-error | - | - | `-` | 140x40 | settled | desktop/emulated/02-activity-error.png | - |
-| 03 | activity-stale | - | - | `wait Needs you ; scenario activity=fail ; key r ; wait 2 need you` | 140x40 | settled | desktop/emulated/03-activity-stale.png | - |
+| 03 | activity-stale | - | - | `wait Needs you ; scenario activity=fail ; key r ; wait stale` | 140x40 | settled | desktop/emulated/03-activity-stale.png | - |
 | 04 | activity-empty | - | - | `-` | 140x40 | settled | desktop/emulated/04-activity-empty.png | - |
 | 05 | activity-rows | - | - | `-` | 140x40 | settled | desktop/emulated/05-activity-rows.png | - |
 | 06 | inbox-loading | - | - | `key M-2 ; wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/emulated/06-inbox-loading.png | - |
@@ -32,7 +32,7 @@ Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is 
 | 10 | inbox-rows | - | - | `key M-2` | 140x40 | settled | desktop/emulated/10-inbox-rows.png | - |
 | 11 | routines-loading | - | - | `key M-3 ; wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/emulated/11-routines-loading.png | - |
 | 12 | routines-error | - | - | `key M-3` | 140x40 | settled | desktop/emulated/12-routines-error.png | - |
-| 13 | routines-stale | - | - | `key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait every 6h` | 140x40 | settled | desktop/emulated/13-routines-stale.png | - |
+| 13 | routines-stale | - | - | `key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale` | 140x40 | settled | desktop/emulated/13-routines-stale.png | - |
 | 14 | routines-empty | - | - | `key M-3` | 140x40 | settled | desktop/emulated/14-routines-empty.png | - |
 | 15 | routines-rows | - | - | `key M-3` | 140x40 | settled | desktop/emulated/15-routines-rows.png | - |
 | 16 | first-run | - | - | `-` | 140x40 | settled | desktop/emulated/16-first-run.png | - |

@@ -321,7 +321,8 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
     }
 
     // The selection keeps its question and the bot line under it in view, and the window moves no
-    // further than that takes.
+    // further than that takes. A one-row window keeps the question, because a bot line alone above
+    // a panel reads as an orphan word.
     let selected = state.inbox_view.selected.as_ref();
     let selected_line = selected.and_then(|id| {
         entries.iter().position(|entry| match entry {
@@ -331,7 +332,11 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
     });
     let mut start = state.inbox_view.scroll;
     if let Some(first) = selected_line {
-        let last = first.saturating_add(1);
+        let last = if visible > 1 {
+            first.saturating_add(1)
+        } else {
+            first
+        };
         if first < start {
             start = first;
         } else if last >= start.saturating_add(visible) {

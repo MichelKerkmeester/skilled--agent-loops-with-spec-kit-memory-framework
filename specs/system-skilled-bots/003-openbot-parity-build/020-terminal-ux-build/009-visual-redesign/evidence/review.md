@@ -14,6 +14,8 @@ A narrow Fable 5.2 medium re-check of that round at `11811d0321a` returned VERDI
 
 A narrow Opus 5.5 medium re-check of that round at `254effc8fec` returned VERDICT pass with 0 P0, 0 P1 and 1 P2. The review is `.skilled/skills/.state/openbot-build/review-020-009-v3-r4.md`. It confirmed every `v3r3-` fix and the dated-turn part of `v3r2-left`, so those rows read `pass`. Its one P2, three summaries of VR-09 that said an age and no date, is fixed after the pass: they now say an age only and no clock time or date, as the test note in the same row already did.
 
+The build, diff `d677c9d5287..9dd42675faa`, was read by a Fable 5.2 medium review (Z2 round 1) at `9dd42675faa`. It returned VERDICT revise with 0 P0, 5 P1 and 4 P2. The review is `.skilled/skills/.state/openbot-build/review-020-009-z2-r1.md`. Each finding has a `z2-` row below with its fix commit, each a new commit on that head. Those rows read `revise` until the coordinator's re-check reads the fixes, and the `build:` pass row is that re-check's to add.
+
 | Finding | Fix in round 2 | Model | Effort | Verdict |
 |---------|----------------|-------|--------|---------|
 | r1-1 P1: the margin drops a label at 80 columns | Footer rows keep a left margin only, so the 79-column typing line fits 80 columns (section 5, DV-16, M19) | fable | medium | pass |
@@ -82,3 +84,13 @@ A narrow Opus 5.5 medium re-check of that round at `254effc8fec` returned VERDIC
 | v3r3-5 P2: T010 does not write the Q id into the Answer row | T010 writes it, as AC-006 needs | fable | medium | pass |
 | v3r3-6 P2: the carried approve guard is not in the approval question | T010's question, `design/operator-pairs.md` and goal.md name it as carried (DV-42) | fable | medium | pass |
 | v3r3-7 P2: goal.md and tasks.md test the approval with a bare `tail -n 1` | Both use AC-006's command | fable | medium | pass |
+| build: the build diff `d677c9d5287..9dd42675faa`, Z2 round 1, VERDICT revise with 0 P0, 5 P1 and 4 P2 | The review is `.skilled/skills/.state/openbot-build/review-020-009-z2-r1.md`. Its findings and fix commits are the rows below | fable | medium | revise |
+| z2-F1 P1: the approve guard lets `y` through after a refusal | `3be5f5d951d`: a panel in any phase but idle is measured with the status line it draws, and a sweep over widths 24 to 92, heights 8 to 15 and every PageDown step asserts `y` approves only while the question's last line is drawn | fable | medium | revise |
+| z2-F2 P1: a question with options is listed under `Permission needed` | `a234536962e`: the group and the detail's words decide by the replies an item offers, and the pane test uses the runtime's real shape, no kind with options | fable | medium | revise |
+| z2-F3 P1: one Up press draws `↓ 0 newer messages` | `5d0ad9b5c2f`: the marker is drawn only when a message is below the window, with a one-press test at four sizes and a zero check in the window sweep | fable | medium | revise |
+| z2-F4 P1: shots 03 and 13 filed as stale show a fresh pane | `8606fbed46a`: the capture shim fails a surface's part of the merged refresh, rows 03 and 13 wait for `stale` again, and both after sets were retaken at `b4e7556ac74` | fable | medium | revise |
+| z2-F5 P1: thirteen frames of `design/mockups.md` draw the old look | `b5f1b8fafc0`: tests now compare every one of them, the writer rewrote them from the drawn cells, the refused frame is compared whole and the Chat placeholder section is gone | fable | medium | revise |
+| z2-F6 P2: the chat window sweep starts at 2 rows | Kept: `implementation-summary.md` Known Limitations says why a one-row transcript window cannot occur in a drawn frame | fable | medium | revise |
+| z2-F7 P2: an orphan bot line above the panel at 92x12 | `b4e7556ac74`: a one-row Inbox window keeps the question line, with a pane test at 92x12 | fable | medium | revise |
+| z2-F8 P2: `acceptance-criteria.md` says the build has not started | The close commit rewrites the closure statement and marks every row with its evidence | fable | medium | revise |
+| z2-F9 P2: the VR-19 row names `desktop/window/` | `acbd5db41df`: the row says the folder stays empty until 020.008's after set retakes the window shots | fable | medium | revise |

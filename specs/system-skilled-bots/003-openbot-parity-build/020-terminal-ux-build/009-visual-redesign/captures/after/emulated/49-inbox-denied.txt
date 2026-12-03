@@ -2,7 +2,7 @@
 ────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
  Bots 4                       │ 1 needs you · 1 expired · 1 closed                  H   hello  denied
                               │
-  A  archive                  │ Permission needed 1                                Ship the release?
+  A  archive                  │ Waiting for you 1                                  Ship the release?
      Run ended 7d ago         │   ● Which channel?                        7d ago
                               │     digest                                         asked 7d ago · 25 Nov 22:12
   D  digest            7d ago │                                                    expired 6d ago

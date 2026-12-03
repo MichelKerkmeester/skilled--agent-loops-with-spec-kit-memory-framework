@@ -1,6 +1,6 @@
 01	activity-loading	140	40	activity=slow	-	-	no	Loading activity…  bots activity --json	wait 4 bots ; nosettle
 02	activity-error	140	40	activity=fail	-	-	no	bots: activity --json exited 1: index locked	-
-03	activity-stale	140	40	-	-	-	no	2 need you · 1 working · 1 failed	wait Needs you ; scenario activity=fail ; key r ; wait 2 need you
+03	activity-stale	140	40	-	-	-	no	stale	wait Needs you ; scenario activity=fail ; key r ; wait stale
 04	activity-empty	140	40	activity=empty	-	-	no	No items yet	-
 05	activity-rows	140	40	-	-	-	yes	2 need you · 1 working · 1 failed	-
 06	inbox-loading	140	40	inbox=slow	-	-	no	Loading inbox…  bots inbox --json	key M-2 ; wait 4 bots ; nosettle
@@ -10,7 +10,7 @@
 10	inbox-rows	140	40	-	-	-	yes	2 need you · 1 expired	key M-2
 11	routines-loading	140	40	routines=slow	-	-	no	Loading routines…  bots routines --json	key M-3 ; wait 4 bots ; nosettle
 12	routines-error	140	40	routines=fail	-	-	no	bots: routines --json exited 1: index locked	key M-3
-13	routines-stale	140	40	-	-	-	no	2 routines	key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait every 6h
+13	routines-stale	140	40	-	-	-	no	stale	key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale
 14	routines-empty	140	40	routines=empty	-	-	no	No routine yet	key M-3
 15	routines-rows	140	40	-	-	-	yes	2 routines	key M-3
 16	first-run	140	40	status=empty activity=empty inbox=empty routines=empty	-	-	yes	No bot in this repository yet.	-

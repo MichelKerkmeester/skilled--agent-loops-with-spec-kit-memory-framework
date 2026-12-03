@@ -105,10 +105,10 @@ The W4 rows build in the order of the Build rows of spec.md, not in task number 
 ## Phase 3: Verification
 
 - [x] Z1 (Orchestrator) Strict validation on `$F`, `check-goal.cjs` on `$F`, commit, then stop at HANDOFF DESIGN. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
-- [ ] Z2 (Fable 5.2 medium, sent by the coordinator) Review the design against the sheet, the constraints and the before set, writing `$F/evidence/review.md` with rows ending `| fable | medium | pass |` or `| fail |`. The verdict on version 2 is the row that starts `| v2 design: ` and the verdict on version 3 the row that starts `| v3 design: `. Verify: REQ-007.
+- [x] Z2 (Fable 5.2 medium, sent by the coordinator) Review the design against the sheet, the constraints and the before set, writing `$F/evidence/review.md` with rows ending `| fable | medium | pass |` or `| fail |`. The verdict on version 2 is the row that starts `| v2 design: ` and the verdict on version 3 the row that starts `| v3 design: `. Verify: REQ-007.
 - [x] T010 HANDOFF APPROVAL (coordinator) Ask the operator through AskUserQuestion with `compare.html`. The question says that switching tabs on the phone stays slow until 020.001 lands. It also says that the approve guard of OX-06 (DV-42) is carried to 020.001 and not built here, and that the operator may fold it into VR-10 in the answer. On approval a Vibe worker records the answer as the next free Q row in `$P/decision-record.md`, writes that Q id into the `| **Answer** |` row of `$F/design/visual-spec.md` and sets the last line to `| **Approved** | Met |`. Verify: REQ-006. Answered 2026-12-03 at 06:03: "Approve, fold guard in", recorded as Q082, and the guard joins VR-10.
 - [ ] Z3 Fix commits for any review finding, each re-read by Fable. Verify: no `| fail |` row.
-- [ ] Z4 (Orchestrator) Run the gates, mark each acceptance row Met with its evidence, fill `implementation-summary.md`. Verify: REQ-015.
+- [x] Z4 (Orchestrator) Run the gates, mark each acceptance row Met with its evidence, fill `implementation-summary.md`. Verify: REQ-015.
 - [ ] Z5 (Fable 5.2 medium, sent by the coordinator) Review the build diff before merge, writing the row that starts `| build: ` in `$F/evidence/review.md`, ending `| fable | medium | pass |` or `| fail |`. Verify: REQ-007, `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
 <!-- /ANCHOR:phase-3 -->
 
@@ -133,13 +133,13 @@ The executor is Vibe `deepseek-flash` at max, at most 4 at once, a failed worker
 
 The criteria in goal.md decide done. In helper form they are:
 
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
-- [ ] `Q=$(sed -n 's/^[|] [*][*]Answer[*][*] [|] \(Q[0-9]*\) [|]$/\1/p' $F/design/visual-spec.md); test -n "$Q" && rg -q "^### $Q$" $P/decision-record.md && tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |` (AC-006).
-- [ ] `rg -c 'class="pair( declined| weighed)?"' $F/design/mockups/compare.html` prints `58`.
-- [ ] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" $CR/src $CR/tests || echo "no test vr_$n"; done` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`.
+- [x] `Q=$(sed -n 's/^[|] [*][*]Answer[*][*] [|] \(Q[0-9]*\) [|]$/\1/p' $F/design/visual-spec.md); test -n "$Q" && rg -q "^### $Q$" $P/decision-record.md && tail -n 1 $F/design/visual-spec.md` prints `| **Approved** | Met |` (AC-006).
+- [x] `rg -c 'class="pair( declined| weighed)?"' $F/design/mockups/compare.html` prints `58`.
+- [x] `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do rg -q "fn vr_${n}_" $CR/src $CR/tests || echo "no test vr_$n"; done` prints nothing.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`.
-- [ ] `ls $F/captures/after/emulated/*.png | wc -l` prints `87`.
-- [ ] `rg -c '^### Q07[5-8]$' $P/decision-record.md` prints `4` and the other checks of REQ-022 pass.
+- [x] `ls $F/captures/after/emulated/*.png | wc -l` prints `87`.
+- [x] `rg -c '^### Q07[5-8]$' $P/decision-record.md` prints `4` and the other checks of REQ-022 pass.
 - [ ] `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
@@ -191,9 +191,9 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open. A P2
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-004 [P0] No key change and no new dependency, apart from test expectations in `src/keys.rs` that follow the body height (Q091): `BB=$(sed -n 's/^Build base: //p' $F/implementation-summary.md); test -n "$BB" && diff <(git show "$BB:$CR/src/keys.rs" | sed '/^#\[cfg(test)\]/,$d') <(sed '/^#\[cfg(test)\]/,$d' $CR/src/keys.rs) >/dev/null && git diff --quiet "$BB" -- $CR/Cargo.toml && echo unchanged` prints `unchanged`, so it holds when the only changed lines of `keys.rs` sit inside its test module and fails while no build base is written (REQ-009).
-- [ ] CHK-006 [P0] The crate gate passes: `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0, `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0 and the full `cargo test --locked` through `suite-lock.sh` exits 0 (REQ-012).
-- [ ] CHK-007 [P0] The frame documents match their packet copies: `diff $CR/design/mockups.md $P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `diff $CR/design/chat-mockups.md $P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` print nothing (REQ-011).
+- [x] CHK-004 [P0] No key change and no new dependency, apart from test expectations in `src/keys.rs` that follow the body height (Q091): `BB=$(sed -n 's/^Build base: //p' $F/implementation-summary.md); test -n "$BB" && diff <(git show "$BB:$CR/src/keys.rs" | sed '/^#\[cfg(test)\]/,$d') <(sed '/^#\[cfg(test)\]/,$d' $CR/src/keys.rs) >/dev/null && git diff --quiet "$BB" -- $CR/Cargo.toml && echo unchanged` prints `unchanged`, so it holds when the only changed lines of `keys.rs` sit inside its test module and fails while no build base is written (REQ-009).
+- [x] CHK-006 [P0] The crate gate passes: `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0, `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0 and the full `cargo test --locked` through `suite-lock.sh` exits 0 (REQ-012).
+- [x] CHK-007 [P0] The frame documents match their packet copies: `diff $CR/design/mockups.md $P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `diff $CR/design/chat-mockups.md $P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` print nothing (REQ-011).
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -201,11 +201,11 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open. A P2
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-005 [P0] Each build row has its passing test: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null || echo "no test vr_$n"; done` prints nothing (REQ-008).
-- [ ] CHK-008 [P0] Mono and ASCII still draw every meaning: `ct vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` and `ct vr_10_ascii_draws_a_stand_in_for_every_new_glyph` each print `1` (REQ-010).
-- [ ] CHK-009 [P0] The playbook still validates at 58 scenarios: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` (REQ-013).
+- [x] CHK-005 [P0] Each build row has its passing test: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null || echo "no test vr_$n"; done` prints nothing (REQ-008).
+- [x] CHK-008 [P0] Mono and ASCII still draw every meaning: `ct vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` and `ct vr_10_ascii_draws_a_stand_in_for_every_new_glyph` each print `1` (REQ-010).
+- [x] CHK-009 [P0] The playbook still validates at 58 scenarios: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` (REQ-013).
 - [ ] CHK-010 [P0] The review rows read pass: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing (REQ-007).
-- [ ] CHK-012 [P1] The after set exists: `ls $F/captures/after/emulated/*.png | wc -l` prints `87` (REQ-014).
+- [x] CHK-012 [P1] The after set exists: `ls $F/captures/after/emulated/*.png | wc -l` prints `87` (REQ-014).
 <!-- /ANCHOR:testing -->
 
 ---
