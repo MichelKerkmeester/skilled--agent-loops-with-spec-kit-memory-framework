@@ -28,10 +28,14 @@ pub mod header;
 pub mod inbox_row;
 /// The body a pane draws before its first read lands.
 pub mod loading;
+/// The answer panel: its frame, its scrolling view, the cursor mark and its status row.
+pub mod overlay_panel;
 /// One pane's frame: the title row, the list, the detail column and the composer's rows.
 pub mod pane_frame;
 /// The pane titles: the stale title, the filtered title and the chat title.
 pub mod pane_title;
+/// The bordered box a panel draws its rows inside, with its title and its hidden-row counts.
+pub mod panel;
 /// The chat picker's rows and the note under them.
 pub mod picker_row;
 /// One routine's four display lines, the first carrying the focus mark.

@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────────────
-// MODULE: Answer Overlay
+// MODULE: Overlay Panel
 // ───────────────────────────────────────────────────────────────────
 
 //! The answer panel as drawn: its frame, its scrolling view, the cursor mark and its status row.
@@ -11,14 +11,15 @@
 use ratatui::layout::Rect;
 use ratatui::style::Style;
 use ratatui::text::Line;
-use ratatui::widgets::{Block, Clear, Padding, Paragraph};
+use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
 
+use crate::components::panel;
 use crate::layout::overlay::{
     answer_value, field, grant_confirm_text, layout, overlay_rect, status_text, view_size,
 };
 use crate::state::{Phase, State};
-use crate::style::metrics::{PANEL_PADDING, PROMPT_LABEL};
+use crate::style::metrics::PROMPT_LABEL;
 use crate::text::clip;
 use crate::theme::Theme;
 
@@ -74,16 +75,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     } else {
         " Question "
     };
-    let mut block = Block::bordered()
-        .title(title)
-        .padding(Padding::horizontal(PANEL_PADDING))
-        .style(style);
-    if hidden_above > 0 {
-        block = block.title_top(Line::from(format!(" \u{2191}{hidden_above} ")).right_aligned());
-    }
-    if hidden_below > 0 {
-        block = block.title_bottom(Line::from(format!(" \u{2193}{hidden_below} ")).right_aligned());
-    }
+    let block = panel::block(title, hidden_above, hidden_below, style);
     let inner = block.inner(rect);
     frame.render_widget(block, rect);
     if inner.width == 0 || inner.height == 0 {

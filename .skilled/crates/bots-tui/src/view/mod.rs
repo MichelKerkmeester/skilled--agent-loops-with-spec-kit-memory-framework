@@ -4,7 +4,6 @@
 
 //! The frame: banner, header, tabs, panes, footer and overlay.
 
-pub mod overlay;
 pub mod panes;
 
 // ───────────────────────────────────────────────────────────────────
@@ -14,16 +13,18 @@ pub mod panes;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::Line;
-use ratatui::widgets::{Block, Clear, Padding, Paragraph};
+use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::{banner, footer_keys, rule, status_line, tab_bar, too_small};
+use crate::components::{
+    banner, footer_keys, overlay_panel, panel, rule, status_line, tab_bar, too_small,
+};
 use crate::layout::palette::{
     confirm_fit, confirm_text, confirm_view, palette_inner, palette_window, ConfirmFit,
 };
 use crate::state::{BotId, Size, State, Verb};
-use crate::style::metrics::{MIN_COLS, MIN_ROWS, PANEL_PADDING};
+use crate::style::metrics::{MIN_COLS, MIN_ROWS};
 use crate::theme::Theme;
 use crate::Options;
 
@@ -77,7 +78,7 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     panes::draw(frame, b.body, state, theme);
     banner::draw(frame, b.banner, state, theme);
     // The overlay draws after the pane, so it covers the body.
-    overlay::draw(frame, b.body, state, theme);
+    overlay_panel::draw(frame, b.body, state, theme);
     if state.palette.is_some() {
         draw_palette(frame, b.body, state, theme);
     }
@@ -134,11 +135,8 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, theme: &Theme)
         matches if !armed => format!(" {matches} matches "),
         matches => format!(" {} of {} ", palette.selected + 1, matches),
     };
-    let block = Block::bordered()
-        .title(" Commands ")
-        .title_top(Line::from(position).right_aligned())
-        .padding(Padding::horizontal(PANEL_PADDING))
-        .style(text);
+    let block =
+        panel::block(" Commands ", 0, 0, text).title_top(Line::from(position).right_aligned());
     let inner = palette_inner(rect);
     let visible = (inner.height as usize).saturating_sub(2);
     let (start, end) = palette_window(palette.selected, palette.scroll, visible, entries.len());
@@ -227,17 +225,12 @@ pub fn draw_help(frame: &mut Frame, body: Rect, state: &State, theme: &Theme) {
     let end = start.saturating_add(visible).min(lines.len());
     let above = start;
     let below = lines.len().saturating_sub(end);
-    let mut block = Block::bordered()
-        .title(format!(" {} ", crate::state::help_title(state)))
-        .padding(Padding::horizontal(PANEL_PADDING))
-        .style(Style::default().fg(theme.colors().text));
-    // A hidden row is counted on the border, so the panel says what it does not draw.
-    if above > 0 {
-        block = block.title_top(Line::from(format!(" \u{2191}{above} ")).right_aligned());
-    }
-    if below > 0 {
-        block = block.title_bottom(Line::from(format!(" \u{2193}{below} ")).right_aligned());
-    }
+    let block = panel::block(
+        format!(" {} ", crate::state::help_title(state)),
+        above,
+        below,
+        Style::default().fg(theme.colors().text),
+    );
     let inner = block.inner(rect);
     frame.render_widget(block, rect);
     let rows: Vec<Line> = lines[start..end]
