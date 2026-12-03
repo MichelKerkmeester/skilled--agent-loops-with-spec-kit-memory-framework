@@ -6,10 +6,22 @@
 
 /// The row that counts the items waiting on an answer.
 pub mod banner;
+/// The empty pane lines, the filter miss note and the detail columns' own note.
+pub mod empty_state;
+/// The body a pane draws when its first read failed.
+pub mod error_body;
+/// The body the list panes draw while the repository holds no bot.
+pub mod first_run;
 /// The two key lines under the body.
 pub mod footer_keys;
 /// The header row.
 pub mod header;
+/// The body a pane draws before its first read lands.
+pub mod loading;
+/// One pane's frame: the title row, the list, the detail column and the composer's rows.
+pub mod pane_frame;
+/// The pane titles: the stale title, the filtered title and the chat title.
+pub mod pane_title;
 /// The rule under the tab bar.
 pub mod rule;
 /// The status row under the key lines.

@@ -12,10 +12,18 @@
 use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
+use crate::components::empty_state::{
+    activity_empty_body, filter_miss_body, inbox_empty_body, routines_empty_body, CHAT_EMPTY_NOTE,
+    CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS,
+};
+use crate::components::error_body::error_body;
+use crate::components::first_run::first_run_body;
+use crate::components::loading::loading_body;
+use crate::components::pane_frame::{paint, Body, Composer, Pane};
+use crate::components::pane_title::{chat_title, filtered_title, stale_title};
 use crate::components::{banner, clip_spans};
 use crate::layout::pane::geometry;
 use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
@@ -23,7 +31,7 @@ use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
     first_run, picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine,
-    ChatMode, EpochMs, Outcome, PaneState, PickerRow, State, Tab,
+    ChatMode, Outcome, PaneState, PickerRow, State, Tab,
 };
 use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
 use crate::text::age::{age, clock, instant};
@@ -37,25 +45,6 @@ use crate::view::window_start;
 
 /// The line the inbox pane draws under its items once one of them has expired.
 const EXPIRED_NOTE: &str = "Expired items stay listed and cannot be answered.";
-
-/// The three lines the routines pane draws when the payload holds no routine.
-const ROUTINE_EMPTY_LINES: [&str; 3] = [
-    "  No routine yet.",
-    "  A routine is the four-part block in a BOT.md: what it does,",
-    "  when it starts, whether it acts or tells, and when it is done.",
-];
-
-/// The line the chat pane draws under a failed read, so the reader knows why the list is empty.
-const CHAT_ERROR_NOTE: &str = "  No messages yet. The last read failed.";
-
-/// The line the chat pane draws when the status read lists no bot.
-const CHAT_NO_BOTS: &str = "  No bots installed.";
-
-/// The line the chat pane draws when a bot is installed and none is chosen.
-const CHAT_NO_BOT: &str = "  No bot chosen. Press b to choose one.";
-
-/// The line the chat pane draws when the conversation holds no message.
-const CHAT_EMPTY_NOTE: &str = "  No messages yet.";
 
 /// The line the picker draws under its bots, so the reader knows what a pick does.
 const PICKER_NOTE: &str = "  The bot you pick is the default bot of its own conversation.";
@@ -81,247 +70,13 @@ const ROUTINES: Pane = Pane {
     verb: "routines",
 };
 
-/// The two lines the activity pane draws when it holds no row.
-const ACTIVITY_EMPTY_LINES: [&str; 2] = [
-    "  No activity yet.",
-    "  A run appears here once a bot has run.",
-];
-
-/// The two lines the inbox pane draws when it holds no item.
-const INBOX_EMPTY_LINES: [&str; 2] = [
-    "  No open or expired items.",
-    "  A bot that needs an answer appears here.",
-];
-
-/// The title the three list panes draw while the repository holds no bot.
-const FIRST_RUN_TITLE: &str = "First run \u{b7} no bot in this repository yet";
-
-/// The line a pane draws under a failed read, so the reader knows why the list is empty.
-const ERROR_NOTE: &str = "  No rows yet. The last read failed.";
-
-/// The detail line the activity pane draws when no row is selected.
-const NO_ROW_SELECTED: &str = "No row selected.";
-
 // ───────────────────────────────────────────────────────────────────
-// 3. TYPES
-// ───────────────────────────────────────────────────────────────────
-
-/// One data pane's name and the verb its loading line names.
-struct Pane {
-    /// The pane's name, drawn as its title.
-    name: &'static str,
-    /// The verb the loading line names.
-    verb: &'static str,
-}
-
-/// One pane's title, list lines and detail lines, ready to paint.
-struct Body {
-    /// The pane title, drawn on the body's first row.
-    title: Line<'static>,
-    /// The list lines, drawn from the body's third row.
-    lines: Vec<Line<'static>>,
-    /// The detail lines, drawn from the body's first row when the body is wide.
-    detail: Vec<Line<'static>>,
-}
-
-/// The chat composer's rows and, in a tall body, the two rules that frame them.
-struct Composer {
-    /// The rule above the composer, titled with the bot id, drawn only in a tall body.
-    top: Option<Line<'static>>,
-    /// The composer's own rows.
-    lines: Vec<Line<'static>>,
-    /// The row of the composer's own rows the caret sits on, 0 at the first.
-    caret_row: usize,
-    /// The column the caret sits at on its row, one cell per display cell before it.
-    caret: usize,
-    /// The rule below the composer, drawn only in a tall body.
-    bottom: Option<Line<'static>>,
-}
-
-// ───────────────────────────────────────────────────────────────────
-// 4. CORE LOGIC
+// 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// One detail line: a fixed key, then the sanitized value.
 fn field(key: &str, value: &str) -> String {
     format!("{key:<9} {}", printable(value))
-}
-
-/// Draws one pane body and returns the number of list lines it built.
-///
-/// The composer keeps the body's last row at every height, so the rows above it give way to it.
-/// A caret names the cell the terminal cursor sits on, inside the composer's own rows.
-fn paint(
-    frame: &mut Frame,
-    area: Rect,
-    theme: &Theme,
-    body: Body,
-    composer: Option<Composer>,
-    caret: bool,
-) -> usize {
-    let Body {
-        title,
-        lines,
-        detail,
-    } = body;
-    let count = lines.len();
-    let g = geometry(area);
-    let colors = theme.colors();
-    let has_composer = composer.is_some();
-    // A framed composer takes its own rows and the two rules around them.
-    let framed = composer
-        .as_ref()
-        .is_some_and(|composer| composer.top.is_some());
-    let rows = composer
-        .as_ref()
-        .map_or(0, |composer| composer.lines.len())
-        .max(1);
-    let taken = rows + if framed { 2 } else { 0 };
-    let composer_row = area
-        .y
-        .saturating_add(area.height.saturating_sub(1))
-        .saturating_sub(u16::from(framed));
-    let list = if has_composer {
-        Rect {
-            height: g
-                .list
-                .height
-                .saturating_sub(u16::try_from(taken).unwrap_or(u16::MAX)),
-            ..g.list
-        }
-    } else {
-        g.list
-    };
-    let title = clip_spans(title.spans, g.width, theme.ascii);
-    // A one-row body holds the composer alone, so the title gives way to it.
-    if !has_composer || area.height > 1 {
-        frame.render_widget(
-            Paragraph::new(title),
-            Rect::new(area.x, area.y, g.list.width, 1),
-        );
-    }
-    frame.render_widget(Paragraph::new(lines), list);
-    if let Some(column) = g.rule {
-        let rule = if theme.ascii { "|" } else { "\u{2502}" };
-        let buffer = frame.buffer_mut();
-        for row in 0..area.height {
-            if let Some(cell) = buffer.cell_mut((column, area.y.saturating_add(row))) {
-                cell.set_symbol(rule);
-                cell.set_style(Style::default().fg(colors.dim));
-            }
-        }
-    }
-    if let Some(rect) = g.detail {
-        frame.render_widget(Paragraph::new(detail), rect);
-    }
-    if let Some(composer) = composer {
-        let Composer {
-            top,
-            lines,
-            caret_row,
-            caret: column,
-            bottom,
-        } = composer;
-        let height = u16::try_from(lines.len()).unwrap_or(u16::MAX).max(1);
-        let first = composer_row.saturating_sub(height.saturating_sub(1));
-        if let Some(top) = top {
-            frame.render_widget(
-                Paragraph::new(top),
-                Rect::new(area.x, first.saturating_sub(1), g.list.width, 1),
-            );
-        }
-        frame.render_widget(
-            Paragraph::new(lines),
-            Rect::new(area.x, first, g.list.width, height),
-        );
-        if let Some(bottom) = bottom {
-            frame.render_widget(
-                Paragraph::new(bottom),
-                Rect::new(area.x, composer_row.saturating_add(1), g.list.width, 1),
-            );
-        }
-        // A caret with no cell of its own stays hidden, so it never lands on another pane's row.
-        let caret_row = first.saturating_add(u16::try_from(caret_row).unwrap_or(u16::MAX));
-        if caret && caret_row < area.y.saturating_add(area.height) {
-            let x = area
-                .x
-                .saturating_add(u16::try_from(column).unwrap_or(u16::MAX));
-            if x < area.x.saturating_add(g.list.width) {
-                frame.set_cursor_position((x, caret_row));
-            }
-        }
-    }
-    count
-}
-
-/// The body a pane draws before its first read lands.
-fn loading_body(theme: &Theme, area: Rect, pane: &Pane) -> Body {
-    let g = geometry(area);
-    let ellipsis = if theme.ascii { "..." } else { "\u{2026}" };
-    let verb = pane.verb;
-    let line = format!("  Loading{ellipsis}  bots {verb} --json");
-    Body {
-        title: Line::from(clip(pane.name, g.width, theme.ascii)),
-        lines: vec![Line::from(clip(&line, g.width, theme.ascii))],
-        detail: Vec::new(),
-    }
-}
-
-/// The body a pane draws when its first read failed, with the failure's first line.
-fn error_body(theme: &Theme, area: Rect, pane: &Pane, error: Option<&str>) -> Body {
-    let g = geometry(area);
-    let first = error
-        .and_then(|line| line.lines().next())
-        .unwrap_or_default();
-    // The two spaces that indent the line come out of the list width, so the line still fits.
-    let text = clip(&printable(first), g.width.saturating_sub(2), theme.ascii);
-    Body {
-        title: Line::from(clip(pane.name, g.width, theme.ascii)),
-        lines: vec![
-            Line::from(format!("  {text}")),
-            Line::from(""),
-            Line::from(clip(ERROR_NOTE, g.width, theme.ascii)),
-        ],
-        detail: Vec::new(),
-    }
-}
-
-/// The title a stale pane draws, its name and the age of its last good read.
-fn stale_title(state: &State, pane: &Pane, last_ok_at: Option<EpochMs>) -> String {
-    match last_ok_at {
-        Some(at) => format!(
-            "{} \u{b7} {}",
-            pane.name,
-            crate::text::age::stale_label(state.now, at)
-        ),
-        None => pane.name.to_string(),
-    }
-}
-
-/// A pane title with the tab's filter appended, so a narrowed list says why it is short.
-fn filtered_title(title: &str, filter: &str) -> String {
-    if filter.is_empty() {
-        title.to_string()
-    } else {
-        format!("{title} \u{b7} filter {}", printable(filter))
-    }
-}
-
-/// The body a pane draws when its tab's filter hides every row of a payload that landed.
-fn filter_miss_body(theme: &Theme, area: Rect, title: &str, filter: &str) -> Body {
-    let g = geometry(area);
-    let line = format!("  Nothing matches {}.", printable(filter));
-    // The detail column is the one an empty list draws, so the widened body keeps its shape.
-    let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
-        Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
-    ];
-    Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
-        lines: vec![Line::from(clip(&line, g.width, theme.ascii))],
-        detail,
-    }
 }
 
 /// Draws the active tab's pane into the body and returns the list lines it built.
@@ -388,61 +143,6 @@ fn activity_pane(state: &State, theme: &Theme, area: Rect) -> Body {
         PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
         PaneState::Stale if rows == 0 => activity_empty_body(theme, area, &stale),
         PaneState::Stale => activity_body(state, theme, area, &stale, &kept),
-    }
-}
-
-/// Builds the activity pane's empty lines and the detail column's own note.
-fn activity_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
-    let g = geometry(area);
-    let lines = ACTIVITY_EMPTY_LINES
-        .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
-        .collect();
-    let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
-        Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
-    ];
-    Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
-        lines,
-        detail,
-    }
-}
-
-/// The body the three list panes draw while no bot is installed, naming the setup command, what
-/// answered and what is still missing.
-fn first_run_body(state: &State, theme: &Theme, area: Rect) -> Body {
-    let g = geometry(area);
-    let ok = theme.marker(&RunState::Done);
-    let miss = theme.marker(&RunState::Failed);
-    // A missing index is the one gap the reader can close before the first bot exists.
-    let index = match state.status.rows.built_at {
-        Some(_) => format!("  {ok} status index   built"),
-        None => format!("  {miss} status index   not built yet: bots status --rebuild builds it"),
-    };
-    let text = [
-        String::new(),
-        format!("  {ok} bots CLI       answered the status read"),
-        index,
-        format!("  {miss} bot            none installed: /bots:create writes the first one"),
-        String::new(),
-        "  bots setup sets up this repository and its first bot.".to_string(),
-        "  The tabs fill in once a bot is installed.".to_string(),
-    ];
-    let lines = text
-        .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
-        .collect();
-    let detail = vec![
-        Line::from(clip("Detail", DETAIL_WIDTH, theme.ascii)),
-        Line::from(""),
-        Line::from(clip(NO_ROW_SELECTED, DETAIL_WIDTH, theme.ascii)),
-    ];
-    Body {
-        title: Line::from(clip(FIRST_RUN_TITLE, g.width, theme.ascii)),
-        lines,
-        detail,
     }
 }
 
@@ -703,20 +403,6 @@ fn inbox_pane(state: &State, theme: &Theme, area: Rect) -> Body {
         PaneState::Stale if miss => filter_miss_body(theme, area, &stale, filter),
         PaneState::Stale if items.is_empty() => inbox_empty_body(theme, area, &stale),
         PaneState::Stale => inbox_body(state, theme, area, &stale),
-    }
-}
-
-/// Builds the inbox pane's empty lines, which say what lands in it.
-fn inbox_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
-    let g = geometry(area);
-    let lines = INBOX_EMPTY_LINES
-        .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
-        .collect();
-    Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
-        lines,
-        detail: Vec::new(),
     }
 }
 
@@ -1044,20 +730,6 @@ fn routines_body(state: &State, theme: &Theme, area: Rect, title: &str) -> Body 
     }
 }
 
-/// Builds the routines pane's empty lines, which say what a routine is.
-fn routines_empty_body(theme: &Theme, area: Rect, title: &str) -> Body {
-    let g = geometry(area);
-    let lines = ROUTINE_EMPTY_LINES
-        .iter()
-        .map(|line| Line::from(clip(line, g.width, theme.ascii)))
-        .collect();
-    Body {
-        title: Line::from(clip(title, g.width, theme.ascii)),
-        lines,
-        detail: Vec::new(),
-    }
-}
-
 /// One chat detail line: a fixed key, then the sanitized value.
 fn chat_field(key: &str, value: &str) -> String {
     format!("{key:<13} {}", printable(value))
@@ -1083,39 +755,6 @@ fn item_id(text: &str) -> Option<String> {
 fn redacted_name(text: &str) -> Option<String> {
     let rest = text.split_once("[redacted: ")?.1;
     Some(rest.split_once(']')?.0.to_string())
-}
-
-/// The chat pane's title, which names the conversation, its message count and its read state.
-fn chat_title(state: &State, bot: Option<&BotId>, pane: PaneState, ellipsis: &str) -> String {
-    if state.chat_view.mode == ChatMode::Picking {
-        return "Chat \u{b7} choose a bot".to_string();
-    }
-    let Some(bot) = bot else {
-        return "Chat".to_string();
-    };
-    if matches!(pane, PaneState::Loading | PaneState::Error) {
-        return format!("Chat \u{b7} {}", printable(&bot.0));
-    }
-    let mut title = format!(
-        "Chat \u{b7} {} \u{b7} {}",
-        printable(&bot.0),
-        count(state.chat.rows.messages.len(), "message", "messages")
-    );
-    if let Some(sending) = state.chat_view.sending_to_chosen() {
-        title.push_str(&format!(
-            " \u{b7} sending{ellipsis} {}",
-            elapsed_label(state.now - sending.started_at)
-        ));
-    }
-    if pane == PaneState::Stale {
-        if let Some(at) = state.chat.last_ok_at {
-            title.push_str(&format!(
-                " \u{b7} {}",
-                crate::text::age::stale_label(state.now, at)
-            ));
-        }
-    }
-    title
 }
 
 /// One picker row: the focus mark and the bot id when it is the highlighted bot, two spaces and
