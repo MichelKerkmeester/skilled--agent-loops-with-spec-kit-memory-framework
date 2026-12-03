@@ -233,6 +233,8 @@ fn import_row(module: &str) -> Option<&'static [&'static str]> {
 
 /// The breaches a file's imports make, as `<path> -> <module>`, sorted and without repeats.
 /// Only a module with a table row is checked. Every other module is free until the split is done.
+/// A path that climbs two folders reaches the crate root and an alias hides the module a path
+/// names, so both are refused for every checked file.
 fn import_breaches(path: &str, source: &str) -> Vec<String> {
     let module = module_of(path);
     let Some(allowed) = import_row(module) else {
@@ -247,6 +249,15 @@ fn import_breaches(path: &str, source: &str) -> Vec<String> {
         if line.contains("use crate::{") {
             breaches.push(breach(path, "crate::{"));
             continue;
+        }
+        // From `components/x.rs` the second `super` is the crate root, so the name it reaches skips
+        // the row that governs the file.
+        if line.contains("super::super") {
+            breaches.push(breach(path, "super::super"));
+        }
+        // `use crate as root` puts a crate-root path behind a name the scan cannot follow.
+        if line.contains("crate as ") {
+            breaches.push(breach(path, "crate as"));
         }
         if line.contains("super::") && (is_mod || other_screen) {
             breaches.push(breach(path, "super"));
@@ -413,8 +424,9 @@ fn assert_debt(found: &[String], debt: &[&str], hint: &str) {
 // 7. THE SCANNER CHECKS
 // ───────────────────────────────────────────────────────────────────
 
-/// The import scanner names a module outside the row, a grouped `use` line and a `super::` that
-/// leaves a folder, and it stays quiet about a test-only import or one written in a comment.
+/// The import scanner names a module outside the row, a grouped `use` line, a `super::` that
+/// leaves a folder, a `super::super` that reaches the crate root and a `crate as` alias, and it
+/// stays quiet about a test-only import or one written in a comment.
 #[test]
 fn import_scanner_names_a_bad_import() {
     let found = import_breaches(
@@ -440,6 +452,25 @@ fn import_scanner_names_a_bad_import() {
             .iter()
             .any(|line| line.as_str() == "components/mod.rs -> super"),
         "super:: in mod.rs missed: {module_file:?}"
+    );
+
+    let climbs = import_breaches("components/rule.rs", "use super::super::cli::Program;\n");
+    assert!(
+        climbs
+            .iter()
+            .any(|line| line.as_str() == "components/rule.rs -> super::super"),
+        "super::super missed: {climbs:?}"
+    );
+
+    let alias = import_breaches(
+        "layout/pane.rs",
+        "use crate as root;\nuse root::cli::Program;\n",
+    );
+    assert!(
+        alias
+            .iter()
+            .any(|line| line.as_str() == "layout/pane.rs -> crate as"),
+        "crate alias missed: {alias:?}"
     );
 
     for source in [
