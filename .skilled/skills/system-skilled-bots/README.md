@@ -5,7 +5,7 @@ trigger_phrases:
   - "system-skilled-bots"
   - "skilled bots hub"
   - "headless bots"
-version: 1.0.17.0
+version: 1.0.18.0
 ---
 
 # system-skilled-bots
@@ -35,7 +35,7 @@ Every routing signal names a bot or the bot-only term needs-you, so a request to
 
 The runtime ships more than the four verbs the modes are named for. Each surface below belongs to one mode, and that mode's packet holds its contract, apart from the vault, which no mode runs.
 
-- **Status** opens the terminal screen with `bots ui`, a live surface over the same reads that can also answer a needs-you item. The [screen captures](./assets/screenshots/terminal-screen/index.md) show every state of it as the app draws today.
+- **Status** opens the terminal screen with `bots ui`, a live surface over the same reads that can also answer a needs-you item. The [screen captures](./assets/screenshots/terminal-screen/index.md) show every state of it as the app draws today. The [component reference](./assets/screenshots/components/index.md) names each visual part of the screen with its file, states and style roles.
 - **Status** reads the activity report with `bots activity`, which groups every bot as needs you, working, scheduled, done, stopped, failed or recurring.
 - **Status** lists routines with `bots routines`: each bot's purpose, its start, what it does, its outcome, the switch it reads as, its failure streak and, under `--json`, its next fire, last run, last fire and missed slots.
 - **Runs** lists every run record newest first with `bots runs`, its bot, exit, duration and cost, a read that writes nothing.
