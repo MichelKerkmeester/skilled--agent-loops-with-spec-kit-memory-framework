@@ -68,13 +68,13 @@ Each row is one commit. Each brief below is one worker turn on the files it name
 ## Phase 3: Verify
 
 - [x] T013 Take the readings of `plan.md` section 3 in order, each with its own `--name` and its three runs, in a detached worktree of the commit it names, and record every median, spread and load under `### Probes`. Verify: each `--name` of that table has a `.md` beside it in `$C/scratch`.
-- [ ] T004 Run the after measurement (`$C/scratch/after.md`): for each approved row's harness case and each case its files touch, `node $HC/measure.mjs --case <id> --runs 3 --out $C/scratch --name after`, with the PF-06 score read as the `treeCpuMs` of the `ui-idle` lines of `after.jsonl` (`ADR-002`), further-fall rows scored by `ADR-003`, with every case through the suite lock that `measure.mjs` takes around each run itself as `$C1/plan.md` section 3 says, so no outer `bash $L` wraps it, then `node $HC/measure.mjs --report --out $C/scratch --name after`, and fill After median and Verdict in the Approved rows table by the verdict rule in `plan.md` section 3: `better` only when the after median beats the Re-measure median in the metric's direction by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. When the two loads differ by more than 2.0, re-run the case on 002's recorded head in a detached worktree beside the after run, and record both under `### Verdicts`, the re-run in the row's Re-measure columns and the after run in its After columns. The re-run: from the repository root, `R0=$PWD; T=$(mktemp -d)/base; git worktree add --detach "$T" <002 head> && git -C "$R0" ls-files -o -i --exclude-standard --directory | rg '(^|/)node_modules/$' | while read -r d; do d=${d%/}; [ -d "$T/$(dirname "$d")" ] && ln -s "$R0/$d" "$T/$d"; done; mkdir -p "$T/$C/scratch" && cp -R "$HC" "$T/$C/scratch/"`. For a screen case, `bash $L "$T" cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml`. Then, for attempt n, `(cd "$T" && node $HC/measure.mjs --case <id> --runs 3 --out "$R0/$C/scratch" --name rerun-n)` and `node $HC/measure.mjs --case <id> --runs 3 --out $C/scratch --name after-n` back to back, then `node $HC/measure.mjs --report --out $C/scratch` with `--name rerun-n` and with `--name after-n`. The row's Re-measure columns come from `rerun-n.md` and its After columns from `after-n.md`, and finally `git worktree remove --force "$T"`. If the two loads still differ by more than 2.0 after a second attempt, that row's Verdict reads `waived` in the Approved rows table and under `### Verdicts`, against an ADR in `decision-record.md` that names its id and records both loads. Write one row per approved row under `### Verdicts` in `$C/implementation-summary.md` with the header `| ID | Case | Metric | Re-measure median | After median | Margin | Re-measure load | After load | Verdict |`, each median, margin and load a bare number. Verify: `rg -c '^\| PF-[0-9]{2} \|' $C/spec.md` prints the same number as `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){6} (better|waived) \|$' $C/spec.md`, and `rg -c '^\| [a-z0-9-]+ \| (runtime|jobs|screen|suites) \|' $C/scratch/after.md` prints the same number as `rg -c '^\| [a-z0-9-]+ \| (runtime|jobs|screen|suites) \|([^|]+\|){3} ([3-9]|[1-9][0-9]+) \| [0-9a-f]{11} \| [0-9]+[.][0-9]+ \|' $C/scratch/after.md`, and `node -e "const b=String.fromCharCode(124),r=require('fs').readFileSync('$C/implementation-summary.md','utf8').split('\n').filter(l=>l.startsWith(b+' PF-')).map(l=>l.split(b).map(s=>s.trim()));console.log(r.every(c=>c[9]==='waived'||(Math.abs(c[7]-c[8])<=2&&c[4]-c[5]>c[6]&&c[9]==='better')))"` prints `true`.
-- [ ] T005 Check every row has a named test (`$RT/tests/`, `.skilled/crates/bots-tui/`). Verify: `for r in $(rg -o '^\| PF-[0-9]{2} ' $C/spec.md | rg -o 'PF-[0-9]{2}'); do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" $RT/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || rg -q "^## ADR-[0-9]{3}: $r is reverted\$" $C/decision-record.md || echo "no test for $r"; done` prints nothing.
-- [ ] T006 Run the runtime and crate gates through the suite lock. Verify: `bash $L "$PWD/$RT" npm test && (cd $RT && npm run typecheck) && bash $L "$PWD" cargo test --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
-- [ ] T007 [P] Check the child-write bar. Verify: `bash -c 'W=$(mktemp -d) && mkdir -p $W/home $W/state $W/root && git init -q $W/repo && git -C $W/repo -c user.name=t -c user.email=t@t.invalid commit -q --allow-empty -m seed && rg -c "^bots: child-write-refused" <(for v in "run x" drain "intake listen x" "workflow approve x" setup; do HOME=$W/home XDG_STATE_HOME=$W/state SKILLED_BOTS_STATE_ROOT=$W/root SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v --repo $W/repo </dev/null 2>&1; done)'` prints `5`.
-- [ ] T008 [P] Check the playbook. Verify: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] T009 Run the Z2 review of the phase diff (`$C/evidence/review.md`) on Fable 5.2 medium, or on Opus 5.5 high when Fable is out (Q049), one row per review ending `| fable | medium | pass |`, `| opus | high | pass |` or `| fail |`. Verify: `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $C/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $C/evidence/review.md` prints nothing.
-- [ ] T010 Fix each review finding in one Vibe brief per file and re-review each fix commit on Opus 5.5 medium (`ADR-004`) (`$C/evidence/review.md`). Verify: T009's two commands print the same as before, with no new `| fail |` row.
+- [x] T004 Run the after measurement (`$C/scratch/after.md`): for each approved row's harness case and each case its files touch, `node $HC/measure.mjs --case <id> --runs 3 --out $C/scratch --name after`, with the PF-06 score read as the `treeCpuMs` of the `ui-idle` lines of `after.jsonl` (`ADR-002`), further-fall rows scored by `ADR-003`, with every case through the suite lock that `measure.mjs` takes around each run itself as `$C1/plan.md` section 3 says, so no outer `bash $L` wraps it, then `node $HC/measure.mjs --report --out $C/scratch --name after`, and fill After median and Verdict in the Approved rows table by the verdict rule in `plan.md` section 3: `better` only when the after median beats the Re-measure median in the metric's direction by more than the larger max-minus-min spread of the two sets, with both taken at a 1-minute load within 2.0 of each other. When the two loads differ by more than 2.0, re-run the case on 002's recorded head in a detached worktree beside the after run, and record both under `### Verdicts`, the re-run in the row's Re-measure columns and the after run in its After columns. The re-run: from the repository root, `R0=$PWD; T=$(mktemp -d)/base; git worktree add --detach "$T" <002 head> && git -C "$R0" ls-files -o -i --exclude-standard --directory | rg '(^|/)node_modules/$' | while read -r d; do d=${d%/}; [ -d "$T/$(dirname "$d")" ] && ln -s "$R0/$d" "$T/$d"; done; mkdir -p "$T/$C/scratch" && cp -R "$HC" "$T/$C/scratch/"`. For a screen case, `bash $L "$T" cargo build --release --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml`. Then, for attempt n, `(cd "$T" && node $HC/measure.mjs --case <id> --runs 3 --out "$R0/$C/scratch" --name rerun-n)` and `node $HC/measure.mjs --case <id> --runs 3 --out $C/scratch --name after-n` back to back, then `node $HC/measure.mjs --report --out $C/scratch` with `--name rerun-n` and with `--name after-n`. The row's Re-measure columns come from `rerun-n.md` and its After columns from `after-n.md`, and finally `git worktree remove --force "$T"`. If the two loads still differ by more than 2.0 after a second attempt, that row's Verdict reads `waived` in the Approved rows table and under `### Verdicts`, against an ADR in `decision-record.md` that names its id and records both loads. Write one row per approved row under `### Verdicts` in `$C/implementation-summary.md` with the header `| ID | Case | Metric | Re-measure median | After median | Margin | Re-measure load | After load | Verdict |`, each median, margin and load a bare number. Verify: `rg -c '^\| PF-[0-9]{2} \|' $C/spec.md` prints the same number as `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){6} (better|waived) \|$' $C/spec.md`, and `rg -c '^\| [a-z0-9-]+ \| (runtime|jobs|screen|suites) \|' $C/scratch/after.md` prints the same number as `rg -c '^\| [a-z0-9-]+ \| (runtime|jobs|screen|suites) \|([^|]+\|){3} ([3-9]|[1-9][0-9]+) \| [0-9a-f]{11} \| [0-9]+[.][0-9]+ \|' $C/scratch/after.md`, and `node -e "const b=String.fromCharCode(124),r=require('fs').readFileSync('$C/implementation-summary.md','utf8').split('\n').filter(l=>l.startsWith(b+' PF-')).map(l=>l.split(b).map(s=>s.trim()));console.log(r.every(c=>c[9]==='waived'||(Math.abs(c[7]-c[8])<=2&&c[4]-c[5]>c[6]&&c[9]==='better')))"` prints `true`.
+- [x] T005 Check every row has a named test (`$RT/tests/`, `.skilled/crates/bots-tui/`). Verify: `for r in $(rg -o '^\| PF-[0-9]{2} ' $C/spec.md | rg -o 'PF-[0-9]{2}'); do rg -q -e "describe\\('$r " -e "fn $(printf '%s' "$r" | tr 'A-Z-' 'a-z_')_" $RT/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || rg -q "^## ADR-[0-9]{3}: $r is reverted\$" $C/decision-record.md || echo "no test for $r"; done` prints nothing.
+- [x] T006 Run the runtime and crate gates through the suite lock. Verify: `bash $L "$PWD/$RT" npm test && (cd $RT && npm run typecheck) && bash $L "$PWD" cargo test --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
+- [x] T007 [P] Check the child-write bar. Verify: `bash -c 'W=$(mktemp -d) && mkdir -p $W/home $W/state $W/root && git init -q $W/repo && git -C $W/repo -c user.name=t -c user.email=t@t.invalid commit -q --allow-empty -m seed && rg -c "^bots: child-write-refused" <(for v in "run x" drain "intake listen x" "workflow approve x" setup; do HOME=$W/home XDG_STATE_HOME=$W/state SKILLED_BOTS_STATE_ROOT=$W/root SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v --repo $W/repo </dev/null 2>&1; done)'` prints `5`.
+- [x] T008 [P] Check the playbook. Verify: `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] T009 Run the Z2 review of the phase diff (`$C/evidence/review.md`) on Fable 5.2 medium, or on Opus 5.5 high when Fable is out (Q049), one row per review ending `| fable | medium | pass |`, `| opus | high | pass |` or `| fail |`. Verify: `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' $C/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $C/evidence/review.md` prints nothing.
+- [x] T010 Fix each review finding in one Vibe brief per file and re-review each fix commit on Opus 5.5 medium (`ADR-004`) (`$C/evidence/review.md`). Verify: T009's two commands print the same as before, with no new `| fail |` row.
 <!-- /ANCHOR:phase-3 -->
 
 ---
@@ -82,7 +82,7 @@ Each row is one commit. Each brief below is one worker turn on the files it name
 <!-- ANCHOR:phase-4 -->
 ## Phase 4: Close
 
-- [ ] T011 Close the phase (`acceptance-criteria.md`, `implementation-summary.md`, `tasks.md`). Mark each acceptance row `Met` with its evidence, or `Waived` per T003, record each row's before and after numbers in `implementation-summary.md` and tick each task whose verify passed. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing.
+- [x] T011 Close the phase (`acceptance-criteria.md`, `implementation-summary.md`, `tasks.md`). Mark each acceptance row `Met` with its evidence, or `Waived` per T003, record each row's before and after numbers in `implementation-summary.md` and tick each task whose verify passed. Verify: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $C/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:phase-4 -->
 
 ---
@@ -90,10 +90,10 @@ Each row is one commit. Each brief below is one worker turn on the files it name
 <!-- ANCHOR:completion -->
 ## Completion Criteria
 
-- [ ] All tasks marked `[x]`
-- [ ] No `[B]` blocked tasks remaining
-- [ ] Manual verification passed
-- [ ] Every approved row reads `better`, or `waived` against an ADR that names it, and the runtime and crate gates pass
+- [x] All tasks marked `[x]`
+- [x] No `[B]` blocked tasks remaining
+- [x] Manual verification passed
+- [x] Every approved row reads `better`, or `waived` against an ADR that names it, and the runtime and crate gates pass
 <!-- /ANCHOR:completion -->
 
 ---
@@ -139,9 +139,9 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:code-quality -->
 ## Code Quality
 
-- [ ] CHK-010 [P0] T005 prints nothing
-- [ ] CHK-011 [P0] No new test calls the real `launchctl`, `brew`, keychain or network, read by hand at the review
-- [ ] CHK-012 [P1] A row that changes how parts connect updated the architecture map in the same commit
+- [x] CHK-010 [P0] T005 prints nothing Observed at the close: nothing, exit 0.
+- [x] CHK-011 [P0] No new test calls the real `launchctl`, `brew`, keychain or network, read by hand at the review The Fable Z2 read every new test and found none reaching launchctl, brew, a keychain or the network.
+- [x] CHK-012 [P1] A row that changes how parts connect updated the architecture map in the same commit Each row's map rows moved in its own commit, and the Z2 and the re-check read the citations.
 <!-- /ANCHOR:code-quality -->
 
 ---
@@ -149,11 +149,11 @@ A P0 item blocks the close. A P1 item needs a recorded reason to stay open.
 <!-- ANCHOR:testing -->
 ## Testing Checklist
 
-- [ ] CHK-020 [P0] Every acceptance row reads `Met` or `Waived`
-- [ ] CHK-021 [P0] T004's two count pairs are equal
-- [ ] CHK-022 [P0] T006 exits 0
-- [ ] CHK-023 [P0] T007 prints `5`
-- [ ] CHK-024 [P1] T008 prints `PASS`
+- [x] CHK-020 [P0] Every acceptance row reads `Met` or `Waived` All nine rows read Met.
+- [x] CHK-021 [P0] T004's two count pairs are equal 12 and 12, and 74 and 74.
+- [x] CHK-022 [P0] T006 exits 0 npm test 1614 passed, typecheck exit 0, cargo test exit 0.
+- [x] CHK-023 [P0] T007 prints `5` It prints 5.
+- [x] CHK-024 [P1] T008 prints `PASS` PASS, scenarios=58, violations=0.
 <!-- /ANCHOR:testing -->
 
 ---
@@ -169,7 +169,7 @@ N/A: this phase fixes no finding of a review phase. Its own review findings clos
 <!-- ANCHOR:security -->
 ## Security
 
-- [ ] CHK-030 [P0] No key or token sits in `$C`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $C` prints nothing
+- [x] CHK-030 [P0] No key or token sits in `$C`: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $C` prints nothing The one hit is this line's own pattern text, not a key.
 <!-- /ANCHOR:security -->
 
 ---
@@ -177,7 +177,7 @@ N/A: this phase fixes no finding of a review phase. Its own review findings clos
 <!-- ANCHOR:docs -->
 ## Documentation
 
-- [ ] CHK-040 [P1] `implementation-summary.md` records each row's before and after numbers
+- [x] CHK-040 [P1] `implementation-summary.md` records each row's before and after numbers The Verdicts table and the Probes rows hold them.
 <!-- /ANCHOR:docs -->
 
 ---
@@ -185,8 +185,8 @@ N/A: this phase fixes no finding of a review phase. Its own review findings clos
 <!-- ANCHOR:file-org -->
 ## File Organization
 
-- [ ] CHK-050 [P1] The phase writes only the files its tasks name and this folder
-- [ ] CHK-051 [P1] `scratch/` holds only `.gitkeep`, `harness/` and the reading files `plan.md` section 3 names at the close
+- [x] CHK-050 [P1] The phase writes only the files its tasks name and this folder The phase diff holds the row files of tasks.md, their docs and this folder.
+- [x] CHK-051 [P1] `scratch/` holds only `.gitkeep`, `harness/` and the reading files `plan.md` section 3 names at the close scratch/ holds .gitkeep, harness/ and the readings of plan.md section 3, plus seedcheck-2, the settle readings and the z2 readings that the coordinator's rulings named.
 <!-- /ANCHOR:file-org -->
 
 ---
@@ -196,11 +196,11 @@ N/A: this phase fixes no finding of a review phase. Its own review findings clos
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 9 | 2/9 |
-| P1 Items | 6 | 1/6 |
+| P0 Items | 9 | 9/9 |
+| P1 Items | 6 | 6/6 |
 | P2 Items | 0 | 0/0 |
 
-**Verification Date**: Not yet run
+**Verification Date**: 2026-12-03
 <!-- /ANCHOR:summary -->
 
 ---

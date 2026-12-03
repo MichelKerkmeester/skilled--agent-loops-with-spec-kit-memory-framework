@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "019-plan-003-goal"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -56,13 +56,13 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `rg -c '^\| PF-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/spec.md` prints the same number as `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){6} (better|waived) \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/spec.md` and as `rg '^Approved rows: ' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md | rg -o 'PF-[0-9]{2}' | rg -c .`.
-- [ ] `for r in $(rg -o -r '$1' '^\| (PF-[0-9]{2}) ' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/spec.md); do rg -q -e "describe\\('$r " -e "fn pf_${r#PF-}_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || rg -q "^## ADR-[0-9]{3}: $r is reverted\$" specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/decision-record.md || echo "no test for $r"; done` prints nothing.
-- [ ] `bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD/.skilled/skills/system-skilled-bots/runtime" npm test && (cd .skilled/skills/system-skilled-bots/runtime && npm run typecheck) && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
-- [ ] `bash -c 'W=$(mktemp -d) && mkdir -p $W/home $W/state $W/root && git init -q $W/repo && git -C $W/repo -c user.name=t -c user.email=t@t.invalid commit -q --allow-empty -m seed && rg -c "^bots: child-write-refused" <(for v in "run x" drain "intake listen x" "workflow approve x" setup; do HOME=$W/home XDG_STATE_HOME=$W/state SKILLED_BOTS_STATE_ROOT=$W/root SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v --repo $W/repo </dev/null 2>&1; done)'` prints `5`.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/evidence/review.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/acceptance-criteria.md` prints nothing.
+- [x] `rg -c '^\| PF-[0-9]{2} \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/spec.md` prints the same number as `rg -c '^\| PF-[0-9]{2} \|([^|]+\|){6} (better|waived) \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/spec.md` and as `rg '^Approved rows: ' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/research/research.md | rg -o 'PF-[0-9]{2}' | rg -c .`.
+- [x] `for r in $(rg -o -r '$1' '^\| (PF-[0-9]{2}) ' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/spec.md); do rg -q -e "describe\\('$r " -e "fn pf_${r#PF-}_" .skilled/skills/system-skilled-bots/runtime/tests .skilled/crates/bots-tui/tests .skilled/crates/bots-tui/src || rg -q "^## ADR-[0-9]{3}: $r is reverted\$" specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/decision-record.md || echo "no test for $r"; done` prints nothing.
+- [x] `bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD/.skilled/skills/system-skilled-bots/runtime" npm test && (cd .skilled/skills/system-skilled-bots/runtime && npm run typecheck) && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --frozen --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
+- [x] `bash -c 'W=$(mktemp -d) && mkdir -p $W/home $W/state $W/root && git init -q $W/repo && git -C $W/repo -c user.name=t -c user.email=t@t.invalid commit -q --allow-empty -m seed && rg -c "^bots: child-write-refused" <(for v in "run x" drain "intake listen x" "workflow approve x" setup; do HOME=$W/home XDG_STATE_HOME=$W/state SKILLED_BOTS_STATE_ROOT=$W/root SKILLED_BOT_RUN_ID=x node .skilled/bin/bots.cjs $v --repo $W/repo </dev/null 2>&1; done)'` prints `5`.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] `rg -c '\| (fable \| medium|opus \| high) \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/evidence/review.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build/acceptance-criteria.md` prints nothing.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -79,6 +79,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/003-improvements-build` prints `RESULT: PASSED` |
+| Close | Done | Every criterion was run at the close on 2026-12-03. Criterion 1 prints 12, 12 and 12, criterion 2 prints nothing, criterion 3 exits 0 with 1614 npm tests and every crate binary passing, criterion 4 prints 5, criterion 5 prints PASS with scenarios=58 and violations=0, criterion 6 prints 8 and no fail row, and criterion 7 prints RESULT: PASSED with no Unmet row |
 
 ### Deviations and findings
 

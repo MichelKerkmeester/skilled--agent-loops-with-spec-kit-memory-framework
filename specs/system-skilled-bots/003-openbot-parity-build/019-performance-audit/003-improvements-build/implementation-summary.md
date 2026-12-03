@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 19.3: nothing has run yet."
+description: "Close of phase 19.3: the approved performance rows, their readings and verdicts."
 trigger_phrases:
   - "improvements build implementation summary"
 importance_tier: "normal"
@@ -18,7 +18,7 @@ _memory:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "019-plan-003-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -36,8 +36,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 003-improvements-build |
-| **Status** | In Progress |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-03 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -46,7 +46,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 019 plan unit wrote this folder's docs on 2026-12-01 and the build unit planned the twelve rows on 2026-12-02.
+Twelve rows were approved. Seven read better against 002's re-measure past the noise margin: PF-01, PF-03, PF-04, PF-06, PF-08, PF-13 and PF-15. PF-02 and PF-12 are kept and waived on a fall past the margin in a metric beside the scored one (`ADR-007`, `ADR-010`). PF-07 ended by its stop rule with no product change (`ADR-006`). PF-09 and PF-11 showed no gain and are reverted (`ADR-009`, `ADR-008`). The operator handed the four rows that did not read better to the Fable Z2 reviewer, whose ruling binds.
 
 ### Probes
 
@@ -60,10 +60,10 @@ Nothing is built yet. The 019 plan unit wrote this folder's docs on 2026-12-01 a
 | Slowest single crate tests alone | `quit_starts_a_queued_answer_detached` 12.56 s, `answer_jumps_queued_reads` 8.17 s, `worker_reads_go_on_while_a_send_is_out` 6.36 s |
 | `runner.vitest.ts` alone, load 8 | 129.8 s for 77 tests, the `IO-31` describe 57.8 s and one of its tests 42.5 s |
 | `installer.vitest.ts` alone | 39.0 s for 110 tests |
-| PF-02 worker cap 4, one `npm test` through the lock | wall 287 s, 72 files and 1577 tests passed, 1-minute load 5.18 before and 7.05 after |
-| PF-02 worker cap 6, one `npm test` through the lock | wall 270 s, 72 files and 1577 tests passed, 1-minute load 7.05 before and 8.03 after |
-| PF-02 worker cap 8, one `npm test` through the lock | wall 327 s, 72 files and 1577 tests passed, 1-minute load 8.03 before and 4.28 after |
-| PF-02 cap chosen | 6, the lowest wall, 5.9 percent under the wall of 4, so the 5 percent tie rule does not apply. No run failed or timed out and every load was under 10 |
+| Worker cap 4 for PF-02, one `npm test` through the lock | wall 287 s, 72 files and 1577 tests passed, 1-minute load 5.18 before and 7.05 after |
+| Worker cap 6 for PF-02, one `npm test` through the lock | wall 270 s, 72 files and 1577 tests passed, 1-minute load 7.05 before and 8.03 after |
+| Worker cap 8 for PF-02, one `npm test` through the lock | wall 327 s, 72 files and 1577 tests passed, 1-minute load 8.03 before and 4.28 after |
+| Cap chosen for PF-02 | 6, the lowest wall, 5.9 percent under the wall of 4, so the 5 percent tie rule does not apply. No run failed or timed out and every load was under 10 |
 | Hang-up poll on this macOS, a C program | A closed pty gives `POLLHUP` only when `events` holds it. `isatty` still reads 1 after the hang-up |
 | Quiet window | 2026-12-03 02:20:31 to 07:40:52, one case at a time, each run under the lock `measure.mjs` takes. Each reading of a commit ran in a detached worktree of that commit, which was removed when its reading ended |
 | `seedcheck-2` on `4cde0025d48`, wall median, spread, load | `cli-status-seed-200` 134, 2.5, 3.56. `cli-status-seed-2000` 135.4, 1.5, 2.21. `cli-status-seed-20000` 198, 6.6, 2.88. The ratio 198 / 134 is 1.48. The first reading's file `seedcheck.md` stays as it was, so the quiet reading has its own name |
@@ -126,12 +126,17 @@ The PF rows the operator approves are built, each with its own test, and each is
 
 | File | Action | Purpose |
 |------|--------|---------|
-| The product files each approved row names | Planned | Named in `tasks.md` by T002 once rows are approved |
-| Tests named after each row | Planned | One per row, Vitest or cargo |
-| `scratch/harness/` | Planned | The harness copy |
-| `scratch/after.jsonl`, `scratch/after.md` and the other readings | Planned | The measurements |
-| `evidence/review.md` | Planned | The review rows |
-| `spec.md`, `tasks.md`, `acceptance-criteria.md` and `implementation-summary.md` | Planned | The rows table, the build tasks, the Met rows and the close |
+| `.skilled/bin/bots.cjs` | Modified | Light loads for the read verbs, the drain and the listeners, the empty drain's early return and `inbox --with` |
+| `runtime/lib/run-context.ts` | Created | The run context and exit codes, so a read verb loads no runner |
+| `runtime/lib/runner.ts`, `installer.ts`, `event-intake.ts`, `answer.ts`, `channel-whatsapp.ts`, `plist-render.ts` | Modified | The import edges that pulled in the runner, and the scheduled drain's empty return |
+| `runtime/vitest.config.ts` | Modified | Two projects with their own worker caps |
+| `runtime/tests/import-closure.vitest.ts`, `suite-shape.vitest.ts` and the module log fixtures | Created | The closure walks, the CLI module log and the suite shape |
+| `runtime/tests/cli-run.vitest.ts`, `installer.vitest.ts`, `status-index.vitest.ts` | Modified | The named tests of PF-06, PF-07 and PF-08 |
+| `crates/bots-tui/src/cli.rs`, `state.rs`, `data.rs`, `event.rs`, `app.rs`, `terminal.rs` | Modified | Hang-up exit, one timer, backed-off child wait, one child per refresh with its inbox fallback and the quiet poll |
+| `crates/bots-tui/tests/` and its `fixtures/bots` | Modified | The named crate tests and the marker waits that replace fixed sleeps |
+| `ARCHITECTURE.md`, `assets/architecture-map.html`, the parent `contracts/` pages, the feature catalog and the READMEs | Modified | The changed connections and every citation the rows moved |
+| `scratch/harness/` and the reading files in `scratch/` | Created | The harness copy and every reading |
+| `evidence/review.md` | Created | The review rows |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -139,7 +144,7 @@ The PF rows the operator approves are built, each with its own test, and each is
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
+DeepSeek V4.1 Flash workers wrote the rows, the fixes and the docs, one change per brief, through Vibe and then cli-pi. Each row is its own commit, and the readings ran one case at a time through the lock in detached worktrees of each named commit. The Fable Z2 review returned revise with 2 P1 and 6 P2. Each finding was closed by a fix, with its test seen failing where it has one, or by a revert, and a narrow Opus medium re-check passed with 2 P2, one fixed by moving five citations and one ruled with no change. The close ran on cli-pi only, since the Vibe launcher reads the keychain.
 
 ### Deviations
 
@@ -172,8 +177,15 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 
 | Check | Result |
 |-------|--------|
-| Goal criteria and acceptance rows | Not run. Each fails today, because nothing is built. |
-| T000 to T002, read again at the plan commit | `rg -c '^- \[ \] T1[0-9]{2} ' $C/tasks.md` prints `12`, the T001 `diff` in `tasks.md` prints nothing, and `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $C --strict` prints `RESULT: PASSED` |
+| npm test through the lock | 73 files and 1614 tests passed, exit 0, load 4.79 at the start. The plan's head ran 72 files and 1577 tests |
+| typecheck | exit 0 |
+| cargo test through the lock | every binary ok, 483 passed and 1 ignored, exit 0 |
+| Child-write bar | prints 5 |
+| Playbook | PASS, scenarios=58, violations=0 |
+| Criterion 2 and AC-003 with the reverted-row alternative | print nothing, exit 0 |
+| T004 counts | 12 and 12 in spec.md, 74 and 74 in after.md, the verdict check prints true |
+| Review rows | 8 fable medium pass rows, no fail row |
+| Strict validation and check-goal | RESULT: PASSED for both |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -181,7 +193,9 @@ The plan unit wrote these docs from the 019 plan and recorded these deviations f
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **PF-07 may end at its own stop rule.** It then reads `waived` against an ADR with its numbers.
+1. **The settling reading is not a wall verdict.** The shared Vitest results cache started `runner.vitest.ts` late in every reverted run. Giving each side its own cache would close the wall question, and the ruling does not need it.
+2. **PF-09's gain on a keychain store is unmeasured.** Goal D4 keeps the keychain out of every measurement, so the row was read on the file store only.
+3. **The PF-12 and PF-13 tests pin the loop and wait functions.** A rewrite of their one-line callers could bypass them.
 <!-- /ANCHOR:limitations -->
 
 ---
