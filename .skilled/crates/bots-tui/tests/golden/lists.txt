@@ -1,0 +1,3081 @@
+# Whole-cell golden of bots-ui. Rewrite it with BOTS_GOLDEN_WRITE=1, never by hand.
+=== Shell, Activity tab, rows 80x24 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity · 7 groups · 10 rows
+
+Needs you
+› ! hello            needs_you   2m ago
+  ! digest           needs_you   9m ago
+Working
+  · nightly-report   working     now
+Scheduled
+  ○ digest           scheduled   in 3h
+  ○ nightly-report   scheduled   in 4h
+Done
+  ✓ hello            done        12m ago
+Stopped
+  – archive          stopped     1h ago
+Failed
+  ✗ nightly-report   failed      4m ago
+Recurring
+! 2 pending approvals · Alt+2 → inbox
+1 working · read 0s ago
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 6:0-1 fg=Reset bg=Reset mod=REVERSED
+style 6:2-2 fg=Yellow bg=Reset mod=REVERSED
+style 6:3-38 fg=Reset bg=Reset mod=REVERSED
+style 7:2-2 fg=Yellow bg=Reset mod=NONE
+style 9:2-2 fg=Cyan bg=Reset mod=NONE
+style 11:2-2 fg=Blue bg=Reset mod=NONE
+style 12:2-2 fg=Blue bg=Reset mod=NONE
+style 14:2-2 fg=Green bg=Reset mod=NONE
+style 16:2-2 fg=DarkGray bg=Reset mod=NONE
+style 18:2-2 fg=Red bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Activity tab, rows 120x40 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity · 7 groups · 10 rows                                           │Detail
+                                                                        │
+Needs you                                                               │bot       hello
+› ! hello            needs_you   2m ago                                 │identity  skilled-scratch/hello
+  ! digest           needs_you   9m ago                                 │state     needs_you
+Working                                                                 │at        2026-11-25T21:12:04Z
+  · nightly-report   working     now                                    │actor     ada
+Scheduled                                                               │runId     20261125T211204Z-7c1e9a40
+  ○ digest           scheduled   in 3h                                  │
+  ○ nightly-report   scheduled   in 4h                                  │
+Done                                                                    │
+  ✓ hello            done        12m ago                                │
+Stopped                                                                 │
+  – archive          stopped     1h ago                                 │
+Failed                                                                  │
+  ✗ nightly-report   failed      4m ago                                 │
+Recurring                                                               │
+  ↻ digest           recurring   every 6h                               │
+  ↻ nightly-report   recurring   daily 02:00                            │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+1 working · read 0s ago
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:0-1 fg=Reset bg=Reset mod=REVERSED
+style 6:2-2 fg=Yellow bg=Reset mod=REVERSED
+style 6:3-38 fg=Reset bg=Reset mod=REVERSED
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:2-2 fg=Yellow bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:2-2 fg=Cyan bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:2-2 fg=Blue bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:2-2 fg=Blue bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:2-2 fg=Green bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:2-2 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:2-2 fg=Red bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:2-2 fg=Magenta bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:2-2 fg=Magenta bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Activity tab, rows 24x8 color
+bots · 4 bots · index 12
+ [1 Activity]  2 Inbox
+────────────────────────
+Activity · 7 groups · 1…
+! 2 pending approvals ·
+1 working · read 0s ago
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Activity tab, rows 80x24 mono
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity · 7 groups · 10 rows
+
+Needs you
+› ! hello            needs_you   2m ago
+  ! digest           needs_you   9m ago
+Working
+  · nightly-report   working     now
+Scheduled
+  ○ digest           scheduled   in 3h
+  ○ nightly-report   scheduled   in 4h
+Done
+  ✓ hello            done        12m ago
+Stopped
+  – archive          stopped     1h ago
+Failed
+  ✗ nightly-report   failed      4m ago
+Recurring
+! 2 pending approvals · Alt+2 → inbox
+1 working · read 0s ago
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 6:0-38 fg=Reset bg=Reset mod=REVERSED
+
+=== Shell, Activity tab, rows 80x24 ascii
+bots - 4 bots - index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Activity - 7 groups - 10 rows
+
+Needs you
+> ! hello            needs_you   2m ago
+  ! digest           needs_you   9m ago
+Working
+  * nightly-report   working     now
+Scheduled
+  o digest           scheduled   in 3h
+  o nightly-report   scheduled   in 4h
+Done
+  + hello            done        12m ago
+Stopped
+  - archive          stopped     1h ago
+Failed
+  x nightly-report   failed      4m ago
+Recurring
+! 2 pending approvals - Alt+2 > inbox
+1 working - read 0s ago
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 6:0-1 fg=Reset bg=Reset mod=REVERSED
+style 6:2-2 fg=Yellow bg=Reset mod=REVERSED
+style 6:3-38 fg=Reset bg=Reset mod=REVERSED
+style 7:2-2 fg=Yellow bg=Reset mod=NONE
+style 9:2-2 fg=Cyan bg=Reset mod=NONE
+style 11:2-2 fg=Blue bg=Reset mod=NONE
+style 12:2-2 fg=Blue bg=Reset mod=NONE
+style 14:2-2 fg=Green bg=Reset mod=NONE
+style 16:2-2 fg=DarkGray bg=Reset mod=NONE
+style 18:2-2 fg=Red bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Inbox tab, open and expired items 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox · 2 open · 1 expired
+
+  › ! hello            open     2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-3 fg=Reset bg=Reset mod=REVERSED
+style 5:4-4 fg=Yellow bg=Reset mod=REVERSED
+style 5:5-57 fg=Reset bg=Reset mod=REVERSED
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Inbox tab, open and expired items 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox · 2 open · 1 expired                                              │Detail
+                                                                        │
+  › ! hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
+    ! digest           open     9m ago   Which channel?                 │botId     hello
+      archive          expired  1h ago   Delete the old runs?           │kind      decision
+                                                                        │state     open
+Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
+                                                                        │expiresAt 2026-11-26T21:12:04Z
+                                                                        │options   none
+                                                                        │
+                                                                        │Enter opens the overlay.
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:0-3 fg=Reset bg=Reset mod=REVERSED
+style 5:4-4 fg=Yellow bg=Reset mod=REVERSED
+style 5:5-57 fg=Reset bg=Reset mod=REVERSED
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Inbox tab, open and expired items 24x8 color
+bots · 4 bots · index 12
+  1 Activity  [2 Inbox]
+────────────────────────
+Inbox · 2 open · 1 expi…
+! 2 pending approvals ·
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Inbox tab, open and expired items 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox · 2 open · 1 expired
+
+  › ! hello            open     2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 5:0-57 fg=Reset bg=Reset mod=REVERSED
+style 7:0-60 fg=Reset bg=Reset mod=DIM
+
+=== Shell, Inbox tab, open and expired items 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Inbox - 2 open - 1 expired
+
+  > ! hello            open     2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-3 fg=Reset bg=Reset mod=REVERSED
+style 5:4-4 fg=Yellow bg=Reset mod=REVERSED
+style 5:5-57 fg=Reset bg=Reset mod=REVERSED
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Routines tab, rows 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines · 2 routines
+
+  › digest
+    starts  every 6h · does tell · until "the digest is sent"
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
+
+    nightly-report
+    starts  daily 02:00 · does act · until "the report is filed"
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Routines tab, rows 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Routines · 2 routines                                                   │Detail
+                                                                        │
+  › digest                                                              │botId     digest
+    starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
+                                                                        │does      tell
+    nightly-report                                                      │until     the digest is sent
+    starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
+                                                                        │nextFire  2026-12-01T00:15:00Z
+                                                                        │lastRun   20261130T181500Z-digest completed
+                                                                        │lastFire  2026-11-30T18:15:00Z on-time
+                                                                        │missed    0
+                                                                        │switch    enabled
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Routines tab, rows 24x8 color
+bots · 4 bots · index 12
+  2 Inbox  [3 Routines]
+────────────────────────
+Routines · 2 routines
+! 2 pending approvals ·
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:11-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+
+=== Shell, Routines tab, rows 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines · 2 routines
+
+  › digest
+    starts  every 6h · does tell · until "the digest is sent"
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
+
+    nightly-report
+    starts  daily 02:00 · does act · until "the report is filed"
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+
+=== Shell, Routines tab, rows 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+--------------------------------------------------------------------------------
+Routines - 2 routines
+
+  > digest
+    starts  every 6h - does tell - until "the digest is sent"
+    state   enabled - streak 0 - next 2026-12-01T00:15:00Z - last completed
+
+    nightly-report
+    starts  daily 02:00 - does act - until "the report is filed"
+    state   enabled - streak 1 - next 2026-12-01T02:00:00Z - last failed
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Activity, loading 80x24 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity
+
+  Loading…  bots activity --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Activity, loading 120x40 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity                                                                │
+                                                                        │
+  Loading…  bots activity --json                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+
+=== Activity, loading 24x8 color
+bots · 4 bots · index 12
+ [1 Activity]  2 Inbox
+────────────────────────
+Activity
+! 2 pending approvals ·
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+
+=== Activity, loading 80x24 mono
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity
+
+  Loading…  bots activity --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+
+=== Activity, loading 80x24 ascii
+bots - 4 bots - index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Activity
+
+  Loading...  bots activity --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Activity, empty 80x24 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity
+
+  No activity yet.
+  A run appears here once a bot has run.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0 working · read 0s ago
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
+=== Activity, empty 120x40 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity                                                                │Detail
+                                                                        │
+  No activity yet.                                                      │No row selected.
+  A run appears here once a bot has run.                                │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+
+0 working · read 0s ago
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+
+=== Activity, empty 24x8 color
+bots · 4 bots · index 12
+ [1 Activity]  2 Inbox
+────────────────────────
+Activity
+
+0 working · read 0s ago
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+
+=== Activity, empty 80x24 mono
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity
+
+  No activity yet.
+  A run appears here once a bot has run.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0 working · read 0s ago
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+
+=== Activity, empty 80x24 ascii
+bots - 4 bots - index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Activity
+
+  No activity yet.
+  A run appears here once a bot has run.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0 working - read 0s ago
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
+=== Activity, stale with the rows kept 80x24 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity · stale 2m
+
+Needs you
+› ! hello            needs_you   2m ago
+  ! digest           needs_you   9m ago
+Working
+  · nightly-report   working     now
+Scheduled
+  ○ digest           scheduled   in 3h
+Done
+  ✓ hello            done        12m ago
+Stopped
+  – archive          stopped     1h ago
+Failed
+  ✗ nightly-report   failed      4m ago
+Recurring
+  ↻ digest           recurring   every 6h
+! 2 pending approvals · Alt+2 → inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 6:0-1 fg=Reset bg=Reset mod=REVERSED
+style 6:2-2 fg=Yellow bg=Reset mod=REVERSED
+style 6:3-38 fg=Reset bg=Reset mod=REVERSED
+style 7:2-2 fg=Yellow bg=Reset mod=NONE
+style 9:2-2 fg=Cyan bg=Reset mod=NONE
+style 11:2-2 fg=Blue bg=Reset mod=NONE
+style 13:2-2 fg=Green bg=Reset mod=NONE
+style 15:2-2 fg=DarkGray bg=Reset mod=NONE
+style 17:2-2 fg=Red bg=Reset mod=NONE
+style 19:2-2 fg=Magenta bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Activity, stale with the rows kept 120x40 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity · stale 2m                                                     │Detail
+                                                                        │
+Needs you                                                               │bot       hello
+› ! hello            needs_you   2m ago                                 │identity  skilled-scratch/hello
+  ! digest           needs_you   9m ago                                 │state     needs_you
+Working                                                                 │at        2026-11-25T21:12:04Z
+  · nightly-report   working     now                                    │actor     ada
+Scheduled                                                               │runId     20261125T211204Z-7c1e9a40
+  ○ digest           scheduled   in 3h                                  │
+Done                                                                    │
+  ✓ hello            done        12m ago                                │
+Stopped                                                                 │
+  – archive          stopped     1h ago                                 │
+Failed                                                                  │
+  ✗ nightly-report   failed      4m ago                                 │
+Recurring                                                               │
+  ↻ digest           recurring   every 6h                               │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:0-1 fg=Reset bg=Reset mod=REVERSED
+style 6:2-2 fg=Yellow bg=Reset mod=REVERSED
+style 6:3-38 fg=Reset bg=Reset mod=REVERSED
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:2-2 fg=Yellow bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:2-2 fg=Cyan bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:2-2 fg=Blue bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:2-2 fg=Green bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:2-2 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:2-2 fg=Red bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:2-2 fg=Magenta bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+style 37:0-119 fg=Red bg=Reset mod=NONE
+
+=== Activity, stale with the rows kept 24x8 color
+bots · 4 bots · index 12
+ [1 Activity]  2 Inbox
+────────────────────────
+Activity · stale 2m
+! 2 pending approvals ·
+bots: activity --json ex
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+style 5:0-23 fg=Red bg=Reset mod=NONE
+
+=== Activity, stale with the rows kept 80x24 mono
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity · stale 2m
+
+Needs you
+› ! hello            needs_you   2m ago
+  ! digest           needs_you   9m ago
+Working
+  · nightly-report   working     now
+Scheduled
+  ○ digest           scheduled   in 3h
+Done
+  ✓ hello            done        12m ago
+Stopped
+  – archive          stopped     1h ago
+Failed
+  ✗ nightly-report   failed      4m ago
+Recurring
+  ↻ digest           recurring   every 6h
+! 2 pending approvals · Alt+2 → inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 6:0-38 fg=Reset bg=Reset mod=REVERSED
+
+=== Activity, stale with the rows kept 80x24 ascii
+bots - 4 bots - index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Activity - stale 2m
+
+Needs you
+> ! hello            needs_you   2m ago
+  ! digest           needs_you   9m ago
+Working
+  * nightly-report   working     now
+Scheduled
+  o digest           scheduled   in 3h
+Done
+  + hello            done        12m ago
+Stopped
+  - archive          stopped     1h ago
+Failed
+  x nightly-report   failed      4m ago
+Recurring
+  r digest           recurring   every 6h
+! 2 pending approvals - Alt+2 > inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 6:0-1 fg=Reset bg=Reset mod=REVERSED
+style 6:2-2 fg=Yellow bg=Reset mod=REVERSED
+style 6:3-38 fg=Reset bg=Reset mod=REVERSED
+style 7:2-2 fg=Yellow bg=Reset mod=NONE
+style 9:2-2 fg=Cyan bg=Reset mod=NONE
+style 11:2-2 fg=Blue bg=Reset mod=NONE
+style 13:2-2 fg=Green bg=Reset mod=NONE
+style 15:2-2 fg=DarkGray bg=Reset mod=NONE
+style 17:2-2 fg=Red bg=Reset mod=NONE
+style 19:2-2 fg=Magenta bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Activity, error with no rows 80x24 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity
+
+  bots: activity --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Activity, error with no rows 120x40 color
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity                                                                │
+                                                                        │
+  bots: activity --json exited 1: index locked                          │
+                                                                        │
+  No rows yet. The last read failed.                                    │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+style 37:0-119 fg=Red bg=Reset mod=NONE
+
+=== Activity, error with no rows 24x8 color
+bots · 4 bots · index 12
+ [1 Activity]  2 Inbox
+────────────────────────
+Activity
+! 2 pending approvals ·
+bots: activity --json ex
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+style 5:0-23 fg=Red bg=Reset mod=NONE
+
+=== Activity, error with no rows 80x24 mono
+bots · 4 bots · index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Activity
+
+  bots: activity --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+
+=== Activity, error with no rows 80x24 ascii
+bots - 4 bots - index 12s ago
+ [1 Activity]  2 Inbox   3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Activity
+
+  bots: activity --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+bots: activity --json exited 1: index locked
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:1-12 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Inbox, loading 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox
+
+  Loading…  bots inbox --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, loading 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox                                                                   │
+                                                                        │
+  Loading…  bots inbox --json                                           │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, loading 24x8 color
+bots · 4 bots · index 12
+  1 Activity  [2 Inbox]
+────────────────────────
+Inbox
+
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, loading 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox
+
+  Loading…  bots inbox --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+
+=== Inbox, loading 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Inbox
+
+  Loading...  bots inbox --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, empty, banner hidden 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox
+
+  No open or expired items.
+  A bot that needs an answer appears here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, empty, banner hidden 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox                                                                   │
+                                                                        │
+  No open or expired items.                                             │
+  A bot that needs an answer appears here.                              │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, empty, banner hidden 24x8 color
+bots · 4 bots · index 12
+  1 Activity  [2 Inbox]
+────────────────────────
+Inbox
+
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, empty, banner hidden 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox
+
+  No open or expired items.
+  A bot that needs an answer appears here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+
+=== Inbox, empty, banner hidden 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Inbox
+
+  No open or expired items.
+  A bot that needs an answer appears here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
+=== Inbox, stale with the rows kept 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox · stale 2m
+
+  › ! hello            open     2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-3 fg=Reset bg=Reset mod=REVERSED
+style 5:4-4 fg=Yellow bg=Reset mod=REVERSED
+style 5:5-57 fg=Reset bg=Reset mod=REVERSED
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Inbox, stale with the rows kept 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox · stale 2m                                                        │Detail
+                                                                        │
+  › ! hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
+    ! digest           open     9m ago   Which channel?                 │botId     hello
+      archive          expired  1h ago   Delete the old runs?           │kind      decision
+                                                                        │state     open
+Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
+                                                                        │expiresAt 2026-11-26T21:12:04Z
+                                                                        │options   none
+                                                                        │
+                                                                        │Enter opens the overlay.
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:0-3 fg=Reset bg=Reset mod=REVERSED
+style 5:4-4 fg=Yellow bg=Reset mod=REVERSED
+style 5:5-57 fg=Reset bg=Reset mod=REVERSED
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+style 37:0-119 fg=Red bg=Reset mod=NONE
+
+=== Inbox, stale with the rows kept 24x8 color
+bots · 4 bots · index 12
+  1 Activity  [2 Inbox]
+────────────────────────
+Inbox · stale 2m
+! 2 pending approvals ·
+bots: inbox --json exite
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+style 5:0-23 fg=Red bg=Reset mod=NONE
+
+=== Inbox, stale with the rows kept 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox · stale 2m
+
+  › ! hello            open     2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 5:0-57 fg=Reset bg=Reset mod=REVERSED
+style 7:0-60 fg=Reset bg=Reset mod=DIM
+
+=== Inbox, stale with the rows kept 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Inbox - stale 2m
+
+  > ! hello            open     2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-3 fg=Reset bg=Reset mod=REVERSED
+style 5:4-4 fg=Yellow bg=Reset mod=REVERSED
+style 5:5-57 fg=Reset bg=Reset mod=REVERSED
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Inbox, error with no rows 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox
+
+  bots: inbox --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Inbox, error with no rows 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox                                                                   │
+                                                                        │
+  bots: inbox --json exited 1: index locked                             │
+                                                                        │
+  No rows yet. The last read failed.                                    │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 37:0-119 fg=Red bg=Reset mod=NONE
+
+=== Inbox, error with no rows 24x8 color
+bots · 4 bots · index 12
+  1 Activity  [2 Inbox]
+────────────────────────
+Inbox
+
+bots: inbox --json exite
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 5:0-23 fg=Red bg=Reset mod=NONE
+
+=== Inbox, error with no rows 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox
+
+  bots: inbox --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+
+=== Inbox, error with no rows 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Inbox
+
+  bots: inbox --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+bots: inbox --json exited 1: index locked
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Routines, loading 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines
+
+  Loading…  bots routines --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, loading 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Routines                                                                │
+                                                                        │
+  Loading…  bots routines --json                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, loading 24x8 color
+bots · 4 bots · index 12
+  2 Inbox  [3 Routines]
+────────────────────────
+Routines
+! 2 pending approvals ·
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:11-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, loading 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines
+
+  Loading…  bots routines --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+
+=== Routines, loading 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+--------------------------------------------------------------------------------
+Routines
+
+  Loading...  bots routines --json
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, empty 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines
+
+  No routine yet.
+  A routine is the four-part block in a BOT.md: what it does,
+  when it starts, whether it acts or tells, and when it is done.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, empty 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Routines                                                                │
+                                                                        │
+  No routine yet.                                                       │
+  A routine is the four-part block in a BOT.md: what it does,           │
+  when it starts, whether it acts or tells, and when it is done.        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, empty 24x8 color
+bots · 4 bots · index 12
+  2 Inbox  [3 Routines]
+────────────────────────
+Routines
+! 2 pending approvals ·
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:11-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, empty 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines
+
+  No routine yet.
+  A routine is the four-part block in a BOT.md: what it does,
+  when it starts, whether it acts or tells, and when it is done.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+
+=== Routines, empty 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+--------------------------------------------------------------------------------
+Routines
+
+  No routine yet.
+  A routine is the four-part block in a BOT.md: what it does,
+  when it starts, whether it acts or tells, and when it is done.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Routines, stale with the rows kept 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines · stale 2m
+
+  › digest
+    starts  every 6h · does tell · until "the digest is sent"
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
+
+    nightly-report
+    starts  daily 02:00 · does act · until "the report is filed"
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Routines, stale with the rows kept 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Routines · stale 2m                                                     │Detail
+                                                                        │
+  › digest                                                              │botId     digest
+    starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
+                                                                        │does      tell
+    nightly-report                                                      │until     the digest is sent
+    starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
+                                                                        │nextFire  2026-12-01T00:15:00Z
+                                                                        │lastRun   20261130T181500Z-digest completed
+                                                                        │lastFire  2026-11-30T18:15:00Z on-time
+                                                                        │missed    0
+                                                                        │switch    enabled
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+style 37:0-119 fg=Red bg=Reset mod=NONE
+
+=== Routines, stale with the rows kept 24x8 color
+bots · 4 bots · index 12
+  2 Inbox  [3 Routines]
+────────────────────────
+Routines · stale 2m
+! 2 pending approvals ·
+bots: routines --json ex
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:11-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+style 5:0-23 fg=Red bg=Reset mod=NONE
+
+=== Routines, stale with the rows kept 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines · stale 2m
+
+  › digest
+    starts  every 6h · does tell · until "the digest is sent"
+    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
+
+    nightly-report
+    starts  daily 02:00 · does act · until "the report is filed"
+    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+
+=== Routines, stale with the rows kept 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+--------------------------------------------------------------------------------
+Routines - stale 2m
+
+  > digest
+    starts  every 6h - does tell - until "the digest is sent"
+    state   enabled - streak 0 - next 2026-12-01T00:15:00Z - last completed
+
+    nightly-report
+    starts  daily 02:00 - does act - until "the report is filed"
+    state   enabled - streak 1 - next 2026-12-01T02:00:00Z - last failed
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-9 fg=Reset bg=Reset mod=REVERSED
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Routines, error with no rows 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines
+
+  bots: routines --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Routines, error with no rows 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Routines                                                                │
+                                                                        │
+  bots: routines --json exited 1: index locked                          │
+                                                                        │
+  No rows yet. The last read failed.                                    │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 2 pending approvals · Alt+2 → inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+style 37:0-119 fg=Red bg=Reset mod=NONE
+
+=== Routines, error with no rows 24x8 color
+bots · 4 bots · index 12
+  2 Inbox  [3 Routines]
+────────────────────────
+Routines
+! 2 pending approvals ·
+bots: routines --json ex
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:11-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+style 5:0-23 fg=Red bg=Reset mod=NONE
+
+=== Routines, error with no rows 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Routines
+
+  bots: routines --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals · Alt+2 → inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+
+=== Routines, error with no rows 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+--------------------------------------------------------------------------------
+Routines
+
+  bots: routines --json exited 1: index locked
+
+  No rows yet. The last read failed.
+
+
+
+
+
+
+
+
+
+
+
+
+! 2 pending approvals - Alt+2 > inbox
+bots: routines --json exited 1: index locked
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+style 21:0-79 fg=Red bg=Reset mod=NONE
+
+=== Inbox, answered row 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox · 1 open · 1 expired
+
+  ›   hello            approved 2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 1 pending approval · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-57 fg=DarkGray bg=Reset mod=DIM | REVERSED
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Inbox, answered row 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Inbox · 1 open · 1 expired                                              │Detail
+                                                                        │
+  ›   hello            approved 2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
+    ! digest           open     9m ago   Which channel?                 │botId     hello
+      archive          expired  1h ago   Delete the old runs?           │kind      decision
+                                                                        │state     approved
+Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
+                                                                        │expiresAt 2026-11-26T21:12:04Z
+                                                                        │options   none
+                                                                        │
+                                                                        │Enter shows it is no longer open.
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+                                                                        │
+! 1 pending approval · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+style 3:72-72 fg=DarkGray bg=Reset mod=NONE
+style 4:72-72 fg=DarkGray bg=Reset mod=NONE
+style 5:0-57 fg=DarkGray bg=Reset mod=DIM | REVERSED
+style 5:72-72 fg=DarkGray bg=Reset mod=NONE
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 6:72-72 fg=DarkGray bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 7:72-72 fg=DarkGray bg=Reset mod=NONE
+style 8:72-72 fg=DarkGray bg=Reset mod=NONE
+style 9:72-72 fg=DarkGray bg=Reset mod=NONE
+style 10:72-72 fg=DarkGray bg=Reset mod=NONE
+style 11:72-72 fg=DarkGray bg=Reset mod=NONE
+style 12:72-72 fg=DarkGray bg=Reset mod=NONE
+style 13:72-72 fg=DarkGray bg=Reset mod=NONE
+style 14:72-72 fg=DarkGray bg=Reset mod=NONE
+style 15:72-72 fg=DarkGray bg=Reset mod=NONE
+style 16:72-72 fg=DarkGray bg=Reset mod=NONE
+style 17:72-72 fg=DarkGray bg=Reset mod=NONE
+style 18:72-72 fg=DarkGray bg=Reset mod=NONE
+style 19:72-72 fg=DarkGray bg=Reset mod=NONE
+style 20:72-72 fg=DarkGray bg=Reset mod=NONE
+style 21:72-72 fg=DarkGray bg=Reset mod=NONE
+style 22:72-72 fg=DarkGray bg=Reset mod=NONE
+style 23:72-72 fg=DarkGray bg=Reset mod=NONE
+style 24:72-72 fg=DarkGray bg=Reset mod=NONE
+style 25:72-72 fg=DarkGray bg=Reset mod=NONE
+style 26:72-72 fg=DarkGray bg=Reset mod=NONE
+style 27:72-72 fg=DarkGray bg=Reset mod=NONE
+style 28:72-72 fg=DarkGray bg=Reset mod=NONE
+style 29:72-72 fg=DarkGray bg=Reset mod=NONE
+style 30:72-72 fg=DarkGray bg=Reset mod=NONE
+style 31:72-72 fg=DarkGray bg=Reset mod=NONE
+style 32:72-72 fg=DarkGray bg=Reset mod=NONE
+style 33:72-72 fg=DarkGray bg=Reset mod=NONE
+style 34:72-72 fg=DarkGray bg=Reset mod=NONE
+style 35:72-72 fg=DarkGray bg=Reset mod=NONE
+style 36:0-119 fg=Yellow bg=Reset mod=NONE
+
+=== Inbox, answered row 24x8 color
+bots · 4 bots · index 12
+  1 Activity  [2 Inbox]
+────────────────────────
+Inbox · 1 open · 1 expi…
+! 1 pending approval · A
+
+Alt+1..4 tabs
+? help · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+style 4:0-23 fg=Yellow bg=Reset mod=NONE
+
+=== Inbox, answered row 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+────────────────────────────────────────────────────────────────────────────────
+Inbox · 1 open · 1 expired
+
+  ›   hello            approved 2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 1 pending approval · Alt+2 → inbox
+
+Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 5:0-57 fg=Reset bg=Reset mod=DIM | REVERSED
+style 7:0-60 fg=Reset bg=Reset mod=DIM
+
+=== Inbox, answered row 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity  [2 Inbox]  3 Routines   4 Chat
+--------------------------------------------------------------------------------
+Inbox - 1 open - 1 expired
+
+  >   hello            approved 2m ago   Ship the release?
+    ! digest           open     9m ago   Which channel?
+      archive          expired  1h ago   Delete the old runs?
+
+Expired items stay listed and cannot be answered.
+
+
+
+
+
+
+
+
+
+
+! 1 pending approval - Alt+2 > inbox
+
+Alt+1..4 tabs - [ ] cycle - ^v jk select - PgUp/PgDn page - Enter open
+/ commands - ? help - Ctrl+C exit - Ctrl+D exit
+style 1:14-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+style 5:0-57 fg=DarkGray bg=Reset mod=DIM | REVERSED
+style 6:4-4 fg=Yellow bg=Reset mod=NONE
+style 7:0-60 fg=DarkGray bg=Reset mod=DIM
+style 20:0-79 fg=Yellow bg=Reset mod=NONE
+
+=== Palette and help, filtered 80x24 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+ ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
+ │ /able                                                                      │
+ │                                                                            │
+ │   enable   bots enable -- digest                                           │
+ │   disable  bots disable -- digest                                          │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ └────────────────────────────────────────────────────────────────────────────┘
+
+
+↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+Ctrl+C close · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
+=== Palette and help, filtered 120x40 color
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ┌ Commands ───────────────────────────────────────────────────────────────────────────── 2 matches ┐
+          │ /able                                                                                            │
+          │                                                                                                  │
+          │   enable   bots enable -- digest                                                                 │
+          │   disable  bots disable -- digest                                                                │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
+          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+Ctrl+C close · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-119 fg=DarkGray bg=Reset mod=NONE
+
+=== Palette and help, filtered 24x8 color
+bots · 4 bots · index 12
+  2 Inbox  [3 Routines]
+────────────────────────
+ ┌ Commands 2 matches ┐
+
+
+↑↓ select · Esc close
+Ctrl+D exit
+style 1:11-22 fg=Reset bg=Reset mod=REVERSED
+style 2:0-23 fg=DarkGray bg=Reset mod=NONE
+
+=== Palette and help, filtered 80x24 mono
+bots · 4 bots · index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+────────────────────────────────────────────────────────────────────────────────
+ ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
+ │ /able                                                                      │
+ │                                                                            │
+ │   enable   bots enable -- digest                                           │
+ │   disable  bots disable -- digest                                          │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ │                                                                            │
+ └────────────────────────────────────────────────────────────────────────────┘
+
+
+↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+Ctrl+C close · Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+
+=== Palette and help, filtered 80x24 ascii
+bots - 4 bots - index 12s ago
+  1 Activity   2 Inbox  [3 Routines]  4 Chat
+--------------------------------------------------------------------------------
+ + Commands ------------------------------------------------------- 2 matches +
+ | /able                                                                      |
+ |                                                                            |
+ |   enable   bots enable -- digest                                           |
+ |   disable  bots disable -- digest                                          |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ |                                                                            |
+ +----------------------------------------------------------------------------+
+
+
+^v select - type to filter - Bksp delete - Enter select - Esc close
+Ctrl+C close - Ctrl+D exit
+style 1:24-35 fg=Reset bg=Reset mod=REVERSED
+style 2:0-79 fg=DarkGray bg=Reset mod=NONE
+
