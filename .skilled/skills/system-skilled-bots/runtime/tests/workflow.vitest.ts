@@ -422,4 +422,12 @@ describe('WF-10 approve', () => {
       expect(firstLine.startsWith(text), source).toBe(true);
     }
   });
+
+  it('refuses bots enqueue with a second positional as an unexpected argument', () => {
+    const world = botWorld();
+    const refused = runCli(world, ['enqueue', 'manual-ok', 'extra', '--source', 'webhook', '--key', 'k']);
+    const firstLine = (refused.stderr + refused.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(refused.status).toBe(2);
+    expect(firstLine).toBe('bots: unexpected argument: extra');
+  });
 });

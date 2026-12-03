@@ -401,7 +401,8 @@ function checkEnqueue(options, ids) {
     if (ids.length > 0) return 'enqueue --git-commit takes no bot id';
     return null;
   }
-  if (ids.length !== 1) return 'enqueue needs a bot id';
+  if (ids.length === 0) return 'enqueue needs a bot id';
+  if (ids.length > 1) return `unexpected argument: ${ids[1]}`;
   if (options.source === undefined) return 'enqueue needs --source';
   // Only their own producers write these three sources, so an operator's request cannot pose as a
   // workflow step, a resume or a commit.
