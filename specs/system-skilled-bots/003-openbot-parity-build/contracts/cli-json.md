@@ -285,4 +285,4 @@ The verbs that write it are `status`, `activity`, `routines`, `inbox`, `channel 
 
 A usage error, a runtime module that does not load and a needs-you folder that cannot be listed keep their prose line. So do the `bots: read failed: <what>` lines a read prints with exit 0.
 
-The object is additive. The payload version stays `1`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/contract.ts:15] The screen shows the first stderr line of a failed read as text, so its status row shows this object as written. [SOURCE: .skilled/crates/bots-tui/src/cli.rs:1138]
+The object is additive. The payload version stays `1`. [SOURCE: .skilled/skills/system-skilled-bots/runtime/lib/contract.ts:15] The screen shows the first stderr line of a failed read as text, so its status row shows this object as written. [SOURCE: .skilled/crates/bots-tui/src/cli.rs:1165]
