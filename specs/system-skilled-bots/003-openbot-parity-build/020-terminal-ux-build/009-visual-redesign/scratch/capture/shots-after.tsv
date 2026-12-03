@@ -36,7 +36,7 @@
 36	chat-parked	140	40	chat-transcript=file:chat-parked.json	-	-	no	needs you: Ship the release?	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter
 37	chat-failed	140	40	chat-transcript=file:chat-failed.json	-	-	no	failed: executor exited 1	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter
 38	chat-redacted	140	40	chat-transcript=file:chat-redacted.json	-	-	no	[redacted: release-token]	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter
-39	chat-earlier-newer	140	40	-	-	-	no	↑ 4 earlier messages · PgUp	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type one ; key Enter ; wait 6 messages ; type two ; key Enter ; wait 8 messages ; type three ; key Enter ; wait 10 messages ; type four ; key Enter ; wait 12 messages ; key Escape ; key Up
+39	chat-earlier-newer	140	40	-	-	-	no	newer message	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type one ; key Enter ; wait 6 messages ; type two ; key Enter ; wait 8 messages ; type three ; key Enter ; wait 10 messages ; type four ; key Enter ; wait 12 messages ; key Escape ; key Up ; key Up ; key Up
 40	overlay-approval	140	40	-	-	-	yes	Approve once	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once
 41	overlay-question	140	40	-	-	-	no	Question	key M-2 ; wait Ship the release? ; key Down ; wait Which channel? ; key Enter ; wait Question
 42	overlay-typing	140	40	-	-	-	yes	typing · single-key shortcuts paused	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key t ; wait type answer ; type ship it

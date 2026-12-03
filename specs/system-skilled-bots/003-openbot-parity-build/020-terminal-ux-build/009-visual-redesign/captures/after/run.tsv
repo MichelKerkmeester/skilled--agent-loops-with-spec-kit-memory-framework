@@ -36,7 +36,7 @@
 36	chat-parked	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter	140x40	settled	emulated/36-chat-parked.png	-
 37	chat-failed	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter	140x40	settled	emulated/37-chat-failed.png	-
 38	chat-redacted	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter	140x40	settled	emulated/38-chat-redacted.png	-
-39	chat-earlier-newer	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type one ; key Enter ; wait 6 messages ; type two ; key Enter ; wait 8 messages ; type three ; key Enter ; wait 10 messages ; type four ; key Enter ; wait 12 messages ; key Escape ; key Up	140x40	settled	emulated/39-chat-earlier-newer.png	-
+39	chat-earlier-newer	-	-	key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type one ; key Enter ; wait 6 messages ; type two ; key Enter ; wait 8 messages ; type three ; key Enter ; wait 10 messages ; type four ; key Enter ; wait 12 messages ; key Escape ; key Up ; key Up ; key Up	140x40	settled	emulated/39-chat-earlier-newer.png	-
 40	overlay-approval	-	-	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once	140x40	settled	emulated/40-overlay-approval.png	-
 41	overlay-question	-	-	key M-2 ; wait Ship the release? ; key Down ; wait Which channel? ; key Enter ; wait Question	140x40	settled	emulated/41-overlay-question.png	-
 42	overlay-typing	-	-	key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key t ; wait type answer ; type ship it	140x40	settled	emulated/42-overlay-typing.png	-

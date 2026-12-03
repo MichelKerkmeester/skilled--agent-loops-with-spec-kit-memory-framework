@@ -151,9 +151,9 @@ The design ran in Phase 1a with file-disjoint workers and Fable 5.2 medium revie
 | C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `58` | Run 2026-12-03: `58`, every image present. |
 | C4, REQ-008: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Run 2026-12-03: prints nothing, every row's test passes. |
 | C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Run 2026-12-03: the design rows hold. The build review round 1 reads `revise`, so the `build:` pass row waits for the coordinator's re-check. |
-| C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Run 2026-12-03: `87`, retaken at `b4e7556ac74`. |
+| C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Run 2026-12-03: `87`, retaken at `a39b6ebe74a` and drawn in SF Mono Medium 15. |
 | C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Run 2026-12-03: `2`, AC-007 and AC-015, both waiting on the build re-check. |
-| C8, REQ-019: `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Run 2026-12-03: `14`, retaken at `b4e7556ac74`. |
+| C8, REQ-019: `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Run 2026-12-03: `14`, retaken at `a39b6ebe74a` and drawn in SF Mono Medium 15. |
 | The crate gate this child found: `cargo fmt --check` and `cargo clippy -D warnings` | Run 2026-12-03 on the final head: fmt exit 0, clippy `-D warnings` clean, the crate suite through the lock 726 passed, 0 failed, 1 ignored. |
 | No product file changed since `Base:` | Superseded by AC-009: against the build base `d677c9d5287`, `src/keys.rs` above its tests and `Cargo.toml` are unchanged. |
 

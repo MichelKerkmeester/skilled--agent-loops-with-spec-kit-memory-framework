@@ -31,11 +31,11 @@
                               │    2. Deny
                               │    3. Type an answer…
                               │
-                              │  Re-run: bots answer --scope once --repo /tmp/bc.XyJX0R/repo -- 20261125T211204Z-7c1e9a40 approve
+                              │  Re-run: bots answer --scope once --repo /tmp/bc.De8wIH/repo -- 20261125T211204Z-7c1e9a40 approve
                               │
                               │  bots-ui: answer timed out after 30s, it may have landed
                               │
- ✗ bots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.XyJX0R/repo -- 20261125T211204Z-7c1e9a40 approve
+ ✗ bots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.De8wIH/repo -- 20261125T211204Z-7c1e9a40 approve
  ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 cursor 57 39 0

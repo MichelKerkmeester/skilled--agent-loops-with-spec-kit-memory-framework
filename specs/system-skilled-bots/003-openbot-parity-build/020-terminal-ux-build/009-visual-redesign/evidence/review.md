@@ -16,6 +16,8 @@ A narrow Opus 5.5 medium re-check of that round at `254effc8fec` returned VERDIC
 
 The build, diff `d677c9d5287..9dd42675faa`, was read by a Fable 5.2 medium review (Z2 round 1) at `9dd42675faa`. It returned VERDICT revise with 0 P0, 5 P1 and 4 P2. The review is `.skilled/skills/.state/openbot-build/review-020-009-z2-r1.md`. Each finding has a `z2-` row below with its fix commit, each a new commit on that head. Those rows read `revise` until the coordinator's re-check reads the fixes, and the `build:` pass row is that re-check's to add.
 
+An Opus 5.5 re-check of that fix round, range `9dd42675faa..9148b4eb975` (Z2 round 2), returned VERDICT revise with 0 P0, 1 P1 and 1 P2. It confirmed F1 to F9 resolved. The review is `.skilled/skills/.state/openbot-build/review-020-009-z2-r2.md`. Its two findings, the operator's folder ungroup (epic Q107) and the shot 39 retake the coordinator added are the last rows below, open until the next re-check.
+
 | Finding | Fix in round 2 | Model | Effort | Verdict |
 |---------|----------------|-------|--------|---------|
 | r1-1 P1: the margin drops a label at 80 columns | Footer rows keep a left margin only, so the 79-column typing line fits 80 columns (section 5, DV-16, M19) | fable | medium | pass |
@@ -94,3 +96,8 @@ The build, diff `d677c9d5287..9dd42675faa`, was read by a Fable 5.2 medium revie
 | z2-F7 P2: an orphan bot line above the panel at 92x12 | `b4e7556ac74`: a one-row Inbox window keeps the question line, with a pane test at 92x12 | fable | medium | revise |
 | z2-F8 P2: `acceptance-criteria.md` says the build has not started | The close commit rewrites the closure statement and marks every row with its evidence | fable | medium | revise |
 | z2-F9 P2: the VR-19 row names `desktop/window/` | `acbd5db41df`: the row says the folder stays empty until 020.008's after set retakes the window shots | fable | medium | revise |
+| build: the fix range `9dd42675faa..9148b4eb975`, Z2 round 2, VERDICT revise with 0 P0, 1 P1 and 1 P2 | The review is `.skilled/skills/.state/openbot-build/review-020-009-z2-r2.md`. Its findings and fix commits are the rows below | opus | - | revise |
+| z2r2-N1 P2: the 80x24 gone frame groups a question under `Permission needed` behind a skip | `a39b6ebe74a`: the item-left case compares every row, red at row 4 first, and the write pass redrew that row in both copies | opus | - | open |
+| z2r2-N2 P1: the retaken shots are drawn in Menlo 14 while the index says SF Mono Medium 15 | `7f36d1546fd`: the harness renders every set with `render_sfmono.py`, both sets retaken at `a39b6ebe74a` (2520x1440 desktop, 828x1296 and 1656x432 phone) and copied to the skill folder and the compare page | opus | - | open |
+| Q107: the desktop screenshots sit in an `emulated` subfolder | `7f36d1546fd`: the 87 shots sit at the root of `terminal-screen/desktop/`, a window shot takes a `window-` prefix, and every live reference follows | opus | - | open |
+| Shot 39 draws no newer-messages marker | `7f36d1546fd`: its row presses Up three times and waits for `newer message`, and the shot draws `1 newer message` | opus | - | open |
