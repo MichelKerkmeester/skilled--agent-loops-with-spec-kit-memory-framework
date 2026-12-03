@@ -64,7 +64,7 @@ Frozen choices. Changing one is an amendment.
 
 - [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture --strict` prints `RESULT: PASSED`.
 - [ ] `test -s specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/research/research.md && echo yes` prints `yes`.
-- [ ] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md` prints `| **Approved** | Met |`.
+- [x] `tail -n 1 specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/design/ui-architecture.md` prints `| **Approved** | Met |`.
 - [ ] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden --test architecture --test gallery` exits 0, and `test ! -e .skilled/crates/bots-tui/src/state.rs -a ! -e .skilled/crates/bots-tui/src/theme.rs -a ! -d .skilled/crates/bots-tui/src/view && echo yes` prints `yes`, and `ls .skilled/skills/system-skilled-bots/assets/screenshots/components/*.png | wc -l` prints `29`.
 - [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture/evidence/review.md` prints nothing.
@@ -86,7 +86,7 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` |
 | Stage 1 research | Done | `research/research.md`, ten iterations, two lineages. The build waits for the design and the operator |
-| Stage 2 design | Second version written after review r1, not approved | `design/ui-architecture.md` ends `\| **Approved** \| Pending \|` |
+| Stage 2 design | Third version approved by the operator on 2026-12-03 with the Rust sheet, cut 1 before the 020.009 build and cut 2 after 020.007 (Q083 to Q085) | `design/ui-architecture.md` ends `\| **Approved** \| Met \|` |
 
 ### Deviations and findings
 

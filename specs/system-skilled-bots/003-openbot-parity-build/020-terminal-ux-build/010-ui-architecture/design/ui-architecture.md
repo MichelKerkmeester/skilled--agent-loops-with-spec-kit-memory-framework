@@ -1006,4 +1006,5 @@ Each finding was checked against the source before it was answered.
 | Field | Value |
 |-------|-------|
 | **Asked** | 2026-12-03, by this design's third version, the style choice and the order with it |
-| **Approved** | Pending |
+| **Answer** | Q083, Q084 and Q085 of the 003 parent decision record. On 2026-12-03 at 06:03 the operator chose "Approve, Rust sheet (Recommended)", "010 cut 1 first (Recommended)" and "After 020.007 (Recommended)". So the style sheet is `src/style/sheet.rs`, the JSON walkthrough stays only as the rejected alternative, cut 1 builds after 019.003 and before the 020.009 build, and cut 2 builds after 020.007 |
+| **Approved** | Met |
