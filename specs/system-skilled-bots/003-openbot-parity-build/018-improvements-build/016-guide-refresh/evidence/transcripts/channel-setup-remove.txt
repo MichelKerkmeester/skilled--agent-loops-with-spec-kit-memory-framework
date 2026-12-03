@@ -1,0 +1,5 @@
+$ bots channel setup telegram --remove
+# ran: ttybots channel setup telegram --remove
+bots: nothing to remove for telegram
+bots: telegram removed
+exit=0

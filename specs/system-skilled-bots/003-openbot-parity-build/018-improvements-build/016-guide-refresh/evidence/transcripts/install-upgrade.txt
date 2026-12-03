@@ -1,0 +1,4 @@
+$ cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+# ran: ( cd "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Z3AsdOksOK/clone" && cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml )
+    Finished `release` profile [optimized] target(s) in 0.08s
+exit=0

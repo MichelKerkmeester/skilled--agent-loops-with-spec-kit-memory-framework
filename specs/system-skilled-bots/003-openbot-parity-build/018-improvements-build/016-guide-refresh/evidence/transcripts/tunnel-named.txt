@@ -1,0 +1,102 @@
+# setup: the WhatsApp listener and the quick tunnel a setup run leaves are built first, so the block below starts where that operator is
+# setup: the world gets a two-line cloudflared stub, never started for real, so setup finds the tool the way a host with it installed does
+# setup: printf '#!/bin/sh\necho "cloudflared: the world stub, which never dials out" >&2\n' > "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/fakebin/cloudflared"
+# setup: chmod 755 "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/fakebin/cloudflared"
+# setup: cat "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/fakebin/cloudflared"
+#!/bin/sh
+echo "cloudflared: the world stub, which never dials out" >&2
+# setup: the four values a WhatsApp setup stores are stored from a piped throwaway value, so no transcript holds one
+# setup: printf '%s\n' "$WHATSAPP_TOKEN" | pbots secret set whatsapp --store file
+bots: secret whatsapp stored (file)
+# setup: printf '%s\n' "$WHATSAPP_APP_SECRET" | pbots secret set whatsapp-app-secret --store file
+bots: secret whatsapp-app-secret stored (file)
+# setup: printf '%s\n' "$WHATSAPP_VERIFY_TOKEN" | pbots secret set whatsapp-verify-token --store file
+bots: secret whatsapp-verify-token stored (file)
+# setup: printf '%s\n' "$WHATSAPP_PHONE_NUMBER_ID" | pbots secret set whatsapp-phone-number-id --store file
+bots: secret whatsapp-phone-number-id stored (file)
+# setup: the channel config entry is written by the module that owns it, pointing at the secret name setup stores under
+# setup: _benv "/Users/michelkerkmeester/.local/bin/node" -e '(async()=>{const rt=process.argv[1];const {register}=require(require.resolve("tsx/esm/api",{paths:[rt]}));register();const {pathToFileURL}=require("node:url");const ch=await import(pathToFileURL(rt+"/lib/channel.ts").href);ch.writeChannelConfig(process.env.SKILLED_BOTS_STATE_ROOT,"local/bots-guide",{schemaVersion:1,channels:{whatsapp:{secret:"whatsapp",enabled:true}}});const read=ch.readChannelConfig(process.env.SKILLED_BOTS_STATE_ROOT,"local/bots-guide");console.log(JSON.stringify(read.value));})().catch((error)=>{console.error(error.message);process.exit(1)})' "/Users/michelkerkmeester/worktrees/public/640-openbot-018-016-guide-refresh/.skilled/skills/system-skilled-bots/runtime"
+{"schemaVersion":1,"channels":{"whatsapp":{"secret":"whatsapp","enabled":true}}}
+# setup: the roster holds the owner a setup run admits
+# setup: pbots channel roster add guide --role owner
+# setup: pbots channel roster list
+owner guide
+# setup: the listener job is installed and enabled, as setup's listen step leaves it
+# setup: pbots schedule install listen:whatsapp
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/acct/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.listen-whatsapp.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-guide.listen-whatsapp at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/acct/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.listen-whatsapp.plist
+bots: held disabled (first-install); nothing fires until: bots enable listen:whatsapp
+bots: next fire: UNKNOWN
+bots: check: ok
+# setup: pbots enable listen:whatsapp
+  enable	0	com.skilled.bots.local_2fbots-guide.listen-whatsapp
+  bootstrap	0	com.skilled.bots.local_2fbots-guide.listen-whatsapp
+  print	0	com.skilled.bots.local_2fbots-guide.listen-whatsapp
+bots: listen:whatsapp enabled
+# setup: bots channel listen whatsapp on 127.0.0.1:8787 & (the listener runs in the background and its pid is kept)
+# setup: the listener answered on 127.0.0.1:8787
+# setup: the quick tunnel job is installed and enabled by the installer's own install function, with the world's stub cloudflared and a quick tunnel, which is the state a quick setup leaves
+# setup: _benv "/Users/michelkerkmeester/.local/bin/node" -e '(async()=>{const rt=process.argv[1];const {register}=require(require.resolve("tsx/esm/api",{paths:[rt]}));register();const {pathToFileURL}=require("node:url");const cs=await import(pathToFileURL(rt+"/lib/channel-setup.ts").href);const jobs=cs.installerJobs({checkoutRoot:process.argv[2],skilledTree:process.argv[3],stateRoot:process.env.SKILLED_BOTS_STATE_ROOT,identity:"local/bots-guide",env:process.env});const installed=jobs.install("tunnel:whatsapp",{toolPath:process.argv[4],tunnel:{kind:"quick"}});if(!installed.ok)throw new Error(installed.reason+(installed.detail===undefined?"":": "+installed.detail));const enabled=jobs.enable("tunnel:whatsapp");if(!enabled.ok)throw new Error(enabled.reason+(enabled.detail===undefined?"":": "+enabled.detail));console.log("job labels: "+enabled.value.labels.join(", "))})().catch((error)=>{console.error(error.message);process.exit(1)})' "/Users/michelkerkmeester/worktrees/public/640-openbot-018-016-guide-refresh/.skilled/skills/system-skilled-bots/runtime" "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/checkout" "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/skilled" "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/fakebin/cloudflared"
+job labels: com.skilled.bots.local_2fbots-guide.tunnel-whatsapp
+$ bots channel setup whatsapp --tunnel named --hostname bots.example.com --check
+# ran: pbots channel setup whatsapp --tunnel named --hostname bots.example.com --check
+tool:cloudflared done
+secret:whatsapp done
+secret:whatsapp-app-secret done
+secret:whatsapp-verify-token done
+secret:whatsapp-phone-number-id done
+config done
+probe done
+roster done
+job:listen:whatsapp done
+job:tunnel:whatsapp done: quick tunnel
+handshake missing
+link missing
+exit=1
+$ bots schedule uninstall tunnel:whatsapp
+# ran: pbots schedule uninstall tunnel:whatsapp
+  bootout	0	com.skilled.bots.local_2fbots-guide.tunnel-whatsapp
+  delete	0	com.skilled.bots.local_2fbots-guide.tunnel-whatsapp
+bots: removed com.skilled.bots.local_2fbots-guide.tunnel-whatsapp
+bots: run folders and run records were left in place
+exit=0
+$ bots channel setup whatsapp --tunnel named --hostname bots.example.com --check
+# ran: pbots channel setup whatsapp --tunnel named --hostname bots.example.com --check
+tool:cloudflared done
+secret:whatsapp done
+secret:whatsapp-app-secret done
+secret:whatsapp-verify-token done
+secret:whatsapp-phone-number-id done
+config done
+probe done
+roster done
+job:listen:whatsapp done
+job:tunnel:whatsapp missing
+handshake missing
+link missing
+exit=1
+# setup: the last command runs through a pty, and every question is answered no
+$ bots channel setup whatsapp --tunnel named --hostname bots.example.com
+# ran: ttybots channel setup whatsapp --tunnel named --hostname bots.example.com
+1. Create a Meta developer account, a business portfolio and an app with the WhatsApp product, see https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+2. Copy the access token, the app secret and the phone number id. Setup asks for each with echo off.
+3. For a named tunnel run cloudflared tunnel login, cloudflared tunnel create skilled-bots and cloudflared tunnel route dns skilled-bots <hostname>, add an ingress rule that sends <hostname> to http://127.0.0.1:8787 in ~/.cloudflared/config.yml, then pass --hostname <hostname>. See https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/
+4. In the WhatsApp Configuration panel enter the callback URL and the verify token setup prints, then subscribe the messages field. See https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks
+5. When setup prints a link code, send the code to the business number from WhatsApp.
+  bots schedule install tunnel:whatsapp
+  bots enable tunnel:whatsapp
+Type yes to run them: no
+bots: setup-waiting: job:tunnel:whatsapp: setup-waiting
+exit=5
+# setup: the listener is stopped by the pid the script kept
+# setup: the listener's own lines
+# setup: cat "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.svOJShgyCx/listen.log"
+bots: whatsapp listening on 127.0.0.1:8787

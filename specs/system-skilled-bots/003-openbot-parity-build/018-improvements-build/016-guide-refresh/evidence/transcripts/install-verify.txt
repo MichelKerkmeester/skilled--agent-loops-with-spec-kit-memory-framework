@@ -1,0 +1,15 @@
+$ bots status
+# ran: cbots status
+index built 2026-12-02T17:15:15.232Z (/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Z3AsdOksOK/xdg/system-skilled-bots/index/status.sqlite)
+ok	example/bots-guide	digest	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.Z3AsdOksOK/clone	last 20261202T171510Z-6e81fe0f converged	delivery local-only:not-attempted	branch worktrees/640-openbot-018-016-guide-refresh	duration 0m
+exit=0
+$ bots activity
+# ran: cbots activity
+done	Done
+	digest	example/bots-guide	2026-12-02T17:15:10.923Z	actor michelkerkmeester	run 20261202T171510Z-6e81fe0f
+exit=0
+$ bots inbox
+# ran: cbots inbox
+bots: no open or expired needs-you items
+A bot that needs an answer appears here.
+exit=0

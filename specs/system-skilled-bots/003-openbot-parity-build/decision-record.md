@@ -108,6 +108,7 @@ _memory:
 | Q072 | The screens are captured both ways: emulation runs the real `bots-ui` binary in tmux on fixture data in a temporary state root and renders each frame to PNG, and a real Terminal window is shot as well. | The operator asked for screenshots "through computer use or emulation" and chose "Both" on 2026-12-02 over the recommended emulation alone. | Emulation via tmux alone | `020-terminal-ux-build/008-screen-captures/spec.md` D3 |
 | Q073 | The real-window part uses the `screencapture` fallback: one Terminal.app window attached to the same tmux session and shot by its window id, with keys sent through tmux. | Computer-use tools were not connected in the session. The operator chose "screencapture fallback (Recommended)" on 2026-12-02. | Computer use for the real-window part | `020-terminal-ux-build/008-screen-captures/spec.md` D3 and D9 |
 | Q074 | The 020.008 work runs in a numbered sk-git worktree cut from `system-skilled-bots`. | sk-git asks for the workspace before any branch work. The operator chose "A) Create a git worktree (Recommended)" on 2026-12-02. | Work on current branch | `020-terminal-ux-build/008-screen-captures`, built in worktree 638 |
+| Q081 | 019.003 builds twelve of the thirteen ranked rows: every row except PF-05. Building PF-07 and PF-09 also approves the change to 019.003's D3 they need. | The performance ranking passed its review with `Final verdict: PASS`. The operator ticked the rows on 2026-12-02 in four multi-select questions. Q075 to Q080 are held for decisions of 020.008 and 020.009 not yet recorded. | PF-05, left unticked | `019-performance-audit/002-synthesis/research/research.md` Operator approval |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1581,6 +1582,69 @@ A) Create a git worktree (Recommended) | B) Work on current branch
 Answer:
 ```text
 A) Create a git worktree (Recommended)
+```
+
+### Q081
+<!-- source: AskUserQuestion answer of 2026-12-02 on the performance rows 019.003 builds. 019.002 research.md carries it -->
+
+Question 1:
+```text
+Performance rows, part 1 of 4. The ranking of the performance audit passed its Fable review. Which of these four top rows should 019.003 build? PF-01 and PF-02 are small changes, PF-03 and PF-05 are medium. Nothing ticked means none of them.
+```
+
+Options 1:
+```text
+PF-01 screen exits (Recommended) | PF-02 cap test suite (Recommended) | PF-03 load less (Recommended) | PF-05 ship plain JavaScript
+```
+
+Answer 1:
+```text
+PF-01 screen exits (Recommended), PF-02 cap test suite (Recommended), PF-03 load less (Recommended)
+```
+
+Question 2:
+```text
+Performance rows, part 2 of 4. Which of these three High value, medium cost rows should 019.003 build?
+```
+
+Options 2:
+```text
+PF-11 split test file (Recommended) | PF-04 lighter listeners (Recommended) | PF-06 fewer screen reads (Recommended)
+```
+
+Answer 2:
+```text
+PF-11 split test file (Recommended), PF-04 lighter listeners (Recommended), PF-06 fewer screen reads (Recommended)
+```
+
+Question 3:
+```text
+Performance rows, part 3 of 4. Which of these three Low value, small rows should 019.003 build? I recommend leaving all three out, because each gain is tiny.
+```
+
+Options 3:
+```text
+PF-12 one screen timer | PF-15 test sleeps | PF-13 slower poll
+```
+
+Answer 3:
+```text
+PF-12 one screen timer, PF-15 test sleeps, PF-13 slower poll
+```
+
+Question 4:
+```text
+Performance rows, part 4 of 4. Which of these three Low value, medium cost rows should 019.003 build? I recommend none. PF-07 and PF-09 have no case in the baseline, so ticking either also approves a small change to 019.003's rule D3 first.
+```
+
+Options 4:
+```text
+PF-08 early drain exit | PF-07 bound status read | PF-09 read vault once
+```
+
+Answer 4:
+```text
+PF-08 early drain exit, PF-07 bound status read, PF-09 read vault once
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->

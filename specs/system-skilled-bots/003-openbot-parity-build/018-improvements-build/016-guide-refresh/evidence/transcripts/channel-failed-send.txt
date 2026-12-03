@@ -1,0 +1,20 @@
+# setup: printf 'pb-signal-token-7f3a\n' | pbots secret set signal --store file
+bots: secret signal stored (file)
+# setup: pbots channel roster add "$(id -un)" --role owner
+# setup: pbots channel link signal
+bots: signal link code 752793, valid for 5 minutes
+# setup: printf '{"schemaVersion": 1, "links": {"signal:+15550001": {"channel": "signal", "chatId": "+15550001", "senderId": "+15550001", "actor": "%s", "linkedAt": "%s"}}, "codes": {}, "lockouts": {}}\n' "$(id -un)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$W"/state/*/channels/links.json
+# setup: a stand-in signal daemon accepts the send and drops the socket, so the transport cannot tell whether the message landed
+$ bots channel send signal +15550001 "The release notes are done."
+# ran: pbots channel send signal +15550001 "The release notes are done."
+bots: channel signal: send-94d46f2e24d9222bd29a2162ef6abeed is unknown: the send may have landed, so it is not retried
+bots: channel signal: send-94d46f2e24d9222bd29a2162ef6abeed unknown
+exit=1
+$ bots channel drain
+# ran: pbots channel drain
+exit=0
+$ bots channel list
+# ran: pbots channel list
+signal enabled secret signal linked 1 queued 0
+listener signal down
+exit=0

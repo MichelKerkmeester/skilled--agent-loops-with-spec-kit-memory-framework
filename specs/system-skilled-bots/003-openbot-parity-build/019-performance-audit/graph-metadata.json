@@ -39,13 +39,15 @@
       "binding"
     ],
     "importance_tier": "important",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "goal.md",
+      "001-measure-and-audit/scratch/baseline.md",
       "001-measure-and-audit/goal.md",
       "002-synthesis/goal.md",
-      "003-improvements-build/goal.md"
+      "003-improvements-build/goal.md",
+      "002-synthesis/decision-record.md"
     ],
     "entities": [
       {
@@ -58,6 +60,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "baseline.md",
+        "kind": "doc",
+        "path": "001-measure-and-audit/scratch/baseline.md",
         "source": "derived"
       },
       {
@@ -135,17 +143,17 @@
     ],
     "causal_summary": "No phase has measured how much memory and CPU skilled bots spends",
     "created_at": "2026-12-01T13:38:55Z",
-    "last_save_at": "2026-12-01T16:34:09.176Z",
+    "last_save_at": "2026-12-02T17:58:31.509Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:71e0a2b82f91f22a2a0ff31478df8cc0de0e2208cf6d360c0ebbf801cff30d44",
+    "source_fingerprint": "sha256:c445d5abdf74c15c0b43b9f4bf4bcf14730a05d9c6d1ed25c0b26c46364db973",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "41612a92f3a77def056eb7cafa1afa6fa425f9e194cfc009f4de143257512a39"
+      "spec.md": "d57af0b84f503e8a2e79c8373d4a755877c6a46ade079953fb4ba5a08c1a48df"
     },
     "last_active_at": null
   }

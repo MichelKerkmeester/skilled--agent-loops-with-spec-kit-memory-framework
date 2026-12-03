@@ -1,0 +1,71 @@
+# setup: mkdir -p bots/triage
+# setup: cat > bots/triage/BOT.md <<'BOT'
+---
+id: triage
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Sort the open issues into notes/sorted.md.
+BOT
+# setup: mkdir -p bots/review
+# setup: cat > bots/review/BOT.md <<'BOT'
+---
+id: review
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Review the issues in notes/sorted.md and write notes/review.md.
+BOT
+# setup: cat > bots/review-chain.workflow.yaml <<'YAML'
+what: sort the open issues, then review them
+steps:
+  - id: sort
+    bot: triage
+  - id: check
+    bot: review
+    needs: [sort]
+YAML
+# setup: cat bots/review-chain.workflow.yaml
+what: sort the open issues, then review them
+steps:
+  - id: sort
+    bot: triage
+  - id: check
+    bot: review
+    needs: [sort]
+# setup: the file is approved first, because the drain follows a chain only while its sha256 matches the approved one
+# setup: pbots workflow approve review-chain
+bots: approved workflow review-chain sha256:88a046470e808df53637752f7ebb4ad5bbbe4fca04ea8c9cd213ad346980a559
+# setup: each bot is run once first, because a queued run uses only an approved definition
+# setup: pbots run triage
+[executor-audit] child stdout 10 bytes, not echoed
+bots: triage run 20261202T171512Z-5d6c0a22 completed
+# setup: pbots run review
+[executor-audit] child stdout 10 bytes, not echoed
+bots: review run 20261202T171513Z-42c39eee completed
+$ bots enqueue triage --source ci --event-id chain-1
+# ran: pbots enqueue triage --source ci --event-id chain-1
+bots: enqueued rq-62b8c65ce9f07299bbab3616c4ba735e
+exit=0
+$ bots drain
+# ran: pbots drain
+[executor-audit] child stdout 10 bytes, not echoed
+rq-62b8c65ce9f07299bbab3616c4ba735e ran
+bots: 1 request(s) remain in the watched folder for the next pass
+exit=1
+$ bots drain
+# ran: pbots drain
+[executor-audit] child stdout 10 bytes, not echoed
+rq-8785e11440f04e242e038aac7f9ee674 ran
+exit=0
+$ bots runs
+# ran: pbots runs
+2026-12-02T17:15:15.575Z	local/bots-guide	review	20261202T171515Z-861aea0c	converged	duration 0m	cost -
+2026-12-02T17:15:14.836Z	local/bots-guide	triage	20261202T171514Z-1be7e814	converged	duration 0m	cost -
+2026-12-02T17:15:13.868Z	local/bots-guide	review	20261202T171513Z-42c39eee	converged	duration 0m	cost -
+2026-12-02T17:15:12.914Z	local/bots-guide	triage	20261202T171512Z-5d6c0a22	converged	duration 0m	cost -
+exit=0

@@ -1,6 +1,6 @@
 ---
 title: "Feature Specification: Phase 19.2: synthesis"
-description: "A re-measure of every baseline case on the head 003 builds from, one ranking of child 001's PF rows by value and cost on the re-measured numbers by a Fable 5.2 high agent, a peer review by a fresh Opus high agent with at most one revision pass, then the operator's approval of the rows 003 builds. Nothing in the product changes."
+description: "A re-measure of every baseline case on the head 003 builds from, one ranking of child 001's PF rows by value and cost on the re-measured numbers by an Opus 5.5 medium agent, a peer review by a fresh Fable 5.2 medium agent with at most one revision pass, then the operator's approval of the rows 003 builds. Nothing in the product changes."
 trigger_phrases:
   - "performance synthesis"
   - "phase 19 synthesis"
@@ -21,7 +21,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | Complete |
 | **Created** | 2026-12-01 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -44,8 +44,8 @@ This is **Phase 19.2** of the OpenBot parity build: the second child of phase 19
 **Dependencies**:
 - `001-measure-and-audit` has closed: its merged registry reads 13 iterations and its Fable lineage 1, and its acceptance file holds no `Unmet` row.
 - The head holds 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up before the re-measure runs.
-- The top orchestrator's session can dispatch a Claude agent with `model: fable` and `effort: high`.
-- The user-level agent `~/.claude/agents/opus-high.md` exists, on model `claude-opus-5-5` at effort `high`.
+- The top orchestrator's session can dispatch a Claude agent with `subagent_type: opus-medium` and `effort: medium` for the synthesis.
+- The top orchestrator's session can dispatch a Claude agent with `model: fable` and `effort: medium` for the review.
 - The suite lock, which every full suite and soak case runs through.
 
 **Deliverables**:
@@ -87,9 +87,9 @@ No re-measure or synthesis exists yet, and 001's baseline does not exist on this
 ### In Scope
 - Confirm that `001-measure-and-audit` has closed and that the head holds every 018 code unit this phase builds from, before anything is dispatched.
 - Re-measure every case id in 001's `scratch/baseline.md` at three runs, one case at a time: `node specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs --case <id> --runs 3 --out specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/scratch`, then `--report --out specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/002-synthesis/scratch --name remeasure`.
-- Dispatch the synthesis as a Claude agent with `model: fable` and `effort: high`. It reads 001's `research/research.md`, `research/findings-registry.json` and `scratch/baseline.md` plus this folder's `scratch/remeasure.md`, and writes only `research/research.md`.
-- Dispatch a fresh `opus-high` agent with no prior context to review the synthesis. It reads the synthesis and 001's `research.md`, then checks that every row keeps its `PF-nn` id from 001, that the ranking follows Value against Cost on the re-measured numbers, that every Evidence cell names `remeasure.md` with its case id and median, that a sample of citations resolve and that no row reopens D1 to D6 or lets a bot drive another bot. It is read-only on every file except its own record `research/peer-review.md`.
-- On `Verdict: REVISE` only, run one revision pass by a Fable high agent that answers each `PR-` finding in a `## Revision` section of `research/research.md`, then one re-check by a fresh `opus-high` agent that appends the re-check and final verdict lines. No second revision runs without the operator.
+- Dispatch the synthesis as a Claude agent with `subagent_type: opus-medium` and `effort: medium`, an Opus 5.5 agent that the Dispatches table names `opus-medium`. It reads 001's `research/research.md`, `research/findings-registry.json` and `scratch/baseline.md` plus this folder's `scratch/remeasure.md`, and writes only `research/research.md`.
+- Dispatch a fresh Fable 5.2 medium agent with no prior context to review the synthesis, a Claude agent with `model: fable` and `effort: medium` that the Dispatches table names `fable-medium`. It reads the synthesis and 001's `research.md`, then checks that every row keeps its `PF-nn` id from 001, that the ranking follows Value against Cost on the re-measured numbers, that every Evidence cell names `remeasure.md` with its case id and median, that a sample of citations resolve and that no row reopens D1 to D6 or lets a bot drive another bot. It is read-only on every file except its own record `research/peer-review.md`.
+- On `Verdict: REVISE` only, run one revision pass by an Opus 5.5 medium agent that answers each `PR-` finding in a `## Revision` section of `research/research.md`, then one re-check by a fresh Fable 5.2 medium agent that appends the re-check and final verdict lines. No second revision runs without the operator.
 - Ask the operator through AskUserQuestion which `PF-` rows 003 builds, and record the answer verbatim as the next free Q id in `../../decision-record.md` and as the two `## Operator approval` lines in `research/research.md`.
 - Record one Dispatches row per dispatch in `implementation-summary.md`, with the model and effort exactly as passed.
 
@@ -105,9 +105,10 @@ No re-measure or synthesis exists yet, and 001's baseline does not exist on this
 | File Path | Change Type | Description |
 |-----------|-------------|-------------|
 | `scratch/remeasure.jsonl` and `scratch/remeasure.md` | Create | The re-measure, one JSON line per run and one report row per case and metric |
-| `research/research.md` | Create | The synthesis by the Fable high agent, with the one ranked table and the `## Operator approval` lines |
-| `research/peer-review.md` | Create | The reviewer's findings table and its verdict lines, written by the `opus-high` agent |
+| `research/research.md` | Create | The synthesis by the Opus 5.5 medium agent, with the one ranked table and the `## Operator approval` lines |
+| `research/peer-review.md` | Create | The reviewer's findings table and its verdict lines, written by the Fable 5.2 medium agent |
 | `../../decision-record.md` | Modify | One Q row and its appendix for the operator's approval, written by the top orchestrator |
+| `decision-record.md` | Create | ADR-001, the reviewer amendment of Q066, and ADR-002, the writer amendment |
 | `implementation-summary.md` | Modify | The `### Dispatches` table and the close |
 | `tasks.md` and `acceptance-criteria.md` | Modify | Task ticks and `Met` rows with evidence at the close |
 <!-- /ANCHOR:scope -->
@@ -126,7 +127,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-001 | `001-measure-and-audit` has closed: its merged registry reads 13 and its Fable lineage 1, and its acceptance file holds no `Unmet` row. |
 | REQ-002 | The re-measure runs on a head that holds 018.012, 018.013, 018.014, 018.019 and the 018.009 follow-up. |
 | REQ-003 | `scratch/remeasure.md` holds every case id of 001's baseline, each at three runs or more. |
-| REQ-004 | The synthesis is a Claude agent with `model: fable` and `effort: high`, the review a fresh `opus-high` agent, and `implementation-summary.md` holds one Dispatches row per dispatch. |
+| REQ-004 | The synthesis is a Claude agent with `subagent_type: opus-medium` and `effort: medium`, the review a fresh Claude agent with `model: fable` and `effort: medium`, and `implementation-summary.md` holds one Dispatches row per dispatch. |
 | REQ-005 | `R/research.md` holds one table under the header row `\| ID \| Opportunity \| Area \| Value \| Cost \| Evidence \| Plan seed \|`, each id a `PF-nn` kept from 001, every row filled. |
 | REQ-006 | Every row has its Area, Value and Cost in range and its Evidence cell names `remeasure.md`: `rg -c 'remeasure\.md' R/research.md` prints the table's row count. |
 | REQ-007 | `R/peer-review.md` ends `Final verdict: PASS` after at most one revision pass and one re-check. |
@@ -218,8 +219,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 <!-- ANCHOR:questions -->
 ## 10. OPEN QUESTIONS
 
-- None block the plan. Which rows 003 builds is the operator's answer at the close.
-- The Dispatches table records the model and effort exactly as passed, `fable` at `high` for the synthesis and `opus` at `high` for the review.
+- None. The operator's answer on which rows 003 builds is Q081 in `../../decision-record.md`.
+- The Dispatches table records the model and effort exactly as passed, `opus` at `medium` for the synthesis and `fable` at `medium` for the review.
 <!-- /ANCHOR:questions -->
 
 ---

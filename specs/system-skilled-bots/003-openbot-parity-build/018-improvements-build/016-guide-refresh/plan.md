@@ -6,7 +6,7 @@ trigger_phrases:
 importance_tier: "normal"
 contextType: "general"
 packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh"
-last_updated_by: "018-plan-writer"
+last_updated_by: "018-016-orchestrator"
 ---
 <!-- SPECKIT_TEMPLATE_SOURCE: plan-core | v2.4 -->
 # Implementation Plan: Phase 16: guide-refresh
@@ -37,19 +37,19 @@ Both guides describe what 018 built. The install guide keeps its ten H2 sections
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] Every unit in "Depends on" has merged into `system-skilled-bots`
-- [ ] The Measured Behavior checks in spec.md have been re-run on the merged code and still show the gap
-- [ ] `Base: <sha>` is written in implementation-summary.md
+- [x] Every unit in "Depends on" has merged into `system-skilled-bots`
+- [x] The Measured Behavior checks in spec.md have been re-run on the merged code and still show the gap
+- [x] `Base: <sha>` is written in implementation-summary.md
 
 ### Definition of Done
-- [ ] Both guides pass their class, the install guide passes the contract test, and the section counts stay at ten and twelve
-- [ ] Neither guide holds a hard voice blocker, and the voice evidence records two publish rows
-- [ ] Every built surface is named in a guide
-- [ ] Every `bash` block has a row in the example runs, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript
-- [ ] The Fable medium pass records zero wrong claims for each guide
-- [ ] Every inventory verdict matches its results row
-- [ ] Strict validation passes and no acceptance row reads `Unmet`
-- [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
+- [x] Both guides pass their class, the install guide passes the contract test, and the section counts stay at ten and twelve
+- [x] Neither guide holds a hard voice blocker, and the voice evidence records two publish rows
+- [x] Every built surface is named in a guide
+- [x] Every `bash` block has a row in the example runs, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript
+- [x] The Fable medium pass records zero wrong claims for each guide
+- [x] Every inventory verdict matches its results row
+- [x] Strict validation passes and no acceptance row reads `Unmet`
+- [x] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
 ---
@@ -126,7 +126,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | REQ-003 | Guides | `$SK/USER-GUIDE.md` | `validate_document.py --type readme` exits 0, and the H2 count prints `12` | `python3`, `rg` |
 | REQ-004 | Guides | `$SK/INSTALL-GUIDE.md`, `$SK/USER-GUIDE.md` and `$F/evidence/voice.md` | `hvr_scan.py` exits 0, and the publish count prints `2` | `python3`, `rg` |
 | REQ-005 | Guides | Both guides | The eight-surface loop prints nothing | `bash`, `rg` |
-| REQ-006 | Guides | Both guides and the merged code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'` added to its code list, prints a third number of `0` | `bash`, `rg` |
+| REQ-006 | Guides | Both guides and the merged code | 017's V-005 command, with `S+'scripts/setup-bootstrap.cjs'`, `S+'scripts/recipe-instantiate.cjs'` and `.skilled/commands/bots/create.md` added to its code list, prints a third number of `0` | `bash`, `rg` |
 | REQ-007 | Guides | `$F/evidence/example-runs.md` | 017's V-007 command with `E` set to this folder's `evidence/` prints `0 true true` | `node` |
 | REQ-008 | Guides | `$F/evidence/claim-review.md` | The two Fable medium rows print `2` | `rg` |
 | REQ-009 | WF-20 | `$F/evidence/transcripts/tunnel-up.txt` and `tunnel-down.txt` | Each prints its one `exit=` line, and the user guide names `/healthz` | `rg` |

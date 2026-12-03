@@ -1,0 +1,33 @@
+# setup: the operator sets gitHookTrigger in bots/config.json, as the paragraph above the block says
+# setup: cat > bots/config.json <<JSON
+{"identity": "local/bots-guide", "stateRoot": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jawcU784RP/state", "gitHookTrigger": true}
+JSON
+# setup: cat bots/config.json
+{"identity": "local/bots-guide", "stateRoot": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.jawcU784RP/state", "gitHookTrigger": true}
+# setup: mkdir -p bots/triage
+# setup: cat > bots/triage/BOT.md <<'BOT'
+---
+id: triage
+trigger: {kind: git-hook}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Read the event in the prompt and write a one-line triage note.
+BOT
+# setup: the commit the block reads its sha from
+# setup: gitc add -A && gitc commit -q --no-verify --allow-empty -m 'git-hook trigger'
+$ bots run triage
+# ran: pbots run triage
+[executor-audit] child stdout 10 bytes, not echoed
+bots: triage run 20261202T171459Z-d2692afb completed
+exit=0
+$ bots enqueue --git-commit "$(git rev-parse HEAD)"
+# ran: pbots enqueue --git-commit "$(git rev-parse HEAD)"
+bots: triage enqueued rq-584dcc77d42f64b4c8d73775063a9acd
+exit=0
+$ bots drain
+# ran: pbots drain
+[executor-audit] child stdout 10 bytes, not echoed
+rq-584dcc77d42f64b4c8d73775063a9acd ran
+exit=0

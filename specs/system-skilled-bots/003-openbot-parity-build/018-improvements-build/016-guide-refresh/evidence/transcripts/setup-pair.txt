@@ -1,0 +1,29 @@
+$ bots setup --check
+# ran: pbots setup --check
+state missing
+config missing
+bot missing
+checker missing: no bot to check
+job:drain missing
+commit-trigger skipped: no bot has a git-hook trigger
+tool:cargo skipped: no crate to build in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RXT5SrPMDb/skilled
+screen unavailable: no .skilled/crates/bots-tui in /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RXT5SrPMDb/skilled
+channel:telegram missing
+channel:slack missing
+channel:signal missing
+channel:whatsapp missing
+exit=1
+# setup: the run is driven through a pty, and every question is answered no
+$ bots setup
+# ran: ttybots setup
+bots: bots/config.json will read:
+{
+  "identity": "local/bots-guide",
+  "stateRoot": "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.RXT5SrPMDb/state",
+  "defaultIsolation": "worktree",
+  "skilledTree": "/Users/michelkerkmeester/worktrees/public/640-openbot-018-016-guide-refresh"
+}
+  write bots/config.json
+Type yes to run them: no
+bots: setup-waiting: config: setup-waiting
+exit=5

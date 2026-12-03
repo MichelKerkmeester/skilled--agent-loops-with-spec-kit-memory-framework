@@ -1,0 +1,23 @@
+$ bots schedule install drain
+# ran: sbots schedule install drain
+  render	0
+  lint	0
+  disable	0	first-install
+  bootout	-	not loaded; nothing to boot out
+  move	0	/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ER3nuNDEx4/acct/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.drain.plist
+  bootstrap	5	held (first-install): Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+  print	1	not loaded: held disabled
+  read-back	0
+bots: installed com.skilled.bots.local_2fbots-guide.drain at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.ER3nuNDEx4/acct/Library/LaunchAgents/com.skilled.bots.local_2fbots-guide.drain.plist
+bots: held disabled (first-install); nothing fires until: bots enable drain
+bots: next fire: UNKNOWN
+bots: check: ok
+exit=0
+$ bots enable drain
+# ran: sbots enable drain
+  enable	0	com.skilled.bots.local_2fbots-guide.drain
+  bootstrap	0	com.skilled.bots.local_2fbots-guide.drain
+  print	0	com.skilled.bots.local_2fbots-guide.drain
+bots: drain enabled
+exit=0

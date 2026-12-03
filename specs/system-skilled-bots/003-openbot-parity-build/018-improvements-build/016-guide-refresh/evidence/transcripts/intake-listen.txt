@@ -1,0 +1,114 @@
+# setup: the world gets a bot whose event start takes a ClickUp status change
+# setup: mkdir -p bots/review-bot
+# setup: cat > bots/review-bot/BOT.md <<'BOT'
+---
+id: review-bot
+trigger: {kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}
+runtime: {kind: cli-codex}
+budget: {maxIterations: 2, timeoutSeconds: 60}
+isolation: shared
+delivery: local-only
+version: 1.0.0.0
+---
+Review the task the event names and write nothing outside reviews/.
+BOT
+# setup: cat bots/review-bot/BOT.md
+---
+id: review-bot
+trigger: {kind: event, source: clickup, events: [taskStatusUpdated], field: {path: history_items.0.after.status, equals: "code review"}}
+runtime: {kind: cli-codex}
+budget: {maxIterations: 2, timeoutSeconds: 60}
+isolation: shared
+delivery: local-only
+version: 1.0.0.0
+---
+Review the task the event names and write nothing outside reviews/.
+# setup: the bot is enabled first, because a queued run uses only an approved definition
+# setup: pbots enable review-bot
+bots: warning: no installed schedule found for review-bot; only the run-layer switch applies. If a schedule should exist, check bots/config.json stateRoot and XDG_STATE_HOME
+bots: review-bot no longer disabled
+# setup: the world gets the ClickUp body the post sends
+# setup: cat > clickup-task-status.json <<'JSON'
+{
+  "event": "taskStatusUpdated",
+  "history_items": [
+    {
+      "id": "2800763136717140857",
+      "type": 1,
+      "date": "1642734631523",
+      "field": "status",
+      "before": {
+        "status": "in progress",
+        "type": "custom"
+      },
+      "after": {
+        "status": "code review",
+        "type": "custom"
+      }
+    }
+  ],
+  "task_id": "1vj37mc",
+  "webhook_id": "7fa3ec74-69a8-4530-a251-8a13730bd204"
+}
+JSON
+# setup: cat clickup-task-status.json
+{
+  "event": "taskStatusUpdated",
+  "history_items": [
+    {
+      "id": "2800763136717140857",
+      "type": 1,
+      "date": "1642734631523",
+      "field": "status",
+      "before": {
+        "status": "in progress",
+        "type": "custom"
+      },
+      "after": {
+        "status": "code review",
+        "type": "custom"
+      }
+    }
+  ],
+  "task_id": "1vj37mc",
+  "webhook_id": "7fa3ec74-69a8-4530-a251-8a13730bd204"
+}
+$ bots secret set clickup-webhook --store file
+# ran: printf '%s\n' "$WEBHOOK_SECRET" | pbots secret set clickup-webhook --store file
+bots: secret clickup-webhook stored (file)
+exit=0
+# setup: bots intake listen clickup --port 65263 & (the listener runs in the background and its pid is kept)
+# setup: the script waits for the listener to answer before the first post
+$ curl -sS -w '%{http_code}\n' -X POST "http://127.0.0.1:65263/" -H "x-signature: $SIGNATURE" --data-binary @clickup-task-status.json
+# ran: curl -sS -w '%{http_code}\n' -X POST "http://127.0.0.1:65263/" -H "x-signature: c1809fddb1b55b0de820febbc860bb06ff60de6703d7aae652951819f79f2ab2" --data-binary @clickup-task-status.json
+{"ok":true,"provider":"clickup","event":"taskStatusUpdated","bots":[{"botId":"review-bot","outcome":"enqueued","requestId":"rq-056b385c6a03953d571e3565a2bfc254"}]}
+200
+exit=0
+$ curl -sS -w '%{http_code}\n' -X POST "http://127.0.0.1:65263/" -H "x-signature: 0000000000000000000000000000000000000000000000000000000000000000" --data-binary @clickup-task-status.json
+# ran: curl -sS -w '%{http_code}\n' -X POST "http://127.0.0.1:65263/" -H "x-signature: 0000000000000000000000000000000000000000000000000000000000000000" --data-binary @clickup-task-status.json
+{"ok":false,"reason":"intake-signature-invalid"}
+401
+exit=0
+$ curl -sS -w '%{http_code}\n' "http://127.0.0.1:65263/healthz"
+# ran: curl -sS -w '%{http_code}\n' "http://127.0.0.1:65263/healthz"
+{"ok":true}
+200
+exit=0
+$ bots inbox
+# ran: pbots inbox
+bots: no open or expired needs-you items
+A bot that needs an answer appears here.
+exit=0
+# setup: the queue holds the one request the listener enqueued
+# setup: ls -1 "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.cZh4SYuAZl/state"/*/requests/inbox
+rq-056b385c6a03953d571e3565a2bfc254.json
+# setup: the listener is stopped by the pid the script kept
+# setup: the listener's own lines, one per answer
+# setup: cat "/private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.cZh4SYuAZl/listen.log"
+intake: listening on 127.0.0.1:65263 for clickup
+bots: intake clickup listening on 127.0.0.1:65263
+intake: clickup GET /healthz 200 healthz
+intake: clickup POST / 200 taskStatusUpdated enqueued=1 duplicate=0 paused=0 disabled=0
+intake: clickup POST / 401 intake-signature-invalid
+intake: clickup GET /healthz 200 healthz
+intake: clickup GET /healthz 200 healthz

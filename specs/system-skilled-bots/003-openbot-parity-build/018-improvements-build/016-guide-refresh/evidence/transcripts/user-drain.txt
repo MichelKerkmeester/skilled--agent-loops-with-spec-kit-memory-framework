@@ -1,0 +1,5 @@
+$ bots drain
+# ran: pbots drain
+[executor-audit] child stdout 38 bytes, not echoed
+rq-9a840c4b77f4bda7a8211358b55b537c ran
+exit=0

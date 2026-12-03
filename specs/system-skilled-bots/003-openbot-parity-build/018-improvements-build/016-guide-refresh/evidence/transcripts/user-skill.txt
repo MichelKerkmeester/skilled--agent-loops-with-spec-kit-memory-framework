@@ -1,0 +1,27 @@
+# setup: mkdir -p bots/digest
+# setup: cat > bots/digest/BOT.md <<'BOT'
+---
+id: digest
+trigger: {kind: manual}
+runtime: {kind: cli-codex}
+isolation: shared
+delivery: local-only
+---
+Summarize the commits merged since the last run.
+BOT
+# setup: pbots run digest
+[executor-audit] child stdout 10 bytes, not echoed
+bots: digest run 20261202T172547Z-7fc57027 completed
+$ bots skill propose <run-id>
+# ran: pbots skill propose 20261202T172547Z-7fc57027
+bots: proposal for skill digest written at proposals/20261202T172547Z-7fc57027
+exit=0
+$ bots answer <item-id> confirm
+# ran: pbots answer 20261202T172547Z-7fc57027 confirm
+bots: item 20261202T172547Z-7fc57027 answered; skill-proposal review recorded
+bots: skill digest installed at /private/var/folders/3c/zfqcqsts0kn19cgblj82gqhm0000gn/T/tmp.A8wsteYx1a/skilled/.skilled/skills/digest/SKILL.md
+exit=0
+# setup: ls -1 "$W/skilled/.skilled/skills"
+digest
+# setup: ls -1 "$W/skilled/.skilled/skills/digest"
+SKILL.md

@@ -8,17 +8,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh"
-    last_updated_at: "2026-11-29T18:41:11Z"
-    last_updated_by: "018-plan-writer"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    last_updated_at: "2026-12-02T20:30:00Z"
+    last_updated_by: "018-016-orchestrator"
+    recent_action: "Marked every criterion Met with the evidence observed at the close"
+    next_safe_action: "Merge the unit"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "scaffold-016-guide-refresh"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -38,7 +38,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/018-improvements-build/016-guide-refresh`
 **Level:** 2
-**Status:** Draft
+**Status:** Complete
 **Date:** 2026-11-29
 <!-- /ANCHOR:metadata -->
 
@@ -64,21 +64,21 @@ A Verification cell holds no shell pipe and no alternation group. Inside a table
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given the earlier children, When their acceptance files are read, Then every one is closed. | V-001 below prints `0` | Unmet | - |
-| AC-002 | REQ-002 | Given the install guide, When its class and the contract test are checked, Then both pass. | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, and `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` (a regression gate: it passes today and must still pass after the refresh) | Unmet | - |
-| AC-003 | REQ-003 | Given the user guide, When its class is checked, Then it passes and the guide keeps twelve sections. | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12` (a regression gate: it passes today and must still pass after the refresh) | Unmet | - |
-| AC-004 | REQ-004 | Given both guides, When the voice scan runs, Then neither holds a hard voice blocker. | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2` | Unmet | - |
-| AC-005 | REQ-005 | Given the built surfaces, When both guides are searched, Then every one is named. | V-005 below prints nothing | Unmet | - |
-| AC-006 | REQ-006 | Given every refusal name and flag in the guides, When each is looked up in the code, Then each exists there. | V-006 below prints a third number of `0` | Unmet | - |
-| AC-007 | REQ-007 | Given every `bash` block in both guides, When the example runs table is read, Then each block has a row, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript. | V-007 below prints `0 true true` | Unmet | - |
-| AC-008 | REQ-008 | Given both guides, When a Fable medium pass reads every claim, Then it records zero wrong claims. | `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2` | Unmet | - |
-| AC-009 | REQ-009 | Given the tunnel precheck, When it runs against an intake that answers and against one that does not, Then it exits 0 in the first case and 1 in the second. | `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1` | Unmet | - |
-| AC-010 | REQ-010 | Given the user guide, When its recipes are counted and the example runs are checked, Then there are seven recipes and no launchd job is left behind. | `rg -c '^### Recipe [1-7]: ' $SK/USER-GUIDE.md` prints `7`, and V-010 below prints `clean` and no `loaded` or `file` line | Unmet | - |
-| AC-011 | REQ-011 | Given the scenario inventory, When each verdict is compared with its results row, Then every one matches. | V-011 below prints `0` | Unmet | - |
-| AC-012 | REQ-012 | Given the architecture map, When it is checked against the merged code, Then no connection is marked planned, a `Waived` row shows no connection and every module and top-level verb is named. | `rg -c '\[planned:' $SK/ARCHITECTURE.md` prints nothing, the module and verb checks of child 017 (its V-005 and V-006) print nothing, and `rg -c '^\| ARCHITECTURE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `1` | Unmet | - |
-| AC-013 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-001 | REQ-001 | Given the earlier children, When their acceptance files are read, Then every one is closed. | V-001 below prints `0` Observed at the close: prints `0`. | Met | - |
+| AC-002 | REQ-002 | Given the install guide, When its class and the contract test are checked, Then both pass. | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/INSTALL-GUIDE.md --type install_guide` exits 0 and prints `Total issues: 0`, `node --test .skilled/skills/sk-doc/scripts/tests/install-guide-contract.test.cjs` exits 0, and `rg -c '^## [0-9]\. ' $SK/INSTALL-GUIDE.md` prints `10` (a regression gate: it passes today and must still pass after the refresh) Observed at the close: exit 0 with `Total issues: 0`, 4 tests pass and 0 fail, and `10`. | Met | - |
+| AC-003 | REQ-003 | Given the user guide, When its class is checked, Then it passes and the guide keeps twelve sections. | `python3 .skilled/skills/sk-doc/scripts/validate_document.py $SK/USER-GUIDE.md --type readme` exits 0, and `rg -c '^## [0-9]+\. ' $SK/USER-GUIDE.md` prints `12` (a regression gate: it passes today and must still pass after the refresh) Observed at the close: exit 0 with `Total issues: 0`, and `12`. | Met | - |
+| AC-004 | REQ-004 | Given both guides, When the voice scan runs, Then neither holds a hard voice blocker. | `python3 .skilled/skills/sk-doc/sk-create-with-human-voice/scripts/hvr_scan.py $SK/INSTALL-GUIDE.md $SK/USER-GUIDE.md` exits 0, and `rg -c '\| publish \|$' $F/evidence/voice.md` prints `2` Observed at the close: exit 0 with 0 hard blockers in each guide, and `2`, `evidence/voice.md`. | Met | - |
+| AC-005 | REQ-005 | Given the built surfaces, When both guides are searched, Then every one is named. | V-005 below prints nothing Observed at the close: prints nothing. | Met | - |
+| AC-006 | REQ-006 | Given every refusal name and flag in the guides, When each is looked up in the code, Then each exists there. | V-006 below prints a third number of `0` Observed at the close: prints `76 46 0`. | Met | - |
+| AC-007 | REQ-007 | Given every `bash` block in both guides, When the example runs table is read, Then each block has a row, and each row outside MESSAGING CLIENTS reads `ran` with an exit code and a transcript. | V-007 below prints `0 true true` Observed at the close: prints `0 true true`, over 16 install blocks and 52 user blocks, `evidence/example-runs.md`. | Met | - |
+| AC-008 | REQ-008 | Given both guides, When a Fable medium pass reads every claim, Then it records zero wrong claims. | `rg -c -e '^\| INSTALL-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' -e '^\| USER-GUIDE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `2` Observed at the close: prints `2`, `evidence/claim-review.md`. | Met | - |
+| AC-009 | REQ-009 | Given the tunnel precheck, When it runs against an intake that answers and against one that does not, Then it exits 0 in the first case and 1 in the second. | `rg -c '^exit=0$' $F/evidence/transcripts/tunnel-up.txt` and `rg -c '^exit=1$' $F/evidence/transcripts/tunnel-down.txt` each print `1`, and `rg -c -F '/healthz' $SK/USER-GUIDE.md` prints at least `1` Observed at the close: each prints `1`, and `4`. | Met | - |
+| AC-010 | REQ-010 | Given the user guide, When its recipes are counted and the example runs are checked, Then there are seven recipes and no launchd job is left behind. | `rg -c '^### Recipe [1-7]: ' $SK/USER-GUIDE.md` prints `7`, and V-010 below prints `clean` and no `loaded` or `file` line Observed at the close: prints `7`, and `clean` with no `loaded` or `file` line. | Met | - |
+| AC-011 | REQ-011 | Given the scenario inventory, When each verdict is compared with its results row, Then every one matches. | V-011 below prints `0` Observed at the close: prints `0`. | Met | - |
+| AC-012 | REQ-012 | Given the architecture map, When it is checked against the merged code, Then no connection is marked planned, a `Waived` row shows no connection and every module and top-level verb is named. | `rg -c '\[planned:' $SK/ARCHITECTURE.md` prints nothing, the module and verb checks of child 017 (its V-005 and V-006) print nothing, and `rg -c '^\| ARCHITECTURE\.md \| [1-9][0-9]* \| 0 \| fable \| medium \|$' $F/evidence/claim-review.md` prints `1` Observed at the close: the first and the module and verb checks print nothing, and `1`, `evidence/claim-review.md`. | Met | - |
+| AC-013 | Gate | Given this folder, When strict validation runs, Then it passes and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing Observed at the close: `RESULT: PASSED`, and nothing. | Met | - |
 
-The refresh checks fail today, because the guides do not yet describe what 018 builds. AC-002, AC-003 and AC-006 are regression gates that pass today and must still pass.
+Every check of a Met row was run at the close. AC-002, AC-003 and AC-006 are regression gates that passed before the refresh and still pass.
 
 **V-001.** It checks that no earlier child acceptance file holds an `Unmet` row, 018.017 included, and prints `0`.
 
@@ -95,7 +95,7 @@ bash -c 'for s in "bots runs" "bots workflow check" "bots intake listen" "bots s
 **V-006.** It checks that every refusal name and flag in the guides exists in the code, and prints a third number of `0`.
 
 ```bash
-node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',T='.skilled/crates/bots-tui/src/',g=['INSTALL-GUIDE.md','USER-GUIDE.md'].map(n=>f.readFileSync(S+n,'utf8')).join('\n'),c=['.skilled/bin/bots.cjs',S+'scripts/bot-check.cjs',S+'scripts/setup-bootstrap.cjs',...f.readdirSync(S+'runtime/lib').filter(n=>n.endsWith('.ts')).map(n=>S+'runtime/lib/'+n),...f.readdirSync(T).filter(n=>n.endsWith('.rs')).map(n=>T+n)].map(p=>f.readFileSync(p,'utf8')).join('\n'),u=a=>[...new Set(a)],r=u([...g.matchAll(/bots: ([a-z]+(?:-[a-z0-9]+)+)/g)].map(m=>m[1])),o=u(g.match(/(?<![\w-])--[a-z][a-z-]+/g)||[]),x=['--http','--prefix','--locked','--branch'],m=[...r,...o.filter(v=>!x.includes(v))].filter(v=>!c.includes(v));console.log(r.length,o.length,m.length,m.join(' '))"
+node -e "const f=require('fs'),S='.skilled/skills/system-skilled-bots/',T='.skilled/crates/bots-tui/src/',g=['INSTALL-GUIDE.md','USER-GUIDE.md'].map(n=>f.readFileSync(S+n,'utf8')).join('\n'),c=['.skilled/bin/bots.cjs',S+'scripts/bot-check.cjs',S+'scripts/setup-bootstrap.cjs',S+'scripts/recipe-instantiate.cjs','.skilled/commands/bots/create.md',...f.readdirSync(S+'runtime/lib').filter(n=>n.endsWith('.ts')).map(n=>S+'runtime/lib/'+n),...f.readdirSync(T).filter(n=>n.endsWith('.rs')).map(n=>T+n)].map(p=>f.readFileSync(p,'utf8')).join('\n'),u=a=>[...new Set(a)],r=u([...g.matchAll(/bots: ([a-z]+(?:-[a-z0-9]+)+)/g)].map(m=>m[1])),o=u(g.match(/(?<![\w-])--[a-z][a-z-]+/g)||[]),x=['--http','--prefix','--locked','--branch'],m=[...r,...o.filter(v=>!x.includes(v))].filter(v=>!c.includes(v));console.log(r.length,o.length,m.length,m.join(' '))"
 ```
 
 An outside-tool flag the setup sections document may join the list `x`, each with one recorded reason in `evidence/flag-exclusions.md`.
@@ -151,7 +151,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-Nothing is built yet, so every `Unmet` row waits on the build, and no row is `Waived`.
+Every row reads `Met`, each with the evidence observed at the close.
 <!-- /ANCHOR:closure -->

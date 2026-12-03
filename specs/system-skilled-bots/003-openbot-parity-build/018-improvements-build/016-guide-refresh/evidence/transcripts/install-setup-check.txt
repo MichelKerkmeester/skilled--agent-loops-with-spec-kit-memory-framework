@@ -1,0 +1,15 @@
+$ node .skilled/bin/bots.cjs setup --check
+# ran: cbots setup --check
+state missing
+config missing
+bot missing
+checker missing: no bot to check
+job:drain missing
+commit-trigger skipped: no bot has a git-hook trigger
+tool:cargo missing
+screen missing
+channel:telegram missing
+channel:slack missing
+channel:signal missing
+channel:whatsapp missing
+exit=1
