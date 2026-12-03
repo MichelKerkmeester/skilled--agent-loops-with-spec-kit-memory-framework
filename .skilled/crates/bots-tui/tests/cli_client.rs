@@ -310,7 +310,10 @@ fn ui_28_no_color_and_a_dumb_term_draw_mono() {
 fn frame_loader_reads_frame_1() {
     let frame = load_frame("Shell, Activity tab, rows", "80x24");
     assert_eq!(frame.len(), 24);
-    assert_eq!(frame[2].trim_end(), "Activity · 7 groups · 10 rows");
+    assert_eq!(
+        frame[2].trim_end(),
+        " 2 need you \u{b7} 1 working \u{b7} 1 failed"
+    );
     for line in &frame {
         assert_eq!(line.width(), 80, "{line:?}");
     }

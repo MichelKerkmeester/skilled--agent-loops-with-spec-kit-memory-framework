@@ -366,23 +366,23 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
 
 // The Routines tab draws each routine's next fire and its last run.
 
-/// The state line names the next fire and the last run, and the detail column repeats both.
+/// A routine draws its next fire and its last run, and the detail column repeats both.
 #[test]
 fn io_11_routines_tab_draws_next_fire_and_last_run() {
     let mut state = base(120, 40, Tab::Routines);
     land(&mut state, Payload::Routines(routines_fixture()));
 
-    // The wide body cuts the first routine's state line at the detail rule, so its tail is read
-    // from the narrow body, which draws the same line whole.
+    // The wide body cuts the routine's lines at the detail rule, so their tails are read from the
+    // narrow body, which draws the same lines whole.
     let (narrow, _) = draw_body(&state, 80, 24, Options::default());
     let narrow = narrow.join("\n");
-    assert!(narrow.contains("next 2026-12-01T00:15:00Z"), "{narrow}");
-    assert!(narrow.contains("last completed"), "{narrow}");
-    assert!(narrow.contains("last failed"), "{narrow}");
+    assert!(narrow.contains("next in 5d"), "{narrow}");
+    assert!(narrow.contains("last run completed"), "{narrow}");
+    assert!(narrow.contains("last run failed"), "{narrow}");
 
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     let wide = drawn.join("\n");
-    assert!(wide.contains("next 2026-12-01T00:15:00Z"), "{wide}");
+    assert!(wide.contains("next in 5d"), "{wide}");
     assert!(wide.contains("nextFire  2026-12-01T00:15:00Z"), "{wide}");
     assert!(
         wide.contains("lastRun   20261130T181500Z-digest completed"),
@@ -390,7 +390,8 @@ fn io_11_routines_tab_draws_next_fire_and_last_run() {
     );
 }
 
-/// A routine whose only start is an event has no next fire, so the state line and the detail both draw a dash.
+/// A routine whose only start is an event has no next fire, so its block draws no next line and
+/// the detail column draws a dash.
 #[test]
 fn io_11_event_start_draws_no_next_fire() {
     let routine = Routine {
@@ -414,9 +415,17 @@ fn io_11_event_start_draws_no_next_fire() {
 
     let mut state = base(80, 24, Tab::Routines);
     land(&mut state, Payload::Routines(vec![routine.clone()]));
-    let (drawn, _) = draw_body(&state, 80, 24, Options::default());
+    let (drawn, count) = draw_body(&state, 80, 24, Options::default());
     let narrow = drawn.join("\n");
-    assert!(narrow.contains("next - \u{b7} last completed"), "{narrow}");
+    assert!(!narrow.contains("next"), "{narrow}");
+    assert!(
+        narrow.contains("enabled \u{b7} last run completed"),
+        "{narrow}"
+    );
+    assert_eq!(
+        count, 5,
+        "the caption, its blank row and the routine's three lines"
+    );
 
     let mut state = base(120, 40, Tab::Routines);
     land(&mut state, Payload::Routines(vec![routine]));
@@ -433,11 +442,12 @@ fn io_11_event_start_draws_no_next_fire() {
 
 use bots_tui::layout::frame::bands;
 use bots_tui::screens;
-use bots_tui::style::look::Tier;
+use bots_tui::style::look::{Look, Tier};
+use bots_tui::style::sheet::SHEET;
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
-use ratatui::style::{Color, Modifier};
+use ratatui::style::{Color, Modifier, Style};
 use ratatui::Terminal;
 
 /// The label the top bar gives the tab a frame shows, which the rule is drawn under.
@@ -609,4 +619,121 @@ fn vr_04_status_row_gives_the_age_of_an_old_activity_read() {
     // A surface that was never read says nothing, rather than naming the age of nothing.
     let row = status_row(&base(100, 30, Tab::Activity), 100, 30);
     assert_eq!(row.trim_end(), "", "{row:?}");
+}
+
+/// One cell draws in the style a role resolves to, so a case names a role and never a value.
+fn assert_role(buffer: &Buffer, (x, y): (u16, u16), style: Style) {
+    assert_eq!(
+        buffer[(x, y)].fg,
+        style.fg.unwrap_or_default(),
+        "the ink at ({x},{y})"
+    );
+    assert_eq!(
+        buffer[(x, y)].modifier,
+        style.add_modifier,
+        "the weights at ({x},{y})"
+    );
+}
+
+/// The selected row is named by its focus mark and by the weight of its name alone, so a reader
+/// finds the cursor with no colour and no reverse video, while the caption and the heading over
+/// the rows stay muted and every age ends on the list's last column.
+#[test]
+fn vr_06_selected_row_reads_by_its_mark_not_reverse_video() {
+    let (cols, rows) = (80u16, 24u16);
+    let state = frame_state("Shell, Activity tab, rows", cols, rows);
+    let cells = drawn_cells(&state, cols, rows, &Options::default());
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+    let look = Look::new(&SHEET, Tier::C16, false, false);
+    let meta = look.role(|roles| roles.row_meta);
+
+    // No cell of the body spends a background on the cursor, so the row reads on a terminal that
+    // draws reverse video as nothing at all.
+    for y in body.top()..body.bottom() {
+        for x in 0..cols {
+            assert!(
+                !cells[(x, y)].modifier.contains(Modifier::REVERSED),
+                "the body keeps reverse video at ({x},{y}): {:?}",
+                row_at(&cells, y, cols)
+            );
+        }
+    }
+
+    let marked: Vec<u16> = (body.top()..body.bottom())
+        .filter(|y| row_at(&cells, *y, cols).contains('\u{276f}'))
+        .collect();
+    assert_eq!(
+        marked.len(),
+        1,
+        "one body row carries the focus mark: {marked:?}"
+    );
+    let selected = marked[0];
+    let row = row_at(&cells, selected, cols);
+    assert!(
+        row.trim_start().starts_with('\u{276f}'),
+        "the selected row starts with its mark: {row:?}"
+    );
+    let focus = column_of(&row, "\u{276f}");
+    assert!(
+        cells[(focus, selected)].modifier.contains(Modifier::BOLD),
+        "the focus mark draws in no weight at column {focus}: {row:?}"
+    );
+
+    // The weight names the selected row alone, so every cell of a bot's name is bold on the
+    // cursor's row and none of them is on any other one.
+    let mut names: Vec<String> = activity_fixture()
+        .into_iter()
+        .flat_map(|group| group.rows.into_iter().map(|row| row.bot_id))
+        .collect();
+    names.sort();
+    names.dedup();
+    let mut named = 0usize;
+    for y in body.top()..body.bottom() {
+        let drawn = row_at(&cells, y, cols);
+        for name in &names {
+            let Some(at) = drawn.find(name.as_str()) else {
+                continue;
+            };
+            let start = u16::try_from(drawn[..at].chars().count())
+                .expect("a frame row holds fewer than 65536 columns");
+            let width = u16::try_from(name.chars().count()).expect("a bot id fits a column count");
+            for x in start..start + width {
+                assert_eq!(
+                    cells[(x, y)].modifier.contains(Modifier::BOLD),
+                    y == selected,
+                    "the name {name} at ({x},{y}) does not carry the weight of its row: {drawn:?}"
+                );
+            }
+            named += 1;
+        }
+    }
+    assert!(named > 1, "the body names its bots: {named}");
+
+    // The caption heads the list and the heading over the rows names its group, and both draw in
+    // the muted role so neither competes with the rows under them.
+    let heading = (body.top()..body.bottom())
+        .find(|y| {
+            row_at(&cells, *y, cols)
+                .trim_start()
+                .starts_with("Needs you")
+        })
+        .expect("a group heading is drawn");
+    assert_role(&cells, (1, body.top()), meta);
+    assert_role(&cells, (1, heading), look.role(|roles| roles.group_heading));
+
+    // The age ends on the list's last column with one column of margin after it, so every age
+    // stops on the same column and no row reaches the pane's edge.
+    let age = "2m ago";
+    let width = u16::try_from(age.chars().count()).expect("the age fits a column");
+    let first = column_of(&row, age);
+    let last = first + width - 1;
+    assert_eq!(last, 78, "the age ends on the list's last column: {row:?}");
+    assert_eq!(
+        cells[(last + 1, selected)].symbol(),
+        " ",
+        "the list keeps a column at its right edge"
+    );
+    for x in first..=last {
+        assert_role(&cells, (x, selected), meta);
+    }
 }

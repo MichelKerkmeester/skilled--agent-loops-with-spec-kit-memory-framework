@@ -19,8 +19,9 @@ use bots_tui::Options;
 /// The body rows a 120x40 terminal leaves for the pane.
 const BODY_ROWS: usize = 35;
 
-/// The list lines a 120x40 terminal leaves below the pane title and its blank row.
-const LIST_LINES: usize = 33;
+/// The rows one page key moves by, the body less the two rows a titled body spends on its title
+/// and the gap under it.
+const PAGE_ROWS: usize = 33;
 
 /// One row of the large payload, named by its index.
 fn row(index: usize) -> ActivityRow {
@@ -94,15 +95,17 @@ fn focus_row(drawn: &[String]) -> &str {
 /// The count a draw returns stays inside the list window and the body height.
 fn assert_within_budget(state: &State, count: usize) {
     assert_eq!(state.body_rows(), BODY_ROWS, "the body band at 120x40");
-    assert_eq!(state.page_rows(), LIST_LINES, "the list window at 120x40");
-    assert!(count >= 1, "the draw built no list line");
-    assert!(
-        count <= LIST_LINES,
-        "the draw built {count} lines for a {LIST_LINES} line window"
+    assert_eq!(
+        state.page_rows(),
+        PAGE_ROWS,
+        "the page a key moves by at 120x40"
     );
+    assert!(count >= 1, "the draw built no list line");
+    // The caption heads the list rather than sitting above it, so the list draws in every body
+    // row and a larger payload still costs no more than the body shows.
     assert!(
         count <= BODY_ROWS,
-        "the draw built {count} lines for a {BODY_ROWS} row body"
+        "the draw built {count} lines for a {BODY_ROWS} row window"
     );
 }
 

@@ -2,7 +2,7 @@
 // MODULE: Inbox Screen
 // ───────────────────────────────────────────────────────────────────
 
-//! Draws the inbox pane: its title, its visible item lines and its detail column.
+//! Draws the inbox pane: its caption of counts, its four groups and its detail column.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -12,19 +12,19 @@ use ratatui::layout::Rect;
 use ratatui::text::Line;
 
 use crate::components::detail_block::inbox_detail;
-use crate::components::empty_state::{filter_miss_body, inbox_empty_body, note_line};
+use crate::components::empty_state::{filter_miss_body, inbox_empty_body};
 use crate::components::error_body::error_body;
-use crate::components::inbox_row::{inbox_row_line, is_open};
+use crate::components::group_heading;
+use crate::components::inbox_row::{inbox_bot_line, inbox_row_line, is_open};
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::{filtered_title, stale_title};
-use crate::layout::palette::window_start;
-use crate::layout::pane::geometry;
+use crate::layout::pane::{geometry, rhythm};
 use crate::model::{InboxItem, ItemState};
-use crate::state::{PaneState, State, Tab};
+use crate::state::{wrap, PaneState, State, Tab};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
-use crate::text::clip;
+use crate::text::{clip, count};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -33,6 +33,9 @@ use crate::text::clip;
 /// The line the inbox pane draws under its items once one of them has expired.
 const EXPIRED_NOTE: &str = "Expired items stay listed and cannot be answered.";
 
+/// The columns the expired note gives up at the start, so it stands under the item questions.
+const NOTE_INDENT: usize = 4;
+
 /// The inbox pane.
 const INBOX: Pane = Pane {
     name: "Inbox",
@@ -40,26 +43,173 @@ const INBOX: Pane = Pane {
 };
 
 // ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 3. TYPES
 // ───────────────────────────────────────────────────────────────────
+
+/// The group an inbox item draws under.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Group {
+    /// An open item that needs a permission or a decision.
+    Permission,
+    /// An open item of any other kind.
+    Waiting,
+    /// An item that stopped being answerable.
+    Expired,
+    /// An answered item and an item whose state this build does not know.
+    Closed,
+}
+
+/// What a list body draws above its own lines.
+enum Header<'a> {
+    /// The caption of counts, which the body builds from the groups it sorts.
+    Caption,
+    /// The pane title with the age of its read, which a stale pane keeps on the body's first row.
+    Title(&'a str),
+}
+
+/// The items of the inbox, sorted into the groups the pane draws, each keeping the payload's order.
+struct Listing<'a> {
+    /// The open items that need a permission or a decision.
+    permission: Vec<&'a InboxItem>,
+    /// The open items of any other kind.
+    waiting: Vec<&'a InboxItem>,
+    /// The items that stopped being answerable.
+    expired: Vec<&'a InboxItem>,
+    /// The answered items and the items whose state this build does not know.
+    closed: Vec<&'a InboxItem>,
+}
+
+/// One line of the inbox list, before the window decides which of them reaches the pane.
+#[derive(Clone, Copy)]
+enum Entry<'a> {
+    /// The caption of counts.
+    Caption,
+    /// A blank row between two blocks.
+    Gap,
+    /// A group's heading, naming how many items the group holds.
+    Heading(&'static str, usize),
+    /// An item's question line.
+    Question(&'a InboxItem),
+    /// An item's bot line, the second line under the question.
+    Bot(&'a InboxItem),
+    /// A wrapped line of the note under the list.
+    Note(&'a str),
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+impl Group {
+    /// The heading a group draws above its items.
+    fn heading(self) -> &'static str {
+        match self {
+            Group::Permission => "Permission needed",
+            Group::Waiting => "Waiting for you",
+            Group::Expired => "Expired",
+            Group::Closed => "Closed",
+        }
+    }
+}
+
+impl<'a> Listing<'a> {
+    /// Sorts the items into the groups the pane draws.
+    fn of(state: &State, items: &'a [InboxItem]) -> Self {
+        let mut listing = Listing {
+            permission: Vec::new(),
+            waiting: Vec::new(),
+            expired: Vec::new(),
+            closed: Vec::new(),
+        };
+        for item in items {
+            match group_of(state, item) {
+                Group::Permission => listing.permission.push(item),
+                Group::Waiting => listing.waiting.push(item),
+                Group::Expired => listing.expired.push(item),
+                Group::Closed => listing.closed.push(item),
+            }
+        }
+        listing
+    }
+
+    /// The groups in the order the pane draws them.
+    fn groups(&self) -> [(Group, &[&'a InboxItem]); 4] {
+        [
+            (Group::Permission, self.permission.as_slice()),
+            (Group::Waiting, self.waiting.as_slice()),
+            (Group::Expired, self.expired.as_slice()),
+            (Group::Closed, self.closed.as_slice()),
+        ]
+    }
+
+    /// The caption of counts: what waits, what has expired and what is closed, each only while it
+    /// is above zero, so a pane with nothing closed never spends a number on zero.
+    fn caption(&self, look: &Look) -> String {
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let mut parts: Vec<String> = Vec::new();
+        let open = self.permission.len() + self.waiting.len();
+        if open > 0 {
+            // One item reads as a singular sentence, so the words agree with the number before them.
+            parts.push(count(open, "needs you", "need you"));
+        }
+        if !self.expired.is_empty() {
+            parts.push(format!("{} expired", self.expired.len()));
+        }
+        if !self.closed.is_empty() {
+            parts.push(format!("{} closed", self.closed.len()));
+        }
+        parts.join(&format!(" {separator} "))
+    }
+}
+
+/// The group an item draws under, read from its state and from its kind.
+fn group_of(state: &State, item: &InboxItem) -> Group {
+    if item.state == ItemState::Expired {
+        return Group::Expired;
+    }
+    if !is_open(state, item) {
+        return Group::Closed;
+    }
+    // An item that names no kind asks a decision, so it waits beside the items that name one.
+    match item.kind.as_deref() {
+        None | Some("decision") => Group::Permission,
+        _ => Group::Waiting,
+    }
+}
+
+/// The lines one group takes: its heading and the two lines of every item under it.
+fn group_height(rows: &[&InboxItem]) -> usize {
+    if rows.is_empty() {
+        0
+    } else {
+        1 + 2 * rows.len()
+    }
+}
+
+/// Pushes a group's heading and the question and bot line of every item it holds.
+fn push_group<'a>(entries: &mut Vec<Entry<'a>>, group: Group, rows: &[&'a InboxItem]) {
+    if rows.is_empty() {
+        return;
+    }
+    entries.push(Entry::Heading(group.heading(), rows.len()));
+    for item in rows {
+        entries.push(Entry::Question(item));
+        entries.push(Entry::Bot(item));
+    }
+}
+
+/// Pushes the blank rows that follow one block and returns the index of the block after it.
+fn push_gap<'a>(entries: &mut Vec<Entry<'a>>, gaps: &[usize], block: usize) -> usize {
+    for _ in 0..gaps.get(block).copied().unwrap_or(0) {
+        entries.push(Entry::Gap);
+    }
+    block.saturating_add(1)
+}
 
 /// The inbox item the selection names, when the payload still holds it.
 fn selected_item(state: &State) -> Option<&InboxItem> {
     let selected = state.inbox_view.selected.as_ref()?;
     state.inbox.rows.iter().find(|item| &item.id == selected)
-}
-
-/// The first display line of the selected inbox item or zero when nothing is selected.
-fn inbox_selected_line(state: &State) -> usize {
-    let Some(selected) = state.inbox_view.selected.as_ref() else {
-        return 0;
-    };
-    state
-        .inbox
-        .rows
-        .iter()
-        .position(|item| &item.id == selected)
-        .unwrap_or(0)
 }
 
 /// Builds the inbox pane's body for whichever state its remote derives.
@@ -93,50 +243,148 @@ pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
         PaneState::Error => error_body(look, area, &pane, state.inbox.error.as_deref()),
         PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
         PaneState::Empty => inbox_empty_body(look, area, pane.name),
-        PaneState::Rows => inbox_body(state, look, area, &title),
+        PaneState::Rows => inbox_body(state, look, area, Header::Caption, filter),
         PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
         PaneState::Stale if items.is_empty() => inbox_empty_body(look, area, &stale),
-        PaneState::Stale => inbox_body(state, look, area, &stale),
+        PaneState::Stale => inbox_body(state, look, area, Header::Title(&stale), filter),
     }
 }
 
-/// Builds the inbox pane's visible item lines and its detail column under the given title.
-fn inbox_body(state: &State, look: &Look, area: Rect, title: &str) -> Body {
-    let g = geometry(area);
+/// Builds the inbox pane's grouped item lines and its detail column under the given header.
+fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &str) -> Body {
+    let g = geometry(area, true);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let items = &state.inbox.rows;
-    let expired = items
-        .iter()
-        .filter(|item| item.state == ItemState::Expired)
-        .count();
-    let start = window_start(
-        inbox_selected_line(state),
-        state.inbox_view.scroll,
-        g.visible,
-    );
-    // The note under the items takes two display lines of its own, so the window counts them.
-    let total = items.len() + if expired > 0 { 2 } else { 0 };
-    let end = start.saturating_add(g.visible).min(total);
+    let meta = look.role(|roles| roles.row_meta);
+    let listing = Listing::of(state, &state.inbox.rows);
+    // The caption is the list's own first line, so a captioned body leaves the pane's first row to
+    // the list and names its counts there.
+    let caption = match &header {
+        Header::Caption => Some(filtered_title(&listing.caption(look), filter, look)),
+        Header::Title(_) => None,
+    };
+    // A titled body keeps the title row and the blank row under it, so the list loses those two
+    // rows of room.
+    let visible = match &header {
+        Header::Caption => usize::from(area.height),
+        Header::Title(_) => g.visible,
+    };
+    // An expired item is the only reason to say what an expired item cannot do.
+    let note: Vec<String> = if listing.expired.is_empty() {
+        Vec::new()
+    } else {
+        wrap(EXPIRED_NOTE, g.width.saturating_sub(NOTE_INDENT))
+    };
 
-    // Only the lines inside the window are built, so a long inbox costs the same as a short one.
-    let mut lines: Vec<Line<'static>> = Vec::new();
-    for line_no in start..end {
-        if let Some(item) = items.get(line_no) {
-            lines.push(inbox_row_line(state, look, item, g.width));
-        } else if line_no == items.len() {
-            lines.push(Line::from(""));
-        } else {
-            lines.push(note_line(look, EXPIRED_NOTE, g.width));
+    // The blocks the blank rows go between, in draw order: the caption, both open groups as one
+    // block, the expired block, the closed block and the note. A block that holds no line takes no
+    // blank rows from the few that fit.
+    let open_height = group_height(&listing.permission) + group_height(&listing.waiting);
+    let expired_height = group_height(&listing.expired);
+    let closed_height = group_height(&listing.closed);
+    let mut heights: Vec<usize> = Vec::new();
+    if caption.is_some() {
+        heights.push(1);
+    }
+    for height in [open_height, expired_height, closed_height] {
+        if height > 0 {
+            heights.push(height);
         }
     }
+    if !note.is_empty() {
+        heights.push(note.len());
+    }
+    let gaps = rhythm(&heights, visible);
 
+    let mut entries: Vec<Entry> = Vec::new();
+    let mut block = 0usize;
+    if caption.is_some() {
+        entries.push(Entry::Caption);
+        block = push_gap(&mut entries, &gaps, block);
+    }
+    // Both open groups share one block, so no blank row stands between a permission and the
+    // questions that wait beside it.
+    if open_height > 0 {
+        for (group, rows) in listing.groups().into_iter().take(2) {
+            push_group(&mut entries, group, rows);
+        }
+        block = push_gap(&mut entries, &gaps, block);
+    }
+    for (group, rows) in listing.groups().into_iter().skip(2) {
+        if rows.is_empty() {
+            continue;
+        }
+        push_group(&mut entries, group, rows);
+        block = push_gap(&mut entries, &gaps, block);
+    }
+    for text in &note {
+        entries.push(Entry::Note(text));
+    }
+
+    // The selection keeps its question and the bot line under it in view, and the window moves no
+    // further than that takes.
+    let selected = state.inbox_view.selected.as_ref();
+    let selected_line = selected.and_then(|id| {
+        entries.iter().position(|entry| match entry {
+            Entry::Question(item) => &item.id == id,
+            _ => false,
+        })
+    });
+    let mut start = state.inbox_view.scroll;
+    if let Some(first) = selected_line {
+        let last = first.saturating_add(1);
+        if first < start {
+            start = first;
+        } else if last >= start.saturating_add(visible) {
+            start = last.saturating_add(1).saturating_sub(visible);
+        }
+    }
+    // A group is never named with none of its rows in view, so a window that opens on a heading
+    // moves past it. A blank row hides nothing and can lead the window.
+    if start > 0 && matches!(entries.get(start), Some(Entry::Heading(..))) {
+        start = start.saturating_add(1);
+    }
+    let end = start.saturating_add(visible).min(entries.len());
+
+    // Only the lines inside the window are built, so a long inbox costs the same as a short one.
+    let mut lines: Vec<Line<'static>> = Vec::with_capacity(end.saturating_sub(start));
+    for (index, entry) in entries.iter().enumerate().take(end).skip(start) {
+        // A heading on the window's last line would name a group the pane cuts off at that line.
+        if index.saturating_add(1) == end && matches!(entry, Entry::Heading(..)) {
+            lines.push(Line::from(""));
+            continue;
+        }
+        lines.push(match entry {
+            Entry::Caption => Line::styled(
+                clip(caption.as_deref().unwrap_or_default(), g.width, ellipsis),
+                meta,
+            ),
+            Entry::Gap => Line::from(""),
+            Entry::Heading(title, rows) => group_heading::line(title, *rows, g.width, look),
+            Entry::Question(item) => inbox_row_line(state, look, item, g.width),
+            Entry::Bot(item) => inbox_bot_line(look, item, g.width),
+            Entry::Note(text) => Line::styled(
+                clip(
+                    &format!("{}{text}", " ".repeat(NOTE_INDENT)),
+                    g.width,
+                    ellipsis,
+                ),
+                meta,
+            ),
+        });
+    }
+
+    let title = match &header {
+        Header::Caption => Line::default(),
+        Header::Title(text) => Line::from(clip(text, g.width, ellipsis)),
+    };
     let detail = match selected_item(state) {
         Some(item) => inbox_detail(state, item, DETAIL_WIDTH, look),
         None => Vec::new(),
     };
     Body {
-        title: Line::from(clip(title, g.width, ellipsis)),
+        title,
         lines,
         detail,
+        margin: true,
     }
 }

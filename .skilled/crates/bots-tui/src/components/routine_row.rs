@@ -2,23 +2,33 @@
 // MODULE: Routine Row
 // ───────────────────────────────────────────────────────────────────
 
-//! One routine's four display lines, the first carrying the focus mark.
+//! One routine's display lines: its name beside the start it draws, what it does, its next fire
+//! and its switch.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::text::{Line, Span};
+use unicode_width::UnicodeWidthStr;
 
-use crate::components::clip_spans;
-use crate::model::Routine;
-use crate::state::BotId;
+use crate::components::status_mark::{marker, state_color};
+use crate::model::{parse_utc, Routine, RunState};
+use crate::state::{BotId, EpochMs};
 use crate::style::look::Look;
-use crate::text::age::instant;
-use crate::text::{clip, printable};
+use crate::text::age::age;
+use crate::text::{clip, count, printable};
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CORE LOGIC
+// 2. CONSTANTS
+// ───────────────────────────────────────────────────────────────────
+
+/// The columns the focus mark, the state marker and the blanks around them take, which is where
+/// the name starts and where every line under it is indented.
+const MARK_COLUMNS: usize = 4;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
 /// The start a routine draws, its summary first, then its expression, then its kind.
@@ -34,84 +44,300 @@ pub fn routine_start(routine: &Routine) -> String {
     printable(text)
 }
 
-/// The second line of a routine: when it starts, what it does and when it is done.
-fn routine_sentence(routine: &Routine, separator: &str) -> String {
-    let mut line = format!(
-        "    starts  {} {separator} does {}",
-        routine_start(routine),
-        printable(&routine.does)
-    );
-    if let Some(until) = routine.until.as_deref() {
-        line.push_str(&format!(" {separator} until \"{}\"", printable(until)));
+/// The display lines a routine takes: its name, what it does, its next fire and its switch, less
+/// the next fire when it has none.
+pub fn routine_height(routine: &Routine) -> usize {
+    if routine.next_fire_at.is_some() {
+        4
+    } else {
+        3
     }
-    line
 }
 
-/// The third line of a routine: its switch, its failure streak, its next fire and its last run.
-fn routine_state_line(routine: &Routine, separator: &str) -> String {
-    let next = routine
-        .next_fire_at
-        .as_deref()
-        .map_or_else(|| "-".to_string(), instant);
-    let last = routine
-        .last_run
-        .as_ref()
-        .map_or_else(|| "-".to_string(), |run| printable(&run.outcome));
-    format!(
-        "    state   {} {separator} streak {} {separator} next {next} {separator} last {last}",
-        printable(&routine.switch),
-        routine.failure_streak
+/// The run state a routine's last run draws, so the marker names what that run did.
+///
+/// A routine that has not run yet carries the mark of its repeating schedule, because there is no
+/// outcome to name.
+fn last_run_state(routine: &Routine) -> RunState {
+    let Some(run) = routine.last_run.as_ref() else {
+        return RunState::Recurring;
+    };
+    match run.outcome.as_str() {
+        "completed" => RunState::Done,
+        "failed" => RunState::Failed,
+        // A refused run never started and a parked one waits on the operator, so neither reads as
+        // a failure of the work the routine does.
+        "refused" => RunState::Stopped,
+        "awaiting-decision" => RunState::NeedsYou,
+        other => RunState::Unknown(other.to_string()),
+    }
+}
+
+/// The name line: the focus mark, the state marker and the bot id, with the start held at the
+/// row's right end.
+fn name_line(look: &Look, routine: &Routine, selected: bool, width: usize) -> Line<'static> {
+    let row = look.role(|roles| roles.row);
+    // The focus mark and the name carry the selection's weight alone, so the state marker keeps
+    // the ink its own state draws in.
+    let marked = if selected {
+        row.patch(look.role(|roles| roles.row_selected))
+    } else {
+        row
+    };
+    let focus = if selected {
+        look.glyph(|glyphs| glyphs.focus_mark)
+    } else {
+        " "
+    };
+    let state = last_run_state(routine);
+    let start = routine_start(routine);
+    let start_width = UnicodeWidthStr::width(start.as_str());
+    // The start keeps the row's right end whole, so it holds its columns and the name is the part
+    // that gives way when the two cannot both fit.
+    let held = MARK_COLUMNS.saturating_add(1).saturating_add(start_width);
+    let (name_room, start) = if held < width {
+        (width - held, Some(start))
+    } else {
+        (width.saturating_sub(MARK_COLUMNS), None)
+    };
+    let name = clip(
+        &printable(&routine.bot_id.0),
+        name_room,
+        look.glyph(|glyphs| glyphs.ellipsis),
+    );
+    let name_width = UnicodeWidthStr::width(name.as_str());
+    let mut spans = vec![
+        Span::styled(format!("{focus} "), marked),
+        Span::styled(
+            format!("{} ", marker(&state, look)),
+            state_color(look, &state),
+        ),
+        Span::styled(name, marked),
+    ];
+    if let Some(start) = start {
+        let gap = width.saturating_sub(MARK_COLUMNS + name_width + start_width);
+        spans.push(Span::styled(" ".repeat(gap), row));
+        spans.push(Span::styled(start, look.role(|roles| roles.row_meta)));
+    }
+    Line::from(spans)
+}
+
+/// A muted line four columns in, under the name it belongs to.
+fn under(text: &str, look: &Look, width: usize) -> Line<'static> {
+    let indent = MARK_COLUMNS.min(width);
+    let room = width.saturating_sub(indent);
+    let text = clip(text, room, look.glyph(|glyphs| glyphs.ellipsis));
+    Line::styled(
+        format!("{}{text}", " ".repeat(indent)),
+        look.role(|roles| roles.row_meta),
     )
 }
 
-/// One of a routine's four display lines, the first carrying the focus mark and the reverse video.
+/// The line under the name: what the routine does and, when it has one, the condition that ends
+/// it.
+///
+/// The condition is a phrase the routine ends on, so it draws with no quotes of its own.
+fn sentence_line(look: &Look, routine: &Routine, width: usize) -> Line<'static> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let does = printable(&routine.does);
+    let text = match routine.until.as_deref() {
+        Some(until) => format!("{does} {separator} until {}", printable(until)),
+        None => does,
+    };
+    under(&text, look, width)
+}
+
+/// The line after it: how far the next fire is, or how long ago it passed.
+///
+/// A fire still ahead reads as the wait that is left and one that has passed reads as due, so the
+/// two never read alike.
+fn next_line(named: &str, now: EpochMs, look: &Look, width: usize) -> Line<'static> {
+    let word = match parse_utc(named) {
+        Some(at) if at > now => "next",
+        _ => "due",
+    };
+    under(&format!("{word} {}", age(now, named)), look, width)
+}
+
+/// The last line: the switch, what the last run did and the slots the routine missed.
+fn switch_line(look: &Look, routine: &Routine, width: usize) -> Line<'static> {
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let mut text = printable(&routine.switch);
+    // A routine that has not run has no outcome to name, so its switch stands alone.
+    if let Some(run) = routine.last_run.as_ref() {
+        if routine.failure_streak >= 2 {
+            text.push_str(&format!(
+                " {separator} last {} runs failed",
+                routine.failure_streak
+            ));
+        } else {
+            text.push_str(&format!(
+                " {separator} last run {}",
+                printable(&run.outcome)
+            ));
+        }
+        if let Some(missed) = routine.missed.as_ref().filter(|missed| missed.count > 0) {
+            let slots = usize::try_from(missed.count).unwrap_or(usize::MAX);
+            text.push_str(&format!(
+                " {separator} {} missed",
+                count(slots, "slot", "slots")
+            ));
+        }
+    }
+    under(&text, look, width)
+}
+
+/// One of a routine's display lines, the first carrying the focus mark and the name.
 pub fn routine_line(
     look: &Look,
     routine: &Routine,
     offset: usize,
     selected: Option<&BotId>,
     width: usize,
+    now: EpochMs,
 ) -> Line<'static> {
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let is_selected = selected == Some(&routine.bot_id);
-    let row = look.role(|roles| roles.row);
-    match offset {
-        0 => {
-            let style = if is_selected {
-                // The selected role carries no ink, so the reverse video marks the whole first line
-                // and the row still reads without colour.
-                row.patch(look.role(|roles| roles.row_selected))
-            } else {
-                row
-            };
-            let focus = if is_selected {
-                look.glyph(|glyphs| glyphs.focus_mark)
-            } else {
-                " "
-            };
-            clip_spans(
-                vec![Span::styled(
-                    format!("  {focus} {}", printable(&routine.bot_id.0)),
-                    style,
-                )],
-                width,
-                ellipsis,
-            )
+    match (offset, routine.next_fire_at.as_deref()) {
+        (0, _) => name_line(look, routine, is_selected, width),
+        (1, _) => sentence_line(look, routine, width),
+        // A routine with a next fire names it on the line its switch takes when it has none.
+        (2, Some(next)) => next_line(next, now, look, width),
+        _ => switch_line(look, routine, width),
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::model::{LastRun, Missed, Start};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The look every case draws with, so a case reads the words and not a palette.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C16, false, false)
+    }
+
+    /// The cells one drawn line fills.
+    fn text(line: &Line<'_>) -> String {
+        line.spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect()
+    }
+
+    /// The fixture instant the ages are read against.
+    const NOW: EpochMs = 1_796_000_000_000;
+
+    /// A routine that fired, so its switch has an outcome to name.
+    fn fired() -> Routine {
+        Routine {
+            bot_id: BotId("digest".to_string()),
+            starts: vec![Start {
+                kind: "cron".to_string(),
+                summary: Some("every 6h".to_string()),
+                ..Start::default()
+            }],
+            does: "tell".to_string(),
+            until: Some("the digest is sent".to_string()),
+            next_fire_at: Some("2026-12-01T00:15:00.000Z".to_string()),
+            last_run: Some(LastRun {
+                run_id: "20261130T181500Z-digest".to_string(),
+                at: "2026-11-30T18:15:00.000Z".to_string(),
+                outcome: "completed".to_string(),
+            }),
+            switch: "enabled".to_string(),
+            ..Routine::default()
         }
-        1 => {
-            let separator = look.glyph(|glyphs| glyphs.separator);
-            Line::styled(
-                clip(&routine_sentence(routine, separator), width, ellipsis),
-                row,
-            )
-        }
-        2 => {
-            let separator = look.glyph(|glyphs| glyphs.separator);
-            Line::styled(
-                clip(&routine_state_line(routine, separator), width, ellipsis),
-                row,
-            )
-        }
-        _ => Line::from(""),
+    }
+
+    /// A routine with no next fire takes three lines, and its switch is the third.
+    #[test]
+    fn a_routine_without_a_next_fire_draws_three_lines() {
+        let mut routine = fired();
+        assert_eq!(routine_height(&routine), 4);
+        routine.next_fire_at = None;
+        assert_eq!(routine_height(&routine), 3);
+        assert_eq!(
+            text(&routine_line(&look(), &routine, 2, None, 40, NOW)),
+            "    enabled \u{b7} last run completed"
+        );
+    }
+
+    /// A next fire still ahead reads as a wait and one that has passed reads as due, so the row
+    /// never says a fire is coming after it went by.
+    #[test]
+    fn the_next_fire_reads_as_a_wait_or_as_due() {
+        let ahead = fired();
+        let drawn = text(&routine_line(&look(), &ahead, 2, None, 40, NOW));
+        assert!(drawn.starts_with("    next in "), "{drawn}");
+
+        let mut passed = fired();
+        passed.next_fire_at = Some("2026-11-24T18:15:00.000Z".to_string());
+        let drawn = text(&routine_line(&look(), &passed, 2, None, 40, NOW));
+        assert!(drawn.starts_with("    due "), "{drawn}");
+        assert!(drawn.ends_with(" ago"), "{drawn}");
+    }
+
+    /// The selection bolds the focus mark and the name alone, so the marker keeps the ink its own
+    /// state draws in and the start keeps the muted role of the row's second lines.
+    #[test]
+    fn the_selection_marks_the_focus_and_the_name_alone() {
+        let look = look();
+        let routine = fired();
+        let row = look.role(|roles| roles.row);
+        let selected = row.patch(look.role(|roles| roles.row_selected));
+
+        let drawn = routine_line(&look, &routine, 0, Some(&routine.bot_id), 40, NOW);
+        assert_eq!(drawn.spans[0].style, selected, "the focus mark");
+        assert_eq!(
+            drawn.spans[1].style,
+            look.role(|roles| roles.mark_done),
+            "the state marker"
+        );
+        assert_eq!(drawn.spans[2].style, selected, "the name");
+        assert_eq!(
+            drawn.spans[4].style,
+            look.role(|roles| roles.row_meta),
+            "the start at the row's end"
+        );
+
+        let drawn = routine_line(&look, &routine, 0, None, 40, NOW);
+        assert_eq!(drawn.spans[0].style, row, "the blank in front of a row");
+        assert_eq!(drawn.spans[2].style, row, "a name that is not selected");
+    }
+
+    /// The switch line names the streak in place of the outcome once it reaches two, and adds the
+    /// slots the routine missed, so both facts reach the reader without a second column.
+    #[test]
+    fn the_switch_line_names_the_streak_and_the_missed_slots() {
+        let mut routine = fired();
+        assert_eq!(
+            text(&routine_line(&look(), &routine, 3, None, 60, NOW)),
+            "    enabled \u{b7} last run completed"
+        );
+
+        routine.failure_streak = 3;
+        routine.missed = Some(Missed {
+            count: 1,
+            ..Missed::default()
+        });
+        assert_eq!(
+            text(&routine_line(&look(), &routine, 3, None, 60, NOW)),
+            "    enabled \u{b7} last 3 runs failed \u{b7} 1 slot missed"
+        );
+
+        let mut unrun = fired();
+        unrun.last_run = None;
+        unrun.missed = None;
+        assert_eq!(
+            text(&routine_line(&look(), &unrun, 3, None, 60, NOW)),
+            "    enabled"
+        );
     }
 }

@@ -109,6 +109,7 @@ pub fn entries() -> Vec<Entry> {
                     Line::from("  \u{25cb} nightly   scheduled   in 4h"),
                 ],
                 detail: Vec::new(),
+                margin: true,
             };
             let composer = Composer {
                 top: Some(Line::from(divider.repeat(usize::from(area.width)))),
@@ -135,6 +136,7 @@ pub fn entries() -> Vec<Entry> {
                     Line::from("state     needs_you"),
                     Line::from("identity  skilled-scratch/hello"),
                 ],
+                margin: true,
             };
             paint(frame, area, look, body, None, false);
         }),

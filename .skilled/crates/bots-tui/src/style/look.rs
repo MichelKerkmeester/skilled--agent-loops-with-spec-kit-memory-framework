@@ -198,6 +198,8 @@ pub struct Roles {
     pub row: Role,
     /// A row for a run that has ended.
     pub row_closed: Role,
+    /// A row's age and the muted second lines under it.
+    pub row_meta: Role,
     /// The row the cursor is on, which patches the row it lies over.
     pub row_selected: Role,
     /// A line of a detail column.
@@ -320,14 +322,6 @@ pub struct Borders {
 /// move with the key that reads it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Spacing {
-    /// The columns the bot name takes in a list.
-    pub bot_column: usize,
-    /// The columns the state word takes on the activity tab.
-    pub activity_state_column: usize,
-    /// The columns the state word takes on the inbox tab.
-    pub inbox_state_column: usize,
-    /// The columns the time takes on the inbox tab.
-    pub inbox_time_column: usize,
     /// The columns a detail line's label takes.
     pub detail_label: usize,
     /// The columns a chat detail's label takes.

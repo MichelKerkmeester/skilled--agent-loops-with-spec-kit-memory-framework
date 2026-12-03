@@ -294,7 +294,7 @@ fn every_ink() -> [Line<Colour, Inks>; 13] {
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 36] {
+fn every_role() -> [Line<Role, Roles>; 37] {
     let Roles {
         app_title,
         flag_failed,
@@ -308,6 +308,7 @@ fn every_role() -> [Line<Role, Roles>; 36] {
         group_heading,
         row,
         row_closed,
+        row_meta,
         row_selected,
         detail,
         mark_needs_you,
@@ -333,7 +334,7 @@ fn every_role() -> [Line<Role, Roles>; 36] {
         panel_sending,
         panel_refused,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 36] = [
+    let lines: [Line<Role, Roles>; 37] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -350,6 +351,7 @@ fn every_role() -> [Line<Role, Roles>; 36] {
         }),
         ("row", row, |roles| &mut roles.row),
         ("row_closed", row_closed, |roles| &mut roles.row_closed),
+        ("row_meta", row_meta, |roles| &mut roles.row_meta),
         ("row_selected", row_selected, |roles| {
             &mut roles.row_selected
         }),
@@ -458,27 +460,13 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 19] {
 }
 
 /// Every column width of the sheet, destructured so a width the sheet gains fails to compile here.
-fn every_spacing() -> [Line<usize, Spacing>; 7] {
+fn every_spacing() -> [Line<usize, Spacing>; 3] {
     let Spacing {
-        bot_column,
-        activity_state_column,
-        inbox_state_column,
-        inbox_time_column,
         detail_label,
         chat_detail_label,
         palette_name,
     } = SHEET.spacing;
-    let lines: [Line<usize, Spacing>; 7] = [
-        ("bot_column", bot_column, |spacing| &mut spacing.bot_column),
-        ("activity_state_column", activity_state_column, |spacing| {
-            &mut spacing.activity_state_column
-        }),
-        ("inbox_state_column", inbox_state_column, |spacing| {
-            &mut spacing.inbox_state_column
-        }),
-        ("inbox_time_column", inbox_time_column, |spacing| {
-            &mut spacing.inbox_time_column
-        }),
+    let lines: [Line<usize, Spacing>; 3] = [
         ("detail_label", detail_label, |spacing| {
             &mut spacing.detail_label
         }),

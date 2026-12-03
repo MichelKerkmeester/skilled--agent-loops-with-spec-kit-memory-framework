@@ -87,25 +87,25 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
-Activity · 7 groups · 10 rows
-
-Needs you
-❯ ● hello            needs_you   2m ago
-  ● digest           needs_you   9m ago
-Working
-  ◑ nightly-report   working     now
-Scheduled
-  ◌ digest           scheduled   in 3h
-  ◌ nightly-report   scheduled   in 4h
-  ◌ nightly-report   scheduled   in 5h
-  ✓ hello            done        12m ago
-Stopped
-  ⊘ archive          stopped     1h ago
-Failed
-  ✗ nightly-report   failed      4m ago
-Recurring
-  ↻ digest           recurring   every 6h
-  ↻ nightly-report   recurring   daily 02:00
+ 2 need you · 1 working · 1 failed
+ Needs you 2
+ ❯ ● hello                                                               2m ago
+     Ship the release?
+   ● digest                                                              9m ago
+     Which channel?
+ Working 1
+   ◑ nightly-report                                                         now
+ Scheduled 2
+   ◌ digest                                                               in 3h
+   ◌ nightly-report                                                       in 4h
+ Done 1
+   ✓ hello                                                              12m ago
+ Stopped 1
+   ⊘ archive                                                             1h ago
+ Failed 1
+   ✗ nightly-report                                                      4m ago
+ Recurring 2
+   ↻ digest                                                            every 6h
  1 working · read 0s ago                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -116,33 +116,33 @@ Recurring
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
-Activity · 7 groups · 10 rows                                           │Detail
-Activity · 7 groups · 10 rows                                           
-
-Needs you                                                               │Detail
-❯ ● hello            needs_you   2m ago                                 │
-  ● digest           needs_you   9m ago                                 │bot       hello
-Working                                                                 │identity  skilled-scratch/hello
-  ◑ nightly-report   working     now                                    │state     needs_you
-Scheduled                                                               │at        2026-11-25T21:12:04Z
-  ◌ digest           scheduled   in 3h                                  │actor     ada
-  ◌ nightly-report   scheduled   in 5h                                  │runId     20261125T211204Z-7c1e9a40
-  ✓ hello            done        12m ago                                │
-Stopped                                                                 │
-  ⊘ archive          stopped     1h ago                                 │
-Failed                                                                  │
-  ✗ nightly-report   failed      4m ago                                 │
-Recurring                                                               │
-  ↻ digest           recurring   every 6h                               │
-  ↻ nightly-report   recurring   daily 02:00                            │
+ 2 need you · 1 working · 1 failed                                      │Detail
                                                                         │
+ Needs you 2                                                            │bot       hello
+ ❯ ● hello                                                       2m ago │identity  skilled-scratch/hello
+     Ship the release?                                                  │state     needs_you
+   ● digest                                                      9m ago │at        2026-11-25T21:12:04Z
+     Which channel?                                                     │actor     ada
+                                                                        │runId     20261125T211204Z-7c1e9a40
+ Working 1                                                              │
+   ◑ nightly-report                                                 now │
                                                                         │
+ Scheduled 2                                                            │
+   ◌ digest                                                       in 3h │
+   ◌ nightly-report                                               in 4h │
                                                                         │
+ Done 1                                                                 │
+   ✓ hello                                                      12m ago │
                                                                         │
+ Stopped 1                                                              │
+   ⊘ archive                                                     1h ago │
                                                                         │
+ Failed 1                                                               │
+   ✗ nightly-report                                              4m ago │
                                                                         │
-                                                                        │
-                                                                        │
+ Recurring 2                                                            │
+   ↻ digest                                                    every 6h │
+   ↻ nightly-report                                         daily 02:00 │
                                                                         │
                                                                         │
                                                                         │
@@ -163,19 +163,19 @@ Recurring                                                               │
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
-Inbox · 2 open · 1 expired
+ 2 need you · 1 expired
 
-  ❯ ● hello            open     2m ago   Ship the release?
-    ● digest           open     9m ago   Which channel?
-      archive          expired  1h ago   Delete the old runs?
+ Permission needed 2
+ ❯ ● Ship the release?                                                   2m ago
+     hello
+   ● Which channel?                                                      9m ago
+     digest
 
-Expired items stay listed and cannot be answered.
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
 
-
-
-
-
-
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -192,19 +192,19 @@ Expired items stay listed and cannot be answered.
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
-Inbox · 2 open · 1 expired                                              │Detail
+ 2 need you · 1 expired                                                 │Detail
                                                                         │
-  ❯ ● hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
-    ● digest           open     9m ago   Which channel?                 │botId     hello
-      archive          expired  1h ago   Delete the old runs?           │kind      decision
-                                                                        │state     open
-Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
+ Permission needed 2                                                    │id        20261125T211204Z-7c1e9a40
+ ❯ ● Ship the release?                                           2m ago │botId     hello
+     hello                                                              │kind      decision
+   ● Which channel?                                              9m ago │state     open
+     digest                                                             │at        2026-11-25T21:12:04Z
                                                                         │expiresAt 2026-11-26T21:12:04Z
-                                                                        │options   none
+ Expired 1                                                              │options   none
+     Delete the old runs?                                        1d ago │
+     archive                                                            │Enter opens the overlay.
                                                                         │
-                                                                        │Enter opens the overlay.
-                                                                        │
-                                                                        │
+     Expired items stay listed and cannot be answered.                  │
                                                                         │
                                                                         │
                                                                         │
@@ -239,17 +239,17 @@ Expired items stay listed and cannot be answered.                       │at   
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
-Routines · 2 routines
+ 2 routines
 
-  ❯ digest
-    starts  every 6h · does tell · until "the digest is sent"
-    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
+ ❯ ✓ digest                                                            every 6h
+     tell · until the digest is sent
+     next in 5d
+     enabled · last run completed
 
-    nightly-report
-    starts  daily 02:00 · does act · until "the report is filed"
-    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
-
-
+   ✗ nightly-report                                                 daily 02:00
+     act · until the report is filed
+     next in 5d
+     enabled · last run failed · 1 slot missed
 
 
 
@@ -268,17 +268,17 @@ Routines · 2 routines
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-Routines · 2 routines                                                   │Detail
+ 2 routines                                                             │Detail
                                                                         │
-  ❯ digest                                                              │botId     digest
-    starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
-    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
-                                                                        │does      tell
-    nightly-report                                                      │until     the digest is sent
-    starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
-    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
-                                                                        │nextFire  2026-12-01T00:15:00Z
-                                                                        │lastRun   20261130T181500Z-digest completed
+ ❯ ✓ digest                                                    every 6h │botId     digest
+     tell · until the digest is sent                                    │what      the morning digest
+     next in 5d                                                         │starts    every 6h
+     enabled · last run completed                                       │does      tell
+                                                                        │until     the digest is sent
+   ✗ nightly-report                                         daily 02:00 │untilMetAt -
+     act · until the report is filed                                    │streak    0
+     next in 5d                                                         │nextFire  2026-12-01T00:15:00Z
+     enabled · last run failed · 1 slot missed                          │lastRun   20261130T181500Z-digest completed
                                                                         │lastFire  2026-11-30T18:15:00Z on-time
                                                                         │missed    0
                                                                         │switch    enabled
@@ -393,7 +393,7 @@ Alt+1..4 tabs · [ ] cycle
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity
 
-  Loading…  bots activity --json
+   Loading…  bots activity --json
 
 
 
@@ -422,7 +422,7 @@ Activity
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity                                                                │
                                                                         │
-  Loading…  bots activity --json                                        │
+   Loading…  bots activity --json                                       │
                                                                         │
                                                                         │
                                                                         │
@@ -469,8 +469,8 @@ Activity                                                                │
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity
 
-  No activity yet.
-  A run appears here once a bot has run.
+   No activity yet.
+   A run appears here once a bot has run.
 
 
 
@@ -498,8 +498,8 @@ Activity
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity                                                                │Detail
                                                                         │
-  No activity yet.                                                      │No row selected.
-  A run appears here once a bot has run.                                │
+   No activity yet.                                                     │No row selected.
+   A run appears here once a bot has run.                               │
                                                                         │
                                                                         │
                                                                         │
@@ -545,23 +545,23 @@ Activity                                                                │Detai
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity · stale 2m
 
-Needs you
-❯ ● hello            needs_you   2m ago
-  ● digest           needs_you   9m ago
-Working
-  ◑ nightly-report   working     now
-Scheduled
-  ◌ digest           scheduled   in 3h
-Done
-  ✓ hello            done        12m ago
-Stopped
-  ⊘ archive          stopped     1h ago
-Failed
-  ✗ nightly-report   failed      4m ago
-Recurring
-  ↻ digest           recurring   every 6h
-
-
+ Needs you 2
+ ❯ ● hello                                                               2m ago
+     Ship the release?
+   ● digest                                                              9m ago
+     Which channel?
+ Working 1
+   ◑ nightly-report                                                         now
+ Scheduled 1
+   ◌ digest                                                               in 3h
+ Done 1
+   ✓ hello                                                              12m ago
+ Stopped 1
+   ⊘ archive                                                             1h ago
+ Failed 1
+   ✗ nightly-report                                                      4m ago
+ Recurring 1
+   ↻ digest                                                            every 6h
  ✗ bots: activity --json exited 1: index locked
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
@@ -574,29 +574,29 @@ Recurring
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity · stale 2m                                                     │Detail
                                                                         │
-Needs you                                                               │bot       hello
-❯ ● hello            needs_you   2m ago                                 │identity  skilled-scratch/hello
-  ● digest           needs_you   9m ago                                 │state     needs_you
-Working                                                                 │at        2026-11-25T21:12:04Z
-  ◑ nightly-report   working     now                                    │actor     ada
-Scheduled                                                               │runId     20261125T211204Z-7c1e9a40
-  ◌ digest           scheduled   in 3h                                  │
-Done                                                                    │
-  ✓ hello            done        12m ago                                │
-Stopped                                                                 │
-  ⊘ archive          stopped     1h ago                                 │
-Failed                                                                  │
-  ✗ nightly-report   failed      4m ago                                 │
-Recurring                                                               │
-  ↻ digest           recurring   every 6h                               │
+ Needs you 2                                                            │bot       hello
+ ❯ ● hello                                                       2m ago │identity  skilled-scratch/hello
+     Ship the release?                                                  │state     needs_you
+   ● digest                                                      9m ago │at        2026-11-25T21:12:04Z
+     Which channel?                                                     │actor     ada
+                                                                        │runId     20261125T211204Z-7c1e9a40
+ Working 1                                                              │
+   ◑ nightly-report                                                 now │
                                                                         │
+ Scheduled 1                                                            │
+   ◌ digest                                                       in 3h │
                                                                         │
+ Done 1                                                                 │
+   ✓ hello                                                      12m ago │
                                                                         │
+ Stopped 1                                                              │
+   ⊘ archive                                                     1h ago │
                                                                         │
+ Failed 1                                                               │
+   ✗ nightly-report                                              4m ago │
                                                                         │
-                                                                        │
-                                                                        │
-                                                                        │
+ Recurring 1                                                            │
+   ↻ digest                                                    every 6h │
                                                                         │
                                                                         │
                                                                         │
@@ -621,9 +621,9 @@ Recurring                                                               │
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity
 
-  bots: activity --json exited 1: index locked
+   bots: activity --json exited 1: index locked
 
-  No rows yet. The last read failed.
+   No rows yet. The last read failed.
 
 
 
@@ -650,9 +650,9 @@ Activity
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity                                                                │
                                                                         │
-  bots: activity --json exited 1: index locked                          │
+   bots: activity --json exited 1: index locked                         │
                                                                         │
-  No rows yet. The last read failed.                                    │
+   No rows yet. The last read failed.                                   │
                                                                         │
                                                                         │
                                                                         │
@@ -697,7 +697,7 @@ Activity                                                                │
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
 Inbox
 
-  Loading…  bots inbox --json
+   Loading…  bots inbox --json
 
 
 
@@ -726,7 +726,7 @@ Inbox
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
 Inbox                                                                   │
                                                                         │
-  Loading…  bots inbox --json                                           │
+   Loading…  bots inbox --json                                          │
                                                                         │
                                                                         │
                                                                         │
@@ -773,8 +773,8 @@ Inbox                                                                   │
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
 Inbox
 
-  No open or expired items.
-  A bot that needs an answer appears here.
+   No open or expired items.
+   A bot that needs an answer appears here.
 
 
 
@@ -802,8 +802,8 @@ Inbox
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
 Inbox                                                                   │
                                                                         │
-  No open or expired items.                                             │
-  A bot that needs an answer appears here.                              │
+   No open or expired items.                                            │
+   A bot that needs an answer appears here.                             │
                                                                         │
                                                                         │
                                                                         │
@@ -849,17 +849,17 @@ Inbox                                                                   │
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
 Inbox · stale 2m
 
-  ❯ ● hello            open     2m ago   Ship the release?
-    ● digest           open     9m ago   Which channel?
-      archive          expired  1h ago   Delete the old runs?
+ Permission needed 2
+ ❯ ● Ship the release?                                                   2m ago
+     hello
+   ● Which channel?                                                      9m ago
+     digest
 
-Expired items stay listed and cannot be answered.
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
 
-
-
-
-
-
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -878,17 +878,17 @@ Expired items stay listed and cannot be answered.
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
 Inbox · stale 2m                                                        │Detail
                                                                         │
-  ❯ ● hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
-    ● digest           open     9m ago   Which channel?                 │botId     hello
-      archive          expired  1h ago   Delete the old runs?           │kind      decision
-                                                                        │state     open
-Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
+ Permission needed 2                                                    │id        20261125T211204Z-7c1e9a40
+ ❯ ● Ship the release?                                           2m ago │botId     hello
+     hello                                                              │kind      decision
+   ● Which channel?                                              9m ago │state     open
+     digest                                                             │at        2026-11-25T21:12:04Z
                                                                         │expiresAt 2026-11-26T21:12:04Z
-                                                                        │options   none
+ Expired 1                                                              │options   none
+     Delete the old runs?                                        1d ago │
+     archive                                                            │Enter opens the overlay.
                                                                         │
-                                                                        │Enter opens the overlay.
-                                                                        │
-                                                                        │
+     Expired items stay listed and cannot be answered.                  │
                                                                         │
                                                                         │
                                                                         │
@@ -925,9 +925,9 @@ Expired items stay listed and cannot be answered.                       │at   
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
 Inbox
 
-  bots: inbox --json exited 1: index locked
+   bots: inbox --json exited 1: index locked
 
-  No rows yet. The last read failed.
+   No rows yet. The last read failed.
 
 
 
@@ -954,9 +954,9 @@ Inbox
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
 Inbox                                                                   │
                                                                         │
-  bots: inbox --json exited 1: index locked                             │
+   bots: inbox --json exited 1: index locked                            │
                                                                         │
-  No rows yet. The last read failed.                                    │
+   No rows yet. The last read failed.                                   │
                                                                         │
                                                                         │
                                                                         │
@@ -1001,7 +1001,7 @@ Inbox                                                                   │
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines
 
-  Loading…  bots routines --json
+   Loading…  bots routines --json
 
 
 
@@ -1030,7 +1030,7 @@ Routines
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines                                                                │
                                                                         │
-  Loading…  bots routines --json                                        │
+   Loading…  bots routines --json                                       │
                                                                         │
                                                                         │
                                                                         │
@@ -1077,9 +1077,9 @@ Routines                                                                │
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines
 
-  No routine yet.
-  A routine is the four-part block in a BOT.md: what it does,
-  when it starts, whether it acts or tells, and when it is done.
+   No routine yet.
+   A routine is the four-part block in a BOT.md: what it does,
+   when it starts, whether it acts or tells, and when it is done.
 
 
 
@@ -1106,9 +1106,9 @@ Routines
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines                                                                │
                                                                         │
-  No routine yet.                                                       │
-  A routine is the four-part block in a BOT.md: what it does,           │
-  when it starts, whether it acts or tells, and when it is done.        │
+   No routine yet.                                                      │
+   A routine is the four-part block in a BOT.md: what it does,          │
+   when it starts, whether it acts or tells, and when it is done.       │
                                                                         │
                                                                         │
                                                                         │
@@ -1153,15 +1153,15 @@ Routines                                                                │
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines · stale 2m
 
-  ❯ digest
-    starts  every 6h · does tell · until "the digest is sent"
-    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last completed
+ ❯ ✓ digest                                                            every 6h
+     tell · until the digest is sent
+     next in 5d
+     enabled · last run completed
 
-    nightly-report
-    starts  daily 02:00 · does act · until "the report is filed"
-    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed
-
-
+   ✗ nightly-report                                                 daily 02:00
+     act · until the report is filed
+     next in 5d
+     enabled · last run failed · 1 slot missed
 
 
 
@@ -1182,15 +1182,15 @@ Routines · stale 2m
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines · stale 2m                                                     │Detail
                                                                         │
-  ❯ digest                                                              │botId     digest
-    starts  every 6h · does tell · until "the digest is sent"           │what      the morning digest
-    state   enabled · streak 0 · next 2026-12-01T00:15:00Z · last compl…│starts    every 6h
-                                                                        │does      tell
-    nightly-report                                                      │until     the digest is sent
-    starts  daily 02:00 · does act · until "the report is filed"        │untilMetAt -
-    state   enabled · streak 1 · next 2026-12-01T02:00:00Z · last failed│streak    0
-                                                                        │nextFire  2026-12-01T00:15:00Z
-                                                                        │lastRun   20261130T181500Z-digest completed
+ ❯ ✓ digest                                                    every 6h │botId     digest
+     tell · until the digest is sent                                    │what      the morning digest
+     next in 5d                                                         │starts    every 6h
+     enabled · last run completed                                       │does      tell
+                                                                        │until     the digest is sent
+   ✗ nightly-report                                         daily 02:00 │untilMetAt -
+     act · until the report is filed                                    │streak    0
+     next in 5d                                                         │nextFire  2026-12-01T00:15:00Z
+     enabled · last run failed · 1 slot missed                          │lastRun   20261130T181500Z-digest completed
                                                                         │lastFire  2026-11-30T18:15:00Z on-time
                                                                         │missed    0
                                                                         │switch    enabled
@@ -1229,9 +1229,9 @@ Routines · stale 2m                                                     │Deta
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines
 
-  bots: routines --json exited 1: index locked
+   bots: routines --json exited 1: index locked
 
-  No rows yet. The last read failed.
+   No rows yet. The last read failed.
 
 
 
@@ -1258,9 +1258,9 @@ Routines
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines                                                                │
                                                                         │
-  bots: routines --json exited 1: index locked                          │
+   bots: routines --json exited 1: index locked                         │
                                                                         │
-  No rows yet. The last read failed.                                    │
+   No rows yet. The last read failed.                                   │
                                                                         │
                                                                         │
                                                                         │
@@ -2001,21 +2001,21 @@ Too small · Ctrl+D exit
 ```text
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
-Inbox · 1 open · 1 expired
+ 1 needs you · 1 expired · 1 closed
 
-  ❯   hello            approved 2m ago   Ship the release?
-    ● digest           open     9m ago   Which channel?
-      archive          expired  1h ago   Delete the old runs?
+ Permission needed 1
+   ● Which channel?                                                      9m ago
+     digest
 
-Expired items stay listed and cannot be answered.
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
 
+ Closed 1
+ ❯   Ship the release?                                                 approved
+     hello
 
-
-
-
-
-
-
+     Expired items stay listed and cannot be answered.
 
 
 
@@ -2030,21 +2030,21 @@ Expired items stay listed and cannot be answered.
 ```text
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                                                           4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
-Inbox · 1 open · 1 expired                                              │Detail
+ 1 needs you · 1 expired · 1 closed                                     │Detail
                                                                         │
-  ❯   hello            approved 2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
-    ● digest           open     9m ago   Which channel?                 │botId     hello
-      archive          expired  1h ago   Delete the old runs?           │kind      decision
+ Permission needed 1                                                    │id        20261125T211204Z-7c1e9a40
+   ● Which channel?                                              9m ago │botId     hello
+     digest                                                             │kind      decision
                                                                         │state     approved
-Expired items stay listed and cannot be answered.                       │at        2026-11-25T21:12:04Z
-                                                                        │expiresAt 2026-11-26T21:12:04Z
-                                                                        │options   none
+ Expired 1                                                              │at        2026-11-25T21:12:04Z
+     Delete the old runs?                                        1d ago │expiresAt 2026-11-26T21:12:04Z
+     archive                                                            │options   none
                                                                         │
-                                                                        │Enter shows it is no longer open.
+ Closed 1                                                               │Enter shows it is no longer open.
+ ❯   Ship the release?                                         approved │
+     hello                                                              │
                                                                         │
-                                                                        │
-                                                                        │
-                                                                        │
+     Expired items stay listed and cannot be answered.                  │
                                                                         │
                                                                         │
                                                                         │

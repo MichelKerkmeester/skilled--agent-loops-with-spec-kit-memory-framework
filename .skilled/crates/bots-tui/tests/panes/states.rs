@@ -59,14 +59,14 @@ fn loading_draws_a_named_line() {
         let (drawn, _) = draw_body(&state, 80, 24, Options::default());
         assert_eq!(
             row(&drawn, FIRST_LINE),
-            format!("  Loading\u{2026}  bots {verb} --json"),
+            format!("   Loading\u{2026}  bots {verb} --json"),
             "{heading}"
         );
 
         let (drawn, _) = draw_body(&state, 80, 24, ascii());
         assert_eq!(
             row(&drawn, FIRST_LINE),
-            format!("  Loading...  bots {verb} --json"),
+            format!("   Loading...  bots {verb} --json"),
             "{heading} under --ascii"
         );
     }
@@ -86,7 +86,7 @@ fn error_keeps_rows_and_sets_stale() {
     assert!(
         drawn
             .iter()
-            .any(|line| line.contains("hello") && line.contains("needs_you")),
+            .any(|line| line.contains("hello") && line.contains('\u{25cf}')),
         "the kept rows are still drawn: {drawn:?}"
     );
     assert_eq!(
@@ -103,10 +103,12 @@ fn error_keeps_rows_and_sets_stale() {
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
     assert_eq!(row(&drawn, TITLE_ROW), "Inbox \u{b7} stale 2m");
     assert!(
-        drawn
-            .iter()
-            .any(|line| line.contains("hello") && line.contains("open")),
+        drawn.iter().any(|line| line.contains("Ship the release?")),
         "the kept items are still drawn: {drawn:?}"
+    );
+    assert!(
+        drawn.iter().any(|line| line.contains("hello")),
+        "the kept items still name their bots: {drawn:?}"
     );
     assert_eq!(
         state.last_error.as_ref().map(|line| line.text.as_str()),

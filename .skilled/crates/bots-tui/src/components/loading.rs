@@ -22,7 +22,7 @@ use crate::text::clip;
 
 /// The body a pane draws before its first read lands.
 pub fn loading_body(look: &Look, area: Rect, pane: &Pane) -> Body {
-    let g = geometry(area);
+    let g = geometry(area, true);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let verb = pane.verb;
     let line = format!("  Loading{ellipsis}  bots {verb} --json");
@@ -33,5 +33,6 @@ pub fn loading_body(look: &Look, area: Rect, pane: &Pane) -> Body {
             look.role(|roles| roles.note),
         )],
         detail: Vec::new(),
+        margin: true,
     }
 }

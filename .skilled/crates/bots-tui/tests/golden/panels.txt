@@ -3424,7 +3424,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-31 fg=Reset bg=Reset mod=REVERSED
+style 5:3-31 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -3482,7 +3482,7 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-119 fg=Reset bg=Reset mod=DIM
-style 5:12-40 fg=Reset bg=Reset mod=REVERSED
+style 5:12-40 fg=Reset bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -3552,7 +3552,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-31 fg=Reset bg=Reset mod=REVERSED
+style 5:3-31 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -3610,7 +3610,7 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-119 fg=Reset bg=Reset mod=DIM
-style 5:12-40 fg=Reset bg=Reset mod=REVERSED
+style 5:12-40 fg=Reset bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -3680,7 +3680,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-31 fg=Reset bg=Reset mod=REVERSED
+style 5:3-31 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4079,7 +4079,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-31 fg=Reset bg=Reset mod=REVERSED
+style 5:3-31 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4121,7 +4121,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-31 fg=Reset bg=Reset mod=REVERSED
+style 5:3-31 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4163,7 +4163,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-31 fg=Reset bg=Reset mod=REVERSED
+style 5:3-31 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4328,7 +4328,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-32 fg=Reset bg=Reset mod=BOLD
 style 1:33-79 fg=Reset bg=Reset mod=DIM
-style 5:3-30 fg=Reset bg=Reset mod=REVERSED
+style 5:3-30 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4370,7 +4370,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-32 fg=Reset bg=Reset mod=BOLD
 style 1:33-79 fg=Reset bg=Reset mod=DIM
-style 5:3-30 fg=Reset bg=Reset mod=REVERSED
+style 5:3-30 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4412,7 +4412,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-32 fg=Reset bg=Reset mod=BOLD
 style 1:33-79 fg=Reset bg=Reset mod=DIM
-style 5:3-30 fg=Reset bg=Reset mod=REVERSED
+style 5:3-30 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4454,7 +4454,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-33 fg=Reset bg=Reset mod=REVERSED
+style 5:3-33 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4496,7 +4496,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-33 fg=Reset bg=Reset mod=REVERSED
+style 5:3-33 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4538,7 +4538,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-33 fg=Reset bg=Reset mod=REVERSED
+style 5:3-33 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4599,7 +4599,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-33 fg=Reset bg=Reset mod=REVERSED
+style 5:3-33 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4641,7 +4641,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-33 fg=Reset bg=Reset mod=REVERSED
+style 5:3-33 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4683,7 +4683,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-76 fg=Reset bg=Reset mod=REVERSED
+style 5:3-76 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4725,7 +4725,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-76 fg=Reset bg=Reset mod=REVERSED
+style 5:3-76 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4767,7 +4767,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-76 fg=Reset bg=Reset mod=REVERSED
+style 5:3-76 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4828,7 +4828,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-76 fg=Reset bg=Reset mod=REVERSED
+style 5:3-76 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4870,7 +4870,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 5:3-76 fg=Reset bg=Reset mod=REVERSED
+style 5:3-76 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 

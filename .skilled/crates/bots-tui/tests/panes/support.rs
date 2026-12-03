@@ -349,97 +349,12 @@ pub struct Correction {
     pub reason: &'static str,
 }
 
-/// The eleven mockup rows the drawn frame corrects.
-pub const CORRECTIONS: &[Correction] = &[
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "80x24",
-        row: 12,
-        left: "Done",
-        right: "",
-        reason: "the mockup spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 3,
-        left: "",
-        right: "",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 4,
-        left: "Needs you",
-        right: "bot       hello",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 5,
-        left: "\u{276f} \u{25cf} hello            needs_you   2m ago",
-        right: "identity  skilled-scratch/hello",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 6,
-        left: "  \u{25cf} digest           needs_you   9m ago",
-        right: "state     needs_you",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 7,
-        left: "Working",
-        right: "at        2026-11-25T21:12:04Z",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 8,
-        left: "  \u{25d1} nightly-report   working     now",
-        right: "actor     ada",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 9,
-        left: "Scheduled",
-        right: "runId     20261125T211204Z-7c1e9a40",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 10,
-        left: "  \u{25cc} digest           scheduled   in 3h",
-        right: "",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 11,
-        left: "  \u{25cc} nightly-report   scheduled   in 4h",
-        right: "",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 12,
-        left: "Done",
-        right: "",
-        reason: "the mockup starts the body one row lower than the frame draws it and spends a row on a third scheduled row the payload does not hold",
-    },
-];
+/// The mockup rows the drawn frame corrects.
+///
+/// The write pass fills every row from the frame the tests draw, so the document and the pane
+/// agree everywhere and no row needs a correction. A frame that again draws a row the document
+/// cannot carry puts its correction back here.
+pub const CORRECTIONS: &[Correction] = &[];
 
 /// The mockup frame with every correction of this heading and size put in place.
 pub fn expected_frame(heading: &str, size: &str) -> Vec<String> {

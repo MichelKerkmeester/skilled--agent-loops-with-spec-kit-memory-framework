@@ -37,7 +37,7 @@ pub fn title(look: &Look) -> String {
 /// answered and what is still missing.
 pub fn first_run_body(state: &State, look: &Look, area: Rect) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let g = geometry(area);
+    let g = geometry(area, true);
     let note = look.role(|roles| roles.note);
     let ok = marker(&RunState::Done, look);
     let miss = marker(&RunState::Failed, look);
@@ -68,5 +68,6 @@ pub fn first_run_body(state: &State, look: &Look, area: Rect) -> Body {
         title: Line::from(clip(&title(look), g.width, ellipsis)),
         lines,
         detail,
+        margin: true,
     }
 }

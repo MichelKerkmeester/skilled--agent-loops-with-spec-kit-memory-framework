@@ -35,10 +35,11 @@ pub const SHEET: Sheet = Sheet {
         rule: role(Dim).dim16(),
         pane_title: role(Text),
         divider: role(Dim).dim16(),
-        group_heading: role(Text),
+        group_heading: role(Dim).dim16(),
         row: role(Text),
         row_closed: role(Dim).dim(),
-        row_selected: on_top().reversed(), // no ink: it patches the row it lies on
+        row_meta: role(Dim).dim16(),
+        row_selected: on_top().bold(), // no ink: it patches the row it lies on
         detail: role(Text),
         mark_needs_you: role(NeedsYou).bold16(),
         mark_working: role(Working),
@@ -91,10 +92,6 @@ pub const SHEET: Sheet = Sheet {
 
     // Spacing: column widths, read by drawing only. Sizes the keys read are in metrics.rs.
     spacing: Spacing {
-        bot_column: 17,
-        activity_state_column: 12,
-        inbox_state_column: 9,
-        inbox_time_column: 9,
         detail_label: 9,
         chat_detail_label: 13,
         palette_name: 9,
@@ -159,7 +156,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 36] {
+    fn every_role() -> [(&'static str, Role); 37] {
         let Roles {
             app_title,
             flag_failed,
@@ -173,6 +170,7 @@ mod tests {
             group_heading,
             row,
             row_closed,
+            row_meta,
             row_selected,
             detail,
             mark_needs_you,
@@ -211,6 +209,7 @@ mod tests {
             ("group_heading", group_heading),
             ("row", row),
             ("row_closed", row_closed),
+            ("row_meta", row_meta),
             ("row_selected", row_selected),
             ("detail", detail),
             ("mark_needs_you", mark_needs_you),

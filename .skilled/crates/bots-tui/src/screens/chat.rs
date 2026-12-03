@@ -63,7 +63,7 @@ fn chat_line(
 
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
 pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Composer>) {
-    let g = geometry(area);
+    let g = geometry(area, false);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let bot = state.chat_view.bot.as_ref();
     let mode = state.chat_view.mode;
@@ -153,6 +153,9 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             title,
             lines,
             detail: chat_detail(state, bot, pane, DETAIL_WIDTH, look),
+            // A transcript line runs the whole band, so the chat list takes every column of it
+            // and keeps no inset for a focus mark or a column of meta.
+            margin: false,
         },
         composer,
     )

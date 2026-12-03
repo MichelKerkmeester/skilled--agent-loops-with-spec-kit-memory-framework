@@ -2,7 +2,10 @@
 // MODULE: Activity Pane Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The activity pane's rows, their order and the frame they must match.
+//! The activity pane: its rows, their order, the blank rows between its blocks, the window its
+//! scroll opens on and the words its lines carry.
+
+use std::ops::RangeInclusive;
 
 use super::support::*;
 use bots_tui::keys::Key;
@@ -13,6 +16,26 @@ use bots_tui::Options;
 /// The list side of one drawn row, the columns left of the rule.
 fn left(line: &str) -> String {
     line.chars().take(72).collect()
+}
+
+/// One list row of the 80-wide body: its text, then its age at the right end of the 78 columns the
+/// list draws in, which start one column in from the frame's edge.
+fn row_with_age(text: &str, age: &str) -> String {
+    let gap = 79 - text.chars().count() - age.chars().count();
+    format!("{text}{}{age}", " ".repeat(gap))
+}
+
+/// The drawn body rows, each with the buffer's padding taken off.
+fn body(drawn: &[String], rows: RangeInclusive<usize>) -> Vec<String> {
+    drawn[rows]
+        .iter()
+        .map(|row| row.trim_end().to_string())
+        .collect()
+}
+
+/// The frame rows a drawn body leaves blank.
+fn blank_rows(drawn: &[String], rows: RangeInclusive<usize>) -> Vec<usize> {
+    rows.filter(|row| drawn[*row].trim().is_empty()).collect()
 }
 
 /// The activity pane draws its groups in payload order and leaves an empty group out.
@@ -33,21 +56,21 @@ fn activity_groups_draw_in_payload_order() {
 
     assert_eq!(
         left(&drawn[2]).trim_end(),
-        "Activity \u{b7} 7 groups \u{b7} 10 rows"
+        " 2 need you \u{b7} 1 working \u{b7} 1 failed"
     );
 
     let headings = [
-        "Needs you",
-        "Working",
-        "Scheduled",
-        "Done",
-        "Stopped",
-        "Failed",
-        "Recurring",
+        "Needs you 2",
+        "Working 1",
+        "Scheduled 2",
+        "Done 1",
+        "Stopped 1",
+        "Failed 1",
+        "Recurring 2",
     ];
     let mut positions: Vec<usize> = Vec::new();
     for heading in headings {
-        let found = (4..40).find(|row| left(&drawn[*row]).trim_end() == heading);
+        let found = (2..40).find(|row| left(&drawn[*row]).trim() == heading);
         positions.push(found.unwrap_or_else(|| panic!("the heading {heading} is not drawn")));
     }
     assert!(
@@ -59,26 +82,108 @@ fn activity_groups_draw_in_payload_order() {
         assert!(!row.contains("Empty"), "{row}");
     }
 
-    for group in activity_fixture() {
+    // Every row is drawn inside its own group's block, in payload order.
+    for (index, group) in activity_fixture().into_iter().enumerate() {
+        let from = positions[index] + 1;
+        let to = positions.get(index + 1).copied().unwrap_or(40);
+        let mut at = from;
         for row in &group.rows {
-            let found = (4..40).any(|line| {
-                let text = left(&drawn[line]);
-                text.contains(&row.bot_id) && text.contains(row.state.as_str())
-            });
-            assert!(
-                found,
-                "the row {} {} is not drawn",
-                row.bot_id,
-                row.state.as_str()
-            );
+            let found = (at..to).find(|line| left(&drawn[*line]).contains(&row.bot_id));
+            at = found.unwrap_or_else(|| {
+                panic!("the row {} {} is not drawn", row.bot_id, row.state.as_str())
+            }) + 1;
         }
     }
 }
 
-/// The activity rows match the mockup frame at both sizes.
+/// The 80x24 body is the counts over the rows, then each group's heading over its own rows, with
+/// the question under a needs-you row and every age at the list's right end.
 #[test]
-fn activity_rows_match_the_frame() {
-    assert_body("Shell, Activity tab, rows");
+fn activity_body_reads_the_counts_over_its_rows() {
+    let state = frame_state("Shell, Activity tab, rows", 80, 24);
+    assert_eq!(state.body_rows(), 19, "80x24 leaves a body of 19 rows");
+    let (drawn, _) = draw_body(&state, 80, 24, Options::default());
+    let expected = vec![
+        " 2 need you \u{b7} 1 working \u{b7} 1 failed".to_string(),
+        " Needs you 2".to_string(),
+        row_with_age(" \u{276f} \u{25cf} hello", "2m ago"),
+        "     Ship the release?".to_string(),
+        row_with_age("   \u{25cf} digest", "9m ago"),
+        "     Which channel?".to_string(),
+        " Working 1".to_string(),
+        row_with_age("   \u{25d1} nightly-report", "now"),
+        " Scheduled 2".to_string(),
+        row_with_age("   \u{25cc} digest", "in 3h"),
+        row_with_age("   \u{25cc} nightly-report", "in 4h"),
+        " Done 1".to_string(),
+        row_with_age("   \u{2713} hello", "12m ago"),
+        " Stopped 1".to_string(),
+        row_with_age("   \u{2298} archive", "1h ago"),
+        " Failed 1".to_string(),
+        row_with_age("   \u{2717} nightly-report", "4m ago"),
+        " Recurring 2".to_string(),
+        row_with_age("   \u{21bb} digest", "every 6h"),
+    ];
+    assert_eq!(body(&drawn, 2..=20), expected);
+}
+
+/// The blank rows between blocks are as many as fit from the top, so a 25-row body spaces the
+/// caption and three groups and a 31-row body spaces every group but the last. A window whose last
+/// line lands on a heading draws that line blank rather than a heading with no row under it.
+#[test]
+fn activity_blank_rows_follow_the_blocks_that_fit() {
+    let state = frame_state("Shell, Activity tab, rows", 100, 30);
+    assert_eq!(state.body_rows(), 25, "100x30 leaves a body of 25 rows");
+    let (drawn, _) = draw_body(&state, 100, 30, Options::default());
+    assert_eq!(blank_rows(&drawn, 2..=26), vec![3, 9, 12, 16, 26]);
+
+    let state = frame_state("Shell, Activity tab, rows", 46, 36);
+    assert_eq!(state.body_rows(), 31, "46x36 leaves a body of 31 rows");
+    let (drawn, _) = draw_body(&state, 46, 36, Options::default());
+    assert_eq!(
+        blank_rows(&drawn, 2..=32),
+        vec![3, 9, 12, 16, 19, 22, 25, 29, 30, 31, 32]
+    );
+
+    // At 18 body rows the window's last line falls on the Recurring heading, so the heading gives
+    // way to a blank line rather than naming a group whose rows the window hides.
+    let state = frame_state("Shell, Activity tab, rows", 80, 23);
+    assert_eq!(state.body_rows(), 18, "80x23 leaves a body of 18 rows");
+    let (drawn, _) = draw_body(&state, 80, 23, Options::default());
+    assert_eq!(blank_rows(&drawn, 2..=19), vec![19]);
+    assert!(
+        !drawn.iter().any(|row| row.contains("Recurring")),
+        "the heading under the window's last line is drawn"
+    );
+}
+
+/// A body of three rows opens on the selected row and its question, because a scrolled list never
+/// opens on a group heading.
+#[test]
+fn activity_scrolls_the_heading_off_the_top() {
+    let state = frame_state("Shell, Activity tab, rows", 24, 8);
+    assert_eq!(state.body_rows(), 3, "24x8 leaves a body of three rows");
+    let (drawn, _) = draw_body(&state, 24, 8, Options::default());
+    assert!(
+        drawn[2].starts_with(" \u{276f} \u{25cf} hello"),
+        "{}",
+        drawn[2]
+    );
+    assert_eq!(drawn[3].trim_end(), "     Ship the release?");
+    assert!(drawn[4].starts_with("   \u{25cf} digest"), "{}", drawn[4]);
+    // The caption and the group heading are above the window, so no body row repeats either.
+    for row in &drawn[2..=4] {
+        assert!(!row.contains("need you"), "{row}");
+        assert!(!row.contains("Needs you"), "{row}");
+    }
+    assert_eq!(
+        drawn[2..=4]
+            .iter()
+            .filter(|row| row.contains('\u{276f}'))
+            .count(),
+        1,
+        "one row carries the focus mark"
+    );
 }
 
 /// Down moves the mark to the next row and the detail column follows it.
@@ -88,11 +193,11 @@ fn down_moves_the_mark_and_the_detail() {
     update(&mut state, Msg::Key(Key::Down));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     assert!(
-        drawn[6].starts_with("\u{276f} \u{25cf} digest"),
+        drawn[7].starts_with(" \u{276f} \u{25cf} digest"),
         "{}",
-        drawn[6]
+        drawn[7]
     );
-    assert!(drawn[5].starts_with("  \u{25cf} hello"), "{}", drawn[5]);
+    assert!(drawn[5].starts_with("   \u{25cf} hello"), "{}", drawn[5]);
     let detail: String = drawn[4].chars().skip(73).collect();
     assert!(detail.starts_with("bot       digest"), "{detail}");
 }

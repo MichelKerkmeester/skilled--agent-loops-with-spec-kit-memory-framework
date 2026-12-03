@@ -24,7 +24,7 @@ use crate::text::{clip, printable};
 /// The body a pane draws when its first read failed, with the failure's first line.
 pub fn error_body(look: &Look, area: Rect, pane: &Pane, error: Option<&str>) -> Body {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let g = geometry(area);
+    let g = geometry(area, true);
     let note = look.role(|roles| roles.note);
     let first = error
         .and_then(|line| line.lines().next())
@@ -39,5 +39,6 @@ pub fn error_body(look: &Look, area: Rect, pane: &Pane, error: Option<&str>) -> 
             Line::styled(clip(ERROR_NOTE, g.width, ellipsis), note),
         ],
         detail: Vec::new(),
+        margin: true,
     }
 }
