@@ -3,6 +3,7 @@
   "packet_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
   "spec_folder": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign",
   "parent_id": "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build",
+  "status_review_required": true,
   "children_ids": [],
   "manual": {
     "depends_on": [],
@@ -39,7 +40,7 @@
       "operator"
     ],
     "importance_tier": "normal",
-    "status": "in_progress",
+    "status": "complete",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -160,12 +161,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -185,6 +180,12 @@
       },
       {
         "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -210,7 +211,7 @@
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-03T19:42:46.430Z",
+    "last_save_at": "2026-12-03T22:45:17.463Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -223,14 +224,14 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:be3220ea2b9edf40bc74bf7389e8a7752072aae52c54bd5bf5a5fc1108057469",
+    "source_fingerprint": "sha256:b777807eab57cfdcd80be841b9ef839cc16481ec3b39079a2213b245318043d8",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "85c4cf527b5e54b4c62eda56a263f817d39bae6c17e7345d36aa84a0c89acc33",
+      "spec.md": "cb30205d1d8caa359469a71a9acf1ef7f1eeb48ccaf30d284950a1c8396ae15b",
       "plan.md": "a282cfbd626eb333b8fa7367f3d327c16dca4ce64a598ccee67c819f48f0d765",
-      "tasks.md": "57c13b8f361d0f7ae9cd31d67b8f109390c0def291c30622d5aa24baf08c886c",
+      "tasks.md": "663d879a3dfe817909b7562b01ee5748f804d8f9f703dfa1b579b1dd5db3277f",
       "decision-record.md": "aaa35086c539cca7d01659e328268b38680d50947ef7b345567f1c8d5b74573e",
-      "implementation-summary.md": "90d86b1e5333291194def714a74a4336527b14a37a0de2d34e1d52701a0dfc47",
+      "implementation-summary.md": "e5a927f285f56d1b96549e3624e3e43ced55863eda029df3e3e7bd49ef3ff2a1",
       "research/research.md": "8b79fd7b04b43a96562a2d4f3a714fb32e3d2913195002bab3ea3096418a7856"
     },
     "last_active_at": null
