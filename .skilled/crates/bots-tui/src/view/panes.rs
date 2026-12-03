@@ -15,15 +15,18 @@ use ratatui::text::{Line, Span};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
+use crate::components::activity_row::{activity_row_line, state_word};
 use crate::components::empty_state::{
     activity_empty_body, filter_miss_body, inbox_empty_body, routines_empty_body, CHAT_EMPTY_NOTE,
     CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS,
 };
 use crate::components::error_body::error_body;
 use crate::components::first_run::first_run_body;
+use crate::components::group_heading;
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{paint, Body, Composer, Pane};
 use crate::components::pane_title::{chat_title, filtered_title, stale_title};
+use crate::components::status_mark::{marker, state_color};
 use crate::components::{banner, clip_spans};
 use crate::layout::pane::geometry;
 use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routine, RunState};
@@ -36,7 +39,7 @@ use crate::state::{
 use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
 use crate::text::age::{age, clock, instant};
 use crate::text::{clip, count, pad, printable, tail};
-use crate::theme::{marker, state_color, Theme};
+use crate::theme::Theme;
 use crate::view::window_start;
 
 // ───────────────────────────────────────────────────────────────────
@@ -177,11 +180,7 @@ fn activity_body(
             if lines.len() >= g.visible {
                 break;
             }
-            lines.push(clip_spans(
-                vec![Span::raw(printable(&group.title))],
-                g.width,
-                ascii,
-            ));
+            lines.push(group_heading::line(&group.title, g.width, ascii));
         }
         let first_row = line_no.saturating_add(1);
         let skip = start.saturating_sub(first_row);
@@ -238,68 +237,6 @@ fn find_row<'a>(groups: &[&'a ActivityGroup], selected: &ActivityKey) -> Option<
         }
     }
     None
-}
-
-/// The word an activity row draws for its state, with an empty one reading as missing.
-fn state_word(row: &ActivityRow) -> String {
-    let raw = row.state.as_str();
-    if raw.is_empty() {
-        "missing".to_string()
-    } else {
-        printable(raw)
-    }
-}
-
-/// The time column of an activity row.
-fn activity_time(state: &State, row: &ActivityRow) -> String {
-    match row.state {
-        RunState::Working => "now".to_string(),
-        RunState::Recurring => match row.schedule.as_deref() {
-            Some(schedule) => printable(schedule),
-            None => age(state.now, &row.at),
-        },
-        _ => age(state.now, &row.at),
-    }
-}
-
-/// One activity row line: the focus mark, the state marker and the three columns.
-fn activity_row_line(
-    state: &State,
-    theme: &Theme,
-    group: &ActivityGroup,
-    row: &ActivityRow,
-    selected: Option<&ActivityKey>,
-    width: usize,
-) -> Line<'static> {
-    let colors = theme.colors();
-    let is_selected = selected == Some(&activity_key(group, row));
-    let mut mark = Style::default().fg(state_color(&colors, &row.state));
-    let mut text = Style::default();
-    if is_selected {
-        // The reverse video sits on top of the mark, so the row still reads without colour.
-        mark = mark.add_modifier(Modifier::REVERSED);
-        text = text.add_modifier(Modifier::REVERSED);
-    }
-    let prefix = if is_selected {
-        format!("{} ", theme.focus_mark())
-    } else {
-        "  ".to_string()
-    };
-    let columns = format!(
-        " {}{}{}",
-        pad(&printable(&row.bot_id), 17),
-        pad(&state_word(row), 12),
-        activity_time(state, row)
-    );
-    clip_spans(
-        vec![
-            Span::styled(prefix, text),
-            Span::styled(theme.marker(&row.state), mark),
-            Span::styled(columns, text),
-        ],
-        width,
-        theme.ascii,
-    )
 }
 
 /// The detail column of the selected activity row.

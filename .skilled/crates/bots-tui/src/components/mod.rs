@@ -4,6 +4,8 @@
 
 //! The component library: one visual part of the screen per file.
 
+/// One activity row: the focus mark, the state marker and the three columns.
+pub mod activity_row;
 /// The row that counts the items waiting on an answer.
 pub mod banner;
 /// The empty pane lines, the filter miss note and the detail columns' own note.
@@ -14,6 +16,8 @@ pub mod error_body;
 pub mod first_run;
 /// The two key lines under the body.
 pub mod footer_keys;
+/// The heading line a group of activity rows draws above its own rows.
+pub mod group_heading;
 /// The header row.
 pub mod header;
 /// The body a pane draws before its first read lands.
@@ -26,6 +30,8 @@ pub mod pane_title;
 pub mod rule;
 /// The status row under the key lines.
 pub mod status_line;
+/// The marker glyph a run state draws and the colour it draws in.
+pub mod status_mark;
 /// The tab bar.
 pub mod tab_bar;
 /// The line drawn below the size floor.

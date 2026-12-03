@@ -56,6 +56,7 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
 const IMPORT_DEBT: &[&str] = &[
+    "components/activity_row.rs -> theme",
     "components/banner.rs -> theme",
     "components/empty_state.rs -> theme",
     "components/error_body.rs -> theme",
@@ -66,6 +67,7 @@ const IMPORT_DEBT: &[&str] = &[
     "components/pane_frame.rs -> theme",
     "components/rule.rs -> theme",
     "components/status_line.rs -> theme",
+    "components/status_mark.rs -> theme",
     "components/tab_bar.rs -> theme",
 ];
 
@@ -73,6 +75,10 @@ const IMPORT_DEBT: &[&str] = &[
 /// The split shrinks this list, and a line leaves it only when the file behind it no longer
 /// spells the look.
 const LOOK_DEBT: &[&str] = &[
+    "components/activity_row.rs: .fg(",
+    "components/activity_row.rs: Modifier::",
+    "components/activity_row.rs: Style::default(",
+    "components/activity_row.rs: add_modifier",
     "components/banner.rs: .fg(",
     "components/banner.rs: Style::default(",
     "components/banner.rs: \\u{",
