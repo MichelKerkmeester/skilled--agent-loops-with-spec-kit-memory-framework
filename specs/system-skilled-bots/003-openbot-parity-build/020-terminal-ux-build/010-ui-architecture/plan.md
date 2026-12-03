@@ -20,13 +20,13 @@ contextType: "general"
 
 | Aspect | Value |
 |--------|-------|
-| **Language/Stack** | Rust crate `bots-tui`. Stages 1 and 2 write Markdown only, stage 3 writes Rust, JSON and PNG |
+| **Language/Stack** | Rust crate `bots-tui`. Stages 1 and 2 write Markdown only, stage 3 writes Rust, one shell script and PNG |
 | **Framework** | ratatui 0.30 and crossterm 0.29, unchanged |
-| **Storage** | `src/style/style.json`, embedded at build. Nothing at run time |
-| **Testing** | `validate.sh --strict` and `check-goal.cjs`. Stage 3: the golden, the architecture check, the gallery, every test of the base and 020.008's shots |
+| **Storage** | `src/style/sheet.rs`, compiled in. Nothing at run time |
+| **Testing** | `validate.sh --strict` and `check-goal.cjs`. Stage 3: the golden, the architecture check, the gallery, the frame writer, every test of the base and 020.008's shots |
 
 ### Overview
-Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 and synthesises it into `research/research.md`. Stage 2 decides the architecture in `design/ui-architecture.md` and rewrites this plan's build part. The build is stage 3, 71 steps in nine groups (design section 12), dispatched by the coordinator after the approval.
+Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 and synthesises it into `research/research.md`. Stage 2 decides the architecture in `design/ui-architecture.md` and rewrites this plan's build part. The build is stage 3 in two cuts (design section 12): cut 1, 32 steps after 019.003 and before 020.009's build, and cut 2, 31 steps after 020.007. The coordinator dispatches each after the approval.
 <!-- /ANCHOR:summary -->
 
 ---
@@ -54,10 +54,11 @@ Research, then design, then a build that moves first and restyles second
 ### Key Components
 - **`research/`**: the deep-research packet, two lineages and the synthesis
 - **`design/ui-architecture.md`**: the target tree, module graph, style model, component list, move map and approval line, written in stage 2
-- **`src/style/`**: the one file that decides the look, its schema and its resolved form
-- **`src/components/`**: 29 parts as plain functions, one file each
+- **`src/style/`**: the sheet that decides the look, its types and resolver, and the sizes the keys read
+- **`src/components/`, `src/screens/`**: 29 parts as plain functions, one file each, and the panes they make
 - **`src/state/`, `src/layout/`, `src/update/`**: data, measurement and reducer, in one direction
 - **`tests/golden.rs`, `tests/architecture.rs`, `tests/gallery.rs`**: the proofs
+- **`design/write-frames.sh`**: rewrites the frame rows the frame tests compare
 
 ### Data Flow
 The fan-out reads the crate, the context repos and the web. The merge and the synthesis write `research/research.md`. Stage 2 reads the synthesis and the crate and writes the design. In the built app a message goes to `update`, which changes `state` and asks `layout` for sizes. `screens` reads `state` and `layout` and draws `components`, which read the look from `style`.
@@ -68,7 +69,7 @@ The fan-out reads the crate, the context repos and the web. The merge and the sy
 <!-- ANCHOR:phases -->
 ## 4. IMPLEMENTATION PHASES
 
-Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state. Setup scaffolds this folder, Implementation runs the research and writes the design, and Verification runs the gates. The build's groups A to I are T010 to T018, each one worker per step in the crate, one at a time, with the guard `CG` of design section 12 after every step and the whole suite through `suite-lock.sh` after every group. A DeepSeek worker does each step from a brief that names the step, the files, the items and the verify command. The orchestrator reads each diff.
+Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Verification phase checkboxes and task state. Setup scaffolds this folder, Implementation runs the research and writes the design, and Verification runs the gates. Cut 1's groups A to G are T010 to T016 and cut 2's groups H to M are T017 and T018, each one worker per step in the crate, one at a time, with the guard `CG` of design section 12 after every step and the whole suite through `suite-lock.sh` after every group. A DeepSeek worker does each step from a brief that names the step, the files, the items and the verify command. The orchestrator reads each diff.
 <!-- /ANCHOR:phases -->
 
 ---
@@ -82,7 +83,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Evidence | Each citation kept in `research/research.md` | Open the cited file and line, or fetch the URL |
 | Golden | Every cell of every state, and the key table | `cargo test --test golden`, taken before the first move and unchanged after it |
 | Structure | Imports and look literals | `cargo test --test architecture`, with a scanner test that a bad source fails |
-| Style | The schema's five refusals, Mono, ASCII and the values of today | unit tests in `src/style/` |
+| Style | Glyph width, ASCII stand-ins, Mono, the values of today, a bad hex failing the build, and every key reaching a cell | `sheet_` unit tests in `src/style/` and `every_key_reaches_a_cell` in the gallery |
+| Frame writer | Rows the frame tests compare | `design/write-frames.sh` writes nothing on the unchanged crate, and a changed glyph in a scratch copy is written |
 | Gallery | Every state of every component | `cargo test --test gallery` |
 | Base tests | Frames, labels, answers, client, pty | the whole suite, assertions unchanged |
 | End to end | 87 shots of the base and the final binary | a copy of 020.008's harness in `scratch/capture/`, ages masked |
@@ -97,7 +99,8 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 |------------|------|--------|-------------------|
 | Vibe `deepseek-flash` | External | Green | On a 402 or 429 its lineage moves to cli-pi |
 | cli-pi `llmgateway/deepseek-v4.1-flash-1017` | External | Green | Its lineage fails, the finished iterations are kept |
-| 019.003 closed or released (PD-15) | Internal | Yellow | Only the build waits |
+| 019.003 closed or released (PD-15) | Internal | Yellow | Only cut 1 waits |
+| 020.007 closed and merged | Internal | Yellow | Only cut 2 waits |
 | The operator's word on the order | External | Red | Only the build waits |
 <!-- /ANCHOR:dependencies -->
 
@@ -119,7 +122,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 ## L2: PHASE DEPENDENCIES
 
 ```
-Stage 1 research ──► Stage 2 design ──► approval ──► build
+Stage 1 research ──► Stage 2 design ──► approval ──► cut 1 ──► 020.009 ──► 020.002 to 020.007 ──► cut 2
 ```
 
 | Phase | Depends On | Blocks |
@@ -127,7 +130,8 @@ Stage 1 research ──► Stage 2 design ──► approval ──► build
 | Stage 1 research | The scaffold | Stage 2 |
 | Stage 2 design | `research/research.md` | The review and the approval |
 | Approval | The Fable 5.2 medium design review and the operator's word | The build |
-| Build | Approval and 019.003 closed or released | 020.009's build (AD-2) |
+| Cut 1 | Approval and 019.003 closed or released | 020.009's build (AD-2) |
+| Cut 2 | Cut 1 and 020.007 closed and merged | This child's closure (AD-4) |
 <!-- /ANCHOR:phase-deps -->
 
 ---

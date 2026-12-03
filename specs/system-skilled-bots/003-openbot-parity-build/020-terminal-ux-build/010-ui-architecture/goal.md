@@ -10,7 +10,7 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/010-ui-architecture"
     last_updated_at: "2026-12-02T23:23:00Z"
     last_updated_by: "scaffold"
-    recent_action: "Added the build decisions and criteria of the design"
+    recent_action: "Second version of the design after review r1"
     next_safe_action: "Design review, then the operator approval"
     blockers: []
     key_files: []
@@ -47,11 +47,12 @@ Frozen choices. Changing one is an amendment.
 | D4 | 020.005's TX-17 owns the four palettes and `--theme`. This child owns the shape they fill. `NO_COLOR`, `--ascii`, `TERM=dumb` and the 16, 256 and truecolor tiers keep working. |
 | D5 | A style file under the state root, if the design has one, stays owner only and is never executed. |
 | D6 | No option, trait or layer without a present user. |
-| D7 | Build order: after 019.003 and before 020.009's build (AD-2, reversible until the build starts). |
+| D7 | Build order: cut 1 after 019.003 and before 020.009's build (AD-2), cut 2 after 020.007 (AD-4), each reversible until it starts. |
 | D8 | Nothing lets a bot start, queue, schedule or answer another bot. |
-| D9 | The look lives in one plain file, `src/style/style.json`, embedded at build, unless the operator picks Rust-only tokens at approval (design section 5). |
-| D10 | A whole-cell golden and a key table dump are taken before the first move, and no step of this unit rewrites them. |
+| D9 | The look lives in one readable Rust sheet, `src/style/sheet.rs`, unless the operator picks the JSON file at approval (design section 5). |
+| D10 | A whole-cell golden is taken before each cut's first move and the key table dump before cut 2's, and no other step of this unit rewrites them. |
 | D11 | The gallery is a test target. It adds no screen, flag or key. |
+| D12 | Cut 1 is the golden, the sheet, the components, the screens, the gallery, the frame writer and their import check. Cut 2 is the split of `state.rs`, `keys.rs` and `cli.rs` and the component PNGs. |
 
 <!-- /ANCHOR:directive -->
 
@@ -85,12 +86,13 @@ and findings belong here.
 |------|-------|----------|
 | Goal authored | Done | `check-goal.cjs` prints `RESULT: PASSED` |
 | Stage 1 research | Done | `research/research.md`, ten iterations, two lineages. The build waits for the design and the operator |
-| Stage 2 design | Written, not approved | `design/ui-architecture.md` ends `\| **Approved** \| Pending \|` |
+| Stage 2 design | Second version written after review r1, not approved | `design/ui-architecture.md` ends `\| **Approved** \| Pending \|` |
 
 ### Deviations and findings
 
 | Item | Note |
 |------|------|
-| The style file is picked over the research's first rank | The research ranked Rust tokens first on cost. The operator's test in the design ranks the file first |
+| The style form changed between versions | The first version picked the JSON file. The coordinator's ruling on review r1 recommends a readable Rust sheet and keeps the file as the operator's alternative |
+| Review r1 worked by the orchestrator | Two Vibe workers did the read-only checks (sibling checks, move map). The orchestrator decided and wrote the docs, because each edit was a decision a brief would have had to spell out |
 | Scaffold written by the orchestrator | The draft docs were shorter than a worker brief |
 <!-- /ANCHOR:log -->
