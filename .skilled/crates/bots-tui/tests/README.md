@@ -84,6 +84,7 @@ The redesign tests that each target root holds, one line each:
 | `chat` | `vr_09_folded_ask_draws_from_28_body_rows` | The folded ask stands above the composer's top rule beside the sidebar from 28 body rows, and a narrower body hands the same sentence to the status row. |
 | `chat` | `vr_09_transcript_starts_at_the_top_on_a_desktop` | A desktop transcript that fits reads from the top, two rows under the caption, while a narrow or short body keeps its newest turn above the composer and a filled desktop window keeps that same bottom edge. |
 | `answer_flow` | `vr_10_approve_waits_until_the_ask_is_shown` | The `y` key approves only while the last line of the question is in view, and the status row reads `read the ask first` until then. |
+| `answer_flow` | `vr_10_a_refused_panel_never_approves_an_ask_out_of_view` | After a refusal, across phone and desktop widths, short heights and every page step, `y` approves only while the drawn view holds the last line of the question. |
 | `render_keys` | `vr_05_footer_keeps_every_label_in_one_muted_weight` | Both footer lines draw in the one muted weight, so no label reads lighter or heavier than its neighbour. |
 | `pty_smoke` | `vr_16_phone_rail_bytes_reach_every_action` | Every byte the phone app's key rail sends reaches its action on a real pseudo-terminal at the phone's 46x36 size, one press at a time. |
 

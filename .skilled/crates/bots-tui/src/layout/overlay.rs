@@ -474,12 +474,14 @@ fn gone_options(overlay: &Overlay) -> String {
 
 /// Whether the view shows the last line of the question, which is the ask the panel opened for.
 ///
-/// The status line is left out of the measure, so the notice the ask guard writes can never decide
-/// whether the ask counts as read.
+/// An idle panel is measured without its status line, so the notice the ask guard writes can never
+/// decide whether the ask counts as read. Any other phase draws a status line of its own, such as a
+/// refusal's, which pages the panel sooner, so the measure counts it as the panel draws it.
 pub fn ask_shown(state: &State, overlay: &Overlay) -> bool {
     let main = body_rect(state);
     let width = usize::from(main.width.saturating_sub(PANEL_MARGIN));
-    let content = content_with(state, overlay, width, capacity(main), false);
+    let status = overlay.phase != Phase::Idle;
+    let content = content_with(state, overlay, width, capacity(main), status);
     let room = content.room;
     if room == 0 {
         // A panel with no row left for its words shows no line of the question.

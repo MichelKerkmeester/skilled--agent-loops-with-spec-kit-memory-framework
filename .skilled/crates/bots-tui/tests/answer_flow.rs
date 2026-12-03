@@ -668,3 +668,54 @@ fn vr_10_approve_waits_until_the_ask_is_shown() {
         assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "approve")]);
     });
 }
+
+/// After a refusal the panel draws the refusal's own line under the replies, so the panel pages
+/// sooner than an idle one. Across phone and desktop widths, short heights and every page step,
+/// the `y` key may approve only while the drawn view holds the last line of the question.
+#[test]
+fn vr_10_a_refused_panel_never_approves_an_ask_out_of_view() {
+    flow("vr-10-refused-sweep", "refuse-item-busy", |app, fx| {
+        land_question(app, HELLO, "Ship it before the freeze?");
+        open(app, HELLO);
+        press(app, Key::Char('y'));
+        assert!(app.settle(SETTLE), "the refusal lands");
+        assert_eq!(
+            phase(app),
+            Some(Phase::Refused("bots: item-busy".to_string()))
+        );
+        assert_eq!(answers(fx).len(), 1);
+
+        let (mut hidden, mut approved) = (0, 0);
+        for cols in [24u16, 30, 40, 46, 60, 80, 92] {
+            for rows in 8u16..=15 {
+                app.handle(Msg::Resize { cols, rows });
+                for _ in 0..8 {
+                    press(app, Key::PageUp);
+                }
+                for step in 0..8 {
+                    let drawn = draw_at(app, cols, rows);
+                    let shown = drawn.iter().any(|row| row.contains("freeze?"));
+                    let mut probe = app.state.clone();
+                    let effects = update(&mut probe, Msg::Key(Key::Char('y')));
+                    let approves = effects.iter().any(
+                        |effect| matches!(effect, Effect::Answer { text, .. } if text == "approve"),
+                    );
+                    if !shown {
+                        hidden += 1;
+                    }
+                    if approves {
+                        approved += 1;
+                    }
+                    assert!(
+                        shown || !approves,
+                        "{cols}x{rows} after {step} PageDown approves an ask out of view: {drawn:#?}"
+                    );
+                    press(app, Key::PageDown);
+                }
+            }
+        }
+        assert!(hidden > 0, "the sweep never hides the ask");
+        assert!(approved > 0, "the sweep never shows the ask");
+        assert_eq!(answers(fx).len(), 1, "the sweep itself writes nothing");
+    });
+}
