@@ -68,7 +68,7 @@ const IMPORT_DEBT: &[&str] = &[];
 /// spells the look.
 const LOOK_DEBT: &[&str] = &[];
 
-/// The words a drawing file may not hold: a colour, a weight, a border or a glyph.
+/// The words a drawing file may not hold: a colour, a weight or a border.
 /// Each one is a look, and every look belongs to the style sheet rather than to the file that draws.
 const LOOK_WORDS: &[&str] = &[
     "Color::",
@@ -78,17 +78,26 @@ const LOOK_WORDS: &[&str] = &[
     "add_modifier",
     "Style::default(",
     "Style::new(",
+    "Style::reset(",
+    "Stylize",
     ".bold()",
     ".dim()",
     ".italic()",
     ".underlined()",
     ".reversed()",
+    ".crossed_out()",
     "BorderType::",
     "Borders::",
     "Block::bordered(",
+    "border_set(",
     "Padding::",
-    "\\u{",
+    "symbols::",
+    "style::palette",
 ];
+
+/// The words that spell a glyph: a unicode escape and a code point built at run time.
+/// A sentence folder writes either one, so it is not read for them.
+const GLYPH_WORDS: &[&str] = &["\\u{", "from_u32("];
 
 /// The colour shorthands ratatui offers as a method on a style, before the `light_` and `on_` forms.
 const COLOR_SHORTHANDS: &[&str] = &[
@@ -108,8 +117,7 @@ const COLOR_SHORTHANDS: &[&str] = &[
 const DRAWING_FOLDERS: &[&str] = &["components/", "screens/"];
 
 /// The folders that build sentences. A glyph inside a sentence stays in it, so these folders are
-/// read for every look word but not for the two glyph rules, a character at or above U+0080 and a
-/// `\u{` escape.
+/// read for every look word but not for the glyph words and not for a character at or above U+0080.
 const SENTENCE_FOLDERS: &[&str] = &["layout/", "text/"];
 
 // ───────────────────────────────────────────────────────────────────
@@ -126,12 +134,29 @@ fn source_files() -> Vec<(String, String)> {
     files
 }
 
+/// Every source file, with each folder the split depends on proven to hold one.
+/// A walk that reached no file would let both real checks pass over nothing, so an empty folder
+/// stops the run and names itself.
+fn checked_sources() -> Vec<(String, String)> {
+    let files = source_files();
+    for folder in ["text/", "style/", "layout/", "components/", "screens/"] {
+        assert!(
+            files.iter().any(|(path, _)| path.starts_with(folder)),
+            "the walk read no file under {folder}"
+        );
+    }
+    files
+}
+
 /// Walks one folder, taking every `.rs` file it holds and then every folder beneath it.
+/// A folder or a file the walk cannot read stops the run with its path, because a silent skip would
+/// let a check pass over fewer files than the crate holds.
 fn collect(root: &Path, dir: &Path, files: &mut Vec<(String, String)>) {
-    let Ok(entries) = fs::read_dir(dir) else {
-        return;
-    };
-    for entry in entries.flatten() {
+    let entries = fs::read_dir(dir)
+        .unwrap_or_else(|error| panic!("cannot read the folder {}: {error}", dir.display()));
+    for entry in entries {
+        let entry = entry
+            .unwrap_or_else(|error| panic!("cannot read an entry of {}: {error}", dir.display()));
         let path = entry.path();
         if path.is_dir() {
             collect(root, &path, files);
@@ -140,9 +165,8 @@ fn collect(root: &Path, dir: &Path, files: &mut Vec<(String, String)>) {
         if path.extension().and_then(OsStr::to_str) != Some("rs") {
             continue;
         }
-        let Ok(source) = fs::read_to_string(&path) else {
-            continue;
-        };
+        let source = fs::read_to_string(&path)
+            .unwrap_or_else(|error| panic!("cannot read the file {}: {error}", path.display()));
         files.push((relative(root, &path), source));
     }
 }
@@ -156,16 +180,50 @@ fn relative(root: &Path, path: &Path) -> String {
         .join("/")
 }
 
-/// The source lines a scanner reads: the file cut at its first test-only module, and the comments
-/// dropped so prose about a look or an import is never mistaken for the thing itself.
+/// The source lines a scanner reads: every line but the items a `#[cfg(test)]` marks, with the
+/// comments dropped so prose about a look or an import is never mistaken for the thing itself.
+/// A test-only item is skipped whole, so an attribute over one `use` no longer hides the code below
+/// it and the code written after the tests is read too.
 fn code_lines(source: &str) -> Vec<String> {
+    let all: Vec<&str> = source.lines().collect();
     let mut lines = Vec::new();
     let mut in_block = false;
-    for line in source.lines() {
-        if line.trim() == "#[cfg(test)]" {
-            break;
+    let mut at = 0;
+    while at < all.len() {
+        let line = all[at];
+        at += 1;
+        let stripped = strip_comments(line, &mut in_block);
+        if line.trim() != "#[cfg(test)]" {
+            lines.push(stripped);
+            continue;
         }
-        lines.push(strip_comments(line, &mut in_block));
+        // The attribute marks the item below it, and a run of attributes belongs to that one item.
+        // The skipped lines still move a block comment forward, so the state is read for them too.
+        let indent = &line[..line.len() - line.trim_start().len()];
+        while at < all.len() && all[at].trim().starts_with("#[") {
+            let _ = strip_comments(all[at], &mut in_block);
+            at += 1;
+        }
+        let Some(item) = all.get(at).copied() else {
+            break;
+        };
+        let item = strip_comments(item, &mut in_block);
+        at += 1;
+        // A block ends at the brace that sits on the item's own indent, and any other item ends at
+        // its semicolon or its closing brace. Rustfmt puts both on that line.
+        let mut close = indent.to_string();
+        close.push('}');
+        let block = item.trim_end().ends_with('{');
+        let mut done = !block && (item.trim_end().ends_with(';') || item.trim_end().ends_with('}'));
+        while !done && at < all.len() {
+            let stripped = strip_comments(all[at], &mut in_block);
+            at += 1;
+            done = if block {
+                stripped.trim_end() == close.as_str()
+            } else {
+                stripped.trim_end().ends_with(';')
+            };
+        }
     }
     lines
 }
@@ -219,7 +277,7 @@ fn strip_comments(line: &str, in_block: &mut bool) -> String {
 }
 
 /// The module a source file belongs to: its first path segment without the `.rs`.
-/// `view/panes.rs` and `view/mod.rs` are both `view`, and `state.rs` is `state`.
+/// `components/rule.rs` and `components/mod.rs` are both `components`, and `state.rs` is `state`.
 fn module_of(path: &str) -> &str {
     let first = path.split('/').next().unwrap_or(path);
     first.strip_suffix(".rs").unwrap_or(first)
@@ -383,13 +441,13 @@ fn breach(path: &str, word: &str) -> String {
 
 /// The breaches a drawing file makes, as `<path>: <word>`, sorted and without repeats.
 /// One line per file and word, so a look used five times is still one thing to move.
-/// `glyphs` adds the two glyph rules, which a sentence folder keeps out of because a glyph inside
-/// a sentence belongs to that sentence.
+/// `glyphs` adds the glyph words and the character rule, which a sentence folder keeps out of
+/// because a glyph inside a sentence belongs to that sentence.
 fn look_breaches(path: &str, source: &str, glyphs: bool) -> Vec<String> {
-    let words: Vec<String> = look_words()
-        .into_iter()
-        .filter(|word| glyphs || word.as_str() != "\\u{")
-        .collect();
+    let mut words = look_words();
+    if glyphs {
+        words.extend(GLYPH_WORDS.iter().map(|word| (*word).to_string()));
+    }
     let mut breaches = Vec::new();
     for line in code_lines(source) {
         for word in &words {
@@ -399,6 +457,20 @@ fn look_breaches(path: &str, source: &str, glyphs: bool) -> Vec<String> {
         }
         if glyphs && !line.is_ascii() {
             breaches.push(format!("{path}: non-ascii"));
+        }
+        // A struct literal builds a style, while a signature that returns one only names the type.
+        if let Some(at) = line.find("Style {") {
+            if !line[..at].trim_end().ends_with("->") {
+                breaches.push(format!("{path}: Style {{"));
+            }
+        }
+        // A style import of a colour or a weight hides the look behind a name no plain word sees.
+        if line.contains("use ratatui::style") {
+            for word in ["Color", "Modifier"] {
+                if has_word(&line, word) {
+                    breaches.push(format!("{path}: {word}"));
+                }
+            }
         }
     }
     breaches.sort();
@@ -418,6 +490,21 @@ fn look_words() -> Vec<String> {
     words
 }
 
+/// Whether a line holds a word on its own, so `Colors` does not answer for `Color`.
+fn has_word(line: &str, word: &str) -> bool {
+    let mut rest = line;
+    while let Some(at) = rest.find(word) {
+        let before = rest[..at].chars().next_back();
+        let after = rest[at + word.len()..].chars().next();
+        let joined = |ch: Option<char>| ch.is_some_and(|ch| ch.is_alphanumeric() || ch == '_');
+        if !joined(before) && !joined(after) {
+            return true;
+        }
+        rest = &rest[at + word.len()..];
+    }
+    false
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 6. THE REAL CHECKS
 // ───────────────────────────────────────────────────────────────────
@@ -426,7 +513,7 @@ fn look_words() -> Vec<String> {
 #[test]
 fn imports_follow_the_table() {
     let mut found = Vec::new();
-    for (path, source) in source_files() {
+    for (path, source) in checked_sources() {
         found.extend(import_breaches(&path, &source));
     }
     found.sort();
@@ -444,7 +531,7 @@ fn imports_follow_the_table() {
 #[test]
 fn components_hold_no_look() {
     let mut found = Vec::new();
-    for (path, source) in source_files() {
+    for (path, source) in checked_sources() {
         // A sentence folder keeps its glyphs, so it is read for every look word and for neither
         // glyph rule.
         let glyphs = if draws(&path) {
@@ -581,6 +668,42 @@ fn import_scanner_names_a_bad_import() {
         let quiet = import_breaches("components/x.rs", source);
         assert!(quiet.is_empty(), "{source:?} named {quiet:?}");
     }
+
+    for (path, source, word) in [
+        (
+            "screens/inbox.rs",
+            "use crate::screens::chat::chat_pane;\n",
+            "screens",
+        ),
+        ("layout/x.rs", "use crate::style::look::Look;\n", "style"),
+        ("components/x.rs", "use crate::Options;\n", "lib"),
+        (
+            "components/x.rs",
+            "#[cfg(test)]\nuse crate::state::X;\nuse crate::cli::Program;\n",
+            "cli",
+        ),
+        (
+            "components/x.rs",
+            "#[cfg(test)]\nmod tests {\n    use crate::cli::Program;\n}\nuse crate::cli::Program;\n",
+            "cli",
+        ),
+    ] {
+        let found = import_breaches(path, source);
+        let wanted = format!("{path} -> {word}");
+        assert!(
+            found.iter().any(|line| line.as_str() == wanted),
+            "{source:?} missed {wanted}: {found:?}"
+        );
+    }
+
+    let test_only = import_breaches(
+        "components/x.rs",
+        "#[cfg(test)]\nmod tests {\n    use crate::cli::Program;\n}\n",
+    );
+    assert!(
+        test_only.is_empty(),
+        "a test-only module named {test_only:?}"
+    );
 }
 
 /// The look scanner names a style default, a foreground colour, a colour item, a unicode escape and
@@ -631,4 +754,41 @@ let glyph = "…";
         );
     }
     assert!(commented.is_empty(), "comment named {commented:?}");
+
+    let after_tests = look_breaches(
+        "screens/x.rs",
+        "#[cfg(test)]\nmod tests {\n}\nlet c = Color::Red;\n",
+        true,
+    );
+    assert!(
+        after_tests
+            .iter()
+            .any(|line| line.as_str() == "screens/x.rs: Color::"),
+        "the code after a test module missed: {after_tests:?}"
+    );
+
+    for (line, word) in [
+        ("let v = ratatui::symbols::line::VERTICAL;", "symbols::"),
+        ("let b = b.border_set(B);", "border_set("),
+        ("let s = Style::reset();", "Style::reset("),
+        ("let s = s.crossed_out();", ".crossed_out()"),
+        ("use ratatui::style::Color as C;", "Color"),
+        (
+            "let c = ratatui::style::palette::tailwind::RED.c500;",
+            "style::palette",
+        ),
+        ("let c = char::from_u32(0x2026);", "from_u32("),
+        ("let s = Style { fg: None, ..x };", "Style {"),
+        ("use ratatui::style::Stylize;", "Stylize"),
+    ] {
+        let found = look_breaches("components/x.rs", line, true);
+        let wanted = format!("components/x.rs: {word}");
+        assert!(
+            found.iter().any(|row| row.as_str() == wanted),
+            "{line:?} missed {wanted}: {found:?}"
+        );
+    }
+
+    let signature = look_breaches("components/x.rs", "fn f() -> Style {\n", true);
+    assert!(signature.is_empty(), "a return type named {signature:?}");
 }

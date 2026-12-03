@@ -545,12 +545,12 @@ fn every_key() -> Vec<Key> {
         });
     }
 
-    // One border kind exists, so no copy can differ. A second kind adds its line here.
+    // One border kind exists, so no copy can differ. The match names every kind, so a second
+    // kind does not compile until it adds its copy here.
     let Borders { panel } = SHEET.borders;
-    assert!(
-        matches!(panel, BorderKind::Plain),
-        "the gallery copies the one border kind the sheet holds"
-    );
+    match panel {
+        BorderKind::Plain => {}
+    }
 
     keys
 }
