@@ -110,8 +110,8 @@ This child changes navigation and help, so every producer of the detail context,
 | `$SK/manual-testing-playbook/` | Holds the 58 scenarios | update only by editing an existing scenario | REQ-009 |
 
 Required inventories:
-- Same-class producers: `rg -n 'const WIDE' $CR/src/view/panes.rs` names the width the detail draws from today, and `rg -n 'label:' $CR/src/keys.rs` names every key row that gains a `description` field.
-- Consumers of changed symbols: `rg -n 'draw_help|draw_palette' $CR/src/view/mod.rs` names the two drawers the help and palette rows change, and `rg -n 'map_event' $CR/src/event.rs` names the router that gains the wheel and the click.
+- Same-class producers: `rg -n 'const WIDE' $CR/src/style/metrics.rs` names the width the detail draws from today, and `rg -n 'label:' $CR/src/keys.rs` names every key row that gains a `description` field.
+- Consumers of changed symbols: `rg -n 'draw_help|draw_palette' $CR/src/components/help_panel.rs $CR/src/components/palette_panel.rs` names the two drawers the help and palette rows change, and `rg -n 'map_event' $CR/src/event.rs` names the router that gains the wheel and the click.
 - Matrix axes: the terminal width at 80 by 24 and from 120 columns, the context the palette was opened from (`main`, `inbox` and `list`) and `--mouse` on and off. The required rows are `ct tx_03_`, `ct tx_14_` and `ct tx_26_`.
 - Algorithm invariant: `Esc` keeps one meaning per context, so it closes the `detail` context and otherwise returns to the drill origin, and mouse capture is enabled only when `--mouse` parsed and is disabled on every exit path. The adversarial cases are `Esc` with no drill pending, `d` from 120 columns where the detail is already drawn and an exit while capture is on.
 <!-- /ANCHOR:affected-surfaces -->

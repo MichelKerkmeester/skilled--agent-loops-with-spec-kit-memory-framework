@@ -109,7 +109,7 @@ This child changes the composer, so every producer of the draft, the queued line
 
 Required inventories:
 - Same-class producers: `rg -n 'EnableBracketedPaste' $CR/src/terminal.rs` names the guard that already enables bracketed paste, and `rg -n 'VISUAL|EDITOR' $CR/src` names every place an editor variable is read.
-- Consumers of changed symbols: `rg -n 'draft|composer' $CR/src/view/panes.rs $CR/src/data.rs` names every drawer and sender of the draft, and `rg -n 'external_editor' $CR/src/lib.rs` names the module registration.
+- Consumers of changed symbols: `rg -n 'draft|composer' $CR/src/components/composer.rs $CR/src/data.rs` names every drawer and sender of the draft, and `rg -n 'external_editor' $CR/src/lib.rs` names the module registration.
 - Matrix axes: the draft empty and non-empty, a send out and no send out, `VISUAL` set, `EDITOR` only and neither, plus the file list inside a git repository and outside one. The required rows are `ct tx_06_`, `ct tx_15_` and `ct tx_28_`.
 - Algorithm invariant: a queued line is sent as typed and no key edits it (D10), and the file list reads no file content and attaches nothing (PD-9). The adversarial cases are an empty draft under TX-06, an `@` that is not at a word start under TX-28 and neither editor variable set under TX-15.
 <!-- /ANCHOR:affected-surfaces -->

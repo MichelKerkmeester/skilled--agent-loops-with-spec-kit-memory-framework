@@ -76,9 +76,11 @@ Captured on 2026-12-02 at `31e19203852`, from the repository root, with `P=specs
 ```text
 $ rg -c 'fn tx_(03|09|14|20|24|26)_' $CR/tests
 (exit 1)
-$ rg -n 'const WIDE' $CR/src/view/panes.rs
-36:const WIDE: u16 = 120;
+$ rg -n 'const WIDE' $CR/src/style/metrics.rs
+21:pub const WIDE: u16 = 120;
 ```
+
+Re-pointed after 020.010 cut 1, which moved `src/theme.rs` and `src/view/` into `src/style/`, `src/layout/`, `src/components/` and `src/screens/`: the check that read a moved path reads its new home and was re-run at `c705341a768`.
 
 No `tx_` test exists at `31e19203852`, so every row's check fails today, and the detail of a list row draws only from 120 columns, the width `WIDE` holds, so a narrower terminal cannot open it.
 <!-- /ANCHOR:measured-behavior -->

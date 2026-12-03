@@ -49,8 +49,6 @@
       "implementation-summary.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/overlay.rs",
       ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/crates/bots-tui/src/terminal.rs",
       ".skilled/crates/bots-tui/tests/chat.rs",
@@ -60,7 +58,8 @@
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
       ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      ".github/workflows/bots-runtime.yml"
     ],
     "entities": [
       {
@@ -109,18 +108,6 @@
         "name": "state.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
-        "name": "overlay.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
         "source": "derived"
       },
       {
@@ -184,6 +171,12 @@
         "source": "derived"
       },
       {
+        "name": "bots-runtime.yml",
+        "kind": "config",
+        "path": ".github/workflows/bots-runtime.yml",
+        "source": "derived"
+      },
+      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +199,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Phase Context This",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:37Z",
-    "last_save_at": "2026-12-03T05:40:03.537Z",
+    "last_save_at": "2026-12-03T12:14:05.799Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +220,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:bb3b4675f688f13bb5c3b9d2e8cd03042c125fccaea69a9bfcc32707647bb280",
+    "source_fingerprint": "sha256:c92f65d0d19e53fede6e3db4ca5fb8c10206577c806000dc8c0e0bcfd6b1f5f1",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "e858d250c6f67795195c1a886832725687e642b41247396bcc00d76c498a417f",
-      "plan.md": "6404e1db8e9d551cd7dfde73010105534922e60f6bd38863ca625bf7a1a46801",
-      "tasks.md": "f66cca74f613d801cb9774a7d9fe155520390ea417638b1ef8283cc1dbadb6ec",
+      "spec.md": "aad41ed32d320a70a5ea099d9a54a8b1827882f49136020feee2de1a8411c7b8",
+      "plan.md": "7e347f44d866c234f33b85ccffb0b1afaac1a2bbc29692e1743ec44370754699",
+      "tasks.md": "1775af0c38d20e264e191e10e2f43b87b0c393515c292814e3f7781d23dac521",
       "implementation-summary.md": "85f04a8808f1c0e9bc9ed19e712d8822fe3a6aa38bcc460f0397b4d18fe9b70c"
     },
     "last_active_at": null

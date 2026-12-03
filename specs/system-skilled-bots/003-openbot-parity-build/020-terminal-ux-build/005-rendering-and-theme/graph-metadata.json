@@ -47,11 +47,7 @@
       "acceptance-criteria.md",
       "goal.md",
       "implementation-summary.md",
-      ".skilled/crates/bots-tui/src/view/mod.rs",
-      ".skilled/crates/bots-tui/src/view/panes.rs",
-      ".skilled/crates/bots-tui/src/view/overlay.rs",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/src/theme.rs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/src/lib.rs",
       ".skilled/bin/bots.cjs",
@@ -60,7 +56,11 @@
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
-      ".skilled/crates/bots-tui/design/chat-mockups.md"
+      ".skilled/crates/bots-tui/design/chat-mockups.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md",
+      ".skilled/crates/bots-tui/design/mockups.md",
+      "specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -100,33 +100,9 @@
         "source": "derived"
       },
       {
-        "name": "mod.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/mod.rs",
-        "source": "derived"
-      },
-      {
-        "name": "panes.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/panes.rs",
-        "source": "derived"
-      },
-      {
-        "name": "overlay.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/view/overlay.rs",
-        "source": "derived"
-      },
-      {
         "name": "state.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/state.rs",
-        "source": "derived"
-      },
-      {
-        "name": "theme.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/theme.rs",
         "source": "derived"
       },
       {
@@ -154,6 +130,12 @@
         "source": "derived"
       },
       {
+        "name": "panes.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/panes.rs",
+        "source": "derived"
+      },
+      {
         "name": "README.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/README.md",
@@ -175,6 +157,18 @@
         "name": "chat-mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/chat-mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "mockups.md",
+        "kind": "doc",
+        "path": "specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The Chat transcript draws a reply's markdown as raw text, so a heading arrives as a hash, a bullet as an asterisk and a fenced block as a wall of backticks, and a code block carries no colour at all",
     "created_at": "2026-12-02T02:30:36Z",
-    "last_save_at": "2026-12-03T05:40:00.005Z",
+    "last_save_at": "2026-12-03T12:14:00.619Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "goal.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:badb9d56149d1b1a8da2bdadfaf10186913fe18c3712b26d436528fb9ba277cd",
+    "source_fingerprint": "sha256:b6f103e967b5e04cdb726189c3d13954d769a77c242eae43b262089526141b97",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "bc2899200a5a8c30c4e946939cee0913480f6ef446aeb1bcd5c6d199c3056f74",
-      "plan.md": "7afbf186effbff154f1d351533243655e6e935c99779da2dd4de1f667c1505c0",
-      "tasks.md": "39303f4af5e8775301639b20206705036ad00161e8f706beadb090e9dab4cc47",
+      "spec.md": "0074d302c75b979dba191d1a48ed43bf8143ffea981aa7005ab44d8f88b54660",
+      "plan.md": "61b387fe6aec3531721eaa529ead2117b700a4f818e4387a40855d23b55ef725",
+      "tasks.md": "3a50a899de71541133b050d83bbaaecabc02992f68faf5ef5dc0e3993f7f4c9d",
       "implementation-summary.md": "2315d5e6a6859b53ac229520a8239b5dbb85857e363642ddd8fa4a10113376c5"
     },
     "last_active_at": null

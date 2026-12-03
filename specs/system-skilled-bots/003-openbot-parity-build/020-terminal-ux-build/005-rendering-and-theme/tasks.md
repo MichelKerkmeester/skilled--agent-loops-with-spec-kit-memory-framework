@@ -155,7 +155,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 
 - [ ] CHK-003 [P0] T000 wrote a sha: `sed -n 's/^Base: //p' $F/implementation-summary.md` prints a sha.
 - [ ] CHK-004 [P0] The key map of `001-key-map-delta` reads approved, because TX-17 and TX-19 change keys: `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`.
-- [ ] CHK-005 [P0] The Measured Behavior check still shows the gap: `rg -c 'fn tx_(04|17|19)_' $CR/tests` prints nothing with `(exit 1)`, and `rg -n 'pub const SYSTEM' $CR/src/theme.rs` prints `21:pub const SYSTEM: Colors = Colors {`.
+- [ ] CHK-005 [P0] The Measured Behavior check still shows the gap: `rg -c 'fn tx_(04|17|19)_' $CR/tests` prints nothing with `(exit 1)`, and `rg -n 'pub const SHEET' $CR/src/style/sheet.rs` prints `7:pub const SHEET: Sheet = Sheet {`.
 - [ ] CHK-006 [P1] The ten decisions are read before the first edit: `rg -c '^\| D[0-9]+ \|' $F/spec.md` prints `10`.
 <!-- /ANCHOR:pre-impl -->
 
