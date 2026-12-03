@@ -329,6 +329,10 @@ describe('CS-02 the setup record and resume', () => {
     '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null}}}}}',
     '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":"job"}}}}}',
     '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":{"id":"drain"}}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":{"kind":"job"}}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":{"kind":"link"}}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":{"kind":"secret"}}}}}}',
+    '{"schemaVersion":1,"scopes":{"first-run":{"steps":{"job:drain":{"state":"done","by":"setup","at":"x","detail":null,"undo":{"kind":"brew","tool":""}}}}}}',
   ])('refuses an inner shape it cannot read as malformed: %s', (text) => {
     const stateRoot = tempDir('bots-setup-');
     const path = setupFile(stateRoot, IDENTITY);
