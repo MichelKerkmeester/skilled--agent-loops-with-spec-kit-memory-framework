@@ -20,8 +20,8 @@ use crate::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, Role, Routi
 use crate::state::{
     activity_key, chat_bots, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_unanswered, chat_window, chat_window_rows, draft_caret, elapsed_label,
-    picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine, ChatMode,
-    EpochMs, Outcome, PaneState, PickerRow, State, Tab,
+    first_run, picker_highlighted_row, picker_rows, wrap_draft, ActivityKey, BotId, ChatLine,
+    ChatMode, EpochMs, Outcome, PaneState, PickerRow, State, Tab,
 };
 use crate::style::metrics::{DETAIL_BAND, DETAIL_WIDTH, ROUTINE_LINES, WIDE};
 use crate::text::age::{age, clock, instant};
@@ -417,11 +417,6 @@ fn filter_miss_body(theme: &Theme, area: Rect, title: &str, filter: &str) -> Bod
         lines: vec![Line::from(clip(&line, g.width, theme.ascii))],
         detail,
     }
-}
-
-/// Whether the screen draws the first-run page: a status read has landed and it names no bot.
-pub fn first_run(state: &State) -> bool {
-    state.status.last_ok_at.is_some() && !state.status.rows.rows.iter().any(|row| row.kind == "bot")
 }
 
 /// Draws the active tab's pane into the body and returns the list lines it built.

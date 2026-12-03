@@ -14,24 +14,12 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::keys::{Action, Context, Key, KeyMatch};
-use crate::model::ItemState;
-use crate::state::{State, Tab};
+use crate::state::{open_count, State, Tab};
 use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
-
-/// The items in the inbox that are open and carry no answer mark.
-pub fn open_count(state: &State) -> usize {
-    state
-        .inbox
-        .rows
-        .iter()
-        .filter(|item| item.state == ItemState::Open)
-        .filter(|item| !state.answered.iter().any(|mark| mark.id == item.id))
-        .count()
-}
 
 /// The label of the key bound to the inbox tab, read from the key table so it is never typed twice.
 pub fn inbox_key() -> String {
@@ -88,7 +76,7 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::InboxItem;
+    use crate::model::{InboxItem, ItemState};
     use crate::state::{AnsweredRow, ItemId, Outcome, Palette, Remote, Size};
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;

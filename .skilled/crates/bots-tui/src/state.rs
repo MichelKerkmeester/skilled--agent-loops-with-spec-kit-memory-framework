@@ -1147,7 +1147,7 @@ pub fn on_fetched(
             // The banner, the bell and the title count the same rows, so the count is taken once
             // the read's rows are final.
             if surface == Surface::Inbox {
-                state.open_count = Some(crate::view::banner::open_count(state));
+                state.open_count = Some(open_count(state));
             }
         }
         Err(error) => {
@@ -4096,6 +4096,46 @@ pub fn chat_unanswered(state: &State, index: usize) -> bool {
         }
     }
     true
+}
+
+// Counts the screen draws, kept with the data they count.
+
+/// The items in the inbox that are open and carry no answer mark.
+pub fn open_count(state: &State) -> usize {
+    state
+        .inbox
+        .rows
+        .iter()
+        .filter(|item| item.state == ItemState::Open)
+        .filter(|item| !state.answered.iter().any(|mark| mark.id == item.id))
+        .count()
+}
+
+/// The number of bot rows, which is what the header counts.
+pub fn bot_count(state: &State) -> usize {
+    state
+        .status
+        .rows
+        .rows
+        .iter()
+        .filter(|row| row.kind == "bot")
+        .count()
+}
+
+/// The rows in state working across every group of the last good Activity read.
+pub fn working_count(state: &State) -> usize {
+    state
+        .activity
+        .rows
+        .iter()
+        .flat_map(|group| group.rows.iter())
+        .filter(|row| row.state == RunState::Working)
+        .count()
+}
+
+/// Whether the screen draws the first-run page: a status read has landed and it names no bot.
+pub fn first_run(state: &State) -> bool {
+    state.status.last_ok_at.is_some() && !state.status.rows.rows.iter().any(|row| row.kind == "bot")
 }
 
 // ───────────────────────────────────────────────────────────────────

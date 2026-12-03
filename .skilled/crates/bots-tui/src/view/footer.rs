@@ -15,8 +15,7 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::keys::{FooterLine, Row};
-use crate::model::RunState;
-use crate::state::{Source, State};
+use crate::state::{working_count, Source, State};
 use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
@@ -93,17 +92,6 @@ pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
         .filter(|label| kept.contains(label))
         .collect::<Vec<&'static str>>()
         .join(SEPARATOR)
-}
-
-/// The rows in state working across every group of the last good Activity read.
-fn working_count(state: &State) -> usize {
-    state
-        .activity
-        .rows
-        .iter()
-        .flat_map(|group| group.rows.iter())
-        .filter(|row| row.state == RunState::Working)
-        .count()
 }
 
 /// The status row's text, the first of the failure line and the working count that applies.

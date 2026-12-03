@@ -14,24 +14,13 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::model::parse_utc;
-use crate::state::State;
+use crate::state::{bot_count, State};
 use crate::text::age::{age_label, stale_label};
 use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
-
-/// The number of bot rows, which is what the header counts.
-pub fn bot_count(state: &State) -> usize {
-    state
-        .status
-        .rows
-        .rows
-        .iter()
-        .filter(|row| row.kind == "bot")
-        .count()
-}
 
 /// The header's one line, the bot count and the age of the index it came from.
 pub fn title(state: &State) -> String {
