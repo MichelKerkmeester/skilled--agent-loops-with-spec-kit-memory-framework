@@ -23,7 +23,7 @@ contextType: "general"
 | **Language/Stack** | Rust crate `bots-tui`. Stages 1 and 2 write Markdown only, stage 3 writes Rust, one shell script and PNG |
 | **Framework** | ratatui 0.30 and crossterm 0.29, unchanged |
 | **Storage** | `src/style/sheet.rs`, compiled in. Nothing at run time |
-| **Testing** | `validate.sh --strict` and `check-goal.cjs`. Stage 3: the golden, the architecture check, the gallery, the frame writer, every test of the base and 020.008's shots |
+| **Testing** | `validate.sh --strict` and `check-goal.cjs`. Stage 3: the golden, the architecture check, the gallery, the frame writer, every test of each cut's base and 020.008's shots |
 
 ### Overview
 Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 and synthesises it into `research/research.md`. Stage 2 decides the architecture in `design/ui-architecture.md` and rewrites this plan's build part. The build is stage 3 in two cuts (design section 12): cut 1, 32 steps after 019.003 and before 020.009's build, and cut 2, 31 steps after 020.007. The coordinator dispatches each after the approval.
@@ -39,7 +39,7 @@ Stage 1 runs the deep-research loop on the six questions of `spec.md` section 3 
 - [x] `specs/system-skilled-bots/context` is linked in the worktree
 
 ### Definition of Done
-- [ ] REQ-001 to REQ-016 pass, each with its output read
+- [ ] REQ-001 to REQ-017 pass, each with its output read
 - [ ] Every acceptance row reads `Met`, or `Waived` against a decision record
 <!-- /ANCHOR:quality-gates -->
 
@@ -87,7 +87,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Frame writer | Rows the frame tests compare | `design/write-frames.sh` writes nothing on the unchanged crate, and a changed glyph in a scratch copy is written |
 | Gallery | Every state of every component | `cargo test --test gallery` |
 | Base tests | Frames, labels, answers, client, pty | the whole suite, assertions unchanged |
-| End to end | 87 shots of the base and the final binary | a copy of 020.008's harness in `scratch/capture/`, ages masked |
+| End to end | 87 shots of each cut's base and end binary | a copy of 020.008's harness in `scratch/capture/`, ages masked |
 <!-- /ANCHOR:testing -->
 
 ---

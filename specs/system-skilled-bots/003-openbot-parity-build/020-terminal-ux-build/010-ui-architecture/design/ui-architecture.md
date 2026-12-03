@@ -7,14 +7,14 @@ trigger_phrases:
   - "bots ui component library design"
 importance_tier: "important"
 contextType: "implementation"
-version: 2.0.0.0
+version: 3.0.0.0
 ---
 
 # The style sheet, the component library and the module layout of bots-ui
 
 The operator asked on 2026-12-02: "Ps we need it easy to style the html / css of our terminal app, and also have proper component library of visual components used in terminal app". There is no HTML or CSS, so this design gives the same ease: one file that reads like a stylesheet and decides how things look, one named component per visual part with a gallery, and a layout of files a newcomer reads without a guide. No drawn cell and no key changes. It is built in two cuts. Cut 1 delivers the style sheet, the components, the screens and the gallery before 020.009 restyles the app. Cut 2 splits `state.rs`, `keys.rs` and `cli.rs` later. Nothing is built until the last line reads Met.
 
-This is the second version. It answers the review of 2026-12-03 and the coordinator's six rulings on it, section 20.
+This is the third version. It answers the two reviews of 2026-12-03 and the coordinator's rulings on them, section 20.
 
 ---
 
@@ -26,7 +26,7 @@ This is the second version. It answers the review of 2026-12-03 and the coordina
 - Redesign this must carry: 020.009's `design/visual-spec.md` at `1abef0280c0` in WT 639, read only. It may still change.
 - 019.003 edits this crate first (its `plan.md` lines 164 to 175 in WT 642): PF-01 (`terminal.rs`, `app.rs`, `event.rs`, `tests/pty_smoke.rs`), PF-06 (`state.rs`, `data.rs`, `cli.rs`, `app.rs`, `tests/fixtures/bots`), PF-12 (`event.rs`), PF-13 (`cli.rs`), PF-15 (`tests/fixtures/bots`, `tests/answer_flow/quit.rs`). Section 11 says how the map survives.
 
-Measured on this machine on 2026-12-03 in scratch copies of the crate, load 3.7 to 6.3, one run each unless a second is named:
+Measured on this machine on 2026-12-03 in scratch copies of the crate, load 3.7 to 6.3, one run each unless a second is named. The three prototype rows were taken in throwaway copies in the session scratch folder of stage 2, which were not kept, so they are estimates until the build measures them again: the golden at C1-03, the hex error at C1-22 and the frame writer at C1-28:
 
 | What | Result |
 |------|--------|
@@ -96,7 +96,7 @@ src/
 │   └── 29 files           [1] section 7
 ├── screens/               [1] (r) the rest of view/, what stands where
 │   ├── mod.rs             [1] draw, the shell's draw order and the ASCII pass
-│   ├── body.rs            [1] draw: the body of the active tab, and the pane descriptors
+│   ├── body.rs            [1] draw: the body of the active tab
 │   ├── activity.rs        [1] the Activity pane from its components
 │   ├── inbox.rs           [1] the Inbox pane
 │   ├── routines.rs        [1] the Routines pane
@@ -163,7 +163,7 @@ design/write-frames.sh     [1] rewrites the compared frame rows and the packet c
             app, lib (cut 1: state.rs, keys.rs and cli.rs unchecked)
 ```
 
-Cut 1 rows. The modules cut 1 does not move are not checked until cut 2.
+Cut 1 rows. The modules cut 1 does not move are not checked until cut 2, so C1-05 and C1-10 check `state.rs` with `rg` for `crate::theme` and `crate::view`.
 
 | Module | May import from the crate | Ratatui |
 |--------|---------------------------|---------|
@@ -216,10 +216,10 @@ The question put to both forms: what does the operator do, step by step, to chan
    - **Spacing**: `bot_column: 17,` becomes `20,`. A size the key logic also reads, such as the panel padding or the wide layout's 120 columns, sits in `metrics.rs` instead and has its tests (6.3).
    - **Glyph**: `focus_mark: glyph("›", ">"),` becomes `glyph("❯", ">"),`.
 3. See it in every component, in the real terminal and its real font: `cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture`. It draws all 29 components in all 122 states in colour. `--test panes` took 0.9 s with its rebuild (section 1), so about a second is expected and is measured when the gallery exists.
-4. A slip is a compile error at the line: a bad hex, a missing or unknown role, an unknown ink or weight. Measured: `evaluation panicked: a colour is #RRGGBB, with hex digits only`, pointing at the `hex(...)` call. A glyph wider than one cell or a stand-in that is not ASCII compiles, and `cargo test --lib sheet_` names its key.
+4. A slip is a compile error at the line: a bad hex, a missing or unknown role, an unknown ink or weight. Measured on a prototype that was not kept (section 1): `evaluation panicked: a colour is #RRGGBB, with hex digits only`, pointing at the `hex(...)` call. A glyph wider than one cell or a stand-in that is not ASCII compiles, and `cargo test --lib sheet_` names its key.
 5. Keep it.
    - Colour and weight: `BOTS_GOLDEN_WRITE=1 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden` rewrites the golden, and `git diff` shows which cells of which frames changed. Four steps in all.
-   - Glyph and spacing also move the frame documents. `bash .skilled/crates/bots-tui/design/write-frames.sh` rewrites every row the frame tests compare in both documents and their packet copies, then runs those tests plain (8.2). What it does not own, measured on `○` to `◌`: test lines that spell the old glyph (4 in `tests/`, 2 in unit tests, each named by the failing run), and 7 document lines, 3 under a test's corrections and 4 in a frame no test draws. Then the golden rewrite. Five steps plus the named lines.
+   - Glyph and spacing also move the frame documents. `bash .skilled/crates/bots-tui/design/write-frames.sh` rewrites every row the frame tests compare in both documents and their packet copies, then runs those tests plain (8.2). What it does not own, measured on `○` to `◌` in a prototype that was not kept (section 1): test lines that spell the old glyph (4 in `tests/`, 2 in unit tests, each named by the failing run), and 7 document lines, 3 under a test's corrections and 4 in a frame no test draws. Then the golden rewrite. Five steps plus the named lines.
 6. See it in the app: `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` (about 2 s), then `bots ui`.
 
 Cost: `look.rs` with the types and the const builders, about 200 lines, and the sheet of about 110 lines. No parse, no start-up error and no dependency.
@@ -237,7 +237,7 @@ Cost: `look.rs` with the types and the const builders, about 200 lines, and the 
 5. The same golden rewrite and frame writer.
 6. The same build and `bots ui`.
 
-**The one step that adds it later.** Write `style.json` from `sheet.rs` value by value and `schema.rs` (about 150 lines) that reads it into the same `Sheet` type at first use. Delete the values from `sheet.rs`. Components do not change, because they only see the resolved look. Five refusal tests and one start-up test. The start-up check runs on the run branch of `main_with_env` only, after the `--version` branch (`S/lib.rs:222`), because `bots ui` first runs `--version` with stderr piped and reports any failure as `ui-contract-mismatch`, exit 4 (`.skilled/bin/bots.cjs:3049-3058`). Its test asserts that `--version` with a bad text still returns 0 and prints the version, and that the run branch prints the message and returns 1 before the terminal guard opens. A failed guard also returns 1 (`S/lib.rs:174-181`), so the test asserts on the message and not only the code. `CR/README.md` section 10 gains the reason beside code 1.
+**The one step that adds it later.** Write `style.json` from `sheet.rs` value by value and `schema.rs` (about 150 lines) that reads it into the same `Sheet` type at first use. Delete the values from `sheet.rs`. Components do not change, because they only see the resolved look. Five refusal tests and one start-up test. The start-up check runs on the run branch of `main_with_env` only, after the `--version` branch (`S/lib.rs:220`), because `bots ui` first runs `--version` with stderr piped and reports any failure as `ui-contract-mismatch`, exit 4 (`.skilled/bin/bots.cjs:3049-3058`). Its test asserts that `--version` with a bad text still returns 0 and prints the version, and that the run branch prints the message and returns 1 before the terminal guard opens. A failed guard also returns 1 (`S/lib.rs:175` and `185`), so the test asserts on the message and not only the code. `CR/README.md` section 10 gains the reason beside code 1.
 
 ### 5.3 Compared
 
@@ -414,7 +414,7 @@ pub const SHEET: Sheet = Sheet {
 2. Weights are `.bold()`, `.dim()`, `.italic()`, `.underlined()` and `.reversed()`, and the same five ending in `16`. A colour value is one of the sixteen terminal words, `DEFAULT`, `idx(n)` or `hex("#rrggbb")`. The builders are `const fn`, so a bad hex fails the build at its line.
 3. The resolver takes a tier, `mono` and `ascii`. Mono takes the 16-colour tier's weights and drops every colour and background, after the sheet is resolved, so no value can put colour back. `NO_COLOR`, `TERM=dumb` and `--mono` reach it as today.
 4. ASCII takes the second glyph. The last ASCII pass of today stays, so a payload or a border still draws no byte at or above 0x80.
-5. A glyph is exactly one cell, an empty one included in the refusal. Its stand-in is one ASCII character, and `ellipsis` is the one stand-in of three, because `clip` measures it.
+5. A glyph is exactly one cell, an empty one included in the refusal. Its stand-in is one ASCII character, and `ellipsis` is the one stand-in of three, because `clip` measures it. The sheet's `ellipsis` is its one owner: from C1-25 `clip` and `clip_spans` take it as an argument, and the loading line, the working line and the chat pane read it from the look, so `text/` holds no ellipsis and imports no style.
 6. `Inks`, `Roles`, `Glyphs`, `Borders` and `Spacing` are the closed lists. A missing or unknown entry does not compile.
 7. Components take `&Look`, which `theme.look()` returns. `look.role(|r| r.tab_active)` is a ratatui `Style`, `look.glyph(|g| g.focus_mark)` a `&'static str` and `look.spacing().bot_column` a number. There is no lookup by string and no enum of roles. Adding a role is its field in `Roles` and its line in the sheet.
 8. `Colors` and `Theme::colors()` stay, filled from the sheet's inks at the theme's tier, because four test lines read them (`T/render_keys.rs:616`, `741`, `750`, `T/chat.rs:341`) and 005's PD-5 and `VS:80` name the type.
@@ -465,7 +465,7 @@ The indent is not a key. Its two columns stand at the start of 40 strings in `S/
 | 2 | `tab_bar.rs` | `view/tabs.rs` whole, `view/mod.rs` `draw_tabs` 298, `shortened_width` 331 | active tab, width | first active, last active, shortened (3) | tab, tab_active, tab_open, tab_close |
 | 3 | `rule.rs` | **extract**: `view/mod.rs:237-241` inside `draw_shell` | width | one (1) | rule |
 | 4 | `too_small.rs` | `view/mod.rs` `TOO_SMALL` 40 and its draw at 222-223 | none | one (1) | note |
-| 5 | `pane_frame.rs` | `panes.rs` `Body`, `Composer` 127-148, `paint` 324 | body, composer | narrow, wide (2) | divider, detail |
+| 5 | `pane_frame.rs` | `panes.rs` `Pane` 119, `Body`, `Composer` 127-148, `paint` 324 | body, composer | narrow, wide (2) | divider, detail |
 | 6 | `pane_title.rs` | `panes.rs` `stale_title` 460, `filtered_title` 472, `chat_title` 1290 | state, pane | plain, stale, filtered (3) | pane_title, separator |
 | 7 | `group_heading.rs` | **extract**: `panes.rs:655` inside the loop of `activity_body` | text | plain, clipped (2) | group_heading |
 | 8 | `status_mark.rs` | `theme.rs` `marker` 221, `state_color` 240, which become this file's body | run state | eight (8) | mark_*, the run glyphs |
@@ -517,9 +517,9 @@ The frame tests compare drawn rows against two documents, `CR/design/mockups.md`
 
 - `T/common/frames.rs` gains `write_rows(doc, heading, size, drawn, rows)`. With `BOTS_FRAMES_WRITE=1` it writes each listed row that differs into the frame's block, trailing blanks cut, through a temporary file and a rename under one lock. Without the variable it does nothing.
 - The six places that compare a frame call it first, with the rows they compare: `T/panes/support.rs` `assert_rows`, `T/panes/snapshot.rs`, `T/answer_flow/support.rs` `assert_frame`, `T/chat/snapshot.rs` and the two in `T/end_to_end.rs`. A row a test skips or replaces by a correction is never written. Each call is a line added before the compare, so no assert line goes (AC-012).
-- `CR/design/write-frames.sh` runs `BOTS_FRAMES_WRITE=1 cargo test --locked --no-fail-fast` on `panes`, `chat`, `answer_flow` and `end_to_end`, copies both documents to their packet copies, then runs the same targets plain and prints what still fails.
+- `CR/design/write-frames.sh` runs `BOTS_FRAMES_WRITE=1 cargo test --locked --no-fail-fast` on `panes`, `chat`, `answer_flow` and `end_to_end`, copies both documents to their packet copies, then runs `CG`'s test targets other than `golden`, with `end_to_end`, plain and prints what still fails. That plain run holds the unit tests and `cli_client`, so a test line that spells the old glyph, such as `T/cli_client.rs:313`, is named by it.
 - It is run by hand and never in CI, and its diff of the documents is read in the commit like the golden's. A document row the writer changed is a row a test draws, so it cannot hide a change the golden would not also show.
-- Measured on a prototype in a scratch copy (section 1): 72 of the 79 frames sit under a heading a test names. The writer leaves rows under a correction, frames no test draws and test lines that spell a glyph, and the plain run names the tests among them.
+- Measured on a prototype in a scratch copy that was not kept, so an estimate until C1-28 (section 1): 72 of the 79 frames sit under a heading a test names. The writer leaves rows under a correction, frames no test draws and test lines that spell a glyph, and the plain run names the tests among them.
 
 ---
 
@@ -531,13 +531,13 @@ The frame tests compare drawn rows against two documents, `CR/design/mockups.md`
 
 **Deterministic.** Every builder sets `now` to a constant. `tests.md` section 3 lists every way time, a timer, a path, the environment and a random value could reach a cell. Only `SystemClock` and `NO_COLOR` with `TERM` do, and no test reads them. A drawn frame uses no map with a random order. The golden is written twice in one run by one test and compared, so a frame that differs from itself fails.
 
-**Cost.** Measured by the prototype: 144 frames in about 0.15 s and 246 KB. 150 frames plus the 96 rows at one to five sizes give about 300 to 400 frames, so about 0.4 s and 500 to 700 KB of text, by the prototype's 1.7 KB and 1 ms per frame. The text compresses about 33 times in git. That is the whole price, and C1-03 records the real numbers.
+**Cost.** Estimated from the prototype of section 1, which was not kept: 144 frames in about 0.15 s and 246 KB. 150 frames plus the 96 rows at one to five sizes give about 300 to 400 frames, so about 0.4 s and 500 to 700 KB of text, by the prototype's 1.7 KB and 1 ms per frame. The text compresses about 33 times in git. That is the whole price, and C1-03 records the real numbers.
 
 **Rules.** `BOTS_GOLDEN_WRITE=1` is used only at C1-01, C1-02, C1-03 and C2-02, and `git diff --stat <commit of C1-03> -- $T/golden/` prints nothing through the end of cut 1, and from C2-02 through the end of cut 2. The file stays, because the frame tests will not see a colour after this unit either.
 
 **Between the cuts every drawing row refreshes it.** Every TX and VR row whose change draws a different cell rewrites the golden with `BOTS_GOLDEN_WRITE=1` in its own commit, so the diff of the row shows the cells it changed, and runs the frame writer when it changes a glyph or a column width. Cut 2 re-takes it at its base before its first move (C2-02). Section 14.3 holds the line for the parent's amendment.
 
-**What proves what.** The golden: every cell of every state. The frame documents and their tests, unchanged: the approved frames. `keys.txt` and `T/render_keys.rs:195`: no key. `T/pty_smoke.rs` unchanged: the built binary. 020.008's harness, run on the base binary and on the final one the same day with the same payloads: 87 shots whose `.ans` text is equal after `[0-9]+[smhd]\b` is masked, because its ages are relative to the run.
+**What proves what.** The golden: every cell of every state. The frame documents and their tests, unchanged: the approved frames. `keys.txt` and `T/render_keys.rs:195`: no key. `T/pty_smoke.rs` unchanged: the built binary. 020.008's harness, run on each cut's base binary and on that cut's end binary the same day with the same payloads: 87 shots whose `.ans` text is equal after `[0-9]+[smhd]\b` is masked, because its ages are relative to the run.
 
 ---
 
@@ -594,10 +594,12 @@ Cut 1 maps every item of `S/view/` and `S/theme.rs`. Section 7 holds the compone
 | `view/overlay.rs` `ListLayout` 38 (gains `mark: Option<usize>`), `field` 54, `overlay_rect` 59, `grant_confirm_text` 85, `answer_value` 107, `view_size` 164, `layout` 174, `content` 195, `content_rows` 208, `gone_options` 280, `head` 301 | `layout/overlay.rs`. `content_rows` calls `head` (`view/overlay.rs:215`) and `gone_options` (`:221`), so both stay with it. `layout` and `content` compute the marked line and no longer write the mark |
 | `view/overlay.rs` `head_within` 131, `tail_within` 146 | `text/mod.rs` |
 | `view/panes.rs` `WIDE` 36, `DETAIL_BAND` 39, `DETAIL_WIDTH` 42, `ROUTINE_LINES` 48 | `style/metrics.rs` |
-| `view/panes.rs` `Pane` 119, `ACTIVITY` 76, `INBOX` 82, `ROUTINES` 88, `draw` 503 | `screens/body.rs`. `draw` keeps its name, so `view::panes::draw` becomes `screens::body::draw` |
+| `view/panes.rs` `Pane` 119 | `components/pane_frame.rs`, its two fields `pub`, because components 6, 18 and 19 take `&Pane` (`panes.rs:460`, `428`, `441`) and a component imports no screen |
+| `view/panes.rs` `ACTIVITY` 76, `INBOX` 82, `ROUTINES` 88 | `screens/activity.rs`, `screens/inbox.rs` and `screens/routines.rs`, each beside the one function that names it (`panes.rs:538`, `857`, `1153`), so no screen imports another |
+| `view/panes.rs` `draw` 503 | `screens/body.rs`. `draw` keeps its name, so `view::panes::draw` becomes `screens::body::draw` |
 | `view/panes.rs` `Geometry` 151, `geometry` 283 | `layout/pane.rs` |
-| `view/panes.rs` `clip` 172, `pad` 242, `count` 274, `tail` 1275 | `text/mod.rs` |
-| `view/panes.rs` `clip_spans` 200 | `components/mod.rs` |
+| `view/panes.rs` `clip` 172, `pad` 242, `count` 274, `tail` 1275 | `text/mod.rs`. At C1-25 `clip` takes the ellipsis as an argument in place of `ascii` (**extract**), and every caller passes the sheet's `ellipsis` |
+| `view/panes.rs` `clip_spans` 200 | `components/mod.rs`. It takes the ellipsis like `clip` at C1-25 (**extract**) |
 | `view/panes.rs` `instant` 250, `age` 261 (takes `now` in place of the state, an **extract**), `clock` 1237 | `text/age.rs` |
 | `view/panes.rs` `first_run` 498 | the counts block at the end of `state.rs` |
 | `view/panes.rs` `kept_groups` 527, `activity_pane` 537, `activity_body` 625, `activity_selected_line` 689, `find_row` 707 | `screens/activity.rs` |
@@ -626,7 +628,7 @@ Cut 2:
 
 ## 12. MIGRATION
 
-One brief, one change, one worker in the crate at a time. `CG` is the guard every step runs, in this order, from the repository root: `cargo fmt --check --manifest-path $CR/Cargo.toml`, `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings`, `cargo test --locked --manifest-path $CR/Cargo.toml --lib --test golden --test architecture --test panes --test chat --test render_keys --test answer_flow --test cli_client`. At the end of each group the whole suite runs through `suite-lock.sh`. A step that breaks `CG` is fixed or reverted before the next.
+One brief, one change, one worker in the crate at a time. `CG` is the guard every step runs, in this order, from the repository root: `cargo fmt --check --manifest-path $CR/Cargo.toml`, `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings`, `cargo test --locked --manifest-path $CR/Cargo.toml --lib --test golden --test architecture --test panes --test chat --test render_keys --test answer_flow --test cli_client`. At the end of each group the whole suite runs through `suite-lock.sh`. A step that breaks `CG` is fixed or reverted before the next. `B1`, `E1` and `B2` are the shas `tasks.md` reads from `implementation-summary.md`: the base of cut 1 (T009), its end (C1-32) and the base of cut 2 (C2-01). Every proof against a base reads that cut's base and that cut's end.
 
 A **move** step cuts by line range with a script and never retypes a body, so a worker's brief stays short whatever the number of lines. An **extract** step cuts a part out of a larger body or changes a signature, and the golden proves it. No step renames an item. Every step leaves a `pub use` at each old path a test names (`view::draw`, `view::bands`, `view::TOO_SMALL`, `view::panes::draw`, `view::footer::key_line`, `view::footer::labels`, `view::header`, `theme::Theme` in cut 1, and the `state::` paths of 13.2 in cut 2), so no test goes red between steps. The close step of each cut moves the tests to the new paths and removes the re-exports.
 
@@ -640,13 +642,13 @@ A **move** step cuts by line range with a script and never retypes a body, so a 
 | C1-03 | The 2d rows of the answer panel, palette and help panel, then `state_table_is_complete`. The frame count, bytes and seconds are written down | `T/golden.rs`, `T/golden/panels.txt` | the same, and removing one state from the golden fails the completeness test |
 | C1-04 | Both checks with the cut-1 rows, the debt list of today and the two scanner tests | `T/architecture.rs` | the debt list's count is recorded, both scanner tests pass |
 | **B. Leaves** | | | |
-| C1-05 | `printable`, `strip_hidden` from `theme.rs`, `clip`, `pad`, `count`, `tail` from `panes.rs`, `head_within`, `tail_within` from `overlay.rs`, then the age labels of section 11 with their tests. `age` takes `now` (**extract**) | `S/text/mod.rs`, `S/text/age.rs` | CG, `state` to `theme` off the list |
+| C1-05 | `printable`, `strip_hidden` from `theme.rs`, `clip`, `pad`, `count`, `tail` from `panes.rs`, `head_within`, `tail_within` from `overlay.rs`, then the age labels of section 11 with their tests. `age` takes `now` (**extract**) | `S/text/mod.rs`, `S/text/age.rs` | CG, `rg -n 'crate::theme' $S/state.rs` prints nothing |
 | C1-06 | The numbers of section 6.3, read by `state.rs` and `view/` from one place | `S/style/metrics.rs` | CG, `rg -n '== 24\|< 24\|>= 120\|saturating_sub\(7\)' $S/state.rs $S/view` prints nothing, and `rg -n 'PANEL_PADDING' $S` names `view/mod.rs`, `view/overlay.rs` and `state.rs` |
 | **C. Measurement out of view** | | | |
 | C1-07 | `open_count`, `bot_count`, `working_count`, `first_run` | the counts block at the end of `S/state.rs` | CG |
 | C1-08 | `Bands`, `bands`, `body_rect`, then `Geometry`, `geometry` | `S/layout/frame.rs`, `S/layout/pane.rs` | CG |
 | C1-09 | The answer panel's layout (section 11). `ListLayout` gains `mark` and the panel draws it (**extract**) | `S/layout/overlay.rs` | CG, the golden's scrolled answer panel states pass |
-| C1-10 | The palette's rectangle, window and confirm fit, `confirm_text` with them. `palette_inner` is arithmetic on `PANEL_PADDING` with its test (**extract**) | `S/layout/palette.rs` | CG, the debt list has no `state` to `view` line |
+| C1-10 | The palette's rectangle, window and confirm fit, `confirm_text` with them. `palette_inner` is arithmetic on `PANEL_PADDING` with its test (**extract**) | `S/layout/palette.rs` | CG, `rg -n 'crate::view' $S/state.rs` prints nothing |
 | **D. Components and screens** | | | |
 | C1-11 | `clip_spans` and the list, `header`, `tab_bar`, `too_small`, then `rule` (**extract**) | `S/components/` | CG |
 | C1-12 | `banner`, `status_line`, `footer_keys` | `S/components/` | CG |
@@ -663,23 +665,23 @@ A **move** step cuts by line range with a script and never retypes a body, so a 
 | C1-22 | `git mv` `theme.rs` to `style/mod.rs`, re-exported as `theme`. Then `look.rs` with the types and builders and `sheet.rs` with section 6.1, and the `sheet_` tests | `S/style/` | CG, `sheet_matches_the_consts` passes and a bad hex in a scratch copy fails the build |
 | C1-23 | Components 1 to 8 and 22 to 24 read the look | their files | CG, those files off the literal debt list |
 | C1-24 | Components 9 to 21 | their files | CG |
-| C1-25 | Components 25 to 29 and `screens/` | their files | CG, the literal debt list is empty |
-| C1-26 | Remove `SYSTEM`, `MONO`, `GLYPHS`, `Glyph` and the three `Theme` glyph methods. `Colors` and `Theme::colors()` are filled from the sheet. `ascii_symbol` moves. A unit test that only reads a removed table is named in the step's report with the test that replaces it | `S/style/mod.rs`, `S/style/ascii.rs` | CG, `rg -n 'SYSTEM\|MONO\|GLYPHS' $S` prints nothing |
+| C1-25 | Components 25 to 29 and `screens/`, then `clip` and `clip_spans` take the ellipsis in place of `ascii` (**extract**). Each caller passes the look's `ellipsis` glyph, and the unit tests of `clip` pass `"…"` or `"..."` where they passed `false` or `true`, with their expected values unchanged | their files, `S/text/mod.rs`, `S/components/mod.rs` | CG, the literal debt list is empty and `rg -c 'pub fn clip\(text: &str, width: usize, ellipsis: &str\)' $S/text/mod.rs` prints `1` |
+| C1-26 | Remove `SYSTEM`, `MONO`, `GLYPHS`, `Glyph` and the three `Theme` glyph methods. `Colors` and `Theme::colors()` are filled from the sheet. `ascii_symbol` moves. A unit test that only reads a removed table is named in the step's report with the test that replaces it | `S/style/mod.rs`, `S/style/ascii.rs` | CG, `rg -n 'SYSTEM\|MONO\|GLYPHS' $S --glob '*.rs'` prints nothing, because `S/README.md:80` names them until C1-31 |
 | **F. Library** | | | |
-| C1-27 | The gallery, its five entry files, coverage, draw and every-key tests and its ANSI output | `T/gallery.rs`, `T/gallery/` | the four tests pass, `-- --nocapture` prints 29 names, removing one entry fails the coverage test |
+| C1-27 | The gallery, its five entry files, coverage, draw and every-key tests and its ANSI output | `T/gallery.rs`, `T/gallery/` | the three tests pass, `-- --nocapture` prints 29 names, removing one entry fails the coverage test |
 | C1-28 | The frame writer and its script (8.2) | `T/common/frames.rs`, the six compare sites, `CR/design/write-frames.sh` | the script on the unchanged crate writes nothing (`git status --short $CR/design` prints nothing), and in a scratch copy a changed glyph is written into its frame rows |
 | C1-29 | The component reference with its picture column reading "after 020.009", and the README link | `.skilled/skills/system-skilled-bots/assets/screenshots/components/index.md`, the skill README | `rg -c 'components/' index.md` prints `29`, `node .skilled/commands/doctor/scripts/parent-skill-check.cjs .skilled/skills/system-skilled-bots` passes |
 | **G. Close of cut 1** | | | |
 | C1-30 | Tests import the new paths, the `view` and `theme` re-exports go, both cut-1 debt lists are empty | `T/*.rs`, `S/lib.rs` | CG, `rg -n 'crate::(view\|theme)\b\|bots_tui::(view\|theme)\b' $S $T` prints nothing |
 | C1-31 | A code README for each new folder, the styling guide among them, the crate and `src` READMEs, and every live document that names `src/view/` or `src/theme.rs`. The durable directory manifest is written again by its own script | `S/*/README.md`, `CR/README.md`, `S/README.md`, `T/README.md`, the skill's references, catalog and playbook, `ARCHITECTURE.md`, `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | `rg -n 'src/(view/\|theme\.rs)' $CR/README.md $CR/src $CR/tests $SK --glob '!*.png'` prints nothing, `test_readme_manifest.py` prints no `FAILURES` |
-| C1-32 | Whole gate, the 87 shots compared and the summary of cut 1 | `implementation-summary.md`, `scratch/capture/` | every cut-1 acceptance row's command |
+| C1-32 | Whole gate, the 87 shots of `$B1` and of this head compared, `End of cut 1: <sha>` and the summary of cut 1 | `implementation-summary.md`, `scratch/capture/` | every cut-1 acceptance row's command |
 
 ### 12.2 Cut 2: 31 steps
 
 | Step | Item moved or written | New path | Verify |
 |------|-----------------------|----------|--------|
 | **H. Base and pictures** | | | |
-| C2-01 | Re-read every range of sections 10 and 11 on this base and place the items 020.002 to 020.007 added | `design/ui-architecture.md` sections 10 and 11 | the script's item count equals `rg -c` of top-level items |
+| C2-01 | Re-read every range of sections 10 and 11 on this base and place the items 020.002 to 020.007 added. Write `Base of cut 2: <sha>` into `implementation-summary.md` and this head's test names into `scratch/base-tests-cut2.txt` | `design/ui-architecture.md` sections 10 and 11 | the script's item count equals `rg -c` of top-level items |
 | C2-02 | Re-take the golden at this base and add the key table dump | `T/golden/`, `T/golden/keys.txt` | `golden_` passes twice, swapping two rows in a scratch copy fails `keys.txt` |
 | C2-03 | The import rows of the moved modules with today's debt | `T/architecture.rs` | the debt count is recorded |
 | C2-04 | The 29 pictures and the picture column | `scratch/gallery/`, the skill's `assets/screenshots/components/` | `ls .../components/*.png \| wc -l` prints `29` |
@@ -714,7 +716,7 @@ A **move** step cuts by line range with a script and never retypes a body, so a 
 | **M. Close of cut 2** | | | |
 | C2-29 | Tests import the new paths, every temporary re-export and every debt line goes | `T/*.rs`, `S/lib.rs`, `S/state/mod.rs` | CG, `rg -n 'pub use crate::' $S` prints nothing, both debt lists are empty |
 | C2-30 | The READMEs of the new folders and every live document that names `src/state.rs`, `src/keys.rs` or `src/cli.rs`, among them `ARCHITECTURE.md` lines 130, 131, 159, 663 and 667 to 684, 735 and 839 at the base. The manifest again | the same set as C1-31 | the scan of T019 prints nothing, playbook 58/0, `test_readme_manifest.py` prints no `FAILURES` |
-| C2-31 | Whole gate, the 87 shots compared and the summary | `implementation-summary.md`, `scratch/capture/` | every acceptance row's command |
+| C2-31 | Whole gate, the 87 shots of `$B2` and of this head compared, and the summary | `implementation-summary.md`, `scratch/capture/` | every acceptance row's command |
 
 ### 12.3 The place of each cut in the crate order
 
@@ -951,7 +953,7 @@ A Measured Behavior line among them records what was true when its spec was writ
 
 ---
 
-## 20. ANSWERS TO THE REVIEW OF 2026-12-03
+## 20. ANSWERS TO THE TWO REVIEWS OF 2026-12-03
 
 Each finding was checked against the source before it was answered.
 
@@ -962,7 +964,7 @@ Each finding was checked against the source before it was answered.
 | P1-3 `panes.rs` map incomplete, group F not pure moves | Yes, the eight and also `kept_groups`, `Pane` and the notes | Every item of `view/` and `theme.rs` has one home (sections 7 and 11), extracts are marked |
 | P1-4 removing `Colors` contradicts AC-012 | Yes: `T/render_keys.rs:616`, `741`, `750`, `T/chat.rs:341` | `Colors` and `Theme::colors()` stay, filled from the sheet (6.2 rule 8) |
 | P1-5 old test paths go red | Yes: 13 test files `use bots_tui::view` | Every step keeps a `pub use` at each old path, and `view::panes::draw` keeps its name as `screens::body::draw` (12, 13) |
-| P1-6 exit-1 check place and test | Yes: `bots.cjs:3049-3058`, `lib.rs:222`, `174-181` | The Rust sheet has no start-up check. The JSON step places it on the run branch and tests `--version` and the message (5.2) |
+| P1-6 exit-1 check place and test | Yes: `bots.cjs:3049-3058`, `lib.rs:220`, `175`, `185` | The Rust sheet has no start-up check. The JSON step places it on the run branch and tests `--version` and the message (5.2) |
 | P1-7 two spacing keys the keys read | Yes: `view/mod.rs:129-131`, `overlay.rs:168`, `state.rs:1569-1572`, `3753-3764` | `PANEL_PADDING` goes to `metrics.rs`, the indent is not a key (6.3) |
 | P1-8 nothing proves a glyph or spacing key reaches a cell | Yes | `every_key_reaches_a_cell` perturbs every key (6.2) |
 | P1-9 walkthrough understates glyphs and spacing | Yes: 254, 231, 847 and 430 lines, CI diff at `bots-runtime.yml:180-187` | The frame writer, measured on a prototype, and the true cost in 5.1 (8.2) |
@@ -975,11 +977,26 @@ Each finding was checked against the source before it was answered.
 | P2 restraint | Yes | `text/` is two files in cut 1, pictures after 009, the style and components land before the `state.rs` split (15) |
 | P2 smaller first cut | Yes | Cut 1, 32 steps (12.1) |
 
+### The second review
+
+| Finding | Held | Answer |
+|---------|------|--------|
+| N1 `Pane` lands in `screens/` | Yes: `panes.rs:428`, `441`, `460` take `&Pane` | `Pane` goes to `components/pane_frame.rs`, and each pane constant to the one screen that names it (section 11) |
+| N2 one build base for two cuts | Yes: T009, AC-012 to AC-014, REQ-013 and T020 | A base per cut, `B1` at T009 and `B2` at C2-01, and the end of cut 1, `E1`, at C1-32. Each proof reads that cut's base and that cut's end (9, 12, `tasks.md`, `acceptance-criteria.md`, `spec.md`) |
+| N3 debt lines the cut-1 check cannot hold | Yes: `state.rs` is not checked in cut 1 | C1-05 and C1-10 check `state.rs` with `rg` for `crate::theme` and `crate::view` (4, 12.1) |
+| N4 stale requirement range | Yes: REQ-017 at `spec.md:194` | REQ-006 to REQ-017 in `spec.md`, `plan.md` and `tasks.md` |
+| N5 four gallery tests against three | Yes: 8.1 names three | Three tests (C1-27, T015) |
+| N6 C1-26's `rg` reads a README | Yes: `S/README.md:80` | The `rg` reads `*.rs` only (C1-26, T014) |
+| N7 the writer's plain run misses spelled glyphs | Yes: `T/cli_client.rs:313` | The plain run is `CG`'s targets other than `golden`, with `end_to_end` (8.2) |
+| N8 two line cites off | Yes: `lib.rs:220`, `175`, `185` | Corrected in 5.2 and in the table above |
+| `ellipsis` half-applies | Yes: `panes.rs:176`, `208`, `430`, `1484` and `1893` each write their own | The sheet owns it. `clip` and `clip_spans` take it as an argument at C1-25, and `text/` reads no style (6.2 rule 5, 11, 12.1) |
+| Prototype measurements not verifiable | Yes: the prototypes were not kept | Marked as estimates in sections 1, 5.1, 8.2 and 9, measured again at C1-03, C1-22 and C1-28 |
+
 ---
 
 ## 21. APPROVAL RECORD
 
 | Field | Value |
 |-------|-------|
-| **Asked** | 2026-12-03, by this design's second version, the style choice and the order with it |
+| **Asked** | 2026-12-03, by this design's third version, the style choice and the order with it |
 | **Approved** | Pending |

@@ -169,7 +169,7 @@ Logged under the operator's overnight order, "Im going to sleep untill 06;00 com
 <!-- ANCHOR:requirements -->
 ## 4. REQUIREMENTS
 
-REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files. REQ-001 to REQ-005 are the research and the design. REQ-006 to REQ-016 are the build.
+REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes the highest REQ id plus one. validate.sh does not link ids between files. REQ-001 to REQ-005 are the research and the design. REQ-006 to REQ-017 are the build.
 
 ### P0 - Blockers (MUST complete)
 
@@ -186,9 +186,9 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-009 | `index.md`, the component reference, is in the skill's `assets/screenshots/components/` from cut 1 and the skill README links it once. The 29 component PNG files join it in cut 2, after 020.009's build |
 | REQ-010 | The modules import in the one direction of design section 4, a test fails when one does not, and `src/state.rs`, `src/keys.rs`, `src/cli.rs`, `src/theme.rs` and `src/view/` are gone |
 | REQ-011 | Every drawn cell and the key table are as they were: the whole-cell golden taken before each cut's first move is unchanged at that cut's end |
-| REQ-012 | Every test of the base still runs with the same assertions, and the whole gate passes |
-| REQ-013 | The 87 shots of 020.008's inventory draw the same text from the base binary and the final binary |
-| REQ-014 | `Cargo.toml` and `Cargo.lock` are unchanged, and `NO_COLOR`, `TERM=dumb`, `--mono` and `--ascii` draw as before |
+| REQ-012 | Every test of each cut's base still runs at that cut's end with the same assertions, and the whole gate passes |
+| REQ-013 | The 87 shots of 020.008's inventory draw the same text from each cut's base binary and that cut's end binary |
+| REQ-014 | `Cargo.toml` and `Cargo.lock` are unchanged from each cut's base to its end, and `NO_COLOR`, `TERM=dumb`, `--mono` and `--ascii` draw as before |
 | REQ-015 | No live document names a moved path, and every code folder has a README |
 | REQ-016 | One Fable 5.2 medium review reads the build and records a pass with no open fail |
 | REQ-017 | One command rewrites every frame row the frame tests compare in the two frame documents and their packet copies, and is never run by CI |
@@ -279,7 +279,7 @@ None. Every requirement above is P0.
 - Does cut 2 go after 020.007, as the design recommends, or straight after 020.009 (design section 12.3)?
 - Is a `--style <path>` flag wanted on top? The design says no.
 
-The generated block below is the research as it stood. It ranked the Rust sheet first, and the design's second version recommends it too (design section 5).
+The generated block below is the research as it stood. It ranked the Rust sheet first, and the design recommends it too (design section 5).
 
 <!-- BEGIN GENERATED: deep-research/spec-findings -->
 Abridged from `research/research.md`, which stays the source of truth.
