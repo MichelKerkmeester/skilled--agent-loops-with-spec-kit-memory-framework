@@ -718,6 +718,32 @@ mod tests {
         );
     }
 
+    /// A role resolves its colours at the look's own tier, so a sheet line that names three values
+    /// draws the one each terminal can show and never the 16-colour word everywhere.
+    #[test]
+    fn role_resolves_each_tier() {
+        let mut copy = SHEET;
+        copy.colors.dim = tiers(RED, idx(244), hex("#808080"));
+        let sheet: &'static Sheet = Box::leak(Box::new(copy));
+        for (tier, want) in [
+            (Tier::C16, Color::Red),
+            (Tier::C256, Color::Indexed(244)),
+            (Tier::Rgb, Color::Rgb(128, 128, 128)),
+        ] {
+            let look = Look::new(sheet, tier, false, false);
+            assert_eq!(
+                look.role(|_| role(Ink::Dim)).fg,
+                Some(want),
+                "the foreground at {tier:?}"
+            );
+            assert_eq!(
+                look.role(|_| role(Ink::Text).on(Ink::Dim)).bg,
+                Some(want),
+                "the background at {tier:?}"
+            );
+        }
+    }
+
     /// A weight the 16-colour tier holds alone carries a meaning its colour cannot, while the
     /// richer tiers leave it off so a weight and an ink never say the same thing twice.
     #[test]
