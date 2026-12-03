@@ -11,6 +11,7 @@
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key};
+use crate::layout::overlay::ListLayout;
 use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
@@ -19,7 +20,6 @@ use crate::style::metrics::{
     CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_BAND, HELP_CELL, MIN_COLS,
     MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, WIDE,
 };
-use crate::view::overlay::ListLayout;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -3130,7 +3130,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 }
                 Action::Pick(k) if listing => {
                     if let Some(index) = usize::from(k).checked_sub(1) {
-                        let layout = crate::view::overlay::layout(state, &overlay);
+                        let layout = crate::layout::overlay::layout(state, &overlay);
                         if row_shown(&layout, index, state.overlay_view.top) {
                             if list_rows(&overlay).get(index) == Some(&ListRow::Grant) {
                                 open_grant_confirm(state, &overlay, index);
@@ -3146,7 +3146,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 }
                 Action::PickRow if listing => {
                     if let Some(index) = state.overlay_view.cursor {
-                        let layout = crate::view::overlay::layout(state, &overlay);
+                        let layout = crate::layout::overlay::layout(state, &overlay);
                         if row_shown(&layout, index, state.overlay_view.top) {
                             if list_rows(&overlay).get(index) == Some(&ListRow::Grant) {
                                 open_grant_confirm(state, &overlay, index);
@@ -3160,7 +3160,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                     }
                 }
                 Action::GrantConfirm if answerable && state.overlay_view.confirm => {
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     if let Some(range) = layout.confirm {
                         if range_shown(&layout, range, state.overlay_view.top) {
                             state.overlay_view.confirm = false;
@@ -3179,7 +3179,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         .position(|row| *row == ListRow::Grant)
                     {
                         state.overlay_view.cursor = Some(index);
-                        let layout = crate::view::overlay::layout(state, &overlay);
+                        let layout = crate::layout::overlay::layout(state, &overlay);
                         reveal_row(state, &layout, index);
                     }
                 }
@@ -3189,7 +3189,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         None => 0,
                         Some(index) => (index + 1).min(last),
                     });
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     if let Some(index) = state.overlay_view.cursor {
                         reveal_row(state, &layout, index);
                     }
@@ -3200,17 +3200,17 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                         None => last,
                         Some(index) => index.saturating_sub(1),
                     });
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     if let Some(index) = state.overlay_view.cursor {
                         reveal_row(state, &layout, index);
                     }
                 }
                 Action::PageDown => {
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     page_view(state, &layout, true);
                 }
                 Action::PageUp => {
-                    let layout = crate::view::overlay::layout(state, &overlay);
+                    let layout = crate::layout::overlay::layout(state, &overlay);
                     page_view(state, &layout, false);
                 }
                 Action::EnterText
@@ -3257,7 +3257,7 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             // The typed line is the last content line, so entering text mode brings it into view.
             if overlay.phase == Phase::Typing && !typing_before {
-                let layout = crate::view::overlay::layout(state, &overlay);
+                let layout = crate::layout::overlay::layout(state, &overlay);
                 state.overlay_view.top = state
                     .overlay_view
                     .top
@@ -3351,7 +3351,7 @@ fn reveal_row(state: &mut State, layout: &ListLayout, index: usize) {
 fn open_grant_confirm(state: &mut State, overlay: &Overlay, index: usize) {
     state.overlay_view.confirm = true;
     state.overlay_view.cursor = Some(index);
-    let layout = crate::view::overlay::layout(state, overlay);
+    let layout = crate::layout::overlay::layout(state, overlay);
     let (Some(&(row_start, _)), Some((start, end))) = (layout.rows.get(index), layout.confirm)
     else {
         return;

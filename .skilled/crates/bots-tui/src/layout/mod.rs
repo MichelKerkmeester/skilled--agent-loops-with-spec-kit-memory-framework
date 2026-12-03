@@ -6,5 +6,7 @@
 
 /// The bands of the frame and the body.
 pub mod frame;
+/// The answer panel's lines, rows, mark and view.
+pub mod overlay;
 /// The list and detail geometry of a pane.
 pub mod pane;
