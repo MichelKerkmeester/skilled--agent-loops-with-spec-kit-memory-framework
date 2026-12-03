@@ -27,7 +27,7 @@ contextType: "general"
 | **Testing** | The C1 to C8 checks of `spec.md`, one Fable 5.2 medium review and `validate.sh --strict` |
 
 ### Overview
-This child writes no product file. It writes `design/key-map.md`, a delta against the approved 84-row key map of `016.004`, holding the key table for the 16 key-changing rows, the section 6 rulings it reverses, the clash check and the approval record. The proof is C1 printing the 16 row ids, one Fable 5.2 medium review reading `pass` and the last line of the delta reading `| **Approved** | Met |` after the operator answers.
+This child writes no product file. It writes `design/key-map.md`, a delta against the approved 84-row key map of `016.004`, holding the key table for the 16 key-changing rows and the five phone items PH-01 to PH-05, the section 6 rulings it reverses, the clash check, the phone table, the label priority, the first-reply decision and the approval record. The proof is C1 printing the 16 row ids, one Fable 5.2 medium review reading `pass` and the last line of the delta reading `| **Approved** | Met |` after the operator answers.
 
 The 16 rows are TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, TX-17, TX-18, TX-19, TX-24, TX-26, TX-27 and TX-28. No Rust crate, no `cargo test`, no ratatui or crossterm change and no new dependency enters this child, because it changes no product file.
 <!-- /ANCHOR:summary -->
@@ -38,10 +38,10 @@ The 16 rows are TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, T
 ## 2. QUALITY GATES
 
 ### Definition of Ready
-- [ ] D2 of the phase holds: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged. The check is `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` printing nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` printing nothing, and `git merge-base --is-ancestor <sha> HEAD` exiting 0 for each unit's merge sha
-- [ ] The approved map of `016.004` reads `| **Approved** | Met |`, checked by C7 printing `1`
-- [ ] `Base: <sha>` is written in `implementation-summary.md`
-- [ ] The Measured Behavior checks in `spec.md` have been re-run and still show no delta
+- [x] D2 of the phase holds: 016 with its child 006 merged, and 018.013, 018.014, 018.019, 018.016 and their follow-ups merged. The check is `for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done` printing nothing, `rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md` printing nothing, and `git merge-base --is-ancestor <sha> HEAD` exiting 0 for each unit's merge sha Met at `f5bc7034bd4`: the five acceptance files hold no `Unmet` row, and the merge shas 811950ffaf9, ce58a78e8d9, 92b85c501d1, 64bb8395946 and 31e19203852 are ancestors of HEAD
+- [x] The approved map of `016.004` reads `| **Approved** | Met |`, checked by C7 printing `1`. Met: C7 printed `1`
+- [x] `Base: <sha>` is written in `implementation-summary.md`. Met: `Base: f5bc7034bd4b50d44f5f00ce89d75939236cb0b6`
+- [x] The Measured Behavior checks in `spec.md` have been re-run and still show no delta. Met: `ls` exited 1 and C7 printed `1`
 
 ### Definition of Done
 - [ ] C1 prints the 16 row ids in order
@@ -62,16 +62,18 @@ The 16 rows are TX-02, TX-03, TX-05, TX-06, TX-11, TX-12, TX-13, TX-15, TX-16, T
 Delta against an approved contract
 
 ### Key Components
-- **`design/key-map.md`**: the delta. Section 1 is the key table `| Key | Context | Action and label | Row |`, which holds the split TX-16 rows and the `Up` and `Down` rows of the theme and file lists, section 2 names the section 6 rulings it reverses and the one-meaning cases, section 3 is the clash check against the 84 rows, section 4 is the approval record whose last line reads `| **Approved** | Unmet |` until the operator approves, and which also holds a `Struck rows:` line that reads `Struck rows: none` until the operator answers (PD-17)
+- **`design/key-map.md`**: the delta in seven sections: 1 the key table `| Today | Key | Context | Action and label | Row |`, 2 the rulings of the approved map it reverses with the one-meaning cases, 3 the clash check against the 84 rows with K1 and K2 left open for the operator, 4 the phone table, 5 the label priority at 46, 100 and 140 columns, 6 the first-reply decision and 7 the approval record, which holds an empty `Struck rows:` line and ends with `| **Approved** | Pending |` until the operator answers (PD-17)
+- **`design/approval-question.md`**: the per-row approval question, the rows grouped into at most four AskUserQuestion questions with the options `Approve` and `Strike`
+- **This folder's `decision-record.md`**: ADR-001 to ADR-005, the decisions taken when the design was written
 - **`evidence/review.md`**: the Fable 5.2 medium review rows of the delta, one row per finding, with no row reading `fail` at the close
 - **The approved map of `016.004`**: read-only. It stays as it is and stays approved, and its 84 rows are the input to the clash check
 - **`decision-record.md`**: holds the operator's answer as a new Q row, written where REQ-006 says
-- **The Vibe `deepseek-flash` worker**: writes the four sections of the delta and the fix commits, one change per brief. The fallback is cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin
+- **The Vibe `deepseek-flash` worker**: writes the four sections of the delta and the fix commits, one change per brief. The fallback is cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. This run used cli-pi, because `vibe-worker.sh` reads the keychain, which the host rules forbid (ADR-005)
 - **The Fable 5.2 medium reviewer**: one pass over the delta before the approval handoff and a narrow re-review per fix commit. No Opus stand-in
 - **This folder's docs**: `spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md`
 
 ### Data Flow
-T001 writes sections 1 and 2 from the Targets of the 16 rows and the section 6 rulings of the approved map. T002 writes section 3 by comparing each new key against the 84 rows of that map in the same context, and a clash is listed for the operator and never resolved by the writer. T003 writes section 4, whose last line reads `| **Approved** | Unmet |`. Z2 reviews the delta once and writes `evidence/review.md`, Z3 fixes each finding with a narrow Fable re-review, and T004 puts the delta to the operator through AskUserQuestion. On approve, a Vibe worker sets the approval record and the last line to `| **Approved** | Met |` and adds the Q row. On change requests, the delta is revised, re-reviewed and asked again. Z4 runs the gates and closes.
+T001 writes sections 1 and 2 from the Targets of the 16 rows and the section 6 rulings of the approved map. T002 writes section 3 by comparing each new key against the 84 rows of that map in the same context, and a clash is listed for the operator and never resolved by the writer. T003 writes sections 4 to 7, whose last line reads `| **Approved** | Pending |`, and T005 writes `design/approval-question.md`. Z2 reviews the delta once and writes `evidence/review.md`, Z3 fixes each finding with a narrow Fable re-review, and T004 puts the delta to the operator through AskUserQuestion. On approve, a Vibe worker sets the approval record and the last line to `| **Approved** | Met |` and adds the Q row. On change requests, the delta is revised, re-reviewed and asked again. Z4 runs the gates and closes.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -84,6 +86,8 @@ This child writes two documents and changes no product file, so the surfaces her
 | Surface | Current Role | Action | Verification |
 |---------|--------------|--------|--------------|
 | `design/key-map.md` | Owns the key table, the reversed rulings, the clash check and the approval record | create | REQ-001 C1, REQ-002 to REQ-004 C2 to C4, REQ-006 C6 |
+| `design/approval-question.md` | Owns the per-row approval question the coordinator asks | create | REQ-009 C9 |
+| This folder's `decision-record.md` | Owns ADR-001 to ADR-005 | create | Read at the review |
 | `evidence/review.md` | Owns the Fable 5.2 medium review rows of the delta | create | REQ-005 C5 |
 | `016.004`'s `design/key-map.md` | Owns the approved 84-row key map the delta is written against | unchanged | REQ-007 C7 prints `1` |
 | `decision-record.md` | Holds the operator's answer as a new Q row | update | REQ-006, the Q row names the approval |
@@ -107,7 +111,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Build, Review, Approv
 
 | Wave | Workers | Tasks | Verify |
 |---|---|---|---|
-| W1 | 1 | T001, T002 and T003, one Vibe worker in sequence in one slot: the key table and the reversed rulings, then the clash check, then the approval record ending `\| **Approved** \| Unmet \|` | REQ-001 to REQ-004 |
+| W1 | 2 | T001, T002 and T003 in one cli-pi worker slot and T005 in a second: the key table and the reversed rulings, the clash check, sections 4 to 7 ending `\| **Approved** \| Pending \|`, and the approval question | REQ-001 to REQ-004 and REQ-009 |
 | W2 | 1 | Z2, one Fable 5.2 medium review of the delta, which writes `evidence/review.md` | REQ-005 |
 | W3 | 1 | Z3, one Vibe worker per finding, with a narrow Fable re-review per fix commit | REQ-002 to REQ-005 |
 | W4 | 1 | T004, the approval handoff: the coordinator asks the operator through AskUserQuestion with the delta as the question body, and a Vibe worker records the answer | REQ-006 |
@@ -131,6 +135,7 @@ Z5, the architecture map, does not run, because this child changes no connection
 | REQ-006 | `design/key-map.md` | C6 | The last line reads `\| **Approved** \| Met \|` and the Q row is in `decision-record.md`. The operator approves the delta row by row. A row the operator strikes is removed from the delta and listed as struck in the approval record, and it does not build: its child skips it, closes its REQ and AC rows `Waived` against the same Q row, records the skip and amends the goals that name the row to drop it (PD-17) |
 | REQ-007 | `016.004`'s `design/key-map.md` | C7 | The approval line prints `1` |
 | REQ-008 | `acceptance-criteria.md` | C8 | `validate.sh --strict` prints `RESULT: PASSED` and no row reads `Unmet` |
+| REQ-009 | `design/key-map.md`, `design/approval-question.md` | C9 | The phone items, the phone table, the label priority, the first-reply decision and the approval question are written |
 
 C2, C3 and C4 are hand checks at the review, so they have no command. The rest run from the repository root with `P=specs/system-skilled-bots/003-openbot-parity-build` and `F=$P/020-terminal-ux-build/001-key-map-delta`.
 
@@ -175,6 +180,15 @@ rg -c '\| Unmet \|' $F/acceptance-criteria.md
 ```
 
 The first prints `RESULT: PASSED` and the second prints nothing.
+
+C9, REQ-009. The phone items and the approval question.
+
+```bash
+for t in PH-01 PH-02 PH-03 PH-04 PH-05 '46 columns' '100 and 140 columns' 'FIRST REPLY' 'PHONE TABLE'; do rg -q -F "$t" $F/design/key-map.md || echo "missing $t"; done
+ls $F/design/approval-question.md
+```
+
+The first prints nothing and the second exits 0.
 <!-- /ANCHOR:testing -->
 
 ---
