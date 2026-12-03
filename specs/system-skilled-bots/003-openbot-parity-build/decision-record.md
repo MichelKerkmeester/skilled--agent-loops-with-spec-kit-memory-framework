@@ -122,6 +122,7 @@ _memory:
 | Q088 | The navigation rows of the 020.001 key-map delta are approved: PH-01, TX-03, TX-24 and TX-26 build. | The coordinator asked question 3 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1 and 7 |
 | Q089 | The footer rows of the 020.001 key-map delta are approved: PH-02 and PH-05 build, and a prompt keeps opening with no chosen reply, so 020.001's ADR-006 stands. | The coordinator asked question 4 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Approve, open on first reply and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 5, 6 and 7, and `020-terminal-ux-build/001-key-map-delta/decision-record.md` |
 | Q090 | Every set under `.skilled/skills/system-skilled-bots/assets/screenshots/` gets `desktop/` and `mobile/` subfolders. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. The 94 current captures move to `terminal-screen/desktop/emulated/` and `terminal-screen/desktop/window/`, 020.009's phone after set fills `terminal-screen/mobile/` and 020.010's gallery writes `components/desktop/` and `components/mobile/`. Research and review logs keep their old paths. | The operator asked on 2026-12-03 for the screenshots to be split into mobile and desktop subfolders. The coordinator stated this reading in the workspace question and the operator chose "A) Create a git worktree (Recommended)" on 2026-12-03, which approves the reading. 020.008 carries it as an operator amendment. | Work on current branch | `020-terminal-ux-build/008-screen-captures/decision-record.md` ADR-001, its D2 and T014, 020.009's VR-19 and 020.010's REQ-009, built in worktree 645 |
+| Q091 | 020.009's no-key-change rule compares `src/keys.rs` only above its test module, so the one keys test that pins the page distance moves from 15 to 17 rows and from 4 to 2, while every binding stays as it is. | VR-02 makes the screen body two rows taller, so PageDown and PageUp move two rows further, and the unit's rule forbade any edit to `src/keys.rs`. The coordinator asked, and the operator chose "Update the one test (Recommended)" on 2026-12-03. | Keep the old page size and Pause the build | `020-terminal-ux-build/009-visual-redesign/spec.md` D2 and REQ-009, built in worktree 639 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1892,6 +1893,26 @@ Every set under .skilled/skills/system-skilled-bots/assets/screenshots/ gets des
 Answer:
 ```text
 A) Create a git worktree (Recommended)
+```
+
+### Q091
+<!-- source: claude:97901a40-0ce7-4c18-9adc-01a9d40dd9f8:toolu_01YRrAvcRyf8jRvhpHNXxGzg:0 -->
+
+Question:
+```text
+In the 020.009 redesign, VR-02 makes the screen body two rows taller, so PageDown and PageUp now move two rows further per page. No key binding changes. But one test inside src/keys.rs pins the old page distance, and the unit's 'no key change' rule (D2, REQ-009) forbids any edit to src/keys.rs. How should the build go on?
+```
+
+Options:
+```text
+Update the one test (Recommended)
+Keep the old page size
+Pause the build
+```
+
+Answer:
+```text
+Update the one test (Recommended)
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
