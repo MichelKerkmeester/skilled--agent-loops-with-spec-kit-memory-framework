@@ -103,7 +103,7 @@ ls: .skilled/crates/bots-tui/src/style: No such file or directory
 
 ### In Scope
 - Part 1, styling: research and then design the one place that decides colours, weights, spacing, glyphs and borders by named role, and how close to a stylesheet it can get inside PD-3.
-- Part 2, component library: research and then design one named component with one file for every visual part the app draws, its inputs, its states and its style roles, a gallery from fixtures with PNG captures under `.skilled/skills/system-skilled-bots/assets/screenshots/components/`, and a short component reference.
+- Part 2, component library: research and then design one named component with one file for every visual part the app draws, its inputs, its states and its style roles, a gallery from fixtures with PNG captures under `.skilled/skills/system-skilled-bots/assets/screenshots/components/desktop/` and `components/mobile/`, and a short component reference.
 - Part 3, names, folders and logic: research and then design the folder structure, the file names, the module graph with one direction of dependency between state, logic and drawing, the split of the four large files and a check that fails when a module breaks it.
 
 ### Research questions
@@ -156,7 +156,7 @@ Logged under the operator's overnight order, "Im going to sleep untill 06;00 com
 | `design/ui-architecture.md` | Create | 2 | The architecture, the move map and the approval line |
 | `.skilled/crates/bots-tui/src/`, `.skilled/crates/bots-tui/tests/` | Modify, Create | 3 | The tree of design section 3, by the steps of section 12 |
 | `.skilled/crates/bots-tui/README.md` and the code folder READMEs | Modify, Create | 3 | The layout and the styling guide |
-| `.skilled/skills/system-skilled-bots/assets/screenshots/components/` | Create | 3 | 29 PNG files and `index.md` |
+| `.skilled/skills/system-skilled-bots/assets/screenshots/components/` | Create | 3 | 29 PNG files in `desktop/` and `mobile/`, and `index.md` |
 | `.skilled/skills/system-skilled-bots/` `README.md`, `ARCHITECTURE.md`, `skilled-bot-status/references/terminal-screen.md`, `feature-catalog/terminal-screen/terminal-screen.md` and three playbook scenarios | Modify | 3 | Paths and lines of moved code, and one link to the component reference |
 | `.skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json` | Regenerate | 3 | Its own script, after folders change |
 | `.skilled/crates/bots-tui/design/write-frames.sh` | Create | 3 | The frame writer of design section 8.2 |
@@ -183,7 +183,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-006 | One file, `src/style/sheet.rs` (or `src/style/style.json` if the operator picks it), decides every colour, weight, glyph, border and column width, no file under `src/components/` or `src/screens/` holds one, and changing any one entry changes a drawn cell |
 | REQ-007 | A sheet with a missing or unknown role, ink or weight or a bad hex value does not compile, and a glyph that is not exactly one cell or a stand-in that is not ASCII fails a `sheet_` test that names its key. With the JSON file the same faults are refused by name, and `bots-ui` exits 1 on its run branch only, after `--version` |
 | REQ-008 | Every visual part the app draws is one named component with its own file, 29 in all, and the gallery draws each state of each |
-| REQ-009 | `index.md`, the component reference, is in the skill's `assets/screenshots/components/` from cut 1 and the skill README links it once. The 29 component PNG files join it in cut 2, after 020.009's build |
+| REQ-009 | `index.md`, the component reference, is in the skill's `assets/screenshots/components/` from cut 1 and the skill README links it once. The 29 component PNG files join it in cut 2, after 020.009's build, in `components/mobile/` when the entry's grid is a phone grid and in `components/desktop/` otherwise |
 | REQ-010 | The modules import in the one direction of design section 4, a test fails when one does not, and `src/state.rs`, `src/keys.rs`, `src/cli.rs`, `src/theme.rs` and `src/view/` are gone |
 | REQ-011 | Every drawn cell and the key table are as they were: the whole-cell golden taken before each cut's first move is unchanged at that cut's end |
 | REQ-012 | Every test of each cut's base still runs at that cut's end with the same assertions, and the whole gate passes |
