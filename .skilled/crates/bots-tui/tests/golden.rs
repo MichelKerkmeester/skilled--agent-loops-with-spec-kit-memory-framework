@@ -31,7 +31,17 @@ use ratatui::buffer::{Buffer, Cell};
 use ratatui::style::{Color, Modifier};
 use ratatui::Terminal;
 
-use bots_tui::state::State;
+use bots_tui::keys::Key;
+use bots_tui::model::{
+    parse_utc, ActivityGroup, ActivityRow, ConversationSummary, Grant, InboxItem, ItemState,
+    LastRun, ListenerRow, Message, Role, Routine, RunState, Start, StatusPayload, StatusRow,
+    Transcript,
+};
+use bots_tui::state::{
+    on_fetched, update, AnsweredRow, BotId, ChatMode, ChatSending, FailKind, ItemId, Msg, Outcome,
+    Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
+    Surface, Tab,
+};
 use bots_tui::view;
 use bots_tui::Options;
 
@@ -54,6 +64,71 @@ const FOLDER: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/golden/");
 
 /// The style fields of a cell no draw has touched, so a run of these carries no style line.
 const DEFAULT_FIELDS: Fields = (Color::Reset, Color::Reset, Modifier::empty());
+
+/// The one wide shot most list states are recorded at.
+const WIDE: &[(u16, u16, Mode)] = &[(120, 40, Mode::Color)];
+
+/// The one mockup-size shot most list states are recorded at.
+const NARROW: &[(u16, u16, Mode)] = &[(80, 24, Mode::Color)];
+
+/// The five sizes between the size floor and the mockup size, so no frame part hides at any of them.
+const FIVE: &[(u16, u16, Mode)] = &[
+    (24, 8, Mode::Color),
+    (30, 10, Mode::Color),
+    (40, 12, Mode::Color),
+    (60, 16, Mode::Color),
+    (80, 24, Mode::Color),
+];
+
+/// The two sizes the ascii sweep draws every whole frame at.
+const SWEPT: &[(u16, u16, Mode)] = &[(80, 24, Mode::Ascii), (24, 8, Mode::Ascii)];
+
+/// The seven band sizes, each in both glyph sets, so a band is proven at every size the view's
+/// own tests name rather than at the one size a shell happens to be recorded at.
+const BANDS: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::Color),
+    (80, 24, Mode::Ascii),
+    (120, 40, Mode::Color),
+    (120, 40, Mode::Ascii),
+    (23, 8, Mode::Color),
+    (23, 8, Mode::Ascii),
+    (24, 7, Mode::Color),
+    (24, 7, Mode::Ascii),
+    (30, 7, Mode::Color),
+    (30, 7, Mode::Ascii),
+    (5, 3, Mode::Color),
+    (5, 3, Mode::Ascii),
+    (1, 1, Mode::Color),
+    (1, 1, Mode::Ascii),
+];
+
+/// The two shots the theme test draws: the colour frame and the mono frame over one state, which
+/// must hold the same symbols.
+const SYSTEM_AND_MONO: &[(u16, u16, Mode)] = &[(80, 24, Mode::Color), (80, 24, Mode::Mono)];
+
+/// The four composer sizes, each in both glyph sets, so the rules and the bare row both land.
+const COMPOSER: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::Color),
+    (80, 24, Mode::Ascii),
+    (24, 8, Mode::Color),
+    (24, 8, Mode::Ascii),
+    (80, 12, Mode::Color),
+    (80, 12, Mode::Ascii),
+    (80, 13, Mode::Color),
+    (80, 13, Mode::Ascii),
+];
+
+/// The two sizes the picker window test draws: the tall list and a body of one row.
+const PICKER_SIZES: &[(u16, u16, Mode)] = &[(80, 16, Mode::Color), (24, 8, Mode::Color)];
+
+/// The four heights the flow tests draw the transcript fixture at, so the window the pane gives it
+/// is proven at each height those tests name.
+const CHAT_HEIGHTS: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::Color),
+    (80, 15, Mode::Color),
+    (80, 16, Mode::Color),
+    (80, 17, Mode::Color),
+];
 
 // ───────────────────────────────────────────────────────────────────
 // 4. TYPES
@@ -125,6 +200,14 @@ fn shots() -> Vec<(u16, u16, Mode)> {
     ]
 }
 
+/// Every size from one cell to the largest the too-small test sweeps, so the resize line and the
+/// floor are pinned at every shape an operator can shrink the terminal to.
+fn small_sizes() -> Vec<(u16, u16, Mode)> {
+    (1..=40u16)
+        .flat_map(|cols| (1..=10u16).map(move |rows| (cols, rows, Mode::Color)))
+        .collect()
+}
+
 /// One pane entry, its state built at each shot's size so the frames follow the size they draw at.
 fn pane_entry(heading: &'static str) -> Entry {
     Entry {
@@ -143,20 +226,26 @@ fn chat_entry(heading: &'static str) -> Entry {
     }
 }
 
-/// The pane entries: every mockup heading the pane tests draw, then the palette over them.
+/// The pane entries: every mockup heading the pane tests draw, then the palette over them, then
+/// the list states the pane tests build inline.
 fn lists_entries() -> Vec<Entry> {
     let mut headings = pane_support::PANE_FRAMES.to_vec();
     headings.push("Palette and help, filtered");
-    headings.into_iter().map(pane_entry).collect()
+    let mut entries: Vec<Entry> = headings.into_iter().map(pane_entry).collect();
+    entries.extend(state_entries());
+    entries
 }
 
-/// The chat entries: every mockup heading the chat tests draw.
+/// The chat entries: every mockup heading the chat tests draw, then the states the chat tests build
+/// inline.
 fn chat_entries() -> Vec<Entry> {
-    chat_support::CHAT_FRAMES
+    let mut entries: Vec<Entry> = chat_support::CHAT_FRAMES
         .to_vec()
         .into_iter()
         .map(chat_entry)
-        .collect()
+        .collect();
+    entries.extend(chat_state_entries());
+    entries
 }
 
 /// The recorded text of every entry: the preamble, then one block per shot.
@@ -326,7 +415,1796 @@ fn check(file_name: &str, entries: &[Entry]) {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 6. TESTS
+// 6. STATE BUILDERS
+// ───────────────────────────────────────────────────────────────────
+
+// The pane tests build most of their list states inline. Each builder here copies the state's own
+// lines from the test that draws it, so the golden records the state the test asserts over.
+
+/// The activity fixture with an empty group inserted, which the pane leaves out of its rows.
+fn activity_with_empty_group(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    let mut groups = pane_support::activity_fixture();
+    groups.insert(
+        1,
+        ActivityGroup {
+            id: "empty".to_string(),
+            title: "Empty".to_string(),
+            rows: Vec::new(),
+        },
+    );
+    pane_support::land(&mut state, Payload::Activity(groups));
+    state
+}
+
+/// The mockup activity frame with the mark one row down and the detail column following it.
+fn activity_marked_down(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::frame_state("Shell, Activity tab, rows", cols, rows);
+    update(&mut state, Msg::Key(Key::Down));
+    state
+}
+
+/// One row of the large activity payload, named by its index.
+fn budget_row(index: usize) -> ActivityRow {
+    ActivityRow {
+        bot_id: format!("b{index}"),
+        identity: "x".to_string(),
+        state: RunState::Done,
+        at: pane_support::NOW.to_string(),
+        actor: None,
+        run_id: Some(format!("r{index}")),
+        schedule: None,
+    }
+}
+
+/// One group of the large activity payload, holding a count of rows from a first index on.
+fn budget_group(id: String, title: String, first: usize, count: usize) -> ActivityGroup {
+    ActivityGroup {
+        id,
+        title,
+        rows: (first..first + count).map(budget_row).collect(),
+    }
+}
+
+/// The activity tab with two thousand rows in one group.
+fn activity_one_group(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    let group = budget_group("done".to_string(), "Done".to_string(), 0, 2_000);
+    pane_support::land(&mut state, Payload::Activity(vec![group]));
+    state
+}
+
+/// The activity tab with two thousand rows over two hundred groups of ten.
+fn activity_many_groups(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    let groups = (0..200)
+        .map(|n| budget_group(format!("g{n}"), format!("g{n}"), n * 10, 10))
+        .collect();
+    pane_support::land(&mut state, Payload::Activity(groups));
+    state
+}
+
+/// The chat tab with the transcript fixture landed for the bot the pane chose.
+fn chat_transcript(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Chat);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    pane_support::land(&mut state, Payload::Chat(pane_support::chat_fixture()));
+    state
+}
+
+/// A question of the given length, then the rocket, then a combining mark and a tail.
+fn clip_question(asked: usize) -> String {
+    let mut text = "a".repeat(asked);
+    text.push('\u{1f680}');
+    text.push('e');
+    text.push('\u{301}');
+    text.push_str("tail");
+    text
+}
+
+/// The inbox tab holding one open item that asks this question and no other row.
+fn clip_state(cols: u16, rows: u16, asked: &str) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            id: ItemId("i1".to_string()),
+            bot_id: "hello".to_string(),
+            question: asked.to_string(),
+            state: ItemState::Open,
+            at: pane_support::NOW.to_string(),
+            expires_at: pane_support::NOW.to_string(),
+            ..InboxItem::default()
+        }]),
+    );
+    state
+}
+
+/// One activity group whose two rows name the bot ids a filter has to tell apart.
+fn filter_rows() -> Vec<ActivityGroup> {
+    vec![ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![
+            ActivityRow {
+                bot_id: "pb-alpha".to_string(),
+                identity: "skilled-scratch/pb-alpha".to_string(),
+                at: pane_support::NOW.to_string(),
+                run_id: Some("20261125T211404Z-aaaa1111".to_string()),
+                ..ActivityRow::default()
+            },
+            ActivityRow {
+                bot_id: "digest".to_string(),
+                identity: "skilled-scratch/digest".to_string(),
+                at: pane_support::NOW.to_string(),
+                run_id: Some("20261125T211404Z-bbbb2222".to_string()),
+                ..ActivityRow::default()
+            },
+        ],
+    }]
+}
+
+/// Opens the command menu, types the whole command line and runs it with Enter.
+fn run_command(state: &mut State, line: &str) {
+    pane_support::press(state, Key::Ctrl('p'));
+    for c in line.chars() {
+        pane_support::press(state, Key::Char(c));
+    }
+    pane_support::press(state, Key::Enter);
+}
+
+/// The activity tab with the two-row group landed and every command line run over it.
+fn filtered_activity(cols: u16, rows: u16, lines: &[&str]) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(&mut state, Payload::Activity(filter_rows()));
+    for line in lines {
+        run_command(&mut state, line);
+    }
+    state
+}
+
+/// A state on one tab whose status read landed and names no bot.
+fn first_run_state(cols: u16, rows: u16, tab: Tab) -> State {
+    let mut state = State {
+        size: Size { cols, rows },
+        now: pane_support::now(),
+        active_tab: tab,
+        ..State::default()
+    };
+    pane_support::land(&mut state, Payload::Status(StatusPayload::default()));
+    state
+}
+
+/// The activity tab with a bot listed, so the check page never draws.
+fn repository_with_a_bot(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(
+        &mut state,
+        Payload::Activity(pane_support::activity_fixture()),
+    );
+    state
+}
+
+/// The check page over a repository whose index names the time it was built.
+fn index_built(cols: u16, rows: u16) -> State {
+    let mut state = first_run_state(cols, rows, Tab::Activity);
+    pane_support::land(
+        &mut state,
+        Payload::Status(StatusPayload {
+            built_at: Some("2026-11-25T21:13:52.000Z".to_string()),
+            ..StatusPayload::default()
+        }),
+    );
+    state
+}
+
+/// The activity tab before any status read has landed, where no check page draws.
+fn no_status_read(cols: u16, rows: u16) -> State {
+    State {
+        size: Size { cols, rows },
+        now: pane_support::now(),
+        active_tab: Tab::Activity,
+        ..State::default()
+    }
+}
+
+/// The mockup inbox frame with the mark moved onto the expired row.
+fn inbox_expired_selected(cols: u16, rows: u16) -> State {
+    let heading = "Shell, Inbox tab, open and expired items";
+    let mut state = pane_support::frame_state(heading, cols, rows);
+    update(&mut state, Msg::Key(Key::Down));
+    update(&mut state, Msg::Key(Key::Down));
+    state
+}
+
+/// The mockup answered-row frame, its first item answered once.
+fn inbox_answered(cols: u16, rows: u16) -> State {
+    pane_support::frame_state("Inbox, answered row", cols, rows)
+}
+
+/// The inbox tab with one open item whose state word this build does not know.
+fn inbox_unknown_state(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            id: ItemId("20261125T211204Z-7c1e9a40".to_string()),
+            bot_id: "hello".to_string(),
+            question: "What now?".to_string(),
+            state: ItemState::from_raw("some-new-state"),
+            at: pane_support::NOW.to_string(),
+            expires_at: pane_support::NOW.to_string(),
+            ..InboxItem::default()
+        }]),
+    );
+    state
+}
+
+/// One group per state word, each holding one row, so every marker lands on its own line.
+fn marker_groups(raws: &[&str]) -> Vec<ActivityGroup> {
+    raws.iter()
+        .enumerate()
+        .map(|(i, raw)| ActivityGroup {
+            id: format!("g{i}"),
+            title: format!("Group {i}"),
+            rows: vec![ActivityRow {
+                bot_id: format!("b{i}"),
+                identity: "x".to_string(),
+                state: RunState::from_raw(raw),
+                at: pane_support::NOW.to_string(),
+                ..ActivityRow::default()
+            }],
+        })
+        .collect()
+}
+
+/// The activity tab with one single-row group per state word named.
+fn marked_activity(cols: u16, rows: u16, raws: &[&str]) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(&mut state, Payload::Activity(marker_groups(raws)));
+    state
+}
+
+/// The activity fixture with its working row moved into the done group and that group gone.
+fn moved_activity() -> Vec<ActivityGroup> {
+    let mut kept = Vec::new();
+    let mut moved = None;
+    for mut group in pane_support::activity_fixture() {
+        if group.id == "working" {
+            moved = group.rows.pop();
+        } else {
+            kept.push(group);
+        }
+    }
+    let mut row = moved.expect("the fixture holds a working row");
+    row.state = RunState::Done;
+    let done = kept
+        .iter_mut()
+        .find(|group| group.id == "done")
+        .expect("the fixture holds a done group");
+    done.rows.insert(0, row);
+    kept
+}
+
+/// The activity tab with the marked run's row moved into another group.
+fn activity_reordered(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(
+        &mut state,
+        Payload::Activity(pane_support::activity_fixture()),
+    );
+    update(&mut state, Msg::Key(Key::Down));
+    update(&mut state, Msg::Key(Key::Down));
+    pane_support::land(&mut state, Payload::Activity(moved_activity()));
+    state
+}
+
+/// The first fixture routine on its own, so a count of one is drawn.
+fn first_routine() -> Vec<Routine> {
+    let mut routines = pane_support::routines_fixture();
+    routines.truncate(1);
+    routines
+}
+
+/// One routine whose only start carries an expression and no summary, and which never ends.
+fn expression_routine() -> Routine {
+    Routine {
+        bot_id: BotId("nightly-report".to_string()),
+        what: "the nightly report".to_string(),
+        starts: vec![Start {
+            kind: "cron".to_string(),
+            expression: Some("0 2 * * *".to_string()),
+            ..Start::default()
+        }],
+        does: "act".to_string(),
+        until: None,
+        failure_streak: 1,
+        switch: "enabled".to_string(),
+        ..Routine::default()
+    }
+}
+
+/// One routine that no start triggers.
+fn startless_routine() -> Routine {
+    Routine {
+        bot_id: BotId("digest".to_string()),
+        what: "the morning digest".to_string(),
+        does: "tell".to_string(),
+        switch: "enabled".to_string(),
+        ..Routine::default()
+    }
+}
+
+/// One routine whose only start is an event, so it carries no next fire.
+fn event_routine() -> Routine {
+    Routine {
+        bot_id: BotId("ticket-triage".to_string()),
+        what: "the ticket triage".to_string(),
+        starts: vec![Start {
+            kind: "event".to_string(),
+            summary: Some("on clickup taskCreated".to_string()),
+            ..Start::default()
+        }],
+        does: "tell".to_string(),
+        switch: "enabled".to_string(),
+        next_fire_at: None,
+        last_run: Some(LastRun {
+            run_id: "20261130T120000Z-triage".into(),
+            at: "2026-11-30T12:00:00.000Z".into(),
+            outcome: "completed".into(),
+        }),
+        ..Routine::default()
+    }
+}
+
+/// The routines tab with these routines landed in the payload's order.
+fn routines_state(cols: u16, rows: u16, routines: Vec<Routine>) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Routines);
+    pane_support::land(&mut state, Payload::Routines(routines));
+    state
+}
+
+/// One activity group whose title and row carry control characters.
+fn evil_activity() -> Vec<ActivityGroup> {
+    vec![ActivityGroup {
+        id: "done".to_string(),
+        title: "Done\u{7}".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "evil\u{1b}[2J".to_string(),
+            identity: "x\u{0}y".to_string(),
+            state: RunState::Done,
+            at: pane_support::NOW.to_string(),
+            actor: Some("a\u{9b}b".to_string()),
+            run_id: Some("r1".to_string()),
+            ..ActivityRow::default()
+        }],
+    }]
+}
+
+/// One open inbox item whose bot id and question carry control characters.
+fn evil_inbox() -> Vec<InboxItem> {
+    vec![InboxItem {
+        id: ItemId("i1".to_string()),
+        bot_id: "evil\u{1b}[2J".to_string(),
+        question: "Ship\u{0}it\u{7f}now\u{9b}\u{202e}".to_string(),
+        state: ItemState::Open,
+        at: pane_support::NOW.to_string(),
+        expires_at: pane_support::NOW.to_string(),
+        ..InboxItem::default()
+    }]
+}
+
+/// The activity tab with a group whose title and row carry control characters.
+fn activity_with_controls(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(&mut state, Payload::Activity(evil_activity()));
+    state
+}
+
+/// The inbox tab with an item whose bot id and question carry control characters.
+fn inbox_with_controls(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(&mut state, Payload::Inbox(evil_inbox()));
+    state
+}
+
+/// The activity tab with the fixture landed and the next read failed, so the rows stay and age.
+fn activity_gone_stale(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(
+        &mut state,
+        Payload::Activity(pane_support::activity_fixture()),
+    );
+    state.now = pane_support::now() + 150_000;
+    pane_support::fail(&mut state, Surface::Activity);
+    state
+}
+
+/// The inbox tab with the fixture landed and the next read failed, so the items stay and age.
+fn inbox_gone_stale(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    state.now = pane_support::now() + 150_000;
+    pane_support::fail(&mut state, Surface::Inbox);
+    state
+}
+
+/// One open inbox item that carries a standing grant.
+fn granted_item() -> InboxItem {
+    InboxItem {
+        id: ItemId("20261125T211204Z-7c1e9a40".to_string()),
+        bot_id: "hello".to_string(),
+        question: "Ship the release?".to_string(),
+        state: ItemState::Open,
+        at: pane_support::NOW.to_string(),
+        expires_at: pane_support::NOW.to_string(),
+        grants: Some(Grant {
+            kind: "send".to_string(),
+            rung: "kind".to_string(),
+        }),
+        ..InboxItem::default()
+    }
+}
+
+/// The inbox tab at a wide body with one item whose detail column names its grant.
+fn inbox_granted(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(&mut state, Payload::Inbox(vec![granted_item()]));
+    state
+}
+
+/// The same item with no grant, so its detail column draws no grant line.
+fn inbox_ungranted(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            grants: None,
+            ..granted_item()
+        }]),
+    );
+    state
+}
+
+/// The activity tab with both fixtures landed.
+fn sweep_activity(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    pane_support::land(
+        &mut state,
+        Payload::Activity(pane_support::activity_fixture()),
+    );
+    state
+}
+
+/// The inbox tab with its fixture landed.
+fn sweep_inbox(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    state
+}
+
+/// The routines tab with both fixtures landed.
+fn sweep_routines(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Routines);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    pane_support::land(
+        &mut state,
+        Payload::Routines(pane_support::routines_fixture()),
+    );
+    state
+}
+
+/// The chat tab showing a message that is not ascii, the bytes a payload may always carry.
+fn sweep_chat(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Chat);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    pane_support::land(&mut state, Payload::Chat(pane_support::chat_fixture()));
+    state.chat.rows.messages[0].text = "caf\u{e9} \u{1f680}".to_string();
+    state
+}
+
+/// The same transcript with a draft of the same bytes in the composer.
+fn sweep_chat_typing(cols: u16, rows: u16) -> State {
+    let mut state = sweep_chat(cols, rows);
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "caf\u{e9} \u{1f680}".to_string();
+    state
+}
+
+/// The activity tab with the command menu open over its rows.
+fn sweep_palette(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    pane_support::land(
+        &mut state,
+        Payload::Activity(pane_support::activity_fixture()),
+    );
+    state.palette = Some(Palette::default());
+    state
+}
+
+/// The inbox tab with the approval prompt open on its first item.
+fn sweep_prompt(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Inbox);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    let item = pane_support::inbox_fixture()
+        .into_iter()
+        .next()
+        .expect("the inbox fixture holds an item");
+    state.overlay = Some(Overlay {
+        item_id: item.id.clone(),
+        options: item.options.clone(),
+        item,
+        phase: Phase::Idle,
+        buffer: String::new(),
+        caret: 0,
+        rerun: None,
+    });
+    state
+}
+
+/// The activity tab with its status read failed, so the header row carries the flag.
+fn failed_status(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Activity);
+    pane_support::fail(&mut state, Surface::Status);
+    state
+}
+
+/// The chat state the composer draws: a chosen bot, its transcript and a typed line.
+fn composer_state(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Chat);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    pane_support::land(&mut state, Payload::Chat(pane_support::chat_fixture()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "zq7".to_string();
+    state
+}
+
+/// The chat tab before any typing, on a body of one row the composer fills alone.
+fn one_row_chat(cols: u16, rows: u16) -> State {
+    let mut state = pane_support::base(cols, rows, Tab::Chat);
+    pane_support::land(&mut state, Payload::Inbox(pane_support::inbox_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    pane_support::land(&mut state, Payload::Chat(pane_support::chat_fixture()));
+    state
+}
+
+/// The same one-row body after the conversation read failed, so the composer row names an age.
+fn one_row_chat_stale(cols: u16, rows: u16) -> State {
+    let mut state = one_row_chat(cols, rows);
+    pane_support::land_stale(&mut state, Payload::Chat(pane_support::chat_fixture()));
+    state
+}
+
+// The chat tests build their states inline as well. The helpers and builders below copy those
+// lines, so each frame records the state the test asserts over, including the key presses the test
+// reduces through `update` to reach it.
+
+/// A status payload listing one bot row per id, in the order given.
+fn status_listing(bots: &[&str]) -> StatusPayload {
+    StatusPayload {
+        rows: bots
+            .iter()
+            .map(|bot_id| StatusRow {
+                kind: "bot".to_string(),
+                bot_id: (*bot_id).to_string(),
+                ..StatusRow::default()
+            })
+            .collect(),
+        ..StatusPayload::default()
+    }
+}
+
+/// A state on the chat tab with no bot chosen, so the picker opens on the first listed bot.
+fn chat_three_bots(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        size: Size { cols, rows },
+        now: chat_support::now(),
+        active_tab: Tab::Chat,
+        ..State::default()
+    };
+    chat_support::land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(status_listing(&["alpha", "charlie", "delta"])),
+    );
+    state
+}
+
+/// The chat tab with the transcript fixture landed and an empty draft being typed.
+fn chat_empty_draft(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = String::new();
+    state
+}
+
+/// The same empty draft after one typed character, which takes the hint away.
+fn chat_one_character(cols: u16, rows: u16) -> State {
+    let mut state = chat_empty_draft(cols, rows);
+    update(&mut state, Msg::Key(Key::Char('x')));
+    state
+}
+
+/// The same transcript with an empty draft and a send in flight, so the hint stays away.
+fn chat_sending_empty_draft(cols: u16, rows: u16) -> State {
+    let mut state = chat_empty_draft(cols, rows);
+    state.chat_view.sending = Some(ChatSending {
+        bot: chat_support::hello(),
+        text: "is the release ready?".to_string(),
+        removed: 0,
+        started_at: chat_support::now(),
+    });
+    state
+}
+
+/// The chat tab on a twelve-bot index with the picker open on its last bot.
+fn chat_twelve_bot_picker(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        size: Size { cols, rows },
+        now: chat_support::now(),
+        active_tab: Tab::Chat,
+        ..State::default()
+    };
+    let bots: Vec<String> = (1..=12).map(|n| format!("bot{n:02}")).collect();
+    let listed: Vec<&str> = bots.iter().map(String::as_str).collect();
+    chat_support::land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(status_listing(&listed)),
+    );
+    update(&mut state, Msg::Key(Key::Char('b')));
+    for _ in 0..11 {
+        update(&mut state, Msg::Key(Key::Down));
+    }
+    state
+}
+
+/// The transcript fixture with zq7 in the composer, so the caret sits after it.
+fn chat_typing_zq7(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "zq7".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+    state
+}
+
+/// The transcript fixture with hi in the composer, which is where the cursor test starts.
+fn chat_typing_hi(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = "hi".to_string();
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+    state
+}
+
+/// The same draft after Esc, which leaves typing and keeps the line.
+fn chat_typing_left(cols: u16, rows: u16) -> State {
+    let mut state = chat_typing_hi(cols, rows);
+    update(&mut state, Msg::Key(Key::Esc));
+    state
+}
+
+/// The same draft being typed under an open palette, where the cursor is hidden.
+fn chat_typing_under_palette(cols: u16, rows: u16) -> State {
+    let mut state = chat_typing_left(cols, rows);
+    state.chat_view.mode = ChatMode::Typing;
+    state.palette = Some(Palette::default());
+    state
+}
+
+/// The same draft being typed on the activity tab, where the chat composer is not drawn.
+fn chat_typing_on_another_tab(cols: u16, rows: u16) -> State {
+    let mut state = chat_typing_left(cols, rows);
+    state.chat_view.mode = ChatMode::Typing;
+    state.active_tab = Tab::Activity;
+    state
+}
+
+/// A chat tab state whose status lists the bots digest and hello, with no bot chosen.
+fn two_bot_state(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        size: Size { cols, rows },
+        now: chat_support::now(),
+        active_tab: Tab::Chat,
+        ..State::default()
+    };
+    chat_support::land(
+        &mut state,
+        Surface::Status,
+        Payload::Status(status_listing(&["digest", "hello"])),
+    );
+    state
+}
+
+/// One conversation of the last list read, with its name and the time it was last written to.
+fn conversation(name: &str, at: &str) -> ConversationSummary {
+    ConversationSummary {
+        conversation_id: name.to_string(),
+        last_message_at: at.to_string(),
+    }
+}
+
+/// Lands one bot's conversation list as that bot's newest good read, as the worker's reply does.
+fn land_conversations(state: &mut State, bot: &BotId, conversations: Vec<ConversationSummary>) {
+    update(
+        state,
+        Msg::ConversationsListed {
+            bot: bot.clone(),
+            outcome: Ok(Read {
+                payload: Payload::Conversations(conversations),
+                warning: None,
+            }),
+        },
+    );
+}
+
+/// The chat tab on the two-bot index with the picker open under the hello bot's conversations.
+fn chat_picker_conversations(cols: u16, rows: u16) -> State {
+    let mut state = two_bot_state(cols, rows);
+    state.chat_view.bot = Some(chat_support::hello());
+    update(&mut state, Msg::Key(Key::Char('b')));
+    land_conversations(
+        &mut state,
+        &chat_support::hello(),
+        vec![
+            conversation("standup", "2026-11-25T21:10:00.000Z"),
+            conversation("hello", "2026-11-25T21:04:00.000Z"),
+        ],
+    );
+    state
+}
+
+/// The same picker over an empty conversation list, where the bot rows draw alone.
+fn chat_picker_empty_list(cols: u16, rows: u16) -> State {
+    let mut state = two_bot_state(cols, rows);
+    state.chat_view.bot = Some(chat_support::hello());
+    update(&mut state, Msg::Key(Key::Char('b')));
+    land_conversations(&mut state, &chat_support::hello(), Vec::new());
+    state
+}
+
+/// The picker on the hello bot's own row after Up left the conversation row above it.
+fn chat_picker_on_bot_row(cols: u16, rows: u16) -> State {
+    let mut state = two_bot_state(cols, rows);
+    state.chat_view.bot = Some(chat_support::hello());
+    state.chat_view.conversation = Some("standup".to_string());
+    land_conversations(
+        &mut state,
+        &chat_support::hello(),
+        vec![conversation("standup", "2026-11-25T21:10:00.000Z")],
+    );
+    update(&mut state, Msg::Key(Key::Char('b')));
+    update(&mut state, Msg::Key(Key::Up));
+    state
+}
+
+/// A state at one size on the chat tab with the transcript fixture landed.
+fn chat_state(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land_chat(&mut state, "chat-transcript.json");
+    state
+}
+
+/// The transcript fixture with this line typed at the composer, so the caret ends past it.
+fn typing_state(cols: u16, rows: u16, text: &str) -> State {
+    let mut state = chat_state(cols, rows);
+    state.chat_view.mode = ChatMode::Typing;
+    for c in text.chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    state
+}
+
+/// The transcript fixture after a short line was sent and three ticks counted under it.
+fn chat_after_a_send(cols: u16, rows: u16) -> State {
+    let mut state = chat_state(cols, rows);
+    let started = state.now;
+    state.chat_view.mode = ChatMode::Typing;
+    for c in "ping".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    update(&mut state, Msg::Key(Key::Enter));
+    for step in 1..=3 {
+        update(
+            &mut state,
+            Msg::Tick {
+                now: started + step * 1_000,
+            },
+        );
+    }
+    state
+}
+
+/// A transcript of ten messages, alternating human and bot, each with its own short text.
+fn ten_messages() -> Transcript {
+    let messages = (1..=10)
+        .map(|index| Message {
+            id: format!("m{index}"),
+            bot_id: chat_support::HELLO.to_string(),
+            role: if index % 2 == 1 {
+                Role::Human
+            } else {
+                Role::Bot
+            },
+            text: format!("msg-{index:02}"),
+            at: chat_support::NOW.to_string(),
+            run_id: None,
+            by: if index % 2 == 1 {
+                "ada".to_string()
+            } else {
+                "bot".to_string()
+            },
+        })
+        .collect();
+    Transcript {
+        version: 1,
+        conversation_id: chat_support::HELLO.to_string(),
+        messages,
+    }
+}
+
+/// A conversation of the given messages, in file order, so a test reads the history it sets.
+fn transcript_of(messages: &[(Role, &str)]) -> Transcript {
+    Transcript {
+        version: 1,
+        conversation_id: chat_support::HELLO.to_string(),
+        messages: messages
+            .iter()
+            .enumerate()
+            .map(|(index, (role, text))| Message {
+                id: format!("m{index}"),
+                bot_id: chat_support::HELLO.to_string(),
+                role: role.clone(),
+                text: (*text).to_string(),
+                at: chat_support::NOW.to_string(),
+                run_id: None,
+                by: if *role == Role::Human {
+                    "ada".to_string()
+                } else {
+                    "bot".to_string()
+                },
+            })
+            .collect(),
+    }
+}
+
+/// The chat tab with ten numbered messages landed, alternating human and bot.
+fn ten_message_chat(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
+    state
+}
+
+/// The chat tab with the three-message conversation a fresh history is filled from.
+fn three_line_chat(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "first line"),
+            (Role::Bot, "reply"),
+            (Role::Human, "second line"),
+        ])),
+    );
+    state
+}
+
+/// The same conversation after a fourth human line landed.
+fn four_line_chat(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "first line"),
+            (Role::Bot, "reply"),
+            (Role::Human, "second line"),
+            (Role::Human, "third line"),
+        ])),
+    );
+    state
+}
+
+/// A four-message conversation that fits its window whole, so no row counts what is above it.
+fn fitting_chat(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "first line"),
+            (Role::Bot, "reply"),
+            (Role::Human, "second line"),
+            (Role::Bot, "second reply"),
+        ])),
+    );
+    state
+}
+
+/// A draft of exactly `len` characters: `first`, numbered words and `last`, one space between.
+fn draft_of(len: usize, first: &str, last: &str) -> String {
+    let mut words: Vec<String> = vec![first.to_string()];
+    let mut index = 0;
+    loop {
+        let mut candidate = words.clone();
+        candidate.push(format!("w{index:04}"));
+        candidate.push(last.to_string());
+        let width: usize = candidate.iter().map(String::len).sum::<usize>() + candidate.len() - 1;
+        if width > len {
+            break;
+        }
+        words.push(format!("w{index:04}"));
+        index += 1;
+        if width == len {
+            break;
+        }
+    }
+    words.push(last.to_string());
+    let mut draft = words.join(" ");
+    if draft.len() < len {
+        // The numbered words leave a remainder, so the last of them grows to the exact length.
+        let grow = len - draft.len();
+        let at = words.len().saturating_sub(2);
+        words[at].push_str(&"z".repeat(grow));
+        draft = words.join(" ");
+    }
+    assert_eq!(draft.len(), len, "{draft:?}");
+    draft
+}
+
+/// The alternate human and bot messages the window sweep builds, numbered from one.
+fn numbered_messages(count: usize) -> Vec<(Role, String)> {
+    (1..=count)
+        .map(|index| {
+            let role = if index % 2 == 1 {
+                Role::Human
+            } else {
+                Role::Bot
+            };
+            (role, format!("msg-{index:02}"))
+        })
+        .collect()
+}
+
+/// The chat tab with this many numbered messages landed.
+fn numbered_chat(cols: u16, rows: u16, count: usize) -> State {
+    let messages = numbered_messages(count);
+    let pairs: Vec<(Role, &str)> = messages
+        .iter()
+        .map(|(role, text)| (role.clone(), text.as_str()))
+        .collect();
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&pairs)),
+    );
+    state
+}
+
+/// The chat tab with three messages, the middle one long enough to wrap over the window.
+fn long_message_chat(cols: u16, rows: u16) -> State {
+    let long = draft_of(200, "alphaword", "omegaword");
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "msg-01"),
+            (Role::Bot, long.as_str()),
+            (Role::Human, "msg-03"),
+        ])),
+    );
+    state
+}
+
+// The shell render tests and the view's own unit tests build their states inline as well. The
+// helpers and builders below copy those lines, so each frame records the state its test asserts
+// over. A test that draws one part alone is recorded here as the whole frame of that state, which
+// is how the tab bar and the banner row land in a file the shell draws.
+
+/// The instant a test names, parsed so a bad literal fails loudly.
+fn at(text: &str) -> i64 {
+    parse_utc(text).expect("the instant parses")
+}
+
+/// A status payload with this many bot rows and one needs-you row.
+fn bots(n: usize) -> StatusPayload {
+    let mut rows: Vec<StatusRow> = (0..n)
+        .map(|_| StatusRow {
+            kind: "bot".to_string(),
+            ..StatusRow::default()
+        })
+        .collect();
+    rows.push(StatusRow {
+        kind: "needs-you".to_string(),
+        ..StatusRow::default()
+    });
+    StatusPayload {
+        updated_at: Some("2026-11-25T21:13:52.000Z".to_string()),
+        stale: false,
+        rows,
+        ..StatusPayload::default()
+    }
+}
+
+/// A state that has seen one resize, with a status read that landed twelve seconds ago.
+fn shell(cols: u16, rows: u16) -> State {
+    let now = at("2026-11-25T21:14:04.000Z");
+    State {
+        size: Size { cols, rows },
+        now,
+        active_tab: Tab::Activity,
+        status: Remote {
+            rows: bots(4),
+            last_ok_at: Some(now),
+            ..Remote::default()
+        },
+        inbox: Remote {
+            last_ok_at: Some(now),
+            ..Remote::default()
+        },
+        ..State::default()
+    }
+}
+
+/// The shell on the Chat tab with no bot chosen, so the pane draws its own empty form.
+fn shell_on_chat(cols: u16, rows: u16) -> State {
+    State {
+        active_tab: Tab::Chat,
+        ..shell(cols, rows)
+    }
+}
+
+/// The shell on the Inbox tab, where the open key and the list keys are bound.
+fn shell_on_inbox(cols: u16, rows: u16) -> State {
+    State {
+        active_tab: Tab::Inbox,
+        ..shell(cols, rows)
+    }
+}
+
+/// The Chat tab with the `hello` bot chosen, which both footer lines name.
+fn chat_with_bot(cols: u16, rows: u16) -> State {
+    let mut state = shell_on_chat(cols, rows);
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state
+}
+
+/// The same tab in typing mode, where the footer trades the tab keys for the draft keys.
+fn chat_typing(cols: u16, rows: u16) -> State {
+    let mut state = chat_with_bot(cols, rows);
+    state.chat_view.mode = ChatMode::Typing;
+    state
+}
+
+/// The same tab with the picker open, where the footer holds the three picker keys alone.
+fn chat_picking(cols: u16, rows: u16) -> State {
+    let mut state = chat_with_bot(cols, rows);
+    state.chat_view.mode = ChatMode::Picking;
+    state
+}
+
+/// The same tab with a line in flight, where the footer drops the send key until the send lands.
+fn chat_sending(cols: u16, rows: u16) -> State {
+    let mut state = chat_typing(cols, rows);
+    state.chat_view.sending = Some(ChatSending {
+        bot: BotId("hello".to_string()),
+        text: "hi".to_string(),
+        removed: 0,
+        started_at: state.now,
+    });
+    state
+}
+
+/// The shell with the approval prompt open on an item whose choices and phase the caller names.
+fn prompt_state(cols: u16, rows: u16, options: Vec<String>, phase: Phase) -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(cols, rows)
+    };
+    state.overlay = Some(Overlay {
+        item_id: ItemId("x".to_string()),
+        options,
+        item: InboxItem::default(),
+        phase,
+        buffer: String::new(),
+        caret: 0,
+        rerun: None,
+    });
+    state
+}
+
+/// The shell at a size below the floor, where the resize line is the only row the frame draws.
+fn below_the_floor(cols: u16, rows: u16) -> State {
+    let mut state = shell(80, 24);
+    state.size = Size { cols, rows };
+    state
+}
+
+/// The shell with three bots landed, so the header counts the bot rows and not the needs-you row.
+fn header_three_bots(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.status.rows = bots(3);
+    state
+}
+
+/// The shell with three bots behind a stale index, so the header draws the age twice.
+fn header_stale_index(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.status.rows = bots(3);
+    state.status.rows.stale = true;
+    state.now = at("2026-11-25T21:15:52.000Z");
+    state
+}
+
+/// The shell with one listener up and three down, so the header names each channel that is down.
+fn header_listener_down(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.status.rows.listeners = vec![
+        ListenerRow {
+            identity: "skilled-scratch/hello".to_string(),
+            channel: "telegram".to_string(),
+            state: "up".to_string(),
+            since: Some("2026-11-25T08:00:00.000Z".to_string()),
+        },
+        ListenerRow {
+            identity: "skilled-scratch/hello".to_string(),
+            channel: "slack".to_string(),
+            state: "down".to_string(),
+            since: None,
+        },
+        ListenerRow {
+            identity: "skilled-scratch/hello".to_string(),
+            channel: "signal".to_string(),
+            state: "down".to_string(),
+            since: None,
+        },
+        ListenerRow {
+            identity: "skilled-scratch/other".to_string(),
+            channel: "telegram".to_string(),
+            state: "down".to_string(),
+            since: None,
+        },
+    ];
+    state
+}
+
+/// The shell with a stale index over one down listener, where the stale label wins the row.
+fn header_stale_over_a_listener(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.status.rows.listeners = vec![ListenerRow {
+        identity: "skilled-scratch/hello".to_string(),
+        channel: "slack".to_string(),
+        state: "down".to_string(),
+        since: None,
+    }];
+    state.status.rows.stale = true;
+    state.now = at("2026-11-25T21:15:52.000Z");
+    state
+}
+
+/// The shell with a landed count behind a failed status read, so the row keeps the count and flags
+/// the failure beside it.
+fn header_failed_status(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.status = Remote {
+        generation: 1,
+        ..Remote::default()
+    };
+    on_fetched(
+        &mut state,
+        Surface::Status,
+        1,
+        Ok(Read {
+            payload: Payload::Status(bots(3)),
+            warning: None,
+        }),
+    );
+    state.status.generation = 2;
+    on_fetched(
+        &mut state,
+        Surface::Status,
+        2,
+        Err(ReadError {
+            kind: FailKind::Exit(1),
+            line: "bots: index locked".to_string(),
+        }),
+    );
+    state
+}
+
+/// The shell with a two-line failure recorded, so the status row has to keep the first line alone.
+fn status_row_first_line(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.last_error = Some(StatusLine {
+        source: Source::Read(Surface::Inbox),
+        text: "bots: index locked\nsecond line".to_string(),
+    });
+    state
+}
+
+/// The shell with a failure carrying an escape sequence, which the status row has to replace.
+fn status_row_controls(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.last_error = Some(StatusLine {
+        source: Source::Read(Surface::Inbox),
+        text: "bots: bad\u{1b}[2Jvalue".to_string(),
+    });
+    state
+}
+
+/// The shell with two working rows behind a read thirty-eight seconds old, so the status row
+/// counts them and names the age of the read it came from.
+fn status_row_working(cols: u16, rows: u16) -> State {
+    let read_at = at("2026-11-25T21:14:04.000Z");
+    let mut state = shell(cols, rows);
+    state.now = read_at + 38_000;
+    state.activity = Remote {
+        rows: vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows: vec![
+                ActivityRow {
+                    bot_id: "hello".to_string(),
+                    state: RunState::Working,
+                    ..ActivityRow::default()
+                },
+                ActivityRow {
+                    bot_id: "digest".to_string(),
+                    state: RunState::Working,
+                    ..ActivityRow::default()
+                },
+                ActivityRow {
+                    bot_id: "archive".to_string(),
+                    state: RunState::Done,
+                    ..ActivityRow::default()
+                },
+            ],
+        }],
+        last_ok_at: Some(read_at),
+        ..Remote::default()
+    };
+    state
+}
+
+/// The same working count under a failed activity read, where the failure line takes the row.
+fn status_row_failure_over_working(cols: u16, rows: u16) -> State {
+    let mut state = status_row_working(cols, rows);
+    state.last_error = Some(StatusLine {
+        source: Source::Read(Surface::Activity),
+        text: "bots: activity failed".to_string(),
+    });
+    state
+}
+
+/// One inbox item in the given state, for the banner's count.
+fn banner_item(id: &str, state: ItemState) -> InboxItem {
+    InboxItem {
+        id: ItemId(id.to_string()),
+        state,
+        ..InboxItem::default()
+    }
+}
+
+/// A state whose inbox read landed these items at the epoch, which is the banner test's fixture.
+fn banner_state(cols: u16, rows: u16, items: Vec<InboxItem>) -> State {
+    State {
+        size: Size { cols, rows },
+        inbox: Remote {
+            rows: items,
+            last_ok_at: Some(0),
+            ..Remote::default()
+        },
+        ..State::default()
+    }
+}
+
+/// One open item, so the banner counts one pending approval.
+fn banner_one_open(cols: u16, rows: u16) -> State {
+    banner_state(cols, rows, vec![banner_item("a", ItemState::Open)])
+}
+
+/// Two open items beside an expired one the count leaves out.
+fn banner_two_open(cols: u16, rows: u16) -> State {
+    banner_state(
+        cols,
+        rows,
+        vec![
+            banner_item("a", ItemState::Open),
+            banner_item("b", ItemState::Open),
+            banner_item("c", ItemState::Expired),
+        ],
+    )
+}
+
+/// The two open items with the first marked answered, so the count drops back to one.
+fn banner_answered(cols: u16, rows: u16) -> State {
+    State {
+        answered: vec![AnsweredRow {
+            id: ItemId("a".to_string()),
+            outcome: Outcome::Approved,
+            inbox_generation: 0,
+        }],
+        ..banner_two_open(cols, rows)
+    }
+}
+
+/// A state that has seen one resize and landed no read, so every band draws its empty form.
+fn sized(cols: u16, rows: u16) -> State {
+    State {
+        size: Size { cols, rows },
+        ..State::default()
+    }
+}
+
+/// The same empty state on the given tab, so the tab bar's one mark is what the tab adds.
+fn tab_state(cols: u16, rows: u16, tab: Tab) -> State {
+    State {
+        active_tab: tab,
+        ..sized(cols, rows)
+    }
+}
+
+/// The state the theme test draws: a stale two-bot index and one failed status line, so every band
+/// the shell owns is drawn and mono has something to strip.
+fn stale_index_state(cols: u16, rows: u16) -> State {
+    State {
+        size: Size { cols, rows },
+        active_tab: Tab::Activity,
+        status: Remote {
+            rows: StatusPayload {
+                updated_at: Some("2026-11-25T21:13:52.000Z".to_string()),
+                stale: true,
+                rows: vec![
+                    StatusRow {
+                        kind: "bot".to_string(),
+                        ..StatusRow::default()
+                    },
+                    StatusRow {
+                        kind: "bot".to_string(),
+                        ..StatusRow::default()
+                    },
+                ],
+                ..StatusPayload::default()
+            },
+            ..Remote::default()
+        },
+        now: at("2026-11-25T21:15:52.000Z"),
+        last_error: Some(StatusLine {
+            source: Source::Read(Surface::Status),
+            text: "bots: index locked".to_string(),
+        }),
+        ..State::default()
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 7. LIST STATE ENTRIES
+// ───────────────────────────────────────────────────────────────────
+
+/// One named state entry, recorded at every shot its list names.
+fn state_entry(
+    name: &str,
+    shots: &[(u16, u16, Mode)],
+    build: impl Fn(u16, u16) -> State + 'static,
+) -> Entry {
+    Entry {
+        name: name.to_string(),
+        build: Box::new(build),
+        shots: shots.to_vec(),
+    }
+}
+
+/// The list states the pane tests build inline, appended after the mockup frames in test order.
+fn state_entries() -> Vec<Entry> {
+    vec![
+        state_entry(
+            "activity: an empty group left out",
+            WIDE,
+            activity_with_empty_group,
+        ),
+        state_entry(
+            "activity: the mark one row down",
+            WIDE,
+            activity_marked_down,
+        ),
+        state_entry("activity: two hundred groups", WIDE, activity_many_groups),
+        state_entry("activity: two thousand rows", WIDE, activity_one_group),
+        state_entry(
+            "chat: the transcript's first message",
+            &[(80, 24, Mode::Color), (120, 40, Mode::Color)],
+            chat_transcript,
+        ),
+        state_entry(
+            "clip: a 37-cell question",
+            &[(80, 24, Mode::Color), (80, 24, Mode::Ascii)],
+            |cols, rows| clip_state(cols, rows, &clip_question(37)),
+        ),
+        state_entry("clip: a 36-cell question", NARROW, |cols, rows| {
+            clip_state(cols, rows, &clip_question(36))
+        }),
+        state_entry(
+            "filter: activity keeps the matching bot",
+            NARROW,
+            |cols, rows| filtered_activity(cols, rows, &["filter pb-"]),
+        ),
+        state_entry(
+            "filter: the bare command clears it",
+            NARROW,
+            |cols, rows| filtered_activity(cols, rows, &["filter pb-", "filter"]),
+        ),
+        state_entry("filter: nothing matches zzz", NARROW, |cols, rows| {
+            filtered_activity(cols, rows, &["filter zzz"])
+        }),
+        state_entry(
+            "first run: activity",
+            &[(80, 24, Mode::Color), (80, 24, Mode::Ascii)],
+            |cols, rows| first_run_state(cols, rows, Tab::Activity),
+        ),
+        state_entry("first run: inbox", NARROW, |cols, rows| {
+            first_run_state(cols, rows, Tab::Inbox)
+        }),
+        state_entry("first run: routines", NARROW, |cols, rows| {
+            first_run_state(cols, rows, Tab::Routines)
+        }),
+        state_entry(
+            "first run: a repository with a bot",
+            NARROW,
+            repository_with_a_bot,
+        ),
+        state_entry("first run: the index line says built", NARROW, index_built),
+        state_entry("first run: no status read yet", NARROW, no_status_read),
+        state_entry(
+            "inbox: the expired row selected",
+            WIDE,
+            inbox_expired_selected,
+        ),
+        state_entry("inbox: the answered row", WIDE, inbox_answered),
+        state_entry("inbox: an unknown state word", WIDE, inbox_unknown_state),
+        state_entry(
+            "markers: eight run states",
+            &[(80, 40, Mode::Ascii)],
+            |cols, rows| {
+                marked_activity(
+                    cols,
+                    rows,
+                    &[
+                        "working",
+                        "done",
+                        "failed",
+                        "needs_you",
+                        "stopped",
+                        "scheduled",
+                        "recurring",
+                        "some-new-state",
+                    ],
+                )
+            },
+        ),
+        state_entry(
+            "markers: scheduled, recurring and an empty state",
+            NARROW,
+            |cols, rows| {
+                marked_activity(
+                    cols,
+                    rows,
+                    &["scheduled", "recurring", "some-new-state", ""],
+                )
+            },
+        ),
+        state_entry(
+            "reorder: the marked run follows its group",
+            NARROW,
+            activity_reordered,
+        ),
+        state_entry(
+            "routines: the first fixture routine",
+            NARROW,
+            |cols, rows| routines_state(cols, rows, first_routine()),
+        ),
+        state_entry(
+            "routines: a cron expression and no until",
+            NARROW,
+            |cols, rows| routines_state(cols, rows, vec![expression_routine()]),
+        ),
+        state_entry("routines: a routine with no start", NARROW, |cols, rows| {
+            routines_state(cols, rows, vec![startless_routine()])
+        }),
+        state_entry(
+            "sanitize: control characters in activity",
+            WIDE,
+            activity_with_controls,
+        ),
+        state_entry(
+            "sanitize: control characters in the inbox",
+            WIDE,
+            inbox_with_controls,
+        ),
+        state_entry(
+            "stale: activity keeps its rows",
+            NARROW,
+            activity_gone_stale,
+        ),
+        state_entry("stale: the inbox keeps its items", NARROW, inbox_gone_stale),
+        state_entry("wide: an item with a grant", WIDE, inbox_granted),
+        state_entry("wide: an item with no grant", WIDE, inbox_ungranted),
+        state_entry("sweep: activity", SWEPT, sweep_activity),
+        state_entry("sweep: inbox", SWEPT, sweep_inbox),
+        state_entry("sweep: routines", SWEPT, sweep_routines),
+        state_entry("sweep: chat with a non-ascii message", SWEPT, sweep_chat),
+        state_entry(
+            "sweep: chat typing a non-ascii draft",
+            SWEPT,
+            sweep_chat_typing,
+        ),
+        state_entry("sweep: the palette over activity", SWEPT, sweep_palette),
+        state_entry("sweep: the approval prompt", SWEPT, sweep_prompt),
+        state_entry(
+            "sweep: a frame one column under the floor",
+            &[(23, 8, Mode::Ascii)],
+            |cols, rows| pane_support::base(cols, rows, Tab::Activity),
+        ),
+        state_entry("sizes: the activity tab", FIVE, |cols, rows| {
+            pane_support::base(cols, rows, Tab::Activity)
+        }),
+        state_entry("sizes: the inbox tab", FIVE, |cols, rows| {
+            pane_support::base(cols, rows, Tab::Inbox)
+        }),
+        state_entry("sizes: the routines tab", FIVE, |cols, rows| {
+            pane_support::base(cols, rows, Tab::Routines)
+        }),
+        state_entry("sizes: the chat tab", FIVE, |cols, rows| {
+            pane_support::base(cols, rows, Tab::Chat)
+        }),
+        state_entry("sizes: a failed status read", FIVE, failed_status),
+        state_entry("sizes: the chat composer", FIVE, composer_state),
+        state_entry(
+            "composer: the rules at the six-row threshold",
+            COMPOSER,
+            composer_state,
+        ),
+        state_entry(
+            "one row body: the pane title gives way",
+            &[(24, 8, Mode::Color)],
+            one_row_chat,
+        ),
+        state_entry(
+            "one row body: a stale chat keeps its age",
+            &[(80, 8, Mode::Color)],
+            one_row_chat_stale,
+        ),
+        state_entry(
+            "routines: next fire and last run",
+            &[(120, 40, Mode::Color), (80, 24, Mode::Color)],
+            |cols, rows| routines_state(cols, rows, pane_support::routines_fixture()),
+        ),
+        state_entry(
+            "routines: an event start with no next fire",
+            &[(80, 24, Mode::Color), (120, 40, Mode::Color)],
+            |cols, rows| routines_state(cols, rows, vec![event_routine()]),
+        ),
+        // The shell, the header, the footer, the banner, the status row and the too-small screen, as
+        // the shell render tests and the view's own unit tests build them. One state the tests build
+        // twice in different files lands once here, because a frame pinned twice proves nothing.
+        state_entry("keys: the shell on activity", NARROW, shell),
+        state_entry("keys: the shell on inbox", NARROW, shell_on_inbox),
+        state_entry(
+            "keys: the shell on chat",
+            &[(80, 24, Mode::Color), (120, 40, Mode::Color)],
+            shell_on_chat,
+        ),
+        state_entry("keys: the chat tab with a bot", NARROW, chat_with_bot),
+        state_entry("keys: the chat footer in typing", NARROW, chat_typing),
+        state_entry("keys: the chat footer in picking", NARROW, chat_picking),
+        state_entry(
+            "keys: the chat footer with a send in flight",
+            NARROW,
+            chat_sending,
+        ),
+        state_entry("keys: the prompt with no choice", NARROW, |cols, rows| {
+            prompt_state(cols, rows, Vec::new(), Phase::Idle)
+        }),
+        state_entry("keys: the prompt with choices", NARROW, |cols, rows| {
+            prompt_state(
+                cols,
+                rows,
+                vec!["a".to_string(), "b".to_string()],
+                Phase::Idle,
+            )
+        }),
+        state_entry("keys: the prompt typing an answer", NARROW, |cols, rows| {
+            prompt_state(cols, rows, Vec::new(), Phase::Typing)
+        }),
+        state_entry(
+            "keys: the prompt typing over choices",
+            NARROW,
+            |cols, rows| {
+                prompt_state(
+                    cols,
+                    rows,
+                    vec!["a".to_string(), "b".to_string()],
+                    Phase::Typing,
+                )
+            },
+        ),
+        state_entry("keys: header bot count", NARROW, header_three_bots),
+        state_entry("keys: header stale age", NARROW, header_stale_index),
+        state_entry("keys: header listener down", NARROW, header_listener_down),
+        state_entry(
+            "keys: header stale over a listener down",
+            NARROW,
+            header_stale_over_a_listener,
+        ),
+        state_entry(
+            "keys: header on a failed status read",
+            NARROW,
+            header_failed_status,
+        ),
+        state_entry("keys: status row first line", NARROW, status_row_first_line),
+        state_entry(
+            "keys: status row control characters",
+            NARROW,
+            status_row_controls,
+        ),
+        state_entry("keys: status row working count", NARROW, status_row_working),
+        state_entry(
+            "keys: status row failure over the working count",
+            NARROW,
+            status_row_failure_over_working,
+        ),
+        state_entry(
+            "keys: every size from 1x1 to 40x10",
+            &small_sizes(),
+            below_the_floor,
+        ),
+        state_entry("banner: one pending approval", NARROW, banner_one_open),
+        state_entry("banner: two pending approvals", NARROW, banner_two_open),
+        state_entry(
+            "banner: the answered item left out",
+            NARROW,
+            banner_answered,
+        ),
+        state_entry("tabs: the mark on inbox", NARROW, |cols, rows| {
+            tab_state(cols, rows, Tab::Inbox)
+        }),
+        state_entry("tabs: the mark on routines", NARROW, |cols, rows| {
+            tab_state(cols, rows, Tab::Routines)
+        }),
+        state_entry("tabs: the mark on chat", NARROW, |cols, rows| {
+            tab_state(cols, rows, Tab::Chat)
+        }),
+        state_entry("bands: every size with no read landed", BANDS, sized),
+        state_entry(
+            "theme: the mono frame draws the same symbols",
+            SYSTEM_AND_MONO,
+            stale_index_state,
+        ),
+        state_entry("app: no resize draws an empty frame", NARROW, |_, _| {
+            State::default()
+        }),
+    ]
+}
+
+/// The chat states the chat tests build inline, appended after the mockup frames in test order.
+fn chat_state_entries() -> Vec<Entry> {
+    vec![
+        state_entry(
+            "chat: three bots and no bot chosen",
+            NARROW,
+            chat_three_bots,
+        ),
+        state_entry("chat: the empty draft hint", NARROW, chat_empty_draft),
+        state_entry(
+            "chat: the draft after one character",
+            NARROW,
+            chat_one_character,
+        ),
+        state_entry(
+            "chat: a send in flight with no draft",
+            NARROW,
+            chat_sending_empty_draft,
+        ),
+        state_entry(
+            "chat: the picker on twelve bots",
+            PICKER_SIZES,
+            chat_twelve_bot_picker,
+        ),
+        state_entry("chat: typing zq7", NARROW, chat_typing_zq7),
+        state_entry("chat: typing hi", NARROW, chat_typing_hi),
+        state_entry("chat: typing left with hi kept", NARROW, chat_typing_left),
+        state_entry(
+            "chat: typing under the palette",
+            NARROW,
+            chat_typing_under_palette,
+        ),
+        state_entry(
+            "chat: typing on another tab",
+            NARROW,
+            chat_typing_on_another_tab,
+        ),
+        state_entry(
+            "chat: the picker lists conversations",
+            NARROW,
+            chat_picker_conversations,
+        ),
+        state_entry(
+            "chat: the picker over an empty list",
+            NARROW,
+            chat_picker_empty_list,
+        ),
+        state_entry(
+            "chat: the picker on the bot row",
+            NARROW,
+            chat_picker_on_bot_row,
+        ),
+        state_entry("chat: the transcript fixture", CHAT_HEIGHTS, chat_state),
+        state_entry("chat: typing an empty draft", NARROW, |cols, rows| {
+            typing_state(cols, rows, "")
+        }),
+        state_entry("chat: typing ac", NARROW, |cols, rows| {
+            typing_state(cols, rows, "ac")
+        }),
+        state_entry("chat: typing abc", NARROW, |cols, rows| {
+            typing_state(cols, rows, "abc")
+        }),
+        state_entry("chat: typing hello", NARROW, |cols, rows| {
+            typing_state(cols, rows, "hello")
+        }),
+        state_entry(
+            "chat: the working line three seconds in",
+            &[(80, 24, Mode::Ascii)],
+            chat_after_a_send,
+        ),
+        state_entry("chat: ten messages", NARROW, ten_message_chat),
+        state_entry("chat: a three line transcript", NARROW, three_line_chat),
+        state_entry(
+            "chat: a transcript with a fourth line",
+            NARROW,
+            four_line_chat,
+        ),
+        state_entry(
+            "chat: a four line transcript that fits",
+            NARROW,
+            fitting_chat,
+        ),
+        state_entry("chat: one numbered message", NARROW, |cols, rows| {
+            numbered_chat(cols, rows, 1)
+        }),
+        state_entry("chat: two numbered messages", NARROW, |cols, rows| {
+            numbered_chat(cols, rows, 2)
+        }),
+        state_entry("chat: three numbered messages", NARROW, |cols, rows| {
+            numbered_chat(cols, rows, 3)
+        }),
+        state_entry("chat: four numbered messages", NARROW, |cols, rows| {
+            numbered_chat(cols, rows, 4)
+        }),
+        state_entry("chat: five numbered messages", NARROW, |cols, rows| {
+            numbered_chat(cols, rows, 5)
+        }),
+        state_entry("chat: six numbered messages", NARROW, |cols, rows| {
+            numbered_chat(cols, rows, 6)
+        }),
+        state_entry(
+            "chat: a long message among three",
+            NARROW,
+            long_message_chat,
+        ),
+    ]
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 8. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 /// Every pane frame draws cell for cell as the golden file records it.
