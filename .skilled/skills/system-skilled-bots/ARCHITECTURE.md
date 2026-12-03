@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.70.0
+version: 1.0.71.0
 ---
 
 # Architecture: system-skilled-bots
@@ -677,7 +677,7 @@ The boundary is the CLI and nothing else. The crate reads no state file and impo
 - **One contract number.** Every `--json` payload carries `PAYLOAD_CONTRACT`, and the crate holds the same number as `CONTRACT`. `bots ui` refuses to start a binary that disagrees (`runtime/lib/contract.ts:15`, `.skilled/crates/bots-tui/src/lib.rs:43`).
 - **The bar still holds.** A child of the screen inherits the screen's environment unchanged, so a screen opened inside a bot run meets the CLI's refusal on every write (`.skilled/crates/bots-tui/src/cli.rs:279`).
 - **Four tabs.** Activity, Inbox, Routines and Chat (`.skilled/crates/bots-tui/src/state.rs:69`).
-- **One child per refresh.** A poll's fetches merge into one `Effect::FetchRefresh` in the reducer and run as one `Job::FetchRefresh` on the read worker, so a refresh that owes the inbox and a surface beside it costs one child. The chat tab keeps its own `chat --transcript` child beside it, a surface that is the only one due keeps its plain read, a failed call or a document that does not parse marks every surface it asked for and a failed part marks only its own (`.skilled/crates/bots-tui/src/state.rs:1035`, `.skilled/crates/bots-tui/src/cli.rs:503`).
+- **One child per refresh.** A poll's fetches merge into one `Effect::FetchRefresh` in the reducer and run as one `Job::FetchRefresh` on the read worker, so a refresh that owes the inbox and a surface beside it costs one child. The chat tab keeps its own `chat --transcript` child beside it, a surface that is the only one due keeps its plain read, a failed call or a document that does not parse marks every surface it asked for and a failed part marks only its own. A merged call that times out is the one exception: it marks the other surfaces timed out and reads the inbox once on its own, so a slow part never keeps needs-you items off the inbox (`.skilled/crates/bots-tui/src/state.rs:1035`, `.skilled/crates/bots-tui/src/cli.rs:503`, `.skilled/crates/bots-tui/src/cli.rs:540`).
 - **A quiet screen polls slower.** The screen polls every 5 seconds while something changes and every 10 once a poll found nothing new. A key, a paste, a landed answer, verb or chat send, a failed read or a read whose rows changed brings the 5-second poll back, and a key pulls the next poll to at most 5 seconds away (`.skilled/crates/bots-tui/src/state.rs:324`).
 
 The answer overlay draws one numbered list with a `❯` cursor, picks a row with Up, Down, Enter or the digits in both list shapes, ends every list with `Type an answer…` that `t` opens in both shapes, wraps its text to the panel width and pages with PgUp and PgDn, counting hidden lines as `↑n` and `↓n` (`.skilled/crates/bots-tui/src/state.rs:3012`, `.skilled/crates/bots-tui/src/view/overlay.rs:293`, `.skilled/crates/bots-tui/src/keys.rs:506`) `[built: trust-gates]`.
