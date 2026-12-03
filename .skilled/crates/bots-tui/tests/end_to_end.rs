@@ -10,9 +10,10 @@ mod support;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use ratatui::backend::{Backend, TestBackend};
+use ratatui::backend::{Backend, CrosstermBackend, TestBackend};
 use ratatui::buffer::Cell;
-use ratatui::Terminal;
+use ratatui::layout::Rect;
+use ratatui::{Terminal, TerminalOptions, Viewport};
 
 use bots_tui::app::App;
 use bots_tui::keys::Key;
@@ -363,4 +364,104 @@ fn pf_06_one_child_per_refresh() {
             .any(|line| line.starts_with("status --json")),
         "{logged:?}"
     );
+}
+
+/// Draws the loop's first frame into a sink, so a test can read every byte the frame wrote.
+fn draw_first_frame_into(bytes: &Arc<Mutex<Vec<u8>>>, name: &str, opts: Options) {
+    let fx = common::fixture::fixture(name, "ok");
+    // A fixed viewport names the area, so the backend is never asked how big its terminal is.
+    let mut terminal = Terminal::with_options(
+        CrosstermBackend::new(Sink(Arc::clone(bytes))),
+        TerminalOptions {
+            viewport: Viewport::Fixed(Rect::new(0, 0, 80, 24)),
+        },
+    )
+    .expect("the test terminal opens");
+
+    let mut app = App::new(&mut terminal, fx.program.clone(), opts);
+    app.state.local_offset = utc;
+    assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+    assert_eq!(
+        app.handle(Msg::Tick {
+            now: support::now()
+        }),
+        None
+    );
+    assert!(app.settle(Duration::from_secs(10)), "the first reads land");
+    app.draw();
+}
+
+/// Whether one SGR parameter names a colour rather than a weight or the terminal's own default.
+fn is_colour(parameter: &str) -> bool {
+    match parameter.parse::<u16>() {
+        // 39 and 49 clear a foreground and a background back to the terminal's default, so a mono
+        // frame sets them without asking for a colour. 38 and 48 open the extended forms, whose
+        // own arguments follow, so the opening number is what marks those as colour.
+        Ok(value) => matches!(value, 30..=38 | 40..=48 | 90..=97 | 100..=107),
+        Err(_) => false,
+    }
+}
+
+/// Every colour sequence a byte stream holds.
+///
+/// A sequence is a colour only when its final byte is `m`, so every other escape is stepped over
+/// whole rather than read as parameters up to the next `m`.
+fn colour_sgr(bytes: &[u8]) -> Vec<String> {
+    let mut found = Vec::new();
+    let mut index = 0;
+    while index + 2 < bytes.len() {
+        if &bytes[index..index + 2] != b"\x1b[" {
+            index += 1;
+            continue;
+        }
+        let start = index + 2;
+        let mut end = start;
+        while end < bytes.len() && matches!(bytes[end], 0x30..=0x3f) {
+            end += 1;
+        }
+        let mut last = end;
+        while last < bytes.len() && matches!(bytes[last], 0x20..=0x2f) {
+            last += 1;
+        }
+        let params = std::str::from_utf8(&bytes[start..end]).unwrap_or("");
+        if last < bytes.len() && bytes[last] == b'm' && params.split(';').any(is_colour) {
+            found.push(format!("{params}m"));
+        }
+        index = if last < bytes.len() { last + 1 } else { end }.max(index + 1);
+    }
+    found
+}
+
+/// Proves a screen whose stdout is not a terminal draws Mono, the frames NO_COLOR draws, and
+/// writes no colour sequence.
+#[test]
+fn tx_23_a_piped_screen_writes_no_colour() {
+    let piped = bots_tui::Args::default().with_tty_mono(false).options();
+    let no_color = bots_tui::Args::default()
+        .with_env_mono(Some(std::ffi::OsStr::new("1")), None)
+        .options();
+    assert_eq!(piped, no_color);
+    assert!(piped.mono);
+
+    let piped_bytes = Arc::new(Mutex::new(Vec::new()));
+    let colour_bytes = Arc::new(Mutex::new(Vec::new()));
+    draw_first_frame_into(&piped_bytes, "e2e-tx23-piped", piped);
+    draw_first_frame_into(&colour_bytes, "e2e-tx23-colour", Options::default());
+
+    let piped_written: Vec<u8> = piped_bytes
+        .lock()
+        .expect("the sink lock is not poisoned")
+        .clone();
+    let colour_written: Vec<u8> = colour_bytes
+        .lock()
+        .expect("the sink lock is not poisoned")
+        .clone();
+    assert!(
+        colour_sgr(&piped_written).is_empty(),
+        "{:?}",
+        colour_sgr(&piped_written)
+    );
+    // The same scan has to see the colour the same frame draws without the piped flags, or an
+    // empty result above would prove nothing.
+    assert!(!colour_sgr(&colour_written).is_empty());
 }
