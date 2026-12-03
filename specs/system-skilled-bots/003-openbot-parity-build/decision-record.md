@@ -142,6 +142,7 @@ _memory:
 | Q106 | The operator's real phone check (020.009 T021, REQ-020, AC-020) does not block the unit. 020.009 closes with AC-020 read as Waived, citing this row, and the build order goes on to 020.002 without waiting for it. The operator may still run T021 at any time and log the result in the unit's implementation summary. | The operator said on 2026-12-03 at about 18:00: "continuje, real phone check is not a blocker". No question was asked. | Hold the unit until T021 runs | `020-terminal-ux-build/009-visual-redesign` REQ-020, AC-020 and T021 |
 | Q107 | The terminal screenshots drop the `emulated` subfolder: every shot in `terminal-screen/desktop/emulated/` moves to `terminal-screen/desktop/`, and every live reference follows. There is no `desktop/window/` folder any more: the real-window shots that 020.008's after set retakes go in `terminal-screen/desktop/` with a `window-` filename prefix. Amends Q090 for the desktop set. | The operator said on 2026-12-03 at about 20:50: "Vtw in screenshots / desktop is a emilated folder but just ungroup that so it sits in root of desktop". No question was asked. The `window-` prefix is the coordinator's default, stated to the operator with an invitation to change it. | Keep `desktop/emulated/` and `desktop/window/` (Q090) | 020.009's fix round 2 in worktree 639, 020.008's capture docs, and the skill's screenshot `index.md` |
 | Q108 | A new child `020-terminal-ux-build/011-desktop-grade-look` researches how to make the terminal app look like a dedicated desktop app, like the context repos and Warp, while it stays a terminal app. It then writes a design for the operator to approve, and builds it. The research is one `/deep:research` fan-out of 12 DeepSeek flash max iterations through `cli-pi`, then a Fable 5.2 medium synthesis peer-reviewed by Opus medium. The research and design write only the child's own folder, so they may run beside the crate builds. The build joins the crate order after 020.010 cut 2. As a 020 child it leaves the goal's phase counts unchanged. | The operator asked on 2026-12-03 at about 20:55: "Also add new phase that research on how to upgrade the ui ux of the terminal app in a way that it looks more like a dedicated desktop app visually like the repo's in context whilst still being a terminal, kinda like warp also". The coordinator asked three questions. The operator chose "020.011 child (Recommended)", "DeepSeek x12 + Fable synth (Recommended)" and "Research, design and build". | Epic phase 021, which would amend goal criterion 2, or a separate packet. DeepSeek x20 + Fable x5, or DeepSeek x6 quick. Research and mockups only, or research and design only | `020-terminal-ux-build/011-desktop-grade-look`, the 020 `spec.md` phase map and PD-1 crate order |
+| Q109 | The `bots-tui` crate moves from `.skilled/crates/bots-tui/` to `.skilled/skills/system-skilled-bots/runtime/bots-tui/`, as its own new 020 child that runs after the last crate unit (020.011's build) merges. The child keeps cargo's `target/` out of what the skill tools walk, rewrites every live path (CI, `bots.cjs`, `.gitignore`, the crate docs and tests) and amends goal criterion 6's `--manifest-path`, which the operator's choice approves. Until then the crate stays where it is. | The operator asked on 2026-12-03 at about 22:00: "Btw why does the crates folder not live inside skill folder Makes more sense to me". The coordinator explained the hub-root folder allowlist (`parent-skill-check.cjs:119`) and the build-output reason, and asked. The operator chose "Move last, under runtime/ (Recommended)". | Keep it in `.skilled/crates`. Move last into a new `crates/` folder by widening the hub-root allowlist | A new child after 020.011 in `020-terminal-ux-build`, the epic `goal.md` criterion 6, and `.skilled/crates/README.md` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2238,5 +2239,22 @@ Where should the new 020.011 desktop-grade look phase be worked? -> A) Create a 
 ```
 
 sk-git cut worktree 646 (`worktrees/646-openbot-020-011-desktop-grade-look`) at `115075a478c`.
+
+### Q109
+
+Question:
+```text
+Should the bots-tui crate move inside the skill folder? It sits in .skilled/crates/ because the skill hub root doesn't allow a crates folder, and so cargo's gigabyte target/ folder stays out of what the skill tools walk. A move touches 251 references in 39 files and goal criterion 6.
+```
+
+Options:
+```text
+Move last, under runtime/ (Recommended) | Keep it in .skilled/crates | Move last, new crates/ folder
+```
+
+Answer:
+```text
+Move last, under runtime/ (Recommended)
+```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
