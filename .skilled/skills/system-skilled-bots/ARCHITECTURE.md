@@ -8,7 +8,7 @@ trigger_phrases:
   - "child-write bar"
   - "bots request queue and drain"
 importance_tier: "important"
-version: 1.0.68.0
+version: 1.0.69.0
 ---
 
 # Architecture: system-skilled-bots
@@ -99,7 +99,7 @@ The CLI has 24 verbs (`.skilled/bin/bots.cjs:237`). `main` runs four bars, parse
 Three facts hold for every verb:
 
 - **One environment decides the state root.** Every verb except `bots schedule` resolves the identity and the state root under the environment launchd gives the job, never the shell's, so a switch written from a shell is the switch the job reads (`.skilled/bin/bots.cjs:3372`, `runtime/lib/installer.ts:1063`). A run still executes under the shell's environment.
-- **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:682`). The five read verbs, `status`, `activity`, `runs`, `routines` and `inbox`, load three modules through `loadLight` instead, four for `inbox` (`.skilled/bin/bots.cjs:716`, `.skilled/bin/bots.cjs:726`). The `--with` form of `inbox` loads the same light set and never the runner. A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:692`).
+- **The runtime loads on demand.** `loadRuntimeOnce` registers `tsx` and imports sixteen modules (`.skilled/bin/bots.cjs:707`). The five read verbs, `status`, `activity`, `runs`, `routines` and `inbox`, load three modules through `loadLight` instead, four for `inbox` (`.skilled/bin/bots.cjs:741`, `.skilled/bin/bots.cjs:751`). The `--with` form of `inbox` loads the same light set and never the runner. A verb that needs another module imports it alone through `runtimeModule` (`.skilled/bin/bots.cjs:692`).
 - **Six exit codes.** 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision (`.skilled/bin/bots.cjs:177`, `runtime/lib/run-context.ts:39`).
 
 **Verb and form changes.** A row tagged built is in the code today. `bots runs` and `bots workflow check` are `VERB_SPECS` keys, and `bots channel setup` is a sub of the `channel` verb, so with the `intake`, `grants` and `setup` keys the CLI has 24 verbs (`.skilled/bin/bots.cjs:237`).
