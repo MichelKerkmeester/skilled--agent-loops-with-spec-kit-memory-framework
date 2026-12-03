@@ -26,7 +26,7 @@ contextType: "general"
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
 | **Parent Packet** | `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build` |
-| **Phase** | 6 of 8 |
+| **Phase** | 6 of 10 |
 | **Predecessor** | `005-rendering-and-theme` |
 | **Successor** | `007-composer-extras` |
 | **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, every `ct tx_NN_` check prints at least `1`, the crate gate passes through `suite-lock.sh`, the playbook validator still prints `scenarios=58`, one Fable 5.2 medium review records a pass, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
@@ -37,7 +37,7 @@ contextType: "general"
 <!-- ANCHOR:phase-context -->
 ## Phase Context
 
-This is **Phase 6** of the 020 terminal UX build, the fifth of the six build children that change the product.
+This is **Phase 6** of the 020 terminal UX build, the fifth of the six children that build TX rows.
 
 **Scope Boundary**: The six rows that move the operator through history and search it: TX-05, TX-12, TX-16, TX-18, TX-22 and TX-25. Four of the six change keys, so this child waits for `001-key-map-delta` to be approved.
 

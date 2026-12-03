@@ -246,7 +246,7 @@ Tried in mockups at 140: M01 with the sidebar, M33 without it.
 | Phone (M37 to M53) | Section 11 |
 | Too small | Unchanged |
 
-Words taken from Orca: `N need you`, `1 needs you`, `N working`, `Permission needed`, `Waiting for you`, `Waiting for your answer`, `Wants your approval`, `Nothing needs you`, `No items yet`, `Your AI teammate`, `Idle` (the card's now line on Activity, where the read is fresh), `Loading activity…`, `Needs you`, `Activity`, `Upcoming`. Left out: OX-06's guard on approve and OX-15's reordering and day words (behaviour), OX-19's unseen mark (new state), washes behind rows (colour carries no meaning here).
+Words taken from Orca: `N need you`, `1 needs you`, `N working`, `Permission needed`, `Waiting for you`, `Waiting for your answer`, `Wants your approval`, `Nothing needs you`, `No items yet`, `Your AI teammate`, `Idle` (the card's now line on Activity, where the read is fresh), `Loading activity…`, `Needs you`, `Activity`, `Upcoming`. Left out: OX-15's reordering and day words (behaviour), OX-19's unseen mark (new state), washes behind rows (colour carries no meaning here). OX-06's guard on approve is built in VR-10, folded in by the operator (Q082, section 11.3).
 
 ---
 
@@ -313,13 +313,13 @@ Grids the design is drawn at, computed from those rules with a 7.8 by 15 pt cell
 
 Every action the operator needs is within two taps except switching tabs, leaving the app (three, the guard against an accidental exit) and, seldom needed, help and commands. A reply by number takes three, and the same reply by arrows and `Enter` takes two or more. **Switching tabs on the phone stays slow, at 3 to 5 taps, until 020.001 lands its key change.** Today one setup step closes the first gap without a code change: add the text keys `[` and `]` under `Your keys`, then a switch is `More` and the key, two taps. The composer takes `[` as text, so there `Alt` digits as custom keys do the same.
 
-Named for 020.001, not made here. T007 carries the five items below and OX-13 into that child's spec:
+Named for 020.001, not made here. T007 carries the first four items below and OX-13 into that child's spec. The fifth, the approve guard, is built in VR-10 by the operator's answer Q082, and 020.001 reads it as already made, as a note and not a row:
 
 - A tab switch on `Tab` and `Shift+Tab` (or `→` and `←`) in the list contexts, so it is `More` and one key. `Tab` is free in the key map today.
 - Label priority at 46 columns: `Enter open` and `Enter type` are dropped before `[ ] cycle`, though Enter is the phone's main key. The labels `n deny` and `y approve once` are dropped while `t type` stays, so the replies must be read from the card.
 - In the composer a drag on the screen sends arrows, which walk the message history. A guard needs a key-map rule.
 - A prompt opens with no chosen reply: the list's cursor is none until the first arrow, and `Enter` does nothing before it (`overlay_view.cursor` in `src/state.rs`). Opening on the first reply, as Claude Code's list does, makes a first `Enter` approve and the first `↓` land on the second reply. That is a change of what two keys do, so 020.001 decides it and M06, M41, M47 and M53 draw the app's own state.
-- The approve key `y` acts whatever the panel shows, while a numbered pick checks that its row is shown (`src/state.rs`, the `ApproveOnce` arm). OX-06 asks that `y` waits until the last line of the question has been drawn, with the status line saying so. That changes what a key does, so 020.001 decides it, and the operator may fold it into VR-10 at the approval (DV-42).
+- The approve key `y` acts whatever the panel shows, while a numbered pick checks that its row is shown (`src/state.rs`, the `ApproveOnce` arm). The operator folded OX-06's guard into VR-10 (Q082, DV-42): `y` approves only when the approval panel shows the ask, that is when the last line of the question is in view. Before that `y` sends nothing and the status line reads `read the ask first`. The key stays `y`, `keys.rs` is not edited and deny stays open.
 
 ### 11.4 Mouse mode, weighed and left out
 
@@ -336,7 +336,7 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ • ⎿`,
 | Constraint | How the design meets it |
 |------------|-------------------------|
 | No new dependency (PD-3) | Dim, bold and RGB colours are ratatui 0.30's. `Cargo.toml` does not change |
-| No key change | `keys.rs` is not edited. Labels, lines and priority stay |
+| No key change | `keys.rs` is not edited. Labels, lines and priority stay. One operator amendment (Q082): VR-10's approve guard changes what `y` does, in `src/state.rs` only |
 | No read the app does not make | The sidebar and the bot page read the status, Inbox and Activity payloads already fetched. `lastRun` is already in the status payload |
 | `NO_COLOR`, non-tty, `TERM=dumb` | P2. M14, M57 |
 | `--ascii` | Every new glyph has a stand-in (section 4). M15 |
@@ -405,7 +405,7 @@ The cell size, the fallback font's drawing of `● ◑ ◌ ⊘ ❯ ▌ • ⎿`,
 | DV-39 | The turn's facts stand under the turn at every width | Nothing floats beside the band |
 | DV-40 | The dark band pair stays in `system`, the light pair waits for 005 | Section 3 |
 | DV-41 | Blank rows between groups stay as far as they fit, from the top | A dropped blank row with empty rows under the list reads as a mistake |
-| DV-42 | The approve guard of OX-06 is named for 020.001 and not built here | It changes what `y` does, and this unit changes no behaviour (spec.md, Out of Scope) |
+| DV-42 | The approve guard of OX-06: folded into VR-10 by operator answer Q082 | The operator chose "Approve, fold guard in" on 2026-12-03. `y` then carries the guard a numbered pick already has (section 11.3) |
 | DV-43 | A chat turn's facts give an age only, today's turns too (`now`, `4m ago`). No clock time and no date. The age is dropped when the line would not fit | The date repeated on every turn, and Claude Code's conversation shows no time on a turn |
 | DV-44 | No file path or identity path in a caption or a facts line | They are machine values the operator does not act on |
 | DV-45 | The Routines detail leaves out every line its selected row already shows | A line repeated beside itself reads as a mistake |
@@ -590,5 +590,6 @@ Empty space that stays, with its reason: a 140x40 screen with four short message
 | **Mockups** | `design/mockups/compare.html` |
 | **Asked** | 2026-12-02, not approved: "Make sure all screenshots are recaptured and we first do 10 iters of deep review using luna max fast and swe 2 max cli devin and cli codex" |
 | **Version 3 asked for** | 2026-12-02, verbatim: "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded" |
-| **Answer** | Pending |
-| **Approved** | Pending |
+| **Approved on** | 2026-12-03 at 06:03, "Approve, fold guard in": the approve guard of OX-06 is built in VR-10 (DV-42) |
+| **Answer** | Q082 |
+| **Approved** | Met |

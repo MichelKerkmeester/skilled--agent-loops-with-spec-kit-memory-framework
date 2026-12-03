@@ -108,7 +108,7 @@ The criteria in goal.md decide done. In helper form they are:
 - **Plan**: `plan.md` holds the delta's four sections, the affected surfaces, the wave table and the testing strategy.
 - **Acceptance**: `acceptance-criteria.md` holds the eight acceptance rows that decide closure.
 - **Goal**: `goal.md` holds the durable directive, the decisions and the completion criteria that decide done.
-- **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map for the eight children and the shared files table.
+- **Phase parent**: `../spec.md` holds the 020 terminal UX build, its phase map for the ten children and the shared files table.
 - **Parent packet**: `../../spec.md` holds the 003 openbot parity build, its phase documentation map and the shared records.
 - **Approved map**: `$P/016-improvement-research/004-claude-code-ui-parity/design/key-map.md` holds the 84 approved rows the delta is written against, and it stays as it is.
 - **Research**: `$P/016-improvement-research/006-terminal-ux-research/research/research.md` holds the 28 rows, of which the 16 key-changing ones are this child's input.

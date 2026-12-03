@@ -41,7 +41,8 @@ The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.h
 - [ ] 020.008 is merged, so its before set is readable: `ls $F/../008-screen-captures/captures/before/emulated/*.png | wc -l` prints `87`
 - [ ] `Base: ce58a78e8d9` is written under `### Gates` in `implementation-summary.md`
 - [ ] The design sheet's decisions are recorded: `rg -c '^\| DV-[0-9]{2} \|' $F/design/visual-spec.md` prints `46`
-- [ ] For Phase 3 only: the last line of `design/visual-spec.md` reads `| **Approved** | Met |`, and 019.003 is closed as a whole unit or released by a PD-15 escape clause
+- [x] For Phase 3 only: the last line of `design/visual-spec.md` reads `| **Approved** | Met |` (Q082)
+- [ ] For Phase 3 only: 020.010 cut 1 has merged, after 019.003 closed as a whole unit or released by a PD-15 escape clause (Q084)
 
 ### Definition of Done
 - [ ] REQ-001 to REQ-021 of section 4 of `spec.md` each pass, each with its command output read
@@ -112,7 +113,7 @@ Follow the ordered tasks in `tasks.md`. It owns the Setup, Implementation and Ve
 | Phase | Workers | Tasks | Verify |
 |---|---|---|---|
 | 1a design | 6 | T002 to T005, all file-disjoint: the design, the mockups and their build, `spec.md` and `plan.md`, then `tasks.md`, the acceptance rows, the goal and the summary, and T011 to T014, the version 2 rewrite | REQ-001 to REQ-005 |
-| 1b parent amendments | 2 | T007 and T008, then T009, after 020.008 merged | `validate.sh --recursive --strict` on the 020 parent, `validate.sh --strict` on the 003 parent, and `rg -c '^### Q07[5-8]' $P/decision-record.md` printing `4` |
+| 1b parent amendments | 2 | T007 and T008, then T009, after 020.008 merged | `validate.sh --recursive --strict` on the 020 parent, `validate.sh --strict` on the 003 parent, and `rg -c '^### Q0(7[5-8]\|8[2-5])$' $P/decision-record.md` printing `8` |
 | Approval handoff | 1 | T010, the coordinator asks the operator through AskUserQuestion with `compare.html` | REQ-006 |
 | 3 build | 1 | T101 to T117 and T119 in the order of visual-spec.md section 16 in one crate slot, T102 to T104 as one wave with one commit, because the rows share the frame documents and the view files | REQ-008 to REQ-014, REQ-016 to REQ-019 |
 
@@ -128,7 +129,7 @@ Phase 3 builds in the order below, one row per commit, except VR-02 to VR-04 as 
 - VR-14 Bots sidebar of visual-spec.md section 6 from 132 columns: header, two lines per bot, the six line rules, `▌`, the one-line overflow and `N more`, no sidebar without a bot, the main pane geometry and the status notice hidden wherever the sidebar is drawn. `model.rs` parses three fields of the status row's `lastRun`, which the status payload already holds. Lifts the sidebar row
 - VR-08 Empty, loading, error, stale and filter bodies with the title where the first row would stand and no centring, the bots list under an empty Activity below sidebar width in the sidebar's two-line form while every bot fits, and first run as plain lines from the top left. Lifts the empty list's words and the list of what each tab holds. Its first-run lines keep the app's `bots setup` line
 - VR-09 Chat as one column at every width (visual-spec.md section 10): the operator's turn as a band behind its text, the reply as text after `•` with one muted line after it, the operator's facts as one muted line under the band with an age only and no clock time or date, the caption without the conversation's file path, no run id, one blank line between turns, the working line, the folded ask, the composer as two muted rules with the bot's name in the top one and a mark that turns bold while typing, and the transcript from the top of its pane on a desktop, the composer one bare row under 8 body rows, the folded ask from 28 body rows and only where the status row does not hold the notice, that is beside the sidebar. Lifts the folded ask
-- VR-10 Docked panels of visual-spec.md sections 6, 9 and 10 under one bold rule with no box: approval and question, command menu and help, the body behind at its own weight without its `❯`, the status line only when it says more than ready, the title dropped first when the panel does not fit, with its facts after the question, and no rule or blank row under 6 body rows, the grant's expiry as a local time, the grant's facts in the five phrases of section 10 and the existing `↓N` paging when the panel still does not fit. The approve guard of OX-06 is named for 020.001 and not built here. Lifts the order of the ask
+- VR-10 Docked panels of visual-spec.md sections 6, 9 and 10 under one bold rule with no box: approval and question, command menu and help, the body behind at its own weight without its `❯`, the status line only when it says more than ready, the title dropped first when the panel does not fit, with its facts after the question, and no rule or blank row under 6 body rows, the grant's expiry as a local time, the grant's facts in the five phrases of section 10 and the existing `↓N` paging when the panel still does not fit. It also builds the approve guard of OX-06, folded in by the operator (Q082): `y` approves only when the approval panel shows the ask, and before that it sends nothing and the status line reads `read the ask first`. Lifts the order of the ask
 - VR-15 Phone grids of visual-spec.md section 11.2: the four docked detail lines under one rule from 28 body rows under 100 columns, and the frame at 46x36, 92x12 and the 16 rows left above the keyboard
 - VR-16 The phone key rail reaches every needed action of visual-spec.md section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36, with `0c` (Ctrl+L, the redraw) among them
 - VR-11 Final sweep: confirm every frame document and packet copy pair is identical and run the whole crate gate once more. No copy work, because each row updates its packet copies in its own commit (PD-11)
@@ -193,7 +194,7 @@ D3 and D8, 020.008 merged for Phase 1b, and the operator's real phone check for 
 
 | Dependency | Type | Status | Impact if Blocked |
 |------------|------|--------|-------------------|
-| 019.003 closed as a whole unit, or released by a PD-15 escape clause | Internal | Yellow | D3. The crate is held, so Phase 3 does not open |
+| 020.010 cut 1 merged, after 019.003 closed as a whole unit or released by a PD-15 escape clause | Internal | Yellow | D3 and Q084. The crate is held, so Phase 3 does not open |
 | The operator's approval of the mockups | External | Red until T010 asks | D8. Phase 3 does not open, so VR-01 to VR-17 wait |
 | 020.008 merged | Internal | Green | Phase 1b amends the parents against the merged head, and the before set sits at `../008-screen-captures/captures/before/emulated/` beside this folder |
 | The operator's real phone check (T021) | External | Red until T021 runs | REQ-020 cannot pass, and the cell size, the glyphs and the rows above the keyboard stay an estimate |
@@ -229,7 +230,7 @@ D3 and D8, 020.008 merged for Phase 1b, and the operator's real phone check for 
 | 1a design | The design sheet and 020.008's before set | 1b, the approval handoff and 3 build |
 | 1b parent amendments | 020.008 merged | The approval handoff, because the parents name the child before the operator approves |
 | Approval handoff | 1a design, the Fable review of Z2 and the operator's answer through AskUserQuestion | 3 build |
-| 3 build | The approval line reading `Met`, and 019.003 closed as a whole unit or released by a PD-15 escape clause | 020.002, which waits for this child merged |
+| 3 build | The approval line reading `Met` (Q082), and 020.010 cut 1 merged (Q084) | 020.002, which waits for this child merged |
 <!-- /ANCHOR:phase-deps -->
 
 ---
