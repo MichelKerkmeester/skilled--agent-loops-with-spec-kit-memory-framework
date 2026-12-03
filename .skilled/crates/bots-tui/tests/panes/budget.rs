@@ -17,10 +17,11 @@ use bots_tui::state::{update, ActivityKey, Msg, Payload, State, Tab};
 use bots_tui::Options;
 
 /// The body rows a 120x40 terminal leaves for the pane.
-const BODY_ROWS: usize = 33;
+const BODY_ROWS: usize = 35;
 
-/// The list lines a 120x40 terminal leaves below the pane title and its blank row.
-const LIST_LINES: usize = 31;
+/// The rows one page key moves by, the body less the two rows a titled body spends on its title
+/// and the gap under it.
+const PAGE_ROWS: usize = 33;
 
 /// One row of the large payload, named by its index.
 fn row(index: usize) -> ActivityRow {
@@ -81,7 +82,7 @@ fn selected_row(state: &State) -> (String, String) {
 fn focus_row(drawn: &[String]) -> &str {
     let marked: Vec<&String> = drawn
         .iter()
-        .filter(|line| line.contains('\u{203a}'))
+        .filter(|line| line.contains('\u{276f}'))
         .collect();
     assert_eq!(
         marked.len(),
@@ -94,15 +95,17 @@ fn focus_row(drawn: &[String]) -> &str {
 /// The count a draw returns stays inside the list window and the body height.
 fn assert_within_budget(state: &State, count: usize) {
     assert_eq!(state.body_rows(), BODY_ROWS, "the body band at 120x40");
-    assert_eq!(state.page_rows(), LIST_LINES, "the list window at 120x40");
-    assert!(count >= 1, "the draw built no list line");
-    assert!(
-        count <= LIST_LINES,
-        "the draw built {count} lines for a {LIST_LINES} line window"
+    assert_eq!(
+        state.page_rows(),
+        PAGE_ROWS,
+        "the page a key moves by at 120x40"
     );
+    assert!(count >= 1, "the draw built no list line");
+    // The caption heads the list rather than sitting above it, so the list draws in every body
+    // row and a larger payload still costs no more than the body shows.
     assert!(
         count <= BODY_ROWS,
-        "the draw built {count} lines for a {BODY_ROWS} row body"
+        "the draw built {count} lines for a {BODY_ROWS} row window"
     );
 }
 
@@ -118,15 +121,15 @@ fn two_thousand_rows_visit_at_most_the_body_height() {
     }
     let (bot, run) = selected_row(&state);
     assert_eq!(
-        run, "r1240",
-        "forty pages of 31 rows land on the 1,241st row"
+        run, "r1320",
+        "forty pages of 33 rows land on the 1,321st row"
     );
-    assert_eq!(bot, "b1240", "the 1,241st row belongs to the 1,241st bot");
+    assert_eq!(bot, "b1320", "the 1,321st row belongs to the 1,321st bot");
     let (drawn, count) = draw_body(&state, 120, 40, Options::default());
     assert_within_budget(&state, count);
     assert!(
-        focus_row(&drawn).contains("b1240"),
-        "the focus row does not hold b1240: {}",
+        focus_row(&drawn).contains("b1320"),
+        "the focus row does not hold b1320: {}",
         focus_row(&drawn)
     );
 

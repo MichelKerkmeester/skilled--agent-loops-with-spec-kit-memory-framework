@@ -2,7 +2,7 @@
 // MODULE: Inbox Pane Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The inbox rows, their states and the expired note.
+//! The inbox rows, the caption above them, their groups and the expired note.
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -18,11 +18,17 @@ use bots_tui::state::{update, ItemId, Msg, Payload, State, Tab};
 use bots_tui::style::Theme;
 use bots_tui::Options;
 
-/// The column the needs-you gutter draws in, the one cell that says a row can be answered.
-const GUTTER: u16 = 4;
+/// The column a row's state mark draws in, the one cell that says a row can be answered.
+const MARK: u16 = 3;
 
-/// The column the detail column starts in on a wide body.
-const DETAIL: u16 = 73;
+/// The column a row's question starts in, four columns in from the list's first column.
+const QUESTION: u16 = 5;
+
+/// The column the detail text starts in on a body of a hundred and twenty columns.
+const DETAIL: u16 = 63;
+
+/// The list's width at 100 columns, which is the half the split leaves it.
+const LIST_WIDTH: usize = 49;
 
 /// Draws the pane body at one size and returns the buffer it wrote.
 fn draw_buffer(state: &State, cols: u16, rows: u16, opts: Options) -> Buffer {
@@ -40,6 +46,24 @@ fn draw_buffer(state: &State, cols: u16, rows: u16, opts: Options) -> Buffer {
 /// One drawn row as a string, every cell in order.
 fn row_text(buffer: &Buffer, y: u16, cols: u16) -> String {
     (0..cols).map(|x| buffer[(x, y)].symbol()).collect()
+}
+
+/// The list side of one 100-column frame row, from the list's first column to its last and
+/// without its trailing blanks.
+fn list_row(buffer: &Buffer, y: u16, cols: u16) -> String {
+    row_text(buffer, y, cols)
+        .chars()
+        .skip(1)
+        .take(LIST_WIDTH)
+        .collect::<String>()
+        .trim_end()
+        .to_string()
+}
+
+/// One row of an expectation: its text at the list's start and its age at the list's right end.
+fn with_age(left: &str, age: &str) -> String {
+    let gap = LIST_WIDTH.saturating_sub(left.chars().count() + age.chars().count());
+    format!("{left}{}{age}", " ".repeat(gap))
 }
 
 /// The detail column of a wide body, every row joined by a newline.
@@ -65,7 +89,81 @@ fn inbox_rows_match_the_frame() {
     assert_body("Shell, Inbox tab, open and expired items");
 }
 
-/// An expired row draws dimmed with no gutter mark and its detail offers no answer key.
+/// The caption of counts, the two open groups, the expired group and its note at 100 columns.
+///
+/// The groups draw in one order at every width: what needs a permission or a decision first, then
+/// what waits beside it under the same blank row, then what expired with the note that says it
+/// cannot be answered. Each row keeps its question at the fourth column and its age at the list's
+/// right end.
+#[test]
+fn inbox_groups_draw_below_their_caption_in_order() {
+    let mut state = base(100, 30, Tab::Inbox);
+    land(
+        &mut state,
+        Payload::Inbox(vec![
+            InboxItem {
+                id: ItemId("20261125T211204Z-7c1e9a40".to_string()),
+                bot_id: "hello".to_string(),
+                kind: Some("decision".to_string()),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                at: "2026-11-25T21:12:04.000Z".to_string(),
+                expires_at: "2026-11-26T21:12:04.000Z".to_string(),
+                ..InboxItem::default()
+            },
+            InboxItem {
+                id: ItemId("20261125T210504Z-3f9d2b11".to_string()),
+                bot_id: "digest".to_string(),
+                kind: Some("choice".to_string()),
+                question: "Which channel?".to_string(),
+                state: ItemState::Open,
+                at: "2026-11-25T21:05:04.000Z".to_string(),
+                expires_at: "2026-11-26T21:05:04.000Z".to_string(),
+                ..InboxItem::default()
+            },
+            InboxItem {
+                id: ItemId("20261124T201404Z-c8f3a6e2".to_string()),
+                bot_id: "archive".to_string(),
+                question: "Delete the old runs?".to_string(),
+                state: ItemState::Expired,
+                at: "2026-11-25T20:14:04.000Z".to_string(),
+                expires_at: "2026-11-25T20:14:04.000Z".to_string(),
+                ..InboxItem::default()
+            },
+        ]),
+    );
+    let buffer = draw_buffer(&state, 100, 30, Options::default());
+    let expected = [
+        "2 need you \u{b7} 1 expired".to_string(),
+        String::new(),
+        "Permission needed 1".to_string(),
+        with_age("\u{276f} \u{25cf} Ship the release?", "2m ago"),
+        "    hello".to_string(),
+        "Waiting for you 1".to_string(),
+        with_age("  \u{25cf} Which channel?", "9m ago"),
+        "    digest".to_string(),
+        String::new(),
+        "Expired 1".to_string(),
+        with_age("    Delete the old runs?", "1h ago"),
+        "    archive".to_string(),
+        String::new(),
+        "    Expired items stay listed and cannot be".to_string(),
+        "    answered.".to_string(),
+    ];
+    let drawn: Vec<String> = (0..expected.len())
+        .map(|offset| {
+            let row = u16::try_from(offset).expect("a list row fits a column count");
+            list_row(&buffer, 2 + row, 100)
+        })
+        .collect();
+    assert_eq!(
+        drawn.join("\n"),
+        expected.join("\n"),
+        "the inbox list at 100x30"
+    );
+}
+
+/// An expired row draws dimmed with no mark and its detail offers no answer key.
 #[test]
 fn expired_item_draws_dimmed_without_answer_key() {
     let mut state = frame_state("Shell, Inbox tab, open and expired items", 120, 40);
@@ -73,45 +171,55 @@ fn expired_item_draws_dimmed_without_answer_key() {
     update(&mut state, Msg::Key(Key::Down));
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
-    assert_eq!(buffer[(GUTTER, 7)].symbol(), " ");
-    let row = row_text(&buffer, 7, 120);
-    assert!(row.contains("expired"), "{row}");
-    assert!(dimmed(&buffer, 7, 6, 13), "the archive cells are dimmed");
+    // The expired item is the last one, so its question stands under the expired heading.
+    assert_eq!(buffer[(MARK, 11)].symbol(), " ");
+    let row = row_text(&buffer, 11, 120);
+    assert!(row.contains("Delete the old runs?"), "{row}");
+    assert!(
+        dimmed(&buffer, 11, QUESTION, QUESTION + 19),
+        "the closed question is dimmed"
+    );
 
     let detail = detail_text(&buffer, 120, 40);
-    assert!(
-        detail.contains("Enter shows it is no longer open."),
-        "{detail}"
-    );
-    assert!(!detail.contains("Enter opens the overlay."), "{detail}");
+    assert!(detail.contains("expired 1h ago"), "{detail}");
+    assert!(!detail.contains("Enter answers it."), "{detail}");
 
-    assert_eq!(buffer[(GUTTER, 5)].symbol(), "!");
-    assert!(!dimmed(&buffer, 5, 0, 72), "the open row is not dimmed");
+    assert_eq!(buffer[(MARK, 5)].symbol(), "\u{25cf}");
+    assert!(
+        !dimmed(&buffer, 5, QUESTION, QUESTION + 17),
+        "the open question is not dimmed"
+    );
 }
 
-/// An answered row draws its outcome word in place of its state word and offers no answer key.
+/// An answered row leaves the open groups, draws no mark and keeps its outcome word in the detail.
 #[test]
 fn answered_row_draws_its_outcome_word() {
     assert_body("Inbox, answered row");
     let state = frame_state("Inbox, answered row", 120, 40);
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
-    assert_eq!(buffer[(GUTTER, 5)].symbol(), " ");
-    let row = row_text(&buffer, 5, 120);
-    assert!(row.contains("approved"), "{row}");
-    assert!(dimmed(&buffer, 5, 6, 11), "the hello cells are dimmed");
-
-    let title = row_text(&buffer, 3, 120);
+    // A row that cannot be answered draws two blank columns in place of its mark, so the row's
+    // weight and its place under the closed heading say what its state word used to.
+    assert_eq!(buffer[(1, 13)].symbol(), "\u{276f}");
+    assert_eq!(buffer[(MARK, 13)].symbol(), " ");
+    let row = row_text(&buffer, 13, 120);
+    assert!(row.contains("Ship the release?"), "{row}");
     assert!(
-        title.starts_with("Inbox \u{b7} 1 open \u{b7} 1 expired"),
-        "{title}"
+        dimmed(&buffer, 13, QUESTION, QUESTION + 17),
+        "the closed question is dimmed"
+    );
+
+    let caption = row_text(&buffer, 2, 120);
+    assert!(
+        caption.starts_with(" 1 needs you \u{b7} 1 expired \u{b7} 1 closed"),
+        "{caption}"
     );
 
     let detail = detail_text(&buffer, 120, 40);
-    assert!(detail.contains("state     approved"), "{detail}");
+    assert!(detail.contains("approved"), "{detail}");
 }
 
-/// A state word this build does not know draws dimmed with no gutter mark and no answer key.
+/// A state word this build does not know draws under the closed heading, dimmed, with no mark.
 #[test]
 fn unknown_state_draws_dimmed_without_answer_key() {
     let mut state = base(120, 40, Tab::Inbox);
@@ -129,20 +237,18 @@ fn unknown_state_draws_dimmed_without_answer_key() {
     );
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
-    assert_eq!(buffer[(GUTTER, 5)].symbol(), " ");
+    assert_eq!(buffer[(MARK, 5)].symbol(), " ");
     let row = row_text(&buffer, 5, 120);
-    assert!(row.contains("some-new-state"), "{row}");
-    assert!(dimmed(&buffer, 5, 6, 11), "the hello cells are dimmed");
-
-    let title = row_text(&buffer, 3, 120);
+    assert!(row.contains("What now?"), "{row}");
     assert!(
-        title.starts_with("Inbox \u{b7} 0 open \u{b7} 0 expired"),
-        "{title}"
+        dimmed(&buffer, 5, QUESTION, QUESTION + 9),
+        "the unknown row is dimmed"
     );
+
+    let caption = row_text(&buffer, 2, 120);
+    assert!(caption.starts_with(" 1 closed"), "{caption}");
 
     let detail = detail_text(&buffer, 120, 40);
-    assert!(
-        detail.contains("Enter shows it is no longer open."),
-        "{detail}"
-    );
+    assert!(detail.contains("some-new-state"), "{detail}");
+    assert!(!detail.contains("Enter answers it."), "{detail}");
 }

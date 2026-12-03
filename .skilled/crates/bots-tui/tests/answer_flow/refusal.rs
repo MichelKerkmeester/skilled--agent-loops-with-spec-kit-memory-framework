@@ -38,8 +38,17 @@ fn refusal_shows_stderr_and_keeps_item() {
                 .find(|item| item.id == ItemId(HELLO.to_string()))
                 .expect("the hello row is still listed");
             assert_eq!(row.state, ItemState::Open);
-            assert_eq!(draw(app)[21].trim_end(), "bots: answer-not-approver");
-            assert_frame("Decision overlay, refused", &draw(app), &[]);
+            assert_eq!(
+                draw(app)[21].trim_end(),
+                " \u{2717} bots: answer-not-approver"
+            );
+            // The design's refused frame still draws the chrome the redesign replaced, so the
+            // comparison covers the panel it settles.
+            assert_frame(
+                "Decision overlay, refused",
+                &draw(app),
+                &[0, 1, 2, 21, 22, 23],
+            );
             assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "approve")]);
         },
     );
@@ -62,7 +71,7 @@ fn item_busy_refusal_keeps_the_overlay() {
             );
             let overlay = app.state.overlay.as_ref().expect("the overlay stays open");
             assert_eq!(overlay.item_id, ItemId(HELLO.to_string()));
-            assert_eq!(draw(app)[21].trim_end(), "bots: item-busy");
+            assert_eq!(draw(app)[21].trim_end(), " \u{2717} bots: item-busy");
 
             assert_eq!(press(app, Key::Char('y')), None);
             assert!(app.settle(SETTLE));
@@ -83,8 +92,13 @@ fn gone_class_refusal_moves_to_gone() {
             assert!(app.settle(SETTLE));
 
             assert_eq!(phase(app), Some(Phase::Gone));
-            assert_eq!(draw(app)[21].trim_end(), "bots: item-answered-differently");
-            assert_frame("Decision overlay, gone", &draw(app), &[21]);
+            assert_eq!(
+                draw(app)[21].trim_end(),
+                " \u{2717} bots: item-answered-differently"
+            );
+            // The fixture's inbox read lists both items open again, so the bar's count is the
+            // fixture's and the status row is read above: the panel is what this frame settles.
+            assert_frame("Decision overlay, gone", &draw(app), &[0, 21]);
 
             for key in [
                 Key::Char('y'),

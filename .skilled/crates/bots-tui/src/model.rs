@@ -55,6 +55,20 @@ pub struct StatusRow {
     pub path: Option<String>,
     /// The item's id, on a needs-you row.
     pub item_id: Option<String>,
+    /// The bot's last run, absent until the bot has dispatched one.
+    pub last_run: Option<StatusLastRun>,
+}
+
+/// The last run a bot recorded, as the sidebar line reads it.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct StatusLastRun {
+    /// When the run was dispatched.
+    pub dispatched_at: Option<String>,
+    /// Why the run ended.
+    pub exit_reason: Option<String>,
+    /// The class of that reason, absent on a run that ended without one.
+    pub exit_class: Option<String>,
 }
 
 /// One configured channel's listener in the status payload.
@@ -835,6 +849,41 @@ mod tests {
         let status: StatusPayload = serde_json::from_str(r#"{"rows": []}"#)
             .expect("a status payload with no listeners key parses");
         assert!(status.listeners.is_empty());
+    }
+
+    /// A bot row carries the last run it dispatched, so a sidebar line can tell why a run ended and
+    /// a run the payload names no class for still parses.
+    #[test]
+    fn status_last_run_parses() {
+        let status: StatusPayload = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/payloads/status.json"
+        )))
+        .expect("the status sample parses");
+        let last_run = status.rows[0]
+            .last_run
+            .as_ref()
+            .expect("the first row names the run it dispatched");
+        assert_eq!(last_run.exit_reason.as_deref(), Some("disabled"));
+        assert_eq!(
+            last_run.dispatched_at.as_deref(),
+            Some("2026-11-25T20:14:04.000Z")
+        );
+        assert!(last_run.exit_class.is_none());
+
+        let parked = status.rows[1]
+            .last_run
+            .as_ref()
+            .expect("the second row names the run it dispatched");
+        assert_eq!(parked.exit_class.as_deref(), Some("operator"));
+
+        let absent: StatusRow =
+            serde_json::from_str(r#"{"kind":"needs-you"}"#).expect("a row with no last run parses");
+        assert!(absent.last_run.is_none());
+
+        let null: StatusRow = serde_json::from_str(r#"{"kind":"bot","lastRun":null}"#)
+            .expect("a row whose last run is null parses");
+        assert!(null.last_run.is_none());
     }
 
     /// A grant ending within a day reads as a bare time, and exactly 24 hours is still within.

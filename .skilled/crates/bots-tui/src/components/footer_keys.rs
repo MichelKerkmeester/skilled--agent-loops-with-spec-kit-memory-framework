@@ -101,20 +101,26 @@ pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
         .join(gap.as_str())
 }
 
-/// The one-row band a footer line draws in, empty when the area has no such row.
+/// The one-row band a footer line draws in, one column in from the left edge, empty when the area
+/// has no such row.
+///
+/// The keys start where the row's own text starts, so the footer reads as one column of the page
+/// and not as a band of its own.
 fn row(area: Rect, index: u16) -> Rect {
     Rect {
-        x: area.x,
+        x: area.x.saturating_add(1),
         y: area.y.saturating_add(index),
-        width: area.width,
+        width: area.width.saturating_sub(1),
         height: area.height.saturating_sub(index).min(1),
     }
 }
 
-/// Draws the two key lines into the footer band.
+/// Draws the two key lines into the footer band, each one computed for the columns it fills.
 pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
     let style = look.role(|roles| roles.footer);
-    let width = area.width as usize;
+    // The band gives its first column to the margin `row` leaves, so a label that needs the last
+    // column of the band still fits.
+    let width = usize::from(area.width.saturating_sub(1));
     frame.render_widget(
         Paragraph::new(key_line(state, FooterLine::One, width)).style(style),
         row(area, 0),
@@ -135,6 +141,8 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
 mod tests {
     use super::*;
     use crate::state::{Palette, Size, Tab};
+    use ratatui::backend::TestBackend;
+    use ratatui::Terminal;
 
     /// A state at a size that is not the too-small context, on the given tab.
     fn state_on(tab: Tab) -> State {
@@ -190,5 +198,26 @@ mod tests {
         assert_eq!(line(23), "? help \u{b7} Ctrl+D exit");
         assert_eq!(line(33), "/ commands \u{b7} ? help \u{b7} Ctrl+D exit");
         assert_eq!(line(34), "? help \u{b7} Ctrl+C exit \u{b7} Ctrl+D exit");
+    }
+
+    /// Both key lines start one column in, and each one keeps every label that fits in W-1.
+    #[test]
+    fn footer_lines_start_one_column_in() {
+        let state = state_on(Tab::Activity);
+        let mut terminal = Terminal::new(TestBackend::new(34, 2)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                let area = frame.area();
+                draw(frame, area, &state, &plain_look());
+            })
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        for (index, line) in [FooterLine::One, FooterLine::Two].into_iter().enumerate() {
+            let drawn: String = (0..34u16)
+                .map(|x| buffer[(x, index as u16)].symbol())
+                .collect();
+            let expected = format!(" {}", key_line(&state, line, 33));
+            assert_eq!(drawn.trim_end(), expected, "line {index}");
+        }
     }
 }

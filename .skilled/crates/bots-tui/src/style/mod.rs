@@ -19,7 +19,7 @@ pub mod sheet;
 
 use ratatui::style::Color;
 
-use crate::style::look::{Look, Tier};
+use crate::style::look::{Colour, Look, Tier};
 use crate::style::sheet::SHEET;
 use crate::Options;
 
@@ -49,13 +49,15 @@ const NO_COLOUR: Colors = Colors {
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
 
-/// The two drawing flags and the look they select.
+/// The two drawing flags, the colour tier and the look they select.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Theme {
     /// Draw without colour.
     pub mono: bool,
     /// Draw with ASCII glyphs only.
     pub ascii: bool,
+    /// The colour tier the terminal takes.
+    pub tier: Tier,
 }
 
 /// One colour per meaning the screen draws.
@@ -93,46 +95,56 @@ pub struct Colors {
 // 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// One ink's colour at one tier, so every palette field reads the same way.
+fn at_tier(ink: Colour, tier: Tier) -> Color {
+    match tier {
+        Tier::C16 => ink.c16,
+        Tier::C256 => ink.c256,
+        Tier::Rgb => ink.rgb,
+    }
+}
+
 impl Theme {
-    /// Copies the two drawing flags out of the options.
+    /// Copies the drawing flags and the tier out of the options.
     pub fn new(opts: &Options) -> Theme {
         Theme {
             mono: opts.mono,
             ascii: opts.ascii,
+            tier: opts.tier,
         }
     }
 
     /// The look a component draws with, so a component holds a look and never a value.
     ///
-    /// The sheet is the one source of every colour, glyph and width, and today's terminals take
-    /// the 16-colour tier.
+    /// The sheet is the one source of every colour, glyph and width, and the theme's tier is read
+    /// once at start.
     pub fn look(&self) -> Look {
-        Look::new(&SHEET, Tier::C16, self.mono, self.ascii)
+        Look::new(&SHEET, self.tier, self.mono, self.ascii)
     }
 
     /// The palette this theme draws with.
     ///
-    /// The sheet decides every colour, so the palette is its inks at the 16-colour tier and a
-    /// mono screen resets all thirteen.
+    /// The sheet decides every colour, so the palette is its inks at the theme's tier and a mono
+    /// screen resets all thirteen.
     pub fn colors(&self) -> Colors {
         if self.mono {
             return NO_COLOUR;
         }
         let inks = SHEET.colors;
         Colors {
-            text: inks.text.c16,
-            dim: inks.dim.c16,
-            accent: inks.accent.c16,
-            stale: inks.stale.c16,
-            error: inks.error.c16,
-            needs_you: inks.needs_you.c16,
-            working: inks.working.c16,
-            scheduled: inks.scheduled.c16,
-            done: inks.done.c16,
-            stopped: inks.stopped.c16,
-            failed: inks.failed.c16,
-            recurring: inks.recurring.c16,
-            unknown: inks.unknown.c16,
+            text: at_tier(inks.text, self.tier),
+            dim: at_tier(inks.dim, self.tier),
+            accent: at_tier(inks.accent, self.tier),
+            stale: at_tier(inks.stale, self.tier),
+            error: at_tier(inks.error, self.tier),
+            needs_you: at_tier(inks.needs_you, self.tier),
+            working: at_tier(inks.working, self.tier),
+            scheduled: at_tier(inks.scheduled, self.tier),
+            done: at_tier(inks.done, self.tier),
+            stopped: at_tier(inks.stopped, self.tier),
+            failed: at_tier(inks.failed, self.tier),
+            recurring: at_tier(inks.recurring, self.tier),
+            unknown: at_tier(inks.unknown, self.tier),
         }
     }
 }
@@ -174,6 +186,7 @@ mod tests {
         let drawn = Theme {
             mono: false,
             ascii: false,
+            tier: Tier::C16,
         }
         .colors();
         let pairs = [
@@ -212,6 +225,7 @@ mod tests {
         } = Theme {
             mono: true,
             ascii: false,
+            tier: Tier::C16,
         }
         .colors();
         let fields = [

@@ -14,7 +14,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::components::clip_spans;
-use crate::layout::pane::geometry;
+use crate::layout::pane::{geometry, PaneKind};
 use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
@@ -31,12 +31,19 @@ pub struct Pane {
 
 /// One pane's title, list lines and detail lines, ready to paint.
 pub struct Body {
-    /// The pane title, drawn on the body's first row.
+    /// The pane title, drawn on the body's first row. An empty line leaves the pane's name to
+    /// another part, and the list takes the first row instead.
     pub title: Line<'static>,
-    /// The list lines, drawn from the body's third row.
+    /// The list lines, drawn below the title and the gap under it.
     pub lines: Vec<Line<'static>>,
     /// The detail lines, drawn from the body's first row when the body is wide.
     pub detail: Vec<Line<'static>>,
+    /// What the body holds, which decides how much room its list keeps and whether a detail
+    /// column stands beside it. The list panes keep a column at each side and draw their detail
+    /// text beside the rows, the pages keep the same column and draw no detail, and the chat
+    /// draws edge to edge until its own redesign, so a pane that fills every column of its cell
+    /// says so here rather than in the geometry.
+    pub kind: PaneKind,
 }
 
 /// The chat composer's rows and, in a tall body, the two rules that frame them.
@@ -73,9 +80,14 @@ pub fn paint(
         title,
         lines,
         detail,
+        kind,
     } = body;
     let count = lines.len();
-    let g = geometry(area);
+    let g = geometry(area, kind);
+    // A body that names itself elsewhere carries no caption, so its list takes the caption row
+    // and the gap row under it as well and starts on the body's own first row.
+    let captioned = !title.spans.is_empty();
+    let caption = if captioned { 2 } else { 0 };
     let has_composer = composer.is_some();
     // A framed composer takes its own rows and the two rules around them.
     let framed = composer
@@ -90,20 +102,20 @@ pub fn paint(
         .y
         .saturating_add(area.height.saturating_sub(1))
         .saturating_sub(u16::from(framed));
-    let list = if has_composer {
-        Rect {
-            height: g
-                .list
-                .height
-                .saturating_sub(u16::try_from(taken).unwrap_or(u16::MAX)),
-            ..g.list
-        }
-    } else {
-        g.list
-    };
+    let mut list = Rect::new(
+        g.list.x,
+        area.y.saturating_add(caption),
+        g.list.width,
+        area.height.saturating_sub(caption),
+    );
+    if has_composer {
+        list.height = list
+            .height
+            .saturating_sub(u16::try_from(taken).unwrap_or(u16::MAX));
+    }
     let title = clip_spans(title.spans, g.width, look.glyph(|glyphs| glyphs.ellipsis));
     // A one-row body holds the composer alone, so the title gives way to it.
-    if !has_composer || area.height > 1 {
+    if captioned && (!has_composer || area.height > 1) {
         frame.render_widget(
             Paragraph::new(title).style(look.role(|roles| roles.pane_title)),
             Rect::new(area.x, area.y, g.list.width, 1),
@@ -165,4 +177,111 @@ pub fn paint(
         }
     }
     count
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use ratatui::backend::TestBackend;
+    use ratatui::Terminal;
+
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// One drawn row, so a case reads as the rows it expects rather than as cell offsets.
+    fn drawn_row(terminal: &Terminal<TestBackend>, y: u16, width: u16) -> String {
+        let buffer = terminal.backend().buffer();
+        (0..width).map(|x| buffer[(x, y)].symbol()).collect()
+    }
+
+    /// A body with no caption keeps the two rows a caption and its gap would take, so a pane that
+    /// names itself elsewhere puts its first row where the title would have been.
+    #[test]
+    fn a_body_with_no_caption_starts_its_list_on_the_first_row() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        let body = Body {
+            title: Line::from(""),
+            lines: vec![Line::from("first"), Line::from("second")],
+            detail: Vec::new(),
+            kind: PaneKind::List,
+        };
+        terminal
+            .draw(|frame| {
+                paint(frame, Rect::new(0, 0, 20, 4), &look, body, None, false);
+            })
+            .expect("the frame draws");
+        assert_eq!(drawn_row(&terminal, 0, 20).trim(), "first");
+        assert_eq!(drawn_row(&terminal, 1, 20).trim(), "second");
+        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "");
+    }
+
+    /// A body with a caption draws as it always did, so the title keeps the first row and the gap
+    /// under it and the list starts below both.
+    #[test]
+    fn a_body_with_a_caption_keeps_the_title_and_its_gap() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        let body = Body {
+            title: Line::from("Activity"),
+            lines: vec![Line::from("first")],
+            detail: Vec::new(),
+            kind: PaneKind::List,
+        };
+        terminal
+            .draw(|frame| {
+                paint(frame, Rect::new(0, 0, 20, 4), &look, body, None, false);
+            })
+            .expect("the frame draws");
+        assert_eq!(drawn_row(&terminal, 0, 20).trim(), "Activity");
+        assert_eq!(drawn_row(&terminal, 1, 20).trim(), "");
+        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "first");
+    }
+
+    /// A captionless body with a composer gives the list every row the composer leaves, so the
+    /// rows the caption gave up reach the list rather than the space above it.
+    #[test]
+    fn a_body_with_no_caption_keeps_every_row_above_the_composer() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        let mut terminal = Terminal::new(TestBackend::new(20, 4)).expect("the test terminal opens");
+        let body = Body {
+            title: Line::from(""),
+            lines: vec![
+                Line::from("one"),
+                Line::from("two"),
+                Line::from("three"),
+                Line::from("four"),
+            ],
+            detail: Vec::new(),
+            kind: PaneKind::List,
+        };
+        let composer = Composer {
+            top: None,
+            lines: vec![Line::from("draft")],
+            caret_row: 0,
+            caret: 0,
+            bottom: None,
+        };
+        terminal
+            .draw(|frame| {
+                paint(
+                    frame,
+                    Rect::new(0, 0, 20, 4),
+                    &look,
+                    body,
+                    Some(composer),
+                    false,
+                );
+            })
+            .expect("the frame draws");
+        assert_eq!(drawn_row(&terminal, 0, 20).trim(), "one");
+        assert_eq!(drawn_row(&terminal, 1, 20).trim(), "two");
+        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "three");
+        assert_eq!(drawn_row(&terminal, 3, 20).trim(), "draft");
+    }
 }

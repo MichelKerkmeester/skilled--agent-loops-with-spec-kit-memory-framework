@@ -105,11 +105,12 @@ fn fixed_clock() -> State {
 fn group_headings() -> Vec<Entry> {
     vec![
         paragraph_entry("group_heading", "plain", 24, 1, |width, look| {
-            Paragraph::new(group_heading::line("Needs you", width, look))
+            Paragraph::new(group_heading::line("Needs you", 2, width, look))
         }),
         paragraph_entry("group_heading", "clipped", 24, 1, |width, look| {
             Paragraph::new(group_heading::line(
                 "Scheduled for the next 24 hours",
+                2,
                 width,
                 look,
             ))
@@ -267,8 +268,19 @@ fn routine_lines(
     width: usize,
     look: &Look,
 ) -> Vec<Line<'static>> {
+    let state = fixed_clock();
     (0..ROUTINE_LINES)
-        .map(|offset| routine_line(look, routine, offset, selected, width))
+        .map(|offset| -> Line<'static> {
+            routine_line(
+                look,
+                routine,
+                offset,
+                selected,
+                width,
+                state.now,
+                state.local_offset,
+            )
+        })
         .collect()
 }
 
@@ -317,7 +329,9 @@ fn detail_blocks() -> Vec<Entry> {
             "activity",
             DETAIL_COLS,
             ACTIVITY_DETAIL_ROWS,
-            move |width, look| detail_paragraph(activity_detail(&row, width, look), look),
+            move |width, look| {
+                detail_paragraph(activity_detail(&fixed_clock(), &row, width, look), look)
+            },
         ),
         paragraph_entry(
             "detail_block",
@@ -342,7 +356,9 @@ fn detail_blocks() -> Vec<Entry> {
             "routine",
             DETAIL_COLS,
             ROUTINE_DETAIL_ROWS,
-            move |width, look| detail_paragraph(routines_detail(&routine, width, look), look),
+            move |width, look| {
+                detail_paragraph(routines_detail(&fixed_clock(), &routine, width, look), look)
+            },
         ),
         paragraph_entry(
             "detail_block",

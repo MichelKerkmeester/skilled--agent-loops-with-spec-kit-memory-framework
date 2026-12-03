@@ -41,6 +41,9 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use crate::state::EpochMs;
+use crate::style::look::Tier;
+
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
@@ -63,6 +66,8 @@ pub struct Args {
     pub mono: bool,
     /// Draw with ASCII glyphs only.
     pub ascii: bool,
+    /// The colour tier the terminal takes.
+    pub tier: Tier,
     /// Ring the terminal bell when a read finds more open inbox items than the read before.
     pub bell: bool,
     /// Print the version line and leave.
@@ -76,6 +81,8 @@ pub struct Options {
     pub mono: bool,
     /// Draw with ASCII glyphs only.
     pub ascii: bool,
+    /// The colour tier the terminal takes.
+    pub tier: Tier,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -83,11 +90,12 @@ pub struct Options {
 // ───────────────────────────────────────────────────────────────────
 
 impl Args {
-    /// Copies the two drawing flags out of the parsed arguments.
+    /// Copies the drawing flags and the tier out of the parsed arguments.
     pub fn options(&self) -> Options {
         Options {
             mono: self.mono,
             ascii: self.ascii,
+            tier: self.tier,
         }
     }
 
@@ -96,6 +104,15 @@ impl Args {
     /// The environment can only add mono, so a flag on argv survives an empty `NO_COLOR`.
     pub fn with_env_mono(mut self, no_color: Option<&OsStr>, term: Option<&OsStr>) -> Args {
         self.mono = self.mono || env_mono(no_color, term);
+        self
+    }
+
+    /// Takes the colour tier the environment's terminal can show.
+    ///
+    /// The environment only reports what the terminal takes, so the tier it names replaces the
+    /// default rather than adding to it.
+    pub fn with_env_tier(mut self, colorterm: Option<&OsStr>, term: Option<&OsStr>) -> Args {
+        self.tier = env_tier(colorterm, term);
         self
     }
 }
@@ -107,6 +124,24 @@ impl Args {
 pub fn env_mono(no_color: Option<&OsStr>, term: Option<&OsStr>) -> bool {
     let no_color = no_color.is_some_and(|value| !value.is_empty());
     no_color || term == Some(OsStr::new("dumb"))
+}
+
+/// The colour tier the environment's terminal can take.
+///
+/// `COLORTERM` names a truecolor terminal, and otherwise a `TERM` that names the 256-colour table
+/// takes it. Every other terminal takes the 16 words, so the screen never draws a value the
+/// terminal cannot show.
+pub fn env_tier(colorterm: Option<&OsStr>, term: Option<&OsStr>) -> Tier {
+    let truecolor = colorterm
+        .is_some_and(|value| value == OsStr::new("truecolor") || value == OsStr::new("24bit"));
+    if truecolor {
+        return Tier::Rgb;
+    }
+    let table = term.is_some_and(|value| value.to_string_lossy().contains("256color"));
+    if table {
+        return Tier::C256;
+    }
+    Tier::C16
 }
 
 /// The one line `--version` prints.
@@ -169,6 +204,25 @@ fn next_value<'a>(
     }
 }
 
+/// The offset from UTC in seconds of an instant in the machine's own time zone.
+///
+/// The binary installs this function on its state, so every clock the screen draws is the one the
+/// operator reads. A test hands the state a fixed offset instead, because a zone read from the
+/// machine would make the same test draw differently on two hosts.
+pub fn local_offset(at: EpochMs) -> i64 {
+    // SAFETY: `localtime_r` writes into the `tm` handed to it and returns a pointer to that same
+    // struct, so the pointer is never read and the struct outlives the call. A null return means
+    // the instant could not be broken down, which reads as UTC.
+    unsafe {
+        let seconds = at.div_euclid(1_000) as libc::time_t;
+        let mut tm: libc::tm = std::mem::zeroed();
+        if libc::localtime_r(&seconds, &mut tm).is_null() {
+            return 0;
+        }
+        tm.tm_gmtoff
+    }
+}
+
 /// Runs the screen and returns its exit code.
 ///
 /// The guard restores the terminal however the loop leaves, so it outlives the terminal and
@@ -213,14 +267,19 @@ pub fn run(args: Args) -> i32 {
 
 /// The whole binary, from argv to exit code.
 pub fn main_with(argv: &[String]) -> i32 {
-    main_with_env(argv, None, None)
+    main_with_env(argv, None, None, None)
 }
 
-/// The whole binary, from argv and the two environment values to exit code.
+/// The whole binary, from argv and the three environment values to exit code.
 ///
 /// The environment is passed in rather than read here, so a test can name it. It can only add
-/// mono, and only on the path that runs the screen.
-pub fn main_with_env(argv: &[String], no_color: Option<&OsStr>, term: Option<&OsStr>) -> i32 {
+/// mono, it also picks the colour tier, and both apply on the path that runs the screen alone.
+pub fn main_with_env(
+    argv: &[String],
+    no_color: Option<&OsStr>,
+    term: Option<&OsStr>,
+    colorterm: Option<&OsStr>,
+) -> i32 {
     match parse_args(argv) {
         Ok(args) => {
             if args.version {
@@ -229,7 +288,9 @@ pub fn main_with_env(argv: &[String], no_color: Option<&OsStr>, term: Option<&Os
                 let _ = writeln!(std::io::stdout(), "{}", version_line());
                 0
             } else {
-                run(args.with_env_mono(no_color, term))
+                run(args
+                    .with_env_mono(no_color, term)
+                    .with_env_tier(colorterm, term))
             }
         }
         Err(message) => {
@@ -332,5 +393,24 @@ mod args {
             parse_args(&strings(&["--repo", "--mono"])),
             Err("--repo needs a value".to_string())
         );
+    }
+
+    /// The environment picks the richest tier the terminal names, so a plain terminal never gets a
+    /// value it cannot draw and a truecolor one keeps the palette's own channels.
+    #[test]
+    fn vr_01_tier_follows_colorterm_then_term() {
+        for (colorterm, term, want) in [
+            (Some("truecolor"), Some("xterm"), Tier::Rgb),
+            (Some("24bit"), None, Tier::Rgb),
+            (None, Some("xterm-256color"), Tier::C256),
+            (Some("yes"), Some("screen-256color"), Tier::C256),
+            (None, Some("xterm"), Tier::C16),
+            (None, None, Tier::C16),
+        ] {
+            let colorterm = colorterm.map(OsStr::new);
+            let term = term.map(OsStr::new);
+            assert_eq!(env_tier(colorterm, term), want, "COLORTERM {colorterm:?}");
+        }
+        assert_eq!(Options::default().tier, Tier::C16);
     }
 }

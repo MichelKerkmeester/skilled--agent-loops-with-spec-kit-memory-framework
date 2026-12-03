@@ -317,7 +317,7 @@ fn wait_draft_rows(
     second: &str,
     limit: Duration,
 ) -> Vec<String> {
-    let prompt = format!("> {first}");
+    let prompt = format!("❯ {first}");
     let started = Instant::now();
     loop {
         let rows = {
@@ -608,9 +608,9 @@ fn suspend_the_job_and_continue_it(dir: &Path, line: &str, answer: bool) {
     wait_bytes(&session.output, 0, b"$ ", Duration::from_secs(15));
     press(&mut session.keys, line.as_bytes());
 
-    // The banner's count comes from the inbox read, so waiting for it proves the first frame
-    // landed.
-    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice comes from the inbox read, so waiting for it proves the first
+    // frame landed.
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
 
     let pressed = written(&session.output);
     press(&mut session.keys, &[0x1a]);
@@ -633,7 +633,7 @@ fn suspend_the_job_and_continue_it(dir: &Path, line: &str, answer: bool) {
     let redrawn = wait_frame_after(
         &session.output,
         continued,
-        "pending approval",
+        "need you",
         Duration::from_secs(10),
     );
     assert!(
@@ -791,9 +791,9 @@ fn ui_16_the_title_names_the_waiting_count_and_exit_restores_it() {
         open >= 1,
         "the fixture lists an open item, so the title names a count"
     );
-    // The banner counts the same rows the title does, so waiting for it proves the inbox read
-    // landed and the title was written before the quit.
-    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice counts the same rows the title does, so waiting for it proves the
+    // inbox read landed and the title was written before the quit.
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
     // The first press draws the exit hint, and the second one leaves.
     press(&mut session.keys, b"\x04");
     press(&mut session.keys, b"\x04");
@@ -942,9 +942,9 @@ fn ui_32_an_orphaned_screen_keeps_running_after_ctrl_z() {
         Duration::from_secs(60),
     );
 
-    // The banner's count comes from the inbox read, so waiting for it proves the first frame
-    // landed.
-    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice comes from the inbox read, so waiting for it proves the first
+    // frame landed.
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
     press(&mut session.keys, &[0x1a]);
     // The status row carries the screen's own word that it found no shell to stop to, so waiting
     // for it proves the press was handled before the process is inspected.
@@ -996,9 +996,9 @@ fn ui_19_ctrl_j_reaches_the_screen_as_its_own_key() {
 
     let mut session = start_screen(&dir);
 
-    // The banner's count comes from the inbox read, so waiting for it proves the first frame
-    // landed and the status read named the bots the Chat tab picks from.
-    wait_screen(&session.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice comes from the inbox read, so waiting for it proves the first
+    // frame landed and the status read named the bots the Chat tab picks from.
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
     // A terminal sends Alt+4 as Esc then the digit, and the fixture lists more than one bot, so
     // the Chat tab opens the picker on its first row, archive. Two Downs reach hello, the bot whose
     // transcript the fixture prints, and Enter keeps it.
@@ -1246,8 +1246,8 @@ fn hangup_the_screen_exits_when_its_terminal_hangs_up() {
 
     let mut held = start_held_screen(&dir, false, true);
 
-    // The banner's count comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "need you", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal, and the next poll is five seconds away.
@@ -1281,8 +1281,8 @@ fn hangup_a_sigterm_with_the_terminal_open_still_ends_the_screen() {
 
     let mut held = start_held_screen(&dir, false, true);
 
-    // The banner's count comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "need you", Duration::from_secs(15));
 
     // SAFETY: `held.running.child.id()` is the pid of the child this test spawned and `SIGTERM`
     // only asks that process to end.
@@ -1322,8 +1322,8 @@ fn hangup_with_stderr_on_the_terminal_still_quits_with_the_hangup_code() {
 
     let mut held = start_held_screen(&dir, true, true);
 
-    // The banner's count comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "need you", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal, and the next poll is five seconds away.
@@ -1358,8 +1358,8 @@ fn pf_01_a_closed_terminal_without_a_signal_ends_the_screen() {
 
     let mut held = start_held_screen(&dir, false, false);
 
-    // The banner's count comes from the inbox read, so the first frame has landed.
-    wait_screen(&held.output, "pending approval", Duration::from_secs(15));
+    // The status row's notice comes from the inbox read, so the first frame has landed.
+    wait_screen(&held.output, "need you", Duration::from_secs(15));
 
     // The start-up reads must land before the hang-up, so no late reply fails a draw on the dead
     // terminal.

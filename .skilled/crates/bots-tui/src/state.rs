@@ -18,7 +18,7 @@ use crate::model::{
 };
 use crate::style::metrics::{
     CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_BAND, HELP_CELL, MIN_COLS,
-    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, WIDE,
+    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, SIDEBAR_FROM, WIDE,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -318,10 +318,20 @@ pub struct ExitHint {
 }
 
 /// Everything the reducer reads and the view draws.
-#[derive(Clone, Debug, Default, PartialEq)]
+///
+/// The instant a frame is built at and the zone it reads that instant in are both handed in, so a
+/// test fixes them and nothing under a frame reaches the machine's own clock.
+// The derived equality compares the two functions by address, which is all a test of a state ever
+// wants and is never what tells one zone from another.
+#[allow(unpredictable_function_pointer_comparisons)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct State {
     /// The time the last tick carried, the only clock the reducer reads.
     pub now: EpochMs,
+    /// The offset from UTC in seconds of an instant in the operator's time zone. The clock and the
+    /// zone are read through this field, so a test keeps both fixed and the screen is drawn at a
+    /// known time.
+    pub local_offset: fn(EpochMs) -> i64,
     /// The first tick at or after this time issues a refresh.
     pub next_poll_at: EpochMs,
     /// Whether the last poll found nothing new, so the next one waits longer.
@@ -376,6 +386,52 @@ pub struct State {
     pub foreign_items: Vec<ItemId>,
     /// The open inbox items the last good inbox read counted, absent before the first one.
     pub open_count: Option<usize>,
+}
+
+/// A state that has read no clock, holds nothing and reads UTC, which is where the binary starts
+/// before the first tick and every caller starts in a test.
+impl Default for State {
+    fn default() -> State {
+        State {
+            now: 0,
+            local_offset: utc,
+            next_poll_at: 0,
+            quiet: false,
+            size: Default::default(),
+            active_tab: Default::default(),
+            status: Default::default(),
+            activity: Default::default(),
+            inbox: Default::default(),
+            routines: Default::default(),
+            activity_view: Default::default(),
+            inbox_view: Default::default(),
+            routines_view: Default::default(),
+            chat: Default::default(),
+            chat_view: Default::default(),
+            overlay: Default::default(),
+            overlay_view: Default::default(),
+            palette: Default::default(),
+            help: Default::default(),
+            filters: Default::default(),
+            last_error: Default::default(),
+            exit_hint: Default::default(),
+            pending_answers: Default::default(),
+            pending_verbs: Default::default(),
+            answered: Default::default(),
+            checkout: Default::default(),
+            own_identity: Default::default(),
+            foreign_items: Default::default(),
+            open_count: Default::default(),
+        }
+    }
+}
+
+/// The zone a state reads until the caller installs the machine's own, which is UTC.
+///
+/// A zone that returns zero keeps a default state's times in the instant it was handed, so a test
+/// reads the same cells on every host.
+fn utc(_: EpochMs) -> i64 {
+    0
 }
 
 /// One status row message and the call it came from.
@@ -877,6 +933,12 @@ impl State {
     /// Whether the terminal is wide enough for the detail column.
     pub fn wide(&self) -> bool {
         self.size.cols >= WIDE
+    }
+
+    /// Whether the frame draws the bots sidebar, which takes the body's left columns from
+    /// `SIDEBAR_FROM` once a status read names a bot to draw in it.
+    pub fn sidebar(&self) -> bool {
+        self.size.cols >= SIDEBAR_FROM && self.status.rows.rows.iter().any(|row| row.kind == "bot")
     }
 }
 
@@ -3652,8 +3714,14 @@ fn chat_on_paste(state: &mut State, text: &str) {
     state.chat_view.history_index = None;
 }
 
-/// The columns the transcript and the composer draw in: the list column when the detail column is drawn.
+/// The columns the transcript and the composer draw in: the pane's own width beside the bots
+/// sidebar, the list column when the detail column is drawn and the whole terminal otherwise.
 pub fn chat_width(state: &State) -> usize {
+    // The sidebar takes the frame's left columns, so the transcript is cut to the pane the frame
+    // splits off rather than to the terminal, which would measure a line wider than it draws.
+    if state.sidebar() {
+        return usize::from(crate::layout::frame::body_rect(state).width);
+    }
     if state.wide() {
         usize::from(state.size.cols).saturating_sub(usize::from(DETAIL_BAND))
     } else {
@@ -6123,7 +6191,8 @@ mod on_overlay_action {
     /// Enter sends only while the confirm line is in the view, and pages toward it otherwise.
     #[test]
     fn ui_30_enter_sends_only_while_the_confirm_line_is_shown() {
-        let mut state = grant_state(80, 14);
+        // A body of seven rows is shorter than the confirm line needs, so the panel pages to it.
+        let mut state = grant_state(80, 12);
 
         let effects = update(&mut state, Msg::Key(Key::Char('2')));
         assert!(effects.is_empty(), "{effects:?}");
@@ -6465,11 +6534,11 @@ mod on_chat_action {
         });
 
         let rows = chat_window_rows(&state);
-        assert_eq!(rows, 13);
+        assert_eq!(rows, 15);
         let window = chat_window(&state, chat_width(&state), rows);
-        assert_eq!(window[0], ChatLine::Earlier(2));
+        assert_eq!(window[0], ChatLine::Earlier(1));
         assert_eq!(window[1], ChatLine::Blank);
-        assert_eq!(window[2], ChatLine::Label(2));
+        assert_eq!(window[2], ChatLine::Label(1));
         assert_eq!(window[window.len() - 2], ChatLine::Blank);
         assert_eq!(window[window.len() - 1], ChatLine::Working);
         assert!(window.len() <= rows);

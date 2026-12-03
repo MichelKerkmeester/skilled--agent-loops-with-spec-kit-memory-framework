@@ -44,12 +44,13 @@ mod wide;
 // The whole frame under `--ascii`, swept for a byte at or above 0x80.
 
 use bots_tui::components::header;
-use bots_tui::model::{LastRun, Routine, Start};
+use bots_tui::model::{
+    ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, Routine, RunState, Start,
+};
 use bots_tui::state::{
-    BotId, ChatMode, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
+    BotId, ChatMode, ItemId, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
 };
 use bots_tui::Options;
-use unicode_width::UnicodeWidthStr;
 
 use support::*;
 
@@ -149,20 +150,20 @@ fn io_32_f114_every_byte_under_ascii_is_below_0x80() {
 /// The five sizes between the size floor and the mockup size.
 const SIZES: [(u16, u16); 5] = [(24, 8), (30, 10), (40, 12), (60, 16), (80, 24)];
 
-/// The four tabs and the bracketed label the tab row must hold for each.
+/// The labels the top bar draws for the four tabs, each marked by the rule drawn under it.
 const TAB_LABELS: [(Tab, &str); 4] = [
-    (Tab::Activity, "[1 Activity]"),
-    (Tab::Inbox, "[2 Inbox]"),
-    (Tab::Routines, "[3 Routines]"),
-    (Tab::Chat, "[4 Chat]"),
+    (Tab::Activity, "1 Activity"),
+    (Tab::Inbox, "2 Inbox"),
+    (Tab::Routines, "3 Routines"),
+    (Tab::Chat, "4 Chat"),
 ];
 
-/// The frame row the banner draws on, four rows above the last one.
-fn banner_row(rows: u16) -> usize {
-    usize::from(rows).saturating_sub(4)
+/// The frame row the status row draws on, three rows above the last one.
+fn status_row_at(rows: u16) -> usize {
+    usize::from(rows).saturating_sub(3)
 }
 
-/// The tab row, the header flag and the chat composer all stay drawn at every size.
+/// The top bar, the header flag and the chat composer all stay drawn at every size.
 #[test]
 fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
     for (cols, rows) in SIZES {
@@ -171,9 +172,9 @@ fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
             let state = base(cols, rows, tab);
             let drawn = draw_frame(&state, cols, rows, Options::default());
             assert!(
-                drawn[1].contains(label),
-                "the tab row hides {label} at {size} on the {tab:?} tab: {:?}",
-                drawn[1]
+                drawn[0].contains(label),
+                "the top bar hides {label} at {size} on the {tab:?} tab: {:?}",
+                drawn[0]
             );
         }
     }
@@ -182,21 +183,25 @@ fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
         let size = format!("{cols}x{rows}");
         let mut state = base(cols, rows, Tab::Activity);
         fail(&mut state, Surface::Status);
+        // The bar's flag is read on its own, with no failure line in the row it can be handed to.
+        state.last_error = None;
         let drawn = draw_frame(&state, cols, rows, Options::default());
-        let header = drawn[0].trim_end();
-        assert!(
-            header.ends_with("status failed"),
-            "the header row does not end with the flag at {size}: {header:?}"
+        let bar = drawn[0].trim_end();
+        let status = drawn[status_row_at(rows)].trim_end();
+        assert_eq!(
+            header::flag(&state).as_deref(),
+            Some("status failed"),
+            "a failed status read draws no flag at {size}"
         );
-        let title = header::title(&state);
-        let flag = header::flag(&state).expect("a failed status read draws a flag");
-        let both =
-            UnicodeWidthStr::width(title.as_str()) + 1 + UnicodeWidthStr::width(flag.as_str());
-        if both > usize::from(cols) {
-            assert_eq!(
-                header.trim(),
-                "status failed",
-                "the header row keeps part of the title beside the flag at {size}: {header:?}"
+        // A bar too narrow to hold the flag hands it to the status row, so it is named either way.
+        assert!(
+            bar.ends_with("status failed") || status.ends_with("status failed"),
+            "no row names the flag at {size}: {bar:?} / {status:?}"
+        );
+        if bar.ends_with("status failed") {
+            assert!(
+                bar.contains("Activity"),
+                "the bar drops the tabs beside the flag at {size}: {bar:?}"
             );
         }
     }
@@ -210,11 +215,11 @@ fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
         state.chat_view.mode = ChatMode::Typing;
         state.chat_view.draft = "zq7".to_string();
         let drawn = draw_frame(&state, cols, rows, Options::default());
-        let banner = banner_row(rows);
+        let status = status_row_at(rows);
         assert!(
-            (3..banner).any(|y| drawn[y].contains("zq7")),
+            (2..status).any(|y| drawn[y].contains("zq7")),
             "the composer row hides the draft at {size}: {:?}",
-            &drawn[3..banner]
+            &drawn[2..status]
         );
     }
 }
@@ -251,7 +256,7 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 80, 24, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("> zq7"),
+        drawn[row].starts_with("\u{276f} zq7"),
         "the composer row does not start with the prompt: {:?}",
         drawn[row]
     );
@@ -283,7 +288,7 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
     let drawn = draw_frame(&state, 24, 8, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("[hello] > "),
+        drawn[row].starts_with("[hello] \u{276f} "),
         "the short body does not keep the bare composer row: {:?}",
         drawn[row]
     );
@@ -292,23 +297,23 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
 /// The composer's rules start at a body of six rows, so a body of five keeps the bare row.
 #[test]
 fn ui_25_the_rules_start_at_a_body_of_six_rows() {
-    // The body is the terminal's rows less the seven the bands take.
-    let state = composer_state(80, 12);
-    assert_eq!(state.body_rows(), 5, "80x12 leaves a body of five rows");
-    let drawn = draw_frame(&state, 80, 12, Options::default());
+    // The body is the terminal's rows less the five the bands take.
+    let state = composer_state(80, 10);
+    assert_eq!(state.body_rows(), 5, "80x10 leaves a body of five rows");
+    let drawn = draw_frame(&state, 80, 10, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("[hello] > "),
+        drawn[row].starts_with("[hello] \u{276f} "),
         "a body of five rows does not keep the bare composer row: {:?}",
         drawn[row]
     );
 
-    let state = composer_state(80, 13);
-    assert_eq!(state.body_rows(), 6, "80x13 leaves a body of six rows");
-    let drawn = draw_frame(&state, 80, 13, Options::default());
+    let state = composer_state(80, 11);
+    assert_eq!(state.body_rows(), 6, "80x11 leaves a body of six rows");
+    let drawn = draw_frame(&state, 80, 11, Options::default());
     let row = draft_row(&drawn);
     assert!(
-        drawn[row].starts_with("> zq7"),
+        drawn[row].starts_with("\u{276f} zq7"),
         "a body of six rows does not frame the composer: {:?}",
         drawn[row]
     );
@@ -319,14 +324,15 @@ fn ui_25_the_rules_start_at_a_body_of_six_rows() {
     );
 }
 
-/// A body of one row holds the composer alone, so the pane title gives way to it.
+/// The composer keeps the body's last row at the shortest frame, and no cell of the pane title
+/// reaches it.
 #[test]
 fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     let mut state = base(24, 8, Tab::Chat);
     land(&mut state, Payload::Inbox(inbox_fixture()));
     state.chat_view.bot = Some(BotId("hello".to_string()));
     land(&mut state, Payload::Chat(chat_fixture()));
-    assert_eq!(state.body_rows(), 1, "24x8 leaves a body of one row");
+    assert_eq!(state.body_rows(), 3, "24x8 leaves a body of three rows");
     assert_eq!(
         state.chat_view.mode,
         ChatMode::Main,
@@ -334,14 +340,14 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     );
 
     let drawn = draw_frame(&state, 24, 8, Options::default());
-    let body = &drawn[3];
+    let body = &drawn[4];
     assert!(
-        !body.contains("Chat"),
-        "a body of one row draws the pane title: {body:?}"
+        !body.contains("Chat \u{b7}"),
+        "the composer's row keeps a cell of the pane title: {body:?}"
     );
     assert!(
-        body.contains("[hello] >"),
-        "a body of one row does not draw the composer: {body:?}"
+        body.contains("[hello] \u{276f}"),
+        "the shortest body does not draw the composer: {body:?}"
     );
 
     // A 24-wide composer row fills its row, so the title's tail is read where the title is longer
@@ -350,9 +356,9 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     state.size = Size { cols: 80, rows: 8 };
     let drawn = draw_frame(&state, 80, 8, Options::default());
     assert_eq!(
-        drawn[3].trim_end(),
-        "[hello] > (Enter to type)",
-        "a body of one row keeps a cell of the pane title beside the composer"
+        drawn[4].trim_end(),
+        "[hello] \u{276f} (Enter to type)",
+        "the composer's row keeps a cell of the pane title beside it"
     );
 }
 
@@ -362,31 +368,36 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
 
 // The Routines tab draws each routine's next fire and its last run.
 
-/// The state line names the next fire and the last run, and the detail column repeats both.
+/// A routine draws its next fire and its last run, and the page beside it names what the row
+/// cannot: the last run with its age and time, and the last fire with its lateness word.
 #[test]
 fn io_11_routines_tab_draws_next_fire_and_last_run() {
     let mut state = base(120, 40, Tab::Routines);
     land(&mut state, Payload::Routines(routines_fixture()));
 
-    // The wide body cuts the first routine's state line at the detail rule, so its tail is read
-    // from the narrow body, which draws the same line whole.
+    // The wide body cuts the routine's lines at the detail text, so their tails are read from the
+    // narrow body, which draws the same lines whole.
     let (narrow, _) = draw_body(&state, 80, 24, Options::default());
     let narrow = narrow.join("\n");
-    assert!(narrow.contains("next 2026-12-01T00:15:00Z"), "{narrow}");
-    assert!(narrow.contains("last completed"), "{narrow}");
-    assert!(narrow.contains("last failed"), "{narrow}");
+    assert!(narrow.contains("next in 5d"), "{narrow}");
+    assert!(narrow.contains("last run completed"), "{narrow}");
+    assert!(narrow.contains("last run failed"), "{narrow}");
 
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     let wide = drawn.join("\n");
-    assert!(wide.contains("next 2026-12-01T00:15:00Z"), "{wide}");
-    assert!(wide.contains("nextFire  2026-12-01T00:15:00Z"), "{wide}");
+    assert!(wide.contains("next in 5d"), "{wide}");
     assert!(
-        wide.contains("lastRun   20261130T181500Z-digest completed"),
+        wide.contains("last run completed in 4d \u{b7} 30 Nov 18:15"),
+        "{wide}"
+    );
+    assert!(
+        wide.contains("last fire 30 Nov 18:15 \u{b7} on time"),
         "{wide}"
     );
 }
 
-/// A routine whose only start is an event has no next fire, so the state line and the detail both draw a dash.
+/// A routine whose only start is an event has no next fire, so its block draws no next line and
+/// its page names what happened rather than naming the dash a missing field used to draw.
 #[test]
 fn io_11_event_start_draws_no_next_fire() {
     let routine = Routine {
@@ -410,13 +421,796 @@ fn io_11_event_start_draws_no_next_fire() {
 
     let mut state = base(80, 24, Tab::Routines);
     land(&mut state, Payload::Routines(vec![routine.clone()]));
-    let (drawn, _) = draw_body(&state, 80, 24, Options::default());
+    let (drawn, count) = draw_body(&state, 80, 24, Options::default());
     let narrow = drawn.join("\n");
-    assert!(narrow.contains("next - \u{b7} last completed"), "{narrow}");
+    assert!(!narrow.contains("next"), "{narrow}");
+    assert!(
+        narrow.contains("enabled \u{b7} last run completed"),
+        "{narrow}"
+    );
+    assert_eq!(
+        count, 5,
+        "the caption, its blank row and the routine's three lines"
+    );
 
     let mut state = base(120, 40, Tab::Routines);
     land(&mut state, Payload::Routines(vec![routine]));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     let wide = drawn.join("\n");
-    assert!(wide.contains("nextFire  -"), "{wide}");
+    assert!(wide.contains("[T]  ticket-triage"), "{wide}");
+    assert!(wide.contains("last run completed"), "{wide}");
+    assert!(!wide.contains("next"), "{wide}");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Frame Bands
+// ───────────────────────────────────────────────────────────────────
+
+// The five bands a frame splits into, the top bar over them and the status row under them.
+
+use bots_tui::layout::frame::bands;
+use bots_tui::screens;
+use bots_tui::style::look::{Look, Tier};
+use bots_tui::style::sheet::SHEET;
+use ratatui::backend::TestBackend;
+use ratatui::buffer::Buffer;
+use ratatui::layout::Rect;
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::Terminal;
+
+/// The label the top bar gives the tab a frame shows, which the rule is drawn under.
+const ACTIVE_LABEL: &str = "1 Activity";
+
+/// Draws one whole frame and returns its cells, so a case reads their glyphs and their styles.
+fn drawn_cells(state: &State, cols: u16, rows: u16, opts: &Options) -> Buffer {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, opts))
+        .expect("the frame draws");
+    terminal.backend().buffer().clone()
+}
+
+/// One row of a drawn frame as its cells read.
+fn row_at(cells: &Buffer, y: u16, width: u16) -> String {
+    (0..width).map(|x| cells[(x, y)].symbol()).collect()
+}
+
+/// The column a text starts at in a drawn row.
+fn column_of(row: &str, text: &str) -> u16 {
+    let at = row
+        .find(text)
+        .unwrap_or_else(|| panic!("{text:?} is not drawn in {row:?}"));
+    u16::try_from(row[..at].chars().count()).expect("a frame row holds fewer than 65536 columns")
+}
+
+/// The status row of a frame at one size, which is the third row up from the floor.
+fn status_row(state: &State, cols: u16, rows: u16) -> String {
+    let cells = drawn_cells(state, cols, rows, &Options::default());
+    row_at(&cells, rows.saturating_sub(3), cols)
+}
+
+/// A state on one tab with the status, inbox and activity reads all landed.
+fn landed_state(cols: u16, rows: u16, tab: Tab) -> State {
+    let mut state = base(cols, rows, tab);
+    land(&mut state, Payload::Inbox(inbox_fixture()));
+    land(&mut state, Payload::Activity(activity_fixture()));
+    state
+}
+
+/// The body takes every row the chrome leaves, so no pane draws over the status row or the keys.
+#[test]
+fn vr_02_bands_give_the_body_every_row_the_chrome_leaves() {
+    let cases = [
+        (80u16, 24u16, 19u16),
+        (140, 40, 35),
+        (46, 36, 31),
+        (24, 8, 3),
+    ];
+    for (cols, rows, height) in cases {
+        let b = bands(Rect::new(0, 0, cols, rows));
+        assert_eq!(
+            b.body,
+            Rect::new(0, 2, cols, height),
+            "the body at {cols}x{rows}"
+        );
+        let state = base(cols, rows, Tab::Activity);
+        assert_eq!(
+            state.body_rows(),
+            usize::from(height),
+            "the state's body rows at {cols}x{rows}"
+        );
+    }
+}
+
+/// The tab a frame shows is marked by its label and by the rule under it alone, so a screen with
+/// no colour still names it.
+#[test]
+fn vr_03_top_bar_marks_the_active_tab_with_glyphs_alone() {
+    for (cols, rows) in [(140u16, 40u16), (100, 30), (46, 36), (24, 8)] {
+        let state = frame_state("Shell, Activity tab, rows", cols, rows);
+        let cells = drawn_cells(&state, cols, rows, &Options::default());
+        let top = row_at(&cells, 0, cols);
+        let start = column_of(&top, ACTIVE_LABEL);
+        let label = u16::try_from(ACTIVE_LABEL.chars().count()).expect("the label fits a column");
+        let light = usize::from(start).saturating_sub(1);
+        let heavy = usize::from(label) + 2;
+        let tail = usize::from(cols).saturating_sub(light + heavy);
+        let mut rule = format!(
+            "{}{}{}",
+            "\u{2500}".repeat(light),
+            "\u{2501}".repeat(heavy),
+            "\u{2500}".repeat(tail)
+        );
+        // From 132 columns the column of bots meets the rule at its divider, past this underline.
+        if cols >= 132 {
+            rule = rule
+                .chars()
+                .enumerate()
+                .map(|(at, glyph)| if at == 30 { '\u{252c}' } else { glyph })
+                .collect();
+        }
+        assert_eq!(
+            row_at(&cells, 1, cols),
+            rule,
+            "the rule under the tab at {cols}x{rows}"
+        );
+
+        // Mono drops every colour, so the label's weight and the rule's glyph are all that is left.
+        // The richer tier is drawn too, because the 16-colour inks are the terminal's own colours
+        // and would hide a colour a mono frame let through.
+        for tier in [Tier::C16, Tier::Rgb] {
+            let mono = Options {
+                mono: true,
+                tier,
+                ..Options::default()
+            };
+            let cells = drawn_cells(&state, cols, rows, &mono);
+            let top = row_at(&cells, 0, cols);
+            for y in 0..=1u16 {
+                for x in 0..cols {
+                    assert_eq!(
+                        cells[(x, y)].fg,
+                        Color::Reset,
+                        "a foreground survives mono at {cols}x{rows} ({x},{y})"
+                    );
+                    assert_eq!(
+                        cells[(x, y)].bg,
+                        Color::Reset,
+                        "a background survives mono at {cols}x{rows} ({x},{y})"
+                    );
+                }
+            }
+            let word = column_of(&top, "Activity");
+            for x in word..word + 8 {
+                assert!(
+                    cells[(x, 0)].modifier.contains(Modifier::BOLD),
+                    "the active label loses its weight at {cols}x{rows} column {x}"
+                );
+            }
+        }
+    }
+}
+
+/// The status row holds the working count at its left margin and the notice at its right, so what
+/// runs and what waits on an answer are read without leaving the tab.
+#[test]
+fn vr_04_status_row_holds_the_notice_beside_the_working_count() {
+    let working = "1 working \u{b7} read 0s ago";
+    let notice = "\u{25cf} 2 need you \u{b7} Alt+2 \u{2192} inbox";
+
+    let row = status_row(&landed_state(100, 30, Tab::Activity), 100, 30);
+    assert!(row.starts_with(&format!(" {working}")), "{row:?}");
+    assert!(row.ends_with(&format!("{notice} ")), "{row:?}");
+
+    // The inbox tab lists the items itself, so the notice would only repeat the pane above it.
+    let row = status_row(&landed_state(100, 30, Tab::Inbox), 100, 30);
+    assert!(!row.contains("need you"), "{row:?}");
+    assert!(row.starts_with(&format!(" {working}")), "{row:?}");
+}
+
+/// A read older than the freshness window names its own age instead of a count, so the row never
+/// says that a count two minutes old describes the screen.
+#[test]
+fn vr_04_status_row_gives_the_age_of_an_old_activity_read() {
+    let mut state = landed_state(100, 30, Tab::Activity);
+    let at = state.activity.last_ok_at.expect("the activity read landed");
+
+    state.now = at + 31_000;
+    let row = status_row(&state, 100, 30);
+    assert!(row.starts_with(" Activity read 31s ago"), "{row:?}");
+    assert!(
+        !row.contains("working"),
+        "an old read still counts what runs: {row:?}"
+    );
+
+    state.now = at + 29_000;
+    let row = status_row(&state, 100, 30);
+    assert!(row.starts_with(" 1 working \u{b7} read 29s ago"), "{row:?}");
+
+    let mut idle = landed_state(100, 30, Tab::Activity);
+    idle.activity.rows.clear();
+    let row = status_row(&idle, 100, 30);
+    assert!(row.starts_with(" Activity read 0s ago"), "{row:?}");
+
+    // A surface that was never read says nothing, rather than naming the age of nothing.
+    let row = status_row(&base(100, 30, Tab::Activity), 100, 30);
+    assert_eq!(row.trim_end(), "", "{row:?}");
+}
+
+/// One cell draws in the style a role resolves to, so a case names a role and never a value.
+fn assert_role(buffer: &Buffer, (x, y): (u16, u16), style: Style) {
+    assert_eq!(
+        buffer[(x, y)].fg,
+        style.fg.unwrap_or_default(),
+        "the ink at ({x},{y})"
+    );
+    assert_eq!(
+        buffer[(x, y)].modifier,
+        style.add_modifier,
+        "the weights at ({x},{y})"
+    );
+}
+
+/// The selected row is named by its focus mark and by the weight of its name alone, so a reader
+/// finds the cursor with no colour and no reverse video, while the caption and the heading over
+/// the rows stay muted and every age ends on the list's last column.
+#[test]
+fn vr_06_selected_row_reads_by_its_mark_not_reverse_video() {
+    let (cols, rows) = (80u16, 24u16);
+    let state = frame_state("Shell, Activity tab, rows", cols, rows);
+    let cells = drawn_cells(&state, cols, rows, &Options::default());
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+    let look = Look::new(&SHEET, Tier::C16, false, false);
+    let meta = look.role(|roles| roles.row_meta);
+
+    // No cell of the body spends a background on the cursor, so the row reads on a terminal that
+    // draws reverse video as nothing at all.
+    for y in body.top()..body.bottom() {
+        for x in 0..cols {
+            assert!(
+                !cells[(x, y)].modifier.contains(Modifier::REVERSED),
+                "the body keeps reverse video at ({x},{y}): {:?}",
+                row_at(&cells, y, cols)
+            );
+        }
+    }
+
+    let marked: Vec<u16> = (body.top()..body.bottom())
+        .filter(|y| row_at(&cells, *y, cols).contains('\u{276f}'))
+        .collect();
+    assert_eq!(
+        marked.len(),
+        1,
+        "one body row carries the focus mark: {marked:?}"
+    );
+    let selected = marked[0];
+    let row = row_at(&cells, selected, cols);
+    assert!(
+        row.trim_start().starts_with('\u{276f}'),
+        "the selected row starts with its mark: {row:?}"
+    );
+    let focus = column_of(&row, "\u{276f}");
+    assert!(
+        cells[(focus, selected)].modifier.contains(Modifier::BOLD),
+        "the focus mark draws in no weight at column {focus}: {row:?}"
+    );
+
+    // The weight names the selected row alone, so every cell of a bot's name is bold on the
+    // cursor's row and none of them is on any other one.
+    let mut names: Vec<String> = activity_fixture()
+        .into_iter()
+        .flat_map(|group| group.rows.into_iter().map(|row| row.bot_id))
+        .collect();
+    names.sort();
+    names.dedup();
+    let mut named = 0usize;
+    for y in body.top()..body.bottom() {
+        let drawn = row_at(&cells, y, cols);
+        for name in &names {
+            let Some(at) = drawn.find(name.as_str()) else {
+                continue;
+            };
+            let start = u16::try_from(drawn[..at].chars().count())
+                .expect("a frame row holds fewer than 65536 columns");
+            let width = u16::try_from(name.chars().count()).expect("a bot id fits a column count");
+            for x in start..start + width {
+                assert_eq!(
+                    cells[(x, y)].modifier.contains(Modifier::BOLD),
+                    y == selected,
+                    "the name {name} at ({x},{y}) does not carry the weight of its row: {drawn:?}"
+                );
+            }
+            named += 1;
+        }
+    }
+    assert!(named > 1, "the body names its bots: {named}");
+
+    // The caption heads the list and the heading over the rows names its group, and both draw in
+    // the muted role so neither competes with the rows under them.
+    let heading = (body.top()..body.bottom())
+        .find(|y| {
+            row_at(&cells, *y, cols)
+                .trim_start()
+                .starts_with("Needs you")
+        })
+        .expect("a group heading is drawn");
+    assert_role(&cells, (1, body.top()), meta);
+    assert_role(&cells, (1, heading), look.role(|roles| roles.group_heading));
+
+    // The age ends on the list's last column with one column of margin after it, so every age
+    // stops on the same column and no row reaches the pane's edge.
+    let age = "2m ago";
+    let width = u16::try_from(age.chars().count()).expect("the age fits a column");
+    let first = column_of(&row, age);
+    let last = first + width - 1;
+    assert_eq!(last, 78, "the age ends on the list's last column: {row:?}");
+    assert_eq!(
+        cells[(last + 1, selected)].symbol(),
+        " ",
+        "the list keeps a column at its right edge"
+    );
+    for x in first..=last {
+        assert_role(&cells, (x, selected), meta);
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Detail Text
+// ───────────────────────────────────────────────────────────────────
+
+// The selected row's page beside the list: plain text, with no rule, no field column and no id.
+
+/// The column the detail text starts in on a body of a hundred columns.
+const DETAIL_AT_100: u16 = 53;
+
+/// The column the detail text starts in on a body of a hundred and twenty columns.
+const DETAIL_AT_120: u16 = 63;
+
+/// The box-edge glyphs a framed part draws, none of which the detail text may hold.
+const EDGES: [char; 9] = [
+    '\u{2502}', '\u{250c}', '\u{2510}', '\u{2514}', '\u{2518}', '\u{256d}', '\u{256e}', '\u{2570}',
+    '\u{256f}',
+];
+
+/// The zone a case reads unless it names another.
+fn utc(_: i64) -> i64 {
+    0
+}
+
+/// One hour ahead of UTC, the zone that moves a late evening into the next day.
+fn plus_hour(_: i64) -> i64 {
+    3_600
+}
+
+/// The page one frame draws beside its list, every body row read from the detail column.
+fn page(drawn: &[String], cols: u16, rows: u16, from: u16) -> String {
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+    let mut text = String::new();
+    for row in &drawn[usize::from(body.top())..usize::from(body.bottom())] {
+        text.extend(row.chars().skip(usize::from(from)));
+        text.push('\n');
+    }
+    text
+}
+
+/// One activity row whose ask was a day before the fixture instant.
+fn asked_yesterday() -> ActivityRow {
+    ActivityRow {
+        bot_id: "hello".to_string(),
+        state: RunState::NeedsYou,
+        at: "2026-11-24T21:14:04.000Z".to_string(),
+        ..ActivityRow::default()
+    }
+}
+
+/// One group holding the rows a case names.
+fn needs_you(rows: Vec<ActivityRow>) -> ActivityGroup {
+    ActivityGroup {
+        id: "needs_you".to_string(),
+        title: "Needs you".to_string(),
+        rows,
+    }
+}
+
+/// One routine of one bot, with the switch and the start a case reads.
+fn routine_of(bot: &str) -> Routine {
+    Routine {
+        bot_id: BotId(bot.to_string()),
+        what: "the morning digest".to_string(),
+        starts: vec![Start {
+            kind: "cron".to_string(),
+            summary: Some("every 6h".to_string()),
+            ..Start::default()
+        }],
+        switch: "enabled".to_string(),
+        ..Routine::default()
+    }
+}
+
+/// The page is plain text: no body cell frames an edge and no row names a field, an id or a path,
+/// so what stands beside the rows reads as the bot's own page rather than as a table.
+#[test]
+fn vr_07_detail_is_text_with_no_border() {
+    let (cols, rows) = (120u16, 40u16);
+    let state = frame_state("Shell, Activity tab, rows", cols, rows);
+    let cells = drawn_cells(&state, cols, rows, &Options::default());
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+
+    for y in body.top()..body.bottom() {
+        let row = row_at(&cells, y, cols);
+        for edge in EDGES {
+            assert!(
+                !row.contains(edge),
+                "the body frames an edge at row {y}: {row:?}"
+            );
+        }
+        for word in ["Detail", "runId", "identity", "/"] {
+            assert!(
+                !row.contains(word),
+                "the body names {word:?} at row {y}: {row:?}"
+            );
+        }
+    }
+
+    // The page opens on the bot's tile, its id and the line saying what it does now.
+    let drawn: Vec<String> = (0..rows).map(|y| row_at(&cells, y, cols)).collect();
+    let text = page(&drawn, cols, rows, DETAIL_AT_120);
+    let opening = text.lines().next().unwrap_or_default();
+    assert!(opening.starts_with("[H]  hello"), "{opening:?}");
+    assert!(opening.trim_end().ends_with("1 needs you"), "{opening:?}");
+}
+
+/// The page sits three blank columns past the list from a hundred columns, and a body one column
+/// short of that width draws the list alone.
+#[test]
+fn vr_07_detail_sits_beside_the_list_from_100_columns() {
+    let (narrow, rows) = (99u16, 30u16);
+    let state = frame_state("Shell, Activity tab, rows", narrow, rows);
+    let drawn = draw_frame(&state, narrow, rows, Options::default());
+    let body = bands(Rect::new(0, 0, narrow, rows)).body;
+    for y in body.top()..body.bottom() {
+        assert!(
+            !drawn[usize::from(y)].contains("asked "),
+            "a body below the split draws a page at row {y}: {:?}",
+            drawn[usize::from(y)]
+        );
+    }
+
+    for (cols, from) in [(100u16, DETAIL_AT_100), (120u16, DETAIL_AT_120)] {
+        let state = frame_state("Shell, Activity tab, rows", cols, rows);
+        let cells = drawn_cells(&state, cols, rows, &Options::default());
+        let body = bands(Rect::new(0, 0, cols, rows)).body;
+        assert_eq!(
+            column_of(&row_at(&cells, body.top(), cols), "[H]"),
+            from,
+            "the page starts at column {from} on a {cols}-column body"
+        );
+        for y in body.top()..body.bottom() {
+            let row = row_at(&cells, y, cols);
+            for x in from - 3..from {
+                assert_eq!(
+                    cells[(x, y)].symbol(),
+                    " ",
+                    "the gap before the page is drawn at ({x},{y}): {row:?}"
+                );
+            }
+        }
+    }
+}
+
+/// Every time a page draws is an age and the local date, so a reader sees how long ago a thing
+/// happened and when that was on the clock they keep.
+#[test]
+fn vr_07_times_read_as_an_age_and_a_local_date() {
+    let (cols, rows) = (120u16, 40u16);
+
+    let mut state = base(cols, rows, Tab::Activity);
+    state.local_offset = utc;
+    land(
+        &mut state,
+        Payload::Activity(vec![needs_you(vec![asked_yesterday()])]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let at_home = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(
+        at_home.contains("asked 1d ago \u{b7} 24 Nov 21:14"),
+        "{at_home:?}"
+    );
+
+    // The same instant one hour ahead is the same age on another clock, so the date moves alone.
+    state.local_offset = plus_hour;
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let ahead = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(
+        ahead.contains("asked 1d ago \u{b7} 24 Nov 22:14"),
+        "{ahead:?}"
+    );
+
+    // An ask past its expiry says how long ago it stopped taking an answer.
+    let mut state = base(cols, rows, Tab::Inbox);
+    land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            id: ItemId("i1".to_string()),
+            bot_id: "archive".to_string(),
+            question: "Delete the old runs?".to_string(),
+            state: ItemState::Expired,
+            at: NOW.to_string(),
+            expires_at: "2026-11-19T21:14:04.000Z".to_string(),
+            ..InboxItem::default()
+        }]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let expired = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(expired.contains("expired 6d ago"), "{expired:?}");
+
+    // An ask that names no expiry has no wait to draw, so no line says when it ends.
+    let mut state = base(cols, rows, Tab::Inbox);
+    land(
+        &mut state,
+        Payload::Inbox(vec![InboxItem {
+            id: ItemId("i2".to_string()),
+            bot_id: "hello".to_string(),
+            question: "Ship the release?".to_string(),
+            state: ItemState::Open,
+            at: NOW.to_string(),
+            expires_at: String::new(),
+            ..InboxItem::default()
+        }]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let open = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(!open.contains("expire"), "{open:?}");
+
+    // A fire that went by reads as due, a streak is counted rather than named run by run, and a
+    // last run in another year keeps its year so the date still places it.
+    let mut state = base(cols, rows, Tab::Routines);
+    land(
+        &mut state,
+        Payload::Routines(vec![Routine {
+            next_fire_at: Some("2026-11-24T21:14:04.000Z".to_string()),
+            failure_streak: 3,
+            last_run: Some(LastRun {
+                run_id: "20251125T211200Z-digest".to_string(),
+                at: "2025-11-25T21:12:00.000Z".to_string(),
+                outcome: "failed".to_string(),
+            }),
+            ..routine_of("digest")
+        }]),
+    );
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let frame = drawn.join("\n");
+    assert!(frame.contains("due 1d ago"), "{frame}");
+    assert!(frame.contains("last 3 runs failed"), "{frame}");
+    let digest = page(&drawn, cols, rows, DETAIL_AT_120);
+    assert!(digest.contains("last run failed"), "{digest:?}");
+    assert!(digest.contains("25 Nov 2025 21:12"), "{digest:?}");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Page Bodies
+// ───────────────────────────────────────────────────────────────────
+
+// A page opens on its own title in the body's first row and holds no centred line.
+
+use std::ops::Range;
+
+use bots_tui::model::StatusPayload;
+
+/// The frame row a body's first row draws on, which the top bar and the rule under it leave free.
+const BODY_TOP: u16 = 2;
+
+/// The body band's rows at one size, so a page is read inside its band rather than off the top bar.
+fn body_band(cols: u16, rows: u16) -> Range<u16> {
+    let body = bands(Rect::new(0, 0, cols, rows)).body;
+    body.top()..body.bottom()
+}
+
+/// A state on one tab whose status read landed and names no bot, which draws the first-run page.
+fn no_bot_state(cols: u16, rows: u16, tab: Tab) -> State {
+    let mut state = State {
+        size: Size { cols, rows },
+        now: now(),
+        active_tab: tab,
+        ..State::default()
+    };
+    land(&mut state, Payload::Status(StatusPayload::default()));
+    state
+}
+
+/// Asserts a page draws its title in the body's first row at the body's own first column, bold.
+fn assert_page_title(cells: &Buffer, cols: u16, name: &str, title: &str) {
+    let first = row_at(cells, BODY_TOP, cols);
+    assert!(
+        first.contains(title),
+        "{name} does not open on {title:?} in the body's first row: {first:?}"
+    );
+    assert_eq!(
+        column_of(&first, title),
+        1,
+        "{name} starts {title:?} away from the body's first column: {first:?}"
+    );
+    assert!(
+        cells[(1, BODY_TOP)].modifier.contains(Modifier::BOLD),
+        "{name} draws {title:?} with no bold weight: {first:?}"
+    );
+}
+
+/// Asserts no row of a page's prose opens with more than the one column the pane keeps as its
+/// margin, which is what a line centred in the body breaks.
+///
+/// `stop` names the line a column under the prose starts on, so a list drawn under a page's words
+/// is left out of the check.
+fn assert_no_centring(
+    cells: &Buffer,
+    cols: u16,
+    band: &Range<u16>,
+    name: &str,
+    stop: Option<&str>,
+) {
+    for y in band.clone() {
+        let row = row_at(cells, y, cols);
+        if stop.is_some_and(|marker| row.contains(marker)) {
+            return;
+        }
+        // A blank row carries no word to place, so only a row with a first character is read.
+        if row.trim().is_empty() {
+            continue;
+        }
+        let indent = row.chars().take_while(|cell| *cell == ' ').count();
+        assert!(
+            indent <= 1,
+            "{name} centres a body line at row {y}: {row:?}"
+        );
+    }
+}
+
+/// The pages draw their title where the first row of the list they replace would stand rather than
+/// under a title bar or in the middle of the body.
+///
+/// Catches a page that keeps a caption row above its words, a title drawn from a column the pane's
+/// rows do not start at, a title left in the quiet weight and a body line indented to centre it.
+/// It catches too a body too narrow for the bots sidebar that no longer names its bots.
+#[test]
+fn vr_08_empty_panes_start_where_the_first_row_would() {
+    let (cols, rows) = (80u16, 24u16);
+    let band = body_band(cols, rows);
+    let pages = [
+        ("Activity, empty", "No items yet"),
+        ("Inbox, empty, banner hidden", "Nothing needs you"),
+        ("Routines, empty", "No routine yet"),
+        (
+            "Activity, loading",
+            "Loading activity\u{2026}  bots activity --json",
+        ),
+        ("Inbox, loading", "Loading inbox\u{2026}  bots inbox --json"),
+        (
+            "Routines, loading",
+            "Loading routines\u{2026}  bots routines --json",
+        ),
+        (
+            "Activity, error with no rows",
+            "No rows yet. The last read failed.",
+        ),
+    ];
+    for (heading, title) in pages {
+        let cells = drawn_cells(
+            &frame_state(heading, cols, rows),
+            cols,
+            rows,
+            &Options::default(),
+        );
+        assert_page_title(&cells, cols, heading, title);
+        // The empty activity page carries the bots under its sentence, so only the words above
+        // that column are the page's own.
+        let stop = (heading == "Activity, empty").then_some("Bots ");
+        assert_no_centring(&cells, cols, &band, heading, stop);
+    }
+
+    // A filter that keeps no row says so on the same row, so a miss reads where every page reads.
+    let mut state = base(cols, rows, Tab::Activity);
+    land(&mut state, Payload::Activity(activity_fixture()));
+    state.filters.activity = "zzz".to_string();
+    let cells = drawn_cells(&state, cols, rows, &Options::default());
+    assert_page_title(
+        &cells,
+        cols,
+        "Activity, filter miss",
+        "Nothing matches zzz.",
+    );
+    assert_no_centring(&cells, cols, &band, "Activity, filter miss", None);
+
+    // A body too narrow for the bots sidebar names the bots under the page's sentence instead of
+    // leaving them off the screen.
+    let bots = status_fixture()
+        .rows
+        .iter()
+        .filter(|row| row.kind == "bot")
+        .count();
+    let caption = format!(" Bots {bots}");
+    let cells = drawn_cells(
+        &frame_state("Activity, empty", cols, rows),
+        cols,
+        rows,
+        &Options::default(),
+    );
+    // The page's rows are read from the body's first row, so the bots' row is counted from there.
+    let drawn: Vec<String> = band
+        .clone()
+        .map(|y| row_at(&cells, y, cols).trim_end().to_string())
+        .collect();
+    let at = drawn
+        .iter()
+        .position(|row| *row == caption)
+        .unwrap_or_else(|| panic!("the empty activity tab draws no {caption:?}: {drawn:?}"));
+    assert!(at >= 2, "the bots leave no page above them: {drawn:?}");
+    assert!(
+        drawn[at - 2].starts_with(" with what it is doing"),
+        "the bots do not follow the page's sentence: {drawn:?}"
+    );
+    assert_eq!(
+        drawn[at - 1],
+        "",
+        "no blank row separates the sentence from the bots: {drawn:?}"
+    );
+}
+
+/// The first-run page names the one gap the reader can close and hangs the command that closes it
+/// under the check. It keeps that command when the body is too short to preview the tabs.
+///
+/// Catches a page that starts under a title bar, an index check that loses its setup command, a
+/// setup command dropped at a short height and a tab preview drawn in a body too short to hold it.
+#[test]
+fn vr_08_first_run_names_the_next_command() {
+    let setup = "bots setup sets up this repository and its first bot.";
+
+    let (cols, rows) = (140u16, 40u16);
+    let state = no_bot_state(cols, rows, Tab::Activity);
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let page: Vec<String> = body_band(cols, rows)
+        .map(|y| drawn[usize::from(y)].trim_end().to_string())
+        .collect();
+    assert_eq!(
+        page.first().map(String::as_str),
+        Some(" Your AI teammate"),
+        "the page does not open on its own name in the body's first row: {page:?}"
+    );
+    assert!(
+        page.iter().any(|line| line.trim() == setup),
+        "the page does not name the setup command: {page:?}"
+    );
+    let nested = page
+        .iter()
+        .position(|line| line.contains("\u{23bf}  bots status --rebuild"))
+        .unwrap_or_else(|| panic!("the page hangs no setup command under its check: {page:?}"));
+    assert!(
+        page[nested - 1].contains("status index") && page[nested - 1].contains("not built yet"),
+        "the command does not hang under the check it closes: {page:?}"
+    );
+    for tab in ["1 Activity", "2 Inbox", "3 Routines", "4 Chat"] {
+        assert!(
+            page.iter().any(|line| line.trim_start().starts_with(tab)),
+            "the page does not preview the {tab} tab: {page:?}"
+        );
+    }
+
+    // Below the height the tab preview needs, the command the reader acts on still draws and the
+    // preview is what gives way.
+    let (cols, rows) = (80u16, 16u16);
+    let state = no_bot_state(cols, rows, Tab::Activity);
+    let drawn = draw_frame(&state, cols, rows, Options::default());
+    let short: Vec<String> = body_band(cols, rows)
+        .map(|y| drawn[usize::from(y)].trim_end().to_string())
+        .collect();
+    assert!(
+        short.iter().any(|line| line.trim() == setup),
+        "a short body drops the command the reader acts on: {short:?}"
+    );
+    for tab in ["1 Activity", "2 Inbox", "3 Routines", "4 Chat"] {
+        assert!(
+            !short.iter().any(|line| line.trim_start().starts_with(tab)),
+            "a short body still previews the {tab} tab: {short:?}"
+        );
+    }
 }

@@ -79,7 +79,7 @@ The composer shows the tail of a draft that is wider than its row, so the newest
 | C10 | Chat, unanswered message | `main` | A human message with no reply and no send in flight, read back after a crash or from another process |
 | C11 | Chat, stale with the rows kept | `main` | A failed read that keeps the last messages, `stale 2m` in the title and the stderr line in the status row |
 | C12 | Chat, load error with no rows | `main` | A failed first read: the stderr line in the body and no composer |
-| C13 | Chat, bot picker | `chat`, picking | The bot list with the `›` mark, the picker footer and no composer |
+| C13 | Chat, bot picker | `chat`, picking | The bot list with the `❯` mark, the picker footer and no composer |
 
 Every frame uses one data set, the screen's: clock `2026-11-25T21:14:04Z`, operator `ada`, bots `archive`, `digest`, `hello` and `nightly-report`, and the open item `20261125T211204Z-7c1e9a40` that the screen's inbox frame already lists for `hello`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:159-175] The conversation is `hello`, whose default bot is `hello`.
 
@@ -94,9 +94,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello
 
   Loading…  bots chat hello --transcript --json
@@ -114,18 +113,18 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello                                                            │Detail
                                                                         │
   Loading…  bots chat hello --transcript --json                         │conversation  hello
@@ -159,10 +158,11 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, empty
@@ -170,9 +170,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 0 messages
 
   No messages yet.
@@ -187,21 +186,21 @@ Chat · hello · 0 messages
 
 
 
-── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
-────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+
+── hello ───────────────────────────────────────────────────────────────────────
+❯ (Enter to type)
+────────────────────────────────────────────────────────────────────────────────
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 0 messages                                               │Detail
                                                                         │
   No messages yet.                                                      │conversation  hello
@@ -232,13 +231,14 @@ Chat · hello · 0 messages                                               │Det
                                                                         │
                                                                         │
                                                                         │
+                                                                        │
+                                                                        │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, loaded
@@ -246,10 +246,11 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 4 messages
+
+
 
 
   ada → hello · 21:02
@@ -264,20 +265,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 4 messages                                               │Detail
                                                                         │
                                                                         │conversation  hello
@@ -286,6 +285,8 @@ Chat · hello · 4 messages                                               │Det
                                                                         │last reply    digest · 21:04
                                                                         │run           20261125T210410Z-c2a81f3e
                                                                         │file          conversations/hello.jsonl
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -309,12 +310,11 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, composing
@@ -322,10 +322,11 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 4 messages
+
+
 
 
   ada → hello · 21:02
@@ -340,20 +341,18 @@ Chat · hello · 4 messages
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
 ── hello ───────────────────────────────────────────────────────────────────────
-> is the release ready?
+❯ is the release ready?
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-
-type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
-Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+                                                   ● 2 need you · Alt+2 → inbox
+ type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
+ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 4 messages                                               │Detail
                                                                         │
                                                                         │conversation  hello
@@ -362,6 +361,8 @@ Chat · hello · 4 messages                                               │Det
                                                                         │last reply    digest · 21:04
                                                                         │run           20261125T210410Z-c2a81f3e
                                                                         │file          conversations/hello.jsonl
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -385,12 +386,11 @@ Chat · hello · 4 messages                                               │Det
 ✓ digest · 21:04                                                        │
     Two threads wait on you: the release notes and the cache key.       │
 ── hello ───────────────────────────────────────────────────────────────│
-> is the release ready?                                                 │
+❯ is the release ready?                                                 │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
-Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
+ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 
 ### Chat, sending
@@ -398,10 +398,11 @@ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 5 messages · sending… 3s
+
+
 
   ↑ 2 earlier messages · PgUp
 
@@ -414,22 +415,20 @@ Chat · hello · 5 messages · sending… 3s
   ada → hello · 21:12
     is the release ready?
 
-· hello · working… 3s
+◑ hello · working… 3s
 ── hello ───────────────────────────────────────────────────────────────────────
->
+❯
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-
-type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
-Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+                                                   ● 2 need you · Alt+2 → inbox
+ type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
+ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 5 messages · sending… 3s                                 │Detail
                                                                         │
                                                                         │conversation  hello
@@ -437,6 +436,8 @@ Chat · hello · 5 messages · sending… 3s                                 │
                                                                         │messages      5
                                                                         │sending       to hello, since 21:12
                                                                         │file          conversations/hello.jsonl
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -459,14 +460,13 @@ Chat · hello · 5 messages · sending… 3s                                 │
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-· hello · working… 3s                                                   │
+◑ hello · working… 3s                                                   │
 ── hello ───────────────────────────────────────────────────────────────│
->                                                                       │
+❯                                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
-Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
+ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 ```
 
 ### Chat, reply arrived
@@ -474,14 +474,15 @@ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 6 messages
 
 
+  ↑ 2 earlier messages · PgUp
 
-  ↑ 3 earlier messages · PgUp
+  ada → digest · 21:04
+    @digest summarize the open review threads
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -492,20 +493,18 @@ Chat · hello · 6 messages
 ✓ hello · 21:14
     Yes. CI is green and the changelog is merged.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages                                               │Detail
                                                                         │
                                                                         │conversation  hello
@@ -514,6 +513,8 @@ Chat · hello · 6 messages                                               │Det
                                                                         │last reply    hello · 21:14
                                                                         │run           20261125T211204Z-7c1e9a40
                                                                         │file          conversations/hello.jsonl
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -537,12 +538,11 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:14                                                         │
     Yes. CI is green and the changelog is merged.                       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, parked with its item id
@@ -550,14 +550,15 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 6 messages
 
 
+  ↑ 2 earlier messages · PgUp
 
-  ↑ 3 earlier messages · PgUp
+  ada → digest · 21:04
+    @digest summarize the open review threads
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -565,23 +566,21 @@ Chat · hello · 6 messages
   ada → hello · 21:12
     is the release ready?
 
-! hello · 21:12
+● hello · 21:12
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages                                               │Detail
                                                                         │
                                                                         │conversation  hello
@@ -591,6 +590,8 @@ Chat · hello · 6 messages                                               │Det
                                                                         │run           20261125T211204Z-7c1e9a40
                                                                         │item          20261125T211204Z-7c1e9a40
                                                                         │answer in     Inbox, Alt+2
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -610,15 +611,14 @@ Chat · hello · 6 messages                                               │Det
   ada → hello · 21:12                                                   │
     is the release ready?                                               │
                                                                         │
-! hello · 21:12                                                         │
+● hello · 21:12                                                         │
     needs you: Ship the release? (item 20261125T211204Z-7c1e9a40)       │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, failed with its reason
@@ -626,14 +626,15 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 6 messages
 
 
+  ↑ 2 earlier messages · PgUp
 
-  ↑ 3 earlier messages · PgUp
+  ada → digest · 21:04
+    @digest summarize the open review threads
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -644,20 +645,18 @@ Chat · hello · 6 messages
 ✗ hello · 21:12
     failed: executor exited 1
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-bots: chat --message exited 1: executor exited 1
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ ✗ bots: chat --message exited 1: executor exited 1
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages                                               │Detail
                                                                         │
                                                                         │conversation  hello
@@ -666,6 +665,8 @@ Chat · hello · 6 messages                                               │Det
                                                                         │last reply    hello · 21:12 · failed
                                                                         │run           20261125T211204Z-7c1e9a40
                                                                         │reason        executor exited 1
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -689,12 +690,11 @@ Chat · hello · 6 messages                                               │Det
 ✗ hello · 21:12                                                         │
     failed: executor exited 1                                           │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-bots: chat --message exited 1: executor exited 1
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ ✗ bots: chat --message exited 1: executor exited 1
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, redacted reply
@@ -702,14 +702,15 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 6 messages
 
 
+  ↑ 2 earlier messages · PgUp
 
-  ↑ 3 earlier messages · PgUp
+  ada → digest · 21:04
+    @digest summarize the open review threads
 
 ✓ digest · 21:04
     Two threads wait on you: the release notes and the cache key.
@@ -720,20 +721,18 @@ Chat · hello · 6 messages
 ✓ hello · 21:13
     It is [redacted: release-token], kept in the vault.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 6 messages                                               │Detail
                                                                         │
                                                                         │conversation  hello
@@ -742,6 +741,8 @@ Chat · hello · 6 messages                                               │Det
                                                                         │last reply    hello · 21:13
                                                                         │run           20261125T211302Z-9e0f6b21
                                                                         │redacted      release-token
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -765,12 +766,11 @@ Chat · hello · 6 messages                                               │Det
 ✓ hello · 21:13                                                         │
     It is [redacted: release-token], kept in the vault.                 │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, unanswered message
@@ -778,14 +778,15 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 5 messages
 
+  ada → hello · 21:02
+    what changed on main since yesterday?
 
-
-  ↑ 2 earlier messages · PgUp
+✓ hello · 21:03
+    Three merges: the lint fix, the changelog and the CI cache bump.
 
   ada → digest · 21:04
     @digest summarize the open review threads
@@ -796,20 +797,18 @@ Chat · hello · 5 messages
   ada → hello · 21:12 · no reply yet
     is the release ready?
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 5 messages                                               │Detail
                                                                         │
                                                                         │conversation  hello
@@ -817,6 +816,8 @@ Chat · hello · 5 messages                                               │Det
                                                                         │messages      5
                                                                         │unanswered    1, ada · 21:12
                                                                         │file          conversations/hello.jsonl
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -841,12 +842,11 @@ Chat · hello · 5 messages                                               │Det
   ada → hello · 21:12 · no reply yet                                    │
     is the release ready?                                               │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, stale with the rows kept
@@ -854,12 +854,13 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello · 4 messages · stale 2m
 
-  ↑ 1 earlier message · PgUp
+
+  ada → hello · 21:02
+    what changed on main since yesterday?
 
 ✓ hello · 21:03
     Three merges: the lint fix, the changelog and the CI cache bump.
@@ -872,20 +873,18 @@ Chat · hello · 4 messages · stale 2m
 
   Messages from the last successful read stay on screen.
 ── hello ───────────────────────────────────────────────────────────────────────
-> (Enter to type)
+❯ (Enter to type)
 ────────────────────────────────────────────────────────────────────────────────
-! 2 pending approvals · Alt+2 → inbox
-bots: chat --transcript --json exited 1: conversation file unreadable
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello · 4 messages · stale 2m                                    │Detail
                                                                         │
                                                                         │conversation  hello
@@ -894,6 +893,8 @@ Chat · hello · 4 messages · stale 2m                                    │De
                                                                         │last reply    digest · 21:04
                                                                         │run           20261125T210410Z-c2a81f3e
                                                                         │file          conversations/hello.jsonl
+                                                                        │
+                                                                        │
                                                                         │
                                                                         │
                                                                         │
@@ -917,12 +918,11 @@ Chat · hello · 4 messages · stale 2m                                    │De
                                                                         │
   Messages from the last successful read stay on screen.                │
 ── hello ───────────────────────────────────────────────────────────────│
-> (Enter to type)                                                       │
+❯ (Enter to type)                                                       │
 ────────────────────────────────────────────────────────────────────────│
-! 2 pending approvals · Alt+2 → inbox
-bots: chat --transcript --json exited 1: conversation file unreadable
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, load error with no rows
@@ -930,9 +930,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · hello
 
   bots: chat --transcript --json exited 1: conversation file unreadable
@@ -950,18 +949,18 @@ Chat · hello
 
 
 
-! 2 pending approvals · Alt+2 → inbox
-bots: chat --transcript --json exited 1: conversation file unreadable
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+
+
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · hello                                                            │Detail
                                                                         │
   bots: chat --transcript --json exited 1: conversation file unreadable │conversation  hello
@@ -995,10 +994,11 @@ Chat · hello                                                            │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
-bots: chat --transcript --json exited 1: conversation file unreadable
-Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
-/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Chat, bot picker
@@ -1006,14 +1006,13 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
 Chat · choose a bot
 
   archive
   digest
-› hello
+❯ hello
   nightly-report
 
   The bot you pick is the default bot of its own conversation.
@@ -1026,23 +1025,23 @@ Chat · choose a bot
 
 
 
-! 2 pending approvals · Alt+2 → inbox
 
-↑↓ select · Enter choose · Esc close
-Ctrl+C close · Ctrl+D exit
+
+                                                   ● 2 need you · Alt+2 → inbox
+ ↑↓ select · Enter choose · Esc close
+ Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
 Chat · choose a bot                                                     │Detail
                                                                         │
   archive                                                               │bot           hello
   digest                                                                │conversation  hello
-› hello                                                                 │messages      4
+❯ hello                                                                 │messages      4
   nightly-report                                                        │
                                                                         │
   The bot you pick is the default bot of its own conversation.          │
@@ -1071,10 +1070,11 @@ Chat · choose a bot                                                     │Deta
                                                                         │
                                                                         │
                                                                         │
-! 2 pending approvals · Alt+2 → inbox
-
-↑↓ select · Enter choose · Esc close
-Ctrl+C close · Ctrl+D exit
+                                                                        │
+                                                                        │
+                                                                                           ● 2 need you · Alt+2 → inbox
+ ↑↓ select · Enter choose · Esc close
+ Ctrl+C close · Ctrl+D exit
 ```
 
 ## 5. WHAT THE FRAMES DO NOT SHOW

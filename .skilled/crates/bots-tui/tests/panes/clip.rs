@@ -23,7 +23,7 @@ const COLS: u16 = 80;
 /// The frame height every case draws at.
 const ROWS: u16 = 24;
 
-/// The frame row the one landed item draws on.
+/// The frame row the one landed item's question draws on, under the caption and the group heading.
 const ROW: u16 = 5;
 
 /// A question of `a` letters, then the rocket, then a combining mark and a tail.
@@ -89,30 +89,33 @@ fn assert_wide_cells_whole(cells: &[String], label: &str) {
 /// A question cut inside the width never splits a double-width cell.
 #[test]
 fn clip_never_splits_a_wide_cell() {
-    // The rocket would need the last two columns, so the cut lands on it.
-    let state = inbox_state(&question(37));
+    // The rocket would need the last two columns the question may use, so the cut lands on it.
+    let state = inbox_state(&question(66));
     let cells = row_cells(&draw_buffer(&state, Options::default()));
     assert_eq!(
-        cells[78], "\u{2026}",
+        cells[71], "\u{2026}",
         "the cut mark sits in the last column it may use"
     );
     assert!(
         !cells.iter().any(|cell| cell.contains('\u{1f680}')),
         "a double-width cell that does not fit is dropped whole"
     );
-    assert_eq!(cells[79], " ", "the cut stops one column short of the edge");
+    assert_eq!(
+        cells[79], " ",
+        "the list keeps a column at the frame's edge"
+    );
     assert_wide_cells_whole(&cells, "the rocket cut");
 
-    // The rocket fits whole, so the cut lands on the combining mark that follows it.
-    let state = inbox_state(&question(36));
+    // The rocket fits whole, so the cut lands on the text that follows it.
+    let state = inbox_state(&question(64));
     let cells = row_cells(&draw_buffer(&state, Options::default()));
     assert_eq!(
-        cells[77], "\u{1f680}",
+        cells[69], "\u{1f680}",
         "the rocket starts in the column it fits in"
     );
     assert_eq!(
-        cells[79], "\u{2026}",
-        "the cut mark sits in the last column"
+        cells[71], "\u{2026}",
+        "the cut mark sits in the last column it may use"
     );
     assert!(
         !cells.iter().any(|cell| cell.contains('\u{301}')),
@@ -121,16 +124,20 @@ fn clip_never_splits_a_wide_cell() {
     assert_wide_cells_whole(&cells, "the rocket kept");
 
     // The ASCII cut marks the same question with three dots.
-    let state = inbox_state(&question(37));
+    let state = inbox_state(&question(66));
     let cells = row_cells(&draw_buffer(
         &state,
         Options {
             mono: false,
             ascii: true,
+            ..Options::default()
         },
     ));
-    assert_eq!(cells[77], ".", "the ascii cut starts in column 77");
-    assert_eq!(cells[78], ".", "the ascii cut fills column 78");
-    assert_eq!(cells[79], ".", "the ascii cut ends in the last column");
+    assert_eq!(cells[69], ".", "the ascii cut starts in column 69");
+    assert_eq!(cells[70], ".", "the ascii cut fills column 70");
+    assert_eq!(
+        cells[71], ".",
+        "the ascii cut ends in the last column it may use"
+    );
     assert_wide_cells_whole(&cells, "the ascii cut");
 }

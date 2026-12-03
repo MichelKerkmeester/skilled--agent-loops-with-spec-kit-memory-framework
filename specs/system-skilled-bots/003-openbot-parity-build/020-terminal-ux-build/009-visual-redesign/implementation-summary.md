@@ -57,6 +57,8 @@ Version 3 answers the operator's words, "Fonts used, conversation text ui etc sh
 
 Base: ce58a78e8d9
 
+Build base: d677c9d5287
+
 The before set, run at 020.008's head 211659f8ff2 and committed in WT 638 as 40bcf40eb75, holds 87 emulated PNGs.
 
 T006 check, round 1: the orchestrator viewed the rendered PNGs on 2026-12-02 in montages, and one montage cropped M16, so M16 was not fully viewed and the statement that all 18 were opened was wrong. M07 showed a pending count and a working run on the first-run page, unlike before shot 16, so the orchestrator fixed those two frame rows by hand in the sheet and in design/mockups/frames.md and rebuilt the set.

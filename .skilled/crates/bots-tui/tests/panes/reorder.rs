@@ -129,12 +129,12 @@ fn selection_survives_reorder() {
     assert_eq!(state.activity_view.selected, Some(key));
 
     // The drawn focus mark has to sit on the moved row, so the selection is visible and not
-    // only stored.
+    // only stored. The moved row draws as done, so its marker names the state it carries.
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
     let focus = drawn
         .iter()
-        .find(|line| line.contains('\u{203a}'))
+        .find(|line| line.contains('\u{276f}'))
         .expect("one drawn row holds the focus mark");
     assert!(focus.contains("nightly-report"), "{focus}");
-    assert!(focus.contains("done"), "{focus}");
+    assert!(focus.contains('\u{2713}'), "{focus}");
 }

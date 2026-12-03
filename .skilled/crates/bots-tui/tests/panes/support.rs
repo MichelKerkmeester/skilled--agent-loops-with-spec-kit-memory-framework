@@ -349,97 +349,12 @@ pub struct Correction {
     pub reason: &'static str,
 }
 
-/// The eleven mockup rows the drawn frame corrects.
-pub const CORRECTIONS: &[Correction] = &[
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "80x24",
-        row: 12,
-        left: "  \u{25cb} nightly-report   scheduled   in 4h",
-        right: "",
-        reason: "the mockup draws in 5h, but the next fire is 4h 45m 56s ahead and the one age formatter rounds down",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 3,
-        left: "Activity \u{b7} 7 groups \u{b7} 10 rows",
-        right: "Detail",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 4,
-        left: "",
-        right: "",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 5,
-        left: "Needs you",
-        right: "bot       hello",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 6,
-        left: "\u{203a} ! hello            needs_you   2m ago",
-        right: "identity  skilled-scratch/hello",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 7,
-        left: "  ! digest           needs_you   9m ago",
-        right: "state     needs_you",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 8,
-        left: "Working",
-        right: "at        2026-11-25T21:12:04Z",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 9,
-        left: "  \u{b7} nightly-report   working     now",
-        right: "actor     ada",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 10,
-        left: "Scheduled",
-        right: "runId     20261125T211204Z-7c1e9a40",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 11,
-        left: "  \u{25cb} digest           scheduled   in 3h",
-        right: "",
-        reason: "the mockup draws this detail column two rows low with no rule on rows 3 and 4, unlike every other 120x40 pane frame",
-    },
-    Correction {
-        heading: "Shell, Activity tab, rows",
-        size: "120x40",
-        row: 12,
-        left: "  \u{25cb} nightly-report   scheduled   in 4h",
-        right: "",
-        reason: "the mockup draws in 5h, but the next fire is 4h 45m 56s ahead and the one age formatter rounds down",
-    },
-];
+/// The mockup rows the drawn frame corrects.
+///
+/// The write pass fills every row from the frame the tests draw, so the document and the pane
+/// agree everywhere and no row needs a correction. A frame that again draws a row the document
+/// cannot carry puts its correction back here.
+pub const CORRECTIONS: &[Correction] = &[];
 
 /// The mockup frame with every correction of this heading and size put in place.
 pub fn expected_frame(heading: &str, size: &str) -> Vec<String> {
@@ -511,6 +426,7 @@ pub fn assert_body(heading: &str) {
         let state = frame_state(heading, cols, rows);
         let (drawn, _) = draw_body(&state, cols, rows, Options::default());
         let size = format!("{cols}x{rows}");
-        assert_rows(heading, &size, &drawn, 3..=usize::from(rows) - 5);
+        // The body starts under the top bar and the rule, and ends above the status row.
+        assert_rows(heading, &size, &drawn, 2..=usize::from(rows) - 4);
     }
 }

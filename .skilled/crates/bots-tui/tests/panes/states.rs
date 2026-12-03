@@ -8,11 +8,8 @@ use super::support::*;
 use bots_tui::state::{PaneState, Payload, Surface, Tab};
 use bots_tui::Options;
 
-/// The frame row the pane title draws on, the first row of the body band.
-const TITLE_ROW: usize = 3;
-
-/// The frame row the first list line draws on, two rows under the title.
-const FIRST_LINE: usize = 5;
+/// The body's first row, which a page's title and a list's first line both take.
+const FIRST_ROW: usize = 2;
 
 /// The three data panes, each with the verb its loading line names.
 const LOADING: [(&str, &str); 3] = [
@@ -47,25 +44,27 @@ fn ascii() -> Options {
     Options {
         mono: false,
         ascii: true,
+        ..Options::default()
     }
 }
 
-/// Every data pane names the verb it waits on while its first read is out.
+/// Every data pane names the verb it waits on while its first read is out, on the row its words
+/// take from the list it will replace.
 #[test]
 fn loading_draws_a_named_line() {
     for (heading, verb) in LOADING {
         let state = frame_state(heading, 80, 24);
         let (drawn, _) = draw_body(&state, 80, 24, Options::default());
         assert_eq!(
-            row(&drawn, FIRST_LINE),
-            format!("  Loading\u{2026}  bots {verb} --json"),
+            row(&drawn, FIRST_ROW),
+            format!(" Loading {verb}\u{2026}  bots {verb} --json"),
             "{heading}"
         );
 
         let (drawn, _) = draw_body(&state, 80, 24, ascii());
         assert_eq!(
-            row(&drawn, FIRST_LINE),
-            format!("  Loading...  bots {verb} --json"),
+            row(&drawn, FIRST_ROW),
+            format!(" Loading {verb}...  bots {verb} --json"),
             "{heading} under --ascii"
         );
     }
@@ -81,11 +80,11 @@ fn error_keeps_rows_and_sets_stale() {
 
     assert_eq!(state.activity.pane_state(), PaneState::Stale);
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    assert_eq!(row(&drawn, TITLE_ROW), "Activity \u{b7} stale 2m");
+    assert_eq!(row(&drawn, FIRST_ROW), " stale 2m");
     assert!(
         drawn
             .iter()
-            .any(|line| line.contains("hello") && line.contains("needs_you")),
+            .any(|line| line.contains("hello") && line.contains('\u{25cf}')),
         "the kept rows are still drawn: {drawn:?}"
     );
     assert_eq!(
@@ -100,12 +99,14 @@ fn error_keeps_rows_and_sets_stale() {
 
     assert_eq!(state.inbox.pane_state(), PaneState::Stale);
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    assert_eq!(row(&drawn, TITLE_ROW), "Inbox \u{b7} stale 2m");
+    assert_eq!(row(&drawn, FIRST_ROW), " stale 2m");
     assert!(
-        drawn
-            .iter()
-            .any(|line| line.contains("hello") && line.contains("open")),
+        drawn.iter().any(|line| line.contains("Ship the release?")),
         "the kept items are still drawn: {drawn:?}"
+    );
+    assert!(
+        drawn.iter().any(|line| line.contains("hello")),
+        "the kept items still name their bots: {drawn:?}"
     );
     assert_eq!(
         state.last_error.as_ref().map(|line| line.text.as_str()),

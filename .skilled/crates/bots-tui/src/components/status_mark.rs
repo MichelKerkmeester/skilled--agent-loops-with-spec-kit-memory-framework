@@ -86,17 +86,17 @@ mod tests {
             assert_eq!(marker(&state, &ascii).chars().count(), 1);
             assert!(marker(&state, &ascii).is_ascii());
         }
-        assert_eq!(marker(&RunState::Working, &unicode), "\u{b7}");
+        assert_eq!(marker(&RunState::Working, &unicode), "\u{25d1}");
         assert_eq!(marker(&RunState::Working, &ascii), "*");
         assert_eq!(marker(&RunState::Done, &unicode), "\u{2713}");
         assert_eq!(marker(&RunState::Done, &ascii), "+");
         assert_eq!(marker(&RunState::Failed, &unicode), "\u{2717}");
         assert_eq!(marker(&RunState::Failed, &ascii), "x");
-        assert_eq!(marker(&RunState::NeedsYou, &unicode), "!");
+        assert_eq!(marker(&RunState::NeedsYou, &unicode), "\u{25cf}");
         assert_eq!(marker(&RunState::NeedsYou, &ascii), "!");
-        assert_eq!(marker(&RunState::Stopped, &unicode), "\u{2013}");
+        assert_eq!(marker(&RunState::Stopped, &unicode), "\u{2298}");
         assert_eq!(marker(&RunState::Stopped, &ascii), "-");
-        assert_eq!(marker(&RunState::Scheduled, &unicode), "\u{25cb}");
+        assert_eq!(marker(&RunState::Scheduled, &unicode), "\u{25cc}");
         assert_eq!(marker(&RunState::Scheduled, &ascii), "o");
         assert_eq!(marker(&RunState::Recurring, &unicode), "\u{21bb}");
         assert_eq!(marker(&RunState::Recurring, &ascii), "r");

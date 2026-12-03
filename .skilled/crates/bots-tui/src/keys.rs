@@ -1930,12 +1930,12 @@ mod tests {
         assert_eq!(state.inbox_view.selected, Some(ItemId("i0".to_string())));
 
         update(&mut state, Msg::Key(Key::PageDown));
-        assert_eq!(state.inbox_view.selected, Some(ItemId("i15".to_string())));
+        assert_eq!(state.inbox_view.selected, Some(ItemId("i17".to_string())));
         assert_eq!(state.inbox_view.scroll, 1);
         update(&mut state, Msg::Key(Key::PageDown));
         assert_eq!(state.inbox_view.selected, Some(ItemId("i19".to_string())));
         update(&mut state, Msg::Key(Key::PageUp));
-        assert_eq!(state.inbox_view.selected, Some(ItemId("i4".to_string())));
+        assert_eq!(state.inbox_view.selected, Some(ItemId("i2".to_string())));
 
         assert_eq!(
             resolve(

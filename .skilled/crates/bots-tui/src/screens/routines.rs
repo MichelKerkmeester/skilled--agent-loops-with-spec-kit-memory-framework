@@ -2,7 +2,7 @@
 // MODULE: Routines Screen
 // ───────────────────────────────────────────────────────────────────
 
-//! Draws the routines pane: its title, its visible routine lines and its detail column.
+//! Draws the routines pane: its caption, its visible routine lines and its detail column.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -12,17 +12,17 @@ use ratatui::layout::Rect;
 use ratatui::text::Line;
 
 use crate::components::detail_block::routines_detail;
-use crate::components::empty_state::{filter_miss_body, routines_empty_body};
+use crate::components::empty_state::{filter_miss_body, routines_empty_body, title_weight};
 use crate::components::error_body::error_body;
 use crate::components::loading::loading_body;
 use crate::components::pane_frame::{Body, Pane};
-use crate::components::pane_title::{filtered_title, stale_title};
-use crate::components::routine_row::routine_line;
-use crate::layout::palette::window_start;
-use crate::layout::pane::geometry;
+use crate::components::pane_title::filtered_title;
+use crate::components::routine_row::{routine_height, routine_line};
+use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::state::{PaneState, State, Tab};
 use crate::style::look::Look;
-use crate::style::metrics::{DETAIL_WIDTH, ROUTINE_LINES};
+use crate::style::metrics::DETAIL_WIDTH;
+use crate::text::age::stale_label;
 use crate::text::{clip, count};
 
 // ───────────────────────────────────────────────────────────────────
@@ -44,71 +44,247 @@ pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
     let pane = ROUTINES;
     let routines = &state.routines.rows;
     let filter = crate::state::tab_filter(state, Tab::Routines);
-    let separator = look.glyph(|glyphs| glyphs.separator);
-    let title = filtered_title(
-        &format!(
-            "{} {separator} {}",
-            pane.name,
-            count(routines.len(), "routine", "routines")
-        ),
-        filter,
-        look,
-    );
+    // A stale list keeps its routines, so its own first line dates them: the age of the last good
+    // read in the count's place, then the tab's filter, so a short list still says why.
     let stale = filtered_title(
-        &stale_title(state, &pane, state.routines.last_ok_at, look),
+        &state
+            .routines
+            .last_ok_at
+            .map_or_else(String::new, |at| stale_label(state.now, at)),
         filter,
         look,
     );
     // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && routines.is_empty();
-    match state.routines.pane_state() {
+    let body = match state.routines.pane_state() {
         PaneState::Loading => loading_body(look, area, &pane),
         PaneState::Error => error_body(look, area, &pane, state.routines.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(look, area, &title, filter),
+        PaneState::Empty if miss => filter_miss_body(look, area, pane.name, filter),
         PaneState::Empty => routines_empty_body(look, area, pane.name),
-        PaneState::Rows => routines_body(state, look, area, &title),
-        PaneState::Stale if miss => filter_miss_body(look, area, &stale, filter),
-        PaneState::Stale if routines.is_empty() => routines_empty_body(look, area, &stale),
-        PaneState::Stale => routines_body(state, look, area, &stale),
+        PaneState::Rows => routines_body(state, look, area, None),
+        PaneState::Stale if miss => filter_miss_body(look, area, pane.name, filter),
+        PaneState::Stale if routines.is_empty() => routines_empty_body(look, area, pane.name),
+        PaneState::Stale => routines_body(state, look, area, Some(&stale)),
+    };
+    // A page beside the bots sidebar starts at the pane's own first column, because the divider in
+    // front of it is the margin a page keeps at its sides.
+    if state.sidebar() && body.kind == PaneKind::Page {
+        return Body {
+            kind: PaneKind::SidebarPage,
+            ..body
+        };
     }
+    body
 }
 
-/// Builds the routines pane's visible routine lines and its detail column under the given title.
-fn routines_body(state: &State, look: &Look, area: Rect, title: &str) -> Body {
-    let g = geometry(area);
+/// Builds the routines pane's visible lines and its detail column.
+///
+/// The caption heads the list as its own first line, so it scrolls with the list it heads: the
+/// count of the routines, or the age of the last good read while the pane is stale.
+fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) -> Body {
+    let kind = if state.sidebar() {
+        PaneKind::SidebarList
+    } else {
+        PaneKind::List
+    };
+    let g = geometry(area, kind);
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let routines = &state.routines.rows;
     let selected = state.routines_view.selected.as_ref();
-    let selected_line = selected
+    let filter = crate::state::tab_filter(state, Tab::Routines);
+    // The caption heads the list as its own first line: the count of the routines, or the age of
+    // the last good read while the pane is stale, which the page's own weight carries.
+    let (caption, weight) = match stale {
+        Some(age) => (age.to_string(), title_weight(look)),
+        None => (
+            filtered_title(&count(routines.len(), "routine", "routines"), filter, look),
+            look.role(|roles| roles.row_meta),
+        ),
+    };
+    let rows = usize::from(area.height);
+    // Every routine is its own block, so the blank rows the pane can afford stand between the
+    // routines and after the caption, and no heading opens a group.
+    let mut heights = Vec::with_capacity(routines.len() + 1);
+    heights.push(1);
+    heights.extend(routines.iter().map(routine_height));
+    let gaps = rhythm(&heights, rows);
+    let (starts, total) = block_starts(&heights, &gaps);
+    let selected_block = selected
         .and_then(|key| routines.iter().position(|routine| &routine.bot_id == key))
-        .map_or(0, |index| index * ROUTINE_LINES);
-    let start = window_start(selected_line, state.routines_view.scroll, g.visible);
-    let total = routines.len() * ROUTINE_LINES;
-    let end = start.saturating_add(g.visible).min(total);
+        .map(|index| index + 1);
+    let start = window_first(
+        &starts,
+        &heights,
+        selected_block,
+        state.routines_view.scroll,
+        rows,
+        total,
+    );
 
-    // Only the lines inside the window are built, so a long list costs the same as a short one.
-    let mut lines: Vec<Line<'static>> = Vec::new();
-    for line_no in start..end {
-        let Some(routine) = routines.get(line_no / ROUTINE_LINES) else {
-            continue;
-        };
-        lines.push(routine_line(
-            look,
-            routine,
-            line_no % ROUTINE_LINES,
-            selected,
-            g.width,
-        ));
+    // Only the lines inside the window are built, so a payload of thousands of routines costs the
+    // same as one that fits.
+    let end = start.saturating_add(rows).min(total);
+    let mut lines: Vec<Line<'static>> = Vec::with_capacity(end.saturating_sub(start));
+    let mut at = 0usize;
+    for (index, height) in heights.iter().enumerate() {
+        let block_end = at.saturating_add(*height);
+        let gap_end = block_end.saturating_add(gaps.get(index).copied().unwrap_or(0));
+        let from = at.max(start);
+        let to = block_end.min(end);
+        if from < to {
+            if index == 0 {
+                lines.push(Line::styled(clip(&caption, g.width, ellipsis), weight));
+            } else {
+                let routine = &routines[index - 1];
+                for line_no in from..to {
+                    lines.push(routine_line(
+                        look,
+                        routine,
+                        line_no - at,
+                        selected,
+                        g.width,
+                        state.now,
+                        state.local_offset,
+                    ));
+                }
+            }
+        }
+        // The blank rows a block leaves behind belong to the window too, so a view that is
+        // scrolled keeps the air between the blocks it shows.
+        for _ in block_end.max(start)..gap_end.min(end) {
+            lines.push(Line::default());
+        }
+        at = gap_end;
+        if at >= end {
+            break;
+        }
     }
 
+    // The page is laid out in the column the pane paints it into, so a wide body keeps a fact on
+    // one line and the split's own edge never cuts one.
+    let detail_width = g
+        .detail
+        .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
-            Some(routine) => routines_detail(routine, DETAIL_WIDTH, look),
+            Some(routine) => routines_detail(state, routine, detail_width, look),
             None => Vec::new(),
         };
     Body {
-        title: Line::from(clip(title, g.width, ellipsis)),
+        title: Line::default(),
         lines,
         detail,
+        kind,
+    }
+}
+
+/// Where each block of the list starts and how many display lines the whole list takes.
+fn block_starts(heights: &[usize], gaps: &[usize]) -> (Vec<usize>, usize) {
+    let mut starts = Vec::with_capacity(heights.len());
+    let mut at = 0usize;
+    for (index, height) in heights.iter().enumerate() {
+        starts.push(at);
+        at = at.saturating_add(*height);
+        at = at.saturating_add(gaps.get(index).copied().unwrap_or(0));
+    }
+    (starts, at)
+}
+
+/// The first display line a window shows, moved as little as keeps the selected block whole.
+///
+/// A block taller than the window keeps its own first line, because the top of a routine says
+/// more about it than its tail does.
+fn window_first(
+    starts: &[usize],
+    heights: &[usize],
+    selected: Option<usize>,
+    scroll: usize,
+    rows: usize,
+    total: usize,
+) -> usize {
+    let Some(index) = selected else {
+        return scroll.min(total.saturating_sub(rows));
+    };
+    let first = starts.get(index).copied().unwrap_or(0);
+    let last = first.saturating_add(heights.get(index).copied().unwrap_or(0));
+    let mut start = scroll.min(total.saturating_sub(rows));
+    if first < start {
+        start = first;
+    }
+    if last > start.saturating_add(rows) {
+        start = if last.saturating_sub(first) > rows {
+            first
+        } else {
+            last.saturating_sub(rows)
+        };
+    }
+    start
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 4. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::model::Routine;
+    use crate::state::Remote;
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The words of one line, as the pane draws them.
+    fn words(line: &Line<'static>) -> String {
+        line.spans
+            .iter()
+            .map(|span| span.content.as_ref())
+            .collect()
+    }
+
+    /// A stale list keeps its routines and dates them on its own first line, in the weight the
+    /// page's own name takes, in place of the count it drew while the read was good.
+    #[test]
+    fn a_stale_list_dates_itself_in_place_of_the_count() {
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let mut state = State {
+            routines: Remote {
+                rows: vec![Routine::default()],
+                last_ok_at: Some(0),
+                ..Remote::default()
+            },
+            ..State::default()
+        };
+        state.routines.error = Some("bots: routines --json exited 1: index locked".to_string());
+        state.routines.last_ok_at = Some(state.now - 90_000);
+        let body = routines_pane(&state, &look, Rect::new(0, 0, 100, 25));
+        assert_eq!(words(&body.lines[0]), "stale 1m");
+        assert_eq!(body.lines[0].style, title_weight(&look));
+        assert!(
+            body.title.spans.is_empty(),
+            "the caption is the list's own row"
+        );
+    }
+
+    /// The blocks of a list start where the blocks before them and their blank rows end, and the
+    /// list ends with its last block, so a window never counts a blank row past the content.
+    #[test]
+    fn block_starts_follow_the_heights_and_their_gaps() {
+        let (starts, total) = block_starts(&[1, 4, 3], &[1, 1, 0]);
+        assert_eq!(starts, vec![0, 2, 7]);
+        assert_eq!(total, 10);
+    }
+
+    /// A window holds the whole selected block by moving as little as it can, and a block taller
+    /// than the window keeps its own first line.
+    #[test]
+    fn window_first_holds_the_selected_block() {
+        let heights = [1usize, 4, 4];
+        let starts = [0usize, 2, 7];
+        assert_eq!(window_first(&starts, &heights, Some(1), 0, 12, 11), 0);
+        assert_eq!(window_first(&starts, &heights, Some(2), 0, 6, 11), 5);
+        assert_eq!(window_first(&starts, &heights, Some(1), 5, 6, 11), 2);
+        assert_eq!(window_first(&starts, &heights, Some(2), 0, 2, 11), 7);
+        assert_eq!(window_first(&starts, &heights, None, 0, 6, 11), 0);
     }
 }

@@ -122,6 +122,10 @@ pub enum Ink {
     Recurring,
     /// A state word this build does not know.
     Unknown,
+    /// The letter on a bot's initial tile.
+    TileInk,
+    /// The band behind a bot's initial.
+    TileBand,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -153,6 +157,11 @@ pub struct Inks {
     pub recurring: Colour,
     /// A state word this build does not know.
     pub unknown: Colour,
+    /// The letter on a bot's initial tile.
+    pub tile_ink: Colour,
+    /// The band behind a bot's initial, which the 16-colour tier leaves to the terminal's own
+    /// background, so no band shows there.
+    pub tile_band: Colour,
 }
 
 /// What part of the screen is drawn in: an ink, a background and the weights it adds.
@@ -184,6 +193,8 @@ pub struct Roles {
     pub tab: Role,
     /// The tab the frame is showing.
     pub tab_active: Role,
+    /// The stretch of the rule under the active tab, which marks the tab the frame shows.
+    pub tab_underline: Role,
     /// A horizontal rule between two bands.
     pub rule: Role,
     /// The title of a pane.
@@ -196,6 +207,10 @@ pub struct Roles {
     pub row: Role,
     /// A row for a run that has ended.
     pub row_closed: Role,
+    /// A row's age and the muted second lines under it.
+    pub row_meta: Role,
+    /// The initial tile a bot is named by, one letter on its band.
+    pub tile: Role,
     /// The row the cursor is on, which patches the row it lies over.
     pub row_selected: Role,
     /// A line of a detail column.
@@ -286,6 +301,8 @@ pub struct Glyphs {
     pub divider: Glyph,
     /// The dot between two pieces of one line.
     pub separator: Glyph,
+    /// The mark that hangs a detail under the line it belongs to.
+    pub nested: Glyph,
     /// An arrow pointing at a result.
     pub arrow_to: Glyph,
     /// An arrow pointing up.
@@ -294,10 +311,14 @@ pub struct Glyphs {
     pub arrow_down: Glyph,
     /// The mark that stands for text cut short, which `clip` measures.
     pub ellipsis: Glyph,
-    /// The bracket that opens a tab's name.
-    pub tab_open: Glyph,
-    /// The bracket that closes a tab's name.
-    pub tab_close: Glyph,
+    /// The rule under the active tab, which sets the tab apart from its neighbours.
+    pub tab_underline: Glyph,
+    /// The mark beside the bot the main pane draws, in the column's first cell.
+    pub bot_mark: Glyph,
+    /// The sidebar divider meeting the rule above the body.
+    pub divider_tee: Glyph,
+    /// The sidebar divider meeting the underline of the active tab.
+    pub underline_tee: Glyph,
 }
 
 /// The border a panel draws.
@@ -320,16 +341,6 @@ pub struct Borders {
 /// move with the key that reads it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Spacing {
-    /// The columns the bot name takes in a list.
-    pub bot_column: usize,
-    /// The columns the state word takes on the activity tab.
-    pub activity_state_column: usize,
-    /// The columns the state word takes on the inbox tab.
-    pub inbox_state_column: usize,
-    /// The columns the time takes on the inbox tab.
-    pub inbox_time_column: usize,
-    /// The columns a detail line's label takes.
-    pub detail_label: usize,
     /// The columns a chat detail's label takes.
     pub chat_detail_label: usize,
     /// The columns a palette entry's name takes.
@@ -355,9 +366,10 @@ pub struct Sheet {
 }
 
 /// The colour tier a terminal can take.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Tier {
     /// The 16 terminal words.
+    #[default]
     C16,
     /// The 256-colour table.
     C256,
@@ -481,6 +493,8 @@ impl Inks {
             Ink::Failed => self.failed,
             Ink::Recurring => self.recurring,
             Ink::Unknown => self.unknown,
+            Ink::TileInk => self.tile_ink,
+            Ink::TileBand => self.tile_band,
         }
     }
 }
@@ -614,6 +628,19 @@ impl Look {
                 .add_modifier(role.weights16);
         }
         style
+    }
+
+    /// Whether a role draws a background at this look's tier.
+    ///
+    /// A part that needs a background to read, such as the initial tile, draws a bracketed
+    /// stand-in where the tier has none, because mono drops every background and a tier can leave
+    /// a band to the terminal's own.
+    pub fn filled(&self, pick: impl Fn(&Roles) -> Role) -> bool {
+        let role = pick(&self.sheet.roles);
+        !self.mono
+            && role
+                .on
+                .is_some_and(|ink| self.tier.of(self.sheet.colors.get(ink)) != Color::Reset)
     }
 
     /// The glyph for one sheet entry, or its ASCII stand-in under `ascii`.
@@ -784,6 +811,36 @@ mod tests {
         );
     }
 
+    /// A part that needs a band behind it reads the tier's own background, so the tile draws its
+    /// bracketed stand-in where the tier holds none: past the sixteen words, and never under mono.
+    #[test]
+    fn filled_reads_the_band_a_tier_holds() {
+        let tile_band = |look: &Look| look.filled(|roles| roles.tile);
+        assert!(
+            !tile_band(&Look::new(&SHEET, Tier::C16, false, false)),
+            "the 16-colour tier holds no band for the tile"
+        );
+        assert!(
+            tile_band(&Look::new(&SHEET, Tier::C256, false, false)),
+            "the 256-colour tier holds the band"
+        );
+        assert!(
+            tile_band(&Look::new(&SHEET, Tier::Rgb, false, false)),
+            "the truecolor tier holds the band"
+        );
+        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+            assert!(
+                !tile_band(&Look::new(&SHEET, tier, true, false)),
+                "mono drops the band at {tier:?}"
+            );
+        }
+        // A role with no background at all asks for the stand-in at every tier.
+        assert!(
+            !Look::new(&SHEET, Tier::Rgb, false, false).filled(|roles| roles.row),
+            "a role on no background fills no band"
+        );
+    }
+
     /// Mono drops both colours at every tier and keeps the 16-colour weights, so a meaning never
     /// rides on a colour that a mono terminal cannot draw.
     #[test]
@@ -796,6 +853,122 @@ mod tests {
             assert!(
                 style.add_modifier.contains(Modifier::DIM),
                 "the 16-colour weight is lost under mono at {tier:?}"
+            );
+        }
+    }
+
+    /// The exact foreground and weights each designed role resolves to at every tier, so a palette
+    /// line that drifts from the design, or a weight that reaches a tier it does not belong to,
+    /// fails here rather than in a frame a reader has to eyeball.
+    #[test]
+    fn vr_01_theme_roles_hold_the_designed_values() {
+        // Muted: the terminal's own foreground, dimmed only where a colour cannot carry it.
+        for (tier, fg, dim) in [
+            (Tier::C16, Some(Color::Reset), true),
+            (Tier::C256, Some(Color::Indexed(244)), false),
+            (Tier::Rgb, Some(Color::Rgb(128, 128, 128)), false),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.rule);
+            assert_eq!(style.fg, fg, "muted at {tier:?}");
+            assert_eq!(style.add_modifier.contains(Modifier::DIM), dim);
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+        }
+        let muted = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.rule);
+        assert_eq!(muted.fg, None, "muted keeps a colour under mono");
+        assert!(
+            muted.add_modifier.contains(Modifier::DIM),
+            "muted loses its dim under mono"
+        );
+
+        // Attention: the orange hue, bold only where the sixteen words hold no orange.
+        for (tier, fg, bold) in [
+            (Tier::C16, Some(Color::Yellow), true),
+            (Tier::C256, Some(Color::Indexed(166)), false),
+            (Tier::Rgb, Some(Color::Rgb(0xea, 0x58, 0x0c)), false),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_needs_you);
+            assert_eq!(style.fg, fg, "attention at {tier:?}");
+            assert_eq!(style.add_modifier.contains(Modifier::BOLD), bold);
+            assert!(!style.add_modifier.contains(Modifier::DIM));
+        }
+        let attention = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.mark_needs_you);
+        assert_eq!(attention.fg, None, "attention keeps a colour under mono");
+        assert!(
+            attention.add_modifier.contains(Modifier::BOLD),
+            "attention loses its bold under mono"
+        );
+
+        // Working: the amber hue and no weight, so a mono frame reads it by its glyph alone.
+        for (tier, fg) in [
+            (Tier::C16, Some(Color::Yellow)),
+            (Tier::C256, Some(Color::Indexed(136))),
+            (Tier::Rgb, Some(Color::Rgb(0xbe, 0x81, 0x04))),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_working);
+            assert_eq!(style.fg, fg, "working at {tier:?}");
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+            assert!(!style.add_modifier.contains(Modifier::DIM));
+        }
+        let working = Look::new(&SHEET, Tier::C256, true, false).role(|r| r.mark_working);
+        assert_eq!(working.fg, None, "working keeps a colour under mono");
+        assert!(!working.add_modifier.contains(Modifier::BOLD));
+        assert!(!working.add_modifier.contains(Modifier::DIM));
+
+        // Done: the muted values again, so a run that finished reads as quiet as the rule above it.
+        for (tier, fg, dim) in [
+            (Tier::C16, Some(Color::Reset), true),
+            (Tier::C256, Some(Color::Indexed(244)), false),
+            (Tier::Rgb, Some(Color::Rgb(128, 128, 128)), false),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_done);
+            assert_eq!(style.fg, fg, "done at {tier:?}");
+            assert_eq!(style.add_modifier.contains(Modifier::DIM), dim);
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+        }
+
+        // Error: the red hue and no weight, so the glyph and the word carry it without colour.
+        for (tier, fg) in [
+            (Tier::C16, Some(Color::Red)),
+            (Tier::C256, Some(Color::Indexed(160))),
+            (Tier::Rgb, Some(Color::Rgb(0xe4, 0x00, 0x14))),
+        ] {
+            let style = Look::new(&SHEET, tier, false, false).role(|r| r.mark_failed);
+            assert_eq!(style.fg, fg, "error at {tier:?}");
+            assert!(!style.add_modifier.contains(Modifier::BOLD));
+            assert!(!style.add_modifier.contains(Modifier::DIM));
+        }
+
+        // Text and accent: the terminal's own foreground at every tier, so the reader's palette wins.
+        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+            let text = Look::new(&SHEET, tier, false, false).role(|r| r.row);
+            assert_eq!(text.fg, Some(Color::Reset), "text at {tier:?}");
+            let accent = Look::new(&SHEET, tier, false, false).role(|r| r.composer_rule_typing);
+            assert_eq!(accent.fg, Some(Color::Reset), "accent at {tier:?}");
+            assert!(
+                accent.add_modifier.contains(Modifier::BOLD),
+                "accent loses its bold at {tier:?}"
+            );
+        }
+
+        // Glyphs: the Unicode mark a reader sees, then the ASCII one that stands in for it.
+        for (ascii, glyphs) in [
+            (false, ["●", "◑", "◌", "⊘", "❯", "❯"]),
+            (true, ["!", "*", "o", "-", ">", ">"]),
+        ] {
+            let look = Look::new(&SHEET, Tier::C16, false, ascii);
+            assert_eq!(look.glyph(|g| g.needs_you), glyphs[0], "needs_you {ascii}");
+            assert_eq!(look.glyph(|g| g.working), glyphs[1], "working {ascii}");
+            assert_eq!(look.glyph(|g| g.scheduled), glyphs[2], "scheduled {ascii}");
+            assert_eq!(look.glyph(|g| g.stopped), glyphs[3], "stopped {ascii}");
+            assert_eq!(
+                look.glyph(|g| g.focus_mark),
+                glyphs[4],
+                "focus_mark {ascii}"
+            );
+            assert_eq!(
+                look.glyph(|g| g.composer_prompt),
+                glyphs[5],
+                "composer {ascii}"
             );
         }
     }

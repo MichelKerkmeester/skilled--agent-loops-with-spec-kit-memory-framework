@@ -2,29 +2,33 @@
 // MODULE: Wide Layout Tests
 // ───────────────────────────────────────────────────────────────────
 
-//! The detail column and the rule at 120 columns.
+//! The detail text beside the list at a hundred and twenty columns, and the column of bots beside
+//! the pane from a hundred and thirty-two.
 
 use super::support::*;
-use bots_tui::model::{Grant, InboxItem, ItemState};
+use bots_tui::keys::Key;
+use bots_tui::model::{
+    ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, RunState, StatusLastRun,
+    StatusPayload, StatusRow,
+};
 use bots_tui::state::{ItemId, Payload, State, Tab};
+use bots_tui::style::metrics::SIDEBAR_WIDTH;
 use bots_tui::Options;
 
-/// The column the vertical rule draws in on a wide body.
-const RULE: usize = 72;
-
-/// The column the detail column starts in on a wide body.
-const DETAIL: usize = 73;
+/// The column the detail text starts in on a body of a hundred and twenty columns.
+const DETAIL: usize = 63;
 
 /// The first body row of a frame, the row the pane title draws on.
-const FIRST: usize = 3;
+const FIRST: usize = 2;
 
 /// The last body row of a 40-row frame.
-const LAST_WIDE: usize = 35;
+const LAST_WIDE: usize = 36;
 
 /// The last body row of a 24-row frame.
-const LAST_NARROW: usize = 19;
+const LAST_NARROW: usize = 20;
 
-/// The rule a wide body draws between the list and the detail column.
+/// The glyph a body that frames its two halves sets between them, which no pane body draws and
+/// which the column that separates the bots from the pane is drawn with.
 const BAR: char = '\u{2502}';
 
 /// Draws the pane body at one size and returns every row's cells.
@@ -42,43 +46,45 @@ fn body_rows<'a>(drawn: &'a [String], last: usize) -> impl Iterator<Item = (usiz
         .map(|(y, row)| (y, row.as_str()))
 }
 
-/// The symbol one drawn row holds at a column or a space when the row stops short.
-fn cell(row: &str, column: usize) -> char {
-    row.chars().nth(column).unwrap_or(' ')
-}
-
-/// The detail column of one drawn row, from the column after the rule.
+/// The detail text of one drawn row, from the column the page starts in.
 fn detail(row: &str) -> String {
     row.chars().skip(DETAIL).collect()
 }
 
-/// The row of the detail column that reads exactly one line.
-fn detail_row(drawn: &[String], line: &str) -> Option<usize> {
+/// The row whose detail text holds a phrase.
+fn page_row(drawn: &[String], phrase: &str) -> Option<usize> {
     body_rows(drawn, LAST_WIDE)
-        .find(|(_, row)| detail(row).trim_end() == line)
+        .find(|(_, row)| detail(row).contains(phrase))
         .map(|(y, _)| y)
 }
 
-/// The detail column draws beside the list at 120 columns and never below it.
+/// The page draws beside the list from a hundred columns and never below it. A list body sets no
+/// rule between the two, and a body with no rows to put a page beside draws none.
 #[test]
-fn detail_draws_as_a_right_column_at_120() {
+fn detail_draws_as_a_text_column_at_120() {
     let state = frame_state("Shell, Activity tab, rows", 120, 40);
     let drawn = body(&state, 120, 40);
+    assert_eq!(
+        detail(&drawn[FIRST]).trim_end(),
+        "[H]  hello  \u{25cf} 1 needs you",
+        "the page opens on the bot's tile, its id and what it does now"
+    );
     for (y, row) in body_rows(&drawn, LAST_WIDE) {
-        assert_eq!(cell(row, RULE), BAR, "row {y} holds the rule");
+        assert!(!row.contains(BAR), "row {y} holds a rule across the body");
     }
-    assert_eq!(detail(&drawn[FIRST]).trim_end(), "Detail");
 
+    // A body short of the split keeps the list whole and draws no page.
     let state = frame_state("Shell, Activity tab, rows", 80, 24);
     let drawn = body(&state, 80, 24);
     for (y, row) in body_rows(&drawn, LAST_NARROW) {
         assert!(!row.contains(BAR), "row {y} holds no rule at 80 columns");
         assert!(
-            !row.contains("Detail"),
-            "row {y} holds no detail at 80 columns"
+            !detail(row).contains("[H]"),
+            "row {y} holds a page at 80 columns"
         );
     }
 
+    // A grant reads as the phrase its rung means, so the reader learns why the bot asks.
     let item = InboxItem {
         id: ItemId("20261125T211204Z-7c1e9a40".to_string()),
         bot_id: "hello".to_string(),
@@ -95,13 +101,14 @@ fn detail_draws_as_a_right_column_at_120() {
     let mut state = base(120, 40, Tab::Inbox);
     land(&mut state, Payload::Inbox(vec![item.clone()]));
     let drawn = body(&state, 120, 40);
-    let options =
-        detail_row(&drawn, "options   none").expect("the detail column draws the options");
+    let granted =
+        page_row(&drawn, "asks because of its kind").expect("the page names why the bot asks");
     assert_eq!(
-        detail(&drawn[options + 1]).trim_end(),
-        "grant     kind send \u{b7} rung kind"
+        detail(&drawn[granted]).trim_end(),
+        "send \u{b7} asks because of its kind"
     );
 
+    // An item that carries no grant draws no grant line.
     let mut state = base(120, 40, Tab::Inbox);
     land(
         &mut state,
@@ -113,16 +120,330 @@ fn detail_draws_as_a_right_column_at_120() {
     let drawn = body(&state, 120, 40);
     for (y, row) in body_rows(&drawn, LAST_WIDE) {
         assert!(
-            !detail(row).contains("grant"),
-            "row {y} holds no grant line when the item carries none"
+            !detail(row).contains("asks because"),
+            "row {y} names a grant the item does not carry"
         );
     }
 
+    // A page body has no rows to put a page beside, so it draws neither the rule nor the page.
     let heading = "Activity, loading";
     let state = frame_state(heading, 120, 40);
     let drawn = body(&state, 120, 40);
     for (y, row) in body_rows(&drawn, LAST_WIDE) {
-        assert_eq!(cell(row, RULE), BAR, "{heading} row {y} holds the rule");
-        assert!(!row.contains("Detail"), "{heading} row {y} holds no detail");
+        assert!(!row.contains(BAR), "{heading} row {y} holds the rule");
+        assert!(
+            detail(row).trim().is_empty(),
+            "{heading} row {y} holds a page: {:?}",
+            detail(row)
+        );
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Bots Sidebar
+// ───────────────────────────────────────────────────────────────────
+
+// The column of bots beside the pane: the width it arrives at, the rule its lines follow and the
+// age of the read a claim about work rests on.
+
+/// The bot every case below lists, and the only bot its status read names.
+const BOT: &str = "hello";
+
+/// The first column of the divider that separates the column of bots from the pane, one blank
+/// column past the sidebar's last one.
+const DIVIDER: usize = 30;
+
+/// The rule row, which is the row the tee joining the divider to the panel above it draws on.
+const RULE: usize = 1;
+
+/// The columns of a frame row the column of bots draws in.
+const SIDEBAR: usize = SIDEBAR_WIDTH as usize;
+
+/// The tee a light rule draws where the divider rises to it.
+const TEE_LIGHT: char = '\u{252c}';
+
+/// The tee the heavy underline of the active tab draws where the divider rises to it.
+const TEE_HEAVY: char = '\u{2537}';
+
+/// The glyph of a bot at work, which no read too old to describe the screen may draw.
+const WORKING: char = '\u{25d1}';
+
+/// The glyph of a run that failed.
+const FAILED: char = '\u{2717}';
+
+/// A last run dispatched seven days before the fixture instant, with the exit a case names.
+fn run(class: Option<&str>, reason: Option<&str>) -> StatusLastRun {
+    StatusLastRun {
+        dispatched_at: Some("2026-11-18T21:14:04.000Z".to_string()),
+        exit_reason: reason.map(str::to_string),
+        exit_class: class.map(str::to_string),
+    }
+}
+
+/// A state at 140x40 on one tab whose status read names one bot in the `ok` state, carrying the
+/// last run a case gives it, with no Inbox item and no Activity read to outrank that run.
+fn one_bot(tab: Tab, last_run: Option<StatusLastRun>) -> State {
+    let mut state = base(140, 40, tab);
+    land(
+        &mut state,
+        Payload::Status(StatusPayload {
+            rows: vec![StatusRow {
+                kind: "bot".to_string(),
+                bot_id: BOT.to_string(),
+                state: "ok".to_string(),
+                last_run,
+                ..StatusRow::default()
+            }],
+            ..StatusPayload::default()
+        }),
+    );
+    state
+}
+
+/// Lands an Activity read that arrived this long ago and names the bot at work, so a case holds a
+/// working row beside a read that may or may not still describe the screen.
+fn land_working(state: &mut State, age_ms: i64) {
+    let now = state.now;
+    state.now = now - age_ms;
+    land(
+        state,
+        Payload::Activity(vec![ActivityGroup {
+            id: "working".to_string(),
+            title: "Working".to_string(),
+            rows: vec![ActivityRow {
+                bot_id: BOT.to_string(),
+                state: RunState::Working,
+                ..ActivityRow::default()
+            }],
+        }]),
+    );
+    state.now = now;
+}
+
+/// The cells the column of bots draws in one frame row.
+fn column(row: &str) -> String {
+    row.chars().take(SIDEBAR).collect()
+}
+
+/// The cell the rule draws where the divider rises to it, if it draws a tee there at all.
+fn tee(drawn: &[String]) -> Option<char> {
+    drawn[RULE].chars().nth(DIVIDER)
+}
+
+/// The two lines the only bot draws, each read from the column's own cells and cut where its text
+/// ends, so a case reads the words rather than the padding behind them.
+fn bot_lines(drawn: &[String]) -> (String, String) {
+    let first = (FIRST..=LAST_WIDE)
+        .find(|y| column(&drawn[*y]).contains(BOT))
+        .unwrap_or_else(|| panic!("the column draws {BOT}: {:?}", &drawn[FIRST..=LAST_WIDE]));
+    (
+        column(&drawn[first]).trim_end().to_string(),
+        column(&drawn[first + 1]).trim_end().to_string(),
+    )
+}
+
+/// The column of bots arrives at the width the key logic measures, so a frame one column narrower
+/// keeps its pane whole while a wider one gives up its left columns to the bots. The column takes
+/// no key of its own, and a status read that names no bot leaves the body whole, so a screen that
+/// never heard of a bot draws exactly the frame it drew before the column existed.
+#[test]
+fn vr_14_sidebar_draws_from_132_columns_and_takes_no_key() {
+    let bots = status_fixture()
+        .rows
+        .iter()
+        .filter(|row| row.kind == "bot")
+        .count();
+    assert_eq!(bots, 4, "the status fixture lists four bots");
+
+    // One column below the width the state measures at, the pane keeps every column of the body.
+    let narrow = frame_state("Shell, Activity tab, rows", 131, 40);
+    assert!(!narrow.sidebar(), "131 columns draws no column of bots");
+    let drawn = draw_frame(&narrow, 131, 40, Options::default());
+    assert!(
+        !drawn[FIRST].starts_with(" Bots"),
+        "131 columns draws the count: {:?}",
+        drawn[FIRST]
+    );
+    for (y, row) in body_rows(&drawn, LAST_WIDE) {
+        assert_ne!(
+            row.chars().nth(DIVIDER),
+            Some(BAR),
+            "row {y} holds a divider one column below the width the column arrives at"
+        );
+    }
+
+    // From that width the column draws the count, the divider on every body row and the tee that
+    // joins the divider to the panel above it.
+    for cols in [132u16, 140] {
+        let state = frame_state("Shell, Activity tab, rows", cols, 40);
+        assert!(state.sidebar(), "{cols} columns draws the column of bots");
+        let drawn = draw_frame(&state, cols, 40, Options::default());
+        assert!(
+            drawn[FIRST].starts_with(&format!(" Bots {bots}")),
+            "the first body row at {cols} columns names the count: {:?}",
+            drawn[FIRST]
+        );
+        for (y, row) in body_rows(&drawn, LAST_WIDE) {
+            assert_eq!(
+                row.chars().nth(DIVIDER),
+                Some(BAR),
+                "the divider of row {y} at {cols} columns: {row:?}"
+            );
+        }
+        assert!(
+            matches!(tee(&drawn), Some(TEE_LIGHT | TEE_HEAVY)),
+            "the rule at {cols} columns draws no tee where the divider rises to it: {:?}",
+            drawn[RULE]
+        );
+    }
+
+    // A Down press acts on the main pane alone, so it selects the row it selected while the pane
+    // still held the whole body.
+    let mut plain = frame_state("Shell, Activity tab, rows", 120, 40);
+    press(&mut plain, Key::Down);
+    let selected = plain.activity_view.selected.clone();
+    assert!(
+        selected.is_some(),
+        "the fixture selects a row at 120 columns"
+    );
+    for cols in [131u16, 132, 140] {
+        let mut state = frame_state("Shell, Activity tab, rows", cols, 40);
+        press(&mut state, Key::Down);
+        assert_eq!(
+            state.activity_view.selected, selected,
+            "the Down key lands on another row at {cols} columns"
+        );
+    }
+
+    // A status read that names no bot draws no column, so the body stays whole at any width.
+    let mut bare = base(140, 40, Tab::Activity);
+    land(
+        &mut bare,
+        Payload::Status(StatusPayload {
+            rows: vec![StatusRow {
+                kind: "needs-you".to_string(),
+                ..StatusRow::default()
+            }],
+            ..StatusPayload::default()
+        }),
+    );
+    assert!(!bare.sidebar(), "a status read with no bot draws no column");
+    let drawn = draw_frame(&bare, 140, 40, Options::default());
+    assert!(
+        !drawn[FIRST].starts_with(" Bots"),
+        "a status read with no bot draws the count: {:?}",
+        drawn[FIRST]
+    );
+    for (y, row) in body_rows(&drawn, LAST_WIDE) {
+        assert_ne!(
+            row.chars().nth(DIVIDER),
+            Some(BAR),
+            "row {y} holds a divider with no bot in the status read: {row:?}"
+        );
+    }
+    assert!(
+        !matches!(tee(&drawn), Some(TEE_LIGHT | TEE_HEAVY)),
+        "the rule joins a divider the body never draws: {:?}",
+        drawn[RULE]
+    );
+}
+
+/// A bot's second line says the first thing that holds for it, so a failed run, a parked run, an
+/// ended run and a bot that never ran each read as their own words, and an exit that failed is
+/// never dressed as an ending.
+#[test]
+fn vr_14_sidebar_line_follows_the_first_rule_that_applies() {
+    // Every exit that fails says so in the glyph and the words of a failed run.
+    for (class, reason) in [
+        (Some("author"), Some("denied")),
+        (Some("environment"), Some("error")),
+        (Some("hub"), None),
+        (Some("budget"), None),
+        (Some("operator"), Some("crashed")),
+    ] {
+        let state = one_bot(Tab::Activity, Some(run(class, reason)));
+        let drawn = draw_frame(&state, 140, 40, Options::default());
+        let (first, second) = bot_lines(&drawn);
+        assert_eq!(
+            first,
+            format!(" [H] {BOT}"),
+            "the first line for the exit {class:?} and {reason:?}"
+        );
+        assert_eq!(
+            second,
+            format!("     {FAILED} Run failed 7d ago"),
+            "the second line for the exit {class:?} and {reason:?}"
+        );
+    }
+
+    // A parked run and a run the payload gives no class have not failed, so they ended.
+    for (class, reason) in [
+        (Some("operator"), Some("awaiting-decision")),
+        (None, Some("disabled")),
+        (None, None),
+    ] {
+        let state = one_bot(Tab::Activity, Some(run(class, reason)));
+        let drawn = draw_frame(&state, 140, 40, Options::default());
+        let (first, second) = bot_lines(&drawn);
+        assert_eq!(
+            first,
+            format!(" [H] {BOT}"),
+            "the first line for the exit {class:?} and {reason:?}"
+        );
+        assert_eq!(
+            second, "     Run ended 7d ago",
+            "the second line for the exit {class:?} and {reason:?}"
+        );
+    }
+
+    // A bot that has recorded no run says so, rather than leaving the line blank.
+    let state = one_bot(Tab::Activity, None);
+    let drawn = draw_frame(&state, 140, 40, Options::default());
+    assert_eq!(
+        bot_lines(&drawn).1,
+        "     No run yet",
+        "the second line of a bot with no run"
+    );
+}
+
+/// The column says a bot works only from an Activity read fresh enough to describe the screen, so
+/// a read past that window and a screen that never read leave the bot's last run in the past, on
+/// every tab drawn beside it.
+#[test]
+fn vr_14_sidebar_never_claims_work_from_an_old_read() {
+    for tab in [Tab::Inbox, Tab::Routines, Tab::Chat] {
+        for (age, read) in [(Some(31_000i64), "31s old"), (None, "missing")] {
+            let mut state = one_bot(tab, Some(run(None, None)));
+            if let Some(age) = age {
+                land_working(&mut state, age);
+            }
+            let drawn = draw_frame(&state, 140, 40, Options::default());
+            for (y, row) in body_rows(&drawn, LAST_WIDE) {
+                let line = column(row);
+                assert!(
+                    !line.contains(WORKING),
+                    "the {read} Activity read draws a working mark on {tab:?} row {y}: {line:?}"
+                );
+                assert!(
+                    !line.contains("Working"),
+                    "the {read} Activity read says Working on {tab:?} row {y}: {line:?}"
+                );
+            }
+            assert_eq!(
+                bot_lines(&drawn).1,
+                "     Run ended 7d ago",
+                "the {read} Activity read leaves the last run on {tab:?}"
+            );
+        }
+
+        // A read inside the window is the one the column trusts, so the bot draws at work.
+        let mut fresh = one_bot(tab, Some(run(None, None)));
+        land_working(&mut fresh, 29_000);
+        let drawn = draw_frame(&fresh, 140, 40, Options::default());
+        assert_eq!(
+            bot_lines(&drawn).1,
+            format!("     {WORKING} Working"),
+            "a fresh Activity read says the bot works on {tab:?}"
+        );
     }
 }

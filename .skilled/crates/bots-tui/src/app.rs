@@ -61,6 +61,9 @@ impl<'t, B: Backend> App<'t, B> {
         // The checkout names this screen's own identity, so it is read before the program moves on.
         let state = State {
             checkout: Some(program.repo.to_string_lossy().into_owned()),
+            // Every clock the screen draws reads the machine's own zone, because a routine's next
+            // fire is a time the operator has to act on.
+            local_offset: crate::local_offset,
             ..State::default()
         };
         // The loop thread never starts a process, so every read and write goes to the read worker

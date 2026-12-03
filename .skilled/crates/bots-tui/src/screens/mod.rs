@@ -21,16 +21,17 @@ pub mod routines;
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::widgets::Clear;
+use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::{
-    banner, footer_keys, header, overlay_panel, rule, status_line, tab_bar, too_small,
+    footer_keys, header, overlay_panel, rule, sidebar, status_line, too_small,
 };
-use crate::layout::frame::bands;
-use crate::state::{Size, State};
+use crate::layout::frame::{bands, split_body};
+use crate::state::{ActivityKey, Size, State, Tab};
 use crate::style::ascii::ascii_symbol;
+use crate::style::look::Look;
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
 use crate::style::Theme;
 use crate::Options;
@@ -61,26 +62,89 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     }
 }
 
-/// Draws the seven bands, the overlay, the palette and the help panel.
+/// Draws the five bands, the bots sidebar, the overlay, the palette and the help panel.
 fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
     let look = theme.look();
-    header::draw_header(frame, b.header, state, &look);
-    tab_bar::draw_tabs(frame, b.tabs, state, &look);
-    rule::draw(frame, b.rule, &look);
-    status_line::draw_status(frame, b.status, state, &look);
+    // A bar too narrow to hold its own warning hands the flag back, and the status row draws it.
+    let overflow = header::draw_top_bar(frame, b.top, state, &look);
+    rule::draw(frame, b.rule, state, &look);
+    status_line::draw_status_row(frame, b.status, state, &look, overflow.as_deref());
     footer_keys::draw(frame, b.footer, state, &look);
-    // The pane draws before the palette, so an open palette covers the body.
-    body::draw(frame, b.body, state, theme);
-    banner::draw(frame, b.banner, state, &look);
+    let split = split_body(b.body, state.sidebar());
+    draw_sidebar(frame, split.sidebar, state, &look);
+    draw_divider(frame, b.body, split.divider, &look);
+    // Every pane and every panel draws into the main rectangle, so a column of bots stays whole
+    // and a panel never opens across the divider.
+    body::draw(frame, split.main, state, theme);
     // The overlay draws after the pane, so it covers the body.
-    overlay_panel::draw(frame, b.body, state, &look);
+    overlay_panel::draw(frame, split.main, state, &look);
     if state.palette.is_some() {
-        crate::components::palette_panel::draw_palette(frame, b.body, state, &look);
+        crate::components::palette_panel::draw_palette(frame, split.main, state, &look);
     }
     // The panel draws over the palette, so the keys it lists never sit under another panel.
     if state.help.is_some() {
-        crate::components::help_panel::draw_help(frame, b.body, state, &look);
+        crate::components::help_panel::draw_help(frame, split.main, state, &look);
+    }
+}
+
+/// Draws the column of bots into its rectangle, marking the bot the main pane draws.
+fn draw_sidebar(frame: &mut Frame, column: Option<Rect>, state: &State, look: &Look) {
+    let Some(area) = column else {
+        return;
+    };
+    // The shell's own column keeps every tile, because the design names a bot by it wherever the
+    // column has the width to spend on one.
+    let lines = sidebar::sidebar_lines_with_tiles(
+        state,
+        look,
+        shown_bot(state),
+        usize::from(area.width),
+        usize::from(area.height),
+        true,
+    );
+    frame.render_widget(Paragraph::new(lines), area);
+}
+
+/// Draws the divider down every row of the body, so the column of bots and the pane read as two
+/// parts of one screen.
+fn draw_divider(frame: &mut Frame, body: Rect, divider: Option<u16>, look: &Look) {
+    let Some(column) = divider else {
+        return;
+    };
+    let glyph = look.glyph(|glyphs| glyphs.divider);
+    let style = look.role(|roles| roles.divider);
+    let buffer = frame.buffer_mut();
+    for row in 0..body.height {
+        if let Some(cell) = buffer.cell_mut((column, body.y.saturating_add(row))) {
+            cell.set_symbol(glyph);
+            cell.set_style(style);
+        }
+    }
+}
+
+/// The bot the main pane draws, which the sidebar marks: the bot the selected row belongs to on a
+/// list tab and the bot whose conversation the chat pane shows.
+fn shown_bot(state: &State) -> Option<&str> {
+    match state.active_tab {
+        Tab::Activity => state.activity_view.selected.as_ref().map(|key| match key {
+            ActivityKey::Run { bot_id, .. } | ActivityKey::Slot { bot_id, .. } => bot_id.as_str(),
+        }),
+        Tab::Inbox => {
+            let id = state.inbox_view.selected.as_ref()?;
+            state
+                .inbox
+                .rows
+                .iter()
+                .find(|item| &item.id == id)
+                .map(|item| item.bot_id.as_str())
+        }
+        Tab::Routines => state
+            .routines_view
+            .selected
+            .as_ref()
+            .map(|bot| bot.0.as_str()),
+        Tab::Chat => state.chat_view.bot.as_ref().map(|bot| bot.0.as_str()),
     }
 }
 
@@ -189,16 +253,23 @@ mod tests {
         }
     }
 
-    /// The rule fills its band in the glyph the theme names.
+    /// The rule fills its band in the glyph the theme names, heavy under the tab it shows.
     #[test]
     fn rule_spans_the_width() {
         let state = sized(80, 24);
-        assert_eq!(rows(&state, 80, 24)[2], "\u{2500}".repeat(80));
+        let light = "\u{2500}".repeat(7);
+        let heavy = "\u{2501}".repeat(12);
+        let rest = "\u{2500}".repeat(61);
+        assert_eq!(rows(&state, 80, 24)[1], format!("{light}{heavy}{rest}"));
         let ascii = Options {
             mono: false,
             ascii: true,
+            ..Options::default()
         };
-        assert_eq!(rows_with(&state, &ascii, 80, 24)[2], "-".repeat(80));
+        assert_eq!(
+            rows_with(&state, &ascii, 80, 24)[1],
+            format!("{}{}{}", "-".repeat(7), "=".repeat(12), "-".repeat(61))
+        );
     }
 
     /// The panel lands on the rows the frame position names, with the selection marked.
@@ -217,20 +288,20 @@ mod tests {
             ..Palette::default()
         });
         let drawn = rows(&state, 80, 24);
-        assert!(drawn[3].contains("\u{250c} Commands "), "{}", drawn[3]);
-        assert!(drawn[3].contains(" 1 of 3 \u{2510}"), "{}", drawn[3]);
-        assert!(drawn[4].contains("\u{2502} /r"), "{}", drawn[4]);
+        assert!(drawn[2].contains("\u{250c} Commands "), "{}", drawn[2]);
+        assert!(drawn[2].contains(" 1 of 3 \u{2510}"), "{}", drawn[2]);
+        assert!(drawn[3].contains("\u{2502} /r"), "{}", drawn[3]);
         assert!(
-            drawn[6].contains("\u{2502} \u{203a} run      bots run -- digest"),
+            drawn[5].contains("\u{2502} \u{276f} run      bots run -- digest"),
+            "{}",
+            drawn[5]
+        );
+        assert!(
+            drawn[6].contains("\u{2502}   resume   bots resume -- digest"),
             "{}",
             drawn[6]
         );
-        assert!(
-            drawn[7].contains("\u{2502}   resume   bots resume -- digest"),
-            "{}",
-            drawn[7]
-        );
-        assert!(drawn[19].contains("\u{2514}"), "{}", drawn[19]);
-        assert!(!drawn[2].contains('\u{250c}'), "{}", drawn[2]);
+        assert!(drawn[20].contains("\u{2514}"), "{}", drawn[20]);
+        assert!(!drawn[1].contains('\u{250c}'), "{}", drawn[1]);
     }
 }
