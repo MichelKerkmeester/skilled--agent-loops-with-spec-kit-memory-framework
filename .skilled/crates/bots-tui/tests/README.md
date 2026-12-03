@@ -57,9 +57,37 @@ tests/
 | `golden` | Every drawn cell, every run of styled cells and the cursor of a fixed list of frames, recorded in `golden/lists.txt`, `golden/chat.txt` and `golden/panels.txt` and compared cell for cell. The three tests are `golden_lists`, `golden_chat` and `golden_panels`, and `state_table_is_complete` holds each entry list and its recorded blocks together so a state cannot drop out unseen. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test golden` |
 | `panes` | The pane bodies, their states and the frames they must match, plus the row budget, the display-width cut, the control characters that must never reach the buffer, the `filter <text>` command and the first-run check page. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes` |
 | `pty_smoke` | The built binary on a real pseudo-terminal: it answers one inbox item and exits cleanly on `Ctrl+D`, keeps the terminal title, reads `Ctrl+J` as its own key and suspends to a job control shell on `Ctrl+Z`, its launcher parent included, while an orphaned screen keeps running, and a closed terminal with no signal quits with `129`. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --release --test pty_smoke` |
-| `render_keys` | Every bound key drawn in the context it binds, and the shell bands at both sizes, the header's failed, stale and listener flags included, with the body rows left to the panes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys` |
+| `render_keys` | Every bound key drawn in the context it binds, and the shell bands at both sizes, the top bar's failed, stale and listener flags included, with the body rows left to the panes. | `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test render_keys` |
 
 `pty_smoke` opens a pseudo-terminal with `posix_openpt`, sets it to 80x24 with `TIOCSWINSZ` and starts `CARGO_BIN_EXE_bots-ui` with the slave as its controlling terminal, or without that session for the hang-up case whose closed terminal sends no signal. It writes a shim at `<tree>/.skilled/bin/bots.cjs` that hands every call to the fake CLI, presses `]`, `Enter` and `y`, then checks the log holds one `answer --scope once` line before pressing `Ctrl+D` and checking exit code 0.
+
+The redesign tests that each target root holds, one line each:
+
+| Target | Test | What it proves |
+|---|---|---|
+| `panes` | `vr_02_bands_give_the_body_every_row_the_chrome_leaves` | The body takes every row the chrome leaves at 80x24, 140x40, a 46x36 phone and the 24x8 floor, where it keeps three rows. |
+| `panes` | `vr_03_top_bar_marks_the_active_tab_with_glyphs_alone` | The active tab reads from its bold label and the heavy run in the rule under it, and a mono frame drops every colour of that bar and that rule while the label keeps its weight. |
+| `panes` | `vr_04_status_row_holds_the_notice_beside_the_working_count` | The working count stands at the status row's left margin and the needs-you notice at its right, and the Inbox tab leaves the notice off. |
+| `panes` | `vr_04_status_row_gives_the_age_of_an_old_activity_read` | A read 30s old or older names its own age instead of a working count, an idle Activity list still names its read and a surface that never read draws nothing. |
+| `panes` | `vr_06_selected_row_reads_by_its_mark_not_reverse_video` | One body row carries the focus mark and the bold name with no reverse video, while the caption and the headings stay muted and every age ends on the list's last column. |
+| `panes` | `vr_07_detail_is_text_with_no_border` | The page beside the list is plain text, with no edge glyph and no field label, run id or path. |
+| `panes` | `vr_07_detail_sits_beside_the_list_from_100_columns` | The page starts three blank columns past the list from 100 columns, and a 99-column body draws the list alone. |
+| `panes` | `vr_07_times_read_as_an_age_and_a_local_date` | Every time on a page reads as an age and the local date, an expired ask says how long ago it stopped taking an answer and an ask with no expiry draws no wait. |
+| `panes` | `vr_08_empty_panes_start_where_the_first_row_would` | An empty, loading or failed page draws a bold title on the body's first row one column in and no page line is centred, a filter that keeps no row draws the same title, and a body too narrow for the sidebar names its bots under the sentence. |
+| `panes` | `vr_08_first_run_names_the_next_command` | The first-run page names the one gap the reader can close and keeps the setup command even when the body is too short to preview the tabs. |
+| `panes` | `vr_10_panels_dock_to_the_bottom_and_fit_their_content` | The approval, the question, the command menu and the help dock under one bold rule at the pane's bottom with no box, as tall as their content, with the list behind them kept. |
+| `panes` | `vr_10_ascii_draws_a_stand_in_for_every_new_glyph` | Every glyph the redesign adds draws its ASCII stand-in under `--ascii`, and no cell of a swept frame holds a byte at or above 0x80. |
+| `chat` | `vr_09_operator_turn_is_a_band_behind_its_text` | The operator's turn sits on a band behind its whole text and one cell past it at truecolor and 256 colours, and no cell of a mono turn carries a background. |
+| `chat` | `vr_09_reply_metadata_is_one_muted_line_after_the_text` | A reply's facts line holds the bot, the separator and an age in the muted ink, with no clock time and no month. |
+| `chat` | `vr_09_composer_mark_turns_bold_while_typing` | The composer's mark takes the typing weight while a draft is written and the resting weight when it is not, and both rules keep one weight. |
+| `chat` | `vr_09_composer_is_one_bare_row_under_eight_body_rows` | A body of seven rows gives the composer one bare row, and a body of eight gives it the two rules as well. |
+| `chat` | `vr_09_folded_ask_draws_from_28_body_rows` | The folded ask stands above the composer's top rule beside the sidebar from 28 body rows, and a narrower body hands the same sentence to the status row. |
+| `chat` | `vr_09_transcript_starts_at_the_top_on_a_desktop` | A desktop transcript that fits reads from the top, two rows under the caption, while a narrow or short body keeps its newest turn above the composer and a filled desktop window keeps that same bottom edge. |
+| `answer_flow` | `vr_10_approve_waits_until_the_ask_is_shown` | The `y` key approves only while the last line of the question is in view, and the status row reads `read the ask first` until then. |
+| `render_keys` | `vr_05_footer_keeps_every_label_in_one_muted_weight` | Both footer lines draw in the one muted weight, so no label reads lighter or heavier than its neighbour. |
+| `pty_smoke` | `vr_16_phone_rail_bytes_reach_every_action` | Every byte the phone app's key rail sends reaches its action on a real pseudo-terminal at the phone's 46x36 size, one press at a time. |
+
+The six redesign checks that live in `panes/wide.rs` are listed in [`panes/README.md`](panes/README.md).
 
 ---
 

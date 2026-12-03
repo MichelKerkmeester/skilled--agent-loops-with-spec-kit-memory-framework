@@ -33,6 +33,8 @@ These files are modules of one integration target, `answer_flow`. The target roo
 | `typing.rs` | The typed line's caret: a character lands where the caret sits, a start of line `Backspace` deletes nothing, `End` reaches the length of the line and the drawn cursor follows the caret. | `ui_20_a_typed_answer_inserts_at_the_caret`, `ui_20_the_answer_cursor_follows_the_caret` and the private helpers `buffer`, `caret` and `cursor_column` |
 | `writes.rs` | The answers that do write, checked argv by argv: the deny and approve words, a numbered option, a typed line, a leading `y`, a dash-led line and a review reject. | `argv_is_exactly_answer_id_text_scope`, `digit_picks_option_inside_overlay_only`, `free_text_answer_writes_typed_line`, `text_mode_accepts_a_leading_y`, `dash_led_text_follows_the_terminator`, `review_reject_records_deny` |
 
+The one redesign test in the crate root: `vr_10_approve_waits_until_the_ask_is_shown` makes `y` approve only while the last line of the question is in view. A question whose last line is scrolled out of the view sends nothing and the status row reads `read the ask first`, and the same key sends the approval once that line is back in view.
+
 ---
 
 ## 3. HOW A TEST RUNS

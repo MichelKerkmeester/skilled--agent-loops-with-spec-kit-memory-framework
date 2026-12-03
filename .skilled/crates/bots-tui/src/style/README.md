@@ -16,9 +16,9 @@ version: 1.0.0.0
 
 `style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
 
-The sheet has five parts: 13 inks, 35 roles, 20 glyphs, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+The sheet has five parts: 18 inks, 40 roles, 24 glyphs, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
 
-The sheet is a `const`, so no file is read at run time. There is no parse of a value and no start-up error, and a bad value fails the build at the line that holds it. `Theme::look()` returns the one look a frame draws with, and today that look takes the 16-colour tier.
+The sheet is a `const`, so no file is read at run time. There is no parse of a value and no start-up error, and a bad value fails the build at the line that holds it. `Theme::look()` returns the one look a frame draws with. The tier it draws at is read once at start: `COLORTERM` naming `truecolor` or `24bit` gives the 24-bit values, a `TERM` holding `256color` gives the indexed ones and every other terminal gets the 16 words.
 
 ---
 
@@ -28,8 +28,8 @@ Every change starts in `sheet.rs`, which holds one line per entry. Change the va
 
 ### 2.1 A colour
 
-1. Find the ink under `colors` in `src/style/sheet.rs`. The line `dim: DARK_GRAY,` becomes `dim: hex("#808080"),`.
-2. Every role drawn in `Dim` follows, because a role names an ink and never a value. `rule`, `divider`, `hint`, `row_closed`, `composer_rule` and `panel_sending` read `Dim` today.
+1. Find the ink under `colors` in `src/style/sheet.rs`. The line `dim: tiers(DEFAULT, idx(244), hex("#808080")),` becomes `dim: tiers(DEFAULT, idx(244), hex("#a8a8a8")),`.
+2. Every role drawn in `Dim` follows, because a role names an ink and never a value. `tab`, `rule`, `divider`, `group_heading`, `row_closed`, `row_meta`, `hint`, `composer_rule`, `footer` and `panel_sending` read `Dim` today.
 
 See the result in every component:
 
@@ -37,11 +37,11 @@ See the result in every component:
 cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The run prints all 29 components in all 122 states with colour, and writes the same frames under the target folder so two runs can be compared.
+The run prints all 30 components in all 131 states with colour, and writes the same frames under the target folder so two runs can be compared.
 
 ### 2.2 A weight
 
-`tab_active: role(Text).reversed(),` becomes `role(Text).bold(),`. The weight methods are `bold`, `dim`, `italic`, `underlined` and `reversed`, and each has a `16` form such as `bold16`, which adds the weight at the 16-colour tier only.
+`tab_active: role(Text).bold(),` becomes `role(Text).dim16(),`. The weight methods are `bold`, `dim`, `italic`, `underlined` and `reversed`, and each has a `16` form such as `bold16`, which adds the weight at the 16-colour tier only.
 
 ### 2.3 A column width
 
@@ -49,7 +49,7 @@ The run prints all 29 components in all 122 states with colour, and writes the s
 
 ### 2.4 A glyph
 
-`focus_mark: glyph("›", ">"),` becomes `glyph("❯", ">"),`. The first argument is the glyph a Unicode terminal draws and the second is its ASCII stand-in.
+`focus_mark: glyph("❯", ">"),` becomes `glyph("›", ">"),`. The first argument is the glyph a Unicode terminal draws and the second is its ASCII stand-in.
 
 ### 2.5 A slip
 
@@ -110,7 +110,7 @@ A value is a terminal word such as `CYAN`, `DEFAULT` for the reader's own foregr
 
 `word` and `idx` set all three tiers to the same value, and `hex` sets all three to a 24-bit value, so a tier that cannot take truecolor receives that value and the terminal decides what to draw. `tiers(c16, c256, rgb)` is the builder for a colour that must differ per tier.
 
-There are 13 inks, one per meaning: `text`, `dim`, `accent`, `stale`, `error`, the seven run states and `unknown`.
+There are 18 inks. Thirteen carry a meaning: `text`, `dim`, `accent`, `stale`, `error`, the seven run states and `unknown`. Three carry the operator's turn: `band`, `band_text` and `band_mark`. Two carry a bot's initial tile: `tile_ink` and `tile_band`.
 
 ### 3.2 Roles
 
@@ -119,13 +119,15 @@ A `Role` is four things: the ink it draws in, the ink behind it, the weights it 
 - `role(ink)` is one ink with no background and no weights.
 - `bold`, `dim`, `italic`, `underlined` and `reversed` add a weight at every tier. The same five with `16` add it at the 16-colour tier only.
 - `on(ink)` draws the part on a background ink.
-- `on_top()` takes no ink, so the role patches the colours of what it lies on. `row_selected` is `on_top().reversed()`, which is how a selected row keeps the ink of the row beneath it and still reads with no colour.
+- `on_top()` takes no ink, so the role patches the colours of what it lies on. `row_selected` is `on_top().bold()`, which is how a selected row keeps the ink of the row beneath it and gains only the weight.
 
 The 16-colour weights exist because a colour alone cannot carry a meaning at that tier. A role that has to stay apart from its neighbour adds bold or reverse video there as well, and Mono keeps both weight sets so the same meaning survives with no colour at all.
 
 ### 3.3 Tiers, backgrounds and Mono
 
 `Look::role(|roles| roles.tab_active)` takes the tier's value out of the ink, then adds `weights` at every tier and `weights16` at the 16-colour tier. `Tier` has three values: `C16`, `C256` and `Rgb`.
+
+A part that needs a background asks the look for it rather than testing the tier. `Look::filled(role)` is true while a role's background draws at this tier and `Look::banded(role)` while the band behind an operator turn draws, so the tile keeps its sky blue and the turn keeps its grey band where the terminal has them. Both are false under Mono. `banded` is false in an ASCII frame as well, where the prompt mark names the turn alone.
 
 Mono is a rule and not a table. Under `--mono`, which the binary also sets when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, the style is built again with both weight sets and no colour and no background. This happens after the sheet is resolved, so no value in the sheet can put a colour back.
 
@@ -157,21 +159,29 @@ A sentence, a label and a key label stay in the file that holds them. A glyph in
 |---|---|---|
 | `MIN_COLS` | 24 | The narrowest frame the shell draws. |
 | `MIN_ROWS` | 8 | The shortest frame the shell draws. |
-| `CHROME_ROWS` | 7 | The rows the bands around the body take. |
+| `CHROME_ROWS` | 5 | The rows the five bands around the body take, the top bar, the rule, the status row and the two footer rows. |
+| `SIDEBAR_FROM` | 132 | The width from which the frame draws the bots sidebar beside the pane. |
+| `SIDEBAR_WIDTH` | 29 | The columns the bots sidebar takes at the body's left edge. |
+| `SIDEBAR_LIST` | 48 | The columns a list keeps beside the sidebar. |
+| `DETAIL_FROM` | 100 | The width from which a list tab draws its detail text beside the list. |
 | `WIDE` | 120 | The width from which the detail column shows. |
-| `DETAIL_BAND` | 48 | The columns the detail column and its rule take. |
+| `DETAIL_BAND` | 48 | The columns the detail column and its rule took, which `DETAIL_WIDTH` counts from. |
 | `DETAIL_WIDTH` | 47 | The columns a detail line is cut to. |
+| `DOCK_FROM_ROWS` | 28 | The body rows from which a narrow list tab docks four detail lines above the status row. |
+| `DOCK_ROWS` | 6 | The rows a dock takes, its rule, four lines and the blank row under them. |
+| `DOCK_LINES` | 4 | The detail lines a dock holds. |
 | `PANEL_MAX_COLS` | 100 | A panel's widest width. |
 | `PANEL_MARGIN` | 2 | The columns a panel gives up to the body. |
 | `PANEL_PADDING` | 1 | The columns of padding inside a panel border. |
-| `PROMPT_MAX_ROWS` | 17 | The rows a prompt covers at its tallest. |
-| `PROMPT_LABEL` | 9 | The columns a prompt field's key takes. |
+| `PROMPT_MAX_ROWS` | 17 | The rows a prompt covered at its tallest. |
+| `PROMPT_LABEL` | 9 | The columns a prompt field's key took. |
 | `ROUTINE_LINES` | 4 | The display lines one routine takes. |
-| `COMPOSER_FRAMED_ROWS` | 6 | The body rows from which the composer draws its rules. |
+| `COMPOSER_FRAMED_ROWS` | 8 | The body rows from which the composer draws its two rules. |
+| `CHAT_ASK_ROWS` | 28 | The body rows from which the chat pane folds its bot's open ask above the composer. |
 | `COMPOSER_MAX_ROWS` | 5 | The rows the composer grows to at most. |
 | `HELP_CELL` | 24 | The columns one help label holds. |
 
-These sizes stay out of the sheet because the key logic reads them. A size the keys measure with has to move with the key that measures it. A wrong value here changes what a key does and not only what a frame shows, so such a change needs its own test. Twelve of the fifteen are named in `state.rs` beside the key logic. The other three are read by `layout/` and the drawing code that calls it, so a key pages through the same value the frame draws. `DETAIL_WIDTH` is the detail band less the rule column in front of it, so it moves with `DETAIL_BAND` and not on its own. `PANEL_PADDING` is also read by `Look::panel_box`, so a border's padding and the arithmetic that stands in for it cannot drift apart. `state.rs` names `style::metrics` and nothing else of `style`, so no ink, role or glyph reaches the state.
+These sizes stay out of the sheet because the key logic reads them. A size the keys measure with has to move with the key that measures it. A wrong value here changes what a key does and not only what a frame shows, so such a change needs its own test. Thirteen of the twenty-three are named in `state.rs` beside the key logic. The rest are read by `layout/` and by the drawing code that calls it, so a key pages through the same value the frame draws. Three of them are read by no code today: `DETAIL_BAND`, `PROMPT_MAX_ROWS` and `PROMPT_LABEL` outlived the frame that measured with them, so a change to one of those three moves nothing on the screen. `PANEL_PADDING` is also read by `Look::panel_box`, so a border's padding and the arithmetic that stands in for it cannot drift apart. `state.rs` names `style::metrics` and nothing else of `style`, so no ink, role or glyph reaches the state.
 
 The indent is not a key. Two columns are written into the row strings in `components/activity_row.rs` and `components/composer.rs`. Two more come out of a line's width in `components/error_body.rs` and `screens/chat.rs`. `state::chat_text_lines` gives a turn four columns, which decides how many lines the turn takes and so how far a key scrolls. A key in the sheet would change some of those places and not others, and no test would see the half it missed. Changing the indent is a code change with its tests.
 
@@ -198,9 +208,9 @@ The folder is flat and holds no subfolder.
 | File | Responsibility |
 |---|---|
 | `sheet.rs` | `SHEET`, the one value every frame draws with: its `colors`, `roles`, `glyphs`, `borders` and `spacing` blocks. Its tests sweep every glyph and every role. |
-| `look.rs` | The types: `Colour`, `Ink`, `Inks`, `Role`, `Roles`, `Glyph`, `Glyphs`, `BorderKind`, `Borders`, `Spacing`, `Sheet`, `Tier` and `Look`. The 17 colour constants and `PLAIN`. The builders `idx`, `hex`, `tiers`, `role`, `on_top` and `glyph`, plus the weight and background methods on `Role`. The resolver `Look::new`, `role`, `glyph`, `spacing`, `borders`, `panel_box`, `mono` and `ascii`. |
-| `metrics.rs` | The 15 frame sizes the key logic reads beside the drawing code (section 4). |
-| `mod.rs` | `Theme` with its `mono` and `ascii` flags. The methods `Theme::new`, `Theme::look` and `Theme::colors`. `Colors`, the 13-colour palette with `Colors::all`. `NO_COLOUR`, the palette a Mono screen draws. |
+| `look.rs` | The types: `Colour`, `Ink`, `Inks`, `Role`, `Roles`, `Glyph`, `Glyphs`, `BorderKind`, `Borders`, `Spacing`, `Sheet`, `Tier` and `Look`. The 17 colour constants and `PLAIN`. The builders `idx`, `hex`, `tiers`, `role`, `on_top` and `glyph`, plus the weight and background methods on `Role`. The resolver `Look::new`, `role`, `filled`, `banded`, `glyph`, `spacing` and `panel_box`. |
+| `metrics.rs` | The 23 frame sizes the key logic reads beside the drawing code (section 4). |
+| `mod.rs` | `Theme` with its `mono`, `ascii` and `tier` fields. The methods `Theme::new`, `Theme::look` and `Theme::colors`. `Colors`, the 13-colour palette with `Colors::all`. `NO_COLOUR`, the palette a Mono screen draws. |
 | `ascii.rs` | `ascii_symbol`, the last ASCII pass of a frame, with its fallback table. |
 
 ---
