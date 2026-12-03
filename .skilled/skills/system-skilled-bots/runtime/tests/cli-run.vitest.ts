@@ -28,10 +28,10 @@ import { writeRunRecord } from '../lib/run-record.js';
 import { EXIT_CODES, newRunId, runBot } from '../lib/runner.js';
 import { proposalFile } from '../lib/skill-proposal.js';
 import { recordScheduledFire } from '../lib/slot-accounting.js';
-import { identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, slotSnapshotFile } from '../lib/state-root.js';
+import { drainBackoffFile, identityStatePaths, installFile, PINNED_STATE_ROOT_ENV, slotSnapshotFile, writeStateFile } from '../lib/state-root.js';
 import { readSwitch, setSwitch } from '../lib/switches.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
-import { botWorld, BOTS_CLI, filesUnder, IDENTITY, runCli, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
+import { approveBots, botWorld, BOTS_CLI, filesUnder, IDENTITY, runCli, stubReceipt, stubRunCount, writeBot } from './runner-support.js';
 import { writeRecord } from './status-support.js';
 import { cleanupTemp, REAL_CHECKOUT, tempDir, writeConfig } from './support.js';
 
@@ -1683,4 +1683,42 @@ describe('IO-09 empty states teach', () => {
     expect(empty).toBeGreaterThanOrEqual(0);
     expect(lines[empty + 1]).toBe('A bot appears here once it has run or its schedule is installed.');
   }, 60_000);
+});
+
+describe('PF-08 an empty plain drain', () => {
+  it('exits 0 with nothing to say and leaves the queue folders made', () => {
+    const world = botWorld();
+
+    const run = runCli(world, ['drain']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe('');
+    expect(run.stderr).toBe('');
+    expect(existsSync(queueOf(world).inbox)).toBe(true);
+    expect(existsSync(queueOf(world).claimed)).toBe(true);
+  }, 60_000);
+
+  it('still prints the line of a queued request', () => {
+    const world = botWorld();
+    approveBots(world);
+    const sent = runCli(world, ['enqueue', 'manual-ok', '--source', 'manual', '--event-id', '1']);
+    expect(sent.status).toBe(0);
+    const requestId = /rq-[0-9a-f]{32}/.exec(sent.stdout)?.[0] as string;
+
+    const run = runCli(world, ['drain']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe(`${requestId} ran\n`);
+  }, 120_000);
+
+  it('drains a queued request with a back-off stamp in the future', () => {
+    const world = botWorld();
+    approveBots(world);
+    const sent = runCli(world, ['enqueue', 'manual-ok', '--source', 'manual', '--event-id', '2']);
+    expect(sent.status).toBe(0);
+    const requestId = /rq-[0-9a-f]{32}/.exec(sent.stdout)?.[0] as string;
+    writeStateFile(drainBackoffFile(world.stateRoot, IDENTITY), { failures: 1, until: new Date(Date.now() + 3_600_000).toISOString(), reason: 'x' });
+
+    const run = runCli(world, ['drain']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe(`${requestId} ran\n`);
+  }, 120_000);
 });

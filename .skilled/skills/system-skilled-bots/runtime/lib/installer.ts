@@ -63,7 +63,9 @@ import { buildBotLabel, buildDaemonLabel, buildDrainLabel, buildIntakeLabel, bui
 import { FULL_ACCESS_ENV, pinnedFromPlist, renderBotPlist, renderDaemonPlist, renderDrainPlist, renderIntakePlist, renderListenPlist, renderTunnelPlist, sameSchedule, scheduleFromPlist, SIGNAL_DAEMON_ADDRESS, stateHomeFromPlist, TUNNEL_NAME_PATTERN, WHATSAPP_LISTEN_PORT } from './plist-render.js';
 import { validatePosture } from './posture.js';
 import { readRepoConfig } from './repo-config.js';
+import { listClaimed, listInbox, queueFolders } from './request-queue.js';
 import { checkStartsFloor, cronExpressions } from './routine.js';
+import { resolveBotContext } from './run-context.js';
 import { loadSkills } from './skills.js';
 import { schedulePeriodSeconds } from './slot-accounting.js';
 import {
@@ -1951,6 +1953,18 @@ export async function scheduledDrain(input: DrainInput & { now?: Date; drain?: (
     const current = readDrainBackoff(context.value.stateRoot, context.value.identity);
     if (current !== null && Date.parse(current.until) > now.getTime()) {
       return { kind: 'backing-off', until: current.until, reason: current.reason };
+    }
+  }
+
+  // An empty pass would load the drain and the job environment only to report nothing.
+  if (input.drain === undefined && context.ok) {
+    const resolved = resolveBotContext({ checkoutRoot: input.checkoutRoot, skilledTree: input.skilledTree, env: resolveEnv });
+    if (resolved.ok) {
+      const folders = queueFolders(resolved.value.stateRoot, resolved.value.identity);
+      if (listClaimed(folders).length === 0 && listInbox(folders).length === 0) {
+        rmSync(drainBackoffFile(context.value.stateRoot, context.value.identity), { force: true });
+        return { kind: 'drained', report: { lines: [], claimedAtStart: [], remaining: 0 } };
+      }
     }
   }
 

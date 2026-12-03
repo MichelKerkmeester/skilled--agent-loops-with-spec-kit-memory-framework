@@ -838,7 +838,13 @@ async function drainVerb(rt, checkoutRoot, skilledTree, scheduled, resolveEnv) {
       ? { ok: true, value: outcome.report }
       : { ok: false, reason: outcome.reason, ...(outcome.detail !== null ? { detail: outcome.detail } : {}) };
   } else {
-    result = await rt.drain.drainQueue({ checkoutRoot, skilledTree, env: process.env, resolveEnv });
+    // An empty pass would load the runner and the job environment only to report nothing.
+    const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
+    if (context.ok) {
+      const folders = rt.queue.queueFolders(context.value.stateRoot, context.value.identity);
+      if (rt.queue.listClaimed(folders).length === 0 && rt.queue.listInbox(folders).length === 0) return 0;
+    }
+    result = await (rt.drain ?? await runtimeModule('request-drain')).drainQueue({ checkoutRoot, skilledTree, env: process.env, resolveEnv });
   }
   if (!result.ok) {
     process.stderr.write(`${describeRefusal(result)}\n`);
@@ -848,7 +854,11 @@ async function drainVerb(rt, checkoutRoot, skilledTree, scheduled, resolveEnv) {
   for (const name of claimedAtStart) {
     process.stderr.write(`bots: ${name} was already claimed when this pass began; it is not redispatched\n`);
   }
-  for (const line of lines) process.stdout.write(`${rt.drain.formatDrainLine(line)}\n`);
+  if (lines.length > 0) {
+    // A light load leaves the drain module out, so the line formatter is resolved only when a line prints.
+    const drain = rt.drain ?? await runtimeModule('request-drain');
+    for (const line of lines) process.stdout.write(`${drain.formatDrainLine(line)}\n`);
+  }
   if (remaining > 0) {
     process.stderr.write(`bots: ${remaining} request(s) remain in the watched folder for the next pass\n`);
     return rt.runner.EXIT_CODES.runFailure;
@@ -3218,7 +3228,10 @@ async function main(argv) {
     return usageExit('--full-access needs a tty');
   }
 
-  const rt = LIGHT_VERBS.has(parsed.verb) ? await loadLight(LIGHT_VERBS.get(parsed.verb)) : await loadRuntime();
+  // A drain reads the queue folders before it decides whether a pass has anything to do, so it loads
+  // the queue beside the context instead of the whole runtime.
+  const light = parsed.verb === 'drain' ? [['queue', 'request-queue']] : LIGHT_VERBS.get(parsed.verb);
+  const rt = light !== undefined ? await loadLight(light) : await loadRuntime();
   const { runner, switches, needsYou } = rt;
   const checkoutRoot = checkoutRootFrom(parsed.options.repo);
   const skilledTree = skilledTreeFor(rt, parsed, checkoutRoot);
