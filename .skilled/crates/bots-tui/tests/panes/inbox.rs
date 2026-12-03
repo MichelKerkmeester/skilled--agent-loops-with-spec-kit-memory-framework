@@ -253,3 +253,14 @@ fn unknown_state_draws_dimmed_without_answer_key() {
     assert!(detail.contains("some-new-state"), "{detail}");
     assert!(!detail.contains("Enter answers it."), "{detail}");
 }
+
+/// On a phone held on its side an open approval leaves the list one row, and that row draws the
+/// selected item's question rather than the bot line under it, which alone reads as an orphan word.
+#[test]
+fn a_one_row_list_above_a_panel_draws_the_question_line() {
+    let mut state = frame_state("Shell, Inbox tab, open and expired items", 92, 12);
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(state.overlay.is_some(), "the panel opens");
+    let all = draw_frame(&state, 92, 12, Options::default());
+    assert!(all[2].contains("Ship the release?"), "{all:#?}");
+}
