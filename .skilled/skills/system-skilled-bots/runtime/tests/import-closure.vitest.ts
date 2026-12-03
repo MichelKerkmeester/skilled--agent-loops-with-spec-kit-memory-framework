@@ -29,10 +29,10 @@ const INTERCEPT = resolve(import.meta.dirname, 'fixtures', 'launchctl-intercept.
 const HEAVY = ['runner.ts', 'request-drain.ts', 'answer.ts', 'channel-whatsapp.ts'];
 
 /** The entry modules the light verbs load. */
-const LIGHT_ENTRIES = ['status.ts', 'installer.ts', 'event-intake.ts', 'run-context.ts', 'run-history.ts', 'needs-you.ts'];
+const LIGHT_ENTRIES = ['status.ts', 'installer.ts', 'event-intake.ts', 'run-context.ts', 'run-history.ts', 'needs-you.ts', 'request-queue.ts'];
 
 /** The modules a kept-alive listener loads, none of which may reach the runner. */
-const LISTENER_ENTRIES = ['answer.ts', 'channel-telegram.ts', 'channel-slack.ts', 'channel-whatsapp.ts', 'channel-signal.ts', 'event-intake.ts'];
+const LISTENER_ENTRIES = ['answer.ts', 'channel-telegram.ts', 'channel-slack.ts', 'channel-whatsapp.ts', 'channel-signal.ts', 'event-intake.ts', 'request-queue.ts', 'dispatch.ts', 'actor.ts'];
 
 /**
  * The `./x.js` specifiers one lib module imports or re-exports as values.
