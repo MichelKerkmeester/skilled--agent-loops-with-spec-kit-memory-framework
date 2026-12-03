@@ -935,16 +935,16 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             scope,
             outcome,
         } => {
-            state.quiet = false;
+            mark_touched(state);
             on_answered(state, id, text, scope, outcome);
             Vec::new()
         }
         Msg::VerbSent { verb, bot, outcome } => {
-            state.quiet = false;
+            mark_touched(state);
             on_verb_sent(state, verb, bot, outcome)
         }
         Msg::ChatSent { bot, text, outcome } => {
-            state.quiet = false;
+            mark_touched(state);
             on_chat_sent(state, bot, text, outcome)
         }
         Msg::ConversationsListed { bot, outcome } => on_conversations_listed(state, bot, outcome),
@@ -952,7 +952,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     }
 }
 
-/// Ends the quiet wait on a key or a paste, and pulls the next poll in to five seconds from now.
+/// Ends the quiet wait on a key, a paste or a landed write, and pulls the next poll in to five seconds from now.
 fn mark_touched(state: &mut State) {
     state.quiet = false;
     state.next_poll_at = state.next_poll_at.min(state.now + 5_000);
@@ -4645,6 +4645,65 @@ mod tests {
         let effects = update(&mut state, Msg::Tick { now: 16_000 });
         assert!(!effects.is_empty());
         assert_eq!(state.next_poll_at, 21_000);
+    }
+
+    /// A landed write is news, so the next poll comes in five seconds from now.
+    #[test]
+    fn pf_06_a_landed_write_pulls_the_next_poll_in() {
+        let mut state = State {
+            now: 20_000,
+            next_poll_at: 30_000,
+            quiet: true,
+            ..State::default()
+        };
+
+        // An answer that landed.
+        update(
+            &mut state,
+            Msg::Answered {
+                id: ItemId("x".to_string()),
+                text: "approve".to_string(),
+                scope: Scope::Once,
+                outcome: Ok(AnswerOk { warning: None }),
+            },
+        );
+        assert_eq!(state.next_poll_at, 25_000);
+        assert!(!state.quiet);
+
+        // A verb that landed.
+        state.now = 20_000;
+        state.next_poll_at = 30_000;
+        state.quiet = true;
+        update(
+            &mut state,
+            Msg::VerbSent {
+                verb: Verb::Pause,
+                bot: BotId("digest".to_string()),
+                outcome: Ok(AnswerOk { warning: None }),
+            },
+        );
+        assert_eq!(state.next_poll_at, 25_000);
+        // A landed verb reads again at once, and that refresh sets the screen quiet with the poll it
+        // just scheduled, so the shorter wait is what the assertion above reads.
+        assert!(state.quiet);
+
+        // A chat send that landed.
+        state.now = 20_000;
+        state.next_poll_at = 30_000;
+        state.quiet = true;
+        update(
+            &mut state,
+            Msg::ChatSent {
+                bot: BotId("hello".to_string()),
+                text: "hi".to_string(),
+                outcome: Ok(ChatOk {
+                    code: 0,
+                    warning: None,
+                }),
+            },
+        );
+        assert_eq!(state.next_poll_at, 25_000);
+        assert!(!state.quiet);
     }
 
     /// A status read that carries another checkout's row is not news, because the own-rows filter
