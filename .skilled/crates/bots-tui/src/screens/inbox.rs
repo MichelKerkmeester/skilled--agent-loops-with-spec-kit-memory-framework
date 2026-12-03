@@ -17,6 +17,7 @@ use crate::components::error_body::error_body;
 use crate::components::group_heading;
 use crate::components::inbox_row::{inbox_bot_line, inbox_row_line, is_open};
 use crate::components::loading::loading_body;
+use crate::components::overlay_panel;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
@@ -355,7 +356,14 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
             Entry::Caption => Line::styled(clip(&caption, g.width, ellipsis), weight),
             Entry::Gap => Line::from(""),
             Entry::Heading(title, rows) => group_heading::line(title, *rows, g.width, look),
-            Entry::Question(item) => inbox_row_line(state, look, item, g.width),
+            Entry::Question(item) => {
+                let mut line = inbox_row_line(state, look, item, g.width);
+                // A panel that is open holds the keys, so only its own list says where they act.
+                if state.overlay.is_some() || state.palette.is_some() || state.help.is_some() {
+                    overlay_panel::unmark(&mut line, look);
+                }
+                line
+            }
             Entry::Bot(item) => inbox_bot_line(look, item, g.width),
             Entry::Note(text) => Line::styled(
                 clip(

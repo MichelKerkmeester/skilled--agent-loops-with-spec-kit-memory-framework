@@ -1379,25 +1379,25 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+ 2 need you · 1 expired
+ Permission needed 2
+   ● Ship the release?                                                   2m ago
+     hello
+   ● Which channel?                                                      9m ago
+     digest
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
+     Expired items stay listed and cannot be answered.
 
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │ hello · open · 2m ago                                                      │
- │                                                                            │
- │ Ship the release?                                                          │
- │                                                                            │
- │   1. Approve once                                                          │
- │   2. Deny                                                                  │
- │   3. Type an answer…                                                       │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   ready                                                             │
- └────────────────────────────────────────────────────────────────────────────┘
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
 
+ Ship the release?
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
  1 working · read 0s ago
  ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -1455,25 +1455,25 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+ 2 need you · 1 expired
+ Permission needed 2
+   ● Ship the release?                                                   2m ago
+     hello
+   ● Which channel?                                                      9m ago
+     digest
 
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │ hello · open · 2m ago                                                      │
- │                                                                            │
- │ Ship the release?                                                          │
- │                                                                            │
- │   1. Approve once                                                          │
- │   2. Deny                                                                  │
- │   3. Type an answer…                                                       │
- │                                                                            │
- │ answer   > ship it after the freeze                                        │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   typing · single-key shortcuts paused                              │
- └────────────────────────────────────────────────────────────────────────────┘
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
 
+ Ship the release?
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ typing · single-key shortcuts paused
+
+ > ship it after the freeze
  1 working · read 0s ago
  type answer · Enter send · Bksp delete · Esc close
  ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -1531,25 +1531,25 @@ type answer · Enter send · Bksp delete · Esc close
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+ 2 need you · 1 expired
+ Permission needed 2
+   ● Ship the release?                                                   2m ago
+     hello
+   ● Which channel?                                                      9m ago
+     digest
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
 
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │ hello · open · 2m ago                                                      │
- │                                                                            │
- │ Ship the release?                                                          │
- │                                                                            │
- │   1. Approve once                                                          │
- │   2. Deny                                                                  │
- │   3. Type an answer…                                                       │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   sending…  keys locked                                             │
- └────────────────────────────────────────────────────────────────────────────┘
+ Ship the release?
 
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ sending…  keys locked
  1 working · read 0s ago
  Esc close
  PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -1608,24 +1608,24 @@ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 bots · 4 bots · index 12s ago
   1 Activity  [2 Inbox]  3 Routines   4 Chat
 ────────────────────────────────────────────────────────────────────────────────
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │ hello · open · 2m ago                                                      │
- │                                                                            │
- │ Ship the release?                                                          │
- │                                                                            │
- │   1. Approve once                                                          │
- │   2. Deny                                                                  │
- │   3. Type an answer…                                                       │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   bots: answer-not-approver                                         │
- └────────────────────────────────────────────────────────────────────────────┘
+ Permission needed 2
+   ● Ship the release?                                                   2m ago
+     hello
+   ● Which channel?                                                      9m ago
+     digest
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
 
+ Ship the release?
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ bots: answer-not-approver
 bots: answer-not-approver
 ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -1683,25 +1683,25 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```text
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+ 1 needs you · 1 expired
 
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │ hello · open · 2m ago                                                      │
- │                                                                            │
- │ Ship the release?                                                          │
- │                                                                            │
- │ options  none                                                              │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   This item is no longer open. Esc closes.                          │
- └────────────────────────────────────────────────────────────────────────────┘
+ Permission needed 1
+   ● Which channel?                                                      9m ago
+     digest
 
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
+     Expired items stay listed and cannot be answered.
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed  hello · 2m ago
+
+ Ship the release?
+
+ none
+
+ This item is no longer open. Esc closes.
  1 working · read 0s ago
  Esc close
  PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -1835,25 +1835,25 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+ 2 need you · 1 expired
+ Permission needed 2
+   ● Ship the release?                                                   2m ago
+     hello
+   ● Which channel?                                                      9m ago
+     digest
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
+     Expired items stay listed and cannot be answered.
+ ──────────────────────────────────────────────────────────────────────────────
+ Question  digest · 9m ago
 
- ┌ Question ──────────────────────────────────────────────────────────────────┐
- │ digest · open · 9m ago                                                     │
- │                                                                            │
- │ Which channel?                                                             │
- │                                                                            │
- │   1. email                                                                 │
- │   2. chat                                                                  │
- │   3. Deny                                                                  │
- │   4. Type an answer…                                                       │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   ready                                                             │
- └────────────────────────────────────────────────────────────────────────────┘
+ Which channel?
 
+   1. email
+   2. chat
+   3. Deny
+   4. Type an answer…
  1 working · read 0s ago
  ↑↓ move · 1-9 pick · t type · n deny · Esc close
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -1911,25 +1911,25 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
- ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
- │ /able                                                                      │
- │                                                                            │
- │   enable   bots enable -- digest                                           │
- │   disable  bots disable -- digest                                          │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- └────────────────────────────────────────────────────────────────────────────┘
+ 2 routines
+
+   ✓ digest                                                            every 6h
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15
+     enabled · last run completed
+
+   ✗ nightly-report                                                 daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Commands                                                                1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -1940,41 +1940,41 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```text
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-          ┌ Commands ───────────────────────────────────────────────────────────────────────────── 2 matches ┐
-          │ /able                                                                                            │
-          │                                                                                                  │
-          │   enable   bots enable -- digest                                                                 │
-          │   disable  bots disable -- digest                                                                │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 2 routines                                                    [D]  digest  every 6h
+
+   ✓ digest                                         every 6h   the morning digest
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15                                  last run completed in 4d · 30 Nov 18:15
+     enabled · last run completed                              last fire 30 Nov 18:15 · on time
+
+   ✗ nightly-report                              daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Commands                                                                                                        1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
+
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit

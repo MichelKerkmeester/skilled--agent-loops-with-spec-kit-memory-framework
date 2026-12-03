@@ -172,16 +172,54 @@ pub fn review_item() -> InboxItem {
     }
 }
 
-/// Draws the whole shell at 80x24 and returns each row's cells.
-pub fn draw(app: &App<'_, TestBackend>) -> Vec<String> {
-    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+/// Draws the whole shell at one size and returns each row's cells, so a case reads the frame the
+/// state's own size draws.
+pub fn draw_at(app: &App<'_, TestBackend>, cols: u16, rows: u16) -> Vec<String> {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
     terminal
         .draw(|frame| screens::draw(frame, &app.state, &Options::default()))
         .expect("the frame draws");
     let buffer = terminal.backend().buffer();
-    (0..24)
-        .map(|y| (0..80).map(|x| buffer[(x, y)].symbol()).collect())
+    (0..rows)
+        .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
         .collect()
+}
+
+/// Draws the whole shell at 80x24 and returns each row's cells.
+pub fn draw(app: &App<'_, TestBackend>) -> Vec<String> {
+    draw_at(app, 80, 24)
+}
+
+/// The row that draws this line whole, its trailing cells aside.
+pub fn line_row(drawn: &[String], line: &str) -> usize {
+    drawn
+        .iter()
+        .position(|row| row.trim_end() == line)
+        .unwrap_or_else(|| panic!("no row draws {line:?}: {drawn:#?}"))
+}
+
+/// The glyph and count a paging marker row names: `↓N` for the rows below the view, `↑N` above it.
+pub fn marker_count(drawn: &[String], glyph: char) -> Option<usize> {
+    drawn.iter().find_map(|row| {
+        let text = row.trim();
+        let mut chars = text.chars();
+        (chars.next() == Some(glyph)).then(|| chars.as_str().parse().ok())?
+    })
+}
+
+/// The rows above a docked panel's rule at 80x24, which the panel's own frame does not settle.
+///
+/// A panel keeps whatever rows the pane was drawing under it, and two cases that open the same
+/// panel from different lists draw a different list above it. Reading only the rows the panel owns
+/// keeps each case's frame about the panel rather than about the list behind it.
+pub fn above_panel(drawn: &[String]) -> Vec<usize> {
+    let rule = format!(" {}", "\u{2500}".repeat(78));
+    let at = drawn
+        .iter()
+        .position(|row| row.trim_end() == rule)
+        .unwrap_or_else(|| panic!("the frame draws no docked panel rule: {drawn:#?}"));
+    (0..at).collect()
 }
 
 /// Compares the drawn rows against one 80x24 frame, leaving the skipped rows alone.

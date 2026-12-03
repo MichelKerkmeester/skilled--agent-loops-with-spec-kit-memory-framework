@@ -374,7 +374,9 @@ fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
         "the question mark opened the command menu"
     );
     let drawn = draw(&state, 80, 24).join("\n");
-    for text in ["Keys \u{b7} Chat tab", "Enter type", "b bot"] {
+    // The panel carries no title, so the sections only the Chat tab lists are what says whose
+    // keys it draws.
+    for text in ["Enter type", "b bot", "Typing a message", "Choosing a bot"] {
         assert!(
             drawn.contains(text),
             "the panel does not draw {text:?}:\n{drawn}"
@@ -411,7 +413,7 @@ fn ui_02_help_lists_the_menu_and_esc_closes() {
     assert!(state.palette.is_some(), "Ctrl+P opened no command menu");
 }
 
-/// A panel taller than the body hides rows and says how many, and the arrows move it one row at a time.
+/// A panel taller than the body hides rows, and the arrows move its list one row at a time.
 #[test]
 fn ui_02_help_scrolls_when_it_does_not_fit() {
     let mut state = State {
@@ -422,17 +424,29 @@ fn ui_02_help_scrolls_when_it_does_not_fit() {
     assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(0));
 
     let drawn = draw(&state, 80, 12);
-    let bottom = drawn
+    // The panel fills the body, so its view is the rows under its rule up to the body's last one.
+    let rule = drawn
         .iter()
-        .find(|row| row.contains('\u{2514}'))
-        .expect("the panel draws a bottom border");
-    assert!(
-        bottom.contains('\u{2193}'),
-        "the bottom border hides no row: {bottom:?}"
-    );
+        .position(|row| row.trim_end() == format!(" {}", "\u{2500}".repeat(78)))
+        .expect("the panel draws its rule");
+    let floor = 12 - 4;
+    let view: Vec<String> = drawn[rule + 1..=floor].to_vec();
 
     assert!(press(&mut state, Key::Down).is_empty());
     assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(1));
+    // The arrow moves the key list one row, so the view loses its first row and gains the next.
+    let scrolled = draw(&state, 80, 12);
+    let moved: Vec<String> = scrolled[rule + 1..=floor].to_vec();
+    assert_eq!(
+        moved[..moved.len() - 1],
+        view[1..],
+        "the arrow does not move the list one row: {moved:#?}"
+    );
+    assert_ne!(
+        moved.last(),
+        view.last(),
+        "the list holds no row past the view: {moved:#?}"
+    );
 }
 
 /// The chat tab draws its own two footer lines in each of its four modes, inside the footer width.
@@ -868,9 +882,15 @@ fn palette_lists_every_binding() {
             "two commands share the name {name:?}"
         );
     }
+    let (cols, rows) = (80u16, 24u16);
     for entry in &entries {
-        let drawn = draw(&state, 80, 24);
-        let panel = drawn[3..=19].join("\n");
+        let drawn = draw(&state, cols, rows);
+        // The panel's own rows start on the line that names it and end on the body's last one.
+        let first = drawn
+            .iter()
+            .position(|row| row.starts_with(" Commands"))
+            .unwrap_or_else(|| panic!("the menu names itself: {drawn:#?}"));
+        let panel = drawn[first..=usize::from(rows) - 4].join("\n");
         assert!(
             panel.contains(entry.detail.as_str()),
             "the menu does not draw {:?}:\n{panel}",
@@ -892,7 +912,11 @@ fn palette_filters_as_the_operator_types() {
     assert_eq!(state.active_tab, Tab::Routines);
 
     let drawn = draw(&state, 80, 24);
-    let panel = drawn[3..=19].join("\n");
+    let first = drawn
+        .iter()
+        .position(|row| row.starts_with(" Commands"))
+        .expect("the menu names itself");
+    let panel = drawn[first..=20].join("\n");
     assert!(panel.contains("bots pause -- digest"), "{panel}");
     assert!(!panel.contains("bots run -- digest"), "{panel}");
     assert_eq!(
@@ -1010,11 +1034,13 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
     );
 }
 
-/// The menu panel fills the body, and its top border carries the armed position out of the matches.
+/// The menu names the armed position out of its matches on its title line, and since it is as tall
+/// as its content the body it docks in holds every entry.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
     // The routines menu holds the five verbs, the chat command and the filter command, so the drawn
     // window must hold seven rows.
+    let (cols, rows) = (80u16, 24u16);
     let mut state = with_bot_row(routines_state());
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
@@ -1024,44 +1050,40 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         .into_iter()
         .map(|entry| entry.detail)
         .collect();
-    let drawn = draw(&state, 80, 24);
-    let top = drawn
+    let drawn = draw(&state, cols, rows);
+    let title = drawn
         .iter()
-        .position(|row| row.contains('\u{250c}'))
-        .expect("the panel draws a top border");
-    let bottom = drawn
-        .iter()
-        .position(|row| row.contains('\u{2514}'))
-        .expect("the panel draws a bottom border");
-    assert_eq!((top, bottom), (2, 20), "the panel does not fill the body");
-    let position = format!(" 1 of {matches} ");
+        .position(|row| row.starts_with(" Commands"))
+        .expect("the menu names itself");
     assert!(
-        drawn[top].contains(position.as_str()),
-        "the top border does not carry the position: {}",
-        drawn[top]
+        drawn[title]
+            .trim_end()
+            .ends_with(&format!("1 of {matches}")),
+        "the title line does not carry the position: {}",
+        drawn[title]
     );
-    let entries = drawn[top + 1..bottom]
+    let panel = drawn[title..=usize::from(rows) - 4].join("\n");
+    let entries = drawn[title..=usize::from(rows) - 4]
         .iter()
         .filter(|row| details.iter().any(|detail| row.contains(detail.as_str())))
         .count();
-    assert!(
-        entries > 4,
-        "the panel draws {entries} command rows, not more than 4:\n{}",
-        drawn[top..=bottom].join("\n")
+    assert_eq!(
+        entries, matches,
+        "the panel draws {entries} command rows, not {matches}:\n{panel}"
     );
 
     for c in ['z', 'z', 'z'] {
         press(&mut state, Key::Char(c));
     }
-    let drawn = draw(&state, 80, 24);
-    let top = drawn
+    let drawn = draw(&state, cols, rows);
+    let title = drawn
         .iter()
-        .position(|row| row.contains('\u{250c}'))
-        .expect("the panel draws a top border");
+        .position(|row| row.starts_with(" Commands"))
+        .expect("the menu names itself");
     assert!(
-        drawn[top].contains(" 0 matches "),
-        "the top border does not name the empty match: {}",
-        drawn[top]
+        drawn[title].trim_end().ends_with("0 of 0"),
+        "the title line does not name the empty match: {}",
+        drawn[title]
     );
 }
 
@@ -1121,7 +1143,7 @@ fn ui_07_slash_is_text_inside_the_menu() {
 
     let drawn = draw(&state, 80, 24);
     assert!(
-        drawn.iter().any(|row| row.contains("│ //")),
+        drawn.iter().any(|row| row.trim_end() == " //"),
         "the filter line holds no second slash:\n{}",
         drawn.join("\n")
     );
@@ -1132,7 +1154,9 @@ fn ui_07_slash_is_text_inside_the_menu() {
 #[test]
 fn ui_07_a_short_panel_gives_the_confirm_line_the_whole_view() {
     let mut state = routines_state();
-    state.size = Size { cols: 24, rows: 8 };
+    // A body of seven rows holds the menu's head and the confirm line and not one entry, so the
+    // line the next key sends takes the whole view and reads whole.
+    state.size = Size { cols: 80, rows: 12 };
     press(&mut state, Key::Char('/'));
     for c in ['p', 'a', 'u', 's', 'e'] {
         press(&mut state, Key::Char(c));
@@ -1145,13 +1169,12 @@ fn ui_07_a_short_panel_gives_the_confirm_line_the_whole_view() {
         Some((Verb::Pause, BotId("digest".to_string())))
     );
 
-    let frame = draw(&state, 24, 8).join("\n");
-    for text in ["Send bots pause --", "Enter or y"] {
-        assert!(
-            frame.contains(text),
-            "the short panel drops {text:?}:\n{frame}"
-        );
-    }
+    let drawn = draw(&state, 80, 12);
+    assert!(
+        drawn.iter().any(|row| row.trim_end()
+            == " confirm  Send bots pause -- digest? Nothing is sent before Enter or y."),
+        "the short panel does not draw the whole confirm line: {drawn:#?}"
+    );
 }
 
 /// A verb command waits on the confirm line, and Enter there sends exactly one verb.
@@ -1646,14 +1669,14 @@ fn ui_17_an_inside_word_match_arms_no_row_and_enter_sends_nothing() {
     );
 
     let drawn = draw(&state, 80, 24);
-    let top = drawn
+    let title = drawn
         .iter()
-        .position(|row| row.contains('\u{250c}'))
-        .expect("the panel draws a top border");
+        .position(|row| row.starts_with(" Commands"))
+        .expect("the menu names itself");
     assert!(
-        drawn[top].contains(" 2 matches "),
-        "the top border does not name the match count: {}",
-        drawn[top]
+        drawn[title].trim_end().ends_with("1 of 2"),
+        "the title line does not count the matches: {}",
+        drawn[title]
     );
 
     let effects = press(&mut state, Key::Enter);
@@ -1724,14 +1747,17 @@ fn ui_17_an_empty_filter_arms_the_top_row() {
     );
 
     let drawn = draw(&state, 80, 24);
-    let top = drawn
+    let title = drawn
         .iter()
-        .position(|row| row.contains('\u{250c}'))
-        .expect("the panel draws a top border");
+        .position(|row| row.starts_with(" Commands"))
+        .expect("the menu names itself");
+    let entries = bots_tui::state::palette_listed(&state).len();
     assert!(
-        drawn[top].contains(" 1 of "),
-        "the top border does not carry the position: {}",
-        drawn[top]
+        drawn[title]
+            .trim_end()
+            .ends_with(&format!("1 of {entries}")),
+        "the title line does not carry the position: {}",
+        drawn[title]
     );
 }
 

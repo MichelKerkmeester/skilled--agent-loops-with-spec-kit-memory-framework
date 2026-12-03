@@ -733,7 +733,7 @@ fn answers_one_item_in_a_pseudo_terminal() {
     press(&mut keys, b"]");
     wait_screen(&output, "Ship the release?", Duration::from_secs(10));
     press(&mut keys, b"\r");
-    wait_screen(&output, "Approval", Duration::from_secs(10));
+    wait_screen(&output, "Permission needed", Duration::from_secs(10));
     press(&mut keys, b"y");
     wait_screen(&output, "approved", Duration::from_secs(15));
 

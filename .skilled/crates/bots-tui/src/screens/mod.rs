@@ -29,6 +29,7 @@ use crate::components::{
     footer_keys, header, overlay_panel, rule, sidebar, status_line, too_small,
 };
 use crate::layout::frame::{bands, split_body};
+use crate::layout::overlay;
 use crate::state::{ActivityKey, Size, State, Tab};
 use crate::style::ascii::ascii_symbol;
 use crate::style::look::Look;
@@ -75,9 +76,15 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     draw_sidebar(frame, split.sidebar, state, &look);
     draw_divider(frame, b.body, split.divider, &look);
     // Every pane and every panel draws into the main rectangle, so a column of bots stays whole
-    // and a panel never opens across the divider.
-    body::draw(frame, split.main, state, theme);
-    // The overlay draws after the pane, so it covers the body.
+    // and a panel never opens across the divider. A panel that is open takes the bottom of that
+    // rectangle, so the pane above it is laid out in the rows it keeps and the list it holds
+    // scrolls within them.
+    let (main, _) = overlay::split(split.main, state);
+    // The command menu and the help panel take the bottom of that rectangle under one rule as
+    // well, so the pane above them is laid out in the rows they keep too.
+    let main = crate::layout::palette::pane(state, main);
+    body::draw(frame, main, state, theme);
+    // The overlay draws after the pane, so it covers the rows it took.
     overlay_panel::draw(frame, split.main, state, &look);
     if state.palette.is_some() {
         crate::components::palette_panel::draw_palette(frame, split.main, state, &look);
@@ -272,36 +279,48 @@ mod tests {
         );
     }
 
-    /// The panel lands on the rows the frame position names, with the selection marked.
+    /// The command menu docks under one bold rule at the bottom of the pane, its title line
+    /// counting its entries and the row Enter runs marked, with no box around any of it.
     #[test]
-    fn palette_panel_draws_at_the_frame_position() {
+    fn palette_panel_docks_under_one_rule_at_the_bottom_of_the_pane() {
         let mut state = sized(80, 24);
         state.active_tab = crate::state::Tab::Routines;
-        // A landed routine names the bot its verbs act on, so the filter has three commands to count.
-        state.routines.rows = vec![crate::model::Routine {
-            bot_id: crate::state::BotId("digest".to_string()),
-            ..crate::model::Routine::default()
-        }];
-        state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
         state.palette = Some(Palette {
-            filter: "r".to_string(),
+            filter: "fil".to_string(),
             ..Palette::default()
         });
         let drawn = rows(&state, 80, 24);
-        assert!(drawn[2].contains("\u{250c} Commands "), "{}", drawn[2]);
-        assert!(drawn[2].contains(" 1 of 3 \u{2510}"), "{}", drawn[2]);
-        assert!(drawn[3].contains("\u{2502} /r"), "{}", drawn[3]);
-        assert!(
-            drawn[5].contains("\u{2502} \u{276f} run      bots run -- digest"),
-            "{}",
-            drawn[5]
+        // The body is rows 2 to 20, and a five-row menu plus its rule takes the last six of them.
+        assert_eq!(drawn[15].trim_end(), format!(" {}", "\u{2500}".repeat(78)));
+        assert!(drawn[16].starts_with(" Commands"), "{}", drawn[16]);
+        assert!(drawn[16].trim_end().ends_with("1 of 1"), "{}", drawn[16]);
+        assert_eq!(drawn[18].trim_end(), " /fil");
+        assert_eq!(
+            drawn[20].trim_end(),
+            " \u{276f} filter   rows whose bot id contains <text>"
         );
-        assert!(
-            drawn[6].contains("\u{2502}   resume   bots resume -- digest"),
-            "{}",
-            drawn[6]
-        );
-        assert!(drawn[20].contains("\u{2514}"), "{}", drawn[20]);
-        assert!(!drawn[1].contains('\u{250c}'), "{}", drawn[1]);
+        for row in &drawn[15..] {
+            assert!(!row.contains('\u{250c}'), "{row}");
+            assert!(!row.contains('\u{2502}'), "{row}");
+        }
+        assert!(!drawn[14].contains("Commands"), "{}", drawn[14]);
+    }
+
+    /// The help panel docks under one bold rule as well, so the pane above it keeps its own rows
+    /// and the keys stand at the panel's first column.
+    #[test]
+    fn help_panel_docks_under_one_rule_at_the_bottom_of_the_pane() {
+        let mut state = sized(80, 24);
+        state.help = Some(crate::state::Help::default());
+        let placed = crate::layout::palette::help(&state, Rect::new(0, 2, 80, 19));
+        let drawn = rows(&state, 80, 24);
+        let at = usize::from(placed.panel.y);
+        assert_eq!(drawn[at].trim_end(), format!(" {}", "\u{2500}".repeat(78)));
+        assert!(drawn[at + 1].starts_with(' '), "{}", drawn[at + 1]);
+        assert!(drawn[at + 1].trim_end().len() > 1, "{}", drawn[at + 1]);
+        for row in &drawn[at..] {
+            assert!(!row.contains('\u{250c}'), "{row}");
+            assert!(!row.contains('\u{2502}'), "{row}");
+        }
     }
 }

@@ -6248,25 +6248,25 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 === Palette and help, filtered 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
- ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
- │ /able                                                                      │
- │                                                                            │
- │   enable   bots enable -- digest                                           │
- │   disable  bots disable -- digest                                          │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- └────────────────────────────────────────────────────────────────────────────┘
+ 2 routines
+
+   ✓ digest                                                            every 6h
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15
+     enabled · last run completed
+
+   ✗ nightly-report                                                 daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Commands                                                                1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -6284,47 +6284,65 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-33 fg=Reset bg=Reset mod=DIM
 style 1:34-45 fg=Reset bg=Reset mod=BOLD
 style 1:46-79 fg=Reset bg=Reset mod=DIM
+style 2:1-10 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-4 fg=Reset bg=Reset mod=DIM
+style 4:5-10 fg=Reset bg=Reset mod=BOLD
+style 4:71-78 fg=Reset bg=Reset mod=DIM
+style 5:1-35 fg=Reset bg=Reset mod=DIM
+style 6:1-28 fg=Reset bg=Reset mod=DIM
+style 7:1-32 fg=Reset bg=Reset mod=DIM
+style 9:3-4 fg=Red bg=Reset mod=NONE
+style 9:68-78 fg=Reset bg=Reset mod=DIM
+style 10:1-35 fg=Reset bg=Reset mod=DIM
+style 11:1-28 fg=Reset bg=Reset mod=DIM
+style 12:1-45 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=BOLD
+style 15:1-8 fg=Reset bg=Reset mod=BOLD
+style 15:73-78 fg=Reset bg=Reset mod=DIM
+style 19:12-32 fg=Reset bg=Reset mod=DIM
+style 20:12-33 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Palette and help, filtered 120x40 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-          ┌ Commands ───────────────────────────────────────────────────────────────────────────── 2 matches ┐
-          │ /able                                                                                            │
-          │                                                                                                  │
-          │   enable   bots enable -- digest                                                                 │
-          │   disable  bots disable -- digest                                                                │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 2 routines                                                    [D]  digest  every 6h
+
+   ✓ digest                                         every 6h   the morning digest
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15                                  last run completed in 4d · 30 Nov 18:15
+     enabled · last run completed                              last fire 30 Nov 18:15 · on time
+
+   ✗ nightly-report                              daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Commands                                                                                                        1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
+
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -6342,15 +6360,37 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-33 fg=Reset bg=Reset mod=DIM
 style 1:34-45 fg=Reset bg=Reset mod=BOLD
 style 1:46-119 fg=Reset bg=Reset mod=DIM
+style 2:1-10 fg=Reset bg=Reset mod=DIM
+style 2:63-73 fg=Reset bg=Reset mod=BOLD
+style 2:76-83 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-4 fg=Reset bg=Reset mod=DIM
+style 4:5-10 fg=Reset bg=Reset mod=BOLD
+style 4:52-59 fg=Reset bg=Reset mod=DIM
+style 5:1-35 fg=Reset bg=Reset mod=DIM
+style 6:1-28 fg=Reset bg=Reset mod=DIM
+style 6:63-101 fg=Reset bg=Reset mod=DIM
+style 7:1-32 fg=Reset bg=Reset mod=DIM
+style 7:63-94 fg=Reset bg=Reset mod=DIM
+style 9:3-4 fg=Red bg=Reset mod=NONE
+style 9:49-59 fg=Reset bg=Reset mod=DIM
+style 10:1-35 fg=Reset bg=Reset mod=DIM
+style 11:1-28 fg=Reset bg=Reset mod=DIM
+style 12:1-45 fg=Reset bg=Reset mod=DIM
+style 29:1-118 fg=Reset bg=Reset mod=BOLD
+style 30:1-8 fg=Reset bg=Reset mod=BOLD
+style 30:113-118 fg=Reset bg=Reset mod=DIM
+style 34:12-32 fg=Reset bg=Reset mod=DIM
+style 35:12-33 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Palette and help, filtered 24x8 color
  1  2  3 Routines  4
 ──────━━━━━━━━━━━━──────
- ┌ Commands 2 matches ┐
- │ /able              │
- └────────────────────┘
+ Commands        1 of 2
+
+ /able
 
  ↑↓ select · Esc close
  Ctrl+D exit
@@ -6362,31 +6402,33 @@ style 0:19-19 fg=Reset bg=Reset mod=DIM
 style 1:0-5 fg=Reset bg=Reset mod=DIM
 style 1:6-17 fg=Reset bg=Reset mod=BOLD
 style 1:18-23 fg=Reset bg=Reset mod=DIM
+style 2:1-8 fg=Reset bg=Reset mod=BOLD
+style 2:17-22 fg=Reset bg=Reset mod=DIM
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === Palette and help, filtered 80x24 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
- ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
- │ /able                                                                      │
- │                                                                            │
- │   enable   bots enable -- digest                                           │
- │   disable  bots disable -- digest                                          │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- └────────────────────────────────────────────────────────────────────────────┘
+ 2 routines
+
+   ✓ digest                                                            every 6h
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15
+     enabled · last run completed
+
+   ✗ nightly-report                                                 daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Commands                                                                1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -6404,31 +6446,48 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-33 fg=Reset bg=Reset mod=DIM
 style 1:34-45 fg=Reset bg=Reset mod=BOLD
 style 1:46-79 fg=Reset bg=Reset mod=DIM
+style 2:1-10 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-4 fg=Reset bg=Reset mod=DIM
+style 4:5-10 fg=Reset bg=Reset mod=BOLD
+style 4:71-78 fg=Reset bg=Reset mod=DIM
+style 5:1-35 fg=Reset bg=Reset mod=DIM
+style 6:1-28 fg=Reset bg=Reset mod=DIM
+style 7:1-32 fg=Reset bg=Reset mod=DIM
+style 9:68-78 fg=Reset bg=Reset mod=DIM
+style 10:1-35 fg=Reset bg=Reset mod=DIM
+style 11:1-28 fg=Reset bg=Reset mod=DIM
+style 12:1-45 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=BOLD
+style 15:1-8 fg=Reset bg=Reset mod=BOLD
+style 15:73-78 fg=Reset bg=Reset mod=DIM
+style 19:12-32 fg=Reset bg=Reset mod=DIM
+style 20:12-33 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Palette and help, filtered 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ----------------------------------============----------------------------------
- + Commands ------------------------------------------------------- 2 matches +
- | /able                                                                      |
- |                                                                            |
- |   enable   bots enable -- digest                                           |
- |   disable  bots disable -- digest                                          |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- +----------------------------------------------------------------------------+
+ 2 routines
+
+   + digest                                                            every 6h
+     tell - until the digest is sent
+     next in 5d - 1 Dec 00:15
+     enabled - last run completed
+
+   x nightly-report                                                 daily 02:00
+     act - until the report is filed
+     next in 5d - 1 Dec 02:00
+     enabled - last run failed - 1 slot missed
+
+ ------------------------------------------------------------------------------
+ Commands                                                                1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
 
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -6446,47 +6505,65 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-33 fg=Reset bg=Reset mod=DIM
 style 1:34-45 fg=Reset bg=Reset mod=BOLD
 style 1:46-79 fg=Reset bg=Reset mod=DIM
+style 2:1-10 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-4 fg=Reset bg=Reset mod=DIM
+style 4:5-10 fg=Reset bg=Reset mod=BOLD
+style 4:71-78 fg=Reset bg=Reset mod=DIM
+style 5:1-35 fg=Reset bg=Reset mod=DIM
+style 6:1-28 fg=Reset bg=Reset mod=DIM
+style 7:1-32 fg=Reset bg=Reset mod=DIM
+style 9:3-4 fg=Red bg=Reset mod=NONE
+style 9:68-78 fg=Reset bg=Reset mod=DIM
+style 10:1-35 fg=Reset bg=Reset mod=DIM
+style 11:1-28 fg=Reset bg=Reset mod=DIM
+style 12:1-45 fg=Reset bg=Reset mod=DIM
+style 14:1-78 fg=Reset bg=Reset mod=BOLD
+style 15:1-8 fg=Reset bg=Reset mod=BOLD
+style 15:73-78 fg=Reset bg=Reset mod=DIM
+style 19:12-32 fg=Reset bg=Reset mod=DIM
+style 20:12-33 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === Palette and help, filtered 120x40 mono
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
-          ┌ Commands ───────────────────────────────────────────────────────────────────────────── 2 matches ┐
-          │ /able                                                                                            │
-          │                                                                                                  │
-          │   enable   bots enable -- digest                                                                 │
-          │   disable  bots disable -- digest                                                                │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          │                                                                                                  │
-          └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+ 2 routines                                                    [D]  digest  every 6h
+
+   ✓ digest                                         every 6h   the morning digest
+     tell · until the digest is sent
+     next in 5d · 1 Dec 00:15                                  last run completed in 4d · 30 Nov 18:15
+     enabled · last run completed                              last fire 30 Nov 18:15 · on time
+
+   ✗ nightly-report                              daily 02:00
+     act · until the report is filed
+     next in 5d · 1 Dec 02:00
+     enabled · last run failed · 1 slot missed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Commands                                                                                                        1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
+
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -6504,47 +6581,68 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-33 fg=Reset bg=Reset mod=DIM
 style 1:34-45 fg=Reset bg=Reset mod=BOLD
 style 1:46-119 fg=Reset bg=Reset mod=DIM
+style 2:1-10 fg=Reset bg=Reset mod=DIM
+style 2:63-73 fg=Reset bg=Reset mod=BOLD
+style 2:76-83 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-4 fg=Reset bg=Reset mod=DIM
+style 4:5-10 fg=Reset bg=Reset mod=BOLD
+style 4:52-59 fg=Reset bg=Reset mod=DIM
+style 5:1-35 fg=Reset bg=Reset mod=DIM
+style 6:1-28 fg=Reset bg=Reset mod=DIM
+style 6:63-101 fg=Reset bg=Reset mod=DIM
+style 7:1-32 fg=Reset bg=Reset mod=DIM
+style 7:63-94 fg=Reset bg=Reset mod=DIM
+style 9:49-59 fg=Reset bg=Reset mod=DIM
+style 10:1-35 fg=Reset bg=Reset mod=DIM
+style 11:1-28 fg=Reset bg=Reset mod=DIM
+style 12:1-45 fg=Reset bg=Reset mod=DIM
+style 29:1-118 fg=Reset bg=Reset mod=BOLD
+style 30:1-8 fg=Reset bg=Reset mod=BOLD
+style 30:113-118 fg=Reset bg=Reset mod=DIM
+style 34:12-32 fg=Reset bg=Reset mod=DIM
+style 35:12-33 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 === Palette and help, filtered 120x40 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
 ----------------------------------============--------------------------------------------------------------------------
-          + Commands ----------------------------------------------------------------------------- 2 matches +
-          | /able                                                                                            |
-          |                                                                                                  |
-          |   enable   bots enable -- digest                                                                 |
-          |   disable  bots disable -- digest                                                                |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          |                                                                                                  |
-          +--------------------------------------------------------------------------------------------------+
+ 2 routines                                                    [D]  digest  every 6h
+
+   + digest                                         every 6h   the morning digest
+     tell - until the digest is sent
+     next in 5d - 1 Dec 00:15                                  last run completed in 4d - 30 Nov 18:15
+     enabled - last run completed                              last fire 30 Nov 18:15 - on time
+
+   x nightly-report                              daily 02:00
+     act - until the report is filed
+     next in 5d - 1 Dec 02:00
+     enabled - last run failed - 1 slot missed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ----------------------------------------------------------------------------------------------------------------------
+ Commands                                                                                                        1 of 2
+
+ /able
+
+   enable   bots enable -- digest
+   disable  bots disable -- digest
+
 
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -6562,6 +6660,28 @@ style 0:113-118 fg=Reset bg=Reset mod=DIM
 style 1:0-33 fg=Reset bg=Reset mod=DIM
 style 1:34-45 fg=Reset bg=Reset mod=BOLD
 style 1:46-119 fg=Reset bg=Reset mod=DIM
+style 2:1-10 fg=Reset bg=Reset mod=DIM
+style 2:63-73 fg=Reset bg=Reset mod=BOLD
+style 2:76-83 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-4 fg=Reset bg=Reset mod=DIM
+style 4:5-10 fg=Reset bg=Reset mod=BOLD
+style 4:52-59 fg=Reset bg=Reset mod=DIM
+style 5:1-35 fg=Reset bg=Reset mod=DIM
+style 6:1-28 fg=Reset bg=Reset mod=DIM
+style 6:63-101 fg=Reset bg=Reset mod=DIM
+style 7:1-32 fg=Reset bg=Reset mod=DIM
+style 7:63-94 fg=Reset bg=Reset mod=DIM
+style 9:3-4 fg=Red bg=Reset mod=NONE
+style 9:49-59 fg=Reset bg=Reset mod=DIM
+style 10:1-35 fg=Reset bg=Reset mod=DIM
+style 11:1-28 fg=Reset bg=Reset mod=DIM
+style 12:1-45 fg=Reset bg=Reset mod=DIM
+style 29:1-118 fg=Reset bg=Reset mod=BOLD
+style 30:1-8 fg=Reset bg=Reset mod=BOLD
+style 30:113-118 fg=Reset bg=Reset mod=DIM
+style 34:12-32 fg=Reset bg=Reset mod=DIM
+style 35:12-33 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -9158,25 +9278,25 @@ cursor 3,4
 === sweep: the palette over activity 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -------============-------------------------------------------------------------
- + Commands ---------------------------------------------------------- 1 of 7 +
- | /                                                                          |
- |                                                                            |
- | > run      bots run -- hello                                               |
- |   pause    bots pause -- hello                                             |
- |   resume   bots resume -- hello                                            |
- |   enable   bots enable -- hello                                            |
- |   disable  bots disable -- hello                                           |
- |   bot      go to hello on the Chat tab                                     |
- |   filter   rows whose bot id contains <text>                               |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- +----------------------------------------------------------------------------+
+ 2 need you - 1 working - 1 failed
+ Needs you 2
+   ! hello                                                               2m ago
+     Ship the release?
+   ! digest                                                              9m ago
+     Which channel?
+
+ ------------------------------------------------------------------------------
+ Commands                                                                1 of 7
+
+ /
+
+ > run      bots run -- hello
+   pause    bots pause -- hello
+   resume   bots resume -- hello
+   enable   bots enable -- hello
+   disable  bots disable -- hello
+   bot      go to hello on the Chat tab
+   filter   rows whose bot id contains <text>
  1 working - read 0s ago
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -9194,16 +9314,36 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 5:3-30 fg=Reset bg=Reset mod=BOLD
+style 2:1-33 fg=Reset bg=Reset mod=DIM
+style 3:1-11 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-3 fg=Yellow bg=Reset mod=BOLD
+style 4:4-9 fg=Reset bg=Reset mod=BOLD
+style 4:10-78 fg=Reset bg=Reset mod=DIM
+style 5:1-21 fg=Reset bg=Reset mod=DIM
+style 6:3-3 fg=Yellow bg=Reset mod=BOLD
+style 6:11-78 fg=Reset bg=Reset mod=DIM
+style 7:1-18 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=BOLD
+style 10:1-8 fg=Reset bg=Reset mod=BOLD
+style 10:73-78 fg=Reset bg=Reset mod=DIM
+style 14:1-2 fg=Reset bg=Reset mod=BOLD
+style 14:12-28 fg=Reset bg=Reset mod=DIM
+style 15:12-30 fg=Reset bg=Reset mod=DIM
+style 16:12-31 fg=Reset bg=Reset mod=DIM
+style 17:12-31 fg=Reset bg=Reset mod=DIM
+style 18:12-32 fg=Reset bg=Reset mod=DIM
+style 19:12-38 fg=Reset bg=Reset mod=DIM
+style 20:12-44 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === sweep: the palette over activity 24x8 ascii
  1 Activity  2  3  4
 ============------------
- + Commands -- 1 of 7 +
- | /                  |
- +--------------------+
+ Commands        1 of 7
+
+ /
  1 working - read 0s ag
  ^v select - Esc close
  Ctrl+D exit
@@ -9214,31 +9354,33 @@ style 0:16-16 fg=Reset bg=Reset mod=DIM
 style 0:19-19 fg=Reset bg=Reset mod=DIM
 style 1:0-11 fg=Reset bg=Reset mod=BOLD
 style 1:12-23 fg=Reset bg=Reset mod=DIM
+style 2:1-8 fg=Reset bg=Reset mod=BOLD
+style 2:17-22 fg=Reset bg=Reset mod=DIM
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 === sweep: the approval prompt 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 --------------------=============-----------------------------------------------
+ 2 need you - 1 expired
+ Permission needed 2
+   ! Ship the release?                                                   2m ago
+     hello
+   ! Which channel?                                                      9m ago
+     digest
+ Expired 1
+     Delete the old runs?                                                1d ago
+     archive
+     Expired items stay listed and cannot be answered.
 
- + Approval ------------------------------------------------------------------+
- | hello - open - 2m ago                                                      |
- |                                                                            |
- | Ship the release?                                                          |
- |                                                                            |
- |   1. Approve once                                                          |
- |   2. Deny                                                                  |
- |   3. Type an answer.                                                       |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- |                                                                            |
- | status   ready                                                             |
- +----------------------------------------------------------------------------+
+ ------------------------------------------------------------------------------
+ Permission needed  hello - 2m ago
 
+ Ship the release?
+
+   1. Approve once
+   2. Deny
+   3. Type an answer.
 
  ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
  Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
@@ -9255,15 +9397,35 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-32 fg=Reset bg=Reset mod=BOLD
 style 1:33-79 fg=Reset bg=Reset mod=DIM
+style 2:1-22 fg=Reset bg=Reset mod=DIM
+style 3:1-19 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=BOLD
+style 4:3-4 fg=Yellow bg=Reset mod=BOLD
+style 4:5-21 fg=Reset bg=Reset mod=BOLD
+style 4:73-78 fg=Reset bg=Reset mod=DIM
+style 5:1-9 fg=Reset bg=Reset mod=DIM
+style 6:3-4 fg=Yellow bg=Reset mod=BOLD
+style 6:73-78 fg=Reset bg=Reset mod=DIM
+style 7:1-10 fg=Reset bg=Reset mod=DIM
+style 8:1-9 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-11 fg=Reset bg=Reset mod=DIM
+style 11:1-53 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=BOLD
+style 14:1-17 fg=Reset bg=Reset mod=BOLD
+style 14:18-33 fg=Reset bg=Reset mod=DIM
+style 18:3-5 fg=Reset bg=Reset mod=DIM
+style 19:3-5 fg=Reset bg=Reset mod=DIM
+style 20:3-5 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === sweep: the approval prompt 24x8 ascii
  1  2 Inbox (2)  3  4
 ---=============--------
- + Approval ----------+
- | status   ready     |
- +---------------- v9 +
+ Ship the release?
+   1. Approve once
+ v2
 
  ^v move - Esc close
  Ctrl+D exit
@@ -9275,6 +9437,9 @@ style 0:20-20 fg=Reset bg=Reset mod=DIM
 style 1:0-2 fg=Reset bg=Reset mod=DIM
 style 1:3-15 fg=Reset bg=Reset mod=BOLD
 style 1:16-23 fg=Reset bg=Reset mod=DIM
+style 2:1-17 fg=Reset bg=Reset mod=BOLD
+style 3:3-5 fg=Reset bg=Reset mod=DIM
+style 4:1-2 fg=Reset bg=Reset mod=DIM
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 
@@ -11151,25 +11316,25 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === keys: the prompt with no choice 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
+ Nothing needs you
+ A bot that needs an answer appears here.
 
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │  ·  · ?                                                                    │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │   1. Approve once                                                          │
- │   2. Deny                                                                  │
- │   3. Type an answer…                                                       │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   ready                                                             │
- └────────────────────────────────────────────────────────────────────────────┘
 
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed   · ? ·
+
+
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
 
  ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -11186,31 +11351,39 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
+style 2:1-17 fg=Reset bg=Reset mod=BOLD
+style 3:1-40 fg=Reset bg=Reset mod=DIM
+style 13:1-78 fg=Reset bg=Reset mod=BOLD
+style 14:1-17 fg=Reset bg=Reset mod=BOLD
+style 14:18-26 fg=Reset bg=Reset mod=DIM
+style 18:3-5 fg=Reset bg=Reset mod=DIM
+style 19:3-5 fg=Reset bg=Reset mod=DIM
+style 20:3-5 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === keys: the prompt with choices 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
+ Nothing needs you
+ A bot that needs an answer appears here.
 
- ┌ Question ──────────────────────────────────────────────────────────────────┐
- │  ·  · ?                                                                    │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │   1. a                                                                     │
- │   2. b                                                                     │
- │   3. Deny                                                                  │
- │   4. Type an answer…                                                       │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   ready                                                             │
- └────────────────────────────────────────────────────────────────────────────┘
 
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Question   · ? ·
+
+
+
+   1. a
+   2. b
+   3. Deny
+   4. Type an answer…
 
  ↑↓ move · 1-9 pick · t type · n deny · Esc close
  Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -11227,31 +11400,40 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
+style 2:1-17 fg=Reset bg=Reset mod=BOLD
+style 3:1-40 fg=Reset bg=Reset mod=DIM
+style 12:1-78 fg=Reset bg=Reset mod=BOLD
+style 13:1-8 fg=Reset bg=Reset mod=BOLD
+style 13:9-17 fg=Reset bg=Reset mod=DIM
+style 17:3-5 fg=Reset bg=Reset mod=DIM
+style 18:3-5 fg=Reset bg=Reset mod=DIM
+style 19:3-5 fg=Reset bg=Reset mod=DIM
+style 20:3-5 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === keys: the prompt typing an answer 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
+ Nothing needs you
+ A bot that needs an answer appears here.
 
- ┌ Approval ──────────────────────────────────────────────────────────────────┐
- │  ·  · ?                                                                    │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │   1. Approve once                                                          │
- │   2. Deny                                                                  │
- │   3. Type an answer…                                                       │
- │                                                                            │
- │ answer   >                                                                 │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   typing · single-key shortcuts paused                              │
- └────────────────────────────────────────────────────────────────────────────┘
 
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Permission needed   · ? ·
+
+
+
+   1. Approve once
+   2. Deny
+   3. Type an answer…
+
+ typing · single-key shortcuts paused
+
+ >
 
  type answer · Enter send · Bksp delete · Esc close
  ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -11268,32 +11450,41 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
+style 2:1-17 fg=Reset bg=Reset mod=BOLD
+style 3:1-40 fg=Reset bg=Reset mod=DIM
+style 9:1-78 fg=Reset bg=Reset mod=BOLD
+style 10:1-17 fg=Reset bg=Reset mod=BOLD
+style 10:18-26 fg=Reset bg=Reset mod=DIM
+style 14:3-5 fg=Reset bg=Reset mod=DIM
+style 15:3-5 fg=Reset bg=Reset mod=DIM
+style 16:3-5 fg=Reset bg=Reset mod=DIM
+style 18:1-36 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
-cursor 14,12
+cursor 3,20
 
 === keys: the prompt typing over choices 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
+ Nothing needs you
+ A bot that needs an answer appears here.
 
- ┌ Question ──────────────────────────────────────────────────────────────────┐
- │  ·  · ?                                                                    │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │   1. a                                                                     │
- │   2. b                                                                     │
- │   3. Deny                                                                  │
- │   4. Type an answer…                                                       │
- │                                                                            │
- │ answer   >                                                                 │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │ status   typing · single-key shortcuts paused                              │
- └────────────────────────────────────────────────────────────────────────────┘
 
+
+
+ ──────────────────────────────────────────────────────────────────────────────
+ Question   · ? ·
+
+
+
+   1. a
+   2. b
+   3. Deny
+   4. Type an answer…
+
+ typing · single-key shortcuts paused
+
+ >
 
  type answer · Enter send · Bksp delete · Esc close
  ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
@@ -11310,9 +11501,19 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
+style 2:1-17 fg=Reset bg=Reset mod=BOLD
+style 3:1-40 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=BOLD
+style 9:1-8 fg=Reset bg=Reset mod=BOLD
+style 9:9-17 fg=Reset bg=Reset mod=DIM
+style 13:3-5 fg=Reset bg=Reset mod=DIM
+style 14:3-5 fg=Reset bg=Reset mod=DIM
+style 15:3-5 fg=Reset bg=Reset mod=DIM
+style 16:3-5 fg=Reset bg=Reset mod=DIM
+style 18:1-36 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
-cursor 14,13
+cursor 3,20
 
 === keys: header bot count 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       3 bots

@@ -18,6 +18,7 @@ use crate::components::empty_state::{activity_empty_body, filter_miss_body, titl
 use crate::components::error_body::error_body;
 use crate::components::group_heading;
 use crate::components::loading::loading_body;
+use crate::components::overlay_panel;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::components::sidebar;
@@ -310,7 +311,13 @@ fn activity_body(
             if line >= window.end || window.full() {
                 break;
             }
-            let drawn = activity_row_line(state, look, group, row, selected, g.width);
+            let mut drawn = activity_row_line(state, look, group, row, selected, g.width);
+            // A panel that is open holds the keys, so only its own list says where they act.
+            if state.overlay.is_some() || state.palette.is_some() || state.help.is_some() {
+                if let Some(first) = drawn.first_mut() {
+                    overlay_panel::unmark(first, look);
+                }
+            }
             let taken = drawn.len();
             for (offset, one) in drawn.into_iter().enumerate() {
                 window.add(line + offset, one);

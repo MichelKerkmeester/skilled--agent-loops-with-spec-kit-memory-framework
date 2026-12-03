@@ -2,7 +2,8 @@
 // MODULE: Palette Confirm
 // ───────────────────────────────────────────────────────────────────
 
-//! The confirm line a panel cannot hold whole, drawn alone over the view it covers.
+//! The confirm line the command menu draws under its entries, and the lone line a frame shows
+//! when there is no menu to hold it.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -21,18 +22,28 @@ use crate::state::{BotId, Verb};
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// Draws the confirm line alone over the view a short panel covers, with no frame and no label.
+/// The confirm line's rows at one width, the menu's label included, wrapped so the command it
+/// names is read whole before the next key sends it.
+pub fn lines(confirm: &(Verb, BotId), width: usize, style: Style) -> Vec<Line<'static>> {
+    rows(confirm, true, width, style)
+}
+
+/// Draws the confirm line alone over the view it covers, with no frame and no label.
 ///
-/// The view is the body and the two rows under it, because a panel's own inner rows are gone at the
-/// smallest sizes and the line must still be read whole before the next key sends it.
+/// The view is the body and the two rows under it, because the line must still be read whole
+/// before the next key sends it.
 pub fn draw_confirm_line(frame: &mut Frame, body: Rect, confirm: &(Verb, BotId), style: Style) {
     let view = confirm_view(body);
     frame.render_widget(Clear, view);
-    let (verb, bot) = confirm;
-    let rows: Vec<Line> =
-        crate::state::wrap(&confirm_text(*verb, bot, false), usize::from(view.width))
-            .into_iter()
-            .map(|row| Line::styled(row, style))
-            .collect();
+    let rows = rows(confirm, false, usize::from(view.width), style);
     frame.render_widget(Paragraph::new(rows), view);
+}
+
+/// The wrapped confirm rows, with the menu's label in front of the sentence when it is asked for.
+fn rows(confirm: &(Verb, BotId), labelled: bool, width: usize, style: Style) -> Vec<Line<'static>> {
+    let (verb, bot) = confirm;
+    crate::state::wrap(&confirm_text(*verb, bot, labelled), width.max(1))
+        .into_iter()
+        .map(|row| Line::styled(row, style))
+        .collect()
 }

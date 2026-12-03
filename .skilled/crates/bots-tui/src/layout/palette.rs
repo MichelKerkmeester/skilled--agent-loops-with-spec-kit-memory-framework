@@ -2,62 +2,190 @@
 // MODULE: Palette Layout
 // ───────────────────────────────────────────────────────────────────
 
-//! The palette's rectangle, its window and the confirm line fit.
+//! Where the command menu and the help panel dock in the main pane: the rows each of them draws,
+//! the entry and key windows they page through and the rows the pane above them keeps.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
+use unicode_width::UnicodeWidthStr;
 
 use crate::layout::frame::body_rect;
+use crate::layout::overlay::{dock, rule_rows};
 use crate::state::{BotId, State, Verb};
-use crate::style::metrics::{PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING};
+use crate::style::metrics::{HELP_CELL, PANEL_MARGIN};
 
 // ───────────────────────────────────────────────────────────────────
-// 2. TYPES
+// 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// How much of the confirm line the frame can show whole.
+/// The rows the command menu's head takes above its entries: the title line, the blank row under
+/// it, the filter line and the blank row under that.
+const MENU_HEAD_ROWS: usize = 4;
+
+/// The rows the menu leaves blank between its entries and its confirm line.
+const CONFIRM_GAP: usize = 1;
+
+/// The key columns the help panel draws where its width holds them.
+const HELP_COLUMNS: usize = 3;
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TYPES
+// ───────────────────────────────────────────────────────────────────
+
+/// The command menu at one main pane: the rectangle it draws in, the entries it reaches and
+/// whether its confirm line stands under them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ConfirmFit {
-    /// The panel draws the line under its entries.
-    Panel,
-    /// The line takes the body and the two rows under it.
-    Compact,
-    /// No room shows the line whole, so the next key must not send.
-    Hidden,
+pub struct Menu {
+    /// The panel's own rectangle, its rule on the first row and its text from the first column.
+    pub panel: Rect,
+    /// The first entry and the one past the last entry the panel draws.
+    pub window: (usize, usize),
+    /// Whether the confirm line is drawn whole under the entries.
+    pub confirm: bool,
+}
+
+/// One row of the help panel's key list, before any role is picked for it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum HelpRow {
+    /// The blank row between two sections.
+    Gap,
+    /// The name of a section of keys.
+    Section(String),
+    /// One row of key labels, each cell padded to `HELP_CELL` columns.
+    Keys(String),
+}
+
+/// The help panel at one main pane: the rectangle it draws in, its rows and the rows it shows at
+/// once.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Help {
+    /// The panel's own rectangle, its rule on the first row and its text from the first column.
+    pub panel: Rect,
+    /// Every row of the key list, in draw order.
+    pub rows: Vec<HelpRow>,
+    /// The rows of that list the panel shows at once.
+    pub room: usize,
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
+// 4. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// The panel's rectangle: the body's whole height, centred across it and never wider than the body allows.
-pub fn palette_rect(body: Rect) -> Rect {
-    let width = body.width.saturating_sub(PANEL_MARGIN).min(PANEL_MAX_COLS);
-    let x = body.x.saturating_add(body.width.saturating_sub(width) / 2);
-    Rect::new(x, body.y, width, body.height)
+/// The rows a docked panel can spend under its rule at this main pane, the blank row a tall pane
+/// leaves below its content aside.
+fn under_rule(main: Rect) -> usize {
+    usize::from(main.height.saturating_sub(rule_rows(main)))
 }
 
-/// The panel's inner rectangle: the border and its one-column padding taken off.
+/// The command menu at one main pane.
 ///
-/// The arithmetic stands in for the bordered block the panel draws, cell for cell, so measuring
-/// the panel never needs the widget layer and a rect too small for the border still moves its
-/// origin the way the block would.
-pub fn palette_inner(rect: Rect) -> Rect {
-    let left = rect
-        .x
-        .saturating_add(1)
-        .min(rect.right())
-        .saturating_add(PANEL_PADDING);
-    let top = rect.y.saturating_add(1).min(rect.bottom());
-    let width = rect
-        .width
-        .saturating_sub(2)
-        .saturating_sub(PANEL_PADDING.saturating_mul(2));
-    let height = rect.height.saturating_sub(2);
-    Rect::new(left, top, width, height)
+/// The menu is as tall as its own content, so the panel takes its head, the entries the pane can
+/// hold and the confirm line under them, and never more than the pane has. A menu whose entries do
+/// not fit pages through `palette_window`, which moves only as far as keeps the selection in view.
+/// The confirm line takes its rows before the entries do, because a line the operator cannot read
+/// whole must not send, and a line the pane cannot hold is left out rather than cut.
+pub fn menu(state: &State, main: Rect) -> Menu {
+    let Some(palette) = state.palette.as_ref() else {
+        return Menu {
+            panel: Rect::new(main.x, main.bottom(), 0, 0),
+            window: (0, 0),
+            confirm: false,
+        };
+    };
+    let entries = crate::state::palette_listed(state);
+    // A filter that matches nothing says so on a row of its own, so the head is one row longer.
+    let note = usize::from(entries.is_empty() && !palette.filter.is_empty());
+    let room = under_rule(main);
+    let width = usize::from(main.width.saturating_sub(PANEL_MARGIN));
+    let wanted = match palette.confirm.as_ref() {
+        Some(confirm) => CONFIRM_GAP.saturating_add(confirm_rows(confirm, width)),
+        None => 0,
+    };
+    let confirm = match MENU_HEAD_ROWS.saturating_add(note).saturating_add(wanted) <= room {
+        true => wanted,
+        false => 0,
+    };
+    let capacity = room.saturating_sub(MENU_HEAD_ROWS.saturating_add(note).saturating_add(confirm));
+    let window = palette_window(palette.selected, palette.scroll, capacity, entries.len());
+    let content = MENU_HEAD_ROWS
+        .saturating_add(note)
+        .saturating_add(window.1.saturating_sub(window.0))
+        .saturating_add(confirm);
+    Menu {
+        panel: dock(main, u16::try_from(content).unwrap_or(u16::MAX)).1,
+        window,
+        confirm: confirm > 0,
+    }
+}
+
+/// The rows the confirm line takes at one panel width, its blank row above it aside.
+fn confirm_rows(confirm: &(Verb, BotId), width: usize) -> usize {
+    let (verb, bot) = confirm;
+    crate::state::wrap(&confirm_text(*verb, bot, true), width.max(1)).len()
+}
+
+/// The help panel at one main pane.
+///
+/// The panel is as tall as its key list, so a list the pane holds whole takes no row the pane above
+/// needs, and a list it does not hold pages through the state's own help scroll.
+pub fn help(state: &State, main: Rect) -> Help {
+    let rows = help_rows(state, usize::from(main.width.saturating_sub(PANEL_MARGIN)));
+    let content = u16::try_from(rows.len()).unwrap_or(u16::MAX);
+    let (_, panel) = dock(main, content);
+    let room = rows.len().min(under_rule(main));
+    Help { panel, rows, room }
+}
+
+/// The rows of the main pane the pane above keeps while a panel is open.
+///
+/// The answer panel is already taken off the rectangle the caller passes. The command menu and the
+/// help panel dock to the bottom of what is left, and the help panel draws over the menu, so the
+/// one that starts higher decides where the pane's own rows end.
+pub fn pane(state: &State, main: Rect) -> Rect {
+    let mut kept = main.height;
+    if state.palette.is_some() {
+        kept = kept.min(menu(state, main).panel.y.saturating_sub(main.y));
+    }
+    if state.help.is_some() {
+        kept = kept.min(help(state, main).panel.y.saturating_sub(main.y));
+    }
+    Rect::new(main.x, main.y, main.width, kept)
+}
+
+/// The help panel's rows at one width, a section name before the keys it heads and a blank row
+/// between two sections.
+pub fn help_rows(state: &State, width: usize) -> Vec<HelpRow> {
+    let cells = help_columns(width);
+    let mut rows: Vec<HelpRow> = Vec::new();
+    for (heading, labels) in crate::state::help_groups(state) {
+        // A group the mode does not name still lists its keys, so an empty heading takes no row.
+        if !heading.is_empty() {
+            if !rows.is_empty() {
+                rows.push(HelpRow::Gap);
+            }
+            rows.push(HelpRow::Section(heading));
+        }
+        for chunk in labels.chunks(cells) {
+            let mut row = String::new();
+            for label in chunk {
+                // Every label stands in a cell of its own width, so the columns read down the
+                // panel whatever the labels above them are.
+                row.push_str(label);
+                row.push_str(&" ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(*label))));
+            }
+            rows.push(HelpRow::Keys(row.trim_end().to_string()));
+        }
+    }
+    rows
+}
+
+/// The key columns the panel draws at one width: the three the design names where the width holds
+/// them, and as many as fit below that, never none.
+fn help_columns(width: usize) -> usize {
+    (width / HELP_CELL).clamp(1, HELP_COLUMNS)
 }
 
 /// The entry rows the panel draws: the first one and the one past the last.
@@ -67,7 +195,7 @@ pub fn palette_window(
     visible: usize,
     len: usize,
 ) -> (usize, usize) {
-    let start = window_start(selected, scroll, visible);
+    let start = window_start(selected, scroll, visible).min(len);
     (start, start.saturating_add(visible).min(len))
 }
 
@@ -85,7 +213,7 @@ pub fn window_start(selected: usize, scroll: usize, visible: usize) -> usize {
     }
 }
 
-/// The confirm line's text, with the panel's label when the panel draws it.
+/// The confirm line's text, with the menu's label when the menu draws it.
 pub fn confirm_text(verb: Verb, bot: &BotId, labelled: bool) -> String {
     let line = format!(
         "Send bots {} -- {}? Nothing is sent before Enter or y.",
@@ -99,70 +227,204 @@ pub fn confirm_text(verb: Verb, bot: &BotId, labelled: bool) -> String {
     }
 }
 
-/// The view the compact confirm line draws into: the body and the two rows under it.
+/// The view the lone confirm line draws into: the body and the two rows under it.
 pub fn confirm_view(body: Rect) -> Rect {
     Rect::new(body.x, body.y, body.width, body.height.saturating_add(2))
-}
-
-/// How the frame can show the confirm line whole, or `None` when no confirm is set.
-///
-/// The panel spends two rows on the filter line and the blank row under it, one row per entry it
-/// draws, one blank row and then the confirm's own rows. A line that does not fit there falls back
-/// to the compact view, and a line that does not fit that either is hidden.
-pub fn confirm_fit(state: &State, body: Rect) -> Option<ConfirmFit> {
-    let palette = state.palette.as_ref()?;
-    let (verb, bot) = palette.confirm.clone()?;
-    let inner = palette_inner(palette_rect(body));
-    let entries = crate::state::palette_listed(state);
-    let visible = usize::from(inner.height).saturating_sub(2);
-    let (start, end) = palette_window(palette.selected, palette.scroll, visible, entries.len());
-    let shown = end.saturating_sub(start);
-    let full = confirm_text(verb, &bot, true);
-    let rows = crate::state::wrap(&full, usize::from(inner.width)).len();
-    if usize::from(inner.height) >= 2 + shown + 1 + rows {
-        return Some(ConfirmFit::Panel);
-    }
-    let view = confirm_view(body);
-    let compact = confirm_text(verb, &bot, false);
-    if crate::state::wrap(&compact, usize::from(view.width)).len() <= usize::from(view.height) {
-        return Some(ConfirmFit::Compact);
-    }
-    Some(ConfirmFit::Hidden)
 }
 
 /// Whether the frame shows the confirm line whole, so the next key may send the verb it names.
 ///
 /// A line the operator cannot read whole must not send, so the key handler asks this first.
 pub fn palette_confirm_shown(state: &State) -> bool {
-    matches!(
-        confirm_fit(state, body_rect(state)),
-        Some(ConfirmFit::Panel | ConfirmFit::Compact)
-    )
+    state
+        .palette
+        .as_ref()
+        .is_some_and(|palette| palette.confirm.is_some())
+        && menu(state, body_rect(state)).confirm
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 5. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    use crate::style::look::{Look, Tier};
-    use crate::style::sheet::SHEET;
+    use crate::model::Routine;
+    use crate::state::{Help as HelpState, Palette, Tab};
 
-    /// The panel is centred across the body, as tall as the body and capped at a hundred columns.
+    /// The bot every landed case names, so the menu lists the verbs that act on it.
+    const BOT: &str = "digest";
+
+    /// The rectangle a frame's body band occupies, two rows under the frame's own top.
+    fn main(width: u16, height: u16) -> Rect {
+        Rect::new(0, 2, width, height)
+    }
+
+    /// A state with the command menu open on the given filter.
+    fn menu_state(filter: &str) -> State {
+        State {
+            palette: Some(Palette {
+                filter: filter.to_string(),
+                ..Palette::default()
+            }),
+            ..State::default()
+        }
+    }
+
+    /// A state whose Routines tab names one bot, so the menu lists every verb that acts on it.
+    fn landed_state(filter: &str, selected: usize) -> State {
+        let mut state = menu_state(filter);
+        state.active_tab = Tab::Routines;
+        state.routines.rows = vec![Routine {
+            bot_id: BotId(BOT.to_string()),
+            ..Routine::default()
+        }];
+        state.routines_view.selected = Some(BotId(BOT.to_string()));
+        if let Some(palette) = state.palette.as_mut() {
+            palette.selected = selected;
+        }
+        state
+    }
+
+    /// The words of one help row, so a case reads as the panel's own text.
+    fn text(row: &HelpRow) -> String {
+        match row {
+            HelpRow::Gap => String::new(),
+            HelpRow::Section(name) | HelpRow::Keys(name) => name.clone(),
+        }
+    }
+
+    /// The menu docks to the bottom of the pane under one rule and takes the rows its head and its
+    /// one entry ask for, so the pane above it keeps the rest.
     #[test]
-    fn palette_rect_matches_the_frame() {
-        assert_eq!(
-            palette_rect(Rect::new(0, 3, 80, 17)),
-            Rect::new(1, 3, 78, 17)
-        );
-        assert_eq!(
-            palette_rect(Rect::new(0, 3, 120, 33)),
-            Rect::new(10, 3, 100, 33)
-        );
-        assert_eq!(palette_rect(Rect::new(0, 3, 80, 3)).height, 3);
+    fn menu_docks_under_one_rule_as_tall_as_its_content() {
+        let state = menu_state("");
+        let placed = menu(&state, main(80, 19));
+        // The head is four rows and the filter names one command, and a 19-row pane spares no
+        // blank row under the content.
+        assert_eq!(placed.panel, Rect::new(1, 15, 78, 6));
+        assert_eq!(placed.window, (0, 1));
+        assert!(!placed.confirm);
+        assert_eq!(pane(&state, main(80, 19)), Rect::new(0, 2, 80, 13));
+    }
+
+    /// A pane of twenty rows or more also spares the blank row under the menu's content, so the
+    /// rule and the words never sit against the pane's own last rows.
+    #[test]
+    fn menu_takes_the_blank_row_a_tall_pane_spares() {
+        let placed = menu(&menu_state(""), main(80, 35));
+        assert_eq!(placed.panel, Rect::new(1, 30, 78, 7));
+    }
+
+    /// The menu pages its entries with the window the selection keeps, and it is never taller than
+    /// the pane it docks to.
+    #[test]
+    fn menu_pages_its_entries_when_they_do_not_fit() {
+        let state = landed_state("", 4);
+        let placed = menu(&state, main(80, 8));
+        assert_eq!(placed.window, (2, 5));
+        assert_eq!(placed.panel, Rect::new(1, 2, 78, 8));
+        let top = landed_state("", 0);
+        assert_eq!(menu(&top, main(80, 8)).window, (0, 3));
+    }
+
+    /// The confirm line takes its rows before the entries, and a pane that cannot hold it whole
+    /// leaves it out rather than cut it.
+    #[test]
+    fn menu_keeps_the_rows_its_confirm_line_asks_for() {
+        let mut state = landed_state("", 0);
+        if let Some(palette) = state.palette.as_mut() {
+            palette.confirm = Some((Verb::Run, BotId(BOT.to_string())));
+        }
+        let placed = menu(&state, main(80, 35));
+        assert!(placed.confirm);
+        assert_eq!(placed.window, (0, 6));
+        // A five-row pane holds the head and its rule alone, so the line is left out and the keys
+        // read that as nothing to send.
+        let floor = menu(&state, main(80, 5));
+        assert!(!floor.confirm);
+        assert_eq!(floor.window, (0, 1));
+    }
+
+    /// A menu with no palette open takes no row, so a caller that draws anyway draws nothing.
+    #[test]
+    fn menu_keeps_no_row_while_it_is_closed() {
+        let placed = menu(&State::default(), main(80, 19));
+        assert_eq!(placed.panel.width, 0);
+        assert_eq!(pane(&State::default(), main(80, 19)).height, 19);
+    }
+
+    /// The help panel docks under one rule, names each section and leaves one blank row between
+    /// two of them.
+    #[test]
+    fn help_docks_under_one_rule_and_spaces_its_sections() {
+        let state = State {
+            help: Some(HelpState::default()),
+            ..State::default()
+        };
+        let placed = help(&state, main(80, 19));
+        let names: Vec<String> = placed
+            .rows
+            .iter()
+            .filter(|row| matches!(row, HelpRow::Section(_)))
+            .map(text)
+            .collect();
+        assert_eq!(names.last().map(String::as_str), Some("Command menu"));
+        let at = placed
+            .rows
+            .iter()
+            .rposition(|row| matches!(row, HelpRow::Section(_)))
+            .expect("the key list names a section");
+        assert_eq!(placed.rows.get(at - 1), Some(&HelpRow::Gap));
+        assert_eq!(placed.room, placed.rows.len());
+        assert!(placed.panel.y > main(80, 19).y);
+        assert_eq!(pane(&state, main(80, 19)).bottom(), placed.panel.y);
+    }
+
+    /// A key row holds its labels in cells of one width, so the columns read down the panel.
+    #[test]
+    fn help_rows_hold_their_labels_in_cells_of_one_width() {
+        let rows = help_rows(&State::default(), 78);
+        let keys = rows
+            .iter()
+            .find_map(|row| match row {
+                HelpRow::Keys(text) if text.contains("  ") => Some(text.clone()),
+                _ => None,
+            })
+            .expect("some row lists more than one label");
+        let mut starts = vec![0usize];
+        let bytes: Vec<char> = keys.chars().collect();
+        let mut at = 0usize;
+        while at < bytes.len() {
+            if bytes[at] == ' ' && bytes.get(at + 1) == Some(&' ') {
+                let mut end = at;
+                while bytes.get(end) == Some(&' ') {
+                    end += 1;
+                }
+                if end < bytes.len() {
+                    starts.push(end);
+                }
+                at = end;
+                continue;
+            }
+            at += 1;
+        }
+        assert!(starts.len() > 1, "{keys:?}");
+        for pair in starts.windows(2) {
+            assert_eq!(pair[1] - pair[0], HELP_CELL, "{keys:?}");
+        }
+    }
+
+    /// A panel narrower than three key cells keeps as many as fit, and never none.
+    #[test]
+    fn help_columns_shrink_with_the_panel() {
+        assert_eq!(help_columns(107), 3);
+        assert_eq!(help_columns(78), 3);
+        assert_eq!(help_columns(60), 2);
+        assert_eq!(help_columns(22), 1);
+        assert_eq!(help_columns(0), 1);
     }
 
     /// The window moves only when the selection would leave it.
@@ -175,22 +437,11 @@ mod tests {
         assert_eq!(window_start(7, 1, 0), 0);
     }
 
-    /// The plain arithmetic hands back the rectangle the panel's own box hands back, at every
-    /// size, so a change to that box fails here rather than leaving the arithmetic behind.
+    /// A window never starts past the list it draws, so a scrolled list still shows its last
+    /// entries rather than an empty panel.
     #[test]
-    fn palette_inner_matches_the_bordered_block() {
-        let block = Look::new(&SHEET, Tier::C16, false, false).panel_box();
-        for (x, y) in [(0, 0), (3, 2)] {
-            for width in 0..=120 {
-                for height in 0..=40 {
-                    let rect = Rect::new(x, y, width, height);
-                    assert_eq!(
-                        palette_inner(rect),
-                        block.inner(rect),
-                        "at {width}x{height} from ({x}, {y})"
-                    );
-                }
-            }
-        }
+    fn palette_window_clamps_its_start_to_the_list() {
+        assert_eq!(palette_window(9, 9, 3, 5), (5, 5));
+        assert_eq!(palette_window(4, 0, 3, 5), (2, 5));
     }
 }

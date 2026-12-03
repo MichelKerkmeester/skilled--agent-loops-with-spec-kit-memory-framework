@@ -15,6 +15,7 @@ use crate::components::detail_block::routines_detail;
 use crate::components::empty_state::{filter_miss_body, routines_empty_body, title_weight};
 use crate::components::error_body::error_body;
 use crate::components::loading::loading_body;
+use crate::components::overlay_panel;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::components::routine_row::{routine_height, routine_line};
@@ -137,7 +138,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
             } else {
                 let routine = &routines[index - 1];
                 for line_no in from..to {
-                    lines.push(routine_line(
+                    let mut line = routine_line(
                         look,
                         routine,
                         line_no - at,
@@ -145,7 +146,14 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
                         g.width,
                         state.now,
                         state.local_offset,
-                    ));
+                    );
+                    // A panel that is open holds the keys, so only its own list says where they act.
+                    if (state.overlay.is_some() || state.palette.is_some() || state.help.is_some())
+                        && line_no == at
+                    {
+                        overlay_panel::unmark(&mut line, look);
+                    }
+                    lines.push(line);
                 }
             }
         }

@@ -3115,8 +3115,14 @@ pub fn list_rows(overlay: &Overlay) -> Vec<ListRow> {
     rows
 }
 
-/// The text one row draws. The grant row names the end of the grant it would give, from the tick time.
-pub fn row_label(overlay: &Overlay, row: ListRow, now: EpochMs) -> String {
+/// The text one row draws. The grant row names the end of the grant it would give, from the tick
+/// time, in the zone the state reads, so the operator meets the hour their own clock will show.
+pub fn row_label(
+    overlay: &Overlay,
+    row: ListRow,
+    now: EpochMs,
+    offset: fn(EpochMs) -> i64,
+) -> String {
     match row {
         ListRow::Approve => "Approve once".to_string(),
         ListRow::Grant => {
@@ -3129,7 +3135,7 @@ pub fn row_label(overlay: &Overlay, row: ListRow, now: EpochMs) -> String {
                 "Approve and stop asking for {} from {} until {}",
                 crate::text::printable(kind),
                 crate::text::printable(&overlay.item.bot_id),
-                crate::model::until_label(now, grant_expiry(now))
+                crate::text::age::short_date(now, grant_expiry(now), offset)
             )
         }
         ListRow::Choice(index) => crate::text::printable(&overlay.options[index]),
@@ -3199,7 +3205,11 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
             match action {
                 Action::Deny if listing => answer = Some(("deny".to_string(), Scope::Deny)),
                 Action::ApproveOnce if listing && overlay.options.is_empty() => {
-                    answer = Some(("approve".to_string(), Scope::Once));
+                    // An approval given to a question the operator could not see is not an approval,
+                    // so the key sends only while the view holds the last line of the ask.
+                    if crate::layout::overlay::ask_shown(state, &overlay) {
+                        answer = Some(("approve".to_string(), Scope::Once));
+                    }
                 }
                 Action::Pick(k) if listing => {
                     if let Some(index) = usize::from(k).checked_sub(1) {
@@ -6161,8 +6171,8 @@ mod on_overlay_action {
             ]
         );
         assert_eq!(
-            row_label(overlay, ListRow::Grant, GRANT_NOW),
-            "Approve and stop asking for send from hello until 22:14 UTC"
+            row_label(overlay, ListRow::Grant, GRANT_NOW, utc),
+            "Approve and stop asking for send from hello until 22:14"
         );
 
         let mut bare = overlay.clone();
@@ -6215,6 +6225,105 @@ mod on_overlay_action {
         assert_eq!(
             list_rows(&proposal),
             vec![ListRow::Approve, ListRow::Deny, ListRow::Type]
+        );
+    }
+
+    /// The grant row and its confirming question name the end of the standing grant in the zone
+    /// the state reads, with the hour and the minute and no zone word, so the operator meets the
+    /// time their own clock will show.
+    #[test]
+    fn ui_30_the_grant_expiry_reads_as_a_local_time() {
+        fn plus_hour(_: EpochMs) -> i64 {
+            3_600
+        }
+        let mut state = grant_state(80, 24);
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        assert_eq!(
+            row_label(overlay, ListRow::Grant, GRANT_NOW, utc),
+            "Approve and stop asking for send from hello until 22:14"
+        );
+        assert_eq!(
+            row_label(overlay, ListRow::Grant, GRANT_NOW, plus_hour),
+            "Approve and stop asking for send from hello until 23:14"
+        );
+
+        state.overlay_view.confirm = true;
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        assert_eq!(
+            crate::layout::overlay::grant_confirm_text(&state, overlay),
+            Some("Approve this and stop asking for send from hello until 22:14?".to_string())
+        );
+        state.local_offset = plus_hour;
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        assert_eq!(
+            crate::layout::overlay::grant_confirm_text(&state, overlay),
+            Some("Approve this and stop asking for send from hello until 23:14?".to_string())
+        );
+    }
+
+    /// A decision item whose question wraps over two lines of the smallest panel, so the ask can
+    /// sit outside the view the replies are inside.
+    fn wrapped_ask_item() -> InboxItem {
+        InboxItem {
+            id: ItemId(GRANT_ID.to_string()),
+            bot_id: "hello".to_string(),
+            question: "Ship it before the freeze?".to_string(),
+            state: ItemState::Open,
+            ..InboxItem::default()
+        }
+    }
+
+    /// A state at the smallest frame with the wrapping question listed, opened and scrolled to the
+    /// bottom of the panel, which leaves the ask above the view.
+    fn ask_scrolled_state() -> State {
+        let mut state = State {
+            size: Size { cols: 24, rows: 8 },
+            now: GRANT_NOW,
+            active_tab: Tab::Inbox,
+            ..State::default()
+        };
+        state.inbox.rows = vec![wrapped_ask_item()];
+        state.inbox_view.selected = Some(ItemId(GRANT_ID.to_string()));
+        update(&mut state, Msg::Key(Key::Enter));
+        for _ in 0..3 {
+            update(&mut state, Msg::Key(Key::PageDown));
+        }
+        state
+    }
+
+    /// The `y` key approves only while the last line of the ask is in the view, and the status
+    /// names the line the operator has to read before the key will act.
+    #[test]
+    fn ui_30_y_sends_only_while_the_last_line_of_the_ask_is_shown() {
+        let mut state = ask_scrolled_state();
+
+        let effects = update(&mut state, Msg::Key(Key::Char('y')));
+        assert!(effects.is_empty(), "{effects:?}");
+        assert_eq!(phase_of(&state), Some(Phase::Idle));
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        assert_eq!(
+            crate::layout::overlay::status_text(&state, overlay),
+            Some("read the ask first".to_string())
+        );
+
+        // Paging back to the top brings the last line of the ask into the view, and the same key
+        // then sends the answer it names.
+        for _ in 0..3 {
+            let effects = update(&mut state, Msg::Key(Key::PageUp));
+            assert!(effects.is_empty(), "{effects:?}");
+        }
+        assert_eq!(state.overlay_view.top, 0);
+        let overlay = state.overlay.as_ref().expect("the overlay is open");
+        assert_eq!(crate::layout::overlay::status_text(&state, overlay), None);
+
+        let effects = update(&mut state, Msg::Key(Key::Char('y')));
+        assert_eq!(
+            effects,
+            vec![Effect::Answer {
+                id: ItemId(GRANT_ID.to_string()),
+                text: "approve".to_string(),
+                scope: Scope::Once,
+            }]
         );
     }
 
@@ -6278,18 +6387,19 @@ mod on_overlay_action {
     /// Enter sends only while the confirm line is in the view, and pages toward it otherwise.
     #[test]
     fn ui_30_enter_sends_only_while_the_confirm_line_is_shown() {
-        // A body of seven rows is shorter than the confirm line needs, so the panel pages to it.
+        // A body of seven rows is shorter than the grant, its question and the notice it ends on,
+        // so the panel pages and the confirm line can stand outside the view.
         let mut state = grant_state(80, 12);
 
         let effects = update(&mut state, Msg::Key(Key::Char('2')));
         assert!(effects.is_empty(), "{effects:?}");
-        assert!(!state.overlay_view.confirm);
+        assert!(
+            state.overlay_view.confirm,
+            "the digit opens the confirm line"
+        );
         assert_eq!(state.overlay_view.cursor, Some(1));
 
-        let effects = update(&mut state, Msg::Key(Key::Char('2')));
-        assert!(effects.is_empty(), "{effects:?}");
-        assert!(state.overlay_view.confirm);
-
+        // Paging up leaves the whole question above the view, so the line waits on a page back.
         let effects = update(&mut state, Msg::Key(Key::PageUp));
         assert!(effects.is_empty(), "{effects:?}");
 

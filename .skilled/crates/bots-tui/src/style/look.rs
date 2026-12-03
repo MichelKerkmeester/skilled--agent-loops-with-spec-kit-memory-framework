@@ -270,6 +270,8 @@ pub struct Roles {
     pub footer: Role,
     /// A panel's body.
     pub panel: Role,
+    /// The rule a docked panel draws across its top, which sets it apart from the pane above.
+    pub panel_rule: Role,
     /// A panel while its line is on its way.
     pub panel_sending: Role,
     /// A panel whose line was refused.
