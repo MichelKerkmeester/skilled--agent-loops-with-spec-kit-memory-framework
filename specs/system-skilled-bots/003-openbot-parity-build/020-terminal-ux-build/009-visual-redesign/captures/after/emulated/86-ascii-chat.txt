@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+------------------------------+----------------========-------------------------------------------------------------------------------------
+ Bots 4                       | hello - 4 messages
+                              |
+  A  archive                  | > what changed on main since yesterday?
+     Run ended 7d ago         |   ada > hello - 7d ago
+                              |
+  D  digest            7d ago | + Three merges: the lint fix, the changelog and the CI cache bump.
+     ! Which channel?         |   hello - 7d ago
+                              |
+| H  hello             7d ago | > @digest summarize the open review threads
+|    ! Ship the release?      |   ada > digest - 7d ago
+                              |
+  N  nightly-report           | + Two threads wait on you: the release notes and the cache key.
+     x Run failed 7d ago      |   digest - 7d ago
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              |
+                              | ! hello asks: Ship the release? - Alt+2 > inbox
+                              | ------------------------------------------------------------------------------------------------- hello --
+                              | > Enter to type
+                              | ----------------------------------------------------------------------------------------------------------
+
+ Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
+ / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
+cursor 138 36 0

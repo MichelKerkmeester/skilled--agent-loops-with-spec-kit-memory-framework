@@ -2,122 +2,166 @@
 // MODULE: Overlay Panel
 // ───────────────────────────────────────────────────────────────────
 
-//! The answer panel as drawn: its frame, its scrolling view, the cursor mark and its status row.
+//! The answer panel as drawn: the rule it docks under, the view its content scrolls through and
+//! the cursor mark on the line the operator types.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::text::Line;
-use ratatui::widgets::{Clear, Paragraph};
+use ratatui::style::Style;
+use ratatui::text::{Line, Span};
+use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
-use crate::components::panel;
-use crate::layout::overlay::{
-    answer_value, field, grant_confirm_text, layout, overlay_rect, status_text, view_size,
-};
+use crate::components::clip_spans;
+use crate::layout::overlay::{answer_value, layout, rule_rows, split, view_size, ContentLine, Ink};
 use crate::state::{Phase, State};
 use crate::style::look::Look;
-use crate::style::metrics::PROMPT_LABEL;
-use crate::text::clip;
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CORE LOGIC
+// 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
-/// Puts the cursor mark at the start of one content line, in place of its first two cells.
-fn mark_line(lines: &mut [String], at: usize, look: &Look) {
-    if let Some(line) = lines.get_mut(at) {
-        let mark = look.glyph(|glyphs| glyphs.overlay_mark);
-        let rest: String = line.chars().skip(2).collect();
-        *line = format!("{mark} {rest}");
+/// The two blank columns a reply's number is indented by, which the cursor mark takes, so putting
+/// the mark on a line leaves every width the view measured unchanged.
+const INDENT: &str = "  ";
+
+// ───────────────────────────────────────────────────────────────────
+// 3. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
+
+/// The style one run of a content line draws in, over the panel's own body style.
+fn run_style(look: &Look, ink: Ink, body: Style) -> Style {
+    match ink {
+        Ink::Word => body,
+        // The title line and the reply the keys would send carry the one bold the panel has.
+        Ink::Strong => body.patch(look.role(|roles| roles.row_selected)),
+        Ink::Quiet => look.role(|roles| roles.row_meta),
+        // A refused answer keeps the role the sheet holds for a panel line that was refused.
+        Ink::Failed => look.role(|roles| roles.panel_refused),
     }
 }
 
-/// Draws the panel over the body, or nothing when no overlay is open.
+/// The rule across the panel's width, the one mark that separates it from the pane above.
+fn rule_line(look: &Look, width: u16) -> Line<'static> {
+    let rule = look.glyph(|glyphs| glyphs.rule);
+    Line::from(Span::styled(
+        rule.repeat(usize::from(width)),
+        look.role(|roles| roles.panel_rule),
+    ))
+}
+
+/// The line the view draws in place of the content it hides: the arrow of the direction the
+/// reading goes on in, then the count of the hidden lines.
+fn marker_line(look: &Look, above: usize, below: usize) -> Line<'static> {
+    let (glyph, count) = match below {
+        0 => (look.glyph(|glyphs| glyphs.arrow_up), above),
+        _ => (look.glyph(|glyphs| glyphs.arrow_down), below),
+    };
+    Line::from(Span::styled(
+        format!("{glyph}{count}"),
+        look.role(|roles| roles.row_meta),
+    ))
+}
+
+/// The cells of one content line, in the roles it was built in.
+///
+/// A marked line gives up the two blank columns its number is indented by, so the mark takes cells
+/// the line already had and every width the view measured stays whole.
+fn spans_of(look: &Look, line: &ContentLine, marked: bool, body: Style) -> Vec<Span<'static>> {
+    let mut spans: Vec<Span<'static>> = line
+        .runs
+        .iter()
+        .map(|run| Span::styled(run.text.clone(), run_style(look, run.ink, body)))
+        .collect();
+    let Some(first) = spans.first_mut() else {
+        return spans;
+    };
+    if !marked || !first.content.starts_with(INDENT) {
+        return spans;
+    }
+    let rest: String = first.content.chars().skip(INDENT.len()).collect();
+    let mark = look.glyph(|glyphs| glyphs.overlay_mark);
+    *first = Span::styled(format!("{mark} {rest}"), run_style(look, Ink::Strong, body));
+    spans
+}
+
+/// Hides the focus mark a selected row opens with, leaving the row's own weight in place.
+///
+/// A panel that is open holds the keys, so only the panel's own list says where they act. The row
+/// behind it keeps the weight its selection gave it, so nothing but the mark moves.
+pub fn unmark(line: &mut Line<'static>, look: &Look) {
+    let mark = format!("{} ", look.glyph(|glyphs| glyphs.focus_mark));
+    let Some(first) = line.spans.first_mut() else {
+        return;
+    };
+    let text = first.content.to_string();
+    let Some(rest) = text.strip_prefix(mark.as_str()) else {
+        return;
+    };
+    first.content = format!("{}{rest}", " ".repeat(mark.chars().count())).into();
+}
+
+/// Draws the panel at the bottom of the main pane, or nothing when no overlay is open.
 pub fn draw(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     let Some(overlay) = state.overlay.as_ref() else {
         return;
     };
-    // The body outside the panel draws blank, so no pane row shows under the overlay.
-    frame.render_widget(Clear, body);
-    let rect = overlay_rect(body);
-    let style = if overlay.phase == Phase::Sending {
-        look.role(|roles| roles.panel_sending)
-    } else {
-        look.role(|roles| roles.panel)
-    };
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
-    let width = view_size(state).0;
-    let layout = layout(state, overlay);
-    // The mark takes cells the line already had, so marking before the view measures the lines
-    // leaves every count below unchanged.
-    let mut lines = layout.lines;
-    if let Some(at) = layout.mark {
-        mark_line(&mut lines, at, look);
-    }
-    let max_top = lines.len().saturating_sub(layout.room);
-    let top = state.overlay_view.top.min(max_top);
-    let hidden_above = top;
-    let hidden_below = lines.len().saturating_sub(top.saturating_add(layout.room));
-    // The title names the shape, so a choice item is not read as a yes or no decision.
-    let title = if overlay.options.is_empty() {
-        " Approval "
-    } else {
-        " Question "
-    };
-    let block = panel::block(look, title, hidden_above, hidden_below, style);
-    let inner = block.inner(rect);
-    frame.render_widget(block, rect);
-    if inner.width == 0 || inner.height == 0 {
+    let (width, _) = view_size(state, overlay);
+    let (_, panel) = split(body, state);
+    if panel.width == 0 || panel.height == 0 {
         return;
     }
-    // The status line keeps the last inner row, so the view takes the rows above it.
+    // A panel whose line is on its way dims, so the keys it waits on read as locked.
+    let body_style = match overlay.phase == Phase::Sending {
+        true => look.role(|roles| roles.panel_sending),
+        false => look.role(|roles| roles.panel),
+    };
+    let layout = layout(state, overlay);
     let room = layout.room;
-    let rows = u16::try_from(room).unwrap_or(u16::MAX);
-    let drawn: Vec<Line> = lines
-        .iter()
-        .skip(top)
-        .take(room)
-        .map(|line| Line::styled(clip(line, width, ellipsis), style))
-        .collect();
-    frame.render_widget(
-        Paragraph::new(drawn).style(style),
-        Rect::new(inner.x, inner.y, inner.width, rows),
-    );
-    // A confirm line waits on Enter, so the status says that nothing has been written yet.
-    let confirming = grant_confirm_text(state, overlay).is_some();
-    let status = if confirming {
-        let separator = look.glyph(|glyphs| glyphs.separator);
-        field(
-            "status",
-            &format!("waiting for Enter {separator} nothing is written yet"),
-        )
-    } else {
-        status_text(overlay)
-    };
-    let status_style = if matches!(overlay.phase, Phase::Refused(_)) && !confirming {
-        look.role(|roles| roles.panel_refused)
-    } else {
-        style
-    };
-    frame.render_widget(
-        Paragraph::new(clip(&status, width, ellipsis)).style(status_style),
-        Rect::new(inner.x, inner.y.saturating_add(rows), inner.width, 1),
-    );
+    let max_top = layout.lines.len().saturating_sub(room);
+    let top = state.overlay_view.top.min(max_top);
+    let hidden_above = top;
+    let hidden_below = layout.lines.len().saturating_sub(top.saturating_add(room));
+    // A view that hides lines spends one of its rows on the marker that counts them, and the
+    // marker stands where the reading goes on.
+    let paging = hidden_above > 0 || hidden_below > 0;
+    let marker_at_top = paging && hidden_below == 0;
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let mut lines: Vec<Line<'static>> = Vec::with_capacity(layout.lines.len() + 2);
+    if rule_rows(body) > 0 {
+        lines.push(rule_line(look, panel.width));
+    }
+    if marker_at_top {
+        lines.push(marker_line(look, hidden_above, hidden_below));
+    }
+    for (offset, line) in layout.lines.iter().skip(top).take(room).enumerate() {
+        let at = top.saturating_add(offset);
+        let spans = spans_of(look, line, layout.mark == Some(at), body_style);
+        lines.push(clip_spans(spans, width, ellipsis));
+    }
+    if paging && !marker_at_top {
+        lines.push(marker_line(look, hidden_above, hidden_below));
+    }
+    frame.render_widget(Paragraph::new(lines).style(body_style), panel);
     if overlay.phase == Phase::Typing {
-        // The cursor sits on the caret's cell, so the operator sees where typing lands.
-        let index = lines.len().saturating_sub(1);
+        // The typed line is the panel's last content line, so the caret's cell is the one cell the
+        // operator has to see.
+        let index = layout.lines.len().saturating_sub(1);
         if index >= top && index < top.saturating_add(room) {
+            let marker = u16::from(marker_at_top);
+            let offset = u16::try_from(index - top).unwrap_or(u16::MAX);
+            let row = rule_rows(body)
+                .saturating_add(marker)
+                .saturating_add(offset);
             let (_, column) = answer_value(&overlay.buffer, overlay.caret, width);
-            let x = inner
+            let x = panel
                 .x
-                .saturating_add(u16::try_from(PROMPT_LABEL + column).unwrap_or(u16::MAX));
-            let y = inner
-                .y
-                .saturating_add(u16::try_from(index - top).unwrap_or(u16::MAX));
-            if x < inner.x.saturating_add(inner.width) && y < inner.y.saturating_add(inner.height) {
+                .saturating_add(u16::try_from(column).unwrap_or(u16::MAX));
+            let y = panel.y.saturating_add(row);
+            if x < panel.right() && y < panel.bottom() {
                 frame.set_cursor_position((x, y));
             }
         }
@@ -131,14 +175,13 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::keys::{self, FooterLine, Key};
+    use crate::keys::{self, FooterLine};
     use crate::layout::frame::bands;
     use crate::model::{Grant, InboxItem, ItemState};
     use crate::state::{ItemId, Overlay, Size, Source, StatusLine, Tab};
     use crate::Options;
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
-    use unicode_width::UnicodeWidthStr;
 
     /// The clock every frame in this module draws against.
     const NOW: i64 = 1_795_641_244_000;
@@ -206,110 +249,17 @@ mod tests {
             .collect()
     }
 
-    /// The panel draws the deny key before the approve key, and the choice shape numbers its options.
-    #[test]
-    fn overlay_draws_deny_first() {
-        let decision = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
-        assert_eq!(
-            decision[22].trim(),
-            "\u{2191}\u{2193} move \u{b7} 1-9 pick \u{b7} t type \u{b7} n deny \u{b7} y approve once \u{b7} Esc close"
-        );
-        let deny = decision[22]
-            .find("n deny")
-            .expect("the deny label is drawn");
-        let approve = decision[22]
-            .find("y approve once")
-            .expect("the approve label is drawn");
-        assert!(deny < approve, "{}", decision[22]);
-        assert_eq!(
-            decision[23].trim(),
-            "Enter pick \u{b7} PgUp/PgDn page \u{b7} Ctrl+C close \u{b7} Ctrl+D exit"
-        );
-        for row in &decision {
-            assert!(!row.contains("always"), "{row}");
-        }
-        assert!(
-            decision[3].starts_with(" \u{250c} Approval "),
-            "{}",
-            decision[3]
-        );
-        assert!(
-            decision[4].starts_with(" \u{2502} hello \u{b7} open \u{b7} 2m ago"),
-            "{}",
-            decision[4]
-        );
-        assert!(
-            decision[8].starts_with(" \u{2502}   1. Approve once"),
-            "{}",
-            decision[8]
-        );
-        assert!(
-            decision[9].starts_with(" \u{2502}   2. Deny"),
-            "{}",
-            decision[9]
-        );
-        assert!(
-            decision[10].starts_with(" \u{2502}   3. Type an answer\u{2026}"),
-            "{}",
-            decision[10]
-        );
-        assert!(
-            decision[18].starts_with(" \u{2502} status   ready"),
-            "{}",
-            decision[18]
-        );
-        assert!(decision[19].starts_with(" \u{2514}"), "{}", decision[19]);
-
-        let choice = rows_with(&state_with(digest_item(), Phase::Idle, "", 80, 24), 80, 24);
-        assert_eq!(
-            choice[22].trim(),
-            "\u{2191}\u{2193} move \u{b7} 1-9 pick \u{b7} t type \u{b7} n deny \u{b7} Esc close"
-        );
-        assert!(
-            choice[8].starts_with(" \u{2502}   1. email"),
-            "{}",
-            choice[8]
-        );
-        assert!(
-            choice[9].starts_with(" \u{2502}   2. chat"),
-            "{}",
-            choice[9]
-        );
-        assert!(
-            choice[10].starts_with(" \u{2502}   3. Deny"),
-            "{}",
-            choice[10]
-        );
-        assert!(
-            choice[11].starts_with(" \u{2502}   4. Type an answer\u{2026}"),
-            "{}",
-            choice[11]
-        );
-
-        let wide = rows_with(&state_with(hello_item(), Phase::Idle, "", 120, 40), 120, 40);
-        assert!(
-            wide[11].starts_with("          \u{250c} Approval "),
-            "{}",
-            wide[11]
-        );
-        for index in (3..=10).chain(28..=35) {
-            assert_eq!(wide[index].trim_end(), "", "row {index}");
-        }
+    /// One drawn row, its trailing cells taken off so a case reads as the line it wants.
+    fn row(drawn: &[String], at: usize) -> String {
+        drawn[at].trim_end().to_string()
     }
 
-    /// The panel title names the shape: a decision item reads Approval and a choice item Question.
-    #[test]
-    fn ui_21_the_title_follows_the_shape() {
-        let decision = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
-        assert!(decision[3].contains("Approval"), "{}", decision[3]);
-        assert!(!decision[3].contains("Question"), "{}", decision[3]);
-
-        let choice = rows_with(&state_with(digest_item(), Phase::Idle, "", 80, 24), 80, 24);
-        assert!(choice[3].contains("Question"), "{}", choice[3]);
-        assert!(!choice[3].contains("Approval"), "{}", choice[3]);
+    /// Whether one drawn row reads as the given line, its trailing cells aside.
+    fn has(drawn: &[String], line: &str) -> bool {
+        drawn.iter().any(|line_row| line_row.trim_end() == line)
     }
 
-    /// Every overlay row whose conditions hold draws its label on the footer line it names.
+    /// The live key rows the overlay draws, in the two lines under the body.
     #[test]
     fn overlay_labels_are_drawn() {
         let cases = [
@@ -354,63 +304,105 @@ mod tests {
         assert!(!choice[22].contains("y approve once"), "{}", choice[22]);
     }
 
-    /// A sending overlay dims every cell inside the panel and leaves only the close key live.
+    /// The panel docks to the bottom of the main pane under one rule, and its words stand one
+    /// column in from the pane's edge with no box around them.
     #[test]
-    fn sending_dims_every_key() {
-        let state = state_with(hello_item(), Phase::Sending, "", 80, 24);
-        let mut terminal =
-            Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
-        terminal
-            .draw(|frame| crate::screens::draw(frame, &state, &Options::default()))
-            .expect("the frame draws");
-        let buffer = terminal.backend().buffer();
-        let drawn: Vec<String> = (0..24u16)
-            .map(|y| (0..80u16).map(|x| buffer[(x, y)].symbol()).collect())
-            .collect();
-        assert!(
-            drawn[18].starts_with(" \u{2502} status   sending\u{2026}  keys locked"),
-            "{}",
-            drawn[18]
-        );
-        assert_eq!(drawn[22].trim(), "Esc close");
-
-        let rect = overlay_rect(bands(Rect::new(0, 0, 80, 24)).body);
-        let look = crate::style::Theme::new(&Options::default()).look();
-        let dim = look
-            .role(|roles| roles.panel_sending)
-            .fg
-            .expect("the sending panel draws an ink");
-        for y in (rect.y + 1)..=(rect.y + rect.height - 2) {
-            for x in (rect.x + 2)..=(rect.x + rect.width - 3) {
-                let cell = &buffer[(x, y)];
-                if cell.symbol() == " " {
-                    continue;
-                }
-                assert_eq!(cell.fg, dim, "the cell at {x},{y} is not dim");
+    fn the_panel_docks_to_the_bottom_under_one_rule() {
+        let drawn = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
+        assert_eq!(drawn[13].trim(), "\u{2500}".repeat(78));
+        assert_eq!(row(&drawn, 14), " Permission needed  hello \u{b7} 2m ago");
+        assert_eq!(drawn[15].trim_end(), "");
+        assert_eq!(row(&drawn, 16), " Ship the release?");
+        assert_eq!(drawn[17].trim_end(), "");
+        assert_eq!(row(&drawn, 18), "   1. Approve once");
+        assert_eq!(row(&drawn, 19), "   2. Deny");
+        assert_eq!(row(&drawn, 20), "   3. Type an answer\u{2026}");
+        // No box reaches the panel: no corner, no border column and no bottom edge.
+        for row in &drawn[13..=20] {
+            for corner in ['\u{250c}', '\u{2502}', '\u{2514}', '\u{2510}', '\u{2518}'] {
+                assert!(!row.contains(corner), "{row}");
             }
         }
     }
 
-    /// A refusal draws its first stderr line in the panel and leaves the answer keys live.
+    /// The title names the shape: an item that offers no reply asks a permission, and one that
+    /// offers replies asks a question.
     #[test]
-    fn refused_adds_the_stderr_line() {
+    fn the_title_follows_the_shape() {
+        let decision = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
+        assert!(
+            has(&decision, " Permission needed  hello \u{b7} 2m ago"),
+            "{decision:?}"
+        );
+        assert!(
+            !decision.iter().any(|row| row.contains("Question")),
+            "{decision:?}"
+        );
+
+        let choice = rows_with(&state_with(digest_item(), Phase::Idle, "", 80, 24), 80, 24);
+        assert!(
+            choice
+                .iter()
+                .any(|row| row.starts_with(" Question  digest \u{b7}")),
+            "{choice:?}"
+        );
+        assert!(
+            !choice.iter().any(|row| row.contains("Permission needed")),
+            "{choice:?}"
+        );
+    }
+
+    /// Every reply is numbered two columns in, and the one the keys would send carries the mark
+    /// the panel opens without.
+    #[test]
+    fn the_replies_are_numbered_and_the_chosen_one_is_marked() {
+        let drawn = rows_with(&state_with(digest_item(), Phase::Idle, "", 80, 24), 80, 24);
+        assert_eq!(row(&drawn, 17), "   1. email");
+        assert_eq!(row(&drawn, 18), "   2. chat");
+        let mut state = state_with(digest_item(), Phase::Idle, "", 80, 24);
+        state.overlay_view.cursor = Some(1);
+        let drawn = rows_with(&state, 80, 24);
+        assert_eq!(row(&drawn, 17), "   1. email");
+        assert_eq!(row(&drawn, 18), " \u{276f} 2. chat");
+    }
+
+    /// The status line is drawn only where the phase has more to say than ready.
+    #[test]
+    fn the_status_line_draws_only_what_it_says() {
+        let ready = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
+        assert!(!ready.iter().any(|row| row.contains("ready")), "{ready:?}");
+
+        let typing = rows_with(
+            &state_with(hello_item(), Phase::Typing, "ship it", 80, 24),
+            80,
+            24,
+        );
+        assert_eq!(
+            row(&typing, 18),
+            " typing \u{b7} single-key shortcuts paused"
+        );
+        assert_eq!(row(&typing, 20), " > ship it");
+    }
+
+    /// A refusal keeps its own words and the command that re-runs the write, so a retry needs no
+    /// retyping.
+    #[test]
+    fn a_refused_answer_keeps_its_words_and_its_command() {
         let line = "bots: answer-not-approver";
         let mut state = state_with(hello_item(), Phase::Refused(line.to_string()), "", 80, 24);
         state.last_error = Some(StatusLine {
             source: Source::Answer,
             text: line.to_string(),
         });
+        if let Some(overlay) = state.overlay.as_mut() {
+            overlay.rerun = Some("bots answer 7c1e9a40 -- text approve".to_string());
+        }
         let drawn = rows_with(&state, 80, 24);
         assert!(
-            drawn[18].starts_with(" \u{2502} status   bots: answer-not-approver"),
-            "{}",
-            drawn[18]
+            has(&drawn, " Re-run: bots answer 7c1e9a40 -- text approve"),
+            "{drawn:?}"
         );
-        assert_eq!(drawn[21].trim(), "\u{2717} bots: answer-not-approver");
-        assert_eq!(
-            drawn[22].trim(),
-            "\u{2191}\u{2193} move \u{b7} 1-9 pick \u{b7} t type \u{b7} n deny \u{b7} y approve once \u{b7} Esc close"
-        );
+        assert!(has(&drawn, &format!(" {line}")), "{drawn:?}");
 
         let escaped = "bots: x\u{1b}[2J\nsecond";
         let mut state = state_with(
@@ -425,137 +417,78 @@ mod tests {
             text: escaped.to_string(),
         });
         let drawn = rows_with(&state, 80, 24);
-        assert!(
-            drawn[18].starts_with(" \u{2502} status   bots: x?[2J"),
-            "{}",
-            drawn[18]
-        );
+        assert!(has(&drawn, " bots: x?[2J"), "{drawn:?}");
         for row in &drawn {
             assert!(!row.contains("second"), "{row}");
         }
     }
 
-    /// A gone item says so, lists its options without digits and leaves only the close key.
+    /// A gone item says so in its own words, lists the replies it offered without digits and
+    /// leaves only the close key live.
     #[test]
-    fn gone_replaces_the_choices() {
+    fn gone_lists_its_replies_without_digits() {
         let decision = rows_with(&state_with(hello_item(), Phase::Gone, "", 80, 24), 80, 24);
+        assert_eq!(row(&decision, 18), " none");
         assert!(
-            decision[18].starts_with(" \u{2502} status   This item is no longer open. Esc closes."),
-            "{}",
-            decision[18]
-        );
-        assert!(
-            decision[8].starts_with(" \u{2502} options  none"),
-            "{}",
-            decision[8]
+            has(&decision, " This item is no longer open. Esc closes."),
+            "{decision:?}"
         );
         assert_eq!(decision[22].trim(), "Esc close");
 
         let choice = rows_with(&state_with(digest_item(), Phase::Gone, "", 80, 24), 80, 24);
-        for row in &choice {
-            assert!(!row.contains("  1  email"), "{row}");
-        }
+        assert_eq!(row(&choice, 18), " email, chat");
         assert!(
-            choice
-                .iter()
-                .any(|row| row.starts_with(" \u{2502} options  email, chat")),
-            "{}",
-            choice[8]
+            !choice.iter().any(|row| row.contains("1. email")),
+            "{choice:?}"
         );
         assert_eq!(choice[22].trim(), "Esc close");
     }
 
-    /// The grant row draws only when the item carries a grant.
+    /// The grant's facts say why its bot asks, and the confirming question stands over them while
+    /// the confirm waits on Enter.
     #[test]
-    fn grant_row_draws_only_when_present() {
-        let mut item = hello_item();
-        item.grants = Some(Grant {
-            kind: "send".to_string(),
-            rung: "kind".to_string(),
-        });
-        let drawn = rows_with(&state_with(item, Phase::Idle, "", 80, 24), 80, 24);
-        assert!(
-            drawn[9].starts_with(
-                " \u{2502}   2. Approve and stop asking for send from hello until 22:14 UTC"
-            ),
-            "{}",
-            drawn[9]
-        );
-        assert!(
-            drawn[13].starts_with(" \u{2502} grant    kind send \u{b7} rung kind"),
-            "{}",
-            drawn[13]
-        );
-
-        let drawn = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 24), 80, 24);
-        for row in &drawn {
-            assert!(!row.contains("grant"), "{row}");
-        }
-    }
-
-    /// The confirm line names the kind, the bot and the expiry, and the layout reports its range.
-    #[test]
-    fn ui_30_the_confirm_line_names_the_kind_the_bot_and_the_expiry() {
+    fn the_grant_draws_its_reason_and_its_confirm() {
         let mut item = hello_item();
         item.grants = Some(Grant {
             kind: "send".to_string(),
             rung: "kind".to_string(),
         });
         let mut state = state_with(item, Phase::Idle, "", 80, 24);
+        let drawn = rows_with(&state, 80, 24);
+        assert!(
+            has(&drawn, " send \u{b7} asks because of its kind"),
+            "{drawn:?}"
+        );
+        assert!(
+            !drawn.iter().any(|row| row.contains("Approve this")),
+            "{drawn:?}"
+        );
+        assert!(!drawn.iter().any(|row| row.contains("waiting for Enter")));
+
         state.overlay_view.confirm = true;
         let drawn = rows_with(&state, 80, 24);
-        let confirm = drawn
+        let ask = drawn
             .iter()
-            .filter(|row| {
-                row.starts_with(
-                    " \u{2502} confirm  Approve this and stop asking for send from hello until 22:14 UTC?",
-                )
-            })
-            .count();
-        assert_eq!(confirm, 1, "{drawn:?}");
-        let waiting = drawn
-            .iter()
-            .filter(|row| {
-                row.starts_with(
-                    " \u{2502} status   waiting for Enter \u{b7} nothing is written yet",
-                )
-            })
-            .count();
-        assert_eq!(waiting, 1, "{drawn:?}");
-
-        let overlay = state.overlay.as_ref().expect("the overlay is open");
-        let layout = layout(&state, overlay);
-        let (start, end) = layout.confirm.expect("the confirm line is open");
-        assert_eq!(end, start + 1);
+            .position(|row| row.starts_with(" Approve this and stop asking for send from hello"))
+            .expect("the confirming question is drawn");
+        assert_eq!(
+            row(&drawn, ask + 1),
+            " send \u{b7} asks because of its kind"
+        );
         assert!(
-            layout.lines[start].starts_with("confirm  Approve this"),
-            "{:?}",
-            layout.lines[start]
+            has(&drawn, " waiting for Enter \u{b7} nothing is written yet"),
+            "{drawn:?}"
         );
     }
 
-    /// The confirm line is drawn only on an open decision item that carries a grant.
+    /// The confirming question is drawn only on an open decision item that carries a grant.
     #[test]
-    fn ui_30_the_confirm_line_is_drawn_only_while_it_is_open() {
+    fn the_confirm_is_drawn_only_while_it_is_open() {
         let mut item = hello_item();
         item.grants = Some(Grant {
             kind: "send".to_string(),
             rung: "kind".to_string(),
         });
-        let closed = state_with(item.clone(), Phase::Idle, "", 80, 24);
-        let drawn = rows_with(&closed, 80, 24);
-        for row in &drawn {
-            assert!(!row.contains("confirm  "), "{row}");
-        }
-        let overlay = closed.overlay.as_ref().expect("the overlay is open");
-        assert_eq!(layout(&closed, overlay).confirm, None);
-        assert!(
-            drawn
-                .iter()
-                .any(|row| row.starts_with(" \u{2502} status   ready")),
-            "{drawn:?}"
-        );
-
         let mut choice = digest_item();
         choice.grants = Some(Grant {
             kind: "send".to_string(),
@@ -571,11 +504,100 @@ mod tests {
             let mut state = state_with(item, phase, "", 80, 24);
             state.overlay_view.confirm = true;
             let drawn = rows_with(&state, 80, 24);
-            for row in &drawn {
-                assert!(!row.contains("confirm  "), "{name}: {row}");
+            assert!(
+                !drawn.iter().any(|row| row.contains("Approve this")),
+                "{name}: {drawn:?}"
+            );
+        }
+    }
+
+    /// With a panel open the list behind it keeps the weight its selection gave it and loses the
+    /// focus mark, so the only mark on the screen is the one the panel's own list draws.
+    #[test]
+    fn the_list_behind_the_panel_loses_its_mark() {
+        let item = hello_item();
+        let mut state = state_with(item.clone(), Phase::Idle, "", 80, 24);
+        state.inbox = crate::state::Remote {
+            rows: vec![item.clone()],
+            last_ok_at: Some(NOW),
+            ..crate::state::Remote::default()
+        };
+        state.inbox_view.selected = Some(item.id.clone());
+        let drawn = rows_with(&state, 80, 24);
+        assert!(
+            drawn
+                .iter()
+                .any(|row| row.starts_with("   \u{25cf} Ship the release?")),
+            "{drawn:?}"
+        );
+        assert!(
+            !drawn.iter().any(|row| row.contains('\u{276f}')),
+            "{drawn:?}"
+        );
+
+        state.overlay = None;
+        let drawn = rows_with(&state, 80, 24);
+        assert!(
+            drawn
+                .iter()
+                .any(|row| row.starts_with(" \u{276f} \u{25cf} Ship the release?")),
+            "{drawn:?}"
+        );
+    }
+
+    /// A pane too short for the whole panel keeps the leanest shape and pages the rest, and the
+    /// marker counts the lines past the edge it stands on. A page down moves the question out of
+    /// view, so the ask guard's notice joins the content and the marker below counts its rows.
+    #[test]
+    fn a_short_pane_pages_with_the_marker() {
+        let mut state = state_with(hello_item(), Phase::Idle, "", 80, 8);
+        state.overlay_view.cursor = Some(0);
+        let drawn = rows_with(&state, 80, 8);
+        assert_eq!(row(&drawn, 2), " Ship the release?  hello \u{b7} 2m ago");
+        assert_eq!(row(&drawn, 3), " \u{276f} 1. Approve once");
+        assert_eq!(row(&drawn, 4), " \u{2193}2");
+
+        crate::state::on_key(&mut state, crate::keys::Key::PageDown);
+        let drawn = rows_with(&state, 80, 8);
+        assert_eq!(row(&drawn, 2), "   2. Deny", "{drawn:?}");
+        assert_eq!(row(&drawn, 3), "   3. Type an answer\u{2026}", "{drawn:?}");
+        assert_eq!(row(&drawn, 4), " \u{2193}2", "{drawn:?}");
+    }
+
+    /// A sending overlay dims every cell of the panel and leaves only the close key live.
+    #[test]
+    fn sending_dims_every_key() {
+        let state = state_with(hello_item(), Phase::Sending, "", 80, 24);
+        let mut terminal =
+            Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| crate::screens::draw(frame, &state, &Options::default()))
+            .expect("the frame draws");
+        let buffer = terminal.backend().buffer();
+        let drawn: Vec<String> = (0..24u16)
+            .map(|y| (0..80u16).map(|x| buffer[(x, y)].symbol()).collect())
+            .collect();
+        assert_eq!(
+            row(&drawn, 20),
+            " sending\u{2026}  keys locked",
+            "{drawn:?}"
+        );
+        assert_eq!(drawn[22].trim(), "Esc close");
+
+        let (_, panel) = split(bands(Rect::new(0, 0, 80, 24)).body, &state);
+        let look = crate::style::Theme::new(&Options::default()).look();
+        let dim = look
+            .role(|roles| roles.panel_sending)
+            .fg
+            .expect("the sending panel draws an ink");
+        for y in panel.y..panel.bottom() {
+            for x in panel.x..panel.right() {
+                let cell = &buffer[(x, y)];
+                if cell.symbol() == " " {
+                    continue;
+                }
+                assert_eq!(cell.fg, dim, "the cell at {x},{y} is not dim");
             }
-            let overlay = state.overlay.as_ref().expect("the overlay is open");
-            assert_eq!(layout(&state, overlay).confirm, None, "{name}");
         }
     }
 
@@ -598,27 +620,14 @@ mod tests {
         let drawn: Vec<String> = (0..24u16)
             .map(|y| (0..80u16).map(|x| buffer[(x, y)].symbol()).collect())
             .collect();
-        assert!(
-            drawn[12].starts_with(" \u{2502} answer   > ship it after the freeze"),
-            "{}",
-            drawn[12]
-        );
-        assert!(
-            drawn[18].starts_with(" \u{2502} status   typing \u{b7} single-key shortcuts paused"),
-            "{}",
-            drawn[18]
-        );
-        assert_eq!(
-            drawn[22].trim(),
-            "type answer \u{b7} Enter send \u{b7} Bksp delete \u{b7} Esc close"
-        );
+        assert_eq!(row(&drawn, 20), " > ship it after the freeze");
         let cursor = terminal.backend().cursor_position();
-        let used = UnicodeWidthStr::width("answer   > ship it after the freeze");
+        let used = "ship it after the freeze".len();
         assert_eq!(
             cursor.x,
-            3 + u16::try_from(used).expect("the line fits a row")
+            1 + 2 + u16::try_from(used).expect("the line fits a row")
         );
-        assert_eq!(cursor.y, 12);
+        assert_eq!(cursor.y, 20);
 
         let long = format!("{}END", "a".repeat(500));
         let drawn = rows_with(
@@ -626,63 +635,20 @@ mod tests {
             80,
             24,
         );
-        assert!(
-            drawn[12].trim_end().ends_with("END \u{2502}"),
-            "{}",
-            drawn[12]
-        );
+        assert!(drawn[20].trim_end().ends_with("END"), "{}", drawn[20]);
     }
 
-    /// A caret inside a line wider than the panel keeps its own column inside the drawn value.
+    /// A body too short for the title line drops it first, and the facts then follow the question.
     #[test]
-    fn answer_value_keeps_the_caret_in_view() {
-        let text = "0123456789".repeat(20);
-        let (value, column) = answer_value(&text, 10, 60);
-        assert!(
-            column < UnicodeWidthStr::width(value.as_str()),
-            "the column {column} is outside {value:?}"
-        );
-        assert!(value.contains("0123456789"), "{value:?}");
-    }
-
-    /// A body shorter than the panel keeps the head line and the status line.
-    #[test]
-    fn short_body_keeps_the_head_and_status() {
+    fn a_short_body_drops_the_title() {
         let drawn = rows_with(&state_with(hello_item(), Phase::Idle, "", 80, 12), 80, 12);
         assert!(
-            drawn
-                .iter()
-                .any(|row| row.contains("hello \u{b7} open \u{b7} 2m ago")),
+            !drawn.iter().any(|row| row.contains("Permission needed")),
             "{drawn:?}"
         );
         assert!(
-            drawn.iter().any(|row| row.contains("status   ready")),
+            has(&drawn, " Ship the release?  hello \u{b7} 2m ago"),
             "{drawn:?}"
         );
-    }
-
-    /// A long question wraps to the panel width, and the borders count the lines the view hides.
-    #[test]
-    fn long_question_wraps_and_counts_hidden_lines() {
-        let words: Vec<String> = (0..58).map(|index| format!("word{index:02}")).collect();
-        let mut item = hello_item();
-        item.question = words.join(" ");
-        item.options = (1..=12).map(|index| format!("option {index}")).collect();
-        let mut state = state_with(item, Phase::Idle, "", 80, 24);
-
-        let drawn = rows_with(&state, 80, 24);
-        for word in &words {
-            assert!(
-                drawn.iter().any(|row| row.contains(word.as_str())),
-                "{word} is not drawn"
-            );
-        }
-        assert!(!drawn[3].contains('\u{2191}'), "{}", drawn[3]);
-        assert!(drawn[19].contains("\u{2193}9"), "{}", drawn[19]);
-
-        crate::state::on_key(&mut state, Key::PageDown);
-        let drawn = rows_with(&state, 80, 24);
-        assert!(drawn[3].contains("\u{2191}9"), "{}", drawn[3]);
-        assert!(!drawn[19].contains('\u{2193}'), "{}", drawn[19]);
     }
 }

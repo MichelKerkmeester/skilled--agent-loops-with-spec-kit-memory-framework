@@ -1,6 +1,6 @@
 ---
 title: "bots-tui src/layout: where things go on the screen"
-description: "The geometry of the bots-ui frame: the seven bands, a pane's list window and detail column, the answer panel's measured rows and the palette's rectangle and confirm fit."
+description: "The geometry of the bots-ui frame: the five bands, the body split beside the bots sidebar, a pane's list, detail column and dock, the answer panel's docked rows and the menu and help panel windows."
 trigger_phrases:
   - "bots-tui layout geometry"
   - "frame bands and pane geometry"
@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `layout/` owns where things go on the screen. A function here takes a rectangle, a state or both and returns a rectangle, a line list, a count or a line range. Nothing in the folder draws a cell, so a component asks where its view is and then draws into it.
 
-`frame.rs` splits the terminal into the seven bands the shell uses. `pane.rs` splits a pane body into the title rows and the list window, and on a wide body it adds a rule column and a detail rectangle. `overlay.rs` turns the answer panel's content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` places the command menu, gives the entry window and decides whether the confirm line can be read whole.
+`frame.rs` splits the terminal into the five bands the shell uses and splits the body beside the bots sidebar. `pane.rs` splits a body into the title rows and the list window, gives a list body its detail column or the four-line dock under it and hands out the blank rows between groups. `overlay.rs` docks the answer panel to the bottom of the main pane, turns its content into lines, records the line range each list row takes, places the cursor mark and clamps the view to the content. `palette.rs` docks the command menu and the help panel under one rule, gives each of them its entry window and its rows and decides whether the confirm line can be read whole.
 
 The folder holds no style. It names no colour, no weight, no border and no glyph. The sizes it measures with come from `style::metrics`, so the frame, the key logic and the layout read one set of numbers.
 
@@ -27,10 +27,10 @@ The folder holds no style. It names no colour, no weight, no border and no glyph
 ```text
 layout/
 ├── mod.rs      # declares the four modules
-├── frame.rs    # the seven bands and the body rectangle
-├── pane.rs     # a pane's list window, rule column and detail rectangle
-├── overlay.rs  # the answer panel's lines, rows, mark and view
-├── palette.rs  # the palette's rectangle, window and confirm fit
+├── frame.rs    # the five bands, the body split and the body rectangle
+├── pane.rs     # a pane's geometry by kind and the blank rows between groups
+├── overlay.rs  # the answer panel's dock, lines, rows, mark and view
+├── palette.rs  # the menu and the help panel, their windows and the confirm line
 └── README.md
 ```
 
@@ -41,50 +41,64 @@ layout/
 | File | Key items |
 |---|---|
 | `mod.rs` | `frame`, `overlay`, `palette`, `pane` |
-| `frame.rs` | `TOO_SMALL`, `Bands`, `bands`, `body_rect` |
-| `pane.rs` | `Geometry`, `geometry` |
-| `overlay.rs` | `ListLayout`, `field`, `overlay_rect`, `status_text`, `grant_confirm_text`, `answer_value`, `view_size`, `layout`, `content` |
-| `palette.rs` | `ConfirmFit`, `palette_rect`, `palette_inner`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `confirm_fit`, `palette_confirm_shown` |
+| `frame.rs` | `TOO_SMALL`, `Bands`, `BodySplit`, `bands`, `split_body`, `body_rect` |
+| `pane.rs` | `PaneKind`, `Geometry`, `geometry`, `rhythm` |
+| `overlay.rs` | `Ink`, `Run`, `ContentLine`, `Content`, `ListLayout`, `rule_rows`, `dock`, `split`, `content`, `ask_shown`, `status_text`, `grant_confirm_text`, `answer_value`, `view_size`, `layout` |
+| `palette.rs` | `Menu`, `HelpRow`, `Help`, `menu`, `help`, `pane`, `help_rows`, `palette_window`, `window_start`, `confirm_text`, `confirm_view`, `palette_confirm_shown` |
 
 `mod.rs` declares the four modules and holds no code of its own.
 
 ### Frame bands
 
-`bands(area)` returns a `Bands` with seven rectangles:
+`bands(area)` returns a `Bands` with five rectangles:
 
 | Band | Where it sits |
 |---|---|
-| `header` | The first row. |
-| `tabs` | The second row. |
-| `rule` | The third row. |
-| `body` | From the fourth row to the row before the banner, `area.height - CHROME_ROWS` rows tall, and `CHROME_ROWS` is 7. |
-| `banner` | One row, four rows above the bottom. |
+| `top` | The first row. |
+| `rule` | The second row. |
+| `body` | From the third row to the row before the status row, `area.height - CHROME_ROWS` rows tall, and `CHROME_ROWS` is 5. |
 | `status` | One row, three rows above the bottom. |
 | `footer` | The last two rows or every remaining row on a shorter terminal. |
 
-Every offset goes through saturating arithmetic, so a smaller frame yields empty rectangles and never an underflow. `body_rect(state)` builds a rectangle from the state's size and returns the body band from `bands`, so the reducer and the frame never disagree about where the body sits. `TOO_SMALL` is the one line the shell draws when the terminal is below the floor, and its `·` stays inside the sentence because the frame tests compare the drawn row against this text.
+Every offset goes through saturating arithmetic, so a smaller frame yields empty rectangles and never an underflow. `body_rect(state)` builds a rectangle from the state's size, takes the body band from `bands` and splits it with `split_body`, so the reducer and the frame never disagree about where the pane sits or how wide a line in it is. `TOO_SMALL` is the one line the shell draws when the terminal is below the floor, and its `·` stays inside the sentence because the frame tests compare the drawn row against this text.
+
+`split_body(body, sidebar)` returns a `BodySplit` with the column of bots, the column the divider draws in and the rectangle the pane draws into. With no sidebar the pane keeps the whole body. Beside the sidebar the column takes `SIDEBAR_WIDTH` (29) columns, the divider stands one column past it at column 30 and the pane starts at column 32 and stops two columns short of the body's right edge. The state asks for the sidebar from `SIDEBAR_FROM` (132) columns up while a bot is installed.
 
 ### Pane geometry
 
-`geometry(area)` returns a `Geometry` for one pane. From `WIDE` (120 columns) up, the list takes `area.width - DETAIL_BAND` columns, where `DETAIL_BAND` is 48 columns for the detail and the rule in front of it. A single rule column sits in the next cell and the detail takes the rest of the width at the body's full height. Below `WIDE`, the list takes the whole width and `rule` and `detail` are `None`.
+`geometry(area, kind)` returns a `Geometry` for one pane, and `kind` says what the body holds:
 
-In both cases the list starts two rows below the top, under the title and its blank row, and runs to the bottom of the body. `visible` is the number of list lines the pane shows (`area.height - 2`) and `width` is the column count list lines are cut to.
+| `PaneKind` | The body |
+|---|---|
+| `List` | The rows body of a list tab. |
+| `SidebarList` | The rows body of a list tab beside the bots sidebar. |
+| `Chat` | The rows body of the chat tab. |
+| `Page` | A body that holds no rows, such as the empty, loading, error, filter-miss and first-run pages. |
+| `SidebarPage` | A body that holds no rows beside the bots sidebar. |
+
+A page and a transcript keep one column free at each side of the band and never split, so the list starts one column in and runs from two rows below the top to the bottom at every width. A list body from `DETAIL_FROM` (100) columns up gives its right-hand half to the detail text: the list keeps `(area.width - 2) / 2` columns from one column in, the detail starts four columns past the list and stops two columns before the area's edge and no rule stands between them. A list body narrower than that and at least `DOCK_FROM_ROWS` (28) rows tall docks its detail instead: the bottom `DOCK_ROWS` (6) rows take one rule row, `DOCK_LINES` (4) detail lines and a blank row, and the list gives those rows up.
+
+A body beside the bots sidebar takes no inset, because the blank column and the divider in front of it already hold a row off the screen's own edge. `SidebarList` keeps the fixed `SIDEBAR_LIST` (48) columns for the list, leaves three blank columns and gives the rest of the pane to the detail text. `SidebarPage` keeps the pane's whole width.
+
+In every case `visible` is the number of list lines the pane shows, after the title row, its blank row and any dock, and `width` is the column count list lines are cut to. `Geometry::docked_rows` is the rows a dock takes, which the list window gives up so the selected row never scrolls under the rule.
+
+`rhythm(heights, rows)` hands out the blank rows between blocks: one after each block from the top while the rows last, none after the last and none at all when the content does not fit with a row left under the list.
 
 ### Answer panel rows
 
-`overlay_rect(body)` returns the panel rectangle. Its width is `body.width - PANEL_MARGIN` capped at `PANEL_MAX_COLS` (100), its height is `body.height` capped at `PROMPT_MAX_ROWS` (17), and it is centred in the body both ways.
+`dock(main, content_rows)` returns the rectangle the pane above keeps and the panel's own. The panel takes one rule row, the content rows and one blank row when the main pane has 20 rows to spend. It never takes more than the whole pane, and it stands one column in from each side of the pane. Under six rows the pane has no row to spare, so the panel draws no rule row and no blank row and its words keep every row. `split(main, state)` places the state's open panel, and with no panel open the pane keeps every row and the panel's rectangle is empty. `rule_rows(main)` is the one row the rule takes, or none below six rows.
 
-`view_size(state)` returns the panel's inner width and the number of content lines it shows at once. The width is `rect.width - 4` for the two border columns and one padding column each side. The height is `rect.height - 3` for the two border rows and the status row.
+`view_size(state, overlay)` returns the panel's width and the number of content lines its view shows at once. The width is `main.width - PANEL_MARGIN`. The room is every content line while they all fit the pane, and one row short of the pane while they do not, because the marker that counts the hidden lines takes a row of its own.
 
-`field(key, value)` pads the key to `PROMPT_LABEL` (9 columns) and appends the value. `status_text(overlay)` names the phase (ready, typing, sending, the first line of a refusal or the notice that the item is gone) as a `status` field. `grant_confirm_text(state, overlay)` returns the confirm sentence that names the kind, the bot and the grant expiry. It returns `None` unless the state asks for a confirm, the item offers no options, the phase is idle or refused and the item carries a grant.
+`status_text(state, overlay)` names the phase as one line: the notice that nothing is written before Enter while a confirm waits, `read the ask first` while the one key that approves without a confirm cannot see the last line of the question, typing, sending, the first line of a refusal or the notice that the item is gone. `grant_confirm_text(state, overlay)` returns the confirm sentence that names the kind, the bot and the grant expiry in the reader's own zone. It returns `None` unless the state asks for a confirm, the item offers no options, the phase is idle or refused and the item carries a grant. `ask_shown(state, overlay)` reports whether the view holds the last line of the question.
 
-`answer_value(buffer, caret, width)` returns the typed line and the caret's display column in that line. The line starts with `> `, and the value is made printable and measured against `width - (PROMPT_LABEL + 2)` cells. When the value fits, the whole value is drawn and the column counts from the value's first cell. When the caret sits at the end, the tail of the value is kept. Otherwise the text before the caret keeps its tail and the text after it keeps its head, so an edit in the middle of a long answer stays in view.
+`answer_value(buffer, caret, width)` returns the typed line and the caret's display column in that line. The line starts with `> `, and the value is made printable and measured against `width - 2` cells, the mark and its space aside. When the value fits, the whole value is drawn and the column counts from the value's first cell. When the caret sits at the end, the tail of the value is kept. Otherwise the text before the caret keeps its tail and the text after it keeps its head, so an edit in the middle of a long answer stays in view.
 
 `layout(state, overlay)` returns a `ListLayout`:
 
 | Field | What it holds |
 |---|---|
-| `lines` | Every content line above the status row, in draw order. |
+| `lines` | Every content line, in draw order, the typed line last. |
 | `rows` | The first line and one past the last line of each list row, in row order. |
 | `mark` | The content line that carries the cursor mark, when a row is selected. |
 | `room` | The content lines the view shows at once. |
@@ -92,35 +106,38 @@ In both cases the list starts two rows below the top, under the title and its bl
 
 `layout` clamps the first shown line so the view never scrolls past the last full screen. The mark sits on the selected row's first line. When that line has scrolled above the view and the row's last line is still below it, the mark sits on the top line of the view, so a row taller than the view keeps its mark visible.
 
-`content(state, overlay, width)` returns the same lines and the selected row's start line without applying the scroll.
+`content(state, overlay, width, capacity)` returns a `Content`: the same lines as runs that name an ink and never a style, the range the question takes, the range of every list row and of the confirm line and the room the view shows. The private `content_with` tries three shapes and keeps the first that fits the rows the panel has, dropping the head row first and then the blank rows around the question. Content that fits none of them pages through the view.
 
-The private `content_rows` builds the lines in this order:
+The private `build` writes the lines in this order:
 
-1. The head line: the bot id, the state word and the age of the timestamp that matters. An expired item uses `expires_at`, and every other item uses `at`.
-2. A blank row and the question, made printable and wrapped.
-3. A blank row, then one options line for a gone item or the numbered list rows.
-4. A blank row and the `grant` field, when the item carries a grant. The field names the kind and the rung.
+1. The head row: `Permission needed` for an item that offers no reply and `Question` for one that does, with the bot, the age of the timestamp that matters and the state word where the state is not open beside it on the same row while both fit. An expired item dates itself by `expires_at`, and every other item by `at`.
+2. The question, made printable and wrapped, with the same facts beside it once the head row has gone.
+3. A blank row, then one line naming the replies a gone item offered, or the numbered reply rows.
+4. A blank row and the grant facts, when the item carries a grant, naming the kind and the rung.
 5. A blank row and the `Re-run: ...` line, when the item carries a rerun.
-6. A blank row and the `confirm` field, when `grant_confirm_text` returns a sentence.
-7. A blank row and the `answer` field, while the phase is typing or the buffer is not empty.
+6. A blank row and the confirm sentence, when `grant_confirm_text` returns one.
+7. A blank row and the status line, when `status_text` returns one.
+8. A blank row and the typed line, while the phase is typing or the buffer is not empty.
 
 A list row wraps its label at the width left after the number column and the indent. Its first line is `  <n>. <text>` and a continuation line is indented to the same column. The row's range is recorded around its lines, so `rows` names exactly where each row starts and ends.
 
 `state.rs` imports `ListLayout` and calls `layout` to page the list, to tell whether a picked row is in full view and to bring the confirm line into view. `components/overlay_panel.rs` reads `lines`, `mark` and `room` to draw the mark and the rows the view shows.
 
-### Palette rectangle and confirm fit
+### The command menu and the help panel
 
-`palette_rect(body)` takes the body's full height, gives up `PANEL_MARGIN` columns, caps the width at `PANEL_MAX_COLS` and centres the panel across the body.
+`menu(state, main)` returns a `Menu` at one main pane: the panel's own rectangle, the first entry and the one past the last entry it draws and whether the confirm line stands under them. The menu is as tall as its own content, so it takes its head of four rows, the entries the pane can hold and the confirm line under one blank row. It is never taller than the pane it docks to. The confirm line takes its rows before the entries do, because a line the operator cannot read whole must not send, and a line the pane cannot hold is left out rather than cut.
 
-`palette_inner(rect)` removes the border and the one-column padding with saturating arithmetic, so it never underflows. The module's test compares it with `Block::bordered().padding(Padding::horizontal(PANEL_PADDING)).inner(rect)` at every size from 0 by 0 to 120 by 40.
+`help(state, main)` returns a `Help`: the panel's own rectangle, every row of the key list and the rows it shows at once. The panel is as tall as its key list, so a list the pane holds whole takes no row the pane above needs.
+
+`pane(state, main)` returns the rows of the main pane the pane above keeps while a panel is open. The answer panel is already taken off the rectangle the caller passes. The menu and the help panel dock to the bottom of what is left, and the help panel draws over the menu, so the one that starts higher decides where the pane's own rows end.
+
+`help_rows(state, width)` lays the key list out with one section name before the keys it heads and one blank row between two sections. A row holds as many labelled cells of `HELP_CELL` columns as the width holds, never fewer than one and never more than three.
 
 `window_start(selected, scroll, visible)` returns the first entry the panel draws and moves it only as far as keeps the selection in view. A selection above the window becomes the start and a selection below it lands on the last visible row. A window that holds no row starts at 0. `palette_window(selected, scroll, visible, len)` returns that start and the entry after the last one drawn, clamped to `len`.
 
 `confirm_text(verb, bot, labelled)` builds the send sentence `Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and prefixes `confirm  ` when the panel draws it. The bot id is made printable. `confirm_view(body)` is the body and the two rows under it.
 
-`confirm_fit(state, body)` returns `None` when no palette is open or no confirm is set. `Panel` means the inner height holds two rows for the filter line and its blank row, one row per drawn entry, one blank row and the wrapped confirm's own rows. `Compact` means the unlabelled line fits the compact view. `Hidden` means no view shows the line whole.
-
-`palette_confirm_shown(state)` reports `Panel` or `Compact`, and the key handler asks it before a send, so a confirm line the operator cannot read whole never sends. `components/palette_panel.rs` reads `confirm_fit` to choose between the panel and the compact line.
+`palette_confirm_shown(state)` reports whether the frame shows the confirm line whole, and the key handler asks it before a send, so a confirm line the operator cannot read whole never sends. `components/palette_panel.rs` reads `Menu.confirm` to decide whether to draw the line under its entries, and `components/palette_confirm.rs` builds the line itself.
 
 ---
 
@@ -135,7 +152,7 @@ A list row wraps its label at the width left after the number column and the ind
 | Shared measurement | `state.rs` imports `layout::overlay::ListLayout` and calls `layout::overlay::layout` and `layout::palette::palette_confirm_shown`. In the other direction `overlay.rs` calls `state::wrap`, `state::list_rows`, `state::row_label` and `state::grant_expiry`, and `palette.rs` calls `state::palette_listed`. The reducer and the frame therefore page and draw from one measurement. |
 | Ownership | The row labels, the wrapped lines and the entry list belong to the reducer in `state.rs`. The colours, the glyphs and the cells belong to `style/` and to the component that draws. |
 
-`overlay.rs` reads the inbox payload through `model::parse_utc`, `InboxItem` and `ItemState`, and it calls `model::until_label` for the grant sentence and `text::age::age_label` for the head line. `text::head_within`, `text::printable` and `text::tail_within` measure the typed line.
+`overlay.rs` reads the inbox payload through `model::parse_utc`, `InboxItem` and `ItemState`, and it calls `text::age::age_label` for the facts beside the question and `text::age::short_date` for the grant sentence. `text::head_within`, `text::printable` and `text::tail_within` measure the typed line.
 
 ---
 
@@ -149,7 +166,7 @@ cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test a
 cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test panes
 ```
 
-The first command runs the `mod tests` blocks in `frame.rs` and `palette.rs` with the rest of the crate's unit tests. The second runs the import table this folder must keep. The third builds states, reads the body band from `bands` and draws the pane bodies through the screens that call this folder. Expected result: each target prints a `test result: ok` line and cargo exits 0.
+The first command runs the `mod tests` blocks in `frame.rs`, `pane.rs`, `overlay.rs` and `palette.rs` with the rest of the crate's unit tests. The second runs the import table this folder must keep. The third builds states, reads the body band from `bands` and draws the pane bodies through the screens that call this folder. Expected result: each target prints a `test result: ok` line and cargo exits 0.
 
 ---
 

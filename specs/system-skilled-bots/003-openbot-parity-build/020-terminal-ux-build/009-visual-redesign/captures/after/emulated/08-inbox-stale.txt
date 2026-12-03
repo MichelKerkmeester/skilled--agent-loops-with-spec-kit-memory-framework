@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+────────────────────━━━━━━━━━━┯━━───────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ stale 0s                                            H   hello  Wants your approval
+                              │
+  A  archive                  │ Permission needed 2                                Ship the release?
+     Run ended 7d ago         │ ❯ ● Ship the release?                     7d ago
+                              │     hello                                          asked 7d ago · 25 Nov 22:12
+  D  digest            7d ago │   ● Which channel?                        7d ago   expired 6d ago
+     ● Which channel?         │     digest
+                              │                                                    Enter answers it.
+▌ H  hello             7d ago │ Expired 1
+▌    ● Ship the release?      │     Delete the old runs?                  8d ago
+                              │     archive
+  N  nightly-report           │
+     ✗ Run failed 7d ago      │     Expired items stay listed and cannot be
+                              │     answered.
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+ ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
+cursor 44 37 0

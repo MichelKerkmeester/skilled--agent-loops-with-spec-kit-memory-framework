@@ -70,6 +70,7 @@ pub const SHEET: Sheet = Sheet {
         status_failed: role(Text),
         footer: role(Dim).dim16(),
         panel: role(Text),
+        panel_rule: role(Accent).bold(),
         panel_sending: role(Dim).dim16(),
         panel_refused: role(Error),
     },
@@ -179,7 +180,7 @@ mod tests {
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 39] {
+    fn every_role() -> [(&'static str, Role); 40] {
         let Roles {
             app_title,
             flag_failed,
@@ -218,6 +219,7 @@ mod tests {
             status_failed,
             footer,
             panel,
+            panel_rule,
             panel_sending,
             panel_refused,
         } = SHEET.roles;
@@ -259,6 +261,7 @@ mod tests {
             ("status_failed", status_failed),
             ("footer", footer),
             ("panel", panel),
+            ("panel_rule", panel_rule),
             ("panel_sending", panel_sending),
             ("panel_refused", panel_refused),
         ]

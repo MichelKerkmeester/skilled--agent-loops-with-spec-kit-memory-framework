@@ -45,10 +45,11 @@ mod wide;
 
 use bots_tui::components::header;
 use bots_tui::model::{
-    ActivityGroup, ActivityRow, InboxItem, ItemState, LastRun, Routine, RunState, Start,
+    ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, LastRun, Routine, RunState, Start,
 };
 use bots_tui::state::{
-    BotId, ChatMode, ItemId, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
+    BotId, ChatMode, ItemId, Overlay, Palette, Payload, Phase, Size, Source, State, StatusLine,
+    Surface, Tab,
 };
 use bots_tui::Options;
 
@@ -1217,6 +1218,357 @@ fn vr_08_first_run_names_the_next_command() {
         assert!(
             !short.iter().any(|line| line.trim_start().starts_with(tab)),
             "a short body still previews the {tab} tab: {short:?}"
+        );
+    }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Docked Panels
+// ───────────────────────────────────────────────────────────────────
+
+// The approval, question, command menu and help panels dock under one bold rule with no box.
+
+/// The mark a bot's reply opens with.
+const REPLY_MARK: char = '\u{2022}';
+
+/// The glyph that marks the bot the main pane shows in the sidebar.
+const BOT_MARK: char = '\u{258c}';
+
+/// The tee where the sidebar's divider meets the rule under the tab bar.
+const DIVIDER_TEE: char = '\u{252c}';
+
+/// The glyph that hangs a command under the check it closes.
+const NESTED: char = '\u{23bf}';
+
+/// The mark a selected row and an armed menu row open with, which the panel's cursor repeats.
+const FOCUS: char = '\u{276f}';
+
+/// The underline under the label of the tab the frame shows.
+const ACTIVE_UNDERLINE: char = '\u{2501}';
+
+/// The five glyphs this redesign adds, each with the stand-in an ASCII terminal draws instead.
+const STAND_INS: [(char, char); 6] = [
+    (FOCUS, '>'),
+    (ACTIVE_UNDERLINE, '='),
+    (BOT_MARK, '|'),
+    (DIVIDER_TEE, '+'),
+    (REPLY_MARK, '+'),
+    (NESTED, '\\'),
+];
+
+/// The five glyphs a box draws and a docked panel never does.
+const BOX_EDGES: [char; 5] = ['\u{250c}', '\u{2510}', '\u{2514}', '\u{2518}', '\u{2502}'];
+
+/// The row that draws this line whole, its trailing cells aside.
+fn line_row(drawn: &[String], line: &str) -> usize {
+    drawn
+        .iter()
+        .position(|row| row.trim_end() == line)
+        .unwrap_or_else(|| panic!("no row draws {line:?}: {drawn:#?}"))
+}
+
+/// The row a docked panel's rule draws on, and the columns it spans, read from the cells so its
+/// weight can be checked.
+///
+/// A panel's rule runs to its pane's right edge with one blank column after it, which is what tells
+/// it from the rule under the tab bar, whose run ends against the heavy underline of the active tab.
+fn dock_rule(cells: &Buffer, cols: u16, rows: u16) -> (u16, u16, u16) {
+    (0..rows)
+        .find_map(|y| {
+            let row = row_at(cells, y, cols);
+            let trimmed = row.trim_end();
+            let span = trimmed
+                .chars()
+                .rev()
+                .take_while(|cell| *cell == '\u{2500}')
+                .count();
+            let before = trimmed.chars().nth_back(span);
+            let rule =
+                span >= 8 && before.is_none_or(|cell| cell == ' ') && !trimmed.contains('\u{2501}');
+            rule.then(|| {
+                let start = trimmed.chars().count().saturating_sub(span);
+                (
+                    y,
+                    u16::try_from(start).unwrap_or(u16::MAX),
+                    u16::try_from(span).unwrap_or(u16::MAX),
+                )
+            })
+        })
+        .unwrap_or_else(|| panic!("no row draws a docked panel's rule at {cols}x{rows}"))
+}
+
+/// The last row of the body band at one size, which is the last row a panel can draw on.
+fn body_floor(cols: u16, rows: u16) -> u16 {
+    bands(Rect::new(0, 0, cols, rows))
+        .body
+        .bottom()
+        .saturating_sub(1)
+}
+
+/// The state the Inbox tab draws with the first listed item open in its panel.
+fn open_panel(cols: u16, rows: u16) -> State {
+    let mut state = base(cols, rows, Tab::Inbox);
+    land(&mut state, Payload::Inbox(inbox_fixture()));
+    let item = inbox_fixture()
+        .into_iter()
+        .next()
+        .expect("the inbox fixture lists an item");
+    state.overlay = Some(Overlay {
+        item_id: item.id.clone(),
+        options: item.options.clone(),
+        item,
+        phase: Phase::Idle,
+        buffer: String::new(),
+        caret: 0,
+        rerun: None,
+    });
+    state
+}
+
+/// The same panel with a grant on its item, so a case reads the facts a rung writes.
+fn grant_panel(cols: u16, rows: u16, kind: &str, rung: &str) -> State {
+    let mut state = open_panel(cols, rows);
+    if let Some(overlay) = state.overlay.as_mut() {
+        overlay.item.grants = Some(Grant {
+            kind: kind.to_string(),
+            rung: rung.to_string(),
+        });
+    }
+    state
+}
+
+/// A state on the Routines tab whose landed rows name one bot, with the command menu open.
+fn menu_panel(cols: u16, rows: u16) -> State {
+    let mut state = base(cols, rows, Tab::Routines);
+    land(&mut state, Payload::Routines(routines_fixture()));
+    state.routines_view.selected = routines_fixture()
+        .first()
+        .map(|routine| routine.bot_id.clone());
+    state.palette = Some(Palette::default());
+    state
+}
+
+/// A state on the Activity tab whose read landed, with the help panel open.
+fn help_panel(cols: u16, rows: u16) -> State {
+    let mut state = base(cols, rows, Tab::Activity);
+    land(&mut state, Payload::Activity(activity_fixture()));
+    state.help = Some(bots_tui::state::Help::default());
+    state
+}
+
+/// A chat state on the hello conversation, whose transcript holds a human turn and a reply.
+fn chat_panel(cols: u16, rows: u16) -> State {
+    let mut state = base(cols, rows, Tab::Chat);
+    land(&mut state, Payload::Inbox(inbox_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    land(&mut state, Payload::Chat(chat_fixture()));
+    state
+}
+
+/// Asserts a panel's rule is one bold run across the pane, that no row it draws frames an edge and
+/// that the pane above it keeps the rows the panel did not take.
+///
+/// Catches a panel that grows a box back, a rule drawn in the quiet weight and a panel that takes
+/// the body above it or leaves the pane above blank where the list should read.
+fn assert_docked(name: &str, cells: &Buffer, cols: u16, rows: u16) -> u16 {
+    let (rule, start, span) = dock_rule(cells, cols, rows);
+    let line = row_at(cells, rule, cols);
+    assert!(
+        cells[(start, rule)].modifier.contains(Modifier::BOLD),
+        "{name} draws its rule with no weight at row {rule}: {line:?}"
+    );
+    // The rule stops one column short of the pane at each side, so the panel reads as a band of
+    // the pane and never as a box drawn over it.
+    assert!(
+        cells[(start.saturating_sub(1), rule)].symbol() == " "
+            && (start + span < cols).then(|| cells[(start + span, rule)].symbol()) == Some(" "),
+        "{name} reaches its pane's own edge with its rule: {line:?}"
+    );
+    // A panel that grew a box back edge would draw it inside its own columns, so the pane beside
+    // it may keep its divider without the sweep reading that as a frame.
+    let from = start.saturating_sub(1);
+    let to = (start + span).min(cols);
+    for y in rule..=body_floor(cols, rows) {
+        let row = row_at(cells, y, cols);
+        for x in from..to {
+            let cell = cells[(x, y)].symbol();
+            assert!(
+                !BOX_EDGES.iter().any(|edge| cell.starts_with(*edge)),
+                "{name} frames the box cell {cell:?} at ({x},{y}): {row:?}"
+            );
+        }
+    }
+    // Only the panel yields its own mark, so the row the keys would act on reads bare above it.
+    let above: Vec<String> = (0..rule).map(|y| row_at(cells, y, cols)).collect();
+    assert!(
+        !above.iter().any(|row| row.contains(FOCUS)),
+        "{name} would hide the mark only inside itself, and the pane above keeps it: {above:#?}"
+    );
+    rule
+}
+
+/// The panels dock to the bottom of the main pane under one bold rule with no box, as tall as
+/// their content, and the pane above them keeps the list it was drawing.
+///
+/// Catches a panel that grows a box or a border back, a rule that stops short of the pane, a panel
+/// that takes more rows than its content needs, a panel that paints over the list behind it, a
+/// `Re-run:` line the panel clips, a facts line that breaks inside a word instead of at its ` · `,
+/// a grant phrase that no longer names its rung and a menu or help panel that still draws a box.
+#[test]
+fn vr_10_panels_dock_to_the_bottom_and_fit_their_content() {
+    // The panel is as tall as its content: the last reply stands directly above the status row,
+    // or above the blank row a body of twenty rows or more keeps under it.
+    for (cols, rows) in [(80u16, 24u16), (120u16, 40u16)] {
+        let size = format!("{cols}x{rows}");
+        let state = open_panel(cols, rows);
+        let cells = drawn_cells(&state, cols, rows, &Options::default());
+        let rule = assert_docked("the approval panel", &cells, cols, rows);
+        let status = rows.saturating_sub(3);
+        let gap = u16::from(usize::from(rows.saturating_sub(5)) >= 20);
+        let drawn: Vec<String> = (0..rows).map(|y| row_at(&cells, y, cols)).collect();
+        let last = u16::try_from(line_row(&drawn, "   3. Type an answer\u{2026}"))
+            .expect("a frame row fits a line number");
+        assert_eq!(
+            last,
+            status - 1 - gap,
+            "the panel does not end where its content does at {size}: {drawn:#?}"
+        );
+        if gap > 0 {
+            assert_eq!(
+                row_at(&cells, status - 1, cols).trim_end(),
+                "",
+                "the tall panel keeps no blank row under its content at {size}"
+            );
+        }
+        // The pane above the rule is the inbox list, drawn as it was before the panel opened.
+        let list = drawn[..usize::from(rule)].join("\n");
+        assert!(
+            list.contains("Ship the release?"),
+            "the panel paints over the list behind it at {size}: {list:?}"
+        );
+    }
+
+    // A refused answer keeps the command that re-runs it in the panel and on the status row,
+    // which names the failure first, so a retry needs neither the command nor the reason retyped.
+    let mut refused = open_panel(80, 24);
+    if let Some(overlay) = refused.overlay.as_mut() {
+        overlay.phase = Phase::Refused("bots: answer-not-approver".to_string());
+        overlay.rerun = Some("bots answer 7c1e9a40 -- text approve".to_string());
+    }
+    refused.last_error = Some(StatusLine {
+        source: Source::Answer,
+        text: "bots: answer-not-approver".to_string(),
+    });
+    let drawn = draw_frame(&refused, 80, 24, Options::default());
+    line_row(&drawn, " Re-run: bots answer 7c1e9a40 -- text approve");
+    let status = drawn[21].trim_end();
+    assert!(
+        status.starts_with(" \u{2717} bots: answer-not-approver"),
+        "the status row drops the failure: {status:?}"
+    );
+    assert!(
+        status.contains("Re-run: bots answer 7c1e9a40 -- text approve"),
+        "the status row drops the command: {status:?}"
+    );
+
+    // A facts line wider than the panel breaks at its last ` · `, so the reason reads whole under
+    // the kind instead of losing a word to the panel's edge.
+    let wide = grant_panel(40, 24, "workspace-write-and-run-anything", "kind");
+    let drawn = draw_frame(&wide, 40, 24, Options::default());
+    let kind = line_row(&drawn, " workspace-write-and-run-anything \u{b7}");
+    assert_eq!(
+        drawn[kind + 1].trim_end(),
+        " asks because of its kind",
+        "the facts do not break at their separator: {drawn:#?}"
+    );
+
+    // Every rung names why its bot asked, one phrase a rung.
+    for (rung, phrase) in [
+        ("kind", "asks because of its kind"),
+        ("rule", "asks because of a rule"),
+        ("auto-review", "asks after an auto-review"),
+        ("extra-vigilant", "asks because it is extra vigilant"),
+        ("bot", "asks because its bot always asks"),
+    ] {
+        let state = grant_panel(80, 24, "send", rung);
+        let drawn = draw_frame(&state, 80, 24, Options::default());
+        let facts = format!(" send \u{b7} {phrase}");
+        assert!(
+            drawn.iter().any(|row| row.trim_end() == facts),
+            "the {rung} grant draws no {phrase:?}: {drawn:#?}"
+        );
+    }
+
+    // The command menu and the help panel dock under the same rule, and the list they cover keeps
+    // its weight while its mark goes, so the only mark on the screen is the panel's own.
+    for (name, state) in [
+        ("the command menu", menu_panel(80, 24)),
+        ("the help panel", help_panel(140, 40)),
+    ] {
+        let cols = state.size.cols;
+        let rows = state.size.rows;
+        let cells = drawn_cells(&state, cols, rows, &Options::default());
+        assert_docked(name, &cells, cols, rows);
+    }
+}
+
+/// Every frame under `--ascii` draws an ASCII stand-in for each glyph the redesign adds, and no
+/// cell of any of them holds a byte at or above 0x80.
+///
+/// Catches a glyph whose stand-in was never named, a stand-in written as a multi-byte character and
+/// a per-site choice that draws the Unicode glyph under `--ascii` and leaves the last pass to it.
+#[test]
+fn vr_10_ascii_draws_a_stand_in_for_every_new_glyph() {
+    let cases = [
+        (
+            "activity rows",
+            frame_state("Shell, Activity tab, rows", 80, 24),
+        ),
+        ("an approval panel", open_panel(80, 24)),
+        ("first run", no_bot_state(80, 24, Tab::Activity)),
+        ("the chat with a reply", chat_panel(80, 24)),
+        (
+            "the 140x40 frame with the sidebar",
+            frame_state("Shell, Activity tab, rows", 140, 40),
+        ),
+    ];
+    let mut seen = [0usize; STAND_INS.len()];
+    for (name, state) in cases {
+        let (cols, rows) = (state.size.cols, state.size.rows);
+        let ascii = Options {
+            ascii: true,
+            ..Options::default()
+        };
+        // The cells are read one by one, because a cell's symbol may be more than one character
+        // and a row of symbols is not a row of cells.
+        let colour = drawn_cells(&state, cols, rows, &Options::default());
+        let plain = drawn_cells(&state, cols, rows, &ascii);
+        let drawn: Vec<String> = (0..rows).map(|y| row_at(&plain, y, cols)).collect();
+        assert_ascii(name, cols, rows, &drawn);
+        for y in 0..rows {
+            for x in 0..cols {
+                let symbol = colour[(x, y)].symbol();
+                let Some(at) = STAND_INS
+                    .iter()
+                    .position(|(glyph, _)| symbol == glyph.to_string())
+                else {
+                    continue;
+                };
+                seen[at] += 1;
+                let got = plain[(x, y)].symbol();
+                assert_eq!(
+                    got,
+                    STAND_INS[at].1.to_string(),
+                    "{name} draws {got:?} where {symbol:?} stands at ({x},{y}), not {:?}",
+                    STAND_INS[at].1
+                );
+            }
+        }
+    }
+    for (at, (glyph, stand_in)) in STAND_INS.iter().enumerate() {
+        assert!(
+            seen[at] > 0,
+            "no frame draws {glyph:?}, so its {stand_in:?} is unproven"
         );
     }
 }

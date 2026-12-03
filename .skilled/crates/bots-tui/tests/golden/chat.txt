@@ -5212,25 +5212,25 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === chat: typing under the palette 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
- ┌ Commands ────────────────────────────────────────────────────────── 1 of 6 ┐
- │ /                                                                          │
- │                                                                            │
- │ ❯ run      bots run -- hello                                               │
- │   pause    bots pause -- hello                                             │
- │   resume   bots resume -- hello                                            │
- │   enable   bots enable -- hello                                            │
- │   disable  bots disable -- hello                                           │
- │   bot      go to hello on the Chat tab                                     │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- │                                                                            │
- └────────────────────────────────────────────────────────────────────────────┘
+ hello · 4 messages
+
+
+
+ ❯ what changed on main since yesterday?
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ hi
+ ──────────────────────────────────────────────────────────────────────────────
+ ──────────────────────────────────────────────────────────────────────────────
+ Commands                                                                1 of 6
+
+ /
+
+ ❯ run      bots run -- hello
+   pause    bots pause -- hello
+   resume   bots resume -- hello
+   enable   bots enable -- hello
+   disable  bots disable -- hello
+   bot      go to hello on the Chat tab
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -5248,7 +5248,20 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
-style 5:3-30 fg=Reset bg=Reset mod=BOLD
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-1 fg=Reset bg=Reset mod=BOLD
+style 9:1-78 fg=Reset bg=Reset mod=DIM
+style 10:1-78 fg=Reset bg=Reset mod=BOLD
+style 11:1-8 fg=Reset bg=Reset mod=BOLD
+style 11:73-78 fg=Reset bg=Reset mod=DIM
+style 15:1-2 fg=Reset bg=Reset mod=BOLD
+style 15:12-28 fg=Reset bg=Reset mod=DIM
+style 16:12-30 fg=Reset bg=Reset mod=DIM
+style 17:12-31 fg=Reset bg=Reset mod=DIM
+style 18:12-31 fg=Reset bg=Reset mod=DIM
+style 19:12-32 fg=Reset bg=Reset mod=DIM
+style 20:12-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 

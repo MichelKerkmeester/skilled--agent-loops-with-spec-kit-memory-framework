@@ -10,7 +10,7 @@ use super::support::*;
 use bots_tui::app::App;
 use bots_tui::keys::Key;
 use bots_tui::model::InboxItem;
-use bots_tui::state::{ItemId, Phase};
+use bots_tui::state::{ItemId, Msg, Phase};
 
 /// The id the long-question item carries, so a test can open it by name.
 const LONG: &str = "20261125T211404Z-0400aaaa";
@@ -67,12 +67,12 @@ fn ui_05_enter_twice_sends_nothing_and_a_digit_picks_the_shown_row() {
         assert!(answers(fx).is_empty(), "{:?}", answers(fx));
 
         let drawn = draw(app);
-        assert!(drawn[8].starts_with(" │   1. Approve once"), "{}", drawn[8]);
-        assert!(drawn[9].starts_with(" │   2. Deny"), "{}", drawn[9]);
-        assert!(
-            drawn[10].starts_with(" │   3. Type an answer…"),
-            "{}",
-            drawn[10]
+        let approve = line_row(&drawn, "   1. Approve once");
+        assert_eq!(drawn[approve + 1].trim_end(), "   2. Deny", "{drawn:#?}");
+        assert_eq!(
+            drawn[approve + 2].trim_end(),
+            "   3. Type an answer…",
+            "the typed row does not end the decision list: {drawn:#?}"
         );
         assert_eq!(
             drawn[22].trim_end(),
@@ -90,7 +90,10 @@ fn ui_05_enter_twice_sends_nothing_and_a_digit_picks_the_shown_row() {
         press(app, Key::Down);
         assert_eq!(app.state.overlay_view.cursor, Some(1));
         let drawn = draw(app);
-        assert!(drawn[9].starts_with(" │ ❯ 2. chat"), "{}", drawn[9]);
+        assert!(
+            drawn.iter().any(|row| row.trim_end() == " ❯ 2. chat"),
+            "the cursor mark does not stand on the chosen reply: {drawn:#?}"
+        );
 
         press(app, Key::Esc);
         assert_eq!(phase(app), None);
@@ -110,6 +113,9 @@ fn ui_05_a_digit_on_a_hidden_row_moves_the_cursor_and_sends_nothing() {
     flow("ui-05-digit-hidden", "ok", |app, fx| {
         let options: Vec<String> = (1..=12).map(|n| format!("option {n}")).collect();
         land(app, long_item(options));
+        // A body of eighteen rows holds eleven of the panel's lines, so the ninth reply waits
+        // below the view and the digit that names it may not send.
+        app.handle(Msg::Resize { cols: 80, rows: 18 });
         open(app, LONG);
 
         assert_eq!(press(app, Key::Char('9')), None, "the digit sends no quit");
@@ -134,10 +140,11 @@ fn ui_03_a_choice_list_ends_with_type_an_answer_and_t_sends_a_typed_line_once() 
     flow("ui-03-type-row", "ok", |app, fx| {
         open(app, DIGEST);
         let drawn = draw(app);
-        assert!(
-            drawn[11].starts_with(" │   4. Type an answer…"),
-            "{}",
-            drawn[11]
+        let typed = line_row(&drawn, "   4. Type an answer…");
+        assert_eq!(
+            typed,
+            line_row(&drawn, "   3. Deny") + 1,
+            "the typed row does not end the choice list: {drawn:#?}"
         );
         assert!(drawn[22].contains("t type"), "{}", drawn[22]);
         assert!(!drawn[22].contains("y approve once"), "{}", drawn[22]);
@@ -169,27 +176,52 @@ fn ui_04_a_long_question_with_twelve_options_pages_and_picks_the_last_option() {
     flow("ui-04-long-twelve", "ok", |app, fx| {
         let options: Vec<String> = (1..=12).map(|n| format!("option {n}")).collect();
         land(app, long_item(options));
+        // A body of eighteen rows holds eleven of the panel's lines, so the list pages.
+        app.handle(Msg::Resize { cols: 80, rows: 18 });
         open(app, LONG);
+        let (cols, rows) = (80u16, 18u16);
+        // The panel's rule is its first row and the body's last row is its last one.
+        let rule = above_panel(&draw_at(app, cols, rows)).len();
+        let floor = rows - 4;
 
-        let first = draw(app);
+        let first = draw_at(app, cols, rows);
         let text = frame_text(&first);
         let question = long_question();
         for word in question.split(' ') {
             assert!(text.contains(word), "{word} is not drawn");
         }
-        assert!(!first[3].contains('↑'), "{}", first[3]);
-        assert!(first[19].contains("↓9"), "{}", first[19]);
+        assert!(marker_count(&first, '↑').is_none(), "{first:#?}");
+        let below = marker_count(&first, '↓').unwrap_or_else(|| panic!("{first:#?}"));
+        assert!(below > 0, "the panel counts no hidden row: {first:#?}");
+        assert_eq!(
+            first
+                .iter()
+                .position(|row| row.trim_start().starts_with('↓')),
+            Some(usize::from(floor)),
+            "the marker does not stand on the panel's last row: {first:#?}"
+        );
 
         press(app, Key::PageDown);
-        let paged = draw(app);
-        assert!(paged[3].contains("↑9"), "{}", paged[3]);
-        assert!(!paged[19].contains('↓'), "{}", paged[19]);
+        let paged = draw_at(app, cols, rows);
+        let above = marker_count(&paged, '↑').unwrap_or_else(|| panic!("{paged:#?}"));
+        assert_eq!(
+            above, below,
+            "the two ends of one page count different rows"
+        );
+        assert_eq!(
+            paged
+                .iter()
+                .position(|row| row.trim_start().starts_with('↑')),
+            Some(rule + 1),
+            "the marker does not stand under the rule: {paged:#?}"
+        );
+        assert!(marker_count(&paged, '↓').is_none(), "{paged:#?}");
 
         press(app, Key::PageUp);
         assert_eq!(app.state.overlay_view.top, 0);
-        let back = draw(app);
-        assert!(back[19].contains("↓9"), "{}", back[19]);
-        assert!(!back[3].contains('↑'), "{}", back[3]);
+        let back = draw_at(app, cols, rows);
+        assert_eq!(marker_count(&back, '↓'), Some(below), "{back:#?}");
+        assert!(marker_count(&back, '↑').is_none(), "{back:#?}");
 
         press(app, Key::Up);
         press(app, Key::Up);
@@ -224,6 +256,9 @@ fn ui_04_enter_on_a_partly_shown_row_pages_and_sends_nothing() {
         let mut options: Vec<String> = (1..=12).map(|n| format!("option {n}")).collect();
         options[4] = long_option;
         land(app, long_item(options));
+        // A body of eighteen rows ends inside the wrapped option, so the row the cursor lands on
+        // is only partly shown and Enter may not send it.
+        app.handle(Msg::Resize { cols: 80, rows: 18 });
         open(app, LONG);
 
         for _ in 0..5 {
@@ -254,6 +289,9 @@ fn ui_04_paging_a_cursor_row_out_of_view_drops_the_cursor() {
     flow("ui-04-page-drops-cursor", "ok", |app, fx| {
         let options: Vec<String> = (1..=13).map(|n| format!("option {n}")).collect();
         land(app, long_item(options));
+        // A body of eighteen rows pages past the first reply in one press, so the cursor's row
+        // leaves the view and the key that would send it lets go.
+        app.handle(Msg::Resize { cols: 80, rows: 18 });
         open(app, LONG);
 
         press(app, Key::Down);

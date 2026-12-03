@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.11.0
+version: 1.0.12.0
 ---
 
 # Bots Terminal Screen
@@ -43,10 +43,11 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 ### Key Sources
 
 - `.skilled/crates/bots-tui/src/keys.rs` - the key table, the eight contexts and the menu entries.
-- `.skilled/crates/bots-tui/src/style/` - the style sheet, the glyph table and the two palettes.
-- `.skilled/crates/bots-tui/src/text/` - the sanitiser.
-- `.skilled/crates/bots-tui/src/screens/` - the frame bands and the four pane bodies.
-- `.skilled/crates/bots-tui/src/components/` - the header, the tab bar, the footer, the banner and the overlay panel.
+- `.skilled/crates/bots-tui/src/style/` - the style sheet, its three colour tiers, the glyph table and the ASCII stand-ins.
+- `.skilled/crates/bots-tui/src/text/` - the sanitiser and the one age formatter.
+- `.skilled/crates/bots-tui/src/layout/` - the five bands, the body split, the pane geometry and the docked panels.
+- `.skilled/crates/bots-tui/src/screens/` - the shell's draw order and the four pane bodies.
+- `.skilled/crates/bots-tui/src/components/` - the top bar, the tab row, the rule, the bots sidebar, the status row, the footer, the composer, the turn and the docked panels.
 - `.skilled/crates/bots-tui/src/state.rs` - the reducer, the context stack, the pane states and the answer path.
 - `.skilled/crates/bots-tui/src/data.rs` and `.skilled/crates/bots-tui/src/cli.rs` - the two workers and the calls they run.
 - `.skilled/crates/bots-tui/src/model.rs` - the payload types and the timestamp parser.
@@ -122,7 +123,7 @@ The selection is the pane's row key and never a row index, so the 5-second poll 
 | `1` to `9` | overlay, not typing, not gone, not sending | Pick the row at that position and answer with it | `1-9 pick` | 1 |
 | `t` | overlay, not typing, not gone, not sending | Enter text mode | `t type` | 1 |
 | `n` | overlay, not typing, not gone, not sending | Answer `deny` with `--scope deny` | `n deny` | 1 |
-| `y` | overlay, no options, not typing, not gone, not sending | Answer `approve` with `--scope once` | `y approve once` | 1 |
+| `y` | overlay, no options, not typing, not gone, not sending, no confirm line | Answer `approve` with `--scope once`, and only while the last line of the question is in view | `y approve once` | 1 |
 | any printable character | overlay, typing | Append it to the typed line | `type answer` | 1 |
 | `Enter` | overlay, typing | Send the typed line with `--scope once`, unless it is blank after trimming | `Enter send` | 1 |
 | `Backspace` | overlay, typing | Delete the last character of the typed line | `Bksp delete` | 1 |
@@ -201,8 +202,8 @@ While the filter is open every printable key is text, so `[`, `]` and `?` filter
 |-----|---------|--------|--------------|------|
 | `Up` | help | Scroll the panel up one row | `↑↓ scroll` | 1 |
 | `Down` | help | Scroll the panel down one row | `↑↓ scroll` | 1 |
-| `PgUp` | help | Scroll the panel up its own height | `PgUp/PgDn page` | 1 |
-| `PgDn` | help | Scroll the panel down its own height | `PgUp/PgDn page` | 1 |
+| `PgUp` | help | Scroll the panel up one page | `PgUp/PgDn page` | 1 |
+| `PgDn` | help | Scroll the panel down one page | `PgUp/PgDn page` | 1 |
 | `?` | help | Close the panel | `Esc/? close` | 1 |
 | `Esc` | help | Close the panel | `Esc/? close` | 1 |
 | `Ctrl+C` | help | Close the panel | `Ctrl+C close` | 2 |
@@ -210,7 +211,7 @@ While the filter is open every printable key is text, so `[`, `]` and `?` filter
 | `Ctrl+Z` | help | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | help | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
 
-The panel is titled `Keys · <tab> tab` and lists the labels bound where it was opened, one group for that context and a group for each chat mode the tab draws. A row whose line is `help` is listed there and never drawn on a footer line.
+The panel draws no title and no box. It lists the labels bound where it was opened, opening on the group for that context, and names a group for each mode the tab can reach: `Typing a message` and `Choosing a bot` on the Chat tab, `Answering a prompt` on the Inbox tab and `Command menu` everywhere. A section name heads its keys in the panel's one bold, and a row whose line is `help` is listed there and never drawn on a footer line.
 
 ### The Too-Small Screen
 
@@ -222,7 +223,7 @@ The too-small screen draws no footer, so that label reaches the operator only th
 
 ### The Footer
 
-The footer is two lines of whole labels separated by ` · `. A label is drawn only when it fits the width, so a narrow terminal loses labels rather than cutting one in half. Labels are kept by priority rather than from the right: `Ctrl+D exit` first, then `? help`, then the other close and quit keys, then the rest. Each label joins the line only when the whole line still fits, so `Ctrl+D exit` survives a footer too narrow for the menu key and a label that does not fit is skipped rather than ending the line. The kept labels draw in the line's own order, so a narrow footer reads in the same order as a wide one.
+The footer is two lines of whole labels separated by ` · `. A label is drawn only when it fits the width, so a narrow terminal loses labels rather than cutting one in half. Labels are kept by priority rather than from the right: `Ctrl+D exit` first, then `? help`, then the other close and quit keys, then the rest. Each label joins the line only when the whole line still fits, so `Ctrl+D exit` survives a footer too narrow for the menu key and a label that does not fit is skipped rather than ending the line. The kept labels draw in the line's own order, so a narrow footer reads in the same order as a wide one. Both lines draw in the muted role, whole, so no label is brighter than the one beside it.
 
 | Tab and mode | Line 1 | Line 2 |
 |--------------|--------|--------|
@@ -260,58 +261,70 @@ The five verbs are listed when the opening tab names a bot: the selected row on 
 
 `Enter` runs a read command at once and draws a confirm line for the five verbs, so one stray `Enter` never acts on a bot. The confirm line reads `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and the command is sent only while that line is drawn whole.
 
-The panel is capped at 100 columns and fills the body's height. Its top border carries `<n> of <matches>` on the right while a row is armed, `<matches> matches` while none is, and `0 matches` when the filter matches nothing. Typing narrows the list, and the commands whose name or a detail word starts with the text rank above the ones that hold it inside a word. A filter that matches only inside a word arms no row, so `Enter` runs nothing until an arrow picks one. The selected entry carries the focus mark beside reverse video.
+The panel docks to the bottom of the main pane, and its title line carries `<n> of <matches>` at the right, the position of the selection in the list and the count of entries, which reads `0 of 0` when the filter matches nothing. Typing narrows the list, and the commands whose name or a detail word starts with the text rank above the ones that hold it inside a word. A filter that matches only inside a word arms no row, so `Enter` runs nothing until an arrow picks one. The selected entry carries the focus mark and the bold weight.
 
 ---
 
 ## 3. GLYPHS AND COLOUR
 
-A glyph is shorthand for a state and is never the only thing that says which state. Every row that carries a glyph also carries the state's own word, so a reader whose terminal renders the glyph as a box still reads the state.
+A glyph is shorthand for a state and is never the only thing that says which state. The heading over a group of rows names the group in words and counts it, a routine's own lines name what its last run did, so a reader whose terminal renders a glyph as a box still reads the state.
 
 ### The Row Markers
 
-| State | Unicode | `--ascii` | What the row also draws |
-|-------|---------|-----------|-------------------------|
-| `needs_you` | `!` | `!` | the word `needs_you` |
-| `working` | `·` | `*` | the word `working` and `now` in the time column |
-| `scheduled` | `○` | `o` | the word `scheduled` |
-| `done` | `✓` | `+` | the word `done` |
-| `stopped` | `–` | `-` | the word `stopped` |
-| `failed` | `✗` | `x` | the word `failed` |
-| `recurring` | `↻` | `r` | the word `recurring` and the schedule phrase in the time column |
-| a state the table does not name | `?` | `?` | the raw value |
+| State | Unicode | `--ascii` | What names the state beside it |
+|-------|---------|-----------|--------------------------------|
+| `needs_you` | `●` | `!` | the group's heading and its count, with the open item's question under the row |
+| `working` | `◑` | `*` | the heading and its count, with `now` in the time column |
+| `scheduled` | `◌` | `o` | the heading and its count |
+| `done` | `✓` | `+` | the heading and its count |
+| `stopped` | `⊘` | `-` | the heading and its count |
+| `failed` | `✗` | `x` | the heading and its count |
+| `recurring` | `↻` | `r` | the heading and its count, with the schedule phrase at the row's right end |
+| a state the table does not name | `?` | `?` | the raw value, on the bot page |
 
-Two characters are easy to get wrong. `–` is U+2013 EN DASH and not a hyphen, and `·` is U+00B7 MIDDLE DOT and not a period. The ASCII column's `-` is the hyphen-minus, which is the point of the fallback.
+Two characters are easy to get wrong. `⊘` is U+2298 CIRCLED DIVISION SLASH and not a dash, and `·` is U+00B7 MIDDLE DOT and not a period. The ASCII column's `-` is the hyphen-minus, which is the point of the fallback.
 
-The marker reads the row's own `state` and not its group's `id`, so a row whose `state` disagrees with the group it sits in draws the marker its `state` names. A row with an empty `state` draws `?` and the word `missing`, so an incomplete payload is a visible row rather than a skipped one.
+The marker reads the row's own `state` and not its group's `id`, so a row whose `state` disagrees with the group it sits in draws the marker its `state` names. A row with an empty `state` draws `?`, and the bot page beside it names the state `missing`, so an incomplete payload is a visible row rather than a skipped one.
 
-The inbox does not use these markers. An item's `state` is `open`, `answered` or `expired`, and only an open item carries the `!` gutter mark. An expired or answered row draws a blank gutter and its state word, dimmed, so it cannot be read as `stopped`.
+The inbox does not use the state markers. An item's `state` is `open`, `answered` or `expired`, and only an open item carries the `●` gutter mark. An expired or answered row draws a blank gutter and its question, dimmed under its own heading, so it cannot be read as a stopped run.
 
 ### The Other Glyphs
 
 | Glyph | Unicode | `--ascii` | Where it draws |
 |-------|---------|-----------|----------------|
-| Focus mark | `›` | `>` | The gutter of the selected row, the selected palette entry and the selected picker row |
-| Rule | `─` | `-` | The full-width line under the tab bar |
-| Detail rule | `│` | `|` | The column between the list and the detail column at 120 columns or wider |
+| Focus mark | `❯` | `>` | The gutter of the selected row, the selected menu entry, the selected picker row and the composer |
+| Rule | `─` | `-` | The rule under the top bar, the two rules around a framed composer and the rule over a docked panel |
+| Heavy rule | `━` | `=` | The stretch of the rule under the active tab |
+| Divider | `│` | a vertical bar | The column between the bots sidebar and the pane |
+| Bot mark | `▌` | a vertical bar | The first cell of the sidebar's lines for the bot the main pane shows |
+| Divider tee | `┬` | `+` | Where the divider meets the light rule |
+| Underline tee | `┯` | `+` | Where the divider meets the heavy stretch under the active tab |
+| Reply mark | `•` | `+` | The line that opens a bot's reply |
+| Nested mark | `⎿` | `\` | A command hung under the check it closes on the first-run page |
+| Separator | `·` | `-` | Between two parts of one line |
+| Arrow | `→` | `>` | The needs-you notice and the facts under a turn |
+| Arrows | `↑` `↓` | `^` `v` | The transcript window's markers and the composer's counts |
 | Clip ellipsis | `…` | `...` | The end of any line cut to its width |
 
-`--ascii` draws every cell as ASCII. The per-site choices above pick the glyphs they know, and a last pass over the frame replaces whatever is left, so no path that draws can leave a byte at or above 0x80 on the screen. The footer separator draws ` - `, the palette and overlay borders draw `+`, `-` and `|`, the overlay's cursor mark draws `>`, the `…` of `Type an answer…` draws `.`, the `↑n` and `↓n` border counts draw `^n` and `vn`, the `↑↓ move` footer label draws `^v move` and `←→ Home End move` draws `<> Home End move`. A symbol with no fallback of its own draws `?`, so a payload's own character cannot reach the screen either.
+`--ascii` draws every cell as ASCII. The per-site choices above pick the glyphs they know, and a last pass over the frame replaces whatever is left, so no path that draws can leave a byte at or above 0x80 on the screen. The footer separator draws ` - `, a box-drawing character with no stand-in of its own draws `+`, the `…` of `Type an answer…` draws `.`, the `↑n` and `↓n` counts draw `^n` and `vn`, the `↑↓ move` footer label draws `^v move` and `←→ Home End move` draws `<> Home End move`. A symbol with no fallback of its own draws `?`, so a payload's own character cannot reach the screen either.
 
 ### Colour Is Never the Meaning
 
-The System palette is the default and Mono is the one `--mono` selects. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and the `ui` verb passes `--mono` when `NO_COLOR` is set. The environment can only add mono, so a `--mono` on argv survives an empty `NO_COLOR`. In Mono all thirteen colours reset, so a Mono frame is the same frame with the same glyphs and the same labels. That is the test of whether colour was carrying meaning: if the Mono frame still reads, colour was decoration.
+The sheet names one colour per meaning and holds three values for it, and the tier is read once at start. `COLORTERM` naming `truecolor` or `24bit` takes the 24-bit values, a `TERM` that holds `256color` takes the indexed ones, and every other terminal takes the 16 words. One look is built from that tier and every component draws through it, so the frame holds the richest colour the terminal names and never a value it cannot show.
 
-| Element | System | Mono | What carries the meaning |
-|---------|--------|------|--------------------------|
-| A row's state | The marker's colour | Reset | The marker and the state word |
-| The focused row | Reverse video | Reverse video | The `›` mark in the gutter |
-| The active tab | Reverse video | Reverse video | The `[ ]` around the tab name |
-| The stale flag | Yellow | Reset | The words `stale 2m` |
-| The listener flag | Red | Reset | The words `listener down: telegram` |
-| A refusal | Red | Reset | The stderr line in the status row |
+| Meaning | 16 colours | 256 colours | 24-bit | What carries it with no colour |
+|---------|------------|-------------|--------|--------------------------------|
+| Muted text, a row's age, a heading, a rule | the dim weight | 244 | #808080 | The dim weight |
+| A run that waits on an answer | yellow, bold | 166 | #ea580c | The words `need you` and the `●` mark |
+| A run in progress | yellow | 136 | #be8104 | The word `working` and the `◑` mark |
+| A run that failed | red | 160 | #e40014 | The word `failed` and the `✗` mark |
+| A run that finished, a run that was stopped, a run on a schedule | the dim weight | 244 | #808080 | The heading's word and the mark |
+| Ordinary text | the terminal's own foreground | the same | the same | The text itself |
+| The operator's turn | the terminal's own foreground | the band and its text | the band and its text | The `❯` that opens the turn |
 
-Focus is the `›` mark plus reverse video and never reverse video alone, because a terminal that ignores the reverse attribute would otherwise show no focus at all.
+`--mono` drops every colour and every background, and keeps the weights, so the bold and the dim still say what the colour said. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and the `ui` verb passes `--mono` when `NO_COLOR` is set. The environment can only add mono, so a `--mono` on argv survives an empty `NO_COLOR`. A mono frame is the same frame with the same glyphs and the same labels, which is the test of whether colour was carrying meaning: if the mono frame still reads, colour was decoration.
+
+No cell is drawn in reverse video, so a terminal that ignores the attribute loses nothing. The active tab is a bold label under a heavy rule, the selection is a bold `❯` and a bold name, and a warning is its own words.
 
 Every runtime string passes through one sanitiser before it reaches a cell. Each control character and each bidirectional override becomes `?`, and ordinary Unicode is kept, so a payload cannot move the cursor or reorder a cell.
 
@@ -321,33 +334,35 @@ Every runtime string passes through one sanitiser before it reaches a cell. Each
 
 ### The Bands
 
-The frame splits into seven bands. The body takes the rows the other six leave, so a 24-row terminal gives the body 17 rows and a 40-row terminal gives it 33.
+The frame splits into five bands. The body takes the rows the other four leave, so a 24-row terminal gives the body 19 rows and a 40-row terminal gives it 35. A terminal at the floor keeps three body rows.
 
 | Band | Rows | What it draws |
 |------|------|---------------|
-| Header | 1 | The bot count and the index age on the left, the failed, stale or listener flag on the right |
-| Tab bar | 1 | Four segments, the active one bracketed and reversed |
-| Rule | 1 | A full-width line in the theme's rule glyph, dim |
-| Body | the rest | The active tab's pane, then the banner, then the overlay, then the palette, then the help panel |
-| Banner | 1 | The count of items waiting on an answer |
-| Status row | 1 | The exit hint, or the first line of the last failure or warning |
-| Footer | 2 | The two key lines |
+| Top bar | 1 | The brand, the four tabs and the bot count or the warning flag at the right |
+| Rule | 1 | The full-width line, heavy under the active tab |
+| Body | the rest | The tab's screen, the bots sidebar beside it and any open panel docked under it |
+| Status row | 1 | The exit hint, a failure, the flag the top bar could not hold, or the working text with the needs-you notice |
+| Footer | 2 | The two key lines, muted whole |
 
 Nothing is drawn until the first resize arrives, so the frame before the loop knows its size stays empty.
 
-### The Header
+### The Top Bar
 
-The left side reads `bots · <n> bots · index <age>`, with `1 bot` in the singular. The count is the number of `rows` whose `kind` is `bot`, never the length of `rows`, which also holds needs-you rows. The age comes from `updatedAt`, else `builtAt`, and reads `never` when both are absent and `?` when the timestamp does not parse.
+The bar tries four forms and keeps the first that fits: every tab as its digit and label with the brand first and the right-hand text at the edge, then that row without the right-hand text, then the active tab's label alone with every other tab a bare digit and the right-hand text back, then that row without the right-hand text. The brand and the labels give way last, so a middling row keeps every tab and the narrowest row keeps every digit. At 80 columns with four bots the bar draws the full form, at 46 the compact form and at 24 the compact bare form.
 
-The right side draws one flag or nothing. `status failed` draws in the error colour when the last status read failed, and the last good count and age stay on the left. Otherwise `stale <n>m` draws in the stale colour when `stale` is true and `updatedAt` parses, and the bare word `stale` draws when it is true and `updatedAt` is absent or does not parse.
+The full row reads ` bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat` on the left and `4 bots` one column in from the right edge, with one blank column at each edge. The active label draws bold, the digits and the inactive labels draw muted and the Inbox count `(N)` draws bold beside its label while items are open. A tab whose label is collapsed keeps its digit alone, and a collapsed Inbox digit takes the bold weight while items are open, because that digit is the only cell left to carry the count.
 
-The listener flag comes third. When the read succeeded and the index is not stale, `listener down: <channels>` draws in the error colour if any configured channel's listener is down, naming each down channel in alphabetical order. With every listener up the right side draws nothing. A stale index keeps its stale label ahead of the listener flag.
+The right-hand text is the warning when there is one, else the bot count. `status failed` draws when the last status read failed, `stale <n>m` draws when the index is stale and `listener down: <channels>` draws while any configured listener is down, naming each down channel in alphabetical order. A failure outranks a stale age, and a warning outranks the count because it says the count may be wrong. A warning the row cannot hold is handed to the status row rather than cut.
 
-The one age formatter for a stale flag lives in `header.rs`. The header draws it on the right, and a stale pane title calls the same function, so a pane failure never puts a flag in the header and the header never carries a pane's age.
+The count is the number of `rows` whose `kind` is `bot`, never the length of `rows`, which also holds needs-you rows. It reads `1 bot` in the singular.
+
+The one stale-age formatter lives in `text/age.rs`. The bar's flag draws it, and a stale caption calls the same function, so a pane failure never puts a flag in the bar and the bar never carries a pane's age.
 
 ### The Tab Bar
 
-Four segments read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat`. The active one is wrapped in `[ ]` and reversed, so the bar still reads with colour and reverse video both off.
+Four segments read `1 Activity`, `2 Inbox`, `3 Routines` and `4 Chat` in the top bar. The rule under it is a full-width line of `─` with the stretch under the active tab drawn in `━`. The stretch is laid out by the tab row itself, so the mark sits under the label the bar drew at every width, and it is the one mark of the active tab that survives a terminal with no colour.
+
+Where the bots sidebar's divider rises to the rule, the cell draws a tee: `┬` where the column beside it is light and `┯` where the active tab's own stretch covers it, so the two lines join in the weight of the cell between them.
 
 ### The Five Pane States
 
@@ -355,71 +370,109 @@ Each surface is one value: the rows, when they were last read successfully, the 
 
 | State | What is true | What the pane draws |
 |-------|--------------|---------------------|
-| `loading` | No rows yet and no failure | The title and one line naming the verb being read |
-| `error` | No rows and a failure | The title and the first stderr line in the body |
-| `empty` | A successful read with no rows | The title and the lines saying what would appear here |
-| `rows` | At least one row | The rows, the selection and the detail column at 120 columns or wider |
-| `stale` | A failure and the rows from the last good read | The `rows` drawing with `stale <n>m` in the title in place of its counts |
+| `loading` | No rows yet and no failure | `Loading <verb>…  bots <verb> --json`, the wait in the page's own weight and the command muted |
+| `error` | No rows and a failure | The first stderr line, then the note saying the last read failed |
+| `empty` | A successful read with no rows | The page's own name in bold and the sentence saying what would appear here |
+| `rows` | At least one row | The list with its caption, its headings and its rows, the bot page beside it from 100 columns and the docked detail from 28 body rows |
+| `stale` | A failure and the rows from the last good read | The `rows` drawing with `stale <n>m` in the caption's place, in the page's own weight |
 
-A failed read never blanks a pane that has rows, because a screen that empties itself on a transient failure tells the operator their bots vanished.
+A page names itself on its own first line, so no title stands above the list, and every page starts at the body's top left corner. A failed read never blanks a pane that has rows, because a screen that empties itself on a transient failure tells the operator their bots vanished.
 
 ### The Activity Pane
 
-The title reads `Activity · <n> groups · <n> rows`, counting only the groups that hold a row. Each group draws its `title` as a heading line, then one line per row: the focus mark, the state marker, the bot id padded to 17 columns, the state word padded to 12 and the time column. The time column reads `now` on a `working` row, the schedule phrase on a `recurring` row and the age of `at` everywhere else.
+The list opens on a caption of counts, each named only while it is above zero: `2 need you · 1 working · 1 failed`. A list whose counted states are all zero names its row count instead, so its first line never reads as an empty list, and a filter appends ` · filter <text>` to the caption. A stale list keeps its rows and dates them, drawing `stale <n>m` in the caption's place in the page's own weight.
 
-The sample payload holds seven groups and ten rows: two in `needs_you`, one in `working`, two in `scheduled`, one in `done`, one in `stopped`, one in `failed` and two in `recurring`. The pane title for that payload reads `Activity · 7 groups · 10 rows`.
+Each group draws its `title` as a muted heading with the count of its rows, then one line per row: the focus mark, the state marker, the bot id and the age at the row's right end, with at least one blank between the name and the age. The time column reads `now` on a `working` row, the schedule phrase on a `recurring` row and the age of `at` everywhere else. A `needs_you` row draws the first open item's question under its name in the muted ink, indented four columns, and the question never carries the selection's weight.
 
-The detail column draws `bot`, `identity`, `state`, `at`, `actor` and `runId`, with `-` where a value is absent. In the empty state it draws `No row selected.` and in the rows state with nothing selected it draws nothing.
+Blank rows stand between the blocks as far as they fit, from the top, with one kept under the list. A list that does not fit with all of its blank rows draws none of them, because a row of content is worth more than the air between two blocks. The selection is a bold focus mark and a bold name, with no reverse video, and the pane scrolls as little as keeps the selected row whole, the top winning a tie.
+
+The sample payload holds seven groups and ten rows. At 80 by 24 its caption reads `2 need you · 1 working · 1 failed`.
+
+The detail beside the list is the selected row's bot page, as text with no border: the bot's initial, the bot id and what the bot does now on the first line, then the ask it waits on, then the facts of the row, then `Activity` and `Upcoming` sections each headed with the count of its rows. In the empty state it draws `No row selected.` and in the rows state with nothing selected it draws nothing.
 
 ### The Inbox Pane
 
-The title reads `Inbox · <n> open · <n> expired`. A row draws the focus mark, the `!` gutter mark on an open item, the bot id padded to 17 columns, the state word padded to 9, the time padded to 9 and the question. An open row's time is the age of `at` and an expired row's is the age of `expiresAt`, so an expired row says how long ago it closed. An expired or answered row is dimmed and its gutter is blank.
+The list opens on a caption of counts, each named only while it is above zero: `2 need you · 1 expired`. The groups follow in four fixed blocks, `Permission needed`, `Waiting for you`, `Expired` and `Closed`, and both open blocks share one block so no blank row stands between a permission and the questions that wait beside it. Each group draws its heading with the count of its items, then two lines per item: the focus mark, the `●` mark on an open item, the question and the age at the row's right end, then the bot id indented four columns under the question.
 
-When any item is expired the pane draws a blank line and `Expired items stay listed and cannot be answered.` under the list. An answered row draws its outcome word, `approved`, `denied` or `answered`, until the next successful inbox read, and it is not counted as open, so the banner count drops at once.
+An item's time is the age of `at`, and an answered item draws its outcome word in the age's place, `approved`, `denied` or `answered`, until the next successful inbox read, so the operator sees the key took effect. An expired or answered row is dimmed and its gutter is blank.
 
-The detail column draws `id`, `botId`, `kind`, `state`, `at`, `expiresAt` and `options`, with `none` for an empty option list and `decision` for an absent `kind`. A `grant` line draws under the options when the item carries one, and a closing hint says what `Enter` does.
+When any item is expired the pane ends with a blank row and `Expired items stay listed and cannot be answered.` under the groups.
+
+The detail beside the list is the selected item's bot page: the bot's initial and id with the words that name the wait on the first line, then the question with each option numbered under it, then the facts the item carries, then `Enter answers it.` while the item still takes an answer. The facts read `asked <age>` with its date, `expires in <n>` while the item is open and `expired <n> ago` after it, then a `kind` that says more than the first line does and the grant's kind with the phrase its rung names.
 
 ### The Routines Pane
 
-The title reads `Routines · <n> routines`. Each routine takes four display lines: the focus mark and the bot id, then `starts  <start> · does <does>` with ` · until "<until>"` appended when the routine has one, then `state   <switch> · streak <n> · next <instant> · last <outcome>`, then a blank line. The start reads the first start's `summary`, else its `expression`, else its `kind`. The `next` part reads the instant `nextFireAt` names and `-` when it is null, and the `last` part reads the outcome of `lastRun` and `-` when there is none.
+The list opens on a caption of the routine count, `2 routines`, and a filter or a stale read takes its place the way it does on the other lists. Each routine takes three display lines, or four when it names a next fire: the focus mark, the state marker of its last run and the bot id with its start phrase at the right end, then what it does with ` · until "<until>"` appended when it has one, then `next <wait> · <date>` or `due <age>`, then its switch with ` · last run <outcome>` or ` · last <n> runs failed` while its failure streak is two or more and ` · <n> slot missed` while a slot was missed. The start reads the first start's `summary`, else its `expression`, else its `kind`, and a routine with no start draws no start phrase rather than a dash.
 
-The detail column draws `botId`, `what`, `starts`, `does`, `until`, `untilMetAt`, `streak`, `nextFire`, `lastRun`, `lastFire`, `missed` and `switch`. `nextFire` reads its instant or `-`, `lastRun` reads its run id and outcome or `-`, `lastFire` reads its scheduled instant and lateness class or `-`, and `missed` reads its count or `-`.
+Blank rows stand between the routines as far as they fit, and no heading opens a group, because a routines payload holds none.
+
+The detail beside the list is the selected routine's bot page: the bot's initial and id with the start phrase on the first line, then `what` as prose, then `last run <outcome> <age>` with its date, `last fire <date> <lateness>` and `until met <age>` with its date, each only while the payload carries it.
+
+### The Bots Sidebar
+
+From 132 columns, and only once a status read names a bot to draw, the body keeps a column of bots at its left edge: columns 0 to 28, a divider in column 30 and the pane from column 32. The divider breaks the rule above the body with a tee and runs down every row of the body, so the column and the pane read as two parts of one screen.
+
+The column opens on `Bots <n>` in the muted ink, a blank row and then every bot in payload order. A bot takes two lines and a blank: the mark, its initial on the tile or in brackets where the tier holds no band and its name, with the age of what the newest line says at the right end while that line speaks about now, then the same mark and the state marker with the words of the line. The mark is `▌` beside the bot the main pane draws, which is the bot of the selected row or the bot whose conversation the chat shows, and a blank for every other bot. A column with less room per bot draws one line per bot, and one too short even for that drops the tile and ends on a last line reading `<n> more`.
+
+The column takes no key. Every key that acts on a row acts on the pane beside it, and the sidebar only says which bot that is.
 
 ### The Chat Pane
 
-The title reads `Chat · <bot> · <n> messages`, with ` · sending… <t>` while a send is out, where `<t>` is the elapsed time, and ` · stale <n>m` when the last read failed. It reads `Chat · choose a bot` in picking mode, `Chat` with no bot chosen and `Chat · <bot>` while the first read is loading or has failed.
+The chat draws one column at every width and no detail column beside it. Its first line names the conversation, `<bot> · <n> messages`, with ` · working` while a send is out and ` · stale <n>m` when the last read failed. In picking mode it reads `choose a bot`, and while the first read is loading or has failed it names the bot alone. A body shorter than the composer's frame drops that line and the blank row under it, so no row is spent on a name the tab already carries.
 
 The body draws one of five things. A loading line reads `  Loading…  bots chat <bot> --transcript --json`. A failed read draws its first stderr line and `  No messages yet. The last read failed.` An empty conversation draws `  No messages yet.` and one line saying how to send one. A conversation with messages draws the transcript window and then the composer. With no bot chosen it draws `  No bots installed.` or `  No bot chosen. Press b to choose one.`
 
-A human message draws `  <by> → <botId> · <HH:MM>`, with ` · no reply yet` appended when no bot message follows it and no send is out. A bot message draws its marker and `<botId> · <HH:MM>`, where the marker is `!` for a text starting `needs you: `, `✗` for one starting `failed: ` and `✓` otherwise. A role the build does not know draws `? <raw role> · <botId> · <HH:MM>`. A window that sits above the bottom draws `  ↑ <n> earlier messages · PgUp` first, and a scrolled-up window draws `  ↓ <n> newer messages · PgDn` last, shortened to `  ↓ <n> newer · PgDn` and then to `  ↓ <n>` when the width does not hold the full form. A stale transcript draws `  Messages from the last successful read stay on screen.`
+A turn is its text and one muted facts line under it. The operator's turn opens `❯` on a band behind the whole turn, and the band draws only where the look keeps a background, so at 16 colours, under mono and in ASCII the mark alone names the turn. A reply opens `•`, or `●` for a text beginning `needs you: `, `✗` for one beginning `failed: ` and `?` for a role the build does not know.
+
+A facts line gives who wrote the turn, where it went and how long ago, and it never names a clock time or a date: `  <by> → <bot> · <age>` for the operator, with ` · no reply yet` while nothing answers it and no send is out, `  <bot> · <age>` for a reply and `  <raw role> · <bot> · <age>` for a role the build does not know. A human facts line too wide for the pane drops its age before its names.
+
+A window that sits above the bottom draws `  ↑ <n> earlier messages · PgUp` first, and a window with messages under it draws `  ↓ <n> newer messages · PgDn` last, shortened to `  ↓ <n> newer · PgDn` and then to `  ↓ <n>` when the width does not hold the full form. A stale transcript draws `  Messages from the last successful read stay on screen.`
 
 While a send is out the transcript ends with a blank row and the working line, which reads `<marker> <bot> · working… <t>`, where the bot is the one the newest human message names and `<t>` is the elapsed time.
 
-The composer draws one of two shapes. In a body of six rows or more with a bot chosen and a read that has landed, it sits between two rules: the top one reads `── <bot> ───` and ends ` ↑<n> ─` when the draft holds more rows than it draws, and the bottom one is a plain full-width line. The draft row starts `> `, an empty draft while typing shows the dim hint `Enter sends`, and the draft wraps to at most five rows. A smaller body, a picking mode and a loading or failed read keep the bare composer, which reads `[<bot>] > (Enter to type)` in main mode and `[<bot>] > <draft>` in typing mode. A draft that fits one row keeps its tail so the newest typed character stays on screen, and a draft of more rows draws the caret's row with `+<n>` at the right counting the rows it does not draw.
+Beside the bots sidebar, from 28 body rows, the open ask of the chat's bot stands on the row above the composer's rule: `● <bot> asks: <question> · <key> → inbox`, with the question in the row's own ink and the key muted.
 
-The picker draws one bot per row, each followed by the named conversations of the bot whose list read landed, indented two columns under it. The selected row carries `›` and reverse video, and a body of three list rows or more ends the list with a blank line and `  The bot you pick is the default bot of its own conversation.`
+The composer draws one of two shapes. From 8 body rows with a bot chosen, no picking mode and a read that has landed, it sits between two muted rules. The top rule names the bot at its right end, and either rule counts the draft rows the composer does not draw, `↑<n>` above the drawn rows and `↓<n>` below them. The draft's first row opens on the bold `❯` while a key is in it, each row after it starts two columns in, and the draft draws at most five rows with the caret's row kept in view. An empty draft says `Enter sends` while typing and `Enter to type` at rest, with the prompt bold while a key is in it. A shorter body, a picking mode and a loading or failed read keep the bare composer, one row of `❯ <draft row>` with no rule and no bot name.
 
-The detail column draws `conversation` and `default bot`, then `messages`, then one of three tails. While a send is out it draws `sending` and `file`. When the newest message is human it draws `unanswered` and `file`. Otherwise it draws `last reply` with `run`, `item` and `answer in  Inbox, Alt+2` when the reply parked, `reason` when it failed, `redacted` when it holds a redacted token and `file` when it holds none of those.
-
-### The Banner
-
-The banner draws `! <n> pending approval · Alt+2 → inbox`, with `approvals` in the plural. It draws only when the inbox read has landed, the count of open unanswered items is above zero and no palette and no overlay is open. The tab key it names is read from the key table rather than typed twice.
+The picker draws one row per bot with the named conversations indented two columns under their bot. The highlighted row carries `❯` and the bold weight and no reverse video, and a body of three list rows or more ends the list with a blank row and `  The bot you pick is the default bot of its own conversation.`
 
 ### The Status Row
 
-The status row draws one of four things. An exit hint outranks the rest: the first `Ctrl+C` or `Ctrl+D` press draws `Second <key> quits`, or `Second <key> quits and drops the unsent draft to <bot>` while a chat draft is unsent, shortened to `<key> again drops draft` when the row is too narrow, and the hint clears after two ticks. At rest it reads `<n> working · read <age> ago`, counting the `working` rows of the last good Activity read, and it draws nothing until that read lands. A failure or warning draws its first line in the error colour, with every control character replaced by `?`. A send that removed hidden characters from the draft draws `Removed <n> hidden characters before sending.` in the text colour, with `character` in the singular, because that line is a notice and not a failure. Only the first line is kept, so a stack trace cannot push the footer off the screen.
+The row keeps one blank column at each end and draws one of four things, in this order: an exit hint, a failure, the flag the top bar could not hold, or the working text beside the needs-you notice.
+
+An exit hint outranks the rest: the first `Ctrl+C` or `Ctrl+D` press draws `Second <key> quits`, or `Second <key> quits and drops the unsent draft to <bot>` while a chat draft is unsent, shortened to `<key> again drops draft` when the row is too narrow, and the hint clears after two ticks.
+
+A failure draws its first line behind the `✗` mark in the error colour, with every control character replaced by `?`. Only the first line is kept, so a stack trace cannot push the footer off the screen. A send that removed hidden characters from the draft is a notice and not a failure, so it draws plain in the text colour: `Removed <n> hidden characters before sending.`, with `character` in the singular.
+
+The flag the top bar could not hold draws alone, by the bar's own rule: a failed read or a listener that is down draws in the error colour and a stale age draws in the stale colour.
+
+At rest the row reads `<n> working · read <age> ago` while the last good Activity read is younger than 30 seconds and holds a working row. A fresh read with nothing working, and any read past 30 seconds, gives way to `Activity read <age> ago`, because a count from a poll two minutes ago describes the last read and not the screen. The row draws nothing until an activity read lands.
+
+The needs-you notice stands at the row's right end, its last character in the column before the right margin, and its longest form reads `● <n> need you · <key> → inbox`. One item reads `1 needs you`. The row drops a whole part at a time rather than cutting one, so it reads `● 2 need you · Alt+2` and then `● 2 need you` before it draws nothing. The count gives way to the notice, because the notice names an item waiting on the reader while the count only says what the last poll saw. The key it names is read from the key table rather than typed twice.
+
+The notice is hidden where it would repeat what the screen already says: on the Inbox tab, while any panel is open, before an inbox read lands, when nothing is open and wherever the bots sidebar is drawn, because the column of bots and the Inbox tab's own count already name what waits.
 
 ### The Overlay
 
-The panel is titled ` Approval ` on an item with no options and ` Question ` on one with options, so a choice item is not read as a yes or no decision. It is capped at 100 columns and 17 rows and centred in the body, and it clears the body outside itself so no pane row shows under it. Its lines are the head, the question, the options, the grant when the item carries one and the answer line while typing. The head reads `<bot> · <state> · <age>`, where the age is taken from `expiresAt` on an expired item and from `at` otherwise. The rows are numbered from 1 and every one is drawn, so a row past the ninth is reached with the cursor. Text wraps at word breaks to the panel width and nothing is cut. `PgUp` and `PgDn` move the view by its own height, and the borders count the hidden lines as `↑n` and `↓n`. A gone item draws its options on one `options` line, or `options  none` when it has none.
+The panel docks to the bottom of the main pane, under one bold rule and with no box around it, one column in from each side. Its first line names what the item wants: `Permission needed` on an item with no options and `Question` on one with options, so a choice item is not read as a yes or no decision, with `<bot> · <age>` beside it, the age taken from `expiresAt` on an expired item and from `at` otherwise and the state word added while the item is not open. Its lines are that title, the question, the options, the grant when the item carries one and the answer line while typing, each block after one blank row.
 
-The last inner row is the status line, and it reads one of five things: `ready`, `typing · single-key shortcuts paused`, `sending…  keys locked`, the refusal's first stderr line or `This item is no longer open. Esc closes.` A sending overlay dims every cell inside the panel and leaves only the close key live. A refusal draws its line in the error colour and leaves the answer keys live with the typed line kept.
+A main pane under six rows draws no rule row and no blank row, so the words keep every row a short screen has, and a pane of twenty rows or more leaves one blank row under the content. The panel never takes more than the pane, and content that does not fit pages through its own view, whose marker row reads `↑<n>` or `↓<n>` and stands where the reading goes on.
+
+The rows are numbered from 1 and every one is drawn, so a row past the ninth is reached with the cursor. Text wraps at word breaks to the panel width and nothing is cut, and the panel drops its title line before its words when the pane cannot hold both. A gone item lists the replies it offered on one quiet line without digits, so no key reads a reply in the list, or `none` when it offered none.
+
+The last inner row is the status line. It reads `waiting for Enter · nothing is written yet` while a grant's confirm line is open, `read the ask first` while the view does not show the last line of the question, `typing · single-key shortcuts paused`, `sending…  keys locked`, the refusal's first stderr line or `This item is no longer open. Esc closes.` A sending overlay dims every cell inside the panel and leaves only the close key live. A refusal draws its line in the error colour and leaves the answer keys live with the typed line kept.
+
+The `y` key approves a decision only while the last line of the question is in view, so an approval is never given to an ask the operator could not see. A digit or `Enter` on a row out of view moves the cursor there and sends nothing.
 
 The overlay's five states are `idle`, `typing`, `sending`, `refused` and `gone`. An item that is no longer open opens straight into `gone`, and a refresh that closes the item under an open overlay moves it to `gone` too.
 
 ### The Palette Panel
 
-The panel is titled ` Commands `, capped at 100 columns and filling the body's height. Its top border carries `<n> of <matches>` on the right while a row is armed, `<matches> matches` while none is, and `0 matches` when the filter matches nothing. It draws a `/<filter>` line, a blank line and then the entries that fit, each as its name padded to nine columns and the line beside it, with the selected one carrying the focus mark and reverse video. A filter that matches nothing draws `Nothing matches <filter>.` under the blank line, so an empty panel never reads as a slow one. A command that acts on a bot draws its confirm line under the entries, and a line the panel cannot hold whole takes the whole view instead.
+The panel docks to the bottom of the main pane under the same bold rule and with no box. It is as tall as its own content: a title line reading `Commands` on the left and the position of the selection on the right, a blank row, a `/<filter>` line, a blank row, the entries the pane can hold and the confirm line under them. The confirm line takes its rows before the entries do, because a line the operator cannot read whole must not send. An entry is its name padded to nine columns and the detail beside it, muted, with the selected one carrying the focus mark and the bold weight.
+
+The title's right side reads `<n> of <matches>`, the position of the selection and the count of entries, which reads `0 of 0` when the filter matches nothing. A filter that matches nothing draws `Nothing matches <filter>.` under the blank row, so an empty panel never reads as a slow one. A menu whose entries do not fit pages through its own window, which moves only as far as keeps the selection in view.
+
+The key help panel docks the same way, as tall as its own key list, and draws over the menu, so the keys it lists never sit under another panel.
 
 ### The Too-Small Screen
 
@@ -438,58 +491,62 @@ Each payload's envelope key, `rows`, `groups`, `items` or `routines`, is require
 | Field | Type | What the screen does with it |
 |-------|------|------------------------------|
 | `version` | integer | Checked on read. An absent key reads as `1` |
-| `builtAt` | string or null | The header's index age, only when `updatedAt` is absent |
-| `updatedAt` | string or null | The header's index age and the age in the stale flag |
+| `builtAt` | string or null | The first-run page's index check, which reads `built` when the key is present and `not built yet` when it is not |
+| `updatedAt` | string or null | The age in the stale flag |
 | `stale` | boolean | Draws the stale flag when true |
-| `rows` | array | The header's bot count and the needs-you rows the banner reads |
+| `rows` | array | The top bar's bot count and the bots sidebar's column |
 | `rows[].kind` | string | A row counts as a bot only when this is `bot` |
 | `rows[].identity` | string | Read and not drawn |
-| `rows[].botId` | string | Read and not drawn |
-| `rows[].state` | string | Read and not drawn |
+| `rows[].botId` | string | The sidebar's name for the bot |
+| `rows[].state` | string | The sidebar's second line, drawn when it says something the last run does not |
 | `rows[].path` | string or null | Read and not drawn |
 | `rows[].itemId` | string or null | Read and not drawn |
-| `listeners` | array | The header's listener flag, one entry per configured channel |
+| `rows[].lastRun` | object or absent | The sidebar's run line: `Run failed <age>`, `Run ended <age>` or `No run yet` |
+| `rows[].lastRun.dispatchedAt` | string or null | The age the run line names, `?` when it is absent or does not parse |
+| `rows[].lastRun.exitClass` | string or null | Whether the run counts as failed: `author`, `environment`, `hub` and `budget` always do |
+| `rows[].lastRun.exitReason` | string or null | Read with `exitClass` on the `operator` class, where `awaiting-decision` is a park and every other reason a failure |
+| `listeners` | array | The top bar's listener flag, one entry per configured channel |
 | `listeners[].channel` | string | A channel the flag names when its `state` is `down` |
 | `listeners[].state` | string | A listener is flagged only when this is `down` |
 | `listeners[].identity` | string | Read and not drawn |
 | `listeners[].since` | string or null | Read and not drawn |
 
-Every other key in the payload is ignored, `indexPath`, `staleIdentities`, `duplicateRoots`, `notes`, the launchd block and the last-run block included.
+Every other key in the payload is ignored, `indexPath`, `staleIdentities`, `duplicateRoots`, `notes` and the launchd block included.
 
 ### `bots activity --json`
 
 | Field | Type | What the screen does with it |
 |-------|------|------------------------------|
 | `version` | integer | Checked on read |
-| `groups` | array | The pane title's group count, in payload order |
+| `groups` | array | The groups the list draws, in payload order |
 | `groups[].id` | string | Read and not drawn |
-| `groups[].title` | string | The group's heading line |
-| `groups[].rows` | array | The pane title's row count and the rows themselves |
-| `rows[].botId` | string | The row's first column padded to 17 and the detail's `bot` |
-| `rows[].identity` | string | The detail's `identity` |
-| `rows[].state` | string | The row's marker, its state word and the detail's `state` |
-| `rows[].at` | string | The row's time column and the detail's `at` |
-| `rows[].actor` | string or null | The detail's `actor`, `-` when null |
-| `rows[].runId` | string or null | The detail's `runId`, `-` when null |
+| `groups[].title` | string | The group's heading, with the count of its rows |
+| `groups[].rows` | array | The rows the group draws |
+| `rows[].botId` | string | The name on the row and the first line of its bot page |
+| `rows[].identity` | string | Read and not drawn |
+| `rows[].state` | string | The row's marker and the state word on its bot page |
+| `rows[].at` | string | The row's time column and the age on its bot page |
+| `rows[].actor` | string or null | The `by <actor>` line on its bot page, absent when null |
+| `rows[].runId` | string or null | Read and not drawn |
 | `rows[].schedule` | string or null | The time column on a `recurring` row, the age of `at` when null |
 
-A group with no rows is left out of the title's count and out of the list. A group whose `id` the screen does not know is drawn in payload order under its own `title`.
+A group with no rows is left out of the list. A group whose `id` the screen does not know is drawn in payload order under its own `title`.
 
 ### `bots inbox --json`
 
 | Field | Type | What the screen does with it |
 |-------|------|------------------------------|
 | `version` | integer | Checked on read |
-| `items` | array | The pane title's counts, the rows and the banner |
+| `items` | array | The caption's counts, the grouped rows and the bot page |
 | `items[].id` | string | The selection key, the overlay's captured id and the answer's target |
-| `items[].botId` | string | The row's first column, the detail's `botId` and the overlay's head |
-| `items[].kind` | string or null | The detail's `kind`, `decision` when null |
-| `items[].question` | string | The row's last column and the overlay's question line |
-| `items[].state` | string | The gutter mark, the state word and the title's counts |
-| `items[].at` | string | The time column on an open row, the detail's `at` and the overlay's age |
-| `items[].options` | array or null | The detail's `options` and the choice overlay's numbered rows. A null reads as empty |
-| `items[].expiresAt` | string | The time column on an expired row and the detail's `expiresAt` |
-| `items[].grants` | object or absent | The overlay's `grant` line and the detail's `grant` line, drawn only when present |
+| `items[].botId` | string | The second line of the row, the bot page's first line and the overlay's head |
+| `items[].kind` | string or null | The words the bot page and the overlay open on, `decision` when null |
+| `items[].question` | string | The row's own text, the bot page's ask and the overlay's question line |
+| `items[].state` | string | The gutter mark, the group the item is filed under and the caption's counts |
+| `items[].at` | string | The row's age, the `asked` fact on its bot page and the overlay's age |
+| `items[].options` | array or null | The numbered options on its bot page and the choice overlay's rows. A null reads as empty |
+| `items[].expiresAt` | string | The `expires` or `expired` fact on its bot page and the overlay's age on an expired item |
+| `items[].grants` | object or absent | The bot page's grant line and the overlay's `grant` line, drawn only when present |
 | `items[].grants.kind` | string | The grant line's kind |
 | `items[].grants.rung` | string | The grant line's rung |
 
@@ -500,29 +557,29 @@ A group with no rows is left out of the title's count and out of the list. A gro
 | Field | Type | What the screen does with it |
 |-------|------|------------------------------|
 | `version` | integer | Checked on read |
-| `routines` | array | The pane title's count and the rows |
-| `routines[].botId` | string | The selection key, the row's first line and the detail's `botId` |
-| `routines[].what` | string | The detail's `what` |
-| `routines[].starts` | array | The row's start phrase and the detail's `starts` |
+| `routines` | array | The caption's count and the rows |
+| `routines[].botId` | string | The selection key, the row's name and the bot page's first line |
+| `routines[].what` | string | The prose on its bot page and its dock |
+| `routines[].starts` | array | The row's start phrase at its right end and the bot page's first line |
 | `starts[].summary` | string or null | The start phrase, ahead of `expression` and `kind` |
 | `starts[].expression` | string or null | The start phrase when `summary` is absent |
 | `starts[].kind` | string | The start phrase when both are absent |
 | `starts[].name` | string or null | Read and not drawn |
-| `routines[].does` | string | The row's `does` and the detail's `does` |
-| `routines[].until` | string or null | The row's quoted `until` and the detail's `until`, `-` when null |
-| `routines[].untilMetAt` | string or null | The detail's `untilMetAt`, `-` when null |
-| `routines[].failureStreak` | integer | The row's `streak` and the detail's `streak` |
-| `routines[].nextFireAt` | string or null | The row's `next` part and the detail's `nextFire`, `-` when null |
-| `routines[].lastRun` | object or null | The row's `last` part, its `outcome`, and the detail's `lastRun`, `-` when null |
-| `routines[].lastFire` | object or null | The detail's `lastFire`, `-` when null |
-| `routines[].missed` | object or null | The detail's `missed`, `-` when null |
-| `routines[].switch` | string | The row's `state` and the detail's `switch` |
+| `routines[].does` | string | The row's own line, and the same words on its bot page |
+| `routines[].until` | string or null | The row's quoted `until` |
+| `routines[].untilMetAt` | string or null | The `until met` fact on its bot page |
+| `routines[].failureStreak` | integer | The `last <n> runs failed` words on the row's switch line |
+| `routines[].nextFireAt` | string or null | The row's `next` or `due` line and the next line in its dock |
+| `routines[].lastRun` | object or null | The row's `last run` words and the outcome and age on its bot page and dock |
+| `routines[].lastFire` | object or null | The `last fire` fact on its bot page, with its lateness class |
+| `routines[].missed` | object or null | The `<n> slot missed` words on the row's switch line |
+| `routines[].switch` | string | The routine's switch, which heads its own line |
 
 ### The Version Rule
 
 The binary's contract major is one constant, and `bots-ui --version` prints `bots-ui <crate version> contract 1`. The `ui` verb compares that number with its own copy before it hands over the terminal, so a screen built against another contract never starts.
 
-Every payload carries `version`, an integer contract major. A payload whose `version` is above the one the screen reads is a failed read, and the status row line reads `bots-ui: <verb> --json speaks version <n>, the screen reads version 1`. The rows from the last good read stay on screen and the pane title carries `stale <n>m`, so a newer runtime is visible rather than silently misread.
+Every payload carries `version`, an integer contract major. A payload whose `version` is above the one the screen reads is a failed read, and the status row line reads `bots-ui: <verb> --json speaks version <n>, the screen reads version 1`. The rows from the last good read stay on screen and the pane's first line carries `stale <n>m`, so a newer runtime is visible rather than silently misread.
 
 A `version` at or below the one the screen reads is accepted. An absent `version` reads as `1`, which is what a `status` payload without the key gets.
 
@@ -573,7 +630,7 @@ A read that exits 0 and writes stderr still returns its payload, with the first 
 
 ### The Tick and the Poll
 
-The input thread sends a `Tick` each second, and the reducer's own cadence issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. A key, a paste, a landed answer, a verb or a chat send, a failed read and a read whose rows changed all bring the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. The tick is once a second rather than once every 5 seconds so the header's index age moves in whole seconds.
+The input thread sends a `Tick` each second, and the reducer's own cadence issues the reads every 5 seconds while something changes and every 10 seconds once a poll found nothing new. The first tick is due, so the first refresh fires as soon as the screen opens. A tab switch refreshes too. A key, a paste, a landed answer, a verb or a chat send, a failed read and a read whose rows changed all bring the 5-second poll back, and a key pulls the next poll to at most 5 seconds away. The tick is once a second rather than once every 5 seconds so the status row's read age moves in whole seconds.
 
 The first poll asks for the status payload alone, because a status read is the only one that names the screen's own identity and every other read would draw another checkout's rows until one lands. Every later refresh reads the inbox, the active tab's surface and then the status payload. The chat surface is read only when a bot is chosen.
 
@@ -621,17 +678,21 @@ The screen draws in a terminal of at least 24 columns and 8 rows. Below either b
 
 | Size | What draws |
 |------|------------|
-| 24 columns by 8 rows | The seven bands, with a one-row body |
-| 119 columns | The list only, with no detail column |
-| 120 columns or wider | The list and a 47-column detail column beside a `│` rule |
+| 24 columns by 8 rows | The five bands, with a three-row body |
+| 24 to 99 columns, 28 body rows or more | The list with four lines of the selected row docked under a rule |
+| 24 to 99 columns, under 28 body rows | The list alone |
+| 100 columns or wider | The list and the selected row's bot page beside it as text, with no rule between |
+| 132 columns or wider, with a bot installed | The bots sidebar at the body's left edge, the divider in column 30 and the pane from column 32 |
 | Below 24 columns or below 8 rows | The one too-small line |
 
-The detail column takes 48 columns from the body, one for the rule and 47 for the text, so a body narrower than 120 columns draws the list across its whole width. The overlay and the palette panels clip to the body when it is shorter than they are, and the overlay's view scrolls inside the panel rather than dropping a line.
+The body is the terminal's rows less the five chrome rows, so the floor keeps three rows to draw in. A phone at 46 by 36 keeps 31 body rows, docks the selected row's detail in the bottom six and holds the selected row's facts, an approval or the composer in the bottom sixteen its keyboard leaves visible. A landscape phone at 92 by 12 keeps seven body rows, so it docks nothing, draws the composer in one bare row and draws every key line without cutting a label.
+
+The dock takes the pane's bottom six rows, one rule, four lines of detail and one blank, and the list keeps the rows above them. The list beside the sidebar keeps 48 columns however wide the terminal grows. The panels never take more rows than the main pane, and the overlay's view scrolls inside the panel rather than dropping a line.
 
 ---
 
 ## 8. RELATED RESOURCES
 
-- [Bot Status and Inbox](./status-and-inbox.md) - The `bots status` and `bots inbox` verbs the header, the inbox pane and the banner read.
+- [Bot Status and Inbox](./status-and-inbox.md) - The `bots status` and `bots inbox` verbs the top bar, the inbox pane and the status row's notice read.
 - [Bots Run Mode](../../skilled-bot-execution/SKILL.md) - The run mode that answers an inbox item when the screen is not open.
 - [Bots Status Mode](../SKILL.md) - The mode this reference belongs to, with its read-only boundary.

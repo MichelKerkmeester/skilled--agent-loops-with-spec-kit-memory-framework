@@ -38,6 +38,19 @@ tests/chat.rs
 
 `flow.rs` keeps its own private helpers: `chat_state` starts from `base` with the transcript landed, `app_on_chat` builds an `App` on the chat tab at `80x24`, `sent` runs the real `chat_send` against one fixture scenario and reduces its outcome, `assert_labels_drawn` checks every bound row of `keys::CHAT_ROWS` against the two footer lines, `wait_for_line` polls the fixture log and `kill_group_of` kills the process group a sleeping send leads.
 
+The composer is two muted rules with the bot named in the top one and one row for the mark and the draft, and a body under eight rows keeps that row with no rules.
+
+The six look tests in the crate root, one line each:
+
+| Test | What it proves |
+|---|---|
+| `vr_09_operator_turn_is_a_band_behind_its_text` | The operator's turn sits on a band behind its whole text and one cell past it at truecolor and 256 colours, and no cell of a mono turn carries a background. |
+| `vr_09_reply_metadata_is_one_muted_line_after_the_text` | A reply's facts line holds the bot, the separator and an age in the muted ink, with no clock time and no month. |
+| `vr_09_composer_mark_turns_bold_while_typing` | The composer's mark takes the typing weight while a draft is written and the resting weight when it is not, and both rules keep one weight. |
+| `vr_09_composer_is_one_bare_row_under_eight_body_rows` | A body of seven rows gives the composer one bare row, and a body of eight gives it the two rules as well. |
+| `vr_09_folded_ask_draws_from_28_body_rows` | The folded ask stands above the composer's top rule beside the sidebar from 28 body rows, and a narrower body hands the same sentence to the status row. |
+| `vr_09_transcript_starts_at_the_top_on_a_desktop` | A desktop transcript that fits reads from the top, two rows under the caption, while a narrow or short body keeps its newest turn above the composer and a filled desktop window keeps that same bottom edge. |
+
 ---
 
 ## 3. INPUTS
@@ -48,8 +61,8 @@ tests/chat.rs
 
 | Fixture | Read by | What it holds |
 |---|---|---|
-| `../fixtures/payloads/status.json` | `status_fixture()` | The status payload `base` lands, so the header draws an index age. |
-| `../fixtures/payloads/inbox.json` | `inbox_items()` | The inbox payload `base` lands, so the tab bar draws its count. |
+| `../fixtures/payloads/status.json` | `status_fixture()` | The status payload `base` lands, so the top bar draws its bot count. |
+| `../fixtures/payloads/inbox.json` | `inbox_items()` | The inbox payload `base` lands, so the top bar marks the Inbox tab with its count. |
 | `../fixtures/payloads/chat-empty.json` | `land_chat` | A conversation with no messages. |
 | `../fixtures/payloads/chat-transcript.json` | `land_chat` | The loaded conversation the flow tests start from, two human lines each answered by a bot reply, so it ends on a bot reply. |
 | `../fixtures/payloads/chat-sending.json` | `land_chat` | The same conversation with a human line still unanswered. |

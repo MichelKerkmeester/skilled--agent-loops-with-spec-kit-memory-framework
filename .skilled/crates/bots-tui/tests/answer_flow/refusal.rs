@@ -98,7 +98,10 @@ fn gone_class_refusal_moves_to_gone() {
             );
             // The fixture's inbox read lists both items open again, so the bar's count is the
             // fixture's and the status row is read above: the panel is what this frame settles.
-            assert_frame("Decision overlay, gone", &draw(app), &[0, 21]);
+            let drawn = draw(app);
+            let mut skip = above_panel(&drawn);
+            skip.push(21);
+            assert_frame("Decision overlay, gone", &drawn, &skip);
 
             for key in [
                 Key::Char('y'),
@@ -124,7 +127,12 @@ fn gone_item_disables_keys() {
         let rows = rows_without(app, HELLO);
         inject_inbox(app, rows);
         assert_eq!(phase(app), Some(Phase::Gone));
-        assert_frame("Decision overlay, gone", &draw(app), &[]);
+        // The row this test does not land leaves one item fewer in the list behind the panel, so
+        // the panel's own rows are what the design fixes.
+        let drawn = draw(app);
+        let mut skip = above_panel(&drawn);
+        skip.push(21);
+        assert_frame("Decision overlay, gone", &drawn, &skip);
 
         for key in [
             Key::Char('y'),
@@ -154,16 +162,20 @@ fn expired_item_cannot_be_answered() {
         open(app, ARCHIVE);
         assert_eq!(phase(app), Some(Phase::Gone));
         let drawn = draw(app);
+        // An expired item dates itself by the moment it stopped taking an answer, so its title
+        // names that age beside the state word.
+        let title = drawn
+            .iter()
+            .find(|row| row.starts_with(" Permission needed  archive"))
+            .unwrap_or_else(|| panic!("the panel draws no title for the expired item: {drawn:?}"));
         assert!(
-            drawn
-                .iter()
-                .any(|row| row.contains("archive \u{b7} expired")),
-            "{drawn:?}"
+            title.trim_end().ends_with(" \u{b7} expired"),
+            "the title names no expired state: {title:?}"
         );
         assert!(
             drawn
                 .iter()
-                .any(|row| row.contains("status   This item is no longer open. Esc closes.")),
+                .any(|row| row.trim_end() == " This item is no longer open. Esc closes."),
             "{drawn:?}"
         );
 

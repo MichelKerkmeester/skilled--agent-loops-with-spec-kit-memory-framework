@@ -1,0 +1,13 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                               4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────
+
+   ↑ 3 earlier messages · PgUp
+
+ • Two threads wait on you: the release notes and the cache key.
+   digest · 7d ago
+
+ ❯   Enter sends
+                                                               ● 2 need you · Alt+2 → inbox
+ type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
+ Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+cursor 3 8 1

@@ -11,10 +11,11 @@
 use ratatui::layout::Rect;
 use ratatui::text::Line;
 
-use crate::components::detail_block::routines_detail;
+use crate::components::detail_block::{routines_detail, routines_dock};
 use crate::components::empty_state::{filter_miss_body, routines_empty_body, title_weight};
 use crate::components::error_body::error_body;
 use crate::components::loading::loading_body;
+use crate::components::overlay_panel;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::components::routine_row::{routine_height, routine_line};
@@ -101,7 +102,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
             look.role(|roles| roles.row_meta),
         ),
     };
-    let rows = usize::from(area.height);
+    let rows = usize::from(area.height).saturating_sub(g.docked_rows());
     // Every routine is its own block, so the blank rows the pane can afford stand between the
     // routines and after the caption, and no heading opens a group.
     let mut heights = Vec::with_capacity(routines.len() + 1);
@@ -137,7 +138,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
             } else {
                 let routine = &routines[index - 1];
                 for line_no in from..to {
-                    lines.push(routine_line(
+                    let mut line = routine_line(
                         look,
                         routine,
                         line_no - at,
@@ -145,7 +146,14 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
                         g.width,
                         state.now,
                         state.local_offset,
-                    ));
+                    );
+                    // A panel that is open holds the keys, so only its own list says where they act.
+                    if (state.overlay.is_some() || state.palette.is_some() || state.help.is_some())
+                        && line_no == at
+                    {
+                        overlay_panel::unmark(&mut line, look);
+                    }
+                    lines.push(line);
                 }
             }
         }
@@ -167,6 +175,9 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
         .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
+            // A body too narrow for the column and tall enough to spare the bottom rows draws four
+            // lines of the same page in the dock there, so the selected routine stays in view.
+            Some(routine) if g.dock.is_some() => routines_dock(state, routine, g.width, look),
             Some(routine) => routines_detail(state, routine, detail_width, look),
             None => Vec::new(),
         };
@@ -229,8 +240,8 @@ fn window_first(
 mod tests {
     use super::*;
 
-    use crate::model::Routine;
-    use crate::state::Remote;
+    use crate::model::{LastRun, Routine, Start};
+    use crate::state::{BotId, Remote};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 
@@ -286,5 +297,64 @@ mod tests {
         assert_eq!(window_first(&starts, &heights, Some(1), 5, 6, 11), 2);
         assert_eq!(window_first(&starts, &heights, Some(2), 0, 2, 11), 7);
         assert_eq!(window_first(&starts, &heights, None, 0, 6, 11), 0);
+    }
+
+    /// A body too narrow for the detail column and tall enough to spare the bottom rows docks four
+    /// lines of the selected routine there, so its next fire and its last run stay on screen while
+    /// the list keeps the rows above the rule.
+    #[test]
+    fn a_narrow_tall_body_docks_the_selected_routine() {
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let routine = Routine {
+            bot_id: BotId("digest".to_string()),
+            what: "the morning digest".to_string(),
+            starts: vec![Start {
+                kind: "cron".to_string(),
+                summary: Some("every 6h".to_string()),
+                ..Start::default()
+            }],
+            next_fire_at: Some("2026-11-26T00:15:00.000Z".to_string()),
+            last_run: Some(LastRun {
+                run_id: "20261125T181500Z-digest".to_string(),
+                at: "2026-11-25T18:15:00.000Z".to_string(),
+                outcome: "completed".to_string(),
+            }),
+            switch: "enabled".to_string(),
+            ..Routine::default()
+        };
+        let mut state = State {
+            routines: Remote {
+                rows: vec![routine],
+                last_ok_at: Some(0),
+                ..Remote::default()
+            },
+            ..State::default()
+        };
+        // The fixture instant every payload is written at, so the dock reads the ages the frames do.
+        state.now = 1_795_641_244_000;
+        state.routines_view.selected = Some(BotId("digest".to_string()));
+        let body = routines_pane(&state, &look, Rect::new(0, 0, 46, 31));
+        assert_eq!(body.kind, PaneKind::List);
+        assert_eq!(body.detail.len(), 4, "the dock holds four lines");
+        assert_eq!(words(&body.detail[0]), "digest  every 6h");
+        assert_eq!(words(&body.detail[1]), "the morning digest");
+        let next = format!("next in 3h {separator} 26 Nov 00:15");
+        assert_eq!(words(&body.detail[2]), next);
+        assert_eq!(words(&body.detail[3]), "last run completed 2h ago");
+        assert!(
+            body.lines.len() <= 25,
+            "the list built {} lines over a dock of six rows",
+            body.lines.len()
+        );
+
+        // A body one row short of the dock height draws the list alone, so the rows a dock would
+        // take go to the routines themselves.
+        let short = routines_pane(&state, &look, Rect::new(0, 0, 46, 27));
+        assert!(
+            short.detail.len() > 4,
+            "a body below the dock height docks {} lines",
+            short.detail.len()
+        );
     }
 }

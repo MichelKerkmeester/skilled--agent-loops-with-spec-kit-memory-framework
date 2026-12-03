@@ -2,14 +2,15 @@
 // MODULE: Panel Frame
 // ───────────────────────────────────────────────────────────────────
 
-//! The bordered box every panel shares: its title, its padding and the counts of the rows it hides.
+//! The parts a panel shares: the bold rule a docked panel draws across its top row and the
+//! bordered box a frame may still draw its rows inside, with its title and its hidden-row counts.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::style::Style;
-use ratatui::text::Line;
+use ratatui::text::{Line, Span};
 use ratatui::widgets::Block;
 
 use crate::style::look::Look;
@@ -17,6 +18,19 @@ use crate::style::look::Look;
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
+
+/// The rule a docked panel draws across its top row, the one mark that separates it from the pane
+/// above it.
+///
+/// It is the panel's only frame, so it spans the panel's whole width and carries the sheet's
+/// heaviest rule role rather than a border character.
+pub fn rule_line(look: &Look, width: u16) -> Line<'static> {
+    let rule = look.glyph(|glyphs| glyphs.rule);
+    Line::from(Span::styled(
+        rule.repeat(usize::from(width)),
+        look.role(|roles| roles.panel_rule),
+    ))
+}
 
 /// Builds the bordered box a panel draws its rows inside.
 ///

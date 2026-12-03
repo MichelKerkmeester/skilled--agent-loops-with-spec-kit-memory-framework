@@ -11,12 +11,13 @@
 use ratatui::layout::Rect;
 use ratatui::text::Line;
 
-use crate::components::detail_block::inbox_detail;
+use crate::components::detail_block::{inbox_detail, inbox_dock};
 use crate::components::empty_state::{filter_miss_body, inbox_empty_body, title_weight};
 use crate::components::error_body::error_body;
 use crate::components::group_heading;
 use crate::components::inbox_row::{inbox_bot_line, inbox_row_line, is_open};
 use crate::components::loading::loading_body;
+use crate::components::overlay_panel;
 use crate::components::pane_frame::{Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
@@ -269,7 +270,7 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         Header::Caption => (filtered_title(&listing.caption(look), filter, look), meta),
         Header::Stale(age) => ((*age).to_string(), title_weight(look)),
     };
-    let visible = usize::from(area.height);
+    let visible = usize::from(area.height).saturating_sub(g.docked_rows());
     // An expired item is the only reason to say what an expired item cannot do.
     let note: Vec<String> = if listing.expired.is_empty() {
         Vec::new()
@@ -355,7 +356,14 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
             Entry::Caption => Line::styled(clip(&caption, g.width, ellipsis), weight),
             Entry::Gap => Line::from(""),
             Entry::Heading(title, rows) => group_heading::line(title, *rows, g.width, look),
-            Entry::Question(item) => inbox_row_line(state, look, item, g.width),
+            Entry::Question(item) => {
+                let mut line = inbox_row_line(state, look, item, g.width);
+                // A panel that is open holds the keys, so only its own list says where they act.
+                if state.overlay.is_some() || state.palette.is_some() || state.help.is_some() {
+                    overlay_panel::unmark(&mut line, look);
+                }
+                line
+            }
             Entry::Bot(item) => inbox_bot_line(look, item, g.width),
             Entry::Note(text) => Line::styled(
                 clip(
@@ -375,6 +383,9 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         .detail
         .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     let detail = match selected_item(state) {
+        // A body too narrow for the column and tall enough to spare the bottom rows draws four
+        // lines of the same page in the dock there, so the selected item's words stay on screen.
+        Some(item) if g.dock.is_some() => inbox_dock(state, item, g.width, look),
         Some(item) => inbox_detail(state, item, detail_width, look),
         None => Vec::new(),
     };
@@ -462,6 +473,68 @@ mod tests {
         assert!(
             body.title.spans.is_empty(),
             "the caption is the list's own row"
+        );
+    }
+
+    /// A body too narrow for the detail column and tall enough to spare the bottom rows docks four
+    /// lines of the selected item there, so the question a phone reader has to answer and the key
+    /// that answers it stay on screen.
+    #[test]
+    fn a_narrow_tall_body_docks_the_selected_item() {
+        let look = look();
+        let separator = look.glyph(|glyphs| glyphs.separator);
+        let mut state = state_with(
+            vec![InboxItem {
+                id: crate::state::ItemId("item".to_string()),
+                bot_id: "hello".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                at: "2026-11-25T21:12:04.000Z".to_string(),
+                expires_at: "2026-11-26T17:44:04.000Z".to_string(),
+                ..InboxItem::default()
+            }],
+            46,
+            36,
+        );
+        // The fixture instant every payload is written at, so the dock reads the ages the frames do.
+        state.now = 1_795_641_244_000;
+        state.inbox_view.selected = Some(crate::state::ItemId("item".to_string()));
+        let body = inbox_pane(&state, &look, Rect::new(0, 0, 46, 31));
+        assert_eq!(body.kind, PaneKind::List);
+        assert_eq!(body.detail.len(), 4, "the dock holds four lines");
+        assert_eq!(words(&body.detail[0]), "hello  Wants your approval");
+        assert_eq!(words(&body.detail[1]), "Ship the release?");
+        let expiry = format!("expires in 20h {separator} 26 Nov 17:44");
+        assert_eq!(words(&body.detail[2]), expiry);
+        assert_eq!(words(&body.detail[3]), "Enter answers it.");
+        assert!(
+            body.lines.len() <= 25,
+            "the list built {} lines over a dock of six rows",
+            body.lines.len()
+        );
+
+        // An expired item says how long ago it stopped taking an answer and offers no key, and the
+        // dock keeps its fourth row blank rather than moving up the line above it.
+        let gone = InboxItem {
+            id: crate::state::ItemId("item".to_string()),
+            bot_id: "archive".to_string(),
+            question: "Delete the old runs?".to_string(),
+            state: ItemState::Expired,
+            at: "2026-11-18T20:14:04.000Z".to_string(),
+            expires_at: "2026-11-19T20:14:04.000Z".to_string(),
+            ..InboxItem::default()
+        };
+        let mut state = state_with(vec![gone], 46, 36);
+        // The fixture instant every payload is written at, so the dock reads the ages the frames do.
+        state.now = 1_795_641_244_000;
+        state.inbox_view.selected = Some(crate::state::ItemId("item".to_string()));
+        let body = inbox_pane(&state, &look, Rect::new(0, 0, 46, 31));
+        assert_eq!(body.detail.len(), 4, "an expired dock keeps four lines");
+        assert_eq!(words(&body.detail[0]), "archive  Expired");
+        assert_eq!(words(&body.detail[2]), "expired 6d ago");
+        assert!(
+            words(&body.detail[3]).is_empty(),
+            "a closed item offers no key"
         );
     }
 }

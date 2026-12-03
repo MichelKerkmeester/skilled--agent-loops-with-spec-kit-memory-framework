@@ -41,8 +41,8 @@ use bots_tui::state::{
 };
 use bots_tui::Options;
 use support::{
-    answer_line, answers, draw, flow, inject_inbox, open, phase, press, rows_without, DIGEST,
-    HELLO, SETTLE,
+    answer_line, answers, draw, draw_at, flow, inject_inbox, line_row, open, phase, press,
+    rows_without, DIGEST, HELLO, SETTLE,
 };
 use unicode_width::UnicodeWidthStr;
 
@@ -80,6 +80,32 @@ fn land_grant(app: &mut bots_tui::app::App<'_, ratatui::backend::TestBackend>, i
         kind: "send".to_string(),
         rung: "kind".to_string(),
     });
+    let mut rows = rows_without(app, id);
+    rows.insert(0, item);
+    inject_inbox(app, rows);
+}
+
+/// The zone every frame in this file reads, so a time the panel draws is the same on every host.
+fn utc(_: i64) -> i64 {
+    0
+}
+
+/// Lands the open decision item again carrying this question, so a case chooses how far the ask
+/// the panel puts in front of the operator wraps.
+fn land_question(
+    app: &mut bots_tui::app::App<'_, ratatui::backend::TestBackend>,
+    id: &str,
+    question: &str,
+) {
+    let mut item = app
+        .state
+        .inbox
+        .rows
+        .iter()
+        .find(|item| item.id == ItemId(id.to_string()))
+        .cloned()
+        .expect("the fixture lists the item");
+    item.question = question.to_string();
     let mut rows = rows_without(app, id);
     rows.insert(0, item);
     inject_inbox(app, rows);
@@ -207,7 +233,7 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
         .collect();
     let typed = rows
         .iter()
-        .position(|row| row.contains("answer") && row.contains("> hold"))
+        .position(|row| row.contains("> hold"))
         .unwrap_or_else(|| panic!("the typed line draws: {rows:#?}"));
     assert_eq!(
         usize::from(terminal.backend().cursor_position().y),
@@ -416,22 +442,26 @@ fn io_16_f109_the_first_poll_draws_no_foreign_rows() {
 #[test]
 fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
     flow("io-31-grant-row", "ok", |app, fx| {
+        app.state.local_offset = utc;
         land_grant(app, HELLO);
         open(app, HELLO);
 
         let drawn = draw(app);
-        assert!(drawn[8].starts_with(" │   1. Approve once"), "{}", drawn[8]);
-        assert!(
-            drawn[9]
-                .starts_with(" │   2. Approve and stop asking for send from hello until 22:14 UTC"),
-            "{}",
-            drawn[9]
+        let approve = line_row(&drawn, "   1. Approve once");
+        assert_eq!(
+            drawn[approve + 1].trim_end(),
+            "   2. Approve and stop asking for send from hello until 22:14",
+            "the grant does not stand as row two: {drawn:#?}"
         );
-        assert!(drawn[10].starts_with(" │   3. Deny"), "{}", drawn[10]);
-        assert!(
-            drawn[11].starts_with(" │   4. Type an answer…"),
-            "{}",
-            drawn[11]
+        assert_eq!(
+            drawn[approve + 2].trim_end(),
+            "   3. Deny",
+            "the deny row does not follow the grant: {drawn:#?}"
+        );
+        assert_eq!(
+            drawn[approve + 3].trim_end(),
+            "   4. Type an answer…",
+            "the typed row does not end the list: {drawn:#?}"
         );
 
         assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");
@@ -442,15 +472,14 @@ fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
 
         let drawn = draw(app);
         assert!(
-            drawn.iter().any(|row| row.starts_with(
-                " │ confirm  Approve this and stop asking for send from hello until 22:14 UTC?"
-            )),
+            drawn.iter().any(|row| row.trim_end()
+                == " Approve this and stop asking for send from hello until 22:14?"),
             "{drawn:?}"
         );
         assert!(
-            drawn.iter().any(
-                |row| row.starts_with(" │ status   waiting for Enter · nothing is written yet")
-            ),
+            drawn
+                .iter()
+                .any(|row| row.trim_end() == " waiting for Enter · nothing is written yet"),
             "{drawn:?}"
         );
         assert_eq!(drawn[22].trim_end(), " Enter confirm · Esc back");
@@ -469,6 +498,7 @@ fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
 #[test]
 fn ui_30_only_a_decision_item_with_a_grant_draws_the_grant_row() {
     flow("ui-30-grant-row-only", "ok", |app, fx| {
+        app.state.local_offset = utc;
         open(app, HELLO);
         let drawn = draw(app);
         assert!(
@@ -477,7 +507,11 @@ fn ui_30_only_a_decision_item_with_a_grant_draws_the_grant_row() {
                 .any(|row| row.contains("Approve and stop asking")),
             "{drawn:?}"
         );
-        assert!(drawn[9].starts_with(" │   2. Deny"), "{}", drawn[9]);
+        assert_eq!(
+            line_row(&drawn, "   2. Deny"),
+            line_row(&drawn, "   1. Approve once") + 1,
+            "the decision item without a grant does not draw deny as row two: {drawn:#?}"
+        );
         press(app, Key::Esc);
 
         land_grant(app, DIGEST);
@@ -495,10 +529,9 @@ fn ui_30_only_a_decision_item_with_a_grant_draws_the_grant_row() {
         open(app, HELLO);
         let drawn = draw(app);
         assert!(
-            drawn[9]
-                .starts_with(" │   2. Approve and stop asking for send from hello until 22:14 UTC"),
-            "{}",
-            drawn[9]
+            drawn.iter().any(|row| row.trim_end()
+                == "   2. Approve and stop asking for send from hello until 22:14"),
+            "{drawn:?}"
         );
 
         press(app, Key::Char('t'));
@@ -585,6 +618,51 @@ fn ui_30_no_letter_key_picks_the_grant_row() {
         assert!(answers(fx).is_empty(), "{:?}", answers(fx));
 
         press(app, Key::Esc);
+        press(app, Key::Char('y'));
+        assert!(app.settle(SETTLE), "the once answer lands");
+        assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "approve")]);
+    });
+}
+
+/// The `y` key approves only once the panel shows the ask. A question scrolled above the view
+/// leaves the key returning no answer and the drawn status naming what to read first, and the
+/// same key sends the approval as soon as the last line of the question is in the view.
+#[test]
+fn vr_10_approve_waits_until_the_ask_is_shown() {
+    flow("vr-10-approve-waits", "ok", |app, fx| {
+        // The question wraps over two lines of the smallest panel, so the ask and the end of the
+        // panel cannot stand in the view together.
+        land_question(app, HELLO, "Ship it before the freeze?");
+        app.handle(Msg::Resize { cols: 24, rows: 8 });
+        open(app, HELLO);
+
+        for _ in 0..3 {
+            press(app, Key::PageDown);
+        }
+        let drawn = draw_at(app, 24, 8);
+        assert!(
+            drawn.iter().any(|row| row.contains("read the ask first")),
+            "{drawn:?}"
+        );
+        assert!(
+            !drawn.iter().any(|row| row.contains("freeze?")),
+            "the ask is above the view: {drawn:?}"
+        );
+
+        assert_eq!(press(app, Key::Char('y')), None, "the y sends no quit");
+        assert!(app.settle(SETTLE), "the y sends nothing");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+        assert_eq!(phase(app), Some(Phase::Idle));
+
+        for _ in 0..3 {
+            press(app, Key::PageUp);
+        }
+        let drawn = draw_at(app, 24, 8);
+        assert!(
+            drawn.iter().any(|row| row.contains("freeze?")),
+            "the ask is in the view: {drawn:?}"
+        );
+
         press(app, Key::Char('y'));
         assert!(app.settle(SETTLE), "the once answer lands");
         assert_eq!(answers(fx), vec![answer_line(fx, "once", HELLO, "approve")]);

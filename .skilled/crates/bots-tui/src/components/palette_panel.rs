@@ -2,65 +2,59 @@
 // MODULE: Palette Panel
 // ───────────────────────────────────────────────────────────────────
 
-//! The command menu panel: its rows, the position its border names and the confirm text it adds.
+//! The command menu: the bold rule it docks under, its title line with the position of its
+//! selection, the filter line, its entries and the confirm line under them.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::text::Line;
+use ratatui::style::Style;
+use ratatui::text::{Line, Span};
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
 
-use crate::components::panel;
-use crate::layout::palette::{
-    confirm_fit, confirm_text, palette_inner, palette_rect, palette_window, ConfirmFit,
-};
-use crate::state::State;
+use crate::components::{palette_confirm, panel};
+use crate::layout::overlay::rule_rows;
+use crate::layout::palette::menu;
+use crate::state::{MenuEntry, State};
 use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// Draws the command menu panel over the body.
+/// Draws the command menu at the bottom of the main pane, as tall as its own content.
 pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     let Some(palette) = state.palette.as_ref() else {
         return;
     };
-    let rect = palette_rect(body);
-    // The body outside the panel draws blank, so no pane cell shows beside the panel.
-    frame.render_widget(Clear, body);
-    let text = look.role(|roles| roles.panel);
-    let entries = crate::state::palette_listed(state);
-    let armed = crate::state::palette_armed(state);
-    // The border carries the position, so the panel says where the selection sits without a scrollbar.
-    // A list where no row is armed names the match count instead, because the position would name a row Enter ignores.
-    let position = match entries.len() {
-        0 => " 0 matches ".to_string(),
-        matches if !armed => format!(" {matches} matches "),
-        matches => format!(" {} of {} ", palette.selected + 1, matches),
-    };
-    let block = panel::block(look, " Commands ", 0, 0, text)
-        .title_top(Line::from(position).right_aligned());
-    let inner = palette_inner(rect);
-    let visible = (inner.height as usize).saturating_sub(2);
-    let (start, end) = palette_window(palette.selected, palette.scroll, visible, entries.len());
-    // A confirm line the panel cannot hold whole takes the whole view instead, so the command it
-    // names is read in full before the next key sends it.
-    if let Some(confirm) = &palette.confirm {
-        if !matches!(confirm_fit(state, body), Some(ConfirmFit::Panel)) {
-            crate::components::palette_confirm::draw_confirm_line(frame, body, confirm, text);
-            return;
-        }
+    let placed = menu(state, body);
+    let rect = placed.panel;
+    if rect.width == 0 || rect.height == 0 {
+        return;
     }
-    frame.render_widget(block, rect);
-
-    let mut lines = vec![
-        Line::from(format!("/{}", crate::text::printable(&palette.filter))),
-        Line::from(""),
-    ];
+    let entries = crate::state::palette_listed(state);
+    // The panel covers the pane rows it took, so nothing the pane drew under it shows through the
+    // blank rows that space its parts.
+    frame.render_widget(Clear, rect);
+    let mut lines: Vec<Line<'static>> = Vec::with_capacity(usize::from(rect.height));
+    if rule_rows(body) > 0 {
+        lines.push(panel::rule_line(look, rect.width));
+    }
+    lines.push(title_line(
+        look,
+        &entries,
+        palette.selected,
+        usize::from(rect.width),
+    ));
+    lines.push(Line::default());
+    lines.push(Line::styled(
+        format!("/{}", crate::text::printable(&palette.filter)),
+        look.role(|roles| roles.row),
+    ));
+    lines.push(Line::default());
     // A filter that matches nothing says so, so an empty panel never reads as a slow one.
     if entries.is_empty() && !palette.filter.is_empty() {
         lines.push(Line::styled(
@@ -68,39 +62,175 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
                 "Nothing matches {}.",
                 crate::text::printable(&palette.filter)
             ),
-            text,
+            look.role(|roles| roles.row),
         ));
     }
-    let name_width = look.spacing().palette_name;
-    for (i, entry) in entries.iter().enumerate().take(end).skip(start) {
-        if armed && i == palette.selected {
-            // The mark sits beside the reverse video, so the selection still reads without it.
-            lines.push(Line::styled(
-                format!(
-                    "{} {:<name_width$}{}",
-                    look.glyph(|glyphs| glyphs.focus_mark),
-                    entry.command.name(),
-                    crate::text::printable(&entry.detail)
-                ),
-                text.patch(look.role(|roles| roles.row_selected)),
-            ));
-        } else {
-            lines.push(Line::styled(
-                format!(
-                    "  {:<name_width$}{}",
-                    entry.command.name(),
-                    crate::text::printable(&entry.detail)
-                ),
-                text,
+    // A row no match armed is a row Enter ignores, so the mark waits for the key that arms one.
+    let armed = crate::state::palette_armed(state);
+    for (at, entry) in entries.iter().enumerate() {
+        if at < placed.window.0 || at >= placed.window.1 {
+            continue;
+        }
+        lines.push(entry_line(look, entry, armed && at == palette.selected));
+    }
+    if placed.confirm {
+        if let Some(confirm) = palette.confirm.as_ref() {
+            lines.push(Line::default());
+            lines.extend(palette_confirm::lines(
+                confirm,
+                usize::from(rect.width),
+                look.role(|roles| roles.row),
             ));
         }
     }
-    // A command that acts on a bot says so before it runs, so the panel names what the next key sends.
-    if let Some((verb, bot)) = &palette.confirm {
-        lines.push(Line::from(""));
-        for row in crate::state::wrap(&confirm_text(*verb, bot, true), usize::from(inner.width)) {
-            lines.push(Line::styled(row, text));
+    frame.render_widget(Paragraph::new(lines), rect);
+}
+
+/// The menu's title line: its name at the panel's first column and the position of its selection
+/// at the panel's last, so the count reads on the line that names the list it counts.
+fn title_line(look: &Look, entries: &[MenuEntry], selected: usize, width: usize) -> Line<'static> {
+    let name = "Commands";
+    // An empty list names the position zero, because no entry is the one Enter would run.
+    let at = match entries.is_empty() {
+        true => 0,
+        false => selected.min(entries.len().saturating_sub(1)) + 1,
+    };
+    let count = format!("{at} of {}", entries.len());
+    let gap = width.saturating_sub(name.len().saturating_add(count.len()));
+    Line::from(vec![
+        Span::styled(name, strong(look)),
+        Span::raw(" ".repeat(gap)),
+        Span::styled(count, look.role(|roles| roles.row_meta)),
+    ])
+}
+
+/// One entry: the mark the selected row opens with, its verb padded to the sheet's column so every
+/// command starts in the same one, and the command the verb runs, muted.
+fn entry_line(look: &Look, entry: &MenuEntry, marked: bool) -> Line<'static> {
+    let name = entry.command.name();
+    let columns = look.spacing().palette_name;
+    let mark = match marked {
+        true => Span::styled(
+            format!("{} ", look.glyph(|glyphs| glyphs.focus_mark)),
+            strong(look),
+        ),
+        false => Span::raw("  "),
+    };
+    Line::from(vec![
+        mark,
+        Span::styled(format!("{name:<columns$}"), look.role(|roles| roles.row)),
+        Span::styled(
+            crate::text::printable(&entry.detail),
+            look.role(|roles| roles.row_meta),
+        ),
+    ])
+}
+
+/// The menu's one bold weight: the row role with the weight the sheet adds to a row a key acts on.
+fn strong(look: &Look) -> Style {
+    look.role(|roles| roles.row)
+        .patch(look.role(|roles| roles.row_selected))
+}
+
+// ───────────────────────────────────────────────────────────────────
+// 3. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::state::{Palette, Size};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+    use ratatui::backend::TestBackend;
+    use ratatui::Terminal;
+
+    /// The look a frame is drawn with.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C16, false, false)
+    }
+
+    /// A state at the given size with the command menu open on the given filter.
+    fn state_with(filter: &str, width: u16, height: u16) -> State {
+        State {
+            size: Size {
+                cols: width,
+                rows: height,
+            },
+            palette: Some(Palette {
+                filter: filter.to_string(),
+                ..Palette::default()
+            }),
+            ..State::default()
         }
     }
-    frame.render_widget(Paragraph::new(lines), inner);
+
+    /// Draws the menu into the whole frame and returns each row's text.
+    ///
+    /// The body the panel docks to is the frame's own area, because nothing above it moves the
+    /// rows a docked panel takes.
+    fn drawn(state: &State, width: u16, height: u16) -> Vec<String> {
+        let mut terminal =
+            Terminal::new(TestBackend::new(width, height)).expect("the test terminal opens");
+        let look = look();
+        terminal
+            .draw(|frame| draw_palette(frame, frame.area(), state, &look))
+            .expect("the panel draws");
+        let buffer = terminal.backend().buffer();
+        (0..height)
+            .map(|y| (0..width).map(|x| buffer[(x, y)].symbol()).collect())
+            .collect()
+    }
+
+    /// The menu's rule stands on its own first row across the panel's width, and no cell under it
+    /// draws a box, because the panel's only frame is the rule.
+    #[test]
+    fn menu_docks_under_one_rule_with_no_box() {
+        let state = state_with("", 80, 19);
+        let rows = drawn(&state, 80, 19);
+        assert_eq!(rows[13].trim_end(), format!(" {}", "\u{2500}".repeat(78)));
+        for row in &rows[14..] {
+            for corner in ['\u{250c}', '\u{2510}', '\u{2502}', '\u{2514}', '\u{2518}'] {
+                assert!(!row.contains(corner), "{row:?}");
+            }
+        }
+        assert!(rows[14].starts_with(" Commands"), "{:?}", rows[14]);
+        assert!(rows[14].trim_end().ends_with("1 of 1"), "{:?}", rows[14]);
+    }
+
+    /// The filter line and the one entry stand at the panel's first column, with the mark in front
+    /// of the entry Enter runs and the command it would send muted beside the verb.
+    #[test]
+    fn menu_names_its_filter_its_selection_and_the_command_it_runs() {
+        let state = state_with("f", 80, 19);
+        let rows = drawn(&state, 80, 19);
+        assert!(rows[14].trim_end().ends_with("1 of 1"), "{:?}", rows[14]);
+        assert_eq!(rows[16].trim_end(), " /f");
+        assert_eq!(
+            rows[18].trim_end(),
+            " \u{276f} filter   rows whose bot id contains <text>"
+        );
+    }
+
+    /// A filter that matches nothing says so under its blank row, so an empty menu never reads as
+    /// a slow one.
+    #[test]
+    fn menu_says_when_nothing_matches() {
+        let state = state_with("zz", 80, 19);
+        let rows = drawn(&state, 80, 19);
+        assert!(rows[14].trim_end().ends_with("0 of 0"), "{:?}", rows[14]);
+        assert_eq!(rows[16].trim_end(), " /zz");
+        assert_eq!(rows[18].trim_end(), " Nothing matches zz.");
+    }
+
+    /// A pane shorter than the menu keeps the head alone and takes no row of its own, so the panel
+    /// is never taller than the pane it docks to.
+    #[test]
+    fn menu_never_takes_more_than_the_pane() {
+        let state = state_with("", 24, 1);
+        let placed = menu(&state, Rect::new(0, 0, 24, 1));
+        assert_eq!(placed.panel, Rect::new(1, 0, 22, 1));
+        assert_eq!(placed.window, (0, 0));
+    }
 }

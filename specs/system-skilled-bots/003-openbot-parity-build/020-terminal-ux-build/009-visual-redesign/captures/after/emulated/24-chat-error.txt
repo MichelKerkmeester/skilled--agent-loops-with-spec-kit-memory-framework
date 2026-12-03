@@ -1,0 +1,41 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                                               4 bots
+──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
+ Bots 4                       │ hello
+                              │
+  A  archive                  │   bots: chat --transcript --json exited 1: index locked
+     Run ended 7d ago         │
+                              │   No messages yet. The last read failed.
+  D  digest            7d ago │
+     ● Which channel?         │
+                              │
+▌ H  hello             7d ago │
+▌    ● Ship the release?      │
+                              │
+  N  nightly-report           │
+     ✗ Run failed 7d ago      │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+                              │
+ ✗ bots: chat --transcript --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+cursor 56 37 0

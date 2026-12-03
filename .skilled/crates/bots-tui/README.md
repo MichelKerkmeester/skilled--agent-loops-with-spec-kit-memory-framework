@@ -22,7 +22,7 @@ The screen polls every 5 seconds while something changes and every 10 once a pol
 
 Current state:
 
-- The binary opens no state file. It reads `NO_COLOR` and `TERM` to decide whether to draw mono, and every other choice comes from argv.
+- The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` to pick the palette and the colour tier, and every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
 - Licence MIT.
 
@@ -221,16 +221,31 @@ The command menu's five verbs call `bots <verb> --repo <checkout> -- <bot>`. The
 
 | State | Glyph | Fallback |
 |---|---|---|
-| `working` | `·` | `*` |
+| `working` | `◑` | `*` |
 | `done` | `✓` | `+` |
 | `failed` | `✗` | `x` |
-| `needs_you` | `!` | `!` |
-| `stopped` | `–` | `-` |
-| `scheduled` | `○` | `o` |
+| `needs_you` | `●` | `!` |
+| `stopped` | `⊘` | `-` |
+| `scheduled` | `◌` | `o` |
 | `recurring` | `↻` | `r` |
 | `unknown` | `?` | `?` |
 
-These eight rows are the state glyphs of `SHEET.glyphs` in [`src/style/sheet.rs`](src/style/sheet.rs), each with its `--ascii` stand-in beside it. The sheet holds twelve more glyphs: the two selection marks, the composer prompt, the rule, the divider, the separator, the three arrows, the ellipsis and the two tab brackets.
+These eight rows are the state glyphs of `SHEET.glyphs` in [`src/style/sheet.rs`](src/style/sheet.rs), each with its `--ascii` stand-in beside it. The sheet holds sixteen more entries, the marks the shell itself draws, and the table below names each character once:
+
+| Glyph | Fallback | Where it draws |
+|---|---|---|
+| `❯` | `>` | A selected row's focus mark, a picked bot's mark, the answer panel's cursor mark, the operator's turn and the composer prompt |
+| `•` | `+` | A reply's mark |
+| `━` | `=` | The rule under the active tab |
+| `─` | `-` | The rule outside the active tab's stretch, the rule above a docked detail, a panel's top rule and a composer's rule |
+| `│` | a vertical bar | The divider beside the bots sidebar |
+| `▌` | a vertical bar | The sidebar's mark on the bot the main pane draws |
+| `·` | `-` | The separator between two facts, two footer labels or two parts of a sentence |
+| `⎿` | a backslash | The next step on the page a repository with no bot draws |
+| `→` | `>` | The key that reaches the inbox |
+| `↑` and `↓` | `^` and `v` | A scroll hint and the count of the rows a panel or a composer hides |
+| `…` | `...` | The end of a line cut to its width |
+| `┬` and `┯` | `+` | The tee where the sidebar's divider meets the rule |
 
 ---
 
@@ -266,8 +281,8 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
 | `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border and column widths, `look.rs` the types and the resolver, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
-| `src/layout/` | The seven bands, a pane's geometry, the answer panel's rows and the palette's fit |
-| `src/components/` | The 29 visual parts of the screen, one part per file |
+| `src/layout/` | The five bands, a pane's geometry, the answer panel's rows and the palette's fit |
+| `src/components/` | The 30 visual parts of the screen, one part per file |
 | `src/screens/` | The band split, the draw order, the ASCII pass and the four pane screens |
 
 ---
@@ -291,7 +306,7 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 
 ## 13. DESIGN DOCUMENTS
 
-- [`design/mockups.md`](design/mockups.md) holds one frame per screen state at 80x24 and 120x40.
+- [`design/mockups.md`](design/mockups.md) holds one frame per screen state at 80x24 and 120x40, and the too-small screen at 30x7.
 - [`design/chat-mockups.md`](design/chat-mockups.md) holds the Chat tab's thirteen states at 80x24 and 120x40, copied from the approved chat design.
 - [`../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md`](../../skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md) describes the key bindings, glyphs, panes, payloads, thread model and size floor.
 
@@ -300,3 +315,36 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 ## 14. DESIGN REFERENCE AND LICENCE
 
 openhuman's terminal client (licensed GPL-3.0) was read as a design reference for the screen's shape, the terminal guard, the minimum-size screen, the footer key line, the banner and the two palettes, and no code or text was copied from it. The crate is MIT.
+
+---
+
+## 15. THE SCREEN
+
+The shell splits the frame into five bands: the top bar, the rule under it, the body, the status row and the two footer rows. The body is the terminal's rows less five, so the 24x8 floor still draws, with three body rows. Both footer lines draw in the muted role whole.
+
+The top bar opens with ` bots` and the four tabs `1 Activity` to `4 Chat`. The active tab's label is bold, its digit and the other labels are muted, and the Inbox label carries its open count as `(N)` in bold while an item waits. The bot count, or a warning flag when a read failed, a read went stale or a listener is down, stands at the right edge. A bar too narrow for the full row drops its right-hand text first. A narrower bar keeps the active tab's label, collapses every other tab to its digit and drops the brand, and the warning it cannot hold goes to the status row.
+
+The rule row draws `━` under the active tab and `─` elsewhere, so the tab the frame shows survives a terminal with no colour.
+
+The status row says one thing per frame, in this order: the exit hint, then the first line of a failure, then the warning the top bar could not hold. Otherwise it counts what the last poll saw, as `1 working · read 4s ago`, or names the age of that read alone as `Activity read 2m ago`, which it does once the read is 30 seconds old or nothing in it is running, because a count from an old poll describes that poll and not the screen. The needs-you notice `● 2 need you · Alt+2 → inbox` stands at its right, and it is absent on the Inbox tab, which lists the items itself, behind an open panel and beside the bots sidebar.
+
+The palette is decided once in the sheet and the tier is read once at start:
+
+| Part | 16 colours | 256 | truecolor | Weight |
+|---|---|---|---|---|
+| Muted: the chrome, the headings and a row's age | default | 244 | #808080 | dim at 16 colours |
+| Needs you | yellow | 166 | #ea580c | bold at 16 colours |
+| Working | yellow | 136 | #be8104 | none |
+| Failed | red | 160 | #e40014 | none |
+| Done and the quiet states | default | 244 | #808080 | dim at 16 colours |
+
+A `COLORTERM` of `truecolor` or `24bit` takes the RGB values, a `TERM` that holds `256color` the indexed ones, and every other terminal takes the 16 words. Mono comes from `--mono`, from a `NO_COLOR` set to a value that is not empty or from `TERM=dumb`: every colour and background is dropped and every weight is kept, so the glyph, the weight and the word still carry the meaning.
+
+The bots sidebar draws from 132 columns while a bot is installed. It takes the frame's columns 0 to 28, its divider draws in column 30 and the main pane starts at column 32. It opens with the count of bots, then two lines per bot while the column has the rows for them, and it marks the bot the main pane draws with `▌` in the first column of both lines. No key acts on it.
+
+A phone keeps the selected row on screen. From 28 body rows and a pane narrower than 100 columns a list docks four lines of the selected row's detail under a rule at the bottom of the pane:
+
+| Frame | What it draws |
+|---|---|
+| 46x36 portrait | A body of 31 rows with those four lines docked under their rule. The bottom 16 rows, all a phone shows with its keyboard open, hold that detail, an open approval or the composer |
+| 92x12 landscape | A body of seven rows, below the 28 a dock needs, so no detail docks and the chat composer is one bare row |
