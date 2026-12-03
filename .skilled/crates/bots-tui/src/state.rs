@@ -4300,6 +4300,12 @@ pub fn working_count(state: &State) -> usize {
         .count()
 }
 
+/// Whether a chat send is out or the last good Activity read holds a working run, which is
+/// when the working mark moves and the clock ticks faster.
+pub fn anything_working(state: &State) -> bool {
+    state.chat_view.sending.is_some() || working_count(state) > 0
+}
+
 /// Whether the screen draws the first-run page: a status read has landed and it names no bot.
 pub fn first_run(state: &State) -> bool {
     state.status.last_ok_at.is_some() && !state.status.rows.rows.iter().any(|row| row.kind == "bot")

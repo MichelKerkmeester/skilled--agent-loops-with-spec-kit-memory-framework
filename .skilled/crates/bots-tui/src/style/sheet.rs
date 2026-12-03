@@ -103,6 +103,12 @@ pub const SHEET: Sheet = Sheet {
         underline_tee: glyph("┯", "+"),
     },
 
+    // Spinner: the working mark's frames, then their --ascii stand-ins.
+    spinner: Frames {
+        frames: &["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"],
+        stand_ins: &["|", "/", "-", "\\"],
+    },
+
     borders: Borders { panel: PLAIN },
 
     // Spacing: column widths, read by drawing only. Sizes the keys read are in metrics.rs.
@@ -381,6 +387,28 @@ mod tests {
                 colour.role(|_| role).add_modifier,
                 "the {name} role at 16 colours"
             );
+        }
+    }
+
+    /// Every frame draws one cell and no two frames read alike, so the mark never shifts a column
+    /// as it steps. Each ASCII frame is one character, so a frame under --ascii stays one cell.
+    #[test]
+    fn tx_07_spinner_frames_are_one_cell() {
+        let frames = SHEET.spinner.frames;
+        assert_eq!(frames.len(), 10, "the spinner draws ten frames");
+        for (index, frame) in frames.iter().enumerate() {
+            let width = UnicodeWidthStr::width(*frame);
+            assert_eq!(width, 1, "the frame {frame:?} draws {width} cells");
+            for other in &frames[index + 1..] {
+                assert_ne!(frame, other, "two frames read {frame:?}");
+            }
+        }
+        let stand_ins = SHEET.spinner.stand_ins;
+        assert_eq!(stand_ins.len(), 4, "the spinner draws four frames");
+        for frame in stand_ins {
+            assert!(frame.is_ascii(), "the frame {frame:?} is not ASCII");
+            let chars = frame.chars().count();
+            assert_eq!(chars, 1, "the frame {frame:?} is {chars} long");
         }
     }
 }

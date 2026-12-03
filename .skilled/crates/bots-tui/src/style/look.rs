@@ -78,6 +78,9 @@ pub const WHITE: Colour = word(Color::White);
 /// The plain border, one unbroken line on each side.
 pub const PLAIN: BorderKind = BorderKind::Plain;
 
+/// How long one spinner frame stands before the next, in milliseconds.
+pub const SPINNER_STEP_MS: i64 = 250;
+
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
@@ -340,6 +343,15 @@ pub struct Glyphs {
     pub underline_tee: Glyph,
 }
 
+/// The frames a moving mark steps through, with the ASCII frames drawn in their place.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Frames {
+    /// The frames a Unicode terminal draws, in order.
+    pub frames: &'static [&'static str],
+    /// The ASCII frames a terminal draws where it cannot take the glyphs, in order.
+    pub stand_ins: &'static [&'static str],
+}
+
 /// The border a panel draws.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BorderKind {
@@ -378,6 +390,8 @@ pub struct Sheet {
     pub roles: Roles,
     /// The marks, rules and brackets, each with its ASCII stand-in.
     pub glyphs: Glyphs,
+    /// The frames the working mark steps through while a send or a run is working.
+    pub spinner: Frames,
     /// The border each panel draws.
     pub borders: Borders,
     /// The column widths the drawing code reads.
@@ -682,6 +696,22 @@ impl Look {
         } else {
             glyph.glyph
         }
+    }
+
+    /// The spinner frame for an instant in milliseconds, one step per quarter second, wrapping.
+    ///
+    /// The frame is read from the instant rather than counted, so the same instant always draws
+    /// the same frame and a test can name it.
+    pub fn spinner(&self, at_ms: i64) -> &'static str {
+        let frames = if self.ascii {
+            self.sheet.spinner.stand_ins
+        } else {
+            self.sheet.spinner.frames
+        };
+        let step = at_ms
+            .div_euclid(SPINNER_STEP_MS)
+            .rem_euclid(frames.len() as i64) as usize;
+        frames[step]
     }
 
     /// The column widths the drawing code reads.
@@ -1045,5 +1075,23 @@ mod tests {
                 "composer {ascii}"
             );
         }
+    }
+
+    /// A frame is read from the instant rather than counted, so one instant draws one frame, a
+    /// step holds a quarter second and the last frame wraps back to the first.
+    #[test]
+    fn tx_07_spinner_steps_every_quarter_second() {
+        let unicode = Look::new(&SHEET, Tier::C16, false, false);
+        assert_eq!(unicode.spinner(0), "⠋", "the first frame");
+        assert_eq!(unicode.spinner(249), "⠋", "a step holds to the last ms");
+        assert_eq!(unicode.spinner(250), "⠙", "the second frame");
+        assert_eq!(unicode.spinner(500), "⠹", "the third frame");
+        assert_eq!(unicode.spinner(2_500), "⠋", "ten frames wrap");
+        let ascii = Look::new(&SHEET, Tier::C16, false, true);
+        assert_eq!(ascii.spinner(0), "|", "the first ASCII frame");
+        assert_eq!(ascii.spinner(250), "/", "the second ASCII frame");
+        assert_eq!(ascii.spinner(500), "-", "the third ASCII frame");
+        assert_eq!(ascii.spinner(750), "\\", "a backslash draws fourth");
+        assert_eq!(ascii.spinner(1_000), "|", "four frames wrap");
     }
 }

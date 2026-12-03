@@ -44,14 +44,18 @@ mod wide;
 // The whole frame under `--ascii`, swept for a byte at or above 0x80.
 
 use bots_tui::components::header;
+use bots_tui::event::tick_interval;
 use bots_tui::model::{
-    ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, LastRun, Routine, RunState, Start,
+    ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, LastRun, Message, Role, Routine,
+    RunState, Start, Transcript,
 };
 use bots_tui::state::{
-    BotId, ChatMode, ItemId, Overlay, Palette, Payload, Phase, Size, Source, State, StatusLine,
-    Surface, Tab,
+    anything_working, BotId, ChatMode, ChatSending, ItemId, Overlay, Palette, Payload, Phase, Size,
+    Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::Options;
+
+use std::time::Duration;
 
 use support::*;
 
@@ -1571,4 +1575,63 @@ fn vr_10_ascii_draws_a_stand_in_for_every_new_glyph() {
             "no frame draws {glyph:?}, so its {stand_in:?} is unproven"
         );
     }
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Working Mark
+// ───────────────────────────────────────────────────────────────────
+
+// The chat's working line steps its mark with the screen's clock while a send is out.
+
+/// The first drawn character of the row holding the chat's working line.
+fn working_mark(drawn: &[String]) -> char {
+    let row = drawn
+        .iter()
+        .find(|row| row.contains("hello is working"))
+        .unwrap_or_else(|| panic!("no row draws the working line: {drawn:#?}"));
+    row.chars()
+        .find(|cell| !cell.is_whitespace())
+        .expect("the working row holds a mark")
+}
+
+/// Proves two frames drawn a quarter second apart with a send out show different working
+/// marks, and with nothing working the clock keeps its one-second tick.
+#[test]
+fn tx_07_two_frames_a_quarter_second_apart_show_different_marks() {
+    let mut state = base(80, 24, Tab::Chat);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    state.chat_view.sending = Some(ChatSending {
+        bot: BotId("hello".into()),
+        text: "is the release ready?".into(),
+        removed: 0,
+        started_at: state.now - 3_000,
+    });
+    land(
+        &mut state,
+        Payload::Chat(Transcript {
+            messages: vec![Message {
+                role: Role::Human,
+                bot_id: "hello".to_string(),
+                text: "is the release ready?".to_string(),
+                at: NOW.to_string(),
+                by: "ada".to_string(),
+                ..Message::default()
+            }],
+            ..Transcript::default()
+        }),
+    );
+
+    let first = working_mark(&draw_frame(&state, 80, 24, Options::default()));
+    state.now += 250;
+    let second = working_mark(&draw_frame(&state, 80, 24, Options::default()));
+    assert_ne!(first, second, "a quarter second on draws the same mark");
+
+    assert!(anything_working(&state), "the send out counts as working");
+    state.chat_view.sending = None;
+    assert!(
+        !anything_working(&state),
+        "nothing works once the send lands"
+    );
+    assert_eq!(tick_interval(false), Duration::from_secs(1));
+    assert_eq!(tick_interval(true), Duration::from_millis(250));
 }
