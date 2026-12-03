@@ -631,11 +631,6 @@ impl Look {
         &self.sheet.spacing
     }
 
-    /// The borders the panels draw.
-    pub fn borders(&self) -> &'static Borders {
-        &self.sheet.borders
-    }
-
     /// The bordered box a panel draws its rows inside.
     ///
     /// The match names every border kind the sheet holds, so a new kind cannot reach a panel
@@ -646,14 +641,136 @@ impl Look {
             BorderKind::Plain => Block::bordered().padding(Padding::horizontal(PANEL_PADDING)),
         }
     }
+}
 
-    /// Whether this look draws without colour.
-    pub const fn mono(&self) -> bool {
-        self.mono
+// ───────────────────────────────────────────────────────────────────
+// 5. TESTS
+// ───────────────────────────────────────────────────────────────────
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use crate::style::sheet::SHEET;
+
+    /// A hex reads six digits of either case into one colour at all three tiers, so a palette line
+    /// cannot depend on which tier the terminal takes.
+    #[test]
+    fn hex_reads_six_digits() {
+        let grey = hex("#808080");
+        assert_eq!(
+            Tier::C16.of(grey),
+            Color::Rgb(128, 128, 128),
+            "the grey at the 16-colour tier"
+        );
+        assert_eq!(
+            Tier::C256.of(grey),
+            Color::Rgb(128, 128, 128),
+            "the grey at the 256-colour tier"
+        );
+        assert_eq!(
+            Tier::Rgb.of(grey),
+            Color::Rgb(128, 128, 128),
+            "the grey at the truecolor tier"
+        );
+        assert_eq!(
+            Tier::Rgb.of(hex("#0A0b0C")),
+            Color::Rgb(10, 11, 12),
+            "upper and lower case digits read alike"
+        );
     }
 
-    /// Whether this look draws the ASCII stand-ins.
-    pub const fn ascii(&self) -> bool {
-        self.ascii
+    /// A colour of the wrong length panics at the line that holds it, so a truncated value cannot
+    /// reach a frame as a colour of its own.
+    #[test]
+    #[should_panic(expected = "a colour is #RRGGBB")]
+    fn hex_refuses_a_short_value() {
+        let _ = hex("#80808");
+    }
+
+    /// A digit outside the hex set panics at the line that holds it, so a typo cannot reach a frame
+    /// as a colour of its own.
+    #[test]
+    #[should_panic(expected = "a colour is #RRGGBB")]
+    fn hex_refuses_a_bad_digit() {
+        let _ = hex("#80808g");
+    }
+
+    /// Each tier takes its own argument, so one value can draw as a terminal word, a table index
+    /// or a channel triple, which is the whole reason the three arguments exist.
+    #[test]
+    fn tiers_reads_one_value_per_tier() {
+        let colour = tiers(RED, idx(244), hex("#808080"));
+        assert_eq!(
+            Tier::C16.of(colour),
+            Color::Red,
+            "the 16-colour tier takes the terminal word"
+        );
+        assert_eq!(
+            Tier::C256.of(colour),
+            Color::Indexed(244),
+            "the 256-colour tier takes the table index"
+        );
+        assert_eq!(
+            Tier::Rgb.of(colour),
+            Color::Rgb(128, 128, 128),
+            "the truecolor tier takes the channel triple"
+        );
+    }
+
+    /// A weight the 16-colour tier holds alone carries a meaning its colour cannot, while the
+    /// richer tiers leave it off so a weight and an ink never say the same thing twice.
+    #[test]
+    fn sixteen_colour_weights_hold_only_at_sixteen() {
+        let dim = role(Ink::Dim).dim16();
+        let sixteen = Look::new(&SHEET, Tier::C16, false, false).role(|_| dim);
+        let table = Look::new(&SHEET, Tier::C256, false, false).role(|_| dim);
+        let truecolor = Look::new(&SHEET, Tier::Rgb, false, false).role(|_| dim);
+        assert!(
+            sixteen.add_modifier.contains(Modifier::DIM),
+            "the 16-colour tier drops the weight its colour cannot carry"
+        );
+        assert_eq!(
+            table.fg,
+            Some(SHEET.colors.dim.c256),
+            "the dim ink does not reach the 256-colour tier"
+        );
+        assert!(
+            !table.add_modifier.contains(Modifier::DIM),
+            "the 256-colour tier takes a weight its colour already carries"
+        );
+        assert!(
+            !truecolor.add_modifier.contains(Modifier::DIM),
+            "the truecolor tier takes a weight its colour already carries"
+        );
+    }
+
+    /// A background a role names reaches the style, so a part can patch the colours of what it
+    /// lies on.
+    #[test]
+    fn on_sets_the_background() {
+        let style =
+            Look::new(&SHEET, Tier::C256, false, false).role(|_| role(Ink::Text).on(Ink::Dim));
+        assert_eq!(
+            style.bg,
+            Some(SHEET.colors.dim.c256),
+            "the dim ink drawn behind text"
+        );
+    }
+
+    /// Mono drops both colours at every tier and keeps the 16-colour weights, so a meaning never
+    /// rides on a colour that a mono terminal cannot draw.
+    #[test]
+    fn mono_drops_colour_at_every_tier() {
+        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+            let style =
+                Look::new(&SHEET, tier, true, false).role(|_| role(Ink::Dim).on(Ink::Text).dim16());
+            assert_eq!(style.fg, None, "a foreground survives mono at {tier:?}");
+            assert_eq!(style.bg, None, "a background survives mono at {tier:?}");
+            assert!(
+                style.add_modifier.contains(Modifier::DIM),
+                "the 16-colour weight is lost under mono at {tier:?}"
+            );
+        }
     }
 }
