@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 19.3: improvements-build"
-description: "The amendments to the verdict rule, the PF-06 score, the further-fall bars, the reviewers, the one row with a stop rule and the row built by waiting on markers, each with the operator decision or rule behind it."
+description: "The amendments to the verdict rule, the PF-06 score, the further-fall bars, the reviewers, the one row with a stop rule and the row built by waiting on markers, each with the operator decision or rule behind it and the four rows the operator's reviewer ruled on."
 trigger_phrases:
   - "019-003 improvements build decisions"
 importance_tier: "normal"
@@ -625,4 +625,388 @@ The ratio 198 / 134 is 1.48, at most 2, so this record stands.
 **How to roll back**: revert the commit that carries this record.
 <!-- /ANCHOR:adr-006-impl -->
 <!-- /ANCHOR:adr-006 -->
+
+---
+
+<!-- ANCHOR:adr-007 -->
+## ADR-007: PF-02 is kept and waived
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-03 |
+| **Deciders** | The operator, asked through AskUserQuestion on 2026-12-03, answered "Ask fable" for PF-02 and PF-11 and "Ask same fable" for PF-09 and PF-12, so the Fable 5.2 medium reviewer's ruling under `## Ruling on the not-better rows` of the Z2 review `review-019-003-z2-r1.md`, kept in the coordinator's build state folder, binds as the operator's decision |
+
+---
+
+<!-- ANCHOR:adr-007-context -->
+### Context
+
+The row's metric is the `npm-suite` wall. It read 284695.2 on `4cde0025d48` and 269777.4 at the row's commit, a fall inside the margin of 54733.9, so the wall is level and the wall First check stays unmet. Suite CPU of the same two readings fell 21.6 percent: 551790, from the runs 553810, 551790 and 551200 with a spread of 2610 at load 4.64, to 432340, from the runs 432340, 432680 and 431780 with a spread of 900 at load 3.07. The fall of 119450 is past the margin of 2610 at loads 1.57 apart. It holds at the head, 556960 to 453240 with a spread of 10700 at loads 5.19 and 5.63. max-rss is level, 380.4 to 441.7 MB inside a spread of 66.7.
+
+### Constraints
+
+- The row's config and its test `describe('PF-02 ` stay.
+- Only the PF-02 Verdict cells change.
+<!-- /ANCHOR:adr-007-context -->
+
+---
+
+<!-- ANCHOR:adr-007-decision -->
+### Decision
+
+**We chose**: the row is kept and its Verdict reads `waived`.
+
+**How it works**: The Verdict reads `waived` in the Approved rows table of `spec.md` and under `### Verdicts` of `implementation-summary.md`, with the readings above. The row's config and its test `describe('PF-02 ` stay, so nothing the row built leaves the tree.
+<!-- /ANCHOR:adr-007-decision -->
+
+---
+
+<!-- ANCHOR:adr-007-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Keep the row and waive it (chosen)** | the CPU fall of 21.6 percent stays in the tree | the wall the row names does not move, so the row cannot read `better` | 8/10 |
+| Revert the row's commit | the suite returns to one config | loses a CPU fall of 119450 that holds at the head | 4/10 |
+
+**Why this one**: it follows the decision named in the metadata. The scores are the orchestrator's judgment and not the operator's.
+<!-- /ANCHOR:adr-007-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-007-consequences -->
+### Consequences
+
+**What improves**:
+- the suite keeps a CPU fall of 119450 past a margin of 2610 at loads 1.57 apart and again at the head.
+
+**What it costs**:
+- the wall the row names is level, so the row adds no wall gain. Mitigation: the readings above record where the gain went.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A later reading finds the CPU fall was load noise | M | the fall holds at the head at loads 5.19 and 5.63 |
+<!-- /ANCHOR:adr-007-consequences -->
+
+---
+
+<!-- ANCHOR:adr-007-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the wall reads level while CPU fell 21.6 percent, so a ruling was owed |
+| 2 | **Beyond Local Maxima?** | PASS | the keep and the revert were both weighed |
+| 3 | **Sufficient?** | PASS | no product file and no verdict margin changes |
+| 4 | **Fits Goal?** | PASS | criterion 1 counts `better` or `waived` |
+| 5 | **Open Horizons?** | PASS | a later reading can replace it by a new record |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-007-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-007-impl -->
+### Implementation
+
+**What changes**:
+- the PF-02 Verdict cells of the Approved rows table in `spec.md` and of `### Verdicts` in `implementation-summary.md`.
+
+**How to roll back**: revert the commit that carries this record.
+<!-- /ANCHOR:adr-007-impl -->
+<!-- /ANCHOR:adr-007 -->
+
+---
+
+<!-- ANCHOR:adr-008 -->
+## ADR-008: PF-11 is reverted
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-03 |
+| **Deciders** | The operator, asked through AskUserQuestion on 2026-12-03, answered "Ask fable" for PF-02 and PF-11 and "Ask same fable" for PF-09 and PF-12, so the Fable 5.2 medium reviewer's ruling under `## Ruling on the not-better rows` of the Z2 review `review-019-003-z2-r1.md`, kept in the coordinator's build state folder, binds as the operator's decision |
+
+---
+
+<!-- ANCHOR:adr-008-context -->
+### Context
+
+The wall is read against the `pf02` reading, 269777.4 to 315348.4, the runs 282071.1, 315348.4 and 319918.5 against 256277.4, 269777.4 and 311011.3. The rise of 45571 lies inside the margin of 54733.9, so neither a gain nor a harm is shown. CPU is level, 432340 to 437120. max-rss 441.7 to 330.1 MB with a spread of 122.7 shows no gain. The row was approved because `runner.vitest.ts` set the suite wall by itself. After the split the largest file was 0.465 to 0.523 of the wall and the wall still did not fall, so the premise failed.
+
+### Constraints
+
+- The 77 runner tests go back into `runner.vitest.ts`.
+- The test README and three feature-catalog pages name `runner.vitest.ts` again.
+<!-- /ANCHOR:adr-008-context -->
+
+---
+
+<!-- ANCHOR:adr-008-decision -->
+### Decision
+
+**We chose**: the row is reverted.
+
+**How it works**: The revert of `6bdeacf7169` puts the 77 runner tests back into `runner.vitest.ts` and makes the test README and three feature-catalog pages name that file again. The Verdict reads `waived` against this record in the Approved rows table of `spec.md` and under `### Verdicts` of `implementation-summary.md`. The row's test left with its code, so goal criterion 2 and AC-003 do not count a missing `describe('PF-11 ` for this row. A settling reading of the head before and after the revert is recorded under `### Probes` of `implementation-summary.md`.
+<!-- /ANCHOR:adr-008-decision -->
+
+---
+
+<!-- ANCHOR:adr-008-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Revert the split (chosen)** | the 77 runner tests sit in one file again, as the premise assumed | the split work is discarded | 8/10 |
+| Keep the split and waive it | the files stay smaller | keeps a change whose premise failed and that moved no wall | 4/10 |
+
+**Why this one**: it follows the decision named in the metadata. The scores are the orchestrator's judgment and not the operator's.
+<!-- /ANCHOR:adr-008-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-008-consequences -->
+### Consequences
+
+**What improves**:
+- the tree returns to the layout the suite was measured with, so the 77 runner tests sit in one file again.
+
+**What it costs**:
+- the split work of `6bdeacf7169` is discarded and one file holds the suite wall again. Mitigation: a later row can split it against a reading that shows the wall move.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The suite keeps a wall that no single file explains | L | the settling reading under `### Probes` records the wall before and after the revert |
+<!-- /ANCHOR:adr-008-consequences -->
+
+---
+
+<!-- ANCHOR:adr-008-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the row moved no wall and its premise failed |
+| 2 | **Beyond Local Maxima?** | PASS | the keep and the revert were both weighed |
+| 3 | **Sufficient?** | PASS | no verdict margin changes and no new metric |
+| 4 | **Fits Goal?** | PASS | criterion 1 counts the `waived` verdict |
+| 5 | **Open Horizons?** | PASS | a later reading can replace it by a new record |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-008-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-008-impl -->
+### Implementation
+
+**What changes**:
+- commit `6bdeacf7169` is reverted and the 77 runner tests go back into `runner.vitest.ts`.
+- the test README and three feature-catalog pages name `runner.vitest.ts` again.
+- the PF-11 Verdict cells read `waived`.
+
+**How to roll back**: revert the revert commit.
+<!-- /ANCHOR:adr-008-impl -->
+<!-- /ANCHOR:adr-008 -->
+
+---
+
+<!-- ANCHOR:adr-009 -->
+## ADR-009: PF-09 is reverted
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-03 |
+| **Deciders** | The operator, asked through AskUserQuestion on 2026-12-03, answered "Ask fable" for PF-02 and PF-11 and "Ask same fable" for PF-09 and PF-12, so the Fable 5.2 medium reviewer's ruling under `## Ruling on the not-better rows` of the Z2 review `review-019-003-z2-r1.md`, kept in the coordinator's build state folder, binds as the operator's decision |
+
+---
+
+<!-- ANCHOR:adr-009-context -->
+### Context
+
+The `queue-drain-10-vault` wall read 5528 on `4cde0025d48` and 5502.9 at the head, inside a margin of 62.8 at loads 4.36 and 3.96. CPU 2290 to 2270 and max-rss 139.2 to 138.6 MB are level. The same ten-request drain took 5354.2 without a vault and 5376.4 with one, about 2 ms per request, so the file store has no cost to remove. A keychain store might cost more, but goal D4 keeps the keychain out of every measurement, so that gain cannot be shown here. The row put a cache into the path that keeps stored values out of prompts and chats, and the Z2 review found its product wiring unpinned by any test and a crash window in which a replaced value was not seen until the pass ended.
+
+### Constraints
+
+- Every body and delivery check reads the vault again.
+- The reading files stay in `scratch/`.
+<!-- /ANCHOR:adr-009-context -->
+
+---
+
+<!-- ANCHOR:adr-009-decision -->
+### Decision
+
+**We chose**: the row is reverted.
+
+**How it works**: The revert of `db4a28c825b` turns every body and delivery check back to the vault and returns the citations of the five files it moved to where they were. The reading files stay in `scratch/` as the record that the vault read is not a cost worth a row. The Verdict reads `waived` against this record in the Approved rows table of `spec.md` and under `### Verdicts` of `implementation-summary.md`. This closes the review's P1 finding on the vault tests and its P2 finding on the crash window with no other change. The row's test left with its code, so goal criterion 2 and AC-003 do not count a missing `describe('PF-09 ` for this row.
+<!-- /ANCHOR:adr-009-decision -->
+
+---
+
+<!-- ANCHOR:adr-009-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Revert the cache (chosen)** | the cached path leaves the tree and both findings close with no new test | the vault read stays as it was | 8/10 |
+| Keep the cache and waive it | the cache stays for a later keychain store | keeps product wiring that no test pins and a crash window open | 4/10 |
+
+**Why this one**: it follows the decision named in the metadata. The scores are the orchestrator's judgment and not the operator's.
+<!-- /ANCHOR:adr-009-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-009-consequences -->
+### Consequences
+
+**What improves**:
+- the path that keeps stored values out of prompts and chats holds no cache, so the two review findings close with no new test.
+
+**What it costs**:
+- the row leaves no product change. Mitigation: the reading files in `scratch/` record that the vault read is not a cost worth a row.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A later keychain store pays a vault read that the cache would have saved | L | goal D4 keeps the keychain out of every measurement, so that cost sits outside this goal |
+<!-- /ANCHOR:adr-009-consequences -->
+
+---
+
+<!-- ANCHOR:adr-009-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the row had no cost to remove and the review found two faults |
+| 2 | **Beyond Local Maxima?** | PASS | the keep and the revert were both weighed |
+| 3 | **Sufficient?** | PASS | no verdict margin changes and no new metric |
+| 4 | **Fits Goal?** | PASS | criterion 1 counts the `waived` verdict |
+| 5 | **Open Horizons?** | PASS | a keychain reading can open a new row by a new record |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-009-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-009-impl -->
+### Implementation
+
+**What changes**:
+- commit `db4a28c825b` is reverted and the citations of the five files it moved go back.
+- the PF-09 Verdict cells read `waived`.
+
+**How to roll back**: revert the revert commit.
+<!-- /ANCHOR:adr-009-impl -->
+<!-- /ANCHOR:adr-009 -->
+
+---
+
+<!-- ANCHOR:adr-010 -->
+## ADR-010: PF-12 is kept and waived
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-03 |
+| **Deciders** | The operator, asked through AskUserQuestion on 2026-12-03, answered "Ask fable" for PF-02 and PF-11 and "Ask same fable" for PF-09 and PF-12, so the Fable 5.2 medium reviewer's ruling under `## Ruling on the not-better rows` of the Z2 review `review-019-003-z2-r1.md`, kept in the coordinator's build state folder, binds as the operator's decision |
+
+---
+
+<!-- ANCHOR:adr-010-context -->
+### Context
+
+`ui-idle` idle-wakeups fell from 15 to 10.18 per second at the row's commit, past a margin of 0.11, a fall of 32 percent in product code on the metric the row names. It misses only the two absolute bars of its First check: 10.18 is 0.18 above the bar of 10, and the `ui-redraw` cpu-per-key read 0.65 against 0.6, a gap equal to the spread at loads 1.25 and 4.49 that the verdict rule does not let be compared. The head passes both bars, 8.41 wake-ups per second and 0.4 cpu per key. PF-13 is scored against the `pf12` reading under ADR-003, so a revert would also unseat a row that reads better.
+
+### Constraints
+
+- The row's code and its test stay.
+- PF-13 keeps the `pf12` reading it is scored against.
+<!-- /ANCHOR:adr-010-context -->
+
+---
+
+<!-- ANCHOR:adr-010-decision -->
+### Decision
+
+**We chose**: the row is kept and its Verdict reads `waived`.
+
+**How it works**: The Verdict reads `waived` against this record in the Approved rows table of `spec.md` and under `### Verdicts` of `implementation-summary.md`. The row's code and its test stay, so PF-13 keeps the `pf12` reading it is scored against under ADR-003.
+<!-- /ANCHOR:adr-010-decision -->
+
+---
+
+<!-- ANCHOR:adr-010-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Keep the row and waive it (chosen)** | the screen keeps one timer and PF-13 keeps the reading it is scored against | the two absolute bars of the First check are missed at the row's commit | 8/10 |
+| Revert the row's commit | the screen returns to two timers | unseats PF-13, which reads better against the `pf12` reading | 4/10 |
+
+**Why this one**: it follows the decision named in the metadata. The scores are the orchestrator's judgment and not the operator's.
+<!-- /ANCHOR:adr-010-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-010-consequences -->
+### Consequences
+
+**What improves**:
+- the screen keeps one timer and PF-13 keeps the reading it is scored against.
+
+**What it costs**:
+- the row misses two absolute bars at its own commit, so its Verdict is `waived`. Mitigation: the head passes both bars, 8.41 wake-ups per second and 0.4 cpu per key.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A later reading finds the fall was the load | M | the head reads 8.41, a margin of 1.59 below the bar of 10 |
+| A later revert of PF-12 also unseats PF-13 | M | PF-13 is read against the `pf12` reading under ADR-003 |
+<!-- /ANCHOR:adr-010-consequences -->
+
+---
+
+<!-- ANCHOR:adr-010-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the row cuts wake-ups 32 percent yet misses two absolute bars |
+| 2 | **Beyond Local Maxima?** | PASS | the keep and the revert were both weighed |
+| 3 | **Sufficient?** | PASS | no verdict margin changes and no new metric |
+| 4 | **Fits Goal?** | PASS | criterion 1 counts the `waived` verdict |
+| 5 | **Open Horizons?** | PASS | a later reading can replace it by a new record |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-010-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-010-impl -->
+### Implementation
+
+**What changes**:
+- the PF-12 Verdict cells of the Approved rows table in `spec.md` and of `### Verdicts` in `implementation-summary.md`.
+
+**How to roll back**: revert the commit that carries this record.
+<!-- /ANCHOR:adr-010-impl -->
+<!-- /ANCHOR:adr-010 -->
 

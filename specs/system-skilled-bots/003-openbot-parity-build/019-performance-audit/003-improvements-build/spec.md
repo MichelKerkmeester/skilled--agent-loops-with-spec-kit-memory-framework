@@ -102,15 +102,15 @@ T001 fills this table from the `Approved rows:` line of `../002-synthesis/resear
 | ID | Opportunity | Harness case | Baseline median | Re-measure median | After median | Unit | Verdict |
 |----|-------------|--------------|-----------------|-------------------|--------------|------|---------|
 | PF-01 | Exit the screen when its terminal closes without a hang-up signal | `ui-dead-tty` cpu-after-close | 29980 | 30010 | 130 | ms | better |
-| PF-02 | Cap suite parallelism and run the process-starting files in a narrower project | `npm-suite` wall | 206114.9 | 284695.2 | 269777.4 | ms | not better |
+| PF-02 | Cap suite parallelism and run the process-starting files in a narrower project | `npm-suite` wall | 206114.9 | 284695.2 | 269777.4 | ms | waived |
 | PF-03 | Load only the modules a verb needs by cutting the import edges that pull in the runner | `cli-status-json` max-rss | 146.5 | 141 | 130.9 | MB | better |
 | PF-04 | Start kept-alive listeners with only their channel's modules | `soak-listener-idle` rss | 102.4 | 102.8 | 99.7 | MB | better |
 | PF-06 | Serve one screen refresh from one child process and skip it when nothing changed | `ui-idle` treeCpuMs | 6385.2 | 7828.5 | 3612.9 | ms | better |
 | PF-07 | Bound the status read and relax the index's sync mode | `cli-status-seed-20000` wall | none | 227.1 | 165.2 | ms | waived |
 | PF-08 | Exit an empty or held drain before the runtime and job environment load | `cli-drain-empty` cpu | 560 | 490 | 270 | ms | better |
-| PF-09 | Read the secret vault once per drain process and keep every value | `queue-drain-10-vault` wall | none | 5528 | 5502.9 | ms | not better |
-| PF-11 | Split `runner.vitest.ts` into several files, since it sets the suite wall by itself | `npm-suite` wall | 206114.9 | 284695.2 | 315348.4 | ms | not better |
-| PF-12 | Let the screen wait on input with one timer in place of two | `ui-idle` idle-wakeups | 14.78 | 15 | 10.18 | per-s | not better |
+| PF-09 | Read the secret vault once per drain process and keep every value | `queue-drain-10-vault` wall | none | 5528 | 5502.9 | ms | waived |
+| PF-11 | Split `runner.vitest.ts` into several files, since it sets the suite wall by itself | `npm-suite` wall | 206114.9 | 284695.2 | 315348.4 | ms | waived |
+| PF-12 | Let the screen wait on input with one timer in place of two | `ui-idle` idle-wakeups | 14.78 | 15 | 10.18 | per-s | waived |
 | PF-13 | Back off the 10 ms poll that waits on a screen child | `ui-idle` idle-wakeups | 14.78 | 15 | 9.32 | per-s | better |
 | PF-15 | Replace fixed sleeps in the crate's pty tests with waits on output | `cargo-suite` wall | 32194.1 | 32552.8 | 21383.1 | ms | better |
 
