@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 20.9: the visual redesign is designed, approved, built and fixed after its build review, and waits for the coordinator's re-check of the fix round."
+description: "Phase 20.9: the visual redesign is designed, approved, built and fixed through two rounds, with an Opus re-check pass, and waits on a Fable build pass for AC-007."
 trigger_phrases:
   - "visual redesign implementation summary"
   - "phase 20.9 planned state"
@@ -9,17 +9,18 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign"
-    last_updated_at: "2026-12-02T20:30:00Z"
-    last_updated_by: "020-009-design"
-    recent_action: "Wrote the version 2 design docs"
-    next_safe_action: "Run tasks.md from T000"
-    blockers: []
+    last_updated_at: "2026-12-03T20:00:00Z"
+    last_updated_by: "020-009-close"
+    recent_action: "Recorded the Opus build re-check pass, AC-007 still Unmet"
+    next_safe_action: "Get a Fable build pass or a decision that accepts the Opus pass"
+    blockers:
+      - "AC-007 asks for a Fable 5.2 medium build pass and the pass came from Opus 5.5 medium"
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-009-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 90
     open_questions: []
     answered_questions: []
 ---
@@ -38,7 +39,7 @@ _memory:
 |-------|-------|
 | **Spec Folder** | 009-visual-redesign |
 | **Status** | In Progress |
-| **Completed** | Build and Z2 fix round done 2026-12-03, build re-check pending |
+| **Completed** | Build and both fix rounds done 2026-12-03, Opus re-check PASS, Fable build pass missing |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -56,6 +57,8 @@ Version 3 answers the operator's words, "Fonts used, conversation text ui etc sh
 Phase 3 built VR-01 to VR-17 and VR-19 in the crate, one commit per row, from `d677c9d5287` to `9dd42675faa`, after the operator approved the look (Q082). VR-18 is declined. The after sets, 87 desktop and 14 phone shots, are in `captures/after/` and `captures/after-phone/` and in the skill folder.
 
 Phase 4 answered the build review (Z2 round 1, REVISE 0/5/4) with one commit per finding on top of `9dd42675faa`: the ask guard measures a refused panel with its status line, an Inbox question with replies waits under `Waiting for you`, no `↓ 0` marker, the capture shim fails a surface's part of the merged refresh, every screen design frame comes from the drawn cells, and a one-row Inbox list above a panel keeps the question. Both after sets were retaken at `b4e7556ac74`. Each behaviour fix carries a test that failed first, recorded in its commit body and in `evidence/review.md`.
+
+Phase 5 answered the Opus 5.5 medium re-check (Z2 round 2, REVISE 0/1/1) and the operator's folder ungroup (epic Q107): the gone frame is compared whole (`a39b6ebe74a`), every shot is drawn in SF Mono Medium 15, the desktop shots sit at the root of `terminal-screen/desktop/` and shot 39 draws the newer-messages marker (`7f36d1546fd`). The Opus 5.5 medium re-check of that round (Z2 round 3, `review-020-009-z2-r3.md`) returned PASS 0/0/0 at `2b33559d8cc`. AC-007 still asks for a Fable 5.2 medium pass of the build (D5), so the unit is not closed.
 
 ### Gates
 
@@ -150,9 +153,9 @@ The design ran in Phase 1a with file-disjoint workers and Fable 5.2 medium revie
 | C2, REQ-006: `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Run 2026-12-03: it prints `\| **Approved** \| Met \|`, with `\| **Answer** \| Q082 \|` above it. |
 | C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `58` | Run 2026-12-03: `58`, every image present. |
 | C4, REQ-008: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Run 2026-12-03: prints nothing, every row's test passes. |
-| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Run 2026-12-03: the design rows hold. The build review round 1 reads `revise`, so the `build:` pass row waits for the coordinator's re-check. |
+| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Run 2026-12-03 after Z2 round 3: the design rows hold and no fail row is open. The `build:` Fable check prints nothing: the Fable round 1 reads `revise`, and the pass row of round 3 reads `opus \| medium \| pass`. |
 | C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Run 2026-12-03: `87`, retaken at `a39b6ebe74a` and drawn in SF Mono Medium 15. |
-| C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Run 2026-12-03: `2`, AC-007 and AC-015, both waiting on the build re-check. |
+| C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Run 2026-12-03: `2`, AC-007 and AC-015, both waiting on a Fable build pass or a decision that accepts the Opus pass. |
 | C8, REQ-019: `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Run 2026-12-03: `14`, retaken at `a39b6ebe74a` and drawn in SF Mono Medium 15. |
 | The crate gate this child found: `cargo fmt --check` and `cargo clippy -D warnings` | Run 2026-12-03 on the final head: fmt exit 0, clippy `-D warnings` clean, the crate suite through the lock 726 passed, 0 failed, 1 ignored. |
 | No product file changed since `Base:` | Superseded by AC-009: against the build base `d677c9d5287`, `src/keys.rs` above its tests and `Cargo.toml` are unchanged. |

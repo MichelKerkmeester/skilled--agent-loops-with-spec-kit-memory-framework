@@ -247,14 +247,14 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 
 | Category | Total | Verified |
 |----------|-------|----------|
-| P0 Items | 11 | 4/11 |
-| P1 Items | 2 | 0/2 |
+| P0 Items | 11 | 10/11, CHK-010 open: the build pass row is Opus 5.5 medium, not Fable |
+| P1 Items | 2 | 1/2, CHK-013 open on AC-007 |
 | P2 Items | 1 | 1/1 |
-| Tasks | 49 | 21 of 49 done |
-| REQ rows | 22 | 0 of 22 done |
-| Acceptance rows | 22 | 0 of 22 done |
+| Tasks | 49 | 46 of 49 done, T021 (operator), Z3 and Z5 open |
+| REQ rows | 22 | 19 Met, 1 Waived (REQ-020), 2 Unmet (REQ-007, REQ-015) |
+| Acceptance rows | 22 | 19 Met, 1 Waived (AC-020), 2 Unmet (AC-007, AC-015) |
 
-**Verification Date**: 2026-12-02, Phase 1a design only
+**Verification Date**: 2026-12-03, after the build re-check Z2 round 3 (Opus 5.5 medium, PASS 0/0/0)
 <!-- /ANCHOR:summary -->
 
 ---
