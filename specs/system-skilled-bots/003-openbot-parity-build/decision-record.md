@@ -117,6 +117,10 @@ _memory:
 | Q083 | The 020.010 design is approved with the readable Rust style sheet, `src/style/sheet.rs`, and not the plain JSON style file. | The operator chose "Approve, Rust sheet (Recommended)" on 2026-12-03 at 06:03. | Approve, JSON style file and Not yet | The 020 `spec.md` phase map row 10, and section 5 and the approval record of 020.010's design once that child merges |
 | Q084 | 020.010 cut 1 builds before 020.009, so the crate order is 019.003, then 020.010 cut 1, then 020.009, then 020.002 to 020.007, then 020.010 cut 2. | The redesign then restyles the app through the sheet and the components instead of drawing the same views twice. The operator chose "010 cut 1 first (Recommended)" on 2026-12-03 at 06:03. | 009 build first | The 020 `spec.md` PD-1 and the 003 `spec.md` BUILD ORCHESTRATION rows for 020.009 and 020.010 |
 | Q085 | 020.010 cut 2, the split of `state.rs`, `keys.rs` and `cli.rs`, builds after 020.007. | Built after the TX rows, cut 2 reads `state.rs` once in its last shape and no TX row has to translate its paths. The operator chose "After 020.007 (Recommended)" on 2026-12-03 at 06:03. | Straight after 020.009 | The 020 `spec.md` PD-1, and section 12.3 of 020.010's design once that child merges |
+| Q086 | The typing rows of the 020.001 key-map delta are approved: TX-02, TX-05, TX-06, TX-11, TX-13, TX-15, TX-27, TX-28 and PH-03 build as section 1 of the delta writes them. | The coordinator asked question 1 of the delta's approval question as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1 and 7 |
+| Q087 | The reading rows of the 020.001 key-map delta are approved: TX-12, TX-16, TX-17, TX-18 and TX-19 build. K1 is decided: on the Chat tab, with search results open after a drill, `Esc` closes the search first and only then returns to the drill origin. | The coordinator asked question 2 as written. The operator chose "Approve, search Esc first" on 2026-12-03 at about 08:30. No row is struck. | Approve, drill Esc first and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1, 3 and 7 |
+| Q088 | The navigation rows of the 020.001 key-map delta are approved: PH-01, TX-03, TX-24 and TX-26 build. | The coordinator asked question 3 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 1 and 7 |
+| Q089 | The footer rows of the 020.001 key-map delta are approved: PH-02 and PH-05 build, and a prompt keeps opening with no chosen reply, so 020.001's ADR-006 stands. | The coordinator asked question 4 as written. The operator chose "Approve" on 2026-12-03 at about 08:30. No row is struck. | Approve, open on first reply and Strike | `020-terminal-ux-build/001-key-map-delta/design/key-map.md` sections 5, 6 and 7, and `020-terminal-ux-build/001-key-map-delta/decision-record.md` |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -1797,6 +1801,78 @@ After 020.007 (Recommended) | Straight after 020.009
 Answer:
 ```text
 After 020.007 (Recommended)
+```
+
+### Q086
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 1 of the 020.001 key-map delta approval, headed `Typing keys`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the typing rows of the key-map delta? TX-02 readline keys (`Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y`, `Alt+B`, `Alt+F`, `Alt+D`). TX-05 `Ctrl+R` history search. TX-06 `Enter` queues one line while a reply is out. TX-11 `Shift+Enter` and `Alt+Enter` add a line feed where the terminal reports the modifier. Where it does not they send the draft: `Shift+Enter` in macOS Terminal and in tmux without `extended-keys`, and `Alt+Enter` in a terminal that does not send Option as Meta. A backslash then `Enter` adds a line in every terminal, and `Ctrl+J` stays a new-line key. TX-13 `Ctrl+S` draft stash. TX-15 `Ctrl+G` external editor. TX-27 `Backspace` removes a whole paste chip. TX-28 `@` at a word start opens a file list. PH-03 a draft guard: `Up` and `Down` walk the message history only in an empty composer or an unedited recalled line, so a drag on the phone never replaces typed text. To strike only some rows, choose `Other` and name their ids.
+```
+
+Options:
+```text
+Approve | Strike
+```
+
+Answer:
+```text
+Approve
+```
+
+### Q087
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 2 of the 020.001 key-map delta approval, headed `Reading keys`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the reading rows? TX-12 `Home` and `End` jump to the first and the newest message on the Chat tab. TX-16 `Ctrl+F` transcript search with `n` and `N`. TX-17 `Alt+T` theme list with live preview. TX-18 `Ctrl+O` full-screen transcript viewer. TX-19 `Alt+H` toggles code highlighting. K1: if TX-16 and the TX-24 row of question 3 both build, which `Esc` acts first on the Chat tab when search results are open after a drill? The first option closes the search first and the second returns to the drill origin first. To strike only some rows, choose `Other`, name their ids and say which `Esc` goes first.
+```
+
+Options:
+```text
+Approve, search Esc first | Approve, drill Esc first | Strike
+```
+
+Answer:
+```text
+Approve, search Esc first
+```
+
+### Q088
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 3 of the 020.001 key-map delta approval, headed `Navigation`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the navigation rows? PH-01 `Tab` and `Shift+Tab` switch tabs, so the phone switches in 2 taps instead of 5. TX-03 `d` opens a row's detail over the body below 120 columns, and `d` or `Esc` closes it. TX-24 `Esc` returns to the tab and row a drill left. TX-26 under the `--mouse` flag the wheel scrolls and a click selects a tab or a row. On the phone the flag costs the tap that opens the keyboard. To strike only some rows, choose `Other` and name their ids.
+```
+
+Options:
+```text
+Approve | Strike
+```
+
+Answer:
+```text
+Approve
+```
+
+### Q089
+<!-- source: AskUserQuestion answer of 2026-12-03 at about 08:30 on question 4 of the 020.001 key-map delta approval, headed `Footer`. The coordinator asked the question of `001-key-map-delta/design/approval-question.md` as written, so its text stands as the question -->
+
+Question:
+```text
+Approve the footer rows? PH-02 new label tiers, so at 46 columns `Enter open`, `Enter type`, `n deny` and `y approve once` stay drawn. PH-05 (OX-13) `[ ] cycle`, `PgUp/PgDn page` and `Ctrl+C exit` move to the help panel, so line 1 of Activity reads `Alt+1..4 tabs · Tab cycle · ↑↓ jk select`. Decided in the design and shown here: `Ctrl+C` stays unbound in the new modes, where `Esc` closes (K2). A prompt keeps opening with no chosen reply (PH-04, ADR-006), so a double tap on `Enter` cannot approve and the first reply stays 2 taps. The second option reopens that decision. To strike only PH-02 or only PH-05, choose `Other`, name it and say whether a prompt opens on its first reply.
+```
+
+Options:
+```text
+Approve | Approve, open on first reply | Strike
+```
+
+Answer:
+```text
+Approve
 ```
 
 <!-- /ANCHOR:operator-answers-verbatim -->
