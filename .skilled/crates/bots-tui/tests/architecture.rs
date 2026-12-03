@@ -6,6 +6,12 @@
 //! A module may name only the crate modules its row of the import table allows, and a file that
 //! draws may hold no look of its own. Both checks are plain scanners taking `(path, source)`, so
 //! the two scanner tests below drive the same code the two real checks do.
+//!
+//! The scanners read text, not Rust, so four forms that good-faith code never writes pass them:
+//! a climb to the crate root inside a group (`use super::{super::x}`), a ratatui alias
+//! (`use ratatui as rt`), a colour named by its full path (`ratatui::style::Color` in a turbofish)
+//! and a colour reached through `use ratatui::style::*`. Review catches those, because a rule for
+//! each would cost more scanner than the risk earns.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS

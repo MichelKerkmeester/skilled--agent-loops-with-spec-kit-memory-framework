@@ -206,6 +206,8 @@ The downloaded web pages of the pi lineage (4.4 MB of third-party HTML under its
 2. **The style form needs the operator.** The design recommends the Rust sheet and keeps the JSON file as the alternative.
 3. **The build order needs the operator.** AD-2 puts cut 1 before 020.009's build and AD-4 puts cut 2 after 020.007, and the coordinator names both at 06:00.
 4. **The frame writer is measured on a prototype, not built.** It wrote the compared rows of one glyph change and left the rows the design names. The build writes it at C1-28.
+5. **The import check reads text, not Rust.** Two import forms pass it: `use super::{super::...}`, which climbs to the crate root inside a group, and `use ratatui as rt`, which lets a module name any ratatui path through the alias. Good-faith code writes neither, so the check flags the forms code does use (`super::super`, `crate::{` and `crate as`) and leaves these two to review. The module comment at the top of `tests/architecture.rs` names all four forms.
+6. **The look check misses two colour forms.** A colour named by its full path, as in `"red".parse::<ratatui::style::Color>()`, and a colour reached through `use ratatui::style::*` both pass it. Good-faith code writes neither, and review catches them.
 <!-- /ANCHOR:limitations -->
 
 ---
