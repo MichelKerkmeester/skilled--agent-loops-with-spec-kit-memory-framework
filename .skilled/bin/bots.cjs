@@ -403,8 +403,11 @@ function checkEnqueue(options, ids) {
   }
   if (ids.length !== 1) return 'enqueue needs a bot id';
   if (options.source === undefined) return 'enqueue needs --source';
-  // Only the drain writes a chain request, so an operator's request cannot pose as a step of a workflow.
+  // Only their own producers write these three sources, so an operator's request cannot pose as a
+  // workflow step, a resume or a commit.
   if (options.source === 'chain') return 'enqueue --source chain is written only by the drain';
+  if (options.source === 'answer') return 'enqueue --source answer is written only by bots answer';
+  if (options.source === 'git-commit') return 'enqueue --source git-commit is written only by bots enqueue --git-commit';
   if (options['event-id'] === undefined && options.key === undefined) return 'enqueue needs --event-id or --key';
   return null;
 }
