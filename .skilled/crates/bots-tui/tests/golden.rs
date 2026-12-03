@@ -4,7 +4,7 @@
 
 //! Records every drawn cell and the cursor of a fixed list of frames in text files and compares
 //! against them, so a later move of code proves nothing drawn moved with it.
-//! Later work appends entries to the two lists below rather than changing the recording.
+//! Later work appends entries to the three lists below rather than changing the recording.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. MODULES
@@ -38,9 +38,9 @@ use bots_tui::model::{
     Transcript,
 };
 use bots_tui::state::{
-    on_fetched, update, AnsweredRow, BotId, ChatMode, ChatSending, FailKind, ItemId, Msg, Outcome,
-    Overlay, Palette, Payload, Phase, Read, ReadError, Remote, Size, Source, State, StatusLine,
-    Surface, Tab,
+    on_answered, on_fetched, update, AnswerError, AnsweredRow, BotId, ChatMode, ChatSending,
+    FailKind, ItemId, Msg, Outcome, Overlay, Palette, Payload, Phase, Read, ReadError, Remote,
+    Scope, Size, Source, State, StatusLine, Surface, Tab,
 };
 use bots_tui::view;
 use bots_tui::Options;
@@ -128,6 +128,51 @@ const CHAT_HEIGHTS: &[(u16, u16, Mode)] = &[
     (80, 15, Mode::Color),
     (80, 16, Mode::Color),
     (80, 17, Mode::Color),
+];
+
+/// The instant the answer panel's own tests draw against, 2026-11-25T21:14:04Z.
+const PANEL_NOW: i64 = 1_795_641_244_000;
+
+/// The five shots every answer panel state is recorded at: the two mockup sizes, the shortest body
+/// and the mockup size in the other two glyph modes.
+const PANEL_SHOTS: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::Color),
+    (120, 40, Mode::Color),
+    (80, 12, Mode::Color),
+    (80, 24, Mode::Mono),
+    (80, 24, Mode::Ascii),
+];
+
+/// The three shots the answer flow's panel is recorded at: the mockup size in each glyph mode.
+const FLOW_SHOTS: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::Color),
+    (80, 24, Mode::Mono),
+    (80, 24, Mode::Ascii),
+];
+
+/// The four shots a narrow answer is recorded at: the mockup size, the 60x14 the flow resizes to
+/// and the mockup size in the other two glyph modes.
+const NARROW_SHOTS: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::Color),
+    (60, 14, Mode::Color),
+    (80, 24, Mode::Mono),
+    (80, 24, Mode::Ascii),
+];
+
+/// The eleven shots the command menu is recorded at: five sizes in colour and in ascii plus the
+/// mockup size in mono, so the panel is proven at every shape its own test names.
+const MENU_SHOTS: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::Color),
+    (120, 40, Mode::Color),
+    (30, 7, Mode::Color),
+    (24, 7, Mode::Color),
+    (23, 8, Mode::Color),
+    (80, 24, Mode::Ascii),
+    (120, 40, Mode::Ascii),
+    (30, 7, Mode::Ascii),
+    (24, 7, Mode::Ascii),
+    (23, 8, Mode::Ascii),
+    (80, 24, Mode::Mono),
 ];
 
 // ───────────────────────────────────────────────────────────────────
@@ -361,6 +406,24 @@ fn header_at(text: &str, index: usize) -> Option<&str> {
         }
     }
     found
+}
+
+/// The state names a golden file records: every block header without its size and drawing mode.
+fn recorded_states(text: &str) -> Vec<String> {
+    let mut names: Vec<String> = Vec::new();
+    for line in text.lines() {
+        let Some(header) = line.strip_prefix("=== ") else {
+            continue;
+        };
+        // A header ends in the size and the mode, so the name is everything before the last two words.
+        let Some(name) = header.rsplitn(3, ' ').nth(2) else {
+            continue;
+        };
+        if !names.iter().any(|seen| seen == name) {
+            names.push(name.to_string());
+        }
+    }
+    names
 }
 
 /// One line that no longer matches its golden file, named with the block it sits under.
@@ -1788,6 +1851,415 @@ fn stale_index_state(cols: u16, rows: u16) -> State {
     }
 }
 
+// The answer panel, the command menu and the help panel draw over the body. The builders below copy
+// the state lines of the tests that draw them, so each frame records the state its test asserts over.
+
+/// The decision item the answer panel's tests open: one question and no options.
+fn hello_item() -> InboxItem {
+    InboxItem {
+        id: ItemId("20261125T211204Z-7c1e9a40".to_string()),
+        bot_id: "hello".to_string(),
+        question: "Ship the release?".to_string(),
+        state: ItemState::Open,
+        at: "2026-11-25T21:12:04.000Z".to_string(),
+        expires_at: "2026-11-26T21:12:04.000Z".to_string(),
+        options: Vec::new(),
+        ..InboxItem::default()
+    }
+}
+
+/// The choice item the answer panel's tests open: one question and two options.
+fn digest_item() -> InboxItem {
+    InboxItem {
+        id: ItemId("20261125T210504Z-3f9d2b11".to_string()),
+        bot_id: "digest".to_string(),
+        question: "Which channel?".to_string(),
+        state: ItemState::Open,
+        at: "2026-11-25T21:05:04.000Z".to_string(),
+        expires_at: "2026-11-26T21:05:04.000Z".to_string(),
+        options: vec!["email".to_string(), "chat".to_string()],
+        ..InboxItem::default()
+    }
+}
+
+/// The decision item with the standing grant its prompt offers as a second row.
+fn granted_hello_item() -> InboxItem {
+    let mut item = hello_item();
+    item.grants = Some(Grant {
+        kind: "send".to_string(),
+        rung: "kind".to_string(),
+    });
+    item
+}
+
+/// A state at the shot's size with this item open in this phase, the panel tests' own builder.
+fn panel_state(item: InboxItem, phase: Phase, buffer: &str, cols: u16, rows: u16) -> State {
+    State {
+        size: Size { cols, rows },
+        now: PANEL_NOW,
+        active_tab: Tab::Inbox,
+        overlay: Some(Overlay {
+            item_id: item.id.clone(),
+            options: item.options.clone(),
+            item,
+            phase,
+            buffer: buffer.to_string(),
+            caret: buffer.chars().count(),
+            rerun: None,
+        }),
+        ..State::default()
+    }
+}
+
+/// The same overlay on the shell the answer flow draws, with its status read landed.
+fn flow_state(item: InboxItem, phase: Phase, buffer: &str, cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(cols, rows)
+    };
+    state.overlay = Some(Overlay {
+        item_id: item.id.clone(),
+        options: item.options.clone(),
+        item,
+        phase,
+        buffer: buffer.to_string(),
+        caret: buffer.chars().count(),
+        rerun: None,
+    });
+    state
+}
+
+/// The answer panel on a decision item, its shortcuts live.
+fn panel_decision(cols: u16, rows: u16) -> State {
+    panel_state(hello_item(), Phase::Idle, "", cols, rows)
+}
+
+/// The answer panel on a choice item, its options numbered.
+fn panel_choice(cols: u16, rows: u16) -> State {
+    panel_state(digest_item(), Phase::Idle, "", cols, rows)
+}
+
+/// The answer panel on a typed line, the caret after the whole of it.
+fn panel_typing(cols: u16, rows: u16) -> State {
+    panel_state(
+        hello_item(),
+        Phase::Typing,
+        "ship it after the freeze",
+        cols,
+        rows,
+    )
+}
+
+/// The answer panel while a send is in flight, every shortcut but close locked.
+fn panel_sending(cols: u16, rows: u16) -> State {
+    panel_state(hello_item(), Phase::Sending, "", cols, rows)
+}
+
+/// The answer panel after a refusal, the stderr line drawn under the panel.
+fn panel_refused(cols: u16, rows: u16) -> State {
+    let line = "bots: answer-not-approver";
+    let mut state = panel_state(
+        hello_item(),
+        Phase::Refused(line.to_string()),
+        "",
+        cols,
+        rows,
+    );
+    state.last_error = Some(StatusLine {
+        source: Source::Answer,
+        text: line.to_string(),
+    });
+    state
+}
+
+/// The answer panel on an item that is no longer open.
+fn panel_gone(cols: u16, rows: u16) -> State {
+    panel_state(hello_item(), Phase::Gone, "", cols, rows)
+}
+
+/// The answer panel on a decision item that carries a standing grant.
+fn panel_grant(cols: u16, rows: u16) -> State {
+    panel_state(granted_hello_item(), Phase::Idle, "", cols, rows)
+}
+
+/// The answer panel with the grant row's confirm line open.
+fn panel_grant_confirm(cols: u16, rows: u16) -> State {
+    let mut state = panel_state(granted_hello_item(), Phase::Idle, "", cols, rows);
+    state.overlay_view.confirm = true;
+    state
+}
+
+/// The answer panel on a question long enough to scroll, after one page down.
+fn panel_scrolled(cols: u16, rows: u16) -> State {
+    let words: Vec<String> = (0..58).map(|index| format!("word{index:02}")).collect();
+    let mut item = hello_item();
+    item.question = words.join(" ");
+    item.options = (1..=12).map(|index| format!("option {index}")).collect();
+    let mut state = panel_state(item, Phase::Idle, "", cols, rows);
+    update(&mut state, Msg::Key(Key::PageDown));
+    state
+}
+
+/// The answer panel the flow opens on a decision item.
+fn flow_decision(cols: u16, rows: u16) -> State {
+    flow_state(hello_item(), Phase::Idle, "", cols, rows)
+}
+
+/// The answer panel the flow opens on a choice item.
+fn flow_choice(cols: u16, rows: u16) -> State {
+    flow_state(digest_item(), Phase::Idle, "", cols, rows)
+}
+
+/// The answer panel after the flow typed three characters.
+fn flow_typing(cols: u16, rows: u16) -> State {
+    flow_state(hello_item(), Phase::Typing, "abc", cols, rows)
+}
+
+/// The answer panel while the flow's send is in flight.
+fn flow_sending(cols: u16, rows: u16) -> State {
+    flow_state(hello_item(), Phase::Sending, "", cols, rows)
+}
+
+/// The answer panel after the flow's write was refused.
+fn flow_refused(cols: u16, rows: u16) -> State {
+    let line = "bots: answer-not-approver";
+    let mut state = flow_state(
+        hello_item(),
+        Phase::Refused(line.to_string()),
+        "",
+        cols,
+        rows,
+    );
+    state.last_error = Some(StatusLine {
+        source: Source::Answer,
+        text: line.to_string(),
+    });
+    state
+}
+
+/// The answer panel the flow opens on an expired item, which draws gone.
+fn flow_expired(cols: u16, rows: u16) -> State {
+    let item = InboxItem {
+        id: ItemId("20261124T201404Z-c8f3a6e2".to_string()),
+        bot_id: "archive".to_string(),
+        question: "Delete the old runs?".to_string(),
+        state: ItemState::Expired,
+        at: "2026-11-24T20:14:04.000Z".to_string(),
+        expires_at: "2026-11-25T20:14:04.000Z".to_string(),
+        ..InboxItem::default()
+    };
+    flow_state(item, Phase::Gone, "", cols, rows)
+}
+
+/// The answer panel the flow draws with the standing grant on its second row.
+fn flow_grant(cols: u16, rows: u16) -> State {
+    flow_state(granted_hello_item(), Phase::Idle, "", cols, rows)
+}
+
+/// The answer panel while the flow waits on the grant's confirm line.
+fn flow_grant_confirm(cols: u16, rows: u16) -> State {
+    let mut state = flow_state(granted_hello_item(), Phase::Idle, "", cols, rows);
+    state.overlay_view.confirm = true;
+    state
+}
+
+/// The answer panel on a write that timed out, with the command that re-runs it.
+fn timed_out_state(cols: u16, rows: u16) -> State {
+    let repo = "/Users/ada/code/the-long-checkout-path-x";
+    let id = "20261124T090000Z-0badf00d";
+    let command = format!("bots answer --scope once --repo {repo} -- {id} approve");
+    let item = InboxItem {
+        id: ItemId(id.to_string()),
+        bot_id: "hello".to_string(),
+        question: "Ship the release?".to_string(),
+        state: ItemState::Open,
+        at: "2026-11-24T09:00:00.000Z".to_string(),
+        expires_at: "2026-11-25T09:00:00.000Z".to_string(),
+        ..InboxItem::default()
+    };
+    let mut state = State {
+        size: Size { cols, rows },
+        active_tab: Tab::Inbox,
+        ..State::default()
+    };
+    state.inbox.rows = vec![item.clone()];
+    state.overlay = Some(Overlay {
+        item_id: item.id.clone(),
+        options: Vec::new(),
+        item,
+        phase: Phase::Sending,
+        buffer: String::new(),
+        caret: 0,
+        rerun: None,
+    });
+    on_answered(
+        &mut state,
+        ItemId(id.to_string()),
+        "approve".to_string(),
+        Scope::Once,
+        Err(AnswerError {
+            kind: FailKind::Timeout,
+            refusal: None,
+            rerun: Some(command),
+            line: "bots-ui: answer timed out after 1s, it may have landed".to_string(),
+        }),
+    );
+    state
+}
+
+/// The same panel after a typed line was added under the re-run command.
+fn timed_out_typing(cols: u16, rows: u16) -> State {
+    let mut state = timed_out_state(cols, rows);
+    update(&mut state, Msg::Key(Key::Char('t')));
+    for c in "hold".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    state
+}
+
+/// The routines tab with one landed routine selected, so the menu names its bot.
+fn palette_routines_state(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Routines,
+        ..shell(cols, rows)
+    };
+    state.routines.rows = vec![Routine {
+        bot_id: BotId("digest".to_string()),
+        ..Routine::default()
+    }];
+    state.routines.last_ok_at = Some(state.now);
+    state.routines_view.selected = Some(BotId("digest".to_string()));
+    state
+}
+
+/// The same routines state with the status bot row the menu's bot command reads.
+fn palette_with_bot_row(cols: u16, rows: u16) -> State {
+    let mut state = palette_routines_state(cols, rows);
+    state.status.rows.rows.push(StatusRow {
+        kind: "bot".to_string(),
+        bot_id: "digest".to_string(),
+        ..StatusRow::default()
+    });
+    state
+}
+
+/// The command menu open over the routines tab, every command that runs there listed.
+fn palette_menu(cols: u16, rows: u16) -> State {
+    let mut state = palette_with_bot_row(cols, rows);
+    update(&mut state, Msg::Key(Key::Ctrl('p')));
+    state
+}
+
+/// The same menu narrowed by a filter that matches no command.
+fn palette_no_match(cols: u16, rows: u16) -> State {
+    let mut state = palette_menu(cols, rows);
+    for c in ['z', 'z', 'z'] {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    state
+}
+
+/// The menu the view's own test draws: a filter that keeps three commands on the routines tab.
+fn palette_filtered(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        size: Size { cols, rows },
+        ..State::default()
+    };
+    state.active_tab = Tab::Routines;
+    state.routines.rows = vec![Routine {
+        bot_id: BotId("digest".to_string()),
+        ..Routine::default()
+    }];
+    state.routines_view.selected = Some(BotId("digest".to_string()));
+    state.palette = Some(Palette {
+        filter: "r".to_string(),
+        ..Palette::default()
+    });
+    state
+}
+
+/// The inbox tab with one item landed and the menu open, so the body beside the panel draws blank.
+fn palette_over_inbox(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(cols, rows)
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![InboxItem {
+                id: ItemId("hello".to_string()),
+                bot_id: "hello".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                ..InboxItem::default()
+            }]),
+            warning: None,
+        }),
+    );
+    update(&mut state, Msg::Key(Key::Ctrl('p')));
+    state
+}
+
+/// Opens the menu with the pause verb typed, then arms its confirm line with Enter.
+fn confirm_pause(state: &mut State) {
+    update(state, Msg::Key(Key::Char('/')));
+    for c in "pause".chars() {
+        update(state, Msg::Key(Key::Char(c)));
+    }
+    update(state, Msg::Key(Key::Enter));
+}
+
+/// The routines menu with the pause verb's confirm line armed.
+fn palette_confirm(cols: u16, rows: u16) -> State {
+    let mut state = palette_routines_state(cols, rows);
+    confirm_pause(&mut state);
+    state
+}
+
+/// The same confirm line over a bot id too long for the panel to hold on one row.
+fn palette_long_confirm(cols: u16, rows: u16) -> State {
+    let mut state = palette_routines_state(cols, rows);
+    let bot = BotId("a".repeat(60));
+    state.routines.rows = vec![Routine {
+        bot_id: bot.clone(),
+        ..Routine::default()
+    }];
+    state.routines_view.selected = Some(bot);
+    confirm_pause(&mut state);
+    state
+}
+
+/// The help panel the shell opens on the chat tab.
+fn help_on_chat(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(cols, rows)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    update(&mut state, Msg::Key(Key::Char('?')));
+    state
+}
+
+/// The help panel the shell opens on the activity tab.
+fn help_on_activity(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    update(&mut state, Msg::Key(Key::Char('?')));
+    state
+}
+
+/// The help panel on the inbox tab at a body too short to hold every row.
+fn help_on_short_inbox(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(cols, rows)
+    };
+    update(&mut state, Msg::Key(Key::Char('?')));
+    state
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 7. LIST STATE ENTRIES
 // ───────────────────────────────────────────────────────────────────
@@ -2203,6 +2675,112 @@ fn chat_state_entries() -> Vec<Entry> {
     ]
 }
 
+/// The panel entries: the answer panel at every state its own tests and the answer flow draw, then
+/// the command menu and the help panel the shell draws over the body.
+fn panels_entries() -> Vec<Entry> {
+    vec![
+        state_entry("panel: the decision prompt", PANEL_SHOTS, panel_decision),
+        state_entry("panel: the choice prompt", PANEL_SHOTS, panel_choice),
+        state_entry("panel: the typed answer", PANEL_SHOTS, panel_typing),
+        state_entry("panel: a sending answer", PANEL_SHOTS, panel_sending),
+        state_entry("panel: a refused answer", PANEL_SHOTS, panel_refused),
+        state_entry("panel: a gone answer", PANEL_SHOTS, panel_gone),
+        state_entry("panel: an item with a grant", PANEL_SHOTS, panel_grant),
+        state_entry(
+            "panel: the grant confirm line",
+            PANEL_SHOTS,
+            panel_grant_confirm,
+        ),
+        state_entry(
+            "panel: a long question scrolled",
+            PANEL_SHOTS,
+            panel_scrolled,
+        ),
+        state_entry("answer: the decision prompt", FLOW_SHOTS, flow_decision),
+        state_entry("answer: the choice prompt", FLOW_SHOTS, flow_choice),
+        state_entry("answer: the typed line", FLOW_SHOTS, flow_typing),
+        state_entry("answer: a send in flight", FLOW_SHOTS, flow_sending),
+        state_entry("answer: a refusal keeps the item", FLOW_SHOTS, flow_refused),
+        state_entry("answer: an expired item", FLOW_SHOTS, flow_expired),
+        state_entry("answer: the standing grant", FLOW_SHOTS, flow_grant),
+        state_entry(
+            "answer: the standing grant confirm",
+            FLOW_SHOTS,
+            flow_grant_confirm,
+        ),
+        state_entry(
+            "answer: the command to re-run",
+            PANEL_SHOTS,
+            timed_out_state,
+        ),
+        state_entry(
+            "answer: the typed line under a re-run",
+            NARROW_SHOTS,
+            timed_out_typing,
+        ),
+        state_entry("palette: the filtered menu", MENU_SHOTS, palette_filtered),
+        state_entry("help: the keys on chat", FLOW_SHOTS, help_on_chat),
+        state_entry("help: the keys on activity", FLOW_SHOTS, help_on_activity),
+        state_entry(
+            "help: the keys on a short inbox",
+            &[
+                (80, 12, Mode::Color),
+                (80, 24, Mode::Mono),
+                (80, 24, Mode::Ascii),
+            ],
+            help_on_short_inbox,
+        ),
+        state_entry("palette: the routines menu", FLOW_SHOTS, palette_menu),
+        state_entry(
+            "palette: a filter that matches nothing",
+            FLOW_SHOTS,
+            palette_no_match,
+        ),
+        state_entry(
+            "palette: the body draws blank beside it",
+            FLOW_SHOTS,
+            palette_over_inbox,
+        ),
+        state_entry(
+            "palette: the confirm line waits",
+            FLOW_SHOTS,
+            palette_confirm,
+        ),
+        state_entry(
+            "palette: a short panel gives the confirm line the view",
+            &[
+                (24, 8, Mode::Color),
+                (80, 24, Mode::Mono),
+                (80, 24, Mode::Ascii),
+            ],
+            palette_confirm,
+        ),
+        state_entry(
+            "palette: a long bot id wraps in the confirm line",
+            FLOW_SHOTS,
+            palette_long_confirm,
+        ),
+        state_entry(
+            "palette: a confirm line the view cannot hold",
+            &[
+                (24, 8, Mode::Color),
+                (80, 24, Mode::Mono),
+                (80, 24, Mode::Ascii),
+            ],
+            palette_long_confirm,
+        ),
+    ]
+}
+
+/// The three golden files, each with the entries that record it.
+fn golden_files() -> Vec<(&'static str, Vec<Entry>)> {
+    vec![
+        ("lists.txt", lists_entries()),
+        ("chat.txt", chat_entries()),
+        ("panels.txt", panels_entries()),
+    ]
+}
+
 // ───────────────────────────────────────────────────────────────────
 // 8. TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -2217,4 +2795,51 @@ fn golden_lists() {
 #[test]
 fn golden_chat() {
     check("chat.txt", &chat_entries());
+}
+
+/// Every answer panel, command menu and help panel draws cell for cell as the golden file records it.
+#[test]
+fn golden_panels() {
+    check("panels.txt", &panels_entries());
+}
+
+/// Every state an entry list names is recorded in its golden file and every recorded state is named
+/// by its list, so a state can never drop out of the table unnoticed. No two lists share a name.
+#[test]
+fn state_table_is_complete() {
+    // The write pass replaces the files under the other tests' feet, so the comparison waits it out.
+    if matches!(std::env::var(WRITE).as_deref(), Ok("1")) {
+        return;
+    }
+    let mut listed: Vec<String> = Vec::new();
+    for (file_name, entries) in golden_files() {
+        for entry in &entries {
+            if listed.contains(&entry.name) {
+                panic!(
+                    "{file_name} lists the state {:?} twice, so one name would carry two frames",
+                    entry.name
+                );
+            }
+            listed.push(entry.name.clone());
+        }
+        let path = Path::new(FOLDER).join(file_name);
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(error) => panic!("{} did not read: {error}", path.display()),
+        };
+        let recorded = recorded_states(&text);
+        for entry in &entries {
+            if !recorded.iter().any(|state| state == &entry.name) {
+                panic!(
+                    "{file_name} records no block for {:?}\n{REWRITE_HINT}",
+                    entry.name
+                );
+            }
+        }
+        for state in &recorded {
+            if !entries.iter().any(|entry| &entry.name == state) {
+                panic!("{file_name} records {state:?}, which no entry builds\n{REWRITE_HINT}");
+            }
+        }
+    }
 }

@@ -73,6 +73,8 @@ Base of cut 1: cd4893e3e24
 
 The base test names, from `cargo test --locked -- --list`, are in `scratch/base-tests-cut1.txt` (484 tests). Line ranges of design section 11 were re-read on this base: `S/view/` and `S/theme.rs` did not change since `b4ee6a8b259`, so only the `state.rs` cite of `confirm_text` and the `cli.rs` row moved.
 
+The golden, measured at its completion: 840 frames in three files (622 lists, 99 chat, 119 panels), 767,207 bytes, 31,454 bytes gzipped, and 0.41 s for its four tests, twice in a row.
+
 | Step | Executor | Verify |
 |------|----------|--------|
 
