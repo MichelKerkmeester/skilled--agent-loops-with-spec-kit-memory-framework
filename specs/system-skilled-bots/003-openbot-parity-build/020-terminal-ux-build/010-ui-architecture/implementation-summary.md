@@ -67,6 +67,15 @@ Nothing is built. Stage 1 answered how to style the terminal app from one place,
 | Base: b4ee6a8b259 | Read by `git log -1` |
 | Ranked options headings | `rg -c` prints `3` |
 | Component inventory headings | `rg -c` prints `1` |
+### Cut 1 build
+
+Base of cut 1: cd4893e3e24
+
+The base test names, from `cargo test --locked -- --list`, are in `scratch/base-tests-cut1.txt` (484 tests). Line ranges of design section 11 were re-read on this base: `S/view/` and `S/theme.rs` did not change since `b4ee6a8b259`, so only the `state.rs` cite of `confirm_text` and the `cli.rs` row moved.
+
+| Step | Executor | Verify |
+|------|----------|--------|
+
 <!-- /ANCHOR:what-built -->
 
 ---

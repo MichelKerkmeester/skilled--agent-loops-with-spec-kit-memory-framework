@@ -48,6 +48,7 @@
       "implementation-summary.md",
       "research/research.md",
       "design/ui-architecture.md",
+      "scratch/base-tests-cut1.txt",
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/sk-doc/scripts/tests/code-folder/durable-directory-manifest.json",
       "research/findings-registry.json",
@@ -102,6 +103,12 @@
         "name": "ui-architecture.md",
         "kind": "doc",
         "path": "design/ui-architecture.md",
+        "source": "derived"
+      },
+      {
+        "name": "base-tests-cut1.txt",
+        "kind": "file",
+        "path": "scratch/base-tests-cut1.txt",
         "source": "derived"
       },
       {
@@ -193,17 +200,11 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "Changing how the terminal app looks means finding the drawing code: 13 lines in `view/panes.rs`, `view/tabs.rs` and `view/mod.rs` name a modifier or a colour beside the 31 in `theme.rs`",
     "created_at": "2026-12-02T22:28:47Z",
-    "last_save_at": "2026-12-03T08:00:20.323Z",
+    "last_save_at": "2026-12-03T08:37:59.660Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -215,13 +216,13 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:29e643cf3aef26d1b28d682fc324ca5e98892e0ed5d8f53054ab9432b254ff5a",
+    "source_fingerprint": "sha256:68a60b9d23cd7f4c0b3d9bba0b675b490d7a377f52a4786d26940bb4d7274f78",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "7eefd9e3bdc9cd5346f633cd03567b9ece3b858960a6f001605f7698b0e00963",
       "plan.md": "c8758cb6d6bd0e5146cebe1a5f7a57dc499934e81a67152f32e247321df8c3e3",
-      "tasks.md": "4ee6d0198e913ab79c9f6bd9f68544fadaad76dba3d8371d82f51fbdf7a9f5ac",
-      "implementation-summary.md": "3b8d83db051491bb17104d5b2ed2cb04a625015c50e7a406679c8d22625dacc4",
+      "tasks.md": "71965180b71c17001b745aac85c9b0032d760d8d3c3c5fd6e6d73f508662b589",
+      "implementation-summary.md": "e1519e4c73f5430b31f1e0468b913d3deb65d86f49102ba6c968b4a6e9d67a99",
       "research/research.md": "842acbc3f2034c548ab7244bbe23c9205874e4dcbcc2e22aa3934a9e26a33a29"
     },
     "last_active_at": null

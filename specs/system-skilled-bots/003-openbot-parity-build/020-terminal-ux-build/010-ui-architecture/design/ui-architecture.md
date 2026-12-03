@@ -588,7 +588,7 @@ Cut 1 maps every item of `S/view/` and `S/theme.rs`. Section 7 holds the compone
 |----------|----------|
 | `view/mod.rs` `MIN_COLS` 34, `MIN_ROWS` 37 | `style/metrics.rs` |
 | `view/mod.rs` `Bands` 48, `bands` 81, `body_rect` 117 | `layout/frame.rs` |
-| `view/mod.rs` `ConfirmFit` 67, `palette_rect` 122, `palette_inner` 129 (as arithmetic, with a test that it equals `Block::inner` for every size from 0x0 to 120x40), `palette_window` 136, `window_start` 142, `confirm_text` 156, `confirm_view` 170, `confirm_fit` 179, `palette_confirm_shown` 203 | `layout/palette.rs`. `confirm_text` stays with `confirm_fit`, because `confirm_fit` measures it (`view/mod.rs:188`, `194`) and that decides whether a key sends (`state.rs:2156`) |
+| `view/mod.rs` `ConfirmFit` 67, `palette_rect` 122, `palette_inner` 129 (as arithmetic, with a test that it equals `Block::inner` for every size from 0x0 to 120x40), `palette_window` 136, `window_start` 142, `confirm_text` 156, `confirm_view` 170, `confirm_fit` 179, `palette_confirm_shown` 203 | `layout/palette.rs`. `confirm_text` stays with `confirm_fit`, because `confirm_fit` measures it (`view/mod.rs:188`, `194`) and that decides whether a key sends (`state.rs:2276`) |
 | `view/mod.rs` `draw` 214, `draw_shell` 234, `ascii_pass` 343 | `screens/mod.rs` |
 | `view/overlay.rs` `LABEL_WIDTH` 28 | `style/metrics.rs` as `PROMPT_LABEL` |
 | `view/overlay.rs` `ListLayout` 38 (gains `mark: Option<usize>`), `field` 54, `overlay_rect` 59, `status_text` 70, `grant_confirm_text` 85, `answer_value` 107, `view_size` 164, `layout` 174, `content` 195, `content_rows` 208, `gone_options` 280, `head` 301 | `layout/overlay.rs`. `content_rows` calls `head` (`view/overlay.rs:215`) and `gone_options` (`:221`), so both stay with it. `layout` and `content` compute the marked line and no longer write the mark |
@@ -620,7 +620,7 @@ Cut 2:
 | File | Split |
 |------|-------|
 | `S/keys.rs` (2264) | `SHELL_ROWS` 17-435 to `keys/shell.rs`, `LIST_ROWS` 437-503 to `keys/lists.rs`, `OVERLAY_ROWS` 505-727 to `keys/overlay.rs` and `CHAT_ROWS` 729-947 to `keys/chat.rs`. Types and logic 949-1376 to `keys/mod.rs`, tests 1383-2264 to `keys/tests.rs`. `rows()` keeps its order, because order decides precedence and footer priority (`keys.rs:1289`), and `keys.txt` proves it |
-| `S/cli.rs` (1497) | `argv.rs` 40-53, 69-192, 194-243. `child.rs` 30-34, 55-63, 245-296. `read.rs` 298-479. `write.rs` 481-820. `parse.rs` 822-973. `mod.rs` the re-exports, `test_dir` and `test_program` 979-1010 |
+| `S/cli.rs` (1900) | `argv.rs` 40-53, 101-224, 226-275. `child.rs` 33-34, 55-73, 277-419. `read.rs` 75-96, 421-703. `write.rs` 705-1044. `parse.rs` 1046-1207. `mod.rs` the re-exports, `test_dir` and `test_program` 1213-1244 |
 
 **How the map survives 019.003 and 020.002 to 020.007.** It names items, not only lines. Each cut's first step re-reads every range on its own base with the script behind `state.md` and rewrites the line numbers. A function PF-06, PF-12 or PF-13 adds goes to the file of the function it sits beside: the one-child refresh to `update/reads.rs` and `cli/read.rs`, the interval rule to `update/reads.rs`, the poll back-off to `cli/child.rs`. PF-01, PF-12 and PF-15 write files this unit does not move. A drawing item a TX row adds after cut 1 is already in `components/` or `screens/`.
 
