@@ -129,6 +129,27 @@ Four deviations were accepted.
 3. Five unit tests that only read the removed theme tables were replaced at C1-26, and its row names each one.
 4. The orchestrator made four small edits by hand: the T009 base record and the section 11 cites, one tense in the component reference and two lines of the copied capture harness.
 
+### Cut 1 review fixes
+
+The Fable medium Z2 of `BASE1..END1` gave REVISE with 0 P0, 4 P1 and 9 P2 (F1 to F13). Each finding was checked against the code first. A mutation is one added or changed line in a scratch copy of `src/`, or in a backed-up file restored right after, and an architecture mutation compiles `tests/architecture.rs` alone with `rustc --test` against the scratch copy. Each mutation also ran against the END1 version of the check, where it passed.
+
+| Finding | Commit | Executor | Mutation proof | Verify |
+|---------|--------|----------|----------------|--------|
+| F1 (P1) `super::super` and `crate as` | 9af63f8fa21 | cli-pi DeepSeek V4.1 Flash max | `use super::super::cli::Program;` in `components/rule.rs`, `use super::super::components::panel;` and `use crate as root;` in `layout/pane.rs` each fail `imports_follow_the_table`, and pass at END1 | architecture 4 pass |
+| F2 (P1) ratatui column, `layout/` and `text/` read for looks | e93eb1981d4 | cli-pi DeepSeek V4.1 Flash max | `use ratatui::style::Color;` in `layout/pane.rs`, `use ratatui::text::Line;` in `text/mod.rs` and a `Color::Red` in `layout/pane.rs` each fail, and pass at END1 | architecture 4 pass |
+| F3 (P1) frame writer before the load | 0e07abfc69c | cli-pi DeepSeek V4.1 Flash max | In a detached worktree with the `separator` glyph changed, `write-frames.sh` run twice: at END1 the second run still wrote 5 rows of `mockups.md`, at the fix it wrote 0. The tests still red after one run are the test lines that spell the glyph and the rows under a correction, which the writer leaves by design | panes, chat, answer_flow and end_to_end pass, no assert line removed |
+| F4 (P1) chat and expired notes through the `note` role | 7f003bd5eb7 | cli-pi DeepSeek V4.1 Flash max | With `note` made bold, the golden's first chat failure is `Chat, loading` and the lists one is the expired note of `Shell, Inbox tab`. With the END1 screens it is `Chat, sending`, so those notes did not follow the role before | golden 2x pass unchanged, gallery 4 pass |
+| F5, F6, F7 (P2) the test-only cut, the look words, the empty walk, the three untested rules, the border `match` | 43633100f00 | cli-pi DeepSeek V4.1 Flash max, the `match` in `tests/gallery.rs` and a one-line close of a one-line test item by the orchestrator | `#[cfg(test)]` over one `use` then a `crate::cli` import, and `Color::Red` after the tests module of `screens/mod.rs`, fail. Each of nine look forms in `components/rule.rs` fails. An empty `src/` fails the walk check. A second `BorderKind` stops `tests/gallery.rs` compiling with E0004. All pass at END1 | architecture 4 pass, gallery 4 pass |
+| F8, F11 (P2) tier tests, accessors without a caller removed | a44395211ac | cli-pi DeepSeek V4.1 Flash max | `tiers` returning the truecolor value at 256 fails `tiers_reads_one_value_per_tier`, a lower-case hex digit off by one fails `hex_reads_six_digits` | lib `style::look` 7 pass, no caller of the three accessors |
+| F9 (P2) distinct run glyphs, Mono symbols equal colour | 067d097c650 | cli-pi DeepSeek V4.1 Flash max | Two equal stand-ins fail `sheet_run_glyphs_are_distinct`, a look that draws stand-ins under Mono fails `mono_draws_the_same_symbols` at `Shell, Activity tab, rows` row 2 | golden 5 pass twice, no golden file written |
+| F10 (P2) palette test on the panel's own box | e5bdbfd2690 | cli-pi DeepSeek V4.1 Flash max | A wider padding in `Look::panel_box` fails `palette_inner_matches_the_bordered_block`, and the END1 test passed with it | lib `palette_inner` passes |
+| F12 (P2) gallery README, `screens::draw`, the stale comments | 0970385ecc1 and 43633100f00 | cli-pi DeepSeek V4.1 Flash max for the README, the orchestrator for the one-word fix | Not a test fix | `test_readme_manifest.py` reproduces after the frozen manifest gained `src/text` |
+| F13 (P2) Mono and ASCII at 120x40 | d737354687f | The orchestrator: two lines in `shots()`, the frames written on `BASE1` in a detached worktree with the golden harness of C1-03, removed after | The 60 new blocks are insertions only (`git diff --minimal` deletes 0 lines), no existing block changed | golden passes on `BASE1` and twice at the head |
+
+The parent's amendment is commit 9c9469db752, written by cli-pi DeepSeek V4.1 Flash max workers: PD-3, PD-23, the Files to Change rows and the Shared files table of the 020 `spec.md`, and the 24 sibling checks of design section 19, each re-run at the head and finding what it looks for.
+
+Gates at the end of the fixes: `cargo fmt --check` exit 0, clippy `--all-targets -D warnings` exit 0, the whole suite through `suite-lock.sh` 505 passed, 0 failed and 1 ignored with exit 0 (496 at END1, the 9 new tests are the difference), and `write-frames.sh` on the unchanged head exit 0 with nothing written.
+
 <!-- /ANCHOR:what-built -->
 
 ---
