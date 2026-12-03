@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 20.9: the visual redesign's design and mockups are written in Phase 1a and wait for the Fable review and the operator's approval, and nothing in the crate has changed."
+description: "Phase 20.9: the visual redesign is designed, approved, built and fixed after its build review, and waits for the coordinator's re-check of the fix round."
 trigger_phrases:
   - "visual redesign implementation summary"
   - "phase 20.9 planned state"
@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 009-visual-redesign |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | In Progress |
+| **Completed** | Build and Z2 fix round done 2026-12-03, build re-check pending |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -53,11 +53,17 @@ The design phase, Phase 1a, writes `design/visual-spec.md`, the mockups and `com
 
 Version 3 answers the operator's words, "Fonts used, conversation text ui etc should be similar to claude code still feels bit vinecoded", and moves the type and the conversation text toward Claude Code. It now holds 58 mockups, M01 to M58, drawn by `design/mockups/render_sfmono.py` in SF Mono Medium 15.
 
+Phase 3 built VR-01 to VR-17 and VR-19 in the crate, one commit per row, from `d677c9d5287` to `9dd42675faa`, after the operator approved the look (Q082). VR-18 is declined. The after sets, 87 desktop and 14 phone shots, are in `captures/after/` and `captures/after-phone/` and in the skill folder.
+
+Phase 4 answered the build review (Z2 round 1, REVISE 0/5/4) with one commit per finding on top of `9dd42675faa`: the ask guard measures a refused panel with its status line, an Inbox question with replies waits under `Waiting for you`, no `↓ 0` marker, the capture shim fails a surface's part of the merged refresh, every screen design frame comes from the drawn cells, and a one-row Inbox list above a panel keeps the question. Both after sets were retaken at `b4e7556ac74`. Each behaviour fix carries a test that failed first, recorded in its commit body and in `evidence/review.md`.
+
 ### Gates
 
 Base: ce58a78e8d9
 
 Build base: d677c9d5287
+
+Phone check: waived by the operator (ADR-001, epic Q106, "continuje, real phone check is not a blocker"). T021 stays open as an operator task.
 
 The before set, run at 020.008's head 211659f8ff2 and committed in WT 638 as 40bcf40eb75, holds 87 emulated PNGs.
 
@@ -85,24 +91,24 @@ T022 check, version 3 review round 1: the Fable review of version 3 returned REV
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` | Planned | The design, ending with the approval record |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M58-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Planned | The 58 mockups and the before and after page |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/render_sfmono.py` | Planned | The renderer that draws every frame in SF Mono Medium 15 |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` | Planned | The Fable 5.2 medium review rows |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md` | Done | The design, ending with the approval record |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/frames.md`, `build.py`, `M01-*` to `M58-*` (`.ans`, `.txt`, `.png`), `before/*.png` and `compare.html` | Done | The 58 mockups and the before and after page |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/mockups/render_sfmono.py` | Done | The renderer that draws every frame in SF Mono Medium 15 |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md` | Done | The Fable 5.2 medium review rows |
 | `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md`, `goal.md` and `002-status-signals/spec.md` | Done | Phase map rows 9 and 10, ten children, PD-1 order, shared-files rows, objective, 002's wait |
 | `specs/system-skilled-bots/003-openbot-parity-build/spec.md` and `decision-record.md` | Done | Row 20, the waits rows, Q075 to Q078 and Q082 to Q085 |
-| `.skilled/crates/bots-tui/src/theme.rs`, `src/lib.rs`, `src/main.rs`, `src/model.rs`, `src/state.rs`, `src/view/mod.rs`, `view/header.rs`, `view/tabs.rs`, `view/banner.rs`, `view/footer.rs`, `view/panes.rs`, `view/overlay.rs` and `view/sidebar.rs` (new) | Planned | VR-01 to VR-17 |
-| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Planned | VR-01, the Orca section |
-| The test files of `.skilled/crates/bots-tui/tests/` that the Breaks column of `spec.md` names per row | Planned | The `vr_NN_` tests and the tests the new look breaks |
-| `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` | Planned | The rows whose Breaks column names them |
-| The two packet copies of those documents | Planned | The same rows, in the same commit as the document (PD-11) |
-| The READMEs of the crate that VR-12 names and `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Planned | VR-12 |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/before/` | Planned | The before set of version 3, 87 emulated and 7 window shots in the same face |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/` | Planned | VR-13, the after set from 020.008's harness |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/` | Planned | VR-17, the phone after set at 46x36 and 92x12 |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md` | Planned | The Claude Code screen shapes that version 3 follows for conversation text |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/scratch/window-font.patch` | Planned | The window font the real captures were taken in, SFMono-Medium 15 |
-| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Planned | This folder's own docs, filled as the child runs |
+| `.skilled/crates/bots-tui/src/`: `style/sheet.rs`, `state.rs`, and the files of `components/`, `layout/` and `screens/` where 020.010's layout places each row | Done | VR-01 to VR-17 |
+| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Done | VR-01, the Orca section |
+| The test files of `.skilled/crates/bots-tui/tests/` that the Breaks column of `spec.md` names per row | Done | The `vr_NN_` tests and the tests the new look breaks |
+| `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` | Done | The rows whose Breaks column names them |
+| The two packet copies of those documents | Done | The same rows, in the same commit as the document (PD-11) |
+| The READMEs of the crate that VR-12 names and `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Done | VR-12 |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/before/` | Done | The before set of version 3, 87 emulated and 7 window shots in the same face |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after/` | Done | VR-13, the after set from 020.008's harness |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/captures/after-phone/` | Done | VR-17, the phone after set at 46x36 and 92x12 |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/research/claude-code-shapes.md` | Done | The Claude Code screen shapes that version 3 follows for conversation text |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/scratch/window-font.patch` | Done | The window font the real captures were taken in, SFMono-Medium 15 |
+| `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/spec.md`, `plan.md`, `tasks.md`, `acceptance-criteria.md`, `goal.md` and `implementation-summary.md` | Done | This folder's own docs, filled as the child runs |
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -110,9 +116,7 @@ T022 check, version 3 review round 1: the Fable review of version 3 returned REV
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
-
-Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to Fable 5.2 medium. Phase 1b waits for 020.008 to merge.
+The design ran in Phase 1a with file-disjoint workers and Fable 5.2 medium reviews, and Phase 1b amended the parents. The build ran one row per commit on DeepSeek workers through cli-pi, each row's test and the crate suite checked through the suite lock by the orchestrator before its commit. The Z2 fix round ran the same way: small fixes by the orchestrator, the frame document redraw by one cli-pi worker, each verified and committed by the orchestrator.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -142,18 +146,18 @@ Phase 1a runs as W1 with four file-disjoint workers and W2 sends the design to F
 
 | Check | Result |
 |-------|--------|
-| C1, REQ-015: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` | Run at each design handoff (Z1) and it passed. The closing run waits for Z4, because the acceptance rows read `Unmet` until then. |
+| C1, REQ-015: `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` | Run 2026-12-03 on the fix round's close: it prints `RESULT: PASSED`. |
 | C2, REQ-006: `tail -n 1 $F/design/visual-spec.md` prints `\| **Approved** \| Met \|` | Run 2026-12-03: it prints `\| **Approved** \| Met \|`, with `\| **Answer** \| Q082 \|` above it. |
-| C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `58` | Not run. The gate runs at Z4. |
-| C4, REQ-008: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Not run. No `vr_` test exists, because Phase 3 has not opened. |
-| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Not run. The version 1 and version 2 design rows read `pass`, and no build review exists before Phase 3. |
-| C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Not run. The after set is taken at VR-13. |
-| C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` today. |
-| C8, REQ-019: `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Not run. The phone after set is taken at VR-17. |
-| The crate gate this child found: `cargo fmt --check` and `cargo clippy -D warnings` | Not run. Phase 1a writes no product file, so it leaves the gate it found. |
-| No product file changed since `Base:` | Not run. `Base:` is `ce58a78e8d9`, and Phase 1a writes no crate file. |
+| C3, REQ-004: `rg -c 'class="pair( declined\| weighed)?"' $F/design/mockups/compare.html` prints `58` | Run 2026-12-03: `58`, every image present. |
+| C4, REQ-008: `for n in 01 02 03 04 05 06 07 08 09 10 14 15 16; do ct vr_${n}_ >/dev/null \|\| echo "no test vr_$n"; done` prints nothing | Run 2026-12-03: prints nothing, every row's test passes. |
+| C5, REQ-007: `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `2`, `rg -c '^\| v2 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, `rg -c '^\| v3 design: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '^\| build: .*\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` | Run 2026-12-03: the design rows hold. The build review round 1 reads `revise`, so the `build:` pass row waits for the coordinator's re-check. |
+| C6, REQ-014: `ls $F/captures/after/emulated/*.png \| wc -l` prints `87` | Run 2026-12-03: `87`, retaken at `b4e7556ac74`. |
+| C7, REQ-015: `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Run 2026-12-03: `2`, AC-007 and AC-015, both waiting on the build re-check. |
+| C8, REQ-019: `ls $F/captures/after-phone/*.png \| wc -l` prints `14` | Run 2026-12-03: `14`, retaken at `b4e7556ac74`. |
+| The crate gate this child found: `cargo fmt --check` and `cargo clippy -D warnings` | Run 2026-12-03 on the final head: fmt exit 0, clippy `-D warnings` clean, the crate suite through the lock 726 passed, 0 failed, 1 ignored. |
+| No product file changed since `Base:` | Superseded by AC-009: against the build base `d677c9d5287`, `src/keys.rs` above its tests and `Cargo.toml` are unchanged. |
 
-Nothing has run to a close, so every row but C1 reads Not run. Every command runs from the repository root with `F=specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign`, and `ct` is the crate test wrapper of the Task Notation section of `tasks.md`.
+Every command runs from the repository root with `F=specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign`, and `ct` is the crate test wrapper of the Task Notation section of `tasks.md`.
 <!-- /ANCHOR:verification -->
 
 ---
@@ -165,6 +169,7 @@ Nothing has run to a close, so every row but C1 reads Not run. Every command run
 2. **The operator's approval is the gate.** Phase 3 opens only when the last line of `design/visual-spec.md` reads `| **Approved** | Met |`, so no crate file moves until the operator answers through AskUserQuestion.
 3. **The phone cell size and glyph drawing are unproven until T021.** The 46x36 and 92x12 grids come from a 7.8 by 15 pt cell, and no face Orca ships holds `● ◑ ◌ ⊘ ❯ ▌ • ⎿`, so only a real phone shows how they draw.
 4. **The screenshots sit under `assets`.** The operator named `screenshots/terminal-screen/` in the skill folder. The set is at `assets/screenshots/terminal-screen/`, because the skill checker allows `assets` and not a root `screenshots` folder.
+5. **The chat window sweep starts at 2 rows.** `ui_11_every_window_and_scroll_step_draws_a_message_text` sweeps windows of 2 to 8 rows. Each turn ends on a facts line, so a one-row window would hold only that line. A one-row transcript window does not occur in a drawn frame: the build review found no frame at the 8-row floor or above that gives the transcript one row. The check is narrowed, not a drawn fault, and the sweep keeps its start at 2.
 <!-- /ANCHOR:limitations -->
 
 ---

@@ -39,17 +39,19 @@
       "operator"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       "research/research.md",
       "design/visual-spec.md",
       "design/mockups/render_sfmono.py",
+      "evidence/review.md",
       "review/review-report.md",
       "design/operator-pairs.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/design/visual-spec.md",
@@ -58,9 +60,7 @@
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
       "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/spec.md",
       "specs/system-skilled-bots/003-openbot-parity-build/spec.md",
-      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
-      ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md"
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md"
     ],
     "entities": [
       {
@@ -94,6 +94,12 @@
         "source": "derived"
       },
       {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
@@ -118,6 +124,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "review-report.md",
         "kind": "doc",
         "path": "review/review-report.md",
@@ -136,31 +148,19 @@
         "source": "derived"
       },
       {
-        "name": "review.md",
-        "kind": "doc",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/009-visual-redesign/evidence/review.md",
-        "source": "derived"
-      },
-      {
         "name": "THIRD_PARTY_NOTICES.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
         "source": "derived"
       },
       {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "terminal-screen.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -190,12 +190,6 @@
         "source": "derived"
       },
       {
-        "name": "Scope Boundary",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Implementation Plan",
         "kind": "proper_noun",
         "path": "plan.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "plan.md",
         "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The operator, looking at the 020.008 before set on 2026-12-02, said the terminal UI \"looks pretty bad\" and named all four of layout and empty space, header and tab bar, footer and key hints, and colour, borders and framing as the worst parts",
     "created_at": "2026-12-02T12:26:06Z",
-    "last_save_at": "2026-12-03T19:06:26.523Z",
+    "last_save_at": "2026-12-03T19:20:13.101Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,16 +219,18 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:57f98f83f20e8bf1fa671800cc45aef2cc5ea1ee1fb15600fdf328cd19affdd4",
+    "source_fingerprint": "sha256:dd07cecb7ec441f6208742aa36152ce0c4346177706164de8cef2befed6870fa",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "dde1837026a8a4dadf1a8874de9973d1f9cd24885a10427ee92601b84e2e43b9",
+      "spec.md": "d440e5a62b6c03f4d7063d7dd636a85e2e6aea46b445cdf7037d7467f6af0cdf",
       "plan.md": "2046de57f300b2c3a0a46646c98cf6b5fceb906f68f3ccfa7923d31bf020055e",
-      "tasks.md": "8a4b7f881764010ebb40290799a7f371a6ddbe5bfb6a87f4fc1087d03fca5bd1",
-      "implementation-summary.md": "79703b77c573fd95a5d2340010a3765388f3476ba00fc1d1a78f8b8cecdb8fbf",
+      "tasks.md": "57c13b8f361d0f7ae9cd31d67b8f109390c0def291c30622d5aa24baf08c886c",
+      "decision-record.md": "aaa35086c539cca7d01659e328268b38680d50947ef7b345567f1c8d5b74573e",
+      "implementation-summary.md": "3f31ae3477424fd39ae85dd9b0a8e46de56ce4002a9033f5b45f8eff2d3f1703",
       "research/research.md": "8b79fd7b04b43a96562a2d4f3a714fb32e3d2913195002bab3ea3096418a7856"
     },
     "last_active_at": null
