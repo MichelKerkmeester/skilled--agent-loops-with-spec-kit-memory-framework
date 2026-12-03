@@ -186,7 +186,7 @@ pub fn draw(app: &App<'_, TestBackend>) -> Vec<String> {
 
 /// Compares the drawn rows against one 80x24 frame, leaving the skipped rows alone.
 pub fn assert_frame(heading: &str, drawn: &[String], skip: &[usize]) {
-    let expected = frames::load_frame(heading, "80x24");
+    // The writer runs first, so a write pass compares against the rows it just wrote.
     frames::write_rows(
         "mockups.md",
         heading,
@@ -196,6 +196,7 @@ pub fn assert_frame(heading: &str, drawn: &[String], skip: &[usize]) {
             .filter(|row| !skip.contains(row))
             .collect::<Vec<usize>>(),
     );
+    let expected = frames::load_frame(heading, "80x24");
     for row in 0..24 {
         if skip.contains(&row) {
             continue;

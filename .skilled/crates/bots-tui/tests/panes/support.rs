@@ -497,8 +497,9 @@ pub fn assert_rows(
     drawn: &[String],
     rows: std::ops::RangeInclusive<usize>,
 ) {
-    let expected = expected_frame(heading, size);
+    // The writer runs first, so a write pass compares against the rows it just wrote.
     write_frame(heading, size, drawn, rows.clone());
+    let expected = expected_frame(heading, size);
     for row in rows {
         assert_eq!(drawn[row], expected[row], "{heading} at {size} row {row}");
     }
