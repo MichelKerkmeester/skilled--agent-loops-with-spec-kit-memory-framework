@@ -272,6 +272,47 @@ mod tests {
         }
     }
 
+    /// The eight run states draw eight distinct glyphs and eight distinct stand-ins, so with the
+    /// colour off the glyph alone still tells one state from the next.
+    #[test]
+    fn sheet_run_glyphs_are_distinct() {
+        let Glyphs {
+            needs_you,
+            working,
+            scheduled,
+            done,
+            stopped,
+            failed,
+            recurring,
+            unknown,
+            ..
+        } = SHEET.glyphs;
+        let runs = [
+            ("needs_you", needs_you),
+            ("working", working),
+            ("scheduled", scheduled),
+            ("done", done),
+            ("stopped", stopped),
+            ("failed", failed),
+            ("recurring", recurring),
+            ("unknown", unknown),
+        ];
+        for (index, (name, glyph)) in runs.iter().enumerate() {
+            for (other, other_glyph) in &runs[index + 1..] {
+                assert_ne!(
+                    glyph.glyph, other_glyph.glyph,
+                    "the {name} and {other} glyphs are both {:?}",
+                    glyph.glyph
+                );
+                assert_ne!(
+                    glyph.stand_in, other_glyph.stand_in,
+                    "the {name} and {other} stand-ins are both {:?}",
+                    glyph.stand_in
+                );
+            }
+        }
+    }
+
     /// Mono holds no colour and no background, so a meaning never rides on colour alone.
     #[test]
     fn sheet_mono_holds_no_colour() {

@@ -2845,3 +2845,54 @@ fn state_table_is_complete() {
         }
     }
 }
+
+/// A mono frame holds the same symbols as the colour frame of the same state and size, because
+/// mono may drop the colour and nothing else.
+#[test]
+fn mono_draws_the_same_symbols() {
+    // The recorded block opens with its header and then holds one line per row, so the symbol rows
+    // are the line per row that follows the header and sits above the styled runs.
+    let symbols = |entry: &Entry, cols: u16, rows: u16, mode: Mode| {
+        let mut text = String::new();
+        record(&mut text, entry, cols, rows, mode);
+        text.lines()
+            .skip(1)
+            .take(usize::from(rows))
+            .collect::<Vec<&str>>()
+            .join("\n")
+    };
+
+    let mut entries: Vec<Entry> = lists_entries();
+    entries.extend(chat_entries());
+    entries.extend(panels_entries());
+    let mut compared = 0usize;
+    for entry in &entries {
+        for &(cols, rows, mode) in &entry.shots {
+            if !matches!(mode, Mode::Mono) {
+                continue;
+            }
+            let colour = entry
+                .shots
+                .iter()
+                .any(|&(c, r, m)| c == cols && r == rows && matches!(m, Mode::Color));
+            if !colour {
+                continue;
+            }
+            let mono = symbols(entry, cols, rows, Mode::Mono);
+            let drawn = symbols(entry, cols, rows, Mode::Color);
+            if let Some(row) = first_difference(&mono, &drawn) {
+                panic!(
+                    "{} draws row {row} differently at {cols}x{rows} under mono\n  mono:   {:?}\n  colour: {:?}",
+                    entry.name,
+                    line_at(&mono, row),
+                    line_at(&drawn, row)
+                );
+            }
+            compared += 1;
+        }
+    }
+    assert!(
+        compared > 0,
+        "no state is recorded at one size in both mono and colour, so nothing was compared"
+    );
+}
