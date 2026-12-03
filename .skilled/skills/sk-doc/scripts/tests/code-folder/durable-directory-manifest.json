@@ -1,6 +1,6 @@
 {
   "baseline_prose_count": 501,
-  "derived_count": 902,
+  "derived_count": 903,
   "directories": [
     ".",
     ".claude",
@@ -48,6 +48,7 @@
     ".skilled/crates/bots-tui/src/layout",
     ".skilled/crates/bots-tui/src/screens",
     ".skilled/crates/bots-tui/src/style",
+    ".skilled/crates/bots-tui/src/text",
     ".skilled/crates/bots-tui/tests",
     ".skilled/crates/bots-tui/tests/answer_flow",
     ".skilled/crates/bots-tui/tests/chat",
