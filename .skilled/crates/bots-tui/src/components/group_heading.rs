@@ -11,6 +11,7 @@
 use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
+use crate::style::look::Look;
 use crate::text::printable;
 
 // ───────────────────────────────────────────────────────────────────
@@ -18,6 +19,13 @@ use crate::text::printable;
 // ───────────────────────────────────────────────────────────────────
 
 /// The heading line a group of activity rows draws above its own rows.
-pub fn line(title: &str, width: usize, ascii: bool) -> Line<'static> {
-    clip_spans(vec![Span::raw(printable(title))], width, ascii)
+pub fn line(title: &str, width: usize, look: &Look) -> Line<'static> {
+    clip_spans(
+        vec![Span::styled(
+            printable(title),
+            look.role(|roles| roles.group_heading),
+        )],
+        width,
+        look.ascii(),
+    )
 }

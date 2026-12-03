@@ -9,14 +9,13 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::Style;
 use ratatui::text::Line;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::components::clip_spans;
 use crate::layout::pane::geometry;
-use crate::theme::Theme;
+use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -65,7 +64,7 @@ pub struct Composer {
 pub fn paint(
     frame: &mut Frame,
     area: Rect,
-    theme: &Theme,
+    look: &Look,
     body: Body,
     composer: Option<Composer>,
     caret: bool,
@@ -77,7 +76,6 @@ pub fn paint(
     } = body;
     let count = lines.len();
     let g = geometry(area);
-    let colors = theme.colors();
     let has_composer = composer.is_some();
     // A framed composer takes its own rows and the two rules around them.
     let framed = composer
@@ -103,27 +101,31 @@ pub fn paint(
     } else {
         g.list
     };
-    let title = clip_spans(title.spans, g.width, theme.ascii);
+    let title = clip_spans(title.spans, g.width, look.ascii());
     // A one-row body holds the composer alone, so the title gives way to it.
     if !has_composer || area.height > 1 {
         frame.render_widget(
-            Paragraph::new(title),
+            Paragraph::new(title).style(look.role(|roles| roles.pane_title)),
             Rect::new(area.x, area.y, g.list.width, 1),
         );
     }
     frame.render_widget(Paragraph::new(lines), list);
     if let Some(column) = g.rule {
-        let rule = if theme.ascii { "|" } else { "\u{2502}" };
+        let rule = look.glyph(|glyphs| glyphs.divider);
+        let divider = look.role(|roles| roles.divider);
         let buffer = frame.buffer_mut();
         for row in 0..area.height {
             if let Some(cell) = buffer.cell_mut((column, area.y.saturating_add(row))) {
                 cell.set_symbol(rule);
-                cell.set_style(Style::default().fg(colors.dim));
+                cell.set_style(divider);
             }
         }
     }
     if let Some(rect) = g.detail {
-        frame.render_widget(Paragraph::new(detail), rect);
+        frame.render_widget(
+            Paragraph::new(detail).style(look.role(|roles| roles.detail)),
+            rect,
+        );
     }
     if let Some(composer) = composer {
         let Composer {

@@ -46,5 +46,5 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) -> usiz
         && state.chat_view.mode == ChatMode::Typing
         && state.overlay.is_none()
         && state.palette.is_none();
-    paint(frame, area, theme, body, composer, caret)
+    paint(frame, area, &theme.look(), body, composer, caret)
 }

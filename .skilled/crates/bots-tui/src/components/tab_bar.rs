@@ -9,14 +9,13 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::state::{State, Tab};
-use crate::theme::Theme;
+use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -38,11 +37,13 @@ pub const TABS: [(Tab, &str); 4] = [
 ///
 /// The brackets carry the mark on their own, so the active tab still reads with colour and
 /// reverse video both off.
-pub fn segments(active: Tab) -> Vec<String> {
+pub fn segments(active: Tab, look: &Look) -> Vec<String> {
+    let open = look.glyph(|glyphs| glyphs.tab_open);
+    let close = look.glyph(|glyphs| glyphs.tab_close);
     TABS.iter()
         .map(|(tab, label)| {
             if *tab == active {
-                format!("[{label}]")
+                format!("{open}{label}{close}")
             } else {
                 format!(" {label} ")
             }
@@ -51,26 +52,23 @@ pub fn segments(active: Tab) -> Vec<String> {
 }
 
 /// The whole bar as one line of text, with a leading space so it clears the edge.
-pub fn tab_line(active: Tab) -> String {
-    format!(" {}", segments(active).join(" "))
+pub fn tab_line(active: Tab, look: &Look) -> String {
+    format!(" {}", segments(active, look).join(" "))
 }
 
 /// Draws the tab bar into one row.
 ///
 /// The band draws the four tabs only. The chat tab's body belongs to the panes.
-pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
-    let text = Style::default().fg(theme.colors().text);
+pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
+    let text = look.role(|roles| roles.tab);
+    let marked = look.role(|roles| roles.tab_active);
     let active = state.active_tab;
     let mut spans = vec![Span::styled(" ", text)];
-    for (index, (segment, (tab, _))) in segments(active).into_iter().zip(TABS).enumerate() {
+    for (index, (segment, (tab, _))) in segments(active, look).into_iter().zip(TABS).enumerate() {
         if index > 0 {
             spans.push(Span::styled(" ", text));
         }
-        let style = if tab == active {
-            text.add_modifier(Modifier::REVERSED)
-        } else {
-            text
-        };
+        let style = if tab == active { marked } else { text };
         spans.push(Span::styled(segment, style));
     }
     frame.render_widget(Paragraph::new(Line::from(spans)), area);
@@ -80,30 +78,27 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
 ///
 /// The active tab is the one part the bar cannot lose, so the segments before it give way until
 /// its bracketed label ends inside the row.
-pub fn draw_tabs(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
+pub fn draw_tabs(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
     let active = state.active_tab;
-    let line = tab_line(active);
+    let line = tab_line(active, look);
     let width = usize::from(area.width);
     if UnicodeWidthStr::width(line.as_str()) <= width {
-        draw(frame, area, state, theme);
+        draw(frame, area, state, look);
         return;
     }
-    let segments = segments(active);
+    let segments = segments(active, look);
     let active_index = TABS.iter().position(|(tab, _)| *tab == active).unwrap_or(0);
     let start = (0..=active_index)
         .find(|start| shortened_width(&segments, *start, active_index) <= width)
         .unwrap_or(active_index);
-    let text = Style::default().fg(theme.colors().text);
+    let text = look.role(|roles| roles.tab);
+    let marked = look.role(|roles| roles.tab_active);
     let mut spans = vec![Span::styled(" ", text)];
     for (index, segment) in segments.iter().enumerate().skip(start) {
         if index > start {
             spans.push(Span::styled(" ", text));
         }
-        let style = if index == active_index {
-            text.add_modifier(Modifier::REVERSED)
-        } else {
-            text
-        };
+        let style = if index == active_index { marked } else { text };
         spans.push(Span::styled(segment.clone(), style));
     }
     frame.render_widget(Paragraph::new(Line::from(spans)), area);
@@ -126,7 +121,16 @@ fn shortened_width(segments: &[String], start: usize, active: usize) -> usize {
 mod tests {
     use super::*;
     use ratatui::backend::TestBackend;
+    use ratatui::style::Modifier;
     use ratatui::Terminal;
+
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The bar reads no colour, so one look draws every case of this module.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C16, false, false)
+    }
 
     /// The row the bar draws for each tab, so a case reads as the cells it expects.
     fn expected(active: Tab) -> &'static str {
@@ -142,7 +146,7 @@ mod tests {
     #[test]
     fn tab_line_marks_the_active_tab() {
         for active in [Tab::Activity, Tab::Inbox, Tab::Routines, Tab::Chat] {
-            assert_eq!(tab_line(active).trim_end(), expected(active));
+            assert_eq!(tab_line(active, &look()).trim_end(), expected(active));
         }
     }
 
@@ -155,7 +159,7 @@ mod tests {
         };
         let mut terminal = Terminal::new(TestBackend::new(80, 1)).expect("the test terminal opens");
         terminal
-            .draw(|frame| draw(frame, frame.area(), &state, &Theme::default()))
+            .draw(|frame| draw(frame, frame.area(), &state, &look()))
             .expect("the frame draws");
 
         let buffer = terminal.backend().buffer();

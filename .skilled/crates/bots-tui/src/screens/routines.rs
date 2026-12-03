@@ -51,10 +51,12 @@ pub fn routines_pane(state: &State, theme: &Theme, area: Rect) -> Body {
             count(routines.len(), "routine", "routines")
         ),
         filter,
+        &theme.look(),
     );
     let stale = filtered_title(
-        &stale_title(state, &pane, state.routines.last_ok_at),
+        &stale_title(state, &pane, state.routines.last_ok_at, &theme.look()),
         filter,
+        &theme.look(),
     );
     // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && routines.is_empty();

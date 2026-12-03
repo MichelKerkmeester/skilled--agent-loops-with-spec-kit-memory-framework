@@ -9,22 +9,32 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::{Alignment, Rect};
-use ratatui::style::Style;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::model::parse_utc;
 use crate::state::{bot_count, State};
+use crate::style::look::{Look, Tier};
+use crate::style::sheet::SHEET;
 use crate::text::age::{age_label, stale_label};
-use crate::theme::Theme;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
+/// The look a sentence with no frame behind it reads: the 16-colour tier with both flags off.
+///
+/// A sentence is text and not a style, so its glyph is the same at every tier and in Mono, and the
+/// frame's last ASCII pass draws the stand-in of a terminal that cannot take it. One fixed look
+/// therefore reads every glyph this row's words carry.
+fn plain_look() -> Look {
+    Look::new(&SHEET, Tier::C16, false, false)
+}
+
 /// The header's one line, the bot count and the age of the index it came from.
 pub fn title(state: &State) -> String {
+    let separator = plain_look().glyph(|glyphs| glyphs.separator);
     let count = bot_count(state);
     let bots = if count == 1 {
         "1 bot".to_string()
@@ -43,7 +53,7 @@ pub fn title(state: &State) -> String {
             None => "?".to_string(),
         },
     };
-    format!("bots \u{b7} {bots} \u{b7} index {age}")
+    format!("bots {separator} {bots} {separator} index {age}")
 }
 
 /// The warning the header draws on the right: a failed read first, then the stale label, then each
@@ -81,21 +91,20 @@ pub fn listener_flag(state: &State) -> Option<String> {
 }
 
 /// Draws the title on the left and the warning on the right of one row.
-pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
-    let colors = theme.colors();
+pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
     frame.render_widget(
-        Paragraph::new(title(state)).style(Style::default().fg(colors.text)),
+        Paragraph::new(title(state)).style(look.role(|roles| roles.app_title)),
         area,
     );
     if let Some(text) = flag(state) {
-        let color = if text == "status failed" || text.starts_with("listener down") {
-            colors.error
+        let style = if text == "status failed" || text.starts_with("listener down") {
+            look.role(|roles| roles.flag_failed)
         } else {
-            colors.stale
+            look.role(|roles| roles.flag_stale)
         };
         frame.render_widget(
             Paragraph::new(text)
-                .style(Style::default().fg(color))
+                .style(style)
                 .alignment(Alignment::Right),
             area,
         );
@@ -106,7 +115,7 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
 ///
 /// The flag is the row's warning, so it keeps its place and the title gives way rather than
 /// letting the two overwrite each other.
-pub fn draw_header(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
+pub fn draw_header(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
     let flag = flag(state);
     let fits = match flag.as_deref() {
         Some(flag) => {
@@ -117,21 +126,20 @@ pub fn draw_header(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) 
         None => true,
     };
     if fits {
-        draw(frame, area, state, theme);
+        draw(frame, area, state, look);
         return;
     }
     let Some(flag) = flag else {
         return;
     };
-    let colors = theme.colors();
-    let color = if flag == "status failed" {
-        colors.error
+    let style = if flag == "status failed" {
+        look.role(|roles| roles.flag_failed)
     } else {
-        colors.stale
+        look.role(|roles| roles.flag_stale)
     };
     frame.render_widget(
         Paragraph::new(flag)
-            .style(Style::default().fg(color))
+            .style(style)
             .alignment(Alignment::Right),
         area,
     );

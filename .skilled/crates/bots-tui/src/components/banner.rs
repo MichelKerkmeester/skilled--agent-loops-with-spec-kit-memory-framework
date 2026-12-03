@@ -9,13 +9,12 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::Style;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::keys::{Action, Context, Key, KeyMatch};
 use crate::state::{open_count, State, Tab};
-use crate::theme::Theme;
+use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -38,7 +37,7 @@ pub fn inbox_key() -> String {
 }
 
 /// The banner line, absent when nothing waits on an answer or a panel covers the row.
-pub fn text(state: &State) -> Option<String> {
+pub fn text(state: &State, look: &Look) -> Option<String> {
     if state.palette.is_some() || state.overlay.is_some() {
         return None;
     }
@@ -53,18 +52,21 @@ pub fn text(state: &State) -> Option<String> {
         "pending approvals"
     };
     Some(format!(
-        "! {count} {noun} \u{b7} {} \u{2192} inbox",
-        inbox_key()
+        "{} {count} {noun} {} {} {} inbox",
+        look.glyph(|glyphs| glyphs.needs_you),
+        look.glyph(|glyphs| glyphs.separator),
+        inbox_key(),
+        look.glyph(|glyphs| glyphs.arrow_to)
     ))
 }
 
 /// Draws the banner row, or nothing when no item waits on an answer.
-pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
-    let Some(line) = text(state) else {
+pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
+    let Some(line) = text(state, look) else {
         return;
     };
     frame.render_widget(
-        Paragraph::new(line).style(Style::default().fg(theme.colors().needs_you)),
+        Paragraph::new(line).style(look.role(|roles| roles.banner)),
         area,
     );
 }
@@ -78,8 +80,15 @@ mod tests {
     use super::*;
     use crate::model::{InboxItem, ItemState};
     use crate::state::{AnsweredRow, ItemId, Outcome, Palette, Remote, Size};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
+
+    /// The banner reads no colour in its words, so one look draws every case of this module.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C16, false, false)
+    }
 
     /// One inbox item in the given state.
     fn item(id: &str, state: ItemState) -> InboxItem {
@@ -120,7 +129,7 @@ mod tests {
     fn banner_counts_open_items() {
         let one = state_with(vec![item("a", ItemState::Open)]);
         assert_eq!(
-            text(&one).as_deref(),
+            text(&one, &look()).as_deref(),
             Some("! 1 pending approval \u{b7} Alt+2 \u{2192} inbox")
         );
         assert_eq!(
@@ -134,7 +143,7 @@ mod tests {
             item("c", ItemState::Expired),
         ]);
         assert_eq!(
-            text(&two).as_deref(),
+            text(&two, &look()).as_deref(),
             Some("! 2 pending approvals \u{b7} Alt+2 \u{2192} inbox")
         );
         assert_eq!(
@@ -151,7 +160,7 @@ mod tests {
             ..two
         };
         assert_eq!(
-            text(&answered).as_deref(),
+            text(&answered, &look()).as_deref(),
             Some("! 1 pending approval \u{b7} Alt+2 \u{2192} inbox")
         );
         assert_eq!(
@@ -180,7 +189,7 @@ mod tests {
             },
         ];
         for state in cases {
-            assert_eq!(text(&state), None);
+            assert_eq!(text(&state, &look()), None);
             assert_eq!(banner_row(&state), "");
         }
     }

@@ -75,8 +75,13 @@ pub fn inbox_pane(state: &State, theme: &Theme, area: Rect) -> Body {
     let title = filtered_title(
         &format!("{} \u{b7} {open} open \u{b7} {expired} expired", pane.name),
         filter,
+        &theme.look(),
     );
-    let stale = filtered_title(&stale_title(state, &pane, state.inbox.last_ok_at), filter);
+    let stale = filtered_title(
+        &stale_title(state, &pane, state.inbox.last_ok_at, &theme.look()),
+        filter,
+        &theme.look(),
+    );
     // A filter that keeps no item says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && items.is_empty();
     match state.inbox.pane_state() {

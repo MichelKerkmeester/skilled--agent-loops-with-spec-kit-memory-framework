@@ -9,25 +9,31 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::Style;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::keys::{FooterLine, Row};
 use crate::state::State;
-use crate::theme::Theme;
+use crate::style::look::{Look, Tier};
+use crate::style::sheet::SHEET;
 
 // ───────────────────────────────────────────────────────────────────
-// 2. CONSTANTS
+// 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
+
+/// The look a key line reads when its caller holds no frame: the 16-colour tier, both flags off.
+///
+/// A key line is text and not a style, so its separator is the same at every tier and in Mono, and
+/// the frame's last ASCII pass draws the stand-in of a terminal that cannot take the glyph.
+fn plain_look() -> Look {
+    Look::new(&SHEET, Tier::C16, false, false)
+}
 
 /// The text between two footer labels, so one label never runs into the next.
-pub const SEPARATOR: &str = " \u{b7} ";
-
-// ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
-// ───────────────────────────────────────────────────────────────────
+fn separator(look: &Look) -> String {
+    format!(" {} ", look.glyph(|glyphs| glyphs.separator))
+}
 
 /// The rows one footer line draws, in table order so the shell's keys lead the list keys.
 fn label_rows(state: &State, line: FooterLine) -> Vec<&'static Row> {
@@ -61,18 +67,19 @@ pub fn labels(state: &State, line: FooterLine) -> Vec<&'static str> {
 }
 
 /// The width a set of labels takes when drawn in the line's order.
-fn drawn_width(rows: &[&'static Row], kept: &[&'static str]) -> usize {
+fn drawn_width(rows: &[&'static Row], kept: &[&'static str], gap: &str) -> usize {
     let text = rows
         .iter()
         .map(|row| row.label)
         .filter(|label| kept.contains(label))
         .collect::<Vec<&'static str>>()
-        .join(SEPARATOR);
+        .join(gap);
     UnicodeWidthStr::width(text.as_str())
 }
 
 /// One footer line, holding the whole labels that fit, kept by priority and drawn in the line's order.
 pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
+    let gap = separator(&plain_look());
     let rows = label_rows(state, line);
     let mut kept: Vec<&'static str> = Vec::new();
     for priority in 1..=4u8 {
@@ -82,7 +89,7 @@ pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
             }
             let mut candidate = kept.clone();
             candidate.push(row.label);
-            if drawn_width(&rows, &candidate) <= width {
+            if drawn_width(&rows, &candidate, gap.as_str()) <= width {
                 kept = candidate;
             }
         }
@@ -91,7 +98,7 @@ pub fn key_line(state: &State, line: FooterLine, width: usize) -> String {
         .map(|row| row.label)
         .filter(|label| kept.contains(label))
         .collect::<Vec<&'static str>>()
-        .join(SEPARATOR)
+        .join(gap.as_str())
 }
 
 /// The one-row band a footer line draws in, empty when the area has no such row.
@@ -105,8 +112,8 @@ fn row(area: Rect, index: u16) -> Rect {
 }
 
 /// Draws the two key lines into the footer band.
-pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
-    let style = Style::default().fg(theme.colors().text);
+pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
+    let style = look.role(|roles| roles.footer);
     let width = area.width as usize;
     frame.render_widget(
         Paragraph::new(key_line(state, FooterLine::One, width)).style(style),
@@ -121,7 +128,7 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 3. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 #[cfg(test)]

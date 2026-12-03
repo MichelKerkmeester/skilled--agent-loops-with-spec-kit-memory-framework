@@ -26,7 +26,6 @@ use crate::theme::Theme;
 pub fn line(state: &State, theme: &Theme, bot: &BotId, width: usize) -> Line<'static> {
     let ascii = theme.ascii;
     let ellipsis = if ascii { "..." } else { "\u{2026}" };
-    let colors = theme.colors();
     let name = state
         .chat
         .rows
@@ -41,8 +40,8 @@ pub fn line(state: &State, theme: &Theme, bot: &BotId, width: usize) -> Line<'st
     clip_spans(
         vec![
             Span::styled(
-                marker(&RunState::Working, ascii),
-                Style::default().fg(state_color(&colors, &RunState::Working)),
+                marker(&RunState::Working, &theme.look()),
+                state_color(&theme.look(), &RunState::Working),
             ),
             Span::styled(
                 format!(

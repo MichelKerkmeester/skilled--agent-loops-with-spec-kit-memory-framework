@@ -632,4 +632,14 @@ impl Look {
     pub fn borders(&self) -> &'static Borders {
         &self.sheet.borders
     }
+
+    /// Whether this look draws without colour.
+    pub const fn mono(&self) -> bool {
+        self.mono
+    }
+
+    /// Whether this look draws the ASCII stand-ins.
+    pub const fn ascii(&self) -> bool {
+        self.ascii
+    }
 }

@@ -191,7 +191,7 @@ impl Theme {
 
     /// The marker glyph for a row state, in this theme's glyph column.
     pub fn marker(&self, state: &RunState) -> &'static str {
-        crate::components::status_mark::marker(state, self.ascii)
+        crate::components::status_mark::marker(state, &self.look())
     }
 
     /// The glyph that marks the focused row.

@@ -9,14 +9,13 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use ratatui::style::{Color, Style};
+use ratatui::style::Style;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::footer_keys::SEPARATOR;
 use crate::state::{working_count, Source, State};
-use crate::theme::Theme;
+use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -25,15 +24,16 @@ use crate::theme::Theme;
 /// The status row's text, the first of the failure line and the working count that applies.
 ///
 /// The row draws only the first line, so a runtime message cannot move the cursor.
-pub fn status_text(state: &State) -> String {
+pub fn status_text(state: &State, look: &Look) -> String {
     if let Some(line) = &state.last_error {
         return crate::text::printable(line.text.lines().next().unwrap_or(""));
     }
     match state.activity.last_ok_at {
         None => String::new(),
         Some(at) => format!(
-            "{} working{SEPARATOR}read {}",
+            "{} working {} read {}",
             working_count(state),
+            look.glyph(|glyphs| glyphs.separator),
             crate::text::age::age_label(state.now, at)
         ),
     }
@@ -56,12 +56,12 @@ fn rerun_of(state: &State) -> Option<&str> {
 ///
 /// A clipped command is worse than none, so the row draws the failure line alone when the two
 /// together are wider than the row.
-pub fn status_row(state: &State, width: usize) -> String {
+pub fn status_row(state: &State, width: usize, look: &Look) -> String {
     // The hint asks for the press that leaves, so it outranks every other line the row can hold.
     if let Some(hint) = crate::state::exit_hint_text(state, width) {
         return hint;
     }
-    let line = status_text(state);
+    let line = status_text(state, look);
     let Some(rerun) = rerun_of(state) else {
         return line;
     };
@@ -73,28 +73,25 @@ pub fn status_row(state: &State, width: usize) -> String {
     }
 }
 
-/// The status row's colour, the error colour for a failure and the text colour otherwise.
+/// The status row's style, the failed role for a failure and the plain status role otherwise.
 ///
-/// A send's removal notice is not a failure, so it draws in the text colour, and neither is the
+/// A send's removal notice is not a failure, so it draws in the status role, and neither is the
 /// exit hint.
-fn status_color(state: &State, theme: &Theme) -> Color {
+fn status_color(state: &State, look: &Look) -> Style {
     if state.exit_hint.is_some() {
-        return theme.colors().text;
+        return look.role(|roles| roles.status);
     }
     match &state.last_error {
-        Some(line) if crate::state::is_notice(line) => theme.colors().text,
-        Some(_) => theme.colors().error,
-        None => theme.colors().text,
+        Some(line) if crate::state::is_notice(line) => look.role(|roles| roles.status),
+        Some(_) => look.role(|roles| roles.status_failed),
+        None => look.role(|roles| roles.status),
     }
 }
 
 /// Draws the status row: the exit hint, the newest failure or the working count with its read age.
-pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
-    let text = status_row(state, usize::from(area.width));
-    frame.render_widget(
-        Paragraph::new(text).style(Style::default().fg(status_color(state, theme))),
-        area,
-    );
+pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
+    let text = status_row(state, usize::from(area.width), look);
+    frame.render_widget(Paragraph::new(text).style(status_color(state, look)), area);
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -106,6 +103,13 @@ mod tests {
     use super::*;
     use crate::model::InboxItem;
     use crate::state::{ItemId, Overlay, Phase, Size, Source, StatusLine, Tab};
+    use crate::style::look::Tier;
+    use crate::style::sheet::SHEET;
+
+    /// The status row reads its words only, so one look draws every case of this module.
+    fn look() -> Look {
+        Look::new(&SHEET, Tier::C16, false, false)
+    }
 
     /// A state at a size that is not the too-small context, on the given tab.
     fn state_on(tab: Tab) -> State {
@@ -120,7 +124,7 @@ mod tests {
     #[test]
     fn status_text_takes_the_first_line() {
         let clean = state_on(Tab::Activity);
-        assert_eq!(status_text(&clean), "");
+        assert_eq!(status_text(&clean, &look()), "");
 
         let failed = State {
             last_error: Some(StatusLine {
@@ -129,7 +133,7 @@ mod tests {
             }),
             ..state_on(Tab::Activity)
         };
-        assert_eq!(status_text(&failed), "bots: index locked");
+        assert_eq!(status_text(&failed, &look()), "bots: index locked");
 
         let escaped = State {
             last_error: Some(StatusLine {
@@ -138,7 +142,7 @@ mod tests {
             }),
             ..state_on(Tab::Activity)
         };
-        assert_eq!(status_text(&escaped), "bots: bad?[2Jvalue");
+        assert_eq!(status_text(&escaped, &look()), "bots: bad?[2Jvalue");
     }
 
     /// The status row names the re-run command only when the whole line fits the row.
@@ -163,10 +167,10 @@ mod tests {
             rerun: Some(command.to_string()),
         });
         let whole = format!("{line} Re-run: {command}");
-        assert_eq!(status_row(&state, whole.len()), whole);
-        assert_eq!(status_row(&state, whole.len() - 1), line);
+        assert_eq!(status_row(&state, whole.len(), &look()), whole);
+        assert_eq!(status_row(&state, whole.len() - 1, &look()), line);
 
         state.overlay = None;
-        assert_eq!(status_row(&state, whole.len()), line);
+        assert_eq!(status_row(&state, whole.len(), &look()), line);
     }
 }

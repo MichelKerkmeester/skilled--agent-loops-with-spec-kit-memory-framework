@@ -65,10 +65,12 @@ pub fn activity_pane(state: &State, theme: &Theme, area: Rect) -> Body {
             count(rows, "row", "rows")
         ),
         filter,
+        &theme.look(),
     );
     let stale = filtered_title(
-        &stale_title(state, &pane, state.activity.last_ok_at),
+        &stale_title(state, &pane, state.activity.last_ok_at, &theme.look()),
         filter,
+        &theme.look(),
     );
     // A filter that keeps no row says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && rows == 0;
@@ -115,7 +117,7 @@ fn activity_body(
             if lines.len() >= g.visible {
                 break;
             }
-            lines.push(group_heading::line(&group.title, g.width, ascii));
+            lines.push(group_heading::line(&group.title, g.width, &theme.look()));
         }
         let first_row = line_no.saturating_add(1);
         let skip = start.saturating_sub(first_row);

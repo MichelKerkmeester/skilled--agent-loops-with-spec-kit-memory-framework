@@ -50,7 +50,7 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     }
     let theme = Theme::new(opts);
     if area.width < MIN_COLS || area.height < MIN_ROWS {
-        too_small::draw(frame, area);
+        too_small::draw(frame, area, &theme.look());
     } else {
         draw_shell(frame, area, state, &theme);
     }
@@ -63,14 +63,15 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
 /// Draws the seven bands, the overlay, the palette and the help panel.
 fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
-    header::draw_header(frame, b.header, state, theme);
-    tab_bar::draw_tabs(frame, b.tabs, state, theme);
-    rule::draw(frame, b.rule, theme);
-    status_line::draw_status(frame, b.status, state, theme);
-    footer_keys::draw(frame, b.footer, state, theme);
+    let look = theme.look();
+    header::draw_header(frame, b.header, state, &look);
+    tab_bar::draw_tabs(frame, b.tabs, state, &look);
+    rule::draw(frame, b.rule, &look);
+    status_line::draw_status(frame, b.status, state, &look);
+    footer_keys::draw(frame, b.footer, state, &look);
     // The pane draws before the palette, so an open palette covers the body.
     body::draw(frame, b.body, state, theme);
-    banner::draw(frame, b.banner, state, theme);
+    banner::draw(frame, b.banner, state, &look);
     // The overlay draws after the pane, so it covers the body.
     overlay_panel::draw(frame, b.body, state, theme);
     if state.palette.is_some() {

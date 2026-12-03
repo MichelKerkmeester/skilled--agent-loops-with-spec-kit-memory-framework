@@ -54,9 +54,8 @@ pub fn activity_row_line(
     selected: Option<&ActivityKey>,
     width: usize,
 ) -> Line<'static> {
-    let colors = theme.colors();
     let is_selected = selected == Some(&activity_key(group, row));
-    let mut mark = Style::default().fg(state_color(&colors, &row.state));
+    let mut mark = state_color(&theme.look(), &row.state);
     let mut text = Style::default();
     if is_selected {
         // The reverse video sits on top of the mark, so the row still reads without colour.

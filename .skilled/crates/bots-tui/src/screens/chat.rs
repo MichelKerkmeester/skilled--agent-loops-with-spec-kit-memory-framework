@@ -80,7 +80,7 @@ pub fn chat_pane(state: &State, theme: &Theme, area: Rect) -> (Body, Option<Comp
         chat_picker_row_title(state, theme, g.width)
     } else {
         Line::from(clip(
-            &chat_title(state, bot, pane, ellipsis),
+            &chat_title(state, bot, pane, ellipsis, &theme.look()),
             g.width,
             ascii,
         ))

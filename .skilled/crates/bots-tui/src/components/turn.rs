@@ -50,12 +50,11 @@ pub fn chat_label(state: &State, theme: &Theme, index: usize, width: usize) -> L
             } else {
                 RunState::Done
             };
-            let colors = theme.colors();
             clip_spans(
                 vec![
                     Span::styled(
-                        marker(&state_word, ascii),
-                        Style::default().fg(state_color(&colors, &state_word)),
+                        marker(&state_word, &theme.look()),
+                        state_color(&theme.look(), &state_word),
                     ),
                     Span::styled(
                         format!(" {} \u{b7} {at}", printable(&message.bot_id)),
