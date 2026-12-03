@@ -301,6 +301,16 @@ fn poll_step(round: u32) -> Duration {
 
 /// Waits for one child, polling so a deadline and a quit flag are both seen.
 fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
+    wait_with(child, timeout, cancel, std::thread::sleep)
+}
+
+/// The same wait, with the sleep passed in so a test can see each step.
+fn wait_with(
+    child: &mut Child,
+    timeout: Duration,
+    cancel: &AtomicBool,
+    mut sleep: impl FnMut(Duration),
+) -> Stop {
     let started = Instant::now();
     let mut round = 0;
     loop {
@@ -324,7 +334,7 @@ fn wait_for(child: &mut Child, timeout: Duration, cancel: &AtomicBool) -> Stop {
         }
         // A round never sleeps past the deadline, so a kill lands within one
         // step of it rather than a whole step after it.
-        std::thread::sleep(poll_step(round).min(timeout - elapsed));
+        sleep(poll_step(round).min(timeout - elapsed));
         round = round.saturating_add(1);
     }
 }
@@ -1527,6 +1537,35 @@ mod tests {
         assert_eq!(poll_step(1), Duration::from_millis(25));
         assert_eq!(poll_step(2), Duration::from_millis(50));
         assert_eq!(poll_step(9), Duration::from_millis(50));
+    }
+
+    /// A wait that went back to a fixed sleep would record the same short step every round.
+    #[test]
+    fn pf_13_the_child_wait_sleeps_by_the_back_off() {
+        let mut child = std::process::Command::new("sleep")
+            .arg("0.3")
+            .spawn()
+            .expect("the test spawns a child to wait on");
+        let mut steps = Vec::new();
+        let stop = wait_with(
+            &mut child,
+            Duration::from_secs(10),
+            &AtomicBool::new(false),
+            |step| {
+                steps.push(step);
+                std::thread::sleep(step);
+            },
+        );
+        assert!(
+            matches!(stop, Stop::Exited(0)),
+            "the wait reports the child's own exit"
+        );
+        assert!(steps.len() >= 3, "{steps:?}");
+        assert_eq!(steps[0], Duration::from_millis(10));
+        assert_eq!(steps[1], Duration::from_millis(25));
+        for step in &steps[2..] {
+            assert_eq!(*step, Duration::from_millis(50));
+        }
     }
 
     #[test]
