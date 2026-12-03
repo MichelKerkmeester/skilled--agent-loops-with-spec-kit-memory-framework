@@ -360,8 +360,8 @@ run_shot() {
   fi
   printf 'cursor %s\n' "$cursor" >> "$base.txt"
 
-  if ! /usr/bin/python3 "$H/render.py" "$base.ans" "$base.png"; then
-    printf 'capture: shot %s: render.py failed\n' "$nn" >&2
+  if ! /usr/bin/python3 "$RENDER" "$base.ans" "$base.png"; then
+    printf 'capture: shot %s: the renderer failed\n' "$nn" >&2
     failed=1
   fi
 
@@ -454,6 +454,10 @@ CR="$R/.skilled/crates/bots-tui"
 BIN="$CR/target/release/bots-ui"
 SHOTS="$H/shots-$SET.tsv"
 OUT="$F/captures/$SET"
+# Every set is drawn in the face the operator's terminal uses, SF Mono Medium 15, so a retake
+# pairs like for like with the before set and the mockups. The harness's own Menlo renderer
+# would draw the same text at under half the size.
+RENDER="$F/design/mockups/render_sfmono.py"
 # The picture folder, relative to the set's own folder. A desktop frame is kept apart from the run
 # record it belongs to, and a phone frame sits beside it because that set is nothing but pictures.
 case "$SET" in
@@ -473,8 +477,8 @@ if [ ! -f "$SHOTS" ]; then
   printf 'capture: the shot list is missing: %s\n' "$SHOTS" >&2
   exit 2
 fi
-if [ ! -f "$H/render.py" ]; then
-  printf 'capture: the renderer is missing: %s\n' "$H/render.py" >&2
+if [ ! -f "$RENDER" ]; then
+  printf 'capture: the renderer is missing: %s\n' "$RENDER" >&2
   exit 2
 fi
 if [ ! -f "$H/window.sh" ]; then

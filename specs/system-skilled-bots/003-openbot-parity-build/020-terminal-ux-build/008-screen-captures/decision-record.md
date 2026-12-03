@@ -62,7 +62,7 @@ The operator asked on 2026-12-03, verbatim: "Screenshots should be split into mo
 
 **We chose**: Every set under `assets/screenshots/` gets `desktop/` and `mobile/` subfolders. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`.
 
-**How it works**: The 94 current captures move to `terminal-screen/desktop/emulated/` and `terminal-screen/desktop/window/`. `index.md` and `contact-sheet.html` stay at the set root and link the new paths. `terminal-screen/mobile/` holds a short README until 020.009's phone after set fills it. 020.010's gallery writes `components/desktop/` and `components/mobile/`. This child's after set is all desktop, so T014 copies it into `desktop/`.
+**How it works**: The 94 current captures move to `terminal-screen/desktop/`. The emulated shots sit at its root, and the epic's Q107 ungrouped the `emulated` subfolder of `desktop/` that this record first named. A real-window shot goes in `terminal-screen/desktop/` too, with a `window-` filename prefix. `index.md` and `contact-sheet.html` stay at the set root and link the new paths. `terminal-screen/mobile/` holds a short README until 020.009's phone after set fills it. 020.010's gallery writes `components/desktop/` and `components/mobile/`. This child's after set is all desktop, so T014 copies it into `desktop/`.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---

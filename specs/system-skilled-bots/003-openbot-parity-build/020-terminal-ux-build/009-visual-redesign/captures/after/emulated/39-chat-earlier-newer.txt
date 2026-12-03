@@ -2,17 +2,20 @@
 ──────────────────────────────┬────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────
  Bots 4                       │ hello · 12 messages
                               │
-  A  archive                  │   ↑ 4 earlier messages · PgUp
+  A  archive                  │   ↑ 3 earlier messages · PgUp
      Run ended 7d ago         │
-                              │ ❯ one
-  D  digest            7d ago │   ada → hello · 7d ago
+                              │ • Two threads wait on you: the release notes and the cache key.
+  D  digest            7d ago │   digest · 7d ago
      ● Which channel?         │
-                              │ • fixture reply
-▌ H  hello             7d ago │   hello · 7d ago
+                              │ ❯ one
+▌ H  hello             7d ago │   ada → hello · 7d ago
 ▌    ● Ship the release?      │
-                              │ ❯ two
-  N  nightly-report           │   ada → hello · 7d ago
+                              │ • fixture reply
+  N  nightly-report           │   hello · 7d ago
      ✗ Run failed 7d ago      │
+                              │ ❯ two
+                              │   ada → hello · 7d ago
+                              │
                               │ • fixture reply
                               │   hello · 7d ago
                               │
@@ -25,10 +28,7 @@
                               │ ❯ four
                               │   ada → hello · 7d ago
                               │
-                              │ • fixture reply
-                              │
-                              │
-                              │
+                              │   ↓ 1 newer message · PgDn
                               │
                               │
                               │ ● hello asks: Ship the release? · Alt+2 → inbox
@@ -38,4 +38,4 @@
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
-cursor 48 31 0
+cursor 58 30 0

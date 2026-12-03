@@ -31,10 +31,10 @@
                               [38;2;128;128;128m│[39m    [38;2;128;128;128m2. [39mDeny
                               [38;2;128;128;128m│[39m    [38;2;128;128;128m3. [39mType an answer…
                               [38;2;128;128;128m│[39m
-                              [38;2;128;128;128m│[39m  Re-run: bots answer --scope once --repo /tmp/bc.XyJX0R/repo -- 20261125T211204Z-7c1e9a40 approve
+                              [38;2;128;128;128m│[39m  Re-run: bots answer --scope once --repo /tmp/bc.De8wIH/repo -- 20261125T211204Z-7c1e9a40 approve
                               [38;2;128;128;128m│[39m
                               [38;2;128;128;128m│[39m  [38;2;228;0;20mbots-ui: answer timed out after 30s, it may have landed[39m
                               [38;2;128;128;128m│[39m
- [38;2;228;0;20m✗[39m bots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.XyJX0R/repo -- 20261125T211204Z-7c1e9a40 approve
+ [38;2;228;0;20m✗[39m bots-ui: answer timed out after 30s, it may have landed Re-run: bots answer --scope once --repo /tmp/bc.De8wIH/repo -- 20261125T211204Z-7c1e9a40 approve
  [38;2;128;128;128m↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
 [39m [38;2;128;128;128mEnter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
