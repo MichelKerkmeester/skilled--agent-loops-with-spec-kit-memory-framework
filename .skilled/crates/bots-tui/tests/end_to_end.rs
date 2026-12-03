@@ -51,6 +51,12 @@ fn scripted_loop_draws_frame_one() {
         let drawn = buffer_rows(&terminal, cols, rows);
         let expected =
             support::expected_frame("Shell, Activity tab, rows", &format!("{cols}x{rows}"));
+        support::write_frame(
+            "Shell, Activity tab, rows",
+            &format!("{cols}x{rows}"),
+            &drawn,
+            0..=usize::from(rows) - 1,
+        );
         for row in 0..usize::from(rows) {
             assert_eq!(
                 drawn[row], expected[row],
@@ -100,6 +106,12 @@ fn scripted_answer_draws_frame_27() {
 
         let drawn = buffer_rows(&terminal, cols, rows);
         let expected = support::expected_frame("Inbox, answered row", &format!("{cols}x{rows}"));
+        support::write_frame(
+            "Inbox, answered row",
+            &format!("{cols}x{rows}"),
+            &drawn,
+            0..=usize::from(rows) - 1,
+        );
         for row in 0..usize::from(rows) {
             assert_eq!(
                 drawn[row], expected[row],

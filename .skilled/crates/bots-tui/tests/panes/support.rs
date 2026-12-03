@@ -469,6 +469,26 @@ pub fn expected_frame(heading: &str, size: &str) -> Vec<String> {
     lines
 }
 
+/// Puts the rows one pane comparison is about to read into the mockup, when a run asks for it.
+///
+/// A row a correction replaces is left out, because the mockup keeps the line the design
+/// draws there and the comparison supplies the drawn line itself.
+pub fn write_frame(
+    heading: &str,
+    size: &str,
+    drawn: &[String],
+    rows: std::ops::RangeInclusive<usize>,
+) {
+    let written: Vec<usize> = rows
+        .filter(|row| {
+            !CORRECTIONS.iter().any(|correction| {
+                correction.heading == heading && correction.size == size && correction.row == *row
+            })
+        })
+        .collect();
+    frames::write_rows("mockups.md", heading, size, drawn, &written);
+}
+
 /// Compares the drawn rows against the frame's rows, every cell.
 pub fn assert_rows(
     heading: &str,
@@ -477,6 +497,7 @@ pub fn assert_rows(
     rows: std::ops::RangeInclusive<usize>,
 ) {
     let expected = expected_frame(heading, size);
+    write_frame(heading, size, drawn, rows.clone());
     for row in rows {
         assert_eq!(drawn[row], expected[row], "{heading} at {size} row {row}");
     }

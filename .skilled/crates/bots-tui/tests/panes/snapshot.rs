@@ -13,6 +13,7 @@ fn assert_frame(heading: &str, cols: u16, rows: u16) {
     let drawn = draw_frame(&state, cols, rows, Options::default());
     let size = format!("{cols}x{rows}");
     let expected = expected_frame(heading, &size);
+    write_frame(heading, &size, &drawn, 0..=usize::from(rows) - 1);
     for row in 0..usize::from(rows) {
         assert_eq!(drawn[row], expected[row], "{heading} at {size} row {row}");
     }
