@@ -184,6 +184,8 @@ pub struct Roles {
     pub tab: Role,
     /// The tab the frame is showing.
     pub tab_active: Role,
+    /// The stretch of the rule under the active tab, which marks the tab the frame shows.
+    pub tab_underline: Role,
     /// A horizontal rule between two bands.
     pub rule: Role,
     /// The title of a pane.
@@ -294,10 +296,8 @@ pub struct Glyphs {
     pub arrow_down: Glyph,
     /// The mark that stands for text cut short, which `clip` measures.
     pub ellipsis: Glyph,
-    /// The bracket that opens a tab's name.
-    pub tab_open: Glyph,
-    /// The bracket that closes a tab's name.
-    pub tab_close: Glyph,
+    /// The rule under the active tab, which sets the tab apart from its neighbours.
+    pub tab_underline: Glyph,
 }
 
 /// The border a panel draws.

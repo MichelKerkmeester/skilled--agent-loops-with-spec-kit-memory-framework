@@ -17,10 +17,10 @@ use bots_tui::state::{update, ActivityKey, Msg, Payload, State, Tab};
 use bots_tui::Options;
 
 /// The body rows a 120x40 terminal leaves for the pane.
-const BODY_ROWS: usize = 33;
+const BODY_ROWS: usize = 35;
 
 /// The list lines a 120x40 terminal leaves below the pane title and its blank row.
-const LIST_LINES: usize = 31;
+const LIST_LINES: usize = 33;
 
 /// One row of the large payload, named by its index.
 fn row(index: usize) -> ActivityRow {
@@ -118,15 +118,15 @@ fn two_thousand_rows_visit_at_most_the_body_height() {
     }
     let (bot, run) = selected_row(&state);
     assert_eq!(
-        run, "r1240",
-        "forty pages of 31 rows land on the 1,241st row"
+        run, "r1320",
+        "forty pages of 33 rows land on the 1,321st row"
     );
-    assert_eq!(bot, "b1240", "the 1,241st row belongs to the 1,241st bot");
+    assert_eq!(bot, "b1320", "the 1,321st row belongs to the 1,321st bot");
     let (drawn, count) = draw_body(&state, 120, 40, Options::default());
     assert_within_budget(&state, count);
     assert!(
-        focus_row(&drawn).contains("b1240"),
-        "the focus row does not hold b1240: {}",
+        focus_row(&drawn).contains("b1320"),
+        "the focus row does not hold b1320: {}",
         focus_row(&drawn)
     );
 

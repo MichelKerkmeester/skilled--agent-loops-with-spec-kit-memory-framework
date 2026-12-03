@@ -24,7 +24,7 @@ const COLS: u16 = 80;
 const ROWS: u16 = 24;
 
 /// The frame row the one landed item draws on.
-const ROW: u16 = 5;
+const ROW: u16 = 4;
 
 /// A question of `a` letters, then the rocket, then a combining mark and a tail.
 fn question(a: usize) -> String {

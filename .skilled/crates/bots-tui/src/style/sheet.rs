@@ -26,11 +26,12 @@ pub const SHEET: Sheet = Sheet {
 
     // Roles: the ink a part is drawn in, then its weights.
     roles: Roles {
-        app_title: role(Text),
+        app_title: role(Text).bold(),
         flag_failed: role(Error),
         flag_stale: role(Stale),
-        tab: role(Text),
-        tab_active: role(Text).reversed(),
+        tab: role(Dim).dim16(),
+        tab_active: role(Text).bold(),
+        tab_underline: role(Accent).bold(),
         rule: role(Dim).dim16(),
         pane_title: role(Text),
         divider: role(Dim).dim16(),
@@ -54,9 +55,9 @@ pub const SHEET: Sheet = Sheet {
         composer_rule_typing: role(Accent).bold(),
         hint: role(Dim).dim16(),
         note: role(Text),
-        banner: role(NeedsYou),
+        banner: role(Text),
         status: role(Text),
-        status_failed: role(Error),
+        status_failed: role(Text),
         footer: role(Text),
         panel: role(Text),
         panel_sending: role(Dim).dim16(),
@@ -83,8 +84,7 @@ pub const SHEET: Sheet = Sheet {
         arrow_up: glyph("↑", "^"),
         arrow_down: glyph("↓", "v"),
         ellipsis: glyph("…", "..."),
-        tab_open: glyph("[", "["),
-        tab_close: glyph("]", "]"),
+        tab_underline: glyph("━", "="),
     },
 
     borders: Borders { panel: PLAIN },
@@ -113,7 +113,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 20] {
+    fn every_glyph() -> [(&'static str, Glyph); 19] {
         let Glyphs {
             needs_you,
             working,
@@ -133,8 +133,7 @@ mod tests {
             arrow_up,
             arrow_down,
             ellipsis,
-            tab_open,
-            tab_close,
+            tab_underline,
         } = SHEET.glyphs;
         [
             ("needs_you", needs_you),
@@ -155,19 +154,19 @@ mod tests {
             ("arrow_up", arrow_up),
             ("arrow_down", arrow_down),
             ("ellipsis", ellipsis),
-            ("tab_open", tab_open),
-            ("tab_close", tab_close),
+            ("tab_underline", tab_underline),
         ]
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 35] {
+    fn every_role() -> [(&'static str, Role); 36] {
         let Roles {
             app_title,
             flag_failed,
             flag_stale,
             tab,
             tab_active,
+            tab_underline,
             rule,
             pane_title,
             divider,
@@ -205,6 +204,7 @@ mod tests {
             ("flag_stale", flag_stale),
             ("tab", tab),
             ("tab_active", tab_active),
+            ("tab_underline", tab_underline),
             ("rule", rule),
             ("pane_title", pane_title),
             ("divider", divider),

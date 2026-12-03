@@ -76,7 +76,7 @@ fn ui_05_enter_twice_sends_nothing_and_a_digit_picks_the_shown_row() {
         );
         assert_eq!(
             drawn[22].trim_end(),
-            "↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close"
+            " ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close"
         );
 
         assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");

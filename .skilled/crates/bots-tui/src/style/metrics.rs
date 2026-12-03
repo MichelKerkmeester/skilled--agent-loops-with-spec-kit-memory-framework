@@ -14,8 +14,9 @@ pub const MIN_COLS: u16 = 24;
 /// The shortest frame the shell draws, read beside `MIN_COLS` by the frame and the key logic.
 pub const MIN_ROWS: u16 = 8;
 
-/// The rows the six bands around the body take, read by the key logic to work out the body rows.
-pub const CHROME_ROWS: u16 = 7;
+/// The rows the five bands around the body take, the top bar, the rule, the status row and the two
+/// footer rows, read by the key logic to work out the body rows.
+pub const CHROME_ROWS: u16 = 5;
 
 /// The width from which the detail column shows, read by the key logic so a key knows it is drawn.
 pub const WIDE: u16 = 120;

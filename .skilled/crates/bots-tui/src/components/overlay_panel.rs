@@ -406,7 +406,7 @@ mod tests {
             "{}",
             drawn[18]
         );
-        assert_eq!(drawn[21].trim(), "bots: answer-not-approver");
+        assert_eq!(drawn[21].trim(), "\u{2717} bots: answer-not-approver");
         assert_eq!(
             drawn[22].trim(),
             "\u{2191}\u{2193} move \u{b7} 1-9 pick \u{b7} t type \u{b7} n deny \u{b7} y approve once \u{b7} Esc close"

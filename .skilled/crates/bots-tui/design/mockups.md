@@ -85,9 +85,8 @@ Each section names the state, then draws it at 80x24 and at 120x40. The too-smal
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity · 7 groups · 10 rows
 
 Needs you
@@ -97,26 +96,27 @@ Working
   ◑ nightly-report   working     now
 Scheduled
   ◌ digest           scheduled   in 3h
+  ◌ nightly-report   scheduled   in 4h
   ◌ nightly-report   scheduled   in 5h
-Done
   ✓ hello            done        12m ago
 Stopped
   ⊘ archive          stopped     1h ago
 Failed
   ✗ nightly-report   failed      4m ago
 Recurring
-● 2 pending approvals · Alt+2 → inbox
-1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+  ↻ digest           recurring   every 6h
+  ↻ nightly-report   recurring   daily 02:00
+ 1 working · read 0s ago                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
+Activity · 7 groups · 10 rows                                           │Detail
 Activity · 7 groups · 10 rows                                           
 
 Needs you                                                               │Detail
@@ -127,7 +127,6 @@ Working                                                                 │ident
 Scheduled                                                               │at        2026-11-25T21:12:04Z
   ◌ digest           scheduled   in 3h                                  │actor     ada
   ◌ nightly-report   scheduled   in 5h                                  │runId     20261125T211204Z-7c1e9a40
-Done                                                                    │
   ✓ hello            done        12m ago                                │
 Stopped                                                                 │
   ⊘ archive          stopped     1h ago                                 │
@@ -150,10 +149,11 @@ Recurring                                                               │
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ 1 working · read 0s ago                                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Shell, Inbox tab, open and expired items
@@ -161,9 +161,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
 Inbox · 2 open · 1 expired
 
   ❯ ● hello            open     2m ago   Ship the release?
@@ -181,18 +180,18 @@ Expired items stay listed and cannot be answered.
 
 
 
-● 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
 Inbox · 2 open · 1 expired                                              │Detail
                                                                         │
   ❯ ● hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
@@ -226,10 +225,11 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
+                                                                        │
+                                                                        │
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Shell, Routines tab, rows
@@ -237,9 +237,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines · 2 routines
 
   ❯ digest
@@ -257,18 +256,18 @@ Routines · 2 routines
 
 
 
-● 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines · 2 routines                                                   │Detail
                                                                         │
   ❯ digest                                                              │botId     digest
@@ -302,10 +301,11 @@ Routines · 2 routines                                                   │Deta
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Shell, Chat tab, placeholder
@@ -389,9 +389,8 @@ Alt+1..4 tabs · [ ] cycle
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity
 
   Loading…  bots activity --json
@@ -409,18 +408,18 @@ Activity
 
 
 
-● 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity                                                                │
                                                                         │
   Loading…  bots activity --json                                        │
@@ -454,10 +453,11 @@ Activity                                                                │
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, empty
@@ -465,9 +465,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity
 
   No activity yet.
@@ -486,17 +485,17 @@ Activity
 
 
 
-0 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+ Activity read 0s ago
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity                                                                │Detail
                                                                         │
   No activity yet.                                                      │No row selected.
@@ -530,10 +529,11 @@ Activity                                                                │Detai
                                                                         │
                                                                         │
                                                                         │
-
-0 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ Activity read 0s ago
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, stale with the rows kept
@@ -541,9 +541,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity · stale 2m
 
 Needs you
@@ -561,18 +560,18 @@ Failed
   ✗ nightly-report   failed      4m ago
 Recurring
   ↻ digest           recurring   every 6h
-● 2 pending approvals · Alt+2 → inbox
-bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+
+ ✗ bots: activity --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity · stale 2m                                                     │Detail
                                                                         │
 Needs you                                                               │bot       hello
@@ -606,10 +605,11 @@ Recurring                                                               │
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ ✗ bots: activity --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Activity, error with no rows
@@ -617,9 +617,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
 Activity
 
   bots: activity --json exited 1: index locked
@@ -637,18 +636,18 @@ Activity
 
 
 
-● 2 pending approvals · Alt+2 → inbox
-bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+
+ ✗ bots: activity --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────────────────────────────────────────────
 Activity                                                                │
                                                                         │
   bots: activity --json exited 1: index locked                          │
@@ -682,10 +681,11 @@ Activity                                                                │
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-bots: activity --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ ✗ bots: activity --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, loading
@@ -693,9 +693,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
 Inbox
 
   Loading…  bots inbox --json
@@ -715,16 +714,16 @@ Inbox
 
 
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
 Inbox                                                                   │
                                                                         │
   Loading…  bots inbox --json                                           │
@@ -758,10 +757,11 @@ Inbox                                                                   │
                                                                         │
                                                                         │
                                                                         │
+                                                                        │
+                                                                        │
 
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, empty, banner hidden
@@ -769,9 +769,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
 Inbox
 
   No open or expired items.
@@ -791,16 +790,16 @@ Inbox
 
 
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
 Inbox                                                                   │
                                                                         │
   No open or expired items.                                             │
@@ -834,10 +833,11 @@ Inbox                                                                   │
                                                                         │
                                                                         │
                                                                         │
+                                                                        │
+                                                                        │
 
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, stale with the rows kept
@@ -845,9 +845,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
 Inbox · stale 2m
 
   ❯ ● hello            open     2m ago   Ship the release?
@@ -865,18 +864,18 @@ Expired items stay listed and cannot be answered.
 
 
 
-● 2 pending approvals · Alt+2 → inbox
-bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+
+ ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
 Inbox · stale 2m                                                        │Detail
                                                                         │
   ❯ ● hello            open     2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
@@ -910,10 +909,11 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Inbox, error with no rows
@@ -921,9 +921,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
 Inbox
 
   bots: inbox --json exited 1: index locked
@@ -942,17 +941,17 @@ Inbox
 
 
 
-bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+ ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
 Inbox                                                                   │
                                                                         │
   bots: inbox --json exited 1: index locked                             │
@@ -986,10 +985,11 @@ Inbox                                                                   │
                                                                         │
                                                                         │
                                                                         │
-
-bots: inbox --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ ✗ bots: inbox --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, loading
@@ -997,9 +997,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines
 
   Loading…  bots routines --json
@@ -1017,18 +1016,18 @@ Routines
 
 
 
-● 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines                                                                │
                                                                         │
   Loading…  bots routines --json                                        │
@@ -1062,10 +1061,11 @@ Routines                                                                │
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, empty
@@ -1073,9 +1073,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines
 
   No routine yet.
@@ -1093,18 +1092,18 @@ Routines
 
 
 
-● 2 pending approvals · Alt+2 → inbox
 
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines                                                                │
                                                                         │
   No routine yet.                                                       │
@@ -1138,10 +1137,11 @@ Routines                                                                │
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+                                                                                           ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, stale with the rows kept
@@ -1149,9 +1149,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines · stale 2m
 
   ❯ digest
@@ -1169,18 +1168,18 @@ Routines · stale 2m
 
 
 
-● 2 pending approvals · Alt+2 → inbox
-bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+
+ ✗ bots: routines --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines · stale 2m                                                     │Detail
                                                                         │
   ❯ digest                                                              │botId     digest
@@ -1214,10 +1213,11 @@ Routines · stale 2m                                                     │Deta
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ ✗ bots: routines --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Routines, error with no rows
@@ -1225,9 +1225,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
 Routines
 
   bots: routines --json exited 1: index locked
@@ -1245,18 +1244,18 @@ Routines
 
 
 
-● 2 pending approvals · Alt+2 → inbox
-bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+
+ ✗ bots: routines --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
 Routines                                                                │
                                                                         │
   bots: routines --json exited 1: index locked                          │
@@ -1290,10 +1289,11 @@ Routines                                                                │
                                                                         │
                                                                         │
                                                                         │
-● 2 pending approvals · Alt+2 → inbox
-bots: routines --json exited 1: index locked
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ ✗ bots: routines --json exited 1: index locked
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ### Header, status failed, rows kept
@@ -1377,9 +1377,9 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1398,9 +1398,9 @@ bots · 4 bots · index 12s ago
  │ status   ready                                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-1 working · read 0s ago
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ 1 working · read 0s ago
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1453,9 +1453,9 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1474,9 +1474,9 @@ bots · 4 bots · index 12s ago
  │ status   typing · single-key shortcuts paused                              │
  └────────────────────────────────────────────────────────────────────────────┘
 
-1 working · read 0s ago
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ 1 working · read 0s ago
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1529,9 +1529,9 @@ type answer · Enter send · Bksp delete · Esc close
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1550,9 +1550,9 @@ bots · 4 bots · index 12s ago
  │ status   sending…  keys locked                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-1 working · read 0s ago
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ 1 working · read 0s ago
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1681,9 +1681,9 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1702,9 +1702,9 @@ bots · 4 bots · index 12s ago
  │ status   This item is no longer open. Esc closes.                          │
  └────────────────────────────────────────────────────────────────────────────┘
 
-1 working · read 0s ago
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ 1 working · read 0s ago
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1833,9 +1833,9 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
@@ -1854,9 +1854,9 @@ bots · 4 bots · index 12s ago
  │ status   ready                                                             │
  └────────────────────────────────────────────────────────────────────────────┘
 
-1 working · read 0s ago
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+ 1 working · read 0s ago
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
@@ -1909,9 +1909,8 @@ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────
  ┌ Commands ─────────────────────────────────────────────────────── 2 matches ┐
  │ /able                                                                      │
  │                                                                            │
@@ -1928,19 +1927,19 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                                                           4 bots
+──────────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────
           ┌ Commands ───────────────────────────────────────────────────────────────────────────── 2 matches ┐
           │ /able                                                                                            │
           │                                                                                                  │
@@ -1973,11 +1972,12 @@ bots · 4 bots · index 12s ago
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
           └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
 ```
 
 ### Too-small screen, below 24 columns or 8 rows
@@ -1999,9 +1999,8 @@ Too small · Ctrl+D exit
 **80x24**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
 Inbox · 1 open · 1 expired
 
   ❯   hello            approved 2m ago   Ship the release?
@@ -2019,18 +2018,18 @@ Expired items stay listed and cannot be answered.
 
 
 
-● 1 pending approval · Alt+2 → inbox
-1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+
+
+ 1 working · read 0s ago
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 **120x40**
 
 ```text
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                                                           4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
 Inbox · 1 open · 1 expired                                              │Detail
                                                                         │
   ❯   hello            approved 2m ago   Ship the release?              │id        20261125T211204Z-7c1e9a40
@@ -2064,10 +2063,11 @@ Expired items stay listed and cannot be answered.                       │at   
                                                                         │
                                                                         │
                                                                         │
-● 1 pending approval · Alt+2 → inbox
-1 working · read 0s ago
-Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
-/ commands · ? help · Ctrl+C exit · Ctrl+D exit
+                                                                        │
+                                                                        │
+ 1 working · read 0s ago
+ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open
+ / commands · ? help · Ctrl+C exit · Ctrl+D exit
 ```
 
 ---

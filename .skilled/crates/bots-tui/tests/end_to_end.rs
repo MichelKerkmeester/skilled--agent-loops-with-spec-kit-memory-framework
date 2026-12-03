@@ -271,21 +271,24 @@ fn ui_27_ctrl_l_repaints_a_cell_the_terminal_lost() {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
 
     draw_frame_one(&mut terminal, &fx);
-    let own = terminal.backend().buffer()[(0, 0)].symbol().to_string();
-    assert_ne!(own, " ", "the frame draws no symbol at the first cell");
+    let own = terminal.backend().buffer()[(1, 0)].symbol().to_string();
+    assert_ne!(
+        own, " ",
+        "the top bar draws no symbol beside its left margin"
+    );
 
     // The stray symbol lands in the terminal alone, so ratatui's last buffer still holds the frame.
     let mut stray = Cell::default();
     stray.set_symbol("X");
     terminal
         .backend_mut()
-        .draw(std::iter::once((0u16, 0u16, &stray)))
+        .draw(std::iter::once((1u16, 0u16, &stray)))
         .expect("the stray cell lands");
-    assert_eq!(terminal.backend().buffer()[(0, 0)].symbol(), "X");
+    assert_eq!(terminal.backend().buffer()[(1, 0)].symbol(), "X");
 
     draw_frame_one(&mut terminal, &fx);
     assert_eq!(
-        terminal.backend().buffer()[(0, 0)].symbol(),
+        terminal.backend().buffer()[(1, 0)].symbol(),
         "X",
         "a plain draw left the lost cell as it was"
     );
@@ -304,7 +307,7 @@ fn ui_27_ctrl_l_repaints_a_cell_the_terminal_lost() {
         app.draw();
     }
     assert_eq!(
-        terminal.backend().buffer()[(0, 0)].symbol(),
+        terminal.backend().buffer()[(1, 0)].symbol(),
         own,
         "Ctrl+L did not repaint the cell the terminal lost"
     );

@@ -161,35 +161,47 @@ fn inbox_with_item() -> State {
     state
 }
 
-/// The shell bands at 80x24, the rows the panes do not own.
-const SHELL_80X24: [(usize, &str); 7] = [
-    (0, "bots · 4 bots · index 12s ago"),
-    (1, "  1 Activity   2 Inbox   3 Routines  [4 Chat]"),
+/// The shell bands at 80x24, the rows the panes do not own: the bar, the rule under the active
+/// tab, the status row and the two key lines.
+const SHELL_80X24: [(usize, &str); 5] = [
     (
-        2,
-        "────────────────────────────────────────────────────────────────────────────────",
+        0,
+        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots",
     ),
-    (20, ""),
+    (
+        1,
+        "───────────────────────────────────────────━━━━━━━━─────────────────────────────",
+    ),
     (21, ""),
     (
         22,
-        "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
+        " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
     ),
     (
         23,
-        "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
+        " / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
     ),
 ];
 
 /// The shell bands at 120x40, the same rows at the taller size.
-const SHELL_120X40: [(usize, &str); 7] = [
-    (0, "bots · 4 bots · index 12s ago"),
-    (1, "  1 Activity   2 Inbox   3 Routines  [4 Chat]"),
-    (2, "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"),
-    (36, ""),
+const SHELL_120X40: [(usize, &str); 5] = [
+    (
+        0,
+        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               4 bots",
+    ),
+    (
+        1,
+        "───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────────",
+    ),
     (37, ""),
-    (38, "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type"),
-    (39, "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit"),
+    (
+        38,
+        " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
+    ),
+    (
+        39,
+        " / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
+    ),
 ];
 
 /// Every row of the key table draws its label in the context it binds.
@@ -427,26 +439,26 @@ fn chat_footer_draws_the_four_lines() {
         (
             ChatMode::Main,
             None,
-            "Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
-            "/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
+            " Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type",
+            " / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             None,
-            "type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
-            "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            " type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
+            " Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
-            "type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
-            "Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            " type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
+            " Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
         ),
         (
             ChatMode::Picking,
             None,
-            "↑↓ select · Enter choose · Esc close",
-            "Ctrl+C close · Ctrl+D exit",
+            " ↑↓ select · Enter choose · Esc close",
+            " Ctrl+C close · Ctrl+D exit",
         ),
     ];
     for (mode, sending, one, two) in cases {
@@ -465,11 +477,12 @@ fn chat_footer_draws_the_four_lines() {
         let drawn = draw(&state, 80, 24);
         assert_eq!(drawn[22], one, "{mode:?} line one");
         assert_eq!(drawn[23], two, "{mode:?} line two");
-        // The labels are single width, so the character count is the display width.
+        // The labels are single width, so the character count is the display width, and the band
+        // spends its first column on the margin the bands give every row.
         for line in [one, two] {
             assert!(
-                line.chars().count() <= 79,
-                "{mode:?} draws {line:?} wider than the footer"
+                line.chars().count() <= 80,
+                "{mode:?} draws {line:?} wider than the footer row"
             );
         }
     }
@@ -500,7 +513,7 @@ fn ui_24_ctrl_d_exit_survives_a_narrow_footer() {
     );
 }
 
-/// The chat tab carries the active mark and the activity tab does not.
+/// The chat tab carries the active mark under it and the activity tab does not.
 #[test]
 fn chat_tab_carries_the_active_mark() {
     let state = State {
@@ -508,8 +521,20 @@ fn chat_tab_carries_the_active_mark() {
         ..shell(80, 24)
     };
     let drawn = draw(&state, 80, 24);
-    assert!(drawn[1].contains("[4 Chat]"), "{}", drawn[1]);
-    assert!(!drawn[1].contains("[1 Activity]"), "{}", drawn[1]);
+    // Every label reads the same in the bar, so the rule's weight under one of them is the mark.
+    let rule: Vec<char> = drawn[1].chars().collect();
+    for (label, heavy) in [("4 Chat", true), ("1 Activity", false)] {
+        let at = drawn[0]
+            .find(label)
+            .unwrap_or_else(|| panic!("the bar does not draw {label}: {}", drawn[0]));
+        let cells = &rule[at..at + label.chars().count()];
+        assert!(
+            cells.iter().all(|cell| *cell == '\u{2501}') == heavy,
+            "the rule under {label} reads {:?}: {}",
+            cells.iter().collect::<String>(),
+            drawn[1]
+        );
+    }
 }
 
 /// Below the floor the shell draws the resize line and nothing else.
@@ -545,16 +570,19 @@ fn too_small_draws_resize_line_only() {
     }
 }
 
-/// The header counts the bot rows and leaves the needs-you row out.
+/// The bar counts the bot rows at its right edge and leaves the needs-you row out.
 #[test]
 fn header_draws_bot_count() {
     let mut state = shell(80, 24);
     state.status.rows = bots(3);
     let drawn = draw(&state, 80, 24);
-    assert_eq!(drawn[0], "bots · 3 bots · index 12s ago");
+    assert_eq!(
+        drawn[0],
+        " bots   1 Activity   2 Inbox   3 Routines   4 Chat                       3 bots"
+    );
 }
 
-/// A stale index draws its age and the stale flag beside it.
+/// A stale index draws its age in the flag at the bar's right edge and keeps every tab.
 #[test]
 fn header_draws_stale_age() {
     let mut state = shell(80, 24);
@@ -563,11 +591,12 @@ fn header_draws_stale_age() {
     state.now = at("2026-11-25T21:15:52.000Z");
     let drawn = draw(&state, 80, 24);
     assert!(
-        drawn[0].starts_with("bots · 3 bots · index 2m ago"),
+        drawn[0].starts_with(" bots   1 Activity   2 Inbox   3 Routines   4 Chat"),
         "{}",
         drawn[0]
     );
     assert!(drawn[0].ends_with("stale 2m"), "{}", drawn[0]);
+    assert!(!drawn[0].contains("3 bots"), "{}", drawn[0]);
 }
 
 /// The header flags each channel whose listener is down, and nothing while every listener is up.
@@ -600,9 +629,10 @@ fn io_13_header_flags_each_down_listener() {
             since: None,
         },
     ];
-    let drawn = draw(&state, 80, 24);
+    // The listener flag is the widest one, so only a bar this wide holds it beside the tabs.
+    let drawn = draw(&state, 120, 24);
     assert!(
-        drawn[0].starts_with("bots · 4 bots · index 12s ago"),
+        drawn[0].starts_with(" bots   1 Activity   2 Inbox   3 Routines   4 Chat"),
         "{}",
         drawn[0]
     );
@@ -612,17 +642,20 @@ fn io_13_header_flags_each_down_listener() {
         drawn[0]
     );
 
-    let buffer = drawn_buffer(&state, 80, 24);
+    // The flag ends one column in from the right edge, so its last cell carries the failure ink.
+    let buffer = drawn_buffer(&state, 120, 24);
     assert_eq!(
-        buffer[(79, 0)].fg,
+        buffer[(118, 0)].fg,
         Theme::new(&Options::default()).colors().error
     );
 
     for listener in &mut state.status.rows.listeners {
         listener.state = "up".to_string();
     }
-    let drawn = draw(&state, 80, 24);
-    assert_eq!(drawn[0], "bots · 4 bots · index 12s ago");
+    let drawn = draw(&state, 120, 24);
+    assert!(drawn[0].ends_with("4 bots"), "{}", drawn[0]);
+    assert!(!drawn[0].contains("listener down"), "{}", drawn[0]);
+    assert!(drawn[0].starts_with(" bots   1 Activity"), "{}", drawn[0]);
 
     state.status.rows.listeners = vec![ListenerRow {
         identity: "skilled-scratch/hello".to_string(),
@@ -637,7 +670,7 @@ fn io_13_header_flags_each_down_listener() {
     assert!(!drawn[0].contains("listener down"), "{}", drawn[0]);
 }
 
-/// A failed status read keeps the last count and draws the failure line.
+/// A failed status read keeps the last good rows, flags the failure and draws the failure line.
 #[test]
 fn header_keeps_the_count_on_error() {
     let mut state = shell(80, 24);
@@ -665,9 +698,15 @@ fn header_keeps_the_count_on_error() {
         }),
     );
     let drawn = draw(&state, 80, 24);
-    assert!(drawn[0].contains("3 bots"), "{}", drawn[0]);
+    assert_eq!(
+        state.status.rows.rows.len(),
+        4,
+        "the failed read keeps the rows of the last good one"
+    );
+    assert!(drawn[0].starts_with(" bots   1 Activity"), "{}", drawn[0]);
     assert!(drawn[0].ends_with("status failed"), "{}", drawn[0]);
-    assert_eq!(drawn[21], "bots: index locked");
+    assert!(!drawn[0].contains("3 bots"), "{}", drawn[0]);
+    assert_eq!(drawn[21], " \u{2717} bots: index locked");
 }
 
 /// The status row draws the first stderr line only.
@@ -679,7 +718,7 @@ fn status_row_draws_first_stderr_line() {
         text: "bots: index locked\nsecond line".to_string(),
     });
     let drawn = draw(&state, 80, 24);
-    assert_eq!(drawn[21], "bots: index locked");
+    assert_eq!(drawn[21], " \u{2717} bots: index locked");
 }
 
 /// The status row is blank while no failure is recorded.
@@ -698,7 +737,7 @@ fn status_row_strips_control_characters() {
         text: "bots: bad\u{1b}[2Jvalue".to_string(),
     });
     let drawn = draw(&state, 80, 24);
-    assert_eq!(drawn[21], "bots: bad?[2Jvalue");
+    assert_eq!(drawn[21], " \u{2717} bots: bad?[2Jvalue");
     for row in &drawn {
         assert!(!row.contains('\u{1b}'), "{row:?}");
     }
@@ -709,7 +748,8 @@ fn status_row_strips_control_characters() {
 fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
     let read_at = at("2026-11-25T21:14:04.000Z");
     let mut state = shell(80, 24);
-    state.now = read_at + 38_000;
+    // Inside the freshness window, so the row counts what runs beside the age of the read.
+    state.now = read_at + 28_000;
     state.activity = Remote {
         rows: vec![ActivityGroup {
             id: "today".to_string(),
@@ -737,10 +777,11 @@ fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
     };
     let theme = Theme::new(&Options::default());
 
+    // The row's words start one column in from the left margin.
     let buffer = drawn_buffer(&state, 80, 24);
     let row: String = (0..80).map(|x| buffer[(x, 21)].symbol()).collect();
-    assert_eq!(row.trim(), "2 working \u{b7} read 38s ago");
-    assert_eq!(buffer[(0, 21)].fg, theme.colors().text);
+    assert_eq!(row.trim(), "2 working \u{b7} read 28s ago");
+    assert_eq!(buffer[(1, 21)].fg, theme.colors().text);
 
     state.last_error = Some(StatusLine {
         source: Source::Read(Surface::Activity),
@@ -748,8 +789,8 @@ fn ui_29_the_status_row_names_the_working_count_and_the_read_age() {
     });
     let buffer = drawn_buffer(&state, 80, 24);
     let row: String = (0..80).map(|x| buffer[(x, 21)].symbol()).collect();
-    assert_eq!(row.trim(), "bots: activity failed");
-    assert_eq!(buffer[(0, 21)].fg, theme.colors().error);
+    assert_eq!(row.trim(), "\u{2717} bots: activity failed");
+    assert_eq!(buffer[(1, 21)].fg, theme.colors().error);
 
     state.last_error = None;
     state.activity.last_ok_at = None;
@@ -804,9 +845,9 @@ fn palette_filters_as_the_operator_types() {
     assert!(!panel.contains("bots run -- digest"), "{panel}");
     assert_eq!(
         drawn[22],
-        "↑↓ select · type to filter · Bksp delete · Enter select · Esc close"
+        " ↑↓ select · type to filter · Bksp delete · Enter select · Esc close"
     );
-    assert_eq!(drawn[23], "Ctrl+C close · Ctrl+D exit");
+    assert_eq!(drawn[23], " Ctrl+C close · Ctrl+D exit");
 
     press(&mut state, Key::Char(']'));
     let palette = state.palette.as_ref().expect("the palette is open");
@@ -940,7 +981,7 @@ fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
         .iter()
         .position(|row| row.contains('\u{2514}'))
         .expect("the panel draws a bottom border");
-    assert_eq!((top, bottom), (3, 19), "the panel does not fill the body");
+    assert_eq!((top, bottom), (2, 20), "the panel does not fill the body");
     let position = format!(" 1 of {matches} ");
     assert!(
         drawn[top].contains(position.as_str()),

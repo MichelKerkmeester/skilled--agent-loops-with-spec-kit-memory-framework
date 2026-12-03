@@ -32,7 +32,7 @@ fn activity_groups_draw_in_payload_order() {
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
 
     assert_eq!(
-        left(&drawn[3]).trim_end(),
+        left(&drawn[2]).trim_end(),
         "Activity \u{b7} 7 groups \u{b7} 10 rows"
     );
 
@@ -47,7 +47,7 @@ fn activity_groups_draw_in_payload_order() {
     ];
     let mut positions: Vec<usize> = Vec::new();
     for heading in headings {
-        let found = (5..40).find(|row| left(&drawn[*row]).trim_end() == heading);
+        let found = (4..40).find(|row| left(&drawn[*row]).trim_end() == heading);
         positions.push(found.unwrap_or_else(|| panic!("the heading {heading} is not drawn")));
     }
     assert!(
@@ -61,7 +61,7 @@ fn activity_groups_draw_in_payload_order() {
 
     for group in activity_fixture() {
         for row in &group.rows {
-            let found = (5..40).any(|line| {
+            let found = (4..40).any(|line| {
                 let text = left(&drawn[line]);
                 text.contains(&row.bot_id) && text.contains(row.state.as_str())
             });
@@ -88,11 +88,11 @@ fn down_moves_the_mark_and_the_detail() {
     update(&mut state, Msg::Key(Key::Down));
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     assert!(
-        drawn[7].starts_with("\u{276f} \u{25cf} digest"),
+        drawn[6].starts_with("\u{276f} \u{25cf} digest"),
         "{}",
-        drawn[7]
+        drawn[6]
     );
-    assert!(drawn[6].starts_with("  \u{25cf} hello"), "{}", drawn[6]);
-    let detail: String = drawn[5].chars().skip(73).collect();
+    assert!(drawn[5].starts_with("  \u{25cf} hello"), "{}", drawn[5]);
+    let detail: String = drawn[4].chars().skip(73).collect();
     assert!(detail.starts_with("bot       digest"), "{detail}");
 }

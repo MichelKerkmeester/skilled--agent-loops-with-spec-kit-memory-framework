@@ -16,7 +16,7 @@ use ratatui::Frame;
 
 use bots_tui::components::pane_frame::{paint, Body, Composer, Pane};
 use bots_tui::components::pane_title::{chat_title, filtered_title, stale_title};
-use bots_tui::components::{banner, footer_keys, header, rule, status_line, tab_bar, too_small};
+use bots_tui::components::{banner, footer_keys, header, rule, status_line, too_small};
 use bots_tui::keys::ExitKey;
 use bots_tui::model::{InboxItem, ItemState, ListenerRow};
 use bots_tui::state::{
@@ -34,42 +34,68 @@ use crate::{chat_support, pane_support, Entry};
 /// Every state of the bands this file owns, one entry per state of each component.
 pub fn entries() -> Vec<Entry> {
     vec![
-        entry("header", "plain", 80, 1, |frame, area, look| {
-            header::draw_header(frame, area, &state_on(Tab::Activity), look)
+        entry("header", "full", 100, 1, |frame, area, look| {
+            let state = counts();
+            let _ = header::draw_top_bar(frame, area, &state, look);
         }),
-        entry("header", "stale", 80, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Activity);
+        entry("header", "stale flag", 100, 1, |frame, area, look| {
+            let mut state = counts();
             state.status.rows.stale = true;
-            header::draw_header(frame, area, &state, look)
+            let _ = header::draw_top_bar(frame, area, &state, look);
         }),
-        entry("header", "status failed", 80, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Activity);
+        entry("header", "status failed", 100, 1, |frame, area, look| {
+            let mut state = counts();
             state.status.error = Some("bots: status --json exited 1: index locked".to_string());
-            header::draw_header(frame, area, &state, look)
+            let _ = header::draw_top_bar(frame, area, &state, look);
         }),
-        entry("header", "listener down", 80, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Activity);
+        entry("header", "listener down", 100, 1, |frame, area, look| {
+            let mut state = counts();
             state.status.rows.listeners = vec![listener("telegram", "down")];
-            header::draw_header(frame, area, &state, look)
+            let _ = header::draw_top_bar(frame, area, &state, look);
         }),
-        // The flag is the row's warning, so a row too narrow for both keeps the flag and drops the
-        // title whole.
-        entry("header", "flag alone", 20, 1, |frame, area, look| {
-            let mut state = state_on(Tab::Activity);
+        // A row too narrow for the count or the flag keeps the tabs and hands the text back.
+        entry("header", "flag overflow", 24, 1, |frame, area, look| {
+            let mut state = counts();
             state.status.rows.stale = true;
-            header::draw_header(frame, area, &state, look)
+            let _ = header::draw_top_bar(frame, area, &state, look);
         }),
-        entry("tab_bar", "first active", 47, 1, |frame, area, look| {
-            tab_bar::draw_tabs(frame, area, &state_on(Tab::Activity), look)
+        // The tab row is the top bar's left side, so its three forms are drawn through it.
+        entry(
+            "tab_bar",
+            "every tab labelled",
+            100,
+            1,
+            |frame, area, look| {
+                let state = state_on(Tab::Activity);
+                let _ = header::draw_top_bar(frame, area, &state, look);
+            },
+        ),
+        entry("tab_bar", "active tab only", 46, 1, |frame, area, look| {
+            let state = counts_on(Tab::Chat);
+            let _ = header::draw_top_bar(frame, area, &state, look);
         }),
-        entry("tab_bar", "last active", 46, 1, |frame, area, look| {
-            tab_bar::draw_tabs(frame, area, &state_on(Tab::Chat), look)
+        entry("tab_bar", "digits only", 24, 1, |frame, area, look| {
+            let state = counts_on(Tab::Chat);
+            let _ = header::draw_top_bar(frame, area, &state, look);
         }),
-        // The segments before the active tab give way until its bracketed label ends inside the row.
-        entry("tab_bar", "shortened", 34, 1, |frame, area, look| {
-            tab_bar::draw_tabs(frame, area, &state_on(Tab::Chat), look)
+        entry(
+            "rule",
+            "under the first tab",
+            100,
+            1,
+            |frame, area, look| rule::draw(frame, area, &state_on(Tab::Activity), look),
+        ),
+        // The count widens the label, so the underline reaches further under an open inbox.
+        entry(
+            "rule",
+            "under the inbox count",
+            46,
+            1,
+            |frame, area, look| rule::draw(frame, area, &counts_on(Tab::Inbox), look),
+        ),
+        entry("rule", "under the last tab", 24, 1, |frame, area, look| {
+            rule::draw(frame, area, &counts_on(Tab::Chat), look)
         }),
-        entry("rule", "one", 80, 1, rule::draw),
         entry("too_small", "one", 23, 1, too_small::draw),
         entry("pane_frame", "narrow", 80, 10, |frame, area, look| {
             let separator = look.glyph(|glyphs| glyphs.separator);
@@ -292,6 +318,24 @@ fn entry(
 /// context of a whole screen.
 fn state_on(tab: Tab) -> State {
     pane_support::base(80, 24, tab)
+}
+
+/// A state with four bots behind the status read and two open inbox items, the counts the mockups
+/// draw in the bar.
+fn counts_on(tab: Tab) -> State {
+    let mut state = state_on(tab);
+    pane_support::land(&mut state, Payload::Inbox(inbox_fixture()));
+    state
+}
+
+/// The same counts on the activity tab, which is the tab the frame opens on.
+fn counts() -> State {
+    counts_on(Tab::Activity)
+}
+
+/// The inbox fixture, so the bar has two open items to count.
+fn inbox_fixture() -> Vec<InboxItem> {
+    vec![item("a", ItemState::Open), item("b", ItemState::Open)]
 }
 
 /// A state on the activity tab whose read landed twelve seconds before the fixture instant, so the

@@ -60,19 +60,19 @@ fn routine_row_draws_bot_id_sentence_and_state() {
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
 
     assert!(
-        row(&drawn, 3).starts_with("Routines \u{b7} 1 routine"),
+        row(&drawn, 2).starts_with("Routines \u{b7} 1 routine"),
         "{}",
-        row(&drawn, 3)
+        row(&drawn, 2)
     );
-    assert_eq!(row(&drawn, 5), "  \u{276f} digest");
+    assert_eq!(row(&drawn, 4), "  \u{276f} digest");
     assert!(
-        row(&drawn, 6)
+        row(&drawn, 5)
             .contains("starts  every 6h \u{b7} does tell \u{b7} until \"the digest is sent\""),
         "{}",
-        row(&drawn, 6)
+        row(&drawn, 5)
     );
     assert_eq!(
-        row(&drawn, 7),
+        row(&drawn, 6),
         "    state   enabled \u{b7} streak 0 \u{b7} next 2026-12-01T00:15:00Z \u{b7} last completed"
     );
 
@@ -81,14 +81,14 @@ fn routine_row_draws_bot_id_sentence_and_state() {
     let mut state = base(80, 24, Tab::Routines);
     land(&mut state, Payload::Routines(vec![expression_routine()]));
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    assert_eq!(row(&drawn, 6), "    starts  0 2 * * * \u{b7} does act");
-    assert!(!row(&drawn, 6).contains("until"), "{}", row(&drawn, 6));
+    assert_eq!(row(&drawn, 5), "    starts  0 2 * * * \u{b7} does act");
+    assert!(!row(&drawn, 5).contains("until"), "{}", row(&drawn, 5));
 
     // A routine that no start triggers still draws a start column.
     let mut state = base(80, 24, Tab::Routines);
     land(&mut state, Payload::Routines(vec![startless_routine()]));
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
-    assert_eq!(row(&drawn, 6), "    starts  - \u{b7} does tell");
+    assert_eq!(row(&drawn, 5), "    starts  - \u{b7} does tell");
 }
 
 /// The empty pane says what a routine is, so a reader with no routine knows what to write.

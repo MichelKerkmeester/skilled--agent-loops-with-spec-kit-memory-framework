@@ -16,13 +16,13 @@ const RULE: usize = 72;
 const DETAIL: usize = 73;
 
 /// The first body row of a frame, the row the pane title draws on.
-const FIRST: usize = 3;
+const FIRST: usize = 2;
 
 /// The last body row of a 40-row frame.
-const LAST_WIDE: usize = 35;
+const LAST_WIDE: usize = 36;
 
 /// The last body row of a 24-row frame.
-const LAST_NARROW: usize = 19;
+const LAST_NARROW: usize = 20;
 
 /// The rule a wide body draws between the list and the detail column.
 const BAR: char = '\u{2502}';

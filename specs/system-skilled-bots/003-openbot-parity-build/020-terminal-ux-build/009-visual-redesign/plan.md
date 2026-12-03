@@ -27,7 +27,7 @@ contextType: "general"
 | **Testing** | The `vr_NN_` frame tests, the existing frame snapshot tests, `validate.sh --strict` and the Fable review |
 
 ### Overview
-This child redesigns the look of the bots-ui terminal app in the four areas the operator named, toward Orca in its sidebar, states and colours and toward Claude Code in conversation text, and for the Orca mobile app's terminal. It designs first, renders the 58 mockups beside the before set, puts them to the operator, and only then builds. The build is eighteen rows, one crate unit at a time, and no row changes a key, a behaviour or a dependency.
+This child redesigns the look of the bots-ui terminal app in the four areas the operator named, toward Orca in its sidebar, states and colours and toward Claude Code in conversation text, and for the Orca mobile app's terminal. It designs first, renders the 58 mockups beside the before set, puts them to the operator, and only then builds. The build is eighteen rows, one crate unit at a time, and no row changes a key, a behaviour or a dependency. The one edit `src/keys.rs` takes is its page test, whose expectations follow the taller body (Q091).
 
 The proof is `design/visual-spec.md` ending `| **Approved** | Met |`, `compare.html` pairing 58 targets with their before shots and the matching Orca screen in words, a `vr_NN_` test for each of VR-01 to VR-10 and VR-14 to VR-16, the frame documents matching their packet copies, and `validate.sh --strict` printing `RESULT: PASSED`.
 <!-- /ANCHOR:summary -->
@@ -68,7 +68,7 @@ The look lives in `theme.rs` (roles and glyphs) and the `view/` modules
 - **The frame documents**: `design/mockups.md` and `design/chat-mockups.md` of the crate, and their two packet copies. They are the contract the frame tests compare against
 
 ### Data Flow
-T002 writes the design from the sheet, and T003 writes the frames and runs `build.py`, so each frame becomes an ANSI file, a text file and a PNG, and `compare.html` pairs it with its before shot and the matching Orca screen in words. Z2 reviews the design, T010 puts `compare.html` to the operator, and the coordinator sets the approval line to `Met` on approval. Phase 3 then builds VR-01 to VR-17 in the order of section 4. A row changes `theme.rs` or a `view/` module, the view reads the three geometry numbers from `state.rs`, and the row's `vr_NN_` test draws a `TestBackend` frame and reads the cells. Each row updates its own crate frame documents with their packet copies in its own commit (PD-11), so the frame snapshot tests compare against the new frames, and VR-11 is a check only. VR-13 has 020.008's harness retake all 87 shots into `captures/after/`, and VR-17 takes the 14 phone shots into `captures/after-phone/`.
+T002 writes the design from the sheet, and T003 writes the frames and runs `build.py`, so each frame becomes an ANSI file, a text file and a PNG, and `compare.html` pairs it with its before shot and the matching Orca screen in words. Z2 reviews the design, T010 puts `compare.html` to the operator, and the coordinator sets the approval line to `Met` on approval. Phase 3 then builds VR-01 to VR-17 in the order of section 4. A row changes `theme.rs` or a `view/` module, the view reads the three geometry numbers from `state.rs`, and the row's `vr_NN_` test draws a `TestBackend` frame and reads the cells. Each row updates its own crate frame documents with their packet copies in its own commit (PD-11), so the frame snapshot tests compare against the new frames, and VR-11 is a check only. Per-row after shots are not taken. 020.008's harness takes the after shots once, at VR-13 (all 87 desktop shots) into `captures/after/` and VR-17 (the 14 phone shots) into `captures/after-phone/`, which covers every row's After column.
 <!-- /ANCHOR:architecture -->
 
 ---
@@ -92,7 +92,7 @@ This child changes how the screen draws and nothing else, so the surfaces here a
 | The crate READMEs that VR-12 names and `terminal-screen.md` | Describe the glyphs, the colour roles and the bands | update | VR-12 |
 | `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Holds the third-party notices | update, the Orca section | REQ-016, VR-01 |
 | `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` and the one link to it in `.skilled/skills/system-skilled-bots/README.md` | Holds the current app's real captures in `desktop/` and `mobile/`, their index and contact sheet | create, then replace with the after set | REQ-021, VR-19 |
-| `src/keys.rs` and `Cargo.toml` | Own the key map and the dependency set | not a consumer | REQ-009 |
+| `src/keys.rs` and `Cargo.toml` | Own the key map and the dependency set | not a consumer, apart from the page test that follows the body height (Q091) | REQ-009 |
 | `F/design/visual-spec.md`, the mockups and `compare.html` | Own the design and the approval record | create | REQ-001 to REQ-006 |
 
 Required inventories:
@@ -134,7 +134,7 @@ Phase 3 builds in the order below, one row per commit, except VR-02 to VR-04 as 
 - VR-16 The phone key rail reaches every needed action of visual-spec.md section 11.3: the exact byte sequences the Orca app sends, through a pseudo-terminal at 46x36, with `0c` (Ctrl+L, the redraw) among them
 - VR-11 Final sweep: confirm every frame document and packet copy pair is identical and run the whole crate gate once more. No copy work, because each row updates its packet copies in its own commit (PD-11)
 - VR-12 Docs: the glyph table, the colour roles and tiers, the `NO_COLOR` line, the five bands, the sidebar, the phone grids, the top bar and the status row
-- VR-13 The after set: 020.008's harness takes all 87 shots into `F/captures/after/`, and `compare.html` gains the after shot
+- VR-13 The after set: 020.008's harness takes all 87 desktop shots once into `F/captures/after/`, so the set covers every row's After column, and `compare.html` gains the after shot
 - VR-17 The after set at the phone grids: 020.008's harness takes Activity, Inbox, Routines, Chat, an approval, the composer while typing and an empty state at 46x36 and at 92x12
 - VR-18 DECLINED by the operator on 2026-12-02 and not built. The number stays so no other row moves
 - VR-19 The current app's screenshots live in the skill folder: `.skilled/skills/system-skilled-bots/assets/screenshots/terminal-screen/` holds real app captures only (`desktop/emulated/` and `desktop/window/` PNGs at desktop grids, `mobile/` PNGs at the phone grids, `index.md`, `contact-sheet.html`), its `index.md` states head, binary version and font, VR-17's 14 phone shots go to `mobile/`, and the set is replaced by the after set of VR-13, and by any later after set of 020.008's harness, in the change that takes it. The set of today is placed in Phase 1a, and the row closes with the after set

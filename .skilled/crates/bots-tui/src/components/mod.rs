@@ -6,7 +6,7 @@
 
 /// One activity row: the focus mark, the state marker and the three columns.
 pub mod activity_row;
-/// The row that counts the items waiting on an answer.
+/// The sentence counting the items waiting on an answer.
 pub mod banner;
 /// The draft box under the transcript: its rule, prompt, hint and caret.
 pub mod composer;
@@ -50,7 +50,7 @@ pub mod routine_row;
 pub mod rule;
 /// The markers naming the messages a scrolled transcript hides above and below.
 pub mod scroll_marker;
-/// The status row under the key lines.
+/// The status row above the key lines.
 pub mod status_line;
 /// The marker glyph a run state draws and the colour it draws in.
 pub mod status_mark;

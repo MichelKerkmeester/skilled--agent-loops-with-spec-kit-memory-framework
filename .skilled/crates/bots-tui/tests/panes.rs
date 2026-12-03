@@ -49,7 +49,6 @@ use bots_tui::state::{
     BotId, ChatMode, Overlay, Palette, Payload, Phase, Size, State, Surface, Tab,
 };
 use bots_tui::Options;
-use unicode_width::UnicodeWidthStr;
 
 use support::*;
 
@@ -149,20 +148,20 @@ fn io_32_f114_every_byte_under_ascii_is_below_0x80() {
 /// The five sizes between the size floor and the mockup size.
 const SIZES: [(u16, u16); 5] = [(24, 8), (30, 10), (40, 12), (60, 16), (80, 24)];
 
-/// The four tabs and the bracketed label the tab row must hold for each.
+/// The labels the top bar draws for the four tabs, each marked by the rule drawn under it.
 const TAB_LABELS: [(Tab, &str); 4] = [
-    (Tab::Activity, "[1 Activity]"),
-    (Tab::Inbox, "[2 Inbox]"),
-    (Tab::Routines, "[3 Routines]"),
-    (Tab::Chat, "[4 Chat]"),
+    (Tab::Activity, "1 Activity"),
+    (Tab::Inbox, "2 Inbox"),
+    (Tab::Routines, "3 Routines"),
+    (Tab::Chat, "4 Chat"),
 ];
 
-/// The frame row the banner draws on, four rows above the last one.
-fn banner_row(rows: u16) -> usize {
-    usize::from(rows).saturating_sub(4)
+/// The frame row the status row draws on, three rows above the last one.
+fn status_row_at(rows: u16) -> usize {
+    usize::from(rows).saturating_sub(3)
 }
 
-/// The tab row, the header flag and the chat composer all stay drawn at every size.
+/// The top bar, the header flag and the chat composer all stay drawn at every size.
 #[test]
 fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
     for (cols, rows) in SIZES {
@@ -171,9 +170,9 @@ fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
             let state = base(cols, rows, tab);
             let drawn = draw_frame(&state, cols, rows, Options::default());
             assert!(
-                drawn[1].contains(label),
-                "the tab row hides {label} at {size} on the {tab:?} tab: {:?}",
-                drawn[1]
+                drawn[0].contains(label),
+                "the top bar hides {label} at {size} on the {tab:?} tab: {:?}",
+                drawn[0]
             );
         }
     }
@@ -182,21 +181,25 @@ fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
         let size = format!("{cols}x{rows}");
         let mut state = base(cols, rows, Tab::Activity);
         fail(&mut state, Surface::Status);
+        // The bar's flag is read on its own, with no failure line in the row it can be handed to.
+        state.last_error = None;
         let drawn = draw_frame(&state, cols, rows, Options::default());
-        let header = drawn[0].trim_end();
-        assert!(
-            header.ends_with("status failed"),
-            "the header row does not end with the flag at {size}: {header:?}"
+        let bar = drawn[0].trim_end();
+        let status = drawn[status_row_at(rows)].trim_end();
+        assert_eq!(
+            header::flag(&state).as_deref(),
+            Some("status failed"),
+            "a failed status read draws no flag at {size}"
         );
-        let title = header::title(&state);
-        let flag = header::flag(&state).expect("a failed status read draws a flag");
-        let both =
-            UnicodeWidthStr::width(title.as_str()) + 1 + UnicodeWidthStr::width(flag.as_str());
-        if both > usize::from(cols) {
-            assert_eq!(
-                header.trim(),
-                "status failed",
-                "the header row keeps part of the title beside the flag at {size}: {header:?}"
+        // A bar too narrow to hold the flag hands it to the status row, so it is named either way.
+        assert!(
+            bar.ends_with("status failed") || status.ends_with("status failed"),
+            "no row names the flag at {size}: {bar:?} / {status:?}"
+        );
+        if bar.ends_with("status failed") {
+            assert!(
+                bar.contains("Activity"),
+                "the bar drops the tabs beside the flag at {size}: {bar:?}"
             );
         }
     }
@@ -210,11 +213,11 @@ fn io_32_f113_no_frame_part_hides_between_24_by_8_and_80_by_24() {
         state.chat_view.mode = ChatMode::Typing;
         state.chat_view.draft = "zq7".to_string();
         let drawn = draw_frame(&state, cols, rows, Options::default());
-        let banner = banner_row(rows);
+        let status = status_row_at(rows);
         assert!(
-            (3..banner).any(|y| drawn[y].contains("zq7")),
+            (2..status).any(|y| drawn[y].contains("zq7")),
             "the composer row hides the draft at {size}: {:?}",
-            &drawn[3..banner]
+            &drawn[2..status]
         );
     }
 }
@@ -292,10 +295,10 @@ fn ui_25_the_composer_sits_between_two_rules_titled_with_the_bot() {
 /// The composer's rules start at a body of six rows, so a body of five keeps the bare row.
 #[test]
 fn ui_25_the_rules_start_at_a_body_of_six_rows() {
-    // The body is the terminal's rows less the seven the bands take.
-    let state = composer_state(80, 12);
-    assert_eq!(state.body_rows(), 5, "80x12 leaves a body of five rows");
-    let drawn = draw_frame(&state, 80, 12, Options::default());
+    // The body is the terminal's rows less the five the bands take.
+    let state = composer_state(80, 10);
+    assert_eq!(state.body_rows(), 5, "80x10 leaves a body of five rows");
+    let drawn = draw_frame(&state, 80, 10, Options::default());
     let row = draft_row(&drawn);
     assert!(
         drawn[row].starts_with("[hello] \u{276f} "),
@@ -303,9 +306,9 @@ fn ui_25_the_rules_start_at_a_body_of_six_rows() {
         drawn[row]
     );
 
-    let state = composer_state(80, 13);
-    assert_eq!(state.body_rows(), 6, "80x13 leaves a body of six rows");
-    let drawn = draw_frame(&state, 80, 13, Options::default());
+    let state = composer_state(80, 11);
+    assert_eq!(state.body_rows(), 6, "80x11 leaves a body of six rows");
+    let drawn = draw_frame(&state, 80, 11, Options::default());
     let row = draft_row(&drawn);
     assert!(
         drawn[row].starts_with("\u{276f} zq7"),
@@ -319,14 +322,15 @@ fn ui_25_the_rules_start_at_a_body_of_six_rows() {
     );
 }
 
-/// A body of one row holds the composer alone, so the pane title gives way to it.
+/// The composer keeps the body's last row at the shortest frame, and no cell of the pane title
+/// reaches it.
 #[test]
 fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     let mut state = base(24, 8, Tab::Chat);
     land(&mut state, Payload::Inbox(inbox_fixture()));
     state.chat_view.bot = Some(BotId("hello".to_string()));
     land(&mut state, Payload::Chat(chat_fixture()));
-    assert_eq!(state.body_rows(), 1, "24x8 leaves a body of one row");
+    assert_eq!(state.body_rows(), 3, "24x8 leaves a body of three rows");
     assert_eq!(
         state.chat_view.mode,
         ChatMode::Main,
@@ -334,14 +338,14 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     );
 
     let drawn = draw_frame(&state, 24, 8, Options::default());
-    let body = &drawn[3];
+    let body = &drawn[4];
     assert!(
-        !body.contains("Chat"),
-        "a body of one row draws the pane title: {body:?}"
+        !body.contains("Chat \u{b7}"),
+        "the composer's row keeps a cell of the pane title: {body:?}"
     );
     assert!(
         body.contains("[hello] \u{276f}"),
-        "a body of one row does not draw the composer: {body:?}"
+        "the shortest body does not draw the composer: {body:?}"
     );
 
     // A 24-wide composer row fills its row, so the title's tail is read where the title is longer
@@ -350,9 +354,9 @@ fn io_32_f113_a_one_row_body_draws_no_pane_title() {
     state.size = Size { cols: 80, rows: 8 };
     let drawn = draw_frame(&state, 80, 8, Options::default());
     assert_eq!(
-        drawn[3].trim_end(),
+        drawn[4].trim_end(),
         "[hello] \u{276f} (Enter to type)",
-        "a body of one row keeps a cell of the pane title beside the composer"
+        "the composer's row keeps a cell of the pane title beside it"
     );
 }
 
@@ -419,4 +423,190 @@ fn io_11_event_start_draws_no_next_fire() {
     let (drawn, _) = draw_body(&state, 120, 40, Options::default());
     let wide = drawn.join("\n");
     assert!(wide.contains("nextFire  -"), "{wide}");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Frame Bands
+// ───────────────────────────────────────────────────────────────────
+
+// The five bands a frame splits into, the top bar over them and the status row under them.
+
+use bots_tui::layout::frame::bands;
+use bots_tui::screens;
+use bots_tui::style::look::Tier;
+use ratatui::backend::TestBackend;
+use ratatui::buffer::Buffer;
+use ratatui::layout::Rect;
+use ratatui::style::{Color, Modifier};
+use ratatui::Terminal;
+
+/// The label the top bar gives the tab a frame shows, which the rule is drawn under.
+const ACTIVE_LABEL: &str = "1 Activity";
+
+/// Draws one whole frame and returns its cells, so a case reads their glyphs and their styles.
+fn drawn_cells(state: &State, cols: u16, rows: u16, opts: &Options) -> Buffer {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, opts))
+        .expect("the frame draws");
+    terminal.backend().buffer().clone()
+}
+
+/// One row of a drawn frame as its cells read.
+fn row_at(cells: &Buffer, y: u16, width: u16) -> String {
+    (0..width).map(|x| cells[(x, y)].symbol()).collect()
+}
+
+/// The column a text starts at in a drawn row.
+fn column_of(row: &str, text: &str) -> u16 {
+    let at = row
+        .find(text)
+        .unwrap_or_else(|| panic!("{text:?} is not drawn in {row:?}"));
+    u16::try_from(row[..at].chars().count()).expect("a frame row holds fewer than 65536 columns")
+}
+
+/// The status row of a frame at one size, which is the third row up from the floor.
+fn status_row(state: &State, cols: u16, rows: u16) -> String {
+    let cells = drawn_cells(state, cols, rows, &Options::default());
+    row_at(&cells, rows.saturating_sub(3), cols)
+}
+
+/// A state on one tab with the status, inbox and activity reads all landed.
+fn landed_state(cols: u16, rows: u16, tab: Tab) -> State {
+    let mut state = base(cols, rows, tab);
+    land(&mut state, Payload::Inbox(inbox_fixture()));
+    land(&mut state, Payload::Activity(activity_fixture()));
+    state
+}
+
+/// The body takes every row the chrome leaves, so no pane draws over the status row or the keys.
+#[test]
+fn vr_02_bands_give_the_body_every_row_the_chrome_leaves() {
+    let cases = [
+        (80u16, 24u16, 19u16),
+        (140, 40, 35),
+        (46, 36, 31),
+        (24, 8, 3),
+    ];
+    for (cols, rows, height) in cases {
+        let b = bands(Rect::new(0, 0, cols, rows));
+        assert_eq!(
+            b.body,
+            Rect::new(0, 2, cols, height),
+            "the body at {cols}x{rows}"
+        );
+        let state = base(cols, rows, Tab::Activity);
+        assert_eq!(
+            state.body_rows(),
+            usize::from(height),
+            "the state's body rows at {cols}x{rows}"
+        );
+    }
+}
+
+/// The tab a frame shows is marked by its label and by the rule under it alone, so a screen with
+/// no colour still names it.
+#[test]
+fn vr_03_top_bar_marks_the_active_tab_with_glyphs_alone() {
+    for (cols, rows) in [(140u16, 40u16), (100, 30), (46, 36), (24, 8)] {
+        let state = frame_state("Shell, Activity tab, rows", cols, rows);
+        let cells = drawn_cells(&state, cols, rows, &Options::default());
+        let top = row_at(&cells, 0, cols);
+        let start = column_of(&top, ACTIVE_LABEL);
+        let label = u16::try_from(ACTIVE_LABEL.chars().count()).expect("the label fits a column");
+        let light = usize::from(start).saturating_sub(1);
+        let heavy = usize::from(label) + 2;
+        let tail = usize::from(cols).saturating_sub(light + heavy);
+        assert_eq!(
+            row_at(&cells, 1, cols),
+            format!(
+                "{}{}{}",
+                "\u{2500}".repeat(light),
+                "\u{2501}".repeat(heavy),
+                "\u{2500}".repeat(tail)
+            ),
+            "the rule under the tab at {cols}x{rows}"
+        );
+
+        // Mono drops every colour, so the label's weight and the rule's glyph are all that is left.
+        // The richer tier is drawn too, because the 16-colour inks are the terminal's own colours
+        // and would hide a colour a mono frame let through.
+        for tier in [Tier::C16, Tier::Rgb] {
+            let mono = Options {
+                mono: true,
+                tier,
+                ..Options::default()
+            };
+            let cells = drawn_cells(&state, cols, rows, &mono);
+            let top = row_at(&cells, 0, cols);
+            for y in 0..=1u16 {
+                for x in 0..cols {
+                    assert_eq!(
+                        cells[(x, y)].fg,
+                        Color::Reset,
+                        "a foreground survives mono at {cols}x{rows} ({x},{y})"
+                    );
+                    assert_eq!(
+                        cells[(x, y)].bg,
+                        Color::Reset,
+                        "a background survives mono at {cols}x{rows} ({x},{y})"
+                    );
+                }
+            }
+            let word = column_of(&top, "Activity");
+            for x in word..word + 8 {
+                assert!(
+                    cells[(x, 0)].modifier.contains(Modifier::BOLD),
+                    "the active label loses its weight at {cols}x{rows} column {x}"
+                );
+            }
+        }
+    }
+}
+
+/// The status row holds the working count at its left margin and the notice at its right, so what
+/// runs and what waits on an answer are read without leaving the tab.
+#[test]
+fn vr_04_status_row_holds_the_notice_beside_the_working_count() {
+    let working = "1 working \u{b7} read 0s ago";
+    let notice = "\u{25cf} 2 need you \u{b7} Alt+2 \u{2192} inbox";
+
+    let row = status_row(&landed_state(100, 30, Tab::Activity), 100, 30);
+    assert!(row.starts_with(&format!(" {working}")), "{row:?}");
+    assert!(row.ends_with(&format!("{notice} ")), "{row:?}");
+
+    // The inbox tab lists the items itself, so the notice would only repeat the pane above it.
+    let row = status_row(&landed_state(100, 30, Tab::Inbox), 100, 30);
+    assert!(!row.contains("need you"), "{row:?}");
+    assert!(row.starts_with(&format!(" {working}")), "{row:?}");
+}
+
+/// A read older than the freshness window names its own age instead of a count, so the row never
+/// says that a count two minutes old describes the screen.
+#[test]
+fn vr_04_status_row_gives_the_age_of_an_old_activity_read() {
+    let mut state = landed_state(100, 30, Tab::Activity);
+    let at = state.activity.last_ok_at.expect("the activity read landed");
+
+    state.now = at + 31_000;
+    let row = status_row(&state, 100, 30);
+    assert!(row.starts_with(" Activity read 31s ago"), "{row:?}");
+    assert!(
+        !row.contains("working"),
+        "an old read still counts what runs: {row:?}"
+    );
+
+    state.now = at + 29_000;
+    let row = status_row(&state, 100, 30);
+    assert!(row.starts_with(" 1 working \u{b7} read 29s ago"), "{row:?}");
+
+    let mut idle = landed_state(100, 30, Tab::Activity);
+    idle.activity.rows.clear();
+    let row = status_row(&idle, 100, 30);
+    assert!(row.starts_with(" Activity read 0s ago"), "{row:?}");
+
+    // A surface that was never read says nothing, rather than naming the age of nothing.
+    let row = status_row(&base(100, 30, Tab::Activity), 100, 30);
+    assert_eq!(row.trim_end(), "", "{row:?}");
 }

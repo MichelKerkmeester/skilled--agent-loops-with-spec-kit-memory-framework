@@ -174,7 +174,7 @@ fn io_16_f105_a_timed_out_answer_names_the_command_to_re_run() {
     // The status row is one row wide, so it draws the failure line alone rather than a cut command.
     assert_eq!(
         rows[21].trim_end(),
-        "bots-ui: answer timed out after 1s, it may have landed"
+        " \u{2717} bots-ui: answer timed out after 1s, it may have landed"
     );
     // The panel wraps the command, so the rows joined back up hold it whole.
     let joined = rows
@@ -453,10 +453,10 @@ fn io_31_the_prompt_offers_the_grant_as_row_two_and_waits_on_a_confirm_line() {
             ),
             "{drawn:?}"
         );
-        assert_eq!(drawn[22].trim_end(), "Enter confirm · Esc back");
+        assert_eq!(drawn[22].trim_end(), " Enter confirm · Esc back");
         assert_eq!(
             drawn[23].trim_end(),
-            "PgUp/PgDn page · Ctrl+C close · Ctrl+D exit"
+            " PgUp/PgDn page · Ctrl+C close · Ctrl+D exit"
         );
 
         press(app, Key::Enter);
@@ -541,7 +541,7 @@ fn ui_30_the_cursor_or_a_digit_opens_the_confirm_line_and_only_enter_sends() {
         let drawn = draw(app);
         assert_eq!(
             drawn[22].trim_end(),
-            "↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close"
+            " ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close"
         );
 
         assert_eq!(press(app, Key::Char('2')), None, "the digit sends no quit");

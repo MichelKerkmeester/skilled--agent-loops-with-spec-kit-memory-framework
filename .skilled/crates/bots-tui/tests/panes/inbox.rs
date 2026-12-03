@@ -73,10 +73,10 @@ fn expired_item_draws_dimmed_without_answer_key() {
     update(&mut state, Msg::Key(Key::Down));
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
-    assert_eq!(buffer[(GUTTER, 7)].symbol(), " ");
-    let row = row_text(&buffer, 7, 120);
+    assert_eq!(buffer[(GUTTER, 6)].symbol(), " ");
+    let row = row_text(&buffer, 6, 120);
     assert!(row.contains("expired"), "{row}");
-    assert!(dimmed(&buffer, 7, 6, 13), "the archive cells are dimmed");
+    assert!(dimmed(&buffer, 6, 6, 13), "the archive cells are dimmed");
 
     let detail = detail_text(&buffer, 120, 40);
     assert!(
@@ -85,8 +85,8 @@ fn expired_item_draws_dimmed_without_answer_key() {
     );
     assert!(!detail.contains("Enter opens the overlay."), "{detail}");
 
-    assert_eq!(buffer[(GUTTER, 5)].symbol(), "\u{25cf}");
-    assert!(!dimmed(&buffer, 5, 0, 72), "the open row is not dimmed");
+    assert_eq!(buffer[(GUTTER, 4)].symbol(), "\u{25cf}");
+    assert!(!dimmed(&buffer, 4, 0, 72), "the open row is not dimmed");
 }
 
 /// An answered row draws its outcome word in place of its state word and offers no answer key.
@@ -96,12 +96,12 @@ fn answered_row_draws_its_outcome_word() {
     let state = frame_state("Inbox, answered row", 120, 40);
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
-    assert_eq!(buffer[(GUTTER, 5)].symbol(), " ");
-    let row = row_text(&buffer, 5, 120);
+    assert_eq!(buffer[(GUTTER, 4)].symbol(), " ");
+    let row = row_text(&buffer, 4, 120);
     assert!(row.contains("approved"), "{row}");
-    assert!(dimmed(&buffer, 5, 6, 11), "the hello cells are dimmed");
+    assert!(dimmed(&buffer, 4, 6, 11), "the hello cells are dimmed");
 
-    let title = row_text(&buffer, 3, 120);
+    let title = row_text(&buffer, 2, 120);
     assert!(
         title.starts_with("Inbox \u{b7} 1 open \u{b7} 1 expired"),
         "{title}"
@@ -129,12 +129,12 @@ fn unknown_state_draws_dimmed_without_answer_key() {
     );
     let buffer = draw_buffer(&state, 120, 40, Options::default());
 
-    assert_eq!(buffer[(GUTTER, 5)].symbol(), " ");
-    let row = row_text(&buffer, 5, 120);
+    assert_eq!(buffer[(GUTTER, 4)].symbol(), " ");
+    let row = row_text(&buffer, 4, 120);
     assert!(row.contains("some-new-state"), "{row}");
-    assert!(dimmed(&buffer, 5, 6, 11), "the hello cells are dimmed");
+    assert!(dimmed(&buffer, 4, 6, 11), "the hello cells are dimmed");
 
-    let title = row_text(&buffer, 3, 120);
+    let title = row_text(&buffer, 2, 120);
     assert!(
         title.starts_with("Inbox \u{b7} 0 open \u{b7} 0 expired"),
         "{title}"

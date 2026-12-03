@@ -44,7 +44,7 @@ Frozen choices. Changing one is an amendment.
 | ID | Decision |
 |----|----------|
 | D1 | The redesign covers the four areas the operator named (Q076), the operator's request to move the look toward Orca, the operator's request that the app works in the Orca mobile app's terminal and the operator's version 3 request that type and conversation text read like Claude Code, and nothing else, as `design/visual-spec.md` states them. |
-| D2 | No key change: `src/keys.rs` is not edited, and every footer label keeps its text, line and priority. Key changes a phone needs are named for 020.001 in `visual-spec.md` section 11.3. One operator amendment (Q082): VR-10's approve guard changes what `y` does in `src/state.rs`, with no binding change. |
+| D2 | No key change and no binding change: every footer label keeps its text, line and priority. Key changes a phone needs are named for 020.001 in `visual-spec.md` section 11.3. Two operator amendments. One (Q082): VR-10's approve guard changes what `y` does in `src/state.rs`, with no binding change. The other (Q091): test expectations in `src/keys.rs` that follow the body height may change, and no binding, footer label or key behaviour other than the page size changes. |
 | D3 | Crate order: after 020.010 cut 1 has merged and before 020.002 (Q077, Q084), per the 020 parent's PD-1. |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file, fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D5 | One Fable 5.2 medium review of each design version that goes to the operator, one of the build diff before merge, and a narrow Fable re-review per fix commit, no Opus stand-in, so a Fable limit stops the review and is reported. |
@@ -106,4 +106,6 @@ and findings belong here.
 | Correction: PD-11 stands, a packet copy changes in the same commit as its fixture | The coordinator withdrew the round 1 ruling that VR-11 holds the packet copies. VR-01 to VR-10 update theirs, and VR-11 is a final sweep |
 | Amendment by the coordinator: D6 and D11 say the mascot is declined | The operator answered "Leave it out (Recommended)" on 2026-12-02 |
 | Operator amendment of 2026-12-03: screenshots split into desktop and mobile (Q090) | The skill folder's set now holds `desktop/` and `mobile/`. The completion criterion that counts the skill's 87 PNGs reads `terminal-screen/desktop/emulated/`, and it now also counts the 14 phone shots in `terminal-screen/mobile/`, as VR-19 and AC-021 do |
+| Operator amendment of 2026-12-03: the page test follows the taller body (Q091) | The operator answered "Update the one test (Recommended)" on 2026-12-03. The page test in `src/keys.rs` follows the taller body, and no binding, footer label or key behaviour other than the page size changes. The REQ-009 check now reads only the lines outside the test module |
+| Coordinator ruling of 2026-12-03: the after shots are taken once | Per-row after shots are not taken. 020.008's harness takes the after shots once, at VR-13 (all 87 desktop shots) and VR-17 (the 14 phone shots), which covers every row's After column |
 <!-- /ANCHOR:log -->

@@ -1,8 +1,8 @@
 # Whole-cell golden of bots-ui. Rewrite it with BOTS_GOLDEN_WRITE=1, never by hand.
 === panel: the decision prompt 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -22,15 +22,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -66,31 +77,53 @@ bots · 0 bots · index never
 
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   ready                                                             │
- └──────────────────────────────────────────────────────────────────────── ↓5 ┘
+ └──────────────────────────────────────────────────────────────────────── ↓3 ┘
 
-
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -110,15 +143,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the decision prompt 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -138,15 +182,26 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-^v move - 1-9 pick - t type - n deny - y approve once - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
@@ -166,15 +221,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -210,31 +276,53 @@ bots · 0 bots · index never
 
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
+ │ Which channel?                                                             │
+ │                                                                            │
  │ status   ready                                                             │
- └──────────────────────────────────────────────────────────────────────── ↓6 ┘
+ └──────────────────────────────────────────────────────────────────────── ↓4 ┘
 
-
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
@@ -254,15 +342,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the choice prompt 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Question ------------------------------------------------------------------+
  | digest - open - 9m ago                                                     |
  |                                                                            |
@@ -282,15 +381,26 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-^v move - 1-9 pick - t type - n deny - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v move - 1-9 pick - t type - n deny - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the typed answer 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -310,16 +420,27 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 cursor 38,12
 
 === panel: the typed answer 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -355,32 +476,54 @@ bots · 0 bots · index never
 
 
 
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 cursor 47,20
 
 === panel: the typed answer 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   typing · single-key shortcuts paused                              │
- └──────────────────────────────────────────────────────────────────────── ↓7 ┘
+ └──────────────────────────────────────────────────────────────────────── ↓5 ┘
 
-
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the typed answer 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -400,16 +543,27 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 cursor 38,12
 
 === panel: the typed answer 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -429,16 +583,27 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-type answer - Enter send - Bksp delete - Esc close
-<> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ type answer - Enter send - Bksp delete - Esc close
+ <> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 cursor 38,12
 
 === panel: a sending answer 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -458,10 +623,21 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 3:1-78 fg=Reset bg=Reset mod=DIM
 style 4:1-78 fg=Reset bg=Reset mod=DIM
 style 5:1-78 fg=Reset bg=Reset mod=DIM
@@ -481,9 +657,9 @@ style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -519,10 +695,21 @@ bots · 0 bots · index never
 
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 style 11:10-109 fg=Reset bg=Reset mod=DIM
 style 12:10-109 fg=Reset bg=Reset mod=DIM
 style 13:10-109 fg=Reset bg=Reset mod=DIM
@@ -542,30 +729,43 @@ style 26:10-109 fg=Reset bg=Reset mod=DIM
 style 27:10-109 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   sending…  keys locked                                             │
- └──────────────────────────────────────────────────────────────────────── ↓5 ┘
+ └──────────────────────────────────────────────────────────────────────── ↓3 ┘
 
-
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=DIM
 style 3:1-78 fg=Reset bg=Reset mod=DIM
 style 4:1-78 fg=Reset bg=Reset mod=DIM
 style 5:1-78 fg=Reset bg=Reset mod=DIM
 style 6:1-78 fg=Reset bg=Reset mod=DIM
 style 7:1-78 fg=Reset bg=Reset mod=DIM
+style 8:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -585,10 +785,21 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 3:1-78 fg=Reset bg=Reset mod=DIM
 style 4:1-78 fg=Reset bg=Reset mod=DIM
 style 5:1-78 fg=Reset bg=Reset mod=DIM
@@ -608,9 +819,9 @@ style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a sending answer 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -630,10 +841,21 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-Esc close
-PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 3:1-78 fg=Reset bg=Reset mod=DIM
 style 4:1-78 fg=Reset bg=Reset mod=DIM
 style 5:1-78 fg=Reset bg=Reset mod=DIM
@@ -653,9 +875,9 @@ style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === panel: a refused answer 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -674,18 +896,29 @@ bots · 0 bots · index never
  │ status   bots: answer-not-approver                                         │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
-style 21:0-79 fg=Red bg=Reset mod=NONE
+style 21:1-1 fg=Red bg=Reset mod=NONE
 
 === panel: a refused answer 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -720,36 +953,58 @@ bots · 0 bots · index never
 
 
 
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 style 26:12-107 fg=Red bg=Reset mod=NONE
-style 37:0-119 fg=Red bg=Reset mod=NONE
+style 37:1-1 fg=Red bg=Reset mod=NONE
 
 === panel: a refused answer 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   bots: answer-not-approver                                         │
- └──────────────────────────────────────────────────────────────────────── ↓5 ┘
-
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-76 fg=Red bg=Reset mod=NONE
-style 9:0-79 fg=Red bg=Reset mod=NONE
+ └──────────────────────────────────────────────────────────────────────── ↓3 ┘
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
+style 7:3-76 fg=Red bg=Reset mod=NONE
+style 9:1-1 fg=Red bg=Reset mod=NONE
 
 === panel: a refused answer 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -768,16 +1023,27 @@ bots · 0 bots · index never
  │ status   bots: answer-not-approver                                         │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a refused answer 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -796,18 +1062,29 @@ bots - 0 bots - index never
  | status   bots: answer-not-approver                                         |
  +----------------------------------------------------------------------------+
 
-bots: answer-not-approver
-^v move - 1-9 pick - t type - n deny - y approve once - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ x bots: answer-not-approver
+ ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
-style 21:0-79 fg=Red bg=Reset mod=NONE
+style 21:1-1 fg=Red bg=Reset mod=NONE
 
 === panel: a gone answer 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -827,15 +1104,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -871,31 +1159,53 @@ bots · 0 bots · index never
 
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   This item is no longer open. Esc closes.                          │
- └──────────────────────────────────────────────────────────────────────── ↓3 ┘
+ └──────────────────────────────────────────────────────────────────────── ↓1 ┘
 
-
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -915,15 +1225,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a gone answer 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -943,15 +1264,26 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-Esc close
-PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -971,15 +1303,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -1015,31 +1358,53 @@ bots · 0 bots · index never
 
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   ready                                                             │
- └──────────────────────────────────────────────────────────────────────── ↓8 ┘
+ └──────────────────────────────────────────────────────────────────────── ↓6 ┘
 
-
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1059,15 +1424,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: an item with a grant 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -1087,15 +1463,26 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-^v move - 1-9 pick - t type - n deny - y approve once - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1115,15 +1502,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Enter confirm · Esc back
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Enter confirm · Esc back
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -1159,31 +1557,53 @@ bots · 0 bots · index never
 
 
 
-Enter confirm · Esc back
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ Enter confirm · Esc back
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   waiting for Enter · nothing is written yet                        │
- └─────────────────────────────────────────────────────────────────────── ↓10 ┘
+ └──────────────────────────────────────────────────────────────────────── ↓8 ┘
 
-
-Enter confirm · Esc back
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Enter confirm · Esc back
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1203,15 +1623,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Enter confirm · Esc back
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Enter confirm · Esc back
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: the grant confirm line 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -1231,15 +1662,26 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-Enter confirm - Esc back
-PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Enter confirm - Esc back
+ PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Question ────────────────────────────────────────────────────────────── ↑9 ┐
  │    1. option 1                                                             │
  │    2. option 2                                                             │
@@ -1259,15 +1701,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -1303,31 +1756,53 @@ bots · 0 bots · index never
 
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-119 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
- ┌ Question ────────────────────────────────────────────────────────────── ↑2 ┐
- │ word00 word01 word02 word03 word04 word05 word06 word07 word08 word09      │
- │ word10 word11 word12 word13 word14 word15 word16 word17 word18 word19      │
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+ ┌ Question ────────────────────────────────────────────────────────────── ↑4 ┐
+ │ word20 word21 word22 word23 word24 word25 word26 word27 word28 word29      │
+ │ word30 word31 word32 word33 word34 word35 word36 word37 word38 word39      │
+ │ word40 word41 word42 word43 word44 word45 word46 word47 word48 word49      │
+ │ word50 word51 word52 word53 word54 word55 word56 word57                    │
  │ status   ready                                                             │
- └─────────────────────────────────────────────────────────────────────── ↓19 ┘
+ └─────────────────────────────────────────────────────────────────────── ↓15 ┘
 
-
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Question ────────────────────────────────────────────────────────────── ↑9 ┐
  │    1. option 1                                                             │
  │    2. option 2                                                             │
@@ -1347,15 +1822,26 @@ bots · 0 bots · index never
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === panel: a long question scrolled 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+--------------------=========---------------------------------------------------
+
  + Question -------------------------------------------------------------- ^9 +
  |    1. option 1                                                             |
  |    2. option 2                                                             |
@@ -1375,15 +1861,26 @@ bots - 0 bots - index never
  +----------------------------------------------------------------------------+
 
 
-^v move - 1-9 pick - t type - n deny - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v move - 1-9 pick - t type - n deny - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the decision prompt 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1403,15 +1900,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the decision prompt 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1431,15 +1939,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the decision prompt 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -1459,15 +1978,26 @@ bots - 4 bots - index 12s ago
  +----------------------------------------------------------------------------+
 
 
-^v move - 1-9 pick - t type - n deny - y approve once - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the choice prompt 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
@@ -1487,15 +2017,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the choice prompt 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Question ──────────────────────────────────────────────────────────────────┐
  │ digest · open · 9m ago                                                     │
  │                                                                            │
@@ -1515,15 +2056,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the choice prompt 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Question ------------------------------------------------------------------+
  | digest - open - 9m ago                                                     |
  |                                                                            |
@@ -1543,15 +2095,26 @@ bots - 4 bots - index 12s ago
  +----------------------------------------------------------------------------+
 
 
-^v move - 1-9 pick - t type - n deny - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v move - 1-9 pick - t type - n deny - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the typed line 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1571,16 +2134,27 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 cursor 17,12
 
 === answer: the typed line 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1600,16 +2174,27 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 cursor 17,12
 
 === answer: the typed line 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -1629,16 +2214,27 @@ bots - 4 bots - index 12s ago
  +----------------------------------------------------------------------------+
 
 
-type answer - Enter send - Bksp delete - Esc close
-<> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ type answer - Enter send - Bksp delete - Esc close
+ <> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 cursor 17,12
 
 === answer: a send in flight 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1658,10 +2254,21 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 3:1-78 fg=Reset bg=Reset mod=DIM
 style 4:1-78 fg=Reset bg=Reset mod=DIM
 style 5:1-78 fg=Reset bg=Reset mod=DIM
@@ -1681,9 +2288,9 @@ style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === answer: a send in flight 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1703,10 +2310,21 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 3:1-78 fg=Reset bg=Reset mod=DIM
 style 4:1-78 fg=Reset bg=Reset mod=DIM
 style 5:1-78 fg=Reset bg=Reset mod=DIM
@@ -1726,9 +2344,9 @@ style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === answer: a send in flight 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -1748,10 +2366,21 @@ bots - 4 bots - index 12s ago
  +----------------------------------------------------------------------------+
 
 
-Esc close
-PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 3:1-78 fg=Reset bg=Reset mod=DIM
 style 4:1-78 fg=Reset bg=Reset mod=DIM
 style 5:1-78 fg=Reset bg=Reset mod=DIM
@@ -1771,9 +2400,9 @@ style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-78 fg=Reset bg=Reset mod=DIM
 
 === answer: a refusal keeps the item 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1792,18 +2421,29 @@ bots · 4 bots · index 12s ago
  │ status   bots: answer-not-approver                                         │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
-style 21:0-79 fg=Red bg=Reset mod=NONE
+style 21:1-1 fg=Red bg=Reset mod=NONE
 
 === answer: a refusal keeps the item 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1822,16 +2462,27 @@ bots · 4 bots · index 12s ago
  │ status   bots: answer-not-approver                                         │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots: answer-not-approver
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ✗ bots: answer-not-approver
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: a refusal keeps the item 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -1850,18 +2501,29 @@ bots - 4 bots - index 12s ago
  | status   bots: answer-not-approver                                         |
  +----------------------------------------------------------------------------+
 
-bots: answer-not-approver
-^v move - 1-9 pick - t type - n deny - y approve once - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ x bots: answer-not-approver
+ ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
-style 21:0-79 fg=Red bg=Reset mod=NONE
+style 21:1-1 fg=Red bg=Reset mod=NONE
 
 === answer: an expired item 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ archive · expired · 1h ago                                                 │
  │                                                                            │
@@ -1881,15 +2543,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: an expired item 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ archive · expired · 1h ago                                                 │
  │                                                                            │
@@ -1909,15 +2582,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Esc close
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: an expired item 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | archive - expired - 1h ago                                                 |
  |                                                                            |
@@ -1937,15 +2621,26 @@ bots - 4 bots - index 12s ago
  +----------------------------------------------------------------------------+
 
 
-Esc close
-PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Esc close
+ PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1965,15 +2660,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -1993,15 +2699,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -2021,15 +2738,26 @@ bots - 4 bots - index 12s ago
  +----------------------------------------------------------------------------+
 
 
-^v move - 1-9 pick - t type - n deny - y approve once - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant confirm 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -2049,15 +2777,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Enter confirm · Esc back
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Enter confirm · Esc back
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant confirm 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · 2m ago                                                      │
  │                                                                            │
@@ -2077,15 +2816,26 @@ bots · 4 bots · index 12s ago
  └────────────────────────────────────────────────────────────────────────────┘
 
 
-Enter confirm · Esc back
-PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Enter confirm · Esc back
+ PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the standing grant confirm 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - 2m ago                                                      |
  |                                                                            |
@@ -2105,15 +2855,26 @@ bots - 4 bots - index 12s ago
  +----------------------------------------------------------------------------+
 
 
-Enter confirm - Esc back
-PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ Enter confirm - Esc back
+ PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the command to re-run 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   0 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · in 20781d                                                   │
  │                                                                            │
@@ -2132,18 +2893,29 @@ bots · 0 bots · index never
  │ status   bots-ui: answer timed out after 1s, it may have landed            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots-ui: answer timed out after 1s, it may have landed
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ✗ bots-ui: answer timed out after 1s, it may have landed
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
-style 21:0-79 fg=Red bg=Reset mod=NONE
+style 21:1-1 fg=Red bg=Reset mod=NONE
 
 === answer: the command to re-run 120x40 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                                                           0 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────────────────────────────────────────────
+
 
 
 
@@ -2178,36 +2950,58 @@ bots · 0 bots · index never
 
 
 
-bots-ui: answer timed out after 1s, it may have landed
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
+ ✗ bots-ui: answer timed out after 1s, it may have landed
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-119 fg=Reset bg=Reset mod=DIM
 style 26:12-107 fg=Red bg=Reset mod=NONE
-style 37:0-119 fg=Red bg=Reset mod=NONE
+style 37:1-1 fg=Red bg=Reset mod=NONE
 
 === answer: the command to re-run 80x12 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   0 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · in 20781d                                                   │
  │                                                                            │
+ │ Ship the release?                                                          │
+ │                                                                            │
  │ status   bots-ui: answer timed out after 1s, it may have landed            │
- └──────────────────────────────────────────────────────────────────────── ↓9 ┘
-
-bots-ui: answer timed out after 1s, it may have landed
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-76 fg=Red bg=Reset mod=NONE
-style 9:0-79 fg=Red bg=Reset mod=NONE
+ └──────────────────────────────────────────────────────────────────────── ↓7 ┘
+ ✗ bots-ui: answer timed out after 1s, it may have landed
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
+style 7:3-76 fg=Red bg=Reset mod=NONE
+style 9:1-1 fg=Red bg=Reset mod=NONE
 
 === answer: the command to re-run 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   0 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · in 20781d                                                   │
  │                                                                            │
@@ -2226,16 +3020,27 @@ bots · 0 bots · index never
  │ status   bots-ui: answer timed out after 1s, it may have landed            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots-ui: answer timed out after 1s, it may have landed
-↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
-Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ✗ bots-ui: answer timed out after 1s, it may have landed
+ ↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close
+ Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
 
 === answer: the command to re-run 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   0 bots
+--------------------=============-----------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - in 20781d                                                   |
  |                                                                            |
@@ -2254,18 +3059,29 @@ bots - 0 bots - index never
  | status   bots-ui: answer timed out after 1s, it may have landed            |
  +----------------------------------------------------------------------------+
 
-bots-ui: answer timed out after 1s, it may have landed
-^v move - 1-9 pick - t type - n deny - y approve once - Esc close
-Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ x bots-ui: answer timed out after 1s, it may have landed
+ ^v move - 1-9 pick - t type - n deny - y approve once - Esc close
+ Enter pick - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
 style 18:3-76 fg=Red bg=Reset mod=NONE
-style 21:0-79 fg=Red bg=Reset mod=NONE
+style 21:1-1 fg=Red bg=Reset mod=NONE
 
 === answer: the typed line under a re-run 80x24 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   0 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · in 20781d                                                   │
  │                                                                            │
@@ -2284,38 +3100,59 @@ bots · 0 bots · index never
  │ status   typing · single-key shortcuts paused                              │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots-ui: answer timed out after 1s, it may have landed
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 21:0-79 fg=Red bg=Reset mod=NONE
+ ✗ bots-ui: answer timed out after 1s, it may have landed
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
+style 21:1-1 fg=Red bg=Reset mod=NONE
 cursor 18,16
 
 === answer: the typed line under a re-run 60x14 color
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────
- ┌ Approval ────────────────────────────────────────── ↑9 ┐
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat
+────────────────────━━━━━━━━━━━━━───────────────────────────
+ ┌ Approval ────────────────────────────────────────── ↑7 ┐
+ │                                                        │
+ │ Re-run: bots answer --scope once --repo                │
  │ /Users/ada/code/the-long-checkout-path-x --            │
  │ 20261124T090000Z-0badf00d approve                      │
  │                                                        │
  │ answer   > hold                                        │
  │ status   typing · single-key shortcuts paused          │
  └────────────────────────────────────────────────────────┘
-
-bots-ui: answer timed out after 1s, it may have landed
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-59 fg=Reset bg=Reset mod=DIM
-style 11:0-59 fg=Red bg=Reset mod=NONE
-cursor 18,7
+ ✗ bots-ui: answer timed out after 1s, it may have landed
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-59 fg=Reset bg=Reset mod=DIM
+style 11:1-1 fg=Red bg=Reset mod=NONE
+cursor 18,8
 
 === answer: the typed line under a re-run 80x24 mono
-bots · 0 bots · index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   0 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
+
  ┌ Approval ──────────────────────────────────────────────────────────────────┐
  │ hello · open · in 20781d                                                   │
  │                                                                            │
@@ -2334,17 +3171,28 @@ bots · 0 bots · index never
  │ status   typing · single-key shortcuts paused                              │
  └────────────────────────────────────────────────────────────────────────────┘
 
-bots-ui: answer timed out after 1s, it may have landed
-type answer · Enter send · Bksp delete · Esc close
-←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ✗ bots-ui: answer timed out after 1s, it may have landed
+ type answer · Enter send · Bksp delete · Esc close
+ ←→ Home End move · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
 cursor 18,16
 
 === answer: the typed line under a re-run 80x24 ascii
-bots - 0 bots - index never
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   0 bots
+--------------------=============-----------------------------------------------
+
  + Approval ------------------------------------------------------------------+
  | hello - open - in 20781d                                                   |
  |                                                                            |
@@ -2363,18 +3211,28 @@ bots - 0 bots - index never
  | status   typing - single-key shortcuts paused                              |
  +----------------------------------------------------------------------------+
 
-bots-ui: answer timed out after 1s, it may have landed
-type answer - Enter send - Bksp delete - Esc close
-<> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 21:0-79 fg=Red bg=Reset mod=NONE
+ x bots-ui: answer timed out after 1s, it may have landed
+ type answer - Enter send - Bksp delete - Esc close
+ <> Home End move - PgUp/PgDn page - Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
+style 21:1-1 fg=Red bg=Reset mod=NONE
 cursor 18,16
 
 === palette: the filtered menu 80x24 color
-bots · 0 bots · index never
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 3 ┐
  │ /r                                                                         │
  │                                                                            │
@@ -2391,19 +3249,30 @@ bots · 0 bots · index never
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-31 fg=Reset bg=Reset mod=REVERSED
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 120x40 color
-bots · 0 bots · index never
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────────────────────────────────────────────
           ┌ Commands ──────────────────────────────────────────────────────────────────────────────── 1 of 3 ┐
           │ /r                                                                                               │
           │                                                                                                  │
@@ -2436,14 +3305,26 @@ bots · 0 bots · index never
           │                                                                                                  │
           │                                                                                                  │
           │                                                                                                  │
+          │                                                                                                  │
+          │                                                                                                  │
           └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
-style 6:12-40 fg=Reset bg=Reset mod=REVERSED
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-119 fg=Reset bg=Reset mod=DIM
+style 5:12-40 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 30x7 color
 Too small · Ctrl+D exit
@@ -2474,9 +3355,8 @@ Too small · Ctrl+D exit
 
 
 === palette: the filtered menu 80x24 ascii
-bots - 0 bots - index never
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+------------------------------============--------------------------------------
  + Commands ---------------------------------------------------------- 1 of 3 +
  | /r                                                                         |
  |                                                                            |
@@ -2493,19 +3373,30 @@ bots - 0 bots - index never
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-^v select - type to filter - Bksp delete - Enter select - Esc close
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-31 fg=Reset bg=Reset mod=REVERSED
+ ^v select - type to filter - Bksp delete - Enter select - Esc close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 120x40 ascii
-bots - 0 bots - index never
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-------------------------------------------------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                                                               0 bots
+------------------------------============------------------------------------------------------------------------------
           + Commands -------------------------------------------------------------------------------- 1 of 3 +
           | /r                                                                                               |
           |                                                                                                  |
@@ -2538,14 +3429,26 @@ bots - 0 bots - index never
           |                                                                                                  |
           |                                                                                                  |
           |                                                                                                  |
+          |                                                                                                  |
+          |                                                                                                  |
           +--------------------------------------------------------------------------------------------------+
 
-
-^v select - type to filter - Bksp delete - Enter select - Esc close
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-119 fg=Reset bg=Reset mod=DIM
-style 6:12-40 fg=Reset bg=Reset mod=REVERSED
+ ^v select - type to filter - Bksp delete - Enter select - Esc close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:113-118 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-119 fg=Reset bg=Reset mod=DIM
+style 5:12-40 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the filtered menu 30x7 ascii
 Too small - Ctrl+D exit
@@ -2576,9 +3479,8 @@ Too small - Ctrl+D exit
 
 
 === palette: the filtered menu 80x24 mono
-bots · 0 bots · index never
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       0 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 3 ┐
  │ /r                                                                         │
  │                                                                            │
@@ -2595,19 +3497,30 @@ bots · 0 bots · index never
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-31 fg=Reset bg=Reset mod=REVERSED
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === help: the keys on chat 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+───────────────────────────────────────────━━━━━━━━─────────────────────────────
  ┌ Keys · Chat tab ───────────────────────────────────────────────────────────┐
  │   Alt+1..4 tabs           [ ] cycle               ↑↓ scroll                │
  │   PgUp/PgDn page          Enter type              / commands               │
@@ -2624,18 +3537,29 @@ bots · 4 bots · index 12s ago
  │ Command menu                                                               │
  │   ↑↓ select               type to filter          Bksp delete              │
  │   Enter select            Esc close               Enter confirm            │
- └──────────────────────────────────────────────────────────────────────── ↓1 ┘
+ │   Esc back                Ctrl+C close            y run                    │
+ │                                                                            │
+ └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ scroll · PgUp/PgDn page · Esc/? close
-Ctrl+C close · Ctrl+D exit
-style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ scroll · PgUp/PgDn page · Esc/? close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=BOLD
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-42 fg=Reset bg=Reset mod=DIM
+style 1:43-50 fg=Reset bg=Reset mod=BOLD
+style 1:51-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+───────────────────────────────────────────━━━━━━━━─────────────────────────────
  ┌ Keys · Chat tab ───────────────────────────────────────────────────────────┐
  │   Alt+1..4 tabs           [ ] cycle               ↑↓ scroll                │
  │   PgUp/PgDn page          Enter type              / commands               │
@@ -2652,18 +3576,29 @@ bots · 4 bots · index 12s ago
  │ Command menu                                                               │
  │   ↑↓ select               type to filter          Bksp delete              │
  │   Enter select            Esc close               Enter confirm            │
- └──────────────────────────────────────────────────────────────────────── ↓1 ┘
+ │   Esc back                Ctrl+C close            y run                    │
+ │                                                                            │
+ └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ scroll · PgUp/PgDn page · Esc/? close
-Ctrl+C close · Ctrl+D exit
-style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ scroll · PgUp/PgDn page · Esc/? close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=BOLD
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-42 fg=Reset bg=Reset mod=DIM
+style 1:43-50 fg=Reset bg=Reset mod=BOLD
+style 1:51-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity   2 Inbox   3 Routines  [4 Chat]
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+-------------------------------------------========-----------------------------
  + Keys - Chat tab -----------------------------------------------------------+
  |   Alt+1..4 tabs           [ ] cycle               ^v scroll                |
  |   PgUp/PgDn page          Enter type              / commands               |
@@ -2680,18 +3615,29 @@ bots - 4 bots - index 12s ago
  | Command menu                                                               |
  |   ^v select               type to filter          Bksp delete              |
  |   Enter select            Esc close               Enter confirm            |
- +------------------------------------------------------------------------ v1 +
+ |   Esc back                Ctrl+C close            y run                    |
+ |                                                                            |
+ +----------------------------------------------------------------------------+
 
-
-^v scroll - PgUp/PgDn page - Esc/? close
-Ctrl+C close - Ctrl+D exit
-style 1:37-44 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v scroll - PgUp/PgDn page - Esc/? close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=BOLD
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-42 fg=Reset bg=Reset mod=DIM
+style 1:43-50 fg=Reset bg=Reset mod=BOLD
+style 1:51-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 color
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
  ┌ Keys · Activity tab ───────────────────────────────────────────────────────┐
  │   Alt+1..4 tabs           [ ] cycle               ↑↓ jk select             │
  │   PgUp/PgDn page          / commands              ? help                   │
@@ -2708,18 +3654,29 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ scroll · PgUp/PgDn page · Esc/? close
-Ctrl+C close · Ctrl+D exit
-style 1:1-12 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ scroll · PgUp/PgDn page · Esc/? close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-6 fg=Reset bg=Reset mod=DIM
+style 1:7-18 fg=Reset bg=Reset mod=BOLD
+style 1:19-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 mono
-bots · 4 bots · index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
  ┌ Keys · Activity tab ───────────────────────────────────────────────────────┐
  │   Alt+1..4 tabs           [ ] cycle               ↑↓ jk select             │
  │   PgUp/PgDn page          / commands              ? help                   │
@@ -2736,18 +3693,29 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ scroll · PgUp/PgDn page · Esc/? close
-Ctrl+C close · Ctrl+D exit
-style 1:1-12 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ scroll · PgUp/PgDn page · Esc/? close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-6 fg=Reset bg=Reset mod=DIM
+style 1:7-18 fg=Reset bg=Reset mod=BOLD
+style 1:19-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 ascii
-bots - 4 bots - index 12s ago
- [1 Activity]  2 Inbox   3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+-------============-------------------------------------------------------------
  + Keys - Activity tab -------------------------------------------------------+
  |   Alt+1..4 tabs           [ ] cycle               ^v jk select             |
  |   PgUp/PgDn page          / commands              ? help                   |
@@ -2764,34 +3732,56 @@ bots - 4 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-^v scroll - PgUp/PgDn page - Esc/? close
-Ctrl+C close - Ctrl+D exit
-style 1:1-12 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v scroll - PgUp/PgDn page - Esc/? close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-6 fg=Reset bg=Reset mod=DIM
+style 1:7-18 fg=Reset bg=Reset mod=BOLD
+style 1:19-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on a short inbox 80x12 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Keys · Inbox tab ──────────────────────────────────────────────────────────┐
  │   Alt+1..4 tabs           [ ] cycle               ↑↓ jk select             │
  │   PgUp/PgDn page          Enter open              / commands               │
  │   ? help                  Ctrl+C exit             Ctrl+D exit              │
- └─────────────────────────────────────────────────────────────────────── ↓12 ┘
+ │   Ctrl+P commands         r refresh               Ctrl+L redraw            │
+ │   Ctrl+Z suspend                                                           │
+ └─────────────────────────────────────────────────────────────────────── ↓10 ┘
 
-
-↑↓ scroll · PgUp/PgDn page · Esc/? close
-Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ scroll · PgUp/PgDn page · Esc/? close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on a short inbox 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ┌ Keys · Inbox tab ──────────────────────────────────────────────────────────┐
  │   Alt+1..4 tabs           [ ] cycle               ↑↓ jk select             │
  │   PgUp/PgDn page          Enter open              / commands               │
@@ -2808,18 +3798,29 @@ bots · 4 bots · index 12s ago
  │   ↑↓ select               type to filter          Bksp delete              │
  │   Enter select            Esc close               Enter confirm            │
  │   Esc back                Ctrl+C close            y run                    │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ scroll · PgUp/PgDn page · Esc/? close
-Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ scroll · PgUp/PgDn page · Esc/? close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on a short inbox 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+--------------------=========---------------------------------------------------
  + Keys - Inbox tab ----------------------------------------------------------+
  |   Alt+1..4 tabs           [ ] cycle               ^v jk select             |
  |   PgUp/PgDn page          Enter open              / commands               |
@@ -2836,18 +3837,29 @@ bots - 4 bots - index 12s ago
  |   ^v select               type to filter          Bksp delete              |
  |   Enter select            Esc close               Enter confirm            |
  |   Esc back                Ctrl+C close            y run                    |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-^v scroll - PgUp/PgDn page - Esc/? close
-Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v scroll - PgUp/PgDn page - Esc/? close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=DIM
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-28 fg=Reset bg=Reset mod=BOLD
+style 1:29-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 color
-bots · 5 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
@@ -2864,19 +3876,30 @@ bots · 5 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-31 fg=Reset bg=Reset mod=REVERSED
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the routines menu 80x24 mono
-bots · 5 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
@@ -2893,19 +3916,30 @@ bots · 5 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-31 fg=Reset bg=Reset mod=REVERSED
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the routines menu 80x24 ascii
-bots - 5 bots - index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
+------------------------------============--------------------------------------
  + Commands ---------------------------------------------------------- 1 of 7 +
  | /                                                                          |
  |                                                                            |
@@ -2922,19 +3956,30 @@ bots - 5 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-^v select - type to filter - Bksp delete - Enter select - Esc close
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-31 fg=Reset bg=Reset mod=REVERSED
+ ^v select - type to filter - Bksp delete - Enter select - Esc close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-31 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a filter that matches nothing 80x24 color
-bots · 5 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ─────────────────────────────────────────────────────── 0 matches ┐
  │ /zzz                                                                       │
  │                                                                            │
@@ -2951,18 +3996,29 @@ bots · 5 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
 
 === palette: a filter that matches nothing 80x24 mono
-bots · 5 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ─────────────────────────────────────────────────────── 0 matches ┐
  │ /zzz                                                                       │
  │                                                                            │
@@ -2979,18 +4035,29 @@ bots · 5 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
 
 === palette: a filter that matches nothing 80x24 ascii
-bots - 5 bots - index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
+------------------------------============--------------------------------------
  + Commands ------------------------------------------------------- 0 matches +
  | /zzz                                                                       |
  |                                                                            |
@@ -3007,18 +4074,29 @@ bots - 5 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-^v select - type to filter - Bksp delete - Enter select - Esc close
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
+ ^v select - type to filter - Bksp delete - Enter select - Esc close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the body draws blank beside it 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
@@ -3035,19 +4113,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-30 fg=Reset bg=Reset mod=REVERSED
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
+style 5:3-30 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the body draws blank beside it 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
+────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 7 ┐
  │ /                                                                          │
  │                                                                            │
@@ -3064,19 +4153,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-↑↓ select · type to filter · Bksp delete · Enter select · Esc close
-Ctrl+C close · Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-30 fg=Reset bg=Reset mod=REVERSED
+ ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
+style 5:3-30 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the body draws blank beside it 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity  [2 Inbox]  3 Routines   4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
+--------------------=============-----------------------------------------------
  + Commands ---------------------------------------------------------- 1 of 7 +
  | /                                                                          |
  |                                                                            |
@@ -3093,19 +4193,30 @@ bots - 4 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-^v select - type to filter - Bksp delete - Enter select - Esc close
-Ctrl+C close - Ctrl+D exit
-style 1:14-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-30 fg=Reset bg=Reset mod=REVERSED
+ ^v select - type to filter - Bksp delete - Enter select - Esc close
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-19 fg=Reset bg=Reset mod=DIM
+style 1:20-32 fg=Reset bg=Reset mod=BOLD
+style 1:33-79 fg=Reset bg=Reset mod=DIM
+style 5:3-30 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the confirm line waits 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
@@ -3122,19 +4233,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-Enter confirm · Esc back
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-33 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm · Esc back
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the confirm line waits 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
@@ -3151,19 +4273,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-Enter confirm · Esc back
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-33 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm · Esc back
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: the confirm line waits 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+------------------------------============--------------------------------------
  + Commands ---------------------------------------------------------- 1 of 1 +
  | /pause                                                                     |
  |                                                                            |
@@ -3180,31 +4313,48 @@ bots - 4 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-Enter confirm - Esc back
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-33 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm - Esc back
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a short panel gives the confirm line the view 24x8 color
-bots · 4 bots · index 12
-  2 Inbox  [3 Routines]
-────────────────────────
+ 1  2  3 Routines  4
+──────━━━━━━━━━━━━──────
 Send bots pause --
 digest? Nothing is sent
 before Enter or y.
-Enter confirm · Esc back
-Ctrl+D exit
-style 1:11-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=Reset bg=Reset mod=DIM
+
+
+ Ctrl+D exit
+style 0:1-1 fg=Reset bg=Reset mod=DIM
+style 0:4-4 fg=Reset bg=Reset mod=DIM
+style 0:7-7 fg=Reset bg=Reset mod=DIM
+style 0:9-16 fg=Reset bg=Reset mod=BOLD
+style 0:19-19 fg=Reset bg=Reset mod=DIM
+style 1:0-5 fg=Reset bg=Reset mod=DIM
+style 1:6-17 fg=Reset bg=Reset mod=BOLD
+style 1:18-23 fg=Reset bg=Reset mod=DIM
 
 === palette: a short panel gives the confirm line the view 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
@@ -3221,19 +4371,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-Enter confirm · Esc back
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-33 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm · Esc back
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a short panel gives the confirm line the view 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+------------------------------============--------------------------------------
  + Commands ---------------------------------------------------------- 1 of 1 +
  | /pause                                                                     |
  |                                                                            |
@@ -3250,19 +4411,30 @@ bots - 4 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-Enter confirm - Esc back
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-33 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm - Esc back
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-33 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a long bot id wraps in the confirm line 80x24 color
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
@@ -3279,19 +4451,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-Enter confirm · Esc back
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-76 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm · Esc back
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a long bot id wraps in the confirm line 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
@@ -3308,19 +4491,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-Enter confirm · Esc back
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-76 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm · Esc back
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a long bot id wraps in the confirm line 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+------------------------------============--------------------------------------
  + Commands ---------------------------------------------------------- 1 of 1 +
  | /pause                                                                     |
  |                                                                            |
@@ -3337,31 +4531,48 @@ bots - 4 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-Enter confirm - Esc back
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-76 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm - Esc back
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a confirm line the view cannot hold 24x8 color
-bots · 4 bots · index 12
-  2 Inbox  [3 Routines]
-────────────────────────
+ 1  2  3 Routines  4
+──────━━━━━━━━━━━━──────
 Send bots pause --
 aaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaa
-Enter confirm · Esc back
-Ctrl+D exit
-style 1:11-22 fg=Reset bg=Reset mod=REVERSED
-style 2:0-23 fg=Reset bg=Reset mod=DIM
+aaaaaaaaaaaa? Nothing
+is sent before Enter or
+ Ctrl+D exit
+style 0:1-1 fg=Reset bg=Reset mod=DIM
+style 0:4-4 fg=Reset bg=Reset mod=DIM
+style 0:7-7 fg=Reset bg=Reset mod=DIM
+style 0:9-16 fg=Reset bg=Reset mod=BOLD
+style 0:19-19 fg=Reset bg=Reset mod=DIM
+style 1:0-5 fg=Reset bg=Reset mod=DIM
+style 1:6-17 fg=Reset bg=Reset mod=BOLD
+style 1:18-23 fg=Reset bg=Reset mod=DIM
 
 === palette: a confirm line the view cannot hold 80x24 mono
-bots · 4 bots · index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
-────────────────────────────────────────────────────────────────────────────────
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
  ┌ Commands ────────────────────────────────────────────────────────── 1 of 1 ┐
  │ /pause                                                                     │
  │                                                                            │
@@ -3378,19 +4589,30 @@ bots · 4 bots · index 12s ago
  │                                                                            │
  │                                                                            │
  │                                                                            │
+ │                                                                            │
+ │                                                                            │
  └────────────────────────────────────────────────────────────────────────────┘
 
-
-Enter confirm · Esc back
-Ctrl+C close · Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-76 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm · Esc back
+ Ctrl+C close · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-76 fg=Reset bg=Reset mod=REVERSED
 
 === palette: a confirm line the view cannot hold 80x24 ascii
-bots - 4 bots - index 12s ago
-  1 Activity   2 Inbox  [3 Routines]  4 Chat
---------------------------------------------------------------------------------
+ bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
+------------------------------============--------------------------------------
  + Commands ---------------------------------------------------------- 1 of 1 +
  | /pause                                                                     |
  |                                                                            |
@@ -3407,12 +4629,24 @@ bots - 4 bots - index 12s ago
  |                                                                            |
  |                                                                            |
  |                                                                            |
+ |                                                                            |
+ |                                                                            |
  +----------------------------------------------------------------------------+
 
-
-Enter confirm - Esc back
-Ctrl+C close - Ctrl+D exit
-style 1:24-35 fg=Reset bg=Reset mod=REVERSED
-style 2:0-79 fg=Reset bg=Reset mod=DIM
-style 6:3-76 fg=Reset bg=Reset mod=REVERSED
+ Enter confirm - Esc back
+ Ctrl+C close - Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:31-31 fg=Reset bg=Reset mod=DIM
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:44-44 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=DIM
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-29 fg=Reset bg=Reset mod=DIM
+style 1:30-41 fg=Reset bg=Reset mod=BOLD
+style 1:42-79 fg=Reset bg=Reset mod=DIM
+style 5:3-76 fg=Reset bg=Reset mod=REVERSED
 

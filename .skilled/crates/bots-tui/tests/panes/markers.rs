@@ -61,10 +61,10 @@ fn panes_draw_the_ascii_markers() {
     );
     let marks = ["*", "+", "x", "!", "-", "o", "r", "?"];
     for (i, mark) in marks.iter().enumerate() {
-        let row = 6 + 2 * i;
+        let row = 5 + 2 * i;
         assert_eq!(cell(&drawn[row], 2), *mark, "row {row}");
     }
-    assert!(drawn[6].starts_with("> "), "{}", drawn[6]);
+    assert!(drawn[5].starts_with("> "), "{}", drawn[5]);
 }
 
 /// The scheduled, recurring and unknown states keep their own glyph and an empty state reads missing.
@@ -76,9 +76,9 @@ fn scheduled_recurring_and_unknown_carry_their_own_glyph() {
     let (drawn, _) = draw_body(&state, 80, 24, Options::default());
     let marks = ["\u{25cc}", "\u{21bb}", "?", "?"];
     for (i, mark) in marks.iter().enumerate() {
-        let row = 6 + 2 * i;
+        let row = 5 + 2 * i;
         assert_eq!(cell(&drawn[row], 2), *mark, "row {row}");
     }
-    assert!(drawn[10].contains("some-new-state"), "{}", drawn[10]);
-    assert!(drawn[12].contains("missing"), "{}", drawn[12]);
+    assert!(drawn[9].contains("some-new-state"), "{}", drawn[9]);
+    assert!(drawn[11].contains("missing"), "{}", drawn[11]);
 }

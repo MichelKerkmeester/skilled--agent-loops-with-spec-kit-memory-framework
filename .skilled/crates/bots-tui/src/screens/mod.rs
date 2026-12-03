@@ -25,9 +25,7 @@ use ratatui::widgets::Clear;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::components::{
-    banner, footer_keys, header, overlay_panel, rule, status_line, tab_bar, too_small,
-};
+use crate::components::{footer_keys, header, overlay_panel, rule, status_line, too_small};
 use crate::layout::frame::bands;
 use crate::state::{Size, State};
 use crate::style::ascii::ascii_symbol;
@@ -61,18 +59,17 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     }
 }
 
-/// Draws the seven bands, the overlay, the palette and the help panel.
+/// Draws the five bands, the overlay, the palette and the help panel.
 fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     let b = bands(area);
     let look = theme.look();
-    header::draw_header(frame, b.header, state, &look);
-    tab_bar::draw_tabs(frame, b.tabs, state, &look);
-    rule::draw(frame, b.rule, &look);
-    status_line::draw_status(frame, b.status, state, &look);
+    // A bar too narrow to hold its own warning hands the flag back, and the status row draws it.
+    let overflow = header::draw_top_bar(frame, b.top, state, &look);
+    rule::draw(frame, b.rule, state, &look);
+    status_line::draw_status_row(frame, b.status, state, &look, overflow.as_deref());
     footer_keys::draw(frame, b.footer, state, &look);
     // The pane draws before the palette, so an open palette covers the body.
     body::draw(frame, b.body, state, theme);
-    banner::draw(frame, b.banner, state, &look);
     // The overlay draws after the pane, so it covers the body.
     overlay_panel::draw(frame, b.body, state, &look);
     if state.palette.is_some() {
@@ -189,17 +186,23 @@ mod tests {
         }
     }
 
-    /// The rule fills its band in the glyph the theme names.
+    /// The rule fills its band in the glyph the theme names, heavy under the tab it shows.
     #[test]
     fn rule_spans_the_width() {
         let state = sized(80, 24);
-        assert_eq!(rows(&state, 80, 24)[2], "\u{2500}".repeat(80));
+        let light = "\u{2500}".repeat(7);
+        let heavy = "\u{2501}".repeat(12);
+        let rest = "\u{2500}".repeat(61);
+        assert_eq!(rows(&state, 80, 24)[1], format!("{light}{heavy}{rest}"));
         let ascii = Options {
             mono: false,
             ascii: true,
             ..Options::default()
         };
-        assert_eq!(rows_with(&state, &ascii, 80, 24)[2], "-".repeat(80));
+        assert_eq!(
+            rows_with(&state, &ascii, 80, 24)[1],
+            format!("{}{}{}", "-".repeat(7), "=".repeat(12), "-".repeat(61))
+        );
     }
 
     /// The panel lands on the rows the frame position names, with the selection marked.
@@ -218,20 +221,20 @@ mod tests {
             ..Palette::default()
         });
         let drawn = rows(&state, 80, 24);
-        assert!(drawn[3].contains("\u{250c} Commands "), "{}", drawn[3]);
-        assert!(drawn[3].contains(" 1 of 3 \u{2510}"), "{}", drawn[3]);
-        assert!(drawn[4].contains("\u{2502} /r"), "{}", drawn[4]);
+        assert!(drawn[2].contains("\u{250c} Commands "), "{}", drawn[2]);
+        assert!(drawn[2].contains(" 1 of 3 \u{2510}"), "{}", drawn[2]);
+        assert!(drawn[3].contains("\u{2502} /r"), "{}", drawn[3]);
         assert!(
-            drawn[6].contains("\u{2502} \u{276f} run      bots run -- digest"),
+            drawn[5].contains("\u{2502} \u{276f} run      bots run -- digest"),
+            "{}",
+            drawn[5]
+        );
+        assert!(
+            drawn[6].contains("\u{2502}   resume   bots resume -- digest"),
             "{}",
             drawn[6]
         );
-        assert!(
-            drawn[7].contains("\u{2502}   resume   bots resume -- digest"),
-            "{}",
-            drawn[7]
-        );
-        assert!(drawn[19].contains("\u{2514}"), "{}", drawn[19]);
-        assert!(!drawn[2].contains('\u{250c}'), "{}", drawn[2]);
+        assert!(drawn[20].contains("\u{2514}"), "{}", drawn[20]);
+        assert!(!drawn[1].contains('\u{250c}'), "{}", drawn[1]);
     }
 }

@@ -58,7 +58,7 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 122 states.
+/// number of gallery entries it holds. The counts add up to the library's 124 states.
 const STATES: [(&str, usize); 29] = [
     ("activity_row", 9),
     ("banner", 2),
@@ -81,7 +81,7 @@ const STATES: [(&str, usize); 29] = [
     ("pane_title", 3),
     ("picker_row", 4),
     ("routine_row", 2),
-    ("rule", 1),
+    ("rule", 3),
     ("scroll_marker", 4),
     ("status_line", 7),
     ("status_mark", 8),
@@ -294,13 +294,14 @@ fn every_ink() -> [Line<Colour, Inks>; 13] {
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 35] {
+fn every_role() -> [Line<Role, Roles>; 36] {
     let Roles {
         app_title,
         flag_failed,
         flag_stale,
         tab,
         tab_active,
+        tab_underline,
         rule,
         pane_title,
         divider,
@@ -332,12 +333,15 @@ fn every_role() -> [Line<Role, Roles>; 35] {
         panel_sending,
         panel_refused,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 35] = [
+    let lines: [Line<Role, Roles>; 36] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
         ("tab", tab, |roles| &mut roles.tab),
         ("tab_active", tab_active, |roles| &mut roles.tab_active),
+        ("tab_underline", tab_underline, |roles| {
+            &mut roles.tab_underline
+        }),
         ("rule", rule, |roles| &mut roles.rule),
         ("pane_title", pane_title, |roles| &mut roles.pane_title),
         ("divider", divider, |roles| &mut roles.divider),
@@ -400,7 +404,7 @@ fn every_role() -> [Line<Role, Roles>; 35] {
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 20] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 19] {
     let Glyphs {
         needs_you,
         working,
@@ -420,10 +424,9 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 20] {
         arrow_up,
         arrow_down,
         ellipsis,
-        tab_open,
-        tab_close,
+        tab_underline,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 20] = [
+    let lines: [Line<Glyph, Glyphs>; 19] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -446,8 +449,9 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 20] {
         ("arrow_up", arrow_up, |glyphs| &mut glyphs.arrow_up),
         ("arrow_down", arrow_down, |glyphs| &mut glyphs.arrow_down),
         ("ellipsis", ellipsis, |glyphs| &mut glyphs.ellipsis),
-        ("tab_open", tab_open, |glyphs| &mut glyphs.tab_open),
-        ("tab_close", tab_close, |glyphs| &mut glyphs.tab_close),
+        ("tab_underline", tab_underline, |glyphs| {
+            &mut glyphs.tab_underline
+        }),
     ];
     pick_reaches(&lines, SHEET.glyphs);
     lines

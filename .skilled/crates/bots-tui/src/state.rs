@@ -6123,7 +6123,8 @@ mod on_overlay_action {
     /// Enter sends only while the confirm line is in the view, and pages toward it otherwise.
     #[test]
     fn ui_30_enter_sends_only_while_the_confirm_line_is_shown() {
-        let mut state = grant_state(80, 14);
+        // A body of seven rows is shorter than the confirm line needs, so the panel pages to it.
+        let mut state = grant_state(80, 12);
 
         let effects = update(&mut state, Msg::Key(Key::Char('2')));
         assert!(effects.is_empty(), "{effects:?}");
@@ -6465,11 +6466,11 @@ mod on_chat_action {
         });
 
         let rows = chat_window_rows(&state);
-        assert_eq!(rows, 13);
+        assert_eq!(rows, 15);
         let window = chat_window(&state, chat_width(&state), rows);
-        assert_eq!(window[0], ChatLine::Earlier(2));
+        assert_eq!(window[0], ChatLine::Earlier(1));
         assert_eq!(window[1], ChatLine::Blank);
-        assert_eq!(window[2], ChatLine::Label(2));
+        assert_eq!(window[2], ChatLine::Label(1));
         assert_eq!(window[window.len() - 2], ChatLine::Blank);
         assert_eq!(window[window.len() - 1], ChatLine::Working);
         assert!(window.len() <= rows);

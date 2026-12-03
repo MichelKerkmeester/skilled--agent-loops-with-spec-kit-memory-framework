@@ -9,10 +9,10 @@ use bots_tui::state::{PaneState, Payload, Surface, Tab};
 use bots_tui::Options;
 
 /// The frame row the pane title draws on, the first row of the body band.
-const TITLE_ROW: usize = 3;
+const TITLE_ROW: usize = 2;
 
 /// The frame row the first list line draws on, two rows under the title.
-const FIRST_LINE: usize = 5;
+const FIRST_LINE: usize = 4;
 
 /// The three data panes, each with the verb its loading line names.
 const LOADING: [(&str, &str); 3] = [
