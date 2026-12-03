@@ -2473,7 +2473,6 @@ function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
     return rt.runner.EXIT_CODES.refused;
   }
   const id = identity.value.identity;
-  rt.stateRoot.ensureIdentityState(stateRoot, id);
   // The keychain program is looked up in the shell's environment, because the operator's PATH is
   // where the program lives and the job's PATH is the bare one launchd hands a fire.
   const storeOptions = { env: process.env };
@@ -2492,6 +2491,8 @@ function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
     }
     return 0;
   }
+  // The list is a read, so only set and forget make the state folders.
+  rt.stateRoot.ensureIdentityState(stateRoot, id);
   if (sub === 'set') {
     // The host is checked before the value is read, so a store that cannot exist costs no prompt.
     if (parsed.options.store === 'keychain' && rt.secrets.hostKeychainProgram(storeOptions) === null) {

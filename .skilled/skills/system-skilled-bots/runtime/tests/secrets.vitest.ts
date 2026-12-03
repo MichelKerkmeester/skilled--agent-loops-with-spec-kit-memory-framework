@@ -1271,6 +1271,18 @@ describe('secret verb', () => {
     },
     90_000,
   );
+
+  it(
+    'secret list on a fresh repository prints no secrets and makes no state folder',
+    () => {
+      const fixture = cliFixture();
+      const list = secretCli(fixture, ['list']);
+      expect(list.status).toBe(0);
+      expect(list.stdout).toBe('bots: no secrets stored\n');
+      expect(existsSync(fixture.state)).toBe(false);
+    },
+    90_000,
+  );
 });
 
 describe('secret index', () => {
