@@ -1,0 +1,1 @@
+Final ranking: consolidate verified scores, dependencies and grid results into a ranked shipping roadmap with waves, operator decisions and a falsifier for each recommendation
