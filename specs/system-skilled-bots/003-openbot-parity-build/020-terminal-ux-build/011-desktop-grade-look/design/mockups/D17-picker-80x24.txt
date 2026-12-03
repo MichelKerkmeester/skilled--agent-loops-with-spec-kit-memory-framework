@@ -1,0 +1,25 @@
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots 
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
+ choose a bot                                                                   
+                                                                                
+   archive                                                                      
+   digest                                                                       
+ ❯ hello                                                                        
+   nightly-report                                                               
+                                                                                
+   The bot you pick is the default bot of its own conversation.                 
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                   ● 2 need you · Alt+2 → inbox 
+ ↑↓ select · Enter choose · Esc close                                           
+ Ctrl+C close · Ctrl+D exit                                                     
+cursor 0 0 0

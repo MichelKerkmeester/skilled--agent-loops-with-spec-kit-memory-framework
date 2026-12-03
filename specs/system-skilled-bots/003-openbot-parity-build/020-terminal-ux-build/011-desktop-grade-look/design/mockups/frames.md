@@ -4,8 +4,8 @@ Each frame is a body of 009's built design with the surfaces of `../visual-spec.
 
 ### D01 activity-120x40
 
-Note: Activity at 120x40 on a dark terminal: the top bar on the chrome pair with the active tab cut back to the page, the selected row and its second line on the selection band, the detail column raised with its open ask on the selection pair and no border, and a state chip on each needs-you and failed glyph. Base: 009 frame M35.
-Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; selection 62,4,58,2; selection 0,5,62,2
+Note: Activity at 120x40 on a dark terminal: the top bar on the chrome pair with the active tab cut back to the page, the selected row and its second line on the selection band, the detail column raised with its open ask on the chrome pair one column in from each edge and no border, so the ask and the band never touch, and a state chip on each needs-you and failed glyph. Base: 009 frame M35.
+Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; chrome 63,4,56,2; selection 0,5,62,2
 
 ```frame id=D01 name=activity-120x40 cols=120 rows=40 caret=none page=dark surfaces=dark
  {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}                                                           {m|4 bots}
@@ -53,7 +53,7 @@ Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; selection 62,4,58,2; 
 ### D02 activity-120x40-light
 
 Note: The same frame on a light terminal that answered the background query: every surface takes its light pair. Base: 009 frame M35.
-Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; selection 62,4,58,2; selection 0,5,62,2
+Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; chrome 63,4,56,2; selection 0,5,62,2
 
 ```frame id=D02 name=activity-120x40-light cols=120 rows=40 caret=none page=light surfaces=light
  {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}                                                           {m|4 bots}
@@ -101,7 +101,7 @@ Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; selection 62,4,58,2; 
 ### D03 activity-120x40-no-reply
 
 Note: The same frame on a light terminal that did not answer inside the timeout: the dark pairs of the fallback, readable and loud, with every role on a fill drawn in the pair's own text colour. Base: 009 frame M35.
-Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; selection 62,4,58,2; selection 0,5,62,2
+Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; chrome 63,4,56,2; selection 0,5,62,2
 
 ```frame id=D03 name=activity-120x40-no-reply cols=120 rows=40 caret=none page=light surfaces=dark
  {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}                                                           {m|4 bots}
@@ -148,8 +148,8 @@ Fills: chrome 0,0,120,1; page 7,0,12,1; raised 62,2,58,35; selection 62,4,58,2; 
 
 ### D04 chat-80x24
 
-Note: Chat while typing at 80x24: the top bar on the chrome pair with the Chat tab cut out. The operator turn keeps its band and the composer keeps its two rules. Base: 009 frame M19.
-Fills: chrome 0,0,80,1; page 47,0,8,1
+Note: Chat while typing at 80x24: the top bar on the chrome pair with the Chat tab cut out, each exchange (an operator turn and the reply that answers it) a raised block with the blank row between blocks left on the page, and the composer a raised input editor from its top rule to its bottom rule, its `❯` and its hint kept. The operator turn keeps its own band inside the block. 009's M19 is the same frame without the blocks and the editor. Base: 009 frame M19.
+Fills: chrome 0,0,80,1; page 47,0,8,1; raised 0,6,80,5; raised 0,12,80,5; raised 0,18,80,3
 
 ```frame id=D04 name=chat-80x24 cols=80 rows=24 caret=3,19 page=dark surfaces=dark
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}                   {m|4 bots}
@@ -180,8 +180,8 @@ Fills: chrome 0,0,80,1; page 47,0,8,1
 
 ### D05 approval-140x40
 
-Note: Approval at 140x40: the docked panel raised under its accent rule, from its title to the row above the status row, with no border. The body behind it stands on the page. Base: 009 frame M06.
-Fills: chrome 0,0,140,1; page 20,0,13,1; raised 31,29,109,8
+Note: Approval at 140x40: the docked panel raised under its accent rule, from its title to the row above the status row, with no border. The body behind it stands on the page, the sidebar's shown bot keeps its selection band, and the inbox row draws no band because its selection mark is gone while the panel holds the keys. Base: 009 frame M06.
+Fills: chrome 0,0,140,1; page 20,0,13,1; selection 0,9,30,2; raised 31,29,109,8
 
 ```frame id=D05 name=approval-140x40 cols=140 rows=40 caret=none page=dark surfaces=dark
  {b|bots}   {m|1 Activity}   {m|2 }{b|Inbox (2)}   {m|3 Routines}   {m|4 Chat}
@@ -336,8 +336,8 @@ Fills: chrome 0,0,92,1; page 7,0,12,1; selection 0,4,92,2
 
 ### D09 phone-wide-chat-92x12
 
-Note: Phone landscape chat at 92x12: the top bar on the chrome pair. Nothing else changes, because the turn band already draws. Base: 009 frame M46.
-Fills: chrome 0,0,92,1; page 47,0,8,1
+Note: Phone landscape chat at 92x12: the top bar on the chrome pair, the newest exchange a raised block and the one bare composer row a raised input editor. Nothing costs a row or a column. 009's M46 is the same frame without the block and the editor. Base: 009 frame M46.
+Fills: chrome 0,0,92,1; page 47,0,8,1; raised 0,2,92,5; raised 0,8,92,1
 
 ```frame id=D09 name=phone-wide-chat-92x12 cols=92 rows=12 caret=none page=dark surfaces=dark
  {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}                               {m|4 bots}
@@ -493,4 +493,244 @@ Note: Activity at 140x40 at the 16-colour tier: every surface ink is the termina
  {d|1 working · read 0s ago}
  {d|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
  {d|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+```
+
+### D13 activity-140x40
+
+Note: Activity at 140x40, the operator's desktop window: the top bar on the chrome pair with the Activity tab cut out, the sidebar's shown bot and the list's selected row each on the selection band, the detail column raised beside the list with its open ask on the chrome pair one column in from each edge, and a chip on each needs-you and failed glyph of the list. Base: 009 frame M01.
+Fills: chrome 0,0,140,1; page 7,0,12,1; selection 0,10,30,2; selection 31,5,51,2; raised 82,2,58,35; chrome 83,4,56,2
+
+```frame id=D13 name=activity-140x40 cols=140 rows=40 caret=none page=dark surfaces=dark
+ {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
+{m|───────}{b|━━━━━━━━━━━━}{m|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
+                              {m|│}
+ {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
+     {m|Run ended 7d ago}         {m|│} {b|❯} {#000000/#ea580c|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+                              {m|│}     {m|Ship the release?}
+ {t| D } digest            {m|7d ago} {m|│}   {#000000/#ea580c|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
+                              {m|│}
+ {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
+     {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
+                              {m|│}   {m|◌} nightly-report                        {m|6d ago}
+                              {m|│}
+                              {m|│} {m|Done 1}
+                              {m|│}   {m|✓} hello                                 {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Stopped 1}
+                              {m|│}   {m|⊘} archive                               {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Failed 1}
+                              {m|│}   {#ffffff/#e40014|✗} nightly-report                        {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Recurring 2}
+                              {m|│}   {m|↻} digest                              {m|every 6h}
+                              {m|│}   {m|↻} nightly-report                   {m|daily 02:00}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+ {m|1 working · read 0s ago}
+ {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
+ {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+```
+
+### D14 activity-140x40-light
+
+Note: The same desktop frame on a light terminal that answered the background query: every surface takes its light pair. Base: 009 frame M01.
+Fills: chrome 0,0,140,1; page 7,0,12,1; selection 0,10,30,2; selection 31,5,51,2; raised 82,2,58,35; chrome 83,4,56,2
+
+```frame id=D14 name=activity-140x40-light cols=140 rows=40 caret=none page=light surfaces=light
+ {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
+{m|───────}{b|━━━━━━━━━━━━}{m|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
+                              {m|│}
+ {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
+     {m|Run ended 7d ago}         {m|│} {b|❯} {#000000/#ea580c|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+                              {m|│}     {m|Ship the release?}
+ {t| D } digest            {m|7d ago} {m|│}   {#000000/#ea580c|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
+                              {m|│}
+ {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
+     {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
+                              {m|│}   {m|◌} nightly-report                        {m|6d ago}
+                              {m|│}
+                              {m|│} {m|Done 1}
+                              {m|│}   {m|✓} hello                                 {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Stopped 1}
+                              {m|│}   {m|⊘} archive                               {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Failed 1}
+                              {m|│}   {#ffffff/#e40014|✗} nightly-report                        {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Recurring 2}
+                              {m|│}   {m|↻} digest                              {m|every 6h}
+                              {m|│}   {m|↻} nightly-report                   {m|daily 02:00}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+                              {m|│}
+ {m|1 working · read 0s ago}
+ {m|Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page}
+ {m|/ commands · ? help · Ctrl+C exit · Ctrl+D exit}
+```
+
+### D15 command-menu-140x40
+
+Note: Command menu at 140x40: the menu raised under its rule from the rule to the row above the status row, its selected entry on the selection band across the menu's width, the detail raised above it and the sidebar's shown bot on its band. The list's selection mark is gone while the menu holds the keys, so the list draws no band. Base: 009 frame M13.
+Fills: chrome 0,0,140,1; page 7,0,12,1; selection 0,10,30,2; raised 82,2,58,28; chrome 83,4,56,2; raised 31,30,109,7; selection 31,35,109,1
+
+```frame id=D15 name=command-menu-140x40 cols=140 rows=40 caret=36,33 page=dark surfaces=dark
+ {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
+{m|───────}{b|━━━━━━━━━━━━}{m|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
+                              {m|│}
+ {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
+     {m|Run ended 7d ago}         {m|│}   {#000000/#ea580c|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+                              {m|│}     {m|Ship the release?}
+ {t| D } digest            {m|7d ago} {m|│}   {#000000/#ea580c|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
+                              {m|│}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│} {m|Working 1}                                          {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│}   {w|◑} nightly-report                           {m|now}     {m|✓} Done{m| · 7d ago}
+                              {m|│}
+ {t| N } nightly-report       {m|now} {m|│} {m|Scheduled 2}
+     {w|◑}{m| Working}                {m|│}   {m|◌} digest                                {m|6d ago}
+                              {m|│}   {m|◌} nightly-report                        {m|6d ago}
+                              {m|│}
+                              {m|│} {m|Done 1}
+                              {m|│}   {m|✓} hello                                 {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Stopped 1}
+                              {m|│}   {m|⊘} archive                               {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Failed 1}
+                              {m|│}   {#ffffff/#e40014|✗} nightly-report                        {m|7d ago}
+                              {m|│}
+                              {m|│} {m|Recurring 2}
+                              {m|│}   {m|↻} digest                              {m|every 6h}
+                              {m|│}   {m|↻} nightly-report                   {m|daily 02:00}
+                              {m|│}
+                              {m|│} {b|───────────────────────────────────────────────────────────────────────────────────────────────────────────}
+                              {m|│} {b|Commands}                                                                                             {m|1 of 1}
+                              {m|│}
+                              {m|│} /run
+                              {m|│}
+                              {m|│} {b|❯ run}{m|      bots run -- hello}
+                              {m|│}
+ {m|1 working · read 0s ago}
+ {m|type to filter · ↑↓ select · Bksp delete · Enter select · Esc close}
+ {m|Ctrl+C close · Ctrl+D exit}
+```
+
+### D16 help-panel-140x40
+
+Note: Help panel at 140x40: the panel raised under its rule, every key column on the raised pair, the detail raised above it and the sidebar's shown bot on its band. The help panel selects nothing, so it draws no band of its own. Base: 009 frame M17.
+Fills: chrome 0,0,140,1; page 7,0,12,1; selection 0,10,30,2; raised 82,2,58,22; chrome 83,4,56,2; raised 31,24,109,13
+
+```frame id=D16 name=help-panel-140x40 cols=140 rows=40 caret=none page=dark surfaces=dark
+ {b|bots}   {m|1 }{b|Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 Chat}
+{m|───────}{b|━━━━━━━━━━━━}{m|───────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────}
+ {m|Bots 4}                       {m|│} {m|2 need you · 1 working · 1 failed}                  {t| H } {b|hello}  {q|● }{m|1 needs you}
+                              {m|│}
+ {t| A } archive                  {m|│} {m|Needs you 2}                                        Ship the release?
+     {m|Run ended 7d ago}         {m|│}   {#000000/#ea580c|●} {b|hello}                                 {m|7d ago}   {m|Wants your approval · Alt+2 → inbox}
+                              {m|│}     {m|Ship the release?}
+ {t| D } digest            {m|7d ago} {m|│}   {#000000/#ea580c|●} digest                                {m|7d ago}   {m|asked 7d ago · 25 Nov 21:12}
+     {q|●}{m| Which channel?}         {m|│}     {m|Which channel?}                                 {m|by ada}
+                              {m|│} {m|Working 1}
+{b|▌}{t| H } {b|hello}             {m|7d ago} {m|│}   {w|◑} nightly-report                           {m|now}   {m|Activity 1}
+{b|▌}    {q|●}{m| Ship the release?}      {m|│} {m|Scheduled 2}                                          {m|✓} Done{m| · 7d ago}
+                              {m|│}   {m|◌} digest                                {m|6d ago}
+ {t| N } nightly-report       {m|now} {m|│}   {m|◌} nightly-report                        {m|6d ago}
+     {w|◑}{m| Working}                {m|│} {m|Done 1}
+                              {m|│}   {m|✓} hello                                 {m|7d ago}
+                              {m|│} {m|Stopped 1}
+                              {m|│}   {m|⊘} archive                               {m|7d ago}
+                              {m|│} {m|Failed 1}
+                              {m|│}   {#ffffff/#e40014|✗} nightly-report                        {m|7d ago}
+                              {m|│} {m|Recurring 2}
+                              {m|│}   {m|↻} digest                              {m|every 6h}
+                              {m|│}   {m|↻} nightly-report                   {m|daily 02:00}
+                              {m|│}
+                              {m|│} {b|───────────────────────────────────────────────────────────────────────────────────────────────────────────}
+                              {m|│} {b|Activity tab}
+                              {m|│} Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
+                              {m|│} PgUp/PgDn page          / commands              ? help
+                              {m|│} Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
+                              {m|│} r refresh               Ctrl+L redraw           Ctrl+Z suspend
+                              {m|│} Enter open
+                              {m|│}
+                              {m|│} {b|Command menu}
+                              {m|│} ↑↓ select               type to filter          Bksp delete
+                              {m|│} Enter select            Esc close               Enter confirm
+                              {m|│} Esc back                Ctrl+C close            y run
+                              {m|│}
+ {m|1 working · read 0s ago}
+ {m|↑↓ PgUp/PgDn scroll · Esc/? close}
+ {m|Ctrl+C close · Ctrl+D exit}
+```
+
+### D17 picker-80x24
+
+Note: The Chat bot picker at 80x24: the top bar on the chrome pair with the Chat tab cut out and the highlighted bot on the selection band across the full width, its `❯` and bold kept. Base: the crate's golden frame `Chat, bot picker 80x24`, with 009's inks.
+Fills: chrome 0,0,80,1; page 47,0,8,1; selection 0,6,80,1
+
+```frame id=D17 name=picker-80x24 cols=80 rows=24 caret=none page=dark surfaces=dark
+ {b|bots}   {m|1 Activity}   {m|2 Inbox} (2)   {m|3 Routines}   {m|4 }{b|Chat}                   {m|4 bots}
+{m|───────────────────────────────────────────────}{b|━━━━━━━━}{m|─────────────────────────}
+ choose a bot
+
+   archive
+   digest
+ {b|❯ hello}
+   nightly-report
+
+   The bot you pick is the default bot of its own conversation.
+
+
+
+
+
+
+
+
+
+
+
+                                                   {q|● }2 need you{m| · Alt+2 → inbox}
+ {m|↑↓ select · Enter choose · Esc close}
+ {m|Ctrl+C close · Ctrl+D exit}
+```
+
+### D18 floor-24x8
+
+Note: The 24x8 floor: the top bar on the chrome pair with the Activity tab cut out, the selected row and its ask on the selection band across the full width, and a chip on each needs-you glyph of the list. Nothing costs a row or a column. Base: 009 frame M10.
+Fills: chrome 0,0,24,1; page 0,0,12,1; selection 0,2,24,2
+
+```frame id=D18 name=floor-24x8 cols=24 rows=8 caret=none page=dark surfaces=dark
+ {m|1 }{b|Activity}  {b|2}  {m|3}  {m|4}
+{b|━━━━━━━━━━━━}{m|────────────}
+ {b|❯} {#000000/#ea580c|●} {b|hello}       {m|7d ago}
+     {m|Ship the release?}
+   {#000000/#ea580c|●} digest      {m|7d ago}
+   {q|● }2 need you{m| · Alt+2}
+ {m|Alt+1..4 tabs}
+ {m|? help · Ctrl+D exit}
 ```
