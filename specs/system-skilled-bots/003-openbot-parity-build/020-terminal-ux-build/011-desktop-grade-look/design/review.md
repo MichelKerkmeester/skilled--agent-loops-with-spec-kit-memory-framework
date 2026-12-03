@@ -17,5 +17,6 @@ The Fable 5.2 medium review of the stage 3 design at `cf0c61c26f5` returned REVI
 | P2-8 | P2 | ADR-007 and ADR-009 gave the synthesis as their reason, which it was not | Both "Why this one" lines now read as the coordinator's choice under Q110, each with its own reason | fixed |
 | P2-9 | P2 | REQ-006 had no column, the saved real-window check had no carrier, DL-14 shot dark only, and DL-12 came eleven rows after DL-02 | The build table gains a Phone and mono column for every row. REQ-011 and AC-011 carry the real-window check. DL-14 names one light shot taken with `--theme light`. DL-12 follows DL-02 in the order of `spec.md`, `plan.md` and section 13 | fixed |
 | P2-10 | P2 | A panic inside a frame left synchronized output on | Section 6 and DL-03 say `leave_all` writes `CSI ? 2026 l` first, and DL-03's lib test asserts it through the recording `Modes` double | fixed |
+| R2-1 | P2 | Luna xhigh re-check: the swallow rule dropped events after any Alt+`]`, so a real Alt+`]` typed in the first 2 s could lose up to 64 keys | Section 5 now buffers the candidate and discards it only when it validates as a complete OSC 11 reply, replaying anything else in order. DL-02 adds `dl_02_a_typed_alt_bracket_is_replayed`. A reply after 2 s is an accepted, documented limit | fixed |
 
-Check: `rg -c '\| (P0|P1) \|.*\| open \|' design/review.md` prints nothing, and `rg -c '\| fixed \|' design/review.md` prints `13`.
+Check: `rg -c '\| (P0|P1) \|.*\| open \|' design/review.md` prints nothing, and `rg -c '\| fixed \|' design/review.md` prints `14`.
