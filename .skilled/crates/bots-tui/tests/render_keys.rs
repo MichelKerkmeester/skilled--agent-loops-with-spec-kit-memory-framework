@@ -2822,6 +2822,7 @@ fn tx_24_the_crumb_draws_wide_and_narrow() {
 
 /// A wheel step under the flag, as the event source maps it.
 fn wheel(state: &mut State, up: bool) -> Vec<Effect> {
+    state.mouse = true;
     update(state, Msg::Wheel { up })
 }
 
@@ -2870,6 +2871,7 @@ fn tx_26_the_wheel_walks_the_menu_and_stops_at_the_confirm_line() {
 #[test]
 fn tx_26_a_click_on_the_tab_bar_selects_the_tab() {
     let mut state = shell(80, 24);
+    state.mouse = true;
     let bar = draw(&state, 80, 24)[0].clone();
     let at = bar.find("Routines").expect("the bar names Routines") as u16;
     update(
@@ -2902,6 +2904,30 @@ fn tx_26_a_click_on_the_tab_bar_selects_the_tab() {
         Tab::Inbox,
         "a click went through the help panel"
     );
+}
+
+/// Without the flag a mouse report that still reaches the screen moves nothing: a terminal left in
+/// mouse mode by another program must not switch tabs or move the selection.
+#[test]
+fn tx_26_the_wheel_and_the_click_do_nothing_without_the_flag() {
+    let mut state = activity_two_rows(80, 24);
+    let bar = draw(&state, 80, 24)[0].clone();
+    let at = bar.find("Routines").expect("the bar names Routines") as u16;
+    let selected = state.activity_view.selected.clone();
+    assert!(!state.mouse);
+    update(&mut state, Msg::Wheel { up: true });
+    update(&mut state, Msg::Click { column: at, row: 0 });
+    assert_eq!(
+        state.activity_view.selected, selected,
+        "the wheel moved the list"
+    );
+    assert_eq!(state.active_tab, Tab::Activity, "the click selected a tab");
+
+    state.mouse = true;
+    update(&mut state, Msg::Wheel { up: true });
+    assert_ne!(state.activity_view.selected, selected);
+    update(&mut state, Msg::Click { column: at, row: 0 });
+    assert_eq!(state.active_tab, Tab::Routines);
 }
 
 /// Help names the wheel and the click only while the flag is on.

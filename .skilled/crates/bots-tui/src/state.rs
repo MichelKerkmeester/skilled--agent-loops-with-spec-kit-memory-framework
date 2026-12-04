@@ -1519,9 +1519,10 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
 /// One wheel step: it scrolls the open panel, or else the body's list or transcript, one step.
 ///
 /// The help panel, the menu and the prompt each hold the keys while open, so the wheel moves what
-/// the operator is reading there. The open detail has nothing to scroll.
+/// the operator is reading there. The open detail has nothing to scroll. Without `--mouse` the
+/// wheel is unbound, so a report from a terminal another program left in mouse mode moves nothing.
 fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
-    if state.too_small() || state.detail {
+    if !state.mouse || state.too_small() || state.detail {
         return Vec::new();
     }
     let step = if up { Action::MoveUp } else { Action::MoveDown };
@@ -1564,8 +1565,12 @@ fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
 
 /// A left click: on the tab bar it selects the tab under the pointer, as its Alt key does.
 ///
-/// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys.
+/// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys,
+/// and only under `--mouse`, as the wheel.
 fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
+    if !state.mouse {
+        return Vec::new();
+    }
     let stack = context_stack(state);
     if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) || row != 0 {
         return Vec::new();
