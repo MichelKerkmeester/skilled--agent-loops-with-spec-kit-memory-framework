@@ -2923,3 +2923,28 @@ fn tx_00_a_failed_send_offers_enter_send_again_only_with_its_text_back() {
     let drawn = draw_frame(&state, 80, 24).join("\n");
     assert!(!drawn.contains("send again"), "{drawn}");
 }
+
+/// A reply with no text draws a muted `(empty reply)` after its mark, never a bare mark.
+#[test]
+fn tx_00_an_empty_reply_draws_a_muted_empty_reply_line() {
+    let mut transcript = fresh_transcript();
+    transcript.messages[1].text = String::new();
+    let state = chat_state_at(80, 24, transcript);
+    let look = Look::new(&SHEET, Tier::C256, true, false);
+    let lines = body_lines(&state, &look);
+    let empty = lines
+        .iter()
+        .find(|line| words(line).contains("(empty reply)"))
+        .unwrap_or_else(|| {
+            panic!(
+                "no empty reply line:\n{}",
+                lines.iter().map(words).collect::<Vec<_>>().join("\n")
+            )
+        });
+    let span = empty
+        .spans
+        .iter()
+        .find(|span| span.content.contains("(empty reply)"))
+        .expect("the words are one span");
+    assert_eq!(span.style, look.role(|roles| roles.row_meta), "muted ink");
+}

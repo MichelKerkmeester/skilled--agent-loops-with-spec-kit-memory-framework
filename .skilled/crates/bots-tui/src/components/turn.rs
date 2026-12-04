@@ -157,6 +157,18 @@ fn reply_line(
 ) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let body = look.role(|roles| roles.turn_text);
+    // A reply with no text says so in the muted ink, so its mark never stands alone on the row.
+    if text.first && message.text.trim().is_empty() {
+        let (mark, style) = reply_mark(message, look);
+        return clip_spans(
+            vec![
+                Span::styled(format!("{mark} "), style),
+                Span::styled("(empty reply)", look.role(|roles| roles.row_meta)),
+            ],
+            width,
+            ellipsis,
+        );
+    }
     let Some(md) = &text.md else {
         let line = printable(&text.line);
         if !text.first {
