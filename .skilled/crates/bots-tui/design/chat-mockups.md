@@ -67,7 +67,7 @@ The composer shows the tail of a draft that is wider than its row, so the newest
 
 | # | State | Context | What the frame settles |
 |---|-------|---------|------------------------|
-| C1 | Chat, loading | `main` | The first transcript read, before any message exists. No composer yet |
+| C1 | Chat, loading | `main` | The first transcript read, before any message exists. The composer is drawn at rest, so `Enter type` always types into a row on screen (Q125) |
 | C2 | Chat, empty | `main` | A conversation file that does not exist or holds no line. The composer is ready |
 | C3 | Chat, loaded | `main` | Four messages, two bots, the human label with its arrow and the reply glyph |
 | C4 | Chat, composing | `chat`, typing | The draft in the composer and the typing footer |
@@ -78,7 +78,7 @@ The composer shows the tail of a draft that is wider than its row, so the newest
 | C9 | Chat, redacted reply | `main` | The token drawn as stored and the secret's name in the detail column |
 | C10 | Chat, unanswered message | `main` | A human message with no reply and no send in flight, read back after a crash or from another process |
 | C11 | Chat, stale with the rows kept | `main` | A failed read that keeps the last messages, `stale 2m` in the title and the stderr line in the status row |
-| C12 | Chat, load error with no rows | `main` | A failed first read: the stderr line in the body and no composer |
+| C12 | Chat, load error with no rows | `main` | A failed first read: the stderr line in the body and the composer at rest under it. A refusal no typed line can fix draws the composer held, with the reason in place of `Enter to type` (Q125) |
 | C13 | Chat, bot picker | `chat`, picking | The bot list with the `❯` mark, the picker footer and no composer |
 
 Every frame uses one data set, the screen's: clock `2026-11-25T21:14:04Z`, operator `ada`, bots `archive`, `digest`, `hello` and `nightly-report`, and the open item `20261125T211204Z-7c1e9a40` that the screen's inbox frame already lists for `hello`. [SOURCE: specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md:159-175] The conversation is `hello`, whose default bot is `hello`.
@@ -112,9 +112,9 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -157,9 +157,9 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -948,9 +948,9 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
  ✗ bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -993,9 +993,9 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ✗ bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.24.0
+version: 1.0.25.0
 ---
 
 # Bots Terminal Screen
@@ -491,7 +491,7 @@ While a send is out the transcript ends with a blank row and the working line, w
 
 Beside the bots sidebar, from 28 body rows, the open ask of the chat's bot stands on the row above the composer's rule: `● <bot> asks: <question> · <key> → inbox`, with the question in the row's own ink and the key muted.
 
-The composer draws one of two shapes. From 8 body rows with a bot chosen, no picking mode and a read that has landed, it sits between two muted rules. The top rule names the bot at its right end, and either rule counts the draft rows the composer does not draw, `↑<n>` above the drawn rows and `↓<n>` below them. The draft's first row opens on the bold `❯` while a key is in it, each row after it starts two columns in, and the draft draws at most five rows with the caret's row kept in view. An empty draft says `Enter sends` while typing and `Enter to type` at rest, with the prompt bold while a key is in it. A shorter body, a picking mode and a loading or failed read keep the bare composer, one row of `❯ <draft row>` with no rule and no bot name.
+The composer draws one of two shapes. From 8 body rows with a bot chosen and no picking mode, it sits between two muted rules, while the read loads, after it failed and once it landed. The top rule names the bot at its right end, and either rule counts the draft rows the composer does not draw, `↑<n>` above the drawn rows and `↓<n>` below them. The draft's first row opens on the bold `❯` while a key is in it, each row after it starts two columns in, and the draft draws at most five rows with the caret's row kept in view. An empty draft says `Enter sends` while typing and `Enter to type` at rest, with the prompt bold while a key is in it. A shorter body and a picking mode keep the bare composer, one row of `❯ <draft row>` with no rule and no bot name. A read the runtime refused in a way no typed line can fix, `bot-unknown` or `identity-unknown`, draws the composer held: the refusal stands in place of `Enter to type` and `Enter` does not start typing.
 
 The picker draws one row per bot with the named conversations indented two columns under their bot. The highlighted row carries `❯` and the bold weight and no reverse video, and a body of three list rows or more ends the list with a blank row and `  The bot you pick is the default bot of its own conversation.`
 

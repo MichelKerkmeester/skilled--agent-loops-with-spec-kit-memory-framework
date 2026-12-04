@@ -196,6 +196,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                     printable(&bot.0)
                 );
                 lines.push(note_line(look, &line, g.width));
+                composer = Some(chat_composer_block(state, look, bot, g.width, framed));
             }
             PaneState::Error => {
                 let first = state
@@ -212,6 +213,7 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                 ));
                 lines.push(Line::from(""));
                 lines.push(note_line(look, CHAT_ERROR_NOTE, g.width));
+                composer = Some(chat_composer_block(state, look, bot, g.width, framed));
             }
             _ if messages.is_empty() && state.chat_view.sending_to_chosen().is_none() => {
                 lines.extend(chat_empty_lines(look, &bot.0, g.width));

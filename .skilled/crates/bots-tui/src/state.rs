@@ -3110,7 +3110,8 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Action::EnterText => {
                 // The key table binds this key only once a bot is chosen, so no bot leaves nothing to type to.
-                if state.chat_view.bot.is_some() {
+                // A held composer takes no typing, since no line typed there could be sent.
+                if state.chat_view.bot.is_some() && chat_held(state).is_none() {
                     state.chat_view.mode = ChatMode::Typing;
                     state.chat_view.history_index = None;
                 }
@@ -4486,14 +4487,45 @@ pub fn chat_width(state: &State) -> usize {
 }
 
 /// Whether the chat composer draws its two rules: a body of eight rows or more with a bot chosen.
+///
+/// The composer draws in every state a chosen bot's read can leave the pane in, loading and failed
+/// included, so a key that types always types into a row the screen shows.
 pub fn chat_composer_framed(state: &State) -> bool {
     state.body_rows() >= COMPOSER_FRAMED_ROWS
         && state.chat_view.bot.is_some()
         && state.chat_view.mode != ChatMode::Picking
-        && !matches!(
-            state.chat.pane_state(),
-            PaneState::Loading | PaneState::Error
-        )
+}
+
+/// The refusals of a chat read that no typed line can fix, so the composer draws held.
+const HELD_REASONS: &[&str] = &["bot-unknown", "identity-unknown"];
+
+/// The reason and the detail of a refusal the runtime printed as one JSON object under `--json`,
+/// read from the line the read failed with.
+pub fn refusal_of(line: &str) -> Option<(String, String)> {
+    let at = line.find('{')?;
+    let value: serde_json::Value = serde_json::from_str(line[at..].trim()).ok()?;
+    let reason = value.get("reason")?.as_str()?.to_string();
+    let detail = value
+        .get("detail")
+        .and_then(serde_json::Value::as_str)
+        .unwrap_or_default()
+        .to_string();
+    Some((reason, detail))
+}
+
+/// The words a held composer shows in place of a draft, while the chosen bot's last read was a
+/// refusal no typed line can fix.
+pub fn chat_held(state: &State) -> Option<String> {
+    let line = state.chat.error.as_deref()?.lines().next()?;
+    let (reason, detail) = refusal_of(line)?;
+    if !HELD_REASONS.contains(&reason.as_str()) {
+        return None;
+    }
+    Some(if detail.is_empty() {
+        reason
+    } else {
+        format!("{reason}: {detail}")
+    })
 }
 
 /// Whether the chat pane draws its caption above the transcript.
@@ -7729,15 +7761,17 @@ mod on_chat_action {
             started_at: 0,
         });
 
+        // The read never landed, so the pane is loading, and a loading pane frames its composer
+        // as every other state with a bot does.
         let rows = chat_window_rows(&state);
-        assert_eq!(rows, 15);
+        assert_eq!(rows, 13);
         let window = chat_window(&state, chat_width(&state), rows);
-        assert_eq!(window[0], ChatLine::Earlier(1));
+        assert_eq!(window[0], ChatLine::Earlier(2));
         assert_eq!(window[1], ChatLine::Blank);
         assert!(
             matches!(
                 &window[2],
-                ChatLine::Text(TextLine { index: 1, line, first: true, .. }) if line == "m1"
+                ChatLine::Text(TextLine { index: 2, line, first: true, .. }) if line == "m2"
             ),
             "{:?}",
             window[2]

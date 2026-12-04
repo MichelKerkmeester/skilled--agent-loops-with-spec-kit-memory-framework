@@ -1488,6 +1488,98 @@ fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
     );
 }
 
+/// The Chat pane with the bot chosen, in one of the five states a bot's transcript read can
+/// leave it in.
+fn chat_in(state_name: &str, cols: u16, rows: u16) -> State {
+    let mut state = support::base(cols, rows);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    let empty = Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages: Vec::new(),
+    };
+    match state_name {
+        "loading" => {}
+        "failed" => {
+            state.chat.error = Some("bots: chat --transcript --json exited 1: boom".to_string());
+        }
+        "stale" => {
+            land(&mut state, Surface::Chat, Payload::Chat(fresh_transcript()));
+            state.chat.error = Some("bots: chat --transcript --json exited 1: boom".to_string());
+        }
+        "empty" => land(&mut state, Surface::Chat, Payload::Chat(empty)),
+        _ => land(&mut state, Surface::Chat, Payload::Chat(fresh_transcript())),
+    }
+    state
+}
+
+/// The rows a frame draws and the cell its cursor stands on, when it shows one.
+fn frame_and_cursor(state: &State, cols: u16, rows: u16) -> (Vec<String>, Option<(u16, u16)>) {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
+        .expect("the frame draws");
+    let backend = terminal.backend();
+    let buffer = backend.buffer();
+    let drawn = (0..rows)
+        .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    let cursor = backend
+        .cursor_visible()
+        .then(|| backend.cursor_position())
+        .map(|at| (at.x, at.y));
+    (drawn, cursor)
+}
+
+/// In every Chat state that has a bot the composer is drawn, so `Enter` and `hi` draw the prompt
+/// and `hi` with the cursor on the cell after it, at four sizes.
+#[test]
+fn chat_composer_draws_in_every_state_with_a_bot() {
+    for (cols, rows) in [(80u16, 24u16), (92, 12), (46, 36), (141, 40)] {
+        for name in ["loading", "failed", "stale", "empty", "rows"] {
+            let mut state = chat_in(name, cols, rows);
+            update(&mut state, Msg::Key(Key::Enter));
+            update(&mut state, Msg::Key(Key::Char('h')));
+            update(&mut state, Msg::Key(Key::Char('i')));
+            assert_eq!(state.chat_view.draft, "hi", "{name} at {cols}x{rows}");
+            let (drawn, cursor) = frame_and_cursor(&state, cols, rows);
+            let Some((y, x)) = find(&drawn, "\u{276f} hi") else {
+                panic!(
+                    "{name} at {cols}x{rows} drew no composer:\n{}",
+                    drawn.join("\n")
+                );
+            };
+            let after = u16::try_from(x + 4).expect("a column of the frame");
+            let y = u16::try_from(y).expect("a row of the frame");
+            assert_eq!(cursor, Some((after, y)), "{name} at {cols}x{rows} cursor");
+        }
+    }
+}
+
+/// A refusal no typed line can fix draws the composer held: its row names the reason and
+/// `Enter` does not enter typing.
+#[test]
+fn chat_composer_draws_held_on_a_refusal_typing_cannot_fix() {
+    for (cols, rows) in [(80u16, 24u16), (92, 12), (141, 40)] {
+        let mut state = chat_in("loading", cols, rows);
+        state.chat.error = Some(
+            "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}"
+                .to_string(),
+        );
+        update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(state.chat_view.mode, ChatMode::Main, "{cols}x{rows}");
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        let composer = drawn
+            .iter()
+            .rfind(|row| row.contains('\u{276f}'))
+            .unwrap_or_else(|| panic!("{cols}x{rows} drew no composer:\n{}", drawn.join("\n")));
+        assert!(composer.contains("hello"), "{composer}");
+        assert!(!composer.contains("Enter to type"), "{composer}");
+    }
+}
+
 /// The theme list is exclusive, so a wheel step under it scrolls no transcript and moves nothing.
 #[test]
 fn tx_17_the_wheel_does_nothing_under_the_theme_list() {

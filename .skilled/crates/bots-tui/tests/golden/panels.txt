@@ -4385,8 +4385,8 @@ style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 color
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
-───────────────────────────────────────────━━━━━━━━─────────────────────────────
+ ───────────────────────────────────────────────────────────────────── hello ──
+─❯ Enter to type───────────────────────────━━━━━━━━─────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
  [ ] cycle               Go to the previous or the next tab
@@ -4409,16 +4409,10 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
-style 0:1-4 fg=Reset bg=Reset mod=BOLD
-style 0:8-8 fg=Reset bg=Reset mod=DIM
-style 0:10-17 fg=Reset bg=Reset mod=DIM
-style 0:21-21 fg=Reset bg=Reset mod=DIM
-style 0:23-27 fg=Reset bg=Reset mod=DIM
-style 0:31-31 fg=Reset bg=Reset mod=DIM
-style 0:33-40 fg=Reset bg=Reset mod=DIM
-style 0:44-44 fg=Reset bg=Reset mod=DIM
-style 0:46-49 fg=Reset bg=Reset mod=BOLD
-style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 0:1-4 fg=Reset bg=Reset mod=BOLD | DIM
+style 0:5-45 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=BOLD | DIM
+style 0:50-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
@@ -4427,8 +4421,8 @@ style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 mono
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
-───────────────────────────────────────────━━━━━━━━─────────────────────────────
+ ───────────────────────────────────────────────────────────────────── hello ──
+─❯ Enter to type───────────────────────────━━━━━━━━─────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
  [ ] cycle               Go to the previous or the next tab
@@ -4451,16 +4445,10 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
-style 0:1-4 fg=Reset bg=Reset mod=BOLD
-style 0:8-8 fg=Reset bg=Reset mod=DIM
-style 0:10-17 fg=Reset bg=Reset mod=DIM
-style 0:21-21 fg=Reset bg=Reset mod=DIM
-style 0:23-27 fg=Reset bg=Reset mod=DIM
-style 0:31-31 fg=Reset bg=Reset mod=DIM
-style 0:33-40 fg=Reset bg=Reset mod=DIM
-style 0:44-44 fg=Reset bg=Reset mod=DIM
-style 0:46-49 fg=Reset bg=Reset mod=BOLD
-style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 0:1-4 fg=Reset bg=Reset mod=BOLD | DIM
+style 0:5-45 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=BOLD | DIM
+style 0:50-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
@@ -4469,8 +4457,8 @@ style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on chat 80x24 ascii
- bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
--------------------------------------------========-----------------------------
+ --------------------------------------------------------------------- hello --
+-> Enter to type---------------------------========-----------------------------
  ------------------------------------------------------------------------------
  Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
  [ ] cycle               Go to the previous or the next tab
@@ -4493,16 +4481,10 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
-style 0:1-4 fg=Reset bg=Reset mod=BOLD
-style 0:8-8 fg=Reset bg=Reset mod=DIM
-style 0:10-17 fg=Reset bg=Reset mod=DIM
-style 0:21-21 fg=Reset bg=Reset mod=DIM
-style 0:23-27 fg=Reset bg=Reset mod=DIM
-style 0:31-31 fg=Reset bg=Reset mod=DIM
-style 0:33-40 fg=Reset bg=Reset mod=DIM
-style 0:44-44 fg=Reset bg=Reset mod=DIM
-style 0:46-49 fg=Reset bg=Reset mod=BOLD
-style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 0:1-4 fg=Reset bg=Reset mod=BOLD | DIM
+style 0:5-45 fg=Reset bg=Reset mod=DIM
+style 0:46-49 fg=Reset bg=Reset mod=BOLD | DIM
+style 0:50-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM

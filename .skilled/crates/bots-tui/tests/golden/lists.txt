@@ -11187,9 +11187,9 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
 
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -11207,6 +11207,9 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -11229,9 +11232,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯   Enter sends
+ ──────────────────────────────────────────────────────────────────────────────
 
  type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -11249,8 +11252,13 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-1 fg=Reset bg=Reset mod=BOLD
+style 19:2-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
+cursor 3,19
 
 === keys: the chat footer in picking 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
@@ -11312,9 +11320,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯
+ ──────────────────────────────────────────────────────────────────────────────
 
  type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
  Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
@@ -11332,8 +11340,12 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-1 fg=Reset bg=Reset mod=BOLD
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
+cursor 3,19
 
 === keys: the prompt with no choice 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
