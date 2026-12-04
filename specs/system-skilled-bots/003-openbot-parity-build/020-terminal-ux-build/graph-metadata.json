@@ -57,6 +57,7 @@
       "001-key-map-delta/design/key-map.md",
       "001-key-map-delta/evidence/review.md",
       ".skilled/crates/bots-tui/src/notify_osc.rs",
+      ".skilled/crates/bots-tui/src/components/markdown.rs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/tests/end_to_end.rs",
       ".skilled/crates/bots-tui/README.md",
@@ -66,8 +67,7 @@
       ".skilled/bin/bots.cjs",
       "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
       ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".skilled/crates/bots-tui/src/model.rs"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -122,6 +122,12 @@
         "name": "notify_osc.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/notify_osc.rs",
+        "source": "derived"
+      },
+      {
+        "name": "markdown.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/markdown.rs",
         "source": "derived"
       },
       {
@@ -185,12 +191,6 @@
         "source": "derived"
       },
       {
-        "name": "model.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/model.rs",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -217,17 +217,17 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows, `TX-01` to `TX-28`, that bring the terminal app closer in UI and UX to Claude Code and the best terminal UIs in the context repos and online, and its `research/review.md` ends `Final verdict: PASS`",
     "created_at": "2026-12-02T02:30:32Z",
-    "last_save_at": "2026-12-04T08:27:20.554Z",
+    "last_save_at": "2026-12-04T10:10:36.934Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
       "spec.md",
       "goal.md"
     ],
-    "source_fingerprint": "sha256:994dc33d1353039212c1410e03e9c6a09527256c47796f94deeaa2c9645bec33",
+    "source_fingerprint": "sha256:7f50586f19dc68520ba28a4e2446c5d5739c99e273cf51ab185cbccc495b440a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "28fe14eab26515b282713427ba1f87a82d65cb8e0de2dfc88744b30be2f687c3"
+      "spec.md": "d2354f3e65adce3b3ecd967b706cba0ee046b06d203eafe821e1a99e91e4ed34"
     },
     "last_active_at": null
   }
