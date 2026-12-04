@@ -23,6 +23,7 @@ describe('enqueue identity refusal', () => {
     expect(refused.stderr).toContain('identity-unknown');
     expect(refused.stderr).toContain('"identity"');
     expect(refused.stderr).toContain('bots/config.json');
+    expect(refused.stderr).toContain('or add an origin remote');
     expect(filesUnder(world.stateHome)).toEqual([]);
 
     writeConfig(world.checkoutRoot, { identity: 'acme/tool' });
@@ -38,6 +39,7 @@ describe('enqueue identity refusal', () => {
       const refused = runCli(world, args);
       expect(refused.status, args.join(' ')).toBe(4);
       expect(refused.stderr, args.join(' ')).toContain('set "identity": "owner/name" in bots/config.json');
+      expect(refused.stderr, args.join(' ')).toContain('or add an origin remote');
     }
   }, 60_000);
 });
