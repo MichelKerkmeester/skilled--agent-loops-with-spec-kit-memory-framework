@@ -101,8 +101,9 @@ pub fn render(text: &str, width: usize) -> Vec<MdLine> {
     let width = width.max(1);
     let mut lines: Vec<MdLine> = Vec::new();
     let mut block: Option<Fence> = None;
-    // The column a list item's text starts at, while the lines read sit inside that item.
-    let mut item: Option<usize> = None;
+    // The columns the open list items' text starts at, outermost first, so a line that steps
+    // out of a nested item still sits inside its parent.
+    let mut items: Vec<usize> = Vec::new();
     for source in text.split('\n') {
         let source = source.strip_suffix('\r').unwrap_or(source);
         if let Some(open) = block.take() {
@@ -122,16 +123,23 @@ pub fn render(text: &str, width: usize) -> Vec<MdLine> {
             continue;
         }
         // A fence under a list item may stand as deep as the item's text plus three.
-        let reach = item.map_or(3, |column| column + 3);
+        let reach = items.last().map_or(3, |column| column + 3);
         if let Some(open) = fence_at(source, reach) {
             block = Some(open);
             continue;
         }
         if let Some(column) = item_column(source) {
-            item = Some(column);
-        } else if !source.trim().is_empty() && item.is_some_and(|column| indent_of(source) < column)
-        {
-            item = None;
+            // A new item closes its siblings and anything nested deeper than its own mark.
+            let indent = indent_of(source);
+            while items.last().is_some_and(|open| *open > indent) {
+                items.pop();
+            }
+            items.push(column);
+        } else if !source.trim().is_empty() {
+            let indent = indent_of(source);
+            while items.last().is_some_and(|open| indent < *open) {
+                items.pop();
+            }
         }
         lines.extend(inline_lines(source, width));
     }
@@ -950,6 +958,18 @@ after",
             assert_eq!(block[0].text(), "echo hi");
             assert_eq!(block[0].code.as_deref(), Some("sh"));
         }
+    }
+
+    /// A line that steps back out of a nested item still sits in its parent, so a fence under
+    /// the parent's text opens a block.
+    #[test]
+    fn tx_04_a_fence_after_leaving_a_nested_item_opens_under_its_parent() {
+        let reply = "- a\n  - b\n  tail\n    ```rust\n    let x = 1;\n    ```\nafter";
+        let lines = render(reply, 40);
+        let block: Vec<&MdLine> = lines.iter().filter(|line| line.code.is_some()).collect();
+        assert_eq!(block.len(), 1, "{:?}", texts(&lines));
+        assert_eq!(block[0].text(), "let x = 1;");
+        assert_eq!(lines.last().map(MdLine::text), Some("after".to_string()));
     }
 
     /// A fence of four backticks is closed only by a fence at least as long, so a shorter fence
