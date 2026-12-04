@@ -50,17 +50,17 @@
       "implementation-summary.md",
       ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/crates/bots-tui/src/app.rs",
-      ".skilled/crates/bots-tui/src/lib.rs",
       ".skilled/crates/bots-tui/src/event.rs",
       ".skilled/crates/bots-tui/src/state.rs",
-      ".skilled/crates/bots-tui/tests/end_to_end.rs",
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/style/sheet.rs",
+      ".skilled/crates/bots-tui/src/style/look.rs",
+      ".skilled/crates/bots-tui/src/components/working_line.rs",
+      ".skilled/crates/bots-tui/src/components/status_line.rs",
+      ".skilled/crates/bots-tui/src/style/README.md",
+      ".skilled/crates/bots-tui/src/components/README.md",
       ".skilled/crates/bots-tui/tests/panes.rs",
-      ".skilled/crates/bots-tui/README.md",
-      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
-      "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
-      "scratch/tx21.md",
-      ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      ".skilled/crates/bots-tui/tests/render_keys.rs"
     ],
     "entities": [
       {
@@ -118,12 +118,6 @@
         "source": "derived"
       },
       {
-        "name": "lib.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/lib.rs",
-        "source": "derived"
-      },
-      {
         "name": "event.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/event.rs",
@@ -136,9 +130,39 @@
         "source": "derived"
       },
       {
-        "name": "end_to_end.rs",
+        "name": "lib.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/end_to_end.rs",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "sheet.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/style/sheet.rs",
+        "source": "derived"
+      },
+      {
+        "name": "look.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/style/look.rs",
+        "source": "derived"
+      },
+      {
+        "name": "working_line.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/working_line.rs",
+        "source": "derived"
+      },
+      {
+        "name": "status_line.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/status_line.rs",
+        "source": "derived"
+      },
+      {
+        "name": "README.md",
+        "kind": "doc",
+        "path": ".skilled/crates/bots-tui/src/style/README.md",
         "source": "derived"
       },
       {
@@ -148,39 +172,9 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "cases.json",
-        "kind": "config",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json",
-        "source": "derived"
-      },
-      {
-        "name": "measure.mjs",
+        "name": "render_keys.rs",
         "kind": "file",
-        "path": "specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs",
-        "source": "derived"
-      },
-      {
-        "name": "tx21.md",
-        "kind": "doc",
-        "path": "scratch/tx21.md",
-        "source": "derived"
-      },
-      {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "ARCHITECTURE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "path": ".skilled/crates/bots-tui/tests/render_keys.rs",
         "source": "derived"
       },
       {
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-04T00:16:50.969Z",
+    "last_save_at": "2026-12-04T01:05:08.731Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f48670a01dfb6d47b76616a35b5331001567b5925f1864e26fccfcdb3cf0819b",
+    "source_fingerprint": "sha256:d65a1faae0079ec10a0b2460ed75e10bf4f1b9fdb17de20a1e3d1d3c134afa89",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "f411ef0314547e498ae05ed6f2e3683f183dd83bcc7a5521233f694c573156ce",
       "plan.md": "c46d05992e3201be7302a449d79cc9c88294a3d8321db3b2023a761d6b41a264",
       "tasks.md": "45700dcdd8a4d81393f51eb0e54d1e0129bc5fc3efdc90b0c453eed7223c66ca",
-      "decision-record.md": "58e1c2fcbea1daefe2b800e1d47b12bde6224d6d39400e2821efc30f8b2f1921",
-      "implementation-summary.md": "f0ceabf7533f082d0b0606d3fc36ef386ee0ffeddc3f30011558d540a1f81829"
+      "decision-record.md": "08b4dbfc8e967f4ac5c90dc348a14d85f18fcdf9090738b3e34461cd8b212968",
+      "implementation-summary.md": "7d39c5742274ae82aec667809b4582fc6c8389f47717e1409a4f529b66fc295d"
     },
     "last_active_at": null
   }

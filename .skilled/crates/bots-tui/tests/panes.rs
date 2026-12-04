@@ -1699,7 +1699,22 @@ fn tx_08_a_finished_run_is_named_for_five_seconds() {
         "the row names the run that finished: {drawn:#?}"
     );
 
-    let later = state.now + 5_000;
+    let read_at = state.now;
+
+    // A line that left early would read Met on a frame nobody sees, so the last millisecond is checked too.
+    bots_tui::state::update(
+        &mut state,
+        Msg::Tick {
+            now: read_at + 4_999,
+        },
+    );
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        drawn.iter().any(|row| row.contains("\u{2713} hello done")),
+        "the name still stands a millisecond before five seconds: {drawn:#?}"
+    );
+
+    let later = read_at + 5_000;
     bots_tui::state::update(&mut state, Msg::Tick { now: later });
     let drawn = draw_frame(&state, 80, 24, Options::default());
     assert!(
@@ -1738,5 +1753,97 @@ fn tx_08_a_finished_run_is_named_for_five_seconds() {
     assert!(
         drawn.iter().any(|row| row.contains("boom")),
         "the failure line draws: {drawn:#?}"
+    );
+}
+
+/// Runs that finish in one read are named once, the first by name and the rest as a count, so none
+/// is dropped silently.
+#[test]
+fn tx_08_runs_that_finish_together_name_the_first_and_count_the_rest() {
+    let row = |bot: &str, state: RunState, run_id: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        identity: "skilled-scratch/hello".to_string(),
+        state,
+        at: NOW.to_string(),
+        actor: Some("ada".to_string()),
+        run_id: Some(run_id.to_string()),
+        schedule: None,
+    };
+    let today = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Working, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Done, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    let drawn = draw_frame(&state, 80, 24, Options::default());
+    assert!(
+        drawn
+            .iter()
+            .any(|row| row.contains("\u{2713} hello done +1")),
+        "the row names the first run and counts the rest: {drawn:#?}"
+    );
+}
+
+/// A failed run reads louder than a done one: its mark draws in the failed mark role and its words
+/// in the failed status role, through the sheet.
+#[test]
+fn tx_08_a_failed_run_draws_its_mark_in_the_failed_role() {
+    let row = |bot: &str, state: RunState, run_id: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        identity: "skilled-scratch/hello".to_string(),
+        state,
+        at: NOW.to_string(),
+        actor: Some("ada".to_string()),
+        run_id: Some(run_id.to_string()),
+        schedule: None,
+    };
+    let today = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![row("hello", RunState::Working, "r1")])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![row("hello", RunState::Failed, "r1")])),
+    );
+    let cells = drawn_cells(&state, 80, 24, &Options::default());
+    let y = (0..24)
+        .find(|y| row_at(&cells, *y, 80).contains("hello failed"))
+        .expect("the failed run is named");
+    let drawn_row = row_at(&cells, y, 80);
+    let mark_x = column_of(&drawn_row, "\u{2717}");
+    let look = Look::new(&SHEET, Tier::C16, false, false);
+    assert_role(&cells, (mark_x, y), look.role(|roles| roles.mark_failed));
+    assert_role(
+        &cells,
+        (mark_x + 2, y),
+        look.role(|roles| roles.status_failed),
     );
 }

@@ -450,6 +450,47 @@ fn count(bytes: &[u8], needle: &[u8]) -> usize {
         .count()
 }
 
+/// Whether one SGR parameter names a colour rather than a weight or the terminal's own default.
+fn is_colour(parameter: &str) -> bool {
+    match parameter.parse::<u16>() {
+        // 39 and 49 clear a foreground and a background back to the terminal's default, so a mono
+        // frame sets them without asking for a colour. 38 and 48 open the extended forms, whose
+        // own arguments follow, so the opening number is what marks those as colour.
+        Ok(value) => matches!(value, 30..=38 | 40..=48 | 90..=97 | 100..=107),
+        Err(_) => false,
+    }
+}
+
+/// Every colour sequence a byte stream holds.
+///
+/// A sequence is a colour only when its final byte is `m`, so every other escape is stepped over
+/// whole rather than read as parameters up to the next `m`.
+fn colour_sgr(bytes: &[u8]) -> Vec<String> {
+    let mut found = Vec::new();
+    let mut index = 0;
+    while index + 2 < bytes.len() {
+        if &bytes[index..index + 2] != b"\x1b[" {
+            index += 1;
+            continue;
+        }
+        let start = index + 2;
+        let mut end = start;
+        while end < bytes.len() && matches!(bytes[end], 0x30..=0x3f) {
+            end += 1;
+        }
+        let mut last = end;
+        while last < bytes.len() && matches!(bytes[last], 0x20..=0x2f) {
+            last += 1;
+        }
+        let params = std::str::from_utf8(&bytes[start..end]).unwrap_or("");
+        if last < bytes.len() && bytes[last] == b'm' && params.split(';').any(is_colour) {
+            found.push(format!("{params}m"));
+        }
+        index = if last < bytes.len() { last + 1 } else { end }.max(index + 1);
+    }
+    found
+}
+
 /// The number of bytes the terminal has written so far, so a later read holds only newer bytes.
 fn written(output: &Arc<Mutex<Vec<u8>>>) -> usize {
     output
@@ -620,6 +661,140 @@ fn start_screen_at(dir: &Path, cols: usize, rows: usize) -> Screen {
         keys,
         output,
         reader,
+    }
+}
+
+/// Runs the screen with its stdout on a pipe when `stdout_on_pipe` is true and on the terminal
+/// otherwise, and returns everything stdout held once the screen quit.
+///
+/// The tree, the shim, the pseudo-terminal, its reader and the session setup are the ones
+/// `start_screen_at` uses, so the only thing that changes between the two runs is the stream the
+/// frames are written to. The environment never turns the colour off, because `TERM` names one
+/// that asks for colour and the two variables a screen reads for a colour request are cleared.
+/// Stdout on the write end of a pipe is read to its end on a thread of its own, so the screen
+/// never blocks on a full pipe, and the master is always read too, so the terminal never fills.
+fn piped_screen_bytes(dir: &Path, stdout_on_pipe: bool) -> Vec<u8> {
+    let tree = dir.join("tree");
+    let repo = dir.join("repo");
+    std::fs::create_dir_all(&repo).expect("the repo folder is created");
+    let log = dir.join("argv.log");
+    write_shim(&tree.join(".skilled/bin/bots.cjs"), &log);
+
+    let (master, slave) = open_pty();
+    set_size(slave);
+
+    let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
+    command.arg("--repo").arg(&repo);
+    command.arg("--skilled-tree").arg(&tree);
+    // The environment alone must never turn the colour off, so the two variables a screen reads
+    // for a colour request are cleared and TERM names one that asks for colour.
+    command.env_remove("NO_COLOR");
+    command.env("TERM", "xterm-256color");
+    command.env_remove("COLORTERM");
+    command.stdin(slave_stdio(slave));
+    // Stdout is the stream under test: the write end of a pipe, whose bytes a thread of its own
+    // collects, or the terminal, whose bytes the reader on the master collects.
+    let piped = if stdout_on_pipe {
+        let (reader, writer) = std::io::pipe().expect("the pipe opens");
+        command.stdout(writer);
+        let output = Arc::new(Mutex::new(Vec::new()));
+        let sink = Arc::clone(&output);
+        let collecting = std::thread::spawn(move || {
+            let mut reader = reader;
+            let mut chunk = [0u8; 4096];
+            loop {
+                match reader.read(&mut chunk) {
+                    Ok(0) => break,
+                    Ok(read) => {
+                        let mut bytes =
+                            sink.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+                        bytes.extend_from_slice(&chunk[..read]);
+                    }
+                    Err(_) => break,
+                }
+            }
+        });
+        Some((output, collecting))
+    } else {
+        command.stdout(slave_stdio(slave));
+        None
+    };
+    command.stderr(slave_stdio(slave));
+    // SAFETY: the closure runs in the child between `fork` and `exec`, and it only makes the
+    // two async-signal-safe calls that give the child the slave as its controlling terminal.
+    unsafe {
+        command.pre_exec(|| {
+            if libc::setsid() < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            if libc::ioctl(0, libc::TIOCSCTTY as _, 0) < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            Ok(())
+        });
+    }
+    let child = command.spawn().expect("the screen starts");
+    let mut running = Running { child };
+    // The command holds the parent's own copy of the child's streams, so a piped stdout only
+    // reaches its end of the file once it is dropped and the screen is gone.
+    drop(command);
+    // SAFETY: `slave` is the parent's own copy and the child holds its own duplicates, so
+    // closing it here only lets the master read end when the child exits.
+    unsafe {
+        libc::close(slave);
+    }
+
+    let output = Arc::new(Mutex::new(Vec::new()));
+    let reader = start_reader(master, Arc::clone(&output));
+    // SAFETY: `master` is the descriptor `open_pty` returned and the writer is its only owner.
+    let mut keys = unsafe { File::from_raw_fd(master) };
+
+    // A frame is what stdout carries either way, so waiting for the first tab's label proves one
+    // landed before the quit presses are sent.
+    let stdout = match &piped {
+        Some((bytes, _)) => Arc::clone(bytes),
+        None => Arc::clone(&output),
+    };
+    let limit = Duration::from_secs(10);
+    let started = Instant::now();
+    loop {
+        let so_far = stdout
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone();
+        if find(&so_far, b"Activity").is_some() {
+            break;
+        }
+        assert!(
+            started.elapsed() < limit,
+            "stdout never held a frame within {limit:?}. Wrote:\n{}",
+            String::from_utf8_lossy(&so_far)
+        );
+        std::thread::sleep(POLL);
+    }
+
+    // The first press draws the exit hint, and the second one leaves.
+    press(&mut keys, &[0x04]);
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut keys, &[0x04]);
+    let Some(status) = wait_exit(&mut running, limit) else {
+        kill_and_fail(&mut running, "its second Ctrl+D")
+    };
+    assert_eq!(status.code(), Some(0), "the screen exits cleanly");
+
+    let _ = reader.join();
+    match piped {
+        Some((bytes, collecting)) => {
+            collecting.join().expect("the stdout reader ends");
+            let bytes = bytes
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner());
+            bytes.clone()
+        }
+        None => output
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone(),
     }
 }
 
@@ -1767,4 +1942,36 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
     let _ = session.reader.join();
     drop(session.keys);
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A screen whose stdout is a pipe draws in mono, so a frame written to a file or a pager holds
+/// no colour, while the same screen on a terminal does colour its frame.
+#[test]
+fn tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour() {
+    let piped_dir =
+        std::env::temp_dir().join(format!("bots-tui-pty-tx23-piped-{}", std::process::id()));
+    if piped_dir.exists() {
+        std::fs::remove_dir_all(&piped_dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&piped_dir).expect("the temp folder is created");
+
+    let piped = piped_screen_bytes(&piped_dir, true);
+    assert!(
+        !piped.is_empty(),
+        "the piped screen wrote nothing, so an empty run proves nothing"
+    );
+    assert!(colour_sgr(&piped).is_empty(), "{:?}", colour_sgr(&piped));
+    std::fs::remove_dir_all(&piped_dir).expect("the piped temp folder is removed");
+
+    let tty_dir =
+        std::env::temp_dir().join(format!("bots-tui-pty-tx23-tty-{}", std::process::id()));
+    if tty_dir.exists() {
+        std::fs::remove_dir_all(&tty_dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&tty_dir).expect("the temp folder is created");
+
+    let tty = piped_screen_bytes(&tty_dir, false);
+    // The same scan has to see colour on a terminal, or an empty result above would prove nothing.
+    assert!(!colour_sgr(&tty).is_empty(), "{:?}", colour_sgr(&tty));
+    std::fs::remove_dir_all(&tty_dir).expect("the tty temp folder is removed");
 }

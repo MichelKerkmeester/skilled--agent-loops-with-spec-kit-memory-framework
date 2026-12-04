@@ -49,6 +49,34 @@ fn failure_text(state: &State) -> String {
         .unwrap_or_default()
 }
 
+/// The finished-run line as styled parts. A failed run draws its mark and words in the failed
+/// roles, as the failure line does, so it reads louder than a done one.
+fn finished_parts(state: &State, look: &Look) -> Option<Vec<(String, Style)>> {
+    let finished = state
+        .finished
+        .as_ref()
+        .filter(|finished| state.now < finished.until)?;
+    let outcome = match finished.state {
+        RunState::Failed => "failed",
+        _ => "done",
+    };
+    let mut text = format!(" {} {outcome}", crate::text::printable(&finished.bot));
+    if finished.more > 0 {
+        text.push_str(&format!(" +{}", finished.more));
+    }
+    let mark = marker(&finished.state, look).to_string();
+    match finished.state {
+        RunState::Failed => Some(vec![
+            (mark, look.role(|roles| roles.mark_failed)),
+            (text, look.role(|roles| roles.status_failed)),
+        ]),
+        _ => Some(vec![(
+            format!("{mark}{text}"),
+            look.role(|roles| roles.status),
+        )]),
+    }
+}
+
 /// The working text, absent until an activity read lands.
 ///
 /// A fresh read says how much is running. An older one names its own age alone, because a count
@@ -56,20 +84,8 @@ fn failure_text(state: &State) -> String {
 fn working_text(state: &State, look: &Look) -> Option<String> {
     // A run that just finished outranks the count for a few seconds, and a failure line or the
     // exit hint still outranks it, because both draw before this text is asked for.
-    if let Some(finished) = state
-        .finished
-        .as_ref()
-        .filter(|finished| state.now < finished.until)
-    {
-        let outcome = match finished.state {
-            RunState::Failed => "failed",
-            _ => "done",
-        };
-        return Some(format!(
-            "{} {} {outcome}",
-            marker(&finished.state, look),
-            crate::text::printable(&finished.bot)
-        ));
+    if let Some(parts) = finished_parts(state, look) {
+        return Some(parts.into_iter().map(|(text, _)| text).collect());
     }
     let at = state.activity.last_ok_at?;
     let age = crate::text::age::age_label(state.now, at);
@@ -188,18 +204,20 @@ fn spans(parts: &[(String, Style)]) -> Line<'static> {
 /// because the sidebar and the Inbox tab's own count already name what waits, and the row's few
 /// columns are better spent on the count.
 fn activity_parts(state: &State, look: &Look, width: usize) -> Vec<(String, Style)> {
-    let working = working_text(state, look);
-    let working_width = working.as_deref().map(UnicodeWidthStr::width).unwrap_or(0);
+    let left = finished_parts(state, look).or_else(|| {
+        working_text(state, look).map(|text| vec![(text, look.role(|roles| roles.status))])
+    });
+    let left_width = left.as_deref().map(parts_width).unwrap_or(0);
     let notice = match state.sidebar() {
         true => None,
         false => banner::notice(state, look, width),
     };
     let notice_width = notice.as_deref().map(parts_width).unwrap_or(0);
     let style = look.role(|roles| roles.status);
-    match (working, notice) {
-        (Some(text), Some(notice)) if working_width + 1 + notice_width <= width => {
-            let gap = width.saturating_sub(working_width + notice_width);
-            let mut parts = vec![(text, style), (" ".repeat(gap), style)];
+    match (left, notice) {
+        (Some(mut parts), Some(notice)) if left_width + 1 + notice_width <= width => {
+            let gap = width.saturating_sub(left_width + notice_width);
+            parts.push((" ".repeat(gap), style));
             parts.extend(notice);
             parts
         }
@@ -209,7 +227,7 @@ fn activity_parts(state: &State, look: &Look, width: usize) -> Vec<(String, Styl
             parts.extend(notice);
             parts
         }
-        (Some(text), None) => vec![(text, style)],
+        (Some(parts), None) => parts,
         (None, None) => Vec::new(),
     }
 }
@@ -411,7 +429,7 @@ mod tests {
         });
         state.exit_hint = Some(ExitHint {
             key: ExitKey::CtrlC,
-            ticks: 0,
+            at: 0,
         });
         assert_eq!(status_row(&state, 80, &look()), "Second Ctrl+C quits");
         assert_eq!(

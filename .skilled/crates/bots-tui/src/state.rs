@@ -36,6 +36,10 @@ pub const GRANT_HOURS: u32 = 1;
 /// How long the status row names a run that just finished.
 pub const FINISHED_MS: EpochMs = 5_000;
 
+/// How long the exit hint stands, counted from the tick before the press, so the hint stands one to
+/// two seconds whatever the tick interval.
+pub const EXIT_HINT_MS: EpochMs = 2_000;
+
 /// An inbox item's id, the selection key and the only target an answer carries.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Deserialize)]
 #[serde(transparent)]
@@ -311,13 +315,13 @@ pub struct RowFilters {
     pub routines: String,
 }
 
-/// The exit hint: the key that drew it and the ticks seen since the press.
+/// The exit hint: the key that drew it and the tick time it was drawn at.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ExitHint {
     /// The key that drew the hint.
     pub key: ExitKey,
-    /// The ticks seen since the press.
-    pub ticks: u8,
+    /// The tick time the press landed at, the clock the hint ages by.
+    pub at: EpochMs,
 }
 
 /// A run the newest Activity read saw finish, which the status row names until `until`.
@@ -327,6 +331,8 @@ pub struct Finished {
     pub bot: String,
     /// Done or failed.
     pub state: RunState,
+    /// How many other runs finished in the same read, which the row counts after the name.
+    pub more: usize,
     /// The instant the status row stops naming it.
     pub until: EpochMs,
 }
@@ -1054,7 +1060,7 @@ fn mark_touched(state: &mut State) {
 
 /// Sets the clock and refreshes when the poll is due.
 pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
-    tick_exit_hint(state);
+    tick_exit_hint(state, now);
     state.now = now;
     if now >= state.next_poll_at {
         refresh(state)
@@ -1063,14 +1069,14 @@ pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
     }
 }
 
-/// Ages the exit hint by one tick and clears it on the second, so a press the operator walked away
-/// from stops offering to quit.
-fn tick_exit_hint(state: &mut State) {
-    let Some(hint) = state.exit_hint.as_mut() else {
+/// Clears the exit hint once two seconds have passed since the tick before the press, so a press
+/// the operator walked away from stops offering to quit, and the hint stands as long while a send
+/// ticks fast as on the idle tick.
+fn tick_exit_hint(state: &mut State, now: EpochMs) {
+    let Some(hint) = state.exit_hint.as_ref() else {
         return;
     };
-    hint.ticks = hint.ticks.saturating_add(1);
-    if hint.ticks >= 2 {
+    if now.saturating_sub(hint.at) >= EXIT_HINT_MS {
         state.exit_hint = None;
     }
 }
@@ -1821,7 +1827,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
             // A second exit press while the hint is drawn is the one that leaves the screen.
             Some(_) => vec![Effect::Quit { code: 0 }],
             None => {
-                state.exit_hint = Some(ExitHint { key, ticks: 0 });
+                state.exit_hint = Some(ExitHint { key, at: state.now });
                 Vec::new()
             }
         },
@@ -4322,17 +4328,17 @@ pub fn working_count(state: &State) -> usize {
 }
 
 /// The first run that was working in the read before and is done or failed in this one,
-/// matched by bot and run id.
+/// matched by bot and run id, with a count of the others that finished in the same read.
 pub fn finished_run(
     before: &[ActivityGroup],
     after: &[ActivityGroup],
     now: EpochMs,
 ) -> Option<Finished> {
-    after
+    let mut finished = after
         .iter()
         .flat_map(|group| group.rows.iter())
         .filter(|row| matches!(row.state, RunState::Done | RunState::Failed))
-        .find(|row| {
+        .filter(|row| {
             before
                 .iter()
                 .flat_map(|group| group.rows.iter())
@@ -4341,12 +4347,15 @@ pub fn finished_run(
                         && old.run_id == row.run_id
                         && old.state == RunState::Working
                 })
-        })
-        .map(|row| Finished {
-            bot: row.bot_id.clone(),
-            state: row.state.clone(),
-            until: now + FINISHED_MS,
-        })
+        });
+    let first = finished.next()?;
+    let more = finished.count();
+    Some(Finished {
+        bot: first.bot_id.clone(),
+        state: first.state.clone(),
+        more,
+        until: now + FINISHED_MS,
+    })
 }
 
 /// Whether the working mark is moving, which is while a chat send is out. The clock ticks
@@ -5138,6 +5147,7 @@ mod tests {
             Some(Finished {
                 bot: "hello".to_string(),
                 state: RunState::Failed,
+                more: 0,
                 until: now + FINISHED_MS,
             })
         );
