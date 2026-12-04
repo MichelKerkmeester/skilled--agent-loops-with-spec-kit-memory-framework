@@ -13,7 +13,9 @@ use std::sync::mpsc::Sender;
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
+use crossterm::event::{
+    Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers, MouseButton, MouseEventKind,
+};
 
 use crate::keys::Key;
 use crate::state::{EpochMs, Msg};
@@ -260,6 +262,16 @@ pub fn map_event(event: Event) -> Option<Msg> {
         // cannot approve.
         Event::Paste(text) => Some(Msg::Paste(text)),
         Event::Resize(cols, rows) => Some(Msg::Resize { cols, rows }),
+        // Mouse events arrive only while `--mouse` turned capture on.
+        Event::Mouse(mouse) => match mouse.kind {
+            MouseEventKind::ScrollUp => Some(Msg::Wheel { up: true }),
+            MouseEventKind::ScrollDown => Some(Msg::Wheel { up: false }),
+            MouseEventKind::Down(MouseButton::Left) => Some(Msg::Click {
+                column: mouse.column,
+                row: mouse.row,
+            }),
+            _ => None,
+        },
         _ => None,
     }
 }
@@ -482,5 +494,37 @@ mod tests {
             KeyEventKind::Release,
         );
         assert_eq!(map_key(event), None);
+    }
+
+    /// Under capture the wheel maps to a wheel step and a left press to a click at its cell, and
+    /// other mouse events map to nothing.
+    #[test]
+    fn tx_26_mouse_events_map_to_wheel_steps_and_clicks() {
+        use crossterm::event::{KeyModifiers, MouseEvent};
+        let at = |kind| {
+            Event::Mouse(MouseEvent {
+                kind,
+                column: 7,
+                row: 0,
+                modifiers: KeyModifiers::NONE,
+            })
+        };
+        assert_eq!(
+            map_event(at(MouseEventKind::ScrollDown)),
+            Some(Msg::Wheel { up: false })
+        );
+        assert_eq!(
+            map_event(at(MouseEventKind::ScrollUp)),
+            Some(Msg::Wheel { up: true })
+        );
+        assert_eq!(
+            map_event(at(MouseEventKind::Down(MouseButton::Left))),
+            Some(Msg::Click { column: 7, row: 0 })
+        );
+        assert_eq!(map_event(at(MouseEventKind::Moved)), None);
+        assert_eq!(
+            map_event(at(MouseEventKind::Down(MouseButton::Right))),
+            None
+        );
     }
 }

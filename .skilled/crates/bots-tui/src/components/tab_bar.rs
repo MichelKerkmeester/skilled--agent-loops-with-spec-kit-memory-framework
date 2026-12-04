@@ -231,7 +231,46 @@ fn layout(state: &State, form: Form) -> (Vec<Run>, (u16, u16)) {
             active = (digit_at.saturating_sub(1), at + 1);
         }
     }
+    // After a drill the bar names the tab it left, the one Esc returns to, as a short muted crumb.
+    if let Some(origin) = state.drill_origin.as_ref() {
+        let left = TABS
+            .into_iter()
+            .find(|(tab, _)| *tab == origin.tab())
+            .map_or("", |(_, label)| label);
+        at += match form.full() {
+            true => WIDE_GAP,
+            false => NARROW_GAP,
+        };
+        runs.push(Run {
+            column: at,
+            text: format!("from {left}"),
+            role: RoleName::Tab,
+        });
+    }
     (runs, active)
+}
+
+/// The tab whose digit or label sits under a column of the bar at a width, as the bar draws it.
+pub fn tab_at(state: &State, width: u16, column: u16) -> Option<Tab> {
+    let bar = row(state, width);
+    let mut found = None;
+    for run in &bar.runs {
+        // Each tab's label run follows its digit run, so the last digit seen names the tab.
+        if let Some((tab, _)) = TABS
+            .into_iter()
+            .find(|(tab, _)| run.text == digit(*tab).to_string())
+        {
+            found = Some(tab);
+        }
+        let under = column >= run.column && column < run.column + run.width();
+        let tabbed = TABS
+            .into_iter()
+            .any(|(tab, label)| run.text == label || run.text == digit(tab).to_string());
+        if under && tabbed {
+            return found;
+        }
+    }
+    None
 }
 
 /// The columns the active tab's underline covers at a width: where it starts and how wide it is.

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.18.0
+version: 1.0.19.0
 ---
 
 # Bots Terminal Screen
@@ -59,22 +59,23 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 
 A key that is not in a table below is not bound, and a key that is in one is drawn in the frame that binds it. The label column is part of the binding rather than a caption added later.
 
-### The Eight Contexts
+### The Nine Contexts
 
 | Context | Where it is | What it binds |
 |---------|-------------|---------------|
 | `main` | The Activity, Routines and Chat tabs, no overlay, no palette and no help panel | Tabs, the command menu, help, refresh, redraw, suspend, quit and the Chat tab's scroll, type and picker keys |
 | `inbox` | The Inbox tab, no overlay, no palette and no help panel | Tabs, list movement, open, the command menu, help, refresh, redraw, suspend and quit |
-| `list` | Any pane with rows, inside `main` or `inbox` | Up, Down, `j`, `k`, PgUp, PgDn and Enter, which opens on the Inbox tab and drills on Activity and Routines |
+| `list` | Any pane with rows, inside `main` or `inbox` | Up, Down, `j`, `k`, PgUp, PgDn, Enter and `d`, where Enter opens on the Inbox tab and drills on Activity and Routines and `d` opens the selected row's detail where the body draws no detail column |
+| `detail` | The selected row's detail, open over the whole body | `d`, `Esc`, `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` |
 | `overlay` | The decision or choice overlay, open | `Up`, `Down`, `t`, `y`, `n`, `1` to `9`, typing, Enter, Backspace, Esc, Left, Right, Home, End, PgUp, PgDn, Ctrl+C, Ctrl+L, Ctrl+Z, Ctrl+D |
 | `palette` | The command menu, open | Typing to filter, Backspace, Up, Down, Enter, Esc, `y` on the confirm line, Ctrl+C, Ctrl+L, Ctrl+Z, Ctrl+D |
 | `help` | The key help panel, open | Up, Down, PgUp, PgDn, `?`, Esc, Ctrl+C, Ctrl+L, Ctrl+Z, Ctrl+D |
 | `chat` | The Chat tab, after `Enter` or `b` in `main` | Typing mode and picking mode, each with its own keys |
 | `too-small` | Below 24 columns or 8 rows | Ctrl+D only |
 
-The reducer resolves a key against a stack of contexts, and the stack is one of eight shapes: `[too-small]`, `[overlay]`, `[palette]`, `[help]`, `[inbox, list]`, `[main, list]`, `[main]` on the Chat tab and `[chat]` in typing or picking mode. A context is exclusive, so while an overlay is open no `main` key is bound and `Alt+2` does nothing until it closes. That is what keeps one key from meaning two things.
+The reducer resolves a key against a stack of contexts, and the stack is one of nine shapes: `[too-small]`, `[overlay]`, `[palette]`, `[help]`, `[detail]`, `[inbox, list]`, `[main, list]`, `[main]` on the Chat tab and `[chat]` in typing or picking mode. A context is exclusive, so while an overlay is open no `main` key is bound and `Alt+2` does nothing until it closes. That is what keeps one key from meaning two things.
 
-A key with no binding does nothing. It never denies and never approves, so a mistyped key cannot answer an item. `Tab`, `Shift+Tab`, `Delete`, `q`, `Ctrl+Tab` and the mouse are unbound.
+A key with no binding does nothing. It never denies and never approves, so a mistyped key cannot answer an item. `Tab`, `Shift+Tab`, `Delete`, `q` and `Ctrl+Tab` are unbound, and the mouse is unbound unless `--mouse` is passed.
 
 A bracketed paste is one message and never a key. In the overlay's typing mode it is appended to the typed line, with each carriage return or line feed written as one space, and in the chat pane's typing mode it is appended to the draft at the caret, keeping its line feeds. A paste of more than ten lines lands in the draft as one chip, `[pasted N lines]`, and the send replaces the chip with the whole paste. The chip is one unit: the caret steps over it, a delete whose range touches it takes it whole, with `Ctrl+W` and `Ctrl+K` keeping it for `Ctrl+Y`, and its paste is kept while the draft, the stash, the draft kept aside during history recall or the put-back text holds it. `Ctrl+U` keeps the whole paste as the history line. Everywhere else it does nothing, so a pasted `y` cannot approve and a pasted line feed cannot open the selected row.
 
@@ -107,12 +108,30 @@ A bracketed paste is one message and never a key. In the overlay's typing mode i
 | `j` | list | Move the selection down one row | `↑↓ jk select` | 1 |
 | `PgUp` | list | Move the selection up one page | `PgUp/PgDn page` | 1 |
 | `PgDn` | list | Move the selection down one page | `PgUp/PgDn page` | 1 |
+| `d` | list, no detail column beside the list, no detail open | Open the selected row's detail over the whole body | `d detail` | help |
 | `Enter` | list, Inbox tab only | Open the selected item's overlay | `Enter open` | 1 |
 | `Enter` | list, Activity and Routines tabs | Drill into the selected row | `Enter open` | help |
+| `Esc` | main, inbox, a drill pending | Return to the tab and row the drill left | `Esc back` | 1 |
 
 The selection is the pane's row key and never a row index, so the 5-second poll can reorder rows without moving the selection under the operator's finger. When the selected key is no longer in the list the selection falls to the nearest surviving row.
 
 `Enter` drills on Activity and Routines. On Activity it opens the oldest open inbox item of the bot a `needs_you` row names, and a row in any other state does nothing. On Routines it shows the routine's last run on Activity, and a routine with no last run does nothing.
+
+After a drill, `Esc` in the main screen or the inbox returns to the tab and row the drill left. Until then footer line 1 shows `Esc back` and the tab bar shows a muted crumb after the tabs, for example `from Routines`. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next `Esc` returns. A tab key (`Alt+1..4`, `[` or `]`) or the menu's `bot` command drops the way back. With no drill pending `Esc` does nothing there.
+
+### The Detail Keys
+
+On Activity, Inbox and Routines, `d` opens the selected row's detail over the whole body when the body draws no detail column beside the list, which is below 100 columns with no bots sidebar. `d` or `Esc` closes it and returns to the list with the same row selected, and from 100 columns `d` does nothing, because the detail column is already drawn. The open detail is its own context, named `detail`, and only the keys below bind inside it.
+
+| Key | Context | Action | Footer label | Line |
+|-----|---------|--------|--------------|------|
+| `d` | detail | Close the detail and return to the list with the same row selected | `d/Esc close` | 1 |
+| `Esc` | detail | Close the detail and return to the list with the same row selected | `d/Esc close` | 1 |
+| `Ctrl+D` | detail | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
+| `Ctrl+L` | detail | Repaint the whole screen, changing no state | `Ctrl+L redraw` | help |
+| `Ctrl+Z` | detail | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
+
+The detail's footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2, and help lists `d detail` on a narrow list.
 
 ### The Overlay Keys
 
@@ -204,7 +223,7 @@ The `Enter type` row carries no condition on a bot being chosen, so the footer d
 | `Down` | palette, no confirm line | Move the selection down one entry | `↑↓ select` | 1 |
 | any printable character | palette, no confirm line | Append it to the filter | `type to filter` | 1 |
 | `Backspace` | palette, no confirm line | Delete the last filter character | `Bksp delete` | 1 |
-| `Enter` | palette, no confirm line | Run the selected entry | `Enter select` | 1 |
+| `Enter` | palette, no confirm line | Run the selected entry, and on a key entry run what that key does in the context the menu was opened from | `Enter select` | 1 |
 | `Esc` | palette, no confirm line | Close the menu | `Esc close` | 1 |
 | `Enter` | palette, confirm line | Send the command the confirm line names | `Enter confirm` | 1 |
 | `Esc` | palette, confirm line | Go back to the list, sending nothing | `Esc back` | 1 |
@@ -214,7 +233,7 @@ The `Enter type` row carries no condition on a bot being chosen, so the footer d
 | `Ctrl+Z` | palette | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | palette | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
 
-While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs or reopening the menu.
+While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs or reopening the menu. After its commands the menu lists the keys of the context it was opened from, each named by its key label, and `Enter open` and `r refresh` are two of them. A label that names several keys (`Alt+1..4` tabs, `[ ]` cycle, the arrow keys and `PgUp/PgDn` page) is not listed, and neither are the keys that open the menu. No prompt key such as approve or deny is ever listed, and a verb still waits on the confirm line.
 
 ### The Help Keys
 
@@ -231,7 +250,7 @@ While the filter is open every printable key is text, so `[`, `]` and `?` filter
 | `Ctrl+Z` | help | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | help | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
 
-The panel draws no title and no box. It lists the labels bound where it was opened, opening on the group for that context, and names a group for each mode the tab can reach: `Typing a message` and `Choosing a bot` on the Chat tab, `Answering a prompt` on the Inbox tab and `Command menu` everywhere. A section name heads its keys in the panel's one bold, and a row whose line is `help` is listed there and never drawn on a footer line.
+The panel draws no title and no box. Every key draws one row: the key label, then a longer description of what the key does. A long description wraps under its own column. It lists the labels bound where it was opened, opening on the group for that context, and names a group for each mode the tab can reach: `Typing a message` and `Choosing a bot` on the Chat tab, `Answering a prompt` on the Inbox tab and `Command menu` everywhere. A section name heads its keys in the panel's one bold, and a row whose line is `help` is listed there and never drawn on a footer line.
 
 ### The Too-Small Screen
 
@@ -266,7 +285,7 @@ The Chat tab's line 1 is 67 columns and its line 2 is 55. Below 67 columns a lab
 
 ### The Menu Entries
 
-The menu lists commands rather than key labels, and it lists only the commands that run where it was opened:
+The menu lists its commands, then the keys of the context it was opened from, which is `main`, `inbox` or `list`, and it lists only the entries that run where it was opened:
 
 | Entry | Runs |
 |-------|------|
@@ -275,15 +294,21 @@ The menu lists commands rather than key labels, and it lists only the commands t
 | `resume` | Send `bots resume -- <bot>` after the confirm line |
 | `enable` | Send `bots enable -- <bot>` after the confirm line |
 | `disable` | Send `bots disable -- <bot>` after the confirm line |
-| `open` | Open the selected inbox item's prompt |
+| `Enter open` | Open the selected item's prompt on the Inbox, and drill into the selected row on Activity and Routines |
 | `bot` | Choose the bot and show it on the Chat tab |
 | `filter` | Keep the opening list's rows whose bot id contains the text after the command word |
 
-The five verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `open` is listed on the Inbox tab when an item is selected, `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the five verbs and `bot`, and no `filter`, because it draws no list.
+The five verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `Enter open` is listed on the Inbox tab when an item is selected, `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the five verbs and `bot`, and no `filter`, because it draws no list.
 
-`Enter` runs a read command at once and draws a confirm line for the five verbs, so one stray `Enter` never acts on a bot. The confirm line reads `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and the command is sent only while that line is drawn whole.
+Every key entry is named by its key label and described by its help text, and `Enter` on one runs what that key does there, so `r refresh` reads the visible tab again and `Enter open` opens the selected item's prompt on the Inbox and drills into the selected row on Activity and Routines.
 
-The panel docks to the bottom of the main pane, and its title line carries `<n> of <matches>` at the right, the position of the selection in the list and the count of entries, which reads `0 of 0` when the filter matches nothing. Typing narrows the list, and the commands whose name or a detail word starts with the text rank above the ones that hold it inside a word. A filter that matches only inside a word arms no row, so `Enter` runs nothing until an arrow picks one. The selected entry carries the focus mark and the bold weight.
+`Enter` runs a read command at once and draws a confirm line for the five verbs, so one stray `Enter` never acts on a bot, and a verb still waits on the confirm line. The confirm line reads `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and the command is sent only while that line is drawn whole.
+
+The panel docks to the bottom of the main pane, and its title line carries `<n> of <matches>` at the right, the position of the selection in the list and the count of entries, which reads `0 of 0` when the filter matches nothing. Typing narrows the list, and the commands whose name or a detail word starts with the text rank above the ones that hold it inside a word. A key entry matches on its label only. A filter that matches only inside a word arms no row, so `Enter` runs nothing until an arrow picks one. The selected entry carries the focus mark and the bold weight. The letters of an entry's name that match the filter draw bold, in mono and ASCII too.
+
+### The Mouse
+
+`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on a list row is not built yet. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working. Capture is turned off on every exit and on `Ctrl+Z`.
 
 ---
 

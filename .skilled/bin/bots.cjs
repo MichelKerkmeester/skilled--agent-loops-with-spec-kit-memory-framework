@@ -168,11 +168,12 @@ const USAGE = [
   '  workflow approve <workflow-id> [--json]',
   '                 approve one workflow file by its sha256 under the state root, so the',
   '                 drain follows its chain until the file changes; refused inside a bot run',
-  '  ui [--ascii] [--bell]',
+  '  ui [--ascii] [--bell] [--mouse]',
   '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
   '                 with cargo build --release --locked, NO_COLOR draws it without colour',
   '                 and --ascii draws plain ASCII glyphs',
   '                 --bell rings the terminal bell when more items wait',
+  '                 --mouse lets the wheel scroll and a click pick a tab',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
   '',
@@ -184,7 +185,7 @@ const USAGE = [
 
 const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
-const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'list', 'transcript', 'check', 'remove']);
+const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'mouse', 'list', 'transcript', 'check', 'remove']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
@@ -258,7 +259,7 @@ const VERB_SPECS = {
   routines: { ids: 0, options: ['json'] },
   runs: { ids: 0, options: ['json'] },
   workflow: { ids: 1, options: ['json'] },
-  ui: { ids: 0, options: ['ascii', 'bell'] },
+  ui: { ids: 0, options: ['ascii', 'bell', 'mouse'] },
   setup: { ids: 0, options: ['check', 'remove', 'json'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
@@ -3273,6 +3274,7 @@ async function uiVerb(parsed) {
   if (typeof noColor === 'string' && noColor !== '') args.push('--mono');
   if (parsed.options.ascii === true) args.push('--ascii');
   if (parsed.options.bell === true) args.push('--bell');
+  if (parsed.options.mouse === true) args.push('--mouse');
   const run = spawnSync(bin, args, { stdio: 'inherit' });
   if (run.error) {
     process.stderr.write(`bots: ui did not start: ${run.error.message}\n`);

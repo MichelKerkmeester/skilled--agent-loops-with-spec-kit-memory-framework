@@ -333,6 +333,15 @@ fn activity_body(
     let detail_width = g
         .detail
         .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
+    // The open detail takes the whole body, so a terminal without the column reads the page.
+    if let Some(row) = selected
+        .and_then(|key| find_row(kept, key))
+        .filter(|_| state.detail)
+    {
+        return Body::detail_page(area, state.sidebar(), |width| {
+            activity_detail(state, row, width, look)
+        });
+    }
     let detail = match selected.and_then(|key| find_row(kept, key)) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
         // lines of the same page in the dock there, so the selected row's facts stay on screen.

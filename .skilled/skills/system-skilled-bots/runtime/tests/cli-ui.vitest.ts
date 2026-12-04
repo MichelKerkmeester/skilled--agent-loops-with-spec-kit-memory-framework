@@ -138,6 +138,22 @@ describe('bots ui', () => {
     expect(argv).not.toContain('--ascii');
   });
 
+  it('passes --mouse only when asked', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--mouse'], {
+      BOTS_UI_BIN: bin,
+    });
+    expect(run.status).toBe(7);
+    expect(recordedArgv(bin)).toContain('--mouse');
+
+    const plain = stubBinary();
+    const without = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-')], {
+      BOTS_UI_BIN: plain,
+    });
+    expect(without.status).toBe(7);
+    expect(recordedArgv(plain)).not.toContain('--mouse');
+  });
+
   it('refuses ui-unavailable for an absent crate', () => {
     const tree = tempDir('bots-tree-');
     const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);

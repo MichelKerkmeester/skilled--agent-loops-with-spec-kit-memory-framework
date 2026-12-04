@@ -4004,20 +4004,20 @@ cursor 7,20
 
 
 
-
-
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Commands                                                                1 of 3
+ Commands                                                                1 of 9
 
  /r
 
- ❯ run      bots run -- digest
-   resume   bots resume -- digest
-   filter   rows whose bot id contains <text>
+ ❯ run            bots run -- digest
+   resume         bots resume -- digest
+   filter         rows whose bot id contains <text>
+   r refresh      Read the tab's data again now
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -4036,13 +4036,27 @@ style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
 style 2:1-17 fg=Reset bg=Reset mod=BOLD
 style 2:18-39 fg=Reset bg=Reset mod=DIM
-style 13:1-78 fg=Reset bg=Reset mod=BOLD
-style 14:1-8 fg=Reset bg=Reset mod=BOLD
-style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
-style 18:12-29 fg=Reset bg=Reset mod=DIM
-style 19:12-32 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=BOLD
+style 8:1-8 fg=Reset bg=Reset mod=BOLD
+style 8:73-78 fg=Reset bg=Reset mod=DIM
+style 12:1-3 fg=Reset bg=Reset mod=BOLD
+style 12:18-35 fg=Reset bg=Reset mod=DIM
+style 13:3-3 fg=Reset bg=Reset mod=BOLD
+style 13:18-38 fg=Reset bg=Reset mod=DIM
+style 14:8-8 fg=Reset bg=Reset mod=BOLD
+style 14:18-50 fg=Reset bg=Reset mod=DIM
+style 15:3-3 fg=Reset bg=Reset mod=BOLD
+style 15:18-46 fg=Reset bg=Reset mod=DIM
+style 16:10-10 fg=Reset bg=Reset mod=BOLD
+style 16:18-67 fg=Reset bg=Reset mod=DIM
+style 17:5-5 fg=Reset bg=Reset mod=BOLD
+style 17:18-48 fg=Reset bg=Reset mod=DIM
+style 18:5-5 fg=Reset bg=Reset mod=BOLD
+style 18:18-67 fg=Reset bg=Reset mod=DIM
+style 19:5-5 fg=Reset bg=Reset mod=BOLD
+style 19:18-72 fg=Reset bg=Reset mod=DIM
+style 20:7-7 fg=Reset bg=Reset mod=BOLD
+style 20:18-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4069,20 +4083,20 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Commands                                                                                                        1 of 3
+ Commands                                                                                                        1 of 9
 
  /r
 
- ❯ run      bots run -- digest
-   resume   bots resume -- digest
-   filter   rows whose bot id contains <text>
+ ❯ run            bots run -- digest
+   resume         bots resume -- digest
+   filter         rows whose bot id contains <text>
+   r refresh      Read the tab's data again now
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
@@ -4102,13 +4116,27 @@ style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-119 fg=Reset bg=Reset mod=DIM
 style 2:1-17 fg=Reset bg=Reset mod=BOLD
 style 2:18-39 fg=Reset bg=Reset mod=DIM
-style 28:1-118 fg=Reset bg=Reset mod=BOLD
-style 29:1-8 fg=Reset bg=Reset mod=BOLD
-style 29:113-118 fg=Reset bg=Reset mod=DIM
-style 33:1-2 fg=Reset bg=Reset mod=BOLD
-style 33:12-29 fg=Reset bg=Reset mod=DIM
-style 34:12-32 fg=Reset bg=Reset mod=DIM
-style 35:12-44 fg=Reset bg=Reset mod=DIM
+style 22:1-118 fg=Reset bg=Reset mod=BOLD
+style 23:1-8 fg=Reset bg=Reset mod=BOLD
+style 23:113-118 fg=Reset bg=Reset mod=DIM
+style 27:1-3 fg=Reset bg=Reset mod=BOLD
+style 27:18-35 fg=Reset bg=Reset mod=DIM
+style 28:3-3 fg=Reset bg=Reset mod=BOLD
+style 28:18-38 fg=Reset bg=Reset mod=DIM
+style 29:8-8 fg=Reset bg=Reset mod=BOLD
+style 29:18-50 fg=Reset bg=Reset mod=DIM
+style 30:3-3 fg=Reset bg=Reset mod=BOLD
+style 30:18-46 fg=Reset bg=Reset mod=DIM
+style 31:10-10 fg=Reset bg=Reset mod=BOLD
+style 31:18-67 fg=Reset bg=Reset mod=DIM
+style 32:5-5 fg=Reset bg=Reset mod=BOLD
+style 32:18-48 fg=Reset bg=Reset mod=DIM
+style 33:5-5 fg=Reset bg=Reset mod=BOLD
+style 33:18-67 fg=Reset bg=Reset mod=DIM
+style 34:5-5 fg=Reset bg=Reset mod=BOLD
+style 34:18-72 fg=Reset bg=Reset mod=DIM
+style 35:7-7 fg=Reset bg=Reset mod=BOLD
+style 35:18-38 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4148,20 +4176,20 @@ Too small · Ctrl+D exit
 
 
 
-
-
-
-
-
-
  ------------------------------------------------------------------------------
- Commands                                                                1 of 3
+ Commands                                                                1 of 9
 
  /r
 
- > run      bots run -- digest
-   resume   bots resume -- digest
-   filter   rows whose bot id contains <text>
+ > run            bots run -- digest
+   resume         bots resume -- digest
+   filter         rows whose bot id contains <text>
+   r refresh      Read the tab's data again now
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -4180,13 +4208,27 @@ style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
 style 2:1-19 fg=Reset bg=Reset mod=BOLD
 style 2:20-41 fg=Reset bg=Reset mod=DIM
-style 13:1-78 fg=Reset bg=Reset mod=BOLD
-style 14:1-8 fg=Reset bg=Reset mod=BOLD
-style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
-style 18:12-29 fg=Reset bg=Reset mod=DIM
-style 19:12-32 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=BOLD
+style 8:1-8 fg=Reset bg=Reset mod=BOLD
+style 8:73-78 fg=Reset bg=Reset mod=DIM
+style 12:1-3 fg=Reset bg=Reset mod=BOLD
+style 12:18-35 fg=Reset bg=Reset mod=DIM
+style 13:3-3 fg=Reset bg=Reset mod=BOLD
+style 13:18-38 fg=Reset bg=Reset mod=DIM
+style 14:8-8 fg=Reset bg=Reset mod=BOLD
+style 14:18-50 fg=Reset bg=Reset mod=DIM
+style 15:3-3 fg=Reset bg=Reset mod=BOLD
+style 15:18-46 fg=Reset bg=Reset mod=DIM
+style 16:10-10 fg=Reset bg=Reset mod=BOLD
+style 16:18-67 fg=Reset bg=Reset mod=DIM
+style 17:5-5 fg=Reset bg=Reset mod=BOLD
+style 17:18-48 fg=Reset bg=Reset mod=DIM
+style 18:5-5 fg=Reset bg=Reset mod=BOLD
+style 18:18-67 fg=Reset bg=Reset mod=DIM
+style 19:5-5 fg=Reset bg=Reset mod=BOLD
+style 19:18-72 fg=Reset bg=Reset mod=DIM
+style 20:7-7 fg=Reset bg=Reset mod=BOLD
+style 20:18-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4213,20 +4255,20 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
-
-
-
  ----------------------------------------------------------------------------------------------------------------------
- Commands                                                                                                        1 of 3
+ Commands                                                                                                        1 of 9
 
  /r
 
- > run      bots run -- digest
-   resume   bots resume -- digest
-   filter   rows whose bot id contains <text>
+ > run            bots run -- digest
+   resume         bots resume -- digest
+   filter         rows whose bot id contains <text>
+   r refresh      Read the tab's data again now
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
 
  ^v select - type to filter - Bksp delete - Enter select - Esc close
@@ -4246,13 +4288,27 @@ style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-119 fg=Reset bg=Reset mod=DIM
 style 2:1-19 fg=Reset bg=Reset mod=BOLD
 style 2:20-41 fg=Reset bg=Reset mod=DIM
-style 28:1-118 fg=Reset bg=Reset mod=BOLD
-style 29:1-8 fg=Reset bg=Reset mod=BOLD
-style 29:113-118 fg=Reset bg=Reset mod=DIM
-style 33:1-2 fg=Reset bg=Reset mod=BOLD
-style 33:12-29 fg=Reset bg=Reset mod=DIM
-style 34:12-32 fg=Reset bg=Reset mod=DIM
-style 35:12-44 fg=Reset bg=Reset mod=DIM
+style 22:1-118 fg=Reset bg=Reset mod=BOLD
+style 23:1-8 fg=Reset bg=Reset mod=BOLD
+style 23:113-118 fg=Reset bg=Reset mod=DIM
+style 27:1-3 fg=Reset bg=Reset mod=BOLD
+style 27:18-35 fg=Reset bg=Reset mod=DIM
+style 28:3-3 fg=Reset bg=Reset mod=BOLD
+style 28:18-38 fg=Reset bg=Reset mod=DIM
+style 29:8-8 fg=Reset bg=Reset mod=BOLD
+style 29:18-50 fg=Reset bg=Reset mod=DIM
+style 30:3-3 fg=Reset bg=Reset mod=BOLD
+style 30:18-46 fg=Reset bg=Reset mod=DIM
+style 31:10-10 fg=Reset bg=Reset mod=BOLD
+style 31:18-67 fg=Reset bg=Reset mod=DIM
+style 32:5-5 fg=Reset bg=Reset mod=BOLD
+style 32:18-48 fg=Reset bg=Reset mod=DIM
+style 33:5-5 fg=Reset bg=Reset mod=BOLD
+style 33:18-67 fg=Reset bg=Reset mod=DIM
+style 34:5-5 fg=Reset bg=Reset mod=BOLD
+style 34:18-72 fg=Reset bg=Reset mod=DIM
+style 35:7-7 fg=Reset bg=Reset mod=BOLD
+style 35:18-38 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4292,20 +4348,20 @@ Too small - Ctrl+D exit
 
 
 
-
-
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Commands                                                                1 of 3
+ Commands                                                                1 of 9
 
  /r
 
- ❯ run      bots run -- digest
-   resume   bots resume -- digest
-   filter   rows whose bot id contains <text>
+ ❯ run            bots run -- digest
+   resume         bots resume -- digest
+   filter         rows whose bot id contains <text>
+   r refresh      Read the tab's data again now
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -4324,13 +4380,27 @@ style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
 style 2:1-17 fg=Reset bg=Reset mod=BOLD
 style 2:18-39 fg=Reset bg=Reset mod=DIM
-style 13:1-78 fg=Reset bg=Reset mod=BOLD
-style 14:1-8 fg=Reset bg=Reset mod=BOLD
-style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
-style 18:12-29 fg=Reset bg=Reset mod=DIM
-style 19:12-32 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 7:1-78 fg=Reset bg=Reset mod=BOLD
+style 8:1-8 fg=Reset bg=Reset mod=BOLD
+style 8:73-78 fg=Reset bg=Reset mod=DIM
+style 12:1-3 fg=Reset bg=Reset mod=BOLD
+style 12:18-35 fg=Reset bg=Reset mod=DIM
+style 13:3-3 fg=Reset bg=Reset mod=BOLD
+style 13:18-38 fg=Reset bg=Reset mod=DIM
+style 14:8-8 fg=Reset bg=Reset mod=BOLD
+style 14:18-50 fg=Reset bg=Reset mod=DIM
+style 15:3-3 fg=Reset bg=Reset mod=BOLD
+style 15:18-46 fg=Reset bg=Reset mod=DIM
+style 16:10-10 fg=Reset bg=Reset mod=BOLD
+style 16:18-67 fg=Reset bg=Reset mod=DIM
+style 17:5-5 fg=Reset bg=Reset mod=BOLD
+style 17:18-48 fg=Reset bg=Reset mod=DIM
+style 18:5-5 fg=Reset bg=Reset mod=BOLD
+style 18:18-67 fg=Reset bg=Reset mod=DIM
+style 19:5-5 fg=Reset bg=Reset mod=BOLD
+style 19:18-72 fg=Reset bg=Reset mod=DIM
+style 20:7-7 fg=Reset bg=Reset mod=BOLD
+style 20:18-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4338,24 +4408,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ scroll
- PgUp/PgDn page          Enter type              / commands
- ? help                  b bot                   Ctrl+C exit
- Ctrl+D exit             Ctrl+P commands         r refresh
- Ctrl+L redraw           Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ scroll               Scroll the text one row up or down
+ PgUp/PgDn page          Move up or down one page
+ Enter type              Start typing a message to the bot
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ b bot                   Choose which bot the chat talks to
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Enter send              ↑↓ history
- Bksp delete             Esc leave               Ctrl+U clear
- Ctrl+J new line         ←→ Home End move        Ctrl+C leave
- \ Enter new line        Ctrl+S stash            Shift+Enter new line
- Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
- Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
- Alt+D delete next word
-
- Choosing a bot
- ↑↓ select               Enter choose            Esc close
- Ctrl+C close
+ type message            Type the message to the bot
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4373,8 +4443,7 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 18:1-14 fg=Reset bg=Reset mod=BOLD
+style 19:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4382,24 +4451,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ scroll
- PgUp/PgDn page          Enter type              / commands
- ? help                  b bot                   Ctrl+C exit
- Ctrl+D exit             Ctrl+P commands         r refresh
- Ctrl+L redraw           Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ scroll               Scroll the text one row up or down
+ PgUp/PgDn page          Move up or down one page
+ Enter type              Start typing a message to the bot
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ b bot                   Choose which bot the chat talks to
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Enter send              ↑↓ history
- Bksp delete             Esc leave               Ctrl+U clear
- Ctrl+J new line         ←→ Home End move        Ctrl+C leave
- \ Enter new line        Ctrl+S stash            Shift+Enter new line
- Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
- Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
- Alt+D delete next word
-
- Choosing a bot
- ↑↓ select               Enter choose            Esc close
- Ctrl+C close
+ type message            Type the message to the bot
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4417,8 +4486,7 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 18:1-14 fg=Reset bg=Reset mod=BOLD
+style 19:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4426,24 +4494,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 -------------------------------------------========-----------------------------
  ------------------------------------------------------------------------------
- Alt+1..4 tabs           [ ] cycle               ^v scroll
- PgUp/PgDn page          Enter type              / commands
- ? help                  b bot                   Ctrl+C exit
- Ctrl+D exit             Ctrl+P commands         r refresh
- Ctrl+L redraw           Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ^v scroll               Scroll the text one row up or down
+ PgUp/PgDn page          Move up or down one page
+ Enter type              Start typing a message to the bot
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ b bot                   Choose which bot the chat talks to
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
 
  Typing a message
- type message            Enter send              ^v history
- Bksp delete             Esc leave               Ctrl+U clear
- Ctrl+J new line         <> Home End move        Ctrl+C leave
- \ Enter new line        Ctrl+S stash            Shift+Enter new line
- Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
- Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
- Alt+D delete next word
-
- Choosing a bot
- ^v select               Enter choose            Esc close
- Ctrl+C close
+ type message            Type the message to the bot
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4461,33 +4529,32 @@ style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 18:1-14 fg=Reset bg=Reset mod=BOLD
+style 19:1-16 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
- Loading activity…  bots activity --json
-
-
-
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          / commands              ? help
- Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
- r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ Enter open              Open the selected row
+ d detail                Open the selected row's detail over the list
 
  Command menu
- ↑↓ select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
- Esc back                Ctrl+C close            y run
+ ↑↓ select               Select the entry above or below in the menu
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4504,35 +4571,33 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-17 fg=Reset bg=Reset mod=BOLD
-style 2:18-39 fg=Reset bg=Reset mod=DIM
-style 10:1-78 fg=Reset bg=Reset mod=BOLD
-style 17:1-12 fg=Reset bg=Reset mod=BOLD
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 19:1-12 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 mono
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────━━━━━━━━━━━━─────────────────────────────────────────────────────────────
- Loading activity…  bots activity --json
-
-
-
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          / commands              ? help
- Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
- r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ Enter open              Open the selected row
+ d detail                Open the selected row's detail over the list
 
  Command menu
- ↑↓ select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
- Esc back                Ctrl+C close            y run
+ ↑↓ select               Select the entry above or below in the menu
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4549,35 +4614,33 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-17 fg=Reset bg=Reset mod=BOLD
-style 2:18-39 fg=Reset bg=Reset mod=DIM
-style 10:1-78 fg=Reset bg=Reset mod=BOLD
-style 17:1-12 fg=Reset bg=Reset mod=BOLD
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 19:1-12 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === help: the keys on activity 80x24 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 -------============-------------------------------------------------------------
- Loading activity...  bots activity --json
-
-
-
-
-
-
-
  ------------------------------------------------------------------------------
- Alt+1..4 tabs           [ ] cycle               ^v jk select
- PgUp/PgDn page          / commands              ? help
- Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
- r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ^v jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ Enter open              Open the selected row
+ d detail                Open the selected row's detail over the list
 
  Command menu
- ^v select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
- Esc back                Ctrl+C close            y run
+ ^v select               Select the entry above or below in the menu
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4594,10 +4657,8 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-19 fg=Reset bg=Reset mod=BOLD
-style 2:20-41 fg=Reset bg=Reset mod=DIM
-style 10:1-78 fg=Reset bg=Reset mod=BOLD
-style 17:1-12 fg=Reset bg=Reset mod=BOLD
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 19:1-12 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4605,12 +4666,12 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          Enter open              / commands
- ? help                  Ctrl+C exit             Ctrl+D exit
- Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend
-
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ Enter open              Open the selected row
+ / commands              Open the command menu for the tab you are on
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4635,24 +4696,24 @@ style 11:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ────────────────────━━━━━━━━━───────────────────────────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────
- Alt+1..4 tabs           [ ] cycle               ↑↓ jk select
- PgUp/PgDn page          Enter open              / commands
- ? help                  Ctrl+C exit             Ctrl+D exit
- Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ↑↓ jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ Enter open              Open the selected row
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ d detail                Open the selected row's detail over the list
 
  Answering a prompt
- ↑↓ move                 1-9 pick                t type
- n deny                  y approve once          Esc close
- type answer             Enter send              Bksp delete
- Enter confirm           Esc back                Enter pick
- PgUp/PgDn page          Ctrl+C close            ←→ Home End move
- Ctrl+A/E line ends      Ctrl+W delete word      Ctrl+K delete to end
- Ctrl+Y put back         Alt+B/F word            Alt+D delete next word
-
- Command menu
- ↑↓ select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
+ ↑↓ move                 Move the highlight to the row above or below
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4670,8 +4731,7 @@ style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-18 fg=Reset bg=Reset mod=BOLD
-style 18:1-12 fg=Reset bg=Reset mod=BOLD
+style 19:1-18 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4679,24 +4739,24 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 --------------------=========---------------------------------------------------
  ------------------------------------------------------------------------------
- Alt+1..4 tabs           [ ] cycle               ^v jk select
- PgUp/PgDn page          Enter open              / commands
- ? help                  Ctrl+C exit             Ctrl+D exit
- Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend
+ Alt+1..4 tabs           Go straight to Activity, Inbox, Routines or Chat
+ [ ] cycle               Go to the previous or the next tab
+ ^v jk select            Select the row above or below in the list
+ PgUp/PgDn page          Move up or down one page
+ Enter open              Open the selected row
+ / commands              Open the command menu for the tab you are on
+ ? help                  Open this list of keys for the tab you are on
+ Ctrl+C exit             Press twice to leave the screen
+ Ctrl+D exit             Press twice to leave the screen, the second press
+                         quits
+ Ctrl+P commands         Open the command menu for the tab you are on
+ r refresh               Read the tab's data again now
+ Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+Z suspend          Suspend the screen to the shell, fg brings it back
+ d detail                Open the selected row's detail over the list
 
  Answering a prompt
- ^v move                 1-9 pick                t type
- n deny                  y approve once          Esc close
- type answer             Enter send              Bksp delete
- Enter confirm           Esc back                Enter pick
- PgUp/PgDn page          Ctrl+C close            <> Home End move
- Ctrl+A/E line ends      Ctrl+W delete word      Ctrl+K delete to end
- Ctrl+Y put back         Alt+B/F word            Alt+D delete next word
-
- Command menu
- ^v select               type to filter          Bksp delete
- Enter select            Esc close               Enter confirm
+ ^v move                 Move the highlight to the row above or below
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4714,33 +4774,32 @@ style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-28 fg=Reset bg=Reset mod=BOLD
 style 1:29-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
-style 9:1-18 fg=Reset bg=Reset mod=BOLD
-style 18:1-12 fg=Reset bg=Reset mod=BOLD
+style 19:1-18 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
 ──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
- 1 routine
-
-   ↻ digest                                                                   -
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Commands                                                                1 of 7
+ Commands                                                               1 of 15
 
  /
 
- ❯ run      bots run -- digest
-   pause    bots pause -- digest
-   resume   bots resume -- digest
-   enable   bots enable -- digest
-   disable  bots disable -- digest
-   bot      go to digest on the Chat tab
-   filter   rows whose bot id contains <text>
+ ❯ run            bots run -- digest
+   pause          bots pause -- digest
+   resume         bots resume -- digest
+   enable         bots enable -- digest
+   disable        bots disable -- digest
+   bot            go to digest on the Chat tab
+   filter         rows whose bot id contains <text>
+   ? help         Open this list of keys for the tab you are on
+   r refresh      Read the tab's data again now
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -4757,49 +4816,49 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 2:1-9 fg=Reset bg=Reset mod=DIM
-style 4:1-2 fg=Reset bg=Reset mod=BOLD
-style 4:3-4 fg=Reset bg=Reset mod=DIM
-style 4:5-10 fg=Reset bg=Reset mod=BOLD
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-4 fg=Reset bg=Reset mod=DIM
-style 6:1-4 fg=Reset bg=Reset mod=DIM
-style 9:1-78 fg=Reset bg=Reset mod=BOLD
-style 10:1-8 fg=Reset bg=Reset mod=BOLD
-style 10:73-78 fg=Reset bg=Reset mod=DIM
-style 14:1-2 fg=Reset bg=Reset mod=BOLD
-style 14:12-29 fg=Reset bg=Reset mod=DIM
-style 15:12-31 fg=Reset bg=Reset mod=DIM
-style 16:12-32 fg=Reset bg=Reset mod=DIM
-style 17:12-32 fg=Reset bg=Reset mod=DIM
-style 18:12-33 fg=Reset bg=Reset mod=DIM
-style 19:12-39 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 3:1-8 fg=Reset bg=Reset mod=BOLD
+style 3:72-78 fg=Reset bg=Reset mod=DIM
+style 7:1-2 fg=Reset bg=Reset mod=BOLD
+style 7:18-35 fg=Reset bg=Reset mod=DIM
+style 8:18-37 fg=Reset bg=Reset mod=DIM
+style 9:18-38 fg=Reset bg=Reset mod=DIM
+style 10:18-38 fg=Reset bg=Reset mod=DIM
+style 11:18-39 fg=Reset bg=Reset mod=DIM
+style 12:18-45 fg=Reset bg=Reset mod=DIM
+style 13:18-50 fg=Reset bg=Reset mod=DIM
+style 14:18-62 fg=Reset bg=Reset mod=DIM
+style 15:18-46 fg=Reset bg=Reset mod=DIM
+style 16:18-48 fg=Reset bg=Reset mod=DIM
+style 17:18-67 fg=Reset bg=Reset mod=DIM
+style 18:18-67 fg=Reset bg=Reset mod=DIM
+style 19:18-72 fg=Reset bg=Reset mod=DIM
+style 20:18-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 mono
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
 ──────────────────────────────━━━━━━━━━━━━──────────────────────────────────────
- 1 routine
-
-   ↻ digest                                                                   -
-
-
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Commands                                                                1 of 7
+ Commands                                                               1 of 15
 
  /
 
- ❯ run      bots run -- digest
-   pause    bots pause -- digest
-   resume   bots resume -- digest
-   enable   bots enable -- digest
-   disable  bots disable -- digest
-   bot      go to digest on the Chat tab
-   filter   rows whose bot id contains <text>
+ ❯ run            bots run -- digest
+   pause          bots pause -- digest
+   resume         bots resume -- digest
+   enable         bots enable -- digest
+   disable        bots disable -- digest
+   bot            go to digest on the Chat tab
+   filter         rows whose bot id contains <text>
+   ? help         Open this list of keys for the tab you are on
+   r refresh      Read the tab's data again now
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -4816,49 +4875,49 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 2:1-9 fg=Reset bg=Reset mod=DIM
-style 4:1-2 fg=Reset bg=Reset mod=BOLD
-style 4:3-4 fg=Reset bg=Reset mod=DIM
-style 4:5-10 fg=Reset bg=Reset mod=BOLD
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-4 fg=Reset bg=Reset mod=DIM
-style 6:1-4 fg=Reset bg=Reset mod=DIM
-style 9:1-78 fg=Reset bg=Reset mod=BOLD
-style 10:1-8 fg=Reset bg=Reset mod=BOLD
-style 10:73-78 fg=Reset bg=Reset mod=DIM
-style 14:1-2 fg=Reset bg=Reset mod=BOLD
-style 14:12-29 fg=Reset bg=Reset mod=DIM
-style 15:12-31 fg=Reset bg=Reset mod=DIM
-style 16:12-32 fg=Reset bg=Reset mod=DIM
-style 17:12-32 fg=Reset bg=Reset mod=DIM
-style 18:12-33 fg=Reset bg=Reset mod=DIM
-style 19:12-39 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 3:1-8 fg=Reset bg=Reset mod=BOLD
+style 3:72-78 fg=Reset bg=Reset mod=DIM
+style 7:1-2 fg=Reset bg=Reset mod=BOLD
+style 7:18-35 fg=Reset bg=Reset mod=DIM
+style 8:18-37 fg=Reset bg=Reset mod=DIM
+style 9:18-38 fg=Reset bg=Reset mod=DIM
+style 10:18-38 fg=Reset bg=Reset mod=DIM
+style 11:18-39 fg=Reset bg=Reset mod=DIM
+style 12:18-45 fg=Reset bg=Reset mod=DIM
+style 13:18-50 fg=Reset bg=Reset mod=DIM
+style 14:18-62 fg=Reset bg=Reset mod=DIM
+style 15:18-46 fg=Reset bg=Reset mod=DIM
+style 16:18-48 fg=Reset bg=Reset mod=DIM
+style 17:18-67 fg=Reset bg=Reset mod=DIM
+style 18:18-67 fg=Reset bg=Reset mod=DIM
+style 19:18-72 fg=Reset bg=Reset mod=DIM
+style 20:18-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the routines menu 80x24 ascii
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       5 bots
 ------------------------------============--------------------------------------
- 1 routine
-
-   r digest                                                                   -
-
-
-
-
  ------------------------------------------------------------------------------
- Commands                                                                1 of 7
+ Commands                                                               1 of 15
 
  /
 
- > run      bots run -- digest
-   pause    bots pause -- digest
-   resume   bots resume -- digest
-   enable   bots enable -- digest
-   disable  bots disable -- digest
-   bot      go to digest on the Chat tab
-   filter   rows whose bot id contains <text>
+ > run            bots run -- digest
+   pause          bots pause -- digest
+   resume         bots resume -- digest
+   enable         bots enable -- digest
+   disable        bots disable -- digest
+   bot            go to digest on the Chat tab
+   filter         rows whose bot id contains <text>
+   ? help         Open this list of keys for the tab you are on
+   r refresh      Read the tab's data again now
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
 
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -4875,24 +4934,24 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-29 fg=Reset bg=Reset mod=DIM
 style 1:30-41 fg=Reset bg=Reset mod=BOLD
 style 1:42-79 fg=Reset bg=Reset mod=DIM
-style 2:1-9 fg=Reset bg=Reset mod=DIM
-style 4:1-2 fg=Reset bg=Reset mod=BOLD
-style 4:3-4 fg=Reset bg=Reset mod=DIM
-style 4:5-10 fg=Reset bg=Reset mod=BOLD
-style 4:78-78 fg=Reset bg=Reset mod=DIM
-style 5:1-4 fg=Reset bg=Reset mod=DIM
-style 6:1-4 fg=Reset bg=Reset mod=DIM
-style 9:1-78 fg=Reset bg=Reset mod=BOLD
-style 10:1-8 fg=Reset bg=Reset mod=BOLD
-style 10:73-78 fg=Reset bg=Reset mod=DIM
-style 14:1-2 fg=Reset bg=Reset mod=BOLD
-style 14:12-29 fg=Reset bg=Reset mod=DIM
-style 15:12-31 fg=Reset bg=Reset mod=DIM
-style 16:12-32 fg=Reset bg=Reset mod=DIM
-style 17:12-32 fg=Reset bg=Reset mod=DIM
-style 18:12-33 fg=Reset bg=Reset mod=DIM
-style 19:12-39 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 3:1-8 fg=Reset bg=Reset mod=BOLD
+style 3:72-78 fg=Reset bg=Reset mod=DIM
+style 7:1-2 fg=Reset bg=Reset mod=BOLD
+style 7:18-35 fg=Reset bg=Reset mod=DIM
+style 8:18-37 fg=Reset bg=Reset mod=DIM
+style 9:18-38 fg=Reset bg=Reset mod=DIM
+style 10:18-38 fg=Reset bg=Reset mod=DIM
+style 11:18-39 fg=Reset bg=Reset mod=DIM
+style 12:18-45 fg=Reset bg=Reset mod=DIM
+style 13:18-50 fg=Reset bg=Reset mod=DIM
+style 14:18-62 fg=Reset bg=Reset mod=DIM
+style 15:18-46 fg=Reset bg=Reset mod=DIM
+style 16:18-48 fg=Reset bg=Reset mod=DIM
+style 17:18-67 fg=Reset bg=Reset mod=DIM
+style 18:18-67 fg=Reset bg=Reset mod=DIM
+style 19:18-72 fg=Reset bg=Reset mod=DIM
+style 20:18-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -5052,25 +5111,25 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 === palette: the body draws blank beside it 80x24 color
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
- 1 needs you
-
- Permission needed 1
-   ● Ship the release?                                                        ?
-     hello
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Commands                                                                1 of 7
+ Commands                                                               1 of 14
 
  /
 
- ❯ run      bots run -- hello
-   pause    bots pause -- hello
-   resume   bots resume -- hello
-   enable   bots enable -- hello
-   disable  bots disable -- hello
-   open     open the selected item's prompt
-   filter   rows whose bot id contains <text>
+ ❯ run            bots run -- hello
+   pause          bots pause -- hello
+   resume         bots resume -- hello
+   enable         bots enable -- hello
+   disable        bots disable -- hello
+   filter         rows whose bot id contains <text>
+   ? help         Open this list of keys for the tab you are on
+   r refresh      Read the tab's data again now
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
+   d detail       Open the selected row's detail over the list
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -5087,49 +5146,49 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-32 fg=Reset bg=Reset mod=BOLD
 style 1:33-79 fg=Reset bg=Reset mod=DIM
-style 2:1-11 fg=Reset bg=Reset mod=DIM
-style 4:1-19 fg=Reset bg=Reset mod=DIM
-style 5:1-2 fg=Reset bg=Reset mod=BOLD
-style 5:3-4 fg=Yellow bg=Reset mod=BOLD
-style 5:5-21 fg=Reset bg=Reset mod=BOLD
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-9 fg=Reset bg=Reset mod=DIM
-style 9:1-78 fg=Reset bg=Reset mod=BOLD
-style 10:1-8 fg=Reset bg=Reset mod=BOLD
-style 10:73-78 fg=Reset bg=Reset mod=DIM
-style 14:1-2 fg=Reset bg=Reset mod=BOLD
-style 14:12-28 fg=Reset bg=Reset mod=DIM
-style 15:12-30 fg=Reset bg=Reset mod=DIM
-style 16:12-31 fg=Reset bg=Reset mod=DIM
-style 17:12-31 fg=Reset bg=Reset mod=DIM
-style 18:12-32 fg=Reset bg=Reset mod=DIM
-style 19:12-42 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 3:1-8 fg=Reset bg=Reset mod=BOLD
+style 3:72-78 fg=Reset bg=Reset mod=DIM
+style 7:1-2 fg=Reset bg=Reset mod=BOLD
+style 7:18-34 fg=Reset bg=Reset mod=DIM
+style 8:18-36 fg=Reset bg=Reset mod=DIM
+style 9:18-37 fg=Reset bg=Reset mod=DIM
+style 10:18-37 fg=Reset bg=Reset mod=DIM
+style 11:18-38 fg=Reset bg=Reset mod=DIM
+style 12:18-50 fg=Reset bg=Reset mod=DIM
+style 13:18-62 fg=Reset bg=Reset mod=DIM
+style 14:18-46 fg=Reset bg=Reset mod=DIM
+style 15:18-48 fg=Reset bg=Reset mod=DIM
+style 16:18-67 fg=Reset bg=Reset mod=DIM
+style 17:18-67 fg=Reset bg=Reset mod=DIM
+style 18:18-72 fg=Reset bg=Reset mod=DIM
+style 19:18-38 fg=Reset bg=Reset mod=DIM
+style 20:18-61 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the body draws blank beside it 80x24 mono
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
 ────────────────────━━━━━━━━━━━━━───────────────────────────────────────────────
- 1 needs you
-
- Permission needed 1
-   ● Ship the release?                                                        ?
-     hello
-
-
  ──────────────────────────────────────────────────────────────────────────────
- Commands                                                                1 of 7
+ Commands                                                               1 of 14
 
  /
 
- ❯ run      bots run -- hello
-   pause    bots pause -- hello
-   resume   bots resume -- hello
-   enable   bots enable -- hello
-   disable  bots disable -- hello
-   open     open the selected item's prompt
-   filter   rows whose bot id contains <text>
+ ❯ run            bots run -- hello
+   pause          bots pause -- hello
+   resume         bots resume -- hello
+   enable         bots enable -- hello
+   disable        bots disable -- hello
+   filter         rows whose bot id contains <text>
+   ? help         Open this list of keys for the tab you are on
+   r refresh      Read the tab's data again now
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
+   d detail       Open the selected row's detail over the list
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
  Ctrl+C close · Ctrl+D exit
@@ -5146,47 +5205,49 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-32 fg=Reset bg=Reset mod=BOLD
 style 1:33-79 fg=Reset bg=Reset mod=DIM
-style 2:1-11 fg=Reset bg=Reset mod=DIM
-style 4:1-19 fg=Reset bg=Reset mod=DIM
-style 5:1-21 fg=Reset bg=Reset mod=BOLD
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-9 fg=Reset bg=Reset mod=DIM
-style 9:1-78 fg=Reset bg=Reset mod=BOLD
-style 10:1-8 fg=Reset bg=Reset mod=BOLD
-style 10:73-78 fg=Reset bg=Reset mod=DIM
-style 14:1-2 fg=Reset bg=Reset mod=BOLD
-style 14:12-28 fg=Reset bg=Reset mod=DIM
-style 15:12-30 fg=Reset bg=Reset mod=DIM
-style 16:12-31 fg=Reset bg=Reset mod=DIM
-style 17:12-31 fg=Reset bg=Reset mod=DIM
-style 18:12-32 fg=Reset bg=Reset mod=DIM
-style 19:12-42 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 3:1-8 fg=Reset bg=Reset mod=BOLD
+style 3:72-78 fg=Reset bg=Reset mod=DIM
+style 7:1-2 fg=Reset bg=Reset mod=BOLD
+style 7:18-34 fg=Reset bg=Reset mod=DIM
+style 8:18-36 fg=Reset bg=Reset mod=DIM
+style 9:18-37 fg=Reset bg=Reset mod=DIM
+style 10:18-37 fg=Reset bg=Reset mod=DIM
+style 11:18-38 fg=Reset bg=Reset mod=DIM
+style 12:18-50 fg=Reset bg=Reset mod=DIM
+style 13:18-62 fg=Reset bg=Reset mod=DIM
+style 14:18-46 fg=Reset bg=Reset mod=DIM
+style 15:18-48 fg=Reset bg=Reset mod=DIM
+style 16:18-67 fg=Reset bg=Reset mod=DIM
+style 17:18-67 fg=Reset bg=Reset mod=DIM
+style 18:18-72 fg=Reset bg=Reset mod=DIM
+style 19:18-38 fg=Reset bg=Reset mod=DIM
+style 20:18-61 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === palette: the body draws blank beside it 80x24 ascii
  bots   1 Activity   2 Inbox (1)   3 Routines   4 Chat                   4 bots
 --------------------=============-----------------------------------------------
- 1 needs you
-
- Permission needed 1
-   ! Ship the release?                                                        ?
-     hello
-
-
  ------------------------------------------------------------------------------
- Commands                                                                1 of 7
+ Commands                                                               1 of 14
 
  /
 
- > run      bots run -- hello
-   pause    bots pause -- hello
-   resume   bots resume -- hello
-   enable   bots enable -- hello
-   disable  bots disable -- hello
-   open     open the selected item's prompt
-   filter   rows whose bot id contains <text>
+ > run            bots run -- hello
+   pause          bots pause -- hello
+   resume         bots resume -- hello
+   enable         bots enable -- hello
+   disable        bots disable -- hello
+   filter         rows whose bot id contains <text>
+   ? help         Open this list of keys for the tab you are on
+   r refresh      Read the tab's data again now
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
+   d detail       Open the selected row's detail over the list
 
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -5203,24 +5264,24 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-19 fg=Reset bg=Reset mod=DIM
 style 1:20-32 fg=Reset bg=Reset mod=BOLD
 style 1:33-79 fg=Reset bg=Reset mod=DIM
-style 2:1-11 fg=Reset bg=Reset mod=DIM
-style 4:1-19 fg=Reset bg=Reset mod=DIM
-style 5:1-2 fg=Reset bg=Reset mod=BOLD
-style 5:3-4 fg=Yellow bg=Reset mod=BOLD
-style 5:5-21 fg=Reset bg=Reset mod=BOLD
-style 5:78-78 fg=Reset bg=Reset mod=DIM
-style 6:1-9 fg=Reset bg=Reset mod=DIM
-style 9:1-78 fg=Reset bg=Reset mod=BOLD
-style 10:1-8 fg=Reset bg=Reset mod=BOLD
-style 10:73-78 fg=Reset bg=Reset mod=DIM
-style 14:1-2 fg=Reset bg=Reset mod=BOLD
-style 14:12-28 fg=Reset bg=Reset mod=DIM
-style 15:12-30 fg=Reset bg=Reset mod=DIM
-style 16:12-31 fg=Reset bg=Reset mod=DIM
-style 17:12-31 fg=Reset bg=Reset mod=DIM
-style 18:12-32 fg=Reset bg=Reset mod=DIM
-style 19:12-42 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 3:1-8 fg=Reset bg=Reset mod=BOLD
+style 3:72-78 fg=Reset bg=Reset mod=DIM
+style 7:1-2 fg=Reset bg=Reset mod=BOLD
+style 7:18-34 fg=Reset bg=Reset mod=DIM
+style 8:18-36 fg=Reset bg=Reset mod=DIM
+style 9:18-37 fg=Reset bg=Reset mod=DIM
+style 10:18-37 fg=Reset bg=Reset mod=DIM
+style 11:18-38 fg=Reset bg=Reset mod=DIM
+style 12:18-50 fg=Reset bg=Reset mod=DIM
+style 13:18-62 fg=Reset bg=Reset mod=DIM
+style 14:18-46 fg=Reset bg=Reset mod=DIM
+style 15:18-48 fg=Reset bg=Reset mod=DIM
+style 16:18-67 fg=Reset bg=Reset mod=DIM
+style 17:18-67 fg=Reset bg=Reset mod=DIM
+style 18:18-72 fg=Reset bg=Reset mod=DIM
+style 19:18-38 fg=Reset bg=Reset mod=DIM
+style 20:18-61 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -5272,7 +5333,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 13:1-78 fg=Reset bg=Reset mod=BOLD
 style 14:1-8 fg=Reset bg=Reset mod=BOLD
 style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
+style 18:1-7 fg=Reset bg=Reset mod=BOLD
 style 18:12-31 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5325,7 +5386,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 13:1-78 fg=Reset bg=Reset mod=BOLD
 style 14:1-8 fg=Reset bg=Reset mod=BOLD
 style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
+style 18:1-7 fg=Reset bg=Reset mod=BOLD
 style 18:12-31 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5378,7 +5439,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 13:1-78 fg=Reset bg=Reset mod=BOLD
 style 14:1-8 fg=Reset bg=Reset mod=BOLD
 style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
+style 18:1-7 fg=Reset bg=Reset mod=BOLD
 style 18:12-31 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5453,7 +5514,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 13:1-78 fg=Reset bg=Reset mod=BOLD
 style 14:1-8 fg=Reset bg=Reset mod=BOLD
 style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
+style 18:1-7 fg=Reset bg=Reset mod=BOLD
 style 18:12-31 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5506,7 +5567,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 13:1-78 fg=Reset bg=Reset mod=BOLD
 style 14:1-8 fg=Reset bg=Reset mod=BOLD
 style 14:73-78 fg=Reset bg=Reset mod=DIM
-style 18:1-2 fg=Reset bg=Reset mod=BOLD
+style 18:1-7 fg=Reset bg=Reset mod=BOLD
 style 18:12-31 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5559,7 +5620,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 11:1-78 fg=Reset bg=Reset mod=BOLD
 style 12:1-8 fg=Reset bg=Reset mod=BOLD
 style 12:73-78 fg=Reset bg=Reset mod=DIM
-style 16:1-2 fg=Reset bg=Reset mod=BOLD
+style 16:1-7 fg=Reset bg=Reset mod=BOLD
 style 16:12-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5612,7 +5673,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 11:1-78 fg=Reset bg=Reset mod=BOLD
 style 12:1-8 fg=Reset bg=Reset mod=BOLD
 style 12:73-78 fg=Reset bg=Reset mod=DIM
-style 16:1-2 fg=Reset bg=Reset mod=BOLD
+style 16:1-7 fg=Reset bg=Reset mod=BOLD
 style 16:12-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5665,7 +5726,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 11:1-78 fg=Reset bg=Reset mod=BOLD
 style 12:1-8 fg=Reset bg=Reset mod=BOLD
 style 12:73-78 fg=Reset bg=Reset mod=DIM
-style 16:1-2 fg=Reset bg=Reset mod=BOLD
+style 16:1-7 fg=Reset bg=Reset mod=BOLD
 style 16:12-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5740,7 +5801,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 11:1-78 fg=Reset bg=Reset mod=BOLD
 style 12:1-8 fg=Reset bg=Reset mod=BOLD
 style 12:73-78 fg=Reset bg=Reset mod=DIM
-style 16:1-2 fg=Reset bg=Reset mod=BOLD
+style 16:1-7 fg=Reset bg=Reset mod=BOLD
 style 16:12-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -5793,7 +5854,7 @@ style 6:1-4 fg=Reset bg=Reset mod=DIM
 style 11:1-78 fg=Reset bg=Reset mod=BOLD
 style 12:1-8 fg=Reset bg=Reset mod=BOLD
 style 12:73-78 fg=Reset bg=Reset mod=DIM
-style 16:1-2 fg=Reset bg=Reset mod=BOLD
+style 16:1-7 fg=Reset bg=Reset mod=BOLD
 style 16:12-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM

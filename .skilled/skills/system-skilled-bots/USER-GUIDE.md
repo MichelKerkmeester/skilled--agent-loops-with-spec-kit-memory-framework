@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.19.0
+version: 1.2.20.0
 ---
 
 # Skilled Bots User Guide
@@ -1149,6 +1149,8 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+P` or `/` | Open the command menu |
 | `?` | Open the key help panel |
 | `r` | Read the visible tab again at once |
+| `d` | Open the selected row's detail over the whole body on the Activity and Routines tabs, where the body draws no detail column beside the list, and `d` or `Esc` closes it with the same row still selected |
+| `Esc` | Return to the tab and row a drill left, after a first `Esc` closes an open prompt, menu, help panel or detail, and do nothing where no drill is pending |
 | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
@@ -1162,6 +1164,8 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+P` or `/` | Open the command menu |
 | `?` | Open the key help panel |
 | `r` | Read the visible tab again at once |
+| `d` | Open the selected item's detail over the whole body, where the body draws no detail column beside the list, and `d` or `Esc` closes it with the same row still selected |
+| `Esc` | Return to the tab and row a drill left, after a first `Esc` closes an open prompt, menu, help panel or detail, and do nothing where no drill is pending |
 | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
@@ -1182,9 +1186,9 @@ Every key below is bound in one context, and a key outside its context does noth
 | Key | Action |
 |---|---|
 | `Up` and `Down` | Select the entry above or below |
-| Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
+| Any printable character | Filter the commands, those whose name or a detail word starts with the text first, and the key entries, whose label alone is matched |
 | `Backspace` | Delete the last filter character |
-| `Enter` | Run a read command at once, and draw a confirm line for `run`, `pause`, `resume`, `enable` and `disable` |
+| `Enter` | Run a read command or a key entry at once, and draw a confirm line for `run`, `pause`, `resume`, `enable` and `disable` |
 | `Enter` or `y`, on the confirm line | Send the confirmed verb, only while its line is shown whole |
 | `Esc`, on the confirm line | Go back to the list, sending nothing |
 | `Esc` | Close the menu |
@@ -1193,7 +1197,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 | `Ctrl+D` | Exit |
 
-The menu lists one entry per command, and only the commands that run where you opened it. The five operator verbs come first, `run`, `pause`, `resume`, `enable` and `disable`, each drawn with the `bots <verb> -- <bot>` line it sends, and they are offered only when the tab you opened the menu from names a bot. `open` follows on the Inbox tab while an item is selected, `bot` follows when that bot is one the status read lists and `filter` follows on the Activity, Inbox and Routines tabs. Typing narrows the list to the commands whose name or a detail word starts with the text, then to the ones that hold it anywhere. `Enter` runs the armed row, and a filter that matches only inside a word arms none until you press an arrow. The panel takes the body's whole height and the body's width less two columns, capped at 100. Its title reads `Commands`, and its top border carries `<n> matches` while no row is armed, `<selected> of <n>` while one is and `0 matches` when the filter matches nothing. A filter that matches nothing draws `Nothing matches <filter>.` under the blank line. Each of the five operator verbs draws a confirm line first, `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` A line the panel cannot hold whole falls back to the compact form without the `confirm  ` label, and a line that fits neither is hidden, so the next key sends nothing. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
+The menu lists one entry per command, and only the commands that run where you opened it. The five operator verbs come first, `run`, `pause`, `resume`, `enable` and `disable`, each drawn with the `bots <verb> -- <bot>` line it sends, and they are offered only when the tab you opened the menu from names a bot. `bot` follows when that bot is one the status read lists and `filter` follows on the Activity, Inbox and Routines tabs. After the commands the menu lists the keys of the context it was opened from, the main screen, the inbox or a list, each named by its key label and described by its help text. A label that names several keys is not listed, so `Alt+1` to `Alt+4` tabs, `[` and `]` cycle, the arrow keys and `PgUp` and `PgDn` page stay out, and the keys that open the menu stay out too. No prompt key such as approve or deny is ever listed. `Enter` on a key entry runs what that key does there, so `Enter open` opens the selected item's prompt on the Inbox tab and drills on the Activity and Routines tabs, and `r refresh` reads the visible tab again. A verb still waits on its confirm line. Typing narrows the list to the commands whose name or a detail word starts with the text, then to the ones that hold it anywhere, and a key entry matches on its label only. `Enter` runs the armed row, and a filter that matches only inside a word arms none until you press an arrow. The letters of an entry's name that match the filter draw bold, in Mono and ASCII too. The panel takes the body's whole height and the body's width less two columns, capped at 100. Its title reads `Commands`, and its top border carries `<n> matches` while no row is armed, `<selected> of <n>` while one is and `0 matches` when the filter matches nothing. A filter that matches nothing draws `Nothing matches <filter>.` under the blank line. Each of the five operator verbs draws a confirm line first, `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` A line the panel cannot hold whole falls back to the compact form without the `confirm  ` label, and a line that fits neither is hidden, so the next key sends nothing. While the filter is open every printable key is text, so `[`, `]` and `?` filter the list instead of cycling tabs.
 
 **The help panel**, opened by `?`:
 
@@ -1341,6 +1345,14 @@ bots ui --ascii
 `*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - ` and the command menu and overlay borders draw `+`, `-` and `|`. A symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
 
 `--mono` draws the screen without colour, and the binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`. `bots ui` passes `--mono` only when `NO_COLOR` is a value that is not empty, and the binary reads both variables itself, so a direct run draws mono too. In Mono all thirteen colours reset. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
+
+`--mouse` lets the screen take the mouse, and it is off by default:
+
+```bash
+bots ui --mouse
+```
+
+`bots ui --mouse` passes the flag to `bots-ui`, and with it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key, while a click on a list row is not built yet. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on, and capture is turned off on every exit and on `Ctrl+Z`.
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
 

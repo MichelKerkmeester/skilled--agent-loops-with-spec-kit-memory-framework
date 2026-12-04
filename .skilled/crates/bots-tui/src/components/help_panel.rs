@@ -122,8 +122,10 @@ mod tests {
     /// apart from the section above.
     #[test]
     fn help_names_each_section_above_its_keys() {
-        let state = state_at(80, 24);
-        let placed = help(&state, Rect::new(0, 0, 80, 24));
+        // One key per row makes the list longer than a short pane, so the pane is tall enough to
+        // hold it whole.
+        let state = state_at(80, 60);
+        let placed = help(&state, Rect::new(0, 0, 80, 60));
         let start = placed.rows.len().saturating_sub(placed.room);
         let at = placed
             .rows
@@ -133,7 +135,7 @@ mod tests {
         assert_eq!(placed.rows.get(at - 1), Some(&HelpRow::Gap));
         let first = at.saturating_sub(start);
         assert!(matches!(placed.rows.get(at + 1), Some(HelpRow::Keys(_))));
-        let drawn = drawn(&state, 80, 24);
+        let drawn = drawn(&state, 80, 60);
         let at_row = usize::from(placed.panel.y) + 1 + first;
         assert_eq!(drawn[at_row].trim_end(), " Command menu");
         assert!(

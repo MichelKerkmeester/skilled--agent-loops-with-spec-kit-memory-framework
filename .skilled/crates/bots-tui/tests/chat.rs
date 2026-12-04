@@ -1454,6 +1454,26 @@ fn tx_27_a_chip_put_back_twice_sends_the_paste_twice() {
     );
 }
 
+/// A chip pasted later but standing earlier in the draft still sends its paste, so the chips fill
+/// in the order they stand and not the order they were pasted.
+#[test]
+fn tx_27_a_chip_pasted_before_an_older_chip_sends_in_draft_order() {
+    let twelve = (1..=12)
+        .map(|n| format!("note {n}"))
+        .collect::<Vec<String>>()
+        .join("\n");
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Home));
+    assert_eq!(state.chat_view.caret, 0);
+    update(&mut state, Msg::Paste(twelve.clone()));
+    assert_eq!(state.chat_view.draft, "[pasted 12 lines][pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        format!("{twelve}{}", thirty_lines())
+    );
+}
+
 /// A draft set aside with Ctrl+S is an unsent draft too, so with an empty composer the exit hint
 /// still names the draft it would drop.
 #[test]
@@ -1466,4 +1486,25 @@ fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
         bots_tui::state::exit_hint_text(&state, 80),
         Some("Second Ctrl+D quits and drops the unsent draft to hello".to_string())
     );
+}
+
+/// Under the flag a wheel step over the transcript scrolls it one step each way, and while a
+/// draft is typed the wheel still scrolls and never walks the history.
+#[test]
+fn tx_26_a_wheel_step_scrolls_the_transcript_one_step() {
+    let mut state = chat_state_at(80, 24, ten_turns());
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId("hello".into()));
+    assert!(bots_tui::state::chat_max_scroll(&state) >= 2);
+    update(&mut state, Msg::Wheel { up: true });
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.chat_view.scroll_from_bottom, 2);
+    update(&mut state, Msg::Wheel { up: false });
+    assert_eq!(state.chat_view.scroll_from_bottom, 1);
+
+    state.chat_view.mode = bots_tui::state::ChatMode::Typing;
+    state.chat_view.history = vec!["older line".to_string()];
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.chat_view.scroll_from_bottom, 2);
+    assert_eq!(state.chat_view.draft, "");
 }
