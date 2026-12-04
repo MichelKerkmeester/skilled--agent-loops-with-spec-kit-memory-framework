@@ -2252,3 +2252,73 @@ fn tx_26_a_release_and_ctrl_shift_c_copy_the_selection() {
     let (drawn, _) = frame_and_cursor(&state, 80, 24);
     assert!(!drawn.iter().any(|row| row.contains("Copied 12")));
 }
+
+/// While the transcript is scrolled up, even by one line, a `Jump to bottom` button stands above
+/// the input; a click on it or `End` jumps to the newest line and re-pins the follow, and a
+/// transcript at its bottom draws no button.
+#[test]
+fn tx_26_a_scrolled_transcript_offers_jump_to_bottom() {
+    for (cols, rows) in [(80u16, 14u16), (90, 14)] {
+        let mut state = chat_in("rows", cols, rows);
+        state.mouse = true;
+        update(&mut state, Msg::Key(Key::Esc));
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        assert!(
+            !drawn.join("\n").contains("Jump to bottom"),
+            "at the bottom"
+        );
+        for (scroll, name) in [(Key::Up, "one line"), (Key::PageUp, "one page")] {
+            let mut up = state.clone();
+            update(&mut up, Msg::Key(scroll));
+            assert!(
+                up.chat_view.scroll_from_bottom > 0,
+                "{name} scrolls at {cols}x{rows}, max {}",
+                bots_tui::state::chat_max_scroll(&up)
+            );
+            let (x, y) = cell_of(&up, "Jump to bottom");
+            let composer = frame_and_cursor(&up, cols, rows)
+                .0
+                .iter()
+                .rposition(|row| row.contains('\u{276f}'))
+                .expect("a composer row");
+            assert!(
+                usize::from(y) < composer,
+                "{name}: the button stands above the input"
+            );
+            let mut clicked = up.clone();
+            update(
+                &mut clicked,
+                Msg::Click {
+                    column: x + 2,
+                    row: y,
+                },
+            );
+            assert_eq!(
+                clicked.chat_view.scroll_from_bottom, 0,
+                "{name}: the click jumps"
+            );
+            let (drawn, _) = frame_and_cursor(&clicked, cols, rows);
+            assert!(!drawn.join("\n").contains("Jump to bottom"));
+            let mut ended = up.clone();
+            update(&mut ended, Msg::Key(Key::End));
+            assert_eq!(ended.chat_view.scroll_from_bottom, 0, "{name}: End jumps");
+            // While typing, End first ends the line, and at the draft's end it jumps.
+            let mut typing = up.clone();
+            update(&mut typing, Msg::Key(Key::Enter));
+            update(&mut typing, Msg::Key(Key::Char('h')));
+            update(&mut typing, Msg::Key(Key::Home));
+            typing.chat_view.scroll_from_bottom = up.chat_view.scroll_from_bottom;
+            update(&mut typing, Msg::Key(Key::End));
+            assert_eq!(typing.chat_view.caret, 1);
+            assert!(
+                typing.chat_view.scroll_from_bottom > 0,
+                "{name}: End ends the line first"
+            );
+            update(&mut typing, Msg::Key(Key::End));
+            assert_eq!(
+                typing.chat_view.scroll_from_bottom, 0,
+                "{name}: then End jumps"
+            );
+        }
+    }
+}

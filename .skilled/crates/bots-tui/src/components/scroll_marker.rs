@@ -26,18 +26,27 @@ use crate::text::{clip, count};
 pub fn newer_marker(n: usize, width: usize, look: &Look) -> String {
     let down = look.glyph(|glyphs| glyphs.arrow_down);
     let separator = look.glyph(|glyphs| glyphs.separator);
-    let full = format!(
-        "  {down} {} {separator} PgDn",
-        count(n, "newer message", "newer messages")
-    );
-    if UnicodeWidthStr::width(full.as_str()) <= width {
-        return full;
-    }
-    let short = format!("  {down} {n} newer {separator} PgDn");
-    if UnicodeWidthStr::width(short.as_str()) <= width {
-        return short;
-    }
-    format!("  {down} {n}")
+    // The marker is the button that jumps to the bottom, so it says so, and a scroll inside the
+    // newest message's own lines, with no message below, still offers the jump.
+    let forms = if n == 0 {
+        vec![
+            format!("  {down} Jump to bottom {separator} End"),
+            format!("  {down} Jump to bottom"),
+        ]
+    } else {
+        vec![
+            format!(
+                "  {down} {} {separator} Jump to bottom {separator} End",
+                count(n, "newer message", "newer messages")
+            ),
+            format!("  {down} {n} newer {separator} Jump to bottom"),
+            format!("  {down} Jump to bottom"),
+        ]
+    };
+    forms
+        .into_iter()
+        .find(|form| UnicodeWidthStr::width(form.as_str()) <= width)
+        .unwrap_or_else(|| format!("  {down}"))
 }
 
 /// The line naming the messages above the scrolled window, with the key that returns to them.

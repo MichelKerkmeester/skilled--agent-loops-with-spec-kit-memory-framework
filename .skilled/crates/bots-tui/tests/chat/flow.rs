@@ -1381,12 +1381,14 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
                         .any(|line| matches!(line, bots_tui::state::ChatLine::Text(_))),
                     "{label} rows={rows} s={s}: no message text drawn: {window:?}"
                 );
-                assert!(
-                    !window
-                        .iter()
-                        .any(|line| matches!(line, bots_tui::state::ChatLine::Newer(0))),
-                    "{label} rows={rows} s={s}: a newer marker counts zero: {window:?}"
-                );
+                // A marker that counts zero is the jump-to-bottom button over a scroll inside the
+                // newest message's own lines, so it stands only while the window is scrolled.
+                if window
+                    .iter()
+                    .any(|line| matches!(line, bots_tui::state::ChatLine::Newer(0)))
+                {
+                    assert!(s > 0, "{label} rows={rows}: a jump button at the bottom");
+                }
                 // A scroll kept from a smaller terminal must not draw a newer marker over a
                 // transcript that fits.
                 if len <= rows {

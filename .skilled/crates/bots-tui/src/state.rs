@@ -2539,6 +2539,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::CaretRight
         | Action::CaretHome
         | Action::CaretEnd
+        | Action::JumpToBottom
         | Action::WordLeft
         | Action::WordRight
         | Action::DeleteWordBefore
@@ -3452,6 +3453,10 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     .saturating_sub(chat_window_rows(state));
                 Vec::new()
             }
+            Action::JumpToBottom => {
+                state.chat_view.scroll_from_bottom = 0;
+                Vec::new()
+            }
             Action::EnterText => {
                 // The key table binds this key only once a bot is chosen, so no bot leaves nothing to type to.
                 // A held composer takes no typing, since no line typed there could be sent.
@@ -3533,6 +3538,11 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Action::CaretEnd => {
                 let caret = state.chat_view.caret;
+                // At the draft's very end there is no line left to end, so End jumps the
+                // transcript to its newest line, as it does with the composer at rest.
+                if caret >= state.chat_view.draft.chars().count() {
+                    state.chat_view.scroll_from_bottom = 0;
+                }
                 state.chat_view.caret = line_end(&state.chat_view.draft, caret);
                 Vec::new()
             }
@@ -5483,9 +5493,9 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         (lines[end - room..end].to_vec(), end)
     };
     let newer = turns.iter().filter(|at| **at >= stop).count();
-    // A scroll that hides only the lines under the newest message, such as its facts line, leaves
-    // no message below the window, so the marker is drawn only when it has a message to count.
-    if tail > 0 && newer > 0 {
+    // The marker is the jump-to-bottom button, so it stands whenever the window is scrolled, also
+    // when the scroll hides only the lines under the newest message and it has no message to count.
+    if tail > 0 {
         if tail > 1 {
             window.push(ChatLine::Blank);
         }

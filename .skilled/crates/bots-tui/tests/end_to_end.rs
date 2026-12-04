@@ -625,7 +625,8 @@ fn tx_23_a_piped_screen_writes_no_colour() {
 /// screen was started with the flag.
 #[test]
 fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
-    let (cols, rows) = (80u16, 60u16);
+    // Tall enough for every group help lists, the mouse group last but one.
+    let (cols, rows) = (80u16, 90u16);
     for mouse in [true, false] {
         let fx = common::fixture::fixture(&format!("e2e-help-mouse-{mouse}"), "ok");
         let mut terminal =
