@@ -3869,6 +3869,56 @@ fn tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_noth
     assert_eq!(state.chat_view.draft, "ab", "a stale index inserts nothing");
 }
 
+/// The list reads every path and caps only the matches it shows (Q132), so a file that sorts past
+/// the first 200 paths of a repository is found by typing its name, and no more than 200 matches
+/// ever stand in the list for the arrows to reach.
+#[test]
+fn tx_28_a_file_past_the_first_200_is_found_by_its_name() {
+    let repo = Scratch::new("past200");
+    let init = std::process::Command::new("git")
+        .args(["init", "-q"])
+        .current_dir(&repo.0)
+        .status()
+        .expect("git runs");
+    assert!(init.success());
+    for at in 0..250 {
+        repo.file(&format!("f{at:03}.rs"));
+    }
+    repo.file("zeta.rs");
+    let listed = bots_tui::data::list_files(&repo.0);
+    assert!(
+        listed.iter().any(|path| path == "zeta.rs"),
+        "the listing reads past 200"
+    );
+
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    let paths: Vec<&str> = listed.iter().map(String::as_str).collect();
+    land_files(&mut state, &paths);
+    assert_eq!(
+        bots_tui::state::file_list_matches(&state).len(),
+        200,
+        "at most 200 matches stand in the list"
+    );
+    for _ in 0..300 {
+        update(&mut state, Msg::Key(Key::Down));
+    }
+    assert_eq!(
+        state.file_list.as_ref().map(|list| list.selected),
+        Some(199)
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("f199.rs") && !drawn.contains("f200.rs"),
+        "{drawn}"
+    );
+
+    type_text(&mut state, "zeta");
+    assert_eq!(bots_tui::state::file_list_matches(&state), vec!["zeta.rs"]);
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.draft, "zeta.rs");
+}
+
 /// While the file list holds the keys the footer offers none it takes for itself, so no `Enter
 /// send` or `Esc leave` stands under a list where `Enter` inserts and `Esc` closes.
 #[test]
@@ -3912,8 +3962,8 @@ impl Drop for Scratch {
 
 /// In a git repository the list is `git ls-files`' tracked and untracked files less the ignored
 /// ones and every dot path, sorted, with spaces and non-ASCII names whole. Outside one the folder
-/// is walked four levels deep, dot entries left out, and stops at 200. A repository whose `git
-/// ls-files` fails gives no files.
+/// is walked four levels deep, dot entries left out. Neither listing is capped (Q132). A
+/// repository whose `git ls-files` fails gives no files.
 #[test]
 fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
     use bots_tui::data::list_files;
@@ -3959,9 +4009,9 @@ fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
         many.file(&format!("f{at:03}.rs"));
     }
     let listed = list_files(&many.0);
-    assert_eq!(listed.len(), 200, "the walk stops at 200");
+    assert_eq!(listed.len(), 250, "the walk reads every file");
 
-    // `git ls-files` has no cap of its own, so the list caps what it prints.
+    // The repository listing keeps every path too, so a name past the first 200 can be found.
     let big = Scratch::new("big");
     let init = std::process::Command::new("git")
         .args(["init", "-q"])
@@ -3973,8 +4023,8 @@ fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
         big.file(&format!("f{at:03}.rs"));
     }
     let listed = list_files(&big.0);
-    assert_eq!(listed.len(), 200, "a repository's listing stops at 200");
-    assert_eq!(listed.last().map(String::as_str), Some("f199.rs"));
+    assert_eq!(listed.len(), 201, "a repository's listing keeps every path");
+    assert_eq!(listed.last().map(String::as_str), Some("f200.rs"));
 
     let broken = Scratch::new("broken");
     broken.file("kept.rs");

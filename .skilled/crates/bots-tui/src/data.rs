@@ -457,7 +457,8 @@ impl Drop for ThreadGuard {
     }
 }
 
-/// The most paths the at-sign file list holds.
+/// The most matches the at-sign file list shows. The listing itself is not capped, so a typed
+/// name reaches every path.
 pub const FILE_LIST_MAX: usize = 200;
 
 /// The deepest folder level the walk outside a git repository reads, the start folder being one.
@@ -467,12 +468,13 @@ const WALK_DEPTH: usize = 4;
 const LIST_LIMIT: std::time::Duration = std::time::Duration::from_secs(2);
 
 /// The files the at-sign list offers from `dir`, as paths relative to it, sorted, with every path
-/// that has a part starting with `.` left out, at most `FILE_LIST_MAX`. No file is opened.
+/// that has a part starting with `.` left out. Every path is kept, since the list narrows on the
+/// typed text and caps only the matches it shows. No file is opened.
 ///
 /// Inside a git repository the paths come from one `git ls-files --cached --others
 /// --exclude-standard`, run with stdin closed and a two-second limit; a run past the limit or a
 /// non-zero exit gives an empty list. Outside one, no `git` runs: the folder is walked four levels
-/// deep, leaving out dot entries, and the walk stops at the cap.
+/// deep, leaving out dot entries.
 pub fn list_files(dir: &std::path::Path) -> Vec<String> {
     let mut paths = if in_git_repo(dir) {
         git_files(std::ffi::OsStr::new("git"), dir).unwrap_or_default()
@@ -482,7 +484,6 @@ pub fn list_files(dir: &std::path::Path) -> Vec<String> {
     paths.retain(|path| !path.split('/').any(|part| part.starts_with('.')));
     paths.sort();
     paths.dedup();
-    paths.truncate(FILE_LIST_MAX);
     paths
 }
 
@@ -546,7 +547,7 @@ fn git_files(git: &std::ffi::OsStr, dir: &std::path::Path) -> Option<Vec<String>
     )
 }
 
-/// The files under `dir` to four levels deep, leaving out dot entries, stopping at the cap.
+/// The files under `dir` to four levels deep, leaving out dot entries.
 fn walk_files(dir: &std::path::Path) -> Vec<String> {
     let mut found = Vec::new();
     let mut folders = VecDeque::from([(dir.to_path_buf(), String::new(), 1usize)]);
@@ -571,9 +572,6 @@ fn walk_files(dir: &std::path::Path) -> Vec<String> {
                 }
             } else {
                 found.push(path);
-                if found.len() >= FILE_LIST_MAX {
-                    return found;
-                }
             }
         }
     }

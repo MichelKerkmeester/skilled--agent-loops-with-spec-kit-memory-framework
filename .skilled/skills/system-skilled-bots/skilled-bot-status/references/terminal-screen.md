@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.40.0
+version: 1.0.41.0
 ---
 
 # Bots Terminal Screen
@@ -194,7 +194,7 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | any printable character | chat, typing | Append it to the draft at the caret | `type message` | help |
 | `Enter` | chat, typing, no send in flight | Send the draft, unless it is blank after trimming | `Enter send` | 1 |
 | `Enter` | chat, typing, a send in flight, no line queued | Hold the draft as one queued line to the same bot and conversation, drawn muted directly above the composer, and send it as typed when the send returns. With a line already queued `Enter` does nothing and the draft stays. A send that fails sends no queued line: both go back to the draft, the failed one first. No key edits a queued line, and a click on it focuses the composer | `Enter queue` | 1 |
-| `@` | chat, typing, at a word start | Type `@` and open the file list directly above the composer: the start folder's files from one `git ls-files --cached --others --exclude-standard` inside a repository (two-second limit, no files on a failure) or a four-level walk outside one, dot paths left out, sorted, at most 200, no file read | `@ file` | help |
+| `@` | chat, typing, at a word start | Type `@` and open the file list directly above the composer: the start folder's files from one `git ls-files --cached --others --exclude-standard` inside a repository (two-second limit, no files on a failure) or a four-level walk outside one, dot paths left out, sorted, every path read and at most 200 matches shown, no file read | `@ file` | help |
 | Printable keys, `Backspace` | the file list | Edit the text after `@` and narrow the list; a space, or a `Backspace` that removes the `@`, closes it | none | - |
 | `Up`, `Down` | the file list | Move the highlight | `↑↓ move` | the list's key row |
 | `Enter` | the file list | Put the highlighted relative path in place of the `@` and its text, sending nothing. With no match the list shows `no files` and `Enter` closes it, keeping the text | `Enter insert` | the list's key row |
