@@ -15,8 +15,11 @@ use ratatui::layout::Rect;
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
-use bots_tui::components::{help_panel, overlay_panel, palette_confirm, palette_panel, panel};
+use bots_tui::components::{
+    help_panel, overlay_panel, palette_confirm, palette_panel, panel, theme_list,
+};
 use bots_tui::model::{Grant, InboxItem, ItemState};
+use bots_tui::state::ThemeList;
 use bots_tui::state::{
     palette_listed, BotId, Help, ItemId, Overlay, OverlayView, Palette, Payload, Phase, Size,
     State, Tab, Verb,
@@ -88,6 +91,7 @@ pub fn entries() -> Vec<Entry> {
     entries.extend(palettes());
     entries.extend(confirms());
     entries.extend(helps());
+    entries.extend(theme_lists());
     entries
 }
 
@@ -337,6 +341,42 @@ fn helps() -> Vec<Entry> {
                     scroll: SCROLLED_HELP,
                 });
                 help_panel::draw_help(frame, area, &state, look)
+            },
+        ),
+    ]
+}
+
+/// The two theme list states: all four themes with the cursor on one, and Mono alone while colour
+/// is off whatever the theme.
+fn theme_lists() -> Vec<Entry> {
+    vec![
+        entry(
+            "theme_list",
+            "four themes",
+            PANEL_COLS,
+            BODY_ROWS,
+            |frame, area, look| {
+                let mut state = pane_support::base(PANEL_COLS, FRAME_ROWS, Tab::Activity);
+                state.themes = Some(ThemeList {
+                    selected: 1,
+                    opened_with: None,
+                });
+                theme_list::draw_themes(frame, area, &state, look)
+            },
+        ),
+        entry(
+            "theme_list",
+            "mono alone",
+            PANEL_COLS,
+            BODY_ROWS,
+            |frame, area, look| {
+                let mut state = pane_support::base(PANEL_COLS, FRAME_ROWS, Tab::Activity);
+                state.colour_off = true;
+                state.themes = Some(ThemeList {
+                    selected: 0,
+                    opened_with: None,
+                });
+                theme_list::draw_themes(frame, area, &state, look)
             },
         ),
     ]

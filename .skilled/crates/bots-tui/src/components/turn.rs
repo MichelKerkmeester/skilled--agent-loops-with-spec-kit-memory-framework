@@ -13,6 +13,7 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
+use crate::components::markdown::md_spans;
 use crate::components::status_mark::{marker, state_color};
 use crate::model::{parse_utc, Message, Role, RunState};
 use crate::state::{chat_text_lines, chat_unanswered, EpochMs, State, TextLine};
@@ -45,7 +46,9 @@ pub fn text_line(state: &State, look: &Look, text: &TextLine, width: usize) -> L
     };
     match &message.role {
         Role::Human => human_line(message, look, text, width),
-        Role::Bot | Role::Unknown(_) => reply_line(message, look, text, width),
+        Role::Bot | Role::Unknown(_) => {
+            reply_line(message, look, text, width, !state.chat_view.highlight_off)
+        }
     }
 }
 
@@ -145,22 +148,41 @@ fn human_line(message: &Message, look: &Look, text: &TextLine, width: usize) -> 
 }
 
 /// One line of a bot reply, or of a role this build does not know, opening on its own mark.
-fn reply_line(message: &Message, look: &Look, text: &TextLine, width: usize) -> Line<'static> {
+fn reply_line(
+    message: &Message,
+    look: &Look,
+    text: &TextLine,
+    width: usize,
+    highlight: bool,
+) -> Line<'static> {
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let body = look.role(|roles| roles.turn_text);
-    let line = printable(&text.line);
-    if !text.first {
-        return Line::styled(clip(&format!("  {line}"), width, ellipsis), body);
-    }
-    let (mark, style) = reply_mark(message, look);
-    clip_spans(
-        vec![
-            Span::styled(format!("{mark} "), style),
-            Span::styled(line, body),
-        ],
-        width,
-        ellipsis,
-    )
+    let Some(md) = &text.md else {
+        let line = printable(&text.line);
+        if !text.first {
+            return Line::styled(clip(&format!("  {line}"), width, ellipsis), body);
+        }
+        let (mark, style) = reply_mark(message, look);
+        return clip_spans(
+            vec![
+                Span::styled(format!("{mark} "), style),
+                Span::styled(line, body),
+            ],
+            width,
+            ellipsis,
+        );
+    };
+    // A rendered line draws each run in its own role, behind the mark or the hang that keeps the
+    // reply's column.
+    let lead = if text.first {
+        let (mark, style) = reply_mark(message, look);
+        Span::styled(format!("{mark} "), style)
+    } else {
+        Span::styled("  ", body)
+    };
+    let mut spans = vec![lead];
+    spans.extend(md_spans(look, md, highlight));
+    clip_spans(spans, width, ellipsis)
 }
 
 /// The mark a reply opens on and the ink it draws in: the reply bullet for a plain reply, the
@@ -241,6 +263,7 @@ mod tests {
             index,
             line,
             first: true,
+            md: None,
         }
     }
 
@@ -284,6 +307,7 @@ mod tests {
             index: 0,
             line: "and since when?".to_string(),
             first: false,
+            md: None,
         };
         let line = text_line(&state, &look, &wrapped, 80);
         assert_eq!(line.spans.len(), 1);
@@ -369,6 +393,7 @@ mod tests {
                 index: 0,
                 line: "- a list item".to_string(),
                 first: false,
+                md: None,
             },
             80,
         );

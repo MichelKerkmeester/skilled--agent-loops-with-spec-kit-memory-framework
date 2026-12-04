@@ -168,12 +168,13 @@ const USAGE = [
   '  workflow approve <workflow-id> [--json]',
   '                 approve one workflow file by its sha256 under the state root, so the',
   '                 drain follows its chain until the file changes; refused inside a bot run',
-  '  ui [--ascii] [--bell] [--mouse]',
+  '  ui [--ascii] [--bell] [--mouse] [--theme <system|dark|light|mono>]',
   '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
   '                 with cargo build --release --locked, NO_COLOR draws it without colour',
   '                 and --ascii draws plain ASCII glyphs',
   '                 --bell rings the terminal bell when more items wait',
   '                 --mouse lets the wheel scroll and a click pick a tab',
+  '                 --theme opens in that theme, system by default; NO_COLOR still wins',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
   '',
@@ -187,6 +188,8 @@ const COMMON_OPTIONS = ['repo', 'skilled-tree'];
 // Options that are switches and take no value.
 const FLAG_OPTIONS = new Set(['scheduled', 'rebuild', 'json', 'all', 'full-access', 'ascii', 'bell', 'mouse', 'list', 'transcript', 'check', 'remove']);
 const SCHEDULE_ACTIONS = ['install', 'uninstall', 'preview'];
+// The themes the terminal screen's --theme takes, mirroring ThemeName::parse in the crate.
+const UI_THEMES = ['system', 'dark', 'light', 'mono'];
 const SKILL_ACTIONS = ['propose'];
 // The name grammar a skill folder must match, mirroring SKILL_NAME_PATTERN in the runtime's skills
 // module. The pattern is repeated here because these refusals run before the runtime loads.
@@ -259,12 +262,12 @@ const VERB_SPECS = {
   routines: { ids: 0, options: ['json'] },
   runs: { ids: 0, options: ['json'] },
   workflow: { ids: 1, options: ['json'] },
-  ui: { ids: 0, options: ['ascii', 'bell', 'mouse'] },
+  ui: { ids: 0, options: ['ascii', 'bell', 'mouse', 'theme'] },
   setup: { ids: 0, options: ['check', 'remove', 'json'] },
 };
 // Verbs whose id is a bot, so identity and the state root come from that bot's installed job first.
 const ON_ONE_BOT = new Set(['run', 'enable', 'disable', 'pause', 'resume']);
-const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', 'with', ...FLAG_OPTIONS]);
+const KNOWN_OPTIONS = new Set([...COMMON_OPTIONS, ...ENQUEUE_OPTIONS, ...STATUS_OPTIONS, 'schedule-index', 'as', 'scope', 'expires', 'bot', 'type', 'forget', 'role', 'secret', 'port', 'team', 'store', 'name', 'message', 'conversation', 'tunnel', 'hostname', 'with', 'theme', ...FLAG_OPTIONS]);
 // The marker a bot schedule's job file sets, the renderer's SCHEDULED_FIRE_ENV. A schedule index
 // moves the schedule's slot accounting, so only the installed job may pass one.
 const SCHEDULED_FIRE_ENV = 'SKILLED_BOTS_SCHEDULED_FIRE';
@@ -597,6 +600,9 @@ function parseArgs(argv) {
   if (!spec) return { error: `unknown verb: ${verb}` };
   const misplaced = Object.keys(options).find((name) => !COMMON_OPTIONS.includes(name) && !spec.options.includes(name));
   if (misplaced) return { error: `${verb} takes no --${misplaced}` };
+  if (options.theme !== undefined && !UI_THEMES.includes(options.theme)) {
+    return { error: `--theme takes ${UI_THEMES.join(', ')}` };
+  }
   if (verb === 'enqueue') {
     const problem = checkEnqueue(options, ids);
     if (problem) return { error: problem };
@@ -3275,6 +3281,7 @@ async function uiVerb(parsed) {
   if (parsed.options.ascii === true) args.push('--ascii');
   if (parsed.options.bell === true) args.push('--bell');
   if (parsed.options.mouse === true) args.push('--mouse');
+  if (typeof parsed.options.theme === 'string') args.push('--theme', parsed.options.theme);
   const run = spawnSync(bin, args, { stdio: 'inherit' });
   if (run.error) {
     process.stderr.write(`bots: ui did not start: ${run.error.message}\n`);

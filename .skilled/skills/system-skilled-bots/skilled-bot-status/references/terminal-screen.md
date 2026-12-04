@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.20.0
+version: 1.0.21.0
 ---
 
 # Bots Terminal Screen
@@ -59,7 +59,7 @@ One key table feeds the footer, one payload feeds each pane and the draw thread 
 
 A key that is not in a table below is not bound, and a key that is in one is drawn in the frame that binds it. The label column is part of the binding rather than a caption added later.
 
-### The Nine Contexts
+### The Ten Contexts
 
 | Context | Where it is | What it binds |
 |---------|-------------|---------------|
@@ -70,10 +70,11 @@ A key that is not in a table below is not bound, and a key that is in one is dra
 | `overlay` | The decision or choice overlay, open | `Up`, `Down`, `t`, `y`, `n`, `1` to `9`, typing, Enter, Backspace, Esc, Left, Right, Home, End, PgUp, PgDn, Ctrl+C, Ctrl+L, Ctrl+Z, Ctrl+D |
 | `palette` | The command menu, open | Typing to filter, Backspace, Up, Down, Enter, Esc, `y` on the confirm line, Ctrl+C, Ctrl+L, Ctrl+Z, Ctrl+D |
 | `help` | The key help panel, open | Up, Down, PgUp, PgDn, `?`, Esc, Ctrl+C, Ctrl+L, Ctrl+Z, Ctrl+D |
+| `themes` | The theme list, open under the pane | Up, Down, Enter, Esc, Ctrl+L, Ctrl+Z, Ctrl+D |
 | `chat` | The Chat tab, after `Enter` or `b` in `main` | Typing mode and picking mode, each with its own keys |
 | `too-small` | Below 24 columns or 8 rows | Ctrl+D only |
 
-The reducer resolves a key against a stack of contexts, and the stack is one of nine shapes: `[too-small]`, `[overlay]`, `[palette]`, `[help]`, `[detail]`, `[inbox, list]`, `[main, list]`, `[main]` on the Chat tab and `[chat]` in typing or picking mode. A context is exclusive, so while an overlay is open no `main` key is bound and `Alt+2` does nothing until it closes. That is what keeps one key from meaning two things.
+The reducer resolves a key against a stack of contexts, and the stack is one of ten shapes: `[too-small]`, `[overlay]`, `[palette]`, `[help]`, `[themes]`, `[detail]`, `[inbox, list]`, `[main, list]`, `[main]` on the Chat tab and `[chat]` in typing or picking mode. A context is exclusive, so while an overlay is open no `main` key is bound and `Alt+2` does nothing until it closes. That is what keeps one key from meaning two things.
 
 A key with no binding does nothing. It never denies and never approves, so a mistyped key cannot answer an item. `Tab`, `Shift+Tab`, `Delete`, `q` and `Ctrl+Tab` are unbound, and the mouse is unbound unless `--mouse` is passed.
 
@@ -97,6 +98,8 @@ A bracketed paste is one message and never a key. In the overlay's typing mode i
 | `Ctrl+L` | main, inbox | Repaint the whole screen, changing no state | `Ctrl+L redraw` | help |
 | `Ctrl+Z` | main, inbox | Suspend the screen to the shell | `Ctrl+Z suspend` | help |
 | `Ctrl+D` | main, inbox | Ask to quit, the first press drawing the exit hint | `Ctrl+D exit` | 2 |
+| `Alt+T` | main | Open the theme list, which previews each theme as the cursor moves | `Alt+T theme` | help |
+| `Alt+H` | main, Chat tab | Turn the colouring of a reply's fenced code blocks off and back on | `Alt+H highlight` | help |
 
 ### The List Keys
 
@@ -305,6 +308,14 @@ Every key entry is named by its key label and described by its help text, and `E
 `Enter` runs a read command at once and draws a confirm line for the five verbs, so one stray `Enter` never acts on a bot, and a verb still waits on the confirm line. The confirm line reads `confirm  Send bots <verb> -- <bot>? Nothing is sent before Enter or y.` and the command is sent only while that line is drawn whole.
 
 The panel docks to the bottom of the main pane, and its title line carries `<n> of <matches>` at the right, the position of the selection in the list and the count of entries, which reads `0 of 0` when the filter matches nothing. Typing narrows the list, and the commands whose name or a detail word starts with the text rank above the ones that hold it inside a word. A key entry matches on its label only. A filter that matches only inside a word arms no row, so `Enter` runs nothing until an arrow picks one. The selected entry carries the focus mark and the bold weight. The letters of an entry's name that match the filter draw bold, in mono and ASCII too.
+
+### Themes and Rendered Replies
+
+`--theme` takes `system`, `dark`, `light` or `mono` and defaults to `system`, and `bots ui --theme <name>` passes it to `bots-ui`. `dark` lifts the quiet text to grey for a dark background. `light` darkens the quiet text, draws the accent and the working mark in blue and a stale reading in magenta, keeps the needs-you orange and gives the operator's band its light pair. `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` draw without colour whatever `--theme` says, and the theme list then offers Mono alone. Every theme keeps each glyph and each label.
+
+`Alt+T` in `main` opens the theme list under the pane. Footer line 1 reads `↑↓ preview · Enter keep · Esc restore`. `Up` and `Down` preview the theme under the cursor on the whole screen, `Enter` keeps it and `Esc` puts back the theme the list opened on. Without Option as Meta `Alt+T` arrives as a plain character that `main` ignores, and the `--theme` flag is the fallback.
+
+A reply in the Chat transcript draws its markdown as structure: a heading draws without its hashes, a list item opens on `◦` (`-` under `--ascii`), bold, italic and inline code take their own look, and a fenced block draws its lines in order with their indent and without its fences. A fenced block tagged rust, TypeScript or JavaScript, Python, shell, JSON or diff colours its keywords, strings, comments, numbers and diff lines. An untagged block or one tagged with another language draws in one colour. `Alt+H` in `main` on the Chat tab turns that colouring off and back on. The operator's own turn draws as it was typed.
 
 ### The Mouse
 

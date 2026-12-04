@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.20.0
+version: 1.2.21.0
 ---
 
 # Skilled Bots User Guide
@@ -1154,6 +1154,8 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
+| `Alt+T` | Open the theme list on the Activity, Routines or Chat tab. `Up` and `Down` preview each theme, `Enter` keeps it and `Esc` puts back the theme the list opened on |
+| `Alt+H` | On the Chat tab, turn the colouring of a reply's fenced code blocks off and back on |
 
 **The Inbox tab**, with no overlay, no command menu and no help panel:
 
@@ -1345,6 +1347,14 @@ bots ui --ascii
 `*` is `working`, `+` is `done`, `x` is `failed`, `!` is `needs_you`, `-` is `stopped`, `o` is `scheduled`, `r` is `recurring`, `?` is `unknown`, `>` is the focus mark and `-` is the rule. A last pass over the frame replaces whatever is left, so the footer separator draws ` - ` and the command menu and overlay borders draw `+`, `-` and `|`. A symbol with no fallback of its own draws `?`. No path that draws can leave a byte at or above 0x80 on the screen.
 
 `--mono` draws the screen without colour, and the binary also draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`. `bots ui` passes `--mono` only when `NO_COLOR` is a value that is not empty, and the binary reads both variables itself, so a direct run draws mono too. In Mono all thirteen colours reset. The frame keeps the same glyphs and the same labels, so a Mono frame reads the same as a System one.
+
+`--theme` opens the screen in one of four themes, and `system` is the default:
+
+```bash
+bots ui --theme light
+```
+
+`dark` lifts the quiet text for a dark background, `light` darkens it and gives your own turn a light band, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb` and a piped stdout still draw without colour whatever the theme. `Alt+T` opens the theme list to try each theme live. A reply on the Chat tab draws its headings, lists, bold, italic and code as structure, and a fenced block tagged with its language draws in colour until `Alt+H` turns that off.
 
 `--mouse` lets the screen take the mouse, and it is off by default:
 

@@ -47,7 +47,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use crate::state::EpochMs;
-use crate::style::look::Tier;
+use crate::style::look::{ThemeName, Tier};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -77,6 +77,8 @@ pub struct Args {
     pub bell: bool,
     /// Capture the mouse, so the wheel scrolls and a click selects a tab.
     pub mouse: bool,
+    /// The theme the screen opens in.
+    pub theme: ThemeName,
     /// Print the version line and leave.
     pub version: bool,
 }
@@ -92,6 +94,8 @@ pub struct Options {
     pub tier: Tier,
     /// The mouse is captured, so help names the wheel and the click.
     pub mouse: bool,
+    /// The theme the screen opens in. A forced mono still wins over it.
+    pub theme: ThemeName,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -106,6 +110,7 @@ impl Args {
             ascii: self.ascii,
             tier: self.tier,
             mouse: self.mouse,
+            theme: self.theme,
         }
     }
 
@@ -194,6 +199,12 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             "--ascii" => args.ascii = true,
             "--bell" => args.bell = true,
             "--mouse" => args.mouse = true,
+            "--theme" => {
+                let value = next_value(&mut rest, "--theme")?;
+                args.theme = ThemeName::parse(value).ok_or_else(|| {
+                    format!("unknown theme: {value} (system, dark, light or mono)")
+                })?;
+            }
             "--version" => args.version = true,
             other => return Err(format!("unknown option: {other}")),
         }
@@ -319,7 +330,7 @@ pub fn main_with_env(
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--mouse] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--mouse] [--theme system|dark|light|mono] | --version"
             );
             2
         }

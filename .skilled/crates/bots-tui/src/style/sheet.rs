@@ -29,6 +29,10 @@ pub const SHEET: Sheet = Sheet {
         band_text: tiers(DEFAULT, idx(254), hex("#e6e6e6")),
         band_mark: tiers(DEFAULT, idx(248), hex("#a8a8a8")),
         band: tiers(DEFAULT, idx(237), hex("#3a3a3a")),
+        code: tiers(CYAN, idx(31), hex("#0087af")),
+        keyword: tiers(MAGENTA, idx(133), hex("#af5faf")),
+        literal: tiers(GREEN, idx(64), hex("#5f8700")),
+        added: tiers(GREEN, idx(28), hex("#008700")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -73,6 +77,18 @@ pub const SHEET: Sheet = Sheet {
         panel_rule: role(Accent).bold(),
         panel_sending: role(Dim).dim16(),
         panel_refused: role(Error),
+        md_bold: role(Text).bold(),
+        md_italic: role(Text).italic(),
+        md_code: role(Code),
+        md_heading: role(Text).bold().underlined(),
+        md_bullet: role(Dim).dim16(),
+        md_block: role(Text),
+        code_keyword: role(Keyword),
+        code_string: role(Literal),
+        code_comment: role(Dim).italic(),
+        code_number: role(Code),
+        code_added: role(Added),
+        code_removed: role(Error),
     },
 
     // Glyphs: the glyph, then its --ascii stand-in.
@@ -101,6 +117,7 @@ pub const SHEET: Sheet = Sheet {
         bot_mark: glyph("▌", "|"),
         divider_tee: glyph("┬", "+"),
         underline_tee: glyph("┯", "+"),
+        list_bullet: glyph("◦", "-"),
     },
 
     // Spinner: the working mark's frames, then their --ascii stand-ins.
@@ -118,6 +135,44 @@ pub const SHEET: Sheet = Sheet {
     },
 };
 
+// Dark: the sheet with its quiet inks lifted, so secondary text reads on a dark background.
+pub const DARK: Sheet = Sheet {
+    colors: Inks {
+        dim: tiers(GRAY, idx(248), hex("#a8a8a8")),
+        stopped: tiers(GRAY, idx(248), hex("#a8a8a8")),
+        ..SHEET.colors
+    },
+    ..SHEET
+};
+
+// Light: the sheet for a light background. Quiet inks darken, the accent and the working mark
+// take blue, a stale reading takes magenta, and the operator's band takes its light pair. The
+// needs-you mark keeps its orange and no quiet state takes blue.
+pub const LIGHT: Sheet = Sheet {
+    colors: Inks {
+        dim: tiers(BLACK, idx(241), hex("#636363")),
+        stopped: tiers(BLACK, idx(241), hex("#636363")),
+        accent: BLUE,
+        working: BLUE,
+        stale: MAGENTA,
+        band_text: tiers(DEFAULT, idx(234), hex("#1e1e1e")),
+        band_mark: tiers(DEFAULT, idx(241), hex("#636363")),
+        band: tiers(DEFAULT, idx(253), hex("#dedede")),
+        ..SHEET.colors
+    },
+    ..SHEET
+};
+
+/// The sheet a theme draws with. Mono draws the system sheet, because the look drops its every
+/// colour after the sheet is read.
+pub const fn sheet_for(name: ThemeName) -> &'static Sheet {
+    match name {
+        ThemeName::System | ThemeName::Mono => &SHEET,
+        ThemeName::Dark => &DARK,
+        ThemeName::Light => &LIGHT,
+    }
+}
+
 // ───────────────────────────────────────────────────────────────────
 // TESTS
 // ───────────────────────────────────────────────────────────────────
@@ -130,7 +185,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 24] {
+    fn every_glyph() -> [(&'static str, Glyph); 25] {
         let Glyphs {
             needs_you,
             working,
@@ -156,6 +211,7 @@ mod tests {
             bot_mark,
             divider_tee,
             underline_tee,
+            list_bullet,
         } = SHEET.glyphs;
         [
             ("needs_you", needs_you),
@@ -182,11 +238,12 @@ mod tests {
             ("bot_mark", bot_mark),
             ("divider_tee", divider_tee),
             ("underline_tee", underline_tee),
+            ("list_bullet", list_bullet),
         ]
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 40] {
+    fn every_role() -> [(&'static str, Role); 52] {
         let Roles {
             app_title,
             flag_failed,
@@ -228,6 +285,18 @@ mod tests {
             panel_rule,
             panel_sending,
             panel_refused,
+            md_bold,
+            md_italic,
+            md_code,
+            md_heading,
+            md_bullet,
+            md_block,
+            code_keyword,
+            code_string,
+            code_comment,
+            code_number,
+            code_added,
+            code_removed,
         } = SHEET.roles;
         [
             ("app_title", app_title),
@@ -270,6 +339,18 @@ mod tests {
             ("panel_rule", panel_rule),
             ("panel_sending", panel_sending),
             ("panel_refused", panel_refused),
+            ("md_bold", md_bold),
+            ("md_italic", md_italic),
+            ("md_code", md_code),
+            ("md_heading", md_heading),
+            ("md_bullet", md_bullet),
+            ("md_block", md_block),
+            ("code_keyword", code_keyword),
+            ("code_string", code_string),
+            ("code_comment", code_comment),
+            ("code_number", code_number),
+            ("code_added", code_added),
+            ("code_removed", code_removed),
         ]
     }
 

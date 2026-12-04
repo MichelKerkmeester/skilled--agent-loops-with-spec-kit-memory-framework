@@ -136,6 +136,14 @@ pub fn help(state: &State, main: Rect) -> Help {
     Help { panel, rows, room }
 }
 
+/// The theme list's own rectangle at one main pane: its rule, its title row and one row per theme
+/// it offers.
+pub fn themes(state: &State, main: Rect) -> Rect {
+    let content = 1 + crate::state::theme_choices(state).len();
+    let (_, panel) = dock(main, u16::try_from(content).unwrap_or(u16::MAX));
+    panel
+}
+
 /// The rows of the main pane the pane above keeps while a panel is open.
 ///
 /// The answer panel is already taken off the rectangle the caller passes. The command menu and the
@@ -148,6 +156,9 @@ pub fn pane(state: &State, main: Rect) -> Rect {
     }
     if state.help.is_some() {
         kept = kept.min(help(state, main).panel.y.saturating_sub(main.y));
+    }
+    if state.themes.is_some() {
+        kept = kept.min(themes(state, main).y.saturating_sub(main.y));
     }
     Rect::new(main.x, main.y, main.width, kept)
 }

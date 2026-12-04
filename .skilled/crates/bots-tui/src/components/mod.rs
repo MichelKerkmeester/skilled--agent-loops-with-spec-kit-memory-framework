@@ -26,10 +26,14 @@ pub mod group_heading;
 pub mod header;
 /// The help panel, its rows, the tab its border names and the count of rows it hides.
 pub mod help_panel;
+/// One highlighted line of a fenced block.
+pub mod highlight;
 /// One inbox row: the focus mark, the needs-you gutter and the four columns.
 pub mod inbox_row;
 /// The body a pane draws before its first read lands.
 pub mod loading;
+/// One rendered line of a reply's markdown.
+pub mod markdown;
 /// The answer panel: its frame, its scrolling view, the cursor mark and its status row.
 pub mod overlay_panel;
 /// The confirm line a panel cannot hold whole, drawn alone over the view it covers.
@@ -58,6 +62,8 @@ pub mod status_line;
 pub mod status_mark;
 /// The tab bar.
 pub mod tab_bar;
+/// The theme list docked under the pane.
+pub mod theme_list;
 /// The line drawn below the size floor.
 pub mod too_small;
 /// The transcript turn: its label line and its text line.

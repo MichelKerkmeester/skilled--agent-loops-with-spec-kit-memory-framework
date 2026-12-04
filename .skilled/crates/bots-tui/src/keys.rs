@@ -14,6 +14,74 @@ use crate::state::Tab;
 // 2. CONSTANTS
 // ───────────────────────────────────────────────────────────────────
 
+/// The theme list's rows: the cursor that previews, the two ways out and the three keys every
+/// context keeps.
+pub const THEME_ROWS: &[Row] = &[
+    Row {
+        context: Context::Themes,
+        key: KeyMatch::Exact(Key::Up),
+        when: &[],
+        action: Action::ThemeUp,
+        label: "↑↓ preview",
+        description: "Move the cursor and preview that theme",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Themes,
+        key: KeyMatch::Exact(Key::Down),
+        when: &[],
+        action: Action::ThemeDown,
+        label: "↑↓ preview",
+        description: "Move the cursor and preview that theme",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Themes,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[],
+        action: Action::ThemeKeep,
+        label: "Enter keep",
+        description: "Keep the previewed theme",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Themes,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[],
+        action: Action::ThemeRestore,
+        label: "Esc restore",
+        description: "Put back the theme the list opened on",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Themes,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        description: "Clear the terminal and draw the whole screen again",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Themes,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        description: "Suspend the screen to the shell, fg brings it back",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Themes,
+        key: KeyMatch::Exact(Key::Ctrl('d')),
+        when: &[],
+        action: Action::Exit(ExitKey::CtrlD),
+        label: "Ctrl+D exit",
+        description: "Press twice to leave the screen, the second press quits",
+        line: FooterLine::Two,
+    },
+];
+
 /// The shell's rows: the tab, palette and quit keys of the main, inbox, palette and too-small contexts.
 pub const SHELL_ROWS: &[Row] = &[
     Row {
@@ -131,6 +199,24 @@ pub const SHELL_ROWS: &[Row] = &[
         action: Action::Redraw,
         label: "Ctrl+L redraw",
         description: "Clear the terminal and draw the whole screen again",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
+        key: KeyMatch::Exact(Key::Alt('t')),
+        when: &[],
+        action: Action::OpenThemes,
+        label: "Alt+T theme",
+        description: "Pick a theme from a list that previews each one",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
+        key: KeyMatch::Exact(Key::Alt('h')),
+        when: &[When::ChatTab],
+        action: Action::ToggleHighlight,
+        label: "Alt+H highlight",
+        description: "Turn code colouring in replies off or back on",
         line: FooterLine::Help,
     },
     Row {
@@ -1349,6 +1435,8 @@ pub enum Context {
     Help,
     /// The selected list row's detail, open over the body.
     Detail,
+    /// The theme list, open over the body.
+    Themes,
 }
 
 /// A key after the event source maps it.
@@ -1506,6 +1594,18 @@ pub enum Action {
     Refresh,
     /// Clear the terminal and draw the whole frame again, changing no state.
     Redraw,
+    /// Turn the colouring of a reply's code blocks off or back on.
+    ToggleHighlight,
+    /// Open the theme list.
+    OpenThemes,
+    /// Move the theme list's cursor up and preview that theme.
+    ThemeUp,
+    /// Move the theme list's cursor down and preview that theme.
+    ThemeDown,
+    /// Keep the previewed theme and close the list.
+    ThemeKeep,
+    /// Put back the theme the list opened on and close it.
+    ThemeRestore,
     /// Suspend the screen to the shell.
     Suspend,
     /// Drill into the selected Activity or Routines row.
@@ -1643,6 +1743,7 @@ pub fn rows() -> impl Iterator<Item = &'static Row> {
         .chain(SHELL_ROWS[SHELL_SPLIT..].iter())
         .chain(LIST_ROWS)
         .chain(OVERLAY_ROWS)
+        .chain(THEME_ROWS)
 }
 
 /// The first row whose context, key and conditions match.
@@ -2139,7 +2240,7 @@ mod tests {
                 "shell row {key:?} sits in {context:?}"
             );
         }
-        assert_eq!(SHELL_ROWS.len(), 54);
+        assert_eq!(SHELL_ROWS.len(), 56);
     }
 
     /// Alt plus a digit selects the tab that digit numbers, on the main and the inbox stacks.
@@ -2314,9 +2415,9 @@ mod tests {
         }];
         state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
-        // The five verbs, the filter command and the six keys of the Routines list.
+        // The five verbs, the filter command, the six keys of the Routines list and the theme key.
         let count = crate::state::palette_listed(&state).len();
-        assert_eq!(count, 12);
+        assert_eq!(count, 13);
 
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
         let palette = state.palette.as_ref().expect("the palette is open");

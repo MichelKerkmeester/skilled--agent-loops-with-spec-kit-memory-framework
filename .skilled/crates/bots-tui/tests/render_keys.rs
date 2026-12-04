@@ -268,6 +268,14 @@ fn every_bound_label_is_drawn() {
                 state.help = Some(Help::default());
                 (80, 24)
             }
+            Context::Themes => {
+                state.active_tab = Tab::Activity;
+                state.themes = Some(bots_tui::state::ThemeList {
+                    selected: 0,
+                    opened_with: None,
+                });
+                (80, 24)
+            }
             Context::Detail => {
                 // The detail is open only over a selected row.
                 state = activity_two_rows(80, 24);
@@ -897,6 +905,7 @@ fn palette_lists_every_binding() {
             "? help",
             "r refresh",
             "Ctrl+L redraw",
+            "Alt+T theme",
             "Ctrl+Z suspend",
             "Enter open",
             "d detail"
@@ -1096,13 +1105,13 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
     // The routines menu holds the five verbs, the chat command, the filter command and the six keys
-    // of the list, so the drawn window of a 40-row terminal must hold thirteen rows.
+    // of the list and the theme key, so the drawn window of a 40-row terminal must hold fourteen rows.
     let (cols, rows) = (80u16, 40u16);
     let mut state = with_bot_row(routines_state());
     state.size = Size { cols, rows };
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 13, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 14, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()
@@ -1801,6 +1810,7 @@ fn ui_17_word_start_matches_rank_first() {
             "? help",
             "r refresh",
             "Ctrl+L redraw",
+            "Alt+T theme",
             "Ctrl+Z suspend",
             "d detail"
         ],

@@ -7,6 +7,10 @@
 
 /// The age formatters.
 pub mod age;
+/// The runs a fenced block's code splits into, by language.
+pub mod highlight;
+/// The markdown subset a reply draws as structure.
+pub mod markdown;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS

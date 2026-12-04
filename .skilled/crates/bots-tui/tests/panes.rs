@@ -1847,3 +1847,242 @@ fn tx_08_a_failed_run_draws_its_mark_in_the_failed_role() {
         look.role(|roles| roles.status_failed),
     );
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Themes
+// ───────────────────────────────────────────────────────────────────
+
+use bots_tui::keys::Key as ThemeKey;
+use bots_tui::style::look::ThemeName;
+
+/// The Activity tab with every list landed and a chat with the operator's banded turn.
+fn themed_state(tab: Tab) -> State {
+    let mut state = base(80, 24, tab);
+    land(&mut state, Payload::Inbox(inbox_fixture()));
+    land(&mut state, Payload::Activity(activity_fixture()));
+    land(&mut state, Payload::Chat(chat_fixture()));
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state
+}
+
+/// Draws the whole shell at 80x24 with the given options and returns its buffer.
+fn themed_buffer(state: &State, options: &Options) -> Buffer {
+    let mut terminal = ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24))
+        .expect("the test terminal opens");
+    terminal
+        .draw(|frame| bots_tui::screens::draw(frame, state, options))
+        .expect("the frame draws");
+    terminal.backend().buffer().clone()
+}
+
+/// Every foreground and background the buffer's cells carry.
+fn colours(buffer: &Buffer) -> Vec<Color> {
+    buffer
+        .content()
+        .iter()
+        .flat_map(|cell| [cell.fg, cell.bg])
+        .collect()
+}
+
+/// The arguments a start with `--theme light` parses to.
+fn light_args() -> bots_tui::Args {
+    let argv: Vec<String> = ["--repo", "r", "--skilled-tree", "s", "--theme", "light"]
+        .iter()
+        .map(|word| (*word).to_string())
+        .collect();
+    bots_tui::parse_args(&argv).expect("the light start parses")
+}
+
+/// `--theme` takes the four themes, opens on `system` without it, and refuses any other value or
+/// a missing one.
+#[test]
+fn tx_17_the_theme_flag_takes_four_values_and_defaults_to_system() {
+    let args = |extra: &[&str]| {
+        let argv: Vec<String> = ["--repo", "r", "--skilled-tree", "s"]
+            .iter()
+            .chain(extra)
+            .map(|word| (*word).to_string())
+            .collect();
+        bots_tui::parse_args(&argv)
+    };
+    assert_eq!(args(&[]).map(|a| a.theme), Ok(ThemeName::System));
+    for (word, name) in [
+        ("system", ThemeName::System),
+        ("dark", ThemeName::Dark),
+        ("light", ThemeName::Light),
+        ("mono", ThemeName::Mono),
+    ] {
+        assert_eq!(
+            args(&["--theme", word]).map(|a| a.options().theme),
+            Ok(name)
+        );
+    }
+    assert!(args(&["--theme", "pink"])
+        .expect_err("pink is refused")
+        .contains("unknown theme: pink"));
+    assert!(args(&["--theme"]).is_err(), "a missing value is refused");
+}
+
+/// The light theme draws no cell in DarkGray at any tier, draws its quiet text in black at the
+/// 16-colour tier and gives the operator's band its light pair at the 256-colour tier.
+#[test]
+fn tx_17_light_draws_no_dark_gray_and_takes_its_own_quiet_ink() {
+    for tab in [Tab::Activity, Tab::Chat] {
+        let state = themed_state(tab);
+        for tier in [Tier::C16, Tier::C256, Tier::Rgb] {
+            let options = Options {
+                tier,
+                theme: ThemeName::Light,
+                ..Options::default()
+            };
+            let drawn = colours(&themed_buffer(&state, &options));
+            assert!(
+                !drawn.contains(&Color::DarkGray),
+                "{tab:?} at {tier:?} drew DarkGray"
+            );
+        }
+    }
+    let activity = themed_state(Tab::Activity);
+    let light16 = Options {
+        theme: ThemeName::Light,
+        ..Options::default()
+    };
+    assert!(colours(&themed_buffer(&activity, &light16)).contains(&Color::Black));
+    let chat = themed_state(Tab::Chat);
+    let light256 = Options {
+        tier: Tier::C256,
+        theme: ThemeName::Light,
+        ..Options::default()
+    };
+    let drawn = colours(&themed_buffer(&chat, &light256));
+    assert!(drawn.contains(&Color::Indexed(253)), "the light band");
+    assert!(!drawn.contains(&Color::Indexed(237)), "the dark band");
+}
+
+/// `NO_COLOR=1` with `--theme light` draws no cell with a colour, at the richest tier too.
+#[test]
+fn tx_17_no_color_beats_theme() {
+    let options = light_args()
+        .with_env_mono(Some(std::ffi::OsStr::new("1")), None)
+        .with_tty_mono(true)
+        .with_env_tier(Some(std::ffi::OsStr::new("truecolor")), None)
+        .options();
+    assert_eq!(options.theme, ThemeName::Light);
+    for tab in [Tab::Activity, Tab::Chat] {
+        let drawn = colours(&themed_buffer(&themed_state(tab), &options));
+        assert!(
+            drawn.iter().all(|colour| *colour == Color::Reset),
+            "{tab:?} drew a colour under NO_COLOR"
+        );
+    }
+}
+
+/// `TERM=dumb` and a stdout that is not a terminal each beat `--theme light` the same way, and a
+/// theme picked from the list never puts colour back.
+#[test]
+fn tx_17_term_dumb_and_a_pipe_beat_the_theme_and_the_list() {
+    let dumb = light_args()
+        .with_env_mono(None, Some(std::ffi::OsStr::new("dumb")))
+        .with_tty_mono(true)
+        .options();
+    let piped = light_args().with_tty_mono(false).options();
+    for options in [dumb, piped] {
+        let mut state = themed_state(Tab::Activity);
+        state.colour_off = options.mono;
+        assert!(colours(&themed_buffer(&state, &options))
+            .iter()
+            .all(|colour| *colour == Color::Reset));
+        press(&mut state, ThemeKey::Alt('t'));
+        assert_eq!(
+            bots_tui::state::theme_choices(&state),
+            &[ThemeName::Mono],
+            "the list offers Mono alone"
+        );
+        state.theme = Some(ThemeName::Light);
+        assert!(colours(&themed_buffer(&state, &options))
+            .iter()
+            .all(|colour| *colour == Color::Reset));
+    }
+}
+
+/// `Alt+T` opens the theme list on the theme the screen draws, each arrow previews the theme
+/// under the cursor on the whole frame, `Esc` puts back the theme it opened on and `Enter` keeps
+/// the preview. The footer names the three keys.
+#[test]
+fn tx_17_alt_t_previews_each_theme_and_esc_restores() {
+    let mut state = themed_state(Tab::Activity);
+    let options = Options::default();
+    let system = colours(&themed_buffer(&state, &options));
+    press(&mut state, ThemeKey::Alt('t'));
+    let list = state.themes.expect("Alt+T opened the list");
+    assert_eq!(list.selected, 0);
+    let drawn: Vec<String> = draw_frame(&state, 80, 24, options);
+    assert!(
+        drawn
+            .iter()
+            .any(|row| row.contains("↑↓ preview · Enter keep · Esc restore")),
+        "{}",
+        drawn.join("\n")
+    );
+    assert!(drawn.iter().any(|row| row.trim() == "\u{276f} System"));
+
+    press(&mut state, ThemeKey::Down);
+    press(&mut state, ThemeKey::Down);
+    assert_eq!(state.theme, Some(ThemeName::Light));
+    let light = colours(&themed_buffer(&state, &options));
+    assert_ne!(light, system, "the preview changed no colour");
+    assert!(light.contains(&Color::Black));
+
+    press(&mut state, ThemeKey::Esc);
+    assert_eq!(state.themes, None);
+    assert_eq!(state.theme, None, "Esc put back the theme it opened on");
+    assert_eq!(colours(&themed_buffer(&state, &options)), system);
+
+    press(&mut state, ThemeKey::Alt('t'));
+    press(&mut state, ThemeKey::Down);
+    press(&mut state, ThemeKey::Enter);
+    assert_eq!(state.themes, None);
+    assert_eq!(state.theme, Some(ThemeName::Dark), "Enter kept the preview");
+    press(&mut state, ThemeKey::Alt('t'));
+    press(&mut state, ThemeKey::Up);
+    press(&mut state, ThemeKey::Esc);
+    assert_eq!(
+        state.theme,
+        Some(ThemeName::Dark),
+        "Esc restores the kept one"
+    );
+}
+
+/// A theme picked while a reply is on its way keeps the working line and the composer, and the
+/// list under `--ascii` marks its cursor with the ASCII stand-in.
+#[test]
+fn tx_17_a_switch_while_a_reply_is_sending_keeps_the_working_line() {
+    let mut state = themed_state(Tab::Chat);
+    state.chat_view.mode = ChatMode::Main;
+    state.chat_view.sending = Some(ChatSending {
+        bot: BotId("hello".to_string()),
+        text: "is the release ready?".to_string(),
+        removed: 0,
+        started_at: now() - 3_000,
+    });
+    let before = draw_frame(&state, 80, 24, Options::default());
+    press(&mut state, ThemeKey::Alt('t'));
+    press(&mut state, ThemeKey::Down);
+    press(&mut state, ThemeKey::Enter);
+    assert_eq!(state.theme, Some(ThemeName::Dark));
+    let after = draw_frame(&state, 80, 24, Options::default());
+    assert_eq!(before, after, "the switch moved a glyph or a word");
+
+    press(&mut state, ThemeKey::Alt('t'));
+    let ascii = Options {
+        ascii: true,
+        ..Options::default()
+    };
+    let drawn = draw_frame(&state, 80, 24, ascii);
+    assert!(
+        drawn.iter().any(|row| row.trim() == "> Dark"),
+        "{}",
+        drawn.join("\n")
+    );
+    assert!(drawn.join("").is_ascii());
+}

@@ -16,6 +16,7 @@ use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
 };
+use crate::style::look::ThemeName;
 use crate::style::metrics::{
     CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_FROM, HELP_CELL,
     HELP_DESCRIPTION_MIN, MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING,
@@ -238,6 +239,24 @@ pub struct Palette {
     pub armed_by_move: bool,
 }
 
+/// The theme list while it is open: the row the cursor is on and the theme to restore.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ThemeList {
+    /// The row of the list the cursor is on, which is the theme the screen previews.
+    pub selected: usize,
+    /// The theme the screen drew when the list opened, which `Esc` puts back.
+    pub opened_with: Option<ThemeName>,
+}
+
+/// The themes the list offers: all four, or Mono alone while colour is off whatever the theme.
+pub fn theme_choices(state: &State) -> &'static [ThemeName] {
+    if state.colour_off {
+        &ThemeName::ALL[3..]
+    } else {
+        &ThemeName::ALL
+    }
+}
+
 /// The help panel's scroll, the first text row it draws.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Help {
@@ -300,6 +319,8 @@ pub struct ChatView {
     pub conversations_for: Option<BotId>,
     /// A conversation list read is out.
     pub listing: bool,
+    /// The operator turned code highlighting off, so a fenced block draws in one colour.
+    pub highlight_off: bool,
 }
 
 impl ChatView {
@@ -421,6 +442,13 @@ pub struct State {
     pub drill_origin: Option<DrillOrigin>,
     /// The mouse is captured under `--mouse`, so help names the wheel and the click.
     pub mouse: bool,
+    /// The theme picked from the theme list, absent while the screen draws the one it opened with.
+    pub theme: Option<ThemeName>,
+    /// Colour is off whatever the theme, by `NO_COLOR`, `TERM=dumb`, a piped stdout or `--mono`,
+    /// so the theme list offers Mono alone.
+    pub colour_off: bool,
+    /// The theme list, absent while it is closed.
+    pub themes: Option<ThemeList>,
     /// The row filter of each list tab.
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
@@ -472,6 +500,9 @@ impl Default for State {
             detail: false,
             drill_origin: None,
             mouse: false,
+            theme: None,
+            colour_off: false,
+            themes: None,
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
@@ -856,6 +887,9 @@ pub struct TextLine {
     pub line: String,
     /// Whether this line opens the turn, which draws the turn's mark in front of the text.
     pub first: bool,
+    /// The line as a reply's markdown renders it, absent for the operator's own turn, whose text
+    /// draws as it was typed.
+    pub md: Option<crate::text::markdown::MdLine>,
 }
 
 /// One display line of the chat transcript, before the view styles it.
@@ -1051,6 +1085,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Paste(text) => {
             mark_touched(state);
             overlay_on_paste(state, &text);
+            palette_on_paste(state, &text);
             chat_on_paste(state, &text);
             Vec::new()
         }
@@ -1621,6 +1656,9 @@ fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> 
     if help_open {
         return vec![Context::Help];
     }
+    if state.themes.is_some() {
+        return vec![Context::Themes];
+    }
     if detail_open(state) {
         return vec![Context::Detail];
     }
@@ -2050,6 +2088,44 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         Action::Quit => vec![Effect::Quit { code: 0 }],
         // The loop clears the terminal on this effect, so no field of the state moves.
         Action::Redraw => vec![Effect::Redraw],
+        Action::ToggleHighlight => {
+            state.chat_view.highlight_off = !state.chat_view.highlight_off;
+            Vec::new()
+        }
+        Action::OpenThemes => {
+            // The cursor opens on the theme the screen draws, so the first frame previews nothing new.
+            let choices = theme_choices(state);
+            let shown = state.theme.unwrap_or_default();
+            let selected = choices.iter().position(|name| *name == shown).unwrap_or(0);
+            state.themes = Some(ThemeList {
+                selected,
+                opened_with: state.theme,
+            });
+            Vec::new()
+        }
+        Action::ThemeUp | Action::ThemeDown => {
+            let choices = theme_choices(state);
+            if let Some(list) = state.themes.as_mut() {
+                list.selected = if action == Action::ThemeUp {
+                    list.selected.saturating_sub(1)
+                } else {
+                    (list.selected + 1).min(choices.len() - 1)
+                };
+                // Each move previews the theme under the cursor on the whole screen.
+                state.theme = choices.get(list.selected).copied();
+            }
+            Vec::new()
+        }
+        Action::ThemeKeep => {
+            state.themes = None;
+            Vec::new()
+        }
+        Action::ThemeRestore => {
+            if let Some(list) = state.themes.take() {
+                state.theme = list.opened_with;
+            }
+            Vec::new()
+        }
         // The loop stops the process and reads again on return, so no field of the state moves.
         Action::Suspend => vec![Effect::Suspend],
         Action::Exit(key) => match state.exit_hint {
@@ -4018,6 +4094,25 @@ fn overlay_on_paste(state: &mut State, text: &str) {
     overlay.caret += pasted.chars().count();
 }
 
+/// Types the first line of a paste into the menu's filter, each character as a typed key would,
+/// so keys that reach the loop together land there in order. The confirm line takes no paste,
+/// so a run never confirms a verb.
+fn palette_on_paste(state: &mut State, text: &str) {
+    if state.overlay.is_some() {
+        return;
+    }
+    let Some(palette) = state.palette.as_ref() else {
+        return;
+    };
+    if palette.confirm.is_some() {
+        return;
+    }
+    let first_line = text.split(['\r', '\n']).next().unwrap_or_default();
+    for c in first_line.chars().filter(|c| !c.is_control()) {
+        on_shell_action(state, Action::PaletteType(c));
+    }
+}
+
 /// The status line a send draws when it removed hidden characters from the draft.
 fn removed_notice(count: usize) -> String {
     if count == 1 {
@@ -4654,13 +4749,51 @@ const CHAT_TEXT_MAX: usize = 100;
 /// The column leaves two cells for the turn's mark and never grows past its own widest measure,
 /// so a reply reads as one column on a terminal of any width.
 pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
-    let budget = width.saturating_sub(2).clamp(1, CHAT_TEXT_MAX);
+    let budget = chat_text_budget(width);
     let mut lines = Vec::new();
     for piece in text.split('\n') {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
         lines.extend(wrap(&crate::text::printable(piece), budget));
     }
     lines
+}
+
+/// The cells a turn's text takes at a pane width: two fewer for the turn's mark, never past the
+/// column's widest measure.
+fn chat_text_budget(width: usize) -> usize {
+    width.saturating_sub(2).clamp(1, CHAT_TEXT_MAX)
+}
+
+/// The text lines one turn draws at a pane width.
+///
+/// A reply's markdown renders as structure, so its markers take no cell and its wrap counts only
+/// what draws. The operator's own turn keeps its text as typed.
+pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLine> {
+    let Some(message) = state.chat.rows.messages.get(index) else {
+        return Vec::new();
+    };
+    if matches!(message.role, Role::Human) {
+        return chat_text_lines(&message.text, width)
+            .into_iter()
+            .enumerate()
+            .map(|(at, line)| TextLine {
+                index,
+                line,
+                first: at == 0,
+                md: None,
+            })
+            .collect();
+    }
+    crate::text::markdown::render(&message.text, chat_text_budget(width))
+        .into_iter()
+        .enumerate()
+        .map(|(at, md)| TextLine {
+            index,
+            line: md.text(),
+            first: at == 0,
+            md: Some(md),
+        })
+        .collect()
 }
 
 /// Wraps one line at a display width, breaking at the last space that fits and never splitting a wide cell.
@@ -4712,20 +4845,15 @@ pub fn elapsed_label(ms: i64) -> String {
 /// turns, so a reply never sits against the message above it.
 pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
     let mut lines = Vec::new();
-    for (index, message) in state.chat.rows.messages.iter().enumerate() {
+    for index in 0..state.chat.rows.messages.len() {
         if index > 0 {
             lines.push(ChatLine::Blank);
         }
-        for (at, line) in chat_text_lines(&message.text, width)
-            .into_iter()
-            .enumerate()
-        {
-            lines.push(ChatLine::Text(TextLine {
-                index,
-                line,
-                first: at == 0,
-            }));
-        }
+        lines.extend(
+            chat_turn_lines(state, index, width)
+                .into_iter()
+                .map(ChatLine::Text),
+        );
         lines.push(ChatLine::Meta(index));
     }
     if state.chat_view.sending_to_chosen().is_some() {
@@ -7469,13 +7597,13 @@ mod on_chat_action {
         let window = chat_window(&state, chat_width(&state), rows);
         assert_eq!(window[0], ChatLine::Earlier(1));
         assert_eq!(window[1], ChatLine::Blank);
-        assert_eq!(
-            window[2],
-            ChatLine::Text(TextLine {
-                index: 1,
-                line: "m1".to_string(),
-                first: true,
-            })
+        assert!(
+            matches!(
+                &window[2],
+                ChatLine::Text(TextLine { index: 1, line, first: true, .. }) if line == "m1"
+            ),
+            "{:?}",
+            window[2]
         );
         assert_eq!(window[window.len() - 2], ChatLine::Blank);
         assert_eq!(window[window.len() - 1], ChatLine::Working);

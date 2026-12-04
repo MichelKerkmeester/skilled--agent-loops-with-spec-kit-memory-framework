@@ -154,6 +154,23 @@ describe('bots ui', () => {
     expect(recordedArgv(plain)).not.toContain('--mouse');
   });
 
+  it('passes --theme and its value through and refuses an unknown theme', () => {
+    const bin = stubBinary();
+    const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--theme', 'light'], {
+      BOTS_UI_BIN: bin,
+    });
+    expect(run.status).toBe(7);
+    const argv = recordedArgv(bin);
+    expect(argv[argv.indexOf('--theme') + 1]).toBe('light');
+
+    const refused = stubBinary();
+    const pink = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tempDir('bots-tree-'), '--theme', 'pink'], {
+      BOTS_UI_BIN: refused,
+    });
+    expect(pink.status).toBe(2);
+    expect(pink.stderr).toContain('--theme takes system, dark, light, mono');
+  });
+
   it('refuses ui-unavailable for an absent crate', () => {
     const tree = tempDir('bots-tree-');
     const run = runUi(['--repo', tempDir('bots-repo-'), '--skilled-tree', tree]);

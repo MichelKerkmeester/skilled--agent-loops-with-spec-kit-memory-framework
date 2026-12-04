@@ -19,8 +19,8 @@ pub mod sheet;
 
 use ratatui::style::Color;
 
-use crate::style::look::{Colour, Look, Tier};
-use crate::style::sheet::SHEET;
+use crate::style::look::{Colour, Look, ThemeName, Tier};
+use crate::style::sheet::sheet_for;
 use crate::Options;
 
 // ───────────────────────────────────────────────────────────────────
@@ -58,6 +58,8 @@ pub struct Theme {
     pub ascii: bool,
     /// The colour tier the terminal takes.
     pub tier: Tier,
+    /// The theme whose sheet the look reads.
+    pub name: ThemeName,
 }
 
 /// One colour per meaning the screen draws.
@@ -111,7 +113,21 @@ impl Theme {
             mono: opts.mono,
             ascii: opts.ascii,
             tier: opts.tier,
+            name: opts.theme,
         }
+    }
+
+    /// This theme drawing the named theme instead, keeping its flags.
+    ///
+    /// A mono forced by the environment or the flag stays, so the named theme never puts a colour
+    /// back on a screen that asked for none.
+    pub fn with_name(self, name: ThemeName) -> Theme {
+        Theme { name, ..self }
+    }
+
+    /// Whether the look draws without colour: forced, or the mono theme picked.
+    pub fn draws_mono(&self) -> bool {
+        self.mono || self.name == ThemeName::Mono
     }
 
     /// The look a component draws with, so a component holds a look and never a value.
@@ -119,7 +135,12 @@ impl Theme {
     /// The sheet is the one source of every colour, glyph and width, and the theme's tier is read
     /// once at start.
     pub fn look(&self) -> Look {
-        Look::new(&SHEET, self.tier, self.mono, self.ascii)
+        Look::new(
+            sheet_for(self.name),
+            self.tier,
+            self.draws_mono(),
+            self.ascii,
+        )
     }
 
     /// The palette this theme draws with.
@@ -127,10 +148,10 @@ impl Theme {
     /// The sheet decides every colour, so the palette is its inks at the theme's tier and a mono
     /// screen resets all thirteen.
     pub fn colors(&self) -> Colors {
-        if self.mono {
+        if self.draws_mono() {
             return NO_COLOUR;
         }
-        let inks = SHEET.colors;
+        let inks = sheet_for(self.name).colors;
         Colors {
             text: at_tier(inks.text, self.tier),
             dim: at_tier(inks.dim, self.tier),
@@ -177,6 +198,7 @@ impl Colors {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::style::sheet::SHEET;
 
     /// The palette a caller reads is the sheet's inks at the 16-colour tier, and a mono screen
     /// resets all thirteen, so the sheet stays the one place a colour is decided.
@@ -187,6 +209,7 @@ mod tests {
             mono: false,
             ascii: false,
             tier: Tier::C16,
+            name: ThemeName::System,
         }
         .colors();
         let pairs = [
@@ -226,6 +249,7 @@ mod tests {
             mono: true,
             ascii: false,
             tier: Tier::C16,
+            name: ThemeName::System,
         }
         .colors();
         let fields = [

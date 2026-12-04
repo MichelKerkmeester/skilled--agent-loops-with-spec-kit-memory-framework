@@ -135,6 +135,14 @@ pub enum Ink {
     BandMark,
     /// The band behind the operator's turn.
     Band,
+    /// Code a reply quotes inline.
+    Code,
+    /// A word a highlighted language reserves.
+    Keyword,
+    /// A quoted literal in highlighted code.
+    Literal,
+    /// A line a highlighted diff adds.
+    Added,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -178,6 +186,14 @@ pub struct Inks {
     /// The band behind the operator's turn, which the 16-colour tier leaves to the terminal's own
     /// background, so no band shows there.
     pub band: Colour,
+    /// Code a reply quotes inline.
+    pub code: Colour,
+    /// A word a highlighted language reserves.
+    pub keyword: Colour,
+    /// A quoted literal in highlighted code.
+    pub literal: Colour,
+    /// A line a highlighted diff adds.
+    pub added: Colour,
 }
 
 /// What part of the screen is drawn in: an ink, a background and the weights it adds.
@@ -279,6 +295,30 @@ pub struct Roles {
     pub panel_sending: Role,
     /// A panel whose line was refused.
     pub panel_refused: Role,
+    /// A reply's bold run.
+    pub md_bold: Role,
+    /// A reply's italic run.
+    pub md_italic: Role,
+    /// A reply's inline code run.
+    pub md_code: Role,
+    /// A reply's heading line.
+    pub md_heading: Role,
+    /// The mark that opens an item of a reply's list.
+    pub md_bullet: Role,
+    /// A line of a fenced block in a reply.
+    pub md_block: Role,
+    /// A reserved word in a highlighted block.
+    pub code_keyword: Role,
+    /// A quoted literal in a highlighted block.
+    pub code_string: Role,
+    /// A comment in a highlighted block.
+    pub code_comment: Role,
+    /// A number in a highlighted block.
+    pub code_number: Role,
+    /// A line a highlighted diff adds.
+    pub code_added: Role,
+    /// A line a highlighted diff removes.
+    pub code_removed: Role,
 }
 
 /// A glyph and the stand-in an ASCII terminal draws in its place.
@@ -341,6 +381,8 @@ pub struct Glyphs {
     pub divider_tee: Glyph,
     /// The sidebar divider meeting the underline of the active tab.
     pub underline_tee: Glyph,
+    /// The mark that opens an item of a reply's list.
+    pub list_bullet: Glyph,
 }
 
 /// The frames a moving mark steps through, with the ASCII frames drawn in their place.
@@ -396,6 +438,51 @@ pub struct Sheet {
     pub borders: Borders,
     /// The column widths the drawing code reads.
     pub spacing: Spacing,
+}
+
+/// The theme the screen draws in, picked by `--theme` or the theme list.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ThemeName {
+    /// The sheet as written, for a terminal whose background the screen cannot know.
+    #[default]
+    System,
+    /// The sheet with its quiet inks lifted for a dark background.
+    Dark,
+    /// The sheet with its quiet inks and its band made for a light background.
+    Light,
+    /// No colour at all, so every glyph and word carries its meaning alone.
+    Mono,
+}
+
+impl ThemeName {
+    /// Every theme, in the order the theme list draws them.
+    pub const ALL: [ThemeName; 4] = [
+        ThemeName::System,
+        ThemeName::Dark,
+        ThemeName::Light,
+        ThemeName::Mono,
+    ];
+
+    /// The theme a `--theme` value names, or None for a value no theme answers to.
+    pub fn parse(value: &str) -> Option<ThemeName> {
+        match value {
+            "system" => Some(ThemeName::System),
+            "dark" => Some(ThemeName::Dark),
+            "light" => Some(ThemeName::Light),
+            "mono" => Some(ThemeName::Mono),
+            _ => None,
+        }
+    }
+
+    /// The word the theme list draws for the theme.
+    pub fn label(self) -> &'static str {
+        match self {
+            ThemeName::System => "System",
+            ThemeName::Dark => "Dark",
+            ThemeName::Light => "Light",
+            ThemeName::Mono => "Mono",
+        }
+    }
 }
 
 /// The colour tier a terminal can take.
@@ -531,6 +618,10 @@ impl Inks {
             Ink::BandText => self.band_text,
             Ink::BandMark => self.band_mark,
             Ink::Band => self.band,
+            Ink::Code => self.code,
+            Ink::Keyword => self.keyword,
+            Ink::Literal => self.literal,
+            Ink::Added => self.added,
         }
     }
 }

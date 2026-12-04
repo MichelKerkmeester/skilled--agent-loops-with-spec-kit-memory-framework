@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots ui"
   - "bots ui tabs"
   - "answer a bot from the terminal screen"
-version: 1.0.12.0
+version: 1.0.13.0
 ---
 
 # Terminal screen
@@ -25,7 +25,7 @@ Draws the bots runtime as one terminal screen with four tabs, reads the CLI's JS
 
 `bots ui` resolves the screen binary at `.skilled/crates/bots-tui/target/release/bots-ui` inside the skilled tree and refuses before it touches the terminal when the crate folder or the binary is missing. The two refusals are `ui-unavailable` and `ui-not-built`, each exit 4 and each naming the `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` command that fixes it and the four reads that show the same data meanwhile: `bots status`, `bots activity`, `bots inbox` and `bots routines`. At a terminal and outside a bot run, `ui-not-built` is first an offer: the verb prints `cargo build --release --locked --manifest-path <crate>/Cargo.toml` and runs it only after a typed `yes`, and a declined or failed build ends with the refusal as before. A third refusal, `ui-contract-mismatch`, fires when `bots-ui --version` reports a payload contract other than `PAYLOAD_CONTRACT`, the number the CLI reads, so a screen built against another contract never starts.
 
-The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set, adds `--ascii` when the operator runs `bots ui --ascii` and adds `--bell` when the operator runs `bots ui --bell`. The binary also reads `NO_COLOR` and `TERM` itself, so it draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and it takes `--bell` to ring the terminal bell once when a read finds more open inbox items than the read before. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
+The verb passes `--repo` and `--skilled-tree` to the binary, adds `--mono` when `NO_COLOR` is set, adds `--ascii` when the operator runs `bots ui --ascii`, adds `--bell` when the operator runs `bots ui --bell` and passes `--theme <name>` when the operator runs `bots ui --theme <name>`, refusing a name other than `system`, `dark`, `light` or `mono`. The binary also reads `NO_COLOR` and `TERM` itself, so it draws mono when `NO_COLOR` is set to a value that is not empty or when `TERM` is `dumb`, and it takes `--bell` to ring the terminal bell once when a read finds more open inbox items than the read before. The verb returns the binary's own exit code, 128 plus the signal number when a signal ended it and 1 when the binary did not start. It runs before the runtime loads, so a screen that cannot start never depends on the modules a run needs.
 
 ### The four tabs
 
@@ -77,7 +77,7 @@ A normal quit exits 0, a lost thread or a terminal error exits 1, an argv the bi
 | `.skilled/crates/bots-tui/src/app.rs` | Shared | The loop that draws a frame and reads the next message |
 | `.skilled/crates/bots-tui/src/state.rs` | Shared | The reducer, the context stack, the pane states and the answer path |
 | `.skilled/crates/bots-tui/src/keys.rs` | Shared | The key table, its seven contexts and the label each row draws |
-| `.skilled/crates/bots-tui/src/style/` | Shared | The style sheet, the System and Mono palettes and the glyph table |
+| `.skilled/crates/bots-tui/src/style/` | Shared | The style sheet, the System, Dark, Light and Mono themes and the glyph table |
 | `.skilled/crates/bots-tui/src/model.rs` | Shared | The four payload shapes and the chat transcript |
 | `.skilled/crates/bots-tui/src/cli.rs` | Shared | Runs the bots verbs as child processes, the three chat calls included |
 | `.skilled/crates/bots-tui/src/data.rs` | Shared | The read worker and the chat worker with the job queues they drain |
