@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:38Z",
-    "last_save_at": "2026-12-04T17:46:32.485Z",
+    "last_save_at": "2026-12-04T17:46:55.157Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:5e25dcb2afb12a579960d69d32e3e1fd101ddcecaa5c4c390a82681ecc689b61",
+    "source_fingerprint": "sha256:71fc931633a3c3e30130bdb4493d8df7e4f4c8b71201e6272580885aa97c863f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0e30de542665bbb543a59a6c86592e7e4e1b84ffd6cc7c6cd81637d893fc1063",
       "plan.md": "24304e6ec0dfce8f2d598fdd2725ec68831b31e000293a75c68540c7a2001e62",
       "tasks.md": "f97aa95d123704040288ca000fa1a06e97828d2a33ef4ccbe69fb36df031a004",
       "decision-record.md": "65b273e3d6d823add1c4dba5546508ce04d1dca37cab3beb5a50ab691b1b9f61",
-      "implementation-summary.md": "a8d8c35bcc9867501ef3f18ab54fc02c29798d066bb58553aae5d01b5b404172"
+      "implementation-summary.md": "99a7889e167daaae2c16121fcf00409c971bc7e46b58d71897dd5e596e2fe182"
     },
     "last_active_at": null
   }

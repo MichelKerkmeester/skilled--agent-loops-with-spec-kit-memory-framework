@@ -16,3 +16,4 @@ The build of 020.007 was reviewed by the coordinator's Opus 5.5 medium agent (Q1
 | Q131 on question 36: a tab click switches the tab while the composer has focus and keeps the draft | `c9df1400737`, red first `tx_26_a_tab_click_from_the_focused_composer_switches_and_keeps_the_draft` | opus | medium | pass |
 | z2 r2: narrow re-check of the fix round | PASS, P0 0, P1 0, P2 1 | opus | medium | pass |
 | z2 r2 P2-1: a failed line written for another conversation of the same bot goes into the shown draft, and a queued line for elsewhere survives only as a status note | goes to the next crate unit that touches the send path, as Known Limitations item 8 of `implementation-summary.md` names it (carry the conversation on the send result) | opus | medium | deferred |
+| Q132 on review P2-5: the cap applies to matches | `3f51fd3e7ca`, red first `tx_28_a_file_past_the_first_200_is_found_by_its_name` | opus | medium | open |
