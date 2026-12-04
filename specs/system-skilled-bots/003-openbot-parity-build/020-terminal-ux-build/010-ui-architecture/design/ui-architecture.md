@@ -545,7 +545,7 @@ The frame tests compare drawn rows against two documents, `CR/design/mockups.md`
 
 The ranges below are read at `2c389fca444`. Cut 2 runs after 020.002 to 020.007 have changed `state.rs`, so its first step re-reads every range on its own base with the script behind `state.md`, keeps the item names and places every item those units added beside the function it sits with.
 
-`S/state.rs` has 9622 lines. Production is 1 to 6696 and tests are 6702 to 9622. Every field of `State` is public, but 18 private functions are called across the new files, among them `activity_keys`, `draft_byte`, `reconcile_picker` and `issue_fetch`. Each such function becomes `pub(crate)` in the step that moves it, and the brief names them.
+`S/state.rs` has 9622 lines. Production is 1 to 6696 and tests are 6702 to 9622. Every field of `State` is public, but 18 private functions are called across the new files, among them `activity_keys`, `draft_byte`, `reconcile_picker` and `issue_fetch`. Each such function becomes `pub(crate)` in the step that moves it, and the brief names them. The split as built went further: every moved private item became `pub(crate)`, 133 items in all, and 104 of them are named by no file outside their own folder. This is a known limit. The folder boundary is weaker than `pub(super)` would make it, and nothing fails at run time.
 
 | New file | Items and ranges | Lines (about) |
 |----------|------------------|---------------|
@@ -625,6 +625,8 @@ Cut 2:
 | `S/cli.rs` (1943) | `argv.rs` 40-53, 101-224, 226-275. `child.rs` 33-34, 55-73, 277-419. `read.rs` 75-95, 421-703. `write.rs` 705-1057. `parse.rs` 1059-1251. `mod.rs` the re-exports, `test_dir` and `test_program` 1257-1288 |
 
 **How the map survives 019.003 and 020.002 to 020.007.** It names items, not only lines. Each cut's first step re-reads every range on its own base with the script behind `state.md` and rewrites the line numbers. A function PF-06, PF-12 or PF-13 adds goes to the file of the function it sits beside: the one-child refresh to `update/reads.rs` and `cli/read.rs`, the interval rule to `update/reads.rs`, the poll back-off to `cli/child.rs`. PF-01, PF-12 and PF-15 write files this unit does not move. A drawing item a TX row adds after cut 1 is already in `components/` or `screens/`.
+
+**Known limit, visibility.** Cut 2 made every moved private item `pub(crate)`, not only the 18 this design planned: 133 items across `src/update/`, `src/state/`, `src/cli/` and `src/text/draft.rs`, 104 of them used only inside their own folder. They were not narrowed to `pub(super)`. The import table still guards the folders it has a row for. The count was taken by the cut 2 review.
 
 ---
 
