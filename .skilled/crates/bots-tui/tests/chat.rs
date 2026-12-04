@@ -1593,6 +1593,40 @@ fn chat_the_caret_wraps_to_a_new_row_when_the_draft_fills_its_row() {
             );
         }
     }
+    // Only the last line gets the caret's empty row: a full first line runs straight on into the
+    // second, in the drawn frame and in the wrapped rows alike.
+    let (cols, rows) = (24u16, 24u16);
+    let mut state = chat_in("rows", cols, rows);
+    update(&mut state, Msg::Key(Key::Enter));
+    // The composer's mark and its space take four of the 24 columns.
+    let width = 20usize;
+    for c in "x".repeat(width).chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    update(&mut state, Msg::Key(Key::Ctrl('j')));
+    update(&mut state, Msg::Key(Key::Char('b')));
+    let (drawn, _) = frame_and_cursor(&state, cols, rows);
+    let first = drawn
+        .iter()
+        .position(|row| row.contains(&format!("\u{276f} {}", "x".repeat(width))))
+        .unwrap_or_else(|| panic!("no full first line:\n{}", drawn.join("\n")));
+    assert_eq!(
+        drawn[first + 1].trim(),
+        "b",
+        "a blank row between the lines:\n{}",
+        drawn.join("\n")
+    );
+    // The caret at the end of the full first line still stands on a cell inside the frame.
+    update(&mut state, Msg::Key(Key::Left));
+    update(&mut state, Msg::Key(Key::Left));
+    let (_, cursor) = frame_and_cursor(&state, cols, rows);
+    let (x, y) = cursor.expect("the caret stays drawn at the end of the full line");
+    assert!(x < cols && y < rows, "{x},{y}");
+    let draft = format!("{}\nb", "x".repeat(width));
+    assert_eq!(
+        bots_tui::state::wrap_draft(&draft, width),
+        vec!["x".repeat(width), "b".to_string()]
+    );
 }
 
 /// A held composer is told to type nowhere: not in the footer, not in the body, whatever the
@@ -1619,6 +1653,22 @@ fn chat_a_held_composer_offers_no_typing_and_keeps_its_step() {
                 "{name} at {cols}x{rows} drew no step:\n{all}"
             );
         }
+        // At 24x8 the body has no room for the welcome block or the step row, so the step is not
+        // drawn there, and still nothing offers typing.
+        let mut state = chat_in(name, 24, 8);
+        support::fail_chat(
+            &mut state,
+            "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}",
+        );
+        let (drawn, _) = frame_and_cursor(&state, 24, 8);
+        let all = drawn.join("\n");
+        for offer in ["Enter type", "Press Enter", "type + Enter", "Enter to type"] {
+            assert!(
+                !all.contains(offer),
+                "{name} at 24x8 offers {offer:?}:\n{all}"
+            );
+        }
+        assert!(!all.contains("Press b"), "{name} at 24x8:\n{all}");
     }
 }
 

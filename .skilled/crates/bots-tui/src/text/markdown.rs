@@ -901,6 +901,13 @@ mod tests {
         let power = render("2 ** 3 ** 2", 40);
         assert_eq!(texts(&power), vec!["2 ** 3 ** 2".to_string()]);
         assert_eq!(marks(&power[0]), vec![Mark::Plain]);
+        // Each guard alone: a pair before a space opens nothing, and a pair after one closes
+        // nothing.
+        for spaced in ["a** b**", "**a **"] {
+            let line = render(spaced, 40);
+            assert_eq!(texts(&line), vec![spaced.to_string()], "{spaced}");
+            assert_eq!(marks(&line[0]), vec![Mark::Plain], "{spaced}");
+        }
     }
 
     /// A heading's closing hashes draw nothing, and a hash glued to a word is kept.

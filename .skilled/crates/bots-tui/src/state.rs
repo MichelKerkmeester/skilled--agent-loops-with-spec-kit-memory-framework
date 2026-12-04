@@ -4862,7 +4862,8 @@ pub fn chat_draft_drawn_rows(state: &State) -> usize {
 pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
     let width = width.max(1);
     let mut rows = Vec::new();
-    for piece in text.split('\n') {
+    let last = text.split('\n').count() - 1;
+    for (number, piece) in text.split('\n').enumerate() {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
         let mut row = String::new();
         let mut used = 0usize;
@@ -4891,8 +4892,8 @@ pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
                 space = Some(row.len() - 1);
             }
         }
-        // A full row gets an empty row after it, as `draft_rows` gives the caret one.
-        let full = used >= width;
+        // A full last row gets an empty row after it, as `draft_rows` gives the caret one.
+        let full = used >= width && number == last;
         rows.push(row);
         if full {
             rows.push(String::new());
@@ -5016,8 +5017,10 @@ pub fn draft_caret(text: &str, width: usize, caret: usize) -> (usize, usize) {
         .iter()
         .filter(|(index, _)| *index < caret)
         .map(|(_, c)| UnicodeWidthChar::width(*c).unwrap_or(0))
-        .sum();
-    (row, column)
+        .sum::<usize>();
+    // Only the last line has an empty row after a full row, so a caret at the end of an earlier
+    // full line stands on that line's last cell, as a terminal's pending wrap shows it.
+    (row, column.min(width.max(1) - 1))
 }
 
 /// The caret index on one row of the wrapped draft at a display column, or the row's end when the
@@ -5046,7 +5049,8 @@ fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
     let width = width.max(1);
     let mut rows: Vec<DraftRow> = Vec::new();
     let mut line = 0usize;
-    for piece in text.split('\n') {
+    let last = text.split('\n').count() - 1;
+    for (number, piece) in text.split('\n').enumerate() {
         // A trailing carriage return belongs to a stored line ending rather than to the draft, so
         // it is dropped.
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
@@ -5093,10 +5097,11 @@ fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
                 space = Some(row.len() - 1);
             }
         }
-        let full = used >= width;
+        let full = used >= width && number == last;
         rows.push(DraftRow { start, kept: row });
-        // A row the width fills leaves the caret after it no cell, so the caret wraps to an empty
-        // row that starts where the line ends.
+        // The last row the width fills leaves the caret after it no cell, so the caret wraps to an
+        // empty row that starts where the line ends. An earlier full line already has the next
+        // line's row after it, where its line-ending caret stands.
         if full {
             rows.push(DraftRow {
                 start: line + piece.chars().count(),

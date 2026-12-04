@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The Chat transcript draws a reply's markdown as raw text, so a heading arrives as a hash, a bullet as an asterisk and a fenced block as a wall of backticks, and a code block carries no colour at all",
     "created_at": "2026-12-02T02:30:36Z",
-    "last_save_at": "2026-12-04T14:03:58.638Z",
+    "last_save_at": "2026-12-04T14:18:12.947Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:13616850d59b317a98f883d62df8787b1713ac0188ec15c833cf0ca283cea344",
+    "source_fingerprint": "sha256:5db515f32ab652fda7447483e6891431d61797abb8fc2dfc3af4a2636478835f",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "5978cc28e2682c422dfbbac63ce342858b710caf216484d7750eff20faef290f",
       "plan.md": "61b387fe6aec3531721eaa529ead2117b700a4f818e4387a40855d23b55ef725",
       "tasks.md": "91d1398a978e20c8cac8fd1ed51b81ff7af53f6ae97cf7613d0b6c233fb3b0e3",
-      "decision-record.md": "8f47954ede7652820149ec4b09b229d6bc1fbad468422e56240801c3448ea3df",
-      "implementation-summary.md": "18ae9f8d5dda7fff7f5a392cdd95df506d848e32fbad6806bc72f60d7ddbdae5"
+      "decision-record.md": "e8f117faaee504671c7d60396a6ad13690c2f0e6b8c6516aa3f26bfba75040b5",
+      "implementation-summary.md": "ab2e1acc04a94c4eebc29777b8aaf2e2a581346915343e68a140368789fab277"
     },
     "last_active_at": null
   }
