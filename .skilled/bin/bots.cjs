@@ -2767,7 +2767,7 @@ async function schedulePreviewVerb(rt, parsed, checkoutRoot) {
 async function inboxVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv, io = { stdout: process.stdout, stderr: process.stderr }) {
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    writeRefusal(io.stderr, rt, context, parsed.options.json === true, `bots: ${context.reason}${context.detail ? `: ${context.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, context, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -2884,7 +2884,7 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: p
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const input = { stateRoot, env: process.env, includeRetired: options.all === true };
   const indexFailure = (result) => {
-    writeRefusal(io.stderr, rt, result, options.json === true, `bots: ${result.reason}${result.detail ? `: ${result.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, result, options.json === true);
     return rt.runner.EXIT_CODES.runFailure;
   };
   if (options.unregister !== undefined) {
@@ -2947,7 +2947,7 @@ async function activityVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout:
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const report = status.activityReport({ stateRoot, env: process.env });
   if (!report.ok) {
-    writeRefusal(io.stderr, rt, report, options.json === true, `bots: ${report.reason}${report.detail ? `: ${report.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, report, options.json === true);
     return rt.runner.EXIT_CODES.runFailure;
   }
   if (options.json === true) {
@@ -3444,7 +3444,7 @@ async function main(argv) {
 
   const context = runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    writeRefusal(process.stderr, rt, context, parsed.options.json === true, `bots: ${context.reason}${context.detail ? `: ${context.detail}` : ''}`);
+    writeRefusal(process.stderr, rt, context, parsed.options.json === true);
     return runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -3508,7 +3508,7 @@ async function main(argv) {
     }
     const enabled = routineState.recordEnable(stateRoot, identity, parsed.id);
     if (!enabled.ok) {
-      process.stderr.write(`bots: ${enabled.reason}\n`);
+      process.stderr.write(`${describeRefusal(enabled)}\n`);
       return runner.EXIT_CODES.refused;
     }
   }
@@ -3516,14 +3516,14 @@ async function main(argv) {
     ? switches.setSwitch(stateRoot, identity, parsed.id, kind)
     : switches.clearSwitch(stateRoot, identity, parsed.id, kind);
   if (!result.ok) {
-    process.stderr.write(`bots: ${result.reason}\n`);
+    process.stderr.write(`${describeRefusal(result)}\n`);
     return runner.EXIT_CODES.refused;
   }
   process.stdout.write(`bots: ${parsed.id} ${set ? kind : `no longer ${kind}`}\n`);
   if (parsed.verb === 'enable') {
     const cleared = switches.clearSwitch(stateRoot, identity, parsed.id, 'completed');
     if (!cleared.ok) {
-      process.stderr.write(`bots: ${cleared.reason}\n`);
+      process.stderr.write(`${describeRefusal(cleared)}\n`);
       return runner.EXIT_CODES.refused;
     }
   }

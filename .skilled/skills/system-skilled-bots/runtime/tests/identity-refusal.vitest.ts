@@ -30,4 +30,14 @@ describe('enqueue identity refusal', () => {
     expect(sent.status).toBe(0);
     expect(entries(queueOf(world).inbox)).toHaveLength(1);
   }, 60_000);
+
+  it('names the fix on every verb that resolves the bot context', () => {
+    const world = botWorld();
+    writeConfig(world.checkoutRoot, {});
+    for (const args of [['inbox'], ['pause', 'manual-ok'], ['routines']]) {
+      const refused = runCli(world, args);
+      expect(refused.status, args.join(' ')).toBe(4);
+      expect(refused.stderr, args.join(' ')).toContain('set "identity": "owner/name" in bots/config.json');
+    }
+  }, 60_000);
 });
