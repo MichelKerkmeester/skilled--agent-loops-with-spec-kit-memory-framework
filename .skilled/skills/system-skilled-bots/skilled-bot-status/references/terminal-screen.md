@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.33.0
+version: 1.0.34.0
 ---
 
 # Bots Terminal Screen
@@ -183,6 +183,9 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `PgDn` | main, Chat tab | Move the transcript window down one window | `PgUp/PgDn page` | 1 |
 | `Home` | main, Chat tab | Jump to the first message | `Home End jump` | help |
 | `End` | main, Chat tab | Jump to the newest message and follow new ones again | `Home End jump` | help |
+| `Ctrl+O` | main or chat typing, Chat tab | Open the transcript viewer: the whole transcript full screen, read-only, a turn taller than the pane included | `Ctrl+O transcript` | help |
+| `Up`, `Down`, `PgUp`, `PgDn`, `Home`, `End` | the transcript viewer | Scroll by a line or a window, or jump to the first or the newest line | `↑↓ scroll`, `PgUp/PgDn page`, `Home End jump` | the viewer's line |
+| `Esc`, `Ctrl+O` | the transcript viewer | Close the viewer; the Chat window and the draft are as they were | `Esc/Ctrl+O close` | the viewer's line |
 | `Enter` | main, Chat tab | Enter typing mode, keeping the draft | `Enter type` | 1 |
 | `b` | main, Chat tab | Open the bot picker | `b bot` | 2 |
 | `?` | chat, typing, the draft empty | Open help | `? every key` | 1 |

@@ -1089,6 +1089,15 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Main,
+        key: KeyMatch::Exact(Key::Ctrl('o')),
+        when: &[When::ChatTab],
+        action: Action::OpenViewer,
+        label: "Ctrl+O transcript",
+        description: "Read the whole transcript full screen",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Main,
         key: KeyMatch::Exact(Key::Home),
         when: &[When::ChatTab],
         action: Action::JumpToTop,
@@ -1193,6 +1202,15 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::SelectTab(Tab::Chat),
         label: "Alt+1..4 tabs",
         description: "Go straight to Activity, Inbox, Routines or Chat, keeping the message",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('o')),
+        when: &[When::Typing],
+        action: Action::OpenViewer,
+        label: "Ctrl+O transcript",
+        description: "Read the whole transcript full screen",
         line: FooterLine::Help,
     },
     Row {
@@ -1821,6 +1839,8 @@ pub enum Action {
     JumpToBottom,
     /// Jump the transcript to its first message.
     JumpToTop,
+    /// Open the whole transcript full screen, read-only.
+    OpenViewer,
     /// Set the chat draft aside, bring the set-aside draft back, or swap the two.
     ChatStash,
     /// Replace the backslash before the chat caret with a line feed.
@@ -2967,20 +2987,20 @@ mod tests {
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
     fn chat_rows_keep_their_count() {
-        assert_eq!(CHAT_ROWS.len(), 46);
+        assert_eq!(CHAT_ROWS.len(), 48);
         assert_eq!(
             CHAT_ROWS
                 .iter()
                 .filter(|row| row.context == Context::Main)
                 .count(),
-            8
+            9
         );
         assert_eq!(
             CHAT_ROWS
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            38
+            39
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

@@ -2598,3 +2598,100 @@ fn tx_12_home_and_end_jump_to_either_end_of_the_transcript() {
         assert_eq!(typing.chat_view.scroll_from_bottom, 0);
     }
 }
+
+/// `Ctrl+O` opens the whole transcript full screen, from rest or from the focused input; the
+/// arrows, the page keys, `Home` and `End` scroll it; `Esc` or `Ctrl+O` closes it and the Chat
+/// window is where it was.
+#[test]
+fn tx_18_the_viewer_reads_the_whole_transcript_and_restores_the_scroll() {
+    for (cols, rows) in [(80u16, 24u16), (120, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        for _ in 0..3 {
+            update(&mut state, Msg::Key(Key::Up));
+        }
+        let scroll = state.chat_view.scroll_from_bottom;
+        assert!(scroll > 0);
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        let text = frame_and_cursor(&state, cols, rows).0.join("\n");
+        assert!(
+            text.contains("reply number 40"),
+            "the viewer opens on the newest:\n{text}"
+        );
+        assert!(text.contains("Esc/Ctrl+O close"), "{text}");
+        update(&mut state, Msg::Key(Key::Home));
+        let drawn = frame_and_cursor(&state, cols, rows).0;
+        assert!(
+            drawn[2].contains("reply number 1"),
+            "Home:\n{}",
+            drawn.join("\n")
+        );
+        update(&mut state, Msg::Key(Key::PageDown));
+        update(&mut state, Msg::Key(Key::Down));
+        update(&mut state, Msg::Key(Key::PageUp));
+        update(&mut state, Msg::Key(Key::Up));
+        let drawn = frame_and_cursor(&state, cols, rows).0;
+        assert!(
+            drawn[2].contains("reply number 1"),
+            "back at the top:\n{}",
+            drawn.join("\n")
+        );
+        update(&mut state, Msg::Key(Key::End));
+        let text = frame_and_cursor(&state, cols, rows).0.join("\n");
+        assert!(text.contains("reply number 40"), "End:\n{text}");
+        // A resize keeps the viewer open.
+        update(
+            &mut state,
+            Msg::Resize {
+                cols: cols + 4,
+                rows,
+            },
+        );
+        update(&mut state, Msg::Key(Key::Esc));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, scroll,
+            "Esc restores the scroll"
+        );
+        let text = frame_and_cursor(&state, cols + 4, rows).0.join("\n");
+        assert!(!text.contains("Esc/Ctrl+O close"), "{text}");
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, scroll,
+            "Ctrl+O closes too"
+        );
+        // From the focused input the draft stays as typed.
+        update(&mut state, Msg::Key(Key::Enter));
+        update(&mut state, Msg::Key(Key::Char('h')));
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        let text = frame_and_cursor(&state, cols + 4, rows).0.join("\n");
+        assert!(text.contains("Esc/Ctrl+O close"), "{text}");
+        update(&mut state, Msg::Key(Key::Char('x')));
+        update(&mut state, Msg::Key(Key::Esc));
+        assert_eq!(state.chat_view.draft, "h");
+        assert_eq!(state.chat_view.mode, bots_tui::state::ChatMode::Typing);
+    }
+}
+
+/// A reply taller than the pane is read whole in the viewer: walking it from the top with `Down`
+/// draws every one of its lines.
+#[test]
+fn tx_18_a_turn_taller_than_the_pane_is_read_whole_in_the_viewer() {
+    let text: Vec<String> = (1..=61).map(|at| format!("tall line {at:02}")).collect();
+    let mut transcript = numbered_transcript(2);
+    transcript
+        .messages
+        .push(message(Role::Bot, &text.join("\n"), "bot"));
+    let mut state = chat_at_rest(60, 40, transcript);
+    update(&mut state, Msg::Key(Key::Ctrl('o')));
+    update(&mut state, Msg::Key(Key::Home));
+    let mut seen = std::collections::BTreeSet::new();
+    for _ in 0..80 {
+        for row in frame_and_cursor(&state, 60, 40).0 {
+            if let Some(at) = row.find("tall line ") {
+                seen.insert(row[at..at + 12].to_string());
+            }
+        }
+        update(&mut state, Msg::Key(Key::Down));
+    }
+    assert_eq!(seen.len(), 61, "{seen:?}");
+}

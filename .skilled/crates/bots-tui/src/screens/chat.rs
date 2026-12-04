@@ -27,8 +27,8 @@ use crate::state::{
     chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_held, chat_held_step, chat_held_step_words, chat_notice,
     chat_transcript_rows, chat_window, chat_window_rows, draft_caret, draft_index_at,
-    notice_key_label, picker_rows, refusal_of, refusal_words, BotId, ChatLine, ChatMode, NoticeKey,
-    PaneState, PickerRow, State,
+    notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines, viewer_max,
+    viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState, PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -434,6 +434,23 @@ pub fn transcript_rows(
             let y = list.y.checked_add(u16::try_from(head + pad + at).ok()?)?;
             (y < list.bottom()).then_some((y, kind))
         })
+        .collect()
+}
+
+/// The full-screen viewer's lines: the whole transcript from its first drawn line, as many as its
+/// rows hold, each styled as the pane styles it.
+pub fn viewer_body(state: &State, look: &Look) -> Vec<Line<'static>> {
+    let Some(bot) = state.chat_view.bot.as_ref() else {
+        return Vec::new();
+    };
+    let width = viewer_width(state);
+    let lines = viewer_lines(state);
+    let top = state.viewer.unwrap_or(0).min(viewer_max(state));
+    lines
+        .iter()
+        .skip(top)
+        .take(viewer_rows(state))
+        .map(|line| chat_line(state, look, line, bot, width))
         .collect()
 }
 

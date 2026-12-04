@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.32.0
+version: 1.2.33.0
 ---
 
 # Skilled Bots User Guide
@@ -1232,6 +1232,7 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 | `Up` and `Down` | Scroll the transcript one line |
 | `PgUp` and `PgDn` | Scroll the transcript one window |
 | `Home` and `End` | Jump to the first message or to the newest, which follows new messages again |
+| `Ctrl+O` | Open the transcript viewer, also while typing: the whole transcript full screen and read-only, scrolled with the arrows, `PgUp`, `PgDn`, `Home` and `End`, so a reply taller than the screen is read whole. `Esc` or `Ctrl+O` closes it, with the window and the draft as they were |
 | `Enter` | Start typing a message to the chosen bot |
 | `b` | Open the bot picker |
 

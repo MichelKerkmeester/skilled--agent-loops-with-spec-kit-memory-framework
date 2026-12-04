@@ -139,6 +139,46 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     if let Some(lines) = fields {
         draw_chat_fields(frame, fields_main, lines, &look);
     }
+    if state.viewer.is_some() {
+        draw_viewer(frame, b.body, b.footer, state, &look);
+    }
+}
+
+/// Draws the transcript viewer over the whole body, the sidebar and any panel included, and its
+/// keys over the footer, since no other key acts while it is open.
+fn draw_viewer(frame: &mut Frame, body: Rect, footer: Rect, state: &State, look: &Look) {
+    frame.render_widget(Clear, body);
+    let inner = Rect::new(
+        body.x.saturating_add(1),
+        body.y,
+        body.width.saturating_sub(2),
+        body.height,
+    );
+    frame.render_widget(
+        Paragraph::new(crate::screens::chat::viewer_body(state, look)),
+        inner,
+    );
+    frame.render_widget(Clear, footer);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let up = look.glyph(|glyphs| glyphs.arrow_up);
+    let down = look.glyph(|glyphs| glyphs.arrow_down);
+    let keys = format!(
+        "{up}{down} scroll {separator} PgUp/PgDn page {separator} Home End jump {separator} Esc/Ctrl+O close"
+    );
+    let width = usize::from(footer.width.saturating_sub(1));
+    let line = Line::styled(
+        crate::text::clip(&keys, width, look.glyph(|glyphs| glyphs.ellipsis)),
+        look.role(|roles| roles.footer),
+    );
+    frame.render_widget(
+        Paragraph::new(line),
+        Rect::new(
+            footer.x.saturating_add(1),
+            footer.y,
+            footer.width.saturating_sub(1),
+            footer.height.min(1),
+        ),
+    );
 }
 
 /// The Chat tab's fields while their panel is open: the conversation, its newest reply and what it

@@ -482,6 +482,8 @@ pub struct State {
     pub open_count: Option<usize>,
     /// The in-app text selection, absent while nothing is selected.
     pub selection: Option<crate::selection::Selection>,
+    /// The full-screen transcript viewer's first drawn line, absent while the viewer is closed.
+    pub viewer: Option<usize>,
     /// The body cell the left button went down on, which a drag selects from.
     pub press: Option<(u16, u16)>,
     /// The short line a copy leaves on the status row, until its time runs out.
@@ -548,6 +550,7 @@ impl Default for State {
             foreign_items: Default::default(),
             open_count: Default::default(),
             selection: None,
+            viewer: None,
             press: None,
             toast: None,
         }
@@ -1166,6 +1169,12 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             ) {
                 state.selection = None;
             }
+            // The viewer is read-only and full screen, so it takes every key but the exit keys.
+            if state.viewer.is_some() {
+                if let Some(effects) = viewer_key(state, key) {
+                    return effects;
+                }
+            }
             // Before the first status read chooses a bot the composer does not exist yet, so a
             // typed character waits in the draft, which the composer shows once the read focuses it.
             if early_draft(state) {
@@ -1199,6 +1208,10 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             mark_touched(state);
             // The selection holds cells, so text scrolled under it is not what was selected.
             state.selection = None;
+            if state.viewer.is_some() {
+                let key = if up { Key::Up } else { Key::Down };
+                return viewer_key(state, key).unwrap_or_default();
+            }
             on_wheel(state, up)
         }
         Msg::Click { column, row } => {
@@ -1866,7 +1879,7 @@ fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
 /// What each drawn row of the body holds for a copy or a link: the transcript's rows on the Chat
 /// tab, and nothing elsewhere, where every row copies as it is drawn.
 fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
-    if state.active_tab != Tab::Chat {
+    if state.active_tab != Tab::Chat || state.viewer.is_some() {
         return Vec::new();
     }
     let area = crate::layout::frame::body_rect(state);
@@ -2552,6 +2565,13 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
     match action {
         Action::Quit => vec![Effect::Quit { code: 0 }],
+        Action::OpenViewer => {
+            if chat && state.chat_view.bot.is_some() {
+                state.selection = None;
+                state.viewer = Some(viewer_max(state));
+            }
+            Vec::new()
+        }
         // The loop clears the terminal on this effect, so no field of the state moves.
         Action::Redraw => vec![Effect::Redraw],
         Action::ToggleHighlight => {
@@ -3012,6 +3032,56 @@ pub fn start_state(checkout: Option<String>) -> State {
         start_on_chat: true,
         ..State::default()
     }
+}
+
+/// The display lines the transcript viewer reads, the whole transcript at the body's width.
+pub fn viewer_lines(state: &State) -> Vec<ChatLine> {
+    chat_lines(state, viewer_width(state))
+}
+
+/// The columns the viewer's lines wrap to: the whole body less the one-column margin each side.
+pub fn viewer_width(state: &State) -> usize {
+    usize::from(state.size.cols).saturating_sub(2).max(1)
+}
+
+/// The rows the viewer draws lines in: the whole body, since its keys take the footer.
+pub fn viewer_rows(state: &State) -> usize {
+    state.body_rows().max(1)
+}
+
+/// The viewer's largest first line, the one that puts the newest line on its last row.
+pub fn viewer_max(state: &State) -> usize {
+    viewer_lines(state).len().saturating_sub(viewer_rows(state))
+}
+
+/// A key while the viewer is open: the arrows and the page keys scroll it, `Home` and `End` jump
+/// to either end, and `Esc` or `Ctrl+O` close it, leaving the Chat window where it was. The exit
+/// keys fall through to the shell; every other key does nothing.
+fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    if matches!(
+        key,
+        Key::Ctrl('c') | Key::Ctrl('d') | Key::Ctrl('z') | Key::Ctrl('l')
+    ) {
+        return None;
+    }
+    let max = viewer_max(state);
+    let page = viewer_rows(state);
+    let top = state.viewer.unwrap_or(max).min(max);
+    let next = match key {
+        Key::Esc | Key::Ctrl('o') => {
+            state.viewer = None;
+            return Some(Vec::new());
+        }
+        Key::Up => top.saturating_sub(1),
+        Key::Down => (top + 1).min(max),
+        Key::PageUp => top.saturating_sub(page),
+        Key::PageDown => (top + page).min(max),
+        Key::Home => 0,
+        Key::End => max,
+        _ => top,
+    };
+    state.viewer = Some(next);
+    Some(Vec::new())
 }
 
 /// Whether the screen is still waiting at start-up for the read that chooses a bot and focuses the
