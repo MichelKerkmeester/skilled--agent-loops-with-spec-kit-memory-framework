@@ -1139,6 +1139,65 @@ mod tests {
         assert_eq!(app.state.chat_view.draft, "你好\n世界世界");
     }
 
+    /// A bracketed paste lets a held key go first, so the key and the paste land in order.
+    #[test]
+    fn tx_10_a_held_key_lands_before_a_bracketed_paste() {
+        let mut terminal = test_terminal();
+        let mut app = typing_app(&mut terminal, "tx-10-held-paste");
+        let t0 = Instant::now();
+        assert_eq!(app.feed(Msg::Key(Key::Char('a')), t0), None);
+        assert_eq!(app.feed(Msg::Paste("b".to_string()), t0), None);
+        assert_eq!(app.state.chat_view.draft, "ab");
+    }
+
+    /// The loop lets a held key go once its window ends, with no message behind it, so a lone
+    /// key typed into the menu's filter draws at once rather than on the next message.
+    #[test]
+    fn tx_10_the_loop_lets_a_lone_held_key_go_on_its_own() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        struct LoneKey;
+        impl EventSource for LoneKey {
+            fn run(self: Box<Self>, tx: Sender<Msg>) {
+                let _ = tx.send(Msg::Resize { cols: 80, rows: 24 });
+                let _ = tx.send(Msg::Key(Key::Char('/')));
+                std::thread::sleep(Duration::from_millis(100));
+                let _ = tx.send(Msg::Key(Key::Char('z')));
+                std::thread::sleep(Duration::from_millis(300));
+                // The loop returns on the signal without a draw, so only a frame drawn before
+                // it can show the key.
+                let _ = tx.send(Msg::Terminate { signal: 15 });
+            }
+        }
+        let dir = test_dir("tx-10-loop-flush");
+        let program = test_program(&dir.join("argv.log"), "ok");
+        let mut terminal = test_terminal();
+        let code = run(
+            &mut terminal,
+            Box::new(LoneKey),
+            program,
+            Options::default(),
+            false,
+        );
+        assert_eq!(code, 128 + 15);
+        let symbols: Vec<&str> = terminal
+            .backend()
+            .buffer()
+            .content()
+            .iter()
+            .map(|cell| cell.symbol())
+            .collect();
+        let rows: Vec<String> = symbols.chunks(80).map(|row| row.concat()).collect();
+        assert!(
+            rows.iter().any(|row| row.trim() == "/z"),
+            "the last frame drew no filter of z:\n{}",
+            rows.join("\n")
+        );
+    }
+
     /// Keys that reach the loop together on a screen that takes no text are keys, not a paste:
     /// a link that batches its writes still moves the tab and opens the item.
     #[test]
