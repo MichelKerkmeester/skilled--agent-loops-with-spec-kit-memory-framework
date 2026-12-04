@@ -903,3 +903,432 @@ Line 49 of the approved key map gives `d` on the Chat tab: "Open the chat fields
 **How to roll back**: remove the `d` row and the panel, and rewrite the golden.
 <!-- /ANCHOR:adr-010-impl -->
 <!-- /ANCHOR:adr-010 -->
+
+<!-- ANCHOR:adr-011 -->
+## ADR-011: A short body's Chat panels dock above the input they would cover
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of the reopened round, under Q122, Q125 and Q126, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-011-context -->
+### Context
+
+Q126 rules that on a short terminal the fields panel, the command menu and help never cover the chat input: they dock above it, take the rows left and page or cut their content. The narrow review's B-2 found the fields panel taking every row at 12 rows and fewer. Docking was approved elsewhere as panel under the composer.
+
+### Constraints
+
+- The input is drawn in every Chat state with a bot (Q125).
+- The tall-body docking the operator approved stays as it is.
+<!-- /ANCHOR:adr-011-context -->
+
+---
+
+<!-- ANCHOR:adr-011-decision -->
+### Decision
+
+**We chose**: a panel that would leave the Chat pane no row docks above the input instead, and only then. The pane keeps its full height, the input keeps its row, and its two rules where the body holds them, and the panel docks to the bottom of the rows above. `layout::palette::panels_main` names that rectangle for the menu, help and the theme list, and the help scroll and the menu's confirm check measure from it, so a key pages what the frame draws. The theme list joins the rule because at 80x10 it also covered the input. A command menu that fills a 19-row body at 80x24 docks above the input too, because it would cover it.
+<!-- /ANCHOR:adr-011-decision -->
+
+---
+
+<!-- ANCHOR:adr-011-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Above the input only when it would be covered (chosen)** | the input never hides, tall bodies keep the approved order | two docking orders | 9/10 |
+| Always above the input | one order | changes approved tall-body frames | 5/10 |
+| Cap the panel under the composer | one order | a panel of one or two rows on a short body | 4/10 |
+
+**Why this one**: it does exactly what Q126 asks where it asks it and leaves every approved tall frame alone.
+<!-- /ANCHOR:adr-011-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-011-consequences -->
+### Consequences
+
+**What improves**: the input stays visible under every panel at every size.
+
+**What it costs**: two docking orders, chosen by whether the panel fits under the input.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| An operator expects the panel at the bottom on a short body | L | the panel's rule sets it off and the input sits where it always sits |
+<!-- /ANCHOR:adr-011-consequences -->
+
+---
+
+<!-- ANCHOR:adr-011-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | a ruling or a review finding names the row |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | the red-first tests named in the commit hold it |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-011-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-011-impl -->
+### Implementation
+
+**What changes**: `src/layout/palette.rs`, `src/screens/mod.rs`, the help scroll in `src/state.rs`, tests and the panels golden.
+
+**How to roll back**: drop `panels_main` and the above-input branch in `draw_shell`, and rewrite the golden.
+<!-- /ANCHOR:adr-011-impl -->
+<!-- /ANCHOR:adr-011 -->
+
+<!-- ANCHOR:adr-012 -->
+## ADR-012: The mouse is on by default, --mouse stays a no-op, and the selection key follows the terminal
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of the reopened round, under Q122, Q125 and Q126, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-012-context -->
+### Context
+
+Q122 turns capture on by default with `--no-mouse` to turn it off and asks whether `--mouse` stays accepted or is refused. Row 1 also asks help to name the selection modifier per terminal, verified against each terminal's docs.
+
+### Constraints
+
+- No network in this round.
+- A script that passes `--mouse` must not break.
+<!-- /ANCHOR:adr-012-context -->
+
+---
+
+<!-- ANCHOR:adr-012-decision -->
+### Decision
+
+**We chose**: `--mouse` is accepted and changes nothing, in the binary and in `bots ui`, so no script breaks and no message is needed. `TERM=dumb`, a piped stdout and a stdin that is not a terminal turn capture off. Help names `Fn-drag` for `TERM_PROGRAM=Apple_Terminal`, `Option-drag` for `iTerm.app` and `Shift-drag` elsewhere. These three were not checked against the terminals' docs, because the round has no network: they follow the task's list and xterm's own Shift bypass. Question #33 asks the operator to confirm them.
+<!-- /ANCHOR:adr-012-decision -->
+
+---
+
+<!-- ANCHOR:adr-012-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Accept --mouse as a no-op (chosen)** | nothing breaks | a flag that does nothing | 8/10 |
+| Refuse --mouse with a message | clear | breaks every script that passes it | 4/10 |
+
+**Why this one**: the operator's ask was the default, not removing a working flag.
+<!-- /ANCHOR:adr-012-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-012-consequences -->
+### Consequences
+
+**What improves**: clicks work without a flag.
+
+**What it costs**: the terminal's own selection needs the modifier while the screen runs.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A modifier is wrong for one terminal | M | question #33; the guides name the per-terminal key |
+<!-- /ANCHOR:adr-012-consequences -->
+
+---
+
+<!-- ANCHOR:adr-012-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | a ruling or a review finding names the row |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | the red-first tests named in the commit hold it |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-012-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-012-impl -->
+### Implementation
+
+**What changes**: `src/lib.rs`, `src/main.rs`, `src/keys.rs`, `.skilled/bin/bots.cjs`, the guides and the key map.
+
+**How to roll back**: default `mouse` to false and drop `--no-mouse`.
+<!-- /ANCHOR:adr-012-impl -->
+<!-- /ANCHOR:adr-012 -->
+
+<!-- ANCHOR:adr-013 -->
+## ADR-013: A footer hint runs its key, a multi-key hint runs nothing, and typing shows one line
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of the reopened round, under Q122, Q125 and Q126, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-013-context -->
+### Context
+
+Row 2 makes each drawn key hint a click target that runs that key in the current context. Some hints name several keys (`↑↓ select`, `Alt+1..4 tabs`). Plan row 8 (Q125) shortens the typing footer to `Enter send · Ctrl+J new line · Esc leave · ? every key`, with `?` opening help on an empty draft and typing on a non-empty one. Row 3 asks for a close target on help, which draws none of its own.
+
+### Constraints
+
+- A click must take the key's path, never a shortcut past a guard or a confirm line.
+<!-- /ANCHOR:adr-013-context -->
+
+---
+
+<!-- ANCHOR:adr-013-decision -->
+### Decision
+
+**We chose**: a click on a hint is turned into that hint's key and fed through `update`, so every context, guard and confirm line the key meets applies. A hint whose bound rows run different actions runs nothing, since a click cannot say which key it means; a hint whose keys run one action (`d/Esc close`) runs it. `? every key` is drawn only while the draft is empty, because with text typed `?` is a letter. Help closes from its footer hint `Esc/? close`, which is its close target. The held composer drops `Enter type` (Q126).
+<!-- /ANCHOR:adr-013-decision -->
+
+---
+
+<!-- ANCHOR:adr-013-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Feed the key itself (chosen)** | one behaviour for key and click | none found | 9/10 |
+| Map hints to actions directly | no key round trip | a second path that could skip a guard | 3/10 |
+| Pick the first key of a multi-key hint | every hint clicks | `↑↓` would always move up | 2/10 |
+
+**Why this one**: the key stays the one truth of what a control does.
+<!-- /ANCHOR:adr-013-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-013-consequences -->
+### Consequences
+
+**What improves**: every footer hint is a control.
+
+**What it costs**: multi-key hints are not clickable.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| An operator clicks `↑↓ select` and nothing happens | L | the wheel and a row click cover it |
+<!-- /ANCHOR:adr-013-consequences -->
+
+---
+
+<!-- ANCHOR:adr-013-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | a ruling or a review finding names the row |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | the red-first tests named in the commit hold it |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-013-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-013-impl -->
+### Implementation
+
+**What changes**: `src/components/footer_keys.rs`, `src/keys.rs`, `src/state.rs`, mockups, tests and golden frames.
+
+**How to roll back**: drop the footer branch in `on_click` and restore the typing rows' lines.
+<!-- /ANCHOR:adr-013-impl -->
+<!-- /ANCHOR:adr-013 -->
+
+<!-- ANCHOR:adr-014 -->
+## ADR-014: Panel rows take a click through the key path
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of the reopened round, under Q122, Q125 and Q126, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-014-context -->
+### Context
+
+Row 3 asks for clicks on command menu entries (through their confirm line), theme list rows, the bot picker and, from plan row 7, the transcript's markers. The theme list, menu and ask stay exclusive.
+
+### Constraints
+
+- A click never skips a confirmation.
+<!-- /ANCHOR:adr-014-context -->
+
+---
+
+<!-- ANCHOR:adr-014-decision -->
+### Decision
+
+**We chose**: a menu entry click selects the entry, arms it and runs `Enter`, so an entry with a confirm line stops there; while the confirm line is drawn an entry click does nothing, as the arrows do. A theme row click walks there with the arrows, so each theme previews as it would, and keeps it with `Enter`. A picker row click highlights the row and runs `Enter`. A marker click jumps to its end. The head, the title, the note and the body around an exclusive panel take nothing.
+<!-- /ANCHOR:adr-014-decision -->
+
+---
+
+<!-- ANCHOR:adr-014-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Select, then the key (chosen)** | the key's own guards apply | none found | 9/10 |
+| Run the entry's action directly | shorter | skips the confirm step | 1/10 |
+
+**Why this one**: it keeps one behaviour per control.
+<!-- /ANCHOR:adr-014-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-014-consequences -->
+### Consequences
+
+**What improves**: menus, themes, the picker and the markers answer clicks.
+
+**What it costs**: none beyond the code.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A confirm line is clicked through | L | an entry click waits while the line is drawn |
+<!-- /ANCHOR:adr-014-consequences -->
+
+---
+
+<!-- ANCHOR:adr-014-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | a ruling or a review finding names the row |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | the red-first tests named in the commit hold it |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-014-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-014-impl -->
+### Implementation
+
+**What changes**: `src/layout/palette.rs`, `src/screens/chat.rs`, `src/components/picker_row.rs`, `src/state.rs`, tests.
+
+**How to roll back**: drop `click_panel` and `click_chat`.
+<!-- /ANCHOR:adr-014-impl -->
+<!-- /ANCHOR:adr-014 -->
+
+<!-- ANCHOR:adr-015 -->
+## ADR-015: Rows 4 to 7 are held at the context limit, and the start-on-Chat patch is kept aside
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Proposed |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of the reopened round, under Q122, Q125 and Q126, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-015-context -->
+### Context
+
+Row 6 (start on Chat) was built and its unit test passes, but thirteen pseudo-terminal tests start their own screens and expect the Activity tab; four launchers need a step to Activity, and three chat cases need new flows. The round ran out of context before that was done. Row 6 also found two costs: bare `1` to `4` on an empty draft switch tabs, so a message cannot start with those digits, and Alt+1..4 had to be bound while typing; and the bot last chatted with is not in any payload the screen reads.
+
+### Constraints
+
+- Commit only what is verified.
+<!-- /ANCHOR:adr-015-context -->
+
+---
+
+<!-- ANCHOR:adr-015-decision -->
+### Decision
+
+**We chose**: hold rows 4, 5, 6 and 7 and the welcome-block part of the surroundings test, keep the row 6 work as the patch `row6-start-on-chat-wip.patch` in the build state folder, and ask the operator about the digit cost (question #34). AC-015 to AC-021 stay Unmet.
+<!-- /ANCHOR:adr-015-decision -->
+
+---
+
+<!-- ANCHOR:adr-015-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Hold and keep the patch (chosen)** | nothing unverified lands | the unit stays open | 8/10 |
+| Land row 6 with the pty tests red | the start lands | a red gate | 1/10 |
+
+**Why this one**: a red gate is not a completion.
+<!-- /ANCHOR:adr-015-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-015-consequences -->
+### Consequences
+
+**What improves**: rows 0 to 3 land verified.
+
+**What it costs**: the operator's start-up ask waits for the next round.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The patch drifts from the head | L | it is small and names its files |
+<!-- /ANCHOR:adr-015-consequences -->
+
+---
+
+<!-- ANCHOR:adr-015-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | a ruling or a review finding names the row |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | the red-first tests named in the commit hold it |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-015-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-015-impl -->
+### Implementation
+
+**What changes**: none in this round.
+
+**How to roll back**: not applicable.
+<!-- /ANCHOR:adr-015-impl -->
+<!-- /ANCHOR:adr-015 -->

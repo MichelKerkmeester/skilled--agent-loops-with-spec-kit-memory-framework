@@ -11,7 +11,7 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
     last_updated_at: "2026-12-04T11:30:00Z"
     last_updated_by: "020-004-q118"
-    recent_action: "Reopened for the mouse and start-up round (Q122, Q123, Q125, Q126)"
+    recent_action: "Rows 0 to 3 built; rows 4 to 7 held (ADR-015)"
     next_safe_action: "Build row 0, plan row 3, then rows 1 to 7"
     blockers: []
     key_files: []
@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-navigation-and-help |
-| **Status** | Complete |
+| **Status** | In Progress |
 | **Completed** | 2026-12-04, Q118 round |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
