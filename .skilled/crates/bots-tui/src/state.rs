@@ -3872,11 +3872,29 @@ const PASTE_CHIP_LINES: usize = 10;
 
 /// The draft with every chip it still holds replaced by the paste it stands for.
 fn expand_pastes(draft: &str, pastes: &[(String, String)]) -> String {
-    let mut full = draft.to_string();
-    // A put back can hold one chip twice, and each copy sends the paste.
-    for (chip, text) in pastes {
-        full = full.replace(chip.as_str(), text);
+    // A put back can hold one chip twice, and each copy sends the paste. The chips are found in
+    // the draft alone and filled in one pass, so a paste whose own text quotes another chip's
+    // label reaches the bot as it was pasted.
+    let mut found: Vec<(usize, usize, &str)> = pastes
+        .iter()
+        .flat_map(|(chip, text)| {
+            draft
+                .match_indices(chip.as_str())
+                .map(|(at, _)| (at, at + chip.len(), text.as_str()))
+        })
+        .collect();
+    found.sort_unstable_by_key(|(at, _, _)| *at);
+    let mut full = String::with_capacity(draft.len());
+    let mut from = 0;
+    for (at, end, text) in found {
+        if at < from {
+            continue;
+        }
+        full.push_str(&draft[from..at]);
+        full.push_str(text);
+        from = end;
     }
+    full.push_str(&draft[from..]);
     full
 }
 
