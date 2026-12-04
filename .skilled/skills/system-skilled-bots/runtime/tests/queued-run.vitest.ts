@@ -3,9 +3,10 @@
 // ───────────────────────────────────────────────────────────────────
 //
 // Queued run: a drained request's own prompt reaches the run, and its run
-// record is written once, by the runner.
+// record is written once, by the runner. A CLI pass also says out loud what it
+// left untouched, so an entry it skipped or deferred is never silent.
 
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -15,9 +16,9 @@ import { CHAT_SOURCE, conversationFile, readConversation } from '../lib/conversa
 import { validateNeedsYouItem, writeNeedsYouItem } from '../lib/needs-you.js';
 import { enqueueFromCheckout } from '../lib/request-queue.js';
 import { buildRequest, validateRequest } from '../lib/request-record.js';
-import { generationStampFile, runBot } from '../lib/runner.js';
+import { EXIT_CODES, generationStampFile, runBot } from '../lib/runner.js';
 import { recordFile } from '../lib/state-root.js';
-import { botWorld, IDENTITY, stubReceipt, stubRunCount } from './runner-support.js';
+import { approveBots, botWorld, IDENTITY, runCli, stubReceipt, stubRunCount } from './runner-support.js';
 import { drain, entries, queueOf, records, writeItem } from './queue-support.js';
 import { cleanupTemp } from './support.js';
 
@@ -243,5 +244,30 @@ describe('queued run', () => {
       outcome: 'quarantined',
       reason: 'malformed-request',
     });
+  }, 120_000);
+
+  it('warns about a claimed entry and a request left for the next pass', () => {
+    const world = botWorld();
+    approveBots(world);
+
+    // A claim whose owner is still running stays in the claimed folder, so the pass begins with it.
+    const held = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'manual-ok', source: 'test', eventId: 'evt-held' }, world.env);
+    if (!held.ok) throw new Error(held.reason);
+    const claimedName = `${held.value.requestId}.json`;
+    renameSync(join(queueOf(world).inbox, claimedName), join(queueOf(world).claimed, claimedName));
+    writeFileSync(join(queueOf(world).claimed, `${claimedName}.owner.json`), `${JSON.stringify({ pid: process.pid, claimedAt: new Date().toISOString() })}\n`);
+
+    // A failing run goes back to the watched folder, so the pass ends with this request still there.
+    const failing = enqueueFromCheckout(world.checkoutRoot, { workflowId: 'crash', source: 'test', eventId: 'evt-failing' }, world.env);
+    if (!failing.ok) throw new Error(failing.reason);
+
+    const run = runCli(world, ['drain']);
+
+    expect(run.stdout).toContain(`${failing.value.requestId} retry`);
+    expect(run.stderr).toContain(`bots: ${claimedName} was already claimed when this pass began; it is not redispatched`);
+    expect(run.stderr).toContain('bots: 1 request(s) remain in the watched folder for the next pass');
+    expect(run.status).toBe(EXIT_CODES.runFailure);
+    expect(entries(queueOf(world).inbox)).toEqual([`${failing.value.requestId}.json`]);
+    expect(entries(queueOf(world).claimed)).toContain(claimedName);
   }, 120_000);
 });
