@@ -1258,6 +1258,33 @@ fn chat_state(cols: u16, rows: u16) -> State {
     state
 }
 
+/// A reply drawn as markdown: a heading, a list with bold and italic, a highlighted rust block,
+/// a diff block and inline code.
+fn chat_rendered_reply(cols: u16, rows: u16) -> State {
+    let mut state = chat_support::base(cols, rows);
+    chat_support::land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(transcript_of(&[
+            (Role::Human, "what is the **plan**?"),
+            (
+                Role::Bot,
+                "# The plan\n- **first** step\n- second *step*\n```rust\nfn main() {\n    let s = \"hi\"; // greet\n}\n```\n```diff\n-old\n+new\n```\nDone with `ci.yml`.",
+            ),
+        ])),
+    );
+    state
+}
+
+/// The transcript fixture with the theme list open and the cursor moved to preview Light.
+fn chat_theme_list_on_light(cols: u16, rows: u16) -> State {
+    let mut state = chat_state(cols, rows);
+    update(&mut state, Msg::Key(Key::Alt('t')));
+    update(&mut state, Msg::Key(Key::Down));
+    update(&mut state, Msg::Key(Key::Down));
+    state
+}
+
 /// The transcript fixture with this line typed at the composer, so the caret ends past it.
 fn typing_state(cols: u16, rows: u16, text: &str) -> State {
     let mut state = chat_state(cols, rows);
@@ -2622,6 +2649,16 @@ fn chat_state_entries() -> Vec<Entry> {
             chat_picker_on_bot_row,
         ),
         state_entry("chat: the transcript fixture", CHAT_HEIGHTS, chat_state),
+        state_entry(
+            "chat: a rendered reply with a highlighted block",
+            SYSTEM_AND_MONO,
+            chat_rendered_reply,
+        ),
+        state_entry(
+            "chat: the theme list open on a Light preview",
+            NARROW,
+            chat_theme_list_on_light,
+        ),
         state_entry("chat: typing an empty draft", NARROW, |cols, rows| {
             typing_state(cols, rows, "")
         }),

@@ -1095,7 +1095,7 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted |
+| **Status** | Accepted. Its held clause, a later read replacing a standing failure, is resolved by Q121 (question #31: "Hold the failure 5 s"), built in the 020.005 fix round |
 | **Date** | 2026-12-04 |
 | **Deciders** | The operator ruled the row (Q118, question #21: "Lead with the failure"). The unit orchestrator took the reading on the read window, revisable by the operator |
 
@@ -1120,6 +1120,8 @@ ADR-008 named the first run in read order and counted the rest. Z2 round 2's N3 
 **We chose**: `finished_run` names the first failed run among the runs one read saw finish, and the first run read when none failed. The rest are counted as before, and a failed run draws in `roles.mark_failed` and `roles.status_failed`. `tx_08_a_failure_leads_the_line_when_a_done_run_reads_first` reads a done row first and asserts `✗ digest failed +2` in the failed roles.
 
 **The window read as one Activity read**: the task names the case of a done row read before a failed one, which is one read. A failure standing from an earlier read is still replaced by a later read that only saw runs finish well, as before. Keeping the failure standing across reads changes how long the line stands and what `+N` counts across reads, so it is put to the operator as question #31 rather than built.
+
+**Resolved by Q121**: the operator chose "Hold the failure 5 s". A failure on the line holds it for its full five-second window. A later read in which runs only finished well adds them to its `+N` count and does not replace it, and a newer failure does replace it. `tx_08_a_failure_holds_the_line_for_its_five_seconds` asserts `✗ digest failed +1` in the failed roles two seconds after the failure, and a done run leading a read once the window passed.
 <!-- /ANCHOR:adr-012-decision -->
 
 ---
@@ -1147,7 +1149,7 @@ ADR-008 named the first run in read order and counted the rest. Z2 round 2's N3 
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| A later read replaces a standing failure | L | question #31; the Activity list keeps the failed row |
+| A later read replaces a standing failure | L | resolved by Q121: a failure holds its window and later done runs join its count |
 <!-- /ANCHOR:adr-012-consequences -->
 
 ---
@@ -1171,7 +1173,7 @@ ADR-008 named the first run in read order and counted the rest. Z2 round 2's N3 
 <!-- ANCHOR:adr-012-impl -->
 ### Implementation
 
-**What changes**: `finished_run` in `src/state.rs`, one test in `tests/panes.rs` and the finished-line sentence in the crate README and `terminal-screen.md`.
+**What changes**: `finished_run` and, under Q121, the Activity read in `store_read` in `src/state.rs`, two tests in `tests/panes.rs` and the finished-line sentence in the crate README and `terminal-screen.md`.
 
 **How to roll back**: take `finished.first()` again in `finished_run`.
 <!-- /ANCHOR:adr-012-impl -->

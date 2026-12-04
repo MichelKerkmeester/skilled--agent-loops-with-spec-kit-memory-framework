@@ -1906,6 +1906,103 @@ fn tx_08_a_failure_leads_the_line_when_a_done_run_reads_first() {
     );
 }
 
+/// A failure holds the finished-run line for its five seconds: a later read in which a run only
+/// finished well adds to its count and does not replace it. Once the five seconds pass, a run
+/// that finished well leads a later read again.
+#[test]
+fn tx_08_a_failure_holds_the_line_for_its_five_seconds() {
+    let row = |bot: &str, state: RunState, run_id: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        identity: "skilled-scratch/hello".to_string(),
+        state,
+        at: NOW.to_string(),
+        actor: Some("ada".to_string()),
+        run_id: Some(run_id.to_string()),
+        schedule: None,
+    };
+    let today = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+    let rows_of = |state: &State| -> (Buffer, Vec<String>) {
+        let cells = drawn_cells(state, 80, 24, &Options::default());
+        let rows = (0..24).map(|y| row_at(&cells, y, 80)).collect();
+        (cells, rows)
+    };
+
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Working, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    let failed_at = state.now;
+    bots_tui::state::update(
+        &mut state,
+        Msg::Tick {
+            now: failed_at + 2_000,
+        },
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    let (cells, rows) = rows_of(&state);
+    let y = rows
+        .iter()
+        .position(|row| row.contains("\u{2717} digest failed +1"))
+        .unwrap_or_else(|| panic!("the failure did not hold the line: {rows:#?}"));
+    assert!(!rows[y].contains("hello done"), "{}", rows[y]);
+    let mark_x = column_of(&rows[y], "\u{2717}");
+    let y = u16::try_from(y).expect("a row of the frame");
+    let look = Look::new(&SHEET, Tier::C16, false, false);
+    assert_role(&cells, (mark_x, y), look.role(|roles| roles.mark_failed));
+    assert_role(
+        &cells,
+        (mark_x + 2, y),
+        look.role(|roles| roles.status_failed),
+    );
+
+    bots_tui::state::update(
+        &mut state,
+        Msg::Tick {
+            now: failed_at + 6_000,
+        },
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Done, "r3"),
+        ])),
+    );
+    let (_, rows) = rows_of(&state);
+    assert!(
+        rows.iter().any(|row| row.contains("\u{2713} nightly done")),
+        "a done run leads once the window passed: {rows:#?}"
+    );
+    assert!(!rows.iter().any(|row| row.contains("digest failed")));
+}
+
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Themes
 // ───────────────────────────────────────────────────────────────────
@@ -2143,4 +2240,98 @@ fn tx_17_a_switch_while_a_reply_is_sending_keeps_the_working_line() {
         drawn.join("\n")
     );
     assert!(drawn.join("").is_ascii());
+}
+
+/// The dark theme lifts its quiet inks to grey at 16 colours and to 248 at 256 colours.
+#[test]
+fn tx_17_dark_lifts_its_quiet_inks_at_16_and_256_colours() {
+    for (tier, want) in [(Tier::C16, Color::Gray), (Tier::C256, Color::Indexed(248))] {
+        let options = Options {
+            tier,
+            theme: ThemeName::Dark,
+            ..Options::default()
+        };
+        let look = bots_tui::style::Theme::new(&options).look();
+        assert_eq!(
+            look.role(|roles| roles.row_closed).fg,
+            Some(want),
+            "{tier:?}"
+        );
+        assert_eq!(
+            look.role(|roles| roles.mark_stopped).fg,
+            Some(want),
+            "{tier:?}"
+        );
+    }
+}
+
+/// The light theme draws its accent and its working mark in blue and a stale reading in magenta.
+#[test]
+fn tx_17_light_takes_blue_for_accent_and_working_and_magenta_for_stale() {
+    let options = Options {
+        theme: ThemeName::Light,
+        ..Options::default()
+    };
+    let look = bots_tui::style::Theme::new(&options).look();
+    assert_eq!(look.role(|roles| roles.tab_underline).fg, Some(Color::Blue));
+    assert_eq!(look.role(|roles| roles.mark_working).fg, Some(Color::Blue));
+    assert_eq!(look.role(|roles| roles.flag_stale).fg, Some(Color::Magenta));
+}
+
+/// `--theme mono` and a Mono picked from the list each draw every cell without a colour.
+#[test]
+fn tx_17_the_mono_theme_draws_no_colour() {
+    let mono = Options {
+        tier: Tier::Rgb,
+        theme: ThemeName::Mono,
+        ..Options::default()
+    };
+    let rich = Options {
+        tier: Tier::Rgb,
+        ..Options::default()
+    };
+    for tab in [Tab::Activity, Tab::Chat] {
+        let state = themed_state(tab);
+        assert!(colours(&themed_buffer(&state, &mono))
+            .iter()
+            .all(|colour| *colour == Color::Reset));
+        let mut picked = themed_state(tab);
+        picked.theme = Some(ThemeName::Mono);
+        assert!(colours(&themed_buffer(&picked, &rich))
+            .iter()
+            .all(|colour| *colour == Color::Reset));
+        assert!(colours(&themed_buffer(&state, &rich))
+            .iter()
+            .any(|colour| *colour != Color::Reset));
+    }
+}
+
+/// The open theme list takes its rows from the pane above it, so the pane ends where the list
+/// starts.
+#[test]
+fn tx_17_the_open_list_takes_its_rows_from_the_pane() {
+    let mut state = themed_state(Tab::Activity);
+    let main = ratatui::layout::Rect::new(0, 1, 80, 20);
+    assert_eq!(bots_tui::layout::palette::pane(&state, main).height, 20);
+    press(&mut state, ThemeKey::Alt('t'));
+    let list = bots_tui::layout::palette::themes(&state, main);
+    let pane = bots_tui::layout::palette::pane(&state, main);
+    assert!(pane.height < 20, "the pane kept every row");
+    assert_eq!(pane.y + pane.height, list.y);
+}
+
+/// `Ctrl+D` in the theme list is the exit key, so a second press quits.
+#[test]
+fn tx_17_ctrl_d_twice_in_the_list_quits() {
+    let mut state = themed_state(Tab::Activity);
+    press(&mut state, ThemeKey::Alt('t'));
+    assert!(state.themes.is_some());
+    let first = bots_tui::state::update(&mut state, Msg::Key(ThemeKey::Ctrl('d')));
+    assert!(!first
+        .iter()
+        .any(|effect| matches!(effect, bots_tui::state::Effect::Quit { .. })));
+    let second = bots_tui::state::update(&mut state, Msg::Key(ThemeKey::Ctrl('d')));
+    assert!(second
+        .iter()
+        .any(|effect| matches!(effect, bots_tui::state::Effect::Quit { .. })));
 }

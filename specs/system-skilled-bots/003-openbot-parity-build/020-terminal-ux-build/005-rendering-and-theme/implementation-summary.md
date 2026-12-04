@@ -52,7 +52,7 @@ _memory:
 Row 0 and the three rendering and theme rows are built, each with tests named after its row.
 
 - **Row 0.** Keys that reach the loop together while the command menu is open land in its filter, through the same path a typed key takes, and a test now holds the overlay half of the paste scope.
-- **TX-04.** A reply's heading, bold, italic, inline code, list items and fenced blocks draw as structure in the Chat transcript. No hash, asterisk or backtick of the source reaches a cell, a block keeps its order and indent and wraps hard inside the reply's column, and Mono and ASCII keep the same structure.
+- **TX-04.** A reply's heading, bold, italic, inline code, list items and fenced blocks draw as structure in the Chat transcript. No hash, asterisk, backtick or tilde that marks structure reaches a cell, including code inside bold or italic, bold inside italic, a heading's closing hashes, a `~~~` fence and a fence under a list item, while a marker with no partner stays as the character it was. A block keeps its order and indent and wraps hard inside the reply's column, and Mono and ASCII keep the same structure.
 - **TX-19.** A fenced block tagged rust, TypeScript or JavaScript, Python, shell, JSON or diff colours its keywords, strings, comments, numbers and diff lines. An untagged block draws in one colour. `Alt+H` in `main` on the Chat tab turns the colouring off and back on.
 - **TX-17.** `--theme system|dark|light|mono` picks the theme, `system` by default, and the `ui` verb passes it through. `Alt+T` in `main` opens the theme list, whose arrows preview each theme, `Enter` keeps it and `Esc` puts back the theme it opened on. `NO_COLOR`, `TERM=dumb`, a piped stdout and `--mono` still draw without colour, and the list then offers Mono alone.
 
@@ -102,7 +102,7 @@ Base: 241727126ba
 | Row | Commit | Executor | Verify |
 |-----|--------|----------|--------|
 | Row 0 (N1, N2) | `5b660f4caaf` | orchestrator | two `tx_10_` tests red first, the N2 test red with the overlay term dropped |
-| TX-04 | `b0e0c84cf3d` | cli-pi for `text/markdown.rs`, orchestrator for the wrap fix and the integration | three `tx_04_` frame tests red at the parent |
+| TX-04 | `b0e0c84cf3d` | cli-pi for `text/markdown.rs`, orchestrator for the wrap fix and the integration. The wrap fix missed an item whose first word fills its row, which the fix round closed (P1-1) | three `tx_04_` frame tests red at the parent |
 | TX-19 | `e00850bc09f` | cli-pi for `text/highlight.rs`, orchestrator for the integration | `tx_19_` red at the parent, the tab guard mutation red |
 | TX-17 | `289d6874e08` | orchestrator | three mutations red, the vitest red against the parent's `bots.cjs` |
 | Guides | `543216cf585` | three cli-pi workers, the two catalog lines by hand | the playbook validator |
@@ -158,11 +158,10 @@ Base: 241727126ba
 ## Known Limitations
 
 1. **The review is open.** AC-008 waits on the Fable Z2 review and AC-009 on AC-008, so both read `Unmet`.
-2. **A long code line wrapped by the pane is coloured per row.** Each wrapped row of a block line is tokenized on its own, so a string split by the wrap loses its colour on the next row.
-3. **The markdown subset is the one the row names.** Block quotes, numbered list marks, tables, links and nested marks draw as their text (PD-3).
-4. **Two readings wait on the operator.** The quiet inks above 16 colours (#29) and what `Esc` restores after a kept theme (#30).
-5. **PD-1's literal check does not pass.** 020.004 holds AC-006 and AC-011 (ADR-008).
-6. **No playbook gap.** No existing scenario quotes a changed line, and the count stays 58.
+2. **The markdown subset is the one the row names.** Block quotes, numbered list marks, tables and links draw as their text (PD-3).
+3. **Two readings wait on the operator.** The quiet inks above 16 colours (#29) and what `Esc` restores after a kept theme (#30).
+4. **PD-1's literal check does not pass.** 020.004 holds AC-006 and AC-011 (ADR-008).
+5. **No playbook gap.** No existing scenario quotes a changed line, and the count stays 58.
 <!-- /ANCHOR:limitations -->
 
 

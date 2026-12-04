@@ -30,7 +30,7 @@ pub enum Lang {
     Python,
     /// A shell or console transcript.
     Shell,
-    /// JSON and its variant that carries comments.
+    /// JSON and its variant that carries comments: a `//` remark and a `/* */` one on its line.
     Json,
     /// A unified diff.
     Diff,
@@ -172,8 +172,17 @@ pub fn tokens(lang: Lang, line: &str) -> Vec<(String, Token)> {
             push(&mut runs, &chars[i..], Token::Comment);
             break;
         }
+        if lang == Lang::Json && chars[i] == '/' && chars.get(i + 1) == Some(&'*') {
+            let end = block_comment_end(&chars, i);
+            push(&mut runs, &chars[i..end], Token::Comment);
+            i = end;
+            continue;
+        }
         let c = chars[i];
-        if opens_string(lang, c) {
+        if let Some(end) = char_literal_end(lang, &chars, i) {
+            push(&mut runs, &chars[i..end], Token::Str);
+            i = end;
+        } else if opens_string(lang, c) {
             let end = string_end(&chars, i, c);
             push(&mut runs, &chars[i..end], Token::Str);
             i = end;
@@ -265,11 +274,11 @@ fn starts_number(chars: &[char], i: usize) -> bool {
 /// Whether a comment opens at an index.
 fn comment_opens(lang: Lang, chars: &[char], i: usize) -> bool {
     match lang {
-        Lang::Rust | Lang::Script => chars[i] == '/' && chars.get(i + 1) == Some(&'/'),
+        Lang::Rust | Lang::Script | Lang::Json => chars[i] == '/' && chars.get(i + 1) == Some(&'/'),
         Lang::Python => chars[i] == '#',
         // A shell word may hold a hash, so only a hash at a word boundary opens a comment.
         Lang::Shell => chars[i] == '#' && (i == 0 || matches!(chars[i - 1], ' ' | '\t')),
-        Lang::Json | Lang::Diff => false,
+        Lang::Diff => false,
     }
 }
 
@@ -283,6 +292,44 @@ fn opens_string(lang: Lang, c: char) -> bool {
         '`' => lang == Lang::Script,
         _ => false,
     }
+}
+
+/// The end of a Rust character literal that opens at an index, or None when the quote there is
+/// not one.
+///
+/// A literal is one character between quotes, or an escape of up to ten characters, so a quote
+/// held in `'"'` opens no string and a lifetime such as `'a` stays plain.
+fn char_literal_end(lang: Lang, chars: &[char], i: usize) -> Option<usize> {
+    if lang != Lang::Rust || chars[i] != '\'' {
+        return None;
+    }
+    if chars.get(i + 1) == Some(&'\\') {
+        let mut j = i + 3;
+        while j < chars.len() && j <= i + 12 {
+            if chars[j] == '\'' {
+                return Some(j + 1);
+            }
+            j += 1;
+        }
+        return None;
+    }
+    match (chars.get(i + 1), chars.get(i + 2)) {
+        (Some(inner), Some('\'')) if *inner != '\'' => Some(i + 3),
+        _ => None,
+    }
+}
+
+/// The end of a block comment that opens at an index, its closing `*/` included, or the end of
+/// the line when it does not close there.
+fn block_comment_end(chars: &[char], start: usize) -> usize {
+    let mut j = start + 2;
+    while j + 1 < chars.len() {
+        if chars[j] == '*' && chars[j + 1] == '/' {
+            return j + 2;
+        }
+        j += 1;
+    }
+    chars.len()
 }
 
 /// The end of the string that opens at an index, its closing quote included.
@@ -424,6 +471,39 @@ mod tests {
             Vec::<String>::new()
         );
         assert_eq!(texts(Lang::Python, "x = 'a'", Token::Str), ["'a'"]);
+    }
+
+    /// A Rust character literal holding a quote opens no string, so the string after it is the
+    /// only string run, and a lifetime still stays plain.
+    #[test]
+    fn tx_19_a_rust_char_literal_opens_no_string() {
+        let line = "let c = '\"'; let d = \"x\";";
+        assert_eq!(texts(Lang::Rust, line, Token::Str), ["'\"'", "\"x\""]);
+        assert_eq!(joined(Lang::Rust, line), line);
+        assert_eq!(texts(Lang::Rust, "let e = '\\''; x", Token::Str), ["'\\''"]);
+        assert!(texts(Lang::Rust, "fn f<'a>(x: &'a str)", Token::Str).is_empty());
+    }
+
+    /// A JSON block opens line and block comments, and a slash pair inside a string stays text.
+    #[test]
+    fn tx_19_json_opens_its_comments() {
+        assert_eq!(
+            texts(Lang::Json, "{\"a\": 1} // note", Token::Comment),
+            ["// note"]
+        );
+        let block = "{\"a\": /* x */ 1}";
+        assert_eq!(texts(Lang::Json, block, Token::Comment), ["/* x */"]);
+        assert_eq!(texts(Lang::Json, block, Token::Number), ["1"]);
+        assert_eq!(joined(Lang::Json, block), block);
+        assert!(texts(Lang::Json, "{\"url\": \"http://x\"}", Token::Comment).is_empty());
+    }
+
+    /// An escaped quote inside a string stays part of it, so the string closes at the real quote.
+    #[test]
+    fn tx_19_an_escaped_quote_stays_inside_the_string() {
+        let line = "let s = \"a\\\"b\"; x";
+        assert_eq!(texts(Lang::Rust, line, Token::Str), ["\"a\\\"b\""]);
+        assert_eq!(joined(Lang::Rust, line), line);
     }
 
     /// A shell hash only opens a comment at a word boundary, so a hash inside a word stays text.

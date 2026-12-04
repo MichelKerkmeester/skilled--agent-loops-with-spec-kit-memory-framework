@@ -1488,6 +1488,115 @@ fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
     );
 }
 
+/// The Chat pane with the bot chosen, in one of the five states a bot's transcript read can
+/// leave it in.
+fn chat_in(state_name: &str, cols: u16, rows: u16) -> State {
+    let mut state = support::base(cols, rows);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    let empty = Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages: Vec::new(),
+    };
+    match state_name {
+        "loading" => {}
+        "failed" => {
+            state.chat.error = Some("bots: chat --transcript --json exited 1: boom".to_string());
+        }
+        "stale" => {
+            land(&mut state, Surface::Chat, Payload::Chat(fresh_transcript()));
+            state.chat.error = Some("bots: chat --transcript --json exited 1: boom".to_string());
+        }
+        "empty" => land(&mut state, Surface::Chat, Payload::Chat(empty)),
+        _ => land(&mut state, Surface::Chat, Payload::Chat(fresh_transcript())),
+    }
+    state
+}
+
+/// The rows a frame draws and the cell its cursor stands on, when it shows one.
+fn frame_and_cursor(state: &State, cols: u16, rows: u16) -> (Vec<String>, Option<(u16, u16)>) {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, &Options::default()))
+        .expect("the frame draws");
+    let backend = terminal.backend();
+    let buffer = backend.buffer();
+    let drawn = (0..rows)
+        .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    let cursor = backend
+        .cursor_visible()
+        .then(|| backend.cursor_position())
+        .map(|at| (at.x, at.y));
+    (drawn, cursor)
+}
+
+/// In every Chat state that has a bot the composer is drawn, so `Enter` and `hi` draw the prompt
+/// and `hi` with the cursor on the cell after it, at four sizes.
+#[test]
+fn chat_composer_draws_in_every_state_with_a_bot() {
+    for (cols, rows) in [(80u16, 24u16), (92, 12), (46, 36), (141, 40)] {
+        for name in ["loading", "failed", "stale", "empty", "rows"] {
+            let mut state = chat_in(name, cols, rows);
+            update(&mut state, Msg::Key(Key::Enter));
+            update(&mut state, Msg::Key(Key::Char('h')));
+            update(&mut state, Msg::Key(Key::Char('i')));
+            assert_eq!(state.chat_view.draft, "hi", "{name} at {cols}x{rows}");
+            let (drawn, cursor) = frame_and_cursor(&state, cols, rows);
+            let Some((y, x)) = find(&drawn, "\u{276f} hi") else {
+                panic!(
+                    "{name} at {cols}x{rows} drew no composer:\n{}",
+                    drawn.join("\n")
+                );
+            };
+            let after = u16::try_from(x + 4).expect("a column of the frame");
+            let y = u16::try_from(y).expect("a row of the frame");
+            assert_eq!(cursor, Some((after, y)), "{name} at {cols}x{rows} cursor");
+        }
+    }
+}
+
+/// A refusal no typed line can fix draws the composer held: its row names the reason and
+/// `Enter` does not enter typing.
+#[test]
+fn chat_composer_draws_held_on_a_refusal_typing_cannot_fix() {
+    for (cols, rows) in [(80u16, 24u16), (92, 12), (141, 40)] {
+        let mut state = chat_in("loading", cols, rows);
+        state.chat.error = Some(
+            "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}"
+                .to_string(),
+        );
+        update(&mut state, Msg::Key(Key::Enter));
+        assert_eq!(state.chat_view.mode, ChatMode::Main, "{cols}x{rows}");
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        let composer = drawn
+            .iter()
+            .rfind(|row| row.contains('\u{276f}'))
+            .unwrap_or_else(|| panic!("{cols}x{rows} drew no composer:\n{}", drawn.join("\n")));
+        assert!(composer.contains("hello"), "{composer}");
+        assert!(!composer.contains("Enter to type"), "{composer}");
+    }
+}
+
+/// The theme list is exclusive, so a wheel step under it scrolls no transcript and moves nothing.
+#[test]
+fn tx_17_the_wheel_does_nothing_under_the_theme_list() {
+    let mut state = chat_state_at(80, 24, ten_turns());
+    state.active_tab = Tab::Chat;
+    state.mouse = true;
+    state.chat_view.bot = Some(BotId("hello".into()));
+    assert!(bots_tui::state::chat_max_scroll(&state) >= 2);
+    update(&mut state, Msg::Key(Key::Alt('t')));
+    assert!(state.themes.is_some(), "Alt+T opened the list");
+    let open = state.clone();
+    update(&mut state, Msg::Wheel { up: true });
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.chat_view.scroll_from_bottom, 0);
+    assert_eq!(state, open, "a wheel step moved the screen under the list");
+}
+
 /// Under the flag a wheel step over the transcript scrolls it one step each way, and while a
 /// draft is typed the wheel still scrolls and never walks the history.
 #[test]
@@ -1613,6 +1722,27 @@ fn tx_04_mono_and_ascii_keep_the_structure() {
     assert_eq!(body.1, open.1 + 4);
 }
 
+/// The operator's own turn draws as it was typed, its stars and backticks kept, while the
+/// reply under it draws the same markers as structure.
+#[test]
+fn tx_04_the_operators_own_turn_keeps_its_markers() {
+    let transcript = Transcript {
+        version: 1,
+        conversation_id: support::HELLO.to_string(),
+        messages: vec![
+            message(Role::Human, "keep **x** and `y`", "ada"),
+            message(Role::Bot, "drew **x** and `y`", "bot"),
+        ],
+    };
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    let rows = draw_frame(&state, 80, 24);
+    let shown = rows.join("\n");
+    assert!(find(&rows, "keep **x** and `y`").is_some(), "{shown}");
+    assert!(find(&rows, "drew x and y").is_some(), "{shown}");
+}
+
 /// A reply whose fence never closes, as one still being written, draws its code and no
 /// backtick, and a reply with no markdown draws as its own text.
 #[test]
@@ -1706,6 +1836,21 @@ fn tx_19_alt_h_binds_on_the_chat_tab_only_and_an_untagged_block_stays_plain() {
             "the block tagged {tag:?} took a colour"
         );
     }
+}
+
+/// A diff block draws its removed line in the removed role and its added line in the added
+/// role, two different colours on the frame.
+#[test]
+fn tx_19_a_diff_block_draws_removed_and_added_lines_in_their_roles() {
+    let state = reply_state(80, 24, "The change:\n```diff\n-old line\n+new line\n```");
+    let options = Options::default();
+    let buffer = buffer_with(&state, &options);
+    let look = Theme::new(&options).look();
+    let removed = fg_at(&buffer, "-old line").expect("the removed line is drawn");
+    let added = fg_at(&buffer, "+new line").expect("the added line is drawn");
+    assert_eq!(Some(removed), look.role(|roles| roles.code_removed).fg);
+    assert_eq!(Some(added), look.role(|roles| roles.code_added).fg);
+    assert_ne!(removed, added);
 }
 
 /// Mono and ASCII draw the highlighted block with no colour and the same text.

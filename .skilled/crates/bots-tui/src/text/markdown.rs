@@ -13,6 +13,7 @@
 
 use unicode_width::UnicodeWidthChar;
 
+use crate::text::highlight::{lang, tokens, Token};
 use crate::text::printable;
 
 // ───────────────────────────────────────────────────────────────────
@@ -34,8 +35,9 @@ pub enum Mark {
     Heading,
     /// The marker a bullet item starts with.
     Bullet,
-    /// A line of a fenced block, kept verbatim.
-    Block,
+    /// A run of a fenced block, kept verbatim, with the kind of code its whole source line gave
+    /// it. A block whose tag names no language the tokenizer knows is plain throughout.
+    Block(Token),
 }
 
 /// A run of text with one meaning.
@@ -54,6 +56,19 @@ pub struct MdLine {
     pub segs: Vec<Seg>,
     /// The tag of the fenced block this line belongs to, lowercased, empty for an untagged block, None outside a block.
     pub code: Option<String>,
+}
+
+/// A fence line: the character it is drawn in, how many of them, its indent and its tag.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Fence {
+    /// A backtick or a tilde.
+    ch: char,
+    /// The run of fence characters, three or more.
+    len: usize,
+    /// The spaces before the run.
+    indent: usize,
+    /// The tag after the run, lowercased, empty when there is none.
+    tag: String,
 }
 
 /// One character and the meaning it draws, the unit a wrap moves around.
@@ -85,49 +100,89 @@ impl MdLine {
 pub fn render(text: &str, width: usize) -> Vec<MdLine> {
     let width = width.max(1);
     let mut lines: Vec<MdLine> = Vec::new();
-    let mut block: Option<String> = None;
+    let mut block: Option<Fence> = None;
+    // The column a list item's text starts at, while the lines read sit inside that item.
+    let mut item: Option<usize> = None;
     for source in text.split('\n') {
         let source = source.strip_suffix('\r').unwrap_or(source);
-        let fence = fence_at(source);
-        if let Some(tag) = block.take() {
-            if fence.is_some() {
+        if let Some(open) = block.take() {
+            // Only a fence of the same character and at least the same length closes a block,
+            // so a shorter fence inside a longer one is a line of the block.
+            let closes = fence_at(source, open.indent + 3)
+                .is_some_and(|close| close.ch == open.ch && close.len >= open.len);
+            if closes {
                 continue;
             }
-            lines.extend(block_lines(source, &tag, width));
-            block = Some(tag);
+            lines.extend(block_lines(
+                strip_indent(source, open.indent),
+                &open.tag,
+                width,
+            ));
+            block = Some(open);
             continue;
         }
-        if let Some(tag) = fence {
-            block = Some(tag);
+        // A fence under a list item may stand as deep as the item's text plus three.
+        let reach = item.map_or(3, |column| column + 3);
+        if let Some(open) = fence_at(source, reach) {
+            block = Some(open);
             continue;
+        }
+        if let Some((indent, _)) = bullet_parts(source) {
+            item = Some(indent.len() + 2);
+        } else if !source.trim().is_empty() && item.is_some_and(|column| indent_of(source) < column)
+        {
+            item = None;
         }
         lines.extend(inline_lines(source, width));
     }
     lines
 }
 
-/// The tag of a fence line, or None when the line is not one.
+/// The fence a line opens or closes, or None when the line is not one.
 ///
-/// A fence keeps to three leading spaces, so a fence indented deeper is text a reader wrote
-/// rather than a block that runs to the end of the reply.
-fn fence_at(line: &str) -> Option<String> {
+/// A fence is three or more backticks or tildes, standing at most `reach` spaces deep, so a
+/// fence indented deeper than its list allows is text a reader wrote rather than a block that
+/// runs to the end of the reply.
+fn fence_at(line: &str, reach: usize) -> Option<Fence> {
     let indent = indent_of(line);
-    if indent > 3 || !line[indent..].starts_with("```") {
+    if indent > reach {
         return None;
     }
-    let after = &line[indent + 3..];
-    let tag = after
+    let rest = &line[indent..];
+    let ch = rest.chars().next()?;
+    if ch != '`' && ch != '~' {
+        return None;
+    }
+    let len = rest.chars().take_while(|c| *c == ch).count();
+    if len < 3 {
+        return None;
+    }
+    // The fence character is one byte, so its count is also the offset of the tag.
+    let tag = rest[len..]
         .split_whitespace()
         .next()
         .map(str::to_lowercase)
         .unwrap_or_default();
-    Some(tag)
+    Some(Fence {
+        ch,
+        len,
+        indent,
+        tag,
+    })
+}
+
+/// A line without up to `spaces` of its leading spaces, the indent its block's fence stood at.
+fn strip_indent(line: &str, spaces: usize) -> &str {
+    let drop = indent_of(line).min(spaces);
+    &line[drop..]
 }
 
 /// The display lines of one line of a fenced block, wrapped hard at the width.
 ///
 /// A tab becomes four spaces and the indentation is kept, because the shape of a block is part
-/// of what it shows. The walk breaks between any two characters, so a wide character still lands
+/// of what it shows. The source line is tokenized once, before the wrap, and each character
+/// carries its kind across a break, so a string or a comment the pane splits keeps its colour on
+/// the next row. The walk breaks between any two characters, so a wide character still lands
 /// whole on one line.
 fn block_lines(line: &str, tag: &str, width: usize) -> Vec<MdLine> {
     let mut spaced = String::with_capacity(line.len());
@@ -139,36 +194,46 @@ fn block_lines(line: &str, tag: &str, width: usize) -> Vec<MdLine> {
         }
     }
     let text = printable(&spaced);
+    let code = Some(tag.to_string());
     if text.is_empty() {
         return vec![MdLine {
             segs: Vec::new(),
-            code: Some(tag.to_string()),
+            code,
         }];
     }
+    let mut glyphs: Vec<Glyph> = Vec::with_capacity(text.len());
+    match lang(tag) {
+        Some(lang) => {
+            for (run, token) in tokens(lang, &text) {
+                for c in run.chars() {
+                    glyphs.push((c, Mark::Block(token)));
+                }
+            }
+        }
+        None => {
+            for c in text.chars() {
+                glyphs.push((c, Mark::Block(Token::Plain)));
+            }
+        }
+    }
     let mut lines = Vec::new();
-    let mut row = String::new();
+    let mut row: Row = Vec::new();
     let mut used = 0usize;
-    for c in text.chars() {
-        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+    for glyph in glyphs {
+        let step = UnicodeWidthChar::width(glyph.0).unwrap_or(0);
         if used.saturating_add(step) > width && !row.is_empty() {
             lines.push(MdLine {
-                segs: vec![Seg {
-                    text: std::mem::take(&mut row),
-                    mark: Mark::Block,
-                }],
-                code: Some(tag.to_string()),
+                segs: segs_of(&std::mem::take(&mut row)),
+                code: code.clone(),
             });
             used = 0;
         }
-        row.push(c);
+        row.push(glyph);
         used = used.saturating_add(step);
     }
     lines.push(MdLine {
-        segs: vec![Seg {
-            text: row,
-            mark: Mark::Block,
-        }],
-        code: Some(tag.to_string()),
+        segs: segs_of(&row),
+        code,
     });
     lines
 }
@@ -222,9 +287,24 @@ fn heading_body(text: &str) -> Option<&str> {
     let after = &rest[hashes..];
     match after.chars().next() {
         None => Some(""),
-        Some(' ') => Some(after.trim_start_matches(' ')),
+        Some(' ') => Some(without_closing_hashes(after.trim_start_matches(' '))),
         Some(_) => None,
     }
+}
+
+/// A heading's text without the run of hashes that may close it.
+///
+/// The closing run counts only after a space, so a hash glued to a word such as `C#` is text.
+fn without_closing_hashes(body: &str) -> &str {
+    let trimmed = body.trim_end_matches(' ');
+    let bare = trimmed.trim_end_matches('#');
+    if bare.len() == trimmed.len() {
+        return body;
+    }
+    if bare.is_empty() || bare.ends_with(' ') {
+        return bare.trim_end_matches(' ');
+    }
+    body
 }
 
 /// The indent of a bullet line and the text of its item, or None when the line is not one.
@@ -300,16 +380,32 @@ fn row_lines(glyphs: &[Glyph], width: usize, hang: Option<&str>) -> Vec<MdLine> 
 ///
 /// The walk breaks at the same column a draft breaks at, so a reply and the draft beside it read
 /// as one column. Each glyph keeps its meaning across a break. The first row takes `first` cells
-/// and every row after it `rest`, so a row that is hung later still fits the width.
+/// and every row after it `rest`, so a row that is hung later still fits the width. A wide
+/// character on a row of one cell is the one glyph that still overflows, since it cannot split.
 fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
     let mut rows: Vec<Row> = Vec::new();
     let mut row: Row = Vec::new();
     let mut used = 0usize;
     for &(c, mark) in glyphs {
         let step = UnicodeWidthChar::width(c).unwrap_or(0);
-        let width = if rows.is_empty() { first } else { rest };
-        if used.saturating_add(step) > width && !row.is_empty() {
-            match row.iter().rposition(|(c, _)| *c == ' ') {
+        // The row is read again after a carry, since the tail carried onto a hung row can
+        // already fill that narrower row on its own.
+        loop {
+            let width = if rows.is_empty() { first } else { rest };
+            if used.saturating_add(step) <= width || row.is_empty() {
+                break;
+            }
+            // A space in the indent or right after a list mark breaks nothing, so a long first
+            // word breaks hard rather than leave a row of bare spaces or a mark alone.
+            let lead = row
+                .iter()
+                .position(|(c, mark)| *c != ' ' && *mark != Mark::Bullet)
+                .unwrap_or(row.len());
+            match row
+                .iter()
+                .rposition(|(c, _)| *c == ' ')
+                .filter(|at| *at > lead)
+            {
                 Some(at) => {
                     // The space is dropped and what follows it carries over to the next row.
                     let rest = row.split_off(at + 1);
@@ -368,8 +464,8 @@ fn push_seg(segs: &mut Vec<Seg>, text: &str, mark: Mark) {
 /// The runs of a line with no block around it, read left to right.
 ///
 /// A pair is read before a single character so bold wins over italic, and a backtick is read
-/// before both so code keeps its insides verbatim. No run is read again, so a marker inside
-/// another marker stays as text.
+/// before both so code keeps its insides verbatim. The body of a bold or an italic run is read
+/// again, so code or the other emphasis inside it keeps its own mark and draws no marker.
 fn inline(text: &str) -> Vec<Seg> {
     let chars: Vec<char> = text.chars().collect();
     let mut segs: Vec<Seg> = Vec::new();
@@ -395,11 +491,7 @@ fn inline(text: &str) -> Vec<Seg> {
         if matches!(c, '*' | '_') && chars.get(at + 1) == Some(&c) {
             if let Some(end) = pair_closer(&chars, at + 2, c) {
                 push_seg(&mut segs, &std::mem::take(&mut plain), Mark::Plain);
-                push_seg(
-                    &mut segs,
-                    &chars[at + 2..end].iter().collect::<String>(),
-                    Mark::Bold,
-                );
+                push_body(&mut segs, &chars[at + 2..end], Mark::Bold);
                 at = end + 2;
                 continue;
             }
@@ -412,11 +504,7 @@ fn inline(text: &str) -> Vec<Seg> {
         if matches!(c, '*' | '_') && opens_italic(&chars, at) {
             if let Some(end) = italic_closer(&chars, at, c) {
                 push_seg(&mut segs, &std::mem::take(&mut plain), Mark::Plain);
-                push_seg(
-                    &mut segs,
-                    &chars[at + 1..end].iter().collect::<String>(),
-                    Mark::Italic,
-                );
+                push_body(&mut segs, &chars[at + 1..end], Mark::Italic);
                 at = end + 1;
                 continue;
             }
@@ -426,6 +514,19 @@ fn inline(text: &str) -> Vec<Seg> {
     }
     push_seg(&mut segs, &plain, Mark::Plain);
     segs
+}
+
+/// Adds the runs of a bold or an italic body, its plain text taking the outer mark.
+fn push_body(segs: &mut Vec<Seg>, body: &[char], outer: Mark) {
+    let text: String = body.iter().collect();
+    for seg in inline(&text) {
+        let mark = if seg.mark == Mark::Plain {
+            outer
+        } else {
+            seg.mark
+        };
+        push_seg(segs, &seg.text, mark);
+    }
 }
 
 /// The index of the next `c` at or after `start`.
@@ -470,11 +571,15 @@ fn opens_italic(chars: &[char], at: usize) -> bool {
 /// The index of the single `c` that closes italic, following the opener at `at`.
 ///
 /// A closer must follow a character that is not a space, so a star used as an operator or a
-/// bullet stays as text. An underscore closer must not lead into a word either, so the two
+/// bullet stays as text, and must not be half of a pair, so a bold run inside closes nothing. An underscore closer must not lead into a word either, so the two
 /// halves of a name never pair up across it.
 fn italic_closer(chars: &[char], at: usize, c: char) -> Option<usize> {
     for (end, found) in chars.iter().enumerate().skip(at + 1) {
         if *found != c || chars[end - 1] == ' ' {
+            continue;
+        }
+        // A marker beside another of its kind is half of a pair, which a body read again owns.
+        if chars[end - 1] == c || chars.get(end + 1) == Some(&c) {
             continue;
         }
         if c == '_' && matches!(chars.get(end + 1), Some(after) if after.is_alphanumeric()) {
@@ -534,7 +639,12 @@ mod tests {
         assert_eq!(block.len(), 3);
         for line in &block {
             assert_eq!(line.code.as_deref(), Some("rust"));
-            assert_eq!(marks(line), vec![Mark::Block]);
+            assert!(
+                marks(line)
+                    .iter()
+                    .all(|mark| matches!(mark, Mark::Block(_))),
+                "{line:?}"
+            );
         }
         assert_eq!(
             block.iter().map(|line| line.text()).collect::<Vec<_>>(),
@@ -603,7 +713,7 @@ mod tests {
         assert_eq!(lines[1].text(), "cargo test");
         assert_eq!(lines[2].code.as_deref(), Some("sh"));
         assert_eq!(lines[2].text(), "# not a heading");
-        assert_eq!(marks(&lines[2]), vec![Mark::Block]);
+        assert_eq!(marks(&lines[2]), vec![Mark::Block(Token::Comment)]);
     }
 
     /// A block line breaks hard at the column and a wide character is never split.
@@ -663,6 +773,166 @@ mod tests {
             assert!(
                 unicode_width::UnicodeWidthStr::width(drawn.as_str()) <= 12,
                 "{drawn:?} is wider than the pane"
+            );
+        }
+    }
+
+    /// A list item that is one word wider than the column keeps every character, and no line of
+    /// it draws past the width, for a narrow word and for a wide one.
+    #[test]
+    fn tx_04_a_one_word_list_item_wraps_whole_within_the_width() {
+        let link = "https://github.com/example-org/example-repo/pull/1234/files";
+        let cjk: String = "\u{6f22}".repeat(40);
+        for (item, width) in [(link.to_string(), 40), (link.to_string(), 50), (cjk, 40)] {
+            let lines = render(&format!("- {item}"), width);
+            for line in &lines {
+                let drawn = line.text();
+                assert!(
+                    UnicodeWidthStr::width(drawn.as_str()) <= width,
+                    "{drawn:?} is wider than {width}"
+                );
+            }
+            let joined: String = texts(&lines)
+                .concat()
+                .chars()
+                .filter(|c| *c != ' ')
+                .collect();
+            assert_eq!(joined, format!("-{item}"), "the item lost text at {width}");
+        }
+    }
+
+    /// Inline code inside a bold or an italic run keeps its own mark and draws no backtick.
+    #[test]
+    fn tx_04_code_inside_bold_or_italic_draws_no_backtick() {
+        let bold = render("**`src/app.rs`**: the loop", 40);
+        assert_eq!(texts(&bold), vec!["src/app.rs: the loop".to_string()]);
+        assert_eq!(marks(&bold[0]), vec![Mark::Code, Mark::Plain]);
+
+        let italic = render("*see `x` here*", 40);
+        assert_eq!(texts(&italic), vec!["see x here".to_string()]);
+        assert_eq!(
+            marks(&italic[0]),
+            vec![Mark::Italic, Mark::Code, Mark::Italic]
+        );
+    }
+
+    /// A bold run inside an italic one draws without a star and keeps the bold mark.
+    #[test]
+    fn tx_04_bold_inside_italic_draws_no_star() {
+        let lines = render("*see **this** now*", 40);
+        assert_eq!(texts(&lines), vec!["see this now".to_string()]);
+        assert_eq!(
+            marks(&lines[0]),
+            vec![Mark::Italic, Mark::Bold, Mark::Italic]
+        );
+    }
+
+    /// A heading's closing hashes draw nothing, and a hash glued to a word is kept.
+    #[test]
+    fn tx_04_a_heading_drops_its_closing_hashes() {
+        assert_eq!(texts(&render("## Title ##", 40)), vec!["Title".to_string()]);
+        assert_eq!(texts(&render("# Notes #  ", 40)), vec!["Notes".to_string()]);
+        assert_eq!(
+            texts(&render("# Learn C#", 40)),
+            vec!["Learn C#".to_string()]
+        );
+    }
+
+    /// A tilde fence opens a block whose lines are read as code, not as markdown.
+    #[test]
+    fn tx_04_a_tilde_fence_opens_a_block() {
+        let lines = render("~~~sh\n- not a list\n~~~\nafter", 40);
+        assert_eq!(
+            texts(&lines),
+            vec!["- not a list".to_string(), "after".to_string()]
+        );
+        assert_eq!(lines[0].code.as_deref(), Some("sh"));
+        assert_eq!(lines[1].code, None);
+    }
+
+    /// A fence indented under a list item opens a block at that item's indent, and its code
+    /// lines lose the indent the fence stood at.
+    #[test]
+    fn tx_04_a_fence_under_a_list_item_opens_a_block() {
+        let reply = "- step\n  - nested\n    ```bash\n    - x\n    ```\nafter";
+        let lines = render(reply, 40);
+        let block: Vec<&MdLine> = lines.iter().filter(|line| line.code.is_some()).collect();
+        assert_eq!(block.len(), 1, "{:?}", texts(&lines));
+        assert_eq!(block[0].code.as_deref(), Some("bash"));
+        assert_eq!(block[0].text(), "- x");
+        for line in &lines {
+            assert!(!line.text().contains('`'), "{:?}", line.text());
+        }
+        assert_eq!(lines.last().map(MdLine::text), Some("after".to_string()));
+    }
+
+    /// A fence of four backticks is closed only by a fence at least as long, so a shorter fence
+    /// inside it is a line of the block.
+    #[test]
+    fn tx_04_a_longer_fence_is_not_closed_by_a_shorter_one() {
+        let reply = "````md\n```rust\nlet x = 1;\n```\n````\nafter";
+        let lines = render(reply, 40);
+        assert_eq!(
+            texts(&lines),
+            vec![
+                "```rust".to_string(),
+                "let x = 1;".to_string(),
+                "```".to_string(),
+                "after".to_string(),
+            ]
+        );
+        for line in &lines[..3] {
+            assert_eq!(line.code.as_deref(), Some("md"));
+        }
+        assert_eq!(lines[3].code, None);
+    }
+
+    /// A long word after an indent or a list mark breaks hard on its first row, so no row of bare
+    /// spaces and no mark alone on its row is drawn above it.
+    #[test]
+    fn tx_04_a_long_word_breaks_hard_after_an_indent_or_a_mark() {
+        let indented = render("    abcdefghijklmnop", 10);
+        assert_eq!(texts(&indented)[0], "    abcdef");
+        let item = render("- abcdefghijklmnop", 10);
+        assert_eq!(texts(&item)[0], "- abcdefgh");
+        assert_eq!(texts(&item)[1], "  ijklmnop");
+    }
+
+    /// Inline code inside a heading keeps the code mark, the rest of the line the heading one.
+    #[test]
+    fn tx_04_code_in_a_heading_keeps_its_own_mark() {
+        let lines = render("# Run `cargo test` now", 40);
+        assert_eq!(texts(&lines), vec!["Run cargo test now".to_string()]);
+        assert_eq!(
+            marks(&lines[0]),
+            vec![Mark::Heading, Mark::Code, Mark::Heading]
+        );
+    }
+
+    /// Outside a list a fence keeps to three leading spaces, so one indented four is text and
+    /// opens no block.
+    #[test]
+    fn tx_04_a_fence_four_deep_outside_a_list_is_text() {
+        let lines = render("    ```sh\n    echo hi\n    ```\nafter", 40);
+        for line in &lines {
+            assert_eq!(line.code, None, "{:?} opened a block", line.text());
+        }
+        let three = render("   ```sh\n   echo hi\n   ```", 40);
+        assert_eq!(three.len(), 1);
+        assert_eq!(three[0].code.as_deref(), Some("sh"));
+    }
+
+    /// A list item indented as deep as the width drops its hang, so no hung row draws past it.
+    #[test]
+    fn tx_04_a_hang_with_no_room_is_dropped() {
+        let width = 4;
+        let lines = render("      - ab cd ef gh", width);
+        assert!(lines.len() > 1, "the item wraps");
+        for line in &lines {
+            let drawn = line.text();
+            assert!(
+                UnicodeWidthStr::width(drawn.as_str()) <= width,
+                "{drawn:?} is wider than {width}"
             );
         }
     }

@@ -14,8 +14,8 @@ use unicode_width::UnicodeWidthStr;
 use crate::components::clip_spans;
 use crate::components::pane_frame::Composer;
 use crate::state::{
-    chat_draft_drawn_rows, chat_draft_rows, chat_draft_width, draft_caret, wrap_draft, BotId,
-    ChatMode, State,
+    chat_draft_drawn_rows, chat_draft_rows, chat_draft_width, chat_held, draft_caret, wrap_draft,
+    BotId, ChatMode, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -25,12 +25,17 @@ use crate::text::{clip, printable};
 // ───────────────────────────────────────────────────────────────────
 
 /// The words a composer line shows in place of a draft: `Enter to type` at rest and `Enter sends`
-/// while typing, absent while a send is out because Enter is unbound until it lands.
-fn chat_hint(state: &State) -> Option<&'static str> {
+/// while typing, absent while a send is out because Enter is unbound until it lands. A held
+/// composer shows the refusal that holds it.
+fn chat_hint(state: &State) -> Option<String> {
     if state.chat_view.mode != ChatMode::Typing {
-        return Some("Enter to type");
+        return Some(chat_held(state).unwrap_or_else(|| "Enter to type".to_string()));
     }
-    state.chat_view.sending.is_none().then_some("Enter sends")
+    state
+        .chat_view
+        .sending
+        .is_none()
+        .then(|| "Enter sends".to_string())
 }
 
 /// The one row an empty composer draws: the prompt, then the words for whoever holds the keys.

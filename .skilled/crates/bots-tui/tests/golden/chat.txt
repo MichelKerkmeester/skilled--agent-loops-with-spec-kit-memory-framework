@@ -18,9 +18,9 @@
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -39,6 +39,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -78,9 +81,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -99,6 +102,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 34:1-118 fg=Reset bg=Reset mod=DIM
+style 35:1-15 fg=Reset bg=Reset mod=DIM
+style 36:1-118 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -108,7 +114,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ─────────━━━━━━━━───────
    Loading…  bots chat…
 
-
+ ❯ Enter to type
    ● 2 need you · Alt+2
  Alt+1..4 tabs
  ? help · Ctrl+D exit
@@ -120,6 +126,7 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 4:1-15 fg=Reset bg=Reset mod=DIM
 style 5:3-3 fg=Yellow bg=Reset mod=BOLD
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
@@ -143,9 +150,9 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -164,6 +171,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -187,9 +197,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ --------------------------------------------------------------------- hello --
+ > Enter to type
+ ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
@@ -208,6 +218,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -247,9 +260,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -268,6 +281,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 34:1-118 fg=Reset bg=Reset mod=DIM
+style 35:1-15 fg=Reset bg=Reset mod=DIM
+style 36:1-118 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Reset bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -307,9 +323,9 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ------------------------------------------------------------------------------------------------------------- hello --
+ > Enter to type
+ ----------------------------------------------------------------------------------------------------------------------
                                                                                            ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
@@ -328,6 +344,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 34:1-118 fg=Reset bg=Reset mod=DIM
+style 35:1-15 fg=Reset bg=Reset mod=DIM
+style 36:1-118 fg=Reset bg=Reset mod=DIM
 style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -4153,9 +4172,9 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
  ✗ bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -4174,6 +4193,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -4213,9 +4235,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ✗ bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -4234,6 +4256,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 34:1-118 fg=Reset bg=Reset mod=DIM
+style 35:1-15 fg=Reset bg=Reset mod=DIM
+style 36:1-118 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -4243,7 +4268,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ─────────━━━━━━━━───────
    bots: chat --transc…
 
-   No messages yet. Th…
+ ❯ Enter to type
  ✗ bots: chat --transcr
  Alt+1..4 tabs
  ? help · Ctrl+D exit
@@ -4255,6 +4280,7 @@ style 0:12-15 fg=Reset bg=Reset mod=BOLD
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Reset bg=Reset mod=DIM
+style 4:1-15 fg=Reset bg=Reset mod=DIM
 style 5:1-1 fg=Red bg=Reset mod=NONE
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
@@ -4278,9 +4304,9 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
  ✗ bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -4299,6 +4325,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4321,9 +4350,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ --------------------------------------------------------------------- hello --
+ > Enter to type
+ ------------------------------------------------------------------------------
  x bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
@@ -4342,6 +4371,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:1-1 fg=Red bg=Reset mod=NONE
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
@@ -4381,9 +4413,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ✗ bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
@@ -4402,6 +4434,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 34:1-118 fg=Reset bg=Reset mod=DIM
+style 35:1-15 fg=Reset bg=Reset mod=DIM
+style 36:1-118 fg=Reset bg=Reset mod=DIM
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4440,9 +4475,9 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-
-
-
+ ------------------------------------------------------------------------------------------------------------- hello --
+ > Enter to type
+ ----------------------------------------------------------------------------------------------------------------------
  x bots: chat --transcript --json exited 1: conversation file unreadable
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
@@ -4461,6 +4496,9 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 34:1-118 fg=Reset bg=Reset mod=DIM
+style 35:1-15 fg=Reset bg=Reset mod=DIM
+style 36:1-118 fg=Reset bg=Reset mod=DIM
 style 37:1-1 fg=Red bg=Reset mod=NONE
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
@@ -5606,6 +5644,173 @@ style 13:1-78 fg=Reset bg=Reset mod=DIM
 style 14:51-51 fg=Yellow bg=Reset mod=BOLD
 style 15:1-79 fg=Reset bg=Reset mod=DIM
 style 16:1-79 fg=Reset bg=Reset mod=DIM
+
+=== chat: a rendered reply with a highlighted block 80x24 color
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
+ hello · 2 messages
+
+ ❯ what is the **plan**?
+   ada → hello · now
+
+ • The plan
+   ◦ first step
+   ◦ second step
+   fn main() {
+       let s = "hi"; // greet
+   }
+   -old
+   +new
+   Done with ci.yml.
+   hello · now
+
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:28-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-46 fg=Reset bg=Reset mod=DIM
+style 1:47-54 fg=Reset bg=Reset mod=BOLD
+style 1:55-79 fg=Reset bg=Reset mod=DIM
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 5:1-19 fg=Reset bg=Reset mod=DIM
+style 7:3-10 fg=Reset bg=Reset mod=BOLD | UNDERLINED
+style 8:3-3 fg=Reset bg=Reset mod=DIM
+style 8:5-9 fg=Reset bg=Reset mod=BOLD
+style 9:3-3 fg=Reset bg=Reset mod=DIM
+style 9:12-15 fg=Reset bg=Reset mod=ITALIC
+style 10:3-4 fg=Magenta bg=Reset mod=NONE
+style 11:7-9 fg=Magenta bg=Reset mod=NONE
+style 11:15-18 fg=Green bg=Reset mod=NONE
+style 11:21-28 fg=Reset bg=Reset mod=ITALIC
+style 13:3-6 fg=Red bg=Reset mod=NONE
+style 14:3-6 fg=Green bg=Reset mod=NONE
+style 15:13-18 fg=Cyan bg=Reset mod=NONE
+style 16:1-13 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
+
+=== chat: a rendered reply with a highlighted block 80x24 mono
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
+ hello · 2 messages
+
+ ❯ what is the **plan**?
+   ada → hello · now
+
+ • The plan
+   ◦ first step
+   ◦ second step
+   fn main() {
+       let s = "hi"; // greet
+   }
+   -old
+   +new
+   Done with ci.yml.
+   hello · now
+
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
+                                                   ● 2 need you · Alt+2 → inbox
+ Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
+ / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Reset bg=Reset mod=DIM
+style 0:10-17 fg=Reset bg=Reset mod=DIM
+style 0:21-21 fg=Reset bg=Reset mod=DIM
+style 0:23-27 fg=Reset bg=Reset mod=DIM
+style 0:28-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Reset bg=Reset mod=DIM
+style 0:37-44 fg=Reset bg=Reset mod=DIM
+style 0:48-48 fg=Reset bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:73-78 fg=Reset bg=Reset mod=DIM
+style 1:0-46 fg=Reset bg=Reset mod=DIM
+style 1:47-54 fg=Reset bg=Reset mod=BOLD
+style 1:55-79 fg=Reset bg=Reset mod=DIM
+style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 5:1-19 fg=Reset bg=Reset mod=DIM
+style 7:3-10 fg=Reset bg=Reset mod=BOLD | UNDERLINED
+style 8:3-3 fg=Reset bg=Reset mod=DIM
+style 8:5-9 fg=Reset bg=Reset mod=BOLD
+style 9:3-3 fg=Reset bg=Reset mod=DIM
+style 9:12-15 fg=Reset bg=Reset mod=ITALIC
+style 11:21-28 fg=Reset bg=Reset mod=ITALIC
+style 16:1-13 fg=Reset bg=Reset mod=DIM
+style 18:1-78 fg=Reset bg=Reset mod=DIM
+style 19:1-15 fg=Reset bg=Reset mod=DIM
+style 20:1-78 fg=Reset bg=Reset mod=DIM
+style 21:51-51 fg=Reset bg=Reset mod=BOLD
+style 22:1-79 fg=Reset bg=Reset mod=DIM
+style 23:1-79 fg=Reset bg=Reset mod=DIM
+
+=== chat: the theme list open on a Light preview 80x24 color
+ bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
+───────────────────────────────────────────────━━━━━━━━─────────────────────────
+ hello · 4 messages
+
+
+
+ ❯ what changed on main since yesterday?
+   ada → hello · 11m ago
+
+ • Three merges: the lint fix, the changelog and the CI cache bump.
+   hello · 10m ago
+
+ ───────────────────────────────────────────────────────────────────── hello ──
+ ❯ Enter to type
+ ──────────────────────────────────────────────────────────────────────────────
+ ──────────────────────────────────────────────────────────────────────────────
+ Theme
+   System
+   Dark
+ ❯ Light
+   Mono
+                                                   ● 2 need you · Alt+2 → inbox
+ ↑↓ preview · Enter keep · Esc restore
+ Ctrl+D exit
+style 0:1-4 fg=Reset bg=Reset mod=BOLD
+style 0:8-8 fg=Black bg=Reset mod=DIM
+style 0:10-17 fg=Black bg=Reset mod=DIM
+style 0:21-21 fg=Black bg=Reset mod=DIM
+style 0:23-27 fg=Black bg=Reset mod=DIM
+style 0:28-31 fg=Reset bg=Reset mod=BOLD
+style 0:35-35 fg=Black bg=Reset mod=DIM
+style 0:37-44 fg=Black bg=Reset mod=DIM
+style 0:48-48 fg=Black bg=Reset mod=DIM
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:73-78 fg=Black bg=Reset mod=DIM
+style 1:0-46 fg=Black bg=Reset mod=DIM
+style 1:47-54 fg=Blue bg=Reset mod=BOLD
+style 1:55-79 fg=Black bg=Reset mod=DIM
+style 2:1-18 fg=Black bg=Reset mod=DIM
+style 7:1-23 fg=Black bg=Reset mod=DIM
+style 10:1-17 fg=Black bg=Reset mod=DIM
+style 12:1-78 fg=Black bg=Reset mod=DIM
+style 13:1-15 fg=Black bg=Reset mod=DIM
+style 14:1-78 fg=Black bg=Reset mod=DIM
+style 15:1-78 fg=Blue bg=Reset mod=BOLD
+style 19:1-7 fg=Reset bg=Reset mod=BOLD
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
+style 22:1-79 fg=Black bg=Reset mod=DIM
+style 23:1-79 fg=Black bg=Reset mod=DIM
 
 === chat: typing an empty draft 80x24 color
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots

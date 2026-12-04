@@ -16,7 +16,9 @@ version: 1.0.0.0
 
 `style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
 
-The sheet has six parts: 18 inks, 40 roles, 24 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+The sheet has six parts: 22 inks, 52 roles, 25 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+
+There are three sheets. `SHEET` is the system theme, the sheet as written. `DARK` lifts the quiet inks `dim` and `stopped` for a dark background, and `LIGHT` darkens them, takes blue for the accent and the working mark, magenta for a stale reading and a light pair for the operator's band. Each one starts from `SHEET` and changes only those inks, so every role, glyph and width is shared. `sheet_for` in `sheet.rs` picks the sheet a `ThemeName` from `look.rs` draws with, and Mono draws `SHEET` with every colour dropped.
 
 The sheet is a `const`, so no file is read at run time. There is no parse of a value and no start-up error, and a bad value fails the build at the line that holds it. `Theme::look()` returns the one look a frame draws with. The tier it draws at is read once at start: `COLORTERM` naming `truecolor` or `24bit` gives the 24-bit values, a `TERM` holding `256color` gives the indexed ones and every other terminal gets the 16 words.
 
@@ -37,7 +39,7 @@ See the result in every component:
 cargo test -q --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --test gallery -- --nocapture
 ```
 
-The run prints all 30 components in all 131 states with colour, and writes the same frames under the target folder so two runs can be compared.
+The run prints all 33 components in all 137 states with colour, and writes the same frames under the target folder so two runs can be compared.
 
 ### 2.2 A weight
 
@@ -110,7 +112,7 @@ A value is a terminal word such as `CYAN`, `DEFAULT` for the reader's own foregr
 
 `word` and `idx` set all three tiers to the same value, and `hex` sets all three to a 24-bit value, so a tier that cannot take truecolor receives that value and the terminal decides what to draw. `tiers(c16, c256, rgb)` is the builder for a colour that must differ per tier.
 
-There are 18 inks. Thirteen carry a meaning: `text`, `dim`, `accent`, `stale`, `error`, the seven run states and `unknown`. Three carry the operator's turn: `band`, `band_text` and `band_mark`. Two carry a bot's initial tile: `tile_ink` and `tile_band`.
+There are 22 inks. Thirteen carry a meaning: `text`, `dim`, `accent`, `stale`, `error`, the seven run states and `unknown`. Three carry the operator's turn: `band`, `band_text` and `band_mark`. Two carry a bot's initial tile: `tile_ink` and `tile_band`. Four colour a fenced code block: `code`, `keyword`, `literal` and `added`.
 
 ### 3.2 Roles
 
@@ -207,10 +209,10 @@ The folder is flat and holds no subfolder.
 
 | File | Responsibility |
 |---|---|
-| `sheet.rs` | `SHEET`, the one value every frame draws with: its `colors`, `roles`, `glyphs`, `spinner`, `borders` and `spacing` blocks. Its tests sweep every glyph and every role. |
+| `sheet.rs` | `SHEET`, the system sheet: its `colors`, `roles`, `glyphs`, `spinner`, `borders` and `spacing` blocks. `DARK` and `LIGHT`, the two theme sheets built from it, and `sheet_for`, which picks a theme's sheet. Its tests sweep every glyph and every role. |
 | `look.rs` | The types: `Colour`, `Ink`, `Inks`, `Role`, `Roles`, `Glyph`, `Glyphs`, `Frames`, `BorderKind`, `Borders`, `Spacing`, `Sheet`, `Tier` and `Look`. The 17 colour constants and `PLAIN`. The builders `idx`, `hex`, `tiers`, `role`, `on_top` and `glyph`, plus the weight and background methods on `Role`. The resolver `Look::new`, `role`, `filled`, `banded`, `glyph`, `spacing` and `panel_box`. |
 | `metrics.rs` | The 23 frame sizes the key logic reads beside the drawing code (section 4). |
-| `mod.rs` | `Theme` with its `mono`, `ascii` and `tier` fields. The methods `Theme::new`, `Theme::look` and `Theme::colors`. `Colors`, the 13-colour palette with `Colors::all`. `NO_COLOUR`, the palette a Mono screen draws. |
+| `mod.rs` | `Theme` with its `mono`, `ascii`, `tier` and `name` fields. The methods `Theme::new`, `Theme::with_name`, `Theme::draws_mono`, `Theme::look` and `Theme::colors`. `Colors`, the 13-colour palette with `Colors::all`. `NO_COLOUR`, the palette a Mono screen draws. |
 | `ascii.rs` | `ascii_symbol`, the last ASCII pass of a frame, with its fallback table. |
 
 ---

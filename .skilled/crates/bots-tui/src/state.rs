@@ -446,6 +446,8 @@ pub struct State {
     pub mouse: bool,
     /// The theme picked from the theme list, absent while the screen draws the one it opened with.
     pub theme: Option<ThemeName>,
+    /// The theme `--theme` opened the screen in, which the theme list opens on until one is picked.
+    pub launch_theme: ThemeName,
     /// Colour is off whatever the theme, by `NO_COLOR`, `TERM=dumb`, a piped stdout or `--mono`,
     /// so the theme list offers Mono alone.
     pub colour_off: bool,
@@ -504,6 +506,7 @@ impl Default for State {
             drill_origin: None,
             mouse: false,
             theme: None,
+            launch_theme: ThemeName::System,
             colour_off: false,
             themes: None,
             filters: Default::default(),
@@ -1352,9 +1355,10 @@ pub fn on_fetched(
             // A failed read is not a quiet poll, so the next one comes sooner.
             state.quiet = false;
             mark_read_failed(state, surface, error.line.clone());
+            // The surface keeps the raw line for its fields, and the status row says it in words.
             state.last_error = Some(StatusLine {
                 source: Source::Read(surface),
-                text: error.line,
+                text: read_failure_text(&error.line),
             });
         }
     }
@@ -1560,7 +1564,8 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
 /// the operator is reading there. The open detail has nothing to scroll. Without `--mouse` the
 /// wheel is unbound, so a report from a terminal another program left in mouse mode moves nothing.
 fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
-    if !state.mouse || state.too_small() || detail_open(state) {
+    // The theme list is exclusive, so the wheel moves nothing under it.
+    if !state.mouse || state.too_small() || detail_open(state) || state.themes.is_some() {
         return Vec::new();
     }
     let step = if up { Action::MoveUp } else { Action::MoveDown };
@@ -2163,7 +2168,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         Action::OpenThemes => {
             // The cursor opens on the theme the screen draws, so the first frame previews nothing new.
             let choices = theme_choices(state);
-            let shown = state.theme.unwrap_or_default();
+            let shown = state.theme.unwrap_or(state.launch_theme);
             let selected = choices.iter().position(|name| *name == shown).unwrap_or(0);
             state.themes = Some(ThemeList {
                 selected,
@@ -2362,8 +2367,22 @@ fn store_read(state: &mut State, surface: Surface, payload: Payload) {
         Surface::Activity => {
             if let Payload::Activity(rows) = payload {
                 // A run that finished between two reads is news the rows alone would not say.
-                if let Some(finished) = finished_run(&state.activity.rows, &rows, now) {
-                    state.finished = Some(finished);
+                if let Some(fresh) = finished_run(&state.activity.rows, &rows, now) {
+                    state.finished = Some(match state.finished.take() {
+                        // A failure still in its window holds the line against runs that only
+                        // finished well, which join its count. A newer failure replaces it.
+                        Some(held)
+                            if held.state == RunState::Failed
+                                && now < held.until
+                                && fresh.state != RunState::Failed =>
+                        {
+                            Finished {
+                                more: held.more + fresh.more + 1,
+                                ..held
+                            }
+                        }
+                        _ => fresh,
+                    });
                 }
                 state.activity.rows = rows;
             }
@@ -3092,7 +3111,8 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Action::EnterText => {
                 // The key table binds this key only once a bot is chosen, so no bot leaves nothing to type to.
-                if state.chat_view.bot.is_some() {
+                // A held composer takes no typing, since no line typed there could be sent.
+                if state.chat_view.bot.is_some() && chat_held(state).is_none() {
                     state.chat_view.mode = ChatMode::Typing;
                     state.chat_view.history_index = None;
                 }
@@ -4468,14 +4488,69 @@ pub fn chat_width(state: &State) -> usize {
 }
 
 /// Whether the chat composer draws its two rules: a body of eight rows or more with a bot chosen.
+///
+/// The composer draws in every state a chosen bot's read can leave the pane in, loading and failed
+/// included, so a key that types always types into a row the screen shows.
 pub fn chat_composer_framed(state: &State) -> bool {
     state.body_rows() >= COMPOSER_FRAMED_ROWS
         && state.chat_view.bot.is_some()
         && state.chat_view.mode != ChatMode::Picking
-        && !matches!(
-            state.chat.pane_state(),
-            PaneState::Loading | PaneState::Error
-        )
+}
+
+/// The refusals of a chat read that no typed line can fix, so the composer draws held.
+const HELD_REASONS: &[&str] = &["bot-unknown", "identity-unknown"];
+
+/// The reason and the detail of a refusal the runtime printed as one JSON object under `--json`,
+/// read from the line the read failed with.
+pub fn refusal_of(line: &str) -> Option<(String, String)> {
+    let at = line.find('{')?;
+    let value: serde_json::Value = serde_json::from_str(line[at..].trim()).ok()?;
+    let reason = value.get("reason")?.as_str()?.to_string();
+    let detail = value
+        .get("detail")
+        .and_then(serde_json::Value::as_str)
+        .unwrap_or_default()
+        .to_string();
+    Some((reason, detail))
+}
+
+/// What a refusal says to the operator: one sentence, and the next step when the reason has one.
+///
+/// A reason with no sentence of its own reads as the reason and its detail, never as the object
+/// the runtime printed.
+pub fn refusal_words(reason: &str, detail: &str) -> (String, Option<&'static str>) {
+    match reason {
+        "bot-unknown" if !detail.is_empty() => (
+            format!("{detail} is not a bot in this repository."),
+            Some("Press b to choose another bot, or run /bots:create."),
+        ),
+        _ if detail.is_empty() => (reason.to_string(), None),
+        _ => (format!("{reason}: {detail}"), None),
+    }
+}
+
+/// The line the status row draws for a failed read: a refusal as its sentence, any other failure
+/// as the line it came with.
+pub fn read_failure_text(line: &str) -> String {
+    match line.lines().next().and_then(refusal_of) {
+        Some((reason, detail)) => refusal_words(&reason, &detail).0,
+        None => line.to_string(),
+    }
+}
+
+/// The words a held composer shows in place of a draft, while the chosen bot's last read was a
+/// refusal no typed line can fix.
+pub fn chat_held(state: &State) -> Option<String> {
+    let line = state.chat.error.as_deref()?.lines().next()?;
+    let (reason, detail) = refusal_of(line)?;
+    if !HELD_REASONS.contains(&reason.as_str()) {
+        return None;
+    }
+    Some(if detail.is_empty() {
+        reason
+    } else {
+        format!("{reason}: {detail}")
+    })
 }
 
 /// Whether the chat pane draws its caption above the transcript.
@@ -7628,6 +7703,41 @@ mod on_chat_action {
         assert!(state.chat_view.draft.is_empty());
     }
 
+    /// A paste on the open menu types its first line into the filter and drops the rest.
+    #[test]
+    fn tx_10_a_menu_paste_types_its_first_line_only() {
+        let mut state = State {
+            palette: Some(Palette::default()),
+            ..State::default()
+        };
+        let effects = update(&mut state, Msg::Paste("pa\nuse\rx".to_string()));
+        assert!(effects.is_empty());
+        assert_eq!(
+            state
+                .palette
+                .as_ref()
+                .map(|palette| palette.filter.as_str()),
+            Some("pa")
+        );
+    }
+
+    /// A paste on the menu's confirm line types nothing and leaves the menu as it was.
+    #[test]
+    fn tx_10_a_menu_paste_on_the_confirm_line_changes_nothing() {
+        let mut state = State {
+            palette: Some(Palette {
+                filter: "pau".to_string(),
+                confirm: Some((Verb::Pause, BotId("hello".to_string()))),
+                ..Palette::default()
+            }),
+            ..State::default()
+        };
+        let before = state.clone();
+        let effects = update(&mut state, Msg::Paste("yes".to_string()));
+        assert!(effects.is_empty());
+        assert_eq!(state.palette, before.palette);
+    }
+
     /// A message's text wraps to the pane less the two columns of the turn's mark and keeps the
     /// indent each of its own lines came with, so a list item and a code line hang inside the
     /// reply's column.
@@ -7676,15 +7786,17 @@ mod on_chat_action {
             started_at: 0,
         });
 
+        // The read never landed, so the pane is loading, and a loading pane frames its composer
+        // as every other state with a bot does.
         let rows = chat_window_rows(&state);
-        assert_eq!(rows, 15);
+        assert_eq!(rows, 13);
         let window = chat_window(&state, chat_width(&state), rows);
-        assert_eq!(window[0], ChatLine::Earlier(1));
+        assert_eq!(window[0], ChatLine::Earlier(2));
         assert_eq!(window[1], ChatLine::Blank);
         assert!(
             matches!(
                 &window[2],
-                ChatLine::Text(TextLine { index: 1, line, first: true, .. }) if line == "m1"
+                ChatLine::Text(TextLine { index: 2, line, first: true, .. }) if line == "m2"
             ),
             "{:?}",
             window[2]

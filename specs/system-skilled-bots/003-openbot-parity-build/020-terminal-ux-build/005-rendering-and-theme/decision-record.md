@@ -60,7 +60,7 @@ D4 names Vibe `deepseek-flash` workers, at most 4. The task file replaces that w
 <!-- ANCHOR:adr-001-decision -->
 ### Decision
 
-**We chose**: two cli-pi workers (DeepSeek V4.1 Flash, max) wrote `src/text/markdown.rs` and `src/text/highlight.rs` in parallel, and three more wrote the README, `terminal-screen.md` and `USER-GUIDE.md`. The orchestrator wrote row 0, each row's integration in the shared files and its tests, ran every red run and gate, and fixed one worker defect by hand: the markdown wrap hung a list item's continuation lines after wrapping at the full width, so they drew past the pane, and the worker's own test had pinned the overflow.
+**We chose**: two cli-pi workers (DeepSeek V4.1 Flash, max) wrote `src/text/markdown.rs` and `src/text/highlight.rs` in parallel, and three more wrote the README, `terminal-screen.md` and `USER-GUIDE.md`. The orchestrator wrote row 0, each row's integration in the shared files and its tests, ran every red run and gate, and fixed one worker defect by hand: the markdown wrap hung a list item's continuation lines after wrapping at the full width, so they drew past the pane, and the worker's own test had pinned the overflow. That fix was not complete: an item whose first word filled its row still carried one cell too many onto the hung row, so the pane clipped a character. The Z2 review found it (P1-1) and the fix round made the width check a loop that reads the row again after each carry.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
@@ -713,3 +713,92 @@ PD-1 and T000 open this child when `004-navigation-and-help/acceptance-criteria.
 **How to roll back**: hold this child's merge until 020.004 closes whole.
 <!-- /ANCHOR:adr-008-impl -->
 <!-- /ANCHOR:adr-008 -->
+
+---
+
+<!-- ANCHOR:adr-009 -->
+## ADR-009: The composer stays inside its pane, and a short body's exclusive panels may cover it
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator in the fix round, under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-009-context -->
+### Context
+
+The fix round's plan row 6 asks for one test that draws the Chat composer with every neighbour it has today, at 80x24, 92x12, 46x36 and 141x40. Written, it found two things the row did not name. First, a docked panel that leaves the pane fewer rows than the framed composer needs made `pane_frame::paint` draw the composer's rules and prompt above the pane, over the top bar: the command menu at 80x24 did it on a loaded conversation before this round, and once plan row 1 drew the composer while loading, the golden frame "help: the keys on chat" at 80x24 recorded it too. Second, on a body under the composer's framed height, 92x12, the fields panel, the command menu and help take every row of the body, so the composer at rest is covered. The theme list leaves the composer its row.
+
+### Constraints
+
+- A row that draws over the top bar is a defect on any reading of the design.
+- Changing how the three exclusive panels dock is layout work of other units, and the operator approved their docking.
+<!-- /ANCHOR:adr-009-context -->
+
+---
+
+<!-- ANCHOR:adr-009-decision -->
+### Decision
+
+**We chose**: to fix the first in this round and pin the second. `paint` now draws the composer's rows alone, without its rules, when the pane cannot hold the rules, and never more rows than the pane holds, keeping the caret's row. The surroundings test asserts that nothing of the composer lands on the top bar or the rule under it at any size, that every neighbour keeps its order and the cursor stands on the prompt while typing, and that a docked panel stands under the composer wherever the composer still shows. Where an exclusive panel fills a short body the test reads only the top bar, and it requires the theme list never to hide the composer. Whether the fields panel, the menu and help should leave the composer a row on a short body is question #32.
+<!-- /ANCHOR:adr-009-decision -->
+
+---
+
+<!-- ANCHOR:adr-009-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Fix the overdraw, pin the short-body cover (chosen)** | removes a visible defect, keeps approved docking | the composer is still covered by three panels at 92x12 | 8/10 |
+| Make every panel leave the composer a row | the composer always shows | changes the approved docking of three panels without a ruling | 5/10 |
+| Pin both as they are | no product change beyond the rows | ships a frame that draws over the top bar | 2/10 |
+
+**Why this one**: it fixes what is wrong on any reading and leaves the reading that needs a ruling to the operator.
+<!-- /ANCHOR:adr-009-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-009-consequences -->
+### Consequences
+
+**What improves**: no panel can push the composer onto the top bar. The golden frame "help: the keys on chat" at 80x24 draws its top bar again.
+
+**What it costs**: at rest on a 7-row body the fields panel, the menu and help still cover the composer. The held composer still shows `Enter type` in the footer, although `Enter` does nothing there.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| An operator on a phone opens help and loses sight of the input | L | the panels are exclusive and close on `Esc`; question #32 |
+<!-- /ANCHOR:adr-009-consequences -->
+
+---
+
+<!-- ANCHOR:adr-009-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the surroundings test found the overdraw |
+| 2 | **Beyond Local Maxima?** | PASS | the options were weighed |
+| 3 | **Sufficient?** | PASS | the test goes red with the paint change removed |
+| 4 | **Fits Goal?** | PASS | the composer is drawn where Q125 puts it |
+| 5 | **Open Horizons?** | PASS | question #32 keeps the docking open |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-009-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-009-impl -->
+### Implementation
+
+**What changes**: `paint` in `src/components/pane_frame.rs`, the surroundings test in `tests/gallery.rs` and three frames of `tests/golden/panels.txt`.
+
+**How to roll back**: drop the two lines that bound the composer's rows by the pane in `paint` and rewrite the golden.
+<!-- /ANCHOR:adr-009-impl -->
+<!-- /ANCHOR:adr-009 -->
