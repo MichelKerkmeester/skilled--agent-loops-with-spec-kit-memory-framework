@@ -1143,6 +1143,42 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Alt('1')),
+        when: &[When::Typing],
+        action: Action::SelectTab(Tab::Activity),
+        label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat, keeping the message",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Alt('2')),
+        when: &[When::Typing],
+        action: Action::SelectTab(Tab::Inbox),
+        label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat, keeping the message",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Alt('3')),
+        when: &[When::Typing],
+        action: Action::SelectTab(Tab::Routines),
+        label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat, keeping the message",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Alt('4')),
+        when: &[When::Typing],
+        action: Action::SelectTab(Tab::Chat),
+        label: "Alt+1..4 tabs",
+        description: "Go straight to Activity, Inbox, Routines or Chat, keeping the message",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Char('?')),
         when: &[When::Typing, When::EmptyDraft],
         action: Action::OpenHelp,
@@ -1449,7 +1485,7 @@ pub enum SelectKey {
     Fn,
     /// iTerm2: hold Option while dragging.
     Option,
-    /// xterm and most other terminals: hold Shift while dragging.
+    /// VS Code, Cursor and most other terminals: hold Shift while dragging.
     #[default]
     Shift,
 }
@@ -2877,8 +2913,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_forty_rows() {
-        assert_eq!(CHAT_ROWS.len(), 40);
+    fn chat_rows_hold_forty_four_rows() {
+        assert_eq!(CHAT_ROWS.len(), 44);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2891,7 +2927,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            34
+            38
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

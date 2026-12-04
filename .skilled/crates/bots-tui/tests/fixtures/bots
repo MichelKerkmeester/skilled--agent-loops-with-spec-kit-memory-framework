@@ -340,6 +340,12 @@ if [ "$VERB" = "chat" ]; then
       sed "1,/conversationId/s/\"conversationId\": \"hello\"/\"conversationId\": \"$CHAT_CONV\"/" "$PAYLOADS/chat-transcript.json"
       exit 0
     fi
+    # archive, the first bot of the status payload and so the one the screen chooses at start-up,
+    # reads the canned conversation under its own id. Any other bot still reads hello's.
+    if [ "$CHAT_BOT" = "archive" ]; then
+      sed "1,/conversationId/s/\"conversationId\": \"hello\"/\"conversationId\": \"$CHAT_BOT\"/" "$PAYLOADS/chat-transcript.json"
+      exit 0
+    fi
     if [ -n "$CHAT_STATE" ] && [ -s "$CHAT_STATE" ]; then
       CHAT_LINES="$(wc -l < "$PAYLOADS/chat-transcript.json")"
       head -n $((CHAT_LINES - 2)) "$PAYLOADS/chat-transcript.json"

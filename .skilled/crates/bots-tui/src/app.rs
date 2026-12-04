@@ -72,7 +72,6 @@ impl<'t, B: Backend> App<'t, B> {
         let (tx, rx) = mpsc::channel::<Msg>();
         // The checkout names this screen's own identity, so it is read before the program moves on.
         let state = State {
-            checkout: Some(program.repo.to_string_lossy().into_owned()),
             // Every clock the screen draws reads the machine's own zone, because a routine's next
             // fire is a time the operator has to act on.
             local_offset: crate::local_offset,
@@ -80,7 +79,9 @@ impl<'t, B: Backend> App<'t, B> {
             select: opts.select,
             colour_off: opts.mono,
             launch_theme: opts.theme,
-            ..State::default()
+            // The screen opens on Chat with the composer focused, and the checkout names its own
+            // identity, so it is read before the program moves on.
+            ..crate::state::start_state(Some(program.repo.to_string_lossy().into_owned()))
         };
         // The loop thread never starts a process, so every read and write goes to the read worker
         // and every chat send to the chat worker.
@@ -1253,6 +1254,9 @@ mod tests {
         let program = test_program(&dir.join("argv.log"), "ok");
         let mut terminal = test_terminal();
         let mut app = App::new(&mut terminal, program, Options::default());
+        // These cases read a list tab, so the screen is moved off the Chat tab it opens on.
+        app.state.active_tab = Tab::Activity;
+        app.state.start_on_chat = false;
         assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
         assert_eq!(
             app.handle(Msg::Tick {
@@ -1280,6 +1284,9 @@ mod tests {
         let program = test_program(&dir.join("argv.log"), "ok");
         let mut terminal = test_terminal();
         let mut app = App::new(&mut terminal, program, Options::default());
+        // These cases read a list tab, so the screen is moved off the Chat tab it opens on.
+        app.state.active_tab = Tab::Activity;
+        app.state.start_on_chat = false;
         assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
         let t0 = Instant::now();
         assert_eq!(app.feed(Msg::Key(Key::Char(']')), t0), None);
@@ -1294,6 +1301,9 @@ mod tests {
         let program = test_program(&dir.join("argv.log"), "ok");
         let mut terminal = test_terminal();
         let mut app = App::new(&mut terminal, program, Options::default());
+        // These cases read a list tab, so the screen is moved off the Chat tab it opens on.
+        app.state.active_tab = Tab::Activity;
+        app.state.start_on_chat = false;
         assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
         assert_eq!(app.state.active_tab, Tab::Activity);
         let t0 = Instant::now();
@@ -1337,6 +1347,9 @@ mod tests {
         let program = test_program(&log, "ok");
         let mut terminal = test_terminal();
         let mut app = App::new(&mut terminal, program, Options::default());
+        // These cases read a list tab, so the screen is moved off the Chat tab it opens on.
+        app.state.active_tab = Tab::Activity;
+        app.state.start_on_chat = false;
         assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
         assert_eq!(
             app.handle(Msg::Tick {

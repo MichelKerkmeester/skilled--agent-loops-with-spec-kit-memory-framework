@@ -1020,7 +1020,7 @@ Q122 turns capture on by default with `--no-mouse` to turn it off and asks wheth
 <!-- ANCHOR:adr-012-decision -->
 ### Decision
 
-**We chose**: `--mouse` is accepted and changes nothing, in the binary and in `bots ui`, so no script breaks and no message is needed. `TERM=dumb`, a piped stdout and a stdin that is not a terminal turn capture off. Help names `Fn-drag` for `TERM_PROGRAM=Apple_Terminal`, `Option-drag` for `iTerm.app` and `Shift-drag` elsewhere. These three were not checked against the terminals' docs, because the round has no network: they follow the task's list and xterm's own Shift bypass. Question #33 asks the operator to confirm them.
+**We chose**: `--mouse` is accepted and changes nothing, in the binary and in `bots ui`, so no script breaks and no message is needed. `TERM=dumb`, a piped stdout and a stdin that is not a terminal turn capture off. Help names `Fn-drag` for `TERM_PROGRAM=Apple_Terminal`, `Option-drag` for `iTerm.app` and `Shift-drag` elsewhere. The three match Claude Code's fullscreen guide (https://code.claude.com/docs/en/fullscreen, read 2026-12-04 and cited in Q128): `Fn` for Terminal.app, `Option` for iTerm2, `Shift` for VS Code, Cursor and most other terminals. Question #33 is closed by Q128.
 <!-- /ANCHOR:adr-012-decision -->
 
 ---
@@ -1255,7 +1255,7 @@ Row 3 asks for clicks on command menu entries (through their confirm line), them
 
 | Field | Value |
 |-------|-------|
-| **Status** | Proposed |
+| **Status** | Superseded by ADR-016 |
 | **Date** | 2026-12-04 |
 | **Deciders** | The unit build agent of the reopened round, under Q122, Q125 and Q126, unable to reach the operator; revisable by the operator |
 
@@ -1332,3 +1332,91 @@ Row 6 (start on Chat) was built and its unit test passes, but thirteen pseudo-te
 **How to roll back**: not applicable.
 <!-- /ANCHOR:adr-015-impl -->
 <!-- /ANCHOR:adr-015 -->
+
+<!-- ANCHOR:adr-016 -->
+## ADR-016: The screen starts on Chat with every typed key as text, on the bot last chatted with
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q123 and Q128, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-016-context -->
+### Context
+
+Row 6 was held as a patch (ADR-015) because thirteen pseudo-terminal flows expected Activity at start, bare `1` to `4` on an empty draft switched tabs, and no payload named the bot last chatted with. Q128 ruled every typed character text, tabs by `Alt+1` to `Alt+4`, a tab click or `Esc` then the digit, and a runtime record of the last bot per repository.
+
+### Constraints
+
+- No new state mode or shared path (D4).
+- Key behaviour stays the one truth for clicks.
+<!-- /ANCHOR:adr-016-context -->
+
+---
+
+<!-- ANCHOR:adr-016-decision -->
+### Decision
+
+**We chose**: drop the patch's empty-draft digit rows and keep its `Alt+1` to `Alt+4` rows in `chat` typing; read `Esc` then the digit as the bytes a terminal sends for `Alt` plus the digit, which crossterm parses as one key, so no separate two-key sequence is bound; the runtime writes `last-chat.json` in the identity's owner-only folder when a chat send is queued, naming the conversation's bot (the one the screen opens), and `bots status --json` carries it as `checkout.lastBot` only while the checkout defines it; the crate picks that bot, else the only one, else the first in the picker's order. The pty flows that read the lists wait for the start composer and press `Alt+1`; the three chat flows open the picker with `Esc` then `b` in two separate writes. The fixture shim prints the canned conversation under `archive`'s id, the bot the fixture's start picks. This closes ADR-015 and questions #33 and #34.
+<!-- /ANCHOR:adr-016-decision -->
+
+---
+
+<!-- ANCHOR:adr-016-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Alt digits, digits as text, runtime record (chosen)** | a message may start with any digit; the start lands on the operator's bot | one more state file | 9/10 |
+| Digits switch tabs on an empty draft (the patch) | one key fewer | a message cannot start with `1` to `4`; Q128 refused it | 2/10 |
+| Record the addressed bot instead of the conversation's | follows `@bot` routing | the screen would open a conversation other than the one the operator was in | 5/10 |
+
+**Why this one**: it is Q128 as ruled, and the record names the conversation the screen reopens.
+<!-- /ANCHOR:adr-016-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-016-consequences -->
+### Consequences
+
+**What improves**: typing and Enter talk to a bot at once, and a digit is never swallowed.
+
+**What it costs**: a two-key `Esc`, pause, digit is not a tab switch; only the terminal's own Alt encoding is.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A terminal without Option as Meta sends no Alt digit | M | a tab click and `[` `]` `Tab` from the main screen still switch |
+| The record write fails | L | the send succeeds and stderr says the record was not written |
+<!-- /ANCHOR:adr-016-consequences -->
+
+---
+
+<!-- ANCHOR:adr-016-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Q123 and Q128 name the start |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_the_screen_starts_on_chat_with_the_composer_focused`, the status and chat vitests and the 18 pty flows |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-016-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-016-impl -->
+### Implementation
+
+**What changes**: `src/state.rs`, `src/keys.rs`, `src/model.rs`, `src/app.rs`, the runtime's `conversation.ts`, `status.ts` and `bots.cjs`, tests, the key map, the guide and the crate README.
+
+**How to roll back**: revert the two row 6 commits; the screen then opens on Activity again.
+<!-- /ANCHOR:adr-016-impl -->
+<!-- /ANCHOR:adr-016 -->

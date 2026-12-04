@@ -471,6 +471,9 @@ pub struct State {
     pub checkout: Option<String>,
     /// The key the terminal takes to select text while the mouse is captured.
     pub select: crate::keys::SelectKey,
+    /// The screen has just opened on the Chat tab, so the first status read chooses a bot and
+    /// focuses the composer.
+    pub start_on_chat: bool,
     /// The identity of the status bot row whose path is the checkout, once a status read names one.
     pub own_identity: Option<String>,
     /// The needs-you items the last status read lists under another identity.
@@ -520,6 +523,7 @@ impl Default for State {
             answered: Default::default(),
             checkout: Default::default(),
             select: Default::default(),
+            start_on_chat: Default::default(),
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
@@ -2689,7 +2693,21 @@ pub fn picker_highlighted_row(state: &State) -> Option<PickerRow> {
     }
 }
 
+/// The state the screen opens in: the Chat tab, waiting for the first status read to choose a bot
+/// and focus the composer.
+pub fn start_state(checkout: Option<String>) -> State {
+    State {
+        checkout,
+        active_tab: Tab::Chat,
+        start_on_chat: true,
+        ..State::default()
+    }
+}
+
 /// Picks the pane's first bot when none is chosen: one listed bot is chosen, more open the picker.
+///
+/// At start-up a bot is chosen whatever the count, the last one chatted with first, and the
+/// composer takes the keys, so typing and Enter talk to a bot at once.
 fn chat_first_choice(state: &mut State) -> bool {
     if state.active_tab != Tab::Chat
         || state.chat_view.bot.is_some()
@@ -2698,6 +2716,14 @@ fn chat_first_choice(state: &mut State) -> bool {
         return false;
     }
     let bots = chat_bots(state);
+    if state.start_on_chat && !bots.is_empty() {
+        state.start_on_chat = false;
+        state.chat_view.bot = start_bot(state, &bots);
+        if chat_held(state).is_none() {
+            state.chat_view.mode = ChatMode::Typing;
+        }
+        return true;
+    }
     match bots.len() {
         0 => false,
         1 => {
@@ -2709,6 +2735,22 @@ fn chat_first_choice(state: &mut State) -> bool {
             state.chat_view.picker_selected = bots.first().cloned();
             false
         }
+    }
+}
+
+/// The bot the screen opens a chat with: the one last chatted with while the checkout still
+/// defines it, else the only bot, else the first in the picker's order.
+fn start_bot(state: &State, bots: &[BotId]) -> Option<BotId> {
+    let last = state
+        .status
+        .rows
+        .checkout
+        .as_ref()
+        .and_then(|scope| scope.last_bot.as_ref())
+        .map(|bot| BotId(bot.clone()));
+    match last {
+        Some(bot) if bots.contains(&bot) => Some(bot),
+        _ => bots.first().cloned(),
     }
 }
 

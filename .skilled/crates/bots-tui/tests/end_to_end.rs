@@ -46,6 +46,9 @@ fn scripted_loop_draws_frame_one() {
             Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
         {
             let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+            // The design's frame is the Activity tab, so the case moves off the Chat start.
+            app.state.active_tab = bots_tui::state::Tab::Activity;
+            app.state.start_on_chat = false;
             app.state.local_offset = utc;
             assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
             assert_eq!(
@@ -86,6 +89,9 @@ fn scripted_answer_draws_frame_27() {
             Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
         {
             let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+            // The design's frame is the Activity tab, so the case moves off the Chat start.
+            app.state.active_tab = bots_tui::state::Tab::Activity;
+            app.state.start_on_chat = false;
             app.state.local_offset = utc;
             assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
             assert_eq!(
@@ -476,6 +482,9 @@ fn pf_06_one_child_per_refresh() {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     {
         let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        // The design's frame is the Activity tab, so the case moves off the Chat start.
+        app.state.active_tab = bots_tui::state::Tab::Activity;
+        app.state.start_on_chat = false;
         assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
         assert_eq!(
             app.handle(Msg::Tick {

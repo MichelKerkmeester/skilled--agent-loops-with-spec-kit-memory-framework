@@ -4149,3 +4149,79 @@ fn tx_26_a_click_on_a_picker_row_picks_that_bot() {
         assert_ne!(state.chat_view.mode, ChatMode::Picking, "{cols}");
     }
 }
+
+/// The screen opens on the Chat tab with the composer focused: the first status read chooses the
+/// bot last chatted with while it is still defined, else the only bot, else the first, and starts a
+/// message to it, so typing and Enter talk to it at once. Every character typed is text, a digit
+/// included; `Alt+1` to `Alt+4` switch tabs (a terminal sends `Esc` then the digit as that key).
+#[test]
+fn tx_26_the_screen_starts_on_chat_with_the_composer_focused() {
+    let cases: [(Vec<&str>, Option<&str>, &str); 4] = [
+        (vec!["solo"], None, "solo"),
+        (vec!["beta", "alpha"], None, "alpha"),
+        (vec!["beta", "alpha"], Some("beta"), "beta"),
+        (vec!["beta", "alpha"], Some("gone"), "alpha"),
+    ];
+    for (names, last, first) in cases {
+        let mut state = bots_tui::state::start_state(Some("/r/mine".to_string()));
+        state.size = Size { cols: 80, rows: 24 };
+        assert_eq!(state.active_tab, Tab::Chat);
+        let last_json = last.map_or("null".to_string(), |bot| format!("{bot:?}"));
+        let payload = StatusPayload {
+            rows: names
+                .iter()
+                .map(|bot| StatusRow {
+                    kind: "bot".to_string(),
+                    bot_id: (*bot).to_string(),
+                    ..StatusRow::default()
+                })
+                .collect(),
+            checkout: serde_json::from_str(&format!(
+                r#"{{"identity": null, "bots": {names:?}, "lastBot": {last_json}}}"#
+            ))
+            .expect("the scope parses"),
+            ..StatusPayload::default()
+        };
+        state.status.generation = 1;
+        let effects = update(
+            &mut state,
+            Msg::Fetched {
+                surface: Surface::Status,
+                generation: 1,
+                outcome: Ok(Read {
+                    payload: Payload::Status(payload),
+                    warning: None,
+                }),
+            },
+        );
+        assert_eq!(
+            state.chat_view.bot,
+            Some(BotId(first.to_string())),
+            "{names:?} {last:?}"
+        );
+        assert_eq!(state.chat_view.mode, ChatMode::Typing, "{names:?}");
+        assert!(
+            effects.iter().any(|effect| matches!(
+                effect,
+                Effect::Fetch {
+                    surface: Surface::Chat,
+                    ..
+                }
+            )),
+            "{names:?}: no transcript read"
+        );
+        press(&mut state, Key::Char('2'));
+        assert_eq!(state.active_tab, Tab::Chat, "{names:?}: 2 switched tabs");
+        assert_eq!(state.chat_view.draft, "2", "{names:?}: 2 was not typed");
+        press(&mut state, Key::Alt('1'));
+        assert_eq!(state.active_tab, Tab::Activity, "{names:?}: Alt+1 typed");
+        assert_eq!(state.chat_view.draft, "2", "{names:?}");
+        press(&mut state, Key::Alt('4'));
+        assert_eq!(state.active_tab, Tab::Chat);
+        assert_eq!(
+            state.chat_view.mode,
+            ChatMode::Typing,
+            "the composer lost its focus"
+        );
+    }
+}

@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.25.0
+version: 1.2.26.0
 ---
 
 # Skilled Bots User Guide
@@ -1083,7 +1083,9 @@ Once the build has written the binary, `bots ui` finds it, checks that it speaks
 
 ### 6.2 What you see
 
-The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one:
+The screen opens on the Chat tab with the message line ready, so you can type and press `Enter` at once. It talks to the bot you last chatted with in this repository, else the only bot, else the first one. Every key you type there is text, a digit included, so a message may start with `1` to `4`.
+
+The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you type a message. A terminal sends `Alt+1` as `Esc` then the digit, so `Esc` followed by `1` does the same:
 
 - `1 Activity` groups the rows under one heading per group, with the state marker, the bot id, the state word and a time column.
 - `2 Inbox` lists the items waiting on your answer, one row each with the bot, the state, the age and the question.
@@ -1365,7 +1367,7 @@ The screen takes the mouse by default. `--no-mouse` leaves it to the terminal:
 bots ui --no-mouse
 ```
 
-`--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never take the mouse. While the screen holds it: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key or a list row the same as the arrow keys, while a click on the caption line, a heading, a blank row or the detail column selects nothing. A click keeps the window a list draws, so a second click on the same row selects it again. To select text while the screen holds the mouse, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in xterm and most other terminals. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag select text`, `Option-drag select text` or `Shift-drag select text`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the mouse is captured, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+`--mouse` is still accepted and changes nothing. `TERM=dumb`, a piped stdout and an input that is not a terminal never take the mouse. While the screen holds it: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key or a list row the same as the arrow keys, while a click on the caption line, a heading, a blank row or the detail column selects nothing. A click keeps the window a list draws, so a second click on the same row selects it again. To select text while the screen holds the mouse, hold the key your terminal takes for it while you drag: `Fn` in macOS Terminal, `Option` in iTerm2 and `Shift` in VS Code, Cursor and most other terminals, as Claude Code's own fullscreen guide lists them. Help names the one for the terminal `TERM_PROGRAM` reports as `Fn-drag select text`, `Option-drag select text` or `Shift-drag select text`. Under `--no-mouse` the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the mouse is captured, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
 

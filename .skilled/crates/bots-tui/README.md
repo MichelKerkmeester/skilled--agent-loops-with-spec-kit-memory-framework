@@ -140,6 +140,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Where | Key | Action |
 |---|---|---|
 | Main screen and inbox | `Alt+1` to `Alt+4` | Pick the Activity, Inbox, Routines or Chat tab |
+| Chat typing | `Alt+1` to `Alt+4` | Pick a tab and keep the draft. A plain digit is text |
 | Main screen and inbox | `[` and `]` | Cycle tabs, the fallback where Alt does not reach the terminal, such as macOS Terminal |
 | Main screen and inbox | `Ctrl+P` or `/` | Open the command menu |
 | Main screen and inbox | `?` | Open the key help panel |
@@ -221,6 +222,8 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 ---
 
 ## 8. THE CHAT TAB
+
+The screen opens on this tab with the composer focused. The first status read picks the bot: the one the payload's `checkout.lastBot` names while the checkout still defines it, else the only bot, else the first in the picker's order.
 
 | Call | Argv | When | Deadline |
 |---|---|---|---|

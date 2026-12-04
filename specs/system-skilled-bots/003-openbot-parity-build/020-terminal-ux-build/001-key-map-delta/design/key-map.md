@@ -80,6 +80,8 @@ One line per changed or new key. `Today` is the key that does the job now, or `N
 | `Alt+1..4`, `[` or `]`, with no way back | `Esc` | `main`, `inbox`, a drill pending | Return to the tab and row the drill left. The tab bar shows the origin as a short crumb until then. With no drill pending `Esc` still does nothing (PD-6). Label `Esc back`, line 1 | TX-24 |
 | None, the screen reads no mouse event | Wheel | on by default, off under `--no-mouse` (Q122) | Scroll the list, the transcript or the panel under the pointer one step. No footer label. Help lists `wheel scroll` while the mouse is captured | TX-26 |
 | None | Click | on by default, off under `--no-mouse` (Q122) | Select the tab or the row under the pointer, keeping the drawn window. Help lists `click select` and the terminal's selection key (`Fn`, `Option` or `Shift`-drag) while the mouse is captured | TX-26 |
+| The screen opened on Activity | None, start-up | every start | Open on the Chat tab with the composer focused on the bot last chatted with in this repository, else the only bot, else the first, so typing and `Enter` talk to it at once. With no bot the welcome block names `/bots:create` (Q123, Q128) | TX-26 |
+| None, `Alt+1..4` bound in `main` and `inbox` only | `Alt+1..4` | `chat` typing | Pick the Activity, Inbox, Routines or Chat tab and keep the draft. A terminal sends the key as `Esc` then the digit. A plain digit stays text, so a message may start with `1` to `4` (Q128). Label `Alt+1..4 tabs`, help only | TX-26 |
 | `Backspace`, one character | `Backspace` | `chat` typing, the caret just after a paste chip | Remove the whole chip. Label `Bksp delete`, as today | TX-27 |
 | None, `@` is text | `@` | `chat` typing, at a word start | Insert `@` and open a file list that narrows as the operator types. Label `@ file`, help only | TX-28 |
 | None | Printable keys, `Backspace` | the file list | Edit the text after `@` in the draft and narrow the list. A space, or a `Backspace` that removes the `@`, closes the list. No new label | TX-28 |
@@ -136,7 +138,7 @@ Each new key, and each key that gains a case, against the 84 rows of `specs/syst
 | Key | Context | Approved rows with that key in that context | Result |
 |-----|---------|---------------------------------------------|--------|
 | `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y` | `chat` typing, `overlay` typing | None. The control rows of `chat` typing are `Ctrl+U`, `Ctrl+J`, `Ctrl+C`, `Ctrl+D`, `Ctrl+L` and `Ctrl+Z`, and those of `overlay` typing are `Ctrl+C`, `Ctrl+D`, `Ctrl+L` and `Ctrl+Z` | No clash |
-| `Alt+B`, `Alt+F`, `Alt+D` | `chat` typing, `overlay` typing | None. The `Alt` rows are `Alt+1` to `Alt+4`, in `main` and `inbox` only | No clash |
+| `Alt+B`, `Alt+F`, `Alt+D` | `chat` typing, `overlay` typing | None. The `Alt` rows are `Alt+1` to `Alt+4`, in `main`, `inbox` and `chat` typing | No clash |
 | `d` | `list`, and `main` on the Chat tab | None. `Ctrl+D` is another key | No clash |
 | `d`, `Esc` | `detail` | None, the context is new | No clash |
 | `Ctrl+R` | `chat` typing | None | No clash, a reversal of AM:252 |
