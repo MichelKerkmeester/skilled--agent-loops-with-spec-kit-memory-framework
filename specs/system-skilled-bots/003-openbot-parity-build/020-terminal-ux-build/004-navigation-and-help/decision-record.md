@@ -1679,3 +1679,101 @@ Row 4 makes approve, deny and answer on a needs-you ask click targets that take 
 **How to roll back**: revert the row 4 commit.
 <!-- /ANCHOR:adr-019-impl -->
 <!-- /ANCHOR:adr-019 -->
+
+
+<!-- ANCHOR:adr-020 -->
+## ADR-020: Claude Code's in-app selection set, read from the drawn frame
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2B, under Q129, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-020-context -->
+### Context
+
+Q129 adds the selection set Claude Code's fullscreen docs describe: drag, double-click and triple-click selection, copy on release with a toast, `Ctrl+Shift+C`, a `Jump to bottom` button and Cmd-click on links. The docs leave several details open, and the crate takes no new dependency.
+
+### Constraints
+
+- No new crate dependency: the clipboard goes through a child process or OSC 52.
+- `cli.rs` stays the one module that starts a process, and the loop thread starts none.
+- No test touches the real clipboard or opens a browser.
+<!-- /ANCHOR:adr-020-context -->
+
+---
+
+<!-- ANCHOR:adr-020-decision -->
+### Decision
+
+**We chose** these readings where the docs say nothing:
+
+1. **What a selection is.** A run of screen cells in reading order, as a terminal's own selection is, held inside the body rectangle where the press began, so the tab bar, the status row and the footer never join it. Its text is read from the frame the screen draws, each row's trailing blanks dropped, so it copies what the operator sees. A wheel step, a resize or a tab change clears it, since the cells it holds no longer show the same text.
+2. **Words.** A double-click takes the run of cells that are not blank, a bracket, a quote or a frame line, so a file path and a URL come whole, and drops the punctuation that ends a sentence. Two presses on one cell within 500 ms count as a double-click and a third as a triple-click, counted in the app loop so the reducer stays clock-free.
+3. **Copy paths.** Over SSH (`SSH_CONNECTION` set) only OSC 52, since a local tool would copy on the remote host. Otherwise `pbcopy` on macOS, and on Linux `wl-copy` under Wayland, then `xclip`, then `xsel`, the first that works. Inside tmux the tmux paste buffer as well. The toast names every path that took the copy, or `Copy failed:` and each reason, for three seconds on the status row.
+4. **`Ctrl+Shift+C`.** Taken only when the terminal reports Shift with Ctrl, since a capital C alone is what some terminals send for a plain `Ctrl+C`. With nothing selected it does nothing, so it never falls through to the exit key.
+5. **Jump to bottom.** The newer-messages marker above the input becomes the button and stands whenever the window is scrolled, also when only the newest message's own lines are hidden. `End` jumps with the composer at rest, and while typing `End` first ends the line and jumps from the draft's end.
+6. **Links.** Ctrl or Super on a left press opens the link on every platform, because a terminal reports Cmd as Super where it reports it at all; help names Cmd-click on macOS and Ctrl-click elsewhere, as the docs do. Only `http` and `https` open, the link passed as one argument, never through a shell. A failed open leaves a toast.
+7. **Help.** The native-selection label of round 2A reads `<key>-drag native select`, so it reads apart from the in-app drag, and its description names `--no-mouse`.
+<!-- /ANCHOR:adr-020-decision -->
+
+---
+
+<!-- ANCHOR:adr-020-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Cells of the drawn frame (chosen)** | copies what is seen, one rule for every panel | wrapped rows copy as separate lines | 8/10 |
+| Selection over the transcript's model text | unwrapped text | a second hit-test per panel, the detail panels not covered | 6/10 |
+| A clipboard crate | fewer process calls | a new dependency, which the round forbids | 2/10 |
+
+**Why this one**: it covers every panel with one rule and needs no dependency.
+<!-- /ANCHOR:adr-020-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-020-consequences -->
+### Consequences
+
+**What improves**: text in the screen can be selected, copied and opened without leaving capture, as in Claude Code.
+
+**What it costs**: a copy re-renders the frame once, and a wrapped reply copies with its row breaks.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A terminal sends no drag reports | M | the native-selection key and `--no-mouse` stay in help and the guides |
+| Ctrl-click on macOS is taken by the terminal | L | Super is taken too, and the docs' Cmd-click is what help names there |
+<!-- /ANCHOR:adr-020-consequences -->
+
+---
+
+<!-- ANCHOR:adr-020-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Q129 names the set |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | the `tx_26_` tests of AC-023 to AC-027 |
+| 4 | **Fits Goal?** | PASS | it follows the reference the operator chose |
+| 5 | **Open Horizons?** | PASS | the operator can reverse any reading |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-020-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-020-impl -->
+### Implementation
+
+**What changes**: `src/selection.rs`, `src/clipboard.rs`, `src/components/selection_mark.rs`, `src/state.rs`, `src/app.rs`, `src/event.rs`, `src/keys.rs`, `src/cli.rs`, the sheet, tests and the guides.
+
+**How to roll back**: revert the five round 2B row commits.
+<!-- /ANCHOR:adr-020-impl -->
+<!-- /ANCHOR:adr-020 -->

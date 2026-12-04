@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-navigation-and-help |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Completed** | 2026-12-04, Q118 round |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -57,10 +57,13 @@ Fix round 1 changed what the review found: the wheel and the click do nothing wi
 
 Round 2A (Q123, Q125, Q128) built the held rows. The screen opens on Chat with the composer focused on the bot last chatted with, which the runtime now records per repository and names as `checkout.lastBot` (`3970fb9b50b`, `66e0484765f`, ADR-016). An empty transcript centres a welcome block with a form per empty state and clickable key lines, and the focused composer reads `Message <bot>` (`12d0c438f4d`, ADR-017). Chat failures stand on a notice row above the composer with a clickable key, and a composer click focuses it and places the caret (`f038714b5d4`, ADR-018). An ask's choices take a click through `Enter`'s path (`b3856506fb5`, ADR-019). The surroundings test holds the welcome block and the notice row (`ccd2225ef38`). The unit stays In Progress for round 2B, text selection.
 
+Round 2B (Q129) added Claude Code's in-app selection set, as its fullscreen docs describe it, and closed the unit. Under capture a drag in the body selects text in reading order, a double-click a word, file path or URL and a triple-click the drawn line, read from the frame the screen draws and marked in the new sheet role `selection` (`a7a5c015744`). The release copies through `pbcopy`, `wl-copy`, `xclip` or `xsel`, the tmux buffer inside tmux and OSC 52 over SSH, with a toast naming the path or the failure, and `Ctrl+Shift+C` copies again (`c39649ff90d`). A scrolled transcript offers `Jump to bottom` above the input, and a click or `End` jumps (`376fcc8c1c6`). Cmd-click or Ctrl-click opens an `http` or `https` link through `open` or `xdg-open` (`478949ae68a`), and help and the guides name the set, the native-selection keys and `--no-mouse` (`916b87ea1cc`). ADR-020 records the readings. The same round fixed the four P2 items of 020.005's narrow close check (`68e68898a65`).
+
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
+| `.skilled/crates/bots-tui/src/selection.rs`, `src/clipboard.rs`, `src/components/selection_mark.rs` | Create | The in-app selection and its text, the copy paths and the toast, and the selection mark (round 2B) |
 | `.skilled/crates/bots-tui/src/keys.rs` | Modify | The `detail` context and its rows, the `description` field, the `Esc back` rows and the mouse help labels |
 | `.skilled/crates/bots-tui/src/state.rs` | Modify | The detail flag, the help key rows, the menu's key entries, the drill origin and the wheel and click messages. Fix round 1: the mouse flag gate, `detail_open` and the exit keys left out of the menu |
 | `.skilled/crates/bots-tui/src/screens/activity.rs`, `inbox.rs`, `routines.rs` | Modify | The detail page over the body (TX-03), re-anchored from `view/panes.rs` |
