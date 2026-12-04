@@ -1003,7 +1003,7 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 ### Constraints
 
 - No second fetch and no network (Q113, the unit's build rules).
-- `Cargo.toml` stays unchanged, so the port uses `std` and `crossterm` only.
+- `Cargo.toml`'s dependencies stay unchanged, so the port uses `std` and `crossterm` only. The fix round sets the `license` field to `MIT AND Apache-2.0` for this file, a metadata change the operator allowed (Q117).
 - No branding of another product in what the screen writes.
 <!-- /ANCHOR:adr-011-context -->
 
@@ -1019,7 +1019,8 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 - A non-empty `TMUX` means tmux: the OSC 9 sequence is wrapped for tmux to pass through, with no body limit, since the terminal outside tmux is not known.
 - Otherwise `TERM_PROGRAM` must be `iTerm.app`, `WezTerm` or `ghostty`. Ghostty's body limit is 255 bytes, the value the lifted Ghostty test uses. Any other terminal rings the plain bell.
 - Only OSC 9 is posted. The OSC 777 form and its `Codex` title are dropped.
-- The body reads `bots: <n> waiting`, the count after the rise, and a posted notification takes the place of the bell rather than adding one.
+- The body reads `bots: <n> waiting`, the count after the rise. On a listed terminal a posted notification takes the place of the bell rather than adding one.
+- Inside tmux the wrapped sequence is written and then the plain bell, so `--bell` always alerts something even when tmux drops the wrap (fix round, Q110 and Q117).
 <!-- /ANCHOR:adr-011-decision -->
 
 ---
@@ -1033,6 +1034,7 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 | Port `terminal_capabilities.rs` | follows upstream's own list | the file was not fetched, and D8 says not to port it | 2/10 |
 | A longer allow-list, kitty and others | more terminals notify | each extra entry is unverified here | 5/10 |
 | Under tmux, ring the bell instead | never sends a sequence tmux may drop | contradicts REQ-001's tmux wrap | 3/10 |
+| Under tmux, the wrap and then the bell (taken in the fix round) | keeps REQ-001's wrap, and the bell still alerts when tmux drops the wrap | a terminal that does show the wrap also gets a bell | 9/10 |
 
 **Why this one**: every listed terminal is one the lifted file's own tests or its tmux path cover, and the fallback is the bell the screen already rang.
 <!-- /ANCHOR:adr-011-alternatives -->
@@ -1046,15 +1048,15 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 - a rise in the open count reaches the desktop on the three listed terminals and inside tmux.
 
 **What it costs**:
-- tmux drops the wrapped sequence unless its `allow-passthrough` option is on, and then no bell rings either.
-- the call in `app::run` that sets the notifier from the environment is held by reading only. A scratch mutation that removed it left every test green, because the tests build the `App` with a chosen notifier.
+- tmux drops the wrapped sequence unless its `allow-passthrough` option is on, and drops it while the pane is hidden. The first build then rang nothing. The fix round writes the plain bell after the wrap, so tmux still flags the window and the operator still hears the bell; the cost is a second alert when the wrap does pass through.
+- the call in `app::run` that sets the notifier from the environment was first held by reading only. The fix round adds a pty test, `tx_01_the_binary_posts_osc9_on_a_listed_terminal_when_a_refresh_raises_the_count`, that runs the binary under `--bell` with `TERM_PROGRAM=iTerm.app`, and a scratch mutation that removes the call now turns it red. The pty starter takes `TERM_PROGRAM` and `TMUX` out of the inherited environment, so the suite reads the same in iTerm, in tmux and in CI.
 
 **Risks**:
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
 | A listed terminal drops OSC 9 in some version | L | the operator can trim the list; the bell path is unchanged |
-| The `app::run` wire is removed unnoticed | M | the narrow review reads it, and the README names the behaviour |
+| The `app::run` wire is removed unnoticed | L | the pty `tx_01_` test goes red without it |
 <!-- /ANCHOR:adr-011-consequences -->
 
 ---
@@ -1078,7 +1080,7 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 <!-- ANCHOR:adr-011-impl -->
 ### Implementation
 
-**What changes**: `$CR/src/notify_osc.rs`, the notifier slot and its use in `$CR/src/app.rs`, the `tx_01_` tests in `notify_osc.rs` and `$CR/tests/end_to_end.rs`.
+**What changes**: `$CR/src/notify_osc.rs`, the notifier slot and its use in `$CR/src/app.rs`, the `tx_01_` tests in `notify_osc.rs`, `$CR/tests/end_to_end.rs` and `$CR/tests/pty_smoke.rs`.
 
 **How to roll back**: edit `OSC9_TERMINALS` to change the list, or revert the TX-01 commit to return to the bell alone.
 <!-- /ANCHOR:adr-011-impl -->

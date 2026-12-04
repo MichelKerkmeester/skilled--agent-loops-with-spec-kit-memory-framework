@@ -159,7 +159,7 @@ A P0 item blocks closure. A P1 item needs a recorded reason before it may defer.
 
 - [x] CHK-010 [P0] `cargo fmt --check --manifest-path $CR/Cargo.toml` exits 0.
 - [x] CHK-011 [P0] `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exits 0.
-- [x] CHK-012 [P0] No new dependency entered the manifest: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml` prints nothing.
+- [x] CHK-012 [P0] No new dependency entered the manifest: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml | grep '^[-+][^-+]' | grep -v '^[-+]license = '` prints nothing and `git diff "$BASE"..HEAD -- $CR/Cargo.lock` prints nothing; the freeze covers dependencies, and the `license` field names the ported file's licence (operator Q117).
 - [x] CHK-013 [P1] The lifted file keeps its notice: `rg -c 'Apache-2.0' $CR/src/notify_osc.rs` prints at least `1`, and `rg -c 'OpenAI Codex' $CR/src/notify_osc.rs` prints at least `1`.
 <!-- /ANCHOR:code-quality -->
 
@@ -191,7 +191,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 ## Security
 
 - [x] CHK-030 [P0] No file carries a credential or a token: `rg -c 'sk-[A-Za-z0-9]{20,}|API_KEY=' $F` prints nothing.
-- [x] CHK-031 [P0] No row makes a network call, so no network crate enters the build: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml` prints nothing (NFR-S01, D6).
+- [x] CHK-031 [P0] No row makes a network call, so no network crate enters the build: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml | grep '^[-+][^-+]' | grep -v '^[-+]license = '` prints nothing and `git diff "$BASE"..HEAD -- $CR/Cargo.lock` prints nothing; the freeze covers dependencies, and the `license` field names the ported file's licence (operator Q117) (NFR-S01, D6).
 - [ ] CHK-032 [P1] NFR-R01 read by hand at Z2: the terminal guard restores the terminal on every exit, including the non-tty path of TX-23.
 <!-- /ANCHOR:security -->
 
@@ -214,7 +214,7 @@ N/A: this child fixes no finding of a review phase. Its own review findings clos
 - [ ] CHK-050 [P1] Only the files the Files list names changed, plus `ARCHITECTURE.md` and `assets/architecture-map.html` when Z5 updates them: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff --name-only "$BASE"..HEAD` lists no other file.
 - [ ] CHK-051 [P1] `scratch/` holds only `tx21.md` and working notes, and no doc links into it.
 - [x] CHK-052 [P2] The crate tests sit in `$CR/tests/end_to_end.rs` and `$CR/tests/panes.rs`, the two paths the Files list names.
-- [x] CHK-053 [P0] REQ-011: the W8 check prints nothing: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml` prints nothing.
+- [x] CHK-053 [P0] REQ-011: the W8 check prints nothing: `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" || echo 'no Base line'; test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml | grep '^[-+][^-+]' | grep -v '^[-+]license = '` prints nothing and `git diff "$BASE"..HEAD -- $CR/Cargo.lock` prints nothing; the freeze covers dependencies, and the `license` field names the ported file's licence (operator Q117).
 - [x] CHK-054 [P1] REQ-012: T000's `### Gates` holds the idle medians and margin, each after median at most its before median plus the margin.
 <!-- /ANCHOR:file-org -->
 

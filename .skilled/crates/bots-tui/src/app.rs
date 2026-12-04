@@ -203,6 +203,7 @@ impl<'t, B: Backend> App<'t, B> {
 
     /// Posts one desktop notification naming the open count when a read found more open items
     /// than the read before, or rings the plain bell on a terminal that shows no notification.
+    /// Inside tmux it does both.
     ///
     /// A write that fails is dropped, so a screen whose reader has gone never turns a bell into a
     /// failure.
@@ -218,7 +219,11 @@ impl<'t, B: Backend> App<'t, B> {
         }
         if let Some(notifier) = self.notifier.as_mut() {
             let _ = notifier.notify(&mut self.out, &format!("bots: {after} waiting"));
-            return;
+            // tmux drops the wrapped sequence by default and while the pane is hidden, so the
+            // plain bell follows it there and the flag always alerts something.
+            if !notifier.passes_through_tmux() {
+                return;
+            }
         }
         let _ = self.out.write_all(&[0x07]);
         let _ = self.out.flush();

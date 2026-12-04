@@ -3,7 +3,7 @@ name = "bots-tui"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.92"
-license = "MIT"
+license = "MIT AND Apache-2.0"
 description = "The terminal screen for skilled bots, drawn from the bots CLI's JSON verbs."
 publish = false
 

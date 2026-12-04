@@ -11,8 +11,8 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals"
     last_updated_at: "2026-12-04T02:40:00Z"
     last_updated_by: "020-002-close"
-    recent_action: "Built TX-01 from the fetched Codex copy (Q113); every acceptance row is Met"
-    next_safe_action: "The coordinator's narrow Fable re-review of the TX-01 commits"
+    recent_action: "Fixed the four TX-01 narrow findings, each red first; licence field set under Q117"
+    next_safe_action: "The coordinator's narrow Fable re-check of the TX-01 fix commits"
     blockers: []
     key_files: []
     session_dedup:
@@ -49,7 +49,7 @@ Frozen choices. Changing one is an amendment.
 | D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported. |
 | D6 | Each changed behaviour has a pty or snapshot test in `.skilled/crates/bots-tui/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml`, and the playbook stays at 58 scenarios. |
 | D7 | No change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6. No Anthropic branding, logo or wording. |
-| D8 | Lift TX-01 as an adapted port of `codex-rs/tui/src/notifications/osc.rs` at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` into `$CR/src/notify_osc.rs`, using only std, crossterm, ratatui and libc, with `NotificationCapabilities` rewritten as a `TERM_PROGRAM` check and `Cargo.toml` unchanged (PD-2, PD-14). |
+| D8 | Lift TX-01 as an adapted port of `codex-rs/tui/src/notifications/osc.rs` at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` into `$CR/src/notify_osc.rs`, using only std, crossterm, ratatui and libc, with `NotificationCapabilities` rewritten as a `TERM_PROGRAM` check, with `Cargo.toml`'s dependencies and `Cargo.lock` unchanged and its licence field reading `MIT AND Apache-2.0` (PD-2, PD-14, epic Q117). |
 | D9 | Spinner per PD-7: Unicode frames `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏`, ASCII frames `\| / - \` under `--ascii`, and the tick is 250 ms while any send or run is working and returns to the idle tick when nothing works. The idle tick stays as 019.003 leaves it (PD-21). |
 | D10 | TX-21 edits `cases.json` and `measure.mjs` of 019.001's harness, the compare is a `measure.mjs --report` step, and the task waits for 019.001 merged and 019.003 closed (PD-10, PD-16). |
 
@@ -83,7 +83,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals` prints `RESULT: PASSED` |
-| Build | In Progress | TX-07, TX-08, TX-21 and TX-23 built; Z2 round 2 returned pass and the close fixed N1 and N2 at `531ecf52c96`. TX-01 built at `b4e0a222e8a` from the copy the operator allowed under Q113, so every acceptance row is Met; the narrow Fable re-review of the TX-01 commits is pending |
+| Build | In Progress | TX-07, TX-08, TX-21 and TX-23 built; Z2 round 2 returned pass and the close fixed N1 and N2 at `531ecf52c96`. TX-01 built at `b4e0a222e8a` from the copy the operator allowed under Q113, so every acceptance row is Met; its narrow review returned 0/1/3 and the fix round answered all four at `4976ef4a1c1`, `04c15ffe07a` and `f095ea788fe`; the narrow Fable re-check of those commits is pending |
 
 ### Deviations and findings
 

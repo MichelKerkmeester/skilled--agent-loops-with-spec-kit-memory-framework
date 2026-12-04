@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Records the build state of phase 20.2: all five rows are built and green, TX-01 from the Codex copy the operator allowed, and the unit waits on the narrow re-review of the TX-01 commits."
+description: "Records the build state of phase 20.2: all five rows are built and green, TX-01 from the Codex copy the operator allowed, the TX-01 narrow findings are fixed, and the unit waits on the narrow re-check of those fixes."
 trigger_phrases:
   - "status signals implementation summary"
   - "phase 2 status signals summary"
@@ -9,10 +9,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals"
-    last_updated_at: "2026-12-04T11:00:00Z"
-    last_updated_by: "020-002-tx01"
-    recent_action: "Built TX-01 from the fetched Codex copy (Q113); every acceptance row Met"
-    next_safe_action: "The coordinator's narrow Fable re-review of the TX-01 commits"
+    last_updated_at: "2026-12-04T13:00:00Z"
+    last_updated_by: "020-002-tx01-fix"
+    recent_action: "Fixed the four TX-01 narrow findings, each red first; licence field set under Q117"
+    next_safe_action: "The coordinator's narrow Fable re-check of the TX-01 fix commits"
     blockers: []
     key_files: []
     session_dedup:
@@ -47,13 +47,13 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-TX-07, TX-08, TX-21 and TX-23 are built, tested and green at `531ecf52c96`, with the crate README and `terminal-screen.md` synced to them. Z2 round 2 returned pass, and the close fixed its N1 and N2. TX-01 was held under ADR-001 while its lift source was not on disk; under Q113 the operator allowed one fetch, and TX-01 is built from that copy at `7d2058db821` and `b4e0a222e8a`. Every acceptance row is Met. The unit stays In Progress, not Complete, until the narrow Fable re-review of the TX-01 commits. The Build row of `goal.md` records the same state.
+TX-07, TX-08, TX-21 and TX-23 are built, tested and green at `531ecf52c96`, with the crate README and `terminal-screen.md` synced to them. Z2 round 2 returned pass, and the close fixed its N1 and N2. TX-01 was held under ADR-001 while its lift source was not on disk; under Q113 the operator allowed one fetch, and TX-01 is built from that copy at `7d2058db821` and `b4e0a222e8a`. The narrow review of the port returned REVISE with 0 P0, 1 P1 and 3 P2, and the fix round answered all four at `4976ef4a1c1`, `04c15ffe07a` and `f095ea788fe`, each red first. Every acceptance row is Met. The unit stays In Progress, not Complete, until the narrow Fable re-check of the TX-01 fix commits. The Build row of `goal.md` records the same state.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$CR` for `.skilled/crates/bots-tui`, `$TP` for `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md`, `$F` for `$N/002-status-signals` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
 ### Phase 2: status-signals
 
-The five status-signal rows of the 016.006 research land in the `bots-tui` crate. TX-01 posts one OSC 9 desktop notification, `bots: <n> waiting`, under `--bell` when a read raises the open count, on iTerm2, WezTerm or Ghostty, wraps it for tmux inside tmux, and rings the plain bell on any other terminal or a piped stdout (ADR-011). Its writer is an adapted port of Codex's `osc.rs` in `src/notify_osc.rs`, under Apache-2.0 with its notice kept. TX-07 steps the working marker through spinner frames on a 250 ms tick only while a chat send is out, and the tick returns to one second when nothing moves (ADR-004). TX-08 draws a five-second status line naming the bot and the outcome when a working run becomes done or failed, counts the runs past the first with `+N` and draws a failed run in the failed mark and status roles (ADR-008). TX-23 draws as Mono when stdout is not a terminal, so the frames carry no SGR colour sequence while Mono's bold and dim stay (ADR-003). TX-21 records the `ui-idle` ready metric in the 019 harness and compares a later run against that baseline rather than a fixed figure.
+The five status-signal rows of the 016.006 research land in the `bots-tui` crate. TX-01 posts one OSC 9 desktop notification, `bots: <n> waiting`, under `--bell` when a read raises the open count, on iTerm2, WezTerm or Ghostty, wraps it for tmux inside tmux and rings the plain bell after it there, and rings the plain bell on any other terminal or a piped stdout (ADR-011). Its writer is an adapted port of Codex's `osc.rs` in `src/notify_osc.rs`, under Apache-2.0 with its notice kept. TX-07 steps the working marker through spinner frames on a 250 ms tick only while a chat send is out, and the tick returns to one second when nothing moves (ADR-004). TX-08 draws a five-second status line naming the bot and the outcome when a working run becomes done or failed, counts the runs past the first with `+N` and draws a failed run in the failed mark and status roles (ADR-008). TX-23 draws as Mono when stdout is not a terminal, so the frames carry no SGR colour sequence while Mono's bold and dim stay (ADR-003). TX-21 records the `ui-idle` ready metric in the 019 harness and compares a later run against that baseline rather than a fixed figure.
 
 Each crate row gets a test named after it, so `ct tx_NN_` finds it. TX-21 has no crate test, because its edits live in 019.001's harness, `cases.json` and `measure.mjs` (PD-10, PD-16).
 
@@ -76,7 +76,8 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. TX-21 has no
 | `.skilled/crates/bots-tui/tests/panes.rs` | Modified | The `tx_07_` and `tx_08_` pane tests, among them the 4 999 ms bound and the failed roles (TX-07, TX-08) |
 | `.skilled/crates/bots-tui/tests/render_keys.rs` | Modified | The `tx_07_` exit-hint test through the key path (TX-07) |
 | `.skilled/crates/bots-tui/tests/end_to_end.rs` | Modified | The `tx_23_` builder test (TX-23), and the four `tx_01_` notification tests (TX-01) |
-| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modified | `tx_23_` runs the real binary with stdout on a pipe (TX-23) |
+| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modified | `tx_23_` runs the real binary with stdout on a pipe (TX-23), and a `tx_01_` test runs it under `--bell` on a listed terminal; the starter removes `TERM_PROGRAM` and `TMUX` (TX-01 fix round) |
+| `.skilled/crates/bots-tui/Cargo.toml` | Modified | The `license` field reads `MIT AND Apache-2.0`; no dependency changed (operator Q117) |
 | `.skilled/crates/bots-tui/tests/gallery/frame.rs` | Modified | The exit-hint frame follows the clock-aged hint (TX-07) |
 | `.skilled/crates/bots-tui/tests/golden/chat.txt` and `tests/golden/lists.txt` | Modified | The frames the new draws produce (TX-07, TX-08) |
 | `.skilled/crates/bots-tui/README.md` | Modified | The spinner frames, the status row order with the finished-run line and the non-tty Mono rule (TX-07, TX-08, TX-23), and the `--bell` row, the file table row and the licence section for the port (TX-01) |
@@ -135,6 +136,10 @@ Base: 2613b488f3ea5c99788c26ddf75a261a3b8378c0
 | `7d2058db821` | TX-01 port round: the OSC 9 notifier, its notices and its tests | Claude unit agent | the rise and tmux tests failed first (exit 101, 2 of 4); eight scratch mutations each turned a `tx_01_` test red, and removing the `app::run` wire did not (ADR-011) |
 | `b4e0a222e8a` | TX-01 port round: the SPDX id in the licence header | Claude unit agent | `rg -c 'Apache-2.0'` on the file prints `1` |
 | the TX-01 docs commit | TX-01 port round: ADR-001 and ADR-011, the AC rows, this summary and the 020 map row | Claude unit agent | strict validation and check-goal |
+| `4976ef4a1c1` | TX-01 fix round: B-1, the plain bell after the tmux wrap | Claude unit agent | the tmux test asserting two bell bytes failed with 1 on the old code |
+| `04c15ffe07a` | TX-01 fix round: B-2 and B-3, the pty wire test and a clean pty environment | Claude unit agent | in a scratch copy, deleting the `set_notifier` call and, with `TMUX` exported, the `TMUX` removal each turned the new pty test red |
+| `f095ea788fe` | TX-01 fix round: B-4, the licence field (Q117) with REQ-011 and AC-011 amended | Claude unit agent | `tx_01_the_manifest_licence_names_this_files_licence` failed on `"MIT"` on the old manifest |
+| the TX-01 fix records commit | TX-01 fix round: the review rows, this summary and the goal and map rows | Claude unit agent | strict validation and check-goal |
 
 ### Waves to Come
 
@@ -196,7 +201,7 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Observed: Z2 round 2, Fable 5.2 medium, VERDICT pass; `evidence/review.md` holds 8 pass rows and no fail row, and the N1 and N2 rows wait on the narrow re-review |
 | REQ-009 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Observed after the TX-01 port: RESULT: PASSED, and `rg -c '\| Unmet \|'` prints nothing |
 | REQ-010 A second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median through a `measure.mjs --report` step | Observed: `scratch/tx21-run.md` shows `ui-idle` ready `104 ms` beside the baseline `88 ms` of `1c74b82d78d`, on run head `d40d66221c9` |
-| REQ-011 `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha | Observed: `git diff 2613b488f3e -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
+| REQ-011 no dependency line of `$CR/Cargo.toml` and no line of `Cargo.lock` differs from the `Base:` sha; the `license` field may (Q117) | Observed: against `2613b488f3e` the manifest filter and the `Cargo.lock` diff print nothing; the one changed line is `license = "MIT AND Apache-2.0"` |
 | REQ-012 Each `tx07-after` median is at most its `tx07-before` median plus the margin | Observed: cpu-pct median `0.1` against a bar of `0.2`, and idle-wakeups median `8.4` against a bar of `8.47` |
 <!-- /ANCHOR:verification -->
 
@@ -205,7 +210,7 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **TX-01 notifies on three named terminals and inside tmux only.** Any other terminal gets the plain bell, and tmux drops the wrapped sequence unless `allow-passthrough` is on. The `app::run` call that picks the notifier from the environment is held by reading only (ADR-011).
+1. **TX-01 notifies on three named terminals and inside tmux only.** Any other terminal gets the plain bell. tmux drops the wrapped sequence unless `allow-passthrough` is on, so inside tmux the plain bell follows it. The `app::run` call that picks the notifier from the environment is held by a pty test (ADR-011).
 2. **TX-21 has no crate test.** `ct tx_21_` finds nothing by design (PD-12), because the row changes no crate file. Its proof is the 019 harness comparison, a `measure.mjs --report` step. That check is set at T000 from the harness (PD-10, PD-16).
 3. **The 019.001 and 019.003 waits have no command in the design sheet.** The Gates rows record the waits, and T000 proves them by writing `scratch/tx21.md` before T005 runs (PD-16).
 4. **A frame fixture may change.** TX-07 changes the working marker, so its frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).
