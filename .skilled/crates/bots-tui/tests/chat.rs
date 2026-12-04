@@ -1032,9 +1032,14 @@ fn typing(draft: &str, caret: usize) -> State {
 }
 
 /// Ctrl+W takes the word before the caret, Alt+B steps back one word and Ctrl+K takes the rest of
-/// the line, as a shell edits its line.
+/// the line, as a shell edits its line. Ctrl+W's word runs to white space, so punctuation goes
+/// with it.
 #[test]
 fn tx_02_word_and_line_deletes_edit_the_draft_like_a_shell() {
+    let mut state = typing("run a.b", 7);
+    update(&mut state, Msg::Key(Key::Ctrl('w')));
+    assert_eq!(state.chat_view.draft, "run ");
+
     let mut state = typing("run the report", 14);
 
     assert!(update(&mut state, Msg::Key(Key::Ctrl('w'))).is_empty());
@@ -1056,7 +1061,8 @@ fn tx_02_word_and_line_deletes_edit_the_draft_like_a_shell() {
     assert_eq!(state.chat_view.caret, 4);
 }
 
-/// Ctrl+Y puts back what Ctrl+K took, and Alt+D takes the word after the caret.
+/// Ctrl+Y puts back what Ctrl+K or Ctrl+W took, and Alt+D takes the word after the caret without
+/// keeping it, so Ctrl+Y still puts back the earlier text.
 #[test]
 fn tx_02_put_back_and_next_word_delete() {
     let mut state = typing("run the report", 3);
@@ -1065,6 +1071,20 @@ fn tx_02_put_back_and_next_word_delete() {
     update(&mut state, Msg::Key(Key::Ctrl('y')));
     assert_eq!(state.chat_view.draft, "run the report");
     assert_eq!(state.chat_view.caret, 14);
+
+    let mut state = typing("run the report", 14);
+    update(&mut state, Msg::Key(Key::Ctrl('w')));
+    assert_eq!(state.chat_view.draft, "run the ");
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    assert_eq!(state.chat_view.draft, "run the report");
+
+    let mut state = typing("run the report", 3);
+    update(&mut state, Msg::Key(Key::Ctrl('k')));
+    update(&mut state, Msg::Key(Key::Ctrl('a')));
+    update(&mut state, Msg::Key(Key::Alt('d')));
+    assert_eq!(state.chat_view.draft, "");
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    assert_eq!(state.chat_view.draft, " the report");
 
     let mut state = typing("run the report", 8);
     update(&mut state, Msg::Key(Key::Alt('d')));
@@ -1104,6 +1124,13 @@ fn tx_11_modified_enter_and_backslash_enter_add_a_line_feed() {
     assert!(effects.is_empty(), "{effects:?}");
     assert_eq!(state.chat_view.draft, "a\n");
     assert_eq!(state.chat_view.caret, 2);
+
+    // The backslash counts where it stands just before the caret, not at the draft's end.
+    let mut state = typing("a\\b", 2);
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.draft, "a\nb");
+    assert_eq!(state.chat_view.caret, 2);
 }
 
 /// A backslash that is not just before the caret leaves Enter sending, and outside a chat draft a
@@ -1119,15 +1146,19 @@ fn tx_11_enter_still_sends_without_a_backslash_and_elsewhere() {
         "{effects:?}"
     );
 
-    // In the picker Shift+Enter keeps the highlighted bot, as Enter does.
-    let mut plain = support::base(80, 24);
-    land_chat(&mut plain, "chat-transcript.json");
-    plain.chat_view.mode = ChatMode::Picking;
+    // In the picker Shift+Enter keeps the highlighted bot, as Enter does. The picker lists bots, so
+    // Enter leaves it, and a Shift+Enter that did nothing would stay behind.
+    let mut plain = state_on_chat();
+    update(&mut plain, Msg::Key(Key::Char('b')));
+    assert_eq!(plain.chat_view.mode, ChatMode::Picking);
     let mut shifted = plain.clone();
     let enter = update(&mut plain, Msg::Key(Key::Enter));
     let shift = update(&mut shifted, Msg::Key(Key::ShiftEnter));
+    assert_eq!(plain.chat_view.mode, ChatMode::Main);
+    assert!(plain.chat_view.bot.is_some());
     assert_eq!(shift, enter);
     assert_eq!(shifted.chat_view.mode, plain.chat_view.mode);
+    assert_eq!(shifted.chat_view.bot, plain.chat_view.bot);
 }
 
 /// The row of a drawn frame that holds the composer's top rule, the one that names the bot.
@@ -1267,4 +1298,115 @@ fn tx_27_backspace_after_a_chip_removes_it_whole() {
     update(&mut state, Msg::Paste(ten.clone()));
     assert_eq!(state.chat_view.draft, ten);
     assert!(state.chat_view.pastes.is_empty());
+
+    // Eleven lines are the first count over ten, so they land as a chip.
+    let mut state = typing("", 0);
+    let eleven = (1..=11)
+        .map(|n| format!("row {n}"))
+        .collect::<Vec<String>>()
+        .join("\n");
+    update(&mut state, Msg::Paste(eleven));
+    assert_eq!(state.chat_view.draft, "[pasted 11 lines]");
+}
+
+/// The text a key's effects send to the bot, or a panic naming the effects when none is a send.
+fn sent_text(effects: &[Effect]) -> String {
+    effects
+        .iter()
+        .find_map(|effect| match effect {
+            Effect::ChatSend { text, .. } => Some(text.clone()),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no send: {effects:?}"))
+}
+
+/// A chip set aside with Ctrl+S survives the send of another draft, so it still sends in full
+/// when it comes back.
+#[test]
+fn tx_27_a_stashed_chip_sends_in_full_after_another_send() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    update(&mut state, Msg::Key(Key::Char('h')));
+    update(&mut state, Msg::Key(Key::Char('i')));
+    assert_eq!(sent_text(&update(&mut state, Msg::Key(Key::Enter))), "hi");
+    state.chat_view.sending = None;
+
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        thirty_lines()
+    );
+}
+
+/// Ctrl+W just after a chip takes the whole chip, and Ctrl+Y puts back a chip that still sends in
+/// full.
+#[test]
+fn tx_27_ctrl_w_takes_a_chip_whole_and_ctrl_y_brings_it_back() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Ctrl('w')));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        thirty_lines()
+    );
+}
+
+/// The caret never rests inside a chip: Left from a chip's end lands on its start, so a typed
+/// character goes before the chip and the chip still sends in full.
+#[test]
+fn tx_27_the_caret_steps_over_a_chip_and_typing_keeps_it_whole() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Left));
+    assert_eq!(state.chat_view.caret, 0);
+    update(&mut state, Msg::Key(Key::Right));
+    assert_eq!(state.chat_view.caret, 17);
+    update(&mut state, Msg::Key(Key::Left));
+    update(&mut state, Msg::Key(Key::Char('x')));
+    assert_eq!(state.chat_view.draft, "x[pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        format!("x{}", thirty_lines())
+    );
+}
+
+/// Ctrl+U keeps the whole paste as the history line, so the recalled line sends in full after
+/// another send.
+#[test]
+fn tx_27_ctrl_u_keeps_the_full_paste_in_the_history() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Ctrl('u')));
+    update(&mut state, Msg::Key(Key::Char('h')));
+    update(&mut state, Msg::Key(Key::Char('i')));
+    assert_eq!(sent_text(&update(&mut state, Msg::Key(Key::Enter))), "hi");
+    state.chat_view.sending = None;
+
+    update(&mut state, Msg::Key(Key::Up));
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        thirty_lines()
+    );
+}
+
+/// A draft set aside with Ctrl+S is an unsent draft too, so with an empty composer the exit hint
+/// still names the draft it would drop.
+#[test]
+fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
+    let mut state = typing("", 0);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    state.chat_view.stash = "run the report".to_string();
+    assert!(update(&mut state, Msg::Key(Key::Ctrl('d'))).is_empty());
+    assert_eq!(
+        bots_tui::state::exit_hint_text(&state, 80),
+        Some("Second Ctrl+D quits and drops the unsent draft to hello".to_string())
+    );
 }

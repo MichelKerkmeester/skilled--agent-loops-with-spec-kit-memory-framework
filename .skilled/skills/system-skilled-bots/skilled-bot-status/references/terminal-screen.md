@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.17.0
+version: 1.0.18.0
 ---
 
 # Bots Terminal Screen
@@ -76,7 +76,7 @@ The reducer resolves a key against a stack of contexts, and the stack is one of 
 
 A key with no binding does nothing. It never denies and never approves, so a mistyped key cannot answer an item. `Tab`, `Shift+Tab`, `Delete`, `q`, `Ctrl+Tab` and the mouse are unbound.
 
-A bracketed paste is one message and never a key. In the overlay's typing mode it is appended to the typed line, with each carriage return or line feed written as one space, and in the chat pane's typing mode it is appended to the draft at the caret, keeping its line feeds. Everywhere else it does nothing, so a pasted `y` cannot approve and a pasted line feed cannot open the selected row.
+A bracketed paste is one message and never a key. In the overlay's typing mode it is appended to the typed line, with each carriage return or line feed written as one space, and in the chat pane's typing mode it is appended to the draft at the caret, keeping its line feeds. A paste of more than ten lines lands in the draft as one chip, `[pasted N lines]`, and the send replaces the chip with the whole paste. The chip is one unit: the caret steps over it, a delete whose range touches it takes it whole, with `Ctrl+W` and `Ctrl+K` keeping it for `Ctrl+Y`, and its paste is kept while the draft, the stash, the draft kept aside during history recall or the put-back text holds it. `Ctrl+U` keeps the whole paste as the history line. Everywhere else it does nothing, so a pasted `y` cannot approve and a pasted line feed cannot open the selected row.
 
 ### The Shell Keys
 

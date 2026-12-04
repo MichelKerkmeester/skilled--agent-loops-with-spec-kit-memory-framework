@@ -221,11 +221,11 @@ D4 names Vibe `deepseek-flash` workers. `vibe-worker.sh` reads the keychain and 
 <!-- ANCHOR:adr-003-context -->
 ### Context
 
-The key map says help lists `Shift+Enter new line` only when the terminal granted the keyboard enhancement flags. Knowing that needs crossterm's support query, which waits up to two seconds on a terminal that never answers, as every pty test and tmux without extended-keys do. Question #22 in the 07:00 file asks the operator.
+The key map says help lists `Shift+Enter new line` only when the terminal granted the keyboard enhancement flags. Knowing that needs crossterm's support query. In crossterm 0.29.0 (`src/terminal/sys/unix.rs`) the query sends the flags query and the primary device attributes query together, and returns on whichever reply comes first. A terminal emulator answers the device attributes query, tmux without extended-keys included, so a real terminal pays a round trip, not a wait. Only a pty with no emulator behind it, as in the pty tests, waits out the two second timeout. This reading comes from the source; no timed call inside tmux was run. Question #22 in the 07:00 file asks the operator.
 
 ### Constraints
 
-- A two second startup wait on common terminals is a regression.
+- The query costs one round trip on a real terminal and a two second wait on an emulator-less pty, so the tests would need a way to skip it.
 - A terminal that does not support the flags ignores the push and the pop.
 <!-- /ANCHOR:adr-003-context -->
 
@@ -245,7 +245,7 @@ The key map says help lists `Shift+Enter new line` only when the terminal grante
 | Option | Pros | Cons | Score |
 |--------|------|------|-------|
 | **Push without a query, list always (chosen)** | no startup wait and a stable help panel | help names a key some terminals cannot send | 7/10 |
-| Query at startup | help is exact | adds up to two seconds of startup on silent terminals | 4/10 |
+| Query at startup | help is exact | a round trip at startup, a help fact to carry, and a two second wait in every pty test unless they skip it | 5/10 |
 | Leave the label out of help | no false promise | hides the key where it works | 3/10 |
 
 **Why this one**: it keeps the approved behaviour and the tests honest under Q110.
@@ -461,3 +461,90 @@ PD-1 opens this child when `002-status-signals` has no `Unmet` row. At the integ
 **How to roll back**: none. Once 020.002 closes, the check passes.
 <!-- /ANCHOR:adr-005-impl -->
 <!-- /ANCHOR:adr-005 -->
+
+---
+
+<!-- ANCHOR:adr-006 -->
+## ADR-006: A chip is one unit and the paste store lives while anything holds its chip
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-006-context -->
+### Context
+
+The Z2 review found four ordinary paths on which a chip sent its own label instead of the paste: a send while the chip sat in the stash, `Ctrl+W` cutting into the chip, a caret left inside the chip before typing, and `Ctrl+U` keeping the chip label as the history line. The chip is plain draft text joined to the paste by its exact text, and the send emptied the whole store. PD-8 and REQ-005 say a chip sends in full. The fix round asks for one rule, applied everywhere.
+
+### Constraints
+
+- A chip must never reach the bot as its label.
+- `readline_edit` is shared with the typed answer, which holds no chips.
+<!-- /ANCHOR:adr-006-context -->
+
+---
+
+<!-- ANCHOR:adr-006-decision -->
+### Decision
+
+**We chose**: a chip is one unit while a chat draft is typed. After every typed action one step runs: a delete (`Backspace`, `Ctrl+W`, `Alt+D`, `Ctrl+K`) whose range cuts into a chip takes the whole chip, and `Ctrl+W` and `Ctrl+K` keep it for `Ctrl+Y`; a caret left inside a chip moves to the edge the key was heading for, or the nearer edge for the other keys. The store keeps a paste while the draft, the stash, the saved draft or the put back text holds its chip, so a send no longer empties it. `Ctrl+U` keeps the full paste as the history line, as a send already did, and the send expands every copy of a chip.
+<!-- /ANCHOR:adr-006-decision -->
+
+---
+
+<!-- ANCHOR:adr-006-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Chip as one unit (chosen)** | the draft never shows a broken chip, and one step covers every key | a delete takes more than its word when it touches a chip | 8/10 |
+| Expand a chip to its full text before any edit that would break it | nothing is ever cut | a thirty-line paste floods the composer after one stray key, and the caret position inside the expanded text is a guess | 5/10 |
+| Keep the paste in a side field joined by position | no text match | every edit would have to shift the positions, a wider change | 4/10 |
+
+**Why this one**: it is the review's recommended rule, it lives in one place, and it leaves the shared `readline_edit` alone.
+<!-- /ANCHOR:adr-006-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-006-consequences -->
+### Consequences
+
+**What it costs**: `Alt+D` over a chip deletes the whole paste with no put back, as `Backspace` after a chip already did. A text typed by hand that reads exactly like a live chip counts as that chip.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The reading is taken as the operator's | M | It cites Q110 and the handoff names it |
+<!-- /ANCHOR:adr-006-consequences -->
+
+---
+
+<!-- ANCHOR:adr-006-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the four paths lost the paste with no notice |
+| 2 | **Beyond Local Maxima?** | PASS | the options were weighed |
+| 3 | **Sufficient?** | PASS | one `tx_27_` test per path, each red on the build head |
+| 4 | **Fits Goal?** | PASS | PD-8 and REQ-005 read as written |
+| 5 | **Open Horizons?** | PASS | the operator can pick the expand rule instead |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-006-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-006-impl -->
+### Implementation
+
+**What changes**: `src/state.rs` gains `keep_chips_whole` and `chip_spans`, run by `on_chat_action` after a typed action, and `Ctrl+U` and the send change as above. `tests/chat.rs` gains four `tx_27_` tests.
+
+**How to roll back**: revert the fix commit; the four tests then fail.
+<!-- /ANCHOR:adr-006-impl -->
+<!-- /ANCHOR:adr-006 -->

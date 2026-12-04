@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 20.3: the five composer rows are specified and nothing is built yet."
+description: "Phase 20.3: four of the five composer rows are built with fix round 1 of the Z2 review applied; TX-10 is held for the operator."
 trigger_phrases:
   - "composer editing implementation summary"
   - "phase 3 composer summary"
@@ -9,10 +9,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing"
-    last_updated_at: "2026-12-02T02:30:35Z"
-    last_updated_by: "020-plan"
-    recent_action: "Planned the phase"
-    next_safe_action: "Run tasks.md from its first task"
+    last_updated_at: "2026-12-04T04:30:00Z"
+    last_updated_by: "020-003-fix-r1"
+    recent_action: "Applied fix round 1 of the Z2 review"
+    next_safe_action: "The coordinator runs the narrow Fable re-review of fix round 1; TX-10 waits on question #20"
     blockers: []
     key_files: []
     session_dedup:
@@ -47,34 +47,33 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Four of the five rows are built and committed on branch `worktrees/649-openbot-020-003-composer-editing`, each with a test named after it: TX-02 (`1fe6b975e5c`), TX-11 (`d1955e22a38`), TX-13 (`c31ef7335fc`) and TX-27 (`19841ba7239`), with the guides in `dcc300cda6e`. Row 0 carried from 020.002 landed first as `6b40694b11d`: a lib test in `src/app.rs` that holds the loop's draw-failure exit through a pending SIGTERM. TX-10 is held (ADR-001), so this unit is not closed. The Fable review has not run.
+Four of the five rows are built and committed on branch `worktrees/649-openbot-020-003-composer-editing`, each with a test named after it: TX-02 (`1fe6b975e5c`), TX-11 (`d1955e22a38`), TX-13 (`c31ef7335fc`) and TX-27 (`19841ba7239`), with the guides in `dcc300cda6e`. Row 0 carried from 020.002 landed first as `6b40694b11d`: a lib test in `src/app.rs` that holds the loop's draw-failure exit through a pending SIGTERM. TX-10 is held (ADR-001), so this unit is not closed. The Fable Z2 review returned REVISE with 0 P0, 1 P1 and 6 P2, and fix round 1 answers every finding in new commits on the integration head `d69bb25f9fc` (see `evidence/review.md`).
 
 ### Phase 3: composer-editing
 
-The five composer rows are built, each with a test named after it. The draft edits like a shell, a paste burst lands as one insertion, a modified Enter adds a line feed, a draft can be stashed and a long paste draws as a chip. Four of the five rows change keys, so the build opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line.
+Four of the five composer rows are built, each with a test named after it. The draft and the typed answer edit like a shell (TX-02), a modified or escaped Enter adds a line feed (TX-11), a draft can be set aside with `Ctrl+S` (TX-13) and a paste of more than ten lines draws as one chip that sends in full (TX-27). After fix round 1 the chip is one unit: the caret steps over it, a delete that touches it takes it whole, and its paste is kept while the draft, the stash, the saved draft or the put back text holds it (ADR-006). The paste burst of TX-10 is not built: it waits on the pinned Codex source (ADR-001, question #20). The key-changing rows were built after `001-key-map-delta/design/key-map.md` read approved on its last line.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/crates/bots-tui/src/paste_burst.rs` | Create | The lifted paste-burst module of TX-10, with its Apache-2.0 header and attribution lines (D8) |
-| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The readline keys of TX-02, the modified Enter of TX-11, the stash key of TX-13 and the chip Backspace of TX-27 |
-| `.skilled/crates/bots-tui/src/state.rs` | Modify | The draft edits, the stash field, the chip and the paste-burst insertion the five rows read |
-| `.skilled/crates/bots-tui/src/app.rs` | Modify | Routes a character burst through the lifted paste-burst module (TX-10) |
-| `.skilled/crates/bots-tui/src/terminal.rs` | Modify | Pushes the keyboard enhancement flags and pops them on exit (TX-11) |
-| `.skilled/crates/bots-tui/src/lib.rs` | Modify | Registers `paste_burst` (TX-10) |
-| `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The dim `stash` mark in the composer frame title and the paste chip (TX-13, TX-27) |
-| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | The `tx_02_`, `tx_10_`, `tx_13_` and `tx_27_` tests |
+| `.skilled/crates/bots-tui/src/keys.rs` | Modify | The readline keys of TX-02, the modified and escaped Enter of TX-11 and the stash key of TX-13, each with its help label |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The draft edits, the modified Enter fallback, the stash and the chip, the chip rule of fix round 1 and the exit hint naming a stash |
+| `.skilled/crates/bots-tui/src/event.rs` | Modify | Maps `Shift+Enter` and `Alt+Enter` (TX-11); fix round 1 puts the pump loop tests under the test lock |
+| `.skilled/crates/bots-tui/src/terminal.rs` | Modify | Pushes the keyboard enhancement flag and pops it on every way out (TX-11) |
+| `.skilled/crates/bots-tui/src/app.rs` | Modify | Row 0: the lib test that holds the draw-failure exit through a pending SIGTERM |
+| `.skilled/crates/bots-tui/src/components/composer.rs` | Modify | The `stash` mark in the composer's top rule (TX-13), standing in for `view/panes.rs` (ADR-004) |
+| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | The `tx_02_`, `tx_11_`, `tx_13_` and `tx_27_` tests, and the fix round cases |
 | `.skilled/crates/bots-tui/tests/answer_flow.rs` | Modify | The `tx_02_` test of the typed answer |
-| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_11_` test of the enhanced `Shift+Enter` sequence and the flag pop on exit |
-| `.skilled/crates/bots-tui/README.md` | Modify | The licence section names the lifted file (TX-10) and the key table gains the stash key (TX-13) |
-| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Modify | Names `codex-rs/tui/src/bottom_pane/paste_burst.rs` as the lifted source path (TX-10) |
-| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The key table and the footer lines gain the readline keys, the modified Enter and the stash key (TX-02, TX-11, TX-13) |
-| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The key table and the typing steps gain the stash key (TX-13) |
-| `evidence/review.md` | Create | The review rows |
-| `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
-| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 58 |
+| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_11_` test of `Shift+Enter`, `Alt+Enter` and the flag pop on exit |
+| `.skilled/crates/bots-tui/tests/fixtures/bots` | Modify | The fake CLI logs further stdin lines, so the chip test sees all thirty (ADR-004) |
+| `.skilled/crates/bots-tui/tests/golden/panels.txt` | Modify | The help frames that gained the new labels |
+| `.skilled/crates/bots-tui/README.md` | Modify | The chat key table gains the stash, readline and new-line keys, and the paste paragraph names the chip |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The key table gains the composer keys, and the paste paragraph describes the chip |
+| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The chat and answer key tables gain the composer keys, and the paste paragraph names the chip |
+| `decision-record.md`, `acceptance-criteria.md`, `tasks.md`, `implementation-summary.md`, `evidence/review.md` | Modify or Create | The unit records |
+
+No `paste_burst.rs`, `lib.rs` registration or `THIRD_PARTY_NOTICES.md` change exists: they belong to TX-10, which is held. No mockup, architecture or playbook file changed.
 
 ### Gates
 
@@ -134,6 +133,8 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 - Help lists `Shift+Enter new line` without a terminal support query (ADR-003, question #22).
 - Files beyond the Files list: `src/components/composer.rs` stands in for `view/panes.rs`, plus `src/event.rs`, `src/app.rs`, `tests/fixtures/bots` and `tests/golden/panels.txt` (ADR-004).
 - The crate order wait was read from the coordinator's dispatch (ADR-005).
+- The TX-02 commit `1fe6b975e5c` names the golden frame "help: the keys on a short inbox 80x24 mono", but the ascii frame of the same name changed too. The rewrite matches the code; only the commit body leaves the ascii frame out.
+- Fix round 1 chose the chip-as-one-unit rule over expanding a chip before an edit (ADR-006).
 - The docs commit `dcc300cda6e` states `rg -c 'Ctrl\+W'` and `rg -c 'Ctrl\+S'` counts of 16 and 1 for `terminal-screen.md`. The observed counts were 4 and 2. The checks still pass, but the commit body's numbers are wrong.
 <!-- /ANCHOR:how-delivered -->
 
@@ -167,9 +168,12 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 | `cargo fmt --check`, `cargo clippy -D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 755 passed and 0 failed at `19841ba7239` |
 | The playbook validator, `scenarios=58` and `violations=0` | `PASS`, `scenarios=58`, `violations=0` |
 | `THIRD_PARTY_NOTICES.md` naming the lifted source path | Held with TX-10 (ADR-001) |
-| The Fable 5.2 medium review rows in `evidence/review.md` | Not run. The coordinator runs the Z2 review. |
+| The Fable 5.2 medium review rows in `evidence/review.md` | Z2 round 1 returned REVISE 0/1/6. Fix round 1 answers all seven; each `z2-` row reads `open` until the narrow Fable re-review |
+| Fix round 1 at `39db9e8b300`: `cargo fmt --check`, clippy `-D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 760 passed, 0 failed and 1 ignored (lib 406, answer_flow 45, architecture 4, chat 98, cli_client 17, end_to_end 7, gallery 4, golden 5, panes 99, pty_smoke 15, render_keys 60) |
+| Fix round 1: the npm suite through `suite-lock.sh` | Exit 0, 1628 passed (1628) at `39db9e8b300` |
+| Fix round 1: the playbook validator | `PASS`, `scenarios=58`, `violations=0` |
 | `validate.sh --strict` and the acceptance rows | AC-002, AC-007, AC-012 (held), AC-010 and AC-011 read `Unmet` |
-| N6 watch: `flow::worker_send_has_no_deadline_and_its_own_group` | Passed in all 6 full locked suite runs of this unit, so no isolation run was needed |
+| N6 watch: `flow::worker_send_has_no_deadline_and_its_own_group` | Passed in all 7 full locked suite runs of this unit, the fix round run included, so no isolation run was needed |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -184,6 +188,7 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 5. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 58.
 6. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.002 has merged, so its five rows run one after another in one worker slot.
 7. **The stash mark needs a framed composer.** The mark sits in the composer's top rule, which a short body does not draw.
+8. **The push after a `Ctrl+Z` continue has no test.** `suspend` stops the whole process group with SIGTSTP behind the process-wide guard and a session check, so a lib test would stop the test runner. The re-push is read in code only.
 <!-- /ANCHOR:limitations -->
 
 ---

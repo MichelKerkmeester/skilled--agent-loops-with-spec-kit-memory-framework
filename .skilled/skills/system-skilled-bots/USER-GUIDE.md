@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.7.0
+version: 1.2.8.0
 ---
 
 # Skilled Bots User Guide
@@ -1227,9 +1227,18 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 | `Home` and `End` | Move the caret to the start or the end of its line |
 | `Up` and `Down` | Move the caret between draft rows, and recall a sent line from the first or the last row |
 | `Ctrl+J` | Add a line feed |
+| `Shift+Enter` | Add a line feed where the terminal grants disambiguated keys. Elsewhere it arrives as `Enter` and sends |
+| `Alt+Enter` | Add a line feed where the terminal sends Option as Meta |
+| `\` then `Enter` | Replace the backslash just before the caret with a line feed, in every terminal |
+| `Ctrl+A` and `Ctrl+E` | Move the caret to the start or the end of its line |
+| `Ctrl+W` | Delete the word before the caret and keep it for `Ctrl+Y` |
+| `Ctrl+K` | Delete from the caret to the end of its line and keep it for `Ctrl+Y` |
+| `Ctrl+Y` | Put back the text the last `Ctrl+K` or `Ctrl+W` removed |
+| `Alt+B` and `Alt+F` | Move the caret one word back or forward where the terminal sends Option as Meta |
+| `Alt+D` | Delete the word after the caret where the terminal sends Option as Meta |
 | `Ctrl+U` | Clear the draft and keep it as the newest history line |
 | `Ctrl+S` | Set the draft aside, bring it back or swap it with the draft. The composer's top rule reads `stash` while it holds text |
-| `Backspace` | Delete the character before the caret |
+| `Backspace` | Delete the character before the caret, or the whole paste chip when the caret is just after one |
 | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
 | `Ctrl+L` | Repaint the whole screen |
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
@@ -1263,6 +1272,7 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 | `Left` and `Right`, while typing | Move the caret in the typed answer |
 | `Home` and `End`, while typing | Move the caret to the start or the end of its line |
 | `Backspace`, while typing | Delete the character before the caret |
+| `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y`, `Alt+B`, `Alt+F` and `Alt+D`, while typing | Edit the typed answer as the chat keys edit a message |
 | `PgUp` and `PgDn` | Move the view up or down its own height |
 | `Esc` | Close the overlay |
 | `Ctrl+C` | Close the overlay |
@@ -1278,7 +1288,7 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 |---|---|
 | `Ctrl+D` | Exit |
 
-`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces.
+`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces. A paste of more than ten lines draws in the message as one chip, `[pasted N lines]`, and the send puts the whole paste back in its place. The chip is one unit: the caret steps over it, a delete that touches it takes it whole, and it keeps its paste while the message, the set-aside draft or the put-back text holds it.
 
 ### 6.4 Answer an item from the Inbox tab
 

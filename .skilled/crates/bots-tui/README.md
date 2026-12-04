@@ -155,9 +155,18 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Chat, typing | `Home` and `End` | Move the caret to the start or the end of its line |
 | Chat, typing | `Up` and `Down` | Move the caret between draft rows, and recall a sent line from the first or the last row |
 | Chat, typing | `Ctrl+J` | Add a line feed |
+| Chat, typing | `Shift+Enter` | Add a line feed where the terminal grants disambiguated keys. Elsewhere it arrives as `Enter` and sends |
+| Chat, typing | `Alt+Enter` | Add a line feed where the terminal sends Option as Meta |
+| Chat, typing | `\` then `Enter` | Replace the backslash just before the caret with a line feed, in every terminal |
+| Chat, typing | `Ctrl+A` and `Ctrl+E` | Move the caret to the start or the end of its line |
+| Chat, typing | `Ctrl+W` | Delete the word before the caret and keep it for `Ctrl+Y` |
+| Chat, typing | `Ctrl+K` | Delete from the caret to the end of its line and keep it for `Ctrl+Y` |
+| Chat, typing | `Ctrl+Y` | Put back the text the last `Ctrl+K` or `Ctrl+W` removed |
+| Chat, typing | `Alt+B` and `Alt+F` | Move the caret one word back or forward where the terminal sends Option as Meta |
+| Chat, typing | `Alt+D` | Delete the word after the caret where the terminal sends Option as Meta |
 | Chat, typing | `Ctrl+U` | Clear the draft and keep it as the newest history line |
 | Chat, typing | `Ctrl+S` | Set the draft aside, bring it back or swap it with the draft. The composer's top rule reads `stash` while it holds text |
-| Chat, typing | `Backspace` | Delete the character before the caret |
+| Chat, typing | `Backspace` | Delete the character before the caret, or the whole paste chip when the caret is just after one |
 | Chat, typing | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
 | Chat, typing | `Ctrl+D` | Exit |
 | Chat, bot picker | `Up` and `Down` | Select the bot above or below, and the conversations listed under the chosen bot |
@@ -193,12 +202,13 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Answer overlay | `Left` and `Right`, while typing | Move the caret in the typed answer |
 | Answer overlay | `Home` and `End`, while typing | Move the caret to the start or the end of its line |
 | Answer overlay | `Backspace`, while typing | Delete the character before the caret |
+| Answer overlay | `Ctrl+A`, `Ctrl+E`, `Ctrl+W`, `Ctrl+K`, `Ctrl+Y`, `Alt+B`, `Alt+F` and `Alt+D`, while typing | Edit the typed answer as the chat keys edit a message |
 | Answer overlay | `Esc` | Close the overlay |
 | Answer overlay | `Ctrl+C` | Close the overlay |
 | Answer overlay | `Ctrl+D` | Exit |
 | Too-small screen | `Ctrl+D` | Exit |
 
-`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces.
+`[`, `]`, `?`, `/`, `j`, `k`, `r` and the tab keys are text while you type, so press `Esc` first to change tabs. A paste into the message keeps its line feeds and never sends it, while a paste into a typed answer joins its lines with spaces. A paste of more than ten lines draws in the message as one chip, `[pasted N lines]`, and the send puts the whole paste back in its place. The chip is one unit: the caret steps over it, a delete that touches it takes it whole, and it keeps its paste while the message, the set-aside draft or the put-back text holds it.
 
 ---
 
