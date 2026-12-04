@@ -57,6 +57,8 @@ pub struct App<'t, B: Backend> {
     opener: Vec<String>,
     /// The last press: when, on which cell, and how many quick presses on that cell it ends.
     last_click: Option<(Instant, u16, u16, u8)>,
+    /// The synchronized-output bracket each frame is drawn inside, absent on a test terminal.
+    bracket: Option<crate::terminal::Bracket>,
 }
 
 /// How soon a second press on the same cell counts as a double-click, and a third as a triple.
@@ -118,6 +120,7 @@ impl<'t, B: Backend> App<'t, B> {
             } else {
                 "xdg-open".to_string()
             }],
+            bracket: None,
         }
     }
 
@@ -186,6 +189,11 @@ impl<'t, B: Backend> App<'t, B> {
     /// Replaces the sink the screen writes outside the frame.
     pub fn set_out(&mut self, out: Box<dyn std::io::Write + Send>) {
         self.out = out;
+    }
+
+    /// Sets the bracket each frame is drawn inside, or `None` on a terminal that has none.
+    pub fn set_bracket(&mut self, bracket: Option<crate::terminal::Bracket>) {
+        self.bracket = bracket;
     }
 
     /// Writes the terminal title for a count of open items and remembers the count it named.
@@ -568,10 +576,18 @@ impl<'t, B: Backend> App<'t, B> {
     fn try_draw(&mut self) -> std::io::Result<()> {
         let state = &self.state;
         let opts = &self.opts;
-        match self
+        if let Some(bracket) = &self.bracket {
+            bracket.begin();
+        }
+        let drawn = self
             .terminal
-            .draw(|frame| crate::screens::draw(frame, state, opts))
-        {
+            .draw(|frame| crate::screens::draw(frame, state, opts));
+        // The close is written on a failed draw too, so a refused frame never leaves the terminal
+        // holding its screen.
+        if let Some(bracket) = &self.bracket {
+            bracket.end();
+        }
+        match drawn {
             Ok(_) => Ok(()),
             Err(error) => Err(std::io::Error::other(error.to_string())),
         }
@@ -612,7 +628,7 @@ pub fn run<B: Backend>(
     opts: Options,
     bell: bool,
 ) -> i32 {
-    run_to_exit(terminal, events, program, opts, bell).code
+    run_to_exit(terminal, events, program, opts, bell, None).code
 }
 
 /// Runs the loop until it quits and returns how it ended.
@@ -622,8 +638,17 @@ pub fn run_to_exit<B: Backend>(
     program: Program,
     opts: Options,
     bell: bool,
+    bracket: Option<crate::terminal::Bracket>,
 ) -> Exit {
-    run_with_detect(terminal, events, program, opts, bell, OscBackend::detect)
+    run_with_detect(
+        terminal,
+        events,
+        program,
+        opts,
+        bell,
+        OscBackend::detect,
+        bracket,
+    )
 }
 
 /// Runs the loop with the notifier detection it is given, so a test can see whether a start
@@ -635,8 +660,10 @@ fn run_with_detect<B: Backend>(
     opts: Options,
     bell: bool,
     detect: impl FnOnce() -> Option<OscBackend>,
+    bracket: Option<crate::terminal::Bracket>,
 ) -> Exit {
     let mut app = App::new(terminal, program, opts);
+    app.set_bracket(bracket);
     let code = drive(&mut app, events, bell, detect);
     let print = exit_print(code, &app.state);
     Exit { code, print }
@@ -1102,6 +1129,97 @@ mod tests {
         assert_eq!(crate::terminal::take_signal(), None);
     }
 
+    /// A recording double for the modes a frame's bracket writes through.
+    struct SyncLog(std::sync::Mutex<Vec<(crate::terminal::Mode, bool)>>);
+
+    impl crate::terminal::Modes for SyncLog {
+        fn set(&self, mode: crate::terminal::Mode, on: bool) -> std::io::Result<()> {
+            self.0
+                .lock()
+                .unwrap_or_else(|error| error.into_inner())
+                .push((mode, on));
+            Ok(())
+        }
+    }
+
+    /// A refused frame still closes the bracket it opened, so the terminal is never left holding a
+    /// screen it will only show on its own timeout.
+    #[test]
+    fn dl_03_a_failed_draw_still_ends_the_bracket() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        crate::terminal::install_signal_handler().expect("the signal handler installs");
+        // A signal left by an earlier test would otherwise be the one this test reads.
+        let _ = crate::terminal::take_signal();
+
+        /// Sends one tick and leaves the channel open, so the loop handles it and then draws.
+        struct OneTick;
+        impl EventSource for OneTick {
+            fn run(self: Box<Self>, tx: Sender<Msg>) {
+                let _ = tx.send(Msg::Tick { now: 0 });
+            }
+        }
+
+        let dir = test_dir("dl-03-a-failed-draw-still-ends-the-bracket");
+        let argv = dir.join("argv.log");
+        let program = test_program(&argv, "ok");
+        let mut terminal = Terminal::new(FailingBackend {
+            inner: TestBackend::new(80, 24),
+            frames: 0,
+        })
+        .expect("the failing terminal starts");
+        let log = Arc::new(SyncLog(std::sync::Mutex::new(Vec::new())));
+        let modes: Arc<dyn crate::terminal::Modes> = log.clone();
+        let guard = crate::terminal::Guard::install(modes).expect("the guard installs");
+        let code = run_to_exit(
+            &mut terminal,
+            Box::new(OneTick),
+            program,
+            Options::default(),
+            false,
+            Some(guard.bracket()),
+        )
+        .code;
+        assert_eq!(code, 128 + libc::SIGTERM);
+
+        // The guard is still installed, so a bracket entry can only come from a draw and a bracket
+        // the failed draw left open would not be closed behind it.
+        let entries: Vec<(crate::terminal::Mode, bool)> = log
+            .0
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .iter()
+            .filter(|(mode, _)| *mode == crate::terminal::Mode::SyncUpdate)
+            .copied()
+            .collect();
+        for (index, (mode, on)) in entries.iter().enumerate() {
+            assert_eq!(*mode, crate::terminal::Mode::SyncUpdate, "{entries:?}");
+            assert_eq!(
+                *on,
+                index % 2 == 0,
+                "entry {index} breaks the on and off alternation: {entries:?}"
+            );
+        }
+        assert!(
+            entries.iter().filter(|(_, on)| *on).count() >= 2,
+            "the failed frame opened no bracket: {entries:?}"
+        );
+        assert_eq!(
+            entries.last().map(|(_, on)| *on),
+            Some(false),
+            "the bracket was left open: {entries:?}"
+        );
+        assert_eq!(
+            entries.iter().filter(|(_, on)| *on).count(),
+            entries.iter().filter(|(_, on)| !on).count(),
+            "{entries:?}"
+        );
+        drop(guard);
+    }
+
     /// A start without `--bell` never asks for the terminal variables, and a start with it does.
     #[test]
     fn tx_01_only_a_bell_start_detects_the_notifier() {
@@ -1173,6 +1291,7 @@ mod tests {
                     asked = true;
                     None
                 },
+                None,
             )
             .code;
             assert_eq!(code, 0);

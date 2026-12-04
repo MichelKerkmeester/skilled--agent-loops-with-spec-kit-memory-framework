@@ -1103,6 +1103,16 @@ impl Look {
         Some(self.tier.of(self.pair(surface).fill))
     }
 
+    /// The style a surface's whole rectangle is painted with: its fill, or none where the surfaces
+    /// draw nothing. A part paints the blanks between its runs with it, so no component names a
+    /// colour of its own.
+    pub fn surface_style(&self, surface: Surface) -> Style {
+        match self.fill(surface) {
+            Some(fill) => Style::new().bg(fill),
+            None => Style::new(),
+        }
+    }
+
     /// The style for one role.
     ///
     /// The picker names the field, `|roles| roles.tab_active`, so no lookup by string exists and a

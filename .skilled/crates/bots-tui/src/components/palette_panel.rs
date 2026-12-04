@@ -40,12 +40,19 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     // The panel covers the pane rows it took, so nothing the pane drew under it shows through the
     // blank rows that space its parts.
     frame.render_widget(Clear, rect);
-    let mut lines: Vec<Line<'static>> = Vec::with_capacity(usize::from(rect.height));
-    if rule_rows(body) > 0 {
-        lines.push(panel::rule_line(look, rect.width));
+    // The panel reads as a sheet raised over the page, with its rule as the edge the sheet stands
+    // under, so the rule keeps the page's look and every row below it is raised.
+    let rule = rule_rows(body);
+    let (rows, raised) = panel::raise(frame, rect, rule, look);
+    if rule > 0 {
+        frame.render_widget(
+            Paragraph::new(panel::rule_line(look, rect.width)),
+            Rect { height: 1, ..rect },
+        );
     }
+    let mut lines: Vec<Line<'static>> = Vec::with_capacity(usize::from(rows.height));
     lines.push(title_line(
-        look,
+        &raised,
         &entries,
         palette.selected,
         usize::from(rect.width),
@@ -53,7 +60,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     lines.push(Line::default());
     lines.push(Line::styled(
         format!("/{}", crate::text::printable(&palette.filter)),
-        look.role(|roles| roles.row),
+        raised.role(|roles| roles.row),
     ));
     lines.push(Line::default());
     // A filter that matches nothing says so, so an empty panel never reads as a slow one.
@@ -63,7 +70,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
                 "Nothing matches {}.",
                 crate::text::printable(&palette.filter)
             ),
-            look.role(|roles| roles.row),
+            raised.role(|roles| roles.row),
         ));
     }
     // A row no match armed is a row Enter ignores, so the mark waits for the key that arms one.
@@ -83,7 +90,7 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
             continue;
         }
         lines.push(entry_line(
-            look,
+            &raised,
             entry,
             armed && at == palette.selected,
             columns,
@@ -96,11 +103,11 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
             lines.extend(palette_confirm::lines(
                 confirm,
                 usize::from(rect.width),
-                look.role(|roles| roles.row),
+                raised.role(|roles| roles.row),
             ));
         }
     }
-    frame.render_widget(Paragraph::new(lines), rect);
+    frame.render_widget(Paragraph::new(lines), rows);
 }
 
 /// The menu's title line: its name at the panel's first column and the position of its selection

@@ -26,7 +26,7 @@ use crate::ids::Tab;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{ActivityGroup, ActivityRow, RunState};
 use crate::state::{activity_key, ActivityKey, PaneState, State};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
 use crate::text::count;
@@ -404,11 +404,13 @@ fn activity_body(
         });
         return (page, Vec::new(), start);
     }
+    // The dock and the column draw on the raised surface, so their ink is chosen against it.
+    let raised = look.on(Surface::Raised);
     let detail = match selected.and_then(|key| find_row(kept, key)) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
         // lines of the same page in the dock there, so the selected row's facts stay on screen.
-        Some(row) if g.dock.is_some() => activity_dock(state, row, g.width, look),
-        Some(row) => activity_detail(state, row, detail_width, look),
+        Some(row) if g.dock.is_some() => activity_dock(state, row, g.width, &raised),
+        Some(row) => activity_detail(state, row, detail_width, &raised),
         None => Vec::new(),
     };
     let body = Body {

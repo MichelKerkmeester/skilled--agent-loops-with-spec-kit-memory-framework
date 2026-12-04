@@ -16,6 +16,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use crate::components::clip_spans;
+use crate::components::panel;
 use crate::layout::overlay::{answer_value, layout, rule_rows, split, view_size, ContentLine, Ink};
 use crate::state::{Phase, State};
 use crate::style::look::Look;
@@ -42,15 +43,6 @@ fn run_style(look: &Look, ink: Ink, body: Style) -> Style {
         // A refused answer keeps the role the sheet holds for a panel line that was refused.
         Ink::Failed => look.role(|roles| roles.panel_refused),
     }
-}
-
-/// The rule across the panel's width, the one mark that separates it from the pane above.
-fn rule_line(look: &Look, width: u16) -> Line<'static> {
-    let rule = look.glyph(|glyphs| glyphs.rule);
-    Line::from(Span::styled(
-        rule.repeat(usize::from(width)),
-        look.role(|roles| roles.panel_rule),
-    ))
 }
 
 /// The line the view draws in place of the content it hides: the arrow of the direction the
@@ -114,10 +106,26 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     if panel.width == 0 || panel.height == 0 {
         return;
     }
+    // The panel reads as a sheet raised over the page, with its rule as the edge, so the rule keeps
+    // the page look and every row under it is raised.
+    let rule = rule_rows(body);
+    let (rows, raised) = panel::raise(frame, panel, rule, look);
+    if rule > 0 {
+        let edge = Rect::new(panel.x, panel.y, panel.width, 1);
+        // The rule takes the page body style too, so a sending panel dims its edge as before.
+        let edge_style = match overlay.phase == Phase::Sending {
+            true => look.role(|roles| roles.panel_sending),
+            false => look.role(|roles| roles.panel),
+        };
+        frame.render_widget(
+            Paragraph::new(panel::rule_line(look, panel.width)).style(edge_style),
+            edge,
+        );
+    }
     // A panel whose line is on its way dims, so the keys it waits on read as locked.
     let body_style = match overlay.phase == Phase::Sending {
-        true => look.role(|roles| roles.panel_sending),
-        false => look.role(|roles| roles.panel),
+        true => raised.role(|roles| roles.panel_sending),
+        false => raised.role(|roles| roles.panel),
     };
     let layout = layout(state, overlay);
     let room = layout.room;
@@ -129,23 +137,20 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     // marker stands where the reading goes on.
     let paging = hidden_above > 0 || hidden_below > 0;
     let marker_at_top = paging && hidden_below == 0;
-    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let ellipsis = raised.glyph(|glyphs| glyphs.ellipsis);
     let mut lines: Vec<Line<'static>> = Vec::with_capacity(layout.lines.len() + 2);
-    if rule_rows(body) > 0 {
-        lines.push(rule_line(look, panel.width));
-    }
     if marker_at_top {
-        lines.push(marker_line(look, hidden_above, hidden_below));
+        lines.push(marker_line(&raised, hidden_above, hidden_below));
     }
     for (offset, line) in layout.lines.iter().skip(top).take(room).enumerate() {
         let at = top.saturating_add(offset);
-        let spans = spans_of(look, line, layout.mark == Some(at), body_style);
+        let spans = spans_of(&raised, line, layout.mark == Some(at), body_style);
         lines.push(clip_spans(spans, width, ellipsis));
     }
     if paging && !marker_at_top {
-        lines.push(marker_line(look, hidden_above, hidden_below));
+        lines.push(marker_line(&raised, hidden_above, hidden_below));
     }
-    frame.render_widget(Paragraph::new(lines).style(body_style), panel);
+    frame.render_widget(Paragraph::new(lines).style(body_style), rows);
     if overlay.phase == Phase::Typing {
         // The typed line is the panel's last content line, so the caret's cell is the one cell the
         // operator has to see.
@@ -153,9 +158,7 @@ pub fn draw(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
         if index >= top && index < top.saturating_add(room) {
             let marker = u16::from(marker_at_top);
             let offset = u16::try_from(index - top).unwrap_or(u16::MAX);
-            let row = rule_rows(body)
-                .saturating_add(marker)
-                .saturating_add(offset);
+            let row = rule.saturating_add(marker).saturating_add(offset);
             let (_, column) = answer_value(&overlay.buffer, overlay.caret, width);
             let x = panel
                 .x

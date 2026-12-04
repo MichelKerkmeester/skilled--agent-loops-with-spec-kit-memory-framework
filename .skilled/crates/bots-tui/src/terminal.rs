@@ -8,6 +8,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use std::io::IsTerminal as _;
 use std::io::Write as _;
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use std::sync::{Arc, Mutex, Once};
@@ -28,6 +29,9 @@ static HOOK: Once = Once::new();
 /// Whether the installed guard captures the mouse, so every leave turns capture off and a return
 /// from a suspend turns it on again. Without `--mouse` it stays false and capture is never on.
 static MOUSE: AtomicBool = AtomicBool::new(false);
+/// Whether a frame's bracket is open, so a leave that interrupts a draw closes it first and a clean
+/// leave writes no stray close.
+static SYNC_OPEN: AtomicBool = AtomicBool::new(false);
 /// The termination signal the handler recorded, or 0 when none is pending.
 static SIGNAL: AtomicI32 = AtomicI32::new(0);
 
@@ -67,6 +71,9 @@ pub enum Mode {
     Title,
     /// Mouse capture, so the wheel and a click arrive as events. On only under `--mouse`.
     MouseCapture,
+    /// Synchronized output, opened before a frame is drawn and closed after it, so the terminal
+    /// shows the frame whole rather than half painted.
+    SyncUpdate,
 }
 
 /// The terminal mode calls the guard makes.
@@ -82,6 +89,13 @@ pub struct CrosstermModes;
 pub struct Guard {
     modes: Arc<dyn Modes>,
     restored: Arc<AtomicBool>,
+}
+
+/// Opens and closes the synchronized-output bracket around one frame. It holds its own handle on
+/// the modes, so a draw never holds the guard's lock and the panic hook can always take it.
+#[derive(Clone)]
+pub struct Bracket {
+    modes: Arc<dyn Modes>,
 }
 
 /// How a start-up read of the terminal's answers ended.
@@ -158,6 +172,26 @@ impl Modes for CrosstermModes {
             (Mode::MouseCapture, false) => {
                 crossterm::execute!(std::io::stdout(), crossterm::event::DisableMouseCapture)
             }
+            (Mode::SyncUpdate, true) => {
+                // A pipe or a file would keep the bracket bytes as text.
+                if !std::io::stdout().is_terminal() {
+                    return Ok(());
+                }
+                crossterm::execute!(
+                    std::io::stdout(),
+                    crossterm::terminal::BeginSynchronizedUpdate
+                )
+            }
+            (Mode::SyncUpdate, false) => {
+                // A pipe or a file would keep the bracket bytes as text.
+                if !std::io::stdout().is_terminal() {
+                    return Ok(());
+                }
+                crossterm::execute!(
+                    std::io::stdout(),
+                    crossterm::terminal::EndSynchronizedUpdate
+                )
+            }
         }
     }
 }
@@ -165,6 +199,11 @@ impl Modes for CrosstermModes {
 /// Turns every mode off in the order that leaves the terminal usable, and ignores each error so
 /// one failure cannot skip the rest.
 fn leave_all(modes: &dyn Modes) {
+    // A frame cut off mid-draw ends its bracket before any other mode, so the terminal shows what it
+    // holds.
+    if SYNC_OPEN.swap(false, Ordering::SeqCst) {
+        let _ = modes.set(Mode::SyncUpdate, false);
+    }
     // Capture is the last mode on, so it is the first one off, and only when it was turned on.
     if MOUSE.load(Ordering::SeqCst) {
         let _ = modes.set(Mode::MouseCapture, false);
@@ -214,6 +253,7 @@ impl Guard {
     /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
     pub fn install_with(modes: Arc<dyn Modes>, mouse: bool) -> std::io::Result<Guard> {
         MOUSE.store(false, Ordering::SeqCst);
+        SYNC_OPEN.store(false, Ordering::SeqCst);
         for mode in [
             Mode::Raw,
             Mode::AlternateScreen,
@@ -263,6 +303,11 @@ impl Guard {
         Ok(Guard { modes, restored })
     }
 
+    /// Returns the handle that brackets one frame's draw through the guard's modes.
+    pub fn bracket(&self) -> Bracket {
+        Bracket::new(Arc::clone(&self.modes))
+    }
+
     /// Turns the modes off, at most once.
     pub fn restore(&self) {
         if !self.restored.swap(true, Ordering::SeqCst) {
@@ -287,6 +332,26 @@ impl Guard {
 impl Drop for Guard {
     fn drop(&mut self) {
         self.restore();
+    }
+}
+
+impl Bracket {
+    /// Holds the modes one frame's bracket is written through.
+    pub fn new(modes: Arc<dyn Modes>) -> Bracket {
+        Bracket { modes }
+    }
+
+    /// Opens the bracket, so the terminal holds the frame's bytes until the close arrives.
+    pub fn begin(&self) {
+        SYNC_OPEN.store(true, Ordering::SeqCst);
+        let _ = self.modes.set(Mode::SyncUpdate, true);
+    }
+
+    /// Closes the bracket, when one is open, so the terminal shows the frame it holds.
+    pub fn end(&self) {
+        if SYNC_OPEN.swap(false, Ordering::SeqCst) {
+            let _ = self.modes.set(Mode::SyncUpdate, false);
+        }
     }
 }
 
@@ -721,6 +786,76 @@ mod tests {
                 (Mode::Raw, false),
             ]
         );
+    }
+
+    /// A frame's bracket goes through the modes like any other, and a leave that interrupts a draw
+    /// closes it before the rest, while a return to the screen never reopens it.
+    #[test]
+    fn dl_03_the_bracket_goes_through_modes_and_leave_all_ends_it() {
+        let _serial = serial();
+        clear_active();
+        let modes = Arc::new(RecordingModes::new(None));
+        let dyn_modes: Arc<dyn Modes> = modes.clone();
+        let guard = Guard::install(dyn_modes).unwrap();
+        let bracket = guard.bracket();
+        bracket.begin();
+        bracket.end();
+        bracket.begin();
+        drop(guard);
+        let mut expected = vec![
+            (Mode::SyncUpdate, true),
+            (Mode::SyncUpdate, false),
+            (Mode::SyncUpdate, true),
+            (Mode::SyncUpdate, false),
+        ];
+        expected.extend(six_offs());
+        let entries = modes.entries();
+        assert_eq!(entries[6..].to_vec(), expected, "{entries:?}");
+
+        clear_active();
+        let later = Arc::new(RecordingModes::new(None));
+        let dyn_later: Arc<dyn Modes> = later.clone();
+        let guard = Guard::install(dyn_later).unwrap();
+        let bracket = guard.bracket();
+        bracket.begin();
+        bracket.end();
+        run_outside(|| ());
+        drop(guard);
+        let entries = later.entries();
+        let closed = entries
+            .iter()
+            .position(|entry| *entry == (Mode::SyncUpdate, false))
+            .expect("the bracket end writes a close");
+        assert!(
+            !entries[closed + 1..].contains(&(Mode::SyncUpdate, true)),
+            "{entries:?}"
+        );
+        assert_eq!(
+            entries
+                .iter()
+                .filter(|entry| entry.0 == Mode::SyncUpdate)
+                .count(),
+            2,
+            "{entries:?}"
+        );
+    }
+
+    /// A panic inside a draw goes through the hook, which ends the frame's bracket before it turns
+    /// any other mode off.
+    #[test]
+    fn dl_03_a_panic_inside_the_draw_ends_the_bracket_first() {
+        let _serial = serial();
+        clear_active();
+        let modes = Arc::new(RecordingModes::new(None));
+        let dyn_modes: Arc<dyn Modes> = modes.clone();
+        let guard = Guard::install(dyn_modes).unwrap();
+        let bracket = guard.bracket();
+        bracket.begin();
+        let _ = std::panic::catch_unwind(|| panic!("a draw that panics"));
+        let mut expected = vec![(Mode::SyncUpdate, false)];
+        expected.extend(six_offs());
+        assert_eq!(modes.offs(), expected);
+        drop(guard);
     }
 
     /// Without the flag the guard never turns capture on or off, so native selection stays.

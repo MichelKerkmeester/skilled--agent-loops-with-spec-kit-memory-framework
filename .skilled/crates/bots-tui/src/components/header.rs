@@ -8,17 +8,18 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::style::Style;
 use ratatui::text::{Line, Span};
-use ratatui::widgets::Paragraph;
+use ratatui::widgets::{Paragraph, Widget};
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::tab_bar;
 use crate::model::parse_utc;
 use crate::state::{bot_count, State};
-use crate::style::look::{Look, Tier};
+use crate::style::look::{Look, Surface, Tier};
 use crate::style::sheet::SHEET;
 use crate::text::age::{age_label, stale_label};
 use crate::text::printable;
@@ -210,9 +211,34 @@ pub fn top_bar(state: &State, width: u16, look: &Look) -> TopBar {
 ///
 /// The caller owns the warning the row drops, so a flag that does not fit its own bar is still
 /// drawn rather than lost.
+///
+/// The row stands on the chrome fill, so the strip reads as the window's own chrome, and every
+/// cell of it carries the fill, the gaps between its runs included. The active tab's run is cut out
+/// of the strip and stands on the page, so the tab reads as joined to the page under it. A look
+/// whose surfaces draw nothing keeps the row exactly as it drew before, so the mono, ASCII and
+/// 16-colour frames do not move.
 pub fn draw_top_bar(frame: &mut Frame, area: Rect, state: &State, look: &Look) -> Option<String> {
-    let bar = top_bar(state, area.width, look);
-    frame.render_widget(Paragraph::new(Line::from(bar.spans)), area);
+    if look.fill(Surface::Chrome).is_none() {
+        let bar = top_bar(state, area.width, look);
+        frame.render_widget(Paragraph::new(Line::from(bar.spans)), area);
+        return bar.overflow;
+    }
+    let bar = top_bar(state, area.width, &look.on(Surface::Chrome));
+    let row = Paragraph::new(Line::from(bar.spans)).style(look.surface_style(Surface::Chrome));
+    frame.render_widget(row, area);
+    // The same row drawn on the page carries no fill, so its cells are what the cut-out leaves
+    // behind. The underline below marks the same columns, so the cut and the underline read as one
+    // tab rather than as a gap in the strip.
+    let page = top_bar(state, area.width, look);
+    let mut scratch = Buffer::empty(area);
+    Paragraph::new(Line::from(page.spans)).render(area, &mut scratch);
+    let (start, length) = tab_bar::underline_span(state, area.width);
+    let from = start.min(area.width);
+    let to = start.saturating_add(length).min(area.width);
+    for x in from..to {
+        let column = area.x.saturating_add(x);
+        frame.buffer_mut()[(column, area.y)] = scratch[(column, area.y)].clone();
+    }
     bar.overflow
 }
 

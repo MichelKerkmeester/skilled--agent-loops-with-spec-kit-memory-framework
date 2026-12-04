@@ -43,7 +43,8 @@ use bots_tui::state::{
     AnswerError, AnsweredRow, ChatMode, ChatSending, FailKind, Msg, Outcome, Overlay, Palette,
     Payload, Phase, Read, ReadError, Remote, Scope, Size, Source, State, StatusLine,
 };
-use bots_tui::style::look::Tier;
+use bots_tui::style::look::{Ground, Polarity, Surface as Plane, Tier};
+use bots_tui::style::Theme;
 use bots_tui::update::answers::on_answered;
 use bots_tui::update::reads::on_fetched;
 use bots_tui::update::update;
@@ -3023,6 +3024,140 @@ fn golden_panels() {
 #[test]
 fn golden_tiers() {
     check("tiers.txt", &tiers_entries());
+}
+
+/// Whatever a later change puts on a surface, the text over it must stay readable and no glyph may
+/// move, so every state a golden file records is drawn under each terminal a fill has to hold on and
+/// compared cell for cell against the same state drawn with no surface at all.
+#[test]
+fn dl_sweep_every_recorded_state_keeps_its_cells() {
+    let [(dark, dark_opts), (light, light_opts), (c256, c256_opts), (off, off_opts)] =
+        option_sets();
+    assert!(
+        Theme::new(&off_opts).look().fill(Plane::Raised).is_none(),
+        "{off} draws a raised fill, so no frame of the sweep is the surface-free one"
+    );
+
+    let mut entries: Vec<Entry> = lists_entries();
+    entries.extend(panels_entries());
+    entries.extend(chat_entries());
+
+    for entry in &entries {
+        // A shot's mode names the flags one golden block draws with, so a state recorded at one size
+        // in several modes is swept once at that size.
+        let mut sizes: Vec<(u16, u16)> = Vec::new();
+        for &(cols, rows, _) in &entry.shots {
+            if sizes.contains(&(cols, rows)) {
+                continue;
+            }
+            sizes.push((cols, rows));
+            let state = (entry.build)(cols, rows);
+            let plain = drawn_frame(&state, cols, rows, &off_opts);
+            for (set, opts) in [(dark, dark_opts), (light, light_opts), (c256, c256_opts)] {
+                let look = Theme::new(&opts).look();
+                let fills: Vec<Color> =
+                    [Plane::Chrome, Plane::Raised, Plane::Selection, Plane::Ask]
+                        .into_iter()
+                        .filter_map(|plane| look.fill(plane))
+                        .collect();
+                let drawn = drawn_frame(&state, cols, rows, &opts);
+                check_frame(&entry.name, cols, rows, set, &fills, &drawn, &plain);
+            }
+        }
+    }
+}
+
+/// The four option sets the sweep draws under: a truecolor terminal that reported no page, one that
+/// reported a light page, the fixed 256-colour table and a mid-grey page the contrast guard refuses
+/// so its draw carries no surface at all.
+///
+/// A surface is a fill and the inks chosen against it, so each set names one background a reader can
+/// meet, and the refused page gives the sweep the surface-free frame it reads every glyph against.
+fn option_sets() -> [(&'static str, Options); 4] {
+    [
+        (
+            "dark",
+            Options {
+                tier: Tier::Rgb,
+                ..Options::default()
+            },
+        ),
+        (
+            "light",
+            Options {
+                tier: Tier::Rgb,
+                ground: Ground {
+                    polarity: Polarity::Light,
+                    page: Some((0xfa, 0xfa, 0xfa)),
+                },
+                ..Options::default()
+            },
+        ),
+        (
+            "c256",
+            Options {
+                tier: Tier::C256,
+                ..Options::default()
+            },
+        ),
+        (
+            "off",
+            Options {
+                tier: Tier::Rgb,
+                ground: Ground {
+                    polarity: Polarity::Dark,
+                    page: Some((0x77, 0x77, 0x77)),
+                },
+                ..Options::default()
+            },
+        ),
+    ]
+}
+
+/// One state drawn at one size under one option set, through the terminal and the draw call the
+/// golden recording makes, so the sweep reads exactly the cells a golden file holds.
+fn drawn_frame(state: &State, cols: u16, rows: u16, opts: &Options) -> Buffer {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the sweep terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, opts))
+        .expect("the sweep frame draws");
+    terminal.backend().buffer().clone()
+}
+
+/// The two debts a drawn cell owes a fill it sits on: an ink over it and the glyph the surface-free
+/// draw put in the same cell.
+///
+/// A fill may paint the cells under a glyph and may never move one, and a word may never land on a
+/// fill in the terminal's own ink, which on a graded plane is the one ink nothing chose against it.
+/// A space over a fill is the fill itself, so it owes no ink.
+fn check_frame(
+    name: &str,
+    cols: u16,
+    rows: u16,
+    set: &str,
+    fills: &[Color],
+    drawn: &Buffer,
+    plain: &Buffer,
+) {
+    for y in 0..rows {
+        for x in 0..cols {
+            let cell = &drawn[(x, y)];
+            if fills.contains(&cell.bg) && cell.fg == Color::Reset && cell.symbol() != " " {
+                panic!(
+                    "{name} {cols}x{rows} {set} ({x}, {y}) draws {:?} on a fill with no ink behind it",
+                    cell.symbol()
+                );
+            }
+            let want = plain[(x, y)].symbol();
+            if cell.symbol() != want {
+                panic!(
+                    "{name} {cols}x{rows} {set} ({x}, {y}) draws {:?} where the surface-free draw has {want:?}",
+                    cell.symbol()
+                );
+            }
+        }
+    }
 }
 
 /// The key table's rows in the one order the screen reads them, which is the order that decides

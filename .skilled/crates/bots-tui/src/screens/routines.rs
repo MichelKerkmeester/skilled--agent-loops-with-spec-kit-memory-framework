@@ -22,7 +22,7 @@ use crate::components::routine_row::{routine_height, routine_line};
 use crate::ids::{BotId, Tab};
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::state::{PaneState, State};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
 use crate::text::{clip, count};
@@ -236,12 +236,14 @@ fn routines_body(
         });
         return (page, Vec::new(), start);
     }
+    // The frame paints the column and the dock on the raised plane, so their inks are chosen there.
+    let raised = look.on(Surface::Raised);
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
             // A body too narrow for the column and tall enough to spare the bottom rows draws four
             // lines of the same page in the dock there, so the selected routine stays in view.
-            Some(routine) if g.dock.is_some() => routines_dock(state, routine, g.width, look),
-            Some(routine) => routines_detail(state, routine, detail_width, look),
+            Some(routine) if g.dock.is_some() => routines_dock(state, routine, g.width, &raised),
+            Some(routine) => routines_detail(state, routine, detail_width, &raised),
             None => Vec::new(),
         };
     let body = Body {
