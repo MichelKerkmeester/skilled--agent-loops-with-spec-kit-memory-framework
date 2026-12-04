@@ -1563,7 +1563,8 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
 /// the operator is reading there. The open detail has nothing to scroll. Without `--mouse` the
 /// wheel is unbound, so a report from a terminal another program left in mouse mode moves nothing.
 fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
-    if !state.mouse || state.too_small() || detail_open(state) {
+    // The theme list is exclusive, so the wheel moves nothing under it.
+    if !state.mouse || state.too_small() || detail_open(state) || state.themes.is_some() {
         return Vec::new();
     }
     let step = if up { Action::MoveUp } else { Action::MoveDown };

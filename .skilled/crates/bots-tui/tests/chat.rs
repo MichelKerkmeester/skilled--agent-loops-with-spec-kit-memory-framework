@@ -1488,6 +1488,23 @@ fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
     );
 }
 
+/// The theme list is exclusive, so a wheel step under it scrolls no transcript and moves nothing.
+#[test]
+fn tx_17_the_wheel_does_nothing_under_the_theme_list() {
+    let mut state = chat_state_at(80, 24, ten_turns());
+    state.active_tab = Tab::Chat;
+    state.mouse = true;
+    state.chat_view.bot = Some(BotId("hello".into()));
+    assert!(bots_tui::state::chat_max_scroll(&state) >= 2);
+    update(&mut state, Msg::Key(Key::Alt('t')));
+    assert!(state.themes.is_some(), "Alt+T opened the list");
+    let open = state.clone();
+    update(&mut state, Msg::Wheel { up: true });
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.chat_view.scroll_from_bottom, 0);
+    assert_eq!(state, open, "a wheel step moved the screen under the list");
+}
+
 /// Under the flag a wheel step over the transcript scrolls it one step each way, and while a
 /// draft is typed the wheel still scrolls and never walks the history.
 #[test]
