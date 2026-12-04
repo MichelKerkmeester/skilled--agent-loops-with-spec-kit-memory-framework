@@ -445,6 +445,17 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
                     used = width_of(&row);
                 }
                 None => {
+                    // A row with no text yet gives up a space of its indent instead, so a deep
+                    // item keeps its mark with its first character rather than end a row on it.
+                    let bare = lead == row.len()
+                        && row
+                            .first()
+                            .is_some_and(|(c, mark)| *c == ' ' && *mark != Mark::Bullet);
+                    if bare {
+                        row.remove(0);
+                        used = used.saturating_sub(1);
+                        continue;
+                    }
                     rows.push(std::mem::take(&mut row));
                     used = 0;
                 }
@@ -1002,6 +1013,20 @@ after",
         let item = render("- abcdefghijklmnop", 10);
         assert_eq!(texts(&item)[0], "- abcdefgh");
         assert_eq!(texts(&item)[1], "  ijklmnop");
+    }
+
+    /// A deep item on a narrow row gives up indent before it leaves its mark alone at the end of
+    /// a row, so the mark and the item's first character share the first row.
+    #[test]
+    fn tx_04_a_deep_item_on_a_narrow_row_keeps_its_mark_with_its_text() {
+        let lines = render("        - x", 10);
+        let first = texts(&lines)[0].clone();
+        assert!(!first.ends_with("- "), "{first:?} ends with a bare mark");
+        assert!(first.trim_start().starts_with("- x"), "{:?}", texts(&lines));
+        for line in &lines {
+            let drawn = line.text();
+            assert!(UnicodeWidthStr::width(drawn.as_str()) <= 10, "{drawn:?}");
+        }
     }
 
     /// Inline code inside a heading keeps the code mark, the rest of the line the heading one.
