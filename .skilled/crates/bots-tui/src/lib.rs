@@ -43,6 +43,8 @@ pub mod style;
 pub mod terminal;
 /// Pure functions over strings.
 pub mod text;
+/// How the state changes: the reducer.
+pub mod update;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS

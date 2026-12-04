@@ -38,6 +38,9 @@ use crate::text::draft::{
 };
 pub use crate::text::draft::{draft_caret, draft_index_at, wrap_draft};
 pub use crate::text::wrap;
+pub use crate::update::lists::{
+    clamp_scroll, on_drill_action, on_list_action, reconcile_selection,
+};
 
 pub use status::{
     bot_count, finished_run, first_run, is_notice, open_count, read_failure_text, spinner_moving,
@@ -2832,7 +2835,7 @@ pub fn chat_fields_open(state: &State) -> bool {
 }
 
 /// Whether the active list tab has a selected row.
-fn selected_row(state: &State) -> bool {
+pub(crate) fn selected_row(state: &State) -> bool {
     match state.active_tab {
         Tab::Activity => state.activity_view.selected.is_some(),
         Tab::Inbox => state.inbox_view.selected.is_some(),
@@ -3717,193 +3720,6 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
     }
 }
 
-/// The list's move actions on the active tab's pane view.
-pub fn on_list_action(state: &mut State, action: Action) -> Vec<Effect> {
-    let page = state.page_rows();
-    match state.active_tab {
-        Tab::Activity => {
-            let keys = activity_keys(state);
-            if keys.is_empty() {
-                return Vec::new();
-            }
-            let position = keys
-                .iter()
-                .position(|key| state.activity_view.selected.as_ref() == Some(key));
-            let current = match position {
-                Some(index) => index,
-                None => state.activity_view.anchor.min(keys.len() - 1),
-            };
-            let next = match action {
-                Action::MoveUp => current.saturating_sub(1),
-                Action::MoveDown => (current + 1).min(keys.len() - 1),
-                Action::PageUp => current.saturating_sub(page),
-                Action::PageDown => (current + page).min(keys.len() - 1),
-                _ => current,
-            };
-            state.activity_view.selected = Some(keys[next].clone());
-            state.activity_view.anchor = next;
-        }
-        Tab::Inbox => {
-            let keys = inbox_keys(state);
-            if keys.is_empty() {
-                return Vec::new();
-            }
-            let position = keys
-                .iter()
-                .position(|key| state.inbox_view.selected.as_ref() == Some(key));
-            let current = match position {
-                Some(index) => index,
-                None => state.inbox_view.anchor.min(keys.len() - 1),
-            };
-            let next = match action {
-                Action::MoveUp => current.saturating_sub(1),
-                Action::MoveDown => (current + 1).min(keys.len() - 1),
-                Action::PageUp => current.saturating_sub(page),
-                Action::PageDown => (current + page).min(keys.len() - 1),
-                _ => current,
-            };
-            state.inbox_view.selected = Some(keys[next].clone());
-            state.inbox_view.anchor = next;
-        }
-        Tab::Routines => {
-            let keys = routine_keys(state);
-            if keys.is_empty() {
-                return Vec::new();
-            }
-            let position = keys
-                .iter()
-                .position(|key| state.routines_view.selected.as_ref() == Some(key));
-            let current = match position {
-                Some(index) => index,
-                None => state.routines_view.anchor.min(keys.len() - 1),
-            };
-            let next = match action {
-                Action::MoveUp => current.saturating_sub(1),
-                Action::MoveDown => (current + 1).min(keys.len() - 1),
-                Action::PageUp => current.saturating_sub(page),
-                Action::PageDown => (current + page).min(keys.len() - 1),
-                _ => current,
-            };
-            state.routines_view.selected = Some(keys[next].clone());
-            state.routines_view.anchor = next;
-        }
-        Tab::Chat => return Vec::new(),
-    }
-    clamp_scroll(state);
-    Vec::new()
-}
-
-/// The two list keys of the main and inbox contexts: read again now and drill into a row.
-pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
-    match action {
-        Action::Refresh => {
-            // The poll due time moves back to now, so the next read runs at once rather than at the
-            // end of the wait the last refresh set.
-            state.next_poll_at = state.now;
-            refresh(state)
-        }
-        Action::Drill => match state.active_tab {
-            Tab::Activity => {
-                // The row the selection names carries the bot whose prompt the drill opens, so the
-                // row is read out before the inbox is touched.
-                let bot = state
-                    .activity
-                    .rows
-                    .iter()
-                    .flat_map(|group| group.rows.iter().map(move |row| (group, row)))
-                    .find(|(group, row)| {
-                        state.activity_view.selected.as_ref() == Some(&activity_key(group, row))
-                    })
-                    .filter(|(_, row)| row.state == RunState::NeedsYou)
-                    .map(|(_, row)| row.bot_id.clone());
-                let Some(bot) = bot else {
-                    return Vec::new();
-                };
-                // The oldest open item of that bot is the one the answer waits on, so it is the one
-                // the drill opens.
-                let item = state
-                    .inbox
-                    .rows
-                    .iter()
-                    .filter(|item| item.bot_id == bot && item.state == ItemState::Open)
-                    .min_by(|left, right| left.at.cmp(&right.at))
-                    .map(|item| item.id.clone());
-                let Some(item) = item else {
-                    return Vec::new();
-                };
-                // A row filter could hide the item the drill names. Clearing it first keeps the
-                // selection on that item instead of moving to another bot's item and opening its
-                // prompt.
-                state.filters.inbox.clear();
-                state.drill_origin =
-                    Some(DrillOrigin::Activity(state.activity_view.selected.clone()));
-                state.active_tab = Tab::Inbox;
-                state.inbox_view.selected = Some(item);
-                reconcile_selection(state, Surface::Inbox);
-                clamp_scroll(state);
-                on_overlay_action(state, Action::OpenItem)
-            }
-            Tab::Routines => {
-                // A routine with no last run names no row on the list, so there is nothing to show.
-                let run = state
-                    .routines
-                    .rows
-                    .iter()
-                    .find(|routine| state.routines_view.selected.as_ref() == Some(&routine.bot_id))
-                    .and_then(|routine| routine.last_run.as_ref())
-                    .map(|run| run.run_id.clone());
-                let Some(run) = run else {
-                    return Vec::new();
-                };
-                // A row filter could hide the run row the drill names, so it is cleared before the
-                // selection looks for that row.
-                state.filters.activity.clear();
-                state.drill_origin =
-                    Some(DrillOrigin::Routines(state.routines_view.selected.clone()));
-                state.active_tab = Tab::Activity;
-                // The first row carrying the run id is the row the run moved to, so the selection
-                // follows the run rather than the slot the routine fired from.
-                let key = state.activity.rows.iter().find_map(|group| {
-                    group
-                        .rows
-                        .iter()
-                        .find(|row| row.run_id.as_deref() == Some(run.as_str()))
-                        .map(|row| activity_key(group, row))
-                });
-                if let Some(key) = key {
-                    state.activity_view.selected = Some(key);
-                    reconcile_selection(state, Surface::Activity);
-                    clamp_scroll(state);
-                }
-                refresh(state)
-            }
-            Tab::Inbox | Tab::Chat => Vec::new(),
-        },
-        Action::DrillBack => {
-            let Some(origin) = state.drill_origin.take() else {
-                return Vec::new();
-            };
-            // The row the drill left is selected again where it still stands, and the reconcile
-            // moves to its neighbour when a read since has dropped it.
-            match origin {
-                DrillOrigin::Activity(selected) => {
-                    state.active_tab = Tab::Activity;
-                    state.activity_view.selected = selected;
-                    reconcile_selection(state, Surface::Activity);
-                }
-                DrillOrigin::Routines(selected) => {
-                    state.active_tab = Tab::Routines;
-                    state.routines_view.selected = selected;
-                    reconcile_selection(state, Surface::Routines);
-                }
-            }
-            clamp_scroll(state);
-            refresh(state)
-        }
-        _ => Vec::new(),
-    }
-}
-
 /// Clears the transcript, as a change of bot or of conversation does, so the lines of the
 /// conversation left behind are not drawn under the newest one.
 fn clear_transcript(state: &mut State) {
@@ -4336,103 +4152,9 @@ pub fn filtered_view(state: &State) -> State {
     shown
 }
 
-/// Keeps the selection when it survives a read, else falls to the nearest row.
-pub fn reconcile_selection(state: &mut State, surface: Surface) {
-    match surface {
-        Surface::Status | Surface::Chat => return,
-        Surface::Activity => {
-            let keys = activity_keys(state);
-            if keys.is_empty() {
-                state.activity_view.selected = None;
-                state.activity_view.anchor = 0;
-                state.activity_view.scroll = 0;
-            } else {
-                let position = keys
-                    .iter()
-                    .position(|key| state.activity_view.selected.as_ref() == Some(key));
-                match position {
-                    Some(index) => state.activity_view.anchor = index,
-                    None => {
-                        let index = state.activity_view.anchor.min(keys.len() - 1);
-                        state.activity_view.selected = Some(keys[index].clone());
-                        state.activity_view.anchor = index;
-                    }
-                }
-            }
-        }
-        Surface::Inbox => {
-            let keys = inbox_keys(state);
-            if keys.is_empty() {
-                state.inbox_view.selected = None;
-                state.inbox_view.anchor = 0;
-                state.inbox_view.scroll = 0;
-            } else {
-                let position = keys
-                    .iter()
-                    .position(|key| state.inbox_view.selected.as_ref() == Some(key));
-                match position {
-                    Some(index) => state.inbox_view.anchor = index,
-                    None => {
-                        let index = state.inbox_view.anchor.min(keys.len() - 1);
-                        state.inbox_view.selected = Some(keys[index].clone());
-                        state.inbox_view.anchor = index;
-                    }
-                }
-            }
-        }
-        Surface::Routines => {
-            let keys = routine_keys(state);
-            if keys.is_empty() {
-                state.routines_view.selected = None;
-                state.routines_view.anchor = 0;
-                state.routines_view.scroll = 0;
-            } else {
-                let position = keys
-                    .iter()
-                    .position(|key| state.routines_view.selected.as_ref() == Some(key));
-                match position {
-                    Some(index) => state.routines_view.anchor = index,
-                    None => {
-                        let index = state.routines_view.anchor.min(keys.len() - 1);
-                        state.routines_view.selected = Some(keys[index].clone());
-                        state.routines_view.anchor = index;
-                    }
-                }
-            }
-        }
-    }
-    // A detail page with no row left under it closes for good, so a later selection on this tab
-    // or another one never reopens a page the operator did not ask for there.
-    if !selected_row(state) {
-        state.detail = false;
-    }
-    clamp_scroll(state);
-}
-
-/// Moves each scroll so its selected row stays visible.
-pub fn clamp_scroll(state: &mut State) {
-    // Each list pane decides its own window from the one the state kept, so the number stored here
-    // is the first line the pane draws and a later click or key reads the same window.
-    let shown = filtered_view(state);
-    let area = crate::layout::frame::body_rect(state);
-    let look = plain_look();
-    state.activity_view.scroll = match state.activity_view.selected {
-        None => 0,
-        Some(_) => crate::screens::activity::activity_window_start(&shown, &look, area),
-    };
-    state.inbox_view.scroll = match state.inbox_view.selected {
-        None => 0,
-        Some(_) => crate::screens::inbox::inbox_window_start(&shown, &look, area),
-    };
-    state.routines_view.scroll = match state.routines_view.selected {
-        None => 0,
-        Some(_) => crate::screens::routines::routines_window_start(&shown, &look, area),
-    };
-}
-
 /// The look a list is laid out in to find where its rows stand. Where a row stands depends on the
 /// state and the body's size alone, never on colour or glyphs, so any look reads it.
-fn plain_look() -> crate::style::look::Look {
+pub(crate) fn plain_look() -> crate::style::look::Look {
     crate::style::look::Look::new(
         &crate::style::sheet::SHEET,
         crate::style::look::Tier::C16,
@@ -4459,7 +4181,7 @@ pub fn activity_key(group: &ActivityGroup, row: &ActivityRow) -> ActivityKey {
 }
 
 /// The selection keys of the activity pane, in the order the pane draws its rows.
-fn activity_keys(state: &State) -> Vec<ActivityKey> {
+pub(crate) fn activity_keys(state: &State) -> Vec<ActivityKey> {
     let shown = filtered_view(state);
     let mut keys = Vec::new();
     for group in shown
@@ -4476,7 +4198,7 @@ fn activity_keys(state: &State) -> Vec<ActivityKey> {
 }
 
 /// The selection keys of the inbox pane, in the order the pane draws its rows.
-fn inbox_keys(state: &State) -> Vec<ItemId> {
+pub(crate) fn inbox_keys(state: &State) -> Vec<ItemId> {
     let shown = filtered_view(state);
     shown
         .inbox
@@ -4487,7 +4209,7 @@ fn inbox_keys(state: &State) -> Vec<ItemId> {
 }
 
 /// The selection keys of the routines pane, in the order the pane draws its rows.
-fn routine_keys(state: &State) -> Vec<BotId> {
+pub(crate) fn routine_keys(state: &State) -> Vec<BotId> {
     let shown = filtered_view(state);
     shown
         .routines
@@ -5764,151 +5486,7 @@ mod tests {
     use super::*;
     use crate::model::ActivityRow;
     use crate::model::StatusRow;
-
-    fn item(id: &str) -> InboxItem {
-        InboxItem {
-            id: ItemId(id.to_string()),
-            ..InboxItem::default()
-        }
-    }
-
-    fn inbox_read(items: Vec<InboxItem>) -> Result<Read, ReadError> {
-        Ok(Read {
-            payload: Payload::Inbox(items),
-            warning: None,
-        })
-    }
-
-    /// One read's reply with the rows its surface already holds, so the read found nothing new.
-    fn unchanged(surface: Surface) -> Result<Read, ReadError> {
-        let payload = match surface {
-            Surface::Status => Payload::Status(StatusPayload::default()),
-            Surface::Activity => Payload::Activity(Vec::new()),
-            Surface::Inbox => Payload::Inbox(Vec::new()),
-            Surface::Routines => Payload::Routines(Vec::new()),
-            Surface::Chat => Payload::Chat(Transcript::default()),
-        };
-        Ok(Read {
-            payload,
-            warning: None,
-        })
-    }
-
-    fn overlay(phase: Phase) -> Overlay {
-        Overlay {
-            item_id: ItemId("x".to_string()),
-            options: Vec::new(),
-            item: item("x"),
-            phase,
-            buffer: String::new(),
-            caret: 0,
-            rerun: None,
-        }
-    }
-
-    fn activity_row(identity: &str, run_id: &str) -> ActivityRow {
-        ActivityRow {
-            identity: identity.to_string(),
-            bot_id: identity.to_string(),
-            run_id: Some(run_id.to_string()),
-            ..ActivityRow::default()
-        }
-    }
-
-    /// The status rows the identity filter reads: two bot rows and two needs-you rows.
-    fn status_payload() -> StatusPayload {
-        StatusPayload {
-            rows: vec![
-                StatusRow {
-                    kind: "bot".to_string(),
-                    identity: "own/hello".to_string(),
-                    path: Some("/r/hello".to_string()),
-                    ..StatusRow::default()
-                },
-                StatusRow {
-                    kind: "bot".to_string(),
-                    identity: "other/far".to_string(),
-                    path: Some("/r/far".to_string()),
-                    ..StatusRow::default()
-                },
-                StatusRow {
-                    kind: "needs-you".to_string(),
-                    identity: "own/hello".to_string(),
-                    item_id: Some("O1".to_string()),
-                    ..StatusRow::default()
-                },
-                StatusRow {
-                    kind: "needs-you".to_string(),
-                    identity: "other/far".to_string(),
-                    item_id: Some("F1".to_string()),
-                    ..StatusRow::default()
-                },
-            ],
-            ..StatusPayload::default()
-        }
-    }
-
-    /// The two open inbox items the identity filter reads, one under each identity.
-    fn inbox_payload() -> Vec<InboxItem> {
-        vec![
-            InboxItem {
-                id: ItemId("O1".to_string()),
-                state: ItemState::Open,
-                ..InboxItem::default()
-            },
-            InboxItem {
-                id: ItemId("F1".to_string()),
-                state: ItemState::Open,
-                ..InboxItem::default()
-            },
-        ]
-    }
-
-    /// The two activity groups the identity filter reads, the second one foreign only.
-    fn activity_payload() -> Vec<ActivityGroup> {
-        vec![
-            ActivityGroup {
-                id: "needs_you".to_string(),
-                title: "Needs you".to_string(),
-                rows: vec![
-                    activity_row("own/hello", "run-1"),
-                    activity_row("other/far", "run-2"),
-                ],
-            },
-            ActivityGroup {
-                id: "done".to_string(),
-                title: "Done".to_string(),
-                rows: vec![activity_row("other/far", "run-3")],
-            },
-        ]
-    }
-
-    /// Delivers one read at the generation the test set on its surface, as a landed fetch does.
-    fn deliver(state: &mut State, surface: Surface, generation: u64, payload: Payload) {
-        update(
-            state,
-            Msg::Fetched {
-                surface,
-                generation,
-                outcome: Ok(Read {
-                    payload,
-                    warning: None,
-                }),
-            },
-        );
-    }
-
-    /// The `Phase` the overlay is in, absent when it is closed.
-    fn phase_of(state: &State) -> Option<Phase> {
-        state.overlay.as_ref().map(|open| open.phase.clone())
-    }
-
-    /// Whether any effect carries an answer, the one write a foreign row must never reach.
-    fn answers(effects: &[Effect]) -> bool {
-        effects
-            .iter()
-            .any(|effect| matches!(effect, Effect::Answer { .. }))
-    }
+    use crate::update::test_support::*;
 
     #[test]
     fn esc_produces_no_answer_effect() {
@@ -5926,96 +5504,6 @@ mod tests {
         assert!(!effects
             .iter()
             .any(|effect| matches!(effect, Effect::Answer { .. })));
-    }
-
-    #[test]
-    fn selection_is_a_row_key_per_pane() {
-        let mut state = State {
-            inbox: Remote {
-                generation: 1,
-                ..Remote::default()
-            },
-            inbox_view: PaneView {
-                selected: Some(ItemId("b".to_string())),
-                ..PaneView::default()
-            },
-            ..State::default()
-        };
-        on_fetched(
-            &mut state,
-            Surface::Inbox,
-            1,
-            inbox_read(vec![item("c"), item("b"), item("a")]),
-        );
-        assert_eq!(state.inbox_view.selected, Some(ItemId("b".to_string())));
-
-        let key = ActivityKey::Run {
-            identity: "hello".to_string(),
-            bot_id: "hello".to_string(),
-            run_id: "run-1".to_string(),
-        };
-        let mut state = State {
-            activity: Remote {
-                generation: 1,
-                ..Remote::default()
-            },
-            activity_view: PaneView {
-                selected: Some(key.clone()),
-                ..PaneView::default()
-            },
-            ..State::default()
-        };
-        on_fetched(
-            &mut state,
-            Surface::Activity,
-            1,
-            Ok(Read {
-                payload: Payload::Activity(vec![ActivityGroup {
-                    id: "needs-you".to_string(),
-                    title: "Needs you".to_string(),
-                    rows: vec![
-                        activity_row("other", "run-2"),
-                        activity_row("hello", "run-1"),
-                    ],
-                }]),
-                warning: None,
-            }),
-        );
-        assert_eq!(state.activity_view.selected, Some(key));
-
-        let mut state = State {
-            routines: Remote {
-                generation: 1,
-                ..Remote::default()
-            },
-            routines_view: PaneView {
-                selected: Some(BotId("hello".to_string())),
-                ..PaneView::default()
-            },
-            ..State::default()
-        };
-        on_fetched(
-            &mut state,
-            Surface::Routines,
-            1,
-            Ok(Read {
-                payload: Payload::Routines(vec![
-                    Routine {
-                        bot_id: BotId("other".to_string()),
-                        ..Routine::default()
-                    },
-                    Routine {
-                        bot_id: BotId("hello".to_string()),
-                        ..Routine::default()
-                    },
-                ]),
-                warning: None,
-            }),
-        );
-        assert_eq!(
-            state.routines_view.selected,
-            Some(BotId("hello".to_string()))
-        );
     }
 
     #[test]
