@@ -166,6 +166,18 @@ describe('bots channel link', () => {
     }
   }, 120_000);
 
+  it('refuses a --secret the vault would refuse before anything is asked', () => {
+    const world = temporaryStateRoot();
+    for (const args of [
+      ['channel', 'link', 'telegram', '--secret', 'Bad_Name'],
+      ['channel', 'setup', 'telegram', '--secret', 'Bad_Name'],
+    ]) {
+      const refused = runBots(world, args);
+      expect(refused.status, args.join(' ')).toBe(2);
+      expect(refused.stderr.split('\n')[0], args.join(' ')).toBe('bots: --secret takes a secret name');
+    }
+  });
+
   it('unlinks a chat', () => {
     const world = temporaryStateRoot();
     const me = userInfo().username;

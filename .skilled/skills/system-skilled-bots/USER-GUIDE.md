@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.11.0
+version: 1.2.12.0
 ---
 
 # Skilled Bots User Guide
@@ -1441,7 +1441,7 @@ With nothing configured it prints `bots: no channel configured` and then `A chan
 
 Two flags change what the link verb does:
 
-- `--secret <name>` names the vault secret the channel reads. Without it the channel name is the secret name, and a channel that already has an entry keeps the name it has.
+- `--secret <name>` names the vault secret the channel reads. Without it the channel name is the secret name, and a channel that already has an entry keeps the name it has. A name outside the vault's grammar is refused `bots: --secret takes a secret name` with exit 2 before anything is asked.
 - `--as <name>` links the chat to a roster member instead of to you. It needs a tty unless the name is your own, and a run with no tty is refused `bots: --as needs a tty` and exits 2. A name the roster does not hold is refused `bots: answer-not-approver: <name>` and exits 4.
 
 `bots channel setup <channel>` does the whole of this section in one run. Section 7.3 walks it.

@@ -448,6 +448,10 @@ function parseChannel(verb, ids, options) {
   // These options describe setup's own steps, so no other sub reads them as its own.
   const setupOnly = ['check', 'remove', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
   if (setupOnly !== undefined && sub !== 'setup') return { error: `channel ${sub} takes no --${setupOnly}` };
+  // A name the vault refuses would only fail at the store, after the operator typed the value.
+  if (options.secret !== undefined && (!SECRET_NAME_PATTERN.test(options.secret) || options.secret.length > SECRET_NAME_MAX)) {
+    return { error: '--secret takes a secret name' };
+  }
   if (sub === 'link' || sub === 'unlink') {
     if (rest.length === 0) return { error: `channel ${sub} needs a channel: ${CHANNEL_NAMES.join(', ')}` };
     if (rest.length > 1) return { error: `unexpected argument: ${rest[1]}` };
