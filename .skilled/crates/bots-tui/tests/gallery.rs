@@ -860,3 +860,188 @@ fn gallery_shows_every_component() {
         std::fs::write(&plain_path, body(&plain)).expect("the gallery text file writes");
     }
 }
+
+// ───────────────────────────────────────────────────────────────────
+// 7. COMPOSER SURROUNDINGS
+// ───────────────────────────────────────────────────────────────────
+
+/// The sizes the composer's neighbours are checked at: a desktop, a phone held flat, a phone held
+/// tall and a wide window with the bots sidebar.
+const SURROUNDING_SIZES: [(u16, u16); 4] = [(80, 24), (92, 12), (46, 36), (141, 40)];
+
+/// One drawn Chat frame: its rows, the cell the cursor stands on and the row of the composer's
+/// prompt.
+struct Surroundings {
+    rows: Vec<String>,
+    cursor: Option<(u16, u16)>,
+    prompt: usize,
+}
+
+/// Draws the whole screen and finds the composer's prompt row, the last row holding the prompt
+/// glyph followed by `text`.
+fn surroundings(
+    state: &bots_tui::state::State,
+    cols: u16,
+    rows: u16,
+    text: &str,
+    case: &str,
+) -> Surroundings {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| bots_tui::screens::draw(frame, state, &bots_tui::Options::default()))
+        .expect("the frame draws");
+    let backend = terminal.backend();
+    let buffer = backend.buffer();
+    let drawn: Vec<String> = (0..rows)
+        .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect();
+    let needle = format!("\u{276f} {text}");
+    let Some(prompt) = drawn.iter().rposition(|row| row.contains(&needle)) else {
+        panic!(
+            "{case} at {cols}x{rows} drew no composer:\n{}",
+            drawn.join("\n")
+        );
+    };
+    let cursor = backend
+        .cursor_visible()
+        .then(|| backend.cursor_position())
+        .map(|at| (at.x, at.y));
+    Surroundings {
+        rows: drawn,
+        cursor,
+        prompt,
+    }
+}
+
+/// The Chat tab with the bot chosen, in one read state, with an open ask and a send out where
+/// the case names them.
+fn surrounding_state(case: &str, cols: u16, rows: u16) -> bots_tui::state::State {
+    use bots_tui::state::{ChatSending, Payload, Surface};
+    let mut state = chat_support::base(cols, rows);
+    state.chat_view.bot = Some(chat_support::hello());
+    match case {
+        "loading" => {}
+        "failed" => chat_support::fail_chat(&mut state, chat_support::UNREADABLE),
+        "empty" => chat_support::land(
+            &mut state,
+            Surface::Chat,
+            Payload::Chat(chat_support::transcript("chat-empty.json")),
+        ),
+        _ => chat_support::land_chat(&mut state, "chat-transcript.json"),
+    }
+    if case == "working" {
+        state.chat_view.sending = Some(ChatSending {
+            bot: chat_support::hello(),
+            text: "is it done?".to_string(),
+            removed: 0,
+            started_at: chat_support::now() - 3_000,
+        });
+    }
+    state
+}
+
+/// The composer stands with every neighbour it has today: the caption and the folded ask above
+/// it, the transcript and the working line above them, the status row and the footer below it,
+/// and the fields panel, the command menu, help and the theme list docked under it. At four sizes
+/// each neighbour keeps its order, none shares the composer's row, the prompt row is drawn and,
+/// while typing, the cursor stands on it.
+#[test]
+fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
+    use bots_tui::keys::Key;
+    use bots_tui::state::{update, Msg};
+    for (cols, rows) in SURROUNDING_SIZES {
+        let status_row = usize::from(rows) - 3;
+        for case in ["loading", "failed", "empty", "rows", "working"] {
+            let mut state = surrounding_state(case, cols, rows);
+            if case != "working" {
+                update(&mut state, Msg::Key(Key::Enter));
+                update(&mut state, Msg::Key(Key::Char('h')));
+                update(&mut state, Msg::Key(Key::Char('i')));
+            }
+            let text = if case == "working" { "" } else { "hi" };
+            let drawn = surroundings(&state, cols, rows, text, case);
+            assert!(drawn.prompt < status_row, "{case} at {cols}x{rows}");
+            if let Some(caption) = drawn
+                .rows
+                .iter()
+                .position(|row| row.contains("hello \u{b7}"))
+            {
+                assert!(caption < drawn.prompt, "{case} at {cols}x{rows}: caption");
+            }
+            if let Some(ask) = drawn
+                .rows
+                .iter()
+                .position(|row| row.contains("Ship the release?") && !row.contains('\u{258c}'))
+            {
+                assert!(ask < drawn.prompt, "{case} at {cols}x{rows}: ask");
+            }
+            if case != "working" {
+                let (_, y) = drawn.cursor.expect("typing shows the cursor");
+                assert_eq!(
+                    usize::from(y),
+                    drawn.prompt,
+                    "{case} at {cols}x{rows} cursor"
+                );
+            }
+        }
+        for (panel, keys) in [
+            ("fields", vec![Key::Char('d')]),
+            ("command menu", vec![Key::Char('/')]),
+            ("help", vec![Key::Char('?')]),
+            ("theme list", vec![Key::Alt('t')]),
+        ] {
+            let mut state = surrounding_state("rows", cols, rows);
+            for key in keys {
+                update(&mut state, Msg::Key(key));
+            }
+            let mut terminal =
+                Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+            terminal
+                .draw(|frame| bots_tui::screens::draw(frame, &state, &bots_tui::Options::default()))
+                .expect("the frame draws");
+            let buffer = terminal.backend().buffer();
+            let frame_rows: Vec<String> = (0..rows)
+                .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
+                .collect();
+            // Nothing of the composer ever lands on the top bar or the rule under it.
+            assert!(
+                frame_rows[0].contains("Chat")
+                    && !frame_rows[0].contains('\u{276f}')
+                    && !frame_rows[1].contains('\u{276f}'),
+                "the {panel} at {cols}x{rows} drew over the top bar:\n{}",
+                frame_rows.join("\n")
+            );
+            // An exclusive panel whose rows fill the body covers the composer at rest. That is
+            // today's docking, so the order below is read only where the composer still shows.
+            if !frame_rows
+                .iter()
+                .any(|row| row.contains("\u{276f} Enter to type"))
+            {
+                assert_ne!(panel, "theme list", "the theme list hid the composer");
+                continue;
+            }
+            let drawn = surroundings(&state, cols, rows, "Enter to type", panel);
+            // A rule is a run of rule glyphs as wide as a pane, so the sidebar's column beside it
+            // does not hide it.
+            let rule = |row: &String| {
+                let run: String = "\u{2500}".repeat(20);
+                let heavy: String = "\u{2501}".repeat(20);
+                row.contains(&run) || row.contains(&heavy)
+            };
+            // A framed composer has its top rule inside the body, under the tab rule, and its
+            // bottom rule right under the prompt, so the panel's rule is read below that.
+            let framed = drawn.prompt >= 3 && rule(&drawn.rows[drawn.prompt - 1]);
+            let from = if framed {
+                drawn.prompt + 2
+            } else {
+                drawn.prompt + 1
+            };
+            assert!(
+                drawn.rows[from..status_row].iter().any(rule),
+                "the {panel} at {cols}x{rows} is not docked under the composer:\n{}",
+                drawn.rows.join("\n")
+            );
+        }
+    }
+}

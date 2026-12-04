@@ -164,6 +164,10 @@ pub fn paint(
         .as_ref()
         .map_or(0, |composer| composer.lines.len())
         .max(1);
+    // A pane a docked panel left too short for the rules draws the composer's rows alone, so no
+    // rule and no row of it lands above the pane, on the top bar.
+    let framed = framed && usize::from(area.height) >= rows + 2;
+    let rows = rows.min(usize::from(area.height).max(1));
     let taken = rows + if framed { 2 } else { 0 };
     let composer_row = area
         .y
@@ -227,9 +231,13 @@ pub fn paint(
             caret: column,
             bottom,
         } = composer;
-        let height = u16::try_from(lines.len()).unwrap_or(u16::MAX).max(1);
+        let height = u16::try_from(rows).unwrap_or(u16::MAX).max(1);
+        // Rows that do not fit the pane are the ones above the caret's, so the caret stays drawn.
+        let skipped = lines.len().saturating_sub(rows);
+        let lines: Vec<Line<'static>> = lines.into_iter().skip(skipped).collect();
+        let caret_row = caret_row.saturating_sub(skipped);
         let first = composer_row.saturating_sub(height.saturating_sub(1));
-        if let Some(top) = top {
+        if let Some(top) = top.filter(|_| framed) {
             frame.render_widget(
                 Paragraph::new(top),
                 Rect::new(g.list.x, first.saturating_sub(1), g.list.width, 1),
@@ -239,7 +247,7 @@ pub fn paint(
             Paragraph::new(lines),
             Rect::new(g.list.x, first, g.list.width, height),
         );
-        if let Some(bottom) = bottom {
+        if let Some(bottom) = bottom.filter(|_| framed) {
             frame.render_widget(
                 Paragraph::new(bottom),
                 Rect::new(g.list.x, composer_row.saturating_add(1), g.list.width, 1),
