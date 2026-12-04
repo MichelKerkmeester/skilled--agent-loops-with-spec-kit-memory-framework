@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Planned state of phase 20.5: the three rendering and theme rows are specified and nothing is built yet."
+description: "Built state of phase 20.5: row 0 and the three rendering and theme rows are built and gated, and the Fable review is the open step."
 trigger_phrases:
   - "rendering and theme implementation summary"
   - "phase 5 rendering summary"
@@ -9,17 +9,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme"
-    last_updated_at: "2026-12-02T02:30:37Z"
-    last_updated_by: "020-plan"
-    recent_action: "Planned the phase"
-    next_safe_action: "Run tasks.md from its first task"
+    last_updated_at: "2026-12-04T10:20:00Z"
+    last_updated_by: "020-005-build"
+    recent_action: "Built row 0, TX-04, TX-19, TX-17 and the guides"
+    next_safe_action: "The coordinator runs the Fable 5.2 medium Z2 review"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-005-summary"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 80
     open_questions: []
     answered_questions: []
 ---
@@ -37,7 +37,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 005-rendering-and-theme |
-| **Status** | Draft |
+| **Status** | In Progress: built and gated, the Fable Z2 review is open |
 | **Completed** | Not yet |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
@@ -47,65 +47,51 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing is built yet. The 020 plan unit wrote this folder's docs on 2026-12-02.
-
 ### Phase 5: rendering-and-theme
 
-The three rendering and theme rows are built, each with a test named after it. A reply's markdown draws as structure in the Chat transcript, a tagged fenced block draws in colour and the operator picks one of four themes from `--theme` or from a live list. Two of the three rows change keys, so the build opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line.
+Row 0 and the three rendering and theme rows are built, each with tests named after its row.
+
+- **Row 0.** Keys that reach the loop together while the command menu is open land in its filter, through the same path a typed key takes, and a test now holds the overlay half of the paste scope.
+- **TX-04.** A reply's heading, bold, italic, inline code, list items and fenced blocks draw as structure in the Chat transcript. No hash, asterisk or backtick of the source reaches a cell, a block keeps its order and indent and wraps hard inside the reply's column, and Mono and ASCII keep the same structure.
+- **TX-19.** A fenced block tagged rust, TypeScript or JavaScript, Python, shell, JSON or diff colours its keywords, strings, comments, numbers and diff lines. An untagged block draws in one colour. `Alt+H` in `main` on the Chat tab turns the colouring off and back on.
+- **TX-17.** `--theme system|dark|light|mono` picks the theme, `system` by default, and the `ui` verb passes it through. `Alt+T` in `main` opens the theme list, whose arrows preview each theme, `Enter` keeps it and `Esc` puts back the theme it opened on. `NO_COLOR`, `TERM=dumb`, a piped stdout and `--mono` still draw without colour, and the list then offers Mono alone.
 
 ### Files Changed
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/crates/bots-tui/src/view/markdown.rs` | Create | The in-crate line renderer for bold, italic, inline code, fenced blocks, lists and headings (PD-3) |
-| `.skilled/crates/bots-tui/src/view/highlight.rs` | Create | The in-crate tokenizer for the six tagged languages and diff (PD-3) |
-| `.skilled/crates/bots-tui/src/view/mod.rs` | Modify | Registers both new modules and draws the theme list |
-| `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The transcript draws a rendered reply and a coloured fenced block |
-| `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | The theme list overlay of TX-17 |
-| `.skilled/crates/bots-tui/src/state.rs` | Modify | The chosen theme, the highlight toggle and the theme list state |
-| `.skilled/crates/bots-tui/src/theme.rs` | Modify | The four palettes of PD-5 |
-| `.skilled/crates/bots-tui/src/keys.rs` | Modify | `Alt+T` in `main`, the theme list keys and `Alt+H` in `main` on the Chat tab |
-| `.skilled/crates/bots-tui/src/lib.rs` | Modify | The `--theme` flag and its default |
-| `.skilled/bin/bots.cjs` | Modify | The `ui` verb passes `--theme` through to `bots-ui` (PD-4) |
-| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | The `tx_04_` and `tx_19_` tests |
-| `.skilled/crates/bots-tui/tests/panes.rs` | Modify | The `tx_17_` tests |
-| `.skilled/crates/bots-tui/README.md` | Modify | The `--theme` flag, the theme list and the highlight toggle |
-| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The theme list, `Alt+T`, `Alt+H` and the `--theme` flag |
-| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The theme flag and the highlight toggle |
-| `.skilled/crates/bots-tui/design/chat-mockups.md` and `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` | Modify | Only when TX-04 or TX-19 changes a chat frame, both copies in one commit (PD-11) |
-| `.skilled/crates/bots-tui/design/mockups.md` and `specs/system-skilled-bots/003-openbot-parity-build/003-terminal-screen/001-ux-and-component-map/design/mockups.md` | Modify | Only when TX-17 changes a frame, both copies in one commit (PD-11) |
-| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `evidence/review.md` | Create | The review rows for this child |
+| `.skilled/crates/bots-tui/src/text/markdown.rs` | Create | The markdown parser and wrap, pure, so the transcript counts what draws (ADR-002) |
+| `.skilled/crates/bots-tui/src/text/highlight.rs` | Create | The per-line tokenizer for the six languages and diff (ADR-002) |
+| `.skilled/crates/bots-tui/src/text/mod.rs` | Modify | Registers both |
+| `.skilled/crates/bots-tui/src/components/markdown.rs` | Create | Picks the sheet role of each markdown run |
+| `.skilled/crates/bots-tui/src/components/highlight.rs` | Create | Picks the sheet role of each code token |
+| `.skilled/crates/bots-tui/src/components/theme_list.rs` | Create | The theme list on the panel rule |
+| `.skilled/crates/bots-tui/src/components/turn.rs` and `components/mod.rs` | Modify | A reply line draws its rendered runs, and the three components are registered |
+| `.skilled/crates/bots-tui/src/style/sheet.rs`, `style/look.rs` and `style/mod.rs` | Modify | The code, keyword, literal and added inks, the md_ and code_ roles, the list_bullet glyph, `DARK`, `LIGHT`, `sheet_for`, `ThemeName` and the theme on `Theme` |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | `chat_turn_lines`, the highlight toggle, the picked theme, the theme list, `colour_off` and the menu filter paste |
+| `.skilled/crates/bots-tui/src/keys.rs` | Modify | `Alt+T` and `Alt+H` in `main` and the theme list's rows |
+| `.skilled/crates/bots-tui/src/lib.rs`, `src/app.rs`, `src/screens/mod.rs` and `src/layout/palette.rs` | Modify | The `--theme` flag, `colour_off` at start, the picked theme in the draw and the list's dock |
+| `.skilled/bin/bots.cjs` | Modify | The `ui` verb passes `--theme` through and refuses an unknown theme |
+| `.skilled/crates/bots-tui/tests/chat.rs` and `tests/panes.rs` | Modify | The `tx_04_`, `tx_19_` and `tx_17_` tests |
+| `.skilled/crates/bots-tui/tests/gallery.rs`, `tests/gallery/chat.rs`, `tests/gallery/panels.rs` and `tests/render_keys.rs` | Modify | The gallery names every new component and sheet key, and the key tests count the new rows (ADR-002) |
+| `.skilled/crates/bots-tui/tests/golden/panels.txt` and `lists.txt` | Modify | The help and menu frames that list the two new keys |
+| `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Modify | The verb's `--theme` pass-through and refusal |
+| `.skilled/crates/bots-tui/README.md`, `terminal-screen.md`, `USER-GUIDE.md` and the terminal screen feature catalog entry | Modify | The flag, the list, the two keys and how a reply draws |
+| `decision-record.md` | Create | ADR-001 to ADR-008 |
+
+No frame fixture under `design/` changed, so no packet copy did, and no connection the architecture map shows changed, so Z5 had nothing to move.
 
 ### Gates
 
-T000 runs these before the first write. Each reads `Not run` until then.
-
 | Gate | Check | Result |
 |------|-------|--------|
-| D2 | No `Unmet` row in the four 018 units' `acceptance-criteria.md` or in `016-improvement-research/006-terminal-ux-research/acceptance-criteria.md`, and `git merge-base --is-ancestor <sha> HEAD` exits 0 for each unit's merge sha | Not run |
-| Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the two key-changing rows may build (REQ-004) | Not run |
-| 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Not run |
-| Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | Not run |
-| Crate order | No `Unmet` row in `004-navigation-and-help/acceptance-criteria.md`, the previous crate child (PD-1) | Not run |
+| D2 | No `Unmet` row in the four 018 units or in 016.006 | Pass: each `rg -c` printed nothing |
+| Approval | The last line of the key map reads approved and met (REQ-004) | Pass: prints `1` |
+| 019.003 wait (PD-15) | The whole-unit check | Pass: no `Unmet` row in 019.003 |
+| Struck rows (PD-17) | The key map's `Struck rows:` line | Pass: empty, nothing struck |
+| Crate order | No `Unmet` row in 020.004 | Does not pass: AC-006 and AC-011 read `Unmet`. Built on the dispatch, ADR-008 |
 
-The commands, from the repository root:
-
-```bash
-P=specs/system-skilled-bots/003-openbot-parity-build; N=$P/020-terminal-ux-build
-for u in 013-grants-and-skills 014-trigger-extensions 016-guide-refresh 019-first-run-setup; do rg -c '\| Unmet \|' $P/018-improvements-build/$u/acceptance-criteria.md; done
-rg -c '\| Unmet \|' $P/016-improvement-research/006-terminal-ux-research/acceptance-criteria.md
-rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md
-rg -c '\| Unmet \|' $P/019-performance-audit/003-improvements-build/acceptance-criteria.md
-git merge-base --is-ancestor <019.003 merge sha> HEAD
-rg -c '^Approved rows: ' $P/019-performance-audit/002-synthesis/research/research.md
-rg -c '^Approved rows: none$' $P/019-performance-audit/002-synthesis/research/research.md
-rg -c '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md
-rg '^- \[[ x]\] T1[0-9]{2} ' $P/019-performance-audit/003-improvements-build/tasks.md | rg -c 'bots-tui'
-rg -c '\| Unmet \|' $N/004-navigation-and-help/acceptance-criteria.md
-```
-
-Base: (written at T000)
+Base: 241727126ba
 <!-- /ANCHOR:what-built -->
 
 ---
@@ -113,22 +99,21 @@ Base: (written at T000)
 <!-- ANCHOR:how-delivered -->
 ## How It Was Delivered
 
-Not delivered yet. The close fills this section.
-
-The build runs in six waves, one crate worker in the first and up to three doc workers in the second.
-
-| Wave | Workers | Work | Verify |
-|------|---------|------|--------|
-| W1 | 1 | T001 to T003, one crate worker in sequence, one row per brief with its code and its test: TX-04, then TX-17, then TX-19, because TX-19 colours the fenced blocks TX-04 draws (D10) | REQ-001, REQ-002 and REQ-003 |
-| W2 | up to 3 | T004 to T006, doc workers in parallel on disjoint files: `$CR/README.md`, `$TS` and `$UG` | The doc rows of REQ-002 and REQ-003 |
-| W3 | 1 | Z1 surface sync, then Z5 architecture map if a connection changed | REQ-007 |
-| W4 | 1 | Z2, one Fable 5.2 medium review of the child's diff | REQ-008 |
-| W5 | 1 | Z3, one fix commit per finding with a narrow Fable re-review | REQ-008 |
-| W6 | 1 | Z4, the gates, the acceptance rows and the close | REQ-004, REQ-005, REQ-006, REQ-007 and REQ-009 |
+| Row | Commit | Executor | Verify |
+|-----|--------|----------|--------|
+| Row 0 (N1, N2) | `5b660f4caaf` | orchestrator | two `tx_10_` tests red first, the N2 test red with the overlay term dropped |
+| TX-04 | `b0e0c84cf3d` | cli-pi for `text/markdown.rs`, orchestrator for the wrap fix and the integration | three `tx_04_` frame tests red at the parent |
+| TX-19 | `e00850bc09f` | cli-pi for `text/highlight.rs`, orchestrator for the integration | `tx_19_` red at the parent, the tab guard mutation red |
+| TX-17 | `289d6874e08` | orchestrator | three mutations red, the vitest red against the parent's `bots.cjs` |
+| Guides | `543216cf585` | three cli-pi workers, the two catalog lines by hand | the playbook validator |
 
 ### Deviations
 
-None. The plan unit wrote these docs from the 020 plan as it stands.
+- Workers per the task file rather than D4, ADR-001.
+- Renderers split between `text/` and `components/`, and files beyond the Files list, ADR-002.
+- Light and dark quiet inks above 16 colours, ADR-003 and question #29.
+- `Esc` restores the theme the list opened on, ADR-005 and question #30.
+- Built while 020.004 holds two rows, ADR-008.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -157,14 +142,14 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 
 | Check | Result |
 |-------|--------|
-| `ct tx_04_`, `ct tx_17_` and `ct tx_19_` | Not run. Each fails today, because no `tx_` test exists at `31e19203852`. |
-| `ct mono_`, so the mono coverage still passes unchanged | Not run |
-| `cargo fmt --check`, `cargo clippy -D warnings` and the full `cargo test` through `suite-lock.sh` | Not run |
-| `git diff <Base> -- .skilled/crates/bots-tui/Cargo.toml` prints nothing, so no dependency entered | Not run. `Base:` is written at T000. |
-| The playbook validator, `scenarios=58` and `violations=0` | Not run |
-| The Fable 5.2 medium review rows in `evidence/review.md` | Not run. `evidence/review.md` does not exist yet. |
-| `validate.sh --strict` and the acceptance rows | Not run. Every acceptance row reads `Unmet`. |
-| The key-map approval check | Not run. `001-key-map-delta/design/key-map.md` does not exist yet. |
+| `ct tx_04_`, `ct tx_17_`, `ct tx_19_`, `ct mono_` and `ct tx_17_no_color_beats_theme` | Each prints at least `1` (2, 2, 2, 3 and 1) |
+| `cargo fmt --check` and `cargo clippy --locked --all-targets -D warnings` | Both exit 0 |
+| The full `cargo test --locked` through `suite-lock.sh` | Exit 0: 876 passed, 0 failed, 1 ignored |
+| `npm test` and `npm run typecheck` through `suite-lock.sh` | Exit 0: 74 files, 1652 tests passed, and typecheck exits 0 |
+| `git diff 241727126ba..HEAD -- .skilled/crates/bots-tui/Cargo.toml` | Prints nothing |
+| The playbook validator | `PASS`, `scenarios=58`, `violations=0` |
+| The Fable 5.2 medium review rows in `evidence/review.md` | Not run. The coordinator runs Z2 (D5) |
+| `validate.sh --strict` | See the close of this build |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -172,14 +157,13 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Nothing is built.** Every row of `acceptance-criteria.md` reads `Unmet` and every task of `tasks.md` reads `[ ]`.
-2. **The two key-changing rows wait on the operator.** TX-17 and TX-19 bind no key until the last line of `001-key-map-delta/design/key-map.md` reads approved and met.
-3. **Both renderers are hand-written in the crate.** TX-04 covers bold, italic, inline code, fenced blocks, lists and headings, and TX-19 covers seven tagged languages, so a markdown feature or a language outside those sets draws plain (PD-3).
-4. **TX-19 builds after TX-04.** It colours the fenced blocks TX-04 draws, so the two rows run in that order in one worker slot (D10).
-5. **A frame fixture changes only when a row requires it.** The CI design guard diffs the crate fixtures against their packet copies, so both copies change in one commit (PD-11).
-6. **A `--theme` value outside the four is not decided.** The row's task records the answer before the flag lands.
-7. **A playbook gap is recorded here and owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts, and the count stays 58 (PD-13).
-8. **The crate order is serial.** The child cannot start until 019.003 is closed whole or released by an escape clause (PD-15) and 020.004 has merged, so its three rows run one after another in one worker slot.
+1. **The review is open.** AC-008 waits on the Fable Z2 review and AC-009 on AC-008, so both read `Unmet`.
+2. **A long code line wrapped by the pane is coloured per row.** Each wrapped row of a block line is tokenized on its own, so a string split by the wrap loses its colour on the next row.
+3. **The markdown subset is the one the row names.** Block quotes, numbered list marks, tables, links and nested marks draw as their text (PD-3).
+4. **Two readings wait on the operator.** The quiet inks above 16 colours (#29) and what `Esc` restores after a kept theme (#30).
+5. **PD-1's literal check does not pass.** 020.004 holds AC-006 and AC-011 (ADR-008).
+6. **No playbook gap.** No existing scenario quotes a changed line, and the count stays 58.
 <!-- /ANCHOR:limitations -->
+
 
 ---

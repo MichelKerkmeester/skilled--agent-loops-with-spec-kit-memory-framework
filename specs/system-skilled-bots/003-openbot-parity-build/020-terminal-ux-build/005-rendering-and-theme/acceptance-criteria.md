@@ -39,7 +39,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme`
 **Level:** 2
-**Status:** Draft
+**Status:** In Progress
 **Date:** 2026-12-02
 <!-- /ANCHOR:metadata -->
 
@@ -63,13 +63,13 @@ F=$N/005-rendering-and-theme
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given a fixture reply with a heading, a bullet list and a fenced block, When the Chat transcript draws it, Then no hash, asterisk or backtick is drawn, the block's lines keep their order and indentation and the text wraps to the pane | `ct tx_04_` prints at least `1`. It prints nothing today, because no `tx_04_` test exists | Unmet | - |
-| AC-002 | REQ-002 | Given the light theme, When a frame is drawn, Then no cell draws in DarkGray, When the mono tests run, Then they pass unchanged, so every theme keeps each glyph and label meaning, and When `NO_COLOR=1` and `--theme light` are set, Then no cell carries a colour | `ct tx_17_` prints at least `1`, `ct tx_17_no_color_beats_theme` prints at least `1`, and `ct mono_` prints at least `1`. The first two print nothing today, because no `tx_17_` test exists | Unmet | - |
-| AC-003 | REQ-003 | Given a rust fenced block, When the Chat transcript draws it, Then its keywords and strings draw in two colours, and When `Alt+H` runs in `main` on the Chat tab, Then the same block draws in one colour | `ct tx_19_` prints at least `1`. It prints nothing today, because no `tx_19_` test exists | Unmet | - |
-| AC-004 | REQ-004 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|`, so TX-17 and TX-19 may write their keys | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` | Unmet | - |
-| AC-005 | REQ-005 | Given the crate manifest, When the child's diff against `Base` is read, Then `Cargo.toml` is unchanged, so no dependency entered the crate | `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml` prints nothing | Unmet | - |
-| AC-006 | REQ-006 | Given the crate, When the format check and the lint run and the full test suite runs through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
-| AC-007 | REQ-007 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=58` and `violations=0`, so no scenario was added | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
+| AC-001 | REQ-001 | Given a fixture reply with a heading, a bullet list and a fenced block, When the Chat transcript draws it, Then no hash, asterisk or backtick is drawn, the block's lines keep their order and indentation and the text wraps to the pane | `ct tx_04_` prints at least `1`. It prints nothing today, because no `tx_04_` test exists. Met: `ct tx_04_` prints `2` (the lib and chat targets) at `8b37148a121`, four frame tests in `tests/chat.rs`, three red at the parent (TX-04 commit `b0e0c84cf3d`) | Met | - |
+| AC-002 | REQ-002 | Given the light theme, When a frame is drawn, Then no cell draws in DarkGray, When the mono tests run, Then they pass unchanged, so every theme keeps each glyph and label meaning, and When `NO_COLOR=1` and `--theme light` are set, Then no cell carries a colour | `ct tx_17_` prints at least `1`, `ct tx_17_no_color_beats_theme` prints at least `1`, and `ct mono_` prints at least `1`. The first two print nothing today, because no `tx_17_` test exists. Met: `ct tx_17_` prints `2`, `ct tx_17_no_color_beats_theme` prints `1` and `ct mono_` prints `3` at `8b37148a121` (TX-17 commit `289d6874e08`) | Met | - |
+| AC-003 | REQ-003 | Given a rust fenced block, When the Chat transcript draws it, Then its keywords and strings draw in two colours, and When `Alt+H` runs in `main` on the Chat tab, Then the same block draws in one colour | `ct tx_19_` prints at least `1`. It prints nothing today, because no `tx_19_` test exists. Met: `ct tx_19_` prints `2` at `8b37148a121`, red at the parent with "the keyword takes a colour" (TX-19 commit `e00850bc09f`) | Met | - |
+| AC-004 | REQ-004 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|`, so TX-17 and TX-19 may write their keys | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`. Met: prints `1` at `8b37148a121` | Met | - |
+| AC-005 | REQ-005 | Given the crate manifest, When the child's diff against `Base` is read, Then `Cargo.toml` is unchanged, so no dependency entered the crate | `BASE=$(sed -n 's/^Base: //p' $F/implementation-summary.md); test -n "$BASE" && git diff "$BASE"..HEAD -- $CR/Cargo.toml` prints nothing. Met: `git diff 241727126ba..HEAD -- $CR/Cargo.toml` prints nothing at `8b37148a121` | Met | - |
+| AC-006 | REQ-006 | Given the crate, When the format check and the lint run and the full test suite runs through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0. Met: fmt and clippy exit 0, and the locked suite exits 0 with 876 passed, 0 failed, 1 ignored at `8b37148a121` | Met | - |
+| AC-007 | REQ-007 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=58` and `violations=0`, so no scenario was added | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`. Met: `PASS`, `scenarios=58`, `violations=0` at `8b37148a121` | Met | - |
 | AC-008 | REQ-008 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Both exit 2 today, because `evidence/review.md` does not exist yet | Unmet | - |
 | AC-009 | REQ-009 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
 
@@ -98,5 +98,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** No
 
-Every row is Unmet. Nothing is built yet.
+AC-001 to AC-007 are Met with the evidence in their rows. AC-008 waits on the coordinator's Fable 5.2 medium Z2 review, and AC-009 on AC-008, so both read Unmet.
 <!-- /ANCHOR:closure -->
