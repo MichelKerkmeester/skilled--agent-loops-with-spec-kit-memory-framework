@@ -1461,10 +1461,30 @@ pub const CHAT_ROWS: &[Row] = &[
 
 /// The mouse's labels while the screen captures it, which help lists in a group of their own
 /// after the label of the key that selects text past the capture.
-pub const MOUSE_LABELS: [&str; 2] = ["wheel scroll", "click select"];
+pub const MOUSE_LABELS: [&str; 6] = [
+    "wheel scroll",
+    "click select",
+    "drag select + copy",
+    "double-click word",
+    "triple-click line",
+    "Ctrl+Shift+C copy",
+];
 
-/// What the wheel, the click and the selection keys do, written out for the help panel.
-const MOUSE_HELP: [(&str, &str); 5] = [
+/// The label of the click that opens a web link: Cmd-click on macOS, Ctrl-click elsewhere.
+pub const OPEN_LINK_LABEL: &str = if cfg!(target_os = "macos") {
+    "Cmd-click open link"
+} else {
+    "Ctrl-click open link"
+};
+
+/// The native selection's description: the terminal's own selection past the capture, and the
+/// flag that gives the terminal back its copy-on-select.
+const NATIVE_SELECT: &str =
+    "Use the terminal's own selection while the screen holds the mouse; start with --no-mouse to get the terminal's copy-on-select back";
+
+/// What the wheel, the clicks, the in-app selection and the selection keys do, written out for
+/// the help panel.
+const MOUSE_HELP: [(&str, &str); 11] = [
     (
         "wheel scroll",
         "Scroll the open panel, the list or the transcript one step",
@@ -1474,17 +1494,26 @@ const MOUSE_HELP: [(&str, &str); 5] = [
         "Select the tab or the row under the pointer",
     ),
     (
-        "Fn-drag select text",
-        "Select text in the terminal while the screen holds the mouse",
+        "drag select + copy",
+        "Select text in the transcript or a panel; it is copied when you let go",
     ),
     (
-        "Option-drag select text",
-        "Select text in the terminal while the screen holds the mouse",
+        "double-click word",
+        "Select the word, file path or link under the pointer and copy it",
+    ),
+    ("triple-click line", "Select the whole line and copy it"),
+    ("Ctrl+Shift+C copy", "Copy the current selection again"),
+    (
+        "Cmd-click open link",
+        "Open the http or https link under the pointer in the browser",
     ),
     (
-        "Shift-drag select text",
-        "Select text in the terminal while the screen holds the mouse",
+        "Ctrl-click open link",
+        "Open the http or https link under the pointer in the browser",
     ),
+    ("Fn-drag native select", NATIVE_SELECT),
+    ("Option-drag native select", NATIVE_SELECT),
+    ("Shift-drag native select", NATIVE_SELECT),
 ];
 
 /// The key a terminal takes to select text while a program captures the mouse.
@@ -1503,9 +1532,9 @@ impl SelectKey {
     /// The help label that names the key.
     pub fn label(self) -> &'static str {
         match self {
-            SelectKey::Fn => "Fn-drag select text",
-            SelectKey::Option => "Option-drag select text",
-            SelectKey::Shift => "Shift-drag select text",
+            SelectKey::Fn => "Fn-drag native select",
+            SelectKey::Option => "Option-drag native select",
+            SelectKey::Shift => "Shift-drag native select",
         }
     }
 }

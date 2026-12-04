@@ -2389,6 +2389,7 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
     // then, with the key that still selects text past the capture.
     if state.mouse {
         let mut labels = keys::MOUSE_LABELS.to_vec();
+        labels.push(keys::OPEN_LINK_LABEL);
         labels.push(state.select.label());
         groups.push(("Mouse".to_string(), labels));
     }

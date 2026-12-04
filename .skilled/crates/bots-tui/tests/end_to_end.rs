@@ -646,6 +646,23 @@ fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
         let drawn = buffer_rows(&terminal, cols, rows).join("\n");
         assert_eq!(drawn.contains("wheel scroll"), mouse, "{drawn}");
         assert_eq!(drawn.contains("click select"), mouse, "{drawn}");
+        // The in-app selection set, and the way back to the terminal's own copy-on-select.
+        let link = if cfg!(target_os = "macos") {
+            "Cmd-click open link"
+        } else {
+            "Ctrl-click open link"
+        };
+        for label in [
+            "drag select + copy",
+            "double-click word",
+            "triple-click line",
+            "Ctrl+Shift+C copy",
+            link,
+            "-drag native select",
+            "--no-mouse",
+        ] {
+            assert_eq!(drawn.contains(label), mouse, "{label}:\n{drawn}");
+        }
     }
 }
 
