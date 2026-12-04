@@ -1265,6 +1265,19 @@ describe('secret verb', () => {
     90_000,
   );
 
+  it(
+    'trims padding and drops one carriage return from a piped value',
+    () => {
+      const fixture = cliFixture();
+      const folder = join(fixture.state, 'secrets');
+
+      const set = secretCli(fixture, ['set', 'demo', '--store', 'file'], '  padded-value  \r\n');
+      expect(set.status).toBe(0);
+      expect(readFileSync(join(folder, 'demo.value'), 'utf8')).toBe('padded-value');
+    },
+    90_000,
+  );
+
   it.runIf(process.platform === 'darwin')(
     'stores in the keychain by default on macOS',
     () => {
