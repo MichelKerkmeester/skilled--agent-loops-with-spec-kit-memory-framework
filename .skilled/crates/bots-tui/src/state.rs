@@ -5469,6 +5469,8 @@ pub fn file_list_matches(state: &State) -> Vec<String> {
     files
         .iter()
         .filter(|path| path.to_lowercase().contains(&needle))
+        // The listing holds every path, so the cap falls on what the list shows.
+        .take(crate::data::FILE_LIST_MAX)
         .cloned()
         .collect()
 }
