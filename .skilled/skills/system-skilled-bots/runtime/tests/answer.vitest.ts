@@ -56,6 +56,11 @@ writeFileSync(mineReady, '');
 const sleeper = new Int32Array(new SharedArrayBuffer(4));
 const until = Date.now() + 15_000;
 while (!existsSync(otherReady) && Date.now() < until) Atomics.wait(sleeper, 0, 0, 5);
+// A child that never saw the other would answer alone, and two lone answers in turn pass for a race that never ran.
+if (!existsSync(otherReady)) {
+  process.stderr.write('the other child never announced itself, so no race ran');
+  process.exit(3);
+}
 const result = answerItem({ checkoutRoot, itemId, text, env: process.env, surface, ...(actor === undefined ? {} : { actor }) });
 process.stdout.write(JSON.stringify(result));
 `;
