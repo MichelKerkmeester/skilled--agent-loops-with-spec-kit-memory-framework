@@ -1,0 +1,1 @@
+system-skilled-bots docs and guides against the code: SKILL.md, README.md, ARCHITECTURE.md, INSTALL-GUIDE.md, USER-GUIDE.md and the mode packet references, checked against .skilled/bin/bots.cjs and runtime/lib

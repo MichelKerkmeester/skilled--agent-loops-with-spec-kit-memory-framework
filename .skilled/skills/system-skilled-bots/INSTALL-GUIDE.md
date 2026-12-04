@@ -1,7 +1,7 @@
 ---
 title: "Skilled Bots Install Guide"
 description: "Install the skilled bots runtime, prove it with a first bot, then add the terminal screen, schedules and messaging clients, with a check after every step."
-version: 1.1.2.0
+version: 1.1.3.0
 ---
 
 # Skilled Bots Install Guide
@@ -299,7 +299,7 @@ You need `bots/config.json` in two cases. The first is an identity that neither 
 The screen is optional. `bots ui` starts a separate binary. The CLI refuses with a named line when that binary is not there. Both refusals exit 4.
 
 ```bash
-cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
 .skilled/crates/bots-tui/target/release/bots-ui --version
 ```
 
@@ -547,7 +547,7 @@ A rerun leaves alone what it finds already done. A drain job you installed, enab
 `bots ui` compares the payload contract the binary speaks with the contract the CLI speaks. When they differ it prints `bots: ui-contract-mismatch: <path> speaks contract <n>, this verb speaks contract 1. Rebuild it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml` and exits 4. Run the build again:
 
 ```bash
-cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
 ```
 
 ```text

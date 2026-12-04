@@ -1,0 +1,117 @@
+{
+  "topic": "Review: system-skilled-bots docs and guides against the code: SKILL.md, README.md, ARCHITECTURE.md, INSTALL-GUIDE.md, USER-GUIDE.md and the mode packet references, checked against .skilled/bin/bots.cjs and runtime/lib",
+  "sessionId": "fanout-deepseek-1796345003084-kjg7y1",
+  "parentSessionId": "2026-12-04T00:42:51Z",
+  "lineageMode": "new",
+  "generation": 1,
+  "continuedFromRun": null,
+  "migrationWindowEndsAt": "",
+  "maxIterations": 3,
+  "convergenceThreshold": 0.1,
+  "antiConvergence": {
+    "minIterations": 2,
+    "convergenceMode": "default",
+    "depthMode": "default",
+    "stopPolicy": "fail-closed"
+  },
+  "expansiveDepth": {
+    "maxDepth": 3,
+    "maxChildrenPerNode": 6,
+    "budgetSplit": {
+      "depth1": 0.5,
+      "depth2": 0.35,
+      "depth3": 0.15
+    },
+    "maxFrontierNodes": null
+  },
+  "stuckThreshold": 2,
+  "maxDurationMinutes": 120,
+  "maxToolCallsPerIteration": 24,
+  "maxMinutesPerIteration": 10,
+  "progressiveSynthesis": false,
+  "specFolder": "specs/system-skilled-bots/004-continuous-improvement",
+  "createdAt": "2026-12-04T00:43:57.000Z",
+  "status": "complete",
+  "releaseReadinessState": "in-progress",
+  "executionMode": "auto",
+  "fanout_lineage_artifact_dir": "/Users/michelkerkmeester/worktrees/public/648-openbot-continuous-improvement/specs/system-skilled-bots/004-continuous-improvement/review/cycle-02/lineages/deepseek",
+  "executor": {
+    "kind": "cli-pi",
+    "model": "deepseek-v4.1-flash-1017",
+    "reasoningEffort": "max",
+    "serviceTier": null,
+    "sandboxMode": "danger-full-access",
+    "timeoutSeconds": 900
+  },
+  "mode": "review",
+  "reviewTarget": "system-skilled-bots docs and guides against the code: SKILL.md, README.md, ARCHITECTURE.md, INSTALL-GUIDE.md, USER-GUIDE.md and the mode packet references, checked against .skilled/bin/bots.cjs and runtime/lib",
+  "reviewTargetType": "files",
+  "reviewDimensions": [
+    "correctness",
+    "security",
+    "traceability",
+    "maintainability"
+  ],
+  "reviewFocus": "Places where the bots skill documentation disagrees with the runtime and the bots CLI as they are now. Check every concrete claim (a verb, flag, option, exit code, refusal or error line, default, file path, state folder, env variable, setup step) against .skilled/bin/bots.cjs and runtime/lib/*.ts. The latest code changes to verify in the docs: bots enqueue now refuses --source answer and --source git-commit (exit 2, naming the producer) beside --source chain, and names an extra positional word; a malformed drained request id no longer keeps its .json suffix; the secret prompt aborts on Ctrl+C or Ctrl+D even after a byte is typed; bots secret list writes no state; a setup record job undo needs its id. Report only mismatches you can tie to a doc file and line plus the code file and line that contradicts it: a wrong or stale claim, a missing refusal or exit code, a command that would fail as written, or a broken cross-reference. Do not report style or wording preferences.",
+  "resource_map_present": false,
+  "reviewScopeFiles": [
+    ".skilled/skills/system-skilled-bots/SKILL.md",
+    ".skilled/skills/system-skilled-bots/README.md",
+    ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+    ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+    ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/approval-ladder.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/messaging-channels.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-scheduling/references/schedule-lifecycle.md",
+    ".skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md"
+  ],
+  "severityThreshold": "P2",
+  "crossReference": {
+    "core": [
+      "spec_code",
+      "checklist_evidence"
+    ],
+    "overlay": [
+      "skill_agent",
+      "agent_cross_runtime",
+      "feature_catalog_code",
+      "playbook_capability"
+    ]
+  },
+  "qualityGateThreshold": true,
+  "stopPolicy": "max-iterations",
+  "reducerScriptPath": ".skilled/skills/system-deep-loop/runtime/scripts/reduce-state.cjs",
+  "fileProtection": {
+    "deep-review-config.json": "immutable",
+    "deep-review-state.jsonl": "append-only",
+    "deep-review-findings-registry.json": "auto-generated",
+    "deep-review-strategy.md": "mutable",
+    "deep-review-dashboard.md": "auto-generated",
+    ".deep-review-pause": "operator-controlled",
+    "review-report.md": "mutable",
+    "review-report-v*.md": "write-once",
+    "iteration-*.md": "write-once"
+  },
+  "reducer": {
+    "enabled": true,
+    "inputs": [
+      "latestJSONLDelta",
+      "newIterationFile",
+      "priorReducedState"
+    ],
+    "outputs": [
+      "findingsRegistry",
+      "dashboardMetrics",
+      "strategyUpdates"
+    ],
+    "metrics": [
+      "dimensionsCovered",
+      "findingsBySeverity",
+      "openFindings",
+      "resolvedFindings",
+      "convergenceScore"
+    ]
+  }
+}

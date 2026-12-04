@@ -7,7 +7,7 @@ trigger_phrases:
   - "which bots are installed"
 importance_tier: normal
 contextType: reference
-version: 1.0.11.0
+version: 1.0.12.0
 ---
 
 # Bot Status and Inbox
@@ -98,7 +98,7 @@ Every read verb exits 0 when it printed its rows and 2 when the argv is wrong. B
 | `bots inbox` | The needs-you folder could not be listed | The repository config or identity was refused |
 | `bots routines` | A routine module did not load | The repository config or identity was refused |
 
-Under `--json`, every exit 4 in this table and a status index or activity report failure at exit 1 write one JSON object on stderr with `version`, `reason`, `class` and `detail`, and no prose line. Its shape is in the packet's `cli-json.md` contract.
+Under `--json`, every exit 4 in this table and a status index or activity report failure at exit 1 write one JSON object on stderr with `version`, `reason`, `class` and `detail`, and no prose line. The test `runtime/tests/cli-json-error.vitest.ts` pins that shape.
 
 An inbox that cannot be listed is not an empty inbox, so that read exits 1 with `bots: read failed: the needs-you folder (<error>); open items may be hidden` rather than printing the empty line. An item file that does not read prints `bots: read failed: item <id>`, and the inbox then prints no empty line. The empty lines are `no bots and no open needs-you items` for `bots status`, `bots: no activity` for `bots activity`, `bots: no open or expired needs-you items` for `bots inbox` and `bots: no routines` for `bots routines`, each at exit 0. Under each empty line but the activity one sits one teaching line: `A bot appears here once it has run or its schedule is installed.` for status, `A bot that needs an answer appears here.` for the inbox and `A routine is the four-part block in a BOT.md: what it does, when it starts, whether it acts or tells, and when it is done.` for routines.
 

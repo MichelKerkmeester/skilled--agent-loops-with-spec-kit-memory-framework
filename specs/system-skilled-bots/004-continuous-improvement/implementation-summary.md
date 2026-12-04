@@ -9,13 +9,14 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "cycle-01"
-    recent_action: "Cycle 01 reviewed runtime logic and the CLI and landed its fixes"
-    next_safe_action: "Cycle 02 reviews the docs and guides against the code"
+    last_updated_by: "cycle-02"
+    recent_action: "Cycle 02 checked the docs and guides against the code and landed ten doc fixes"
+    next_safe_action: "Cycle 03 reviews the slash commands and their assets"
     blockers: []
     key_files:
       - "specs/system-skilled-bots/004-continuous-improvement/cycles.md"
       - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-01/review-report.md"
+      - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-02/review-report.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "ci-loop-cycle-01"
@@ -38,7 +39,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-continuous-improvement |
-| **Completed** | In progress, cycle 01 of the overnight loop on 2026-12-04 |
+| **Completed** | In progress, cycle 02 of the overnight loop on 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -60,6 +61,13 @@ Cycle 01 looked at the CLI front door, the request queue and drain, and first-ru
 - `bots secret list` no longer creates the state folders.
 - The echo-off secret prompt aborts on Ctrl+C or Ctrl+D after a partial value, instead of storing the key's byte.
 
+Cycle 02 checked the docs and guides against the code. You get these fixes, all in the docs:
+
+- `ARCHITECTURE.md`'s line anchors land on the code they name again: the CLI had grown about two dozen lines, so the verb handlers, `main`, its bars and the child-write-bar table all pointed early.
+- The run verb table and the queue catalog entry name the three producer-owned enqueue sources and the extra-word refusal.
+- The secret errors say Ctrl+C or Ctrl+D at the prompt prints `secret-no-input`, and explain the keychain bound as a hex-encoded command line.
+- The setup answer names every folder an identity holds, the commit leg names the master hook switch, the drain entry names `claim-orphaned`, the status reference points at the test that pins the JSON error shape, and the install guide's manual screen build uses `--locked` like the CLI.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -68,7 +76,8 @@ Cycle 01 looked at the CLI front door, the request queue and drain, and first-ru
 | `.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts` | Modified | The malformed-request line names the request id |
 | `.skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts` | Modified | The record reader checks each undo kind's field |
 | `.skilled/skills/system-skilled-bots/runtime/tests/*.vitest.ts` | Modified | One failing-first test per fix |
-| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modified | Names the two new enqueue refusals |
+| `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modified | Names the two new enqueue refusals (cycle 01); the secret prompt abort, the keychain bound and every identity folder (cycle 02) |
+| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `INSTALL-GUIDE.md`, the run and status references, three request catalog entries | Modified | Cycle 02 doc fixes, one file per commit |
 | `specs/system-skilled-bots/004-continuous-improvement/` | Created | This packet, `cycles.md` and `review/cycle-01/` |
 <!-- /ANCHOR:what-built -->
 
@@ -103,6 +112,8 @@ Each fix went to one CLI worker as a one-change brief. Then the orchestrator ran
 | Playbook validator | PASS, scenarios=58 violations=0 |
 | Each new test on the parent code | FAIL as expected, then PASS on the fix |
 | Packet strict validation | RESULT: PASSED |
+| Cycle 02 runtime suite on `17ba62195f3` | PASS, 73 files, 1628 tests, exit 0 (doc-only cycle, no new tests) |
+| Cycle 02 typecheck and playbook | PASS, exit 0; scenarios=58 violations=0 |
 <!-- /ANCHOR:verification -->
 
 ---

@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.4.0
+version: 1.2.6.0
 ---
 
 # Skilled Bots User Guide
@@ -2471,8 +2471,8 @@ The rest of the group:
 - `bots secret list` with nothing stored prints `bots: no secrets stored` and exits 0. A list whose index does not read prints `bots: secret-store-unreadable: <detail>` and exits 4.
 - `bots secret forget <name>` removes the name from the index and then from both stores. It prints `bots: secret <name> forgotten`, or `bots: secret <name> was not held` when the index never held it.
 - A name matches `/^[a-z0-9][a-z0-9-]*$/` and is at most 64 characters, so the first character is a letter or a digit and a leading hyphen is refused. Anything else prints `bots: secret-name-invalid: <name>` and exits 2.
-- An empty value prints `bots: secret-empty: <name>` and exits 2. A value over 16,384 characters prints `bots: secret-too-long: the value is longer than 16384 characters` and exits 2. A piped value over 65,536 bytes with no newline prints `bots: secret-too-long: 65536 piped bytes hold no newline` and exits 2. An empty pipe prints `bots: secret-no-input: <name>` and exits 2.
-- The macOS keychain holds at most 1984 bytes for one value, so a longer one prints `bots: secret-too-long: the keychain holds at most 1984 bytes for one value, use --store file` and exits 2.
+- An empty value prints `bots: secret-empty: <name>` and exits 2. A value over 16,384 characters prints `bots: secret-too-long: the value is longer than 16384 characters` and exits 2. A piped value over 65,536 bytes with no newline prints `bots: secret-too-long: 65536 piped bytes hold no newline` and exits 2. An empty pipe prints `bots: secret-no-input: <name>` and exits 2, and so does Ctrl+C or Ctrl+D at the prompt, even after some of the value was typed, so nothing is stored.
+- The macOS keychain takes the value hex-encoded on one command line of at most 4095 bytes, so a value of up to 1984 bytes fits under any name and a shorter name leaves room for a few dozen more. A value that does not fit prints `bots: secret-too-long: the keychain holds at most 1984 bytes for one value, use --store file` and exits 2.
 - A store that did not keep the value prints `bots: secret-write-dropped: <detail>` and exits 4, and the index is not told otherwise.
 - A forget that could not remove a value prints `bots: secret forget: <name> left the index, its <store> value was not removed (<reason>), run forget again` and exits 1.
 - Moving a name from one store to the other removes the old value. When that removal fails, the set prints `bots: secret set: <name> stored in <store>, the old <store> value was not removed, run bots secret forget <name> and set it again` on stderr and still exits 0, because the write succeeded.
@@ -2652,7 +2652,7 @@ A message from a linked chat queues one run request and stops there. Only the te
 
 It also writes `bots/<bot-id>/BOT.md`, from a gallery recipe or from `assets/bot-template.txt` when the tree ships no gallery. The default recipe is `nightly-report`. When a bot has a git-hook trigger it sets `gitHookTrigger: true` in `bots/config.json`, and it never installs the hook itself: it prints `bots: run /doctor:git setup to install the post-commit hook that queues these bots`.
 
-Outside the checkout it makes the state root at `0700`, at `~/.local/state/system-skilled-bots` or `$XDG_STATE_HOME/system-skilled-bots`. One folder per identity holds `requests`, `leases`, `switches`, `needs-you`, `records`, `installs`, `receipts`, `routines`, `memory`, `secrets`, `proposals` and `conversations`. The setup record is `setup.json` in that identity folder, written at `0600` under `setup.lock` beside it, and it holds secret names and never a value.
+Outside the checkout it makes the state root at `0700`, at `~/.local/state/system-skilled-bots` or `$XDG_STATE_HOME/system-skilled-bots`. One folder per identity holds `requests`, `leases`, `switches`, `needs-you`, `records`, `installs`, `receipts`, `routines`, `memory`, `secrets`, `proposals`, `conversations`, `approvals`, `grants`, `channels`, `deliveries` and `cursors`. Setup makes only the ones every run needs, and the rest appear the first time something writes there. The setup record is `setup.json` in that identity folder, written at `0600` under `setup.lock` beside it, and it holds secret names and never a value.
 
 The steps run in this order: `state`, `config`, `bot`, `checker`, `job:drain`, `commit-trigger`, `tool:cargo`, `screen`, then one question per channel, `Set up <channel> now? yes, no or later [later]: ` for `telegram`, `slack`, `signal` and `whatsapp`. The drain job is installed with `bots schedule install drain` and enabled with `bots enable drain`. Cargo comes through brew when the screen build needs it and the host has none, and the screen binary comes from `cargo build --release --locked --manifest-path <manifest>`.
 

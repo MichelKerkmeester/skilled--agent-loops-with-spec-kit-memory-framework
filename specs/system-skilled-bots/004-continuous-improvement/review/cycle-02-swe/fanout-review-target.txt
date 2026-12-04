@@ -1,0 +1,1 @@
+system-skilled-bots feature catalog and manual testing playbook for the request queue and the secret vault, checked against .skilled/bin/bots.cjs and runtime/lib

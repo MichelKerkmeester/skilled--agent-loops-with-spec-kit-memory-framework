@@ -1,0 +1,11 @@
+.skilled/skills/system-skilled-bots/SKILL.md
+.skilled/skills/system-skilled-bots/README.md
+.skilled/skills/system-skilled-bots/ARCHITECTURE.md
+.skilled/skills/system-skilled-bots/INSTALL-GUIDE.md
+.skilled/skills/system-skilled-bots/USER-GUIDE.md
+.skilled/skills/system-skilled-bots/skilled-bot-creation/references/bot-definition.md
+.skilled/skills/system-skilled-bots/skilled-bot-execution/references/approval-ladder.md
+.skilled/skills/system-skilled-bots/skilled-bot-execution/references/messaging-channels.md
+.skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md
+.skilled/skills/system-skilled-bots/skilled-bot-scheduling/references/schedule-lifecycle.md
+.skilled/skills/system-skilled-bots/skilled-bot-status/references/status-and-inbox.md

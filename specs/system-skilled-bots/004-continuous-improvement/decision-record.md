@@ -9,8 +9,8 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "cycle-01"
-    recent_action: "Recorded the cycle 01 AUTO-DECISIONs"
+    last_updated_by: "cycle-02"
+    recent_action: "Recorded the cycle 02 AUTO-DECISION (ADR-004)"
     next_safe_action: "Add an ADR when a later cycle takes a new decision"
     blockers: []
     key_files: []
@@ -311,6 +311,103 @@ The `/deep:review` workflow resolves a root packet's artifacts to `review/`, and
 **How to roll back**: move a cycle folder's contents to `review/` if a tool needs the default path.
 <!-- /ANCHOR:adr-003-impl -->
 <!-- /ANCHOR:adr-003 -->
+
+---
+
+<!-- ANCHOR:adr-004 -->
+## ADR-004: Cycle 02 moves the architecture map's anchors by git diff, and keeps doc fixes to the docs
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted (AUTO-DECISION under Q110) |
+| **Date** | 2026-12-04 |
+| **Deciders** | The cycle 02 lane |
+
+---
+
+<!-- ANCHOR:adr-004-context -->
+### Context
+
+Three lineages found `ARCHITECTURE.md`'s `bots.cjs` line anchors stale: the CLI grew about two dozen lines since the map was last right. The map carries about 560 `path:line` anchors. The secret refusal text says the keychain holds at most 1984 bytes, while the code checks a 4095-byte command line, so the real bound runs from about 1985 bytes (a 64-character name) to about 2017 (a one-character name). The README's frontmatter `version: 1.0.18.0` looked like a missing release, and the README says no mode or command runs `bots secret list` while a bot child may.
+
+### Constraints
+
+- A doc cycle must not change runtime behaviour without a failing test first.
+- The crate sources are out of bounds and still changing tonight.
+<!-- /ANCHOR:adr-004-context -->
+
+---
+
+<!-- ANCHOR:adr-004-decision -->
+### Decision
+
+**We chose**: move every anchor by the git diff of its file since `87f448f4a6b`, the last commit where `main` and `setupBarRefusal` were cited right, with a scratch script instead of a worker. A line that did not change keeps its exact target. The five crate anchors that fall inside changed lines are left for the screen units. The keychain bound is fixed in the user guide only: it now says a value of up to 1984 bytes fits under any name and a shorter name leaves a little more room. The README version and the `secret list` sentence are rejected: the version is the doc's own, raised by the doc-version gate on each commit, and no mode or command runs `secret list`.
+
+**How it works**: one commit moves 134 anchors and leaves 423 that were already right; each remaining fix is one worker, one file, one commit.
+<!-- /ANCHOR:adr-004-decision -->
+
+---
+
+<!-- ANCHOR:adr-004-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Git-diff remap by script** | Exact for unchanged lines, flags the rest | A wrong anchor at the base stays wrong | 9/10 |
+| A worker re-derives every anchor by reading | Can fix anchors wrong at the base too | Slow, and about 560 judgment calls | 5/10 |
+| Replace line numbers with symbol names | Cannot drift | Rewrites the map's evidence style | 4/10 |
+| Change the keychain refusal text in code | One true number | A behaviour change in a doc cycle | 4/10 |
+
+**Why this one**: the drift is mechanical, so a mechanical fix is the honest one; the anchors that were wrong at the base were checked by hand where a lineage named them.
+<!-- /ANCHOR:adr-004-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-004-consequences -->
+### Consequences
+
+**What improves**:
+- An auditor following the child-write-bar table or the verb handler column lands on the code it names.
+
+**What it costs**:
+- The keychain refusal text still says 1984, a floor rather than the exact bound. Mitigation: the guide explains the range; a CLI UX cycle can reword the refusal with a test.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The anchors drift again with the next CLI change | L | Rerun the same remap from the new base |
+<!-- /ANCHOR:adr-004-consequences -->
+
+---
+
+<!-- ANCHOR:adr-004-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Three lineages hit the same stale anchors |
+| 2 | **Beyond Local Maxima?** | PASS | Worker and symbol-name options weighed |
+| 3 | **Sufficient?** | PASS | Sampled verb, bar and table anchors land on their code |
+| 4 | **Fits Goal?** | PASS | Cycle area 2 is docs against the code |
+| 5 | **Open Horizons?** | PASS | The remap can rerun from any base |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-004-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-004-impl -->
+### Implementation
+
+**What changes**:
+- `ARCHITECTURE.md` anchors, and one-sentence fixes in the user guide, install guide, run and status references and three request catalog entries.
+
+**How to roll back**: revert the cycle 02 commits one by one; each touches one doc.
+<!-- /ANCHOR:adr-004-impl -->
+<!-- /ANCHOR:adr-004 -->
 
 ---
 

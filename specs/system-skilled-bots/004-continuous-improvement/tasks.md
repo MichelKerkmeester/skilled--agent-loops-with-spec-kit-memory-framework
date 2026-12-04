@@ -50,6 +50,9 @@ contextType: "general"
 - [x] T008 Refuse a setup record undo that lacks its field (`RT/lib/setup-steps.ts`). Verify: `npx vitest run tests/setup-steps.vitest.ts tests/first-run-setup.vitest.ts` prints `Tests  100 passed (100)`.
 - [x] T009 Keep `bots secret list` from creating the state folders (`.skilled/bin/bots.cjs`). Verify: `npx vitest run tests/secrets.vitest.ts` passes, and the new test fails on the old line.
 - [x] T013 Abort the secret prompt on Ctrl+C or Ctrl+D after typing (`.skilled/bin/bots.cjs`). Verify: `npx vitest run tests/secrets.vitest.ts` prints `Tests  52 passed (52)`, and the two partial-input cases fail under the old rule.
+- [x] T014 Run the cycle 02 review fan-out on the docs against the code (`PKT/review/cycle-02/`). Verify: each lineage folder under `review/cycle-02/lineages/` holds `review-report.md`, and `fanout-merge.cjs` prints `active_p1":1`.
+- [x] T015 Move the architecture map's anchors to the current code (`.skilled/skills/system-skilled-bots/ARCHITECTURE.md`). Verify: `sed -n 3287p .skilled/bin/bots.cjs` prints `async function main`, the line the map cites for `main`.
+- [x] T016 Fix the confirmed doc P2s, one file per commit (`USER-GUIDE.md`, `INSTALL-GUIDE.md`, the run and status references, three request catalog entries). Verify: `git log --oneline d178b3546f0..HEAD -- .skilled` lists nine cycle 02 commits.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -60,6 +63,8 @@ contextType: "general"
 - [x] T010 Run the full gates on the cycle 01 head (`RT`). Verify: `LOCK RT npm test` and `LOCK RT npm run typecheck` exit 0, and the playbook validator prints `violations=0`.
 - [x] T011 Write the cycle 01 row (`PKT/cycles.md`). Verify: `rg -n '^\| 01 ' PKT/cycles.md` prints one line.
 - [x] T012 Validate this packet strictly (`PKT`). Verify: `validate.sh PKT --strict --quiet` prints `RESULT: PASSED`.
+- [x] T017 Run the full gates on the cycle 02 head (`RT`). Verify: `LOCK RT npm test` prints `Tests  1628 passed (1628)` with exit 0, typecheck exits 0, and the playbook validator prints `scenarios=58 violations=0`.
+- [x] T018 Write the cycle 02 row (`PKT/cycles.md`). Verify: `rg -n '^\| 02 ' PKT/cycles.md` prints two lines, the cycle row and the crate hand-off row.
 <!-- /ANCHOR:phase-3 -->
 
 ---
