@@ -26,14 +26,28 @@ use std::path::{Path, PathBuf};
 // ───────────────────────────────────────────────────────────────────
 
 /// The import table: a module and the crate modules its files may name.
-/// A module may always name itself, so no row repeats its own name.
+/// A module may always name itself, so no row repeats its own name. The rows read in dependency
+/// order, so a row names only modules the rows above it hold, which is what makes a cycle visible.
 const IMPORT_TABLE: &[(&str, &[&str])] = &[
-    ("text", &["model", "state"]),
+    ("ids", &[]),
+    ("model", &["ids"]),
+    ("keys", &["ids"]),
+    ("text", &["ids", "model"]),
     ("style", &["lib"]),
-    ("layout", &["model", "state", "text", "style"]),
+    ("state", &["ids", "model", "keys", "text", "style"]),
+    ("layout", &["ids", "model", "state", "text", "style"]),
+    (
+        "update",
+        &["ids", "model", "keys", "state", "layout", "text"],
+    ),
+    ("cli", &["ids", "model", "state", "lib"]),
+    ("data", &["ids", "state", "cli"]),
+    ("event", &["ids", "keys", "state", "terminal"]),
+    ("terminal", &[]),
     (
         "components",
         &[
+            "ids",
             "model",
             "keys",
             "state",
@@ -46,6 +60,7 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
     (
         "screens",
         &[
+            "ids",
             "model",
             "keys",
             "state",
@@ -62,12 +77,35 @@ const IMPORT_TABLE: &[(&str, &[&str])] = &[
 /// The ratatui column of the import table: per module, the one `ratatui::` path prefix its files
 /// may name, with `None` for a module that may name no ratatui path at all. A module with no row
 /// here may name any ratatui path.
-const RATATUI_TABLE: &[(&str, Option<&str>)] =
-    &[("text", None), ("layout", Some("ratatui::layout"))];
+const RATATUI_TABLE: &[(&str, Option<&str>)] = &[
+    ("ids", None),
+    ("model", None),
+    ("keys", None),
+    ("text", None),
+    ("state", None),
+    ("layout", Some("ratatui::layout")),
+    ("update", None),
+    ("cli", None),
+    ("data", None),
+    ("event", None),
+    ("terminal", None),
+];
 
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
-const IMPORT_DEBT: &[&str] = &[];
+const IMPORT_DEBT: &[&str] = &[
+    "keys.rs -> state",
+    "model.rs -> state",
+    "state.rs -> clipboard",
+    "state.rs -> components",
+    "state.rs -> data",
+    "state.rs -> layout",
+    "state.rs -> ratatui",
+    "state.rs -> screens",
+    "state.rs -> selection",
+    "state.rs -> style",
+    "text/age.rs -> state",
+];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.
 /// The split shrinks this list, and a line leaves it only when the file behind it no longer
@@ -230,12 +268,17 @@ fn code_lines(source: &str) -> Vec<String> {
     lines
 }
 
-/// The net change in bracket depth for one comment-free line, ignoring brackets in a string.
+/// The net change in bracket depth for one comment-free line, ignoring brackets in a string or a
+/// char literal.
 fn bracket_depth(line: &str) -> i32 {
+    let chars: Vec<char> = line.chars().collect();
     let mut depth = 0;
     let mut in_string = false;
     let mut escaped = false;
-    for ch in line.chars() {
+    let mut at = 0;
+    while at < chars.len() {
+        let ch = chars[at];
+        at += 1;
         if in_string {
             if escaped {
                 escaped = false;
@@ -246,14 +289,41 @@ fn bracket_depth(line: &str) -> i32 {
             }
             continue;
         }
+        if ch == '"' {
+            in_string = true;
+            continue;
+        }
+        if ch == '\'' {
+            // A char literal holds a bracket as readily as code does, so counting one ends a test
+            // item early and the code below it is read as production. A lifetime or a label is no
+            // literal and leaves the text after it alone.
+            if let Some(end) = char_literal_end(&chars, at) {
+                at = end;
+            }
+            continue;
+        }
         match ch {
-            '"' => in_string = true,
             '{' | '(' | '[' => depth += 1,
             '}' | ')' | ']' => depth -= 1,
             _ => {}
         }
     }
     depth
+}
+
+/// The index just past the char literal whose body starts at `at`, or `None` when the quote before
+/// `at` opens a lifetime or a label. A body is one char or one backslash escape, and the quote that
+/// follows it closes the literal.
+fn char_literal_end(chars: &[char], at: usize) -> Option<usize> {
+    let end = match *chars.get(at)? {
+        // The brace group belongs to the unicode form, so the body is crossed to the closing quote.
+        '\\' if chars.get(at + 1) == Some(&'u') && chars.get(at + 2) == Some(&'{') => {
+            chars[at + 2..].iter().position(|ch| *ch == '}')? + at + 3
+        }
+        '\\' => at + 2,
+        _ => at + 1,
+    };
+    (chars.get(end) == Some(&'\'')).then_some(end + 1)
 }
 
 /// One line with its comments removed. A `//` inside a string literal is kept, which is why the
@@ -370,7 +440,10 @@ fn import_breaches(path: &str, source: &str) -> Vec<String> {
                 breaches.push(breach(path, word));
                 continue;
             }
-            if module == "layout" && word == "style" && !after.starts_with("::metrics") {
+            // A module that computes a region reads the sheet's metric numbers and nothing else of
+            // the sheet, so a colour and a look stay behind the one API that owns them.
+            let metrics_only = module == "layout" || module == "state";
+            if metrics_only && word == "style" && !after.starts_with("::metrics") {
                 breaches.push(breach(path, word));
                 continue;
             }
@@ -623,7 +696,8 @@ fn assert_debt(found: &[String], debt: &[&str], hint: &str) {
 
 /// The import scanner names a module outside the row, a grouped `use` line, a `super::` that
 /// leaves a folder, a `super::super` that reaches the crate root and a `crate as` alias, and it
-/// stays quiet about a test-only import or one written in a comment.
+/// stays quiet about a test-only import, one written in a comment and a test module that holds a
+/// char literal.
 #[test]
 fn import_scanner_names_a_bad_import() {
     let found = import_breaches(
@@ -741,6 +815,18 @@ fn import_scanner_names_a_bad_import() {
     assert!(
         test_only.is_empty(),
         "a test-only module named {test_only:?}"
+    );
+
+    // A char literal holds a bracket as readily as code does, so the skip has to pass over the
+    // literal rather than take it for the end of the test module. The import inside the module
+    // names a module this file may not name either, which is what a broken skip shows up as.
+    let literal = import_breaches(
+        "keys.rs",
+        "#[cfg(test)]\nmod tests {\n    let k = Key::Char(']');\n    use crate::model;\n}\nuse crate::screens;\n",
+    );
+    assert!(
+        literal.len() == 1 && literal[0] == "keys.rs -> screens",
+        "a char literal ended the test module early: {literal:?}"
     );
 }
 
