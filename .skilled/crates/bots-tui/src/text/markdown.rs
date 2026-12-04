@@ -127,8 +127,8 @@ pub fn render(text: &str, width: usize) -> Vec<MdLine> {
             block = Some(open);
             continue;
         }
-        if let Some((indent, _)) = bullet_parts(source) {
-            item = Some(indent.len() + 2);
+        if let Some(column) = item_column(source) {
+            item = Some(column);
         } else if !source.trim().is_empty() && item.is_some_and(|column| indent_of(source) < column)
         {
             item = None;
@@ -320,6 +320,28 @@ fn bullet_parts(text: &str) -> Option<(&str, &str)> {
         return None;
     }
     Some((&text[..indent], &rest[2..]))
+}
+
+/// The column a list item's text starts at, or None when the line opens no item.
+///
+/// A bullet and a numbered item both count, a number being up to nine digits and a `.` or a
+/// `)`, so a fence under either may stand as deep as the item's text.
+fn item_column(text: &str) -> Option<usize> {
+    if let Some((indent, _)) = bullet_parts(text) {
+        return Some(indent.len() + 2);
+    }
+    let indent = indent_of(text);
+    let rest = &text[indent..];
+    let digits = rest.chars().take_while(char::is_ascii_digit).count();
+    if digits == 0 || digits > 9 {
+        return None;
+    }
+    // Digits are one byte each, so their count is also the offset of the delimiter.
+    let mut after = rest[digits..].chars();
+    if !matches!(after.next(), Some('.' | ')')) || after.next() != Some(' ') {
+        return None;
+    }
+    Some(indent + digits + 2)
 }
 
 /// Re-marks a heading's runs, keeping the code runs it holds apart.
@@ -899,6 +921,35 @@ mod tests {
             assert!(!line.text().contains('`'), "{:?}", line.text());
         }
         assert_eq!(lines.last().map(MdLine::text), Some("after".to_string()));
+    }
+
+    /// A fence under a numbered item may stand as deep as the item's text plus three, as under a
+    /// bullet, whatever the number's width.
+    #[test]
+    fn tx_04_a_fence_under_a_numbered_item_opens_a_block() {
+        for reply in [
+            "10. step
+    ```sh
+    echo hi
+    ```
+after",
+            "1. step
+    ```sh
+    echo hi
+    ```
+after",
+            "2) step
+      ```sh
+      echo hi
+      ```
+after",
+        ] {
+            let lines = render(reply, 40);
+            let block: Vec<&MdLine> = lines.iter().filter(|line| line.code.is_some()).collect();
+            assert_eq!(block.len(), 1, "{reply:?} drew {:?}", texts(&lines));
+            assert_eq!(block[0].text(), "echo hi");
+            assert_eq!(block[0].code.as_deref(), Some("sh"));
+        }
     }
 
     /// A fence of four backticks is closed only by a fence at least as long, so a shorter fence
