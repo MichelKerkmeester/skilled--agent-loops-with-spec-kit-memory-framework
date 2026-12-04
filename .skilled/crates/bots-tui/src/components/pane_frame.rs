@@ -15,7 +15,7 @@ use ratatui::Frame;
 
 use crate::components::clip_spans;
 use crate::layout::pane::{geometry, PaneKind};
-use crate::style::look::Look;
+use crate::style::look::{Look, Surface};
 use crate::style::metrics::DOCK_LINES;
 
 // ───────────────────────────────────────────────────────────────────
@@ -201,9 +201,22 @@ pub fn paint(
     }
     // The detail draws in the column beside a wide list, or under a narrow one in the dock its
     // geometry reserved, never in both places at once.
+    // The detail reads as a raised sheet beside the list, so the list and the detail stand as two
+    // surfaces of one window. The paint covers the blank cells a paragraph leaves unstyled, and
+    // where the look draws no surface it is empty and the frame is as before.
+    let raised = look.on(Surface::Raised);
     if let Some(rect) = g.detail {
+        let raised_rect = Rect::new(
+            rect.x.saturating_sub(1),
+            area.y,
+            area.right().saturating_sub(rect.x.saturating_sub(1)),
+            area.height,
+        );
+        frame
+            .buffer_mut()
+            .set_style(raised_rect, look.surface_style(Surface::Raised));
         frame.render_widget(
-            Paragraph::new(detail).style(look.role(|roles| roles.detail)),
+            Paragraph::new(detail).style(raised.role(|roles| roles.detail)),
             rect,
         );
     } else if let Some(dock) = g.dock {
@@ -218,8 +231,17 @@ pub fn paint(
                 cell.set_style(style);
             }
         }
+        let raised_rect = Rect::new(
+            dock.x,
+            dock.y.saturating_add(1),
+            dock.width,
+            dock.height.saturating_sub(1),
+        );
+        frame
+            .buffer_mut()
+            .set_style(raised_rect, look.surface_style(Surface::Raised));
         frame.render_widget(
-            Paragraph::new(detail).style(look.role(|roles| roles.detail)),
+            Paragraph::new(detail).style(raised.role(|roles| roles.detail)),
             Rect::new(dock.x, dock.y.saturating_add(1), dock.width, DOCK_LINES),
         );
     }
