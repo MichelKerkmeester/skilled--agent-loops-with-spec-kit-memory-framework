@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.16.0
+version: 1.2.17.0
 ---
 
 # Skilled Bots User Guide
@@ -1577,7 +1577,7 @@ Documented, not run here.
 
 **Set it up in one command** `bots channel setup signal` walks eight steps in this order: `tool:signal-cli`, `secret:signal`, `config`, `job:daemon:signal`, `probe`, `roster`, `job:listen:signal` and `link`. It prints the shipped manual steps before the first change, while any step is still open. The `secret:signal` step links this machine as a device first and prints `bots: scan the QR code signal-cli prints with Signal on your phone, under Settings, Linked devices`. The `tool:signal-cli` step ends `manual` when brew is absent, with `install signal-cli from https://formulae.brew.sh/formula/signal-cli, then run this again`. A missing `signal-cli` fails the step with `signal-cli is not on PATH`. A run that finishes prints `bots: signal setup done`. `--check` and `--check --json` read the same way as Telegram's, and the `probe` step's detail on a pass is `probe passed`, because Signal is not a public handle. `bots channel setup signal --remove` uninstalls the daemon job and the listener job, unlinks the chat and forgets only the secrets setup stored. A `signal-cli` that setup installed goes only after its own typed yes, and one that was there before setup is never removed. It prints `bots: signal removed` and `bots: remove the linked device skilled-bots in Signal under Settings, Linked devices`.
 
-**Start and check** `bots channel listen signal` calls `/api/v1/check` on the daemon and prints `bots: signal ready`. The line carries no name, because the name is the account's phone number and the listener job writes this line to its log. A daemon that is not up prints `bots: channel-daemon-unreachable: <detail>` and exits 4.
+**Start and check** `bots channel listen signal` calls `/api/v1/check` on the daemon and prints `bots: signal ready`. The line carries no name, because the name is the account's phone number and the listener job writes this line to its log. A daemon that is not up prints `bots: channel-daemon-unreachable: <detail>; start it with bots enable daemon:signal` and exits 4.
 
 **How an approval looks** A prompt arrives as text and ends with `Reply YES or NO.` or `Reply with a number:` and one numbered line per choice. A reply that is not a bare number or a bare yes or no stays a chat message.
 

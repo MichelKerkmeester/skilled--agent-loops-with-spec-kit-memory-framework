@@ -1820,10 +1820,14 @@ async function listenVerb(rt, ctx, io) {
         io.stderr.write(`bots: ${probe.reason}${detail}\n`);
         return refused;
       } else if (probe.kind === 'rejected') {
-        io.stderr.write(`bots: ${name} rejected the credential\n`);
+        // The fix names the secret to replace, as the same probe failure does under channel setup.
+        const fix = name === 'slack'
+          ? `check secrets ${secretName} (xapp-) and ${secretName}-bot (xoxb-)`
+          : `set a new one with bots secret set ${secretName}`;
+        io.stderr.write(`bots: ${name} rejected the credential: ${fix}\n`);
         return 1;
       } else if (probe.kind === 'unreachable') {
-        io.stderr.write(`bots: channel-daemon-unreachable: ${probe.detail}\n`);
+        io.stderr.write(`bots: channel-daemon-unreachable: ${probe.detail}; start it with bots enable daemon:signal\n`);
         return refused;
       } else {
         io.stderr.write(`bots: ${name} probe failed: ${probe.detail}\n`);
