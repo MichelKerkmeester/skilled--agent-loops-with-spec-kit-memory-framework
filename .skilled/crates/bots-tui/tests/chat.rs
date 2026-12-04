@@ -3169,6 +3169,19 @@ fn tx_06_a_failed_send_names_a_queued_line_written_for_another_conversation() {
     }
 }
 
+/// The quit hint says a queued line is not sent, so a second exit press never drops it unseen.
+#[test]
+fn tx_06_the_quit_hint_names_a_queued_line_it_drops() {
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Ctrl('d')));
+    let hint = bots_tui::state::exit_hint_text(&state, 80).expect("the hint is armed");
+    assert_eq!(hint, "Second Ctrl+D quits · the queued line is not sent");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("queued line is not sent"), "{drawn}");
+}
+
 /// A click on the queued line focuses the composer and leaves the line as typed, and with the
 /// queued line drawn under it the notice row's key label still takes its own click.
 #[test]

@@ -2266,6 +2266,14 @@ fn click_row(state: &mut State, column: u16, row: u16) {
 pub fn exit_hint_text(state: &State, width: usize) -> Option<String> {
     let hint = state.exit_hint.as_ref()?;
     let key = hint.key.name();
+    // A queued line waits on a send the quit abandons, so the hint says it goes nowhere.
+    if state.chat_view.queued.is_some() {
+        let long = format!("Second {key} quits · the queued line is not sent");
+        if UnicodeWidthStr::width(long.as_str()) <= width {
+            return Some(long);
+        }
+        return Some(format!("{key} again drops queued"));
+    }
     let unsent =
         !state.chat_view.draft.trim().is_empty() || !state.chat_view.stash.trim().is_empty();
     match &state.chat_view.bot {
