@@ -20,6 +20,7 @@ use ratatui::Terminal;
 use crate::cli::Program;
 use crate::data::{ChatWorker, ThreadGuard, Worker};
 use crate::event::EventSource;
+use crate::notify_osc::OscBackend;
 use crate::state::{Effect, Msg, Source, State, StatusLine};
 use crate::Options;
 
@@ -38,6 +39,8 @@ pub struct App<'t, B: Backend> {
     chat: Option<ChatWorker>,
     opts: Options,
     bell: bool,
+    /// The desktop notification a rise in the open count posts, or `None` for the plain bell.
+    notifier: Option<OscBackend>,
     /// The open count the title last named, so a count that did not change writes nothing.
     title: Option<usize>,
     out: Box<dyn std::io::Write + Send>,
@@ -85,6 +88,7 @@ impl<'t, B: Backend> App<'t, B> {
             chat: Some(chat),
             opts,
             bell: false,
+            notifier: None,
             title: None,
             out: Box::new(std::io::stdout()),
             working: Arc::new(AtomicBool::new(false)),
@@ -104,6 +108,11 @@ impl<'t, B: Backend> App<'t, B> {
     /// Turns the bell on or off.
     pub fn set_bell(&mut self, on: bool) {
         self.bell = on;
+    }
+
+    /// Sets the desktop notification a rise in the open count posts, or `None` for the plain bell.
+    pub fn set_notifier(&mut self, notifier: Option<OscBackend>) {
+        self.notifier = notifier;
     }
 
     /// Replaces the sink the screen writes outside the frame.
@@ -192,7 +201,8 @@ impl<'t, B: Backend> App<'t, B> {
         None
     }
 
-    /// Rings the terminal bell once when a read found more open items than the read before.
+    /// Posts one desktop notification naming the open count when a read found more open items
+    /// than the read before, or rings the plain bell on a terminal that shows no notification.
     ///
     /// A write that fails is dropped, so a screen whose reader has gone never turns a bell into a
     /// failure.
@@ -204,6 +214,10 @@ impl<'t, B: Backend> App<'t, B> {
             return;
         };
         if after <= before {
+            return;
+        }
+        if let Some(notifier) = self.notifier.as_mut() {
+            let _ = notifier.notify(&mut self.out, &format!("bots: {after} waiting"));
             return;
         }
         let _ = self.out.write_all(&[0x07]);
@@ -304,6 +318,7 @@ pub fn run<B: Backend>(
 ) -> i32 {
     let mut app = App::new(terminal, program, opts);
     app.set_bell(bell);
+    app.set_notifier(OscBackend::detect());
     // The guard has entered title mode, so the screen names itself before the first read lands.
     app.write_title(0);
     let tx = app.sender();

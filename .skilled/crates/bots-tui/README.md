@@ -24,7 +24,7 @@ Current state:
 
 - The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
-- Licence MIT.
+- Licence MIT, with one Apache-2.0 file, `src/notify_osc.rs`, named in the licence section.
 
 ---
 
@@ -128,7 +128,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--skilled-tree <path>` | The skilled tree the screen runs `bots` from. Required unless `--version` is given. |
 | `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. It draws mono as well when stdout is not a terminal, so a piped or redirected screen writes no colour. |
 | `--ascii` | Draws every cell from the ASCII set. |
-| `--bell` | Rings the terminal bell once when a read finds more open inbox items than the read before. Off by default. |
+| `--bell` | When a read finds more open inbox items than the read before, posts one OSC 9 desktop notification naming the count on iTerm2, WezTerm or Ghostty, wrapped for tmux inside tmux, and rings the plain bell on any other terminal. A stdout that is not a terminal only ever gets the bell. Off by default. |
 | `--mouse` | Captures the mouse so the wheel scrolls and a click selects a tab, off by default, and without it the terminal keeps its own selection. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
@@ -300,6 +300,7 @@ The `ui` verb returns 4 when the crate folder is missing, the binary is missing 
 | `src/data.rs` | The worker thread that runs every read, the merged refresh as `Job::FetchRefresh`, the answer and the four flag verbs, the thread each menu `run` takes and the chat worker that runs each send |
 | `src/event.rs` | The terminal events and the clock |
 | `src/terminal.rs` | The terminal guard, the signal handling and the suspend |
+| `src/notify_osc.rs` | The OSC 9 desktop notification and the check of which terminals show it, an adapted port under Apache-2.0 |
 | `src/text/` | The pure string functions: the sanitizers, the cut, the pad, the count and the age forms |
 | `src/style/` | The styling: `sheet.rs` holds the inks, roles, glyphs, border and column widths, `look.rs` the types and the resolver, `mod.rs` the theme, `metrics.rs` the sizes and `ascii.rs` the fallback table |
 | `src/layout/` | The five bands, a pane's geometry, the answer panel's rows and the palette's fit |
@@ -336,6 +337,8 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 ## 14. DESIGN REFERENCE AND LICENCE
 
 openhuman's terminal client (licensed GPL-3.0) was read as a design reference for the screen's shape, the terminal guard, the minimum-size screen, the footer key line, the banner and the two palettes, and no code or text was copied from it. The crate is MIT.
+
+`src/notify_osc.rs` is an adapted port of `codex-rs/tui/src/notifications/osc.rs` from OpenAI Codex at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. The file keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names the source path and the commit and holds the licence text.
 
 ---
 

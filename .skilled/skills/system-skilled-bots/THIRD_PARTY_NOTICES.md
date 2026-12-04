@@ -253,6 +253,25 @@ THIRD-PARTY-NOTICES file; each component remains under its own license.
 
 The messaging channels lift no third-party code. The adapter contract, the link and roster, the approval index, the send queue and the five transports (terminal, Telegram, Slack, Signal and WhatsApp) under `runtime/lib/channel*.ts`, and their tests, were written fresh for this runtime from design notes written in its own words. So this section names no source file, no licence and no copyright line.
 
+## 020-terminal-ux-build: desktop notification
+
+`.skilled/crates/bots-tui/src/notify_osc.rs` lifts the OSC 9 notification writer from OpenAI Codex, at `codex-rs/tui/src/notifications/osc.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`. No line of `codex-rs/tui/src/terminal_capabilities.rs` was copied.
+
+What was lifted is the `OscBackend` and `PostNotification` pair: the body that turns control characters into spaces, the cut at the terminal's body limit with an ellipsis on a character boundary, the OSC 9 sequence and the choice to wrap it for tmux, with four of the source's tests.
+
+What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. `ratatui::crossterm::execute` became `crossterm::execute`. The capabilities the source read from `terminal_capabilities.rs` are written fresh in the file as a `TERM_PROGRAM` allow-list with a tmux check and a check that stdout is a terminal, and the tmux wrap is written fresh beside them. The OSC 777 form and its title were dropped, so only OSC 9 is posted. `notify` writes to the writer it is given rather than to stdout. The tests use the standard `assert_eq!` in place of `pretty_assertions`, the OSC 777 snapshot test was dropped with that form, and the Ghostty test keeps only its OSC 9 case.
+
+The licence is Apache-2.0 (Apache License, Version 2.0), Copyright 2025 OpenAI. The full licence text is the copy in the 008-vault section above, and it applies to this section unchanged. The project's `NOTICE` file reads, verbatim:
+
+```text
+OpenAI Codex
+Copyright 2025 OpenAI
+
+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
+Copyright (c) 2016-2022 Florian Dehau
+Copyright (c) 2023-2025 The Ratatui Developers
+```
+
 ## Orca
 
 `.skilled/crates/bots-tui` takes its look from Orca, by Lovecast Inc., read at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe`. The file names below are names in that project.
