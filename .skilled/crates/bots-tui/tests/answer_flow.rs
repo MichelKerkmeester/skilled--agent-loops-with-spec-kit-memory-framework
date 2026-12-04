@@ -727,3 +727,36 @@ fn vr_10_a_refused_panel_never_approves_an_ask_out_of_view() {
         assert_eq!(answers(fx).len(), 1, "the sweep itself writes nothing");
     });
 }
+
+/// The typed answer takes the readline keys the chat draft takes, and none of them writes.
+#[test]
+fn tx_02_the_typed_answer_edits_like_a_shell() {
+    flow("tx-02-typed-answer-readline", "ok", |app, fx| {
+        open(app, HELLO);
+        press(app, Key::Char('t'));
+        assert_eq!(phase(app), Some(Phase::Typing));
+        support::type_text(app, "run the report");
+        let buffer = |app: &bots_tui::app::App<'_, TestBackend>| {
+            let open = app.state.overlay.as_ref().expect("the overlay stays open");
+            (open.buffer.clone(), open.caret)
+        };
+
+        press(app, Key::Ctrl('w'));
+        assert_eq!(buffer(app), ("run the ".to_string(), 8));
+        press(app, Key::Alt('b'));
+        press(app, Key::Ctrl('k'));
+        assert_eq!(buffer(app), ("run ".to_string(), 4));
+        press(app, Key::Ctrl('y'));
+        assert_eq!(buffer(app), ("run the ".to_string(), 8));
+        press(app, Key::Ctrl('a'));
+        press(app, Key::Alt('d'));
+        assert_eq!(buffer(app), (" the ".to_string(), 0));
+        press(app, Key::Alt('f'));
+        assert_eq!(buffer(app).1, 4);
+        press(app, Key::Ctrl('e'));
+        assert_eq!(buffer(app).1, 5);
+
+        assert!(app.settle(SETTLE), "no readline key sends anything");
+        assert!(answers(fx).is_empty(), "{:?}", answers(fx));
+    });
+}

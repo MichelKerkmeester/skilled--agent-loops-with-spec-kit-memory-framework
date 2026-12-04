@@ -183,6 +183,9 @@ pub struct OverlayView {
     /// Whether the grant row's confirm line is open, so `Enter` sends the standing approval it
     /// names and `Esc` goes back to the list.
     pub confirm: bool,
+    /// The text the last word or line delete took from the typed answer, which the put back
+    /// inserts.
+    pub killed: String,
 }
 
 /// Where the overlay is in the answer flow.
@@ -251,6 +254,8 @@ pub struct ChatView {
     pub caret: usize,
     /// The draft kept aside while a sent line is recalled, put back after the newest.
     pub saved_draft: String,
+    /// The text the last word or line delete took from the draft, which the put back inserts.
+    pub killed: String,
     /// The lines sent from this pane in this session, newest last.
     pub history: Vec<String>,
     /// The recalled line, absent while the draft is being edited.
@@ -1877,7 +1882,16 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         }
         // The prompt's typed line and the chat draft each hold a caret, so the open panel takes
         // the key first and the chat pane takes it on every tab without one.
-        Action::CaretLeft | Action::CaretRight | Action::CaretHome | Action::CaretEnd => {
+        Action::CaretLeft
+        | Action::CaretRight
+        | Action::CaretHome
+        | Action::CaretEnd
+        | Action::WordLeft
+        | Action::WordRight
+        | Action::DeleteWordBefore
+        | Action::DeleteWordAfter
+        | Action::DeleteToEnd
+        | Action::PutBack => {
             if state.overlay.is_some() {
                 on_overlay_action(state, action)
             } else if chat {
@@ -2682,6 +2696,22 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.caret = line_end(&state.chat_view.draft, caret);
                 Vec::new()
             }
+            Action::WordLeft
+            | Action::WordRight
+            | Action::DeleteWordBefore
+            | Action::DeleteWordAfter
+            | Action::DeleteToEnd
+            | Action::PutBack => {
+                let view = &mut state.chat_view;
+                let changed =
+                    readline_edit(&mut view.draft, &mut view.caret, &mut view.killed, &action);
+                // An edit makes the draft a new line, so a recalled line stops being the history's.
+                if changed {
+                    view.history_index = None;
+                    view.saved_draft.clear();
+                }
+                Vec::new()
+            }
             Action::ChatHistoryUp => {
                 let width = chat_draft_width(state);
                 let caret = state.chat_view.caret;
@@ -3358,6 +3388,17 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Action::CaretEnd if overlay.phase == Phase::Typing => {
                     overlay.caret = overlay.buffer.chars().count();
                 }
+                Action::WordLeft
+                | Action::WordRight
+                | Action::DeleteWordBefore
+                | Action::DeleteWordAfter
+                | Action::DeleteToEnd
+                | Action::PutBack
+                    if overlay.phase == Phase::Typing =>
+                {
+                    let killed = &mut state.overlay_view.killed;
+                    readline_edit(&mut overlay.buffer, &mut overlay.caret, killed, &action);
+                }
                 Action::SendText if overlay.phase == Phase::Typing => {
                     if !overlay.buffer.trim().is_empty() && !state.pending_answers.contains(&id) {
                         answer = Some((overlay.buffer.clone(), Scope::Once));
@@ -3933,6 +3974,76 @@ fn draft_byte(draft: &str, index: usize) -> usize {
         .char_indices()
         .nth(index)
         .map_or(draft.len(), |(at, _)| at)
+}
+
+/// Applies one readline edit to a typed line and its caret, and reports whether the text changed.
+///
+/// A word is a run of letters and digits for the word moves and the next-word delete, and a run of
+/// anything but white space for the word delete before the caret, as a shell reads them. The word
+/// delete before the caret and the delete to the line end keep what they removed in `killed`, so
+/// the put back can insert it again. A delete that removed nothing leaves the kept text alone.
+fn readline_edit(
+    text: &mut String,
+    caret: &mut usize,
+    killed: &mut String,
+    action: &Action,
+) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    let at = (*caret).min(chars.len());
+    let word = |c: char| c.is_alphanumeric();
+    let mut back = at;
+    let mut ahead = at;
+    match action {
+        Action::WordLeft | Action::DeleteWordBefore => {
+            let inside: &dyn Fn(char) -> bool = if matches!(action, Action::WordLeft) {
+                &word
+            } else {
+                &|c: char| !c.is_whitespace()
+            };
+            while back > 0 && !inside(chars[back - 1]) {
+                back -= 1;
+            }
+            while back > 0 && inside(chars[back - 1]) {
+                back -= 1;
+            }
+        }
+        Action::WordRight | Action::DeleteWordAfter => {
+            while ahead < chars.len() && !word(chars[ahead]) {
+                ahead += 1;
+            }
+            while ahead < chars.len() && word(chars[ahead]) {
+                ahead += 1;
+            }
+        }
+        Action::DeleteToEnd => ahead = line_end(text, at),
+        Action::PutBack => {
+            if killed.is_empty() {
+                return false;
+            }
+            text.insert_str(draft_byte(text, at), killed);
+            *caret = at + killed.chars().count();
+            return true;
+        }
+        _ => return false,
+    }
+    match action {
+        Action::WordLeft => *caret = back,
+        Action::WordRight => *caret = ahead,
+        _ => {
+            if back == ahead {
+                return false;
+            }
+            let (from, to) = (draft_byte(text, back), draft_byte(text, ahead));
+            let removed: String = text[from..to].to_string();
+            text.replace_range(from..to, "");
+            if !matches!(action, Action::DeleteWordAfter) {
+                *killed = removed;
+            }
+            *caret = back;
+            return true;
+        }
+    }
+    false
 }
 
 /// The index just after the nearest line feed before this caret, or 0 when its line is the first.

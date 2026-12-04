@@ -1020,3 +1020,69 @@ fn ui_18_a_short_row_takes_the_caret_to_its_end() {
     assert_eq!(state.chat_view.draft, "a\nlong");
     assert_eq!(state.chat_view.caret, 1);
 }
+
+/// A chat state typing the given draft with the caret at the given character.
+fn typing(draft: &str, caret: usize) -> State {
+    let mut state = support::base(80, 24);
+    land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = draft.to_string();
+    state.chat_view.caret = caret;
+    state
+}
+
+/// Ctrl+W takes the word before the caret, Alt+B steps back one word and Ctrl+K takes the rest of
+/// the line, as a shell edits its line.
+#[test]
+fn tx_02_word_and_line_deletes_edit_the_draft_like_a_shell() {
+    let mut state = typing("run the report", 14);
+
+    assert!(update(&mut state, Msg::Key(Key::Ctrl('w'))).is_empty());
+    assert_eq!(state.chat_view.draft, "run the ");
+    assert_eq!(state.chat_view.caret, 8);
+
+    update(&mut state, Msg::Key(Key::Alt('b')));
+    assert_eq!(state.chat_view.caret, 4);
+    update(&mut state, Msg::Key(Key::Ctrl('k')));
+    assert_eq!(state.chat_view.draft, "run ");
+    assert_eq!(state.chat_view.caret, 4);
+
+    // Ctrl+A and Ctrl+E reach the line ends, and Alt+F steps forward over one word.
+    update(&mut state, Msg::Key(Key::Ctrl('a')));
+    assert_eq!(state.chat_view.caret, 0);
+    update(&mut state, Msg::Key(Key::Alt('f')));
+    assert_eq!(state.chat_view.caret, 3);
+    update(&mut state, Msg::Key(Key::Ctrl('e')));
+    assert_eq!(state.chat_view.caret, 4);
+}
+
+/// Ctrl+Y puts back what Ctrl+K took, and Alt+D takes the word after the caret.
+#[test]
+fn tx_02_put_back_and_next_word_delete() {
+    let mut state = typing("run the report", 3);
+    update(&mut state, Msg::Key(Key::Ctrl('k')));
+    assert_eq!(state.chat_view.draft, "run");
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    assert_eq!(state.chat_view.draft, "run the report");
+    assert_eq!(state.chat_view.caret, 14);
+
+    let mut state = typing("run the report", 8);
+    update(&mut state, Msg::Key(Key::Alt('d')));
+    assert_eq!(state.chat_view.draft, "run the ");
+    assert_eq!(state.chat_view.caret, 8);
+}
+
+/// With Option not sent as Meta, macOS sends Option+B and Option+F as the characters ∫ and ƒ, and
+/// they land in the draft as text. Ctrl+U still clears the draft.
+#[test]
+fn tx_02_option_characters_are_text_and_ctrl_u_still_clears() {
+    let mut state = typing("run", 3);
+    update(&mut state, Msg::Key(Key::Char('∫')));
+    update(&mut state, Msg::Key(Key::Char('ƒ')));
+    assert_eq!(state.chat_view.draft, "run∫ƒ");
+    assert_eq!(state.chat_view.caret, 5);
+
+    update(&mut state, Msg::Key(Key::Ctrl('u')));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+}
