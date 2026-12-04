@@ -24,7 +24,7 @@ Current state:
 
 - The binary opens no state file. It reads `NO_COLOR`, `TERM` and `COLORTERM` and whether stdout is a terminal to pick the palette and the colour tier, and every other choice comes from argv.
 - The `ui` verb finds the built binary, checks that it reads the same payload contract and passes `--repo`, `--skilled-tree` and the display flags.
-- Licence MIT, with one Apache-2.0 file, `src/notify_osc.rs`, named in the licence section.
+- Licence `MIT AND Apache-2.0`: the crate is MIT, with one Apache-2.0 file, `src/notify_osc.rs`, named in the licence section.
 
 ---
 
@@ -338,7 +338,7 @@ The frame comparisons write only when a run asks them to. `BOTS_FRAMES_WRITE=1` 
 
 openhuman's terminal client (licensed GPL-3.0) was read as a design reference for the screen's shape, the terminal guard, the minimum-size screen, the footer key line, the banner and the two palettes, and no code or text was copied from it. The crate is MIT.
 
-`src/notify_osc.rs` is an adapted port of `codex-rs/tui/src/notifications/osc.rs` from OpenAI Codex at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. The file keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names the source path and the commit and holds the licence text.
+`src/notify_osc.rs` is an adapted port of `codex-rs/tui/src/notifications/osc.rs` from OpenAI Codex at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, under the Apache License, Version 2.0. The file keeps the Apache-2.0 header, the Codex NOTICE lines and the Ratatui attribution lines, and says how it was changed. [`THIRD_PARTY_NOTICES.md`](../../skills/system-skilled-bots/THIRD_PARTY_NOTICES.md) names the source path and the commit and holds the licence text. `Cargo.toml` names both licences in its `license` field, `MIT AND Apache-2.0`; the field changed for that file alone, and the dependencies and `Cargo.lock` did not.
 
 ---
 

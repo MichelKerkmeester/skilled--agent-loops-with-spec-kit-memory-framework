@@ -1003,7 +1003,7 @@ D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tu
 ### Constraints
 
 - No second fetch and no network (Q113, the unit's build rules).
-- `Cargo.toml` stays unchanged, so the port uses `std` and `crossterm` only.
+- `Cargo.toml`'s dependencies stay unchanged, so the port uses `std` and `crossterm` only. The fix round sets the `license` field to `MIT AND Apache-2.0` for this file, a metadata change the operator allowed (Q117).
 - No branding of another product in what the screen writes.
 <!-- /ANCHOR:adr-011-context -->
 

@@ -173,7 +173,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-007 | TX-01 | The lifted file keeps its MIT or Apache-2.0 notice and `THIRD_PARTY_NOTICES.md` names its source path. The `$TP` entry also names the pinned commit and points at the Apache-2.0 text in the 008-vault section. | `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1`, and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` |
 | REQ-008 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-009 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
-| REQ-011 | TX-01 | `Cargo.toml` dependencies are unchanged: the adapted port adds no dependency (PD-14). | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
+| REQ-011 | TX-01 | `Cargo.toml` dependencies are unchanged: the adapted port adds no dependency (PD-14). The freeze covers the dependency tables and `Cargo.lock`. The `license` field may change to name the ported file's licence, `MIT AND Apache-2.0` (operator Q117). | `git diff <Base> -- $CR/Cargo.toml | grep '^[-+][^-+]' | grep -v '^[-+]license = '` prints nothing and `git diff <Base> -- $CR/Cargo.lock` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
 
 ### P1 - Required (complete OR user-approved deferral)
 
@@ -215,7 +215,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | Risk | A Vibe worker invents a key or a flag | High | No key and no flag is added by this child (D2), the briefs name the exact REQ text, and the row tests hold each behaviour |
 | Risk | The CI design guard | Med | `.github/workflows/bots-runtime.yml` diffs `.skilled/crates/bots-tui/design/mockups.md` against `$P/003-terminal-screen/001-ux-and-component-map/design/mockups.md` and `design/chat-mockups.md` against `$P/010-conversations/001-chat-ux-and-pane-map/design/mockups.md`, so both copies change in one commit (PD-11) |
 | Risk | 019.003 holds a shared file | Med | The whole-unit wait of PD-15, and one crate worker slot inside this child |
-| Risk | A Codex lift pulls in a crate Cargo.toml lacks | High | The adapted port of D8 replaces each import with std, crossterm, ratatui or libc, and REQ-011 checks Cargo.toml is unchanged (PD-14) |
+| Risk | A Codex lift pulls in a crate Cargo.toml lacks | High | The adapted port of D8 replaces each import with std, crossterm, ratatui or libc, and REQ-011 checks Cargo.toml's dependencies and Cargo.lock are unchanged (PD-14) |
 | Risk | Fable usage runs out | Med | D5: the review stops and is reported. No Opus stand-in |
 <!-- /ANCHOR:risks -->
 

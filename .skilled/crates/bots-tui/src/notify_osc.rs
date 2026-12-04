@@ -346,4 +346,20 @@ mod tests {
             );
         }
     }
+
+    /// This file is Apache-2.0 inside an MIT crate, so the manifest's licence field names both.
+    #[test]
+    fn tx_01_the_manifest_licence_names_this_files_licence() {
+        let manifest = include_str!("../Cargo.toml");
+        let field = manifest
+            .lines()
+            .find_map(|line| line.trim().strip_prefix("license = "))
+            .expect("the manifest has a licence field");
+        let ids: Vec<&str> = field.trim_matches('"').split(" AND ").collect();
+        assert!(ids.contains(&"MIT"), "the crate stays MIT: {field}");
+        assert!(
+            ids.contains(&"Apache-2.0"),
+            "the ported file is Apache-2.0: {field}"
+        );
+    }
 }

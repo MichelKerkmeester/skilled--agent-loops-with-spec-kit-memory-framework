@@ -196,7 +196,7 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Observed: Z2 round 2, Fable 5.2 medium, VERDICT pass; `evidence/review.md` holds 8 pass rows and no fail row, and the N1 and N2 rows wait on the narrow re-review |
 | REQ-009 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Observed after the TX-01 port: RESULT: PASSED, and `rg -c '\| Unmet \|'` prints nothing |
 | REQ-010 A second run of the `ui-idle` case reports its ready metric beside 019.001's baseline ready median through a `measure.mjs --report` step | Observed: `scratch/tx21-run.md` shows `ui-idle` ready `104 ms` beside the baseline `88 ms` of `1c74b82d78d`, on run head `d40d66221c9` |
-| REQ-011 `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha | Observed: `git diff 2613b488f3e -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
+| REQ-011 no dependency line of `$CR/Cargo.toml` and no line of `Cargo.lock` differs from the `Base:` sha; the `license` field may (Q117) | Observed: against `2613b488f3e` the manifest filter and the `Cargo.lock` diff print nothing; the one changed line is `license = "MIT AND Apache-2.0"` |
 | REQ-012 Each `tx07-after` median is at most its `tx07-before` median plus the margin | Observed: cpu-pct median `0.1` against a bar of `0.2`, and idle-wakeups median `8.4` against a bar of `8.47` |
 <!-- /ANCHOR:verification -->
 
