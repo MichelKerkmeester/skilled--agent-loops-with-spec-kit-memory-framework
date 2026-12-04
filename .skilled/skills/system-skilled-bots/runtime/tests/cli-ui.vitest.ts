@@ -188,6 +188,12 @@ describe('IO-07 ui refusal fallback', () => {
     expect(run.stderr).toContain(FALLBACK);
   });
 
+  it('names the locked build in the ui usage line', () => {
+    const run = runUi(['--help']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toContain('with cargo build --release --locked,');
+  });
+
   it('names the build command and the fallback verbs for ui-not-built', () => {
     const tree = tempDir('bots-tree-');
     mkdirSync(join(tree, '.skilled', 'crates', 'bots-tui'), { recursive: true });
