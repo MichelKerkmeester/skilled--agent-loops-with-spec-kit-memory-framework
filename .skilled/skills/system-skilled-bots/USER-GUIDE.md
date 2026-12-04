@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.21.0
+version: 1.2.23.0
 ---
 
 # Skilled Bots User Guide
@@ -1156,6 +1156,7 @@ Every key below is bound in one context, and a key outside its context does noth
 | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
 | `Alt+T` | Open the theme list on the Activity, Routines or Chat tab. `Up` and `Down` preview each theme, `Enter` keeps it and `Esc` puts back the theme the list opened on |
 | `Alt+H` | On the Chat tab, turn the colouring of a reply's fenced code blocks off and back on |
+| `d` | On the Chat tab, open the conversation's fields in a panel docked under the transcript at every width, and `d` or `Esc` closes it |
 
 **The Inbox tab**, with no overlay, no command menu and no help panel:
 
@@ -1362,7 +1363,7 @@ bots ui --theme light
 bots ui --mouse
 ```
 
-`bots ui --mouse` passes the flag to `bots-ui`, and with it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key, while a click on a list row is not built yet. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+`bots ui --mouse` passes the flag to `bots-ui`, and with it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry while no confirm line is drawn, moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed, and a click on a tab's digit or label selects that tab the same as its Alt key or a list row the same as the arrow keys, while a click on the caption line, a heading, a blank row or the detail column selects nothing. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on, and capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 The screen draws in a terminal of at least 24 columns and 8 rows. Below either bound the frame draws one line, `Too small · Ctrl+D exit`, and nothing else. `Ctrl+D` is the only key bound there. At 24 by 8 the seven bands draw with a one-row body. At 119 columns the list draws across the whole width, and at 120 columns or wider a 47-column detail column draws beside a `│` rule.
 

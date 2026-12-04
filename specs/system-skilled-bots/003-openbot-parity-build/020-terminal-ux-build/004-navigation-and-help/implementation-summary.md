@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 20.4 built, through fix round 1 and the close-up: the six navigation and help rows, with the Chat d and the list row click held for the operator."
+description: "Phase 20.4 built, through fix round 1, the close-up and the Q118 round: the six navigation and help rows, the list row click and the Chat tab's d."
 trigger_phrases:
   - "navigation and help implementation summary"
   - "phase 4 navigation and help summary"
@@ -9,17 +9,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
-    last_updated_at: "2026-12-04T10:30:00Z"
-    last_updated_by: "020-004-close"
-    recent_action: "Close-up on Z2 round 2: the stale detail flag and the probe pause"
-    next_safe_action: "Narrow Fable check of the detail flag fix, then the operator rules on questions #26 to #28"
+    last_updated_at: "2026-12-04T11:30:00Z"
+    last_updated_by: "020-004-q118"
+    recent_action: "Q118 round: row click, Chat d, key map at 100 and every acceptance row Met"
+    next_safe_action: "Coordinator's narrow Fable review of the Q118 commits, then merge"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-004-summary"
       parent_session_id: null
-    completion_pct: 80
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-navigation-and-help |
-| **Status** | In Progress |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-04, Q118 round |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -47,11 +47,11 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Built on 2026-12-04 from the base below, one commit per row, each with its red run in the commit body. The Z2 review (Fable 5.2 medium) returned pass with 0 P0, 0 P1 and 6 P2 and named a test-fixture flake outside the diff. Fix round 1 answered all seven in new commits, each behaviour fix red first. The narrow re-review (round 2) passed with 0 P0, 0 P1 and 2 P2, and the close-up fixed both. Nine acceptance rows are Met. AC-006 and AC-011 stay Unmet while the list row click is held (question #27), so the unit stays In Progress.
+Built on 2026-12-04 from the base below, one commit per row, each with its red run in the commit body. The Z2 review (Fable 5.2 medium) returned pass with 0 P0, 0 P1 and 6 P2 and named a test-fixture flake outside the diff. Fix round 1 answered all seven in new commits, each behaviour fix red first. The narrow re-review (round 2) passed with 0 P0, 0 P1 and 2 P2, and the close-up fixed both. The Q118 round then built what the operator ruled on 2026-12-04: the list row click (#27), the Chat tab's `d` (#26, REQ-012) and the key map's threshold at 100 (#28). All twelve acceptance rows are Met and the unit is Complete, with the Q118 commits waiting on the coordinator's narrow Fable review.
 
 ### Phase 4: navigation-and-help
 
-The six rows are built, each with tests named after it. Two parts are held for the operator: the Chat tab's `d` of the approved key map (ADR-003, question #26) and a click on a list row under `--mouse` (ADR-006, question #27). `d` opens a list row's detail wherever no detail column is drawn (ADR-002), help draws one row per key with its description, the menu lists the opening context's keys and runs each as its key does (ADR-004), the letters a filter matches draw bold, `Esc` returns from a drill with a `from <Tab>` crumb (ADR-005) and `--mouse` turns on the wheel and the tab click, passed through by `bots ui --mouse`.
+The six rows are built, each with tests named after it. Under Q118 a click on a list row under `--mouse` selects that row through the row map each list screen now exports (ADR-006), and on the Chat tab `d` docks the conversation's fields under the transcript (ADR-010). `d` opens a list row's detail wherever no detail column is drawn (ADR-002), help draws one row per key with its description, the menu lists the opening context's keys and runs each as its key does (ADR-004), the letters a filter matches draw bold, `Esc` returns from a drill with a `from <Tab>` crumb (ADR-005) and `--mouse` turns on the wheel and the tab click, passed through by `bots ui --mouse`.
 
 Fix round 1 changed what the review found: the wheel and the click do nothing without `--mouse`, the crumb draws only where the tab bar still fits it, the detail context closes once its row is gone, the menu leaves the two exit keys out (ADR-009), eight paths gained a test each, and the fake CLI's fd probe retries so a stat race cannot read `open`.
 
@@ -136,12 +136,18 @@ The orchestrator wrote the crate rows in sequence in its own hands, one commit p
 | `94e23f50712` | Fix round 1: P2-4, eight tests, each proved by its mutation |
 | `db698af4441` | Close-up: N-1, a read that leaves no row clears the detail flag |
 | `5ea7fb0f1d1` | Close-up: N-2, the fd probe pauses after a failed try |
+| `d9da6e111c1` | Q118 #27: a click selects the list row under it (`tx_26_` per list screen) |
+| `3348c84574c` | Q118 #26: the Chat tab's `d` docks the chat fields (REQ-012, ADR-010) |
+| `aeb025a77ac` | Q118 #28: the key map's `d` threshold reads 100 (ADR-002 confirmed) |
+| `a750c13529c` | Q118 #21, 020.002: a failure leads the finished-run line (020.002 ADR-012) |
 
 ### Deviations
 
 - D4 names Vibe workers. `vibe-worker.sh` reads the keychain, so the crate rows were written by the orchestrator and the guides by pi workers (ADR-001).
-- `d` binds below 100 columns, where no detail column is drawn, not below the key map's 120 (ADR-002, question #28).
-- The Chat tab's `d` is not built (ADR-003, question #26), and a click on a list row is held (ADR-006, question #27).
+- `d` binds below 100 columns, where no detail column is drawn (ADR-002). The operator confirmed it under Q118 and the key map now says 100.
+- The Chat tab's `d` and the click on a list row were held for the operator (ADR-003, ADR-006) and are built under Q118 (ADR-010, ADR-006 resolved).
+- Q118 round: the orchestrator wrote the crate code, as ADR-001 records, and cli-pi workers wrote each guide sentence, one change per brief. The spec records were written by hand, because each is a judgement the brief would have had to spell out whole.
+- Q118 round: the key map labels both `d` keys `d detail`, and help and the menu read a description by label alone, so the Chat row first made Routines' menu describe its `d` as the chat fields. `keys::description_in` reads the row bound where the panel was opened (ADR-010).
 - The build started on the dispatch while 020.003 still had held rows, so the literal crate order check under Gates does not pass (ADR-008).
 - Fix round 1: P2-3's fix made `every_bound_label_is_drawn` red, because it opened the detail with no row. A separate commit, `1c8135f144f`, moves that case onto a selected row. `tx_24_the_crumb_draws_wide_and_narrow` read the crumb at 60 columns, which P2-2 removes on purpose, so its narrow case moved to 80.
 - Fix round 1: the fd probe stress left 1 false `open` in 4,500 after the fix, against 90 in 1,500 before. The close-up adds a 10 ms pause after a failed try so one burst cannot span the five tries. Its gain is argued, not measured: the review's 1,500-run stress gave 0 with and without it, so its commit carries no red run.
@@ -171,7 +177,7 @@ The orchestrator wrote the crate rows in sequence in its own hands, one commit p
 <!-- ANCHOR:verification -->
 ## Verification
 
-Each result was read from the command's output and exit status at `94e23f50712`, the last code commit of fix round 1, and the gates again at `5ea7fb0f1d1`, the last code commit of the close-up.
+Each result was read from the command's output and exit status at `94e23f50712`, the last code commit of fix round 1, the gates again at `5ea7fb0f1d1`, the last code commit of the close-up, and again at `a750c13529c`, the last code commit of the Q118 round.
 
 | Check | Result |
 |-------|--------|
@@ -182,6 +188,7 @@ Each result was read from the command's output and exit status at `94e23f50712`,
 | The npm suite and typecheck through `suite-lock.sh` | npm exit 0 with 73 files and 1,648 tests passed, typecheck exit 0 |
 | The Fable 5.2 medium review rows in `evidence/review.md` | The round 1 and round 2 rows read pass, and no row reads fail. The seven round-1 `z2-` rows read closed, and N-1 and N-2 read fixed |
 | `validate.sh --strict` and the acceptance rows | `RESULT: PASSED` with 0 errors and 0 warnings, and check-goal `RESULT: PASSED (5/5 checks)`. Nine rows Met; AC-006 and AC-011 Unmet on question #27 |
+| Q118 round, at `a750c13529c` | `ct tx_26_` printed `5` and `ct tx_03_` printed `1`. fmt and clippy exit 0. The locked crate suite exit 0 with 881 passed, 0 failed and 1 ignored (807 at the close-up, plus 69 from the 020.005 merge and the five new tests of this round). The golden was rewritten once, for the three `help: the keys on chat 80x24` frames. The npm suite through the lock exit 0 with 74 files and 1,652 tests passed, and typecheck exit 0. The playbook `PASS`, `scenarios=58`, `violations=0`. Strict validation `RESULT: PASSED` on 020.004, 020.002 and `001-key-map-delta`, and `rg -c '\| Unmet \|'` prints nothing for 020.004 |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -189,8 +196,8 @@ Each result was read from the command's output and exit status at `94e23f50712`,
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **Two parts are held for the operator.** The Chat tab's `d` (ADR-003, question #26) and a click on a list row (ADR-006, question #27). AC-006 and AC-011 stay Unmet until #27 is answered, and the unit stays In Progress.
-2. **`d` opens below 100 columns, not 120.** The key map still says 120 (ADR-002, question #28).
+1. **A click selects as the arrow keys do.** In a list scrolled past its top the window then follows the keys' scroll rule, so the clicked row can move on screen while it stays in view.
+2. **The Chat fields panel takes rows from the transcript.** While it is open the transcript and the composer draw in the rows above it.
 3. **A long detail page is cut at the body's last row.** Nothing scrolls it and no mark names the cut. The side column cuts the same way, and `Enter` opens the whole ask.
 4. **Some cells of the tab bar are dead to a click.** The blank between a tab's digit and its label and the ` (n)` count after `Inbox` select nothing; the digit and the label do.
 5. **`suspend` itself is not under test.** It stops the whole process group, so a test cannot call it. The modes it sets again on return are held through `enter_all`, but the call from `suspend` is not.

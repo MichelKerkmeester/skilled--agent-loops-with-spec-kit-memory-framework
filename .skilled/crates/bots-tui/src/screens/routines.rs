@@ -16,11 +16,11 @@ use crate::components::empty_state::{filter_miss_body, routines_empty_body, titl
 use crate::components::error_body::error_body;
 use crate::components::loading::loading_body;
 use crate::components::overlay_panel;
-use crate::components::pane_frame::{Body, Pane};
+use crate::components::pane_frame::{row_at, Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::components::routine_row::{routine_height, routine_line};
 use crate::layout::pane::{geometry, rhythm, PaneKind};
-use crate::state::{PaneState, State, Tab};
+use crate::state::{BotId, PaneState, State, Tab};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
@@ -42,6 +42,26 @@ const ROUTINES: Pane = Pane {
 
 /// Builds the routines pane's body for whichever state its remote derives.
 pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
+    routines_listing(state, look, area).0
+}
+
+/// The routine drawn at one screen cell of the body, so a click selects the routine under it.
+///
+/// Every line of a routine's block names it. The caption, the blank rows between routines and the
+/// rows under the last one name none.
+pub fn routine_row_at(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    column: u16,
+    row: u16,
+) -> Option<BotId> {
+    let (body, keys) = routines_listing(state, look, area);
+    row_at(area, &body, &keys, column, row)
+}
+
+/// The routines pane's body and, beside each of its list lines, the routine that line draws.
+fn routines_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<BotId>>) {
     let pane = ROUTINES;
     let routines = &state.routines.rows;
     let filter = crate::state::tab_filter(state, Tab::Routines);
@@ -57,32 +77,45 @@ pub fn routines_pane(state: &State, look: &Look, area: Rect) -> Body {
     );
     // A filter that keeps no routine says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && routines.is_empty();
-    let body = match state.routines.pane_state() {
-        PaneState::Loading => loading_body(look, area, &pane),
-        PaneState::Error => error_body(look, area, &pane, state.routines.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(look, area, pane.name, filter),
-        PaneState::Empty => routines_empty_body(look, area, pane.name),
+    let (body, keys) = match state.routines.pane_state() {
+        PaneState::Loading => (loading_body(look, area, &pane), Vec::new()),
+        PaneState::Error => (
+            error_body(look, area, &pane, state.routines.error.as_deref()),
+            Vec::new(),
+        ),
+        PaneState::Empty if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
+        PaneState::Empty => (routines_empty_body(look, area, pane.name), Vec::new()),
         PaneState::Rows => routines_body(state, look, area, None),
-        PaneState::Stale if miss => filter_miss_body(look, area, pane.name, filter),
-        PaneState::Stale if routines.is_empty() => routines_empty_body(look, area, pane.name),
+        PaneState::Stale if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
+        PaneState::Stale if routines.is_empty() => {
+            (routines_empty_body(look, area, pane.name), Vec::new())
+        }
         PaneState::Stale => routines_body(state, look, area, Some(&stale)),
     };
     // A page beside the bots sidebar starts at the pane's own first column, because the divider in
     // front of it is the margin a page keeps at its sides.
     if state.sidebar() && body.kind == PaneKind::Page {
-        return Body {
-            kind: PaneKind::SidebarPage,
-            ..body
-        };
+        return (
+            Body {
+                kind: PaneKind::SidebarPage,
+                ..body
+            },
+            keys,
+        );
     }
-    body
+    (body, keys)
 }
 
 /// Builds the routines pane's visible lines and its detail column.
 ///
 /// The caption heads the list as its own first line, so it scrolls with the list it heads: the
 /// count of the routines, or the age of the last good read while the pane is stale.
-fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) -> Body {
+fn routines_body(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    stale: Option<&str>,
+) -> (Body, Vec<Option<BotId>>) {
     let kind = if state.sidebar() {
         PaneKind::SidebarList
     } else {
@@ -126,6 +159,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
     // same as one that fits.
     let end = start.saturating_add(rows).min(total);
     let mut lines: Vec<Line<'static>> = Vec::with_capacity(end.saturating_sub(start));
+    let mut keys: Vec<Option<BotId>> = Vec::with_capacity(end.saturating_sub(start));
     let mut at = 0usize;
     for (index, height) in heights.iter().enumerate() {
         let block_end = at.saturating_add(*height);
@@ -135,6 +169,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
         if from < to {
             if index == 0 {
                 lines.push(Line::styled(clip(&caption, g.width, ellipsis), weight));
+                keys.push(None);
             } else {
                 let routine = &routines[index - 1];
                 for line_no in from..to {
@@ -154,6 +189,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
                         overlay_panel::unmark(&mut line, look);
                     }
                     lines.push(line);
+                    keys.push(Some(routine.bot_id.clone()));
                 }
             }
         }
@@ -161,6 +197,7 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
         // scrolled keeps the air between the blocks it shows.
         for _ in block_end.max(start)..gap_end.min(end) {
             lines.push(Line::default());
+            keys.push(None);
         }
         at = gap_end;
         if at >= end {
@@ -178,9 +215,10 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
         .and_then(|key| routines.iter().find(|routine| &routine.bot_id == key))
         .filter(|_| state.detail)
     {
-        return Body::detail_page(area, state.sidebar(), |width| {
+        let page = Body::detail_page(area, state.sidebar(), |width| {
             routines_detail(state, routine, width, look)
         });
+        return (page, Vec::new());
     }
     let detail =
         match selected.and_then(|key| routines.iter().find(|routine| &routine.bot_id == key)) {
@@ -190,12 +228,13 @@ fn routines_body(state: &State, look: &Look, area: Rect, stale: Option<&str>) ->
             Some(routine) => routines_detail(state, routine, detail_width, look),
             None => Vec::new(),
         };
-    Body {
+    let body = Body {
         title: Line::default(),
         lines,
         detail,
         kind,
-    }
+    };
+    (body, keys)
 }
 
 /// Where each block of the list starts and how many display lines the whole list takes.

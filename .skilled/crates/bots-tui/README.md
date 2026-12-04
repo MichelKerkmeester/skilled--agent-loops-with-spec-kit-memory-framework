@@ -129,7 +129,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--mono` | Draws with the Mono palette and no colour. The binary also draws mono when `NO_COLOR` is set to a value that is not empty or `TERM` is `dumb`. It draws mono as well when stdout is not a terminal, so a piped or redirected screen writes no colour. |
 | `--ascii` | Draws every cell from the ASCII set. |
 | `--bell` | When a read finds more open inbox items than the read before, posts one OSC 9 desktop notification naming the count on iTerm2, WezTerm or Ghostty, wrapped for tmux inside tmux and followed there by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and rings the plain bell on any other terminal. A stdout that is not a terminal only ever gets the bell. Off by default. |
-| `--mouse` | Captures the mouse so the wheel scrolls and a click selects a tab, off by default, and without it the terminal keeps its own selection. |
+| `--mouse` | Captures the mouse so the wheel scrolls and a click selects a tab or a list row, off by default, and without it the terminal keeps its own selection. |
 | `--theme <system\|dark\|light\|mono>` | Opens the screen in one of four themes, `system` by default. `dark` lifts the quiet text for a dark background, `light` darkens it and gives the operator's band a light pair, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` still draw without colour whatever the theme. Any other value is refused. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
@@ -183,6 +183,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | A list | `PgUp` and `PgDn` | Page up or down |
 | A list | `Enter` | Open the selected item on the inbox tab, the bot's open prompt from a needs-you Activity row and a routine's last run on Activity from Routines |
 | A list | `d` | Open the selected row's detail over the whole body on the Activity, Inbox and Routines tabs, where the body draws no detail column beside the list, below 100 columns and with no bots sidebar. From 100 columns it does nothing, because the column is already drawn |
+| Chat, no message typed | `d` | Open the conversation's fields in a panel docked under the transcript at every width. `d` or `Esc` closes it, and while a message is typed `d` is a letter of the message |
 | Detail | `d` or `Esc` | Close the detail and return to the list with the same row selected. The footer reads `d/Esc close` on line 1 and `Ctrl+D exit` on line 2 |
 | Command menu | `Up` and `Down` | Select the entry above or below |
 | Command menu | Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
@@ -356,7 +357,7 @@ The top bar opens with ` bots` and the four tabs `1 Activity` to `4 Chat`. The a
 
 The rule row draws `━` under the active tab and `─` elsewhere, so the tab the frame shows survives a terminal with no colour.
 
-The status row says one thing per frame, in this order: the exit hint, then the first line of a failure, then the warning the top bar could not hold, then a run that just finished. A run that was working in one Activity read and is done or failed in the next draws `✓ hello done` or `✗ hello failed` for five seconds, with a failed run's mark and words in the same roles the failure line uses, and when several runs finish in one read the first is named and the rest are counted, as `✓ hello done +1`. Otherwise it counts what the last poll saw, as `1 working · read 4s ago`, or names the age of that read alone as `Activity read 2m ago`, which it does once the read is 30 seconds old or nothing in it is running, because a count from an old poll describes that poll and not the screen. The needs-you notice `● 2 need you · Alt+2 → inbox` stands at its right, and it is absent on the Inbox tab, which lists the items itself, behind an open panel and beside the bots sidebar.
+The status row says one thing per frame, in this order: the exit hint, then the first line of a failure, then the warning the top bar could not hold, then a run that just finished. A run that was working in one Activity read and is done or failed in the next draws `✓ hello done` or `✗ hello failed` for five seconds, with a failed run's mark and words in the same roles the failure line uses, and when several runs finish in one read a failed run is named first whatever the read order, else the first run read, and the rest are counted, as `✓ hello done +1` or `✗ digest failed +1`. Otherwise it counts what the last poll saw, as `1 working · read 4s ago`, or names the age of that read alone as `Activity read 2m ago`, which it does once the read is 30 seconds old or nothing in it is running, because a count from an old poll describes that poll and not the screen. The needs-you notice `● 2 need you · Alt+2 → inbox` stands at its right, and it is absent on the Inbox tab, which lists the items itself, behind an open panel and beside the bots sidebar.
 
 The palette is decided once in the sheet and the tier is read once at start:
 

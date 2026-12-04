@@ -1848,6 +1848,64 @@ fn tx_08_a_failed_run_draws_its_mark_in_the_failed_role() {
     );
 }
 
+/// When a done run and a failed run finish in one read, the failure leads the line whatever the
+/// read order: the done row is read first here, and the line names the failed run, in the failed
+/// roles, with the done run counted after it.
+#[test]
+fn tx_08_a_failure_leads_the_line_when_a_done_run_reads_first() {
+    let row = |bot: &str, state: RunState, run_id: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        identity: "skilled-scratch/hello".to_string(),
+        state,
+        at: NOW.to_string(),
+        actor: Some("ada".to_string()),
+        run_id: Some(run_id.to_string()),
+        schedule: None,
+    };
+    let today = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Working, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Done, "r3"),
+        ])),
+    );
+    let cells = drawn_cells(&state, 80, 24, &Options::default());
+    let y = (0..24)
+        .find(|y| row_at(&cells, *y, 80).contains("\u{2717} digest failed +2"))
+        .unwrap_or_else(|| {
+            let rows: Vec<String> = (0..24).map(|y| row_at(&cells, y, 80)).collect();
+            panic!("the failure does not lead the line: {rows:#?}")
+        });
+    let drawn_row = row_at(&cells, y, 80);
+    assert!(!drawn_row.contains("hello done"), "{drawn_row}");
+    let mark_x = column_of(&drawn_row, "\u{2717}");
+    let look = Look::new(&SHEET, Tier::C16, false, false);
+    assert_role(&cells, (mark_x, y), look.role(|roles| roles.mark_failed));
+    assert_role(
+        &cells,
+        (mark_x + 2, y),
+        look.role(|roles| roles.status_failed),
+    );
+}
+
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Themes
 // ───────────────────────────────────────────────────────────────────

@@ -18,11 +18,11 @@ use crate::components::group_heading;
 use crate::components::inbox_row::{inbox_bot_line, inbox_row_line, is_open};
 use crate::components::loading::loading_body;
 use crate::components::overlay_panel;
-use crate::components::pane_frame::{Body, Pane};
+use crate::components::pane_frame::{row_at, Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{InboxItem, ItemState};
-use crate::state::{wrap, PaneState, State, Tab};
+use crate::state::{wrap, ItemId, PaneState, State, Tab};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
@@ -218,6 +218,26 @@ fn selected_item(state: &State) -> Option<&InboxItem> {
 
 /// Builds the inbox pane's body for whichever state its remote derives.
 pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
+    inbox_listing(state, look, area).0
+}
+
+/// The inbox item drawn at one screen cell of the body, so a click selects the item under it.
+///
+/// Both lines of an item name it. The caption, a group's heading, the blank rows between groups,
+/// the expired note and the rows under the last item name none.
+pub fn inbox_row_at(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    column: u16,
+    row: u16,
+) -> Option<ItemId> {
+    let (body, keys) = inbox_listing(state, look, area);
+    row_at(area, &body, &keys, column, row)
+}
+
+/// The inbox pane's body and, beside each of its list lines, the item that line draws.
+fn inbox_listing(state: &State, look: &Look, area: Rect) -> (Body, Vec<Option<ItemId>>) {
     let pane = INBOX;
     let items = &state.inbox.rows;
     let filter = crate::state::tab_filter(state, Tab::Inbox);
@@ -233,29 +253,44 @@ pub fn inbox_pane(state: &State, look: &Look, area: Rect) -> Body {
     );
     // A filter that keeps no item says so, so a narrowed list never reads as an empty payload.
     let miss = !filter.is_empty() && items.is_empty();
-    let body = match state.inbox.pane_state() {
-        PaneState::Loading => loading_body(look, area, &pane),
-        PaneState::Error => error_body(look, area, &pane, state.inbox.error.as_deref()),
-        PaneState::Empty if miss => filter_miss_body(look, area, pane.name, filter),
-        PaneState::Empty => inbox_empty_body(look, area, pane.name),
+    let (body, keys) = match state.inbox.pane_state() {
+        PaneState::Loading => (loading_body(look, area, &pane), Vec::new()),
+        PaneState::Error => (
+            error_body(look, area, &pane, state.inbox.error.as_deref()),
+            Vec::new(),
+        ),
+        PaneState::Empty if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
+        PaneState::Empty => (inbox_empty_body(look, area, pane.name), Vec::new()),
         PaneState::Rows => inbox_body(state, look, area, Header::Caption, filter),
-        PaneState::Stale if miss => filter_miss_body(look, area, pane.name, filter),
-        PaneState::Stale if items.is_empty() => inbox_empty_body(look, area, pane.name),
+        PaneState::Stale if miss => (filter_miss_body(look, area, pane.name, filter), Vec::new()),
+        PaneState::Stale if items.is_empty() => {
+            (inbox_empty_body(look, area, pane.name), Vec::new())
+        }
         PaneState::Stale => inbox_body(state, look, area, Header::Stale(&stale), filter),
     };
     // A page beside the bots sidebar starts at the pane's own first column, because the divider in
     // front of it is the margin a page keeps at its sides.
     if state.sidebar() && body.kind == PaneKind::Page {
-        return Body {
-            kind: PaneKind::SidebarPage,
-            ..body
-        };
+        return (
+            Body {
+                kind: PaneKind::SidebarPage,
+                ..body
+            },
+            keys,
+        );
     }
-    body
+    (body, keys)
 }
 
-/// Builds the inbox pane's grouped item lines and its detail column under the given header.
-fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &str) -> Body {
+/// Builds the inbox pane's grouped item lines and its detail column under the given header, with
+/// the item each line draws.
+fn inbox_body(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    header: Header,
+    filter: &str,
+) -> (Body, Vec<Option<ItemId>>) {
     let kind = if state.sidebar() {
         PaneKind::SidebarList
     } else {
@@ -352,7 +387,12 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
 
     // Only the lines inside the window are built, so a long inbox costs the same as a short one.
     let mut lines: Vec<Line<'static>> = Vec::with_capacity(end.saturating_sub(start));
+    let mut keys: Vec<Option<ItemId>> = Vec::with_capacity(end.saturating_sub(start));
     for (index, entry) in entries.iter().enumerate().take(end).skip(start) {
+        keys.push(match entry {
+            Entry::Question(item) | Entry::Bot(item) => Some(item.id.clone()),
+            _ => None,
+        });
         // A heading on the window's last line would name a group the pane cuts off at that line.
         if index.saturating_add(1) == end && matches!(entry, Entry::Heading(..)) {
             lines.push(Line::from(""));
@@ -390,9 +430,10 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
     // The open detail takes the whole body, so a terminal without the column reads the page.
     if let Some(item) = selected_item(state).filter(|_| state.detail) {
-        return Body::detail_page(area, state.sidebar(), |width| {
+        let page = Body::detail_page(area, state.sidebar(), |width| {
             inbox_detail(state, item, width, look)
         });
+        return (page, Vec::new());
     }
     let detail = match selected_item(state) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
@@ -401,12 +442,13 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
         Some(item) => inbox_detail(state, item, detail_width, look),
         None => Vec::new(),
     };
-    Body {
+    let body = Body {
         title,
         lines,
         detail,
         kind,
-    }
+    };
+    (body, keys)
 }
 
 // ───────────────────────────────────────────────────────────────────

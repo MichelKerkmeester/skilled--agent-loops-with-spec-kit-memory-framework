@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.21.0
+version: 1.0.24.0
 ---
 
 # Bots Terminal Screen
@@ -112,6 +112,7 @@ A bracketed paste is one message and never a key. In the overlay's typing mode i
 | `PgUp` | list | Move the selection up one page | `PgUp/PgDn page` | 1 |
 | `PgDn` | list | Move the selection down one page | `PgUp/PgDn page` | 1 |
 | `d` | list, no detail column beside the list, no detail open | Open the selected row's detail over the whole body | `d detail` | help |
+| `d` | main, Chat tab | Open the conversation's fields in a panel docked under the transcript at every width | `d detail` | help |
 | `Enter` | list, Inbox tab only | Open the selected item's overlay | `Enter open` | 1 |
 | `Enter` | list, Activity and Routines tabs | Drill into the selected row | `Enter open` | help |
 | `Esc` | main, inbox, a drill pending | Return to the tab and row the drill left | `Esc back` | 1 |
@@ -124,7 +125,7 @@ After a drill, `Esc` in the main screen or the inbox returns to the tab and row 
 
 ### The Detail Keys
 
-On Activity, Inbox and Routines, `d` opens the selected row's detail over the whole body when the body draws no detail column beside the list, which is below 100 columns with no bots sidebar. `d` or `Esc` closes it and returns to the list with the same row selected, and from 100 columns `d` does nothing, because the detail column is already drawn. The open detail is its own context, named `detail`, and only the keys below bind inside it.
+On Activity, Inbox and Routines, `d` opens the selected row's detail over the whole body when the body draws no detail column beside the list, which is below 100 columns with no bots sidebar. `d` or `Esc` closes it and returns to the list with the same row selected, and from 100 columns `d` does nothing, because the detail column is already drawn. The open detail is its own context, named `detail`, and only the keys below bind inside it. On the Chat tab `d` opens the conversation's fields in a panel docked under the transcript at every width, and the same keys close it.
 
 | Key | Context | Action | Footer label | Line |
 |-----|---------|--------|--------------|------|
@@ -319,7 +320,7 @@ A reply in the Chat transcript draws its markdown as structure: a heading draws 
 
 ### The Mouse
 
-`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on a list row is not built yet. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
+`--mouse` is off by default, and `bots ui --mouse` passes the flag to `bots-ui`. With it the screen captures the mouse: a wheel step scrolls the open help panel one row, walks the command menu one entry (not while its confirm line is drawn), moves the prompt's cursor, moves a list's selection, walks the chat bot picker and scrolls the chat transcript one step, also while a message is typed. A click on a tab's digit or label selects that tab, the same as its `Alt` key, and a click on either line of a list row on Activity, Inbox or Routines selects that row, the same as the arrow keys. A click on a list's caption line, a group heading, a blank row between groups, the rows under the last row or the detail column beside the list selects nothing. Help lists `wheel scroll` and `click select` in a `Mouse` group only while the flag is on. Without the flag the screen never captures the mouse, so the terminal's own text selection keeps working, and a wheel or click report that still arrives, from a terminal another program left in mouse mode, does nothing. Capture is turned off on every exit and on `Ctrl+Z`, and on again when the screen continues.
 
 ---
 
@@ -504,7 +505,7 @@ A failure draws its first line behind the `✗` mark in the error colour, with e
 
 The flag the top bar could not hold draws alone, by the bar's own rule: a failed read or a listener that is down draws in the error colour and a stale age draws in the stale colour.
 
-A run that was working in the last Activity read and is done or failed in the next one draws `✓ <bot> done` or `✗ <bot> failed` for five seconds, then the row goes back to the working text. A failed run draws its `✗` in the failed mark role and its words in the failed status role, the same pair the failure line uses. When several runs finish in one read, the first is named and the rest are counted, as `✓ <bot> done +1`.
+A run that was working in the last Activity read and is done or failed in the next one draws `✓ <bot> done` or `✗ <bot> failed` for five seconds, then the row goes back to the working text. A failed run draws its `✗` in the failed mark role and its words in the failed status role, the same pair the failure line uses. When several runs finish in one read, a failed run is named first whatever the read order, else the first run read, and the rest are counted, as `✓ <bot> done +1` or `✗ <bot> failed +1`.
 
 At rest the row reads `<n> working · read <age> ago` while the last good Activity read is younger than 30 seconds and holds a working row. A fresh read with nothing working, and any read past 30 seconds, gives way to `Activity read <age> ago`, because a count from a poll two minutes ago describes the last read and not the screen. The row draws nothing until an activity read lands.
 

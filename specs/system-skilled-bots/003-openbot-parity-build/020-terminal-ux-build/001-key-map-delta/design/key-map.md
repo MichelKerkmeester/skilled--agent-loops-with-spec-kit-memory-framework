@@ -45,7 +45,7 @@ One line per changed or new key. `Today` is the key that does the job now, or `N
 | None | `Ctrl+Y` | `chat` typing, `overlay` typing | Put back the text the last `Ctrl+K` or `Ctrl+W` removed. Label `Ctrl+Y put back`, help only | TX-02 |
 | `Left`, `Right` by character | `Alt+B`, `Alt+F` | `chat` typing, `overlay` typing | Move the caret one word back or forward, where the terminal sends Option as Meta. Without it macOS sends a plain character, which is inserted as text. Label `Alt+B/F word`, help only | TX-02 |
 | None | `Alt+D` | `chat` typing, `overlay` typing | Delete the word after the caret, under the same setting. Without it there is no fallback key, and `Ctrl+K` deletes to the line end as the nearest. Label `Alt+D delete next word`, help only | TX-02 |
-| None, no detail below 120 columns | `d` | `list`, below 120 columns | Open the selected row's detail over the body. From 120 columns `d` does nothing, because the side column already draws the detail. Label `d detail`, help only | TX-03 |
+| None, no detail below 100 columns | `d` | `list`, below 100 columns | Open the selected row's detail over the body. From 100 columns `d` does nothing, because the side column already draws the detail. Label `d detail`, help only | TX-03 |
 | None | `d` | `main`, Chat tab | Open the chat fields as a docked panel at every width (PD-6). Label `d detail`, help only | TX-03 |
 | None | `d`, `Esc` | `detail`, a new context | Close the detail and return to the row that opened it. Label `d/Esc close`, line 1 | TX-03 |
 | None | `Ctrl+R` | `chat` typing | Open the history search line over the seeded in-memory history and set the draft aside. Label `Ctrl+R search history`, help only | TX-05 |

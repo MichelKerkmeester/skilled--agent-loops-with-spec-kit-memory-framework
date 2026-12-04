@@ -9,17 +9,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
-    last_updated_at: "2026-12-04T10:30:00Z"
-    last_updated_by: "020-004-close"
-    recent_action: "Marked each row with evidence after the close-up on Z2 round 2"
-    next_safe_action: "Close AC-006 on the operator's answer to question #27"
+    last_updated_at: "2026-12-04T11:30:00Z"
+    last_updated_by: "020-004-q118"
+    recent_action: "Q118 round: row click built, Chat d added as REQ-012, every row Met"
+    next_safe_action: "Coordinator's narrow Fable review of the Q118 commits, then merge"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-004-ac"
       parent_session_id: null
-    completion_pct: 80
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -39,7 +39,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help`
 **Level:** 2
-**Status:** In Progress
+**Status:** Complete
 **Date:** 2026-12-02
 <!-- /ANCHOR:metadata -->
 
@@ -68,12 +68,13 @@ F=$N/004-navigation-and-help
 | AC-003 | REQ-003 | Given the Inbox tab, When `Ctrl+P` opens the command menu, Then it lists `Enter open` and `r refresh` beside the five verbs of that context and no approve or deny entry, and When `Enter` runs on `Enter open`, Then the selected item's prompt opens exactly as the key does | `ct tx_14_` prints at least `1`. Observed at `94e23f50712`: `ct tx_14_` printed `1` (render_keys 6 passed). The menu lists no exit key (ADR-009) | Met | - |
 | AC-004 | REQ-004 | Given the filter `pa`, When the menu draws, Then the `p` and `a` of `pause` draw bold, and ASCII and Mono keep the bold | `ct tx_20_` prints at least `1`. Observed at `94e23f50712`: `ct tx_20_` printed `1` (render_keys 3 passed) | Met | - |
 | AC-005 | REQ-005 | Given a Routines row, When `Enter` opens Activity and `Esc` then runs in `main`, Then the screen returns to Routines with the same row selected, and the tab bar showed the origin as a short crumb until then. With no drill pending `Esc` does nothing | `ct tx_24_` prints at least `1`. Observed at `94e23f50712`: `ct tx_24_` printed `1` (render_keys 9 passed, among them the restored row, the `bot` command's drop and the crumb that gives way on a narrow bar) | Met | - |
-| AC-006 | REQ-006 | Given `--mouse`, When a wheel-down event arrives over the transcript, Then it scrolls one step and a click selects a tab or a row, and without the flag the guard never enables capture, so native selection stays | `ct tx_26_` prints at least `1`. Observed at `94e23f50712`: `ct tx_26_` printed `5` (lib 5, chat 1, end_to_end 1, pty 1 and render_keys 7 passed). The wheel, the tab click and the capture guard are built, and without the flag a mouse report moves nothing. A click on a list row is held for the operator (ADR-006, question #27), so the row reads Unmet until #27 is answered: `Met` if the row click moves to a later child, `Waived` against ADR-006 if it is dropped | Unmet | - |
+| AC-006 | REQ-006 | Given `--mouse`, When a wheel-down event arrives over the transcript, Then it scrolls one step and a click selects a tab or a row, and without the flag the guard never enables capture, so native selection stays | `ct tx_26_` prints at least `1`. Observed at `94e23f50712`: `ct tx_26_` printed `5` (lib 5, chat 1, end_to_end 1, pty 1 and render_keys 7 passed). The wheel, the tab click and the capture guard are built, and without the flag a mouse report moves nothing. The click on a list row is built under Q118 (ADR-006, question #27 ruled "build it in 020.004"): each list screen exports the row it draws on each list line and the click maps through that export. Observed at `d9da6e111c1`, the row-click commit: `ct tx_26_` printed `5` (lib 5, chat 1, end_to_end 1, pty 1 and render_keys 10 passed), among them one red-first test per list screen, `tx_26_a_click_on_an_activity_row_selects_it_and_nothing_else_does`, `..._inbox_row_...` and `..._routine_...`, each also clicking the caption, a gap between groups and the row under the list, which select nothing | Met | - |
 | AC-007 | REQ-007 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|`, so the three key-changing rows may build | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`. Observed: the check printed `1` | Met | - |
 | AC-008 | REQ-008 | Given the crate, When the format check, the lint and the full test suite run through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0. Observed at `5ea7fb0f1d1`, the close-up: fmt exit 0, clippy exit 0 with no warning, and the locked suite exit 0 with 807 passed, 0 failed and 1 ignored | Met | - |
 | AC-009 | REQ-009 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=58` and `violations=0` | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`. Observed: `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58` with `violations=0` | Met | - |
 | AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed at the close-up: the first printed `2` (the build row, Z2 round 1 VERDICT pass 0/0/6, and the round 2 row, pass 0/0/2) and the second printed nothing. The seven round-1 `z2-` rows read `closed`; N-1 and N-2 are fixed, N-1 waiting on the coordinator's narrow check | Met | - |
-| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed at the close-up: strict validation prints `RESULT: PASSED`, and `rg -c '\| Unmet \|'` prints `2`: AC-006, held with the row click (ADR-006, question #27), and this row, which turns Met with it and has no other gap | Unmet | - |
+| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed at the close-up: strict validation printed `RESULT: PASSED` and `rg -c '\| Unmet \|'` printed `2`, AC-006 and this row. Observed at the Q118 close, after AC-006 turned Met with the row click (Q118, ADR-006): strict validation prints `RESULT: PASSED` and `rg -c '\| Unmet \|'` prints nothing (exit 1) | Met | - |
+| AC-012 | REQ-012 | Given the Chat tab with no message typed, at 80 by 24 and at 140 by 40, When `d` runs, Then the chat fields (`conversation`, `default bot`, `messages`) dock in a panel under the transcript with `d/Esc close` on the footer, and When `d` or `Esc` runs, Then the frame drawn before returns. While a message is typed `d` is a letter of the message | `ct tx_03_` prints at least `1`. Observed at `3348c84574c`, the Chat `d` commit: `ct tx_03_` printed `1` (render_keys 8 passed), among them the red-first `tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them`, red before the row with `left: [Main] right: [Detail]`. Built under Q118 (ADR-010, ADR-003 superseded) | Met | - |
 
 ### Status values
 
@@ -98,7 +99,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-Nine rows are Met and two are open. AC-006 is held with the click on a list row until the operator answers question #27 (ADR-006). AC-011 stays Unmet only because AC-006 does. The Chat tab's `d` (ADR-003, question #26) has no row of its own: it lies outside REQ-001, so it is held in the decision record and the questions file rather than here. Z2 round 1 and round 2 both returned pass, so AC-010 is Met. The close-up fixed round 2's N-1 and N-2, and N-1 waits on the coordinator's narrow Fable check. The unit stays In Progress until the row click is ruled.
+All twelve rows are Met. The operator ruled the four open questions under Q118 on 2026-12-04: the click on a list row is built here (#27, ADR-006 resolved), so AC-006 and AC-011 are Met; the Chat tab's `d` is built here with its own REQ-012 and AC-012 (#26, ADR-010, ADR-003 superseded); `d` keeps the 100-column threshold and the key map now says so (#28, ADR-002 confirmed). Z2 round 1 and round 2 both returned pass, so AC-010 is Met. The Q118 commits wait on the coordinator's narrow Fable review before the merge.
 <!-- /ANCHOR:closure -->
