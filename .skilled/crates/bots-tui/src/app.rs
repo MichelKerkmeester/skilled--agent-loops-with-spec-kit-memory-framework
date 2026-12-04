@@ -457,14 +457,27 @@ fn notifier_for(bell: bool, detect: impl FnOnce() -> Option<OscBackend>) -> Opti
 /// Runs the loop until it quits and returns its exit code.
 pub fn run<B: Backend>(
     terminal: &mut Terminal<B>,
-    mut events: Box<dyn EventSource>,
+    events: Box<dyn EventSource>,
     program: Program,
     opts: Options,
     bell: bool,
 ) -> i32 {
+    run_with_detect(terminal, events, program, opts, bell, OscBackend::detect)
+}
+
+/// Runs the loop with the notifier detection it is given, so a test can see whether a start
+/// asked for the terminal variables.
+fn run_with_detect<B: Backend>(
+    terminal: &mut Terminal<B>,
+    mut events: Box<dyn EventSource>,
+    program: Program,
+    opts: Options,
+    bell: bool,
+    detect: impl FnOnce() -> Option<OscBackend>,
+) -> i32 {
     let mut app = App::new(terminal, program, opts);
     app.set_bell(bell);
-    app.set_notifier(notifier_for(bell, OscBackend::detect));
+    app.set_notifier(notifier_for(bell, detect));
     // The guard has entered title mode, so the screen names itself before the first read lands.
     app.write_title(0);
     let tx = app.sender();
@@ -928,6 +941,36 @@ mod tests {
             found.is_some(),
             "a --bell start keeps what the detection found"
         );
+    }
+
+    /// The loop asks for the terminal variables only on a `--bell` start.
+    #[test]
+    fn tx_01_the_loop_detects_the_notifier_only_under_bell() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        for bell in [false, true] {
+            let dir = test_dir(&format!("tx-01-loop-detects-{bell}"));
+            let program = test_program(&dir.join("argv.log"), "ok");
+            let mut terminal = test_terminal();
+            let mut asked = false;
+            let events = Box::new(ScriptedEvents::new(vec![Msg::InputClosed]));
+            let code = run_with_detect(
+                &mut terminal,
+                events,
+                program,
+                Options::default(),
+                bell,
+                || {
+                    asked = true;
+                    None
+                },
+            );
+            assert_eq!(code, 0);
+            assert_eq!(asked, bell, "a start with bell {bell} asked: {asked}");
+        }
     }
 
     /// An App on the chat tab with a bot chosen and the draft open for typing.
