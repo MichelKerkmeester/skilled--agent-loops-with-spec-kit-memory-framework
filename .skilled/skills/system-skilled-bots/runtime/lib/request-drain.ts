@@ -362,6 +362,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     if (detail === null) continue;
     const requestId = name.replace(/\.json$/, '');
     const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, detail);
+    // A pass that started beside this one quarantined the orphan first and reports it itself.
+    if (!moved.ok && moved.reason === 'request-vanished') continue;
     if (!moved.ok) return moved;
     lines.push({ requestId, outcome: 'quarantined', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
   }
@@ -443,11 +445,14 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
         return { ok: false, reason: 'drain-stopped', detail: route.detail };
       }
       case 'done': {
+        // Only a completed run moves a chain on. A parked run waits for its answer and starts nothing.
+        // The chain moves on while the request is still claimed: no pass reads done/ again, so a drain
+        // killed between the two must leave an orphaned claim the next pass reports, never a chain
+        // that silently stops.
+        if (outcome?.kind === 'completed') followChain(chainContext, request, outcome.runId);
         const moved = finishRequest(folders, name);
         if (!moved.ok) return moved;
         lines.push({ requestId: request.id, outcome: 'ran', reason: null, runId, run: outcome, reply: appendReply(stateRoot, identity, request, outcome, route) });
-        // Only a completed run moves a chain on. A parked run waits for its answer and starts nothing.
-        if (outcome?.kind === 'completed') followChain(chainContext, request, outcome.runId);
         break;
       }
       case 'retry': {

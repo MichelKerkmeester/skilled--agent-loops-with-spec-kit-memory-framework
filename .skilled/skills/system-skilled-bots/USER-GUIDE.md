@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.19.0
+version: 1.2.20.0
 ---
 
 # Skilled Bots User Guide

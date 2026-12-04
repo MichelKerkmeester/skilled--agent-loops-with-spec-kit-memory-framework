@@ -1,0 +1,15 @@
+{
+  "registryPath": "/Users/michelkerkmeester/worktrees/public/648-openbot-continuous-improvement/specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/lineages/glm/deep-review-findings-registry.json",
+  "dashboardPath": "/Users/michelkerkmeester/worktrees/public/648-openbot-continuous-improvement/specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/lineages/glm/deep-review-dashboard.md",
+  "strategyPath": "/Users/michelkerkmeester/worktrees/public/648-openbot-continuous-improvement/specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/lineages/glm/deep-review-strategy.md",
+  "openFindingsCount": 0,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0,
+  "graphConvergenceScore": 0,
+  "searchDebtCount": 0,
+  "corruptionCount": 0,
+  "strategyWarning": null,
+  "resourceMapPath": null,
+  "resourceMapSkipped": null,
+  "resourceMapSkipReason": null
+}

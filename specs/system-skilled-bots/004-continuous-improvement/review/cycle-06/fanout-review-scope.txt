@@ -1,0 +1,15 @@
+.skilled/bin/bots.cjs
+.skilled/skills/system-skilled-bots/runtime/lib/state-root.ts
+.skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts
+.skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts
+.skilled/skills/system-skilled-bots/runtime/lib/request-record.ts
+.skilled/skills/system-skilled-bots/runtime/lib/answer.ts
+.skilled/skills/system-skilled-bots/runtime/lib/run-record.ts
+.skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts
+.skilled/skills/system-skilled-bots/runtime/lib/routine.ts
+.skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts
+.skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts
+.skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts
+.skilled/skills/system-skilled-bots/runtime/lib/chain.ts
+.skilled/skills/system-skilled-bots/runtime/lib/activity.ts
+.skilled/skills/system-skilled-bots/runtime/lib/run-history.ts

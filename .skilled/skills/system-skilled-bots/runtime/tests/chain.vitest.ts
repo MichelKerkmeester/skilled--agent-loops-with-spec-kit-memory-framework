@@ -266,6 +266,25 @@ describe('WF-10 follows', () => {
     expect(third.value.lines).toEqual([]);
   });
 
+  it('queues step two before the finished step leaves the claimed folder', async () => {
+    const world = botWorld();
+    const path = writeWorkflow(world, 'pair', PAIR);
+    queueStepOne(world, 'evt-1');
+    const done = queueOf(world).done;
+    // The finished step cannot be moved to done, which stands in for a drain killed at that point.
+    const stuck: DrainInput['runBot'] = async () => {
+      chmodSync(done, 0o500);
+      return { kind: 'completed', runId: newRunId(), recordPath: null, answer: null };
+    };
+    try {
+      const drained = await drain(world, { runBot: stuck, approvedWorkflowDigest: approvedOnly('pair', path) });
+      expect(drained.ok).toBe(false);
+    } finally {
+      chmodSync(done, 0o700);
+    }
+    expect(chainRequests(world)).toHaveLength(1);
+  });
+
   it('waits for every step a step needs', async () => {
     const world = botWorld();
     const path = writeWorkflow(world, 'join', JOIN);

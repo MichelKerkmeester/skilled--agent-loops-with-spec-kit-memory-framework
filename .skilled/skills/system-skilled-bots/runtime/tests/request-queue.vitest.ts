@@ -5,7 +5,7 @@
 // Request queue: every move is one rename between sibling folders on one
 // filesystem.
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -66,6 +66,20 @@ describe('request queue', () => {
     const folders = queueFolders(stateRoot, IDENTITY);
     expect(readdirSync(folders.inbox)).toHaveLength(1);
     expect(readdirSync(folders.tmp)).toHaveLength(0);
+  });
+
+  it('returns a refusal, not a throw, when the request cannot be written to tmp', () => {
+    const stateRoot = tempDir();
+    const folders = queueFolders(stateRoot, IDENTITY);
+    chmodSync(folders.tmp, 0o500);
+    try {
+      const sent = enqueueRequest(stateRoot, request('evt-1'));
+      expect(sent).toMatchObject({ ok: false, reason: 'enqueue-write-failed', detail: 'EACCES' });
+    } finally {
+      chmodSync(folders.tmp, 0o700);
+    }
+    expect(readdirSync(folders.seen)).toHaveLength(0);
+    expect(readdirSync(folders.inbox)).toHaveLength(0);
   });
 
   it('lets only one claim win and keeps a request in exactly one folder after each move', () => {

@@ -1,0 +1,416 @@
+{
+  "sessionId": "fanout-luna-1796360398699-g6nv7a",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": null,
+  "status": "INITIALIZED",
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "A seen marker can permanently suppress an unpublished enqueue",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 162,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P1-002",
+      "severity": "P1",
+      "title": "A dead drain quarantines a request claimed just before dispatch",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 357,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "Clock rollback can leave the routine's last-run state stale",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      "line": 262,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 1,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": false,
+    "traceability": false,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 1
+  },
+  "openFindingsCount": 3,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0,
+  "graphConvergenceScore": 0.4,
+  "graphDecision": "STOP_BLOCKED",
+  "graphBlockers": [
+    {
+      "count": 0,
+      "description": "Dimension coverage (0%) is below threshold (80%). 0 gap(s) found. STOP is blocked until all required dimensions have meaningful coverage.",
+      "severity": "blocking",
+      "type": "uncovered_dimensions"
+    }
+  ],
+  "graphSignals": {
+    "dimensionCoverage": 0,
+    "evidenceDensity": 0,
+    "findingStability": 0,
+    "hotspotSaturation": 1,
+    "p0ResolutionRate": 1,
+    "score": 0.4
+  },
+  "candidateCoverage": {
+    "covered": [
+      "orphan_claim_before_dispatch",
+      "queue_publication_crash",
+      "routine_clock_rollback"
+    ],
+    "ruledOut": [
+      "answer_duplicate_application"
+    ],
+    "deferred": [
+      "result_ledger_recovery",
+      "run_record_crash_atomicity",
+      "state_root_lock_races"
+    ],
+    "blocked": [
+      "cron_dst_gap_or_repeat"
+    ],
+    "byBugClass": {
+      "queue_publication_crash": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "orphan_claim_before_dispatch": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "routine_clock_rollback": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "answer_duplicate_application": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "state_root_lock_races": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "run_record_crash_atomicity": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "result_ledger_recovery": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "cron_dst_gap_or_repeat": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          1
+        ]
+      }
+    }
+  },
+  "searchDebt": [
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
+      ],
+      "bugClass": "state_root_lock_races",
+      "disposition": "deferred",
+      "rationale": "The focused pass did not establish a user-visible lost update or a stale-index sequence with evidence confined to the pre-bound target list.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:681-700"
+      ],
+      "reason": "Carry the generation-stamp and shared-lock review into a follow-up correctness pass."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts"
+      ],
+      "bugClass": "run_record_crash_atomicity",
+      "disposition": "deferred",
+      "rationale": "Atomicity depends on an imported helper outside the pre-bound source list.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:503-509"
+      ],
+      "reason": "Verify the imported helper in a future pass that includes the integration surface."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-006",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts"
+      ],
+      "bugClass": "result_ledger_recovery",
+      "disposition": "deferred",
+      "rationale": "The target boundary delegates durable append behavior to imported ledger code that was not reviewed.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:140-220"
+      ],
+      "reason": "Review append and recovery behavior when the imported ledger implementation is within scope."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-008",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts"
+      ],
+      "bugClass": "cron_dst_gap_or_repeat",
+      "disposition": "blocked",
+      "rationale": "The implementation that enumerates local calendar slots is not in the pre-bound target list.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:13",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:327-351",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:152-185"
+      ],
+      "reason": "Need the slot-enumeration implementation in review scope to confirm or rule out DST gaps and repeats."
+    }
+  ],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts"
+      ],
+      "bugClass": "answer_duplicate_application",
+      "disposition": "ruled_out",
+      "rationale": "The same item is serialized and a replay reuses its recorded resume request ID.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts:371-377",
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts:527-555"
+      ],
+      "reason": "Direct inspection confirmed the lock and duplicate return path."
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts"
+      ],
+      "bugClass": "answer_duplicate_application",
+      "disposition": "ruled_out",
+      "rationale": "The same item is serialized and a replay reuses its recorded resume request ID.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts:371-377",
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts:527-555"
+      ],
+      "proof": "Direct inspection confirmed the lock and duplicate return path."
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "queue_publication_crash",
+      "orphan_claim_before_dispatch",
+      "answer_duplicate_application",
+      "state_root_lock_races",
+      "run_record_crash_atomicity",
+      "result_ledger_recovery",
+      "routine_clock_rollback",
+      "cron_dst_gap_or_repeat"
+    ],
+    "covered": [
+      "queue_publication_crash",
+      "orphan_claim_before_dispatch",
+      "routine_clock_rollback"
+    ],
+    "ruledOut": [
+      "answer_duplicate_application"
+    ],
+    "deferred": [
+      "state_root_lock_races",
+      "run_record_crash_atomicity",
+      "result_ledger_recovery"
+    ],
+    "blocked": [
+      "cron_dst_gap_or_repeat"
+    ],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "traceability": {
+    "summary": {
+      "required": 0,
+      "executed": 0,
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 2,
+      "notApplicable": 0,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "blocked",
+        "summary": "The declared scope contains code files only; no spec-code pair was assessed."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "blocked",
+        "summary": "No acceptance checklist was in the pre-bound code-file scope."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "spec_code",
+      "checklist_evidence"
+    ]
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}
