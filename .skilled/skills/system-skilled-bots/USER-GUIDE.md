@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.12.0
+version: 1.2.13.0
 ---
 
 # Skilled Bots User Guide
@@ -714,8 +714,8 @@ Each refusal below prints one line and exits 4:
 
 | Refusal | When |
 |---|---|
-| `bots: grant-expiry-required` | `--expires` is missing, below 1 or not a whole number |
-| `bots: grant-expiry-over-cap: <hours>` | the hours pass 24 |
+| `bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24` | `--expires` is missing, below 1 or not a whole number |
+| `bots: grant-expiry-over-cap: <hours> hours passes the 24-hour cap, pass --expires 1 to 24` | the hours pass 24 |
 | `bots: grant-kind-too-wide: other` | the question names no kind, so a grant would approve every question the word lists cannot place |
 | `bots: grant-item-unsupported: <detail>` | the item is a review item (`kind <kind>`), the fatigue question (`fatigue`), a question with options (`options`), an item already settled (`answered`) or an item with no grant of its own whose question the action classifier refuses (`kind`) |
 | `bots: grant-answer-is-no: <text>` | the answer is a NO, because a grant approves and a standing denial is not stored |
@@ -2073,7 +2073,7 @@ You can answer the same item from the Inbox tab of the terminal app, which secti
 
 `--scope once` grants the one action. `--scope always` needs `--expires <hours>`, a whole number from 1 to 24, and writes a standing grant for the item's bot and action kind. The answer prints `bots: grant <grant-id> lets <bot-id> <kind> without asking until <expiresAt>` before the answered line. `bots grants list` prints one row per live grant: the grant id, the bot, the kind, `until <expiresAt>` and `by <grantedBy>`, tab-separated. `bots grants revoke <grant-id>` prints `bots: grant <grant-id> revoked; its bot asks again`.
 
-Without `--expires`, `--scope always` is refused `bots: grant-expiry-required`. `--expires` beside any other scope is refused `bots: --expires needs --scope always`. `--scope conversation` is refused `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always`, and any other value is refused `bots: --scope takes once, deny or always`.
+Without `--expires`, `--scope always` is refused `bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24`. `--expires` beside any other scope is refused `bots: --expires needs --scope always`. `--scope conversation` is refused `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always`, and any other value is refused `bots: --scope takes once, deny or always`.
 
 ### Recipe 4: A conversation that learns
 
@@ -2541,7 +2541,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `exit 3`, and `bots: <id> run <run-id> failed: recursion-guard-<layer> (class hub)` | you started the run from inside the same executor CLI, so the guard stopped it before the child could start another. The layer names what it matched: `lineage`, `stack`, `ancestry`, `env` or `lockfile` | start it from a plain terminal |
 | `bots: child-write-refused`, or the same line with a suffix such as `bots: child-write-refused: setup runs no write inside a bot run` | a verb that would start, queue, schedule or answer work was called from inside a bot run. The bare line is for `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain` and `schedule`. The other verbs name themselves: `setup`, `intake`, `workflow`, `channel`, `remember`, `chat`, `status` and `secret` say `runs no write inside a bot run`, and `grants` says `is refused inside a bot run` | run that verb from your own shell or a script, never from a bot |
 | `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always` | `--scope conversation` would grant every answer in a chat, and this command cannot record that | `bots answer <item-id> yes --scope once` |
-| `bots: grant-expiry-required` | `--scope always` records a standing grant, and a standing grant always ends, so it needs `--expires` | `bots answer <item-id> yes --scope always --expires 8` |
+| `bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24` | `--scope always` records a standing grant, and a standing grant always ends, so it needs `--expires` | `bots answer <item-id> yes --scope always --expires 8` |
 | `bots: <id> refused before dispatch (definition-missing)` | no `bots/<id>/BOT.md` at the path the run read, or the id is not a safe segment | create `bots/<id>/BOT.md`, or correct the id |
 | `bots: <id> refused before dispatch (definition-malformed)` | the file parsed but its `id` is not the folder name, or the frontmatter did not parse | `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
 | `bots: <id> refused before dispatch (definition-unapproved)` | no approval is recorded for the bot, so an unattended run has nothing to trust, and the detail names the three fixes | `bots enable <id>`, reinstall its schedule or `bots run <id>` once by hand |

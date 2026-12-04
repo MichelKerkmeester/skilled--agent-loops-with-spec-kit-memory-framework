@@ -1304,11 +1304,11 @@ describe('IO-31 expiry a standing grant always ends within 24 hours', () => {
 
     const missing = runCli(world, ['answer', item.id, 'approve', '--scope', 'always']);
     expect(missing.status).toBe(4);
-    expect(missing.stderr.split('\n')[0]).toBe('bots: grant-expiry-required');
+    expect(missing.stderr.split('\n')[0]).toBe('bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24');
 
     const over = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '25']);
     expect(over.status).toBe(4);
-    expect(over.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25');
+    expect(over.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25 hours passes the 24-hour cap, pass --expires 1 to 24');
 
     for (const expires of [0, 1.5, Number.NaN, null]) {
       const refused = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'approve', env: world.env, surface: 'terminal', scope: 'always', expires });
@@ -1322,10 +1322,10 @@ describe('IO-31 expiry a standing grant always ends within 24 hours', () => {
     expect(runCli(world, ['answer', item.id, 'approve']).status).toBe(0);
     const resent = runCli(world, ['answer', item.id, 'approve', '--scope', 'always']);
     expect(resent.status).toBe(4);
-    expect(resent.stderr.split('\n')[0]).toBe('bots: grant-expiry-required');
+    expect(resent.stderr.split('\n')[0]).toBe('bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24');
     const resentOver = runCli(world, ['answer', item.id, 'approve', '--scope', 'always', '--expires', '25']);
     expect(resentOver.status).toBe(4);
-    expect(resentOver.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25');
+    expect(resentOver.stderr.split('\n')[0]).toBe('bots: grant-expiry-over-cap: 25 hours passes the 24-hour cap, pass --expires 1 to 24');
   }, 60_000);
 
   it('approves the item once and gives its bot a grant for the kind that ends after the hours given', () => {
