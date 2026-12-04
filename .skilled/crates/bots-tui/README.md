@@ -130,6 +130,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | `--ascii` | Draws every cell from the ASCII set. |
 | `--bell` | When a read finds more open inbox items than the read before, posts one OSC 9 desktop notification naming the count on iTerm2, WezTerm or Ghostty, wrapped for tmux inside tmux and followed there by the plain bell, since tmux drops the wrap unless `allow-passthrough` is on, and rings the plain bell on any other terminal. A stdout that is not a terminal only ever gets the bell. Off by default. |
 | `--mouse` | Captures the mouse so the wheel scrolls and a click selects a tab, off by default, and without it the terminal keeps its own selection. |
+| `--theme <system\|dark\|light\|mono>` | Opens the screen in one of four themes, `system` by default. `dark` lifts the quiet text for a dark background, `light` darkens it and gives the operator's band a light pair, and `mono` draws no colour. `NO_COLOR`, `TERM=dumb`, a stdout that is not a terminal and `--mono` still draw without colour whatever the theme. Any other value is refused. |
 | `--version` | Prints `bots-ui <version> contract <n>` and exits. |
 
 ---
@@ -146,6 +147,8 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Main screen and inbox | `Ctrl+C` and `Ctrl+D` | Exit on a second press, the first draws an exit hint |
 | Main screen and inbox | `Ctrl+L` | Repaint the whole screen |
 | Main screen and inbox | `Ctrl+Z` | Suspend the screen to the shell, and stay and say so where the shell holds no job control |
+| Main screen | `Alt+T` | Open the theme list. `Up` and `Down` preview the theme under the cursor on the whole screen, `Enter` keeps it and `Esc` puts back the theme the list opened on. Without Option as Meta the `--theme` flag is the fallback |
+| Chat tab | `Alt+H` | Turn the colouring of a reply's fenced code blocks off and back on |
 | Main screen and inbox | `Esc` | Return to the tab and row a drill left, after `Enter` on a Routines row or a needs-you Activity row, while footer line 1 reads `Esc back`. The first `Esc` closes an open prompt, menu, help panel or detail and keeps the way back, and the next one returns. A tab key or the menu's bot command drops the way back, and with no drill pending `Esc` does nothing |
 | Chat tab | `Up` and `Down` | Scroll the transcript one line |
 | Chat tab | `PgUp` and `PgDn` | Scroll the transcript one window |
