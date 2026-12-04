@@ -9,6 +9,8 @@
 pub mod app;
 /// The bots CLI client.
 pub mod cli;
+/// Where a copy goes: the clipboard tool, the tmux buffer or OSC 52.
+pub mod clipboard;
 /// The component library, one visual part per file.
 pub mod components;
 /// The data workers.

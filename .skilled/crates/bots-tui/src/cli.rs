@@ -1172,6 +1172,37 @@ fn exit_line(call: &str, code: i32, stderr: &str) -> String {
     }
 }
 
+/// Runs a helper outside the bots CLI, such as a clipboard tool or a link opener, with `input` on
+/// its stdin when given, and waits for it. The error names the program: not found, or the exit it
+/// ended with.
+pub fn run_helper(program: &str, args: &[String], input: Option<&str>) -> Result<(), String> {
+    let mut command = Command::new(program);
+    command
+        .args(args)
+        .stdin(if input.is_some() {
+            Stdio::piped()
+        } else {
+            Stdio::null()
+        })
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    let mut child = command.spawn().map_err(|error| match error.kind() {
+        std::io::ErrorKind::NotFound => format!("{program} not found"),
+        _ => format!("{program} did not start"),
+    })?;
+    if let (Some(text), Some(mut stdin)) = (input, child.stdin.take()) {
+        let _ = stdin.write_all(text.as_bytes());
+    }
+    let status = child
+        .wait()
+        .map_err(|_| format!("{program} did not finish"))?;
+    match status.code() {
+        Some(0) => Ok(()),
+        Some(code) => Err(format!("{program} exited {code}")),
+        None => Err(format!("{program} was stopped")),
+    }
+}
+
 /// The first line of a stderr stream, when it holds one.
 pub fn first_line(stderr: &str) -> Option<String> {
     stderr

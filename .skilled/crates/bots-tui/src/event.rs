@@ -232,6 +232,16 @@ pub fn map_key(event: KeyEvent) -> Option<Key> {
     }
     let key = match event.code {
         KeyCode::Char(c) if event.modifiers.contains(KeyModifiers::ALT) => Key::Alt(c),
+        // Shift turns Ctrl+C into the copy key. A capital C alone is not taken as Shift, since some
+        // terminals send it for a plain Ctrl+C, and a terminal that cannot tell the two apart sends
+        // Ctrl+C, which stays the exit key.
+        KeyCode::Char('c' | 'C')
+            if event
+                .modifiers
+                .contains(KeyModifiers::CONTROL | KeyModifiers::SHIFT) =>
+        {
+            Key::CopySelection
+        }
         KeyCode::Char(c) if event.modifiers.contains(KeyModifiers::CONTROL) => {
             Key::Ctrl(c.to_ascii_lowercase())
         }

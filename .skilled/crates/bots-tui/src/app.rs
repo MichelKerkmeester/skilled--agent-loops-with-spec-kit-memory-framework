@@ -51,6 +51,8 @@ pub struct App<'t, B: Backend> {
     working: Arc<AtomicBool>,
     /// The paste-burst detector every message from the event source passes through.
     burst: PasteBurst,
+    /// Where a copy goes.
+    clipboard: crate::clipboard::Clipboard,
     /// The last press: when, on which cell, and how many quick presses on that cell it ends.
     last_click: Option<(Instant, u16, u16, u8)>,
 }
@@ -107,7 +109,26 @@ impl<'t, B: Backend> App<'t, B> {
             working: Arc::new(AtomicBool::new(false)),
             burst: PasteBurst::default(),
             last_click: None,
+            clipboard: crate::clipboard::Clipboard::from_env(),
         }
+    }
+
+    /// Replaces the paths a copy takes, so a test copies through tools it names.
+    pub fn set_clipboard(&mut self, clipboard: crate::clipboard::Clipboard) {
+        self.clipboard = clipboard;
+    }
+
+    /// Copies one selection: OSC 52 goes out through the sink at once, and the tools run on a
+    /// thread of their own, since the loop thread starts no process, and report back as a message.
+    fn copy(&mut self, text: String) {
+        let written = self.clipboard.osc52
+            && write!(self.out, "{}", crate::clipboard::osc52(&text)).is_ok()
+            && self.out.flush().is_ok();
+        let clipboard = self.clipboard.clone();
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let _ = tx.send(Msg::Copied(clipboard.run_tools(&text, written)));
+        });
     }
 
     /// A second sender, for the event source and the worker.
@@ -174,6 +195,7 @@ impl<'t, B: Backend> App<'t, B> {
                 }
                 // The repaint leaves both buffers blank, so the next draw paints every cell.
                 Effect::Redraw => self.repaint(),
+                Effect::Copy { text } => self.copy(text),
                 // The modes are off across the stop, so the screen is repainted and the tab read
                 // again once the shell hands it back. A screen with no shell to stop to says so
                 // and keeps drawing, because nothing would continue a screen that stopped itself.
@@ -430,6 +452,18 @@ impl<'t, B: Backend> App<'t, B> {
                 }
                 Err(_) => return false,
             }
+        }
+    }
+
+    /// Reduces the next message on the channel, waiting up to `wait` for one, and reports whether
+    /// one came.
+    pub fn pump(&mut self, wait: Duration) -> bool {
+        match self.rx.recv_timeout(wait) {
+            Ok(msg) => {
+                self.handle(msg);
+                true
+            }
+            Err(_) => false,
         }
     }
 

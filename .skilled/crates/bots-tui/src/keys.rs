@@ -1568,6 +1568,8 @@ pub enum Key {
     PageUp,
     /// The Page Down key.
     PageDown,
+    /// Ctrl+Shift+C, which copies the in-app selection, on a terminal that tells it from Ctrl+C.
+    CopySelection,
     /// Any key the screen does not bind.
     Other,
 }

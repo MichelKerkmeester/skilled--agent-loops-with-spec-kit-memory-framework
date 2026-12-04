@@ -2173,3 +2173,82 @@ fn tx_26_a_double_click_selects_a_word_and_a_triple_click_its_line() {
     assert_eq!(line.text(&frame), row.trim());
     assert!(line.text(&frame).contains("Three merges"));
 }
+
+/// The release after a drag asks for the copy of the selected text, Ctrl+Shift+C asks for it
+/// too, and with nothing selected Ctrl+Shift+C does nothing at all, never the exit Ctrl+C is.
+#[test]
+fn tx_26_a_release_and_ctrl_shift_c_copy_the_selection() {
+    use bots_tui::state::{Effect, TOAST_MS};
+    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+    assert_eq!(
+        bots_tui::event::map_key(KeyEvent::new(
+            KeyCode::Char('c'),
+            KeyModifiers::CONTROL | KeyModifiers::SHIFT
+        )),
+        Some(Key::CopySelection)
+    );
+    assert_eq!(
+        bots_tui::event::map_key(KeyEvent::new(
+            KeyCode::Char('C'),
+            KeyModifiers::CONTROL | KeyModifiers::SHIFT
+        )),
+        Some(Key::CopySelection)
+    );
+    assert_eq!(
+        bots_tui::event::map_key(KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL)),
+        Some(Key::Ctrl('c'))
+    );
+    let mut state = chat_in("rows", 80, 24);
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Esc));
+    let none = update(&mut state, Msg::Key(Key::CopySelection));
+    assert!(none.is_empty());
+    assert!(
+        state.exit_hint.is_none(),
+        "the copy key is not the exit key"
+    );
+    let (x, y) = cell_of(&state, "Three merges");
+    update(&mut state, Msg::Click { column: x, row: y });
+    update(
+        &mut state,
+        Msg::Drag {
+            column: x + 11,
+            row: y,
+        },
+    );
+    let effects = update(&mut state, Msg::Release);
+    assert_eq!(
+        effects,
+        vec![Effect::Copy {
+            text: "Three merges".to_string()
+        }]
+    );
+    assert_eq!(
+        update(&mut state, Msg::Key(Key::CopySelection)),
+        vec![Effect::Copy {
+            text: "Three merges".to_string()
+        }]
+    );
+    // A release with no drag behind it copies nothing.
+    assert!(update(&mut state, Msg::Release).is_empty());
+    // The tools' answer becomes a toast on the status row for its few seconds.
+    update(
+        &mut state,
+        Msg::Copied(bots_tui::clipboard::Copied {
+            chars: 12,
+            via: vec!["pbcopy".to_string()],
+            failed: Vec::new(),
+        }),
+    );
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    assert!(
+        drawn
+            .iter()
+            .any(|row| row.contains("Copied 12 characters with pbcopy")),
+        "{}",
+        drawn.join("\n")
+    );
+    state.now += TOAST_MS;
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    assert!(!drawn.iter().any(|row| row.contains("Copied 12")));
+}

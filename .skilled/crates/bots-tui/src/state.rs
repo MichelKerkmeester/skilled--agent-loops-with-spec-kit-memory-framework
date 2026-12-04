@@ -484,7 +484,23 @@ pub struct State {
     pub selection: Option<crate::selection::Selection>,
     /// The body cell the left button went down on, which a drag selects from.
     pub press: Option<(u16, u16)>,
+    /// The short line a copy leaves on the status row, until its time runs out.
+    pub toast: Option<Toast>,
 }
+
+/// A short status-row line: its words, whether it reports a failure, and when it goes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Toast {
+    /// The words drawn.
+    pub text: String,
+    /// The line reports a failure, so it draws with the failed mark.
+    pub failed: bool,
+    /// The time the line stops being drawn.
+    pub until: EpochMs,
+}
+
+/// How long a toast stays on the status row.
+pub const TOAST_MS: EpochMs = 3_000;
 
 /// A state that has read no clock, holds nothing and reads UTC, which is where the binary starts
 /// before the first tick and every caller starts in a test.
@@ -533,6 +549,7 @@ impl Default for State {
             open_count: Default::default(),
             selection: None,
             press: None,
+            toast: None,
         }
     }
 }
@@ -626,6 +643,8 @@ pub enum Msg {
         /// Two for a double-click, three for a triple-click.
         count: u8,
     },
+    /// What a copy did, back from the clipboard tools.
+    Copied(crate::clipboard::Copied),
     /// One bracketed paste, the whole pasted text.
     Paste(String),
     /// The terminal's size.
@@ -854,6 +873,11 @@ pub enum Effect {
     Quit {
         /// The exit code.
         code: i32,
+    },
+    /// Put this text on the clipboard.
+    Copy {
+        /// The selected text.
+        text: String,
     },
     /// Clear the terminal so the next frame is drawn whole.
     Redraw,
@@ -1106,6 +1130,12 @@ impl State {
 /// Reduces one message and returns the effects it asks for.
 pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
+        // The copy key copies the selection, and with nothing selected it does nothing, so it never
+        // falls through to the exit key it shares a letter with.
+        Msg::Key(Key::CopySelection) => {
+            mark_touched(state);
+            copy_selection(state)
+        }
         Msg::Key(key) => {
             mark_touched(state);
             // Moving, confirming or typing leaves the selection behind, as a terminal's does.
@@ -1138,8 +1168,22 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             on_drag(state, column, row);
             Vec::new()
         }
+        // A release ends the drag and copies what it selected, as Claude Code copies on release.
         Msg::Release => {
-            state.press = None;
+            let dragged = state.press.take().is_some();
+            if dragged {
+                copy_selection(state)
+            } else {
+                Vec::new()
+            }
+        }
+        Msg::Copied(copied) => {
+            let (text, failed) = crate::clipboard::toast_text(&copied);
+            state.toast = Some(Toast {
+                text,
+                failed,
+                until: state.now.saturating_add(TOAST_MS),
+            });
             Vec::new()
         }
         Msg::MultiClick { column, row, count } => {
@@ -1728,6 +1772,18 @@ fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
     (state.mouse && !state.too_small() && inside).then_some((column, row))
 }
 
+/// The effect that copies the selection's text, none while nothing or only blanks are selected.
+fn copy_selection(state: &State) -> Vec<Effect> {
+    let Some(selection) = state.selection else {
+        return Vec::new();
+    };
+    let text = selection.text(&crate::selection::frame(state));
+    if text.trim().is_empty() {
+        return Vec::new();
+    }
+    vec![Effect::Copy { text }]
+}
+
 /// A drag from a body press selects every cell from the press to the pointer in reading order,
 /// held inside the body.
 fn on_drag(state: &mut State, column: u16, row: u16) {
@@ -1758,8 +1814,7 @@ fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
     } else {
         crate::selection::word_at(&frame, region, column, row)
     };
-    // The selection is made, so a drag after it does not start another.
-    state.press = None;
+    // The press stays, so the release that follows copies the word or the line.
 }
 
 /// A click on an open panel's own row: a command menu entry runs as `Enter` on it would, through

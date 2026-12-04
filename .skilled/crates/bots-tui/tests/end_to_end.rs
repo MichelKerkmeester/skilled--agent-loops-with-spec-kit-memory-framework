@@ -752,3 +752,155 @@ fn tx_26_quick_presses_on_one_cell_count_as_a_double_and_a_triple_click() {
     app.feed(click, start + Duration::from_millis(2_000));
     assert_eq!(app.state.selection, None);
 }
+
+/// The app with one transcript drawn on Chat at 80x24 under capture, its sink and the cell the
+/// word `merges` starts on.
+fn copying_app<'t>(
+    terminal: &'t mut Terminal<TestBackend>,
+    fx: &common::fixture::Fixture,
+    bytes: &Arc<Mutex<Vec<u8>>>,
+    clipboard: bots_tui::clipboard::Clipboard,
+) -> App<'t, TestBackend> {
+    let mut app = App::new(terminal, fx.program.clone(), Options::default());
+    app.state.mouse = true;
+    app.set_out(Box::new(Sink(Arc::clone(bytes))));
+    app.set_clipboard(clipboard);
+    assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+    app
+}
+
+/// A drag across a body row and its release, from the first drawn word of the body.
+fn drag_a_word(app: &mut App<'_, TestBackend>) -> String {
+    let region = bots_tui::layout::frame::body_rect(&app.state);
+    let frame = bots_tui::selection::frame(&app.state);
+    let (column, row) = (region.y..region.bottom())
+        .flat_map(|y| (region.x..region.right()).map(move |x| (x, y)))
+        .find(|(x, y)| {
+            let s = frame[(*x, *y)].symbol();
+            s.chars().all(char::is_alphanumeric) && !s.trim().is_empty()
+        })
+        .expect("a drawn word in the body");
+    let start = std::time::Instant::now();
+    app.feed(Msg::Click { column, row }, start);
+    app.feed(
+        Msg::Drag {
+            column: column + 3,
+            row,
+        },
+        start,
+    );
+    app.feed(Msg::Release, start);
+    let selection = app.state.selection.expect("the drag selects");
+    selection.text(&frame)
+}
+
+/// A release copies the selection through the local tool and leaves a toast naming it; the
+/// tmux buffer takes it too inside tmux, and a failed tool says so in the toast.
+#[test]
+fn tx_26_a_release_copies_through_the_local_tool_and_the_toast_names_it() {
+    let fx = common::fixture::fixture("tx-26-copy-tool", "ok");
+    let out = fx.dir.join("copied.txt");
+    let script = fx.dir.join("fake-copy");
+    std::fs::write(&script, format!("#!/bin/sh\ncat > '{}'\n", out.display()))
+        .expect("the fake tool writes");
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755))
+        .expect("the fake tool runs");
+    let tool = |label: &str, program: &str| bots_tui::clipboard::Tool {
+        label: label.to_string(),
+        program: program.to_string(),
+        args: Vec::new(),
+    };
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = copying_app(
+        &mut terminal,
+        &fx,
+        &bytes,
+        bots_tui::clipboard::Clipboard {
+            local: vec![tool("pbcopy", script.to_str().expect("a UTF-8 path"))],
+            tmux: Some(tool("tmux", "true")),
+            osc52: false,
+        },
+    );
+    let text = drag_a_word(&mut app);
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+        app.pump(Duration::from_millis(100));
+    }
+    let toast = app.state.toast.clone().expect("the copy leaves a toast");
+    assert_eq!(
+        toast.text,
+        format!(
+            "Copied {} with pbcopy and tmux",
+            bots_tui::text::count(text.chars().count(), "character", "characters")
+        )
+    );
+    assert!(!toast.failed);
+    assert_eq!(
+        std::fs::read_to_string(&out).expect("the tool got the text"),
+        text
+    );
+    assert!(!written(&bytes).contains("]52;"), "no OSC 52 off SSH");
+
+    // A tool that is missing fails the copy, and the toast says why.
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = copying_app(
+        &mut terminal,
+        &fx,
+        &bytes,
+        bots_tui::clipboard::Clipboard {
+            local: vec![tool("xclip", "/nonexistent/bots-tui-xclip")],
+            tmux: None,
+            osc52: false,
+        },
+    );
+    drag_a_word(&mut app);
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+        app.pump(Duration::from_millis(100));
+    }
+    let toast = app.state.toast.clone().expect("the failure leaves a toast");
+    assert!(toast.failed);
+    assert_eq!(
+        toast.text,
+        "Copy failed: /nonexistent/bots-tui-xclip not found"
+    );
+    let row = bots_tui::components::status_line::status_row(
+        &app.state,
+        80,
+        &bots_tui::style::Theme::new(&Options::default()).look(),
+    );
+    assert!(row.contains("Copy failed"), "{row}");
+}
+
+/// Over SSH the copy goes out as OSC 52 through the sink, and the toast names OSC 52.
+#[test]
+fn tx_26_over_ssh_the_copy_goes_out_as_osc52() {
+    let fx = common::fixture::fixture("tx-26-copy-osc52", "ok");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = copying_app(
+        &mut terminal,
+        &fx,
+        &bytes,
+        bots_tui::clipboard::Clipboard {
+            local: Vec::new(),
+            tmux: None,
+            osc52: true,
+        },
+    );
+    let text = drag_a_word(&mut app);
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+        app.pump(Duration::from_millis(100));
+    }
+    assert_eq!(
+        app.state.toast.clone().map(|toast| toast.text),
+        Some(format!(
+            "Copied {} with OSC 52",
+            bots_tui::text::count(text.chars().count(), "character", "characters")
+        ))
+    );
+    assert!(written(&bytes).contains(&bots_tui::clipboard::osc52(&text)));
+}
