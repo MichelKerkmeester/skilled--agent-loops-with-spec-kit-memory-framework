@@ -2751,3 +2751,70 @@ fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
     drop(quit_and_read(session));
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
+
+/// A `Ctrl+C` typed while the editor runs reaches the editor, which the terminal's own line rules
+/// interrupt, and never the screen: once the editor is gone the screen stays up with the draft and
+/// says why it is unchanged.
+#[test]
+fn tx_15_a_ctrl_c_in_the_editor_leaves_the_screen_up() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-editor-int-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    let tmp = dir.join("tmp");
+    std::fs::create_dir_all(&tmp).expect("the temp folder is created");
+    let editor = dir.join("edit.sh");
+    std::fs::write(&editor, "#!/bin/sh\nprintf 'editor-sleeps\\n'\nsleep 5\n")
+        .expect("the editor script is written");
+    let status = Command::new("chmod")
+        .arg("755")
+        .arg(&editor)
+        .status()
+        .expect("chmod runs");
+    assert!(status.success());
+
+    let editor_path = editor.to_string_lossy().into_owned();
+    let tmp_path = tmp.to_string_lossy().into_owned();
+    let envs = [
+        ("TMPDIR", tmp_path.as_str()),
+        ("EDITOR", editor_path.as_str()),
+        ("VISUAL", ""),
+    ];
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &envs, write_shim);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+    press(&mut session.keys, b"kept draft");
+    wait_screen(&session.output, "kept draft", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+
+    let before = written(&session.output);
+    press(&mut session.keys, b"\x07");
+    wait_bytes(
+        &session.output,
+        before,
+        b"editor-sleeps",
+        Duration::from_secs(15),
+    );
+    press(&mut session.keys, b"\x03");
+    wait_screen(
+        &session.output,
+        "exited with a signal",
+        Duration::from_secs(15),
+    );
+    std::thread::sleep(Duration::from_millis(500));
+    assert!(
+        matches!(session.running.child.try_wait(), Ok(None)),
+        "the Ctrl+C typed into the editor quit the screen"
+    );
+    wait_screen(&session.output, "kept draft", Duration::from_secs(5));
+
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}

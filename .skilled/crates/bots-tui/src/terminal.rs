@@ -367,6 +367,15 @@ pub fn take_signal() -> Option<i32> {
     }
 }
 
+/// Forgets an interrupt that arrived while another program held the terminal.
+///
+/// With raw mode off the terminal turns a typed `Ctrl+C` into an interrupt for the whole
+/// foreground group, so the one meant for an editor reaches the screen too. A hang-up or a
+/// terminate stays pending.
+pub fn drop_interrupt() {
+    let _ = SIGNAL.compare_exchange(libc::SIGINT, 0, Ordering::SeqCst, Ordering::SeqCst);
+}
+
 /// Whether the screen's keys arrive from a terminal rather than a pipe or a file.
 pub fn input_is_terminal() -> bool {
     // SAFETY: `isatty` reads the flags of descriptor 0 and touches no memory.
