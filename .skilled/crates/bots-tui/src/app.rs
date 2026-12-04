@@ -77,6 +77,7 @@ impl<'t, B: Backend> App<'t, B> {
             // fire is a time the operator has to act on.
             local_offset: crate::local_offset,
             mouse: opts.mouse,
+            colour_off: opts.mono,
             ..State::default()
         };
         // The loop thread never starts a process, so every read and write goes to the read worker

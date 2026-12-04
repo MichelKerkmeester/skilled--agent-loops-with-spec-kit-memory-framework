@@ -135,6 +135,44 @@ pub const SHEET: Sheet = Sheet {
     },
 };
 
+// Dark: the sheet with its quiet inks lifted, so secondary text reads on a dark background.
+pub const DARK: Sheet = Sheet {
+    colors: Inks {
+        dim: tiers(GRAY, idx(248), hex("#a8a8a8")),
+        stopped: tiers(GRAY, idx(248), hex("#a8a8a8")),
+        ..SHEET.colors
+    },
+    ..SHEET
+};
+
+// Light: the sheet for a light background. Quiet inks darken, the accent and the working mark
+// take blue, a stale reading takes magenta, and the operator's band takes its light pair. The
+// needs-you mark keeps its orange and no quiet state takes blue.
+pub const LIGHT: Sheet = Sheet {
+    colors: Inks {
+        dim: tiers(BLACK, idx(241), hex("#636363")),
+        stopped: tiers(BLACK, idx(241), hex("#636363")),
+        accent: BLUE,
+        working: BLUE,
+        stale: MAGENTA,
+        band_text: tiers(DEFAULT, idx(234), hex("#1e1e1e")),
+        band_mark: tiers(DEFAULT, idx(241), hex("#636363")),
+        band: tiers(DEFAULT, idx(253), hex("#dedede")),
+        ..SHEET.colors
+    },
+    ..SHEET
+};
+
+/// The sheet a theme draws with. Mono draws the system sheet, because the look drops its every
+/// colour after the sheet is read.
+pub const fn sheet_for(name: ThemeName) -> &'static Sheet {
+    match name {
+        ThemeName::System | ThemeName::Mono => &SHEET,
+        ThemeName::Dark => &DARK,
+        ThemeName::Light => &LIGHT,
+    }
+}
+
 // ───────────────────────────────────────────────────────────────────
 // TESTS
 // ───────────────────────────────────────────────────────────────────

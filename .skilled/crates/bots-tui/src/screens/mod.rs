@@ -51,7 +51,12 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
     if state.size == Size::default() {
         return;
     }
-    let theme = Theme::new(opts);
+    let mut theme = Theme::new(opts);
+    // A theme picked from the list replaces the one the screen opened with, and a forced mono
+    // still wins over either.
+    if let Some(name) = state.theme {
+        theme = theme.with_name(name);
+    }
     if area.width < MIN_COLS || area.height < MIN_ROWS {
         too_small::draw(frame, area, &theme.look());
     } else {
@@ -92,6 +97,9 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     // The panel draws over the palette, so the keys it lists never sit under another panel.
     if state.help.is_some() {
         crate::components::help_panel::draw_help(frame, split.main, state, &look);
+    }
+    if state.themes.is_some() {
+        crate::components::theme_list::draw_themes(frame, split.main, state, &look);
     }
 }
 

@@ -16,6 +16,7 @@ use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
 };
+use crate::style::look::ThemeName;
 use crate::style::metrics::{
     CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_FROM, HELP_CELL,
     HELP_DESCRIPTION_MIN, MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING,
@@ -238,6 +239,24 @@ pub struct Palette {
     pub armed_by_move: bool,
 }
 
+/// The theme list while it is open: the row the cursor is on and the theme to restore.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ThemeList {
+    /// The row of the list the cursor is on, which is the theme the screen previews.
+    pub selected: usize,
+    /// The theme the screen drew when the list opened, which `Esc` puts back.
+    pub opened_with: Option<ThemeName>,
+}
+
+/// The themes the list offers: all four, or Mono alone while colour is off whatever the theme.
+pub fn theme_choices(state: &State) -> &'static [ThemeName] {
+    if state.colour_off {
+        &ThemeName::ALL[3..]
+    } else {
+        &ThemeName::ALL
+    }
+}
+
 /// The help panel's scroll, the first text row it draws.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Help {
@@ -423,6 +442,13 @@ pub struct State {
     pub drill_origin: Option<DrillOrigin>,
     /// The mouse is captured under `--mouse`, so help names the wheel and the click.
     pub mouse: bool,
+    /// The theme picked from the theme list, absent while the screen draws the one it opened with.
+    pub theme: Option<ThemeName>,
+    /// Colour is off whatever the theme, by `NO_COLOR`, `TERM=dumb`, a piped stdout or `--mono`,
+    /// so the theme list offers Mono alone.
+    pub colour_off: bool,
+    /// The theme list, absent while it is closed.
+    pub themes: Option<ThemeList>,
     /// The row filter of each list tab.
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
@@ -474,6 +500,9 @@ impl Default for State {
             detail: false,
             drill_origin: None,
             mouse: false,
+            theme: None,
+            colour_off: false,
+            themes: None,
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
@@ -1627,6 +1656,9 @@ fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> 
     if help_open {
         return vec![Context::Help];
     }
+    if state.themes.is_some() {
+        return vec![Context::Themes];
+    }
     if detail_open(state) {
         return vec![Context::Detail];
     }
@@ -2058,6 +2090,40 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         Action::Redraw => vec![Effect::Redraw],
         Action::ToggleHighlight => {
             state.chat_view.highlight_off = !state.chat_view.highlight_off;
+            Vec::new()
+        }
+        Action::OpenThemes => {
+            // The cursor opens on the theme the screen draws, so the first frame previews nothing new.
+            let choices = theme_choices(state);
+            let shown = state.theme.unwrap_or_default();
+            let selected = choices.iter().position(|name| *name == shown).unwrap_or(0);
+            state.themes = Some(ThemeList {
+                selected,
+                opened_with: state.theme,
+            });
+            Vec::new()
+        }
+        Action::ThemeUp | Action::ThemeDown => {
+            let choices = theme_choices(state);
+            if let Some(list) = state.themes.as_mut() {
+                list.selected = if action == Action::ThemeUp {
+                    list.selected.saturating_sub(1)
+                } else {
+                    (list.selected + 1).min(choices.len() - 1)
+                };
+                // Each move previews the theme under the cursor on the whole screen.
+                state.theme = choices.get(list.selected).copied();
+            }
+            Vec::new()
+        }
+        Action::ThemeKeep => {
+            state.themes = None;
+            Vec::new()
+        }
+        Action::ThemeRestore => {
+            if let Some(list) = state.themes.take() {
+                state.theme = list.opened_with;
+            }
             Vec::new()
         }
         // The loop stops the process and reads again on return, so no field of the state moves.

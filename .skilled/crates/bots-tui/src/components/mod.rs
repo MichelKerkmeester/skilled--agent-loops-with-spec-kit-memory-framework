@@ -62,6 +62,8 @@ pub mod status_line;
 pub mod status_mark;
 /// The tab bar.
 pub mod tab_bar;
+/// The theme list docked under the pane.
+pub mod theme_list;
 /// The line drawn below the size floor.
 pub mod too_small;
 /// The transcript turn: its label line and its text line.

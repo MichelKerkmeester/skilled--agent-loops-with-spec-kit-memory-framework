@@ -440,6 +440,51 @@ pub struct Sheet {
     pub spacing: Spacing,
 }
 
+/// The theme the screen draws in, picked by `--theme` or the theme list.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ThemeName {
+    /// The sheet as written, for a terminal whose background the screen cannot know.
+    #[default]
+    System,
+    /// The sheet with its quiet inks lifted for a dark background.
+    Dark,
+    /// The sheet with its quiet inks and its band made for a light background.
+    Light,
+    /// No colour at all, so every glyph and word carries its meaning alone.
+    Mono,
+}
+
+impl ThemeName {
+    /// Every theme, in the order the theme list draws them.
+    pub const ALL: [ThemeName; 4] = [
+        ThemeName::System,
+        ThemeName::Dark,
+        ThemeName::Light,
+        ThemeName::Mono,
+    ];
+
+    /// The theme a `--theme` value names, or None for a value no theme answers to.
+    pub fn parse(value: &str) -> Option<ThemeName> {
+        match value {
+            "system" => Some(ThemeName::System),
+            "dark" => Some(ThemeName::Dark),
+            "light" => Some(ThemeName::Light),
+            "mono" => Some(ThemeName::Mono),
+            _ => None,
+        }
+    }
+
+    /// The word the theme list draws for the theme.
+    pub fn label(self) -> &'static str {
+        match self {
+            ThemeName::System => "System",
+            ThemeName::Dark => "Dark",
+            ThemeName::Light => "Light",
+            ThemeName::Mono => "Mono",
+        }
+    }
+}
+
 /// The colour tier a terminal can take.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Tier {
