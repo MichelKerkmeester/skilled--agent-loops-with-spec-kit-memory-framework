@@ -6,25 +6,27 @@ trigger_phrases:
   - "bots ui screenshots"
 importance_tier: "normal"
 contextType: "reference"
-version: 1.0.4.0
+version: 1.0.5.0
 ---
 
 # Terminal screen captures
 
-Head: a39b6ebe74a5c226927e5638f8a5921733ab0e87
+Head: 7609cda6ce3e0104de52ff9679b9045b52ca954f
 bots-ui: bots-ui 0.1.0 contract 1
 font: SF Mono Medium 15, line height 1
 window: skipped
 
-Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. The after set took no window shots, so the Window column is `-` throughout.
+Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is a phone grid, otherwise in `desktop/`. A real-window shot, when a set takes one, sits in `desktop/` too, with a `window-` filename prefix. This set took no window shots, so the Window column is `-` throughout.
+
+The screen opens on the Chat tab with the input focused, so every Activity, Inbox and Routines shot switches tab first with `Alt+1` to `Alt+3` (`key M-1` in the Steps column). A Chat shot that needs the bot `hello` leaves the input with `Esc` and picks it with `b`. Shots 23, 24, 26 and 28 show the welcome block for loading, a refused read, a ready bot and no bot; shots 88 to 96 cover the states built since the last refresh. Shot 29, chat-no-bot, is gone: start-up always chooses a bot, so the screen no longer reaches it. A typed line that is sent types one character per step, because the screen reads a fast burst of characters as a paste and holds the `Enter` after it. In Steps, `<Esc>` stands for the escape byte of a mouse report and `<U+200B>` for a zero-width space.
 
 | Shot | State | Args | Env | Steps | Size | Settle | Emulated | Window |
 |---|---|---|---|---|---|---|---|---|
-| 01 | activity-loading | - | - | `wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/01-activity-loading.png | - |
-| 02 | activity-error | - | - | `-` | 140x40 | settled | desktop/02-activity-error.png | - |
-| 03 | activity-stale | - | - | `wait Needs you ; scenario activity=fail ; key r ; wait stale` | 140x40 | settled | desktop/03-activity-stale.png | - |
-| 04 | activity-empty | - | - | `-` | 140x40 | settled | desktop/04-activity-empty.png | - |
-| 05 | activity-rows | - | - | `-` | 140x40 | settled | desktop/05-activity-rows.png | - |
+| 01 | activity-loading | - | - | `key M-1 ; wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/01-activity-loading.png | - |
+| 02 | activity-error | - | - | `key M-1` | 140x40 | settled | desktop/02-activity-error.png | - |
+| 03 | activity-stale | - | - | `key M-1 ; wait Needs you ; scenario activity=fail ; key r ; wait stale` | 140x40 | settled | desktop/03-activity-stale.png | - |
+| 04 | activity-empty | - | - | `key M-1` | 140x40 | settled | desktop/04-activity-empty.png | - |
+| 05 | activity-rows | - | - | `key M-1` | 140x40 | settled | desktop/05-activity-rows.png | - |
 | 06 | inbox-loading | - | - | `key M-2 ; wait 4 bots ; nosettle` | 140x40 | nosettle | desktop/06-inbox-loading.png | - |
 | 07 | inbox-error | - | - | `key M-2` | 140x40 | settled | desktop/07-inbox-error.png | - |
 | 08 | inbox-stale | - | - | `key M-2 ; wait Ship the release? ; scenario inbox=fail ; key r ; wait stale` | 140x40 | settled | desktop/08-inbox-stale.png | - |
@@ -35,30 +37,29 @@ Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is 
 | 13 | routines-stale | - | - | `key M-3 ; wait every 6h ; scenario routines=fail ; key r ; wait stale` | 140x40 | settled | desktop/13-routines-stale.png | - |
 | 14 | routines-empty | - | - | `key M-3` | 140x40 | settled | desktop/14-routines-empty.png | - |
 | 15 | routines-rows | - | - | `key M-3` | 140x40 | settled | desktop/15-routines-rows.png | - |
-| 16 | first-run | - | - | `-` | 140x40 | settled | desktop/16-first-run.png | - |
-| 17 | header | - | - | `-` | 140x40 | settled | desktop/17-header.png | - |
-| 18 | header-status-failed | - | - | `-` | 140x40 | settled | desktop/18-header-status-failed.png | - |
-| 19 | header-stale | - | - | `-` | 140x40 | settled | desktop/19-header-stale.png | - |
-| 20 | header-listener-down | - | - | `-` | 140x40 | settled | desktop/20-header-listener-down.png | - |
-| 21 | tabs-bar | - | - | `-` | 140x40 | settled | desktop/21-tabs-bar.png | - |
-| 22 | banner | - | - | `-` | 140x40 | settled | desktop/22-banner.png | - |
-| 23 | chat-loading | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; nosettle` | 140x40 | nosettle | desktop/23-chat-loading.png | - |
-| 24 | chat-error | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/24-chat-error.png | - |
-| 25 | chat-stale | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; scenario chat-transcript=fail ; key r ; wait Messages from the last successful read stay on screen.` | 140x40 | settled | desktop/25-chat-stale.png | - |
-| 26 | chat-empty | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/26-chat-empty.png | - |
-| 27 | chat-rows | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/27-chat-rows.png | - |
-| 28 | chat-no-bots | - | - | `key M-4` | 140x40 | settled | desktop/28-chat-no-bots.png | - |
-| 29 | chat-no-bot | - | - | `key M-4 ; wait choose a bot ; key Escape` | 140x40 | settled | desktop/29-chat-no-bot.png | - |
-| 30 | chat-picker-bots | - | - | `key M-4 ; wait choose a bot` | 140x40 | settled | desktop/30-chat-picker-bots.png | - |
-| 31 | chat-picker-conversations | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup` | 140x40 | settled | desktop/31-chat-picker-conversations.png | - |
-| 32 | chat-typing | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter` | 140x40 | settled | desktop/32-chat-typing.png | - |
-| 33 | chat-sending | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type hi ; key Enter ; nosettle` | 140x40 | nosettle | desktop/33-chat-sending.png | - |
-| 34 | chat-working | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type hi ; key Enter ; nosettle` | 140x40 | nosettle | desktop/34-chat-working.png | - |
-| 35 | chat-unanswered | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/35-chat-unanswered.png | - |
-| 36 | chat-parked | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/36-chat-parked.png | - |
-| 37 | chat-failed | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/37-chat-failed.png | - |
-| 38 | chat-redacted | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/38-chat-redacted.png | - |
-| 39 | chat-earlier-newer | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type one ; key Enter ; wait 6 messages ; type two ; key Enter ; wait 8 messages ; type three ; key Enter ; wait 10 messages ; type four ; key Enter ; wait 12 messages ; key Escape ; key Up ; key Up ; key Up` | 140x40 | settled | desktop/39-chat-earlier-newer.png | - |
+| 16 | first-run | - | - | `key M-1` | 140x40 | settled | desktop/16-first-run.png | - |
+| 17 | header | - | - | `key M-1` | 140x40 | settled | desktop/17-header.png | - |
+| 18 | header-status-failed | - | - | `key M-1` | 140x40 | settled | desktop/18-header-status-failed.png | - |
+| 19 | header-stale | - | - | `key M-1` | 140x40 | settled | desktop/19-header-stale.png | - |
+| 20 | header-listener-down | - | - | `key M-1` | 140x40 | settled | desktop/20-header-listener-down.png | - |
+| 21 | tabs-bar | - | - | `key M-1` | 140x40 | settled | desktop/21-tabs-bar.png | - |
+| 22 | banner | - | - | `key M-1` | 140x40 | settled | desktop/22-banner.png | - |
+| 23 | chat-loading | - | - | `wait Loading the conversation. ; nosettle` | 140x40 | nosettle | desktop/23-chat-loading.png | - |
+| 24 | chat-error | - | - | `-` | 140x40 | settled | desktop/24-chat-error.png | - |
+| 25 | chat-stale | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; scenario chat-transcript=fail ; key r ; wait Messages from the last successful read stay on screen.` | 140x40 | settled | desktop/25-chat-stale.png | - |
+| 26 | chat-empty | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/26-chat-empty.png | - |
+| 27 | chat-rows | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/27-chat-rows.png | - |
+| 28 | chat-no-bots | - | - | `-` | 140x40 | settled | desktop/28-chat-no-bots.png | - |
+| 30 | chat-picker-bots | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot` | 140x40 | settled | desktop/30-chat-picker-bots.png | - |
+| 31 | chat-picker-conversations | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key b ; wait standup` | 140x40 | settled | desktop/31-chat-picker-conversations.png | - |
+| 32 | chat-typing | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter` | 140x40 | settled | desktop/32-chat-typing.png | - |
+| 33 | chat-sending | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter ; nosettle` | 140x40 | nosettle | desktop/33-chat-sending.png | - |
+| 34 | chat-working | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait is the release ready? ; key Enter ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter ; nosettle` | 140x40 | nosettle | desktop/34-chat-working.png | - |
+| 35 | chat-unanswered | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/35-chat-unanswered.png | - |
+| 36 | chat-parked | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/36-chat-parked.png | - |
+| 37 | chat-failed | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/37-chat-failed.png | - |
+| 38 | chat-redacted | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/38-chat-redacted.png | - |
+| 39 | chat-earlier-newer | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type a ; wait ❯ a ; key Enter ; wait 6 messages ; type b ; wait ❯ b ; key Enter ; wait 8 messages ; type c ; wait ❯ c ; key Enter ; wait 10 messages ; type d ; wait ❯ d ; key Enter ; wait 12 messages ; key Escape ; key Up ; key Up ; key Up` | 140x40 | settled | desktop/39-chat-earlier-newer.png | - |
 | 40 | overlay-approval | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait Approve once` | 140x40 | settled | desktop/40-overlay-approval.png | - |
 | 41 | overlay-question | - | - | `key M-2 ; wait Ship the release? ; key Down ; wait Which channel? ; key Enter ; wait Question` | 140x40 | settled | desktop/41-overlay-question.png | - |
 | 42 | overlay-typing | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key t ; wait type answer ; type ship it` | 140x40 | settled | desktop/42-overlay-typing.png | - |
@@ -69,60 +70,71 @@ Folders: `desktop/` and `mobile/`. A capture goes in `mobile/` when its grid is 
 | 47 | overlay-grant-confirm | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait Approve and stop asking for post ; key 2 ; wait waiting for Enter` | 140x40 | settled | desktop/47-overlay-grant-confirm.png | - |
 | 48 | inbox-approved | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait Approve once ; key y ; wait approved ; nosettle` | 140x40 | nosettle | desktop/48-inbox-approved.png | - |
 | 49 | inbox-denied | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait n deny ; key n ; wait denied ; nosettle` | 140x40 | nosettle | desktop/49-inbox-denied.png | - |
-| 50 | inbox-answered | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait t type ; key t ; wait type answer ; type yes please ; key Enter ; wait answered ; nosettle` | 140x40 | nosettle | desktop/50-inbox-answered.png | - |
+| 50 | inbox-answered | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait t type ; key t ; wait type answer ; type y ; wait > y ; key Enter ; wait answered ; nosettle` | 140x40 | nosettle | desktop/50-inbox-answered.png | - |
 | 51 | inbox-expired-note | - | - | `key M-2 ; wait Ship the release? ; wait Expired items stay listed` | 140x40 | settled | desktop/51-inbox-expired-note.png | - |
-| 52 | palette | - | - | `key / ; wait Commands` | 140x40 | settled | desktop/52-palette.png | - |
-| 53 | palette-filter | - | - | `key / ; wait Commands ; type run ; wait /run` | 140x40 | settled | desktop/53-palette-filter.png | - |
-| 54 | palette-confirm-panel | - | - | `key / ; wait Commands ; type run ; wait ❯ run ; key Enter ; wait Send bots run` | 140x40 | settled | desktop/54-palette-confirm-panel.png | - |
-| 55 | palette-confirm-compact | - | - | `key / ; wait Commands ; type run ; wait ❯ run ; key Enter ; wait Send bots run` | 140x12 | settled | desktop/55-palette-confirm-compact.png | - |
-| 56 | help-panel | - | - | `key ? ; wait Command menu` | 140x40 | settled | desktop/56-help-panel.png | - |
-| 57 | row-filter | - | - | `key M-2 ; wait Ship the release? ; key / ; wait Commands ; type filter hello ; key Enter` | 140x40 | settled | desktop/57-row-filter.png | - |
-| 58 | row-filter-miss | - | - | `key M-2 ; wait Ship the release? ; key / ; wait Commands ; type filter zzz ; key Enter` | 140x40 | settled | desktop/58-row-filter-miss.png | - |
+| 52 | palette | - | - | `key Escape ; key / ; wait Commands` | 140x40 | settled | desktop/52-palette.png | - |
+| 53 | palette-filter | - | - | `key Escape ; key / ; wait Commands ; type r ; wait ❯ r ; type u ; wait ❯ ru ; type n ; wait /run` | 140x40 | settled | desktop/53-palette-filter.png | - |
+| 54 | palette-confirm-panel | - | - | `key Escape ; key / ; wait Commands ; type r ; wait ❯ r ; type u ; wait ❯ ru ; type n ; wait ❯ run ; key Enter ; wait Send bots run` | 140x40 | settled | desktop/54-palette-confirm-panel.png | - |
+| 55 | palette-confirm-compact | - | - | `key Escape ; key / ; wait Commands ; type r ; wait ❯ r ; type u ; wait ❯ ru ; type n ; wait ❯ run ; key Enter` | 140x12 | settled | desktop/55-palette-confirm-compact.png | - |
+| 56 | help-panel | - | - | `key Escape ; key ?` | 140x40 | settled | desktop/56-help-panel.png | - |
+| 57 | row-filter | - | - | `key M-2 ; wait Ship the release? ; key / ; wait Commands ; type f ; wait /f ; type i ; wait /fi ; type l ; wait /fil ; type t ; wait /filt ; type e ; wait /filte ; type r ; wait /filter ; type   ; wait /filter ; type h ; wait /filter h ; type e ; wait /filter he ; type l ; wait /filter hel ; type l ; wait /filter hell ; type o ; wait /filter hello ; key Enter` | 140x40 | settled | desktop/57-row-filter.png | - |
+| 58 | row-filter-miss | - | - | `key M-2 ; wait Ship the release? ; key / ; wait Commands ; type f ; wait /f ; type i ; wait /fi ; type l ; wait /fil ; type t ; wait /filt ; type e ; wait /filte ; type r ; wait /filter ; type   ; wait /filter ; type z ; wait /filter z ; type z ; wait /filter zz ; type z ; wait /filter zzz ; key Enter` | 140x40 | settled | desktop/58-row-filter-miss.png | - |
 | 59 | detail-wide | - | - | `key M-2 ; wait Ship the release?` | 140x40 | settled | desktop/59-detail-wide.png | - |
-| 60 | no-row-selected | - | - | `-` | 140x40 | settled | desktop/60-no-row-selected.png | - |
-| 61 | status-working | - | - | `-` | 140x40 | settled | desktop/61-status-working.png | - |
-| 62 | status-failure-line | - | - | `-` | 140x40 | settled | desktop/62-status-failure-line.png | - |
+| 60 | no-row-selected | - | - | `key M-1` | 140x40 | settled | desktop/60-no-row-selected.png | - |
+| 61 | status-working | - | - | `key M-1` | 140x40 | settled | desktop/61-status-working.png | - |
+| 62 | status-failure-line | - | - | `key M-1` | 140x40 | settled | desktop/62-status-failure-line.png | - |
 | 63 | status-rerun | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait y approve once ; key y ; wait landed Re-run: 40` | 260x40 | settled | desktop/63-status-rerun.png | - |
-| 64 | status-notice | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; key Enter ; type hi​ ; key Enter` | 140x40 | settled | desktop/64-status-notice.png | - |
-| 65 | status-exit-hint | - | - | `wait Needs you ; key C-c ; nosettle` | 140x40 | nosettle | desktop/65-status-exit-hint.png | - |
-| 66 | footer-main | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/66-footer-main.png | - |
+| 64 | status-notice | - | - | `wait Message archive ; type h ; wait ❯ h ; type i ; wait ❯ hi ; type <U+200B> ; wait ❯ hi ; key Enter` | 140x40 | settled | desktop/64-status-notice.png | - |
+| 65 | status-exit-hint | - | - | `key M-1 ; wait Needs you ; key C-c ; nosettle` | 140x40 | nosettle | desktop/65-status-exit-hint.png | - |
+| 66 | footer-main | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/66-footer-main.png | - |
 | 67 | footer-inbox | - | - | `key M-2` | 140x40 | settled | desktop/67-footer-inbox.png | - |
-| 68 | footer-list | - | - | `-` | 140x40 | settled | desktop/68-footer-list.png | - |
+| 68 | footer-list | - | - | `key M-1` | 140x40 | settled | desktop/68-footer-list.png | - |
 | 69 | footer-overlay | - | - | `key M-2 ; wait Ship the release? ; key Enter` | 140x40 | settled | desktop/69-footer-overlay.png | - |
-| 70 | footer-palette | - | - | `key /` | 140x40 | settled | desktop/70-footer-palette.png | - |
+| 70 | footer-palette | - | - | `key Escape ; key /` | 140x40 | settled | desktop/70-footer-palette.png | - |
 | 71 | footer-too-small | - | - | `-` | 24x7 | settled | desktop/71-footer-too-small.png | - |
-| 72 | footer-chat | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; key Enter` | 140x40 | settled | desktop/72-footer-chat.png | - |
-| 73 | footer-help | - | - | `key ?` | 140x40 | settled | desktop/73-footer-help.png | - |
-| 74 | narrow | - | - | `-` | 100x30 | settled | desktop/74-narrow.png | - |
-| 75 | wide | - | - | `-` | 140x40 | settled | desktop/75-wide.png | - |
+| 72 | footer-chat | - | - | `wait Message archive` | 140x40 | settled | desktop/72-footer-chat.png | - |
+| 73 | footer-help | - | - | `key Escape ; key ?` | 140x40 | settled | desktop/73-footer-help.png | - |
+| 74 | narrow | - | - | `key M-1` | 100x30 | settled | desktop/74-narrow.png | - |
+| 75 | wide | - | - | `key M-1` | 140x40 | settled | desktop/75-wide.png | - |
 | 76 | floor-too-small | - | - | `-` | 23x8 | settled | desktop/76-floor-too-small.png | - |
-| 77 | tight-activity | - | - | `-` | 24x8 | settled | desktop/77-tight-activity.png | - |
+| 77 | tight-activity | - | - | `key M-1` | 24x8 | settled | desktop/77-tight-activity.png | - |
 | 78 | tight-inbox | - | - | `key M-2` | 24x8 | settled | desktop/78-tight-inbox.png | - |
 | 79 | tight-routines | - | - | `key M-3` | 24x8 | settled | desktop/79-tight-routines.png | - |
-| 80 | tight-chat | - | - | `key M-4 ; wait ❯ archive ; key Down ; key Down ; key Enter` | 24x8 | settled | desktop/80-tight-chat.png | - |
-| 81 | no-color | - | NO_COLOR=1 | `-` | 140x40 | settled | desktop/81-no-color.png | - |
-| 82 | term-dumb | - | TERM=dumb | `-` | 140x40 | settled | desktop/82-term-dumb.png | - |
-| 83 | ascii-activity | --ascii | - | `-` | 140x40 | settled | desktop/83-ascii-activity.png | - |
+| 80 | tight-chat | - | - | `-` | 24x8 | settled | desktop/80-tight-chat.png | - |
+| 81 | no-color | - | NO_COLOR=1 | `key M-1` | 140x40 | settled | desktop/81-no-color.png | - |
+| 82 | term-dumb | - | TERM=dumb | `key M-1` | 140x40 | settled | desktop/82-term-dumb.png | - |
+| 83 | ascii-activity | --ascii | - | `key M-1` | 140x40 | settled | desktop/83-ascii-activity.png | - |
 | 84 | ascii-inbox | --ascii | - | `key M-2` | 140x40 | settled | desktop/84-ascii-inbox.png | - |
 | 85 | ascii-routines | --ascii | - | `key M-3` | 140x40 | settled | desktop/85-ascii-routines.png | - |
-| 86 | ascii-chat | --ascii | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/86-ascii-chat.png | - |
+| 86 | ascii-chat | --ascii | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 140x40 | settled | desktop/86-ascii-chat.png | - |
 | 87 | ascii-overlay | --ascii | - | `key M-2 ; wait Ship the release? ; key Enter` | 140x40 | settled | desktop/87-ascii-overlay.png | - |
+| 88 | welcome-one-bot | - | - | `-` | 140x40 | settled | desktop/88-welcome-one-bot.png | - |
+| 89 | chat-held | - | - | `wait not a bot in this repository ; key Escape` | 140x40 | settled | desktop/89-chat-held.png | - |
+| 90 | chat-notice-row | - | - | `wait Message archive ; type h ; wait ❯ h ; type i ; wait ❯ hi ; key Enter` | 140x40 | settled | desktop/90-chat-notice-row.png | - |
+| 91 | chat-start | - | - | `wait Message archive` | 140x40 | settled | desktop/91-chat-start.png | - |
+| 92 | theme-list-light | - | - | `wait Message archive ; key Escape ; key M-t ; wait Theme ; key Down ; key Down` | 140x40 | settled | desktop/92-theme-list-light.png | - |
+| 93 | chat-markdown | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait fn cache_key` | 140x40 | settled | desktop/93-chat-markdown.png | - |
+| 94 | chat-selection | - | SSH_CONNECTION=shot | `wait Three merges ; type <Esc>[<0;37;8M ; type <Esc>[<32;60;8M ; type <Esc>[<32;80;8M ; type <Esc>[<0;80;8m` | 140x40 | settled | desktop/94-chat-selection.png | - |
+| 95 | chat-jump-to-bottom | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter ; type a ; wait ❯ a ; key Enter ; wait 6 messages ; type b ; wait ❯ b ; key Enter ; wait 8 messages ; type c ; wait ❯ c ; key Enter ; wait 10 messages ; type d ; wait ❯ d ; key Enter ; wait 12 messages ; key Escape ; key PgUp` | 140x40 | settled | desktop/95-chat-jump-to-bottom.png | - |
+| 96 | chat-fields-docked | - | - | `wait Message archive ; key Escape ; key d ; wait Detail` | 140x40 | settled | desktop/96-chat-fields-docked.png | - |
 
-Phone shots record their own head, a39b6ebe74a5c226927e5638f8a5921733ab0e87. They sit at 46x36 in portrait and 92x12 in landscape.
+Phone shots record their own head, 7609cda6ce3e0104de52ff9679b9045b52ca954f. They sit at 46x36 in portrait and 92x12 in landscape.
 
 | Shot | State | Args | Env | Steps | Size | Settle | Mobile |
 |---|---|---|---|---|---|---|---|
-| 01 | phone-activity | - | - | `-` | 46x36 | settled | mobile/01-phone-activity.png |
+| 01 | phone-activity | - | - | `key M-1` | 46x36 | settled | mobile/01-phone-activity.png |
 | 02 | phone-inbox | - | - | `key M-2` | 46x36 | settled | mobile/02-phone-inbox.png |
 | 03 | phone-routines | - | - | `key M-3` | 46x36 | settled | mobile/03-phone-routines.png |
-| 04 | phone-chat | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 46x36 | settled | mobile/04-phone-chat.png |
+| 04 | phone-chat | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 46x36 | settled | mobile/04-phone-chat.png |
 | 05 | phone-approval | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait Approve once` | 46x36 | settled | mobile/05-phone-approval.png |
-| 06 | phone-typing | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter` | 46x36 | settled | mobile/06-phone-typing.png |
-| 07 | phone-empty | - | - | `-` | 46x36 | settled | mobile/07-phone-empty.png |
-| 08 | wide-activity | - | - | `-` | 92x12 | settled | mobile/08-wide-activity.png |
+| 06 | phone-typing | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait what changed on main since yesterday? ; key Enter` | 46x36 | settled | mobile/06-phone-typing.png |
+| 07 | phone-empty | - | - | `key M-1` | 46x36 | settled | mobile/07-phone-empty.png |
+| 08 | wide-activity | - | - | `key M-1` | 92x12 | settled | mobile/08-wide-activity.png |
 | 09 | wide-inbox | - | - | `key M-2` | 92x12 | settled | mobile/09-wide-inbox.png |
 | 10 | wide-routines | - | - | `key M-3` | 92x12 | settled | mobile/10-wide-routines.png |
-| 11 | wide-chat | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter` | 92x12 | settled | mobile/11-wide-chat.png |
+| 11 | wide-chat | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter` | 92x12 | settled | mobile/11-wide-chat.png |
 | 12 | wide-approval | - | - | `key M-2 ; wait Ship the release? ; key Enter ; wait Approve once` | 92x12 | settled | mobile/12-wide-approval.png |
-| 13 | wide-typing | - | - | `key M-4 ; wait choose a bot ; key Down ; key Down ; key Enter ; wait Two threads wait on you ; key Enter` | 92x12 | settled | mobile/13-wide-typing.png |
-| 14 | wide-empty | - | - | `-` | 92x12 | settled | mobile/14-wide-empty.png |
+| 13 | wide-typing | - | - | `wait Message archive ; key Escape ; key b ; wait choose a bot ; key Down ; key Down ; key Enter ; wait Two threads wait on you ; key Enter` | 92x12 | settled | mobile/13-wide-typing.png |
+| 14 | wide-empty | - | - | `key M-1` | 92x12 | settled | mobile/14-wide-empty.png |
+| 15 | phone-start | - | - | `wait Message archive` | 46x36 | settled | mobile/15-phone-start.png |
+| 16 | wide-start | - | - | `wait Message archive` | 92x12 | settled | mobile/16-wide-start.png |
