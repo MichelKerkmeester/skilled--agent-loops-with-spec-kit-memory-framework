@@ -278,6 +278,34 @@ pub struct ChatSending {
     pub started_at: EpochMs,
 }
 
+/// A line typed while a send was out, held until that send returns and then sent as typed to the
+/// bot and conversation it was written for.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ChatQueued {
+    /// The bot the line goes to.
+    pub bot: BotId,
+    /// The named conversation the line goes to, absent for the bot's own conversation.
+    pub conversation: Option<String>,
+    /// The text the line carries, its chips already expanded and its hidden characters removed.
+    pub text: String,
+    /// The hidden characters the line removed from the draft, 0 when it removed none.
+    pub removed: usize,
+}
+
+/// The at-sign file list: where its `@` stands in the draft, the files it was given and the
+/// highlighted row among the ones that match.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct FileList {
+    /// The open that asked for the files, matched against the listing that answers it.
+    pub id: u64,
+    /// The character index of the `@` in the draft; the text after it up to the caret narrows.
+    pub at: usize,
+    /// The files listed, relative to the start folder, absent until the listing lands.
+    pub files: Option<Vec<String>>,
+    /// The highlighted row among the matching files.
+    pub selected: usize,
+}
+
 /// The chat pane's own state, kept across tab switches.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ChatView {
@@ -309,6 +337,8 @@ pub struct ChatView {
     pub scroll_from_bottom: usize,
     /// The send in flight, absent when none is out.
     pub sending: Option<ChatSending>,
+    /// The line queued behind the send in flight, absent when none is held.
+    pub queued: Option<ChatQueued>,
     /// The highlighted bot, by id, absent when no bot is listed.
     pub picker_selected: Option<BotId>,
     /// The highlighted conversation row, absent while a bot row is highlighted.
@@ -444,6 +474,13 @@ pub struct State {
     pub drill_origin: Option<DrillOrigin>,
     /// The mouse is captured under `--mouse`, so help names the wheel and the click.
     pub mouse: bool,
+    /// The editor command `Ctrl+G` runs, read from `VISUAL` or `EDITOR` at start, absent when
+    /// neither names one.
+    pub editor: Option<Vec<String>>,
+    /// The at-sign file list, absent while it is closed.
+    pub file_list: Option<FileList>,
+    /// How many file lists have opened, so a listing that lands after its list closed is dropped.
+    pub file_lists_opened: u64,
     /// The theme picked from the theme list, absent while the screen draws the one it opened with.
     pub theme: Option<ThemeName>,
     /// The theme `--theme` opened the screen in, which the theme list opens on until one is picked.
@@ -538,6 +575,9 @@ impl Default for State {
             chat_detail: false,
             drill_origin: None,
             mouse: false,
+            editor: None,
+            file_list: None,
+            file_lists_opened: 0,
             theme: None,
             launch_theme: ThemeName::System,
             colour_off: false,
@@ -646,6 +686,13 @@ pub enum Msg {
     },
     /// The left button came up under `--mouse`.
     Release,
+    /// The files the at-sign list asked for, relative to the start folder.
+    FilesListed {
+        /// The open the listing answers.
+        id: u64,
+        /// The files, empty when the listing failed or found none.
+        files: Vec<String>,
+    },
     /// The second or third click on one cell in quick succession: a word, then a line.
     MultiClick {
         /// The cell's column.
@@ -914,6 +961,19 @@ pub enum Effect {
     Redraw,
     /// Suspend to the shell, then draw whole and read again on return.
     Suspend,
+    /// List the files the at-sign list offers, once per open, off the loop thread.
+    ListFiles {
+        /// The open the listing answers.
+        id: u64,
+    },
+    /// Hand the terminal to the editor command on a file holding the draft, then put the file
+    /// back as the draft and draw whole.
+    OpenEditor {
+        /// The editor command, its program first.
+        command: Vec<String>,
+        /// The draft the file starts with, its chips holding their whole pastes.
+        draft: String,
+    },
 }
 
 /// The three scopes the screen writes.
@@ -1003,14 +1063,14 @@ pub struct HistorySearch {
 }
 
 /// The search over the Chat transcript: the text typed, whether the line still takes typing, the
-/// match it stands on, newest first, and the scroll it opened at, which `Esc` puts back.
+/// match it stands on in reading order, and the scroll it opened at, which `Esc` puts back.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct TranscriptSearch {
     /// The text typed into the search line.
     pub query: String,
     /// Whether the line still takes typing, before `Enter`.
     pub typing: bool,
-    /// The match the search stands on, newest first.
+    /// The match the search stands on, as an index into the matches in reading order.
     pub at: usize,
     /// The transcript scroll the search opened at.
     pub scroll: usize,
@@ -1209,6 +1269,12 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             ) {
                 state.selection = None;
             }
+            // The file list takes the keys it names while it is open, so Enter never sends.
+            if state.file_list.is_some() {
+                if let Some(effects) = file_list_key(state, key) {
+                    return effects;
+                }
+            }
             // The transcript search line takes the keys it names while it is open.
             if state.transcript_search.is_some() {
                 if let Some(effects) = transcript_search_key(state, key) {
@@ -1277,6 +1343,13 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             Vec::new()
         }
         // A release ends the drag and copies what it selected, as Claude Code copies on release.
+        Msg::FilesListed { id, files } => {
+            if let Some(list) = state.file_list.as_mut().filter(|list| list.id == id) {
+                list.files = Some(files);
+                list.selected = 0;
+            }
+            Vec::new()
+        }
         Msg::Release => {
             let dragged = state.press.take().is_some();
             if dragged {
@@ -1320,6 +1393,18 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
                     .push_str(text.lines().next().unwrap_or_default());
                 search.skip = 0;
                 history_preview(state);
+                return Vec::new();
+            }
+            if let Some(search) = state
+                .transcript_search
+                .as_mut()
+                .filter(|search| search.typing)
+            {
+                // The transcript search takes the paste's first line as it takes typed text.
+                search
+                    .query
+                    .push_str(text.lines().next().unwrap_or_default());
+                search.at = 0;
                 return Vec::new();
             }
             overlay_on_paste(state, &text);
@@ -1872,6 +1957,11 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
             return update(state, Msg::Key(key));
         }
     }
+    // The viewer covers the Chat pane, so a click on it never reaches the rows hidden under it.
+    // A press there still starts a selection, and the tab bar still takes its click.
+    if state.viewer.is_some() && row != 0 {
+        return Vec::new();
+    }
     if let Some(effects) = click_panel(state, column, row) {
         return effects;
     }
@@ -1909,10 +1999,20 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     }
 }
 
+/// The region a selection is made in: the viewer's whole body while it is open, which runs under
+/// the bots sidebar's column too, and the pane the body draws otherwise.
+fn select_region(state: &State) -> ratatui::layout::Rect {
+    if state.viewer.is_some() {
+        let area = ratatui::layout::Rect::new(0, 0, state.size.cols, state.size.rows);
+        return crate::layout::frame::bands(area).body;
+    }
+    crate::layout::frame::body_rect(state)
+}
+
 /// The body cell a press lands on, where a drag may start a selection, absent off the body, too
 /// small a screen, or without capture.
 fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
-    let region = crate::layout::frame::body_rect(state);
+    let region = select_region(state);
     let inside = region.contains(ratatui::layout::Position::new(column, row));
     (state.mouse && !state.too_small() && inside).then_some((column, row))
 }
@@ -1923,7 +2023,7 @@ fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
     if press_cell(state, column, row).is_none() {
         return Vec::new();
     }
-    let region = crate::layout::frame::body_rect(state);
+    let region = select_region(state);
     let frame = crate::selection::frame(state);
     let rows = select_rows(state);
     let row_of = |y: u16| {
@@ -1943,7 +2043,7 @@ fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
     if state.active_tab != Tab::Chat || state.viewer.is_some() {
         return Vec::new();
     }
-    let area = crate::layout::frame::body_rect(state);
+    let area = select_region(state);
     crate::screens::chat::transcript_rows(state, &plain_look(), area)
         .into_iter()
         .map(|(y, kind)| {
@@ -1980,7 +2080,7 @@ fn on_drag(state: &mut State, column: u16, row: u16) {
     let Some(anchor) = state.press else {
         return;
     };
-    let region = crate::layout::frame::body_rect(state);
+    let region = select_region(state);
     let head = (
         column.clamp(region.x, region.right().saturating_sub(1)),
         row.clamp(region.y, region.bottom().saturating_sub(1)),
@@ -1997,7 +2097,7 @@ fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
     if press_cell(state, column, row).is_none() {
         return;
     }
-    let region = crate::layout::frame::body_rect(state);
+    let region = select_region(state);
     let frame = crate::selection::frame(state);
     state.selection = if count >= 3 {
         crate::selection::line_at(&frame, region, row)
@@ -2071,6 +2171,14 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
             Target::Help => on_shell_action(state, Action::OpenHelp),
             Target::Menu => on_shell_action(state, Action::OpenPalette),
         });
+    }
+    // A queued line is sent as typed and no key edits it, so a click on it focuses the composer
+    // under it, as `Enter` at rest does, and leaves the line as it is.
+    if crate::screens::chat::queued_at(state, &look, area, column, row) {
+        if state.chat_view.mode != ChatMode::Typing {
+            return Some(update(state, Msg::Key(Key::Enter)));
+        }
+        return Some(Vec::new());
     }
     // A click in the composer focuses it, as `Enter` at rest does, and in a focused composer puts
     // the caret on the clicked cell, so a wide character or a wrapped row is reached the way the
@@ -2239,6 +2347,16 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
         drill_pending: state.drill_origin.is_some(),
         empty_draft: state.chat_view.draft.is_empty(),
         held: state.active_tab == Tab::Chat && chat_held(state).is_some(),
+        queued: state.chat_view.queued.is_some(),
+        word_start: chat
+            && state.chat_view.mode == ChatMode::Typing
+            && (state.chat_view.caret == 0
+                || state
+                    .chat_view
+                    .draft
+                    .chars()
+                    .nth(state.chat_view.caret - 1)
+                    .is_some_and(char::is_whitespace)),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0
@@ -2369,7 +2487,10 @@ pub fn print_text(state: &State) -> Option<String> {
             if human {
                 text.push_str("> ");
             }
-            text.push_str(&crate::text::printable(line));
+            // A tab is kept, so indented code reads as it was sent; every other control
+            // character is masked as the screen masks it.
+            let masked: Vec<String> = line.split('\t').map(crate::text::printable).collect();
+            text.push_str(&masked.join("\t"));
             text.push('\n');
         }
     }
@@ -2779,6 +2900,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::TypeChar(_)
         | Action::DeleteChar
         | Action::SendText
+        | Action::QueueText
         | Action::BackslashNewLine => {
             if chat {
                 on_chat_action(state, action)
@@ -2836,7 +2958,25 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::ChatHistoryUp
         | Action::ChatHistoryDown
         | Action::ChatClear
-        | Action::ChatStash => on_chat_action(state, action),
+        | Action::ChatStash
+        | Action::OpenEditor
+        | Action::OpenFileList => on_chat_action(state, action),
+    }
+}
+
+/// Closes the Chat tab's own lines before a tab change: the transcript search, the history search
+/// with its draft put back, and the viewer with any selection made in it. Each is drawn only on
+/// the Chat tab yet takes the keys on every tab, so one left open would swallow the new tab's keys.
+fn close_chat_lines(state: &mut State) {
+    state.transcript_search = None;
+    state.file_list = None;
+    if let Some(search) = state.history_search.take() {
+        state.chat_view.draft = search.draft;
+        state.chat_view.caret = search.caret;
+    }
+    if state.viewer.take().is_some() {
+        state.selection = None;
+        state.press = None;
     }
 }
 
@@ -3224,8 +3364,9 @@ fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     Some(Vec::new())
 }
 
-/// The transcript's display lines holding the search text, as indexes into `chat_lines`, newest
-/// first. An empty search text holds no match.
+/// The transcript's display lines holding the search text, as indexes into `chat_lines`, oldest
+/// first, so a reply that lands at the end keeps every earlier match at its index. An empty search
+/// text holds no match.
 pub fn transcript_matches(state: &State) -> Vec<usize> {
     let Some(search) = &state.transcript_search else {
         return Vec::new();
@@ -3241,7 +3382,6 @@ pub fn transcript_matches(state: &State) -> Vec<usize> {
             matches!(line, ChatLine::Text(text) if text.line.to_lowercase().contains(&needle))
         })
         .map(|(at, _)| at)
-        .rev()
         .collect()
 }
 
@@ -3266,6 +3406,26 @@ fn transcript_search_jump(state: &mut State) {
 /// next older and newer match and `Ctrl+F` takes typing again. `Esc` closes it with the scroll put
 /// back. The scroll keys and the exit keys fall through; every other key does nothing.
 fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    state.transcript_search.as_ref()?;
+    // From the focused input the table would give the scroll keys to the caret and the history,
+    // so they run as the transcript's own scroll keys at rest do, and the draft stays as it is.
+    if state.chat_view.mode == ChatMode::Typing && state.active_tab == Tab::Chat {
+        let scroll = match key {
+            Key::Up => Some(Action::MoveUp),
+            Key::Down => Some(Action::MoveDown),
+            Key::PageUp => Some(Action::PageUp),
+            Key::PageDown => Some(Action::PageDown),
+            Key::Home => Some(Action::JumpToTop),
+            Key::End => Some(Action::JumpToBottom),
+            _ => None,
+        };
+        if let Some(action) = scroll {
+            state.chat_view.mode = ChatMode::Main;
+            let effects = apply(state, action);
+            state.chat_view.mode = ChatMode::Typing;
+            return Some(effects);
+        }
+    }
     let search = state.transcript_search.as_mut()?;
     match key {
         Key::Ctrl('c')
@@ -3292,19 +3452,23 @@ fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
             search.at = 0;
         }
         Key::Enter if search.typing => {
-            search.typing = false;
-            search.at = 0;
+            // The search starts on the newest match, the last one in reading order.
+            let last = transcript_matches(state).len().saturating_sub(1);
+            if let Some(search) = state.transcript_search.as_mut() {
+                search.typing = false;
+                search.at = last;
+            }
             transcript_search_jump(state);
         }
         Key::Char('n') => {
+            search.at = search.at.saturating_sub(1);
+            transcript_search_jump(state);
+        }
+        Key::Char('N') => {
             let last = transcript_matches(state).len().saturating_sub(1);
             if let Some(search) = state.transcript_search.as_mut() {
                 search.at = (search.at + 1).min(last);
             }
-            transcript_search_jump(state);
-        }
-        Key::Char('N') => {
-            search.at = search.at.saturating_sub(1);
             transcript_search_jump(state);
         }
         Key::Ctrl('f') => search.typing = true,
@@ -3325,7 +3489,8 @@ pub fn chat_search_line(state: &State) -> Option<String> {
             (false, n) if search.typing => {
                 format!(" · {}", crate::text::count(n, "match", "matches"))
             }
-            (false, n) => format!(" · {} of {n}", search.at + 1),
+            // The place is counted from the newest match, the one the search starts on.
+            (false, n) => format!(" · {} of {n}", n.saturating_sub(search.at)),
         };
         let keys = if search.typing {
             "Enter jump · Esc close"
@@ -3381,7 +3546,10 @@ fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
     let top = state.viewer.unwrap_or(max).min(max);
     let next = match key {
         Key::Esc | Key::Ctrl('o') => {
+            // A selection made in the viewer marks its cells, which mean nothing on the pane.
             state.viewer = None;
+            state.selection = None;
+            state.press = None;
             return Some(Vec::new());
         }
         Key::Up => top.saturating_sub(1),
@@ -3534,18 +3702,21 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
         Action::SelectTab(tab) => {
             // A tab the operator picks ends the way back, so a later Esc never jumps elsewhere.
             state.drill_origin = None;
+            close_chat_lines(state);
             state.active_tab = tab;
             chat_first_choice(state);
             refresh(state)
         }
         Action::PrevTab => {
             state.drill_origin = None;
+            close_chat_lines(state);
             state.active_tab = state.active_tab.prev();
             chat_first_choice(state);
             refresh(state)
         }
         Action::NextTab => {
             state.drill_origin = None;
+            close_chat_lines(state);
             state.active_tab = state.active_tab.next();
             chat_first_choice(state);
             refresh(state)
@@ -4195,52 +4366,63 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::SendText => {
-                // The hidden characters leave the draft before the send, so the line that goes out
-                // and the line the history keeps are the one the reader can see.
-                let (cleaned, mut removed) = crate::text::strip_hidden(&state.chat_view.draft);
-                state.chat_view.draft = cleaned;
-                state.chat_view.caret = state.chat_view.draft.chars().count();
-                // A chip sends the whole paste it stands for, cleaned of hidden characters too.
-                let (full, hidden) = crate::text::strip_hidden(&expand_pastes(
-                    &state.chat_view.draft,
-                    &state.chat_view.pastes,
-                ));
-                removed += hidden;
-                if removed > 0 {
-                    state.last_error = Some(StatusLine {
-                        source: Source::ChatSend,
-                        text: removed_notice(removed),
-                    });
-                }
-                let text = full.trim().to_string();
+                let (text, removed) = draft_for_send(state);
                 let Some(bot) = state.chat_view.bot.clone() else {
                     return Vec::new();
                 };
                 if text.is_empty() || state.chat_view.sending.is_some() {
                     return Vec::new();
                 }
-                // A line equal to the newest one is not added twice, so a retry does not fill the history.
-                if state.chat_view.history.last() != Some(&text) {
-                    state.chat_view.history.push(text.clone());
-                }
-                state.chat_view.history_index = None;
-                state.chat_view.saved_draft.clear();
-                state.chat_view.draft.clear();
-                state.chat_view.caret = state.chat_view.draft.chars().count();
-                state.chat_view.sending = Some(ChatSending {
-                    bot: bot.clone(),
-                    text: text.clone(),
-                    removed,
-                    started_at: state.now,
+                take_sent_draft(state, &text);
+                let conversation = state.chat_view.conversation.clone();
+                start_chat_send(state, bot, conversation, text, removed)
+            }
+            Action::OpenFileList => {
+                // The `@` is typed as text first, so closing the list keeps it in the draft.
+                let at = state.chat_view.caret;
+                let _ = on_chat_action(state, Action::TypeChar('@'));
+                state.file_lists_opened += 1;
+                let id = state.file_lists_opened;
+                state.file_list = Some(FileList {
+                    id,
+                    at,
+                    files: None,
+                    selected: 0,
                 });
-                match state.chat_view.conversation.clone() {
-                    Some(conversation) => vec![Effect::ChatSendTo {
-                        bot,
-                        conversation,
-                        text,
-                    }],
-                    None => vec![Effect::ChatSend { bot, text }],
+                vec![Effect::ListFiles { id }]
+            }
+            Action::OpenEditor => {
+                let Some(command) = state.editor.clone() else {
+                    state.last_error = Some(StatusLine {
+                        source: Source::Shell,
+                        text: EDITOR_UNSET.to_string(),
+                    });
+                    return Vec::new();
+                };
+                let draft = expand_pastes(&state.chat_view.draft, &state.chat_view.pastes);
+                vec![Effect::OpenEditor { command, draft }]
+            }
+            Action::QueueText => {
+                // One line waits at a time, and it goes to the conversation it was typed in even
+                // when the operator reads another one before the send returns.
+                let (text, removed) = draft_for_send(state);
+                let Some(bot) = state.chat_view.bot.clone() else {
+                    return Vec::new();
+                };
+                if text.is_empty()
+                    || state.chat_view.sending.is_none()
+                    || state.chat_view.queued.is_some()
+                {
+                    return Vec::new();
                 }
+                take_sent_draft(state, &text);
+                state.chat_view.queued = Some(ChatQueued {
+                    bot,
+                    conversation: state.chat_view.conversation.clone(),
+                    text,
+                    removed,
+                });
+                Vec::new()
             }
             Action::Close => {
                 // The draft is kept, so a half-written message survives a look at another tab.
@@ -5090,6 +5272,12 @@ pub fn on_chat_sent(
     state.chat_view.sending = None;
     match outcome {
         Ok(ok) => {
+            // A run that failed after the message was appended puts the line back, so the
+            // notice's resend key sends it again, as a refused send's line is put back below.
+            if !matches!(ok.code, 0 | 5) {
+                restore_queued_text(state);
+                restore_failed_text(state, &bot, text);
+            }
             match ok.warning {
                 Some(warning) => {
                     state.last_error = Some(StatusLine {
@@ -5107,30 +5295,255 @@ pub fn on_chat_sent(
                     }
                 }
             }
-            if state.chat_view.bot.as_ref() == Some(&bot) {
+            let mut effects: Vec<Effect> = if state.chat_view.bot.as_ref() == Some(&bot) {
                 issue_chat_fetch(state).into_iter().collect()
             } else {
                 Vec::new()
+            };
+            // The line queued behind this send goes out now that the send has returned.
+            if let Some(queued) = state.chat_view.queued.take() {
+                effects.extend(start_chat_send(
+                    state,
+                    queued.bot,
+                    queued.conversation,
+                    queued.text,
+                    queued.removed,
+                ));
             }
+            effects
         }
         Err(error) => {
             // Nothing was appended, so the text goes back to be edited and sent again, but only
-            // into the conversation it was written for.
-            if state.chat_view.bot.as_ref() == Some(&bot) {
-                if state.chat_view.draft.trim().is_empty() {
-                    state.chat_view.draft = text;
-                } else {
-                    state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
-                }
-                state.chat_view.caret = state.chat_view.draft.chars().count();
-            }
-            state.chat_view.history_index = None;
+            // into the conversation it was written for. A line queued behind it is not sent out
+            // of order: it goes back too, after the failed one.
+            restore_queued_text(state);
+            restore_failed_text(state, &bot, text);
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
                 text: error.line,
             });
             Vec::new()
         }
+    }
+}
+
+/// The draft as a send carries it, with the count of hidden characters it removed.
+///
+/// The hidden characters leave the draft first, so the line that goes out and the line the
+/// history keeps are the one the reader can see, and a chip carries the whole paste it stands for,
+/// cleaned the same way. A removal draws its notice.
+fn draft_for_send(state: &mut State) -> (String, usize) {
+    let (cleaned, mut removed) = crate::text::strip_hidden(&state.chat_view.draft);
+    state.chat_view.draft = cleaned;
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+    let (full, hidden) = crate::text::strip_hidden(&expand_pastes(
+        &state.chat_view.draft,
+        &state.chat_view.pastes,
+    ));
+    removed += hidden;
+    if removed > 0 {
+        state.last_error = Some(StatusLine {
+            source: Source::ChatSend,
+            text: removed_notice(removed),
+        });
+    }
+    (full.trim().to_string(), removed)
+}
+
+/// Empties the draft a line was sent or queued from and keeps the line as the newest history
+/// line, once, so a retry does not fill the history.
+fn take_sent_draft(state: &mut State, text: &str) {
+    if state.chat_view.history.last().map(String::as_str) != Some(text) {
+        state.chat_view.history.push(text.to_string());
+    }
+    state.chat_view.history_index = None;
+    state.chat_view.saved_draft.clear();
+    state.chat_view.draft.clear();
+    state.chat_view.caret = 0;
+}
+
+/// Marks a send as out and gives the effect that runs it.
+fn start_chat_send(
+    state: &mut State,
+    bot: BotId,
+    conversation: Option<String>,
+    text: String,
+    removed: usize,
+) -> Vec<Effect> {
+    state.chat_view.sending = Some(ChatSending {
+        bot: bot.clone(),
+        text: text.clone(),
+        removed,
+        started_at: state.now,
+    });
+    match conversation {
+        Some(conversation) => vec![Effect::ChatSendTo {
+            bot,
+            conversation,
+            text,
+        }],
+        None => vec![Effect::ChatSend { bot, text }],
+    }
+}
+
+/// The queued line the Chat pane draws above its composer: the one written for the conversation
+/// on screen.
+pub fn chat_queued_line(state: &State) -> Option<&ChatQueued> {
+    state.chat_view.queued.as_ref().filter(|queued| {
+        state.chat_view.bot.as_ref() == Some(&queued.bot)
+            && state.chat_view.conversation == queued.conversation
+    })
+}
+
+/// Puts a failed send's text back in front of the draft, so `Enter` sends it again, but only into
+/// the conversation it was written for.
+fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
+    if state.chat_view.bot.as_ref() == Some(bot) {
+        if state.chat_view.draft.trim().is_empty() {
+            state.chat_view.draft = text;
+        } else {
+            state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
+        }
+        state.chat_view.caret = state.chat_view.draft.chars().count();
+    }
+    state.chat_view.history_index = None;
+}
+
+/// The text typed after the file list's `@`, up to the caret.
+pub fn file_list_filter(state: &State) -> String {
+    let Some(list) = &state.file_list else {
+        return String::new();
+    };
+    state
+        .chat_view
+        .draft
+        .chars()
+        .skip(list.at + 1)
+        .take(state.chat_view.caret.saturating_sub(list.at + 1))
+        .collect()
+}
+
+/// The listed files that hold the text typed after the `@`, case aside, in list order; empty
+/// while the listing has not landed.
+pub fn file_list_matches(state: &State) -> Vec<String> {
+    let Some(files) = state
+        .file_list
+        .as_ref()
+        .and_then(|list| list.files.as_ref())
+    else {
+        return Vec::new();
+    };
+    let needle = file_list_filter(state).to_lowercase();
+    files
+        .iter()
+        .filter(|path| path.to_lowercase().contains(&needle))
+        .cloned()
+        .collect()
+}
+
+/// A key while the file list is open. A printable key and `Backspace` edit the text after the
+/// `@` and narrow the list, and a space, or a `Backspace` that removes the `@`, closes it. The
+/// arrows move the highlight, `Enter` replaces the `@` and its text with the highlighted path, or
+/// with no match closes the list and keeps the text, and `Esc` closes it and keeps the text. The
+/// exit, redraw and suspend keys pass through; every other key does nothing.
+fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    let list = state.file_list.as_ref()?;
+    let at = list.at;
+    match key {
+        Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z') => return None,
+        Key::Char(' ') => {
+            state.file_list = None;
+            return Some(on_chat_action(state, Action::TypeChar(' ')));
+        }
+        Key::Char(c) if !c.is_control() => {
+            let effects = on_chat_action(state, Action::TypeChar(c));
+            if let Some(list) = state.file_list.as_mut() {
+                list.selected = 0;
+            }
+            return Some(effects);
+        }
+        Key::Backspace => {
+            let effects = on_chat_action(state, Action::DeleteChar);
+            if state.chat_view.caret <= at {
+                state.file_list = None;
+            } else if let Some(list) = state.file_list.as_mut() {
+                list.selected = 0;
+            }
+            return Some(effects);
+        }
+        Key::Up => {
+            if let Some(list) = state.file_list.as_mut() {
+                list.selected = list.selected.saturating_sub(1);
+            }
+        }
+        Key::Down => {
+            let last = file_list_matches(state).len().saturating_sub(1);
+            if let Some(list) = state.file_list.as_mut() {
+                list.selected = (list.selected + 1).min(last);
+            }
+        }
+        Key::Enter => {
+            let matches = file_list_matches(state);
+            let selected = state.file_list.as_ref().map_or(0, |list| list.selected);
+            if let Some(path) = matches.get(selected) {
+                let caret = state.chat_view.caret;
+                let draft: Vec<char> = state.chat_view.draft.chars().collect();
+                let mut text: String = draft[..at.min(draft.len())].iter().collect();
+                text.push_str(path);
+                let tail: String = draft[caret.min(draft.len())..].iter().collect();
+                state.chat_view.caret = text.chars().count();
+                text.push_str(&tail);
+                state.chat_view.draft = text;
+            }
+            state.file_list = None;
+        }
+        Key::Esc => state.file_list = None,
+        _ => {}
+    }
+    Some(Vec::new())
+}
+
+/// The status line `Ctrl+G` draws when neither `VISUAL` nor `EDITOR` names an editor.
+pub const EDITOR_UNSET: &str = "Ctrl+G: set VISUAL or EDITOR to edit the draft in an editor";
+
+/// Puts what the editor left in the draft file back as the draft, or names on the status row why
+/// the draft is unchanged.
+///
+/// The file is the whole draft, so a file the operator emptied empties the draft. The one line
+/// feed an editor adds at the end of its last line is dropped, so the caret lands after the text.
+/// The draft's chips were expanded into the file, so the pastes they stood for are dropped too,
+/// and a selection made before the editor ran is cleared, because the frame under it is redrawn.
+pub fn on_editor_done(state: &mut State, outcome: Result<String, String>) {
+    state.selection = None;
+    state.press = None;
+    match outcome {
+        Ok(text) => {
+            let text = text.strip_suffix('\n').unwrap_or(&text);
+            let text = text.strip_suffix('\r').unwrap_or(text);
+            state.chat_view.draft = text.to_string();
+            state.chat_view.pastes.clear();
+            state.chat_view.caret = state.chat_view.draft.chars().count();
+            state.chat_view.history_index = None;
+            if matches!(&state.last_error, Some(line) if line.source == Source::Shell
+                && line.text.starts_with("Ctrl+G"))
+            {
+                state.last_error = None;
+            }
+        }
+        Err(reason) => {
+            state.last_error = Some(StatusLine {
+                source: Source::Shell,
+                text: format!("Ctrl+G: {reason}; the draft is unchanged"),
+            });
+        }
+    }
+}
+
+/// Puts the queued line back in front of the draft instead of sending it, as a failed send's text
+/// is put back, so a failed first send never lets the line behind it go out of order.
+fn restore_queued_text(state: &mut State) {
+    if let Some(queued) = state.chat_view.queued.take() {
+        restore_failed_text(state, &queued.bot, queued.text);
     }
 }
 
@@ -5431,6 +5844,27 @@ fn chat_head_rows(state: &State) -> usize {
         + usize::from(chat_notice(state).is_some())
         + usize::from(chat_held_step(state).is_some())
         + usize::from(chat_search_line(state).is_some())
+        + usize::from(chat_queued_line(state).is_some())
+        + chat_file_list_rows(state)
+}
+
+/// The most file rows the open file list draws: five on a body of 14 rows or more, two below.
+pub fn file_list_window(state: &State) -> usize {
+    if state.body_rows() >= 14 {
+        5
+    } else {
+        2
+    }
+}
+
+/// The rows the open file list takes above the composer: its file rows, or the one row that says
+/// it is listing or found no file, and its key row. None while it is closed or off the Chat tab.
+pub fn chat_file_list_rows(state: &State) -> usize {
+    if state.file_list.is_none() || state.active_tab != Tab::Chat {
+        return 0;
+    }
+    let files = file_list_matches(state).len().min(file_list_window(state));
+    files.max(1) + 1
 }
 
 /// The next step a held composer's refusal gives, while the composer is held.
@@ -5471,6 +5905,14 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
     let line = state.last_error.as_ref()?;
     match line.source {
         Source::ChatSend if is_notice(line) => Some((line, None)),
+        // A focused composer offers the resend key only while its draft holds a line for `Enter`
+        // to send. At rest the key focuses the composer, which is still a step the reader can take.
+        Source::ChatSend
+            if state.chat_view.mode == ChatMode::Typing
+                && state.chat_view.draft.trim().is_empty() =>
+        {
+            Some((line, None))
+        }
         Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
         Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
         _ => None,

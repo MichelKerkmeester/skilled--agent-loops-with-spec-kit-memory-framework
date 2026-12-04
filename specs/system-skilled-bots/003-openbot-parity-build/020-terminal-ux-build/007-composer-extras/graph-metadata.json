@@ -39,28 +39,28 @@
       "acceptance"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
+      ".skilled/crates/bots-tui/src/external_editor.rs",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/screens/chat.rs",
       ".skilled/crates/bots-tui/src/data.rs",
+      ".skilled/crates/bots-tui/src/app.rs",
       ".skilled/crates/bots-tui/src/terminal.rs",
+      ".skilled/crates/bots-tui/src/event.rs",
       ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/cli.rs",
+      ".skilled/crates/bots-tui/src/components/turn.rs",
       ".skilled/crates/bots-tui/tests/chat.rs",
-      ".skilled/crates/bots-tui/tests/pty_smoke.rs",
-      ".skilled/crates/bots-tui/README.md",
-      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
-      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
-      ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".github/workflows/bots-runtime.yml"
+      ".skilled/crates/bots-tui/tests/pty_smoke.rs"
     ],
     "entities": [
       {
@@ -94,9 +94,21 @@
         "source": "derived"
       },
       {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
+        "source": "derived"
+      },
+      {
         "name": "implementation-summary.md",
         "kind": "doc",
         "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "external_editor.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/external_editor.rs",
         "source": "derived"
       },
       {
@@ -112,9 +124,21 @@
         "source": "derived"
       },
       {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/screens/chat.rs",
+        "source": "derived"
+      },
+      {
         "name": "data.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/data.rs",
+        "source": "derived"
+      },
+      {
+        "name": "app.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/app.rs",
         "source": "derived"
       },
       {
@@ -124,15 +148,27 @@
         "source": "derived"
       },
       {
+        "name": "event.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/event.rs",
+        "source": "derived"
+      },
+      {
         "name": "lib.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/lib.rs",
         "source": "derived"
       },
       {
-        "name": "chat.rs",
+        "name": "cli.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/chat.rs",
+        "path": ".skilled/crates/bots-tui/src/cli.rs",
+        "source": "derived"
+      },
+      {
+        "name": "turn.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/turn.rs",
         "source": "derived"
       },
       {
@@ -142,49 +178,13 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "THIRD_PARTY_NOTICES.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
-        "source": "derived"
-      },
-      {
-        "name": "terminal-screen.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-        "source": "derived"
-      },
-      {
-        "name": "USER-GUIDE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
-        "source": "derived"
-      },
-      {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "ARCHITECTURE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-        "source": "derived"
-      },
-      {
-        "name": "bots-runtime.yml",
-        "kind": "config",
-        "path": ".github/workflows/bots-runtime.yml",
-        "source": "derived"
-      },
-      {
         "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:38Z",
-    "last_save_at": "2026-12-04T16:14:06.857Z",
+    "last_save_at": "2026-12-04T17:00:59.896Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -219,15 +219,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:044ef2835b8715a6f046b78d5dcd420ab104b60a81ed40f1b22795707a44e4bf",
+    "source_fingerprint": "sha256:13abcef4d6209352ce51eadaa59d633e40b5bded64f1664f801ab59d30b7ee17",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "499fd9c44ffcb5b7757356c70cca27d042b2d810052369f8cce0bd46f85bf913",
+      "spec.md": "6fd2c9c30dfeb31f116a75f87ea454920f0b68fc80df27216d0c67bb6423feac",
       "plan.md": "24304e6ec0dfce8f2d598fdd2725ec68831b31e000293a75c68540c7a2001e62",
-      "tasks.md": "456f0841ea98275c35b1f6184e906b5ae3c09f010181bfc9d5c596f11e7e4835",
-      "implementation-summary.md": "0eb2dca7556fb7a838c8dcda3c5597a1fe3955715548bd4823237634f9688944"
+      "tasks.md": "0074ecebf7e9acda8b459dd1f5e4a7d8ef1bd0b34c9b5741d99cc58aea7729e5",
+      "decision-record.md": "af3eb1d08cb793a16ebc47fd59890ab67f89aaec4a2ab14d212ad662af4f5f21",
+      "implementation-summary.md": "05d4ce6e49a6afa236d80b879c140becaa88445dadf53967967a33809953eaf8"
     },
     "last_active_at": null
   }

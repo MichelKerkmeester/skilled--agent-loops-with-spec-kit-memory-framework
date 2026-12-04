@@ -1571,7 +1571,7 @@ cursor 3,35
  ❯
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -1641,7 +1641,7 @@ cursor 3,19
  ❯
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -1680,7 +1680,7 @@ cursor 3,35
  ⠦ hello is working… 3s
  ❯
    ● 2 need you · Alt+2
- Esc leave · ? every key
+ Enter queue · Esc leave
  Ctrl+D exit
 style 0:1-1 fg=Reset bg=Reset mod=DIM
 style 0:4-4 fg=Reset bg=Reset mod=BOLD
@@ -1721,7 +1721,7 @@ cursor 3,4
  ❯
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -1774,7 +1774,7 @@ cursor 3,19
  >
  ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
- Ctrl+J new line - Esc leave - ? every key
+ Enter queue - Ctrl+J new line - Esc leave - ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -1844,7 +1844,7 @@ cursor 3,19
  ❯
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -1914,7 +1914,7 @@ cursor 3,35
  >
  ----------------------------------------------------------------------------------------------------------------------
                                                                                            ! 2 need you - Alt+2 > inbox
- Ctrl+J new line - Esc leave - ? every key
+ Enter queue - Ctrl+J new line - Esc leave - ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -5170,7 +5170,7 @@ cursor 4,19
  ❯
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM
@@ -6433,7 +6433,7 @@ cursor 8,19
  >
  ------------------------------------------------------------------------------
                                                    ! 2 need you - Alt+2 > inbox
- Ctrl+J new line - Esc leave - ? every key
+ Enter queue - Ctrl+J new line - Esc leave - ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM

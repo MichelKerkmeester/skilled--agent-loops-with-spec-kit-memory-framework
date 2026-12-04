@@ -22,7 +22,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | Draft |
+| **Status** | In Progress |
 | **Created** | 2026-12-02 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -30,7 +30,7 @@ contextType: "general"
 | **Phase** | 7 of 10 |
 | **Predecessor** | `006-history-and-search` |
 | **Successor** | `008-screen-captures` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, the crate gate passes through `suite-lock.sh`, the playbook still validates with 88 scenarios (Q130) and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, the crate gate passes through `suite-lock.sh`, the playbook still validates with 58 scenarios and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -111,7 +111,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1). |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported. |
-| D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 88 scenarios (Q130). |
+| D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios. |
 | D7 | No change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6. No Anthropic branding, logo or wording. |
 | D8 | Lift TX-15 as an adapted port (PD-2, PD-14): `codex-rs/tui/src/external_editor.rs` at Codex commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, read from `https://github.com/openai/codex/blob/7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc/codex-rs/tui/src/external_editor.rs`, lands as `$CR/src/external_editor.rs` with the Apache-2.0 header, the Codex NOTICE lines "OpenAI Codex" and "Copyright 2025 OpenAI", the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md`. It uses only `std`, `crossterm`, `ratatui` and `libc`, and each import outside those is replaced in-crate: `tokio::process::Command` by `std::process::Command`, `tempfile::Builder` by a file made with `std::fs::OpenOptions` `create_new` and mode `0o600` under `std::env::temp_dir()`, `shlex::split` by an in-crate split of the editor command on whitespace that keeps single-quoted and double-quoted parts whole, `which::which` by the PATH lookup `std::process::Command` already does, `color_eyre`'s `Report` and `Result` by `std::io::Error` and `std::io::Result`, `thiserror::Error` by a hand-written error enum with `std::fmt::Display` and `std::error::Error`, and the three `codex_protocol::permissions` types by nothing, because the sandbox-policy code they serve is not ported. In the tests `pretty_assertions` becomes `assert_eq!`, `serial_test` a static `std::sync::Mutex` that each test setting an environment variable holds, `tempfile::tempdir` a directory under `std::env::temp_dir()` named with the process id and removed at the test's end, and `#[tokio::test]` becomes `#[test]`. |
 | D9 | File list per PD-9: the list comes from `git ls-files --cached --others --exclude-standard` run in the directory `bots ui` was started in, with every path that has a component starting with `.` left out, sorted, at most 200 entries. Outside a git repository the screen walks that directory and leaves out dot entries. The screen reads no file content. `git ls-files` runs under PD-19: once each time the at-sign list opens, never per key, with stdin closed and a two-second limit, and on the limit or a non-zero exit the list is empty, shows `no files` and the screen stays up. Outside a git repository the screen walks the start directory and runs no `git`. The walk stops at 200 entries or four levels deep, whichever comes first (PD-19). The `tx_28_` test runs in a temporary directory it makes itself. |
@@ -146,7 +146,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | `evidence/review.md` | Create | The review rows |
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 88 (Q130) |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 58 |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -166,8 +166,8 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-004 | All | The child opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line, because all three rows change keys (D2). | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
 | REQ-005 | TX-15 | The lifted file keeps its Apache-2.0 notice and `THIRD_PARTY_NOTICES.md` names its source path (D8), and the `$TP` entry also names the pinned commit and points at the Apache-2.0 text in the 008-vault section. | `rg -c 'codex-rs/tui/src/external_editor\.rs' $TP` prints at least `1`, and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1` |
 | REQ-006 | All | The crate gate passes: `cargo test --locked`, `cargo fmt --check` and `cargo clippy -D warnings`, with every full `cargo test` through `suite-lock.sh`. | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 |
-| REQ-007 | All | The manual testing playbook still validates with 88 scenarios (Q130) and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` |
-| REQ-008 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
+| REQ-007 | All | The manual testing playbook still validates with no violation. Amended under Q130: the scenarios lane raises the count, so the check reads `PASS` and `violations=0` and no fixed count (ADR-005). | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `violations=0` |
+| REQ-008 | All | One medium-effort review of the child's diff records a pass and no open fail. Amended under Q127: no more Fable reviews, so a `fable` or an `opus` row at medium effort counts (ADR-005). | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-009 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
 | REQ-010 | TX-15 | `Cargo.toml` dependencies are unchanged: the adapted port adds no dependency (PD-14). | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` |
 
@@ -186,7 +186,7 @@ None. Every requirement above is P0.
 
 - **SC-001**: The `tx_06_`, `tx_15_` and `tx_28_` tests each pass, so every row has a named test.
 - **SC-002**: The crate's format check, lint and tests pass, every full `cargo test` through the suite lock.
-- **SC-003**: The manual testing playbook validator passes with 88 scenarios (Q130) and no violation.
+- **SC-003**: The manual testing playbook validator passes with 58 scenarios and no violation.
 - **SC-004**: `THIRD_PARTY_NOTICES.md` names the lifted source path and the lifted file keeps its notice.
 - **SC-005**: One Fable 5.2 medium review records a pass and no open failure.
 - **SC-006**: Strict validation passes and no acceptance row reads `Unmet`.

@@ -242,7 +242,7 @@ fn keys_typing_lines() {
     assert_labels_drawn(&state, &one, &two);
 }
 
-/// A send in flight drops the send key, so Enter cannot queue a second line behind the first.
+/// A send in flight trades the send key for the queue key, which holds one line behind the send.
 #[test]
 fn keys_sending_lines() {
     let mut state = chat_state(80, 24);
@@ -255,7 +255,10 @@ fn keys_sending_lines() {
     });
     let one = footer_keys::key_line(&state, FooterLine::One, 80);
     let two = footer_keys::key_line(&state, FooterLine::Two, 80);
-    assert_eq!(one, "Ctrl+J new line · Esc leave · ? every key");
+    assert_eq!(
+        one,
+        "Enter queue · Ctrl+J new line · Esc leave · ? every key"
+    );
     assert_eq!(two, "Ctrl+D exit");
     assert_labels_drawn(&state, &one, &two);
 }

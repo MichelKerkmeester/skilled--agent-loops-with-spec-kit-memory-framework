@@ -17,6 +17,8 @@ pub mod components;
 pub mod data;
 /// The terminal events and the clock.
 pub mod event;
+/// The draft opened in the operator's editor, an adapted port of a Codex file under Apache-2.0.
+pub mod external_editor;
 /// The key table.
 pub mod keys;
 /// Where things go on the screen.
@@ -305,6 +307,9 @@ pub fn local_offset(at: EpochMs) -> i64 {
 /// The guard restores the terminal however the loop leaves, so it outlives the terminal and
 /// is dropped last.
 pub fn run(args: Args) -> i32 {
+    // A screen that crashed with its editor open left its draft file behind, so a start removes
+    // every draft whose screen is gone.
+    external_editor::sweep_stale_drafts(&std::env::temp_dir());
     let guard = match terminal::Guard::install_with(Arc::new(terminal::CrosstermModes), args.mouse)
     {
         Ok(guard) => guard,

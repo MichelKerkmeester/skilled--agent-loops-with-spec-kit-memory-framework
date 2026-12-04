@@ -137,6 +137,33 @@ fn poll_wait(elapsed: Duration, interval: Duration) -> Duration {
     interval.saturating_sub(elapsed)
 }
 
+/// Set while another program reads the terminal, so the loop stops reading keys from it.
+static INPUT_PAUSED: AtomicBool = AtomicBool::new(false);
+
+/// Set by the loop once it has seen the pause and started no new read.
+static INPUT_IDLE: AtomicBool = AtomicBool::new(false);
+
+/// Stops the loop reading the terminal, waiting at most `limit` for a read in progress to end,
+/// so a program run on the terminal next, such as an editor, gets every key typed into it.
+/// Returns whether the loop is idle.
+pub fn pause_input(limit: Duration) -> bool {
+    INPUT_IDLE.store(false, Ordering::SeqCst);
+    INPUT_PAUSED.store(true, Ordering::SeqCst);
+    let started = Instant::now();
+    while !INPUT_IDLE.load(Ordering::SeqCst) {
+        if started.elapsed() >= limit {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    true
+}
+
+/// Lets the loop read the terminal again after `pause_input`.
+pub fn resume_input() {
+    INPUT_PAUSED.store(false, Ordering::SeqCst);
+}
+
 /// Runs the loop until the input closes, a signal arrives or the receiver is gone. The poll and the
 /// read come in as arguments, so a test can watch how long each wait is.
 fn pump(
@@ -152,6 +179,12 @@ fn pump(
     let mut last_tick = Instant::now();
     let mut woke = false;
     loop {
+        // While another program reads the terminal the loop reads nothing and sends no tick.
+        if INPUT_PAUSED.load(Ordering::SeqCst) {
+            INPUT_IDLE.store(true, Ordering::SeqCst);
+            std::thread::sleep(Duration::from_millis(10));
+            continue;
+        }
         let interval = tick_interval(working.load(Ordering::Relaxed));
         if let Some(message) = signal_message() {
             let _ = tx.send(message);

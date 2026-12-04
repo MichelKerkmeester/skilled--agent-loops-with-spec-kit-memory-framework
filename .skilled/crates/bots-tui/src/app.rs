@@ -85,6 +85,7 @@ impl<'t, B: Backend> App<'t, B> {
             // fire is a time the operator has to act on.
             local_offset: crate::local_offset,
             mouse: opts.mouse,
+            editor: crate::external_editor::resolve_editor_command().ok(),
             select: opts.select,
             colour_off: opts.mono,
             launch_theme: opts.theme,
@@ -197,6 +198,25 @@ impl<'t, B: Backend> App<'t, B> {
         self.title = Some(open);
     }
 
+    /// Hands the terminal to the editor on a file holding the draft, then puts the file back as the
+    /// draft and paints every cell again.
+    ///
+    /// The input loop stops reading first, so every key typed into the editor reaches it, and the
+    /// modes go off around the editor as they do around a stop, so it inherits none of the
+    /// screen's and the screen gets its mouse capture, bracketed paste and keyboard flags back.
+    fn open_editor(&mut self, command: &[String], draft: &str) {
+        let _idle = crate::event::pause_input(Duration::from_millis(1500));
+        let outcome =
+            crate::terminal::run_outside(|| crate::external_editor::run_editor(draft, command));
+        crate::event::resume_input();
+        self.repaint();
+        // Leaving the modes popped the title the screen pushed, so write it again.
+        if let Some(open) = self.title {
+            self.write_title(open);
+        }
+        crate::state::on_editor_done(&mut self.state, outcome.map_err(|error| error.to_string()));
+    }
+
     /// Paints every cell of the next frame again without asking the terminal anything.
     ///
     /// The clear asks for no cursor position and leaves both buffers blank, so a terminal that
@@ -249,6 +269,18 @@ impl<'t, B: Backend> App<'t, B> {
                             text: "Ctrl+Z: no shell to suspend to".to_string(),
                         });
                     }
+                }
+                Effect::OpenEditor { command, draft } => self.open_editor(&command, &draft),
+                // The listing runs `git` or walks the folder, so it runs off the loop thread and
+                // its answer comes back as a message.
+                Effect::ListFiles { id } => {
+                    let tx = self.tx.clone();
+                    std::thread::spawn(move || {
+                        let files = std::env::current_dir()
+                            .map(|dir| crate::data::list_files(&dir))
+                            .unwrap_or_default();
+                        let _ = tx.send(Msg::FilesListed { id, files });
+                    });
                 }
                 Effect::Fetch { .. }
                 | Effect::FetchRefresh { .. }
@@ -602,14 +634,18 @@ fn run_with_detect<B: Backend>(
 ) -> Exit {
     let mut app = App::new(terminal, program, opts);
     let code = drive(&mut app, events, bell, detect);
-    // A signal, a lost thread or a dead terminal is not the operator's own quit, so only a clean
-    // exit prints.
-    let print = if code == 0 {
-        crate::state::print_text(&app.state)
+    let print = exit_print(code, &app.state);
+    Exit { code, print }
+}
+
+/// The conversation an exit writes to the shell. A signal, a lost thread or a dead terminal is not
+/// the operator's own quit, so only a clean exit prints.
+fn exit_print(code: i32, state: &crate::state::State) -> Option<String> {
+    if code == 0 {
+        crate::state::print_text(state)
     } else {
         None
-    };
-    Exit { code, print }
+    }
 }
 
 /// Runs the loop of an app until it quits and returns its exit code.
@@ -1084,6 +1120,28 @@ mod tests {
             found.is_some(),
             "a --bell start keeps what the detection found"
         );
+    }
+
+    /// An armed print is written on a clean exit only: an exit by a signal or a lost thread
+    /// prints nothing.
+    #[test]
+    fn tx_25_only_a_clean_exit_prints_the_conversation() {
+        let mut state = crate::state::State {
+            print_on_exit: true,
+            ..crate::state::State::default()
+        };
+        state.chat.rows.messages = vec![crate::model::Message {
+            role: crate::model::Role::Bot,
+            text: "done".to_string(),
+            ..Default::default()
+        }];
+        assert_eq!(exit_print(0, &state).as_deref(), Some("done\n"));
+        assert_eq!(
+            exit_print(128 + 15, &state),
+            None,
+            "a signal prints nothing"
+        );
+        assert_eq!(exit_print(1, &state), None, "a lost thread prints nothing");
     }
 
     /// The loop asks for the terminal variables only on a `--bell` start.

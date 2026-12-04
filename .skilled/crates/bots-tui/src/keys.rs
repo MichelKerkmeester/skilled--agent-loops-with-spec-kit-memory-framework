@@ -1161,6 +1161,15 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[When::Typing, When::Sending, When::NotQueued],
+        action: Action::QueueText,
+        label: "Enter queue",
+        description: "Hold the draft and send it when the reply to the last line is in",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('j')),
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
@@ -1252,6 +1261,16 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Char('@')),
+        when: &[When::Typing, When::WordStart],
+        action: Action::OpenFileList,
+        label: "@ file",
+        description:
+            "At a word start, open a list of the folder's files and insert the chosen path",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Printable,
         when: &[When::Typing],
         action: Action::TypeChar(' '),
@@ -1302,6 +1321,15 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::ChatStash,
         label: "Ctrl+S stash",
         description: "Set the draft aside, and press again to bring it back",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('g')),
+        when: &[When::Typing],
+        action: Action::OpenEditor,
+        label: "Ctrl+G editor",
+        description: "Edit the draft in VISUAL or EDITOR and bring it back when the editor exits",
         line: FooterLine::Help,
     },
     Row {
@@ -1712,6 +1740,12 @@ pub enum When {
     EmptyDraft,
     /// The chat composer is not held by a refusal no typed line can fix.
     NotHeld,
+    /// A chat send is out.
+    Sending,
+    /// No chat line is queued behind the send that is out.
+    NotQueued,
+    /// The chat draft's caret stands at a word start: the draft's start or after whitespace.
+    WordStart,
 }
 
 /// The footer line a label lands on.
@@ -1890,6 +1924,12 @@ pub enum Action {
     PutBack,
     /// Send the typed line.
     SendText,
+    /// Hold the typed line until the send that is out returns, then send it.
+    QueueText,
+    /// Open the chat draft in the operator's editor.
+    OpenEditor,
+    /// Type `@` and open the file list that narrows as the operator types.
+    OpenFileList,
     /// Open the chat pane's bot picker.
     ChatPick,
     /// Choose the selected bot and read its conversation.
@@ -1935,6 +1975,10 @@ pub struct Cond {
     pub empty_draft: bool,
     /// The chat composer is held by a refusal no typed line can fix.
     pub held: bool,
+    /// A chat line is queued behind the send that is out.
+    pub queued: bool,
+    /// The chat draft's caret stands at a word start.
+    pub word_start: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -2123,6 +2167,9 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::DrillPending => cond.drill_pending,
         When::EmptyDraft => cond.empty_draft,
         When::NotHeld => !cond.held,
+        When::Sending => cond.sending,
+        When::NotQueued => !cond.queued,
+        When::WordStart => cond.word_start,
     }
 }
 
@@ -3018,7 +3065,7 @@ mod tests {
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
     fn chat_rows_keep_their_count() {
-        assert_eq!(CHAT_ROWS.len(), 51);
+        assert_eq!(CHAT_ROWS.len(), 54);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -3031,7 +3078,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            41
+            44
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

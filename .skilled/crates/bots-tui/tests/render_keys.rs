@@ -261,6 +261,15 @@ fn every_bound_label_is_drawn() {
                 } else {
                     ChatMode::Typing
                 };
+                // The queue key binds only while a send is out.
+                if row.when.contains(&When::Sending) {
+                    state.chat_view.sending = Some(ChatSending {
+                        bot: BotId("hello".to_string()),
+                        text: "hi".to_string(),
+                        removed: 0,
+                        started_at: state.now,
+                    });
+                }
                 (80, 24)
             }
             Context::Help => {
@@ -487,7 +496,7 @@ fn chat_footer_draws_the_four_lines() {
         (
             ChatMode::Typing,
             Some("hi"),
-            " Ctrl+J new line · Esc leave · ? every key",
+            " Enter queue · Ctrl+J new line · Esc leave · ? every key",
             " Ctrl+D exit",
         ),
         (
@@ -4835,6 +4844,26 @@ fn tx_25_print_is_a_chat_menu_command_that_arms_plain_text() {
     assert_eq!(
         String::from_utf8_lossy(&err),
         "bots-ui: print: the conversation holds no message\n"
+    );
+}
+
+/// `print` keeps a tab, so a code block indented by tabs reads in the shell as it was sent, while
+/// every other control character still prints as `?`.
+#[test]
+fn tx_25_print_keeps_a_tab_and_masks_other_controls() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    run_print(&mut state);
+    state.chat.rows.messages = vec![print_message(
+        bots_tui::model::Role::Bot,
+        "func main() {\n\tfmt.Println(\"hi\")\n}\x1b\u{9b}",
+    )];
+    assert_eq!(
+        bots_tui::state::print_text(&state).as_deref(),
+        Some("func main() {\n\tfmt.Println(\"hi\")\n}??\n")
     );
 }
 

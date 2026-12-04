@@ -2863,3 +2863,944 @@ fn tx_22_the_earlier_marker_names_the_operator_line_above_the_window() {
         .expect("a marker");
     assert!(top.trim_end().ends_with("PgUp"), "no operator line: {top}");
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Send Outcome Fixes
+// ───────────────────────────────────────────────────────────────────
+
+/// A chat on `hello` with the fixture transcript, the composer focused and `hi` sent, so the send
+/// is out and the reply is the next message.
+fn hello_sent() -> State {
+    let mut state = support::base(80, 24);
+    land_chat(&mut state, "chat-transcript.json");
+    update(&mut state, Msg::Key(Key::Enter));
+    for c in "hi".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(effects.len(), 1, "the send goes out: {effects:?}");
+    state
+}
+
+/// The reply to the `hi` send of `hello_sent`, with the exit code and the line it left.
+fn reply(state: &mut State, code: i32, warning: Option<&str>) -> Vec<Effect> {
+    update(
+        state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            text: "hi".to_string(),
+            outcome: Ok(bots_tui::state::ChatOk {
+                code,
+                warning: warning.map(str::to_string),
+            }),
+        },
+    )
+}
+
+/// A send whose run failed after the message was appended puts the line back in the draft, so the
+/// notice's `Enter send again` sends it, and a send that went through with a stray stderr line
+/// never offers a resend that would send nothing.
+#[test]
+fn tx_00_a_failed_send_offers_enter_send_again_only_with_its_text_back() {
+    let mut state = hello_sent();
+    reply(
+        &mut state,
+        1,
+        Some("bots: chat --message exited 1: run failed"),
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("Enter send again"), "{drawn}");
+    assert_eq!(
+        state.chat_view.draft, "hi",
+        "the failed line is back to send again"
+    );
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: support::hello(),
+            text: "hi".to_string(),
+        }],
+        "Enter sends the failed line again"
+    );
+
+    let mut state = hello_sent();
+    reply(&mut state, 0, Some("bots: a note the send left"));
+    assert_eq!(
+        state.chat_view.draft, "",
+        "a send that went through keeps no draft"
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(!drawn.contains("send again"), "{drawn}");
+}
+
+/// A reply with no text draws a muted `(empty reply)` after its mark, never a bare mark.
+#[test]
+fn tx_00_an_empty_reply_draws_a_muted_empty_reply_line() {
+    let mut transcript = fresh_transcript();
+    transcript.messages[1].text = String::new();
+    let state = chat_state_at(80, 24, transcript);
+    let look = Look::new(&SHEET, Tier::C256, true, false);
+    let lines = body_lines(&state, &look);
+    let empty = lines
+        .iter()
+        .find(|line| words(line).contains("(empty reply)"))
+        .unwrap_or_else(|| {
+            panic!(
+                "no empty reply line:\n{}",
+                lines.iter().map(words).collect::<Vec<_>>().join("\n")
+            )
+        });
+    let span = empty
+        .spans
+        .iter()
+        .find(|span| span.content.contains("(empty reply)"))
+        .expect("the words are one span");
+    assert_eq!(span.style, look.role(|roles| roles.row_meta), "muted ink");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Queued Line
+// ───────────────────────────────────────────────────────────────────
+
+/// Types each character of `text` into the focused composer.
+fn type_text(state: &mut State, text: &str) {
+    for c in text.chars() {
+        update(state, Msg::Key(Key::Char(c)));
+    }
+}
+
+/// The text of the queued line, absent when none is held.
+fn queued_text(state: &State) -> Option<String> {
+    state
+        .chat_view
+        .queued
+        .as_ref()
+        .map(|queued| queued.text.clone())
+}
+
+/// `Enter` during a send holds the draft as one queued line, drawn in the muted ink on the row
+/// directly above the composer, and sends nothing until the first send returns. Then the queued
+/// line goes out as typed to the same bot.
+#[test]
+fn tx_06_enter_during_a_send_queues_the_draft_and_sends_it_when_the_send_returns() {
+    let mut state = hello_sent();
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("Enter queue"),
+        "the footer offers the queue:\n{drawn}"
+    );
+    type_text(&mut state, "next one");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        Vec::new(),
+        "nothing is sent while the first send is out"
+    );
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(queued_text(&state).as_deref(), Some("next one"));
+
+    let frame = draw_frame(&state, 80, 24);
+    let rule = top_rule_row(&frame);
+    assert!(
+        frame[rule - 1].contains("next one"),
+        "the queued line stands directly above the composer:\n{}",
+        frame.join("\n")
+    );
+    assert!(
+        !frame.join("\n").contains("Enter queue"),
+        "one line at a time"
+    );
+    let look = Look::new(&SHEET, Tier::C256, true, false);
+    let last = body_lines(&state, &look)
+        .pop()
+        .expect("the pane draws rows");
+    assert!(words(&last).contains("next one"), "{}", words(&last));
+    for span in &last.spans {
+        assert_eq!(
+            last.style.patch(span.style),
+            look.role(|roles| roles.row_meta),
+            "muted ink"
+        );
+    }
+
+    let effects = reply(&mut state, 0, None);
+    assert!(
+        effects.contains(&Effect::ChatSend {
+            bot: support::hello(),
+            text: "next one".to_string(),
+        }),
+        "the queued line goes out when the send returns: {effects:?}"
+    );
+    assert_eq!(queued_text(&state), None);
+    assert_eq!(
+        state
+            .chat_view
+            .sending
+            .as_ref()
+            .map(|sending| sending.text.as_str()),
+        Some("next one")
+    );
+}
+
+/// An empty draft queues nothing, and with a line queued a second `Enter` keeps its draft.
+#[test]
+fn tx_06_an_empty_draft_or_a_second_enter_queues_nothing() {
+    let mut state = hello_sent();
+    assert_eq!(update(&mut state, Msg::Key(Key::Enter)), Vec::new());
+    assert_eq!(queued_text(&state), None, "an empty draft queues nothing");
+    type_text(&mut state, "   ");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(queued_text(&state), None, "a blank draft queues nothing");
+    update(&mut state, Msg::Key(Key::Ctrl('u')));
+
+    type_text(&mut state, "first");
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "second");
+    assert_eq!(update(&mut state, Msg::Key(Key::Enter)), Vec::new());
+    assert_eq!(queued_text(&state).as_deref(), Some("first"));
+    assert_eq!(state.chat_view.draft, "second", "the second draft stays");
+}
+
+/// `Up` keeps its meaning and recalls a sent line into the draft, and the queued line goes out as
+/// it was typed whatever the draft does meanwhile.
+#[test]
+fn tx_06_up_recalls_history_and_the_queued_line_stays_as_typed() {
+    let mut state = hello_sent();
+    type_text(&mut state, "as typed");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Up));
+    assert!(!state.chat_view.draft.is_empty(), "Up recalls a sent line");
+    type_text(&mut state, " edited");
+    update(&mut state, Msg::Key(Key::Ctrl('w')));
+    assert_eq!(queued_text(&state).as_deref(), Some("as typed"));
+    let effects = reply(&mut state, 0, None);
+    assert!(
+        effects.contains(&Effect::ChatSend {
+            bot: support::hello(),
+            text: "as typed".to_string(),
+        }),
+        "{effects:?}"
+    );
+}
+
+/// A first send that fails sends no queued line after it: both lines go back to the draft, the
+/// failed one first, so nothing typed is lost and nothing goes out of order.
+#[test]
+fn tx_06_a_failed_send_returns_the_queued_line_to_the_draft_after_the_failed_one() {
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    let effects = update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            text: "hi".to_string(),
+            outcome: Err(ChatError {
+                kind: FailKind::Exit(2),
+                line: "bots: chat --message exited 2: nothing appended".to_string(),
+            }),
+        },
+    );
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. } | Effect::ChatSendTo { .. })),
+        "{effects:?}"
+    );
+    assert_eq!(queued_text(&state), None);
+    assert_eq!(state.chat_view.draft, "hi later");
+
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    let effects = reply(
+        &mut state,
+        1,
+        Some("bots: chat --message exited 1: run failed"),
+    );
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. } | Effect::ChatSendTo { .. })),
+        "a failed run sends no queued line: {effects:?}"
+    );
+    assert_eq!(state.chat_view.draft, "hi later");
+}
+
+/// A click on the queued line focuses the composer and leaves the line as typed, and with the
+/// queued line drawn under it the notice row's key label still takes its own click.
+#[test]
+fn tx_06_a_click_on_the_queued_line_focuses_the_composer_and_the_notice_keeps_its_click() {
+    let mut state = hello_sent();
+    state.mouse = true;
+    type_text(&mut state, "waiting");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    let frame = draw_frame(&state, 80, 24);
+    let row = frame
+        .iter()
+        .position(|line| line.contains("waiting"))
+        .expect("the queued line is drawn");
+    update(
+        &mut state,
+        Msg::Click {
+            column: 6,
+            row: row as u16,
+        },
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Typing, "the click focuses");
+    assert_eq!(queued_text(&state).as_deref(), Some("waiting"));
+    update(&mut state, Msg::Release);
+
+    update(&mut state, Msg::Key(Key::Esc));
+    state.last_error = Some(StatusLine {
+        source: Source::ChatSend,
+        text: "bots: chat --message exited 2: refused".to_string(),
+    });
+    let frame = draw_frame(&state, 80, 24);
+    let notice = frame
+        .iter()
+        .position(|line| line.contains("Enter type") && line.contains("refused"))
+        .unwrap_or_else(|| panic!("no notice:\n{}", frame.join("\n")));
+    assert!(
+        frame[notice + 1].contains("waiting"),
+        "the queued line stands under the notice"
+    );
+    let column = frame[notice].find("Enter type").expect("the label") as u16;
+    let column = frame[notice][..usize::from(column)].chars().count() as u16;
+    update(
+        &mut state,
+        Msg::Click {
+            column: column + 1,
+            row: notice as u16,
+        },
+    );
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Typing,
+        "the label's click runs Enter"
+    );
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: History And Search Review Fixes
+// ───────────────────────────────────────────────────────────────────
+
+/// The column of the first cell of `text` on a drawn row, counted in characters.
+fn column_of(row: &str, text: &str) -> u16 {
+    let at = row
+        .find(text)
+        .unwrap_or_else(|| panic!("{text:?} not on {row:?}"));
+    row[..at].chars().count() as u16
+}
+
+/// A tab click with the transcript search or the viewer open closes it, so the new tab's keys
+/// work and nothing of the Chat line is left open where nothing draws it.
+#[test]
+fn tx_16_a_tab_click_closes_the_search_and_the_viewer() {
+    for open in ["search", "viewer", "history"] {
+        let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+        state.mouse = true;
+        match open {
+            "search" => {
+                update(&mut state, Msg::Key(Key::Ctrl('f')));
+                type_text(&mut state, "reply");
+                update(&mut state, Msg::Key(Key::Enter));
+            }
+            "viewer" => {
+                update(&mut state, Msg::Key(Key::Ctrl('o')));
+            }
+            _ => {
+                update(&mut state, Msg::Key(Key::Enter));
+                type_text(&mut state, "hi");
+                update(&mut state, Msg::Key(Key::Enter));
+                update(&mut state, Msg::Key(Key::Ctrl('r')));
+                assert!(state.history_search.is_some());
+            }
+        }
+        let frame = draw_frame(&state, 80, 24);
+        let column = column_of(&frame[0], "Activity");
+        update(&mut state, Msg::Click { column, row: 0 });
+        update(&mut state, Msg::Release);
+        if open == "history" {
+            // The focused composer refuses a tab click, so the history search stays where it is
+            // drawn and keeps its keys.
+            assert_eq!(state.active_tab, Tab::Chat);
+            assert!(state.history_search.is_some());
+            continue;
+        }
+        assert_eq!(
+            state.active_tab,
+            Tab::Activity,
+            "{open}: the click moves the tab"
+        );
+        assert!(
+            state.transcript_search.is_none(),
+            "{open}: search left open"
+        );
+        assert!(state.viewer.is_none(), "{open}: viewer left open");
+        update(&mut state, Msg::Key(Key::Alt('2')));
+        assert_eq!(
+            state.active_tab,
+            Tab::Inbox,
+            "{open}: the new tab's keys work"
+        );
+    }
+}
+
+/// A drag over a viewer line copies that line at every width, the bots sidebar's included, and the
+/// copy reads the viewer's own cells rather than the transcript rows hidden under it.
+#[test]
+fn tx_18_a_drag_in_the_viewer_copies_its_line_beside_the_sidebar_too() {
+    for (cols, rows) in [(80u16, 24u16), (140, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        state.mouse = true;
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        let frame = draw_frame(&state, cols, rows);
+        let row = frame
+            .iter()
+            .position(|line| line.contains("reply number 38"))
+            .unwrap_or_else(|| panic!("{cols}x{rows}:\n{}", frame.join("\n")));
+        let column = column_of(&frame[row], "reply number 38");
+        let row = row as u16;
+        update(&mut state, Msg::Click { column, row });
+        update(
+            &mut state,
+            Msg::Drag {
+                column: column + 14,
+                row,
+            },
+        );
+        let effects = update(&mut state, Msg::Release);
+        assert!(
+            effects.iter().any(
+                |effect| matches!(effect, Effect::Copy { text } if text.contains("reply number 38"))
+            ),
+            "{cols}x{rows}: the drag copied nothing: {effects:?}"
+        );
+    }
+}
+
+/// A click anywhere on the viewer leaves the hidden Chat pane alone, so `Esc` finds the window
+/// where it was, and a selection made in the viewer ends with it.
+#[test]
+fn tx_18_clicks_in_the_viewer_leave_the_chat_window_and_esc_clears_its_selection() {
+    for (cols, rows) in [(80u16, 24u16), (140, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        state.mouse = true;
+        for _ in 0..5 {
+            update(&mut state, Msg::Key(Key::Up));
+        }
+        let scroll = state.chat_view.scroll_from_bottom;
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        for row in 2..rows - 3 {
+            for column in [2, cols / 2] {
+                update(&mut state, Msg::Click { column, row });
+                update(&mut state, Msg::Release);
+            }
+        }
+        assert!(
+            state.viewer.is_some(),
+            "{cols}x{rows}: a click closed the viewer"
+        );
+        assert_eq!(state.active_tab, Tab::Chat);
+        update(&mut state, Msg::Click { column: 3, row: 4 });
+        update(&mut state, Msg::Drag { column: 12, row: 4 });
+        assert!(state.selection.is_some(), "{cols}x{rows}: the drag selects");
+        update(&mut state, Msg::Key(Key::Esc));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, scroll,
+            "{cols}x{rows}: the Chat window moved under the viewer"
+        );
+        assert_eq!(
+            state.selection, None,
+            "{cols}x{rows}: the selection outlived the viewer"
+        );
+    }
+}
+
+/// With the composer focused, the transcript search still takes a paste into its text and runs
+/// the scroll keys on the transcript, leaving the draft and its caret alone; after `Enter`,
+/// `Ctrl+F` takes typing again.
+#[test]
+fn tx_16_from_the_focused_input_the_search_takes_the_paste_and_the_scroll_keys() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "h");
+    state.chat_view.history = vec!["old line".to_string()];
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    update(&mut state, Msg::Paste("number 3\nmore".to_string()));
+    let search = state
+        .transcript_search
+        .as_ref()
+        .expect("the search is open");
+    assert_eq!(
+        search.query, "number 3",
+        "the paste's first line is the search text"
+    );
+    assert_eq!(state.chat_view.draft, "h");
+
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        state.chat_view.draft, "h",
+        "Up recalled history under the search"
+    );
+    let after_up = state.chat_view.scroll_from_bottom;
+    assert!(after_up > 0, "Up scrolls the transcript");
+    update(&mut state, Msg::Key(Key::PageUp));
+    assert!(
+        state.chat_view.scroll_from_bottom > after_up,
+        "PgUp pages up"
+    );
+    update(&mut state, Msg::Key(Key::Home));
+    assert_eq!(state.chat_view.caret, 1, "Home leaves the caret");
+    assert_eq!(
+        state.chat_view.scroll_from_bottom,
+        bots_tui::state::chat_max_scroll(&state),
+        "Home jumps to the first message"
+    );
+    update(&mut state, Msg::Key(Key::End));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "End jumps to the newest"
+    );
+
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(!state.transcript_search.as_ref().expect("open").typing);
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    type_text(&mut state, "9");
+    assert_eq!(
+        state.transcript_search.as_ref().expect("open").query,
+        "number 39",
+        "Ctrl+F takes typing again"
+    );
+}
+
+/// Forty replies with `deploy` in the eleventh and the thirty-first, and `streamed` more replies
+/// after them that also hold it.
+fn deploy_transcript(streamed: usize) -> Transcript {
+    let mut transcript = numbered_transcript(40);
+    transcript.messages[10].text = "deploy eleven".to_string();
+    transcript.messages[30].text = "deploy thirty-one".to_string();
+    for at in 41..41 + streamed {
+        let mut one = message(Role::Bot, &format!("deploy streamed {at}"), "bot");
+        one.id = format!("m-{at}");
+        transcript.messages.push(one);
+    }
+    transcript
+}
+
+/// Replies that land while the search stands on a match keep its place: the label counts from
+/// the newest with the new matches in, and `n` and `N` step from the match on screen.
+#[test]
+fn tx_16_matches_keep_their_place_while_replies_land() {
+    let mut state = chat_at_rest(80, 24, deploy_transcript(0));
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    type_text(&mut state, "deploy");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Char('n')));
+    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    assert!(line.contains("2 of 2"), "{line}");
+
+    land(
+        &mut state,
+        Surface::Chat,
+        Payload::Chat(deploy_transcript(6)),
+    );
+    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    assert!(
+        line.contains("8 of 8"),
+        "the oldest match is 8 of 8 now: {line}"
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("deploy eleven"), "{drawn}");
+
+    update(&mut state, Msg::Key(Key::Char('N')));
+    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    assert!(
+        line.contains("7 of 8"),
+        "N steps newer from the match on screen: {line}"
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("deploy thirty-one"), "{drawn}");
+}
+
+/// Whether the effects quit the screen.
+fn quits(effects: &[Effect]) -> bool {
+    effects
+        .iter()
+        .any(|effect| matches!(effect, Effect::Quit { .. }))
+}
+
+/// A paste types its first line into the open history search, never into the draft.
+#[test]
+fn tx_05_a_paste_types_into_the_history_search() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    state.chat_view.history = vec!["alpha line".to_string(), "beta line".to_string()];
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    update(&mut state, Msg::Paste("alp\nignored".to_string()));
+    let search = state
+        .history_search
+        .as_ref()
+        .expect("the history search is open");
+    assert_eq!(search.query, "alp");
+    assert_eq!(
+        state.chat_view.draft, "alpha line",
+        "the match is previewed"
+    );
+}
+
+/// With the history search or the viewer open, two `Ctrl+D` presses still quit the screen.
+#[test]
+fn tx_05_the_exit_keys_pass_through_the_history_search_and_the_viewer() {
+    for open in ["history", "viewer"] {
+        let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+        if open == "history" {
+            update(&mut state, Msg::Key(Key::Enter));
+            state.chat_view.history = vec!["alpha line".to_string()];
+            update(&mut state, Msg::Key(Key::Ctrl('r')));
+        } else {
+            update(&mut state, Msg::Key(Key::Ctrl('o')));
+        }
+        let first = update(&mut state, Msg::Key(Key::Ctrl('d')));
+        let second = update(&mut state, Msg::Key(Key::Ctrl('d')));
+        assert!(
+            quits(&first) || quits(&second),
+            "{open}: Ctrl+D twice did not quit: {first:?} {second:?}"
+        );
+    }
+}
+
+/// The mouse wheel scrolls the open viewer and leaves the Chat window under it where it was.
+#[test]
+fn tx_18_the_wheel_scrolls_the_viewer() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Ctrl('o')));
+    let max = bots_tui::state::viewer_max(&state);
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.viewer, Some(max - 1), "the wheel scrolls the viewer");
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "the Chat window stays"
+    );
+}
+
+/// The transcript search marks its matches on the Chat pane only: never over the viewer and
+/// never on another tab.
+#[test]
+fn tx_16_search_marks_draw_only_on_the_chat_pane() {
+    let buffer = |state: &State| {
+        let mut terminal =
+            Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| screens::draw(frame, state, &Options::default()))
+            .expect("the frame draws");
+        terminal.backend().buffer().clone()
+    };
+    // Whether the search changes any body cell's look against the same frame without it.
+    let marked = |state: &State| {
+        let mut plain = state.clone();
+        plain.transcript_search = None;
+        let (with, without) = (buffer(state), buffer(&plain));
+        (2..21u16).any(|y| (0..80u16).any(|x| with[(x, y)].style() != without[(x, y)].style()))
+    };
+    let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+    state.transcript_search = Some(bots_tui::state::TranscriptSearch {
+        query: "reply".to_string(),
+        ..Default::default()
+    });
+    assert!(marked(&state), "the pane marks its matches");
+    state.viewer = Some(0);
+    assert!(!marked(&state), "a mark landed on the viewer");
+    state.viewer = None;
+    state.active_tab = Tab::Activity;
+    assert!(!marked(&state), "a mark landed on another tab");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: External Editor
+// ───────────────────────────────────────────────────────────────────
+
+/// With neither `VISUAL` nor `EDITOR` set, `Ctrl+G` leaves the draft as it is and the status row
+/// says so; with one set it hands the draft, chips expanded, to that editor.
+#[test]
+fn tx_15_ctrl_g_with_no_editor_says_so_and_with_one_opens_the_draft() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "keep me");
+    state.editor = None;
+    assert_eq!(update(&mut state, Msg::Key(Key::Ctrl('g'))), Vec::new());
+    assert_eq!(state.chat_view.draft, "keep me");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("set VISUAL or EDITOR"), "{drawn}");
+
+    state.editor = Some(vec!["vi".to_string(), "-n".to_string()]);
+    let effects = update(&mut state, Msg::Key(Key::Ctrl('g')));
+    assert_eq!(
+        effects,
+        vec![Effect::OpenEditor {
+            command: vec!["vi".to_string(), "-n".to_string()],
+            draft: "keep me".to_string(),
+        }]
+    );
+}
+
+/// The file comes back as the whole draft without the editor's last line feed, an emptied file
+/// empties the draft, and an editor that failed leaves the draft and says why.
+#[test]
+fn tx_15_the_editor_result_replaces_the_draft_or_names_why_not() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "before");
+    bots_tui::state::on_editor_done(&mut state, Ok("after\nsecond line\n".to_string()));
+    assert_eq!(state.chat_view.draft, "after\nsecond line");
+    assert_eq!(state.chat_view.caret, "after\nsecond line".chars().count());
+
+    bots_tui::state::on_editor_done(&mut state, Err("editor exited with status 1".to_string()));
+    assert_eq!(
+        state.chat_view.draft, "after\nsecond line",
+        "a failure keeps the draft"
+    );
+    let line = state.last_error.as_ref().expect("the status row says why");
+    assert!(line.text.contains("exited with status 1"), "{}", line.text);
+
+    bots_tui::state::on_editor_done(&mut state, Ok(String::new()));
+    assert_eq!(
+        state.chat_view.draft, "",
+        "an emptied file empties the draft"
+    );
+    assert_eq!(
+        state.last_error, None,
+        "a good return clears the editor's failure"
+    );
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: At-Sign File List
+// ───────────────────────────────────────────────────────────────────
+
+/// A focused composer on `hello` with `text` typed.
+fn typing_text(text: &str) -> State {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, text);
+    state
+}
+
+/// Lands a listing on the open file list.
+fn land_files(state: &mut State, files: &[&str]) {
+    let id = state.file_list.as_ref().expect("the list is open").id;
+    update(
+        state,
+        Msg::FilesListed {
+            id,
+            files: files.iter().map(|path| path.to_string()).collect(),
+        },
+    );
+}
+
+/// `@` at a word start opens the list and asks once for the files; typing narrows it, the arrows
+/// move the highlight and `Enter` puts the highlighted relative path in place of the `@` and its
+/// text, sending nothing. The list stands directly above the composer.
+#[test]
+fn tx_28_at_opens_a_file_list_that_narrows_and_inserts_the_path() {
+    let mut state = typing_text("see ");
+    let effects = update(&mut state, Msg::Key(Key::Char('@')));
+    assert!(
+        matches!(effects.as_slice(), [Effect::ListFiles { .. }]),
+        "{effects:?}"
+    );
+    assert_eq!(state.chat_view.draft, "see @");
+    land_files(
+        &mut state,
+        &["README.md", "src/app.rs", "src/lib.rs", "notes/a b 文字.md"],
+    );
+    let frame = draw_frame(&state, 80, 24);
+    let rule = top_rule_row(&frame);
+    assert!(
+        frame[rule - 1].contains("Enter insert"),
+        "{}",
+        frame.join("\n")
+    );
+    assert!(frame.iter().any(|row| row.contains("README.md")));
+
+    let effects = type_effects(&mut state, "src");
+    assert!(
+        effects.is_empty(),
+        "typing asks for no new listing: {effects:?}"
+    );
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(!drawn.contains("README.md"), "typing narrows:\n{drawn}");
+    update(&mut state, Msg::Key(Key::Down));
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty(), "Enter sends nothing: {effects:?}");
+    assert_eq!(state.chat_view.draft, "see src/lib.rs");
+    assert_eq!(state.chat_view.caret, "see src/lib.rs".chars().count());
+    assert!(state.file_list.is_none());
+
+    // A path with spaces and wide characters goes in whole.
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["notes/a b 文字.md"]);
+    type_text(&mut state, "文");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.draft, "notes/a b 文字.md");
+}
+
+/// Types `text` and gathers every effect the keys gave.
+fn type_effects(state: &mut State, text: &str) -> Vec<Effect> {
+    text.chars()
+        .flat_map(|c| update(state, Msg::Key(Key::Char(c))))
+        .collect()
+}
+
+/// `@` in the middle of a word is a letter; `Esc` closes the list and keeps the typed text; a
+/// space or a `Backspace` that removes the `@` closes it; and with no match the list says `no
+/// files`, `Enter` closes it with the text kept and nothing is sent.
+#[test]
+fn tx_28_the_list_opens_only_at_a_word_start_and_closes_keeping_the_text() {
+    let mut state = typing_text("mail");
+    assert!(update(&mut state, Msg::Key(Key::Char('@'))).is_empty());
+    assert!(state.file_list.is_none(), "a mid-word @ is a letter");
+    assert_eq!(state.chat_view.draft, "mail@");
+
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["a.rs"]);
+    type_text(&mut state, "zz");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("no files"), "{drawn}");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty());
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "@zz");
+
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    type_text(&mut state, "ma");
+    update(&mut state, Msg::Key(Key::Esc));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "@ma");
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Typing,
+        "Esc closes only the list"
+    );
+
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    update(&mut state, Msg::Key(Key::Char(' ')));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "@ ");
+
+    let mut state = typing_text("x ");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    update(&mut state, Msg::Key(Key::Backspace));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "x ");
+
+    // A listing that lands after its list closed is dropped.
+    let mut state = typing_text("");
+    update(&mut state, Msg::Key(Key::Char('@')));
+    let id = state.file_list.as_ref().expect("open").id;
+    update(&mut state, Msg::Key(Key::Esc));
+    update(
+        &mut state,
+        Msg::FilesListed {
+            id,
+            files: vec!["late.rs".to_string()],
+        },
+    );
+    assert!(state.file_list.is_none());
+}
+
+/// A scratch folder named for this process and the case, removed when the test ends.
+struct Scratch(std::path::PathBuf);
+
+impl Scratch {
+    fn new(name: &str) -> Scratch {
+        let dir =
+            std::env::temp_dir().join(format!("bots-tui-files-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("the scratch folder is created");
+        Scratch(dir)
+    }
+
+    fn file(&self, path: &str) {
+        let full = self.0.join(path);
+        std::fs::create_dir_all(full.parent().expect("a parent")).expect("the folder is made");
+        std::fs::write(full, "x").expect("the file is written");
+    }
+}
+
+impl Drop for Scratch {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+/// In a git repository the list is `git ls-files`' tracked and untracked files less the ignored
+/// ones and every dot path, sorted, with spaces and non-ASCII names whole. Outside one the folder
+/// is walked four levels deep, dot entries left out, and stops at 200. A repository whose `git
+/// ls-files` fails gives no files.
+#[test]
+fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
+    use bots_tui::data::list_files;
+
+    let repo = Scratch::new("repo");
+    let init = std::process::Command::new("git")
+        .args(["init", "-q"])
+        .current_dir(&repo.0)
+        .status()
+        .expect("git runs");
+    assert!(init.success());
+    for path in [
+        "b.rs",
+        "a b.txt",
+        "日本.md",
+        "src/lib.rs",
+        ".hidden/x.rs",
+        "src/.env",
+        "out/skip.log",
+    ] {
+        repo.file(path);
+    }
+    std::fs::write(repo.0.join(".gitignore"), "out/\n").expect("the ignore file is written");
+    assert_eq!(
+        list_files(&repo.0),
+        vec!["a b.txt", "b.rs", "src/lib.rs", "日本.md"]
+    );
+
+    let plain = Scratch::new("plain");
+    for path in [
+        "one.rs",
+        ".dot/x.rs",
+        "a/b/c/four.rs",
+        "a/b/c/d/five.rs",
+        "a/.e.rs",
+    ] {
+        plain.file(path);
+    }
+    assert_eq!(list_files(&plain.0), vec!["a/b/c/four.rs", "one.rs"]);
+
+    let many = Scratch::new("many");
+    for at in 0..250 {
+        many.file(&format!("f{at:03}.rs"));
+    }
+    let listed = list_files(&many.0);
+    assert_eq!(listed.len(), 200, "the walk stops at 200");
+
+    let broken = Scratch::new("broken");
+    broken.file("kept.rs");
+    std::fs::write(broken.0.join(".git"), "gitdir: /nonexistent/elsewhere\n")
+        .expect("the broken pointer is written");
+    assert_eq!(
+        list_files(&broken.0),
+        Vec::<String>::new(),
+        "a failed git gives no files"
+    );
+}

@@ -21,7 +21,11 @@ use std::path::Path;
 const NOTICE_LINE: &str = "Copyright\u{a0}2025\u{a0}OpenAI";
 
 /// The crate's files lifted from Codex, each quoting the NOTICE in its header.
-const LIFTED: &[&str] = &["src/notify_osc.rs", "src/paste_burst.rs"];
+const LIFTED: &[&str] = &[
+    "src/notify_osc.rs",
+    "src/paste_burst.rs",
+    "src/external_editor.rs",
+];
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TESTS

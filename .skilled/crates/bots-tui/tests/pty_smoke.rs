@@ -2500,3 +2500,233 @@ fn tx_25_print_writes_the_conversation_to_the_scrollback_on_exit() {
         std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
     }
 }
+
+/// The file whose presence lets the holding shim finish the chat send it holds open.
+const RELEASE_MARKER: &str = "release-the-send";
+
+/// Writes a shim that hands every call to the fake bots CLI, as `write_shim` does, and holds every
+/// chat send open until a marker file stands beside the log. Each chat send writes a start line to
+/// `starts.log` before it waits, so a test counts the sends the screen started.
+fn write_holding_shim(path: &Path, log: &Path) {
+    let fixture = serde_json::to_string(FIXTURE).expect("the fixture path quotes");
+    let marker = log.with_file_name(RELEASE_MARKER);
+    let marker =
+        serde_json::to_string(marker.to_string_lossy().as_ref()).expect("the marker path quotes");
+    let starts = log.with_file_name("starts.log");
+    let starts =
+        serde_json::to_string(starts.to_string_lossy().as_ref()).expect("the starts path quotes");
+    let log = serde_json::to_string(log.to_string_lossy().as_ref()).expect("the log path quotes");
+    let text = format!(
+        "const {{ spawnSync }} = require('node:child_process');\n\
+         const fs = require('node:fs');\n\
+         const args = process.argv.slice(2);\n\
+         if (args.includes('--message')) {{\n\
+           fs.appendFileSync({starts}, 'start\\n');\n\
+           const nap = new Int32Array(new SharedArrayBuffer(4));\n\
+           const until = Date.now() + 30000;\n\
+           while (!fs.existsSync({marker}) && Date.now() < until) Atomics.wait(nap, 0, 0, 50);\n\
+         }}\n\
+         const result = spawnSync('bash', [{fixture}, '--fixture-log', {log}, \
+         '--fixture-scenario', 'ok', ...args], {{ stdio: 'inherit' }});\n\
+         process.exit(result.status === null ? 1 : result.status);\n"
+    );
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).expect("the shim folder is created");
+    }
+    std::fs::write(path, text).expect("the shim is written");
+}
+
+/// With the fake CLI holding a send open, `Enter` on a second draft draws it as the queued line
+/// and starts no second send, and the fake CLI reads the queued line on stdin only after the
+/// first send exits.
+#[test]
+fn tx_06_a_line_queued_during_a_held_send_goes_out_after_it() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-queue-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let log = dir.join("argv.log");
+    let starts = dir.join("starts.log");
+
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &[], write_holding_shim);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+
+    // Each run of keys waits for its frame, so the paste detector reads them as typed keys.
+    press(&mut session.keys, b"first");
+    wait_screen(&session.output, "first", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter queue", Duration::from_secs(10));
+    press(&mut session.keys, b"second");
+    wait_screen(&session.output, "second", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "queued", Duration::from_secs(10));
+
+    let started = std::fs::read_to_string(&starts).unwrap_or_default();
+    assert_eq!(
+        started.lines().count(),
+        1,
+        "the queued line started no send"
+    );
+    let logged = std::fs::read_to_string(&log).unwrap_or_default();
+    assert!(
+        !logged.contains("fixture-chat-stdin second"),
+        "the queued line went out early:\n{logged}"
+    );
+
+    std::fs::write(dir.join(RELEASE_MARKER), "").expect("the marker is written");
+    let begun = Instant::now();
+    let logged = loop {
+        let logged = std::fs::read_to_string(&log).unwrap_or_default();
+        if logged.contains("fixture-chat-stdin second") {
+            break logged;
+        }
+        assert!(
+            begun.elapsed() < Duration::from_secs(20),
+            "the queued line never went out:\n{logged}"
+        );
+        std::thread::sleep(POLL);
+    };
+    let first = logged
+        .find("fixture-chat-stdin first")
+        .expect("the first line went out");
+    let second = logged
+        .find("fixture-chat-stdin second")
+        .expect("the queued line went out");
+    assert!(
+        first < second,
+        "the queued line goes out after the first:\n{logged}"
+    );
+
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// The draft files a screen's temporary folder holds.
+fn drafts_in(dir: &Path) -> Vec<String> {
+    std::fs::read_dir(dir)
+        .map(|entries| {
+            entries
+                .flatten()
+                .filter_map(|entry| entry.file_name().to_str().map(str::to_string))
+                .filter(|name| name.starts_with("bots-ui-draft-"))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// `Ctrl+G` hands the terminal to `EDITOR` on an owner-only draft file and brings the edited file
+/// back as the draft, with the file gone. An editor that exits 1 leaves the draft as it was, the
+/// status row says so and no file is left. Each return puts bracketed paste and mouse capture
+/// back on, and a start removes the draft a dead screen left.
+#[test]
+fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-editor-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    let tmp = dir.join("tmp");
+    std::fs::create_dir_all(&tmp).expect("the temp folder is created");
+    let mut child = Command::new("true").spawn().expect("true starts");
+    let dead = child.id();
+    child.wait().expect("true exits");
+    let stale = tmp.join(format!("bots-ui-draft-{dead}-0.md"));
+    std::fs::write(&stale, "left by a crash").expect("the stale draft is planted");
+
+    let mode = dir.join("mode.txt");
+    let fail = dir.join("fail");
+    let editor = dir.join("edit.sh");
+    std::fs::write(
+        &editor,
+        format!(
+            "#!/bin/sh\nls -l \"$1\" > '{}'\nif [ -f '{}' ]; then exit 1; fi\nprintf '\\nfrom editor\\n' >> \"$1\"\n",
+            mode.display(),
+            fail.display()
+        ),
+    )
+    .expect("the editor script is written");
+    let status = Command::new("chmod")
+        .arg("755")
+        .arg(&editor)
+        .status()
+        .expect("chmod runs");
+    assert!(status.success());
+
+    let editor_path = editor.to_string_lossy().into_owned();
+    let tmp_path = tmp.to_string_lossy().into_owned();
+    let envs = [
+        ("TMPDIR", tmp_path.as_str()),
+        ("EDITOR", editor_path.as_str()),
+        ("VISUAL", ""),
+    ];
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &envs, write_shim);
+    assert!(!stale.exists(), "the start left the dead screen's draft");
+
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+    press(&mut session.keys, b"hello draft");
+    wait_screen(&session.output, "hello draft", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+
+    let before = written(&session.output);
+    press(&mut session.keys, b"\x07");
+    wait_draft_rows(
+        &session.output,
+        "hello draft",
+        "from editor",
+        Duration::from_secs(15),
+    );
+    let listing = std::fs::read_to_string(&mode).expect("the editor listed its file");
+    assert!(
+        listing.starts_with("-rw-------"),
+        "the draft file is not owner-only: {listing}"
+    );
+    assert_eq!(
+        drafts_in(&tmp),
+        Vec::<String>::new(),
+        "a draft file is left"
+    );
+    let back = after(&session.output, before);
+    assert!(
+        find(&back, b"\x1b[?2004h").is_some(),
+        "bracketed paste is not back on after the editor"
+    );
+    assert!(
+        find(&back, b"\x1b[?1006h").is_some(),
+        "mouse capture is not back on after the editor"
+    );
+
+    std::fs::write(&fail, "").expect("the fail marker is written");
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut session.keys, b"\x07");
+    wait_screen(
+        &session.output,
+        "exited with status 1",
+        Duration::from_secs(15),
+    );
+    assert_eq!(
+        drafts_in(&tmp),
+        Vec::<String>::new(),
+        "a failed edit left its file"
+    );
+
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}

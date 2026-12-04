@@ -11366,7 +11366,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  ❯
  ──────────────────────────────────────────────────────────────────────────────
 
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
 style 0:8-8 fg=Reset bg=Reset mod=DIM

@@ -25,11 +25,11 @@ use crate::components::working_line;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
-    chat_draft_width, chat_held, chat_held_step, chat_held_step_words, chat_notice,
-    chat_search_line, chat_transcript_rows, chat_window, chat_window_rows, draft_caret,
-    draft_index_at, notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines,
-    viewer_max, viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState,
-    PickerRow, State,
+    chat_draft_width, chat_file_list_rows, chat_held, chat_held_step, chat_held_step_words,
+    chat_notice, chat_queued_line, chat_search_line, chat_transcript_rows, chat_window,
+    chat_window_rows, draft_caret, draft_index_at, file_list_matches, file_list_window,
+    notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines, viewer_max,
+    viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState, PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -349,11 +349,113 @@ pub fn notice_at(
     let (_, range) = notice_line(state, look, width)?;
     let (start, end, key) = range?;
     let mut keys: Vec<Option<()>> = vec![None; body.lines.len()];
-    *keys.last_mut()? = Some(());
+    let at = body.lines.len().checked_sub(1 + rows_below_notice(state))?;
+    *keys.get_mut(at)? = Some(());
     row_at(area, &body, &keys, column, row)?;
     let list = list_rect(area, body.kind, !body.title.spans.is_empty());
     let cell = usize::from(column.checked_sub(list.x)?);
     (cell >= start && cell < end).then_some(key)
+}
+
+/// The rows the pane draws between the notice row and the composer: the held step, the search
+/// line and the queued line, in that order.
+fn rows_below_notice(state: &State) -> usize {
+    usize::from(chat_held_step(state).is_some())
+        + usize::from(chat_search_line(state).is_some())
+        + usize::from(chat_queued_line(state).is_some())
+        + chat_file_list_rows(state)
+}
+
+/// The open file list's rows, directly above the composer: a window of the matching files around
+/// the highlighted one, or a row that says the list is being read or found no file, then the
+/// list's keys. The highlighted path takes the selected-row role, and a path is drawn as text.
+fn file_list_lines(state: &State, look: &Look, width: usize) -> Vec<Line<'static>> {
+    let Some(list) = state.file_list.as_ref() else {
+        return Vec::new();
+    };
+    if chat_file_list_rows(state) == 0 {
+        return Vec::new();
+    }
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let matches = file_list_matches(state);
+    let mut lines = Vec::new();
+    if list.files.is_none() {
+        lines.push(note_line(
+            look,
+            &format!("  listing files{ellipsis}"),
+            width,
+        ));
+    } else if matches.is_empty() {
+        lines.push(note_line(look, "  no files", width));
+    } else {
+        let window = file_list_window(state);
+        let first = list.selected.saturating_sub(window - 1);
+        for (index, path) in matches.iter().enumerate().skip(first).take(window) {
+            let chosen = index == list.selected;
+            let mark = if chosen {
+                look.glyph(|glyphs| glyphs.focus_mark)
+            } else {
+                " "
+            };
+            let role = if chosen {
+                look.role(|roles| roles.row_selected)
+            } else {
+                look.role(|roles| roles.row)
+            };
+            lines.push(Line::styled(
+                clip(&format!("  {mark} {}", printable(path)), width, ellipsis),
+                role,
+            ));
+        }
+    }
+    let up = look.glyph(|glyphs| glyphs.arrow_up);
+    let down = look.glyph(|glyphs| glyphs.arrow_down);
+    lines.push(Line::styled(
+        clip(
+            &format!("  {up}{down} move {separator} Enter insert {separator} Esc close"),
+            width,
+            ellipsis,
+        ),
+        look.role(|roles| roles.hint),
+    ));
+    lines
+}
+
+/// The queued line, on the row directly above the composer: the line as typed, in the muted ink,
+/// so it reads as waiting rather than sent.
+fn queued_row(state: &State, look: &Look, width: usize) -> Option<Line<'static>> {
+    let queued = chat_queued_line(state)?;
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let first = queued.text.lines().next().unwrap_or_default();
+    let more = if queued.text.lines().nth(1).is_some() {
+        format!(" {ellipsis}")
+    } else {
+        String::new()
+    };
+    Some(Line::styled(
+        clip(
+            &format!("  queued {separator} {}{more}", printable(first)),
+            width,
+            ellipsis,
+        ),
+        look.role(|roles| roles.row_meta),
+    ))
+}
+
+/// Whether a click lands on the queued line's row.
+pub fn queued_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) -> bool {
+    chat_queued_line(state).is_some() && {
+        let (body, _) = chat_pane(state, look, area);
+        let mut keys: Vec<Option<()>> = vec![None; body.lines.len()];
+        // The file list, when open, draws under the queued line.
+        let at = body.lines.len().checked_sub(1 + chat_file_list_rows(state));
+        if let Some(slot) = at.and_then(|at| keys.get_mut(at)) {
+            *slot = Some(());
+        }
+        row_at(area, &body, &keys, column, row).is_some()
+    }
 }
 
 /// The draft index a click on one composer cell puts the caret at, absent off the composer's own
@@ -559,6 +661,10 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                     look.role(|roles| roles.hint),
                 ));
             }
+            if let Some(queued) = queued_row(state, look, g.width) {
+                lines.push(queued);
+            }
+            lines.extend(file_list_lines(state, look, g.width));
         }
     } else {
         let form = form_for_no_bot(state);

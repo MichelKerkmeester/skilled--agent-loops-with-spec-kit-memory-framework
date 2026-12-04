@@ -287,6 +287,24 @@ pub fn suspend() -> bool {
     true
 }
 
+/// Runs `f` with the terminal handed back to the shell's own modes, as a stop does, and turns
+/// every mode on again after it, so a program `f` starts on the terminal, such as an editor,
+/// inherits no mode of the screen. Without an installed guard `f` simply runs.
+pub fn run_outside<T>(f: impl FnOnce() -> T) -> T {
+    let active = match ACTIVE.lock() {
+        Ok(active) => active,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    let Some((modes, _)) = active.as_ref() else {
+        drop(active);
+        return f();
+    };
+    leave_all(modes.as_ref());
+    let out = f();
+    enter_all(modes.as_ref());
+    out
+}
+
 /// Turns every mode on again after a stop, capture last and only when the guard turned it on.
 ///
 /// The shell may have changed the modes while the screen was stopped, so every mode is set again

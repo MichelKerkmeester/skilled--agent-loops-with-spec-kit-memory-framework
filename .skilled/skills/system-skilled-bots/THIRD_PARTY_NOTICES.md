@@ -291,6 +291,25 @@ Copyright (c) 2016-2022 Florian Dehau
 Copyright (c) 2023-2025 The Ratatui Developers
 ```
 
+## 020-terminal-ux-build: external editor
+
+`.skilled/crates/bots-tui/src/external_editor.rs` lifts the external-editor helper from OpenAI Codex, at `codex-rs/tui/src/external_editor.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`.
+
+What was lifted is the editor resolve and run: the `EditorError` cases, `resolve_editor_command` with `VISUAL` read before `EDITOR`, and `run_editor`, which writes the seed to a `.md` file, runs the command with its arguments and the file, and reads the file back after a successful exit, with three of the source's tests.
+
+What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. The source's `tokio`, `tempfile`, `thiserror`, `color_eyre`, `shlex`, `which`, `dunce`, `dirs` and `codex_protocol` uses were replaced, so the file imports only `std` and `libc` and the crate's manifest is unchanged. `tokio::process::Command` became `std::process::Command`, run and waited for on the calling thread. `tempfile::Builder` became a file made with `create_new` and mode `0600` in the system temporary folder, named `bots-ui-draft-<pid>-<n>.md` and removed on every return path, and a sweep was added that removes the drafts a crashed screen left. `shlex::split` became an in-file split on whitespace that keeps single-quoted and double-quoted parts whole. The Windows branches, `which::which`, the sandbox-policy editor directory and its `codex_protocol` types were dropped. `color_eyre`'s `Report` and `Result` became the error enum and `std::result::Result`, and `thiserror::Error` became a hand-written `Display` and `Error`. An empty `VISUAL` counts as unset. The tests use the standard `assert_eq!`, a static mutex and a scratch folder in place of `pretty_assertions`, `serial_test` and `tempfile`, and four tests of the crate's own were added. The code that suspends the screen around the editor, in `src/app.rs`, `src/terminal.rs` and `src/event.rs`, was written fresh for this crate.
+
+The licence is Apache-2.0 (Apache License, Version 2.0), Copyright 2025 OpenAI. The full licence text is the copy in the 008-vault section above, and it applies to this section unchanged. The project's `NOTICE` file reads, verbatim:
+
+```text
+OpenAI Codex
+Copyright 2025 OpenAI
+
+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
+Copyright (c) 2016-2022 Florian Dehau
+Copyright (c) 2023-2025 The Ratatui Developers
+```
+
 ## Orca
 
 `.skilled/crates/bots-tui` takes its look from Orca, by Lovecast Inc., read at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe`. The file names below are names in that project.
