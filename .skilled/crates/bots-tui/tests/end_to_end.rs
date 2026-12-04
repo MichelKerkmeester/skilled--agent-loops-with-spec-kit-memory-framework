@@ -638,3 +638,44 @@ fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
         assert_eq!(drawn.contains("click select"), mouse, "{drawn}");
     }
 }
+
+/// The theme list opens with its cursor on the theme `--theme` drew, so the first arrow previews
+/// the next theme and not the one after System.
+#[test]
+fn tx_17_the_theme_list_opens_on_the_launch_theme() {
+    use bots_tui::style::look::ThemeName;
+    let (cols, rows) = (80u16, 24u16);
+    for (launch, label, next) in [
+        (ThemeName::Light, "Light", ThemeName::Mono),
+        (ThemeName::Dark, "Dark", ThemeName::Light),
+        (ThemeName::Mono, "Mono", ThemeName::Mono),
+    ] {
+        let fx = common::fixture::fixture(&format!("e2e-theme-launch-{label}"), "ok");
+        let mut terminal =
+            Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+        let previewed = {
+            let opts = Options {
+                theme: launch,
+                ..Options::default()
+            };
+            let mut app = App::new(&mut terminal, fx.program.clone(), opts);
+            app.state.local_offset = utc;
+            assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
+            assert_eq!(app.handle(Msg::Key(Key::Alt('t'))), None);
+            let list = app.state.themes.expect("Alt+T opened the list");
+            assert_eq!(ThemeName::ALL[list.selected], launch, "{label}");
+            app.draw();
+            assert_eq!(app.handle(Msg::Key(Key::Down)), None);
+            app.state.theme
+        };
+        // The frame drawn before the arrow is still on the backend.
+        let drawn = buffer_rows(&terminal, cols, rows);
+        let mark = format!("\u{276f} {label}");
+        assert!(
+            drawn.iter().any(|row| row.trim() == mark),
+            "{}",
+            drawn.join("\n")
+        );
+        assert_eq!(previewed, Some(next), "Down from {label}");
+    }
+}

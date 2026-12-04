@@ -446,6 +446,8 @@ pub struct State {
     pub mouse: bool,
     /// The theme picked from the theme list, absent while the screen draws the one it opened with.
     pub theme: Option<ThemeName>,
+    /// The theme `--theme` opened the screen in, which the theme list opens on until one is picked.
+    pub launch_theme: ThemeName,
     /// Colour is off whatever the theme, by `NO_COLOR`, `TERM=dumb`, a piped stdout or `--mono`,
     /// so the theme list offers Mono alone.
     pub colour_off: bool,
@@ -504,6 +506,7 @@ impl Default for State {
             drill_origin: None,
             mouse: false,
             theme: None,
+            launch_theme: ThemeName::System,
             colour_off: false,
             themes: None,
             filters: Default::default(),
@@ -2163,7 +2166,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         Action::OpenThemes => {
             // The cursor opens on the theme the screen draws, so the first frame previews nothing new.
             let choices = theme_choices(state);
-            let shown = state.theme.unwrap_or_default();
+            let shown = state.theme.unwrap_or(state.launch_theme);
             let selected = choices.iter().position(|name| *name == shown).unwrap_or(0);
             state.themes = Some(ThemeList {
                 selected,
