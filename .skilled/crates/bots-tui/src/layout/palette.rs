@@ -193,6 +193,56 @@ pub fn above_input(state: &State, main: Rect) -> Rect {
     )
 }
 
+/// The command menu entry drawn at one screen cell, so a click picks the entry under it. The
+/// menu's head, its confirm line and the cells beside the panel name none.
+pub fn menu_entry_at(state: &State, column: u16, row: u16) -> Option<usize> {
+    let palette = state.palette.as_ref()?;
+    let main = panels_main(state, body_rect(state));
+    let placed = menu(state, main);
+    let panel = placed.panel;
+    if column < panel.x || column >= panel.right() || row < panel.y || row >= panel.bottom() {
+        return None;
+    }
+    let entries = crate::state::palette_listed(state);
+    let note = usize::from(entries.is_empty() && !palette.filter.is_empty());
+    let first = usize::from(panel.y)
+        .saturating_add(usize::from(rule_rows(main)))
+        .saturating_add(MENU_HEAD_ROWS)
+        .saturating_add(note);
+    let at = placed
+        .window
+        .0
+        .checked_add(usize::from(row).checked_sub(first)?)?;
+    (at < placed.window.1).then_some(at)
+}
+
+/// The theme list row drawn at one screen cell, as an index into the theme choices, so a click
+/// picks the theme under it. The title and the rule name none.
+pub fn theme_row_at(state: &State, column: u16, row: u16) -> Option<usize> {
+    let list = state.themes.as_ref()?;
+    let main = panels_main(state, body_rect(state));
+    let rect = themes(state, main);
+    if column < rect.x || column >= rect.right() || row < rect.y || row >= rect.bottom() {
+        return None;
+    }
+    let choices = crate::state::theme_choices(state).len();
+    let top = usize::from(rect.y).saturating_add(usize::from(rule_rows(main)));
+    let offset = usize::from(row).checked_sub(top)?;
+    let room = usize::from(rect.height).saturating_sub(usize::from(rule_rows(main)));
+    // The same window the list draws: the title and every theme when they fit, else the title and
+    // a window around the cursor, else the cursor's rows alone.
+    let at = if choices < room {
+        offset.checked_sub(1)?
+    } else if room <= 1 {
+        list.selected + offset
+    } else {
+        let rows = room - 1;
+        let start = list.selected.saturating_sub(rows - 1).min(choices - rows);
+        start + offset.checked_sub(1)?
+    };
+    (at < choices).then_some(at)
+}
+
 /// The rows of the main pane the pane above keeps while a panel is open.
 ///
 /// The answer panel is already taken off the rectangle the caller passes. The command menu and the

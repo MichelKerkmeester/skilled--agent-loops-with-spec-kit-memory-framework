@@ -1625,6 +1625,21 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
             return update(state, Msg::Key(key));
         }
     }
+    if let Some(effects) = click_panel(state, column, row) {
+        return effects;
+    }
+    // The Chat pane's own rows take a click while no panel, prompt or fields panel is open, also
+    // while the picker or a draft holds the keys.
+    let bare = state.palette.is_none()
+        && state.help.is_none()
+        && state.themes.is_none()
+        && state.overlay.is_none()
+        && !state.chat_detail;
+    if bare && row != 0 && !state.too_small() {
+        if let Some(effects) = click_chat(state, column, row) {
+            return effects;
+        }
+    }
     let stack = context_stack(state);
     if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) {
         return Vec::new();
@@ -1637,6 +1652,62 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
         None => Vec::new(),
     }
+}
+
+/// A click on an open panel's own row: a command menu entry runs as `Enter` on it would, through
+/// its confirm line where the entry has one, and a theme list row is kept as `Enter` keeps it.
+///
+/// Absent when no such row is under the pointer, so the caller's guards decide the rest. The
+/// menu waits on its confirm line, so while that line is drawn an entry click does nothing.
+fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
+    if state.help.is_some() {
+        return None;
+    }
+    if state.themes.is_some() {
+        let at = crate::layout::palette::theme_row_at(state, column, row)?;
+        let steps = at as isize - state.themes.as_ref().map_or(0, |list| list.selected) as isize;
+        // The arrows preview each theme they pass, so the click walks there the same way.
+        let key = if steps < 0 { Key::Up } else { Key::Down };
+        for _ in 0..steps.unsigned_abs() {
+            update(state, Msg::Key(key));
+        }
+        return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    if state
+        .palette
+        .as_ref()
+        .is_some_and(|palette| palette.confirm.is_none())
+    {
+        let at = crate::layout::palette::menu_entry_at(state, column, row)?;
+        if let Some(palette) = state.palette.as_mut() {
+            palette.selected = at;
+            palette.armed_by_move = true;
+        }
+        return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    None
+}
+
+/// A click on the Chat tab's own rows: a picker row picks that bot or conversation as `Enter`
+/// does, and a transcript marker jumps to the end it names.
+fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
+    if state.active_tab != Tab::Chat {
+        return None;
+    }
+    let area = crate::layout::frame::body_rect(state);
+    let look = plain_look();
+    if let Some(picked) = crate::screens::chat::picker_row_at(state, &look, area, column, row) {
+        let (bot, conversation) = match picked {
+            PickerRow::Bot(bot) => (bot, None),
+            PickerRow::Conversation(bot, conversation) => (bot, Some(conversation)),
+        };
+        state.chat_view.picker_selected = Some(bot);
+        state.chat_view.picker_conversation = conversation;
+        return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    let earlier = crate::screens::chat::marker_at(state, &look, area, column, row)?;
+    state.chat_view.scroll_from_bottom = if earlier { chat_max_scroll(state) } else { 0 };
+    Some(Vec::new())
 }
 
 /// Selects the list row drawn under a click, and nothing when the cell draws no row.

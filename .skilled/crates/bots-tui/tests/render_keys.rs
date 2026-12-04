@@ -3915,8 +3915,8 @@ fn tx_26_only_this_checkouts_bots_draw_and_chat() {
     );
 }
 
-/// The two footer rows of a frame, the first key line and the second.
-fn footer_rows(frame: &[String], rows: u16) -> (usize, usize) {
+/// The two footer rows of a frame of this height, the first key line and the second.
+fn footer_rows(rows: u16) -> (usize, usize) {
     (usize::from(rows) - 2, usize::from(rows) - 1)
 }
 
@@ -3941,7 +3941,7 @@ fn tx_26_a_click_on_a_footer_hint_runs_its_key() {
             let mut state = shell(cols, rows);
             state.mouse = true;
             let frame = draw(&state, cols, rows);
-            let (_, two) = footer_rows(&frame, rows);
+            let (_, two) = footer_rows(rows);
             let (first, last) = label_cells(&frame, two, "? help");
             let column = if edge == 0 { first } else { last };
             click(&mut state, column, two as u16);
@@ -3951,7 +3951,7 @@ fn tx_26_a_click_on_a_footer_hint_runs_its_key() {
             );
             // Help's own footer names its close key, and a click on it closes help as the key does.
             let open = draw(&state, cols, rows);
-            let (one, _) = footer_rows(&open, rows);
+            let (one, _) = footer_rows(rows);
             let (close, _) = label_cells(&open, one, "Esc/? close");
             click(&mut state, close, one as u16);
             assert!(
@@ -3961,7 +3961,7 @@ fn tx_26_a_click_on_a_footer_hint_runs_its_key() {
         }
         let mut state = shell(cols, rows);
         let frame = draw(&state, cols, rows);
-        let (one, two) = footer_rows(&frame, rows);
+        let (one, two) = footer_rows(rows);
         let (first, _) = label_cells(&frame, two, "? help");
         let before = state.clone();
         // The blank in front of the label, the hint that names four tabs and the band's far end.
@@ -4032,4 +4032,120 @@ fn tx_26_the_held_composer_footer_offers_no_enter_type() {
     );
     let held = draw(&state, 80, 24).join("\n");
     assert!(!held.contains("Enter type"), "{held}");
+}
+
+/// A click on a command menu entry runs it as `Enter` on it would, through its confirm line where
+/// the entry has one, and a click on the menu's head or on the body above it runs nothing.
+#[test]
+fn tx_26_a_click_on_a_menu_entry_runs_it_through_its_confirm_line() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = routines_state();
+        state.size = Size { cols, rows: 30 };
+        state.mouse = true;
+        press(&mut state, Key::Char('/'));
+        let frame = draw(&state, cols, 30);
+        let (column, head) = cell_of(&frame, 2, "Commands");
+        click(&mut state, column + 2, head);
+        assert!(state.palette.is_some(), "{cols}: the head closed the menu");
+        let (column, top) = cell_of(&frame, 2, "\u{2500}\u{2500}\u{2500}");
+        click(&mut state, column, top.saturating_sub(1));
+        assert!(
+            state.palette.is_some(),
+            "{cols}: the body above closed the menu"
+        );
+        let (column, pause) = cell_of(&frame, usize::from(head), "pause");
+        let effects = click(&mut state, column, pause);
+        let confirm = state
+            .palette
+            .as_ref()
+            .and_then(|palette| palette.confirm.clone());
+        assert!(
+            matches!(confirm, Some((Verb::Pause, _))),
+            "{cols}: the pause entry did not stop on its confirm line: {confirm:?}"
+        );
+        assert!(
+            !effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Verb { .. })),
+            "{cols}: the click sent the verb past its confirm line"
+        );
+        // An entry click waits while the confirm line is drawn, as the arrows do.
+        click(&mut state, column, pause + 1);
+        assert!(matches!(
+            state
+                .palette
+                .as_ref()
+                .and_then(|palette| palette.confirm.clone()),
+            Some((Verb::Pause, _))
+        ));
+    }
+}
+
+/// A click on a theme list row keeps that theme, as walking to it and `Enter` would, and a click
+/// on the list's title or on the body above it keeps the list open.
+#[test]
+fn tx_26_a_click_on_a_theme_row_keeps_it() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = shell(cols, 30);
+        state.mouse = true;
+        press(&mut state, Key::Alt('t'));
+        let frame = draw(&state, cols, 30);
+        let (column, title) = cell_of(&frame, 2, "Theme");
+        click(&mut state, column, title);
+        click(&mut state, column, 3);
+        assert!(
+            state.themes.is_some(),
+            "{cols}: the title or the body closed the list"
+        );
+        let (column, light) = cell_of(&frame, usize::from(title), "Light");
+        click(&mut state, column, light);
+        assert!(state.themes.is_none(), "{cols}: the click kept no theme");
+        assert_eq!(
+            state.theme,
+            Some(bots_tui::style::look::ThemeName::Light),
+            "{cols}"
+        );
+    }
+}
+
+/// A click on a bot picker row picks that bot as `Enter` on it would, and a click on the note
+/// under the rows picks nothing.
+#[test]
+fn tx_26_a_click_on_a_picker_row_picks_that_bot() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = State {
+            active_tab: Tab::Chat,
+            ..shell(cols, 24)
+        };
+        state.mouse = true;
+        state.status.rows.rows = ["alpha", "beta", "gamma"]
+            .iter()
+            .map(|bot| StatusRow {
+                kind: "bot".to_string(),
+                bot_id: (*bot).to_string(),
+                ..StatusRow::default()
+            })
+            .collect();
+        press(&mut state, Key::Char('b'));
+        assert_eq!(state.chat_view.mode, ChatMode::Picking, "{cols}");
+        let frame = draw(&state, cols, 24);
+        let below = frame
+            .iter()
+            .rposition(|line| line.contains("gamma"))
+            .expect("the picker draws gamma");
+        click(&mut state, 4, below as u16 + 2);
+        assert_eq!(
+            state.chat_view.mode,
+            ChatMode::Picking,
+            "{cols}: the note picked"
+        );
+        let (column, beta) = cell_of(&frame, 2, "beta");
+        click(&mut state, column, beta);
+        assert_eq!(
+            state.chat_view.bot,
+            Some(BotId("beta".to_string())),
+            "{cols}: the click picked another bot"
+        );
+        assert_ne!(state.chat_view.mode, ChatMode::Picking, "{cols}");
+    }
 }

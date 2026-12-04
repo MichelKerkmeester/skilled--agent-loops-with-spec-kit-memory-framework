@@ -17,17 +17,17 @@ use crate::components::composer::chat_composer_block;
 use crate::components::empty_state::{
     chat_empty_lines, note_line, CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS,
 };
-use crate::components::pane_frame::{Body, Composer};
+use crate::components::pane_frame::{row_at, Body, Composer};
 use crate::components::pane_title::chat_title;
-use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title};
+use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title, picker_window};
 use crate::components::scroll_marker;
 use crate::components::turn;
 use crate::components::working_line;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_ask_item, chat_bots, chat_captioned, chat_composer_framed, chat_transcript_rows,
-    chat_window, chat_window_rows, refusal_of, refusal_words, BotId, ChatLine, ChatMode, PaneState,
-    State,
+    chat_window, chat_window_rows, picker_rows, refusal_of, refusal_words, BotId, ChatLine,
+    ChatMode, PaneState, PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -131,6 +131,70 @@ fn transcript_lines(
     let mut padded = vec![Line::from(""); rows.saturating_sub(lines.len())];
     padded.extend(lines);
     padded
+}
+
+/// The picker row drawn at one screen cell of the body, so a click picks the row under it.
+pub fn picker_row_at(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    column: u16,
+    row: u16,
+) -> Option<PickerRow> {
+    if state.chat_view.mode != ChatMode::Picking {
+        return None;
+    }
+    let (body, _) = chat_pane(state, look, area);
+    let kind = if state.sidebar() {
+        PaneKind::SidebarPage
+    } else {
+        PaneKind::Chat
+    };
+    let rows = picker_rows(state);
+    let (_, start, end) = picker_window(state, geometry(area, kind).visible);
+    let keys: Vec<Option<PickerRow>> = rows
+        .get(start..end)
+        .unwrap_or_default()
+        .iter()
+        .cloned()
+        .map(Some)
+        .collect();
+    row_at(area, &body, &keys, column, row)
+}
+
+/// Which end of the transcript a click on one cell jumps to: `Some(true)` on the earlier marker,
+/// `Some(false)` on the newer one, absent on every other cell.
+pub fn marker_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) -> Option<bool> {
+    if state.chat_view.mode == ChatMode::Picking || state.chat_view.bot.is_none() {
+        return None;
+    }
+    let (body, _) = chat_pane(state, look, area);
+    let kind = if state.sidebar() {
+        PaneKind::SidebarPage
+    } else {
+        PaneKind::Chat
+    };
+    let width = geometry(area, kind).width;
+    let rows = chat_window_rows(state);
+    let window = chat_window(state, width, rows);
+    let head = if chat_captioned(state) { 2 } else { 0 };
+    let pad = if from_the_top(state) {
+        0
+    } else {
+        rows.saturating_sub(window.len())
+    };
+    let mut keys: Vec<Option<bool>> = vec![None; body.lines.len()];
+    for (at, line) in window.iter().enumerate() {
+        let end = match line {
+            ChatLine::Earlier(_) => true,
+            ChatLine::Newer(_) => false,
+            _ => continue,
+        };
+        if let Some(slot) = keys.get_mut(head + pad + at) {
+            *slot = Some(end);
+        }
+    }
+    row_at(area, &body, &keys, column, row)
 }
 
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
