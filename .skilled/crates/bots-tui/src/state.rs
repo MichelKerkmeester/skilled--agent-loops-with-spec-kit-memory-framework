@@ -256,6 +256,8 @@ pub struct ChatView {
     pub saved_draft: String,
     /// The text the last word or line delete took from the draft, which the put back inserts.
     pub killed: String,
+    /// A draft set aside with Ctrl+S, empty while nothing is set aside.
+    pub stash: String,
     /// The lines sent from this pane in this session, newest last.
     pub history: Vec<String>,
     /// The recalled line, absent while the draft is being edited.
@@ -1930,7 +1932,8 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::ChatChoose
         | Action::ChatHistoryUp
         | Action::ChatHistoryDown
-        | Action::ChatClear => on_chat_action(state, action),
+        | Action::ChatClear
+        | Action::ChatStash => on_chat_action(state, action),
     }
 }
 
@@ -2712,6 +2715,20 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::CaretEnd => {
                 let caret = state.chat_view.caret;
                 state.chat_view.caret = line_end(&state.chat_view.draft, caret);
+                Vec::new()
+            }
+            Action::ChatStash => {
+                // With nothing set aside the draft goes aside, with an empty draft the stash comes
+                // back, and with both the two change places. An empty draft with nothing aside
+                // stays as it is.
+                let view = &mut state.chat_view;
+                if view.stash.is_empty() && view.draft.is_empty() {
+                    return Vec::new();
+                }
+                std::mem::swap(&mut view.draft, &mut view.stash);
+                view.caret = view.draft.chars().count();
+                view.history_index = None;
+                view.saved_draft.clear();
                 Vec::new()
             }
             Action::BackslashNewLine => {

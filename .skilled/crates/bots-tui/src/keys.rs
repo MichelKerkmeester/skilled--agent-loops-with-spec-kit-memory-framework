@@ -906,6 +906,14 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('s')),
+        when: &[When::Typing],
+        action: Action::ChatStash,
+        label: "Ctrl+S stash",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('j')),
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
@@ -1333,6 +1341,8 @@ pub enum Action {
     CaretHome,
     /// Move the typing caret to the end of its line.
     CaretEnd,
+    /// Set the chat draft aside, bring the set-aside draft back, or swap the two.
+    ChatStash,
     /// Replace the backslash before the chat caret with a line feed.
     BackslashNewLine,
     /// Move the typing caret to the start of the word before it.
@@ -2410,8 +2420,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_thirty_eight_rows() {
-        assert_eq!(CHAT_ROWS.len(), 38);
+    fn chat_rows_hold_thirty_nine_rows() {
+        assert_eq!(CHAT_ROWS.len(), 39);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2424,7 +2434,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            32
+            33
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

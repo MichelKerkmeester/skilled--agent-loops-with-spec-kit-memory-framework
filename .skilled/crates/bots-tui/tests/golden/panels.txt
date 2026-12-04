@@ -4348,14 +4348,14 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  type message            Enter send              ↑↓ history
  Bksp delete             Esc leave               Ctrl+U clear
  Ctrl+J new line         ←→ Home End move        Ctrl+C leave
- \ Enter new line        Shift+Enter new line    Alt+Enter new line
- Ctrl+A/E line ends      Ctrl+W delete word      Ctrl+K delete to end
- Ctrl+Y put back         Alt+B/F word            Alt+D delete next word
+ \ Enter new line        Ctrl+S stash            Shift+Enter new line
+ Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
+ Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
+ Alt+D delete next word
 
  Choosing a bot
  ↑↓ select               Enter choose            Esc close
  Ctrl+C close
-
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4374,7 +4374,7 @@ style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
 style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 17:1-14 fg=Reset bg=Reset mod=BOLD
+style 18:1-14 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4392,14 +4392,14 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  type message            Enter send              ↑↓ history
  Bksp delete             Esc leave               Ctrl+U clear
  Ctrl+J new line         ←→ Home End move        Ctrl+C leave
- \ Enter new line        Shift+Enter new line    Alt+Enter new line
- Ctrl+A/E line ends      Ctrl+W delete word      Ctrl+K delete to end
- Ctrl+Y put back         Alt+B/F word            Alt+D delete next word
+ \ Enter new line        Ctrl+S stash            Shift+Enter new line
+ Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
+ Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
+ Alt+D delete next word
 
  Choosing a bot
  ↑↓ select               Enter choose            Esc close
  Ctrl+C close
-
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
  Ctrl+C close · Ctrl+D exit
@@ -4418,7 +4418,7 @@ style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
 style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 17:1-14 fg=Reset bg=Reset mod=BOLD
+style 18:1-14 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4436,14 +4436,14 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  type message            Enter send              ^v history
  Bksp delete             Esc leave               Ctrl+U clear
  Ctrl+J new line         <> Home End move        Ctrl+C leave
- \ Enter new line        Shift+Enter new line    Alt+Enter new line
- Ctrl+A/E line ends      Ctrl+W delete word      Ctrl+K delete to end
- Ctrl+Y put back         Alt+B/F word            Alt+D delete next word
+ \ Enter new line        Ctrl+S stash            Shift+Enter new line
+ Alt+Enter new line      Ctrl+A/E line ends      Ctrl+W delete word
+ Ctrl+K delete to end    Ctrl+Y put back         Alt+B/F word
+ Alt+D delete next word
 
  Choosing a bot
  ^v select               Enter choose            Esc close
  Ctrl+C close
-
 
  ^v scroll - PgUp/PgDn page - Esc/? close
  Ctrl+C close - Ctrl+D exit
@@ -4462,7 +4462,7 @@ style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
 style 2:1-78 fg=Reset bg=Reset mod=BOLD
 style 9:1-16 fg=Reset bg=Reset mod=BOLD
-style 17:1-14 fg=Reset bg=Reset mod=BOLD
+style 18:1-14 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 

@@ -1129,3 +1129,57 @@ fn tx_11_enter_still_sends_without_a_backslash_and_elsewhere() {
     assert_eq!(shift, enter);
     assert_eq!(shifted.chat_view.mode, plain.chat_view.mode);
 }
+
+/// The row of a drawn frame that holds the composer's top rule, the one that names the bot.
+fn composer_top_rule(frame: &[String]) -> String {
+    frame
+        .iter()
+        .rev()
+        .find(|row| row.contains("── hello ──"))
+        .cloned()
+        .unwrap_or_else(|| panic!("no composer rule names the bot: {frame:#?}"))
+}
+
+/// Ctrl+S sets the draft aside and draws the stash mark in the composer's top rule, and a second
+/// Ctrl+S puts the text back and drops the mark.
+#[test]
+fn tx_13_ctrl_s_stashes_the_draft_and_brings_it_back() {
+    let mut state = typing("run the report", 14);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    let before = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(!before.contains("stash"), "{before}");
+
+    assert!(update(&mut state, Msg::Key(Key::Ctrl('s'))).is_empty());
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+    assert_eq!(state.chat_view.stash, "run the report");
+    let stashed = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(stashed.contains(" stash ── hello ──"), "{stashed}");
+
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "run the report");
+    assert_eq!(state.chat_view.caret, 14);
+    assert_eq!(state.chat_view.stash, "");
+    let back = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(!back.contains("stash"), "{back}");
+}
+
+/// With a stash and a draft Ctrl+S swaps the two, and with neither it leaves the composer empty and
+/// draws no mark.
+#[test]
+fn tx_13_ctrl_s_swaps_a_draft_with_the_stash_and_ignores_an_empty_pair() {
+    let mut state = typing("second", 6);
+    state.chat_view.stash = "first".to_string();
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "first");
+    assert_eq!(state.chat_view.caret, 5);
+    assert_eq!(state.chat_view.stash, "second");
+
+    let mut state = typing("", 0);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.stash, "");
+    let rule = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(!rule.contains("stash"), "{rule}");
+}

@@ -159,7 +159,8 @@ fn chat_bare_composer(
 }
 
 /// One composer rule across the width: the top one names the bot the line goes to at its right end,
-/// and either one carries the count of draft rows the composer cannot draw.
+/// and either one carries the count of draft rows the composer cannot draw. The top one also carries
+/// the word stash while a draft is set aside, so the reader knows Ctrl+S brings it back.
 ///
 /// The count stands inside the rule as a field of its own, the rows above the drawn ones on the top
 /// rule and the rows below them on the bottom one, so a reader learns what the window leaves out
@@ -169,6 +170,7 @@ fn chat_rule(
     look: &Look,
     title: Option<&str>,
     hidden: Option<usize>,
+    stashed: bool,
     down: bool,
     width: usize,
 ) -> Line<'static> {
@@ -181,6 +183,9 @@ fn chat_rule(
     let mut tail = String::new();
     if let Some(n) = hidden {
         tail.push_str(&format!(" {arrow}{n} {glyph}{glyph}"));
+    }
+    if stashed {
+        tail.push_str(&format!(" stash {glyph}{glyph}"));
     }
     if let Some(title) = title {
         tail.push_str(&format!(" {title} {glyph}{glyph}"));
@@ -221,6 +226,7 @@ pub fn chat_composer_block(
             look,
             Some(&name),
             Some(start).filter(|n| *n > 0),
+            !state.chat_view.stash.is_empty(),
             false,
             width,
         )),
@@ -231,6 +237,7 @@ pub fn chat_composer_block(
             look,
             None,
             Some(below).filter(|n| *n > 0),
+            false,
             true,
             width,
         )),
@@ -427,18 +434,21 @@ mod tests {
     fn composer_rules_count_the_draft_rows_outside_the_window() {
         assert_eq!(
             text(&drawn(
-                chat_rule(&look(), Some("hello"), Some(2), false, 30),
+                chat_rule(&look(), Some("hello"), Some(2), false, false, 30),
                 30
             )),
             format!("{} ↑2 ── hello ──", "─".repeat(15))
         );
         assert_eq!(
-            text(&drawn(chat_rule(&look(), None, Some(1), true, 30), 30)),
+            text(&drawn(
+                chat_rule(&look(), None, Some(1), false, true, 30),
+                30
+            )),
             format!("{} ↓1 ──", "─".repeat(24))
         );
         assert_eq!(
             text(&drawn(
-                chat_rule(&look(), Some("hello"), None, false, 30),
+                chat_rule(&look(), Some("hello"), None, false, false, 30),
                 30
             )),
             format!("{} hello ──", "─".repeat(21))
