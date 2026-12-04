@@ -19,7 +19,7 @@ describe('enqueue identity refusal', () => {
     // The world's checkout has no remote; dropping the declared identity leaves it with none.
     writeConfig(world.checkoutRoot, {});
     const refused = runCli(world, ['enqueue', 'manual-ok', '--source', 'test', '--event-id', 'evt-1']);
-    expect(refused.status).not.toBe(0);
+    expect(refused.status).toBe(4);
     expect(refused.stderr).toContain('identity-unknown');
     expect(refused.stderr).toContain('"identity"');
     expect(refused.stderr).toContain('bots/config.json');
