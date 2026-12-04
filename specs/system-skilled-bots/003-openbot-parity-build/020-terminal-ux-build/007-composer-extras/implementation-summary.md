@@ -77,7 +77,7 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. All three ro
 | `evidence/review.md` | Create | The review rows |
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 58 |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 88 (Q130) |
 
 ### Gates
 
@@ -142,7 +142,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands. The child c
 | D3: crate order, one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1) | `src/state.rs` is named by 24 of the 28 rows and `src/keys.rs` by 15, so literal file disjointness is impossible and one owner at a time is the only safe order |
 | D4: Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file | A brief that holds one change is reviewable, and the cap keeps two live workers off one file |
 | D5: one Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit, with no Opus stand-in | The operator's standing order is to review with Fable only, so a usage limit stops the review and is reported rather than swapped |
-| D6: each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios | A test named after its row is what `ct tx_NN_` finds, and the lock keeps the full suite from running beside another crate unit |
+| D6: each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 88 scenarios (Q130) | A test named after its row is what `ct tx_NN_` finds, and the lock keeps the full suite from running beside another crate unit |
 | D7: no change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6, with no Anthropic branding, logo or wording | The child is a terminal UX change, so the bot lifecycle and the branding bar stay as the build goal set them |
 | D8: lift TX-15 per PD-2, so `codex-rs/tui/src/external_editor.rs` lands as `$CR/src/external_editor.rs` with the Apache-2.0 header, the Codex NOTICE lines, the Ratatui attribution lines and a line saying the file was changed, registered in `$CR/src/lib.rs`, named in `$TP` and in the licence section of `$CR/README.md` | A lifted file keeps its notice and its source path is named, which is what keeps the lift lawful and traceable |
 | D9: file list per PD-9, from `git ls-files --cached --others --exclude-standard` in the directory `bots ui` was started in, dot paths left out, sorted, at most 200 entries, a directory walk outside a git repository and no file content read | The cap and the dot filter keep the list short and the screen never opens a file, so the list cannot leak a secret or stall on a large tree |
@@ -162,7 +162,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands. The child c
 | REQ-004 `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` | Not run. `001-key-map-delta/design/key-map.md` does not exist yet |
 | REQ-005 `rg -c 'codex-rs/tui/src/external_editor\.rs' $TP` prints at least `1` | Not run. `THIRD_PARTY_NOTICES.md` does not name the path yet |
 | REQ-006 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Not run. Nothing has changed in the crate |
-| REQ-007 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Not run. Z1 runs it after the code |
+| REQ-007 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` | Not run. Z1 runs it after the code |
 | REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Not run. `evidence/review.md` does not exist yet |
 | REQ-009 `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Not run. Every acceptance row reads `Unmet` at plan time |
 <!-- /ANCHOR:verification -->
@@ -179,7 +179,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands. The child c
 5. **The lifted file is a copy.** TX-15 lands as a crate module with the Apache-2.0 header, the Codex NOTICE lines, the Ratatui attribution lines and a line saying the file was changed, so a later change in Codex does not arrive on its own (D8, PD-2).
 6. **A frame fixture may change.** TX-06 draws a dim queued line under the working line and TX-28 draws a file list, so a frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).
 7. **The file list is capped.** TX-28 lists at most 200 entries from `git ls-files` in the directory `bots ui` was started in, so a path outside that directory or past the cap is not offered (D9, PD-9).
-8. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under this section, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts, and the count stays 58 (PD-13). No gap is known at plan time.
+8. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under this section, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts, and the count stays 88 (Q130) (PD-13). No gap is known at plan time.
 <!-- /ANCHOR:limitations -->
 
 ---

@@ -208,7 +208,7 @@
     ],
     "causal_summary": "The terminal app draws its screens as plain text regions: a header line, lists, a composer and a footer, with a small truecolor palette and no window chrome, cards, elevation, mouse or rich terminal protocol",
     "created_at": "2026-12-03T19:45:16Z",
-    "last_save_at": "2026-12-03T23:25:20.358Z",
+    "last_save_at": "2026-12-04T16:14:40.892Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -221,12 +221,12 @@
       "implementation-summary.md",
       "research/research.md"
     ],
-    "source_fingerprint": "sha256:307cd9ad5f3b0515cce5c7ab5696c4e34a941b25e28b6dcb883901c3080271d0",
+    "source_fingerprint": "sha256:8c338c43a4b805b0a941a5d24e8d733b1ae76df512cc02ce35bfd833359232d4",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "86d3f4062b6f9ab99687c1da97f66960d9f4d418b99d984af9d1f999324bed9a",
       "plan.md": "8b313b03fe6016136f53ea4909ddeeb4537d18d083c3c80daf0bd4ebd12d42ae",
-      "tasks.md": "9515e83c4dd9dc65803dcbca8726e2cd64e3e4b907fbd65f65462fd2fe2fab79",
+      "tasks.md": "ef9d6e5be4a79b5cb9ddd7808920429240a736d673b0ece3e4201923f5057f3c",
       "decision-record.md": "51a34fbfea5b9c02393cf75265e9ca6953cafa7d942978440bff3923bffbc3f2",
       "implementation-summary.md": "21e2d6e2dd1332e74120d6d4e6e31f63f11e7718ff3957281f3e12726d7b2862",
       "research/research.md": "ddc75e8780f664a7a18b0a793c80077eb7a68d710ced2684b3ec85aefbe1afb7"

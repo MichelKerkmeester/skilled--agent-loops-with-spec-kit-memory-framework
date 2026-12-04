@@ -26,7 +26,7 @@ contextType: "general"
 | **Testing** | `cargo test --locked`, `cargo fmt --check` and `cargo clippy -D warnings`, every full run through `suite-lock.sh`, then `validate.sh --strict` |
 
 ### Overview
-Build the three composer-extras rows in the `bots-tui` crate, so a line can be queued during a send, the draft can open in an external editor and an at sign opens a file list. The code lands in `src/keys.rs`, `src/state.rs`, `src/data.rs`, `src/view/panes.rs`, `src/terminal.rs`, `src/lib.rs` and the lifted `src/external_editor.rs`, with the crate README, the two guides and the notices file after it. No new dependency enters `Cargo.toml` (D6). Prove it with one crate test named `tx_NN_` per row, the crate gate through the suite lock, the playbook still at 58 scenarios and one Fable 5.2 medium review.
+Build the three composer-extras rows in the `bots-tui` crate, so a line can be queued during a send, the draft can open in an external editor and an at sign opens a file list. The code lands in `src/keys.rs`, `src/state.rs`, `src/data.rs`, `src/view/panes.rs`, `src/terminal.rs`, `src/lib.rs` and the lifted `src/external_editor.rs`, with the crate README, the two guides and the notices file after it. No new dependency enters `Cargo.toml` (D6). Prove it with one crate test named `tx_NN_` per row, the crate gate through the suite lock, the playbook still at 88 scenarios (Q130) and one Fable 5.2 medium review.
 
 Shorthand: `$CR` is `.skilled/crates/bots-tui`, `$SK` is `.skilled/skills/system-skilled-bots`, `$TS` is `$SK/skilled-bot-status/references/terminal-screen.md`, `$UG` is `$SK/USER-GUIDE.md`, `$TP` is `$SK/THIRD_PARTY_NOTICES.md`, `$N` is `specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build`, `$F` is `$N/007-composer-extras` and `$L` is the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`. `ct <prefix>` is the crate test helper `tasks.md` defines.
 <!-- /ANCHOR:summary -->
@@ -46,7 +46,7 @@ Shorthand: `$CR` is `.skilled/crates/bots-tui`, `$SK` is `.skilled/skills/system
 ### Definition of Done
 - [ ] The `tx_06_`, `tx_15_` and `tx_28_` tests each pass, so every row has a named test
 - [ ] The crate's format check, lint and tests pass, every full `cargo test` through `suite-lock.sh`
-- [ ] The manual testing playbook validator passes with 58 scenarios and no violation
+- [ ] The manual testing playbook validator passes with 88 scenarios (Q130) and no violation
 - [ ] `THIRD_PARTY_NOTICES.md` names `codex-rs/tui/src/external_editor.rs` and the lifted file keeps its Apache-2.0 notice
 - [ ] One Fable 5.2 medium review records a pass and no open failure
 - [ ] `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`
@@ -105,7 +105,7 @@ This child changes the composer, so every producer of the draft, the queued line
 | `evidence/review.md` | Holds the review rows | create | REQ-008, the file holds a `fable` `medium` `pass` row and no `fail` row |
 | `$CR/design/mockups.md` and `$CR/design/chat-mockups.md` with their packet copies, diffed by `.github/workflows/bots-runtime.yml` | Hold the frame fixtures the CI guard diffs | update only when a row changes a frame, with both copies in one commit (PD-11) | REQ-001, REQ-003 and the guard diff |
 | `$SK/ARCHITECTURE.md` and `$SK/assets/architecture-map.html` | Show how the crate's parts connect | update only when a row changes a connection | Z5's check |
-| `$SK/manual-testing-playbook/` | Holds the 58 scenarios | update only by editing an existing scenario | REQ-007 |
+| `$SK/manual-testing-playbook/` | Holds the 88 scenarios (Q130) | update only by editing an existing scenario | REQ-007 |
 
 Required inventories:
 - Same-class producers: `rg -n 'EnableBracketedPaste' $CR/src/terminal.rs` names the guard that already enables bracketed paste, and `rg -n 'VISUAL|EDITOR' $CR/src` names every place an editor variable is read.
@@ -147,7 +147,7 @@ Every brief carries one row and names the file, the edit, the test named after t
 | REQ-004 | No test. The approval line is read by a count | None | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
 | REQ-005 | `$TP` | No test. The lifted source path is read by a count | `rg -c 'codex-rs/tui/src/external_editor\.rs' $TP` prints at least `1` |
 | REQ-006 | The crate | No test of its own. The gate runs the whole crate | `cargo fmt --check`, `cargo clippy -D warnings` and `bash $L "$PWD" cargo test --locked` exit 0 |
-| REQ-007 | `$SK/manual-testing-playbook/` | No test. The validator reads the package | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
+| REQ-007 | `$SK/manual-testing-playbook/` | No test. The validator reads the package | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` |
 | REQ-008 | `evidence/review.md` | No test. The review rows are read by a count | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-009 | The packet | No test. `validate.sh` reads the packet | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
 | REQ-010 | None | None | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md` (PD-14) |
@@ -156,7 +156,7 @@ The whole-gate checks the goal names, run from the repository root:
 
 - `for t in tx_06_ tx_15_ tx_28_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
 - `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash $L "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
-- `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0`.
 - `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 - `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing.
 - `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`.

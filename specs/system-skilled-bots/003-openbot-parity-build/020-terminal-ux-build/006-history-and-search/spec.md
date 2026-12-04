@@ -29,7 +29,7 @@ contextType: "general"
 | **Phase** | 6 of 10 |
 | **Predecessor** | `005-rendering-and-theme` |
 | **Successor** | `007-composer-extras` |
-| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, every `ct tx_NN_` check prints at least `1`, the crate gate passes through `suite-lock.sh`, the playbook validator still prints `scenarios=58`, one Fable 5.2 medium review records a pass, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
+| **Handoff Criteria** | Every acceptance row reads `Met`, or `Waived` against a decision record, every `ct tx_NN_` check prints at least `1`, the crate gate passes through `suite-lock.sh`, the playbook validator still prints `scenarios=88` (Q130), one Fable 5.2 medium review records a pass, `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and this child has merged into `system-skilled-bots`. |
 <!-- /ANCHOR:metadata -->
 
 ---
@@ -119,7 +119,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | D3 | Crate order: one crate unit at a time, 019.003 first, closed as a whole unit or released by an escape clause of PD-15, then 020.002 to 020.007 in number order (PD-1). |
 | D4 | Vibe `deepseek-flash` workers, at most 4 at once, one change per brief, never two on one file. Fallback cli-pi `llmgateway/deepseek-v4.1-flash-1017 --thinking max`, then cli-devin. |
 | D5 | One Fable 5.2 medium review of the child's diff before merge and a narrow Fable re-review per fix commit. No Opus stand-in: a Fable usage limit stops the review and is reported. |
-| D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 58 scenarios. |
+| D6 | Each changed behaviour has a pty or snapshot test in `$CR/tests/` named `tx_NN_`, the crate gate stays green through `suite-lock.sh`, no new dependency enters `Cargo.toml` and the playbook stays at 88 scenarios (Q130). |
 | D7 | No change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6. No Anthropic branding, logo or wording. |
 | D8 | History search covers only the seeded in-memory history, with no history file. |
 | D9 | `print` is a menu command, not a key. |
@@ -131,7 +131,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 - A new dependency in `Cargo.toml` - D6 bars it.
 - Any change that lets a bot start, queue, schedule or answer another bot - D7 bars it.
 - A frame fixture change that no row requires - a frame fixture changes only when a row requires it, and then its packet copy changes in the same commit (PD-11).
-- A new manual testing scenario - the playbook count stays at 58.
+- A new manual testing scenario - the playbook count stays at 88 (Q130).
 
 ### Files to Change
 
@@ -152,7 +152,7 @@ No `tx_` test exists at `31e19203852`, so every row's check fails today, and the
 | `evidence/review.md` | Create | The review rows |
 | `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modify | Only when a row changes a frame, both copies in one commit (PD-11) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modify | Only when a row changes how parts connect |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 58 |
+| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modify | Only by updating an existing scenario, so the count stays 88 (Q130) |
 <!-- /ANCHOR:scope -->
 
 ---
@@ -174,7 +174,7 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-006 | TX-25 | A menu command `print` writes the shown conversation as plain text to the shell scrollback when the screen exits, so terminal search and copy work on it. It is a menu command, not a key (D9). `print` is the sixth menu entry, so the TX-25 brief also updates 004's `tx_14_` test, which asserts the five verbs (PD-20). | `ct tx_25_` prints at least `1`, with the row's check: after `print` and a second `Ctrl+D` the shell output holds the transcript's last message text. It fails today, because no `tx_25_` test exists |
 | REQ-007 | All | The child opens only after `001-key-map-delta/design/key-map.md` reads approved on its last line, because TX-05, TX-12, TX-16 and TX-18 change keys (D2). | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` |
 | REQ-008 | All | The crate gate passes: `cargo test --locked`, `cargo fmt --check` and `cargo clippy -D warnings`, with every full `cargo test` through `suite-lock.sh`. | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 |
-| REQ-009 | All | The manual testing playbook still validates with 58 scenarios and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` |
+| REQ-009 | All | The manual testing playbook still validates with 88 scenarios (Q130) and no violation. | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` (Q130) and `violations=0` |
 | REQ-010 | All | One Fable 5.2 medium review of the child's diff records a pass and no open fail, with no Opus stand-in (D5). | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing |
 | REQ-011 | All | `validate.sh --strict` prints `RESULT: PASSED` and no acceptance row reads `Unmet`. | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED` and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing |
 
@@ -197,7 +197,7 @@ None. Every requirement above is P0.
 - **SC-004**: `Ctrl+O` opens the whole transcript full screen and `Esc` returns to the chat pane at the same scroll.
 - **SC-005**: A scrolled window names the operator line above it, and `print` writes the shown conversation to the shell scrollback.
 - **SC-006**: The crate's format check, lint and tests pass, every full `cargo test` through the suite lock.
-- **SC-007**: The manual testing playbook validator passes with 58 scenarios and no violation.
+- **SC-007**: The manual testing playbook validator passes with 88 scenarios (Q130) and no violation.
 - **SC-008**: One Fable 5.2 medium review records a pass and no open failure.
 - **SC-009**: Strict validation passes and no acceptance row reads `Unmet`.
 - **SC-010**: The key map of `001-key-map-delta` reads approved before the first key-changing row builds.
