@@ -411,6 +411,97 @@ Three lineages found `ARCHITECTURE.md`'s `bots.cjs` line anchors stale: the CLI 
 
 ---
 
+<!-- ANCHOR:adr-005 -->
+## ADR-005: Cycle 03 fixes the command claims in the docs and keeps the status read and the Bash grant as they are
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted (AUTO-DECISION under Q110) |
+| **Date** | 2026-12-04 |
+| **Deciders** | The cycle 03 lane |
+
+---
+
+<!-- ANCHOR:adr-005-context -->
+### Context
+
+Cycle 03 reviewed the `/bots:*` and `/doctor:bots` commands against the CLI. Two findings could be fixed in code or in the docs. The status route calls itself read-only, but the first `bots status` or `bots activity` on a state root with no index builds the index and applies retention, and every read refreshes a stale identity's rows. The status command says its Bash grant covers only four read verbs, but its frontmatter grants plain `Bash`; the four-verb allowlist lives in `mode-registry.json` as a declared contract. A third finding said the `/bots:status` hint shows `--all` beside every view, while `activity` and `routines` refuse it.
+
+### Constraints
+
+- The slash-command cycle does not change runtime behaviour without a failing test first.
+- A narrower frontmatter grant changes the permission grammar every runtime mirror carries, and the runtimes read that line differently.
+<!-- /ANCHOR:adr-005-context -->
+
+---
+
+<!-- ANCHOR:adr-005-decision -->
+### Decision
+
+**We chose**: fix both claims in the docs. The status command and both status workflows now say what a read writes on its own, and the status command and the hub routing catalog entry now call the allowlist declared, not enforced. The frontmatter grant stays plain `Bash`, and whether to narrow it per runtime is saved as 07:00 question 23. The `--all` hint finding is rejected: the hint is the union of the views' flags, and the workflow inputs and the presentation table already say which view takes which flag. The run workflows now single-quote operator text, the shell form that expands nothing inside it.
+
+**How it works**: every fix is one commit on the command files, their assets, the command metadata, the command index row or the generated command bridge that mirrors the metadata.
+<!-- /ANCHOR:adr-005-decision -->
+
+---
+
+<!-- ANCHOR:adr-005-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Fix the claims in the docs** | True today, no behaviour change | The grant stays wider than the declared allowlist | 8/10 |
+| Make `bots status` never build the index | A read writes nothing | A first read then refuses until a rebuild; a runtime change in a command cycle | 3/10 |
+| Narrow the frontmatter to per-verb `Bash(...)` patterns | Enforced, not declared | Each runtime reads the grammar differently, and the mirrors all change | 5/10 |
+| Split the status hint per view | Exact | A longer hint that repeats the input table | 4/10 |
+
+**Why this one**: the defects are claims, so the claims change; the two code options are recorded for the operator.
+<!-- /ANCHOR:adr-005-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-005-consequences -->
+### Consequences
+
+**What improves**:
+- A reader of `/bots:status` knows that a first read can prune old runs, and that the allowlist is a contract the steps follow.
+
+**What it costs**:
+- The status command still holds plain `Bash` until the operator answers the grant question.
+<!-- /ANCHOR:adr-005-consequences -->
+
+---
+
+<!-- ANCHOR:adr-005-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Two lineages and the SWE pass tied each claim to code |
+| 2 | **Beyond Local Maxima?** | PASS | Code and frontmatter options weighed |
+| 3 | **Sufficient?** | PASS | `status.ts` `openSnapshot` and `mode-registry.json` `toolSurface` read |
+| 4 | **Fits Goal?** | PASS | Cycle area 3 is the commands and their assets |
+| 5 | **Open Horizons?** | PASS | The grant question is saved for the operator |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-005-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-005-impl -->
+### Implementation
+
+**What changes**:
+- The `/bots:schedule`, `/bots:run`, `/bots:status`, `/bots:create` and `/doctor:bots` command docs and assets, the bots command metadata, the command index rows and the generated command bridge.
+
+**How to roll back**: revert the cycle 03 commits one by one; each is one fix.
+<!-- /ANCHOR:adr-005-impl -->
+<!-- /ANCHOR:adr-005 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 

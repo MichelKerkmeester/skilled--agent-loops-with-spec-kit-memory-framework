@@ -1,0 +1,487 @@
+{
+  "sessionId": "fanout-glm-1796348560447-gbirdp",
+  "parentSessionId": "2026-12-04T01:42:24Z",
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 2,
+    "timestamp": "2026-12-04T01:50:03.805Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "ITER1-P1-001",
+      "severity": "P1",
+      "title": "Run workflow and presentation omit the channel setup subverb their router documents",
+      "file": ".skilled/commands/bots/assets/bots-run-auto.yaml",
+      "line": 38,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "ITER1-P2-001",
+      "severity": "P2",
+      "title": "command-metadata.json /bots:schedule entry lags the CLI and the command doc on job ids",
+      "file": ".skilled/skills/system-skilled-bots/command-metadata.json",
+      "line": 106,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "ITER1-P2-002",
+      "severity": "P2",
+      "title": "schedule.md argument-hint omits the reserved drain id and intake:<provider>",
+      "file": ".skilled/commands/bots/schedule.md",
+      "line": 3,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "ITER1-P2-003",
+      "severity": "P2",
+      "title": "schedule presentation usage line omits every reserved job id",
+      "file": ".skilled/commands/bots/assets/bots-schedule-presentation.txt",
+      "line": 36,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "ITER2-P2-005",
+      "severity": "P2",
+      "title": "Run workflow interpolates operator text into shell positions with no quoting discipline, including third-party chat content",
+      "file": ".skilled/commands/bots/assets/bots-run-auto.yaml",
+      "line": 52,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 2,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": false,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 4
+  },
+  "openFindingsCount": 5,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.89,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "contract_drift",
+      "doc_vs_code_mismatch",
+      "id_grammar_drift",
+      "injection_exposure",
+      "presentation_drift"
+    ],
+    "ruledOut": [
+      "privilege_misuse",
+      "readonly_bypass",
+      "secret_exposure"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "contract_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "id_grammar_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "presentation_drift": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "doc_vs_code_mismatch": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "injection_exposure": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "secret_exposure": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "privilege_misuse": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "readonly_bypass": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [
+    {
+      "iteration": 2,
+      "id": "SL-005",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands",
+        ".skilled/skills/system-skilled-bots/command-metadata.json"
+      ],
+      "bugClass": "secret_exposure",
+      "disposition": "ruled_out",
+      "rationale": "no scoped surface handles a secret value",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:143"
+      ],
+      "reason": "vault contract verified in CLI and scoped text"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-006",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/*.yaml"
+      ],
+      "bugClass": "privilege_misuse",
+      "disposition": "ruled_out",
+      "rationale": "least privilege holds across the surface",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:599"
+      ],
+      "reason": "no workflow passes --scope always or --expires"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/bots/status.md",
+        ".skilled/commands/doctor/bots.md"
+      ],
+      "bugClass": "readonly_bypass",
+      "disposition": "ruled_out",
+      "rationale": "carried verified from iteration 1 and re-checked",
+      "evidenceRefs": [
+        ".skilled/commands/bots/status.md:21"
+      ],
+      "reason": "verb confinement matches CLI option tables"
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 2,
+      "id": "SL-005",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands",
+        ".skilled/skills/system-skilled-bots/command-metadata.json"
+      ],
+      "bugClass": "secret_exposure",
+      "disposition": "ruled_out",
+      "rationale": "no scoped surface handles a secret value",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:143"
+      ],
+      "proof": "vault contract verified in CLI and scoped text"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-006",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/bots/assets/*.yaml"
+      ],
+      "bugClass": "privilege_misuse",
+      "disposition": "ruled_out",
+      "rationale": "least privilege holds across the surface",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:599"
+      ],
+      "proof": "no workflow passes --scope always or --expires"
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/commands/bots/status.md",
+        ".skilled/commands/doctor/bots.md"
+      ],
+      "bugClass": "readonly_bypass",
+      "disposition": "ruled_out",
+      "rationale": "carried verified from iteration 1 and re-checked",
+      "evidenceRefs": [
+        ".skilled/commands/bots/status.md:21"
+      ],
+      "proof": "verb confinement matches CLI option tables"
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "injection_exposure",
+      "secret_exposure",
+      "privilege_misuse",
+      "readonly_bypass"
+    ],
+    "covered": [
+      "injection_exposure"
+    ],
+    "ruledOut": [
+      "secret_exposure",
+      "privilege_misuse",
+      "readonly_bypass"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graph"
+  },
+  "traceability": {
+    "summary": {
+      "required": 4,
+      "executed": 4,
+      "pass": 4,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 2,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/bin/bots.cjs:1039",
+          ".skilled/bin/bots.cjs:56-60"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "pass",
+        "summary": "text-argument contract read at the parser and verb handlers; workflow templates compared against it"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/bin/bots.cjs:143",
+          ".skilled/bin/bots.cjs:1896-1965"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "pass",
+        "summary": "secrets, standing grants, confirm gates and read-only confinement each located in code or scoped text"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/skilled-bot-execution/SKILL.md"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "pass",
+        "summary": "owning packet re-read for quoting or secret doctrine; none found, recorded as shared gap evidence"
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/feature-catalog/operator-loop/messaging-channels.md:30"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "pass",
+        "summary": "channel-setup secrets path matches the catalog"
+      },
+      {
+        "applicable": false,
+        "evidence": [],
+        "gateClass": "advisory",
+        "protocolId": "agent_cross_runtime",
+        "status": "notApplicable",
+        "summary": "no cross-runtime mirror claims in scope"
+      },
+      {
+        "applicable": false,
+        "evidence": [],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "notApplicable",
+        "summary": "read-only review; no playbook scenario executed"
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

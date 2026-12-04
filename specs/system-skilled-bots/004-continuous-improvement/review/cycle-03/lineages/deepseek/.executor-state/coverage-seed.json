@@ -1,0 +1,638 @@
+{
+ "nodes": [
+  {
+   "type": "node",
+   "id": "slice:bots:create",
+   "kind": "SLICE",
+   "label": "Command bots:create"
+  },
+  {
+   "type": "node",
+   "id": "slice:bots:run",
+   "kind": "SLICE",
+   "label": "Command bots:run"
+  },
+  {
+   "type": "node",
+   "id": "slice:bots:schedule",
+   "kind": "SLICE",
+   "label": "Command bots:schedule"
+  },
+  {
+   "type": "node",
+   "id": "slice:bots:status",
+   "kind": "SLICE",
+   "label": "Command bots:status"
+  },
+  {
+   "type": "node",
+   "id": "slice:doctor:bots",
+   "kind": "SLICE",
+   "label": "Command doctor:bots"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-create-auto.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-create-confirm.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-create-presentation.txt"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-run-auto.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-run-confirm.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-run-presentation.txt"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-schedule-auto.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-schedule-confirm.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-schedule-presentation.txt"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-status-auto.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-status-confirm.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/assets/bots-status-presentation.txt"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/create.md",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/create.md"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/run.md",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/run.md"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/schedule.md",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/schedule.md"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/bots/status.md",
+   "kind": "FILE",
+   "label": ".skilled/commands/bots/status.md"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/doctor/assets/doctor-bots-auto.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/doctor/assets/doctor-bots-auto.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/doctor/assets/doctor-bots-confirm.yaml",
+   "kind": "FILE",
+   "label": ".skilled/commands/doctor/assets/doctor-bots-confirm.yaml"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+   "kind": "FILE",
+   "label": ".skilled/commands/doctor/assets/doctor-bots-presentation.txt"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/commands/doctor/bots.md",
+   "kind": "FILE",
+   "label": ".skilled/commands/doctor/bots.md"
+  },
+  {
+   "type": "node",
+   "id": "file:.skilled/skills/system-skilled-bots/command-metadata.json",
+   "kind": "FILE",
+   "label": ".skilled/skills/system-skilled-bots/command-metadata.json"
+  }
+ ],
+ "edges": [
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/create.md",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/create.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/run.md",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/run.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/schedule.md",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/schedule.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:create:.skilled/commands/bots/status.md",
+   "source": "slice:bots:create",
+   "target": "file:.skilled/commands/bots/status.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/create.md",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/create.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/run.md",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/run.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/schedule.md",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/schedule.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:run:.skilled/commands/bots/status.md",
+   "source": "slice:bots:run",
+   "target": "file:.skilled/commands/bots/status.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/create.md",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/create.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/run.md",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/run.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/schedule.md",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/schedule.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:schedule:.skilled/commands/bots/status.md",
+   "source": "slice:bots:schedule",
+   "target": "file:.skilled/commands/bots/status.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-create-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-create-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-create-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-run-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-run-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-run-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-schedule-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-status-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-status-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/assets/bots-status-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/create.md",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/create.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/run.md",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/run.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/schedule.md",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/schedule.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:bots:status:.skilled/commands/bots/status.md",
+   "source": "slice:bots:status",
+   "target": "file:.skilled/commands/bots/status.md",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:doctor:bots:.skilled/commands/doctor/assets/doctor-bots-auto.yaml",
+   "source": "slice:doctor:bots",
+   "target": "file:.skilled/commands/doctor/assets/doctor-bots-auto.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:doctor:bots:.skilled/commands/doctor/assets/doctor-bots-confirm.yaml",
+   "source": "slice:doctor:bots",
+   "target": "file:.skilled/commands/doctor/assets/doctor-bots-confirm.yaml",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:doctor:bots:.skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+   "source": "slice:doctor:bots",
+   "target": "file:.skilled/commands/doctor/assets/doctor-bots-presentation.txt",
+   "relation": "COVERS"
+  },
+  {
+   "type": "edge",
+   "id": "e:doctor:bots:.skilled/commands/doctor/bots.md",
+   "source": "slice:doctor:bots",
+   "target": "file:.skilled/commands/doctor/bots.md",
+   "relation": "COVERS"
+  }
+ ]
+}

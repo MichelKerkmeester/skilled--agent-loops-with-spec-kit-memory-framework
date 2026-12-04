@@ -18,7 +18,7 @@ mutation_boundaries:
   mutates_workspace: false
   allowed_targets:
     - "none: this route only reads. Its Bash grant runs only the bots status, bots activity, bots inbox and bots routines verbs."
-  invariant: "This route runs only the four read verbs its steps name and the files the skilled-bot-status contract names. It never runs --rebuild or --unregister, never runs bots ui, never writes a plist, never calls launchctl and never edits the bots runtime by hand."
+  invariant: "This route runs only the four read verbs its steps name and the files the skilled-bot-status contract names. It never runs --rebuild or --unregister, never runs bots ui, never writes a plist, never calls launchctl and never edits the bots runtime by hand. The CLI's reads keep the status index current on their own: the first bots status or bots activity on a state root with no index builds it and applies retention, and a read refreshes a stale identity's rows."
 
 upstream_assets:
   mode_contract: ".skilled/skills/system-skilled-bots/skilled-bot-status/SKILL.md"

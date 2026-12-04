@@ -49,7 +49,7 @@ execution:
         id: draft_written
         when: "After the BOT.md draft is written and before the handoff"
         show: "Bot id, file path, the fields set and the recipe when one was used"
-        options: ["Proceed to the handoff", "Change the fields", "Cancel"]
+        options: ["Proceed to the handoff", "Change the fields", "Cancel, keeping the draft on disk"]
         wait: true
     - "Do not run the checker from this route. Name the next step: /doctor:bots on {repo} runs the definition checker read-only over the bots/ folder."
     - "When {recipe} is given, print the recipe's commands with every {{name}} token filled, under the heading 'Operator commands (this route runs none of them, so run each yourself):'. Run none of them: this route grants no Bash."
@@ -59,4 +59,4 @@ execution:
 output: |
   STATUS=OK when every step above completes. Render the success template from the presentation contract.
   STATUS=FAIL when a step ends the run. Quote the step and render the failure template.
-  STATUS=CANCELLED when the operator cancels at the checkpoint.
+  STATUS=CANCELLED when the operator cancels at the checkpoint. The draft is already written by then and stays at {repo}/bots/{bot_id}/BOT.md, so the result names that path for the operator to keep or delete.
