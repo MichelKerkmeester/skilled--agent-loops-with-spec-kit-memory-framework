@@ -3183,3 +3183,69 @@ fn tx_06_a_click_on_the_queued_line_focuses_the_composer_and_the_notice_keeps_it
         "the label's click runs Enter"
     );
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: History And Search Review Fixes
+// ───────────────────────────────────────────────────────────────────
+
+/// The column of the first cell of `text` on a drawn row, counted in characters.
+fn column_of(row: &str, text: &str) -> u16 {
+    let at = row
+        .find(text)
+        .unwrap_or_else(|| panic!("{text:?} not on {row:?}"));
+    row[..at].chars().count() as u16
+}
+
+/// A tab click with the transcript search or the viewer open closes it, so the new tab's keys
+/// work and nothing of the Chat line is left open where nothing draws it.
+#[test]
+fn tx_16_a_tab_click_closes_the_search_and_the_viewer() {
+    for open in ["search", "viewer", "history"] {
+        let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+        state.mouse = true;
+        match open {
+            "search" => {
+                update(&mut state, Msg::Key(Key::Ctrl('f')));
+                type_text(&mut state, "reply");
+                update(&mut state, Msg::Key(Key::Enter));
+            }
+            "viewer" => {
+                update(&mut state, Msg::Key(Key::Ctrl('o')));
+            }
+            _ => {
+                update(&mut state, Msg::Key(Key::Enter));
+                type_text(&mut state, "hi");
+                update(&mut state, Msg::Key(Key::Enter));
+                update(&mut state, Msg::Key(Key::Ctrl('r')));
+                assert!(state.history_search.is_some());
+            }
+        }
+        let frame = draw_frame(&state, 80, 24);
+        let column = column_of(&frame[0], "Activity");
+        update(&mut state, Msg::Click { column, row: 0 });
+        update(&mut state, Msg::Release);
+        if open == "history" {
+            // The focused composer refuses a tab click, so the history search stays where it is
+            // drawn and keeps its keys.
+            assert_eq!(state.active_tab, Tab::Chat);
+            assert!(state.history_search.is_some());
+            continue;
+        }
+        assert_eq!(
+            state.active_tab,
+            Tab::Activity,
+            "{open}: the click moves the tab"
+        );
+        assert!(
+            state.transcript_search.is_none(),
+            "{open}: search left open"
+        );
+        assert!(state.viewer.is_none(), "{open}: viewer left open");
+        update(&mut state, Msg::Key(Key::Alt('2')));
+        assert_eq!(
+            state.active_tab,
+            Tab::Inbox,
+            "{open}: the new tab's keys work"
+        );
+    }
+}

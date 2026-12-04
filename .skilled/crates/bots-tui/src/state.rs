@@ -2866,6 +2866,21 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     }
 }
 
+/// Closes the Chat tab's own lines before a tab change: the transcript search, the history search
+/// with its draft put back, and the viewer with any selection made in it. Each is drawn only on
+/// the Chat tab yet takes the keys on every tab, so one left open would swallow the new tab's keys.
+fn close_chat_lines(state: &mut State) {
+    state.transcript_search = None;
+    if let Some(search) = state.history_search.take() {
+        state.chat_view.draft = search.draft;
+        state.chat_view.caret = search.caret;
+    }
+    if state.viewer.take().is_some() {
+        state.selection = None;
+        state.press = None;
+    }
+}
+
 /// Whether the detail page is what draws: it was opened and its row is still selected. A read
 /// that leaves no row brings the list or its empty state back, so the keys follow that. On the
 /// Chat tab the docked fields count as the open detail, so the same keys close them.
@@ -3560,18 +3575,21 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
         Action::SelectTab(tab) => {
             // A tab the operator picks ends the way back, so a later Esc never jumps elsewhere.
             state.drill_origin = None;
+            close_chat_lines(state);
             state.active_tab = tab;
             chat_first_choice(state);
             refresh(state)
         }
         Action::PrevTab => {
             state.drill_origin = None;
+            close_chat_lines(state);
             state.active_tab = state.active_tab.prev();
             chat_first_choice(state);
             refresh(state)
         }
         Action::NextTab => {
             state.drill_origin = None;
+            close_chat_lines(state);
             state.active_tab = state.active_tab.next();
             chat_first_choice(state);
             refresh(state)
