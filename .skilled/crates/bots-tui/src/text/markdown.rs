@@ -13,6 +13,7 @@
 
 use unicode_width::UnicodeWidthChar;
 
+use crate::text::highlight::{lang, tokens, Token};
 use crate::text::printable;
 
 // ───────────────────────────────────────────────────────────────────
@@ -34,8 +35,9 @@ pub enum Mark {
     Heading,
     /// The marker a bullet item starts with.
     Bullet,
-    /// A line of a fenced block, kept verbatim.
-    Block,
+    /// A run of a fenced block, kept verbatim, with the kind of code its whole source line gave
+    /// it. A block whose tag names no language the tokenizer knows is plain throughout.
+    Block(Token),
 }
 
 /// A run of text with one meaning.
@@ -127,7 +129,9 @@ fn fence_at(line: &str) -> Option<String> {
 /// The display lines of one line of a fenced block, wrapped hard at the width.
 ///
 /// A tab becomes four spaces and the indentation is kept, because the shape of a block is part
-/// of what it shows. The walk breaks between any two characters, so a wide character still lands
+/// of what it shows. The source line is tokenized once, before the wrap, and each character
+/// carries its kind across a break, so a string or a comment the pane splits keeps its colour on
+/// the next row. The walk breaks between any two characters, so a wide character still lands
 /// whole on one line.
 fn block_lines(line: &str, tag: &str, width: usize) -> Vec<MdLine> {
     let mut spaced = String::with_capacity(line.len());
@@ -139,36 +143,46 @@ fn block_lines(line: &str, tag: &str, width: usize) -> Vec<MdLine> {
         }
     }
     let text = printable(&spaced);
+    let code = Some(tag.to_string());
     if text.is_empty() {
         return vec![MdLine {
             segs: Vec::new(),
-            code: Some(tag.to_string()),
+            code,
         }];
     }
+    let mut glyphs: Vec<Glyph> = Vec::with_capacity(text.len());
+    match lang(tag) {
+        Some(lang) => {
+            for (run, token) in tokens(lang, &text) {
+                for c in run.chars() {
+                    glyphs.push((c, Mark::Block(token)));
+                }
+            }
+        }
+        None => {
+            for c in text.chars() {
+                glyphs.push((c, Mark::Block(Token::Plain)));
+            }
+        }
+    }
     let mut lines = Vec::new();
-    let mut row = String::new();
+    let mut row: Row = Vec::new();
     let mut used = 0usize;
-    for c in text.chars() {
-        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+    for glyph in glyphs {
+        let step = UnicodeWidthChar::width(glyph.0).unwrap_or(0);
         if used.saturating_add(step) > width && !row.is_empty() {
             lines.push(MdLine {
-                segs: vec![Seg {
-                    text: std::mem::take(&mut row),
-                    mark: Mark::Block,
-                }],
-                code: Some(tag.to_string()),
+                segs: segs_of(&std::mem::take(&mut row)),
+                code: code.clone(),
             });
             used = 0;
         }
-        row.push(c);
+        row.push(glyph);
         used = used.saturating_add(step);
     }
     lines.push(MdLine {
-        segs: vec![Seg {
-            text: row,
-            mark: Mark::Block,
-        }],
-        code: Some(tag.to_string()),
+        segs: segs_of(&row),
+        code,
     });
     lines
 }
@@ -540,7 +554,12 @@ mod tests {
         assert_eq!(block.len(), 3);
         for line in &block {
             assert_eq!(line.code.as_deref(), Some("rust"));
-            assert_eq!(marks(line), vec![Mark::Block]);
+            assert!(
+                marks(line)
+                    .iter()
+                    .all(|mark| matches!(mark, Mark::Block(_))),
+                "{line:?}"
+            );
         }
         assert_eq!(
             block.iter().map(|line| line.text()).collect::<Vec<_>>(),
@@ -609,7 +628,7 @@ mod tests {
         assert_eq!(lines[1].text(), "cargo test");
         assert_eq!(lines[2].code.as_deref(), Some("sh"));
         assert_eq!(lines[2].text(), "# not a heading");
-        assert_eq!(marks(&lines[2]), vec![Mark::Block]);
+        assert_eq!(marks(&lines[2]), vec![Mark::Block(Token::Comment)]);
     }
 
     /// A block line breaks hard at the column and a wide character is never split.

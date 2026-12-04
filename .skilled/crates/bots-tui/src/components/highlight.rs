@@ -8,6 +8,7 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
+use ratatui::style::Style;
 use ratatui::text::Span;
 
 use crate::style::look::Look;
@@ -30,19 +31,21 @@ pub fn code_spans(look: &Look, tag: &str, text: &str) -> Vec<Span<'static>> {
     };
     tokens(lang, text)
         .into_iter()
-        .map(|(run, token)| {
-            let style = match token {
-                Token::Plain => look.role(|roles| roles.md_block),
-                Token::Keyword => look.role(|roles| roles.code_keyword),
-                Token::Str => look.role(|roles| roles.code_string),
-                Token::Comment => look.role(|roles| roles.code_comment),
-                Token::Number => look.role(|roles| roles.code_number),
-                Token::Added => look.role(|roles| roles.code_added),
-                Token::Removed => look.role(|roles| roles.code_removed),
-            };
-            Span::styled(run, style)
-        })
+        .map(|(run, token)| Span::styled(run, token_style(look, token)))
         .collect()
+}
+
+/// The style a kind of code draws in, the one place a token meets its role.
+pub fn token_style(look: &Look, token: Token) -> Style {
+    match token {
+        Token::Plain => look.role(|roles| roles.md_block),
+        Token::Keyword => look.role(|roles| roles.code_keyword),
+        Token::Str => look.role(|roles| roles.code_string),
+        Token::Comment => look.role(|roles| roles.code_comment),
+        Token::Number => look.role(|roles| roles.code_number),
+        Token::Added => look.role(|roles| roles.code_added),
+        Token::Removed => look.role(|roles| roles.code_removed),
+    }
 }
 
 // ───────────────────────────────────────────────────────────────────

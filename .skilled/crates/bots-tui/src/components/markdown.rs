@@ -10,7 +10,7 @@
 
 use ratatui::text::Span;
 
-use crate::components::highlight::code_spans;
+use crate::components::highlight::token_style;
 use crate::style::look::Look;
 use crate::text::markdown::{Mark, MdLine};
 
@@ -24,16 +24,9 @@ use crate::text::markdown::{Mark, MdLine};
 /// asterisk or hyphen of the source reaches the cell. Every glyph is one cell, so the line keeps
 /// the width the wrap measured.
 ///
-/// A fenced block's line is highlighted by its tag while `highlight` holds, and draws as one
-/// plain run otherwise.
+/// A fenced block's runs draw in the colour of their kind of code while `highlight` holds, and
+/// all in the block's one plain look otherwise.
 pub fn md_spans(look: &Look, line: &MdLine, highlight: bool) -> Vec<Span<'static>> {
-    if let (true, Some(tag)) = (highlight, line.code.as_deref()) {
-        return line
-            .segs
-            .iter()
-            .flat_map(|seg| code_spans(look, tag, &seg.text))
-            .collect();
-    }
     line.segs
         .iter()
         .map(|seg| match seg.mark {
@@ -46,7 +39,10 @@ pub fn md_spans(look: &Look, line: &MdLine, highlight: bool) -> Vec<Span<'static
                 look.glyph(|glyphs| glyphs.list_bullet),
                 look.role(|roles| roles.md_bullet),
             ),
-            Mark::Block => Span::styled(seg.text.clone(), look.role(|roles| roles.md_block)),
+            Mark::Block(token) if highlight => {
+                Span::styled(seg.text.clone(), token_style(look, token))
+            }
+            Mark::Block(_) => Span::styled(seg.text.clone(), look.role(|roles| roles.md_block)),
         })
         .collect()
 }
@@ -80,6 +76,55 @@ mod tests {
         let ascii = Look::new(&SHEET, Tier::C16, false, true);
         assert_eq!(drawn(&unicode, &lines[0]), "\u{25e6} first");
         assert_eq!(drawn(&ascii, &lines[0]), "- first");
+    }
+
+    /// The style of every drawn character of a render, row after row, so a case reads the colour a
+    /// character keeps across a wrap.
+    fn styles_per_char(look: &Look, lines: &[MdLine]) -> Vec<(char, ratatui::style::Style)> {
+        let mut out = Vec::new();
+        for line in lines {
+            for span in md_spans(look, line, true) {
+                for c in span.content.chars() {
+                    out.push((c, span.style));
+                }
+            }
+        }
+        out
+    }
+
+    /// A code line the pane wraps keeps each character's colour on the next row: a split string
+    /// stays a string, the text after it stays plain and a split comment stays a comment. A
+    /// wrapped diff line keeps its removed colour on every row.
+    #[test]
+    fn tx_19_a_wrapped_code_line_keeps_its_colours_on_the_next_row() {
+        use crate::text::highlight::{tokens, Lang, Token};
+        let look = Look::new(&SHEET, Tier::C256, false, false);
+        let source = "let message = \"a long string literal that wraps past the pane\"; // and a trailing comment that wraps too";
+        let lines = render(&format!("```rust\n{source}\n```"), 40);
+        assert!(lines.len() > 2, "the line wraps");
+        let mut want = Vec::new();
+        for (run, token) in tokens(Lang::Rust, source) {
+            let style = match token {
+                Token::Str => look.role(|roles| roles.code_string),
+                Token::Comment => look.role(|roles| roles.code_comment),
+                Token::Keyword => look.role(|roles| roles.code_keyword),
+                _ => look.role(|roles| roles.md_block),
+            };
+            for c in run.chars() {
+                want.push((c, style));
+            }
+        }
+        assert_eq!(styles_per_char(&look, &lines), want);
+
+        let diff = render(
+            "```diff\n-removed line that runs well past the width of the pane\n```",
+            20,
+        );
+        assert!(diff.len() > 1, "the diff line wraps");
+        let removed = look.role(|roles| roles.code_removed);
+        for (c, style) in styles_per_char(&look, &diff) {
+            assert_eq!(style, removed, "{c:?} lost the removed colour");
+        }
     }
 
     /// Bold, a heading and inline code each take their own role, and mono keeps the weights.

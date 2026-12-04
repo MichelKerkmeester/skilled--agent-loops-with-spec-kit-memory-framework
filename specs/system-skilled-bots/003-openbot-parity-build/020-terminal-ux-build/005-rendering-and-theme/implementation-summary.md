@@ -158,11 +158,10 @@ Base: 241727126ba
 ## Known Limitations
 
 1. **The review is open.** AC-008 waits on the Fable Z2 review and AC-009 on AC-008, so both read `Unmet`.
-2. **A long code line wrapped by the pane is coloured per row.** Each wrapped row of a block line is tokenized on its own, so a string split by the wrap loses its colour on the next row.
-3. **The markdown subset is the one the row names.** Block quotes, numbered list marks, tables, links and nested marks draw as their text (PD-3).
-4. **Two readings wait on the operator.** The quiet inks above 16 colours (#29) and what `Esc` restores after a kept theme (#30).
-5. **PD-1's literal check does not pass.** 020.004 holds AC-006 and AC-011 (ADR-008).
-6. **No playbook gap.** No existing scenario quotes a changed line, and the count stays 58.
+2. **The markdown subset is the one the row names.** Block quotes, numbered list marks, tables, links and nested marks draw as their text (PD-3).
+3. **Two readings wait on the operator.** The quiet inks above 16 colours (#29) and what `Esc` restores after a kept theme (#30).
+4. **PD-1's literal check does not pass.** 020.004 holds AC-006 and AC-011 (ADR-008).
+5. **No playbook gap.** No existing scenario quotes a changed line, and the count stays 58.
 <!-- /ANCHOR:limitations -->
 
 
