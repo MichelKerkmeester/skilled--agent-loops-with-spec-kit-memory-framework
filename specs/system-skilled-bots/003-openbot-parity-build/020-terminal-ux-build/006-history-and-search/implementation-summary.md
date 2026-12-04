@@ -62,14 +62,18 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. Four of the 
 | File | Action | Purpose |
 |------|--------|---------|
 | `.skilled/crates/bots-tui/src/keys.rs` | Modify | `Ctrl+R` in chat typing and the keys inside the history search, `Home` and `End` in `main` on the Chat tab, `Ctrl+F`, `n` and `N` in `main` and the search line and `Ctrl+O` with the viewer keys (TX-05, TX-12, TX-16, TX-18) |
-| `.skilled/crates/bots-tui/src/state.rs` | Modify | The history search, the transcript search, the viewer scroll, the sticky header line, the jump to either end and the `print` state (TX-05, TX-12, TX-16, TX-18, TX-22, TX-25) |
-| `.skilled/crates/bots-tui/src/view/panes.rs` | Modify | The history search line, the transcript search line and its match highlight, the newer marker naming `End` and the sticky header row (TX-05, TX-12, TX-16, TX-22) |
-| `.skilled/crates/bots-tui/src/view/overlay.rs` | Modify | The full-screen transcript viewer of TX-18 |
-| `.skilled/crates/bots-tui/src/app.rs` | Modify | The `print` command's write of the shown conversation when the screen exits (TX-25) |
-| `.skilled/crates/bots-tui/src/terminal.rs` | Modify | The scrollback write of TX-25 |
-| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | The `tx_05_`, `tx_12_`, `tx_16_` and `tx_22_` tests |
-| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_18_` test |
+| `.skilled/crates/bots-tui/src/state.rs` | Modify | The history search, the transcript search, the viewer scroll, the jump to either end and the `print` state (TX-05, TX-12, TX-16, TX-18, TX-25) |
+| `.skilled/crates/bots-tui/src/screens/chat.rs` | Modify | The history search line, the transcript search line, the viewer body and the operator line named above a cut window (TX-05, TX-16, TX-18, TX-22) |
+| `.skilled/crates/bots-tui/src/screens/mod.rs` | Modify | The transcript search's match marks and the full-screen viewer with its footer (TX-16, TX-18) |
+| `.skilled/crates/bots-tui/src/components/scroll_marker.rs` | Modify | The earlier marker naming the newest operator line above the window, clipped by display width (TX-22) |
+| `.skilled/crates/bots-tui/src/app.rs` | Modify | The `print` command's write of the shown conversation when the screen exits cleanly (TX-25) |
+| `.skilled/crates/bots-tui/src/lib.rs` | Modify | The exit path that writes the armed conversation to stdout, or one line to stderr when it is empty (TX-25) |
+| `.skilled/crates/bots-tui/src/cli.rs` | Modify | The chat send test reads only its own stderr file |
+| `.skilled/crates/bots-tui/tests/chat.rs` | Modify | The `tx_05_`, `tx_12_`, `tx_16_`, `tx_18_` and `tx_22_` tests |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modify | The `tx_25_` test of the `print` menu command and its text |
 | `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_25_` test of `print` and the second `Ctrl+D` |
+| `.skilled/crates/bots-tui/tests/golden.rs` and `tests/golden/chat.txt`, `lists.txt`, `panels.txt` | Modify | The golden frames of the changed footers, the named operator line and the transcript viewer |
+| `.skilled/crates/bots-tui/design/chat-mockups.md` | Modify | The chat frames the named operator line changed (PD-11) |
 | `.skilled/crates/bots-tui/README.md` | Modify | The history search, the transcript search and viewer, the `print` command and their keys |
 | `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The key table and the menu entries gain the six rows' keys, the two search lines, the viewer and `print` |
 | `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The searching steps and the `print` menu entry |

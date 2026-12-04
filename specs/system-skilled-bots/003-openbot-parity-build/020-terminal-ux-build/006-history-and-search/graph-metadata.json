@@ -50,17 +50,17 @@
       "implementation-summary.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/src/state.rs",
+      ".skilled/crates/bots-tui/src/screens/chat.rs",
+      ".skilled/crates/bots-tui/src/screens/mod.rs",
+      ".skilled/crates/bots-tui/src/components/scroll_marker.rs",
       ".skilled/crates/bots-tui/src/app.rs",
-      ".skilled/crates/bots-tui/src/terminal.rs",
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/cli.rs",
       ".skilled/crates/bots-tui/tests/chat.rs",
       ".skilled/crates/bots-tui/tests/render_keys.rs",
       ".skilled/crates/bots-tui/tests/pty_smoke.rs",
-      ".skilled/crates/bots-tui/README.md",
-      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
-      "evidence/review.md",
-      ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
+      ".skilled/crates/bots-tui/tests/golden.rs",
+      ".skilled/crates/bots-tui/design/chat-mockups.md"
     ],
     "entities": [
       {
@@ -118,21 +118,39 @@
         "source": "derived"
       },
       {
+        "name": "chat.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/screens/chat.rs",
+        "source": "derived"
+      },
+      {
+        "name": "mod.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/screens/mod.rs",
+        "source": "derived"
+      },
+      {
+        "name": "scroll_marker.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/components/scroll_marker.rs",
+        "source": "derived"
+      },
+      {
         "name": "app.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/app.rs",
         "source": "derived"
       },
       {
-        "name": "terminal.rs",
+        "name": "lib.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/src/terminal.rs",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
         "source": "derived"
       },
       {
-        "name": "chat.rs",
+        "name": "cli.rs",
         "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/chat.rs",
+        "path": ".skilled/crates/bots-tui/src/cli.rs",
         "source": "derived"
       },
       {
@@ -148,39 +166,15 @@
         "source": "derived"
       },
       {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
+        "name": "golden.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/tests/golden.rs",
         "source": "derived"
       },
       {
-        "name": "terminal-screen.md",
+        "name": "chat-mockups.md",
         "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
-        "source": "derived"
-      },
-      {
-        "name": "USER-GUIDE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
-        "source": "derived"
-      },
-      {
-        "name": "review.md",
-        "kind": "doc",
-        "path": "evidence/review.md",
-        "source": "derived"
-      },
-      {
-        "name": "mockups.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/design/mockups.md",
-        "source": "derived"
-      },
-      {
-        "name": "ARCHITECTURE.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+        "path": ".skilled/crates/bots-tui/design/chat-mockups.md",
         "source": "derived"
       },
       {
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Handoff Criteria",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:37Z",
-    "last_save_at": "2026-12-04T15:58:46.271Z",
+    "last_save_at": "2026-12-04T16:40:39.200Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:904d951956dacca5b5a6ea4c2e405041eb7d7d6733507c72c8584bf54d146def",
+    "source_fingerprint": "sha256:5890b0a7a286d35999d5920c0826bff05403b82c3e891ce4672b48ae28b08559",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "0e0ccaacc2551b51c8563b445e9a01ecf4616d845e6768d2c6e03df8961ca0d6",
       "plan.md": "7e347f44d866c234f33b85ccffb0b1afaac1a2bbc29692e1743ec44370754699",
       "tasks.md": "b6720b1eb98e6a63bcc2e9248882d8b4380a6c22a0d11d73343984fe7decc676",
       "decision-record.md": "55931cdda294e6dec6ae28f812806ebaefbed210ef5f78268a67e436ffa8d718",
-      "implementation-summary.md": "3007073ebe2d72fb4b501376e9f3d62de8b624577217a7e55d29c3b3ad0e8ae0"
+      "implementation-summary.md": "dccb42802c63d33cc3c46f1990a824eeb077794eb556ba309ab7eb7ac9f1bbb2"
     },
     "last_active_at": null
   }
