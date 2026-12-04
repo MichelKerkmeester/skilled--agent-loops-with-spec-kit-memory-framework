@@ -9,17 +9,17 @@ contextType: "planning"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme"
-    last_updated_at: "2026-12-02T08:00:00Z"
-    last_updated_by: "020-plan"
-    recent_action: "Authored the durable directive"
-    next_safe_action: "Execute against the completion criteria"
+    last_updated_at: "2026-12-04T18:00:00Z"
+    last_updated_by: "020-005-close"
+    recent_action: "Closed the unit at the close batch head, every criterion held"
+    next_safe_action: "The coordinator merges the close batch and runs its narrow Opus medium check"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-005-goal"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -61,12 +61,12 @@ Frozen choices. Changing one is an amendment.
 <!-- ANCHOR:completion -->
 ## 3. COMPLETION CRITERIA
 
-- [ ] `for t in tx_04_ tx_17_ tx_19_ mono_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
-- [ ] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
-- [ ] `rg -c '\| fable \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/evidence/review.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/acceptance-criteria.md` prints nothing.
-- [ ] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `1`.
+- [x] `for t in tx_04_ tx_17_ tx_19_ mono_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
+- [x] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
+- [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [x] Amended under Q127 (no more Fable, Opus medium reviews): `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/evidence/review.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme/acceptance-criteria.md` prints nothing.
+- [x] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `1`.
 <!-- /ANCHOR:completion -->
 
 ---
@@ -83,7 +83,9 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme` prints `RESULT: PASSED` |
-| Build | Done, review open | Row 0 `5b660f4caaf`, TX-04 `b0e0c84cf3d`, TX-19 `e00850bc09f`, TX-17 `289d6874e08`, guides `543216cf585`. Crate suite 876/0/1 and npm 1652/0 through the lock, playbook 58/0. The Fable Z2 review is the coordinator's next step |
+| Build | Done | Row 0 `5b660f4caaf`, TX-04 `b0e0c84cf3d`, TX-19 `e00850bc09f`, TX-17 `289d6874e08`, guides `543216cf585`. Crate suite 876/0/1 and npm 1652/0 through the lock, playbook 58/0. The Fable Z2 review is the coordinator's next step |
+| Z2 rounds 1 and 2 | Done | Fable 5.2 medium: round 1 revise, closed by the fix round `7512c8fc69d..1d411c05a06`; round 2 pass with five P2 and O-1 |
+| Close batch | Done | Nine commits `1d8b65ebc78..ca46bfdaa1e`, each red first, ADR-010. Crate suite 946/0/1 and npm 1654/0 through the lock, typecheck 0, fmt and clippy 0, playbook 58/0. Its narrow Opus medium check (Q127) is the coordinator's |
 
 ### Deviations and findings
 
@@ -97,5 +99,6 @@ and findings belong here.
 | PD-12 test names | The coordinator's revisable choice, as PD-12 in the PD table of ../spec.md states it. |
 | Workers and re-anchors | ADR-001 and ADR-002 in `decision-record.md`, under Q110 |
 | Open readings | ADR-003 (#29) and ADR-005 (#30) wait on the operator, ADR-008 records 020.004's two held rows |
+| Q127 review criterion | The fourth criterion accepts a `fable` or an `opus` row at medium effort, as the operator's Q127 ruling asks of every unit |
 | REQ-005 rides in D8 | The no-new-dependency rule is a decision rather than a criterion, because its check needs the base sha that T000 records, so the goal keeps the six criteria of the phase plan |
 <!-- /ANCHOR:log -->

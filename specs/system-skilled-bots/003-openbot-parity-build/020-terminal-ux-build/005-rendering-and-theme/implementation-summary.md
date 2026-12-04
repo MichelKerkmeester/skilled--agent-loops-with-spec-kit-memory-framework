@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Built state of phase 20.5: row 0 and the three rendering and theme rows are built and gated, and the Fable review is the open step."
+description: "Built state of phase 20.5: row 0, the three rendering and theme rows, the fix round and the close batch are built and gated, and the unit is Complete."
 trigger_phrases:
   - "rendering and theme implementation summary"
   - "phase 5 rendering summary"
@@ -9,17 +9,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/005-rendering-and-theme"
-    last_updated_at: "2026-12-04T10:20:00Z"
-    last_updated_by: "020-005-build"
-    recent_action: "Built row 0, TX-04, TX-19, TX-17 and the guides"
-    next_safe_action: "The coordinator runs the Fable 5.2 medium Z2 review"
+    last_updated_at: "2026-12-04T18:00:00Z"
+    last_updated_by: "020-005-close"
+    recent_action: "Built the close batch of Z2 round 2 and closed the records"
+    next_safe_action: "The coordinator merges the close batch and runs its narrow Opus medium check (Q127)"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-005-summary"
       parent_session_id: null
-    completion_pct: 80
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 005-rendering-and-theme |
-| **Status** | In Progress: built and gated, the Fable Z2 review is open |
-| **Completed** | Not yet |
+| **Status** | Complete |
+| **Completed** | 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -52,8 +52,10 @@ _memory:
 Row 0 and the three rendering and theme rows are built, each with tests named after its row.
 
 - **Row 0.** Keys that reach the loop together while the command menu is open land in its filter, through the same path a typed key takes, and a test now holds the overlay half of the paste scope.
-- **TX-04.** A reply's heading, bold, italic, inline code, list items and fenced blocks draw as structure in the Chat transcript. No hash, asterisk, backtick or tilde that marks structure reaches a cell, including code inside bold or italic, bold inside italic, a heading's closing hashes, a `~~~` fence and a fence under a list item, while a marker with no partner stays as the character it was. A block keeps its order and indent and wraps hard inside the reply's column, and Mono and ASCII keep the same structure.
+- **TX-04.** A reply's heading, bold, italic, inline code, list items and fenced blocks draw as structure in the Chat transcript. No hash, asterisk, backtick or tilde that marks structure reaches a cell in the shapes the tests hold: code inside bold or italic, bold inside italic, a run of three stars opening or closing bold and italic together (`***both***`, `*note: **important***`, `**bold *it***`), a heading's closing hashes, a `~~~` fence, and a fence under a bullet or a numbered item, also after a dedent out of a nested item. A marker with no partner stays as the character it was, and a `**` with a space on both sides is text, so `2 ** 3 ** 2` keeps its operators. Other nestings of emphasis are read as these rules give and are not claimed. A block keeps its order and indent and wraps hard inside the reply's column, and Mono and ASCII keep the same structure.
 - **TX-19.** A fenced block tagged rust, TypeScript or JavaScript, Python, shell, JSON or diff colours its keywords, strings, comments, numbers and diff lines. An untagged block draws in one colour. `Alt+H` in `main` on the Chat tab turns the colouring off and back on.
+- **Fix round, plan rows 1, 2 and 6 (Q125, ADR-009).** Plan row 1: the chat composer draws in every state with a bot, loading and failed included, and a refusal no typed line can fix (`bot-unknown`, `identity-unknown`) holds it (`fc595781cd5`). Plan row 2: a refused chat read reads as one sentence with its next step, the raw line kept for the fields panel (`db785a9f826`). Plan row 6: one test holds the composer's surroundings at four sizes, and `pane_frame::paint` no longer draws the composer over the top bar (`1d411c05a06`, ADR-009). Q121 holds a failure on the finished-run line for its five seconds (`5add30f21a1`).
+- **Close batch (Z2 round 2).** Three-star runs and spaced pairs (`1d8b65ebc78`), a fence under a numbered item (`4103e7efa4e`), item columns kept on a stack after a dedent (`28a2e79b6ec`), a deep item's mark kept with its text on a narrow row (`7ec50f59437`), five behaviours held by tests (`7cf9d30ec53`), a held composer offered no typing and given its step once rows are drawn (`ee5b5b1a376`), the caret wrapped to a new row when a draft row fills (`d2176a01c39`) and the `code_spans` guide row corrected (`ca46bfdaa1e`). ADR-010 records the readings.
 - **TX-17.** `--theme system|dark|light|mono` picks the theme, `system` by default, and the `ui` verb passes it through. `Alt+T` in `main` opens the theme list, whose arrows preview each theme, `Enter` keeps it and `Esc` puts back the theme it opened on. `NO_COLOR`, `TERM=dumb`, a piped stdout and `--mono` still draw without colour, and the list then offers Mono alone.
 
 ### Files Changed
@@ -77,7 +79,13 @@ Row 0 and the three rendering and theme rows are built, each with tests named af
 | `.skilled/crates/bots-tui/tests/golden/panels.txt` and `lists.txt` | Modify | The help and menu frames that list the two new keys |
 | `.skilled/skills/system-skilled-bots/runtime/tests/cli-ui.vitest.ts` | Modify | The verb's `--theme` pass-through and refusal |
 | `.skilled/crates/bots-tui/README.md`, `terminal-screen.md`, `USER-GUIDE.md` and the terminal screen feature catalog entry | Modify | The flag, the list, the two keys and how a reply draws |
-| `decision-record.md` | Create | ADR-001 to ADR-008 |
+| `.skilled/crates/bots-tui/src/components/composer.rs` | Modify | The composer in every state, the held row (plan row 1) |
+| `.skilled/crates/bots-tui/src/components/pane_frame.rs` | Modify | The composer stays inside its pane and keeps the caret's row (ADR-009) |
+| `.skilled/crates/bots-tui/src/components/detail_block.rs` | Modify | The fields panel keeps a refused read's raw line (plan row 2) |
+| `.skilled/crates/bots-tui/src/screens/chat.rs` | Modify | The composer in every state, the held welcome form and the held step row |
+| `.skilled/crates/bots-tui/tests/fixtures/bots` | Modify | The refusing chat reads the plan row 2 tests run |
+| `decision-record.md` | Create | ADR-001 to ADR-010 |
+| `evidence/review.md` | Create | The two Fable rounds and the close batch's rows |
 
 No frame fixture under `design/` changed, so no packet copy did, and no connection the architecture map shows changed, so Z5 had nothing to move.
 
@@ -144,12 +152,12 @@ Base: 241727126ba
 |-------|--------|
 | `ct tx_04_`, `ct tx_17_`, `ct tx_19_`, `ct mono_` and `ct tx_17_no_color_beats_theme` | Each prints at least `1` (2, 2, 2, 3 and 1) |
 | `cargo fmt --check` and `cargo clippy --locked --all-targets -D warnings` | Both exit 0 |
-| The full `cargo test --locked` through `suite-lock.sh` | Exit 0: 876 passed, 0 failed, 1 ignored |
-| `npm test` and `npm run typecheck` through `suite-lock.sh` | Exit 0: 74 files, 1652 tests passed, and typecheck exits 0 |
+| The full `cargo test --locked` through `suite-lock.sh` | Exit 0 at the close batch head: 946 passed, 0 failed, 1 ignored (lib 485, answer_flow 45, architecture 4, chat 119, cli_client 17, end_to_end 14, gallery 5, golden 5, notices 1, panes 112, pty_smoke 18, render_keys 121). 876 at the build, 914 at Z2 round 2 |
+| `npm test` and `npm run typecheck` through `suite-lock.sh` | Exit 0 at the close batch head: 74 files, 1654 tests passed, and typecheck exits 0 |
 | `git diff 241727126ba..HEAD -- .skilled/crates/bots-tui/Cargo.toml` | Prints nothing |
 | The playbook validator | `PASS`, `scenarios=58`, `violations=0` |
-| The Fable 5.2 medium review rows in `evidence/review.md` | Not run. The coordinator runs Z2 (D5) |
-| `validate.sh --strict` | See the close of this build |
+| The review rows in `evidence/review.md` | Z2 round 1 revise, closed by the fix round; Z2 round 2 pass (Fable 5.2 medium). `rg -c '\| fable \| medium \| pass \|$'` prints `13` and no row reads `fail` |
+| `validate.sh --strict` | `RESULT: PASSED` at the close batch head |
 <!-- /ANCHOR:verification -->
 
 ---
@@ -157,8 +165,8 @@ Base: 241727126ba
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The review is open.** AC-008 waits on the Fable Z2 review and AC-009 on AC-008, so both read `Unmet`.
-2. **The markdown subset is the one the row names.** Block quotes, numbered list marks, tables and links draw as their text (PD-3).
+1. **The close batch awaits its narrow check.** Its nine rows in `evidence/review.md` read `open` until the coordinator's Opus 5.5 medium check (Q127). No criterion waits on it.
+2. **The markdown subset is the one the row names.** Block quotes, numbered list marks, tables and links draw as their text (PD-3). A numbered item sets the column a fence under it may stand at, and its number draws as typed.
 3. **Two readings wait on the operator.** The quiet inks above 16 colours (#29) and what `Esc` restores after a kept theme (#30).
 4. **PD-1's literal check does not pass.** 020.004 holds AC-006 and AC-011 (ADR-008).
 5. **No playbook gap.** No existing scenario quotes a changed line, and the count stays 58.
