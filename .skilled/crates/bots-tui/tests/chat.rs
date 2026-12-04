@@ -3794,6 +3794,21 @@ fn tx_28_the_list_reads_git_ls_files_or_walks_the_folder() {
     let listed = list_files(&many.0);
     assert_eq!(listed.len(), 200, "the walk stops at 200");
 
+    // `git ls-files` has no cap of its own, so the list caps what it prints.
+    let big = Scratch::new("big");
+    let init = std::process::Command::new("git")
+        .args(["init", "-q"])
+        .current_dir(&big.0)
+        .status()
+        .expect("git runs");
+    assert!(init.success());
+    for at in 0..201 {
+        big.file(&format!("f{at:03}.rs"));
+    }
+    let listed = list_files(&big.0);
+    assert_eq!(listed.len(), 200, "a repository's listing stops at 200");
+    assert_eq!(listed.last().map(String::as_str), Some("f199.rs"));
+
     let broken = Scratch::new("broken");
     broken.file("kept.rs");
     std::fs::write(broken.0.join(".git"), "gitdir: /nonexistent/elsewhere\n")

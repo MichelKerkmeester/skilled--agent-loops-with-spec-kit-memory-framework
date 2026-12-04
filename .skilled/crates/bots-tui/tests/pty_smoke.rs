@@ -2626,9 +2626,10 @@ fn drafts_in(dir: &Path) -> Vec<String> {
 }
 
 /// `Ctrl+G` hands the terminal to `EDITOR` on an owner-only draft file and brings the edited file
-/// back as the draft, with the file gone. An editor that exits 1 leaves the draft as it was, the
-/// status row says so and no file is left. Each return puts bracketed paste and mouse capture
-/// back on, and a start removes the draft a dead screen left.
+/// back as the draft, with the file gone. The screen leaves its modes before the editor starts and
+/// stops reading keys, so a line typed on the terminal reaches the editor. An editor that exits 1
+/// leaves the draft as it was, the status row says so and no file is left. Each return puts
+/// bracketed paste and mouse capture back on, and a start removes the draft a dead screen left.
 #[test]
 fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
     let dir = std::env::temp_dir().join(format!("bots-tui-pty-editor-{}", std::process::id()));
@@ -2649,7 +2650,7 @@ fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
     std::fs::write(
         &editor,
         format!(
-            "#!/bin/sh\nls -l \"$1\" > '{}'\nif [ -f '{}' ]; then exit 1; fi\nprintf '\\nfrom editor\\n' >> \"$1\"\n",
+            "#!/bin/sh\nls -l \"$1\" > '{}'\nif [ -f '{}' ]; then exit 1; fi\nprintf 'editor-reads\\n'\nsleep 1\nread line < /dev/tty\nprintf '\\n%s\\n' \"$line\" >> \"$1\"\n",
             mode.display(),
             fail.display()
         ),
@@ -2687,6 +2688,26 @@ fn tx_15_ctrl_g_edits_the_draft_in_editor_and_leaves_no_file() {
 
     let before = written(&session.output);
     press(&mut session.keys, b"\x07");
+    // The editor waits a second before it reads its line from the terminal, so a screen still
+    // reading keys would take the line first, and the modes must be off before the editor writes.
+    let handed = wait_bytes(
+        &session.output,
+        before,
+        b"editor-reads",
+        Duration::from_secs(15),
+    );
+    let started = find(&handed, b"editor-reads").expect("the editor wrote its marker");
+    for (mode, what) in [
+        (&b"\x1b[?1049l"[..], "the alternate screen"),
+        (&b"\x1b[?1006l"[..], "mouse capture"),
+        (&b"\x1b[?2004l"[..], "bracketed paste"),
+    ] {
+        assert!(
+            find(&handed[..started], mode).is_some(),
+            "{what} was still on when the editor started"
+        );
+    }
+    press(&mut session.keys, b"from editor\r");
     wait_draft_rows(
         &session.output,
         "hello draft",
