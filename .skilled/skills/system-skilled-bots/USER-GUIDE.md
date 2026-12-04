@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.8.0
+version: 1.2.9.0
 ---
 
 # Skilled Bots User Guide
@@ -2473,7 +2473,7 @@ The rest of the group:
 - `bots secret forget <name>` removes the name from the index and then from both stores. It prints `bots: secret <name> forgotten`, or `bots: secret <name> was not held` when the index never held it.
 - A name matches `/^[a-z0-9][a-z0-9-]*$/` and is at most 64 characters, so the first character is a letter or a digit and a leading hyphen is refused. Anything else prints `bots: secret-name-invalid: <name>` and exits 2.
 - An empty value prints `bots: secret-empty: <name>` and exits 2. A value over 16,384 characters prints `bots: secret-too-long: the value is longer than 16384 characters` and exits 2. A piped value over 65,536 bytes with no newline prints `bots: secret-too-long: 65536 piped bytes hold no newline` and exits 2. An empty pipe prints `bots: secret-no-input: <name>` and exits 2, and so does Ctrl+C or Ctrl+D at the prompt, even after some of the value was typed, so nothing is stored.
-- The macOS keychain takes the value hex-encoded on one command line of at most 4095 bytes, so a value of up to 1984 bytes fits under any name and a shorter name leaves room for a few dozen more. A value that does not fit prints `bots: secret-too-long: the keychain holds at most 1984 bytes for one value, use --store file` and exits 2.
+- The macOS keychain takes the value hex-encoded on one command line of at most 4095 bytes, so the largest value that fits depends on the name: `<n>` is the bound for that name, from 1985 bytes for the longest name up to about 2017 bytes for a short one. A value that does not fit prints `bots: secret-too-long: the keychain holds at most <n> bytes for a value named <name>, use --store file` and exits 2.
 - A store that did not keep the value prints `bots: secret-write-dropped: <detail>` and exits 4, and the index is not told otherwise.
 - A forget that could not remove a value prints `bots: secret forget: <name> left the index, its <store> value was not removed (<reason>), run forget again` and exits 1.
 - Moving a name from one store to the other removes the old value. When that removal fails, the set prints `bots: secret set: <name> stored in <store>, the old <store> value was not removed, run bots secret forget <name> and set it again` on stderr and still exits 0, because the write succeeded.
