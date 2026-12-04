@@ -9,17 +9,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
-    last_updated_at: "2026-12-02T02:30:36Z"
-    last_updated_by: "020-plan"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    last_updated_at: "2026-12-04T07:30:00Z"
+    last_updated_by: "020-004-fix"
+    recent_action: "Marked each row with evidence after fix round 1"
+    next_safe_action: "Close AC-006 on the operator's answer to question #27"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-004-ac"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 80
     open_questions: []
     answered_questions: []
 ---
@@ -39,7 +39,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help`
 **Level:** 2
-**Status:** Draft
+**Status:** In Progress
 **Date:** 2026-12-02
 <!-- /ANCHOR:metadata -->
 
@@ -63,17 +63,17 @@ F=$N/004-navigation-and-help
 
 | AC-ID | REQ | Given / When / Then | Verification | Status | Waiver |
 |-------|-----|---------------------|--------------|--------|--------|
-| AC-001 | REQ-001 | Given Activity at 80 by 24 with a row selected, When `d` runs, Then the detail draws over the body with its six fields, and When `Esc` runs, Then the list returns with the same row selected. From 120 columns `d` does nothing, because the detail is already drawn | `ct tx_03_` prints at least `1` | Unmet | - |
-| AC-002 | REQ-002 | Given the help panel opened on the Chat tab, When it draws, Then it holds one row per key, the key then a longer description, and the `Ctrl+J` row carries words saying it adds a new line to the draft, still grouped by context and scrolled with the same keys | `ct tx_09_` prints at least `1` | Unmet | - |
-| AC-003 | REQ-003 | Given the Inbox tab, When `Ctrl+P` opens the command menu, Then it lists `Enter open` and `r refresh` beside the five verbs of that context and no approve or deny entry, and When `Enter` runs on `Enter open`, Then the selected item's prompt opens exactly as the key does | `ct tx_14_` prints at least `1` | Unmet | - |
-| AC-004 | REQ-004 | Given the filter `pa`, When the menu draws, Then the `p` and `a` of `pause` draw bold, and ASCII and Mono keep the bold | `ct tx_20_` prints at least `1` | Unmet | - |
-| AC-005 | REQ-005 | Given a Routines row, When `Enter` opens Activity and `Esc` then runs in `main`, Then the screen returns to Routines with the same row selected, and the tab bar showed the origin as a short crumb until then. With no drill pending `Esc` does nothing | `ct tx_24_` prints at least `1` | Unmet | - |
-| AC-006 | REQ-006 | Given `--mouse`, When a wheel-down event arrives over the transcript, Then it scrolls one step and a click selects a tab or a row, and without the flag the guard never enables capture, so native selection stays | `ct tx_26_` prints at least `1` | Unmet | - |
-| AC-007 | REQ-007 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|`, so the three key-changing rows may build | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1` | Unmet | - |
-| AC-008 | REQ-008 | Given the crate, When the format check, the lint and the full test suite run through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Unmet | - |
-| AC-009 | REQ-009 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=58` and `violations=0` | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Unmet | - |
-| AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Unmet | - |
-| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-001 | REQ-001 | Given Activity at 80 by 24 with a row selected, When `d` runs, Then the detail draws over the body with its six fields, and When `Esc` runs, Then the list returns with the same row selected. From 120 columns `d` does nothing, because the detail is already drawn | `ct tx_03_` prints at least `1`. Observed at `94e23f50712`: `ct tx_03_` printed `1` (render_keys 7 passed, among them the Inbox and Routines page lines and the detail that closes with its row, fix round 1). The Chat tab's `d` is outside REQ-001 and held (ADR-003, question #26) | Met | - |
+| AC-002 | REQ-002 | Given the help panel opened on the Chat tab, When it draws, Then it holds one row per key, the key then a longer description, and the `Ctrl+J` row carries words saying it adds a new line to the draft, still grouped by context and scrolled with the same keys | `ct tx_09_` prints at least `1`. Observed at `94e23f50712`: `ct tx_09_` printed `1` (render_keys 5 passed) | Met | - |
+| AC-003 | REQ-003 | Given the Inbox tab, When `Ctrl+P` opens the command menu, Then it lists `Enter open` and `r refresh` beside the five verbs of that context and no approve or deny entry, and When `Enter` runs on `Enter open`, Then the selected item's prompt opens exactly as the key does | `ct tx_14_` prints at least `1`. Observed at `94e23f50712`: `ct tx_14_` printed `1` (render_keys 6 passed). The menu lists no exit key (ADR-009) | Met | - |
+| AC-004 | REQ-004 | Given the filter `pa`, When the menu draws, Then the `p` and `a` of `pause` draw bold, and ASCII and Mono keep the bold | `ct tx_20_` prints at least `1`. Observed at `94e23f50712`: `ct tx_20_` printed `1` (render_keys 3 passed) | Met | - |
+| AC-005 | REQ-005 | Given a Routines row, When `Enter` opens Activity and `Esc` then runs in `main`, Then the screen returns to Routines with the same row selected, and the tab bar showed the origin as a short crumb until then. With no drill pending `Esc` does nothing | `ct tx_24_` prints at least `1`. Observed at `94e23f50712`: `ct tx_24_` printed `1` (render_keys 9 passed, among them the restored row, the `bot` command's drop and the crumb that gives way on a narrow bar) | Met | - |
+| AC-006 | REQ-006 | Given `--mouse`, When a wheel-down event arrives over the transcript, Then it scrolls one step and a click selects a tab or a row, and without the flag the guard never enables capture, so native selection stays | `ct tx_26_` prints at least `1`. Observed at `94e23f50712`: `ct tx_26_` printed `5` (lib 5, chat 1, end_to_end 1, pty 1 and render_keys 7 passed). The wheel, the tab click and the capture guard are built, and without the flag a mouse report moves nothing. A click on a list row is held for the operator (ADR-006, question #27), so the row reads Unmet until #27 is answered: `Met` if the row click moves to a later child, `Waived` against ADR-006 if it is dropped | Unmet | - |
+| AC-007 | REQ-007 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|`, so the three key-changing rows may build | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`. Observed: the check printed `1` | Met | - |
+| AC-008 | REQ-008 | Given the crate, When the format check, the lint and the full test suite run through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0. Observed at `94e23f50712`: fmt exit 0, clippy exit 0 with no warning, and the locked suite exit 0 with 807 passed, 0 failed and 1 ignored | Met | - |
+| AC-009 | REQ-009 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `scenarios=58` and `violations=0` | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`. Observed: `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58` with `violations=0` | Met | - |
+| AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed at the fix round: the first printed `1` (the build row, Z2 round 1 VERDICT pass 0/0/6) and the second printed nothing. The seven `z2-` rows read `open` until the narrow Fable re-review | Met | - |
+| AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed at the fix round: strict validation prints `RESULT: PASSED`, and `rg -c '\| Unmet \|'` prints `2`: AC-006, held with the row click (ADR-006, question #27), and this row, which turns Met with it and has no other gap | Unmet | - |
 
 ### Status values
 
@@ -100,5 +100,5 @@ waiver is treated as an unmet criterion rather than as a pass.
 
 **Closeable:** No
 
-Every row is Unmet. Nothing is built yet.
+Nine rows are Met and two are open. AC-006 is held with the click on a list row until the operator answers question #27 (ADR-006). AC-011 stays Unmet only because AC-006 does. The Chat tab's `d` (ADR-003, question #26) has no row of its own: it lies outside REQ-001, so it is held in the decision record and the questions file rather than here. Z2 round 1 returned pass, so AC-010 is Met, and fix round 1 waits on the coordinator's narrow Fable re-review. The unit stays In Progress until the row click is ruled.
 <!-- /ANCHOR:closure -->
