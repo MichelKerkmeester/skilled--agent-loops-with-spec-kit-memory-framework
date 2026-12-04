@@ -1522,7 +1522,7 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
 /// the operator is reading there. The open detail has nothing to scroll. Without `--mouse` the
 /// wheel is unbound, so a report from a terminal another program left in mouse mode moves nothing.
 fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
-    if !state.mouse || state.too_small() || state.detail {
+    if !state.mouse || state.too_small() || detail_open(state) {
         return Vec::new();
     }
     let step = if up { Action::MoveUp } else { Action::MoveDown };
@@ -1621,7 +1621,7 @@ fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> 
     if help_open {
         return vec![Context::Help];
     }
-    if state.detail {
+    if detail_open(state) {
         return vec![Context::Detail];
     }
     match state.active_tab {
@@ -2152,6 +2152,12 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::ChatClear
         | Action::ChatStash => on_chat_action(state, action),
     }
+}
+
+/// Whether the detail page is what draws: it was opened and its row is still selected. A read
+/// that leaves no row brings the list or its empty state back, so the keys follow that.
+fn detail_open(state: &State) -> bool {
+    state.detail && selected_row(state)
 }
 
 /// Whether the active list tab has a selected row.

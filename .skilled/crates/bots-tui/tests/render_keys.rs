@@ -2287,6 +2287,37 @@ fn tx_03_d_opens_on_inbox_and_routines_and_needs_a_selected_row() {
     assert_eq!(empty, before);
 }
 
+/// A read that leaves no selected row under an open detail hands the keys back to the list: the
+/// list or its empty state is what draws, so the footer and the tab keys follow it.
+#[test]
+fn tx_03_the_detail_closes_its_context_when_its_row_is_gone() {
+    let mut state = activity_two_rows(80, 24);
+    press(&mut state, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Detail]
+    );
+    let generation = state.activity.generation;
+    on_fetched(
+        &mut state,
+        Surface::Activity,
+        generation,
+        Ok(Read {
+            payload: Payload::Activity(Vec::new()),
+            warning: None,
+        }),
+    );
+    assert_eq!(state.activity_view.selected, None);
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Main, Context::List]
+    );
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(!drawn.contains("d/Esc close"), "{drawn}");
+    press(&mut state, Key::Alt('2'));
+    assert_eq!(state.active_tab, Tab::Inbox);
+}
+
 /// Help lists d detail on a narrow list and not where the column already draws.
 #[test]
 fn tx_03_help_lists_the_detail_key_only_below_the_column() {
