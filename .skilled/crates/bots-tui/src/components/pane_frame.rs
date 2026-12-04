@@ -132,7 +132,7 @@ pub fn row_at<K: Clone>(
     keys.get(line).cloned().flatten()
 }
 
-/// Paints the selection band under every line whose spans stand on the selection fill, across the
+/// Paints the selection band under every line that stands on the selection fill, across the
 /// whole width of `rect`, the first line on its first row.
 ///
 /// The selected row's spans stand on the selection fill, and a `Paragraph` styles only the cells
@@ -140,13 +140,8 @@ pub fn row_at<K: Clone>(
 /// from its first cell to the last, a wrapped row on both lines. Where the look draws no surface
 /// there is no fill to find and the frame is as before. Call it before the lines are rendered.
 pub fn band(frame: &mut Frame, rect: Rect, lines: &[Line<'static>], look: &Look) {
-    let Some(fill) = look.fill(Surface::Selection) else {
-        return;
-    };
     for (index, line) in lines.iter().enumerate() {
-        if index < usize::from(rect.height)
-            && line.spans.iter().any(|span| span.style.bg == Some(fill))
-        {
+        if index < usize::from(rect.height) && look.stands_on(line, Surface::Selection) {
             let row = u16::try_from(index).unwrap_or(u16::MAX);
             frame.buffer_mut().set_style(
                 Rect::new(rect.x, rect.y.saturating_add(row), rect.width, 1),
@@ -240,10 +235,29 @@ pub fn paint(
         frame
             .buffer_mut()
             .set_style(raised_rect, look.surface_style(Surface::Raised));
-        frame.render_widget(
-            Paragraph::new(detail).style(raised.role(|roles| roles.detail)),
-            rect,
-        );
+        // A paragraph styles only the cells that hold a glyph, so the ask draws on its own
+        // rectangle, one raised cell in from each edge of the sheet and clear of a band at the
+        // column's edge.
+        for (index, line) in detail.iter().enumerate() {
+            if index < usize::from(rect.height) && look.stands_on(line, Surface::Ask) {
+                let row = u16::try_from(index).unwrap_or(u16::MAX);
+                frame.buffer_mut().set_style(
+                    Rect::new(
+                        raised_rect.x.saturating_add(1),
+                        rect.y.saturating_add(row),
+                        raised_rect.width.saturating_sub(2),
+                        1,
+                    ),
+                    look.surface_style(Surface::Ask),
+                );
+            }
+        }
+        // The sheet's fill is already painted across the whole rectangle, so the paragraph carries
+        // the ink alone. A fill it painted over its own rectangle would wipe out the ask's, and a
+        // span patches the fill under it either way.
+        let mut style = raised.role(|roles| roles.detail);
+        style.bg = None;
+        frame.render_widget(Paragraph::new(detail).style(style), rect);
     } else if let Some(dock) = g.dock {
         // The rule sets the docked detail off from the list above it, and the blank row under the
         // four lines keeps them off the status row that follows the pane.
@@ -581,6 +595,76 @@ mod tests {
                     Color::Reset,
                     "the body holds a background under mono at {x},{y}"
                 );
+            }
+        }
+    }
+
+    /// An ask line in the detail column fills its own rectangle one column in from each edge of
+    /// the raised sheet, so the ask reads as its own block rather than as runs under its glyphs.
+    #[test]
+    fn an_ask_line_in_the_column_is_filled_one_column_in() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let fill = look
+            .fill(Surface::Ask)
+            .expect("the ask draws a fill at Rgb");
+        let raised = look
+            .fill(Surface::Raised)
+            .expect("the raised sheet draws a fill at Rgb");
+        let area = Rect::new(0, 0, 120, 6);
+        let body = |look: &Look| Body {
+            title: Line::from(""),
+            lines: vec![Line::from("first")],
+            detail: vec![
+                Line::from("plain"),
+                Line::from(Span::styled(
+                    "Approve the send?",
+                    look.on(Surface::Raised).asking().role(|roles| roles.row),
+                )),
+                Line::from(Span::styled(
+                    "And stop asking for it?",
+                    look.on(Surface::Raised).asking().role(|roles| roles.row),
+                )),
+                Line::from("plain"),
+            ],
+            kind: PaneKind::List,
+        };
+        let mut terminal =
+            Terminal::new(TestBackend::new(120, 6)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| {
+                paint(frame, area, &look, body(&look), None, false);
+            })
+            .expect("the frame draws");
+        let rect = geometry(area, PaneKind::List)
+            .detail
+            .expect("the body holds a detail column");
+        let raised_rect = Rect::new(
+            rect.x.saturating_sub(1),
+            area.y,
+            area.right().saturating_sub(rect.x.saturating_sub(1)),
+            area.height,
+        );
+        let ask_row = |y: u16| y == area.y.saturating_add(1) || y == area.y.saturating_add(2);
+        let buffer = terminal.backend().buffer();
+        for y in area.y..area.bottom() {
+            if ask_row(y) {
+                for x in raised_rect.x.saturating_add(1)..raised_rect.right().saturating_sub(1) {
+                    assert_eq!(buffer[(x, y)].bg, fill, "the ask cell at {x},{y}");
+                }
+                assert_eq!(
+                    buffer[(raised_rect.x, y)].bg,
+                    raised,
+                    "the raised cell before the ask at {y}"
+                );
+                assert_eq!(
+                    buffer[(raised_rect.right().saturating_sub(1), y)].bg,
+                    raised,
+                    "the raised cell after the ask at {y}"
+                );
+            } else {
+                for x in area.x..area.right() {
+                    assert_ne!(buffer[(x, y)].bg, fill, "a cell off the ask at {x},{y}");
+                }
             }
         }
     }

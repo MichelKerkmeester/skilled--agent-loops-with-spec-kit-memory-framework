@@ -26,6 +26,8 @@ mod dl_07;
 mod dl_08;
 #[path = "panes/dl_09.rs"]
 mod dl_09;
+#[path = "panes/dl_10.rs"]
+mod dl_10;
 #[path = "panes/dl_12.rs"]
 mod dl_12;
 #[path = "panes/filter.rs"]

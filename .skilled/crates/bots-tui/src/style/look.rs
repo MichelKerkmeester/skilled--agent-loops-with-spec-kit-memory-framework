@@ -1114,6 +1114,16 @@ impl Look {
         }
     }
 
+    /// The look an open ask draws with: the ask surface where this look stands on a raised
+    /// sheet, so the ask reads as the one filled block of the detail column, and this look
+    /// unchanged anywhere else, so a page or a dock draws its ask with no fill.
+    pub const fn asking(self) -> Look {
+        match self.surface {
+            Some(Surface::Raised) => self.on(Surface::Ask),
+            _ => self,
+        }
+    }
+
     /// The look a list behind an open panel draws with, where the selection surface draws no band,
     /// so the selected row keeps its weight and its page inks and no fill marks it.
     pub const fn held(self) -> Look {
@@ -1159,6 +1169,15 @@ impl Look {
             return Some(Color::Rgb(red, green, blue));
         }
         Some(self.tier.of(self.pair(surface).fill))
+    }
+
+    /// Whether a line stands on a surface's fill: its own style carries it, as a line styled whole
+    /// does, or one of its spans does. Where the surface draws no fill no line stands on it.
+    pub fn stands_on(&self, line: &ratatui::text::Line<'_>, surface: Surface) -> bool {
+        let Some(fill) = self.fill(surface) else {
+            return false;
+        };
+        line.style.bg == Some(fill) || line.spans.iter().any(|span| span.style.bg == Some(fill))
     }
 
     /// The style a surface's whole rectangle is painted with: its fill, or none where the surfaces
@@ -1980,6 +1999,36 @@ mod tests {
             held.on(Surface::Selection).role(|roles| roles.row),
             look.role(|roles| roles.row),
             "the selected row keeps its weight and its page inks"
+        );
+    }
+
+    /// An ask reads as the one filled block of the detail column where the detail stands on a
+    /// raised sheet, so the ask takes the ask surface there and keeps its own look elsewhere.
+    #[test]
+    fn asking_fills_only_a_raised_ask() {
+        let look = Look::new(&SHEET, Tier::Rgb, false, false);
+        let ask = look.fill(Surface::Ask);
+        assert!(ask.is_some(), "the ask draws a fill at Rgb");
+        let raised = look.on(Surface::Raised).asking();
+        assert_eq!(
+            raised.fill(Surface::Ask),
+            ask,
+            "the raised ask keeps the ask fill"
+        );
+        assert_eq!(
+            raised.role(|roles| roles.row).bg,
+            ask,
+            "the row on the raised ask sits on the ask fill"
+        );
+        assert_eq!(
+            look.asking().role(|roles| roles.row),
+            look.role(|roles| roles.row),
+            "a page keeps the row it had"
+        );
+        assert_eq!(
+            look.on(Surface::Selection).asking().role(|roles| roles.row),
+            look.on(Surface::Selection).role(|roles| roles.row),
+            "a selection keeps the row it had"
         );
     }
 }
