@@ -441,6 +441,23 @@ describe('CS-05 secrets walked through the vault', () => {
     expect(world.prompts).toEqual([]);
   });
 
+  it('names the rerun that supplies the operator name when none resolved', async () => {
+    const world = setupWorld('telegram', { actor: null });
+    world.answers.secrets = ['123:held'];
+    world.replies = {
+      '/deleteWebhook': fixture('telegram-delete-webhook'),
+      '/getMe': fixture('telegram-get-me'),
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({
+      kind: 'failed',
+      step: 'roster',
+      detail: 'no operator name resolved; rerun bots channel setup telegram --as <name>',
+    });
+  });
+
   it('generates the WhatsApp verify token, stores it and shows it once', async () => {
     const verifyToken = 'ab'.repeat(32);
     const world = setupWorld('whatsapp', { tunnel: 'quick' });
@@ -998,6 +1015,27 @@ describe('CS-07 the tunnel plan names commands that work', () => {
     expect(pending.ok).toBe(true);
     if (!pending.ok) return;
     expect(pending.value.filter((line) => line.includes('tunnel:whatsapp') || line.includes('--tunnel'))).toEqual([]);
+  });
+
+  it('leaves the cloudflared tool step out of an own tunnel walk', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'own', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+
+    const checked = await checkChannel(world.options);
+
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    // An own tunnel runs no cloudflared command, so its walk holds no tool step to find or install.
+    expect(checked.value.rows.find((row) => row.id === 'tool:cloudflared')).toBeUndefined();
+
+    const namedWorld = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(namedWorld, 'cloudflared');
+
+    const named = await checkChannel(namedWorld.options);
+
+    expect(named.ok).toBe(true);
+    if (!named.ok) return;
+    expect(named.value.rows.find((row) => row.id === 'tool:cloudflared')).toBeDefined();
   });
 
   it('plans the two schedule verbs once the install record exists', async () => {

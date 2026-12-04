@@ -9,15 +9,16 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "cycle-03"
-    recent_action: "Cycle 03 checked the slash commands and their assets against the CLI and landed eight fixes"
-    next_safe_action: "Cycle 04 reviews the CLI UX: help, errors and setup"
+    last_updated_by: "cycle-04"
+    recent_action: "Cycle 04 reviewed the CLI UX and landed fourteen fixes to help, refusals and setup"
+    next_safe_action: "Cycle 05 reviews the tests: gaps, flaky ones and coverage of recent changes"
     blockers: []
     key_files:
       - "specs/system-skilled-bots/004-continuous-improvement/cycles.md"
       - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-01/review-report.md"
       - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-02/review-report.md"
       - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-03/review-report.md"
+      - "specs/system-skilled-bots/004-continuous-improvement/review/cycle-04/review-report.md"
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "ci-loop-cycle-01"
@@ -40,7 +41,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-continuous-improvement |
-| **Completed** | In progress, cycle 03 of the overnight loop on 2026-12-04 |
+| **Completed** | In progress, cycle 04 of the overnight loop on 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -76,6 +77,15 @@ Cycle 03 checked the slash commands and their assets against the CLI. You get th
 - `/bots:status` says what a read writes on its own (the first read builds the index and applies retention) and that its Bash allowlist is declared, not enforced.
 - `/doctor:bots` shows `workflow-chain` lines in its workflow block, and a `/bots:create` cancel says the draft it already wrote stays on disk.
 
+Cycle 04 reviewed the CLI's help, refusals, exit codes and setup flow. You get these fixes:
+
+- `bots setup` names `bash .skilled/scripts/install-git-hooks.sh` for the commit trigger, not `/doctor:git setup`, which installs nothing.
+- The keychain size refusal names the real bound for the secret's name, and the screen refusals and the `ui` usage line give the locked `cargo build`.
+- `bots setup --check` says which channel step is still pending, and channel setup with no operator name names the `--as` rerun.
+- A bad channel `--secret` name, `enqueue` with both `--event-id` and `--key`, `bots <typo> --help` and `channel setup --remove --as` are usage errors at exit 2.
+- The grant expiry refusals, `channel send` to an unlinked chat, an empty roster list and the `identity-unknown` refusal on inbox, routines and the switch verbs each say what to do next.
+- An own WhatsApp tunnel no longer asks for cloudflared.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -87,6 +97,7 @@ Cycle 03 checked the slash commands and their assets against the CLI. You get th
 | `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modified | Names the two new enqueue refusals (cycle 01); the secret prompt abort, the keychain bound and every identity folder (cycle 02) |
 | `.skilled/skills/system-skilled-bots/ARCHITECTURE.md`, `INSTALL-GUIDE.md`, the run and status references, three request catalog entries | Modified | Cycle 02 doc fixes, one file per commit |
 | `.skilled/commands/bots/**`, `.skilled/commands/doctor/bots.md` and its assets, `command-metadata.json`, the command index rows, the generated command bridge, the hub routing catalog entry | Modified | Cycle 03 command fixes, one fix per commit |
+| `.skilled/bin/bots.cjs`, `runtime/lib/secrets.ts`, `first-run-setup.ts`, `channel-setup.ts`, `answer.ts`, their tests, the guides, the terminal-screen catalog entry, the status README and two playbook scenarios | Modified | Cycle 04 CLI UX fixes, one fix per commit |
 | `specs/system-skilled-bots/004-continuous-improvement/` | Created | This packet, `cycles.md` and `review/cycle-01/` |
 <!-- /ANCHOR:what-built -->
 
@@ -125,6 +136,8 @@ Each fix went to one CLI worker as a one-change brief. Then the orchestrator ran
 | Cycle 02 typecheck and playbook | PASS, exit 0; scenarios=58 violations=0 |
 | Cycle 03 runtime suite on `d68ecdc56a7` | PASS, 73 files, 1628 tests, exit 0 (command-doc cycle, no runtime change; no runtime test reads the command files) |
 | Cycle 03 typecheck, playbook and routes | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0 |
+| Cycle 04 runtime suite on `7d7afc1e215` | PASS, 73 files, 1637 tests (cycle 03 head 1628, 9 new), exit 0 |
+| Cycle 04 typecheck, playbook, routes and bridges | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0; `derive-command-bridges.cjs --check` exit 0 |
 <!-- /ANCHOR:verification -->
 
 ---

@@ -170,8 +170,8 @@ const USAGE = [
   '                 drain follows its chain until the file changes; refused inside a bot run',
   '  ui [--ascii] [--bell]',
   '                 open the terminal screen; the binary is built from .skilled/crates/bots-tui',
-  '                 with cargo build --release, NO_COLOR draws it without colour and',
-  '                 --ascii draws plain ASCII glyphs',
+  '                 with cargo build --release --locked, NO_COLOR draws it without colour',
+  '                 and --ascii draws plain ASCII glyphs',
   '                 --bell rings the terminal bell when more items wait',
   '',
   'exit codes: 0 completed, 1 run failure, 2 usage, 3 recursion guard, 4 refused before dispatch, 5 awaiting decision',
@@ -219,6 +219,7 @@ const EMPTY_TEACHING = Object.freeze({
   runs: 'A run appears here once a bot has run.',
   channels: 'A channel appears here once a chat is linked with bots channel link <channel>.',
   grants: 'A grant appears here once you answer a question with --scope always --expires <hours>.',
+  roster: 'A name appears here once you add it with bots channel roster add <name> --role owner.',
 });
 const ROSTER_ROLES = ['owner', 'member'];
 // The name grammar a stored secret must match, mirroring SECRET_NAME_PATTERN in the runtime's
@@ -410,6 +411,8 @@ function checkEnqueue(options, ids) {
   if (options.source === 'answer') return 'enqueue --source answer is written only by bots answer';
   if (options.source === 'git-commit') return 'enqueue --source git-commit is written only by bots enqueue --git-commit';
   if (options['event-id'] === undefined && options.key === undefined) return 'enqueue needs --event-id or --key';
+  // The key would win silently, so the event id the operator named would not be the dedupe id.
+  if (options['event-id'] !== undefined && options.key !== undefined) return 'enqueue takes --event-id or --key, not both';
   return null;
 }
 
@@ -447,6 +450,10 @@ function parseChannel(verb, ids, options) {
   // These options describe setup's own steps, so no other sub reads them as its own.
   const setupOnly = ['check', 'remove', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
   if (setupOnly !== undefined && sub !== 'setup') return { error: `channel ${sub} takes no --${setupOnly}` };
+  // A name the vault refuses would only fail at the store, after the operator typed the value.
+  if (options.secret !== undefined && (!SECRET_NAME_PATTERN.test(options.secret) || options.secret.length > SECRET_NAME_MAX)) {
+    return { error: '--secret takes a secret name' };
+  }
   if (sub === 'link' || sub === 'unlink') {
     if (rest.length === 0) return { error: `channel ${sub} needs a channel: ${CHANNEL_NAMES.join(', ')}` };
     if (rest.length > 1) return { error: `unexpected argument: ${rest[1]}` };
@@ -511,7 +518,7 @@ function parseChannel(verb, ids, options) {
     if (options.check === true && options.remove === true) return { error: 'channel setup takes --check or --remove, not both' };
     if (options.json === true && options.check !== true) return { error: 'channel setup takes --json only with --check' };
     if (options.remove === true) {
-      const given = ['secret', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
+      const given = ['secret', 'tunnel', 'hostname', 'as'].find((name) => options[name] !== undefined);
       if (given !== undefined) return { error: `channel setup --remove takes no --${given}` };
     }
     if (options.tunnel !== undefined && !['quick', 'named', 'own'].includes(options.tunnel)) return { error: '--tunnel takes quick, named or own' };
@@ -560,7 +567,12 @@ function parseArgs(argv) {
       optionsDone = true;
       continue;
     }
-    if (!optionsDone && (token === '--help' || token === '-h')) return { help: true };
+    if (!optionsDone && (token === '--help' || token === '-h')) {
+      // Help for a verb that does not exist would hide the typo, so the verb is checked first.
+      const named = positional[0];
+      if (named !== undefined && !VERB_SPECS[named]) return { error: `unknown verb: ${named}` };
+      return { help: true };
+    }
     if (!optionsDone && token.startsWith('-')) {
       const name = token.startsWith('--') ? token.slice(2) : '';
       if (!KNOWN_OPTIONS.has(name)) return { error: `unknown option: ${token}` };
@@ -1563,7 +1575,7 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
       return refused;
     }
     if (links.value.links[link.linkKey(name, conversation)] === undefined) {
-      io.stderr.write(`bots: channel-unlinked: ${name}:${conversation}\n`);
+      io.stderr.write(`bots: channel-unlinked: ${name}:${conversation}; link it with bots channel link ${name}\n`);
       return refused;
     }
     const known = rt.dispatch.collectAllKnownSecrets(io.env, checkoutRoot, stateRoot, identity);
@@ -1621,6 +1633,7 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
     const roster = link.readRoster(stateRoot, identity);
     if (roster === null) {
       io.stderr.write('bots: no roster\n');
+      io.stderr.write(`${EMPTY_TEACHING.roster}\n`);
       return 0;
     }
     io.stdout.write(`owner ${roster.owner}\n`);
@@ -2754,7 +2767,7 @@ async function schedulePreviewVerb(rt, parsed, checkoutRoot) {
 async function inboxVerb(rt, parsed, checkoutRoot, skilledTree, resolveEnv, io = { stdout: process.stdout, stderr: process.stderr }) {
   const context = rt.runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    writeRefusal(io.stderr, rt, context, parsed.options.json === true, `bots: ${context.reason}${context.detail ? `: ${context.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, context, parsed.options.json === true);
     return rt.runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -2871,7 +2884,7 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: p
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const input = { stateRoot, env: process.env, includeRetired: options.all === true };
   const indexFailure = (result) => {
-    writeRefusal(io.stderr, rt, result, options.json === true, `bots: ${result.reason}${result.detail ? `: ${result.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, result, options.json === true);
     return rt.runner.EXIT_CODES.runFailure;
   };
   if (options.unregister !== undefined) {
@@ -2934,7 +2947,7 @@ async function activityVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout:
   const stateRoot = stateRootModule.userStateRoot(config.value, resolveEnv);
   const report = status.activityReport({ stateRoot, env: process.env });
   if (!report.ok) {
-    writeRefusal(io.stderr, rt, report, options.json === true, `bots: ${report.reason}${report.detail ? `: ${report.detail}` : ''}`);
+    writeRefusal(io.stderr, rt, report, options.json === true);
     return rt.runner.EXIT_CODES.runFailure;
   }
   if (options.json === true) {
@@ -3219,7 +3232,7 @@ async function uiVerb(parsed) {
   } else {
     const crateDir = path.join(skilledTree, '.skilled', 'crates', 'bots-tui');
     if (!fs.existsSync(crateDir)) {
-      process.stderr.write(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${skilledTree}. The screen ships only in a source checkout, so build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
+      process.stderr.write(`bots: ui-unavailable: no .skilled/crates/bots-tui in ${skilledTree}. The screen ships only in a source checkout, so build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
       return 4;
     }
     bin = path.join(crateDir, 'target', 'release', 'bots-ui');
@@ -3233,7 +3246,7 @@ async function uiVerb(parsed) {
         stderr: process.stderr,
       });
       if (!built) {
-        process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
+        process.stderr.write(`bots: ui-not-built: no bots-ui binary at ${bin}. Build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data\n`);
         return 4;
       }
     }
@@ -3244,7 +3257,7 @@ async function uiVerb(parsed) {
   const match = /\scontract (\d+)\s*$/.exec(firstLine);
   const speaks = version.error !== undefined || firstLine === '' || match === null ? 'unknown' : match[1];
   if (speaks !== String(contract)) {
-    process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract ${contract}. Rebuild it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml\n`);
+    process.stderr.write(`bots: ui-contract-mismatch: ${bin} speaks contract ${speaks}, this verb speaks contract ${contract}. Rebuild it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml\n`);
     return 4;
   }
   // The binary reads no environment variable of its own, so the two display
@@ -3431,7 +3444,7 @@ async function main(argv) {
 
   const context = runner.resolveBotContext({ checkoutRoot, skilledTree, env: resolveEnv });
   if (!context.ok) {
-    writeRefusal(process.stderr, rt, context, parsed.options.json === true, `bots: ${context.reason}${context.detail ? `: ${context.detail}` : ''}`);
+    writeRefusal(process.stderr, rt, context, parsed.options.json === true);
     return runner.EXIT_CODES.refused;
   }
   const { stateRoot, identity } = context.value;
@@ -3495,7 +3508,7 @@ async function main(argv) {
     }
     const enabled = routineState.recordEnable(stateRoot, identity, parsed.id);
     if (!enabled.ok) {
-      process.stderr.write(`bots: ${enabled.reason}\n`);
+      process.stderr.write(`${describeRefusal(enabled)}\n`);
       return runner.EXIT_CODES.refused;
     }
   }
@@ -3503,14 +3516,14 @@ async function main(argv) {
     ? switches.setSwitch(stateRoot, identity, parsed.id, kind)
     : switches.clearSwitch(stateRoot, identity, parsed.id, kind);
   if (!result.ok) {
-    process.stderr.write(`bots: ${result.reason}\n`);
+    process.stderr.write(`${describeRefusal(result)}\n`);
     return runner.EXIT_CODES.refused;
   }
   process.stdout.write(`bots: ${parsed.id} ${set ? kind : `no longer ${kind}`}\n`);
   if (parsed.verb === 'enable') {
     const cleared = switches.clearSwitch(stateRoot, identity, parsed.id, 'completed');
     if (!cleared.ok) {
-      process.stderr.write(`bots: ${cleared.reason}\n`);
+      process.stderr.write(`${describeRefusal(cleared)}\n`);
       return runner.EXIT_CODES.refused;
     }
   }

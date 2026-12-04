@@ -55,6 +55,8 @@ contextType: "general"
 - [x] T016 Fix the confirmed doc P2s, one file per commit (`USER-GUIDE.md`, `INSTALL-GUIDE.md`, the run and status references, three request catalog entries). Verify: `git log --oneline d178b3546f0..HEAD -- .skilled` lists nine cycle 02 commits.
 - [x] T019 Run the cycle 03 review fan-out on the slash commands and their assets (`PKT/review/cycle-03/`), plus a SWE-2 max pass (`PKT/review/cycle-03-swe/`). Verify: `ls PKT/review/cycle-03/lineages/*/iterations` lists two iterations per lineage.
 - [x] T020 Fix the confirmed command findings, one fix per commit (`.skilled/commands/bots/**`, `.skilled/commands/doctor/bots.md` and its assets, the bots command metadata). Verify: `node .skilled/commands/doctor/scripts/command-catalog-mirror-check.cjs --check` prints no `/bots:` divergence.
+- [x] T023 Run the cycle 04 review fan-out on the CLI UX (`PKT/review/cycle-04/`), plus a SWE-2 max pass (`PKT/review/cycle-04-swe/`). Verify: `ls PKT/review/cycle-04/lineages/*/iterations` lists two iterations per lineage.
+- [x] T024 Fix the confirmed CLI UX findings and the two items cycle 02 held, one fix per commit (`.skilled/bin/bots.cjs`, `RT/lib`, the guides). Verify: `git log --oneline d69bb25f9fc..HEAD -- .skilled` lists fourteen cycle 04 commits.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -69,6 +71,8 @@ contextType: "general"
 - [x] T018 Write the cycle 02 row (`PKT/cycles.md`). Verify: `rg -n '^\| 02 ' PKT/cycles.md` prints two lines, the cycle row and the crate hand-off row.
 - [x] T021 Run the full gates on the cycle 03 head (`RT`). Verify: `LOCK RT npm test` prints `Tests  1628 passed (1628)` with exit 0, typecheck exits 0, the playbook validator prints `scenarios=58 violations=0` and `compiled-route-sync.cjs --check` exits 0.
 - [x] T022 Write the cycle 03 row (`PKT/cycles.md`). Verify: `rg -n '^\| 03 ' PKT/cycles.md` prints four lines: the cycle row, the crate hand-off row and two route notes.
+- [x] T025 Run the full gates on the cycle 04 head (`RT`). Verify: `LOCK RT npm test` prints `Tests  1637 passed (1637)` with exit 0, typecheck exits 0, the playbook validator prints `scenarios=58 violations=0`, and `compiled-route-sync.cjs --check` and `derive-command-bridges.cjs --check` exit 0.
+- [x] T026 Write the cycle 04 row (`PKT/cycles.md`). Verify: `rg -n '^\| 04 ' PKT/cycles.md` prints four lines: the cycle row, the crate hand-off row and two route notes.
 <!-- /ANCHOR:phase-3 -->
 
 ---

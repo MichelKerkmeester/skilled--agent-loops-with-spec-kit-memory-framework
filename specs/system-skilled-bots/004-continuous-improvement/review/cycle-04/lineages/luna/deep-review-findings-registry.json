@@ -1,0 +1,531 @@
+{
+  "sessionId": "fanout-luna-1796352779668-mi7o2a",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 2,
+    "timestamp": "2026-12-04T03:32:36.104Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "LUNA-CLI-UX-001",
+      "severity": "P2",
+      "title": "Setup help is refused in bot-child mode without a recovery step",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 1898,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "LUNA-CLI-UX-002",
+      "severity": "P2",
+      "title": "First-run setup prints preserved config values before validation",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 570,
+      "description": "The first-run config step serializes the full raw config proposal before parseRepoConfig validates it, so a preserved sensitive value can enter stdout and captured logs.",
+      "findingClass": "security-disclosure",
+      "deltaStatus": "active",
+      "scopeProof": "first-run-setup.ts is in review-scope-files.txt",
+      "affectedSurfaceHints": [
+        "bots setup first-run config preview"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "LUNA-CLI-UX-003",
+      "severity": "P2",
+      "title": "Invalid secret-name errors echo the rejected operand without naming a recovery step",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2474,
+      "description": "The secret command prints the rejected name verbatim and exits 2 without explaining the accepted name format or a safe next action.",
+      "findingClass": "operator-guidance",
+      "deltaStatus": "active",
+      "scopeProof": ".skilled/bin/bots.cjs is in review-scope-files.txt",
+      "affectedSurfaceHints": [
+        "bots secret set <name> with a rejected name"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 2,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": false,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 3
+  },
+  "openFindingsCount": 3,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.33333333330000003,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "first_run_config_preview_disclosure",
+      "guided_setup_command_validity",
+      "help_parser_exit_code",
+      "help_refusal_control_flow",
+      "secret_error_recovery_guidance",
+      "secret_value_output"
+    ],
+    "ruledOut": [
+      "guided_setup_command_validity",
+      "help_parser_exit_code",
+      "sampled_setup_exit_mapping_mismatch",
+      "secret_list_value_printing",
+      "secret_store_value_echo",
+      "secret_value_output",
+      "unsupported_sampled_setup_commands",
+      "whatsapp_handshake_token_leak"
+    ],
+    "deferred": [
+      "cross_verb_flag_consistency"
+    ],
+    "blocked": [],
+    "byBugClass": {
+      "help_refusal_control_flow": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "help_parser_exit_code": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "guided_setup_command_validity": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "unsupported_sampled_setup_commands": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "sampled_setup_exit_mapping_mismatch": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "cross_verb_flag_consistency": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "all_verb_exit_code_consistency": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "first_run_config_preview_disclosure": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "secret_error_recovery_guidance": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "secret_value_output": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "secret_list_value_printing": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "secret_store_value_echo": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "whatsapp_handshake_token_leak": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      }
+    }
+  },
+  "searchDebt": [
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "bugClass": "cross_verb_flag_consistency",
+      "disposition": "deferred",
+      "rationale": "This iteration focused on the reproduced setup help/refusal path and sampled guided setup commands.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:35"
+      ],
+      "reason": "Complete cross-verb flag and exit consistency review in a later iteration."
+    }
+  ],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "guided_setup_command_validity",
+      "disposition": "ruled_out",
+      "rationale": "The sampled setup commands have corresponding parser branches and usage entries.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:744",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:405",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:531"
+      ],
+      "reason": "Direct comparison with parseArgs, parseChannel, and the command usage text found no unsupported sampled command."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "help_parser_exit_code",
+      "disposition": "ruled_out",
+      "rationale": "The exit values in the inspected help and setup outcome paths match the documented categories.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:89",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:479",
+        ".skilled/bin/bots.cjs:3315",
+        ".skilled/bin/bots.cjs:3291",
+        ".skilled/bin/bots.cjs:3315"
+      ],
+      "reason": "No exit-code mismatch was found in the tested help/refusal and setup outcome paths."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts"
+      ],
+      "bugClass": "secret_value_output",
+      "disposition": "ruled_out",
+      "rationale": "Inspected normal secret operations do not emit stored values.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:2492",
+        ".skilled/bin/bots.cjs:2528",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:886",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:904"
+      ],
+      "reason": "Direct reads show secret input and listing do not print the value."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "bugClass": "whatsapp_handshake_token_leak",
+      "disposition": "ruled_out",
+      "rationale": "The error path removes the query and scrubs both token spellings.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:623",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:641",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:647"
+      ],
+      "reason": "Direct source inspection shows the handshake error omits the query and redacts token copies."
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-002",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "guided_setup_command_validity",
+      "disposition": "ruled_out",
+      "rationale": "The sampled setup commands have corresponding parser branches and usage entries.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:744",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:405",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:531"
+      ],
+      "proof": "Direct comparison with parseArgs, parseChannel, and the command usage text found no unsupported sampled command."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        ".skilled/bin/bots.cjs"
+      ],
+      "bugClass": "help_parser_exit_code",
+      "disposition": "ruled_out",
+      "rationale": "The exit values in the inspected help and setup outcome paths match the documented categories.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:89",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:479",
+        ".skilled/bin/bots.cjs:3315",
+        ".skilled/bin/bots.cjs:3291",
+        ".skilled/bin/bots.cjs:3315"
+      ],
+      "proof": "No exit-code mismatch was found in the tested help/refusal and setup outcome paths."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts"
+      ],
+      "bugClass": "secret_value_output",
+      "disposition": "ruled_out",
+      "rationale": "Inspected normal secret operations do not emit stored values.",
+      "evidenceRefs": [
+        ".skilled/bin/bots.cjs:2492",
+        ".skilled/bin/bots.cjs:2528",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:886",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:904"
+      ],
+      "proof": "Direct reads show secret input and listing do not print the value."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "bugClass": "whatsapp_handshake_token_leak",
+      "disposition": "ruled_out",
+      "rationale": "The error path removes the query and scrubs both token spellings.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:623",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:641",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:647"
+      ],
+      "proof": "Direct source inspection shows the handshake error omits the query and redacts token copies."
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "first_run_config_preview_disclosure",
+      "secret_error_recovery_guidance",
+      "secret_value_output"
+    ],
+    "covered": [
+      "first_run_config_preview_disclosure",
+      "secret_error_recovery_guidance",
+      "secret_value_output"
+    ],
+    "ruledOut": [
+      "secret_list_value_printing",
+      "secret_store_value_echo",
+      "whatsapp_handshake_token_leak"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graph"
+  },
+  "traceability": {
+    "summary": {
+      "required": 2,
+      "executed": 2,
+      "pass": 0,
+      "partial": 2,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 0,
+      "gatingFailures": 2
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:81",
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:99",
+          ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:570",
+          ".skilled/bin/bots.cjs:2474"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "partial",
+        "summary": "The target files are in the packet's modifiable scope and the reviewed security behavior is evidenced; the packet has no explicit requirement for these output details, and cycle-level behavior-fix checks remain."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:55",
+          "specs/system-skilled-bots/004-continuous-improvement/acceptance-criteria.md:58",
+          "specs/system-skilled-bots/004-continuous-improvement/tasks.md:97"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "partial",
+        "summary": "Packet acceptance rows remain Unmet; this read-only leaf review did not run cycle-level tests or validators."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "spec_code",
+      "checklist_evidence"
+    ]
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

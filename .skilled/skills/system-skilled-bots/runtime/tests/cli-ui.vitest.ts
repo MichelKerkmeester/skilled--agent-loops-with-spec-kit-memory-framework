@@ -163,6 +163,7 @@ describe('bots ui', () => {
     expect(run.stderr).toContain(
       `speaks contract ${PAYLOAD_CONTRACT + 1}, this verb speaks contract ${PAYLOAD_CONTRACT}`,
     );
+    expect(run.stderr).toContain('Rebuild it with cargo build --release --locked --manifest-path');
     expect(existsSync(join(dirname(bin), 'argv.txt'))).toBe(false);
   });
 
@@ -176,7 +177,7 @@ describe('bots ui', () => {
 // A refusal that only names the missing piece leaves the reader without a next
 // step, so each one also names the build command and the verbs that still work.
 describe('IO-07 ui refusal fallback', () => {
-  const BUILD = 'cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml';
+  const BUILD = 'cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml';
   const FALLBACK = 'Meanwhile bots status, bots activity, bots inbox and bots routines show the same data';
 
   it('names the build command and the fallback verbs for ui-unavailable', () => {
@@ -185,6 +186,12 @@ describe('IO-07 ui refusal fallback', () => {
     expect(run.status).toBe(4);
     expect(run.stderr).toContain(BUILD);
     expect(run.stderr).toContain(FALLBACK);
+  });
+
+  it('names the locked build in the ui usage line', () => {
+    const run = runUi(['--help']);
+    expect(run.status).toBe(0);
+    expect(run.stdout).toContain('with cargo build --release --locked,');
   });
 
   it('names the build command and the fallback verbs for ui-not-built', () => {

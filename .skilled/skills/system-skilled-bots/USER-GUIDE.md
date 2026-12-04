@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.8.0
+version: 1.2.16.0
 ---
 
 # Skilled Bots User Guide
@@ -714,8 +714,8 @@ Each refusal below prints one line and exits 4:
 
 | Refusal | When |
 |---|---|
-| `bots: grant-expiry-required` | `--expires` is missing, below 1 or not a whole number |
-| `bots: grant-expiry-over-cap: <hours>` | the hours pass 24 |
+| `bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24` | `--expires` is missing, below 1 or not a whole number |
+| `bots: grant-expiry-over-cap: <hours> hours passes the 24-hour cap, pass --expires 1 to 24` | the hours pass 24 |
 | `bots: grant-kind-too-wide: other` | the question names no kind, so a grant would approve every question the word lists cannot place |
 | `bots: grant-item-unsupported: <detail>` | the item is a review item (`kind <kind>`), the fatigue question (`fatigue`), a question with options (`options`), an item already settled (`answered`) or an item with no grant of its own whose question the action classifier refuses (`kind`) |
 | `bots: grant-answer-is-no: <text>` | the answer is a NO, because a grant approves and a standing denial is not stored |
@@ -1074,7 +1074,7 @@ bots ui
 ```
 
 ```text
-bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
+bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
 ```
 
 The refusal exits 4 and starts nothing. The offer is skipped inside a bot run, with no terminal and with no `cargo` on `PATH`, so a script or a bot child sees that line and exit 4. A typed `yes` runs the build and then starts the screen, so the verb exits with the screen's own code.
@@ -1352,16 +1352,16 @@ You get the cause and the fix for each refusal, and the reads that show the same
 
 | Refusal | Cause | Fix |
 |---|---|---|
-| `bots: ui-unavailable` | the Skilled tree holds no `.skilled/crates/bots-tui` | the screen ships only in a source checkout, so build it with `cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml` |
+| `bots: ui-unavailable` | the Skilled tree holds no `.skilled/crates/bots-tui` | the screen ships only in a source checkout, so build it with `cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` |
 | `bots: ui-not-built` | no `bots-ui` binary at the path the verb looked in | build it with the same command |
 | `bots: ui-contract-mismatch` | the binary speaks another payload contract than the verb | rebuild it with the same command |
 
 Each one exits 4 and starts nothing. The three lines read:
 
 ```text
-bots: ui-unavailable: no .skilled/crates/bots-tui in <path>. The screen ships only in a source checkout, so build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
-bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
-bots: ui-contract-mismatch: <path> speaks contract <code>, this verb speaks contract <n>. Rebuild it with cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+bots: ui-unavailable: no .skilled/crates/bots-tui in <path>. The screen ships only in a source checkout, so build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
+bots: ui-not-built: no bots-ui binary at <path>. Build it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml. Meanwhile bots status, bots activity, bots inbox and bots routines show the same data
+bots: ui-contract-mismatch: <path> speaks contract <code>, this verb speaks contract <n>. Rebuild it with cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
 ```
 
 A binary that does not start at all prints `bots: ui did not start: <reason>` and the verb exits 1.
@@ -1393,7 +1393,7 @@ member <name>
 
 The rest of the group:
 
-- `bots channel roster list` with no roster prints `bots: no roster` and exits 0.
+- `bots channel roster list` with no roster prints `bots: no roster`, then `A name appears here once you add it with bots channel roster add <name> --role owner.`, and exits 0.
 - `bots channel roster remove <name>` for a name the roster does not hold prints `bots: <name> is not on the roster` and exits 0.
 - Removing the owner is refused `bots: channel-roster-owner: <name> is the owner` and exits 4, because a roster with no owner would leave the host with no one to hand it to.
 
@@ -1451,7 +1451,7 @@ With nothing configured it prints `bots: no channel configured` and then `A chan
 
 Two flags change what the link verb does:
 
-- `--secret <name>` names the vault secret the channel reads. Without it the channel name is the secret name, and a channel that already has an entry keeps the name it has.
+- `--secret <name>` names the vault secret the channel reads. Without it the channel name is the secret name, and a channel that already has an entry keeps the name it has. A name outside the vault's grammar is refused `bots: --secret takes a secret name` with exit 2 before anything is asked.
 - `--as <name>` links the chat to a roster member instead of to you. It needs a tty unless the name is your own, and a run with no tty is refused `bots: --as needs a tty` and exits 2. A name the roster does not hold is refused `bots: answer-not-approver: <name>` and exits 4.
 
 `bots channel setup <channel>` does the whole of this section in one run. Section 7.3 walks it.
@@ -1510,7 +1510,7 @@ The flags:
 | `--tunnel quick\|named\|own` | WhatsApp only. `named` is the default, `quick` gets a new hostname on every start and `own` installs no tunnel job. |
 | `--hostname <host>` | WhatsApp only. The public host a named or own tunnel answers on. |
 
-`--check` and `--remove` are exclusive, and the run refuses both with `bots: channel setup takes --check or --remove, not both`. `--json` without `--check` is refused `bots: channel setup takes --json only with --check`. `--remove` takes no `--secret`, `--tunnel` or `--hostname`, and the run refuses one with `bots: channel setup --remove takes no --<flag>`. `--tunnel` takes `quick`, `named` or `own` and nothing else. A channel other than WhatsApp refuses `--tunnel` and `--hostname` with `bots: channel setup <channel> takes no --<flag>`. Each of those is a usage mistake and exits 2.
+`--check` and `--remove` are exclusive, and the run refuses both with `bots: channel setup takes --check or --remove, not both`. `--json` without `--check` is refused `bots: channel setup takes --json only with --check`. `--remove` takes no `--secret`, `--tunnel`, `--hostname` or `--as`, and the run refuses one with `bots: channel setup --remove takes no --<flag>`. `--tunnel` takes `quick`, `named` or `own` and nothing else. A channel other than WhatsApp refuses `--tunnel` and `--hostname` with `bots: channel setup <channel> takes no --<flag>`. Each of those is a usage mistake and exits 2.
 
 The exit codes are 0 for done, 1 for failed, 4 for a run that needs a tty and 5 for a run that is waiting on you. A run with no tty prints the commands a yes would run, one per line with two spaces in front, then prints `bots: setup-needs-tty: nothing changed` and exits 4. A run that stops on a step prints `bots: setup-step-failed: <step>: <detail>` and exits 1, or `bots: setup-waiting: <step>: <detail>` and exits 5. A run that finishes prints `bots: <channel> setup done`.
 
@@ -1598,7 +1598,7 @@ Documented, not run here.
 
 **Secrets to set** Four. `whatsapp` holds the Cloud API token, `whatsapp-app-secret` the Meta app secret, `whatsapp-verify-token` the verify token and `whatsapp-phone-number-id` the phone number id. Each further name is the channel's secret name plus a fixed suffix, and the longest suffix adds 16 characters, so a `whatsapp` secret name is at most 48 characters. A longer one is refused `bots: secret-name-invalid: a whatsapp secret name is at most 48 characters` and exits 4.
 
-**Set it up in one command** `bots channel setup whatsapp` walks twelve steps in this order: `tool:cloudflared`, `secret:whatsapp`, `secret:whatsapp-app-secret`, `secret:whatsapp-verify-token`, `secret:whatsapp-phone-number-id`, `config`, `probe`, `roster`, `job:listen:whatsapp`, `job:tunnel:whatsapp`, `handshake` and `link`. It prints the shipped manual steps before the first change, while any step is still open. Two steps can end `manual`: `tool:cloudflared` with no brew, and `job:tunnel:whatsapp` with `--tunnel named` or `--tunnel own` and no `--hostname`. A named tunnel with no host prints the three `cloudflared` commands to run and ends `manual`. A run that finishes prints `bots: whatsapp setup done`. `--check` and `--check --json` read the same way as Telegram's. `bots channel setup whatsapp --remove` uninstalls the listener job and the tunnel job, unlinks the chat and forgets only the secrets setup stored. A `cloudflared` that setup installed goes only after its own typed yes. It prints `bots: whatsapp removed` and `bots: remove the app in the Meta developer dashboard if you no longer need it`.
+**Set it up in one command** `bots channel setup whatsapp` walks twelve steps in this order: `tool:cloudflared`, `secret:whatsapp`, `secret:whatsapp-app-secret`, `secret:whatsapp-verify-token`, `secret:whatsapp-phone-number-id`, `config`, `probe`, `roster`, `job:listen:whatsapp`, `job:tunnel:whatsapp`, `handshake` and `link`. With `--tunnel own` the `tool:cloudflared` step is left out, so the walk has eleven steps. It prints the shipped manual steps before the first change, while any step is still open. Two steps can end `manual`: `tool:cloudflared` with no brew, and `job:tunnel:whatsapp` with `--tunnel named` or `--tunnel own` and no `--hostname`. A named tunnel with no host prints the three `cloudflared` commands to run and ends `manual`. A run that finishes prints `bots: whatsapp setup done`. `--check` and `--check --json` read the same way as Telegram's. `bots channel setup whatsapp --remove` uninstalls the listener job and the tunnel job, unlinks the chat and forgets only the secrets setup stored. A `cloudflared` that setup installed goes only after its own typed yes. It prints `bots: whatsapp removed` and `bots: remove the app in the Meta developer dashboard if you no longer need it`.
 
 **The tunnel** `--tunnel` takes `quick`, `named` or `own` and defaults to `named`. A named tunnel runs `cloudflared tunnel run skilled-bots` and keeps one host across restarts, so the callback URL survives. A quick tunnel runs `cloudflared tunnel --url http://127.0.0.1:8787` and gets a new hostname on every start, so setup warns `bots: warning: a quick tunnel gets a new hostname on every start, so the Meta callback URL breaks after a restart; a named tunnel keeps it` and names the tunnel job's log instead of a host. An own tunnel installs no job at all, and setup warns `bots: warning: an own tunnel is yours to keep running; setup installs no tunnel job and checks only the handshake`. Setup prints the address to paste: `bots: whatsapp callback URL: https://<host>/` for a named tunnel, or `bots: whatsapp callback URL: the trycloudflare address in the tunnel job's log` for a quick one.
 
@@ -1681,7 +1681,7 @@ The same read prints the listener's health after every channel row: `listener <n
 
 The same read prints one `held <channel> <conversation> <count>` line per chat holding a prompt, sorted by channel then conversation. It adds one `window whatsapp <chatId> <state>` line per linked WhatsApp chat, with ` until <instant>` while the window is open and ` since <instant>` once it closed. It also adds one `notApprover <actor> <n>` line per actor a chat refused. With nothing configured it prints `bots: no channel configured` and then `A channel appears here once a chat is linked with bots channel link <channel>.` `--json` prints one document with `channels`, `notApprover` and `windows`, where each channel row carries `held`, `listener` and `listenerSince` and each `notApprover` row carries `lastAttemptAt`.
 
-Two more refusals on this path. A send to a chat that is not linked is refused `bots: channel-unlinked: <channel>:<conversation>` and exits 4. A text that holds a stored secret is refused `bots: channel-send-secret: the text holds a literal of <kind> <name>` and exits 4. A second send of the same text to the same chat within the same UTC clock minute is the same key, so it enqueues nothing and sends nothing again.
+Two more refusals on this path. A send to a chat that is not linked is refused `bots: channel-unlinked: <channel>:<conversation>; link it with bots channel link <channel>` and exits 4. A text that holds a stored secret is refused `bots: channel-send-secret: the text holds a literal of <kind> <name>` and exits 4. A second send of the same text to the same chat within the same UTC clock minute is the same key, so it enqueues nothing and sends nothing again.
 
 ### 7.10 Keep a listener running
 
@@ -2083,7 +2083,7 @@ You can answer the same item from the Inbox tab of the terminal app, which secti
 
 `--scope once` grants the one action. `--scope always` needs `--expires <hours>`, a whole number from 1 to 24, and writes a standing grant for the item's bot and action kind. The answer prints `bots: grant <grant-id> lets <bot-id> <kind> without asking until <expiresAt>` before the answered line. `bots grants list` prints one row per live grant: the grant id, the bot, the kind, `until <expiresAt>` and `by <grantedBy>`, tab-separated. `bots grants revoke <grant-id>` prints `bots: grant <grant-id> revoked; its bot asks again`.
 
-Without `--expires`, `--scope always` is refused `bots: grant-expiry-required`. `--expires` beside any other scope is refused `bots: --expires needs --scope always`. `--scope conversation` is refused `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always`, and any other value is refused `bots: --scope takes once, deny or always`.
+Without `--expires`, `--scope always` is refused `bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24`. `--expires` beside any other scope is refused `bots: --expires needs --scope always`. `--scope conversation` is refused `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always`, and any other value is refused `bots: --scope takes once, deny or always`.
 
 ### Recipe 4: A conversation that learns
 
@@ -2483,7 +2483,7 @@ The rest of the group:
 - `bots secret forget <name>` removes the name from the index and then from both stores. It prints `bots: secret <name> forgotten`, or `bots: secret <name> was not held` when the index never held it.
 - A name matches `/^[a-z0-9][a-z0-9-]*$/` and is at most 64 characters, so the first character is a letter or a digit and a leading hyphen is refused. Anything else prints `bots: secret-name-invalid: <name>` and exits 2.
 - An empty value prints `bots: secret-empty: <name>` and exits 2. A value over 16,384 characters prints `bots: secret-too-long: the value is longer than 16384 characters` and exits 2. A piped value over 65,536 bytes with no newline prints `bots: secret-too-long: 65536 piped bytes hold no newline` and exits 2. An empty pipe prints `bots: secret-no-input: <name>` and exits 2, and so does Ctrl+C or Ctrl+D at the prompt, even after some of the value was typed, so nothing is stored.
-- The macOS keychain takes the value hex-encoded on one command line of at most 4095 bytes, so a value of up to 1984 bytes fits under any name and a shorter name leaves room for a few dozen more. A value that does not fit prints `bots: secret-too-long: the keychain holds at most 1984 bytes for one value, use --store file` and exits 2.
+- The macOS keychain takes the value hex-encoded on one command line of at most 4095 bytes, so the largest value that fits depends on the name: `<n>` is the bound for that name, from 1985 bytes for the longest name up to about 2017 bytes for a short one. A value that does not fit prints `bots: secret-too-long: the keychain holds at most <n> bytes for a value named <name>, use --store file` and exits 2.
 - A store that did not keep the value prints `bots: secret-write-dropped: <detail>` and exits 4, and the index is not told otherwise.
 - A forget that could not remove a value prints `bots: secret forget: <name> left the index, its <store> value was not removed (<reason>), run forget again` and exits 1.
 - Moving a name from one store to the other removes the old value. When that removal fails, the set prints `bots: secret set: <name> stored in <store>, the old <store> value was not removed, run bots secret forget <name> and set it again` on stderr and still exits 0, because the write succeeded.
@@ -2551,7 +2551,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `exit 3`, and `bots: <id> run <run-id> failed: recursion-guard-<layer> (class hub)` | you started the run from inside the same executor CLI, so the guard stopped it before the child could start another. The layer names what it matched: `lineage`, `stack`, `ancestry`, `env` or `lockfile` | start it from a plain terminal |
 | `bots: child-write-refused`, or the same line with a suffix such as `bots: child-write-refused: setup runs no write inside a bot run` | a verb that would start, queue, schedule or answer work was called from inside a bot run. The bare line is for `answer`, `enable`, `skill`, `run`, `disable`, `pause`, `resume`, `enqueue`, `drain` and `schedule`. The other verbs name themselves: `setup`, `intake`, `workflow`, `channel`, `remember`, `chat`, `status` and `secret` say `runs no write inside a bot run`, and `grants` says `is refused inside a bot run` | run that verb from your own shell or a script, never from a bot |
 | `bots: grant-scope-unsupported: a conversation scope is not supported, answer with --scope once, deny or always` | `--scope conversation` would grant every answer in a chat, and this command cannot record that | `bots answer <item-id> yes --scope once` |
-| `bots: grant-expiry-required` | `--scope always` records a standing grant, and a standing grant always ends, so it needs `--expires` | `bots answer <item-id> yes --scope always --expires 8` |
+| `bots: grant-expiry-required: --scope always needs --expires <hours>, a whole number from 1 to 24` | `--scope always` records a standing grant, and a standing grant always ends, so it needs `--expires` | `bots answer <item-id> yes --scope always --expires 8` |
 | `bots: <id> refused before dispatch (definition-missing)` | no `bots/<id>/BOT.md` at the path the run read, or the id is not a safe segment | create `bots/<id>/BOT.md`, or correct the id |
 | `bots: <id> refused before dispatch (definition-malformed)` | the file parsed but its `id` is not the folder name, or the frontmatter did not parse | `node .skilled/skills/system-skilled-bots/scripts/bot-check.cjs .` |
 | `bots: <id> refused before dispatch (definition-unapproved)` | no approval is recorded for the bot, so an unattended run has nothing to trust, and the detail names the three fixes | `bots enable <id>`, reinstall its schedule or `bots run <id>` once by hand |
@@ -2595,7 +2595,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: answer-not-approver: <name>` | `--as` named someone the roster does not hold | `bots channel roster add <name>` |
 | `bots: channel-listening: held by pid <pid>`, or `bots: channel-listening: lease contended` | a listener already holds that channel, and two pollers on one channel draw a conflict. The second form means two listeners raced for the lease and neither won | stop the other listener |
 | `bots: channel-daemon-unreachable: Signal send failed at <base>: <message>` | the local `signal-cli` daemon refused the connection, so nothing was sent and the queue keeps the entry | `signal-cli daemon --http 127.0.0.1:8080` |
-| `bots: channel-unlinked: <channel>:<conversation>` | the chat is not linked, so the send has nowhere to go | `bots channel link <channel>` |
+| `bots: channel-unlinked: <channel>:<conversation>; link it with bots channel link <channel>` | the chat is not linked, so the send has nowhere to go | `bots channel link <channel>` |
 | `bots: channel-send-secret: the text holds a literal of <kind> <name>` | the text you asked to send holds a stored secret | remove the value from the text |
 | `bots: secret-name-invalid: a whatsapp secret name is at most 48 characters` | the channel's secret name plus its longest suffix passes 64 characters | `bots channel link whatsapp --secret <shorter-name>` |
 | `bots: <id> refused before dispatch (cursor-unreadable)` | the bot declares `cursor` and its stored cursor file did not read, so the fire is refused rather than replacing the file. The detail is the errno code, `not json`, `not an object`, `schemaVersion <n>` or `no cursor value` | repair or remove the bot's cursor file under the state root's `cursors` folder |
@@ -2661,7 +2661,7 @@ A message from a linked chat queues one run request and stops there. Only the te
 
 `bots setup` writes one file in the checkout, `bots/config.json`, and it shows you the whole file before it asks. The keys it proposes are `defaultIsolation: "worktree"`, `skilledTree` when `.skilled` is a symlink or the checkout is a linked worktree and `identity` when the repository has none. A key the file already holds is kept and reported as `bots: kept <key> as <value>`, so the config step only fills what is missing.
 
-It also writes `bots/<bot-id>/BOT.md`, from a gallery recipe or from `assets/bot-template.txt` when the tree ships no gallery. The default recipe is `nightly-report`. When a bot has a git-hook trigger it sets `gitHookTrigger: true` in `bots/config.json`, and it never installs the hook itself: it prints `bots: run /doctor:git setup to install the post-commit hook that queues these bots`.
+It also writes `bots/<bot-id>/BOT.md`, from a gallery recipe or from `assets/bot-template.txt` when the tree ships no gallery. The default recipe is `nightly-report`. When a bot has a git-hook trigger it sets `gitHookTrigger: true` in `bots/config.json`, and it never installs the hook itself: it prints `bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots`.
 
 Outside the checkout it makes the state root at `0700`, at `~/.local/state/system-skilled-bots` or `$XDG_STATE_HOME/system-skilled-bots`. One folder per identity holds `requests`, `leases`, `switches`, `needs-you`, `records`, `installs`, `receipts`, `routines`, `memory`, `secrets`, `proposals`, `conversations`, `approvals`, `grants`, `channels`, `deliveries` and `cursors`. Setup makes only the ones every run needs, and the rest appear the first time something writes there. The setup record is `setup.json` in that identity folder, written at `0600` under `setup.lock` beside it, and it holds secret names and never a value.
 

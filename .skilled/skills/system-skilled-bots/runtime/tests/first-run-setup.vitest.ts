@@ -788,7 +788,7 @@ describe('FS-06 the commit trigger is offered only for a git-hook bot', () => {
     expect(record.value.scopes[FIRST_RUN_SCOPE]?.steps['commit-trigger']?.state).toBe('skipped');
   });
 
-  it('a yes sets the key, names the doctor route and spawns nothing', async () => {
+  it('a yes sets the key, names the hook installer and spawns nothing', async () => {
     const checkout = readyRepo('{kind: git-hook}');
     expect(gitHookBots(checkout)).toEqual(['one']);
 
@@ -798,7 +798,7 @@ describe('FS-06 the commit trigger is offered only for a git-hook bot', () => {
 
     const config = JSON.parse(readConfigText(checkout)) as Record<string, unknown>;
     expect(config.gitHookTrigger).toBe(true);
-    expect(run.lines).toContain('bots: run /doctor:git setup to install the post-commit hook that queues these bots');
+    expect(run.lines).toContain('bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots');
     expect(run.runs).toEqual([]);
     expect(run.interactive).toEqual([]);
 
@@ -1258,6 +1258,32 @@ describe('FS-08 one question per channel', () => {
     if (!checked.ok) return;
     expect(checked.value.rows.find((row) => row.id === 'channel:telegram')).toMatchObject({ state: 'skipped' });
     expect(checked.value.rows.find((row) => row.id === 'channel:slack')).toMatchObject({ state: 'missing' });
+  });
+
+  it('a pending channel names its first unfinished step in the check', async () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}') });
+    run.options.channels = {
+      setup: async () => ({ kind: 'done' }),
+      check: async (options) => ({
+        ok: true,
+        value: {
+          rows: [
+            { id: 'secret', state: 'done', by: 'found', detail: null, commands: [] },
+            { id: 'roster', state: 'missing', by: null, detail: 'no owner in the roster', commands: [] },
+          ],
+          document: { version: 1, scope: `channel:${options.channel}`, steps: [], next: 'x' },
+          exit: 1,
+        },
+      }),
+    };
+
+    const checked = await checkFirstRun(run.options);
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'channel:telegram')).toMatchObject({
+      state: 'missing',
+      detail: 'roster: no owner in the roster',
+    });
   });
 
   it('a later lets the run go on to the next channel', async () => {
