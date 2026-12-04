@@ -57,9 +57,11 @@ The confirm workflow stops once, after the BOT.md draft is written and before th
 /bots:create checkpoint
 - Bot: {bot_id}
 - File: {repo}/bots/{bot_id}/BOT.md
+- Fields set: {fields}
+- Recipe: {recipe or none}
 - Next check: /doctor:bots on {repo}
 
-Proceed, Change or Cancel?
+Proceed, Change or Cancel? A cancel keeps the draft already written at the File path.
 ```
 
 ## 3. RESULTS DISPLAY
