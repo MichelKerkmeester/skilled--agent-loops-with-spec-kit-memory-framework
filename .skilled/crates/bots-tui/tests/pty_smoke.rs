@@ -760,6 +760,8 @@ fn start_screen_env(
     command.args(extra);
     command.env_remove("TERM_PROGRAM");
     command.env_remove("TMUX");
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.envs(envs.iter().copied());
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
@@ -833,6 +835,8 @@ fn piped_screen_steps(dir: &Path, stdout_on_pipe: bool, steps: &[(&[u8], &str)])
     command.env_remove("NO_COLOR");
     command.env("TERM", "xterm-256color");
     command.env_remove("COLORTERM");
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.stdin(slave_stdio(slave));
     // Stdout is the stream under test: the write end of a pipe, whose bytes a thread of its own
     // collects, or the terminal, whose bytes the reader on the master collects.
@@ -994,6 +998,8 @@ fn start_shell(dir: &Path) -> Screen {
     command.env("HOME", dir);
     command.env("TERM", "xterm-256color");
     command.env("PS1", "$ ");
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
     command.stderr(slave_stdio(slave));
@@ -1615,6 +1621,8 @@ fn start_held_screen(dir: &Path, stderr_on_terminal: bool, own_session: bool) ->
     let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
     command.arg("--repo").arg(&repo);
     command.arg("--skilled-tree").arg(&tree);
+    // Skips the start-up background query, so no test waits out its window.
+    command.env("BOTS_NO_BG_QUERY", "1");
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
     // Stderr is not the terminal unless a case asks for it, so a write on the way out cannot

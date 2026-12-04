@@ -4,7 +4,7 @@
 
 //! Records every drawn cell and the cursor of a fixed list of frames in text files and compares
 //! against them, so a later move of code proves nothing drawn moved with it.
-//! Later work appends entries to the three lists below rather than changing the recording.
+//! Later work appends entries to the four lists below rather than changing the recording.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. MODULES
@@ -43,6 +43,7 @@ use bots_tui::state::{
     AnswerError, AnsweredRow, ChatMode, ChatSending, FailKind, Msg, Outcome, Overlay, Palette,
     Payload, Phase, Read, ReadError, Remote, Scope, Size, Source, State, StatusLine,
 };
+use bots_tui::style::look::Tier;
 use bots_tui::update::answers::on_answered;
 use bots_tui::update::reads::on_fetched;
 use bots_tui::update::update;
@@ -178,6 +179,32 @@ const MENU_SHOTS: &[(u16, u16, Mode)] = &[
     (80, 24, Mode::Mono),
 ];
 
+/// The six sizes a tier state is recorded at, each at the 256-colour and the truecolor tier, so a
+/// background fill that the 16-colour golden cannot show is pinned at every shape a terminal takes.
+const TIER_SIZES: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::C256),
+    (120, 40, Mode::C256),
+    (140, 40, Mode::C256),
+    (46, 36, Mode::C256),
+    (92, 12, Mode::C256),
+    (24, 8, Mode::C256),
+    (80, 24, Mode::Rgb),
+    (120, 40, Mode::Rgb),
+    (140, 40, Mode::Rgb),
+    (46, 36, Mode::Rgb),
+    (92, 12, Mode::Rgb),
+    (24, 8, Mode::Rgb),
+];
+
+/// The two mockup sizes a tier state is recorded at, each in both colour tiers, so the fill and the
+/// draw around it are pinned at the shapes most shells open at.
+const TIER_PAIR: &[(u16, u16, Mode)] = &[
+    (80, 24, Mode::C256),
+    (120, 40, Mode::C256),
+    (80, 24, Mode::Rgb),
+    (120, 40, Mode::Rgb),
+];
+
 // ───────────────────────────────────────────────────────────────────
 // 4. TYPES
 // ───────────────────────────────────────────────────────────────────
@@ -194,6 +221,10 @@ enum Mode {
     Mono,
     /// ASCII glyphs only, so no drawn byte reaches 0x80.
     Ascii,
+    /// The 256-colour tier, so a background fill the 16-colour tier cannot show is drawn and pinned.
+    C256,
+    /// The truecolor tier, so a 24-bit background fill is drawn and pinned.
+    Rgb,
 }
 
 /// One named state and the sizes and modes it is recorded at.
@@ -217,6 +248,8 @@ impl Mode {
             Mode::Color => "color",
             Mode::Mono => "mono",
             Mode::Ascii => "ascii",
+            Mode::C256 => "c256",
+            Mode::Rgb => "rgb",
         }
     }
 
@@ -230,6 +263,14 @@ impl Mode {
             },
             Mode::Ascii => Options {
                 ascii: true,
+                ..Options::default()
+            },
+            Mode::C256 => Options {
+                tier: Tier::C256,
+                ..Options::default()
+            },
+            Mode::Rgb => Options {
+                tier: Tier::Rgb,
                 ..Options::default()
             },
         }
@@ -2905,12 +2946,53 @@ fn panels_entries() -> Vec<Entry> {
     ]
 }
 
-/// The three golden files, each with the entries that record it.
+/// The tier entries: the states a background fill would reach, drawn at the 256-colour and the
+/// truecolor tier because every other golden file draws at 16 colours where a fill is invisible.
+fn tiers_entries() -> Vec<Entry> {
+    vec![
+        state_entry("tiers: activity", TIER_SIZES, |cols, rows| {
+            pane_support::frame_state("Shell, Activity tab, rows", cols, rows)
+        }),
+        state_entry("tiers: inbox", TIER_SIZES, |cols, rows| {
+            pane_support::frame_state("Shell, Inbox tab, open and expired items", cols, rows)
+        }),
+        state_entry("tiers: routines", TIER_SIZES, |cols, rows| {
+            pane_support::frame_state("Shell, Routines tab, rows", cols, rows)
+        }),
+        state_entry("tiers: chat", TIER_SIZES, |cols, rows| {
+            chat_support::frame_state("Chat, loaded", cols, rows)
+        }),
+        state_entry("tiers: chat composing", TIER_PAIR, |cols, rows| {
+            chat_support::frame_state("Chat, composing", cols, rows)
+        }),
+        state_entry("tiers: bot picker", TIER_PAIR, |cols, rows| {
+            chat_support::frame_state("Chat, bot picker", cols, rows)
+        }),
+        state_entry("tiers: answer panel", TIER_PAIR, panel_decision),
+        state_entry("tiers: command menu", TIER_PAIR, palette_filtered),
+        state_entry("tiers: help", TIER_PAIR, help_on_activity),
+        state_entry("tiers: theme list", TIER_PAIR, chat_theme_list_on_light),
+        state_entry("tiers: transcript viewer", TIER_PAIR, chat_viewer),
+        state_entry("tiers: composer", TIER_PAIR, composer_state),
+        state_entry(
+            "tiers: detail page",
+            &[(80, 24, Mode::C256), (80, 24, Mode::Rgb)],
+            |cols, rows| {
+                let mut state = pane_support::frame_state("Shell, Activity tab, rows", cols, rows);
+                state.detail = true;
+                state
+            },
+        ),
+    ]
+}
+
+/// The four golden files, each with the entries that record it.
 fn golden_files() -> Vec<(&'static str, Vec<Entry>)> {
     vec![
         ("lists.txt", lists_entries()),
         ("chat.txt", chat_entries()),
         ("panels.txt", panels_entries()),
+        ("tiers.txt", tiers_entries()),
     ]
 }
 
@@ -2934,6 +3016,13 @@ fn golden_chat() {
 #[test]
 fn golden_panels() {
     check("panels.txt", &panels_entries());
+}
+
+/// Every frame at the 256-colour and truecolor tiers draws as recorded, because the other golden
+/// files draw only at 16 colours and would not show a background fill.
+#[test]
+fn golden_tiers() {
+    check("tiers.txt", &tiers_entries());
 }
 
 /// The key table's rows in the one order the screen reads them, which is the order that decides
