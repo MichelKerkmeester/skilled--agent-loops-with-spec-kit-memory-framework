@@ -518,7 +518,7 @@ function parseChannel(verb, ids, options) {
     if (options.check === true && options.remove === true) return { error: 'channel setup takes --check or --remove, not both' };
     if (options.json === true && options.check !== true) return { error: 'channel setup takes --json only with --check' };
     if (options.remove === true) {
-      const given = ['secret', 'tunnel', 'hostname'].find((name) => options[name] !== undefined);
+      const given = ['secret', 'tunnel', 'hostname', 'as'].find((name) => options[name] !== undefined);
       if (given !== undefined) return { error: `channel setup --remove takes no --${given}` };
     }
     if (options.tunnel !== undefined && !['quick', 'named', 'own'].includes(options.tunnel)) return { error: '--tunnel takes quick, named or own' };

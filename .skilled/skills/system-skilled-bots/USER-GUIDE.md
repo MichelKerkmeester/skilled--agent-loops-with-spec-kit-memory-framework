@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.15.0
+version: 1.2.16.0
 ---
 
 # Skilled Bots User Guide
@@ -1500,7 +1500,7 @@ The flags:
 | `--tunnel quick\|named\|own` | WhatsApp only. `named` is the default, `quick` gets a new hostname on every start and `own` installs no tunnel job. |
 | `--hostname <host>` | WhatsApp only. The public host a named or own tunnel answers on. |
 
-`--check` and `--remove` are exclusive, and the run refuses both with `bots: channel setup takes --check or --remove, not both`. `--json` without `--check` is refused `bots: channel setup takes --json only with --check`. `--remove` takes no `--secret`, `--tunnel` or `--hostname`, and the run refuses one with `bots: channel setup --remove takes no --<flag>`. `--tunnel` takes `quick`, `named` or `own` and nothing else. A channel other than WhatsApp refuses `--tunnel` and `--hostname` with `bots: channel setup <channel> takes no --<flag>`. Each of those is a usage mistake and exits 2.
+`--check` and `--remove` are exclusive, and the run refuses both with `bots: channel setup takes --check or --remove, not both`. `--json` without `--check` is refused `bots: channel setup takes --json only with --check`. `--remove` takes no `--secret`, `--tunnel`, `--hostname` or `--as`, and the run refuses one with `bots: channel setup --remove takes no --<flag>`. `--tunnel` takes `quick`, `named` or `own` and nothing else. A channel other than WhatsApp refuses `--tunnel` and `--hostname` with `bots: channel setup <channel> takes no --<flag>`. Each of those is a usage mistake and exits 2.
 
 The exit codes are 0 for done, 1 for failed, 4 for a run that needs a tty and 5 for a run that is waiting on you. A run with no tty prints the commands a yes would run, one per line with two spaces in front, then prints `bots: setup-needs-tty: nothing changed` and exits 4. A run that stops on a step prints `bots: setup-step-failed: <step>: <detail>` and exits 1, or `bots: setup-waiting: <step>: <detail>` and exits 5. A run that finishes prints `bots: <channel> setup done`.
 
