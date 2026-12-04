@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
 
-The sheet has six parts: 22 inks, 52 roles, 25 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+The sheet has six parts: 22 inks, 53 roles, 25 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
 
 There are three sheets. `SHEET` is the system theme, the sheet as written. `DARK` lifts the quiet inks `dim` and `stopped` for a dark background, and `LIGHT` darkens them, takes blue for the accent and the working mark, magenta for a stale reading and a light pair for the operator's band. Each one starts from `SHEET` and changes only those inks, so every role, glyph and width is shared. `sheet_for` in `sheet.rs` picks the sheet a `ThemeName` from `look.rs` draws with, and Mono draws `SHEET` with every colour dropped.
 
@@ -121,7 +121,7 @@ A `Role` is four things: the ink it draws in, the ink behind it, the weights it 
 - `role(ink)` is one ink with no background and no weights.
 - `bold`, `dim`, `italic`, `underlined` and `reversed` add a weight at every tier. The same five with `16` add it at the 16-colour tier only.
 - `on(ink)` draws the part on a background ink.
-- `on_top()` takes no ink, so the role patches the colours of what it lies on. `row_selected` is `on_top().bold()`, which is how a selected row keeps the ink of the row beneath it and gains only the weight.
+- `on_top()` takes no ink, so the role patches the colours of what it lies on. `row_selected` is `on_top().bold()`, which is how a selected row keeps the ink of the row beneath it and gains only the weight. `selection` is `on_top().reversed()`, so the cells an in-app selection covers swap their own ink and background, which reads in every theme and in Mono.
 
 The 16-colour weights exist because a colour alone cannot carry a meaning at that tier. A role that has to stay apart from its neighbour adds bold or reverse video there as well, and Mono keeps both weight sets so the same meaning survives with no colour at all.
 

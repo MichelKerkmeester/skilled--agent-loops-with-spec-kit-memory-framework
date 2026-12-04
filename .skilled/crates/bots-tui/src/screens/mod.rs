@@ -63,11 +63,25 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
         too_small::draw(frame, area, &theme.look());
     } else {
         draw_shell(frame, area, state, &theme);
+        draw_selection(frame, state, &theme.look());
     }
     // The last pass of an ASCII frame, so no path that draws can leave a byte at or above 0x80.
     if theme.ascii {
         ascii_pass(frame, area);
     }
+}
+
+/// Patches the cells the in-app selection covers with the selection role, over whatever they draw.
+fn draw_selection(frame: &mut Frame, state: &State, look: &Look) {
+    let Some(selection) = &state.selection else {
+        return;
+    };
+    crate::components::selection_mark::draw(
+        frame,
+        selection.region,
+        |column, row| selection.covers(column, row),
+        look,
+    );
 }
 
 /// Draws the five bands, the bots sidebar, the overlay, the palette and the help panel.

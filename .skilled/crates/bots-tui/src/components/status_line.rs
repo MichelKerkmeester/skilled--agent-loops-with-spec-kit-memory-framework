@@ -150,6 +150,25 @@ fn lead_parts(
     if let Some(hint) = crate::state::exit_hint_text(state, width) {
         return Some(vec![(hint, look.role(|roles| roles.status))]);
     }
+    // A copy's toast answers the release that just happened, so it leads for its few seconds.
+    if let Some(toast) = state.toast.as_ref().filter(|toast| state.now < toast.until) {
+        if toast.failed {
+            return Some(vec![
+                (
+                    look.glyph(|glyphs| glyphs.failed).to_string(),
+                    look.role(|roles| roles.mark_failed),
+                ),
+                (
+                    format!(" {}", crate::text::printable(&toast.text)),
+                    look.role(|roles| roles.status_failed),
+                ),
+            ]);
+        }
+        return Some(vec![(
+            crate::text::printable(&toast.text),
+            look.role(|roles| roles.status),
+        )]);
+    }
     // A chat failure the Chat pane draws on its own notice row is said there alone.
     let shown = crate::state::chat_notice(state).is_none();
     if let Some(line) = state.last_error.as_ref().filter(|_| shown) {

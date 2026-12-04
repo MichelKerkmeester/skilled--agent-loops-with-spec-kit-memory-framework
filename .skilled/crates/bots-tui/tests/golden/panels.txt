@@ -4401,8 +4401,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
                          quits
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
+ End bottom              Jump to the newest line and follow new messages again
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
- Alt+T theme             Pick a theme from a list that previews each one
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
@@ -4446,8 +4446,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
                          quits
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
+ End bottom              Jump to the newest line and follow new messages again
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
- Alt+T theme             Pick a theme from a list that previews each one
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
@@ -4491,8 +4491,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
                          quits
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
+ End bottom              Jump to the newest line and follow new messages again
  Ctrl+L redraw           Clear the terminal and draw the whole screen again
- Alt+T theme             Pick a theme from a list that previews each one
  --------------------------------------------------------------------- hello --
  > Enter to type
  ------------------------------------------------------------------------------
@@ -4811,7 +4811,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                   4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────────────────
- Commands                                                                           1 of 14
+ Commands                                                                           1 of 15
 
  /
 
@@ -4845,7 +4845,7 @@ style 11:1-91 fg=Reset bg=Reset mod=DIM
 === chat: the menu docks above the input on a short body 80x10 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
- Commands                                                               1 of 14
+ Commands                                                               1 of 15
 
  /
 

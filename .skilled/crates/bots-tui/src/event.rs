@@ -232,6 +232,16 @@ pub fn map_key(event: KeyEvent) -> Option<Key> {
     }
     let key = match event.code {
         KeyCode::Char(c) if event.modifiers.contains(KeyModifiers::ALT) => Key::Alt(c),
+        // Shift turns Ctrl+C into the copy key. A capital C alone is not taken as Shift, since some
+        // terminals send it for a plain Ctrl+C, and a terminal that cannot tell the two apart sends
+        // Ctrl+C, which stays the exit key.
+        KeyCode::Char('c' | 'C')
+            if event
+                .modifiers
+                .contains(KeyModifiers::CONTROL | KeyModifiers::SHIFT) =>
+        {
+            Key::CopySelection
+        }
         KeyCode::Char(c) if event.modifiers.contains(KeyModifiers::CONTROL) => {
             Key::Ctrl(c.to_ascii_lowercase())
         }
@@ -266,10 +276,27 @@ pub fn map_event(event: Event) -> Option<Msg> {
         Event::Mouse(mouse) => match mouse.kind {
             MouseEventKind::ScrollUp => Some(Msg::Wheel { up: true }),
             MouseEventKind::ScrollDown => Some(Msg::Wheel { up: false }),
+            // Cmd-click on macOS and Ctrl-click elsewhere open a link; a terminal reports Cmd as
+            // Super where it reports it at all, so either modifier is taken on every platform.
+            MouseEventKind::Down(MouseButton::Left)
+                if mouse
+                    .modifiers
+                    .intersects(KeyModifiers::CONTROL | KeyModifiers::SUPER) =>
+            {
+                Some(Msg::OpenAt {
+                    column: mouse.column,
+                    row: mouse.row,
+                })
+            }
             MouseEventKind::Down(MouseButton::Left) => Some(Msg::Click {
                 column: mouse.column,
                 row: mouse.row,
             }),
+            MouseEventKind::Drag(MouseButton::Left) => Some(Msg::Drag {
+                column: mouse.column,
+                row: mouse.row,
+            }),
+            MouseEventKind::Up(MouseButton::Left) => Some(Msg::Release),
             _ => None,
         },
         _ => None,

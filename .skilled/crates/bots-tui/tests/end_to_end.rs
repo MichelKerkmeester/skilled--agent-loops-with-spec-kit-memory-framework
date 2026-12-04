@@ -625,7 +625,8 @@ fn tx_23_a_piped_screen_writes_no_colour() {
 /// screen was started with the flag.
 #[test]
 fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
-    let (cols, rows) = (80u16, 60u16);
+    // Tall enough for every group help lists, the mouse group last but one.
+    let (cols, rows) = (80u16, 90u16);
     for mouse in [true, false] {
         let fx = common::fixture::fixture(&format!("e2e-help-mouse-{mouse}"), "ok");
         let mut terminal =
@@ -645,6 +646,23 @@ fn tx_26_help_names_the_mouse_when_the_app_starts_with_the_flag() {
         let drawn = buffer_rows(&terminal, cols, rows).join("\n");
         assert_eq!(drawn.contains("wheel scroll"), mouse, "{drawn}");
         assert_eq!(drawn.contains("click select"), mouse, "{drawn}");
+        // The in-app selection set, and the way back to the terminal's own copy-on-select.
+        let link = if cfg!(target_os = "macos") {
+            "Cmd-click open link"
+        } else {
+            "Ctrl-click open link"
+        };
+        for label in [
+            "drag select + copy",
+            "double-click word",
+            "triple-click line",
+            "Ctrl+Shift+C copy",
+            link,
+            "-drag native select",
+            "--no-mouse",
+        ] {
+            assert_eq!(drawn.contains(label), mouse, "{label}:\n{drawn}");
+        }
     }
 }
 
@@ -709,4 +727,280 @@ fn tx_17_a_mono_start_limits_the_list_to_mono() {
         bots_tui::state::theme_choices(&app.state),
         &[ThemeName::Mono]
     );
+}
+
+/// Two quick presses on one cell select its word and a third its line, while presses on other
+/// cells or after the multi-click window stay single clicks.
+#[test]
+fn tx_26_quick_presses_on_one_cell_count_as_a_double_and_a_triple_click() {
+    let fx = common::fixture::fixture("tx-26-multi-click", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+    app.state.mouse = true;
+    app.state.active_tab = bots_tui::state::Tab::Activity;
+    app.state.start_on_chat = false;
+    assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+    // A body cell drawing the empty-state words, which every Activity frame holds.
+    let region = bots_tui::layout::frame::body_rect(&app.state);
+    let frame = bots_tui::selection::frame(&app.state);
+    let (column, row) = (region.y..region.bottom())
+        .flat_map(|y| (region.x..region.right()).map(move |x| (x, y)))
+        .find(|(x, y)| {
+            frame[(*x, *y)].symbol().chars().all(char::is_alphanumeric)
+                && !frame[(*x, *y)].symbol().trim().is_empty()
+        })
+        .expect("a drawn word in the body");
+    let start = std::time::Instant::now();
+    let click = Msg::Click { column, row };
+    app.feed(click.clone(), start);
+    assert_eq!(app.state.selection, None, "one press selects nothing");
+    app.feed(click.clone(), start + Duration::from_millis(120));
+    let word = app
+        .state
+        .selection
+        .expect("a double-click selects the word");
+    app.feed(click.clone(), start + Duration::from_millis(240));
+    let line = app
+        .state
+        .selection
+        .expect("a triple-click selects the line");
+    assert!(line.text(&frame).len() >= word.text(&frame).len());
+    assert_eq!(line.anchor.1, row);
+    // A press after the window is a single click again, and clears the selection.
+    app.feed(click, start + Duration::from_millis(2_000));
+    assert_eq!(app.state.selection, None);
+}
+
+/// The app with one transcript drawn on Chat at 80x24 under capture, its sink and the cell the
+/// word `merges` starts on.
+fn copying_app<'t>(
+    terminal: &'t mut Terminal<TestBackend>,
+    fx: &common::fixture::Fixture,
+    bytes: &Arc<Mutex<Vec<u8>>>,
+    clipboard: bots_tui::clipboard::Clipboard,
+) -> App<'t, TestBackend> {
+    let mut app = App::new(terminal, fx.program.clone(), Options::default());
+    app.state.mouse = true;
+    app.set_out(Box::new(Sink(Arc::clone(bytes))));
+    app.set_clipboard(clipboard);
+    assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+    app
+}
+
+/// A drag across a body row and its release, from the first drawn word of the body.
+fn drag_a_word(app: &mut App<'_, TestBackend>) -> String {
+    let region = bots_tui::layout::frame::body_rect(&app.state);
+    let frame = bots_tui::selection::frame(&app.state);
+    let (column, row) = (region.y..region.bottom())
+        .flat_map(|y| (region.x..region.right()).map(move |x| (x, y)))
+        .find(|(x, y)| {
+            let s = frame[(*x, *y)].symbol();
+            s.chars().all(char::is_alphanumeric) && !s.trim().is_empty()
+        })
+        .expect("a drawn word in the body");
+    let start = std::time::Instant::now();
+    app.feed(Msg::Click { column, row }, start);
+    app.feed(
+        Msg::Drag {
+            column: column + 3,
+            row,
+        },
+        start,
+    );
+    app.feed(Msg::Release, start);
+    let selection = app.state.selection.expect("the drag selects");
+    selection.text(&frame)
+}
+
+/// A release copies the selection through the local tool and leaves a toast naming it; the
+/// tmux buffer takes it too inside tmux, and a failed tool says so in the toast.
+#[test]
+fn tx_26_a_release_copies_through_the_local_tool_and_the_toast_names_it() {
+    let fx = common::fixture::fixture("tx-26-copy-tool", "ok");
+    let out = fx.dir.join("copied.txt");
+    let script = fx.dir.join("fake-copy");
+    std::fs::write(&script, format!("#!/bin/sh\ncat > '{}'\n", out.display()))
+        .expect("the fake tool writes");
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755))
+        .expect("the fake tool runs");
+    let tool = |label: &str, program: &str| bots_tui::clipboard::Tool {
+        label: label.to_string(),
+        program: program.to_string(),
+        args: Vec::new(),
+    };
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = copying_app(
+        &mut terminal,
+        &fx,
+        &bytes,
+        bots_tui::clipboard::Clipboard {
+            local: vec![tool("pbcopy", script.to_str().expect("a UTF-8 path"))],
+            tmux: Some(tool("tmux", "true")),
+            osc52: false,
+        },
+    );
+    let text = drag_a_word(&mut app);
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+        app.pump(Duration::from_millis(100));
+    }
+    let toast = app.state.toast.clone().expect("the copy leaves a toast");
+    assert_eq!(
+        toast.text,
+        format!(
+            "Copied {} with pbcopy and tmux",
+            bots_tui::text::count(text.chars().count(), "character", "characters")
+        )
+    );
+    assert!(!toast.failed);
+    assert_eq!(
+        std::fs::read_to_string(&out).expect("the tool got the text"),
+        text
+    );
+    assert!(!written(&bytes).contains("]52;"), "no OSC 52 off SSH");
+
+    // A tool that is missing fails the copy, and the toast says why.
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = copying_app(
+        &mut terminal,
+        &fx,
+        &bytes,
+        bots_tui::clipboard::Clipboard {
+            local: vec![tool("xclip", "/nonexistent/bots-tui-xclip")],
+            tmux: None,
+            osc52: false,
+        },
+    );
+    drag_a_word(&mut app);
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+        app.pump(Duration::from_millis(100));
+    }
+    let toast = app.state.toast.clone().expect("the failure leaves a toast");
+    assert!(toast.failed);
+    assert_eq!(
+        toast.text,
+        "Copy failed: /nonexistent/bots-tui-xclip not found"
+    );
+    let row = bots_tui::components::status_line::status_row(
+        &app.state,
+        80,
+        &bots_tui::style::Theme::new(&Options::default()).look(),
+    );
+    assert!(row.contains("Copy failed"), "{row}");
+}
+
+/// Over SSH the copy goes out as OSC 52 through the sink, and the toast names OSC 52.
+#[test]
+fn tx_26_over_ssh_the_copy_goes_out_as_osc52() {
+    let fx = common::fixture::fixture("tx-26-copy-osc52", "ok");
+    let bytes = Arc::new(Mutex::new(Vec::new()));
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = copying_app(
+        &mut terminal,
+        &fx,
+        &bytes,
+        bots_tui::clipboard::Clipboard {
+            local: Vec::new(),
+            tmux: None,
+            osc52: true,
+        },
+    );
+    let text = drag_a_word(&mut app);
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+        app.pump(Duration::from_millis(100));
+    }
+    assert_eq!(
+        app.state.toast.clone().map(|toast| toast.text),
+        Some(format!(
+            "Copied {} with OSC 52",
+            bots_tui::text::count(text.chars().count(), "character", "characters")
+        ))
+    );
+    assert!(written(&bytes).contains(&bots_tui::clipboard::osc52(&text)));
+}
+
+/// A Ctrl-click on a link in a reply runs the opener with the link, and an opener that cannot
+/// start leaves a toast saying the link did not open. No browser is launched: the opener is a
+/// script in the fixture folder, then a missing path.
+#[test]
+fn tx_26_a_ctrl_click_runs_the_opener_with_the_link() {
+    use std::os::unix::fs::PermissionsExt;
+    let fx = common::fixture::fixture("tx-26-open-link", "ok");
+    let out = fx.dir.join("opened.txt");
+    let script = fx.dir.join("fake-open");
+    std::fs::write(
+        &script,
+        format!("#!/bin/sh\nprintf '%s' \"$1\" > '{}'\n", out.display()),
+    )
+    .expect("the fake opener writes");
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755))
+        .expect("the fake opener runs");
+    for opener in [
+        script.to_string_lossy().into_owned(),
+        "/nonexistent/bots-tui-open".to_string(),
+    ] {
+        let mut terminal =
+            Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.state.mouse = true;
+        app.set_opener(vec![opener.clone()]);
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        app.state.active_tab = bots_tui::state::Tab::Chat;
+        app.state.chat_view.bot = Some(bots_tui::state::BotId("hello".to_string()));
+        app.state.chat.rows = bots_tui::model::Transcript {
+            version: 1,
+            conversation_id: "hello".to_string(),
+            messages: vec![bots_tui::model::Message {
+                id: "m-1".to_string(),
+                bot_id: "hello".to_string(),
+                role: bots_tui::model::Role::Bot,
+                text: "See https://example.com/x for it.".to_string(),
+                at: "2026-12-04T10:00:00Z".to_string(),
+                run_id: None,
+                by: "bot".to_string(),
+            }],
+        };
+        app.state.chat.last_ok_at = Some(app.state.now);
+        let frame = bots_tui::selection::frame(&app.state);
+        let (column, row) = (0..24u16)
+            .find_map(|y| {
+                let line: String = (0..80u16).map(|x| frame[(x, y)].symbol()).collect();
+                line.find("https://").map(|at| (at as u16 + 3, y))
+            })
+            .expect("the link is drawn");
+        app.feed(Msg::OpenAt { column, row }, std::time::Instant::now());
+        let deadline = std::time::Instant::now() + Duration::from_secs(10);
+        if opener.starts_with("/nonexistent") {
+            while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+                app.pump(Duration::from_millis(100));
+            }
+            let toast = app
+                .state
+                .toast
+                .clone()
+                .expect("a failed open leaves a toast");
+            assert_eq!(
+                toast.text,
+                "Open failed: /nonexistent/bots-tui-open not found"
+            );
+            assert!(toast.failed);
+        } else {
+            while !out.exists() && std::time::Instant::now() < deadline {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            std::thread::sleep(Duration::from_millis(50));
+            assert_eq!(
+                std::fs::read_to_string(&out).expect("the opener ran"),
+                "https://example.com/x"
+            );
+            assert!(
+                app.state.toast.is_none(),
+                "a link that opens leaves no toast"
+            );
+        }
+    }
 }

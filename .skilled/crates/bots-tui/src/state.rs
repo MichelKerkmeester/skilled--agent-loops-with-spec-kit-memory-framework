@@ -480,7 +480,27 @@ pub struct State {
     pub foreign_items: Vec<ItemId>,
     /// The open inbox items the last good inbox read counted, absent before the first one.
     pub open_count: Option<usize>,
+    /// The in-app text selection, absent while nothing is selected.
+    pub selection: Option<crate::selection::Selection>,
+    /// The body cell the left button went down on, which a drag selects from.
+    pub press: Option<(u16, u16)>,
+    /// The short line a copy leaves on the status row, until its time runs out.
+    pub toast: Option<Toast>,
 }
+
+/// A short status-row line: its words, whether it reports a failure, and when it goes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Toast {
+    /// The words drawn.
+    pub text: String,
+    /// The line reports a failure, so it draws with the failed mark.
+    pub failed: bool,
+    /// The time the line stops being drawn.
+    pub until: EpochMs,
+}
+
+/// How long a toast stays on the status row.
+pub const TOAST_MS: EpochMs = 3_000;
 
 /// A state that has read no clock, holds nothing and reads UTC, which is where the binary starts
 /// before the first tick and every caller starts in a test.
@@ -527,6 +547,9 @@ impl Default for State {
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
+            selection: None,
+            press: None,
+            toast: None,
         }
     }
 }
@@ -602,6 +625,40 @@ pub enum Msg {
         /// The cell's row.
         row: u16,
     },
+    /// The pointer moved with the left button held under `--mouse`, to a cell of the frame.
+    Drag {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+    },
+    /// The left button came up under `--mouse`.
+    Release,
+    /// The second or third click on one cell in quick succession: a word, then a line.
+    MultiClick {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+        /// Two for a double-click, three for a triple-click.
+        count: u8,
+    },
+    /// A Cmd-click or Ctrl-click under `--mouse`, which opens the web link under it.
+    OpenAt {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+    },
+    /// A short line for the status row, such as a link that did not open.
+    Toast {
+        /// The words drawn.
+        text: String,
+        /// The line reports a failure.
+        failed: bool,
+    },
+    /// What a copy did, back from the clipboard tools.
+    Copied(crate::clipboard::Copied),
     /// One bracketed paste, the whole pasted text.
     Paste(String),
     /// The terminal's size.
@@ -830,6 +887,16 @@ pub enum Effect {
     Quit {
         /// The exit code.
         code: i32,
+    },
+    /// Open this `http` or `https` link in the browser.
+    OpenUrl {
+        /// The link.
+        url: String,
+    },
+    /// Put this text on the clipboard.
+    Copy {
+        /// The selected text.
+        text: String,
     },
     /// Clear the terminal so the next frame is drawn whole.
     Redraw,
@@ -1082,17 +1149,77 @@ impl State {
 /// Reduces one message and returns the effects it asks for.
 pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
+        // The copy key copies the selection, and with nothing selected it does nothing, so it never
+        // falls through to the exit key it shares a letter with.
+        Msg::Key(Key::CopySelection) => {
+            mark_touched(state);
+            copy_selection(state)
+        }
         Msg::Key(key) => {
             mark_touched(state);
-            on_key(state, key)
+            // Moving, confirming or typing leaves the selection behind, as a terminal's does.
+            if matches!(
+                key,
+                Key::Up | Key::Down | Key::Left | Key::Right | Key::Enter | Key::Char(_)
+            ) {
+                state.selection = None;
+            }
+            let tab = state.active_tab;
+            let effects = on_key(state, key);
+            if state.active_tab != tab {
+                state.selection = None;
+            }
+            effects
         }
         Msg::Wheel { up } => {
             mark_touched(state);
+            // The selection holds cells, so text scrolled under it is not what was selected.
+            state.selection = None;
             on_wheel(state, up)
         }
         Msg::Click { column, row } => {
             mark_touched(state);
+            state.selection = None;
+            state.press = press_cell(state, column, row);
             on_click(state, column, row)
+        }
+        Msg::Drag { column, row } => {
+            on_drag(state, column, row);
+            Vec::new()
+        }
+        // A release ends the drag and copies what it selected, as Claude Code copies on release.
+        Msg::Release => {
+            let dragged = state.press.take().is_some();
+            if dragged {
+                copy_selection(state)
+            } else {
+                Vec::new()
+            }
+        }
+        Msg::OpenAt { column, row } => {
+            mark_touched(state);
+            open_at(state, column, row)
+        }
+        Msg::Toast { text, failed } => {
+            state.toast = Some(Toast {
+                text,
+                failed,
+                until: state.now.saturating_add(TOAST_MS),
+            });
+            Vec::new()
+        }
+        Msg::Copied(copied) => {
+            let (text, failed) = crate::clipboard::toast_text(&copied);
+            state.toast = Some(Toast {
+                text,
+                failed,
+                until: state.now.saturating_add(TOAST_MS),
+            });
+            Vec::new()
+        }
+        Msg::MultiClick { column, row, count } => {
+            on_multi_click(state, column, row, count);
+            Vec::new()
         }
         // A paste is one message and never a key, so it can only add text to a typed line.
         Msg::Paste(text) => {
@@ -1103,6 +1230,8 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             Vec::new()
         }
         Msg::Resize { cols, rows } => {
+            state.selection = None;
+            state.press = None;
             on_resize(state, cols, rows);
             Vec::new()
         }
@@ -1666,6 +1795,73 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     }
 }
 
+/// The body cell a press lands on, where a drag may start a selection, absent off the body, too
+/// small a screen, or without capture.
+fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
+    let region = crate::layout::frame::body_rect(state);
+    let inside = region.contains(ratatui::layout::Position::new(column, row));
+    (state.mouse && !state.too_small() && inside).then_some((column, row))
+}
+
+/// The effect that opens the web link under a Cmd-click or Ctrl-click in the body. Only `http`
+/// and `https` links open, and a modified click on anything else does nothing.
+fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
+    if press_cell(state, column, row).is_none() {
+        return Vec::new();
+    }
+    let region = crate::layout::frame::body_rect(state);
+    let frame = crate::selection::frame(state);
+    match crate::selection::url_at(&frame, region, column, row) {
+        Some(url) => vec![Effect::OpenUrl { url }],
+        None => Vec::new(),
+    }
+}
+
+/// The effect that copies the selection's text, none while nothing or only blanks are selected.
+fn copy_selection(state: &State) -> Vec<Effect> {
+    let Some(selection) = state.selection else {
+        return Vec::new();
+    };
+    let text = selection.text(&crate::selection::frame(state));
+    if text.trim().is_empty() {
+        return Vec::new();
+    }
+    vec![Effect::Copy { text }]
+}
+
+/// A drag from a body press selects every cell from the press to the pointer in reading order,
+/// held inside the body.
+fn on_drag(state: &mut State, column: u16, row: u16) {
+    let Some(anchor) = state.press else {
+        return;
+    };
+    let region = crate::layout::frame::body_rect(state);
+    let head = (
+        column.clamp(region.x, region.right().saturating_sub(1)),
+        row.clamp(region.y, region.bottom().saturating_sub(1)),
+    );
+    state.selection = (head != anchor).then_some(crate::selection::Selection {
+        anchor,
+        head,
+        region,
+    });
+}
+
+/// A double-click selects the word, file path or URL under the pointer, a triple-click its row.
+fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
+    if press_cell(state, column, row).is_none() {
+        return;
+    }
+    let region = crate::layout::frame::body_rect(state);
+    let frame = crate::selection::frame(state);
+    state.selection = if count >= 3 {
+        crate::selection::line_at(&frame, region, row)
+    } else {
+        crate::selection::word_at(&frame, region, column, row)
+    };
+    // The press stays, so the release that follows copies the word or the line.
+}
+
 /// A click on an open panel's own row: a command menu entry runs as `Enter` on it would, through
 /// its confirm line where the entry has one, and a theme list row is kept as `Enter` keeps it.
 ///
@@ -2193,6 +2389,7 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
     // then, with the key that still selects text past the capture.
     if state.mouse {
         let mut labels = keys::MOUSE_LABELS.to_vec();
+        labels.push(keys::OPEN_LINK_LABEL);
         labels.push(state.select.label());
         groups.push(("Mouse".to_string(), labels));
     }
@@ -2388,6 +2585,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::CaretRight
         | Action::CaretHome
         | Action::CaretEnd
+        | Action::JumpToBottom
         | Action::WordLeft
         | Action::WordRight
         | Action::DeleteWordBefore
@@ -3301,6 +3499,10 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     .saturating_sub(chat_window_rows(state));
                 Vec::new()
             }
+            Action::JumpToBottom => {
+                state.chat_view.scroll_from_bottom = 0;
+                Vec::new()
+            }
             Action::EnterText => {
                 // The key table binds this key only once a bot is chosen, so no bot leaves nothing to type to.
                 // A held composer takes no typing, since no line typed there could be sent.
@@ -3382,6 +3584,11 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Action::CaretEnd => {
                 let caret = state.chat_view.caret;
+                // At the draft's very end there is no line left to end, so End jumps the
+                // transcript to its newest line, as it does with the composer at rest.
+                if caret >= state.chat_view.draft.chars().count() {
+                    state.chat_view.scroll_from_bottom = 0;
+                }
                 state.chat_view.caret = line_end(&state.chat_view.draft, caret);
                 Vec::new()
             }
@@ -4862,7 +5069,8 @@ pub fn chat_draft_drawn_rows(state: &State) -> usize {
 pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
     let width = width.max(1);
     let mut rows = Vec::new();
-    for piece in text.split('\n') {
+    let last = text.split('\n').count() - 1;
+    for (number, piece) in text.split('\n').enumerate() {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
         let mut row = String::new();
         let mut used = 0usize;
@@ -4891,8 +5099,8 @@ pub fn wrap_draft(text: &str, width: usize) -> Vec<String> {
                 space = Some(row.len() - 1);
             }
         }
-        // A full row gets an empty row after it, as `draft_rows` gives the caret one.
-        let full = used >= width;
+        // A full last row gets an empty row after it, as `draft_rows` gives the caret one.
+        let full = used >= width && number == last;
         rows.push(row);
         if full {
             rows.push(String::new());
@@ -5016,8 +5224,10 @@ pub fn draft_caret(text: &str, width: usize, caret: usize) -> (usize, usize) {
         .iter()
         .filter(|(index, _)| *index < caret)
         .map(|(_, c)| UnicodeWidthChar::width(*c).unwrap_or(0))
-        .sum();
-    (row, column)
+        .sum::<usize>();
+    // Only the last line has an empty row after a full row, so a caret at the end of an earlier
+    // full line stands on that line's last cell, as a terminal's pending wrap shows it.
+    (row, column.min(width.max(1) - 1))
 }
 
 /// The caret index on one row of the wrapped draft at a display column, or the row's end when the
@@ -5046,7 +5256,8 @@ fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
     let width = width.max(1);
     let mut rows: Vec<DraftRow> = Vec::new();
     let mut line = 0usize;
-    for piece in text.split('\n') {
+    let last = text.split('\n').count() - 1;
+    for (number, piece) in text.split('\n').enumerate() {
         // A trailing carriage return belongs to a stored line ending rather than to the draft, so
         // it is dropped.
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
@@ -5093,10 +5304,11 @@ fn draft_rows(text: &str, width: usize) -> Vec<DraftRow> {
                 space = Some(row.len() - 1);
             }
         }
-        let full = used >= width;
+        let full = used >= width && number == last;
         rows.push(DraftRow { start, kept: row });
-        // A row the width fills leaves the caret after it no cell, so the caret wraps to an empty
-        // row that starts where the line ends.
+        // The last row the width fills leaves the caret after it no cell, so the caret wraps to an
+        // empty row that starts where the line ends. An earlier full line already has the next
+        // line's row after it, where its line-ending caret stands.
         if full {
             rows.push(DraftRow {
                 start: line + piece.chars().count(),
@@ -5327,9 +5539,9 @@ pub fn chat_window(state: &State, width: usize, rows: usize) -> Vec<ChatLine> {
         (lines[end - room..end].to_vec(), end)
     };
     let newer = turns.iter().filter(|at| **at >= stop).count();
-    // A scroll that hides only the lines under the newest message, such as its facts line, leaves
-    // no message below the window, so the marker is drawn only when it has a message to count.
-    if tail > 0 && newer > 0 {
+    // The marker is the jump-to-bottom button, so it stands whenever the window is scrolled, also
+    // when the scroll hides only the lines under the newest message and it has no message to count.
+    if tail > 0 {
         if tail > 1 {
             window.push(ChatLine::Blank);
         }

@@ -1593,6 +1593,40 @@ fn chat_the_caret_wraps_to_a_new_row_when_the_draft_fills_its_row() {
             );
         }
     }
+    // Only the last line gets the caret's empty row: a full first line runs straight on into the
+    // second, in the drawn frame and in the wrapped rows alike.
+    let (cols, rows) = (24u16, 24u16);
+    let mut state = chat_in("rows", cols, rows);
+    update(&mut state, Msg::Key(Key::Enter));
+    // The composer's mark and its space take four of the 24 columns.
+    let width = 20usize;
+    for c in "x".repeat(width).chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    update(&mut state, Msg::Key(Key::Ctrl('j')));
+    update(&mut state, Msg::Key(Key::Char('b')));
+    let (drawn, _) = frame_and_cursor(&state, cols, rows);
+    let first = drawn
+        .iter()
+        .position(|row| row.contains(&format!("\u{276f} {}", "x".repeat(width))))
+        .unwrap_or_else(|| panic!("no full first line:\n{}", drawn.join("\n")));
+    assert_eq!(
+        drawn[first + 1].trim(),
+        "b",
+        "a blank row between the lines:\n{}",
+        drawn.join("\n")
+    );
+    // The caret at the end of the full first line still stands on a cell inside the frame.
+    update(&mut state, Msg::Key(Key::Left));
+    update(&mut state, Msg::Key(Key::Left));
+    let (_, cursor) = frame_and_cursor(&state, cols, rows);
+    let (x, y) = cursor.expect("the caret stays drawn at the end of the full line");
+    assert!(x < cols && y < rows, "{x},{y}");
+    let draft = format!("{}\nb", "x".repeat(width));
+    assert_eq!(
+        bots_tui::state::wrap_draft(&draft, width),
+        vec!["x".repeat(width), "b".to_string()]
+    );
 }
 
 /// A held composer is told to type nowhere: not in the footer, not in the body, whatever the
@@ -1619,6 +1653,22 @@ fn chat_a_held_composer_offers_no_typing_and_keeps_its_step() {
                 "{name} at {cols}x{rows} drew no step:\n{all}"
             );
         }
+        // At 24x8 the body has no room for the welcome block or the step row, so the step is not
+        // drawn there, and still nothing offers typing.
+        let mut state = chat_in(name, 24, 8);
+        support::fail_chat(
+            &mut state,
+            "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}",
+        );
+        let (drawn, _) = frame_and_cursor(&state, 24, 8);
+        let all = drawn.join("\n");
+        for offer in ["Enter type", "Press Enter", "type + Enter", "Enter to type"] {
+            assert!(
+                !all.contains(offer),
+                "{name} at 24x8 offers {offer:?}:\n{all}"
+            );
+        }
+        assert!(!all.contains("Press b"), "{name} at 24x8:\n{all}");
     }
 }
 
@@ -2003,4 +2053,352 @@ fn tx_26_a_click_on_a_transcript_marker_jumps_to_that_end() {
             "{cols}: no jump to the end"
         );
     }
+}
+
+/// The cell a text starts on in the drawn frame, column then row.
+fn cell_of(state: &State, text: &str) -> (u16, u16) {
+    let (drawn, _) = frame_and_cursor(state, state.size.cols, state.size.rows);
+    for (y, row) in drawn.iter().enumerate() {
+        if let Some(at) = row.find(text) {
+            let column = UnicodeWidthStr::width(&row[..at]);
+            return (column as u16, y as u16);
+        }
+    }
+    panic!("{text:?} is not drawn:\n{}", drawn.join("\n"));
+}
+
+/// A drag in the transcript selects the cells it covers in reading order, draws them in the
+/// selection role, and an arrow, Enter or a typed key clears it. A drag that starts off the body
+/// selects nothing.
+#[test]
+fn tx_26_a_drag_selects_transcript_text_and_a_key_clears_it() {
+    for (cols, rows) in [(80u16, 24u16), (120, 40)] {
+        let mut state = chat_in("rows", cols, rows);
+        state.mouse = true;
+        update(&mut state, Msg::Key(Key::Esc));
+        let (x, y) = cell_of(&state, "Three merges");
+        update(&mut state, Msg::Click { column: x, row: y });
+        update(
+            &mut state,
+            Msg::Drag {
+                column: x + 11,
+                row: y,
+            },
+        );
+        update(&mut state, Msg::Release);
+        let selection = state.selection.expect("the drag selects");
+        let frame = bots_tui::selection::frame(&state);
+        assert_eq!(selection.text(&frame), "Three merges", "{cols}x{rows}");
+        let cell = &frame[(x + 3, y)];
+        assert!(
+            cell.modifier.contains(ratatui::style::Modifier::REVERSED),
+            "{cols}x{rows}: the selected cell draws in the selection role"
+        );
+        assert!(!frame[(x + 12, y)]
+            .modifier
+            .contains(ratatui::style::Modifier::REVERSED));
+        for key in [Key::Down, Key::Enter, Key::Char('x'), Key::Left] {
+            let mut cleared = state.clone();
+            update(&mut cleared, Msg::Key(key));
+            assert_eq!(cleared.selection, None, "{key:?} at {cols}x{rows}");
+        }
+        // A drag that starts on the tab bar or the footer selects nothing.
+        for start in [0, rows - 1] {
+            let mut off = state.clone();
+            update(
+                &mut off,
+                Msg::Click {
+                    column: 2,
+                    row: start,
+                },
+            );
+            update(
+                &mut off,
+                Msg::Drag {
+                    column: x + 5,
+                    row: y,
+                },
+            );
+            assert_eq!(off.selection, None, "a drag from row {start}");
+        }
+        // Without capture no drag reaches the screen as a selection.
+        let mut native = chat_in("rows", cols, rows);
+        update(&mut native, Msg::Click { column: x, row: y });
+        update(
+            &mut native,
+            Msg::Drag {
+                column: x + 11,
+                row: y,
+            },
+        );
+        assert_eq!(native.selection, None);
+    }
+}
+
+/// A double-click selects the word under the pointer without the punctuation after it, and a
+/// triple-click the whole drawn row.
+#[test]
+fn tx_26_a_double_click_selects_a_word_and_a_triple_click_its_line() {
+    let mut state = chat_in("rows", 80, 24);
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Esc));
+    let (x, y) = cell_of(&state, "merges");
+    update(
+        &mut state,
+        Msg::MultiClick {
+            column: x + 2,
+            row: y,
+            count: 2,
+        },
+    );
+    let frame = bots_tui::selection::frame(&state);
+    let word = state.selection.expect("a double-click selects");
+    assert_eq!(word.text(&frame), "merges");
+    update(
+        &mut state,
+        Msg::MultiClick {
+            column: x + 2,
+            row: y,
+            count: 3,
+        },
+    );
+    let line = state.selection.expect("a triple-click selects");
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    let region = body_rect(&state);
+    let row: String = drawn[usize::from(y)]
+        .chars()
+        .skip(usize::from(region.x))
+        .take(usize::from(region.width))
+        .collect();
+    assert_eq!(line.text(&frame), row.trim());
+    assert!(line.text(&frame).contains("Three merges"));
+}
+
+/// The release after a drag asks for the copy of the selected text, Ctrl+Shift+C asks for it
+/// too, and with nothing selected Ctrl+Shift+C does nothing at all, never the exit Ctrl+C is.
+#[test]
+fn tx_26_a_release_and_ctrl_shift_c_copy_the_selection() {
+    use bots_tui::state::{Effect, TOAST_MS};
+    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+    assert_eq!(
+        bots_tui::event::map_key(KeyEvent::new(
+            KeyCode::Char('c'),
+            KeyModifiers::CONTROL | KeyModifiers::SHIFT
+        )),
+        Some(Key::CopySelection)
+    );
+    assert_eq!(
+        bots_tui::event::map_key(KeyEvent::new(
+            KeyCode::Char('C'),
+            KeyModifiers::CONTROL | KeyModifiers::SHIFT
+        )),
+        Some(Key::CopySelection)
+    );
+    assert_eq!(
+        bots_tui::event::map_key(KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL)),
+        Some(Key::Ctrl('c'))
+    );
+    let mut state = chat_in("rows", 80, 24);
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Esc));
+    let none = update(&mut state, Msg::Key(Key::CopySelection));
+    assert!(none.is_empty());
+    assert!(
+        state.exit_hint.is_none(),
+        "the copy key is not the exit key"
+    );
+    let (x, y) = cell_of(&state, "Three merges");
+    update(&mut state, Msg::Click { column: x, row: y });
+    update(
+        &mut state,
+        Msg::Drag {
+            column: x + 11,
+            row: y,
+        },
+    );
+    let effects = update(&mut state, Msg::Release);
+    assert_eq!(
+        effects,
+        vec![Effect::Copy {
+            text: "Three merges".to_string()
+        }]
+    );
+    assert_eq!(
+        update(&mut state, Msg::Key(Key::CopySelection)),
+        vec![Effect::Copy {
+            text: "Three merges".to_string()
+        }]
+    );
+    // A release with no drag behind it copies nothing.
+    assert!(update(&mut state, Msg::Release).is_empty());
+    // The tools' answer becomes a toast on the status row for its few seconds.
+    update(
+        &mut state,
+        Msg::Copied(bots_tui::clipboard::Copied {
+            chars: 12,
+            via: vec!["pbcopy".to_string()],
+            failed: Vec::new(),
+        }),
+    );
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    assert!(
+        drawn
+            .iter()
+            .any(|row| row.contains("Copied 12 characters with pbcopy")),
+        "{}",
+        drawn.join("\n")
+    );
+    state.now += TOAST_MS;
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    assert!(!drawn.iter().any(|row| row.contains("Copied 12")));
+}
+
+/// While the transcript is scrolled up, even by one line, a `Jump to bottom` button stands above
+/// the input; a click on it or `End` jumps to the newest line and re-pins the follow, and a
+/// transcript at its bottom draws no button.
+#[test]
+fn tx_26_a_scrolled_transcript_offers_jump_to_bottom() {
+    for (cols, rows) in [(80u16, 14u16), (90, 14)] {
+        let mut state = chat_in("rows", cols, rows);
+        state.mouse = true;
+        update(&mut state, Msg::Key(Key::Esc));
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        assert!(
+            !drawn.join("\n").contains("Jump to bottom"),
+            "at the bottom"
+        );
+        for (scroll, name) in [(Key::Up, "one line"), (Key::PageUp, "one page")] {
+            let mut up = state.clone();
+            update(&mut up, Msg::Key(scroll));
+            assert!(
+                up.chat_view.scroll_from_bottom > 0,
+                "{name} scrolls at {cols}x{rows}, max {}",
+                bots_tui::state::chat_max_scroll(&up)
+            );
+            let (x, y) = cell_of(&up, "Jump to bottom");
+            let composer = frame_and_cursor(&up, cols, rows)
+                .0
+                .iter()
+                .rposition(|row| row.contains('\u{276f}'))
+                .expect("a composer row");
+            assert!(
+                usize::from(y) < composer,
+                "{name}: the button stands above the input"
+            );
+            let mut clicked = up.clone();
+            update(
+                &mut clicked,
+                Msg::Click {
+                    column: x + 2,
+                    row: y,
+                },
+            );
+            assert_eq!(
+                clicked.chat_view.scroll_from_bottom, 0,
+                "{name}: the click jumps"
+            );
+            let (drawn, _) = frame_and_cursor(&clicked, cols, rows);
+            assert!(!drawn.join("\n").contains("Jump to bottom"));
+            let mut ended = up.clone();
+            update(&mut ended, Msg::Key(Key::End));
+            assert_eq!(ended.chat_view.scroll_from_bottom, 0, "{name}: End jumps");
+            // While typing, End first ends the line, and at the draft's end it jumps.
+            let mut typing = up.clone();
+            update(&mut typing, Msg::Key(Key::Enter));
+            update(&mut typing, Msg::Key(Key::Char('h')));
+            update(&mut typing, Msg::Key(Key::Home));
+            typing.chat_view.scroll_from_bottom = up.chat_view.scroll_from_bottom;
+            update(&mut typing, Msg::Key(Key::End));
+            assert_eq!(typing.chat_view.caret, 1);
+            assert!(
+                typing.chat_view.scroll_from_bottom > 0,
+                "{name}: End ends the line first"
+            );
+            update(&mut typing, Msg::Key(Key::End));
+            assert_eq!(
+                typing.chat_view.scroll_from_bottom, 0,
+                "{name}: then End jumps"
+            );
+        }
+    }
+}
+
+/// Cmd-click or Ctrl-click on an `http` or `https` link in a reply asks to open it, a modified
+/// click on any other word opens nothing, and a plain click on the link selects nothing.
+#[test]
+fn tx_26_a_modified_click_opens_a_web_link_and_a_plain_click_selects_nothing() {
+    use bots_tui::state::Effect;
+    use crossterm::event::{Event, KeyModifiers, MouseButton, MouseEvent, MouseEventKind};
+    let press = |modifiers| {
+        bots_tui::event::map_event(Event::Mouse(MouseEvent {
+            kind: MouseEventKind::Down(MouseButton::Left),
+            column: 3,
+            row: 4,
+            modifiers,
+        }))
+    };
+    for modifiers in [KeyModifiers::CONTROL, KeyModifiers::SUPER] {
+        assert_eq!(
+            press(modifiers),
+            Some(Msg::OpenAt { column: 3, row: 4 }),
+            "{modifiers:?}"
+        );
+    }
+    assert_eq!(
+        press(KeyModifiers::NONE),
+        Some(Msg::Click { column: 3, row: 4 })
+    );
+    let mut transcript = fresh_transcript();
+    transcript.messages.push(message(
+        Role::Bot,
+        "Docs at https://example.com/guide and ftp://example.com/file here.",
+        "bot",
+    ));
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state.mouse = true;
+    let (x, y) = cell_of(&state, "https://example.com/guide");
+    assert_eq!(
+        update(
+            &mut state,
+            Msg::OpenAt {
+                column: x + 9,
+                row: y
+            }
+        ),
+        vec![Effect::OpenUrl {
+            url: "https://example.com/guide".to_string()
+        }]
+    );
+    let (fx, fy) = cell_of(&state, "ftp://example.com/file");
+    assert!(update(
+        &mut state,
+        Msg::OpenAt {
+            column: fx + 2,
+            row: fy
+        }
+    )
+    .is_empty());
+    let (dx, dy) = cell_of(&state, "Docs");
+    assert!(update(
+        &mut state,
+        Msg::OpenAt {
+            column: dx,
+            row: dy
+        }
+    )
+    .is_empty());
+    update(
+        &mut state,
+        Msg::Click {
+            column: x + 9,
+            row: y,
+        },
+    );
+    assert!(update(&mut state, Msg::Release).is_empty());
+    assert_eq!(
+        state.selection, None,
+        "a plain click on a link selects nothing"
+    );
 }

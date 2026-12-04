@@ -59,7 +59,7 @@ use bots_tui::style::sheet::SHEET;
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
 /// number of gallery entries it holds. The counts add up to the library's 142 states.
-const STATES: [(&str, usize); 34] = [
+const STATES: [(&str, usize); 35] = [
     ("activity_row", 9),
     ("banner", 2),
     ("composer", 7),
@@ -85,6 +85,7 @@ const STATES: [(&str, usize); 34] = [
     ("routine_row", 2),
     ("rule", 5),
     ("scroll_marker", 4),
+    ("selection_mark", 1),
     ("sidebar", 2),
     ("status_line", 7),
     ("status_mark", 8),
@@ -322,7 +323,7 @@ fn every_ink() -> [Line<Colour, Inks>; 22] {
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 52] {
+fn every_role() -> [Line<Role, Roles>; 53] {
     let Roles {
         app_title,
         flag_failed,
@@ -339,6 +340,7 @@ fn every_role() -> [Line<Role, Roles>; 52] {
         row_meta,
         tile,
         row_selected,
+        selection,
         detail,
         mark_needs_you,
         mark_working,
@@ -377,7 +379,7 @@ fn every_role() -> [Line<Role, Roles>; 52] {
         code_added,
         code_removed,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 52] = [
+    let lines: [Line<Role, Roles>; 53] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -399,6 +401,7 @@ fn every_role() -> [Line<Role, Roles>; 52] {
         ("row_selected", row_selected, |roles| {
             &mut roles.row_selected
         }),
+        ("selection", selection, |roles| &mut roles.selection),
         ("detail", detail, |roles| &mut roles.detail),
         ("mark_needs_you", mark_needs_you, |roles| {
             &mut roles.mark_needs_you

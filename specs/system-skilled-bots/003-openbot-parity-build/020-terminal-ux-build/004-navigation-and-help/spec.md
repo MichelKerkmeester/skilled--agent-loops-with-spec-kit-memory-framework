@@ -21,7 +21,7 @@ contextType: "general"
 |-------|-------|
 | **Level** | 2 |
 | **Priority** | P1 |
-| **Status** | In Progress |
+| **Status** | Complete |
 | **Created** | 2026-12-02 |
 | **Branch** | `system-skilled-bots` |
 | **Parent Spec** | ../spec.md |
@@ -189,6 +189,11 @@ REQ ids run in one sequence across the P0 and P1 tables. A new requirement takes
 | REQ-020 | TX-26 | Start on Chat (Q123): the app opens on the Chat tab with the composer focused, the bot being the last chatted with, else the only bot, else the first in the picker, and `1` to `4` and a tab click still switch tabs. | `ct tx_26_` prints at least `1` with the start tab, the focused composer and the bot choice |
 | REQ-021 | TX-26 | The welcome block (Q123, Q125): while the transcript is empty a centred text block names the bot, the ready count, the last run and the main keys, each key line a click target, with a form for no bot, loading and refused, always above the composer, and the empty composer's placeholder names the bot. | `ct tx_26_` prints at least `1` with frames per form at 80, 100, 120 and 140 columns and 92x12 |
 | REQ-022 | TX-26 | Short-body panels (Q126): on a short body the fields panel, the command menu and help dock above the chat input and take only the rows left, the held input's footer stops offering `Enter type`, and the composer-surroundings test asserts the input stays with the welcome block, the notice row and the docked fields panel added. | The surroundings gallery test passes with frames at 92x12 and 80x10 |
+| REQ-023 | TX-26 | Drag to select (Q129): under capture a drag selects text anywhere in the body, the transcript and the detail panels included, a double-click selects a word, file path or URL and a triple-click the line, the selection draws in the sheet's `selection` role, and unmodified arrows, Enter and typing clear it. | `ct tx_26_` prints at least `1` with the drag, the double and triple click and the clearing keys |
+| REQ-024 | TX-26 | Copy on release (Q129): the release copies the selection through `pbcopy` on macOS or `wl-copy`, `xclip` or `xsel` on Linux, also the tmux paste buffer inside tmux, and OSC 52 when `SSH_CONNECTION` is set; a short toast names the path or the failure, and `Ctrl+Shift+C` copies the selection too. No crate dependency is added. | `ct tx_26_` prints at least `1` with each path planned, a fake tool, OSC 52 through the sink and a failed tool, never the real clipboard |
+| REQ-025 | TX-26 | Jump to bottom (Q129): while the transcript is scrolled up a `Jump to bottom` button stands above the input, and a click on it or `End` jumps and re-pins the follow. | `ct tx_26_` prints at least `1` with the button, the click and `End` |
+| REQ-026 | TX-26 | Open a link (Q129): Cmd-click, or Ctrl-click off macOS, on an `http` or `https` link in a reply opens it through `open` or `xdg-open`, any other scheme opens nothing, and a plain click on a link selects nothing extra. | `ct tx_26_` prints at least `1` with a faked opener, never a browser |
+| REQ-027 | TX-26 | Help and guides (Q129): help's Mouse group and the guides describe the in-app selection and copy on release, keep the native-selection key of round 2A for the terminal's own selection, and name `--no-mouse` as the way back to the terminal's copy-on-select. | `ct tx_26_` prints at least `1` with the help labels, and the playbook validates at 58/0 |
 
 ### P1 - Required (complete OR user-approved deferral)
 

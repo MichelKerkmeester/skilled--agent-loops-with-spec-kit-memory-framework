@@ -836,7 +836,7 @@ The close batch builds the five P2 items and O-1 of Z2 round 2 and three trial-r
 
 **We chose**:
 1. **The held step.** With an empty conversation the welcome block gives the refusal's step in place of its send line. Once turns are drawn the step stands on its own row under the notice row, counted in `chat_head_rows`, so the transcript window gives it the row. The held composer's own row still names the reason, as plan row 1 ruled.
-2. **The caret at a full row.** `wrap_draft` and the caret walk add an empty row after any draft row the width fills, starting where its line ends. The caret lands on that row's first cell, as a terminal's own line editor does, and the composer draws one row more while the row is full.
+2. **The caret at a full row.** `wrap_draft` and the caret walk add an empty row after the draft's last row when the width fills it, starting where its line ends. The caret lands on that row's first cell, as a terminal's own line editor does, and the composer draws one row more while the row is full. An earlier line the width fills gets no empty row, since the next line's row already follows it: a caret at its end stands on its last cell, as a terminal's pending wrap shows it, and no blank row appears between two lines of text.
 3. **`code_spans` stays.** It has no screen caller, but the gallery draws single lines of each language with it. It stays as that helper, and its guide row, tree line and doc comment say so.
 4. **The round 1 verdict reads `revise`.** The review returned VERDICT revise, and 001 to 003 record a first round as `revise`, so the row reads `| fable | medium | revise |`. The task's `fail` would break AC-008's own check.
 <!-- /ANCHOR:adr-010-decision -->
@@ -862,7 +862,7 @@ The close batch builds the five P2 items and O-1 of Z2 round 2 and three trial-r
 <!-- ANCHOR:adr-010-consequences -->
 ### Consequences
 
-**What improves**: a held composer is never offered typing, its step stays on screen in every state, and the cursor stays drawn at any width.
+**What improves**: a held composer is never offered typing, its step stays on screen in every state on a body tall enough for the welcome block or the step row (at 24x8 neither fits, so the step is not drawn there and nothing offers typing), and the cursor stays drawn at any width.
 
 **What it costs**: the transcript gives up one row while a held refusal stands over turns.
 
