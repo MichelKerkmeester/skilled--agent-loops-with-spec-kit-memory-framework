@@ -4482,7 +4482,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  PgUp/PgDn page          / commands              ? help
  Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
  r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open
+ Enter open              d detail
 
  Command menu
  ↑↓ select               type to filter          Bksp delete
@@ -4527,7 +4527,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  PgUp/PgDn page          / commands              ? help
  Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
  r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open
+ Enter open              d detail
 
  Command menu
  ↑↓ select               type to filter          Bksp delete
@@ -4572,7 +4572,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  PgUp/PgDn page          / commands              ? help
  Ctrl+C exit             Ctrl+D exit             Ctrl+P commands
  r refresh               Ctrl+L redraw           Ctrl+Z suspend
- Enter open
+ Enter open              d detail
 
  Command menu
  ^v select               type to filter          Bksp delete
@@ -4609,7 +4609,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  PgUp/PgDn page          Enter open              / commands
  ? help                  Ctrl+C exit             Ctrl+D exit
  Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend
+ Ctrl+Z suspend          d detail
 
 
  ↑↓ scroll · PgUp/PgDn page · Esc/? close
@@ -4639,7 +4639,7 @@ style 11:1-79 fg=Reset bg=Reset mod=DIM
  PgUp/PgDn page          Enter open              / commands
  ? help                  Ctrl+C exit             Ctrl+D exit
  Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend
+ Ctrl+Z suspend          d detail
 
  Answering a prompt
  ↑↓ move                 1-9 pick                t type
@@ -4683,7 +4683,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  PgUp/PgDn page          Enter open              / commands
  ? help                  Ctrl+C exit             Ctrl+D exit
  Ctrl+P commands         r refresh               Ctrl+L redraw
- Ctrl+Z suspend
+ Ctrl+Z suspend          d detail
 
  Answering a prompt
  ^v move                 1-9 pick                t type

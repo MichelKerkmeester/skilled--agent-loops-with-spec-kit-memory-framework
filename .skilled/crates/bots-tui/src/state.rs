@@ -17,8 +17,9 @@ use crate::model::{
     StatusPayload, Transcript,
 };
 use crate::style::metrics::{
-    CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, HELP_CELL, MIN_COLS,
-    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, SIDEBAR_FROM, WIDE,
+    CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_FROM, HELP_CELL,
+    MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, SIDEBAR_FROM,
+    WIDE,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -395,6 +396,8 @@ pub struct State {
     pub palette: Option<Palette>,
     /// The help panel, absent while it is closed.
     pub help: Option<Help>,
+    /// Whether the selected list row's detail is open over the body.
+    pub detail: bool,
     /// The row filter of each list tab.
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
@@ -443,6 +446,7 @@ impl Default for State {
             overlay_view: Default::default(),
             palette: Default::default(),
             help: Default::default(),
+            detail: false,
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
@@ -973,6 +977,12 @@ impl State {
         self.body_rows().saturating_sub(2).max(1)
     }
 
+    /// Whether a list body draws the detail column beside its rows, beside the sidebar or from
+    /// the width the column needs.
+    pub fn detail_column(&self) -> bool {
+        self.sidebar() || self.size.cols >= DETAIL_FROM
+    }
+
     /// Whether the terminal is wide enough for the detail column.
     pub fn wide(&self) -> bool {
         self.size.cols >= WIDE
@@ -1501,6 +1511,9 @@ fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> 
     if help_open {
         return vec![Context::Help];
     }
+    if state.detail {
+        return vec![Context::Detail];
+    }
     match state.active_tab {
         Tab::Inbox => vec![Context::Inbox, Context::List],
         Tab::Activity | Tab::Routines => vec![Context::Main, Context::List],
@@ -1541,6 +1554,7 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
             || (chat && state.chat_view.sending.is_some()),
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
+        detail_column: state.detail_column(),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0
@@ -1933,12 +1947,33 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::GrantConfirm
         | Action::GrantBack => on_overlay_action(state, action),
         Action::Refresh | Action::Drill => on_drill_action(state, action),
+        Action::OpenDetail => {
+            // A list with no selected row has no detail to show.
+            if selected_row(state) {
+                state.detail = true;
+            }
+            Vec::new()
+        }
+        Action::CloseDetail => {
+            state.detail = false;
+            Vec::new()
+        }
         Action::ChatPick
         | Action::ChatChoose
         | Action::ChatHistoryUp
         | Action::ChatHistoryDown
         | Action::ChatClear
         | Action::ChatStash => on_chat_action(state, action),
+    }
+}
+
+/// Whether the active list tab has a selected row.
+fn selected_row(state: &State) -> bool {
+    match state.active_tab {
+        Tab::Activity => state.activity_view.selected.is_some(),
+        Tab::Inbox => state.inbox_view.selected.is_some(),
+        Tab::Routines => state.routines_view.selected.is_some(),
+        Tab::Chat => false,
     }
 }
 

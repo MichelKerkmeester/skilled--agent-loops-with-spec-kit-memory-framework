@@ -268,6 +268,11 @@ fn every_bound_label_is_drawn() {
                 state.help = Some(Help::default());
                 (80, 24)
             }
+            Context::Detail => {
+                state.active_tab = Tab::Activity;
+                state.detail = true;
+                (80, 24)
+            }
             Context::Overlay => {
                 state.active_tab = Tab::Inbox;
                 state.overlay = Some(Overlay {
@@ -2085,4 +2090,165 @@ fn ui_32_ctrl_z_changes_no_state() {
     assert!(small.too_small(), "the 30x7 state is not the too-small one");
     let effects = press(&mut small, Key::Ctrl('z'));
     assert!(effects.is_empty(), "{effects:?}");
+}
+
+/// An activity state at a size with two done runs of `digest` and `audit`, the second selected,
+/// whose actor and schedule only the detail page draws.
+fn activity_two_rows(cols: u16, rows: u16) -> State {
+    let mut state = shell(cols, rows);
+    state.active_tab = Tab::Activity;
+    let group = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![
+            ActivityRow {
+                bot_id: "digest".to_string(),
+                state: RunState::Done,
+                at: "2026-11-25T21:00:00.000Z".to_string(),
+                run_id: Some("r1".to_string()),
+                ..ActivityRow::default()
+            },
+            ActivityRow {
+                bot_id: "audit".to_string(),
+                state: RunState::Done,
+                at: "2026-11-25T21:10:00.000Z".to_string(),
+                actor: Some("night-shift".to_string()),
+                run_id: Some("r2".to_string()),
+                ..ActivityRow::default()
+            },
+        ],
+    };
+    let key = bots_tui::state::activity_key(&group, &group.rows[1]);
+    state.activity.rows = vec![group];
+    state.activity.last_ok_at = Some(state.now);
+    state.activity_view.selected = Some(key);
+    state
+}
+
+/// At 80 by 24 on Activity, d opens the selected row's detail over the body with its footer line,
+/// and Esc returns to the list with the same row selected.
+#[test]
+fn tx_03_d_opens_the_detail_at_80_and_esc_returns_to_the_same_row() {
+    let mut state = activity_two_rows(80, 24);
+    let selected = state.activity_view.selected.clone();
+    let before = draw(&state, 80, 24).join("\n");
+    assert!(!before.contains("by night-shift"), "{before}");
+
+    assert!(press(&mut state, Key::Char('d')).is_empty());
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Detail]
+    );
+    let open = draw(&state, 80, 24);
+    let joined = open.join("\n");
+    assert!(joined.contains("audit"), "{joined}");
+    assert!(joined.contains("by night-shift"), "{joined}");
+    assert!(
+        !open[2..21].iter().any(|row| row.contains("digest")),
+        "the list still draws under the detail:\n{joined}"
+    );
+    assert!(open[22].contains("d/Esc close"), "{joined}");
+    assert!(open[23].contains("Ctrl+D exit"), "{joined}");
+
+    // Inside the detail the list keys do not bind, so the selection holds.
+    press(&mut state, Key::Char('k'));
+    assert_eq!(state.activity_view.selected, selected);
+
+    press(&mut state, Key::Esc);
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Main, Context::List]
+    );
+    assert_eq!(state.activity_view.selected, selected);
+    assert_eq!(draw(&state, 80, 24).join("\n"), before);
+}
+
+/// A second d closes the detail as Esc does.
+#[test]
+fn tx_03_a_second_d_closes_the_detail() {
+    let mut state = activity_two_rows(80, 24);
+    press(&mut state, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Detail]
+    );
+    press(&mut state, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Main, Context::List]
+    );
+}
+
+/// Where the body already draws the detail column, d does nothing, and just below that width it
+/// opens the detail.
+#[test]
+fn tx_03_d_does_nothing_where_the_column_already_draws() {
+    for (cols, rows) in [(120, 40), (100, 30)] {
+        let mut state = activity_two_rows(cols, rows);
+        let before = state.clone();
+        assert!(press(&mut state, Key::Char('d')).is_empty());
+        assert_eq!(state, before, "d moved the state at {cols}x{rows}");
+    }
+    let mut state = activity_two_rows(99, 30);
+    press(&mut state, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Detail]
+    );
+}
+
+/// A tall narrow body that docks four detail lines still opens the whole page over the body.
+#[test]
+fn tx_03_d_opens_the_whole_page_over_a_docked_body() {
+    let mut state = activity_two_rows(80, 40);
+    press(&mut state, Key::Char('d'));
+    let open = draw(&state, 80, 40).join("\n");
+    assert!(open.contains("by night-shift"), "{open}");
+    assert!(!open.contains("digest"), "{open}");
+}
+
+/// d opens the detail on the Inbox and Routines tabs too, and with no row selected it does
+/// nothing.
+#[test]
+fn tx_03_d_opens_on_inbox_and_routines_and_needs_a_selected_row() {
+    let mut inbox = inbox_with_item();
+    inbox.inbox_view.selected = Some(ItemId("i1".to_string()));
+    press(&mut inbox, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&inbox),
+        vec![Context::Detail]
+    );
+    assert!(draw(&inbox, 80, 24)
+        .join("\n")
+        .contains("Ship the release?"));
+    press(&mut inbox, Key::Esc);
+    assert_eq!(
+        bots_tui::state::context_stack(&inbox),
+        vec![Context::Inbox, Context::List]
+    );
+
+    let mut routines = routines_state();
+    press(&mut routines, Key::Char('d'));
+    assert_eq!(
+        bots_tui::state::context_stack(&routines),
+        vec![Context::Detail]
+    );
+
+    let mut empty = shell(80, 24);
+    let before = empty.clone();
+    press(&mut empty, Key::Char('d'));
+    assert_eq!(empty, before);
+}
+
+/// Help lists d detail on a narrow list and not where the column already draws.
+#[test]
+fn tx_03_help_lists_the_detail_key_only_below_the_column() {
+    let narrow = activity_two_rows(80, 24);
+    assert!(bots_tui::state::help_groups(&narrow)[0]
+        .1
+        .contains(&"d detail"));
+    let wide = activity_two_rows(120, 40);
+    assert!(!bots_tui::state::help_groups(&wide)[0]
+        .1
+        .contains(&"d detail"));
 }

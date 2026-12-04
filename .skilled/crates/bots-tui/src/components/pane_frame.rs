@@ -49,6 +49,28 @@ pub struct Body {
     pub kind: PaneKind,
 }
 
+impl Body {
+    /// A list row's detail page drawn over the whole body, laid out at the width of a page body so
+    /// a narrow terminal reads every fact the side column draws.
+    pub fn detail_page(
+        area: Rect,
+        sidebar: bool,
+        page: impl FnOnce(usize) -> Vec<Line<'static>>,
+    ) -> Body {
+        let kind = if sidebar {
+            PaneKind::SidebarPage
+        } else {
+            PaneKind::Page
+        };
+        Body {
+            title: Line::default(),
+            lines: page(geometry(area, kind).width),
+            detail: Vec::new(),
+            kind,
+        }
+    }
+}
+
 /// The chat composer's rows and, in a tall body, the two rules that frame them.
 pub struct Composer {
     /// The rule above the composer, titled with the bot id, drawn only in a tall body.

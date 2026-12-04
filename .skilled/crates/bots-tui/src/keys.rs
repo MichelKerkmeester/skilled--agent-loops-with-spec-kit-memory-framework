@@ -2,7 +2,7 @@
 // MODULE: Key Table
 // ───────────────────────────────────────────────────────────────────
 
-//! The key table, its seven contexts and the label each row draws.
+//! The key table, its contexts and the label each row draws.
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
@@ -434,7 +434,8 @@ pub const SHELL_ROWS: &[Row] = &[
     },
 ];
 
-/// The panes' rows: the list moves on every data pane, and Enter opens an item on the inbox only.
+/// The panes' rows: the list moves on every data pane, Enter opens an item on the inbox only, and the
+/// detail of a list row opens over the body and closes again.
 pub const LIST_ROWS: &[Row] = &[
     Row {
         context: Context::List,
@@ -499,6 +500,54 @@ pub const LIST_ROWS: &[Row] = &[
         action: Action::Drill,
         label: "Enter open",
         line: FooterLine::Help,
+    },
+    Row {
+        context: Context::List,
+        key: KeyMatch::Exact(Key::Char('d')),
+        when: &[When::NoDetailColumn],
+        action: Action::OpenDetail,
+        label: "d detail",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Detail,
+        key: KeyMatch::Exact(Key::Char('d')),
+        when: &[],
+        action: Action::CloseDetail,
+        label: "d/Esc close",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Detail,
+        key: KeyMatch::Exact(Key::Esc),
+        when: &[],
+        action: Action::CloseDetail,
+        label: "d/Esc close",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Detail,
+        key: KeyMatch::Exact(Key::Ctrl('l')),
+        when: &[],
+        action: Action::Redraw,
+        label: "Ctrl+L redraw",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Detail,
+        key: KeyMatch::Exact(Key::Ctrl('z')),
+        when: &[],
+        action: Action::Suspend,
+        label: "Ctrl+Z suspend",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Detail,
+        key: KeyMatch::Exact(Key::Ctrl('d')),
+        when: &[],
+        action: Action::Exit(ExitKey::CtrlD),
+        label: "Ctrl+D exit",
+        line: FooterLine::Two,
     },
 ];
 
@@ -1132,6 +1181,8 @@ pub enum Context {
     Chat,
     /// The help panel, open.
     Help,
+    /// The selected list row's detail, open over the body.
+    Detail,
 }
 
 /// A key after the event source maps it.
@@ -1211,6 +1262,8 @@ pub enum When {
     Confirming,
     /// No confirm line is drawn.
     NotConfirming,
+    /// The body draws no detail column beside its list.
+    NoDetailColumn,
 }
 
 /// The footer line a label lands on.
@@ -1287,6 +1340,10 @@ pub enum Action {
     Suspend,
     /// Drill into the selected Activity or Routines row.
     Drill,
+    /// Open the selected list row's detail over the body.
+    OpenDetail,
+    /// Close the detail and return to the list.
+    CloseDetail,
     /// Open the command menu.
     OpenPalette,
     /// Open the help panel.
@@ -1396,6 +1453,8 @@ pub struct Cond {
     pub confirming: bool,
     /// The chat draft is being typed and the character before its caret is a backslash.
     pub after_backslash: bool,
+    /// The body draws the detail column beside its list.
+    pub detail_column: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1542,6 +1601,7 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::AfterBackslash => cond.after_backslash,
         When::Confirming => cond.confirming,
         When::NotConfirming => !cond.confirming,
+        When::NoDetailColumn => !cond.detail_column,
     }
 }
 
