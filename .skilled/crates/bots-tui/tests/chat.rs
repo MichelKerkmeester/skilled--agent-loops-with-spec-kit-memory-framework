@@ -3718,6 +3718,68 @@ fn tx_28_the_list_opens_only_at_a_word_start_and_closes_keeping_the_text() {
     assert!(state.file_list.is_none());
 }
 
+/// The list's `@` index stays true to the draft: a click in the composer moves the caret and
+/// closes the list, a failed send that rewrites the draft closes it, and an `Enter` on a list
+/// whose index no longer stands on an `@` inserts nothing.
+#[test]
+fn tx_28_a_click_or_a_failed_send_closes_the_list_and_a_stale_index_inserts_nothing() {
+    let mut state = typing_text("hello ");
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["a.rs"]);
+    let frame = draw_frame(&state, 80, 24);
+    let row = frame
+        .iter()
+        .position(|line| line.contains("hello @"))
+        .unwrap_or_else(|| panic!("no composer row:\n{}", frame.join("\n")));
+    let byte = frame[row].find("hello @").expect("the draft");
+    let column = frame[row][..byte].chars().count() + 1;
+    update(
+        &mut state,
+        Msg::Click {
+            column: column as u16,
+            row: row as u16,
+        },
+    );
+    update(&mut state, Msg::Release);
+    assert!(
+        state.file_list.is_none(),
+        "a composer click closes the list"
+    );
+    assert_eq!(state.chat_view.draft, "hello @");
+
+    let mut state = hello_sent();
+    update(&mut state, Msg::Key(Key::Char('@')));
+    land_files(&mut state, &["i @x.rs", "b.rs"]);
+    update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            text: "hi".to_string(),
+            outcome: Err(ChatError {
+                kind: FailKind::Exit(2),
+                line: "bots: chat --message exited 2: nothing appended".to_string(),
+            }),
+        },
+    );
+    assert!(
+        state.file_list.is_none(),
+        "a rewritten draft closes the list"
+    );
+    assert_eq!(state.chat_view.draft, "hi @");
+
+    let mut state = typing_text("ab");
+    state.file_list = Some(bots_tui::state::FileList {
+        id: 0,
+        at: 0,
+        files: Some(vec!["b.rs".to_string()]),
+        selected: 0,
+    });
+    update(&mut state, Msg::Key(Key::Enter));
+    assert!(state.file_list.is_none());
+    assert_eq!(state.chat_view.draft, "ab", "a stale index inserts nothing");
+}
+
 /// A scratch folder named for this process and the case, removed when the test ends.
 struct Scratch(std::path::PathBuf);
 

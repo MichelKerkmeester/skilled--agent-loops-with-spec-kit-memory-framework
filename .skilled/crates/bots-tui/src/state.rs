@@ -2189,6 +2189,9 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
         if state.chat_view.mode != ChatMode::Typing {
             return Some(update(state, Msg::Key(Key::Enter)));
         }
+        // The file list narrows on the text between its `@` and the caret, so a caret moved by a
+        // click would splice its path into the wrong place: the list closes instead.
+        state.file_list = None;
         state.chat_view.caret = index.min(state.chat_view.draft.chars().count());
         return Some(Vec::new());
     }
@@ -5399,6 +5402,9 @@ pub fn chat_queued_line(state: &State) -> Option<&ChatQueued> {
 /// the conversation it was written for.
 fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
     if state.chat_view.bot.as_ref() == Some(bot) {
+        // The text goes in front of the draft, so an open file list's `@` index no longer
+        // stands on its `@`.
+        state.file_list = None;
         if state.chat_view.draft.trim().is_empty() {
             state.chat_view.draft = text;
         } else {
@@ -5485,9 +5491,11 @@ fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
         Key::Enter => {
             let matches = file_list_matches(state);
             let selected = state.file_list.as_ref().map_or(0, |list| list.selected);
-            if let Some(path) = matches.get(selected) {
-                let caret = state.chat_view.caret;
-                let draft: Vec<char> = state.chat_view.draft.chars().collect();
+            let caret = state.chat_view.caret;
+            let draft: Vec<char> = state.chat_view.draft.chars().collect();
+            // A path replaces only an `@` still standing where the list opened, before the caret.
+            let anchored = caret > at && draft.get(at) == Some(&'@');
+            if let Some(path) = matches.get(selected).filter(|_| anchored) {
                 let mut text: String = draft[..at.min(draft.len())].iter().collect();
                 text.push_str(path);
                 let tail: String = draft[caret.min(draft.len())..].iter().collect();
