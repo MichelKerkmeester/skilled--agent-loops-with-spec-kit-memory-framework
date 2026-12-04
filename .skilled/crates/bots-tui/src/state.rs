@@ -258,6 +258,8 @@ pub struct ChatView {
     pub killed: String,
     /// A draft set aside with Ctrl+S, empty while nothing is set aside.
     pub stash: String,
+    /// The long pastes the draft holds as chips, each as its chip text and the full text it sends.
+    pub pastes: Vec<(String, String)>,
     /// The lines sent from this pane in this session, newest last.
     pub history: Vec<String>,
     /// The recalled line, absent while the draft is being edited.
@@ -2686,6 +2688,21 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::DeleteChar => {
+                // A chip just before the caret goes whole, so a long paste is never left half cut.
+                let view = &mut state.chat_view;
+                let end = draft_byte(&view.draft, view.caret);
+                let chip = view
+                    .pastes
+                    .iter()
+                    .position(|(chip, _)| view.draft[..end].ends_with(chip.as_str()));
+                if let Some(index) = chip {
+                    let (chip, _) = view.pastes.remove(index);
+                    view.draft.replace_range(end - chip.len()..end, "");
+                    view.caret -= chip.chars().count();
+                    view.history_index = None;
+                    view.saved_draft.clear();
+                    return Vec::new();
+                }
                 // A caret at the start of the draft has nothing before it, so the key leaves the
                 // draft and the caret alone.
                 if state.chat_view.caret > 0 {
@@ -2830,16 +2847,22 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::SendText => {
                 // The hidden characters leave the draft before the send, so the line that goes out
                 // and the line the history keeps are the one the reader can see.
-                let (cleaned, removed) = crate::text::strip_hidden(&state.chat_view.draft);
+                let (cleaned, mut removed) = crate::text::strip_hidden(&state.chat_view.draft);
                 state.chat_view.draft = cleaned;
                 state.chat_view.caret = state.chat_view.draft.chars().count();
+                // A chip sends the whole paste it stands for, cleaned of hidden characters too.
+                let (full, hidden) = crate::text::strip_hidden(&expand_pastes(
+                    &state.chat_view.draft,
+                    &state.chat_view.pastes,
+                ));
+                removed += hidden;
                 if removed > 0 {
                     state.last_error = Some(StatusLine {
                         source: Source::ChatSend,
                         text: removed_notice(removed),
                     });
                 }
-                let text = state.chat_view.draft.trim().to_string();
+                let text = full.trim().to_string();
                 let Some(bot) = state.chat_view.bot.clone() else {
                     return Vec::new();
                 };
@@ -2853,6 +2876,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 state.chat_view.draft.clear();
+                state.chat_view.pastes.clear();
                 state.chat_view.caret = state.chat_view.draft.chars().count();
                 state.chat_view.sending = Some(ChatSending {
                     bot: bot.clone(),
@@ -3831,6 +3855,20 @@ pub fn on_conversations_listed(
 /// Inserts a pasted text into the chat draft at the caret while typing, keeping its line feeds. A
 /// carriage return and line feed pair or a lone carriage return each reads as one line feed. A
 /// paste never sends.
+/// The most lines a paste may hold and still land in the draft as its text rather than a chip.
+const PASTE_CHIP_LINES: usize = 10;
+
+/// The draft with every chip it still holds replaced by the paste it stands for.
+fn expand_pastes(draft: &str, pastes: &[(String, String)]) -> String {
+    let mut full = draft.to_string();
+    for (chip, text) in pastes {
+        if let Some(at) = full.find(chip.as_str()) {
+            full.replace_range(at..at + chip.len(), text);
+        }
+    }
+    full
+}
+
 fn chat_on_paste(state: &mut State, text: &str) {
     if state.active_tab != Tab::Chat || state.overlay.is_some() || state.palette.is_some() {
         return;
@@ -3842,6 +3880,22 @@ fn chat_on_paste(state: &mut State, text: &str) {
     // carriage return, so the pair is read first and both forms land as one feed. A paste that
     // lands where the caret is keeps every other character as it came.
     let pasted = text.replace("\r\n", "\n").replace('\r', "\n");
+    // A paste of more than ten lines would fill the composer, so the draft holds a chip naming its
+    // line count and the send puts the whole paste back in its place.
+    let lines = pasted.lines().count();
+    let pasted = if lines > PASTE_CHIP_LINES {
+        let base = format!("[pasted {lines} lines]");
+        let mut chip = base.clone();
+        let mut n = 1;
+        while state.chat_view.pastes.iter().any(|(held, _)| *held == chip) {
+            n += 1;
+            chip = format!("[pasted {lines} lines #{n}]");
+        }
+        state.chat_view.pastes.push((chip.clone(), pasted));
+        chip
+    } else {
+        pasted
+    };
     let mut at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
     for c in pasted.chars() {
         state.chat_view.draft.insert(at, c);

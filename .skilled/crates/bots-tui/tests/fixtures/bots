@@ -344,6 +344,12 @@ if [ "$VERB" = "chat" ]; then
     if [ -n "$LOG" ]; then
       printf 'fixture-chat-stdin %s\n' "$CHAT_TEXT" >> "$LOG"
     fi
+    # A message of more than one line goes on past the first, so each further line is logged too.
+    while IFS= read -r CHAT_MORE; do
+      if [ -n "$LOG" ]; then
+        printf 'fixture-chat-stdin-more %s\n' "$CHAT_MORE" >> "$LOG"
+      fi
+    done
 
     case "$SCENARIO" in
       chat-refuse-*)

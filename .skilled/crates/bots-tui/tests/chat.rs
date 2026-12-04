@@ -1183,3 +1183,88 @@ fn tx_13_ctrl_s_swaps_a_draft_with_the_stash_and_ignores_an_empty_pair() {
     let rule = composer_top_rule(&draw_frame(&state, 80, 24));
     assert!(!rule.contains("stash"), "{rule}");
 }
+
+/// Thirty numbered lines, the long paste the chip cases land.
+fn thirty_lines() -> String {
+    (1..=30)
+        .map(|n| format!("line {n}"))
+        .collect::<Vec<String>>()
+        .join("\n")
+}
+
+/// A thirty-line bracketed paste draws as one chip naming its lines, and the fake CLI receives all
+/// thirty lines on send.
+#[test]
+fn tx_27_a_long_paste_draws_one_chip_and_sends_in_full() {
+    let fx = common::fixture::fixture("tx-27-paste-chip", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = bots_tui::app::App::new(&mut terminal, fx.program.clone(), Options::default());
+    app.handle(Msg::Resize { cols: 80, rows: 24 });
+    app.state.active_tab = Tab::Chat;
+    app.state.chat_view.bot = Some(BotId("hello".into()));
+    assert_eq!(app.handle(Msg::Tick { now: now() }), None);
+    assert!(
+        app.settle(std::time::Duration::from_secs(10)),
+        "the first reads land"
+    );
+
+    assert_eq!(app.handle(Msg::Key(Key::Enter)), None);
+    assert_eq!(app.handle(Msg::Key(Key::Char('>'))), None);
+    assert_eq!(app.handle(Msg::Paste(thirty_lines())), None);
+    assert_eq!(app.state.chat_view.draft, ">[pasted 30 lines]");
+    let drawn = draw_frame(&app.state, 80, 24);
+    assert_eq!(
+        drawn
+            .iter()
+            .filter(|row| row.contains("[pasted 30 lines]"))
+            .count(),
+        1,
+        "{drawn:#?}"
+    );
+    assert!(
+        !drawn.iter().any(|row| row.contains("line 2")),
+        "{drawn:#?}"
+    );
+
+    assert_eq!(app.handle(Msg::Key(Key::Enter)), None);
+    assert!(
+        app.settle(std::time::Duration::from_secs(10)),
+        "the send lands"
+    );
+    let logged = fx.logged();
+    let first = logged
+        .iter()
+        .find(|line| line.starts_with("fixture-chat-stdin "))
+        .unwrap_or_else(|| panic!("no send reached the fake CLI: {logged:#?}"));
+    assert_eq!(first, "fixture-chat-stdin >line 1");
+    let more: Vec<&String> = logged
+        .iter()
+        .filter(|line| line.starts_with("fixture-chat-stdin-more "))
+        .collect();
+    assert_eq!(more.len(), 29, "{logged:#?}");
+    assert_eq!(more[28], "fixture-chat-stdin-more line 30");
+}
+
+/// Backspace just after a chip takes the whole chip, a paste of ten lines lands as its text, and a
+/// Backspace anywhere else takes one character.
+#[test]
+fn tx_27_backspace_after_a_chip_removes_it_whole() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Char('!')));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]!");
+    update(&mut state, Msg::Key(Key::Backspace));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]");
+    update(&mut state, Msg::Key(Key::Backspace));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+    assert!(state.chat_view.pastes.is_empty());
+
+    let ten = (1..=10)
+        .map(|n| format!("row {n}"))
+        .collect::<Vec<String>>()
+        .join("\n");
+    update(&mut state, Msg::Paste(ten.clone()));
+    assert_eq!(state.chat_view.draft, ten);
+    assert!(state.chat_view.pastes.is_empty());
+}
