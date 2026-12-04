@@ -97,6 +97,7 @@ A task that cannot run is marked `[B]` with its reason on the same line. The sta
 - [ ] T011 Validate this child and the 020 parent strictly (`$F`, `$P`). Verify: each `validate.sh --strict` run prints `RESULT: PASSED`.
 - [ ] T012 Keep the epic goal counts (`specs/system-skilled-bots/003-openbot-parity-build/goal.md`). Verify: the counts command of its completion criteria prints `20`, `20`, `20` and `19`.
 - [ ] T013 Run the crate gate after the last build row (`.skilled/crates/bots-tui/`). Verify: `cargo test --locked` through `suite-lock.sh`, `cargo fmt --check` and `cargo clippy -D warnings` each exit 0.
+- [ ] T015 Review the build's diff once on Opus 5.5 medium (Q127), with a narrow re-review per fix commit, and record each verdict row (`$F/evidence/review.md`). Verify: `rg -c '\| (fable|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing.
 <!-- /ANCHOR:phase-3 -->
 
 ---
