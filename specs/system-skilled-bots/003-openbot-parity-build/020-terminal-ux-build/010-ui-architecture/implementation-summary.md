@@ -150,6 +150,18 @@ The parent's amendment is commit 9c9469db752, written by cli-pi DeepSeek V4.1 Fl
 
 Gates at the end of the fixes: `cargo fmt --check` exit 0, clippy `--all-targets -D warnings` exit 0, the whole suite through `suite-lock.sh` 505 passed, 0 failed and 1 ignored with exit 0 (496 at END1, the 9 new tests are the difference), and `write-frames.sh` on the unchanged head exit 0 with nothing written.
 
+### Cut 2 build
+
+Base of cut 2: 2c389fca444
+
+The integration head merged into this worktree as a fast-forward. The base test names, from `cargo test --locked -- --list`, are in `scratch/base-tests-cut2.txt` (1023 tests, 275 of them `tx_` tests). At the base the step guard (fmt, clippy `-D warnings`, the CG test set and the golden twice) and every `tx_` test passed. The line ranges of design sections 10 and 11 were re-read on this base by `scratch/survey/items.py` into `scratch/survey/cut2-items.md` (278, 40 and 51 top-level items in `state.rs`, `keys.rs` and `cli.rs`, each equal to `rg -c` of top-level items). The Cycles paragraph of section 10 keeps its old line cites, because it records what cut 1 already cut.
+
+Every step runs the step guard plus `cargo test tx_`.
+
+| Step | Executor | Verify |
+|------|----------|--------|
+| C2-01 | cli-pi DeepSeek V4.1 Flash max, two workers (survey, design) | item counts equal `rg -c`, section 10 names every state item (0 missing of 258), guard ok |
+
 <!-- /ANCHOR:what-built -->
 
 ---
