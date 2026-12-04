@@ -1,0 +1,1 @@
+OUTCOME exit_code=0 outcome=finished process=0 out=/Users/michelkerkmeester/worktrees/public/648-openbot-continuous-improvement/.skilled/skills/.state/vibe-runs/ci-05/swe-review executor=cli-devin-swe

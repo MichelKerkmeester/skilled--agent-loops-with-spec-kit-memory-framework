@@ -1,0 +1,630 @@
+{
+  "sessionId": "fanout-luna-1796356943641-754yyg",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 2,
+    "timestamp": "2026-12-04T04:49:08.429Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "Answer race tests use wall-clock time for their barrier and elapsed check",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      "line": 536,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "Identity refusal test leaves one remediation unprotected",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/identity-refusal.vitest.ts",
+      "line": 23,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "Standing-grant test does not check the next request after expiry",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts",
+      "line": 1345,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "Authorized channel link with --as is only exercised on Darwin",
+      "file": ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts",
+      "line": 146,
+      "description": "",
+      "findingClass": "security-test-coverage",
+      "deltaStatus": null,
+      "scopeProof": "Both the conditional test and the CLI actor-resolution/forwarding code are in the declared 20-file scope.",
+      "affectedSurfaceHints": [
+        "bots channel link --as",
+        "TTY actor authorization",
+        "channel-link actor attribution"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 2,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": false,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 4
+  },
+  "openFindingsCount": 4,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.75,
+  "graphConvergenceScore": 0.4,
+  "graphDecision": "STOP_BLOCKED",
+  "graphBlockers": [
+    {
+      "count": 0,
+      "description": "Dimension coverage (0%) is below threshold (80%). 0 gap(s) found. STOP is blocked until all required dimensions have meaningful coverage.",
+      "severity": "blocking",
+      "type": "uncovered_dimensions"
+    }
+  ],
+  "graphSignals": {
+    "dimensionCoverage": 0,
+    "evidenceDensity": 0,
+    "findingStability": 0,
+    "hotspotSaturation": 1,
+    "p0ResolutionRate": 1,
+    "score": 0.4
+  },
+  "candidateCoverage": {
+    "covered": [
+      "channel_actor_tty_authorization",
+      "grant_expiry_boundary",
+      "identity_remedy_assertion",
+      "keychain_argument_confidentiality",
+      "named_cli_fix_regressions",
+      "off_roster_answer_refusal",
+      "secret_byte_bound",
+      "secret_output_redaction",
+      "secret_storage_permissions",
+      "setup_step_regressions",
+      "test_timing_reliability"
+    ],
+    "ruledOut": [
+      "keychain_argument_confidentiality",
+      "named_cli_fix_regressions",
+      "off_roster_answer_refusal",
+      "secret_byte_bound",
+      "secret_output_redaction",
+      "secret_storage_permissions",
+      "setup_step_regressions"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "test_timing_reliability": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "identity_remedy_assertion": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "grant_expiry_boundary": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "named_cli_fix_regressions": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "setup_step_regressions": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "secret_byte_bound": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "secret_storage_permissions": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "keychain_argument_confidentiality": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "secret_output_redaction": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "channel_actor_tty_authorization": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      },
+      "off_roster_answer_refusal": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          2
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts"
+      ],
+      "bugClass": "named_cli_fix_regressions",
+      "disposition": "ruled_out",
+      "rationale": "The requested parser cases have specific assertions.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:120-164",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts:170-177"
+      ],
+      "reason": "The scoped tests check each refusal and, for typo help, the process exit status."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts"
+      ],
+      "bugClass": "setup_step_regressions",
+      "disposition": "ruled_out",
+      "rationale": "Those setup surfaces have direct assertions for the listed behaviors.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts:1263-1282",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:448-461",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:1050-1058"
+      ],
+      "reason": "The step results and remedy text are asserted in the pre-bound tests."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-006",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_byte_bound",
+      "disposition": "ruled_out",
+      "rationale": "The boundary test distinguishes both sides and checks the side effect.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:709-714",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:323-335"
+      ],
+      "reason": "Both boundary and no-spawn assertions are present."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_storage_permissions",
+      "disposition": "ruled_out",
+      "rationale": "Tests assert owner-only directory and file modes after storage.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:284-292"
+      ],
+      "reason": "Tests assert owner-only directory and file modes after storage."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "keychain_argument_confidentiality",
+      "disposition": "ruled_out",
+      "rationale": "The scoped test checks both forms are absent from every argv element and confirms stdin carries the value.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:305-322"
+      ],
+      "reason": "The scoped test checks both forms are absent from every argv element and confirms stdin carries the value."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-009",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_output_redaction",
+      "disposition": "ruled_out",
+      "rationale": "The tests check encoded output forms and withholding when a leak occurs.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:699-875"
+      ],
+      "reason": "The tests check encoded output forms and withholding when a leak occurs."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-011",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts"
+      ],
+      "bugClass": "off_roster_answer_refusal",
+      "disposition": "ruled_out",
+      "rationale": "The direct answer tests verify refusal and unchanged item state.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:564-620"
+      ],
+      "reason": "The direct answer tests verify refusal and unchanged item state."
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts"
+      ],
+      "bugClass": "named_cli_fix_regressions",
+      "disposition": "ruled_out",
+      "rationale": "The requested parser cases have specific assertions.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-run.vitest.ts:120-164",
+        ".skilled/skills/system-skilled-bots/runtime/tests/cli-channel.vitest.ts:170-177"
+      ],
+      "proof": "The scoped tests check each refusal and, for typo help, the process exit status."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts"
+      ],
+      "bugClass": "setup_step_regressions",
+      "disposition": "ruled_out",
+      "rationale": "Those setup surfaces have direct assertions for the listed behaviors.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/first-run-setup.vitest.ts:1263-1282",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:448-461",
+        ".skilled/skills/system-skilled-bots/runtime/tests/channel-setup.vitest.ts:1050-1058"
+      ],
+      "proof": "The step results and remedy text are asserted in the pre-bound tests."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-006",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_byte_bound",
+      "disposition": "ruled_out",
+      "rationale": "The boundary test distinguishes both sides and checks the side effect.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts:709-714",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:323-335"
+      ],
+      "proof": "Both boundary and no-spawn assertions are present."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-007",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_storage_permissions",
+      "disposition": "ruled_out",
+      "rationale": "Tests assert owner-only directory and file modes after storage.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:284-292"
+      ],
+      "proof": "Tests assert owner-only directory and file modes after storage."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-008",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "keychain_argument_confidentiality",
+      "disposition": "ruled_out",
+      "rationale": "The scoped test checks both forms are absent from every argv element and confirms stdin carries the value.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:305-322"
+      ],
+      "proof": "The scoped test checks both forms are absent from every argv element and confirms stdin carries the value."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-009",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts"
+      ],
+      "bugClass": "secret_output_redaction",
+      "disposition": "ruled_out",
+      "rationale": "The tests check encoded output forms and withholding when a leak occurs.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/secrets.vitest.ts:699-875"
+      ],
+      "proof": "The tests check encoded output forms and withholding when a leak occurs."
+    },
+    {
+      "iteration": 2,
+      "id": "SL-011",
+      "dimension": "security",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts"
+      ],
+      "bugClass": "off_roster_answer_refusal",
+      "disposition": "ruled_out",
+      "rationale": "The direct answer tests verify refusal and unchanged item state.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/tests/answer.vitest.ts:564-620"
+      ],
+      "proof": "The direct answer tests verify refusal and unchanged item state."
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "secret_storage_permissions",
+      "keychain_argument_confidentiality",
+      "secret_output_redaction",
+      "channel_actor_tty_authorization",
+      "off_roster_answer_refusal"
+    ],
+    "covered": [
+      "secret_storage_permissions",
+      "keychain_argument_confidentiality",
+      "secret_output_redaction",
+      "channel_actor_tty_authorization",
+      "off_roster_answer_refusal"
+    ],
+    "ruledOut": [
+      "secret_storage_permissions",
+      "keychain_argument_confidentiality",
+      "secret_output_redaction",
+      "off_roster_answer_refusal"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "traceability": {
+    "summary": {
+      "required": 0,
+      "executed": 0,
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 2,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": false,
+        "counts": {
+          "fail": 0,
+          "partial": 0,
+          "pass": 0
+        },
+        "evidence": [],
+        "findingRefs": [],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "notApplicable",
+        "summary": "The test-defect-only target has no spec file in its pre-bound list."
+      },
+      {
+        "applicable": false,
+        "counts": {
+          "fail": 0,
+          "partial": 0,
+          "pass": 0
+        },
+        "evidence": [],
+        "findingRefs": [],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "No acceptance-checklist artifact is in the pre-bound file list."
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

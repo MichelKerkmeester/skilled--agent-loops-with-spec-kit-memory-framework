@@ -370,6 +370,8 @@ function checkRemember(parsed) {
   const forget = options.forget !== undefined;
   if (list && forget) return 'remember takes --list or --forget, not both';
   if (list && fact !== undefined) return 'remember --list takes no fact';
+  if (list && options.type !== undefined) return 'remember --list takes no --type';
+  if (list && options.as !== undefined) return 'remember --list takes no --as';
   if (forget && fact !== undefined) return 'remember --forget takes no fact';
   if (!list && !forget && (fact === undefined || fact.trim() === '')) return 'remember needs a fact';
   if (options.json === true && !list) return '--json needs --list';
@@ -1819,10 +1821,14 @@ async function listenVerb(rt, ctx, io) {
         io.stderr.write(`bots: ${probe.reason}${detail}\n`);
         return refused;
       } else if (probe.kind === 'rejected') {
-        io.stderr.write(`bots: ${name} rejected the credential\n`);
+        // The fix names the secret to replace, as the same probe failure does under channel setup.
+        const fix = name === 'slack'
+          ? `check secrets ${secretName} (xapp-) and ${secretName}-bot (xoxb-)`
+          : `set a new one with bots secret set ${secretName}`;
+        io.stderr.write(`bots: ${name} rejected the credential: ${fix}\n`);
         return 1;
       } else if (probe.kind === 'unreachable') {
-        io.stderr.write(`bots: channel-daemon-unreachable: ${probe.detail}\n`);
+        io.stderr.write(`bots: channel-daemon-unreachable: ${probe.detail}; start it with bots enable daemon:signal\n`);
         return refused;
       } else {
         io.stderr.write(`bots: ${name} probe failed: ${probe.detail}\n`);
@@ -2472,7 +2478,7 @@ async function runIntakeVerb(argv, io = {}) {
 function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
   const [sub, name] = parsed.args;
   if (sub !== 'list' && (!SECRET_NAME_PATTERN.test(name) || name.length > SECRET_NAME_MAX)) {
-    process.stderr.write(`bots: secret-name-invalid: ${name}\n`);
+    process.stderr.write(`bots: secret-name-invalid: ${name} (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)\n`);
     return 2;
   }
   const config = rt.repoConfig.readRepoConfig(checkoutRoot);
@@ -2510,7 +2516,7 @@ function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
   if (sub === 'set') {
     // The host is checked before the value is read, so a store that cannot exist costs no prompt.
     if (parsed.options.store === 'keychain' && rt.secrets.hostKeychainProgram(storeOptions) === null) {
-      process.stderr.write('bots: --store keychain: no keychain program on this host\n');
+      process.stderr.write('bots: --store keychain: no keychain program on this host, use --store file\n');
       return 2;
     }
     const read = readSecretValue(name);

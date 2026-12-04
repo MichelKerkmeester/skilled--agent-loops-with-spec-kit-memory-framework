@@ -130,10 +130,40 @@ describe('bots argument refusals', () => {
     });
   });
 
+  it('refuses every flag channel setup --remove would drop', () => {
+    for (const [flag, value] of [['--secret', 'tg'], ['--tunnel', 'quick'], ['--hostname', 'bots.example.com']]) {
+      expect(parseArgs(['channel', 'setup', 'whatsapp', '--remove', flag, value]), flag).toEqual({
+        error: `channel setup --remove takes no ${flag}`,
+      });
+    }
+  });
+
+  it('refuses the flags the channel roster, drain and listen verbs never read', () => {
+    expect(parseArgs(['channel', 'roster', 'add', 'alice', '--as', 'bob'])).toEqual({ error: 'channel roster takes no --as' });
+    expect(parseArgs(['channel', 'roster', 'list', '--secret', 'tg'])).toEqual({ error: 'channel roster takes no --secret' });
+    for (const flag of ['--role', '--secret', '--as']) {
+      const value = flag === '--role' ? 'owner' : 'alice';
+      expect(parseArgs(['channel', 'drain', flag, value]), flag).toEqual({ error: `channel drain takes no ${flag}` });
+      expect(parseArgs(['channel', 'listen', 'telegram', flag, value]), flag).toEqual({
+        error: `channel listen takes no ${flag}`,
+      });
+    }
+  });
+
   it('reports an unknown verb even when --help follows it', () => {
     expect(parseArgs(['badverb', '--help'])).toEqual({ error: 'unknown verb: badverb' });
     expect(parseArgs(['run', '--help'])).toEqual({ help: true });
     expect(parseArgs(['--help'])).toEqual({ help: true });
+  });
+
+  it('exits 2 without the usage when --help follows an unknown verb', () => {
+    const typo = spawnSync(process.execPath, [BOTS_CLI, 'badverb', '--help'], { encoding: 'utf8' });
+    expect(typo.status).toBe(2);
+    expect(typo.stderr).toContain('unknown verb: badverb');
+    expect(typo.stdout).not.toContain('  run <id>');
+    const known = spawnSync(process.execPath, [BOTS_CLI, 'run', '--help'], { encoding: 'utf8' });
+    expect(known.status).toBe(0);
+    expect(known.stdout).toContain('  run <id>');
   });
 });
 
@@ -1413,6 +1443,15 @@ describe('bots remember', () => {
     const both = runCli(world, ['remember', '--list', '--forget', '0000beef']);
     expect(both.status).toBe(2);
     expect(firstLine(both.stderr)).toBe('bots: remember takes --list or --forget, not both');
+
+    // The list reads every entry, so a filter it would ignore is refused rather than dropped.
+    const typed = runCli(world, ['remember', '--list', '--type', 'user']);
+    expect(typed.status).toBe(2);
+    expect(firstLine(typed.stderr)).toBe('bots: remember --list takes no --type');
+
+    const named = runCli(world, ['remember', '--list', '--as', 'ada']);
+    expect(named.status).toBe(2);
+    expect(firstLine(named.stderr)).toBe('bots: remember --list takes no --as');
 
     const shortId = runCli(world, ['remember', '--forget', '1']);
     expect(shortId.status).toBe(2);

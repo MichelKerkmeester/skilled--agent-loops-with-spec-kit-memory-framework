@@ -56,6 +56,11 @@ writeFileSync(mineReady, '');
 const sleeper = new Int32Array(new SharedArrayBuffer(4));
 const until = Date.now() + 15_000;
 while (!existsSync(otherReady) && Date.now() < until) Atomics.wait(sleeper, 0, 0, 5);
+// A child that never saw the other would answer alone, and two lone answers in turn pass for a race that never ran.
+if (!existsSync(otherReady)) {
+  process.stderr.write('the other child never announced itself, so no race ran');
+  process.exit(3);
+}
 const result = answerItem({ checkoutRoot, itemId, text, env: process.env, surface, ...(actor === undefined ? {} : { actor }) });
 process.stdout.write(JSON.stringify(result));
 `;
@@ -406,6 +411,18 @@ describe('bots answer', () => {
     const after = readNeedsYouItem(world.stateRoot, IDENTITY, item.id);
     if (!after.ok) throw new Error(after.reason);
     expect(after.value.answer?.text).toBe('enabled');
+  }, 60_000);
+
+  it('drops a resume an earlier answer queued when the same answer comes back with no resume', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const first = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'enabled', env: world.env, surface: 'terminal' });
+    expect(first).toMatchObject({ ok: true });
+    expect(entries(queueOf(world).inbox)).toHaveLength(1);
+
+    const stop = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'enabled', resume: false, env: world.env, surface: 'terminal' });
+    expect(stop).toMatchObject({ ok: true });
+    expect(entries(queueOf(world).inbox)).toEqual([]);
   }, 60_000);
 
   it('records the scope the answer grants', () => {

@@ -622,6 +622,7 @@ describe('transport telegram', () => {
     const rejectedRun = await listenRun(rejected, rejectedWire, new AbortController().signal);
     expect(rejectedRun.code).toBe(1);
     expect(rejectedRun.err.text()).toContain('bots: telegram rejected the credential');
+    expect(rejectedRun.err.text()).toContain('set a new one with bots secret set telegram');
     expect(rejectedWire.calls.some((call) => call.method === 'getUpdates')).toBe(false);
     expect(existsSync(listenLeaseFile(rejected.stateRoot, rejected.identity, 'telegram'))).toBe(false);
 
@@ -981,6 +982,7 @@ describe('transport slack', () => {
     const rejectedRun = await slackListenRun(rejected, rejectedWire, fakeSockets().factory, new AbortController().signal);
     expect(rejectedRun.code).toBe(1);
     expect(rejectedRun.err.text()).toContain('bots: slack rejected the credential');
+    expect(rejectedRun.err.text()).toContain('check secrets slack (xapp-) and slack-bot (xoxb-)');
 
     // A good pair of tokens prints the ready line, then opens the socket the probe's URL names.
     const good = temporaryStateRoot();
@@ -2523,6 +2525,7 @@ describe('transport signal', () => {
     const refusedRun = await signalListenRun(refused, refusedDaemon.url, new AbortController().signal);
     expect(refusedRun.code).toBe(4);
     expect(refusedRun.err.text()).toContain('channel-daemon-unreachable');
+    expect(refusedRun.err.text()).toContain('start it with bots enable daemon:signal');
     expect(refusedDaemon.paths.some((path) => path.startsWith('/api/v1/events'))).toBe(false);
     expect(existsSync(listenLeaseFile(refused.stateRoot, refused.identity, 'signal'))).toBe(false);
 

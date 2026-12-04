@@ -1,0 +1,17 @@
+Lineage `deepseek` complete. Both iterations ran inline, every state record went through the append gateway, and the reducer refreshed the registry/dashboard/strategy after each pass.
+
+**Result**
+- **Iterations** 2/2 (`stopPolicy: max-iterations`), dimensions covered 4/4 — correctness in pass 1; security, traceability, maintainability in pass 2.
+- **Findings** 5 active: **0 P0, 1 P1, 4 P2**, `newFindingsRatio` 1.000 → 0.111, run convergence score 0.889.
+  - P1 `R1-P1-001` — a typo'd verb plus `--help` is pinned only at `parseArgs` (`cli-run.vitest.ts:133`); no case spawns the CLI and asserts the usage exit, so a `main` change that answers help from `argv` survives the suite.
+  - P2s: answer-race handshake can serialise (`answer.vitest.ts:57`), wall-clock `elapsed < 15_000` (`secrets.vitest.ts:356`), `not.toBe(0)` vs the sibling's `toBe(4)` (`identity-refusal.vitest.ts:27`), untested `channel roster`/`unlink --as` guards (`bots.cjs:473`).
+  - Confirmed clean: secrecy on all secret paths, write-nothing on refused/read-only paths, test-isolation mechanics (`mkdtempSync`, per-world roots, no `process.env` writes).
+- **Verdict FAIL** — `review-verdict.cjs` and the terminal gates agree: `evidence` pass, `scope` pass, **`coverage` fail (`coverage-too-young`)** because the fourth dimension was first satisfied in the final iteration, plus 1 searchDebt row. Closeout recorded `stopReason: maxIterationsReached`, `releaseReadinessState: in-progress`.
+- **Durable** ledger seq 1–5 (run-open, iter 1, iter 2, terminal_gates, synthesis_complete); config `status: complete`; `review-report.md` with the nine sections and Planning Packet carries the same counts.
+
+**Disclosures, not glossed**
+- Two findings I drafted from grep hits (a `nextFireAt` clock race and an `indexOf` guard) failed a direct read and were withdrawn before the ledger; they are recorded in iteration 2 under Ruled Out.
+- The working tree moved during the run: a concurrent process edited `runtime/lib/channel-setup.ts:639`, `channel-setup.vitest.ts:769`, `channel-transports.vitest.ts:625` and `secrets.vitest.ts:456`. All cited lines sit before those insertion points, so citations still resolve; the `channel-setup.ts` handshake clean claim is "read at the time", recorded in strategy §13.
+- Containment: every repo write landed under `.../lineages/deepseek`. Two throwaway scratch files (`/tmp/none`, `/tmp/x`) were written by an early node one-liner before I switched scratch into the lineage — outside the repo, disclosed rather than hidden, and not removed.
+
+FANOUT_LINEAGE_COMPLETE:deepseek

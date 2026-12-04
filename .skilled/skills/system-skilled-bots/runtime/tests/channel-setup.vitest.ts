@@ -761,9 +761,13 @@ describe('CS-07 the handshake and the callback URL', () => {
     const outcome = await setupChannel(world.options);
 
     expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
-    expect(world.out.some((line) => line.startsWith('bots: whatsapp handshake failed at http://127.0.0.1:8787/'))).toBe(
-      true,
-    );
+    // A 200 says only that something answered, so the line names the wrong echo, never the status.
+    const failed = world.out.filter((line) => line.startsWith('bots: whatsapp handshake failed at http://127.0.0.1:8787/'));
+    expect(failed.length).toBeGreaterThan(0);
+    for (const line of failed) {
+      expect(line).toContain('did not echo the challenge');
+      expect(line).not.toContain('HTTP 200');
+    }
   });
 
   it('reads an own tunnel back on a flagless check', async () => {

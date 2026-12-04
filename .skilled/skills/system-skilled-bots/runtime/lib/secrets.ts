@@ -167,7 +167,7 @@ function tooLong(detail: string): { ok: false; reason: string; detail: string } 
 
 /** A refusal for a keychain request on a host with no keychain program. */
 function keychainUnavailable(): { ok: false; reason: string; detail: string } {
-  return { ok: false, reason: 'secret-keychain-unavailable', detail: 'no keychain program on this host' };
+  return { ok: false, reason: 'secret-keychain-unavailable', detail: 'no keychain program on this host, use --store file' };
 }
 
 /** A refusal for a write the backend did not keep, so the index is never told otherwise. */
@@ -291,41 +291,41 @@ export function readSecretsIndex(secretsFolder: string): Result<SecretsIndex> {
   } catch (error: unknown) {
     const code = errorCode(error);
     if (code === 'ENOENT') return { ok: true, value: { schemaVersion: 1, entries: {} } };
-    return unreadable(`index unreadable: ${code}`);
+    return unreadable(`index unreadable: ${code}: ${path}`);
   }
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
-    return unreadable('index-invalid: not JSON');
+    return unreadable(`index-invalid: not JSON: ${path}`);
   }
-  if (!isPlainObject(parsed)) return unreadable('index-invalid: not JSON');
+  if (!isPlainObject(parsed)) return unreadable(`index-invalid: not JSON: ${path}`);
 
   const version = parsed.schemaVersion;
-  if (typeof version !== 'number' || !Number.isInteger(version)) return unreadable('index-invalid: schemaVersion');
-  if (version > 1) return unreadable(`index schemaVersion ${version} is newer than this runtime reads`);
-  if (version < 1) return unreadable('index-invalid: schemaVersion');
+  if (typeof version !== 'number' || !Number.isInteger(version)) return unreadable(`index-invalid: schemaVersion: ${path}`);
+  if (version > 1) return unreadable(`index schemaVersion ${version} is newer than this runtime reads: ${path}`);
+  if (version < 1) return unreadable(`index-invalid: schemaVersion: ${path}`);
 
   const rawEntries = parsed.entries;
-  if (!isPlainObject(rawEntries)) return unreadable('index-invalid: entries');
+  if (!isPlainObject(rawEntries)) return unreadable(`index-invalid: entries: ${path}`);
 
   const entries: Record<string, SecretsIndexEntry> = {};
   for (const [name, raw] of Object.entries(rawEntries)) {
-    if (!isSecretName(name)) return unreadable(`index-invalid: name ${name}`);
-    if (!isPlainObject(raw)) return unreadable(`index-invalid: ${name}.backend`);
+    if (!isSecretName(name)) return unreadable(`index-invalid: name ${name}: ${path}`);
+    if (!isPlainObject(raw)) return unreadable(`index-invalid: ${name}.backend: ${path}`);
     const backend = raw.backend;
-    if (backend !== 'keychain' && backend !== 'file') return unreadable(`index-invalid: ${name}.backend`);
+    if (backend !== 'keychain' && backend !== 'file') return unreadable(`index-invalid: ${name}.backend: ${path}`);
     const createdAt = raw.createdAt;
     if (typeof createdAt !== 'string' || Number.isNaN(Date.parse(createdAt))) {
-      return unreadable(`index-invalid: ${name}.createdAt`);
+      return unreadable(`index-invalid: ${name}.createdAt: ${path}`);
     }
     const updatedAt = raw.updatedAt;
     if (typeof updatedAt !== 'string' || Number.isNaN(Date.parse(updatedAt))) {
-      return unreadable(`index-invalid: ${name}.updatedAt`);
+      return unreadable(`index-invalid: ${name}.updatedAt: ${path}`);
     }
     const setBy = raw.setBy ?? null;
-    if (setBy !== null && typeof setBy !== 'string') return unreadable(`index-invalid: ${name}.setBy`);
+    if (setBy !== null && typeof setBy !== 'string') return unreadable(`index-invalid: ${name}.setBy: ${path}`);
     const entry: SecretsIndexEntry = { ...raw, backend, createdAt, updatedAt, setBy };
     entries[name] = entry;
   }
@@ -951,7 +951,14 @@ export function resolveSecret(
   name: string,
   options: SecretStoreOptions = {},
 ): Result<string> {
-  if (!isSecretName(name)) return unknownName(name);
+  // A name the vault refuses can never be stored, so telling the operator to set it would dead-end.
+  if (!isSecretName(name)) {
+    return {
+      ok: false,
+      reason: 'secret-unknown',
+      detail: `${name} is not a secret name (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)`,
+    };
+  }
   const folder = secretsFolderOf(stateRoot, identity);
   const index = readSecretsIndex(folder);
   if (!index.ok) return index;

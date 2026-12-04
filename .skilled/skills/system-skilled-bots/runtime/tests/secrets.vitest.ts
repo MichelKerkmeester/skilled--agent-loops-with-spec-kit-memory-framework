@@ -447,10 +447,40 @@ describe('index reader', () => {
     expect(listSecrets(v.root, v.identity)).toEqual({
       ok: false,
       reason: 'secret-store-unreadable',
-      detail: 'index schemaVersion 2 is newer than this runtime reads',
+      detail: `index schemaVersion 2 is newer than this runtime reads: ${join(v.folder, 'index.json')}`,
     });
     const set = setSecret({ stateRoot: v.root, identity: v.identity, name: 'demo', value: VALUE, store: 'file', setBy: null });
     expect(set).toMatchObject({ ok: false, reason: 'secret-store-unreadable' });
+  });
+
+  it('names the file store when the host has no keychain program', () => {
+    const v = vault();
+    const set = setSecret({
+      stateRoot: v.root, identity: v.identity, name: 'demo', value: VALUE, store: 'keychain', setBy: null,
+      env: { PATH: tempDir('no-keychain') }, platform: 'linux',
+    });
+    expect(set).toEqual({ ok: false, reason: 'secret-keychain-unavailable', detail: 'no keychain program on this host, use --store file' });
+  });
+
+  it('does not advise storing a name the vault would refuse', () => {
+    const v = vault();
+    expect(resolveSecret(v.root, v.identity, 'Deploy_Key')).toEqual({
+      ok: false,
+      reason: 'secret-unknown',
+      detail: 'Deploy_Key is not a secret name (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)',
+    });
+  });
+
+  it('names the index file in the not-JSON refusal', () => {
+    const v = vault();
+    const path = join(v.folder, 'index.json');
+    writeFileSync(path, 'not json');
+    // A refusal that names the damage but not the file leaves nothing to repair, so the detail carries the path.
+    const read = readSecretsIndex(v.folder);
+    expect(read.ok).toBe(false);
+    if (read.ok) throw new Error('expected a refusal');
+    expect(read.detail?.startsWith('index-invalid: not JSON')).toBe(true);
+    expect(read.detail).toContain(path);
   });
 
   it('keeps unknown keys and reads a missing setBy as null', () => {
@@ -1224,7 +1254,7 @@ describe('secret verb', () => {
 
       const cased = secretCli(fixture, ['set', 'Demo']);
       expect(cased.status).toBe(2);
-      expect(cased.stderr).toContain('secret-name-invalid');
+      expect(cased.stderr).toBe('bots: secret-name-invalid: Demo (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)\n');
       const blank = secretCli(fixture, ['set', '']);
       expect(blank.status).toBe(2);
       expect(blank.stderr).toContain('secret-name-invalid');
@@ -1240,6 +1270,19 @@ describe('secret verb', () => {
       const tooLong = secretCli(fixture, ['set', 'demo'], 'x'.repeat(70_000));
       expect(tooLong.status).toBe(2);
       expect(tooLong.stderr).toContain('secret-too-long');
+    },
+    90_000,
+  );
+
+  it(
+    'trims padding and drops one carriage return from a piped value',
+    () => {
+      const fixture = cliFixture();
+      const folder = join(fixture.state, 'secrets');
+
+      const set = secretCli(fixture, ['set', 'demo', '--store', 'file'], '  padded-value  \r\n');
+      expect(set.status).toBe(0);
+      expect(readFileSync(join(folder, 'demo.value'), 'utf8')).toBe('padded-value');
     },
     90_000,
   );

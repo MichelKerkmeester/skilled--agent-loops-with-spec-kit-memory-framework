@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.17.0
+version: 1.2.19.0
 ---
 
 # Skilled Bots User Guide
@@ -1589,7 +1589,7 @@ Documented, not run here.
 
 **Set it up in one command** `bots channel setup signal` walks eight steps in this order: `tool:signal-cli`, `secret:signal`, `config`, `job:daemon:signal`, `probe`, `roster`, `job:listen:signal` and `link`. It prints the shipped manual steps before the first change, while any step is still open. The `secret:signal` step links this machine as a device first and prints `bots: scan the QR code signal-cli prints with Signal on your phone, under Settings, Linked devices`. The `tool:signal-cli` step ends `manual` when brew is absent, with `install signal-cli from https://formulae.brew.sh/formula/signal-cli, then run this again`. A missing `signal-cli` fails the step with `signal-cli is not on PATH`. A run that finishes prints `bots: signal setup done`. `--check` and `--check --json` read the same way as Telegram's, and the `probe` step's detail on a pass is `probe passed`, because Signal is not a public handle. `bots channel setup signal --remove` uninstalls the daemon job and the listener job, unlinks the chat and forgets only the secrets setup stored. A `signal-cli` that setup installed goes only after its own typed yes, and one that was there before setup is never removed. It prints `bots: signal removed` and `bots: remove the linked device skilled-bots in Signal under Settings, Linked devices`.
 
-**Start and check** `bots channel listen signal` calls `/api/v1/check` on the daemon and prints `bots: signal ready`. The line carries no name, because the name is the account's phone number and the listener job writes this line to its log. A daemon that is not up prints `bots: channel-daemon-unreachable: <detail>` and exits 4.
+**Start and check** `bots channel listen signal` calls `/api/v1/check` on the daemon and prints `bots: signal ready`. The line carries no name, because the name is the account's phone number and the listener job writes this line to its log. A daemon that is not up prints `bots: channel-daemon-unreachable: <detail>; start it with bots enable daemon:signal` and exits 4.
 
 **How an approval looks** A prompt arrives as text and ends with `Reply YES or NO.` or `Reply with a number:` and one numbered line per choice. A reply that is not a bare number or a bare yes or no stays a chat message.
 
@@ -2487,13 +2487,13 @@ demo file <created> <updated>
 
 `$VALUE` holds your secret. The value never appears in any output: the set line names the name and the store, and the listing prints the name, the store, when it was created and when it last changed. Both timestamps are ISO 8601 instants.
 
-`--store` picks where the value lives. `keychain` uses the host's OS keychain, `file` writes a 0600 file under the identity's secrets folder. With no flag the keychain is used when the host has one and the file otherwise. Without `--store`, a host with a keychain stores the value there and the set line ends `(keychain)`. A host with no keychain program refuses `--store keychain` with `bots: --store keychain: no keychain program on this host` and exits 2.
+`--store` picks where the value lives. `keychain` uses the host's OS keychain, `file` writes a 0600 file under the identity's secrets folder. With no flag the keychain is used when the host has one and the file otherwise. Without `--store`, a host with a keychain stores the value there and the set line ends `(keychain)`. A host with no keychain program refuses `--store keychain` with `bots: --store keychain: no keychain program on this host, use --store file` and exits 2.
 
 The rest of the group:
 
 - `bots secret list` with nothing stored prints `bots: no secrets stored` and exits 0. A list whose index does not read prints `bots: secret-store-unreadable: <detail>` and exits 4.
 - `bots secret forget <name>` removes the name from the index and then from both stores. It prints `bots: secret <name> forgotten`, or `bots: secret <name> was not held` when the index never held it.
-- A name matches `/^[a-z0-9][a-z0-9-]*$/` and is at most 64 characters, so the first character is a letter or a digit and a leading hyphen is refused. Anything else prints `bots: secret-name-invalid: <name>` and exits 2.
+- A name matches `/^[a-z0-9][a-z0-9-]*$/` and is at most 64 characters, so the first character is a letter or a digit and a leading hyphen is refused. Anything else prints `bots: secret-name-invalid: <name> (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)` and exits 2.
 - An empty value prints `bots: secret-empty: <name>` and exits 2. A value over 16,384 characters prints `bots: secret-too-long: the value is longer than 16384 characters` and exits 2. A piped value over 65,536 bytes with no newline prints `bots: secret-too-long: 65536 piped bytes hold no newline` and exits 2. An empty pipe prints `bots: secret-no-input: <name>` and exits 2, and so does Ctrl+C or Ctrl+D at the prompt, even after some of the value was typed, so nothing is stored.
 - The macOS keychain takes the value hex-encoded on one command line of at most 4095 bytes, so the largest value that fits depends on the name: `<n>` is the bound for that name, from 1985 bytes for the longest name up to about 2017 bytes for a short one. A value that does not fit prints `bots: secret-too-long: the keychain holds at most <n> bytes for a value named <name>, use --store file` and exits 2.
 - A store that did not keep the value prints `bots: secret-write-dropped: <detail>` and exits 4, and the index is not told otherwise.
