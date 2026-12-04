@@ -31,6 +31,16 @@ const TICK_INTERVAL: Duration = Duration::from_secs(1);
 /// How much time passes between two ticks while the working mark moves, one spinner step.
 const WORKING_TICK: Duration = Duration::from_millis(250);
 
+/// How long a late answer to the start-up background query may still arrive. The read window is
+/// short enough that a slow link can deliver the answer after it, and past this the keys are more
+/// likely the operator's than the terminal's.
+const SWALLOW_LIMIT: Duration = Duration::from_secs(2);
+
+/// The most keys the rule holds while it waits for an answer to prove itself. An answer is 23 keys
+/// at most, so a candidate that reaches this is the operator typing, or a terminal that has stopped
+/// answering.
+const CANDIDATE_LIMIT: usize = 64;
+
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
 // ───────────────────────────────────────────────────────────────────
@@ -54,11 +64,30 @@ pub trait Clock: Send {
 /// The production clock, read from the system time.
 pub struct SystemClock;
 
+/// What the key loop does with a late answer to the start-up background query. crossterm has no
+/// parser for the escape sequence the terminal answers with, so an answer that arrives after the
+/// read window becomes key presses: Alt+`]` then the digits, the `rgb` letters, the hex digits,
+/// `/` and Alt+`\`. The screen would take those as a tab pick, a refresh and a command menu, so
+/// the keys are held until they prove to be the answer, and anything that does not prove to be it
+/// is replayed, because a key the operator typed must never be lost.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Swallow {
+    /// Off watches for nothing.
+    #[default]
+    Off,
+    /// Armed watches for one late reply, because the start-up read ended on its timeout.
+    Armed,
+    /// Open starts already inside a reply, because the read ended after the reply's opener.
+    Open,
+}
+
 /// The production event source, crossterm polled until the next tick.
 pub struct TerminalEvents {
     clock: Box<dyn Clock>,
     /// Whether the working mark is moving, set by the draw loop.
     working: Arc<AtomicBool>,
+    /// What to do with a late answer to the start-up background query.
+    swallow: Swallow,
 }
 
 /// A source that sends a fixed list of messages, then closes the input.
@@ -85,7 +114,15 @@ impl TerminalEvents {
         TerminalEvents {
             clock,
             working: Arc::new(AtomicBool::new(false)),
+            swallow: Swallow::Off,
         }
+    }
+
+    /// Sets the rule the loop applies to a late answer to the start-up background query, so an
+    /// answer that misses the read window is dropped rather than typed.
+    pub fn with_swallow(mut self, swallow: Swallow) -> TerminalEvents {
+        self.swallow = swallow;
+        self
     }
 }
 
@@ -127,6 +164,8 @@ impl EventSource for TerminalEvents {
             self.clock.as_ref(),
             watched,
             &self.working,
+            self.swallow,
+            SWALLOW_LIMIT,
             crossterm::event::poll,
             crossterm::event::read,
         );
@@ -166,19 +205,28 @@ pub fn resume_input() {
 }
 
 /// Runs the loop until the input closes, a signal arrives or the receiver is gone. The poll and the
-/// read come in as arguments, so a test can watch how long each wait is.
+/// read come in as arguments, so a test can watch how long each wait is. So do the swallow rule and
+/// its deadline, so a test can watch the keys a late answer turns into.
+// Every outside piece the loop uses arrives as an argument, so a test swaps the poll, the read and
+// the rule without a second copy of the loop.
+#[allow(clippy::too_many_arguments)]
 fn pump(
     tx: &Sender<Msg>,
     clock: &dyn Clock,
     watched: bool,
     working: &AtomicBool,
+    mut swallow: Swallow,
+    disarm_after: Duration,
     mut poll: impl FnMut(Duration) -> std::io::Result<bool>,
     mut read: impl FnMut() -> std::io::Result<Event>,
 ) {
     // The tick is measured on the monotonic clock, so a wall clock jump cannot stall it
     // or flood it.
-    let mut last_tick = Instant::now();
+    let started = Instant::now();
+    let mut last_tick = started;
     let mut woke = false;
+    // The keys held while they may still prove to be a late answer to the start-up query.
+    let mut candidate: Vec<KeyEvent> = Vec::new();
     loop {
         // While another program reads the terminal the loop reads nothing and sends no tick.
         if INPUT_PAUSED.load(Ordering::SeqCst) {
@@ -199,6 +247,14 @@ fn pump(
             });
             return;
         }
+        // Past the deadline the held keys are the operator's own, so they go out before the rule
+        // stops watching.
+        if swallow != Swallow::Off && started.elapsed() >= disarm_after {
+            if !replay(tx, &mut candidate) {
+                return;
+            }
+            swallow = Swallow::Off;
+        }
         // The wait ends at the next tick, so the tick timer is the loop's only timer. A
         // due tick makes the wait zero and is sent in this same pass, so a zero wait never
         // spins.
@@ -211,13 +267,18 @@ fn pump(
             wait = wait.min(WORKING_TICK);
         }
         woke = false;
+        // A held candidate waits for the deadline itself, so a lone Alt+`]` is replayed there even
+        // when no further key arrives.
+        if swallow != Swallow::Off {
+            wait = wait.min(disarm_after.saturating_sub(started.elapsed()));
+        }
         match poll(wait) {
             Ok(true) => {
                 let Ok(event) = read() else {
                     let _ = tx.send(Msg::InputClosed);
                     return;
                 };
-                if map_event(event).is_some_and(|message| tx.send(message).is_err()) {
+                if !admit(tx, event, &mut swallow, &mut candidate) {
                     return;
                 }
                 woke = true;
@@ -235,6 +296,194 @@ fn pump(
             }
             last_tick = Instant::now();
         }
+    }
+}
+
+/// How the keys held so far read against the answer the terminal sends for its background.
+enum Shape {
+    /// Fits the answer so far, so more keys are needed.
+    Partial,
+    /// The whole answer, terminator and all.
+    Complete,
+    /// Cannot be the answer.
+    Mismatch,
+}
+
+/// Applies the swallow rule to one event: holds a key that may be part of a late answer, sends
+/// every message the screen must see, and reports whether the loop can go on.
+fn admit(
+    tx: &Sender<Msg>,
+    event: Event,
+    rule: &mut Swallow,
+    candidate: &mut Vec<KeyEvent>,
+) -> bool {
+    match *rule {
+        Swallow::Off => send_event(tx, event),
+        // Nothing is held yet, so only an opener can start a candidate. Any other event is the
+        // operator's and goes on at once.
+        Swallow::Armed if candidate.is_empty() => match event {
+            Event::Key(key) if is_alt_bracket(&key) => {
+                candidate.push(key);
+                true
+            }
+            other => send_event(tx, other),
+        },
+        // A candidate is open. Keys are held until they prove to be the answer or prove not to be,
+        // and an event that says nothing either way goes on while the candidate stays open.
+        Swallow::Armed | Swallow::Open => {
+            let open = *rule == Swallow::Open;
+            match event {
+                Event::Key(key) => {
+                    candidate.push(key);
+                    match reply_shape(candidate, open) {
+                        // The whole answer is the late reply the screen must not type.
+                        Shape::Complete => {
+                            candidate.clear();
+                            *rule = Swallow::Off;
+                            true
+                        }
+                        Shape::Partial if candidate.len() < CANDIDATE_LIMIT => true,
+                        // What was held was the operator typing after all, so it goes out in the
+                        // order it came.
+                        Shape::Partial | Shape::Mismatch => {
+                            let sent = replay(tx, candidate);
+                            *rule = Swallow::Armed;
+                            sent
+                        }
+                    }
+                }
+                // No paste is part of an answer, so the held keys were the operator's.
+                Event::Paste(text) => {
+                    let sent = replay(tx, candidate);
+                    *rule = Swallow::Armed;
+                    sent && send_event(tx, Event::Paste(text))
+                }
+                other => send_event(tx, other),
+            }
+        }
+    }
+}
+
+/// Sends what one event stands for, and reports whether the receiver is still there.
+fn send_event(tx: &Sender<Msg>, event: Event) -> bool {
+    map_event(event).is_none_or(|message| tx.send(message).is_ok())
+}
+
+/// Hands held keys back to the screen in the order they came, and reports whether the receiver is
+/// still there.
+fn replay(tx: &Sender<Msg>, candidate: &mut Vec<KeyEvent>) -> bool {
+    candidate
+        .drain(..)
+        .all(|key| send_event(tx, Event::Key(key)))
+}
+
+/// Reads the held keys against the answer shape. `open` says the buffer starts after the answer's
+/// opener, because the start-up read ended inside it, so the leading part of the answer is gone.
+fn reply_shape(keys: &[KeyEvent], open: bool) -> Shape {
+    if open {
+        open_shape(keys)
+    } else {
+        armed_shape(keys)
+    }
+}
+
+/// The opener, then `11`, then `rgb:` one character per key, three channels of one to four hex
+/// digits joined by `/`, then the terminator.
+fn armed_shape(keys: &[KeyEvent]) -> Shape {
+    let Some(first) = keys.first() else {
+        return Shape::Partial;
+    };
+    if !is_alt_bracket(first) {
+        return Shape::Mismatch;
+    }
+    let mut at = 1;
+    for expected in "11;rgb:".chars() {
+        let Some(key) = keys.get(at) else {
+            return Shape::Partial;
+        };
+        if plain_char(key) != Some(expected) {
+            return Shape::Mismatch;
+        }
+        at += 1;
+    }
+    channels(&keys[at..])
+}
+
+/// Three channels of one to four hex digits joined by `/`, then the terminator.
+fn channels(keys: &[KeyEvent]) -> Shape {
+    let mut at = 0;
+    let mut digits = 0;
+    let mut slashes = 0;
+    while let Some(key) = keys.get(at) {
+        at += 1;
+        if is_reply_end(key) {
+            return if slashes == 2 && digits > 0 {
+                Shape::Complete
+            } else {
+                Shape::Mismatch
+            };
+        }
+        match plain_char(key) {
+            Some(c) if c.is_ascii_hexdigit() => {
+                digits += 1;
+                if digits > 4 {
+                    return Shape::Mismatch;
+                }
+            }
+            Some('/') if slashes < 2 && digits > 0 => {
+                slashes += 1;
+                digits = 0;
+            }
+            _ => return Shape::Mismatch,
+        }
+    }
+    Shape::Partial
+}
+
+/// The answer's own characters up to the terminator. The opener and any leading part of it were
+/// left in the start-up window, so only the character class can be checked.
+fn open_shape(keys: &[KeyEvent]) -> Shape {
+    for key in keys {
+        if is_reply_end(key) {
+            return Shape::Complete;
+        }
+        if !plain_char(key).is_some_and(|c| c.is_ascii_hexdigit() || ";:/rgb".contains(c)) {
+            return Shape::Mismatch;
+        }
+    }
+    Shape::Partial
+}
+
+/// The character a key event types when no modifier is held. The body of an answer is plain
+/// characters, so a modified key there is never part of it.
+fn plain_char(key: &KeyEvent) -> Option<char> {
+    if matches!(key.kind, KeyEventKind::Release) || !key.modifiers.is_empty() {
+        return None;
+    }
+    match key.code {
+        KeyCode::Char(c) => Some(c),
+        _ => None,
+    }
+}
+
+/// Whether a key event is the `ESC ]` that opens an answer, which crossterm reports as one Alt+`]`
+/// press.
+fn is_alt_bracket(key: &KeyEvent) -> bool {
+    !matches!(key.kind, KeyEventKind::Release)
+        && key.code == KeyCode::Char(']')
+        && key.modifiers == KeyModifiers::ALT
+}
+
+/// Whether a key event ends an answer: `ESC \`, the string terminator, or BEL, which crossterm
+/// reports as Ctrl+`g`.
+fn is_reply_end(key: &KeyEvent) -> bool {
+    if matches!(key.kind, KeyEventKind::Release) {
+        return false;
+    }
+    match key.code {
+        KeyCode::Char('\\') => key.modifiers == KeyModifiers::ALT,
+        KeyCode::Char('g') => key.modifiers == KeyModifiers::CONTROL,
+        _ => false,
     }
 }
 
@@ -384,7 +633,18 @@ mod tests {
         let read = || -> std::io::Result<Event> { Err(std::io::Error::other("no input")) };
         let idle = std::sync::Arc::new(AtomicBool::new(false));
         let flag = std::sync::Arc::clone(&idle);
-        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, &flag, poll, read));
+        let source = std::thread::spawn(move || {
+            pump(
+                &tx,
+                &SystemClock,
+                false,
+                &flag,
+                Swallow::Off,
+                Duration::from_secs(2),
+                poll,
+                read,
+            )
+        });
         let mut ticks = 0;
         while ticks < 2 {
             match rx.recv_timeout(Duration::from_secs(5)) {
@@ -420,7 +680,18 @@ mod tests {
         let read = || -> std::io::Result<Event> { Err(std::io::Error::other("no input")) };
         let working = std::sync::Arc::new(AtomicBool::new(true));
         let flag = std::sync::Arc::clone(&working);
-        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, &flag, poll, read));
+        let source = std::thread::spawn(move || {
+            pump(
+                &tx,
+                &SystemClock,
+                false,
+                &flag,
+                Swallow::Off,
+                Duration::from_secs(2),
+                poll,
+                read,
+            )
+        });
         let mut ticks = 0;
         while ticks < 3 {
             match rx.recv_timeout(Duration::from_secs(5)) {
@@ -469,7 +740,18 @@ mod tests {
         };
         let working = std::sync::Arc::new(AtomicBool::new(false));
         let flag = std::sync::Arc::clone(&working);
-        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, &flag, poll, read));
+        let source = std::thread::spawn(move || {
+            pump(
+                &tx,
+                &SystemClock,
+                false,
+                &flag,
+                Swallow::Off,
+                Duration::from_secs(2),
+                poll,
+                read,
+            )
+        });
         let pressed = loop {
             match rx.recv_timeout(Duration::from_secs(5)) {
                 Ok(Msg::Key(Key::Enter)) => break Instant::now(),
@@ -586,6 +868,260 @@ mod tests {
         assert_eq!(
             map_event(at(MouseEventKind::Down(MouseButton::Right))),
             None
+        );
+    }
+
+    /// One key press of a scripted input.
+    fn press(c: char, modifiers: KeyModifiers) -> Event {
+        Event::Key(KeyEvent::new(KeyCode::Char(c), modifiers))
+    }
+
+    /// The events crossterm reports for the terminal's answer to the background query: the opener
+    /// and the terminator as Alt presses, every character of the body as a plain key.
+    fn late_reply(rgb: &str) -> Vec<Event> {
+        let mut events = vec![press(']', KeyModifiers::ALT)];
+        events.extend(
+            format!("11;rgb:{rgb}")
+                .chars()
+                .map(|c| press(c, KeyModifiers::NONE)),
+        );
+        events.push(press('\\', KeyModifiers::ALT));
+        events
+    }
+
+    /// The messages the operator's own input produced, in order: keys and pastes.
+    fn typed(messages: &[Msg]) -> Vec<Msg> {
+        messages
+            .iter()
+            .filter(|message| matches!(message, Msg::Key(_) | Msg::Paste(_)))
+            .cloned()
+            .collect()
+    }
+
+    /// Spawns a pump over a scripted input. Every poll is ready at once and the read closes the
+    /// input after the last event, so the script is the loop's only input.
+    fn spawn_scripted(
+        swallow: Swallow,
+        disarm_after: Duration,
+        events: Vec<Event>,
+    ) -> (std::sync::mpsc::Receiver<Msg>, std::thread::JoinHandle<()>) {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let queue = std::sync::Mutex::new(std::collections::VecDeque::from(events));
+        let read = move || -> std::io::Result<Event> {
+            match queue.lock().unwrap().pop_front() {
+                Some(event) => Ok(event),
+                None => Err(std::io::Error::other("no input")),
+            }
+        };
+        let idle = std::sync::Arc::new(AtomicBool::new(false));
+        let source = std::thread::spawn(move || {
+            pump(
+                &tx,
+                &SystemClock,
+                false,
+                &idle,
+                swallow,
+                disarm_after,
+                |_wait: Duration| -> std::io::Result<bool> { Ok(true) },
+                read,
+            )
+        });
+        (rx, source)
+    }
+
+    /// A reply that misses the read window is the terminal's, not the operator's, so not one of its
+    /// keys reaches the screen and no tab opens and no menu opens.
+    #[test]
+    fn dl_02_a_late_reply_is_not_typed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let (rx, source) = spawn_scripted(
+            Swallow::Armed,
+            Duration::from_secs(2),
+            late_reply("1e1e/1e1e/1e1e"),
+        );
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert!(typed(&got).is_empty(), "{got:?}");
+    }
+
+    /// A real Alt+] followed by an ordinary key cannot become a reply, so both keys go out as soon
+    /// as the second one settles it, without waiting for the deadline.
+    #[test]
+    fn dl_02_a_typed_alt_bracket_is_replayed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let (rx, source) = spawn_scripted(
+            Swallow::Armed,
+            Duration::from_secs(30),
+            vec![
+                press(']', KeyModifiers::ALT),
+                press('r', KeyModifiers::NONE),
+            ],
+        );
+        let mut got = Vec::new();
+        while got.len() < 2 {
+            match rx.recv_timeout(Duration::from_secs(2)) {
+                Ok(message @ Msg::Key(_)) => got.push(message),
+                Ok(_) => {}
+                Err(_) => panic!("the keys did not arrive within two seconds"),
+            }
+        }
+        drop(rx);
+        source.join().unwrap();
+        assert_eq!(got, vec![Msg::Key(Key::Alt(']')), Msg::Key(Key::Char('r'))]);
+    }
+
+    /// A lone Alt+] with no reply behind it is a key after all, and the wait for it ends at the
+    /// deadline rather than whenever the next key happens to come.
+    #[test]
+    fn dl_02_a_lone_alt_bracket_is_delivered_when_the_rule_disarms() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let (tx, rx) = std::sync::mpsc::channel();
+        let offered = std::sync::Arc::new(AtomicBool::new(true));
+        let first = std::sync::Arc::clone(&offered);
+        let poll = move |wait: Duration| -> std::io::Result<bool> {
+            // The opener is ready at once, then the terminal says nothing more.
+            if first.swap(false, Ordering::SeqCst) {
+                return Ok(true);
+            }
+            std::thread::sleep(wait);
+            Ok(false)
+        };
+        let read = || -> std::io::Result<Event> { Ok(press(']', KeyModifiers::ALT)) };
+        let idle = std::sync::Arc::new(AtomicBool::new(false));
+        let started = Instant::now();
+        let source = std::thread::spawn(move || {
+            pump(
+                &tx,
+                &SystemClock,
+                false,
+                &idle,
+                Swallow::Armed,
+                Duration::from_millis(50),
+                poll,
+                read,
+            )
+        });
+        let message = loop {
+            match rx.recv_timeout(Duration::from_secs(5)) {
+                Ok(Msg::Key(key)) => break key,
+                Ok(_) => {}
+                Err(_) => panic!("the key did not arrive within five seconds"),
+            }
+        };
+        let waited = started.elapsed();
+        drop(rx);
+        source.join().unwrap();
+        assert_eq!(message, Key::Alt(']'));
+        assert!(
+            waited >= Duration::from_millis(40),
+            "the key came {waited:?} after the loop started"
+        );
+    }
+
+    /// A resize lands between two keys of a late reply, and the rule keeps waiting for the answer
+    /// across it rather than taking the resize as its end.
+    #[test]
+    fn dl_02_a_resize_inside_a_late_reply_does_not_break_the_swallow() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events = vec![press(']', KeyModifiers::ALT)];
+        events.extend("11;rgb:1e".chars().map(|c| press(c, KeyModifiers::NONE)));
+        events.push(Event::Resize(80, 24));
+        events.extend("1e/1e1e/1e1e".chars().map(|c| press(c, KeyModifiers::NONE)));
+        events.push(press('\\', KeyModifiers::ALT));
+        let (rx, source) = spawn_scripted(Swallow::Armed, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        let resized: Vec<Msg> = got
+            .iter()
+            .filter(|message| matches!(message, Msg::Resize { .. }))
+            .cloned()
+            .collect();
+        assert_eq!(resized, vec![Msg::Resize { cols: 80, rows: 24 }]);
+        assert!(typed(&got).is_empty(), "{got:?}");
+    }
+
+    /// A paste is never part of a reply, so a candidate holding an Alt+] ends as a mismatch and the
+    /// key goes out before the paste.
+    #[test]
+    fn dl_02_a_paste_inside_a_candidate_replays_it() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let (rx, source) = spawn_scripted(
+            Swallow::Armed,
+            Duration::from_secs(2),
+            vec![press(']', KeyModifiers::ALT), Event::Paste("y".to_string())],
+        );
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert_eq!(
+            typed(&got),
+            vec![Msg::Key(Key::Alt(']')), Msg::Paste("y".to_string())]
+        );
+    }
+
+    /// The rule drops one answer only, so a second one in the same window is the operator's keys and
+    /// reaches the screen.
+    #[test]
+    fn dl_02_only_one_sequence_is_swallowed() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let second = late_reply("ffff/ffff/ffff");
+        let mut events = late_reply("1e1e/1e1e/1e1e");
+        events.extend(second.clone());
+        let (rx, source) = spawn_scripted(Swallow::Armed, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        let expected: Vec<Msg> = second.into_iter().filter_map(map_event).collect();
+        assert_eq!(typed(&got), expected);
+    }
+
+    /// A start-up read that ended inside a reply leaves the rule open, so the rest of that reply is
+    /// dropped even though its opener was never read as a key.
+    #[test]
+    fn dl_02_a_window_that_ended_inside_a_reply_starts_open() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let mut events: Vec<Event> = "1e/1e1e"
+            .chars()
+            .map(|c| press(c, KeyModifiers::NONE))
+            .collect();
+        events.push(press('\\', KeyModifiers::ALT));
+        let (rx, source) = spawn_scripted(Swallow::Open, Duration::from_secs(2), events);
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert!(typed(&got).is_empty(), "{got:?}");
+    }
+
+    /// With the rule off every key goes out as it comes.
+    #[test]
+    fn dl_02_off_passes_every_key() {
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        let (rx, source) = spawn_scripted(
+            Swallow::Off,
+            Duration::from_secs(2),
+            vec![
+                press(']', KeyModifiers::ALT),
+                press('1', KeyModifiers::NONE),
+            ],
+        );
+        source.join().unwrap();
+        let got: Vec<Msg> = rx.try_iter().collect();
+        assert_eq!(
+            typed(&got),
+            vec![Msg::Key(Key::Alt(']')), Msg::Key(Key::Char('1'))]
         );
     }
 }

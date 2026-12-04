@@ -749,6 +749,19 @@ fn luminance(colour: (u8, u8, u8)) -> f64 {
     0.2126 * linear(colour.0) + 0.7152 * linear(colour.1) + 0.0722 * linear(colour.2)
 }
 
+/// The polarity a page holds, read from the luminance the contrast ratio measures.
+///
+/// A page at 0.18 is about where black text and white text hold the same contrast on it, so from
+/// there up the dark inks of the light pairs read better and below it the light inks of the dark
+/// pairs do.
+pub fn polarity_of(page: (u8, u8, u8)) -> Polarity {
+    if luminance(page) >= 0.18 {
+        Polarity::Light
+    } else {
+        Polarity::Dark
+    }
+}
+
 /// The WCAG contrast ratio between two colours, from one to twenty one.
 fn contrast(one: (u8, u8, u8), other: (u8, u8, u8)) -> f64 {
     let (one, other) = (luminance(one), luminance(other));
@@ -1853,5 +1866,21 @@ mod tests {
             !pairs_pass(page, Polarity::Dark, fills, &set),
             "one pair under its contrast takes the whole set down"
         );
+    }
+
+    /// The page a terminal reports lands on the light side from the luminance where black text and
+    /// white text draw equal contrast, and on the dark side below it.
+    #[test]
+    fn dl_02_reply_parses_to_a_polarity() {
+        for (page, want) in [
+            ((255, 255, 255), Polarity::Light),
+            ((128, 128, 128), Polarity::Light),
+            ((0x77, 0x77, 0x77), Polarity::Light),
+            ((30, 30, 30), Polarity::Dark),
+            ((0x28, 0x28, 0x28), Polarity::Dark),
+            ((0x70, 0x70, 0x70), Polarity::Dark),
+        ] {
+            assert_eq!(polarity_of(page), want, "the polarity of {page:?}");
+        }
     }
 }
