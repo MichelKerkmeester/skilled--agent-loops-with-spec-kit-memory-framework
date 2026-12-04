@@ -1467,6 +1467,114 @@ Section 6 of the design puts each drawn frame between `CSI ? 2026 h` and `CSI ? 
 
 ---
 
+<!-- ANCHOR:adr-016 -->
+## ADR-016: Raised panels keep their edge on the page, and the detail column is raised from the body's first row to its last
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at build time, under Q116 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator at build time, after the operator approved the design as it stands and ratified its Q110 choices (Q116) |
+
+---
+
+<!-- ANCHOR:adr-016-context -->
+### Context
+
+Section 8 of the design raises the docked panel, the command menu, help and the theme list, and it raises the detail beside the list and the dock under a narrow list. The build reached those rows with five choices still open. What a panel's rule row stands on. What the menu's confirm line stands on when it is drawn alone. What exact rectangle the raised detail column takes. What the open detail page stands on. How a component paints a fill when the architecture test keeps `Style::new(` and `.bg(` out of `src/components/`.
+
+### Constraints
+
+- P5 of the design: a fill is not a box, and no new rule is drawn.
+- P13 of the design: mono, 16 colours and `--ascii` draw today's frame cell for cell.
+- REQ-009: each code row carries its passing `dl_NN_` test.
+- The architecture test of the crate keeps `Style::new(` and `.bg(` in the style module.
+<!-- /ANCHOR:adr-016-context -->
+
+---
+
+<!-- ANCHOR:adr-016-decision -->
+### Decision
+
+**We chose**: A docked panel's rule row stays on the page as the edge the sheet stands under, and only the rows below it are raised, blank rows included. A panel too short for a rule is raised from its first row. The command menu's confirm line, when it is drawn alone with no menu above it, stays on the page with page inks, because it is a one-line question and not a sheet. The raised detail column is the detail's text rectangle plus one column on its left, out to the body's right edge, from the body's first row to its last, where the extra column keeps the text off the fill's edge and the full height reads as one sheet beside the list. The dock's rule row stays on the page and the rows under it are raised, the same rule as a docked panel. The open detail page takes the whole body, so it stays on the page with page inks: nothing stands beside it, and a raised sheet there would only tint the screen. Two helpers carry the paint. `Look::surface_style(surface)` in `src/style/look.rs` returns the fill style of a surface, or an empty style where the look draws no surface, so the style module stays the one place that writes `Style::new()` and `.bg(`. `panel::raise(frame, rect, rule_rows, look)` in `src/components/panel.rs` paints a panel's rows under its rule with that style and returns the rows' rectangle and the raised look, so every panel raises the same way.
+
+**How it works**: each panel names the rule rows it draws and hands its rectangle to `panel::raise`, then draws its own rows and its rule with the look the helper returns. `pane_frame` takes the detail's text rectangle, adds the one column on the left and runs the fill out to the body's right edge from the body's first row to its last, and it raises the dock's rows below the dock's rule on the same terms as a panel. The lone confirm line draws with page inks, and the open detail page draws with no fill at all. `tests/panes/dl_06.rs` and `tests/panes/dl_07.rs` hold the raised rows, the rule left on the page and the empty paint where the look draws no surface.
+<!-- /ANCHOR:adr-016-decision -->
+
+---
+
+<!-- ANCHOR:adr-016-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Rule on the page, rows raised, full-height detail, two paint helpers** | A panel keeps the edge that shows where it starts, the detail reads as one sheet, and one helper keeps every panel's paint the same | Each panel names its rule rows and each caller names its rectangles | 9/10 |
+| Raise the rule row with the panel | One rectangle to paint | The panel loses the edge that shows where it starts | 3/10 |
+| Raise the confirm line alone | The line reads as a surface | A one-row fill reads as a stray band, not a sheet | 3/10 |
+| Raise only the detail's text rectangle | The fill hugs the text | The text would touch the fill's left edge, and the rows above and below the text would stay on the page, so the column would not read as one sheet | 4/10 |
+| Raise the open detail page | The page gains a fill | A fill under the whole body adds no depth | 2/10 |
+| Let each component build its own fill style | Each component paints as it likes | The architecture test keeps `Style::new(` and `.bg(` out of components, and one helper keeps every panel's paint the same | 3/10 |
+
+**Why this one**: the rule stays the edge the sheet stands under, the full height makes the detail read as one surface beside the list, and the two helpers keep the style module the only place that writes a fill.
+<!-- /ANCHOR:adr-016-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-016-consequences -->
+### Consequences
+
+**What improves**:
+- A panel reads as a sheet standing under its rule, and the detail reads as one surface beside the list.
+- The style module stays the one place that writes `Style::new()` and `.bg(`.
+- Where the look draws no surface the paint is empty and the frame is as before, so the three old golden files are unchanged and the tier golden shows the raised rows.
+
+**What it costs**:
+- Each panel names the rule rows it draws, so that count has to follow the panel's own height.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A panel's rule-row count drifts from the rule it draws | L | The count is clamped to the panel's height, so a count past the panel raises no row and the rule still draws |
+<!-- /ANCHOR:adr-016-consequences -->
+
+---
+
+<!-- ANCHOR:adr-016-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | DL-06 and DL-07 of `spec.md` section 3 name the raised rows, and sections 8.1 and 8.2 of the design name the rectangles |
+| 2 | **Beyond Local Maxima?** | PASS | The five other options above were weighed |
+| 3 | **Sufficient?** | PASS | Each of the five open choices is settled, and a panel and the detail column raise the same way |
+| 4 | **Fits Goal?** | PASS | Stage 4 of `spec.md` and REQ-009 |
+| 5 | **Open Horizons?** | PASS | Where the look draws no surface the paint is empty, so mono, `--ascii` and 16 colours keep today's frames |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-016-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-016-impl -->
+### Implementation
+
+**What changes**, all under `.skilled/crates/bots-tui/`:
+- `src/style/look.rs`: `Look::surface_style`, the one place that builds a fill style.
+- `src/components/panel.rs`: `panel::raise`, which paints a panel's rows under its rule and returns the rows' rectangle and the raised look.
+- `src/components/overlay_panel.rs`, `src/components/palette_panel.rs`, `src/components/help_panel.rs`, `src/components/theme_list.rs`: each raises its rows through the helper.
+- `src/components/pane_frame.rs`: the raised detail column and the dock, and the open detail page left on the page.
+- `src/screens/activity.rs`, `src/screens/inbox.rs`, `src/screens/routines.rs`: each names the detail rectangle and the dock rule row it raises.
+- `tests/panes/dl_06.rs` and `tests/panes/dl_07.rs`: the raised rows, the rule left on the page and the empty paint where the look draws no surface.
+
+**How to roll back**: remove `Look::surface_style` and `panel::raise`, then return each panel and the pane frame to the page's look. The three old golden files stay as they are either way, so a revert reads no surface and edits no frame.
+<!-- /ANCHOR:adr-016-impl -->
+<!-- /ANCHOR:adr-016 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 
