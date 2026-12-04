@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 20.3: four of the five composer rows are built, the Z2 review passed in round 2 and its two follow-ups are fixed; TX-10 is held for the operator."
+description: "Phase 20.3: all five composer rows are built, TX-10 as a port of the pinned Codex file under Q113; the Z2 review passed in round 2 and the TX-10 round waits on its narrow re-review."
 trigger_phrases:
   - "composer editing implementation summary"
   - "phase 3 composer summary"
@@ -9,10 +9,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing"
-    last_updated_at: "2026-12-04T05:00:00Z"
-    last_updated_by: "020-003-close"
-    recent_action: "Closed the Z2 review: round 2 passed and its N1 and N2 follow-ups landed in one commit"
-    next_safe_action: "The coordinator runs the narrow Fable check of the follow-up commit; TX-10 waits on question #20"
+    last_updated_at: "2026-12-04T08:30:00Z"
+    last_updated_by: "020-003-tx10"
+    recent_action: "Ported TX-10 under Q113 and built the three TX-01 P2s as row 0; every acceptance row Met"
+    next_safe_action: "The coordinator runs the narrow Fable re-review of the TX-10 round"
     blockers: []
     key_files: []
     session_dedup:
@@ -47,11 +47,11 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Four of the five rows are built and committed on branch `worktrees/649-openbot-020-003-composer-editing`, each with a test named after it: TX-02 (`1fe6b975e5c`), TX-11 (`d1955e22a38`), TX-13 (`c31ef7335fc`) and TX-27 (`19841ba7239`), with the guides in `dcc300cda6e`. Row 0 carried from 020.002 landed first as `6b40694b11d`: a lib test in `src/app.rs` that holds the loop's draw-failure exit through a pending SIGTERM. TX-10 is held (ADR-001), so this unit is not closed. The Fable Z2 review returned REVISE with 0 P0, 1 P1 and 6 P2, and fix round 1 answers every finding in new commits on the integration head `d69bb25f9fc` (see `evidence/review.md`). Z2 round 2 read fix round 1 and returned PASS with 0 P0, 0 P1 and 2 P2. The close answers both in `167e1dec116`: the send fills the chips in one pass over the draft, so a paste that quotes another chip's label reaches the bot as pasted, and two cases hold the saved draft clause and the every-copy clause of ADR-006. The unit stays In Progress while TX-10 is held.
+Four of the five rows are built and committed on branch `worktrees/649-openbot-020-003-composer-editing`, each with a test named after it: TX-02 (`1fe6b975e5c`), TX-11 (`d1955e22a38`), TX-13 (`c31ef7335fc`) and TX-27 (`19841ba7239`), with the guides in `dcc300cda6e`. Row 0 carried from 020.002 landed first as `6b40694b11d`: a lib test in `src/app.rs` that holds the loop's draw-failure exit through a pending SIGTERM. TX-10 was held (ADR-001) until the operator allowed one read of the pinned Codex file (Q113); it is built as `b3eef457f74`, after a row 0 that carries three P2s of the 020.002 TX-01 re-review: `a3bb106855f` (N-1, N-2) and `c58d7238b99` (N-3). The Fable Z2 review returned REVISE with 0 P0, 1 P1 and 6 P2, and fix round 1 answers every finding in new commits on the integration head `d69bb25f9fc` (see `evidence/review.md`). Z2 round 2 read fix round 1 and returned PASS with 0 P0, 0 P1 and 2 P2. The close answers both in `167e1dec116`: the send fills the chips in one pass over the draft, so a paste that quotes another chip's label reaches the bot as pasted, and two cases hold the saved draft clause and the every-copy clause of ADR-006. Every acceptance row is Met. The unit stays In Progress until the coordinator's narrow Fable re-review of the TX-10 round.
 
 ### Phase 3: composer-editing
 
-Four of the five composer rows are built, each with a test named after it. The draft and the typed answer edit like a shell (TX-02), a modified or escaped Enter adds a line feed (TX-11), a draft can be set aside with `Ctrl+S` (TX-13) and a paste of more than ten lines draws as one chip that sends in full (TX-27). After fix round 1 the chip is one unit: the caret steps over it, a delete that touches it takes it whole, and its paste is kept while the draft, the stash, the saved draft or the put back text holds it (ADR-006). The paste burst of TX-10 is not built: it waits on the pinned Codex source (ADR-001, question #20). The key-changing rows were built after `001-key-map-delta/design/key-map.md` read approved on its last line.
+All five composer rows are built, each with a test named after it. The draft and the typed answer edit like a shell (TX-02), a modified or escaped Enter adds a line feed (TX-11), a draft can be set aside with `Ctrl+S` (TX-13) and a paste of more than ten lines draws as one chip that sends in full (TX-27). After fix round 1 the chip is one unit: the caret steps over it, a delete that touches it takes it whole, and its paste is kept while the draft, the stash, the saved draft or the put back text holds it (ADR-006). A terminal that sends a paste as a fast run of keys has the run taken as one paste (TX-10): `src/paste_burst.rs` is the lifted Codex detector and the loop feeds it every message, so a run is one draft edit, takes the chip path and acts as no shortcut or confirm (ADR-008). The key-changing rows were built after `001-key-map-delta/design/key-map.md` read approved on its last line.
 
 ### Files Changed
 
@@ -61,19 +61,23 @@ Four of the five composer rows are built, each with a test named after it. The d
 | `.skilled/crates/bots-tui/src/state.rs` | Modify | The draft edits, the modified Enter fallback, the stash and the chip, the chip rule of fix round 1 and the exit hint naming a stash |
 | `.skilled/crates/bots-tui/src/event.rs` | Modify | Maps `Shift+Enter` and `Alt+Enter` (TX-11); fix round 1 puts the pump loop tests under the test lock |
 | `.skilled/crates/bots-tui/src/terminal.rs` | Modify | Pushes the keyboard enhancement flag and pops it on every way out (TX-11) |
-| `.skilled/crates/bots-tui/src/app.rs` | Modify | Row 0: the lib test that holds the draw-failure exit through a pending SIGTERM |
+| `.skilled/crates/bots-tui/src/app.rs` | Modify | Row 0: the lib test that holds the draw-failure exit through a pending SIGTERM. TX-10 round: the notifier detection only under `--bell`, and `feed` and `flush_burst`, which run every message through the burst detector, with the loop's shorter wait while it holds a key |
+| `.skilled/crates/bots-tui/src/paste_burst.rs` | Create | The lifted Codex paste-burst detector, Apache-2.0, with its header, NOTICE lines and statement of changes (TX-10, D8) |
+| `.skilled/crates/bots-tui/src/lib.rs` | Modify | Registers `paste_burst` |
+| `.skilled/crates/bots-tui/src/notify_osc.rs` | Modify | The changed-file statement names the two tests the crate wrote into the file (TX-01 row 0) |
+| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Modify | The paste-burst entry with its source path, the pinned commit and the pointer to the Apache-2.0 text, and the two tests named in the notification entry |
 | `.skilled/crates/bots-tui/src/components/composer.rs` | Modify | The `stash` mark in the composer's top rule (TX-13), standing in for `view/panes.rs` (ADR-004) |
 | `.skilled/crates/bots-tui/tests/chat.rs` | Modify | The `tx_02_`, `tx_11_`, `tx_13_` and `tx_27_` tests, and the fix round cases |
 | `.skilled/crates/bots-tui/tests/answer_flow.rs` | Modify | The `tx_02_` test of the typed answer |
-| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_11_` test of `Shift+Enter`, `Alt+Enter` and the flag pop on exit |
+| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modify | The `tx_11_` test of `Shift+Enter`, `Alt+Enter` and the flag pop on exit; the TX-10 round adds the `tx_10_` pty test, waits for the Inbox underline in the approve test and for the held notice in the TX-01 test |
 | `.skilled/crates/bots-tui/tests/fixtures/bots` | Modify | The fake CLI logs further stdin lines, so the chip test sees all thirty (ADR-004) |
 | `.skilled/crates/bots-tui/tests/golden/panels.txt` | Modify | The help frames that gained the new labels |
-| `.skilled/crates/bots-tui/README.md` | Modify | The chat key table gains the stash, readline and new-line keys, and the paste paragraph names the chip |
+| `.skilled/crates/bots-tui/README.md` | Modify | The chat key table gains the stash, readline and new-line keys, and the paste paragraph names the chip and the burst; the licence section and module table name `src/paste_burst.rs`, and the read of `TERM_PROGRAM` and `TMUX` is said to happen only under `--bell` |
 | `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modify | The key table gains the composer keys, and the paste paragraph describes the chip |
 | `.skilled/skills/system-skilled-bots/USER-GUIDE.md` | Modify | The chat and answer key tables gain the composer keys, and the paste paragraph names the chip |
 | `decision-record.md`, `acceptance-criteria.md`, `tasks.md`, `implementation-summary.md`, `evidence/review.md` | Modify or Create | The unit records |
 
-No `paste_burst.rs`, `lib.rs` registration or `THIRD_PARTY_NOTICES.md` change exists: they belong to TX-10, which is held. No mockup, architecture or playbook file changed.
+No mockup, architecture, golden or playbook file changed in the TX-10 round. `Cargo.toml` and `Cargo.lock` were not touched by this unit; the `license` line came with the merged 020.002 fix round (Q117).
 
 ### Gates
 
@@ -85,8 +89,8 @@ T000 runs these before the first write. Each reads `Not run` until then.
 | Approval | The last line of `001-key-map-delta/design/key-map.md` reads approved and met, so the four key-changing rows may build (REQ-006) | Passed: the check printed `1` |
 | 019.003 wait (PD-15) | The whole-unit check, or the approval record with escape A or escape B, as W2 lists them | Passed on the whole unit: `rg -c '\| Unmet \|'` on 019.003 printed nothing |
 | Crate order | No `Unmet` row in `002-status-signals/acceptance-criteria.md`, the previous crate child (PD-1) | Read from the coordinator's dispatch: 020.002 still holds 3 `Unmet` rows for its held TX-01 (ADR-005) |
-| Codex commit (PD-14) | `Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` written after the W10 check | Not run: `gh api` is a network call the overnight order bars, and TX-10 is held (ADR-001, ADR-005) |
-| Cargo.toml unchanged (PD-14) | The W8 check prints nothing | Passed: `git diff 6a2cd6c9b1f -- .skilled/crates/bots-tui/Cargo.toml` printed nothing |
+| Codex commit (PD-14) | `Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc` written after the W10 check | Codex: 7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc. Not checked with `gh api`: the operator allowed one read-only fetch of the file at that commit (Q113), made by the coordinator, and no other network call |
+| Cargo.toml unchanged (PD-14) | The W8 check prints nothing, amended under Q117 to the dependency lines | Passed in the TX-10 round: the dependency filter on `git diff 6a2cd6c9b1f -- .skilled/crates/bots-tui/Cargo.toml` printed nothing and the `Cargo.lock` diff 0 lines; the one changed line is the `license` field (Q117) |
 | Struck rows (PD-17) | The rows of this child the approval record's `Struck rows:` line names, each closed `Waived` | Passed: the approval record strikes none of this child's rows |
 
 The commands, from the repository root:
@@ -128,7 +132,10 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 
 ### Deviations
 
-- TX-10 is held, with REQ-002, REQ-007 and REQ-012 left `Unmet` (ADR-001, question #20).
+- TX-10 was held until Q113 and then built as `b3eef457f74` (ADR-001). The loop feeds the lifted detector, and a retro grab is replaced by holding the run from that key (ADR-008).
+- REQ-012 and AC-012 read the dependency freeze as amended under Q117: only the `license` field may differ (ADR-008).
+- `answers_one_item_in_a_pseudo_terminal` sent its return within 8 ms of a held `]`, which the lifted machine joins as a pasted run; it now waits for the Inbox underline first (ADR-008).
+- The subject of `c58d7238b99` is 82 characters, over the 80 the brief sets. Commits are never amended, so it stays.
 - The crate rows were written by the orchestrator, not by workers (ADR-002).
 - Help lists `Shift+Enter new line` without a terminal support query (ADR-003, question #22).
 - Files beyond the Files list: `src/components/composer.rs` stands in for `view/panes.rs`, plus `src/event.rs`, `src/app.rs`, `tests/fixtures/bots` and `tests/golden/panels.txt` (ADR-004).
@@ -165,10 +172,10 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 
 | Check | Result |
 |-------|--------|
-| `ct tx_02_`, `ct tx_10_`, `ct tx_11_`, `ct tx_13_` and `ct tx_27_` | `2`, `fail` (held), `2`, `1` and `1` at `19841ba7239` |
+| `ct tx_02_`, `ct tx_10_`, `ct tx_11_`, `ct tx_13_` and `ct tx_27_` | `2`, `fail` (held), `2`, `1` and `1` at `19841ba7239`; `ct tx_10_` `2` at `b3eef457f74` (lib 6, pty_smoke 1) |
 | `cargo fmt --check`, `cargo clippy -D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 755 passed and 0 failed at `19841ba7239` |
 | The playbook validator, `scenarios=58` and `violations=0` | `PASS`, `scenarios=58`, `violations=0` |
-| `THIRD_PARTY_NOTICES.md` naming the lifted source path | Held with TX-10 (ADR-001) |
+| `THIRD_PARTY_NOTICES.md` naming the lifted source path | At `b3eef457f74`: the source path `1`, the pinned commit `2`; the file's `OpenAI Codex` and `Copyright 2025 OpenAI` `2` each |
 | The Fable 5.2 medium review rows in `evidence/review.md` | Z2 round 1 returned REVISE 0/1/6 and fix round 1 answered all seven. Z2 round 2 returned PASS 0/0/2, so each `z2-` row reads `pass`. The two `z2r2-` rows read `open` until the coordinator's narrow Fable check of `167e1dec116` |
 | Fix round 1 at `39db9e8b300`: `cargo fmt --check`, clippy `-D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 760 passed, 0 failed and 1 ignored (lib 406, answer_flow 45, architecture 4, chat 98, cli_client 17, end_to_end 7, gallery 4, golden 5, panes 99, pty_smoke 15, render_keys 60) |
 | Fix round 1: the npm suite through `suite-lock.sh` | Exit 0, 1628 passed (1628) at `39db9e8b300` |
@@ -177,6 +184,11 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 | Close: the npm suite through `suite-lock.sh` | Exit 0, 1628 passed (1628), 73 files |
 | Close: the playbook validator | `PASS`, `scenarios=58`, `violations=0` |
 | `validate.sh --strict` and the acceptance rows | AC-002, AC-007 and AC-012 (held) and AC-011 (ADR-007) read `Unmet`; AC-010 reads `Met` on the round 2 pass |
+| TX-10 round at `b3eef457f74`: `cargo fmt --check`, clippy `-D warnings` and the full `cargo test` through `suite-lock.sh` | Exit 0, 0 and 0, with 831 passed, 0 failed and 1 ignored. Row 0 at `c58d7238b99`: 819 passed, 0 failed, 1 ignored |
+| TX-10 round: the npm suite through `suite-lock.sh` | Exit 0, 1651 passed (1651), 74 files |
+| TX-10 round: the playbook validator | `PASS`, `scenarios=58`, `violations=0` |
+| TX-10 round: `validate.sh --strict` and the acceptance rows | `RESULT: PASSED` after `repair-derived.cjs --apply` re-derived `graph-metadata.json`; `rg -c '\| Unmet \|'` prints nothing, so all twelve rows are Met |
+| N6 watch in the TX-10 round | `flow::worker_send_has_no_deadline_and_its_own_group` passed in the two full locked suite runs whose logs were kept, row 0 and the TX-10 head. A third run, stopped by the `answers_one_item_in_a_pseudo_terminal` wait that ADR-008 records, was overwritten before it was read for this test |
 | N6 watch: `flow::worker_send_has_no_deadline_and_its_own_group` | Passed in all 8 full locked suite runs of this unit, the close run included. The close spent its bounded look on it: 0 of 20 alone, 0 of 24 whole chat binaries four at a time and 0 of 40 ten at a time. Known Limitations row 9 |
 <!-- /ANCHOR:verification -->
 
@@ -185,9 +197,9 @@ The build runs in six waves, one crate worker in the first and up to four doc wo
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **TX-10 is held.** No paste-burst module exists until the operator allows the read of the pinned Codex file (question #20).
+1. **A key and a return within 8 ms join as a paste.** The lifted detector holds a lone key one window, and a return in that window joins it as a pasted run. No person types that fast; a script that types into the screen should pace its keys (ADR-008).
 2. **N5 stays a known limit.** `TerminalEvents::run` hands `&self.working` to the pump and no test holds that. `run` needs a real terminal, and the TX-11 pty test drives the screen but does not observe the tick rate, so no cheap test fell out of this unit.
-3. **The paste-burst thresholds are the lifted file's.** TX-10 keeps the thresholds of `codex-rs/tui/src/bottom_pane/paste_burst.rs` rather than a value this child picks.
+3. **The paste-burst thresholds are the lifted file's.** TX-10 keeps the thresholds of `codex-rs/tui/src/bottom_pane/paste_burst.rs` rather than a value this child picks. The loop's own wake one window after a batch is held by reading only: with it removed a run still lands on the next tick.
 4. **The Alt keys depend on the terminal.** TX-02's `Alt+B`, `Alt+F` and `Alt+D` arrive only when the terminal sends Option as Meta, and otherwise macOS inserts a plain character such as ∫ or ƒ as draft text.
 5. **A playbook gap is recorded here, owned by the operator.** If a row changes a visible behaviour that no existing scenario covers, the gap goes under Known Limitations here, owned by the operator, and into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). The count stays 58.
 6. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.002 has merged, so its five rows run one after another in one worker slot.

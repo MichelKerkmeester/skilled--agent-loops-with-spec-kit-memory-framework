@@ -54,13 +54,13 @@
       ".skilled/crates/bots-tui/src/event.rs",
       ".skilled/crates/bots-tui/src/terminal.rs",
       ".skilled/crates/bots-tui/src/app.rs",
+      ".skilled/crates/bots-tui/src/paste_burst.rs",
+      ".skilled/crates/bots-tui/src/lib.rs",
+      ".skilled/crates/bots-tui/src/notify_osc.rs",
+      ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
       ".skilled/crates/bots-tui/src/components/composer.rs",
       ".skilled/crates/bots-tui/tests/chat.rs",
-      ".skilled/crates/bots-tui/tests/answer_flow.rs",
-      ".skilled/crates/bots-tui/tests/pty_smoke.rs",
-      ".skilled/crates/bots-tui/tests/golden/panels.txt",
-      ".skilled/crates/bots-tui/README.md",
-      ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md"
+      ".skilled/crates/bots-tui/tests/answer_flow.rs"
     ],
     "entities": [
       {
@@ -142,6 +142,30 @@
         "source": "derived"
       },
       {
+        "name": "paste_burst.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/paste_burst.rs",
+        "source": "derived"
+      },
+      {
+        "name": "lib.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/lib.rs",
+        "source": "derived"
+      },
+      {
+        "name": "notify_osc.rs",
+        "kind": "file",
+        "path": ".skilled/crates/bots-tui/src/notify_osc.rs",
+        "source": "derived"
+      },
+      {
+        "name": "THIRD_PARTY_NOTICES.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md",
+        "source": "derived"
+      },
+      {
         "name": "composer.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/src/components/composer.rs",
@@ -157,30 +181,6 @@
         "name": "answer_flow.rs",
         "kind": "file",
         "path": ".skilled/crates/bots-tui/tests/answer_flow.rs",
-        "source": "derived"
-      },
-      {
-        "name": "pty_smoke.rs",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/pty_smoke.rs",
-        "source": "derived"
-      },
-      {
-        "name": "panels.txt",
-        "kind": "file",
-        "path": ".skilled/crates/bots-tui/tests/golden/panels.txt",
-        "source": "derived"
-      },
-      {
-        "name": "README.md",
-        "kind": "doc",
-        "path": ".skilled/crates/bots-tui/README.md",
-        "source": "derived"
-      },
-      {
-        "name": "terminal-screen.md",
-        "kind": "doc",
-        "path": ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
         "source": "derived"
       },
       {
@@ -210,7 +210,7 @@
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:34Z",
-    "last_save_at": "2026-12-04T03:33:33.860Z",
+    "last_save_at": "2026-12-04T07:32:44.737Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:f9441b40a41b13958fa4de4764d4e2bc7ff08dac0a6c41017516e481ad53d2d0",
+    "source_fingerprint": "sha256:8bab1171b63065b2d40db92509f8ddc681ff3559c00306d94246f433980e543a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "c540467702f39177d212c0e91a9020999dc92a5799c2f8c274af564ff2137827",
+      "spec.md": "606d01020af2544a81f44e5e3703233df96020274dc463f91864cb6aaaffa3d4",
       "plan.md": "e860532b968cce5f1b9eaac1f705f665b54c5a30572a5ff364077705ebb831c1",
-      "tasks.md": "e0449b6c558931ca635d2d66bd87e7281b9def4709dc4b941323c045f272bfe0",
-      "decision-record.md": "f5085bc1c63bfb2837ae630cd436d8559f2beb96bcc1b851908e9ab4e1b77bcb",
-      "implementation-summary.md": "c78eccf20cef8a02aa9164faa5f8d25307b8b0279962fcf0d41b8f56da9dd1a3"
+      "tasks.md": "c7e07d126e7e1f0b4e08e9199ce18c8063a60bbe6d0123aec3c6e66241d84310",
+      "decision-record.md": "7cccb637c97c232f28cf56d11954274b00ff0acd516227e70a00fdbebc081c8c",
+      "implementation-summary.md": "8ede2b93ef1017957f4c014027b7d38f703b96b75394d0b5104676a90a892bd9"
     },
     "last_active_at": null
   }

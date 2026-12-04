@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 3: composer-editing"
-description: "The readings the unit orchestrator took under the overnight order Q110 while building the composer rows: TX-10 held offline, who wrote what, the Shift+Enter help label, the re-anchored files, the crate order wait, the chip as one unit and AC-011 held with TX-10."
+description: "The readings the unit orchestrator took under the overnight order Q110 while building the composer rows: TX-10 held offline and then ported under Q113, who wrote what, the Shift+Enter help label, the re-anchored files, the crate order wait, the chip as one unit, AC-011 held with TX-10 and how the burst is fed."
 trigger_phrases:
   - "composer editing decision record"
 importance_tier: "normal"
@@ -8,9 +8,9 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/003-composer-editing"
-    last_updated_at: "2026-12-04T05:00:00Z"
-    last_updated_by: "020-003-close"
-    recent_action: "Recorded ADR-007, AC-011 held with TX-10, and the one-pass chip fill in ADR-006"
+    last_updated_at: "2026-12-04T08:30:00Z"
+    last_updated_by: "020-003-tx10"
+    recent_action: "ADR-001 built under Q113; ADR-008 records how the burst is fed"
     next_safe_action: "The operator confirms or reverses each reading"
     blockers: []
     key_files: []
@@ -31,15 +31,15 @@ _memory:
 ---
 
 <!-- ANCHOR:adr-001 -->
-## ADR-001: TX-10 is held because its lift source cannot be read offline
+## ADR-001: TX-10 was held while its lift source could not be read, and is built under Q113
 
 ### Metadata
 
 | Field | Value |
 |-------|-------|
-| **Status** | Accepted |
+| **Status** | Accepted; the hold ended under Q113 |
 | **Date** | 2026-12-04 |
-| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+| **Deciders** | The unit orchestrator under the overnight order Q110; the operator lifted the hold with Q113 |
 
 ---
 
@@ -61,6 +61,8 @@ D8 makes TX-10 an adapted port of `codex-rs/tui/src/bottom_pane/paste_burst.rs` 
 ### Decision
 
 **We chose**: hold TX-10 whole. No `paste_burst.rs` is written and `THIRD_PARTY_NOTICES.md` is untouched. REQ-002, REQ-007 and REQ-012 and AC-002, AC-007 and AC-012 stay `Unmet` with the note held: needs the pinned Codex source (question #20). TX-27's chip works from bracketed paste alone, so nothing built here waits on TX-10.
+
+**Built under Q113**: at about 06:50 on 2026-12-04 the operator allowed one read-only fetch of the pinned Codex source (Q113). The file was read from that fetch, at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, with no other network call. TX-10 landed as `b3eef457f74`: `src/paste_burst.rs` keeps the Apache-2.0 header, the NOTICE lines, the Ratatui lines and a statement of changes, and `THIRD_PARTY_NOTICES.md` and the crate README name it. AC-002, AC-007 and AC-012 turned Met, and AC-011 with them (ADR-007). ADR-008 records how the loop feeds the detector.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
@@ -110,9 +112,9 @@ D8 makes TX-10 an adapted port of `codex-rs/tui/src/bottom_pane/paste_burst.rs` 
 <!-- ANCHOR:adr-001-impl -->
 ### Implementation
 
-**What changes**: nothing in the crate for TX-10.
+**What changes**: while held, nothing in the crate for TX-10. Under Q113, `b3eef457f74` adds `src/paste_burst.rs` and feeds it from `src/app.rs`.
 
-**How to roll back**: run T002 and T009 once the operator allows the read.
+**How to roll back**: revert `b3eef457f74`; the `tx_10_` tests leave with it.
 <!-- /ANCHOR:adr-001-impl -->
 <!-- /ANCHOR:adr-001 -->
 
@@ -642,3 +644,94 @@ The coordinator's close ruling says AC-010 and AC-011 become Met on the Z2 round
 **How to roll back**: mark the row Met if the operator rules that the held rows do not count against it.
 <!-- /ANCHOR:adr-007-impl -->
 <!-- /ANCHOR:adr-007 -->
+
+---
+
+<!-- ANCHOR:adr-008 -->
+## ADR-008: The loop feeds every message through the burst detector, which holds a run from its first fast key
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-008-context -->
+### Context
+
+D8 lifts Codex's `PasteBurst`, a pure state machine its own composer feeds. This crate keeps the draft in the reducer (`src/state.rs`), and T002 names `app.rs` as the place to route a burst. The lifted machine asks its caller for three things this crate has to supply: a clock, a wake one window after the last key, and, in one rare branch, a retro grab of keys already typed out of the draft. The crate also builds on the 2021 edition, and the manifest's `license` field changed under Q117 after REQ-012 was written.
+
+### Constraints
+
+- The lifted logic and thresholds stay as the source has them (D8, REQ-002).
+- No dependency is added (PD-14, REQ-012).
+- A burst must take the chip path of ADR-006, and a lone key must still act as that key.
+<!-- /ANCHOR:adr-008-context -->
+
+---
+
+<!-- ANCHOR:adr-008-decision -->
+### Decision
+
+**We chose**: `App::feed(msg, now)` in `src/app.rs` runs every message the loop takes through the detector. A plain character is held or buffered as the lifted decisions say. An Enter inside a run, or inside its 120 ms window, becomes a line feed of the paste. Any other key, and a bracketed paste, lets the held text go first. A run that falls due reaches the reducer as one `Msg::Paste`, so it is one draft edit, takes the chip path past ten lines and acts as no shortcut or confirm. A lone held key reaches the reducer as that key. While the detector holds something the loop waits one window (9 ms) rather than 250 ms. Where the machine asks for a retro grab (`BeginBuffer`), the run is held from that key on and the keys before it stay typed, because only the reducer holds the draft. `App::handle` is unchanged, so tests that drive the reducer key by key keep doing so.
+
+**Also**: the `if let ... &&` chain became a nested `if` for the 2021 edition, and the lifted items became `pub` so an unused one raises no dead-code warning; the file's statement of changes names both. REQ-012 and AC-012 read the freeze as covering dependencies, since the operator set the `license` field under Q117, as 020.002 did for its REQ-011.
+<!-- /ANCHOR:adr-008-decision -->
+
+---
+
+<!-- ANCHOR:adr-008-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Feed in the loop, paste on flush (chosen)** | one place, the reducer stays pure, the chip and the confirm line need no change | a held key waits 9 ms | 8/10 |
+| Feed in the event source thread | the clock sits next to the read | the source would need its own timer and send a paste, a wider change to `src/event.rs` | 5/10 |
+| Retro grab through the reducer | follows the lifted contract in every branch | a new message that edits the draft from the loop, for a branch only a run that outlives a flushed key reaches | 4/10 |
+
+**Why this one**: it keeps the lifted file as it is and changes one caller.
+<!-- /ANCHOR:adr-008-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-008-consequences -->
+### Consequences
+
+**What it costs**: a key and a return sent within 8 ms of each other join as a pasted run, as the source has it. No person types that fast, but a script can: `answers_one_item_in_a_pseudo_terminal` pressed `]` and its return in that window, so it now waits for the Inbox tab's underline before the return. The loop's own wake after a batch is held by reading only: with it removed a run still lands on the next tick, within a second.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The reading is taken as the operator's | M | It cites Q110 and the handoff names it |
+| A tool that types into the screen faster than 8 ms a key sees its keys as a paste | L | Bracketed paste and slow typing are unchanged; the pty tests pace their keys |
+<!-- /ANCHOR:adr-008-consequences -->
+
+---
+
+<!-- ANCHOR:adr-008-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the lifted machine needs a caller, and REQ-002 asks for one edit |
+| 2 | **Beyond Local Maxima?** | PASS | three placements were weighed |
+| 3 | **Sufficient?** | PASS | six lib `tx_10_` tests and one pty test, five red first |
+| 4 | **Fits Goal?** | PASS | D8, D9 and REQ-012 read as written, REQ-012 as amended under Q117 |
+| 5 | **Open Horizons?** | PASS | the retro grab can be added later through the reducer |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-008-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-008-impl -->
+### Implementation
+
+**What changes**: `src/paste_burst.rs` (new), `src/lib.rs`, `src/app.rs` (`feed`, `flush_burst` and the loop's wait), `tests/pty_smoke.rs` (one `tx_10_` test and the paced wait), `README.md` and `THIRD_PARTY_NOTICES.md`, in `b3eef457f74`.
+
+**How to roll back**: revert `b3eef457f74`.
+<!-- /ANCHOR:adr-008-impl -->
+<!-- /ANCHOR:adr-008 -->
