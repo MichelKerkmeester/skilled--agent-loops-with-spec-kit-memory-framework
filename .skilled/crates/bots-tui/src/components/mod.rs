@@ -30,6 +30,8 @@ pub mod help_panel;
 pub mod inbox_row;
 /// The body a pane draws before its first read lands.
 pub mod loading;
+/// One rendered line of a reply's markdown.
+pub mod markdown;
 /// The answer panel: its frame, its scrolling view, the cursor mark and its status row.
 pub mod overlay_panel;
 /// The confirm line a panel cannot hold whole, drawn alone over the view it covers.

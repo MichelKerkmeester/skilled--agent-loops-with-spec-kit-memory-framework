@@ -58,8 +58,8 @@ use bots_tui::style::sheet::SHEET;
 /// The state count of each component, alphabetical, so a component cannot lose a state unnoticed.
 ///
 /// A component is a file under `src/components`, named without its `.rs`, and its count is the
-/// number of gallery entries it holds. The counts add up to the library's 131 states.
-const STATES: [(&str, usize); 30] = [
+/// number of gallery entries it holds. The counts add up to the library's 133 states.
+const STATES: [(&str, usize); 31] = [
     ("activity_row", 9),
     ("banner", 2),
     ("composer", 7),
@@ -73,6 +73,7 @@ const STATES: [(&str, usize); 30] = [
     ("help_panel", 2),
     ("inbox_row", 5),
     ("loading", 1),
+    ("markdown", 2),
     ("overlay_panel", 10),
     ("palette_confirm", 2),
     ("palette_panel", 5),
@@ -264,7 +265,7 @@ fn pick_reaches<T: Copy + Debug + PartialEq, S: Copy>(lines: &[Line<T, S>], shee
 }
 
 /// Every ink line of the sheet, destructured so an ink the sheet gains fails to compile here.
-fn every_ink() -> [Line<Colour, Inks>; 18] {
+fn every_ink() -> [Line<Colour, Inks>; 19] {
     let Inks {
         text,
         dim,
@@ -284,8 +285,9 @@ fn every_ink() -> [Line<Colour, Inks>; 18] {
         band_text,
         band_mark,
         band,
+        code,
     } = SHEET.colors;
-    let lines: [Line<Colour, Inks>; 18] = [
+    let lines: [Line<Colour, Inks>; 19] = [
         ("text", text, |inks| &mut inks.text),
         ("dim", dim, |inks| &mut inks.dim),
         ("accent", accent, |inks| &mut inks.accent),
@@ -304,13 +306,14 @@ fn every_ink() -> [Line<Colour, Inks>; 18] {
         ("band_text", band_text, |inks| &mut inks.band_text),
         ("band_mark", band_mark, |inks| &mut inks.band_mark),
         ("band", band, |inks| &mut inks.band),
+        ("code", code, |inks| &mut inks.code),
     ];
     pick_reaches(&lines, SHEET.colors);
     lines
 }
 
 /// Every role line of the sheet, destructured so a role the sheet gains fails to compile here.
-fn every_role() -> [Line<Role, Roles>; 40] {
+fn every_role() -> [Line<Role, Roles>; 46] {
     let Roles {
         app_title,
         flag_failed,
@@ -352,8 +355,14 @@ fn every_role() -> [Line<Role, Roles>; 40] {
         panel_rule,
         panel_sending,
         panel_refused,
+        md_bold,
+        md_italic,
+        md_code,
+        md_heading,
+        md_bullet,
+        md_block,
     } = SHEET.roles;
-    let lines: [Line<Role, Roles>; 40] = [
+    let lines: [Line<Role, Roles>; 46] = [
         ("app_title", app_title, |roles| &mut roles.app_title),
         ("flag_failed", flag_failed, |roles| &mut roles.flag_failed),
         ("flag_stale", flag_stale, |roles| &mut roles.flag_stale),
@@ -424,13 +433,19 @@ fn every_role() -> [Line<Role, Roles>; 40] {
         ("panel_refused", panel_refused, |roles| {
             &mut roles.panel_refused
         }),
+        ("md_bold", md_bold, |roles| &mut roles.md_bold),
+        ("md_italic", md_italic, |roles| &mut roles.md_italic),
+        ("md_code", md_code, |roles| &mut roles.md_code),
+        ("md_heading", md_heading, |roles| &mut roles.md_heading),
+        ("md_bullet", md_bullet, |roles| &mut roles.md_bullet),
+        ("md_block", md_block, |roles| &mut roles.md_block),
     ];
     pick_reaches(&lines, SHEET.roles);
     lines
 }
 
 /// Every glyph line of the sheet, destructured so a glyph the sheet gains fails to compile here.
-fn every_glyph() -> [Line<Glyph, Glyphs>; 24] {
+fn every_glyph() -> [Line<Glyph, Glyphs>; 25] {
     let Glyphs {
         needs_you,
         working,
@@ -456,8 +471,9 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 24] {
         bot_mark,
         divider_tee,
         underline_tee,
+        list_bullet,
     } = SHEET.glyphs;
-    let lines: [Line<Glyph, Glyphs>; 24] = [
+    let lines: [Line<Glyph, Glyphs>; 25] = [
         ("needs_you", needs_you, |glyphs| &mut glyphs.needs_you),
         ("working", working, |glyphs| &mut glyphs.working),
         ("scheduled", scheduled, |glyphs| &mut glyphs.scheduled),
@@ -490,6 +506,7 @@ fn every_glyph() -> [Line<Glyph, Glyphs>; 24] {
         ("underline_tee", underline_tee, |glyphs| {
             &mut glyphs.underline_tee
         }),
+        ("list_bullet", list_bullet, |glyphs| &mut glyphs.list_bullet),
     ];
     pick_reaches(&lines, SHEET.glyphs);
     lines
@@ -531,7 +548,13 @@ fn every_key() -> Vec<Key> {
 
     for (name, _, pick) in every_role() {
         let mut sheet = SHEET;
-        pick(&mut sheet.roles).weights |= Modifier::ITALIC;
+        let role = pick(&mut sheet.roles);
+        // A role that is already italic would not move under italic, so it takes reverse video.
+        role.weights |= if role.weights.contains(Modifier::ITALIC) {
+            Modifier::REVERSED
+        } else {
+            Modifier::ITALIC
+        };
         keys.push(Key {
             name: format!("role {name}"),
             sheet,

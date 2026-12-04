@@ -2,7 +2,7 @@
 // MODULE: Chat Gallery Entries
 // ───────────────────────────────────────────────────────────────────
 
-//! The chat tab: `composer`, `picker_row`, `scroll_marker`, `turn` and `working_line`.
+//! The chat tab: `composer`, `markdown`, `picker_row`, `scroll_marker`, `turn` and `working_line`.
 //! Every entry hands the component the area it draws in, so an entry at the size a part needs
 //! reads the way the pane reads it.
 
@@ -16,16 +16,17 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 
 use bots_tui::components::composer::chat_composer_block;
+use bots_tui::components::markdown::md_spans;
 use bots_tui::components::picker_row::{chat_picker_lines, chat_picker_row_title};
 use bots_tui::components::scroll_marker::{earlier_line, newer_line};
 use bots_tui::components::turn::{meta_line, text_line};
 use bots_tui::components::working_line;
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::state::{
-    chat_composer_framed, chat_text_lines, BotId, ChatMode, ChatSending, Payload, State, Surface,
-    TextLine,
+    chat_composer_framed, chat_turn_lines, BotId, ChatMode, ChatSending, Payload, State, Surface,
 };
 use bots_tui::style::look::Look;
+use bots_tui::text::markdown::render;
 
 use crate::chat_support::{self, hello, now};
 use crate::Entry;
@@ -216,12 +217,7 @@ fn picker_row_entry(name: &'static str, state: State) -> Entry {
 /// The whole head of one turn: every line its message wraps to and the facts line under it, at
 /// the area's own width.
 fn turn_entry(name: &'static str, state: State, index: usize) -> Entry {
-    let rows = chat_text_lines(
-        &state.chat.rows.messages[index].text,
-        usize::from(LINE_COLS),
-    )
-    .len()
-        + 1;
+    let rows = chat_turn_lines(&state, index, usize::from(LINE_COLS)).len() + 1;
     entry(
         "turn",
         name,
@@ -229,24 +225,29 @@ fn turn_entry(name: &'static str, state: State, index: usize) -> Entry {
         u16::try_from(rows).expect("a turn fits the gallery's area"),
         move |frame, area, look| {
             let width = usize::from(area.width);
-            let mut drawn: Vec<Line<'static>> =
-                chat_text_lines(&state.chat.rows.messages[index].text, width)
-                    .into_iter()
-                    .enumerate()
-                    .map(|(at, line)| {
-                        text_line(
-                            &state,
-                            look,
-                            &TextLine {
-                                index,
-                                line,
-                                first: at == 0,
-                            },
-                            width,
-                        )
-                    })
-                    .collect();
+            let mut drawn: Vec<Line<'static>> = chat_turn_lines(&state, index, width)
+                .iter()
+                .map(|text| text_line(&state, look, text, width))
+                .collect();
             drawn.push(meta_line(&state, look, index, width));
+            lines(frame, area, drawn);
+        },
+    )
+}
+
+/// One reply rendered from its markdown, every line it wraps to at the area's own width.
+fn markdown_entry(name: &'static str, text: &'static str) -> Entry {
+    let rows = render(text, usize::from(LINE_COLS)).len();
+    entry(
+        "markdown",
+        name,
+        LINE_COLS,
+        u16::try_from(rows).expect("a reply fits the gallery's area"),
+        move |frame, area, look| {
+            let drawn: Vec<Line<'static>> = render(text, usize::from(area.width))
+                .iter()
+                .map(|line| Line::from(md_spans(look, line)))
+                .collect();
             lines(frame, area, drawn);
         },
     )
@@ -331,10 +332,22 @@ pub fn entries() -> Vec<Entry> {
     let mut entries: Vec<Entry> = Vec::new();
     entries.extend(picker_entries());
     entries.extend(turn_entries());
+    entries.extend(markdown_entries());
     entries.extend(marker_entries());
     entries.push(working_entry());
     entries.extend(composer_entries());
     entries
+}
+
+/// The two markdown states: the inline marks with a heading and a list, and a fenced block.
+fn markdown_entries() -> Vec<Entry> {
+    vec![
+        markdown_entry(
+            "inline",
+            "# Release\nShips **today** with *one* fix in `ci.yml`:\n- the cache bump",
+        ),
+        markdown_entry("block", "```rust\nfn main() {\n    let n = 1;\n}\n```"),
+    ]
 }
 
 /// The four picker states: a bot row and a conversation row, each with its marked form.

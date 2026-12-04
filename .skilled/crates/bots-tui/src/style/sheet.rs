@@ -29,6 +29,7 @@ pub const SHEET: Sheet = Sheet {
         band_text: tiers(DEFAULT, idx(254), hex("#e6e6e6")),
         band_mark: tiers(DEFAULT, idx(248), hex("#a8a8a8")),
         band: tiers(DEFAULT, idx(237), hex("#3a3a3a")),
+        code: tiers(CYAN, idx(31), hex("#0087af")),
     },
 
     // Roles: the ink a part is drawn in, then its weights.
@@ -73,6 +74,12 @@ pub const SHEET: Sheet = Sheet {
         panel_rule: role(Accent).bold(),
         panel_sending: role(Dim).dim16(),
         panel_refused: role(Error),
+        md_bold: role(Text).bold(),
+        md_italic: role(Text).italic(),
+        md_code: role(Code),
+        md_heading: role(Text).bold().underlined(),
+        md_bullet: role(Dim).dim16(),
+        md_block: role(Text),
     },
 
     // Glyphs: the glyph, then its --ascii stand-in.
@@ -101,6 +108,7 @@ pub const SHEET: Sheet = Sheet {
         bot_mark: glyph("▌", "|"),
         divider_tee: glyph("┬", "+"),
         underline_tee: glyph("┯", "+"),
+        list_bullet: glyph("◦", "-"),
     },
 
     // Spinner: the working mark's frames, then their --ascii stand-ins.
@@ -130,7 +138,7 @@ mod tests {
     use crate::style::look::{Glyph, Glyphs, Look, Role, Roles, Tier};
 
     /// Every glyph line of the sheet with its name, so a sweep cannot miss one.
-    fn every_glyph() -> [(&'static str, Glyph); 24] {
+    fn every_glyph() -> [(&'static str, Glyph); 25] {
         let Glyphs {
             needs_you,
             working,
@@ -156,6 +164,7 @@ mod tests {
             bot_mark,
             divider_tee,
             underline_tee,
+            list_bullet,
         } = SHEET.glyphs;
         [
             ("needs_you", needs_you),
@@ -182,11 +191,12 @@ mod tests {
             ("bot_mark", bot_mark),
             ("divider_tee", divider_tee),
             ("underline_tee", underline_tee),
+            ("list_bullet", list_bullet),
         ]
     }
 
     /// Every role line of the sheet with its name, so a sweep cannot miss one.
-    fn every_role() -> [(&'static str, Role); 40] {
+    fn every_role() -> [(&'static str, Role); 46] {
         let Roles {
             app_title,
             flag_failed,
@@ -228,6 +238,12 @@ mod tests {
             panel_rule,
             panel_sending,
             panel_refused,
+            md_bold,
+            md_italic,
+            md_code,
+            md_heading,
+            md_bullet,
+            md_block,
         } = SHEET.roles;
         [
             ("app_title", app_title),
@@ -270,6 +286,12 @@ mod tests {
             ("panel_rule", panel_rule),
             ("panel_sending", panel_sending),
             ("panel_refused", panel_refused),
+            ("md_bold", md_bold),
+            ("md_italic", md_italic),
+            ("md_code", md_code),
+            ("md_heading", md_heading),
+            ("md_bullet", md_bullet),
+            ("md_block", md_block),
         ]
     }
 

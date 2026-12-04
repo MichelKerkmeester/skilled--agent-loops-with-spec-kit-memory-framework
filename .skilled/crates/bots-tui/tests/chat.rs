@@ -1509,3 +1509,120 @@ fn tx_26_a_wheel_step_scrolls_the_transcript_one_step() {
     assert_eq!(state.chat_view.scroll_from_bottom, 2);
     assert_eq!(state.chat_view.draft, "");
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Rendered Replies
+// ───────────────────────────────────────────────────────────────────
+
+/// A chat state whose one reply holds the given markdown, under the operator's question.
+fn reply_state(cols: u16, rows: u16, reply: &str) -> State {
+    chat_state_at(
+        cols,
+        rows,
+        Transcript {
+            version: 1,
+            conversation_id: support::HELLO.to_string(),
+            messages: vec![
+                message(Role::Human, "what is the plan?", "ada"),
+                message(Role::Bot, reply, "bot"),
+            ],
+        },
+    )
+}
+
+/// Draws the whole shell with the given options and returns every row's cells.
+fn draw_with(state: &State, cols: u16, rows: u16, options: &Options) -> Vec<String> {
+    let mut terminal =
+        Terminal::new(TestBackend::new(cols, rows)).expect("the test terminal opens");
+    terminal
+        .draw(|frame| screens::draw(frame, state, options))
+        .expect("the frame draws");
+    let buffer = terminal.backend().buffer();
+    (0..rows)
+        .map(|y| (0..cols).map(|x| buffer[(x, y)].symbol()).collect())
+        .collect()
+}
+
+/// The row a text is drawn on and the column it starts at, counted in cells.
+fn find(rows: &[String], text: &str) -> Option<(usize, usize)> {
+    rows.iter().enumerate().find_map(|(at, row)| {
+        row.find(text)
+            .map(|byte| (at, UnicodeWidthStr::width(&row[..byte])))
+    })
+}
+
+/// The reply the rendering cases draw: a heading, a list with marks and a fenced block.
+const PLAN: &str = "# The plan\n- **first** step\n- second *step*\n```rust\nfn main() {\n    let n = 1;\n}\n```\nDone with `ci.yml`.";
+
+/// A reply's heading, list and fenced block draw as structure: no hash, asterisk or backtick
+/// reaches a cell, and the block's lines keep their order and their indent.
+#[test]
+fn tx_04_a_reply_draws_its_markdown_as_structure() {
+    let state = reply_state(80, 24, PLAN);
+    let rows = draw_frame(&state, 80, 24);
+    let shown = rows.join("\n");
+    for marker in ['#', '*', '`'] {
+        assert!(!shown.contains(marker), "a {marker:?} was drawn:\n{shown}");
+    }
+    assert!(find(&rows, "The plan").is_some(), "{shown}");
+    assert!(find(&rows, "\u{25e6} first step").is_some(), "{shown}");
+    assert!(find(&rows, "\u{25e6} second step").is_some(), "{shown}");
+    assert!(find(&rows, "Done with ci.yml.").is_some(), "{shown}");
+    let open = find(&rows, "fn main() {").expect("the block's first line");
+    let body = find(&rows, "let n = 1;").expect("the block's second line");
+    let close = find(&rows, "Done with").expect("the line after the block");
+    assert_eq!(body.0, open.0 + 1, "the block's lines keep their order");
+    assert_eq!(body.1, open.1 + 4, "the block's indent is kept");
+    assert!(close.0 > body.0 + 1, "the closing brace sits between");
+}
+
+/// A block line wider than the pane wraps inside the reply's column, and a line of wide
+/// characters keeps every one of them, so nothing is cut at the pane's edge.
+#[test]
+fn tx_04_a_long_block_line_wraps_and_keeps_every_wide_character() {
+    let wide = "\u{6f22}".repeat(60);
+    let state = reply_state(80, 24, &format!("```\n{wide}\n```"));
+    let rows = draw_frame(&state, 80, 24);
+    let drawn = rows
+        .iter()
+        .map(|row| row.matches('\u{6f22}').count())
+        .sum::<usize>();
+    assert_eq!(drawn, 60, "{}", rows.join("\n"));
+    let lines = rows.iter().filter(|row| row.contains('\u{6f22}')).count();
+    assert!(lines >= 2, "the line wrapped");
+}
+
+/// Under mono and ASCII the reply keeps the same structure: no marker of the source is drawn and
+/// the list item opens on the ASCII stand-in.
+#[test]
+fn tx_04_mono_and_ascii_keep_the_structure() {
+    let state = reply_state(80, 24, PLAN);
+    let options = Options {
+        mono: true,
+        ascii: true,
+        ..Options::default()
+    };
+    let rows = draw_with(&state, 80, 24, &options);
+    let shown = rows.join("\n");
+    for marker in ['#', '*', '`'] {
+        assert!(!shown.contains(marker), "a {marker:?} was drawn:\n{shown}");
+    }
+    assert!(find(&rows, "- first step").is_some(), "{shown}");
+    let open = find(&rows, "fn main() {").expect("the block's first line");
+    let body = find(&rows, "let n = 1;").expect("the block's second line");
+    assert_eq!(body.1, open.1 + 4);
+}
+
+/// A reply whose fence never closes, as one still being written, draws its code and no
+/// backtick, and a reply with no markdown draws as its own text.
+#[test]
+fn tx_04_an_unclosed_fence_and_a_plain_reply_draw_their_text() {
+    let state = reply_state(80, 24, "Here it is:\n```py\nprint(1)");
+    let rows = draw_frame(&state, 80, 24);
+    assert!(find(&rows, "print(1)").is_some());
+    assert!(!rows.join("\n").contains('`'));
+
+    let state = reply_state(80, 24, "No structure in this reply.");
+    let rows = draw_frame(&state, 80, 24);
+    assert!(find(&rows, "No structure in this reply.").is_some());
+}

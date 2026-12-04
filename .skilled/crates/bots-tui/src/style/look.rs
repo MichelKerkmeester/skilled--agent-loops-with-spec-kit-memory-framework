@@ -135,6 +135,8 @@ pub enum Ink {
     BandMark,
     /// The band behind the operator's turn.
     Band,
+    /// Code a reply quotes inline.
+    Code,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -178,6 +180,8 @@ pub struct Inks {
     /// The band behind the operator's turn, which the 16-colour tier leaves to the terminal's own
     /// background, so no band shows there.
     pub band: Colour,
+    /// Code a reply quotes inline.
+    pub code: Colour,
 }
 
 /// What part of the screen is drawn in: an ink, a background and the weights it adds.
@@ -279,6 +283,18 @@ pub struct Roles {
     pub panel_sending: Role,
     /// A panel whose line was refused.
     pub panel_refused: Role,
+    /// A reply's bold run.
+    pub md_bold: Role,
+    /// A reply's italic run.
+    pub md_italic: Role,
+    /// A reply's inline code run.
+    pub md_code: Role,
+    /// A reply's heading line.
+    pub md_heading: Role,
+    /// The mark that opens an item of a reply's list.
+    pub md_bullet: Role,
+    /// A line of a fenced block in a reply.
+    pub md_block: Role,
 }
 
 /// A glyph and the stand-in an ASCII terminal draws in its place.
@@ -341,6 +357,8 @@ pub struct Glyphs {
     pub divider_tee: Glyph,
     /// The sidebar divider meeting the underline of the active tab.
     pub underline_tee: Glyph,
+    /// The mark that opens an item of a reply's list.
+    pub list_bullet: Glyph,
 }
 
 /// The frames a moving mark steps through, with the ASCII frames drawn in their place.
@@ -531,6 +549,7 @@ impl Inks {
             Ink::BandText => self.band_text,
             Ink::BandMark => self.band_mark,
             Ink::Band => self.band,
+            Ink::Code => self.code,
         }
     }
 }

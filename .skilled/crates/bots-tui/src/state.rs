@@ -856,6 +856,9 @@ pub struct TextLine {
     pub line: String,
     /// Whether this line opens the turn, which draws the turn's mark in front of the text.
     pub first: bool,
+    /// The line as a reply's markdown renders it, absent for the operator's own turn, whose text
+    /// draws as it was typed.
+    pub md: Option<crate::text::markdown::MdLine>,
 }
 
 /// One display line of the chat transcript, before the view styles it.
@@ -4674,13 +4677,51 @@ const CHAT_TEXT_MAX: usize = 100;
 /// The column leaves two cells for the turn's mark and never grows past its own widest measure,
 /// so a reply reads as one column on a terminal of any width.
 pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
-    let budget = width.saturating_sub(2).clamp(1, CHAT_TEXT_MAX);
+    let budget = chat_text_budget(width);
     let mut lines = Vec::new();
     for piece in text.split('\n') {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
         lines.extend(wrap(&crate::text::printable(piece), budget));
     }
     lines
+}
+
+/// The cells a turn's text takes at a pane width: two fewer for the turn's mark, never past the
+/// column's widest measure.
+fn chat_text_budget(width: usize) -> usize {
+    width.saturating_sub(2).clamp(1, CHAT_TEXT_MAX)
+}
+
+/// The text lines one turn draws at a pane width.
+///
+/// A reply's markdown renders as structure, so its markers take no cell and its wrap counts only
+/// what draws. The operator's own turn keeps its text as typed.
+pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLine> {
+    let Some(message) = state.chat.rows.messages.get(index) else {
+        return Vec::new();
+    };
+    if matches!(message.role, Role::Human) {
+        return chat_text_lines(&message.text, width)
+            .into_iter()
+            .enumerate()
+            .map(|(at, line)| TextLine {
+                index,
+                line,
+                first: at == 0,
+                md: None,
+            })
+            .collect();
+    }
+    crate::text::markdown::render(&message.text, chat_text_budget(width))
+        .into_iter()
+        .enumerate()
+        .map(|(at, md)| TextLine {
+            index,
+            line: md.text(),
+            first: at == 0,
+            md: Some(md),
+        })
+        .collect()
 }
 
 /// Wraps one line at a display width, breaking at the last space that fits and never splitting a wide cell.
@@ -4732,20 +4773,15 @@ pub fn elapsed_label(ms: i64) -> String {
 /// turns, so a reply never sits against the message above it.
 pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
     let mut lines = Vec::new();
-    for (index, message) in state.chat.rows.messages.iter().enumerate() {
+    for index in 0..state.chat.rows.messages.len() {
         if index > 0 {
             lines.push(ChatLine::Blank);
         }
-        for (at, line) in chat_text_lines(&message.text, width)
-            .into_iter()
-            .enumerate()
-        {
-            lines.push(ChatLine::Text(TextLine {
-                index,
-                line,
-                first: at == 0,
-            }));
-        }
+        lines.extend(
+            chat_turn_lines(state, index, width)
+                .into_iter()
+                .map(ChatLine::Text),
+        );
         lines.push(ChatLine::Meta(index));
     }
     if state.chat_view.sending_to_chosen().is_some() {
@@ -7489,13 +7525,13 @@ mod on_chat_action {
         let window = chat_window(&state, chat_width(&state), rows);
         assert_eq!(window[0], ChatLine::Earlier(1));
         assert_eq!(window[1], ChatLine::Blank);
-        assert_eq!(
-            window[2],
-            ChatLine::Text(TextLine {
-                index: 1,
-                line: "m1".to_string(),
-                first: true,
-            })
+        assert!(
+            matches!(
+                &window[2],
+                ChatLine::Text(TextLine { index: 1, line, first: true, .. }) if line == "m1"
+            ),
+            "{:?}",
+            window[2]
         );
         assert_eq!(window[window.len() - 2], ChatLine::Blank);
         assert_eq!(window[window.len() - 1], ChatLine::Working);

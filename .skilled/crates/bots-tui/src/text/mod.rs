@@ -7,6 +7,8 @@
 
 /// The age formatters.
 pub mod age;
+/// The markdown subset a reply draws as structure.
+pub mod markdown;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
