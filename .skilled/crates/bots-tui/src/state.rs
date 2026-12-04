@@ -492,6 +492,8 @@ pub struct State {
     pub press: Option<(u16, u16)>,
     /// The short line a copy leaves on the status row, until its time runs out.
     pub toast: Option<Toast>,
+    /// Whether the menu's `print` ran, so a clean exit writes the shown conversation to the shell.
+    pub print_on_exit: bool,
 }
 
 /// A short status-row line: its words, whether it reports a failure, and when it goes.
@@ -559,6 +561,7 @@ impl Default for State {
             transcript_search: None,
             press: None,
             toast: None,
+            print_on_exit: false,
         }
     }
 }
@@ -950,6 +953,8 @@ pub enum Command {
     Bot,
     /// Keep the opening list's rows whose bot id contains the argument.
     Filter,
+    /// Write the shown conversation to the shell as plain text once the screen exits.
+    Print,
 }
 
 /// One entry the menu draws: its command and the line beside the command's name.
@@ -1141,6 +1146,7 @@ impl Command {
             Command::Key(label) => label,
             Command::Bot => "bot",
             Command::Filter => "filter",
+            Command::Print => "print",
         }
     }
 }
@@ -2297,6 +2303,13 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
                 detail: format!("bots {} -- {}", verb.word(), bot.0),
             });
         }
+        // The Chat tab shows one conversation, so the command that prints it follows the verbs.
+        if state.active_tab == Tab::Chat {
+            entries.push(MenuEntry {
+                command: Command::Print,
+                detail: "write this conversation to the shell on exit".to_string(),
+            });
+        }
     }
     if let Some(bot) = &bot {
         if chat_bots(state).contains(bot) {
@@ -2335,6 +2348,32 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
                 .filter(|entry| entry_inside_word(entry, &needle)),
         )
         .collect()
+}
+
+/// The shown conversation as plain text, once the menu's `print` ran: each operator turn after
+/// `> `, each reply as it was written, one blank line between two turns. Every control character
+/// is made printable, so the text can carry no escape sequence into the shell. An empty
+/// conversation gives an empty text.
+pub fn print_text(state: &State) -> Option<String> {
+    if !state.print_on_exit {
+        return None;
+    }
+    let mut text = String::new();
+    for (index, message) in state.chat.rows.messages.iter().enumerate() {
+        if index > 0 {
+            text.push('\n');
+        }
+        let human = matches!(message.role, Role::Human);
+        for line in message.text.split('\n') {
+            let line = line.strip_suffix('\r').unwrap_or(line);
+            if human {
+                text.push_str("> ");
+            }
+            text.push_str(&crate::text::printable(line));
+            text.push('\n');
+        }
+    }
+    Some(text)
 }
 
 /// The keys the menu lists where it was opened, each label with the action its key runs there.
@@ -3649,6 +3688,17 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                         reconcile_selection(state, surface);
                     }
                     clamp_scroll(state);
+                    Vec::new()
+                }
+                Command::Print => {
+                    // The text is taken at exit, so a reply that lands after the command is printed too.
+                    state.palette = None;
+                    state.print_on_exit = true;
+                    state.toast = Some(Toast {
+                        text: "The conversation prints on exit".to_string(),
+                        failed: false,
+                        until: state.now.saturating_add(TOAST_MS),
+                    });
                     Vec::new()
                 }
             }

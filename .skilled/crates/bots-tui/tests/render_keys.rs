@@ -2648,7 +2648,8 @@ fn tx_14_multi_key_labels_and_the_menu_keys_are_not_listed() {
     }
 }
 
-/// On the Chat tab the menu lists the main rows of that tab, and Enter type starts a draft.
+/// On the Chat tab the menu lists the five verbs, then `print` as the sixth entry, then the main
+/// rows of that tab, and Enter type starts a draft.
 #[test]
 fn tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft() {
     let mut state = State {
@@ -2658,6 +2659,11 @@ fn tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft() {
     state.chat_view.bot = Some(BotId("hello".to_string()));
     press(&mut state, Key::Ctrl('p'));
     let names = menu_names(&state);
+    assert_eq!(
+        names[..6],
+        ["run", "pause", "resume", "enable", "disable", "print"],
+        "{names:?}"
+    );
     assert!(names.iter().any(|name| name == "b bot"), "{names:?}");
     type_filter(&mut state, "type");
     assert_eq!(menu_names(&state)[0], "Enter type");
@@ -4783,4 +4789,58 @@ fn tx_26_a_first_read_with_no_bot_or_a_failure_ends_the_early_typing() {
         assert!(state.help.is_some(), "{name}: ? opened no help");
         assert_eq!(state.chat_view.draft, "", "{name}: a key was typed");
     }
+}
+
+/// One message of the given role and text, for the `print` cases.
+fn print_message(role: bots_tui::model::Role, text: &str) -> bots_tui::model::Message {
+    bots_tui::model::Message {
+        role,
+        text: text.to_string(),
+        ..Default::default()
+    }
+}
+
+/// `print` is listed on the Chat tab only, closes the menu when run and arms the exit write. The
+/// text it arms holds each operator line after `> `, each reply as written and no control
+/// character, and an empty conversation arms an empty text, which the binary reports on stderr.
+#[test]
+fn tx_25_print_is_a_chat_menu_command_that_arms_plain_text() {
+    let activity = with_bot_row(routines_state());
+    let mut opened = activity;
+    press(&mut opened, Key::Ctrl('p'));
+    assert!(!menu_names(&opened).iter().any(|name| name == "print"));
+
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    assert_eq!(bots_tui::state::print_text(&state), None);
+    run_print(&mut state);
+    assert!(state.palette.is_none(), "the menu stayed open");
+    assert_eq!(bots_tui::state::print_text(&state).as_deref(), Some(""));
+
+    state.chat.rows.messages = vec![
+        print_message(bots_tui::model::Role::Human, "two\nlines 中文"),
+        print_message(bots_tui::model::Role::Bot, "a \x1b[31mred\x1b[0m reply 🙂"),
+    ];
+    assert_eq!(
+        bots_tui::state::print_text(&state).as_deref(),
+        Some("> two\n> lines 中文\n\na ?[31mred?[0m reply 🙂\n")
+    );
+
+    let (mut out, mut err) = (Vec::new(), Vec::new());
+    bots_tui::print_conversation("", &mut out, &mut err);
+    assert!(out.is_empty());
+    assert_eq!(
+        String::from_utf8_lossy(&err),
+        "bots-ui: print: the conversation holds no message\n"
+    );
+}
+
+/// Opens the menu, types `print` and runs it.
+fn run_print(state: &mut State) {
+    press(state, Key::Ctrl('p'));
+    type_filter(state, "print");
+    press(state, Key::Enter);
 }

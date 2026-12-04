@@ -558,6 +558,16 @@ fn notifier_for(bell: bool, detect: impl FnOnce() -> Option<OscBackend>) -> Opti
     }
 }
 
+/// How the loop ended: its exit code and, after a clean exit the menu's `print` asked for, the
+/// conversation the caller writes once the terminal is restored.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Exit {
+    /// The exit code.
+    pub code: i32,
+    /// The shown conversation as plain text, present only after `print` and a clean exit.
+    pub print: Option<String>,
+}
+
 /// Runs the loop until it quits and returns its exit code.
 pub fn run<B: Backend>(
     terminal: &mut Terminal<B>,
@@ -566,6 +576,17 @@ pub fn run<B: Backend>(
     opts: Options,
     bell: bool,
 ) -> i32 {
+    run_to_exit(terminal, events, program, opts, bell).code
+}
+
+/// Runs the loop until it quits and returns how it ended.
+pub fn run_to_exit<B: Backend>(
+    terminal: &mut Terminal<B>,
+    events: Box<dyn EventSource>,
+    program: Program,
+    opts: Options,
+    bell: bool,
+) -> Exit {
     run_with_detect(terminal, events, program, opts, bell, OscBackend::detect)
 }
 
@@ -573,13 +594,31 @@ pub fn run<B: Backend>(
 /// asked for the terminal variables.
 fn run_with_detect<B: Backend>(
     terminal: &mut Terminal<B>,
-    mut events: Box<dyn EventSource>,
+    events: Box<dyn EventSource>,
     program: Program,
     opts: Options,
     bell: bool,
     detect: impl FnOnce() -> Option<OscBackend>,
-) -> i32 {
+) -> Exit {
     let mut app = App::new(terminal, program, opts);
+    let code = drive(&mut app, events, bell, detect);
+    // A signal, a lost thread or a dead terminal is not the operator's own quit, so only a clean
+    // exit prints.
+    let print = if code == 0 {
+        crate::state::print_text(&app.state)
+    } else {
+        None
+    };
+    Exit { code, print }
+}
+
+/// Runs the loop of an app until it quits and returns its exit code.
+fn drive<B: Backend>(
+    app: &mut App<'_, B>,
+    mut events: Box<dyn EventSource>,
+    bell: bool,
+    detect: impl FnOnce() -> Option<OscBackend>,
+) -> i32 {
     app.set_bell(bell);
     app.set_notifier(notifier_for(bell, detect));
     // The guard has entered title mode, so the screen names itself before the first read lands.
@@ -1071,7 +1110,8 @@ mod tests {
                     asked = true;
                     None
                 },
-            );
+            )
+            .code;
             assert_eq!(code, 0);
             assert_eq!(asked, bell, "a start with bell {bell} asked: {asked}");
         }

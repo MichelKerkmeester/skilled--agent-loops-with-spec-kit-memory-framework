@@ -324,7 +324,7 @@ pub fn run(args: Args) -> i32 {
             }
         };
 
-    let code = app::run(
+    let exit = app::run_to_exit(
         &mut terminal,
         Box::new(event::TerminalEvents::new(Box::new(event::SystemClock))),
         cli::Program::production(&args.skilled_tree, &args.repo),
@@ -340,7 +340,24 @@ pub fn run(args: Args) -> i32 {
         std::mem::forget(terminal);
     }
     drop(guard);
-    code
+    // The modes are off once the guard is gone, so the conversation lands in the shell's own
+    // scrollback, or on the pipe stdout names, as plain lines.
+    if let Some(text) = &exit.print {
+        print_conversation(text, &mut std::io::stdout(), &mut std::io::stderr());
+    }
+    exit.code
+}
+
+/// Writes the conversation the menu's `print` asked for, or one line on `err` when it holds no
+/// message, so an empty print still says why nothing came out. A reader that has gone is not an
+/// error worth a panic, so the write results are dropped.
+pub fn print_conversation(text: &str, out: &mut dyn Write, err: &mut dyn Write) {
+    if text.is_empty() {
+        let _ = writeln!(err, "bots-ui: print: the conversation holds no message");
+        return;
+    }
+    let _ = out.write_all(text.as_bytes());
+    let _ = out.flush();
 }
 
 /// The whole binary, from argv to exit code.
