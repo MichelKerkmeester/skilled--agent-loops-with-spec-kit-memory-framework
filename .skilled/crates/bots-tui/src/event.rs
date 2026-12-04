@@ -276,6 +276,18 @@ pub fn map_event(event: Event) -> Option<Msg> {
         Event::Mouse(mouse) => match mouse.kind {
             MouseEventKind::ScrollUp => Some(Msg::Wheel { up: true }),
             MouseEventKind::ScrollDown => Some(Msg::Wheel { up: false }),
+            // Cmd-click on macOS and Ctrl-click elsewhere open a link; a terminal reports Cmd as
+            // Super where it reports it at all, so either modifier is taken on every platform.
+            MouseEventKind::Down(MouseButton::Left)
+                if mouse
+                    .modifiers
+                    .intersects(KeyModifiers::CONTROL | KeyModifiers::SUPER) =>
+            {
+                Some(Msg::OpenAt {
+                    column: mouse.column,
+                    row: mouse.row,
+                })
+            }
             MouseEventKind::Down(MouseButton::Left) => Some(Msg::Click {
                 column: mouse.column,
                 row: mouse.row,

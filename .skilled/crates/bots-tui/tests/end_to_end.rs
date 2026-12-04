@@ -905,3 +905,85 @@ fn tx_26_over_ssh_the_copy_goes_out_as_osc52() {
     );
     assert!(written(&bytes).contains(&bots_tui::clipboard::osc52(&text)));
 }
+
+/// A Ctrl-click on a link in a reply runs the opener with the link, and an opener that cannot
+/// start leaves a toast saying the link did not open. No browser is launched: the opener is a
+/// script in the fixture folder, then a missing path.
+#[test]
+fn tx_26_a_ctrl_click_runs_the_opener_with_the_link() {
+    use std::os::unix::fs::PermissionsExt;
+    let fx = common::fixture::fixture("tx-26-open-link", "ok");
+    let out = fx.dir.join("opened.txt");
+    let script = fx.dir.join("fake-open");
+    std::fs::write(
+        &script,
+        format!("#!/bin/sh\nprintf '%s' \"$1\" > '{}'\n", out.display()),
+    )
+    .expect("the fake opener writes");
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755))
+        .expect("the fake opener runs");
+    for opener in [
+        script.to_string_lossy().into_owned(),
+        "/nonexistent/bots-tui-open".to_string(),
+    ] {
+        let mut terminal =
+            Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+        let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+        app.state.mouse = true;
+        app.set_opener(vec![opener.clone()]);
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        app.state.active_tab = bots_tui::state::Tab::Chat;
+        app.state.chat_view.bot = Some(bots_tui::state::BotId("hello".to_string()));
+        app.state.chat.rows = bots_tui::model::Transcript {
+            version: 1,
+            conversation_id: "hello".to_string(),
+            messages: vec![bots_tui::model::Message {
+                id: "m-1".to_string(),
+                bot_id: "hello".to_string(),
+                role: bots_tui::model::Role::Bot,
+                text: "See https://example.com/x for it.".to_string(),
+                at: "2026-12-04T10:00:00Z".to_string(),
+                run_id: None,
+                by: "bot".to_string(),
+            }],
+        };
+        app.state.chat.last_ok_at = Some(app.state.now);
+        let frame = bots_tui::selection::frame(&app.state);
+        let (column, row) = (0..24u16)
+            .find_map(|y| {
+                let line: String = (0..80u16).map(|x| frame[(x, y)].symbol()).collect();
+                line.find("https://").map(|at| (at as u16 + 3, y))
+            })
+            .expect("the link is drawn");
+        app.feed(Msg::OpenAt { column, row }, std::time::Instant::now());
+        let deadline = std::time::Instant::now() + Duration::from_secs(10);
+        if opener.starts_with("/nonexistent") {
+            while app.state.toast.is_none() && std::time::Instant::now() < deadline {
+                app.pump(Duration::from_millis(100));
+            }
+            let toast = app
+                .state
+                .toast
+                .clone()
+                .expect("a failed open leaves a toast");
+            assert_eq!(
+                toast.text,
+                "Open failed: /nonexistent/bots-tui-open not found"
+            );
+            assert!(toast.failed);
+        } else {
+            while !out.exists() && std::time::Instant::now() < deadline {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            std::thread::sleep(Duration::from_millis(50));
+            assert_eq!(
+                std::fs::read_to_string(&out).expect("the opener ran"),
+                "https://example.com/x"
+            );
+            assert!(
+                app.state.toast.is_none(),
+                "a link that opens leaves no toast"
+            );
+        }
+    }
+}

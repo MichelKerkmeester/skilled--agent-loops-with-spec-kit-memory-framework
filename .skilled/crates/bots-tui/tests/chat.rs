@@ -2322,3 +2322,83 @@ fn tx_26_a_scrolled_transcript_offers_jump_to_bottom() {
         }
     }
 }
+
+/// Cmd-click or Ctrl-click on an `http` or `https` link in a reply asks to open it, a modified
+/// click on any other word opens nothing, and a plain click on the link selects nothing.
+#[test]
+fn tx_26_a_modified_click_opens_a_web_link_and_a_plain_click_selects_nothing() {
+    use bots_tui::state::Effect;
+    use crossterm::event::{Event, KeyModifiers, MouseButton, MouseEvent, MouseEventKind};
+    let press = |modifiers| {
+        bots_tui::event::map_event(Event::Mouse(MouseEvent {
+            kind: MouseEventKind::Down(MouseButton::Left),
+            column: 3,
+            row: 4,
+            modifiers,
+        }))
+    };
+    for modifiers in [KeyModifiers::CONTROL, KeyModifiers::SUPER] {
+        assert_eq!(
+            press(modifiers),
+            Some(Msg::OpenAt { column: 3, row: 4 }),
+            "{modifiers:?}"
+        );
+    }
+    assert_eq!(
+        press(KeyModifiers::NONE),
+        Some(Msg::Click { column: 3, row: 4 })
+    );
+    let mut transcript = fresh_transcript();
+    transcript.messages.push(message(
+        Role::Bot,
+        "Docs at https://example.com/guide and ftp://example.com/file here.",
+        "bot",
+    ));
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state.mouse = true;
+    let (x, y) = cell_of(&state, "https://example.com/guide");
+    assert_eq!(
+        update(
+            &mut state,
+            Msg::OpenAt {
+                column: x + 9,
+                row: y
+            }
+        ),
+        vec![Effect::OpenUrl {
+            url: "https://example.com/guide".to_string()
+        }]
+    );
+    let (fx, fy) = cell_of(&state, "ftp://example.com/file");
+    assert!(update(
+        &mut state,
+        Msg::OpenAt {
+            column: fx + 2,
+            row: fy
+        }
+    )
+    .is_empty());
+    let (dx, dy) = cell_of(&state, "Docs");
+    assert!(update(
+        &mut state,
+        Msg::OpenAt {
+            column: dx,
+            row: dy
+        }
+    )
+    .is_empty());
+    update(
+        &mut state,
+        Msg::Click {
+            column: x + 9,
+            row: y,
+        },
+    );
+    assert!(update(&mut state, Msg::Release).is_empty());
+    assert_eq!(
+        state.selection, None,
+        "a plain click on a link selects nothing"
+    );
+}

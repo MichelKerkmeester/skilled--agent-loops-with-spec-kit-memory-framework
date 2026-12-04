@@ -174,6 +174,7 @@ impl Worker {
             Effect::Suspend => return,
             // The loop copies on its own, so a copy never reaches the read worker.
             Effect::Copy { .. } => return,
+            Effect::OpenUrl { .. } => return,
             Effect::Quit { .. } => return,
         };
         if let Some(jobs) = &self.jobs {

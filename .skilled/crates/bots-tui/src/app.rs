@@ -53,6 +53,8 @@ pub struct App<'t, B: Backend> {
     burst: PasteBurst,
     /// Where a copy goes.
     clipboard: crate::clipboard::Clipboard,
+    /// The program that opens a web link, with any arguments before the link.
+    opener: Vec<String>,
     /// The last press: when, on which cell, and how many quick presses on that cell it ends.
     last_click: Option<(Instant, u16, u16, u8)>,
 }
@@ -110,7 +112,36 @@ impl<'t, B: Backend> App<'t, B> {
             burst: PasteBurst::default(),
             last_click: None,
             clipboard: crate::clipboard::Clipboard::from_env(),
+            opener: vec![if cfg!(target_os = "macos") {
+                "open".to_string()
+            } else {
+                "xdg-open".to_string()
+            }],
         }
+    }
+
+    /// Replaces the program that opens a web link, so a test opens nothing.
+    pub fn set_opener(&mut self, opener: Vec<String>) {
+        self.opener = opener;
+    }
+
+    /// Opens one web link on a thread of its own, and leaves a toast when it fails.
+    fn open_url(&mut self, url: String) {
+        let Some((program, before)) = self.opener.split_first() else {
+            return;
+        };
+        let program = program.clone();
+        let mut args = before.to_vec();
+        args.push(url);
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            if let Err(reason) = crate::cli::run_helper(&program, &args, None) {
+                let _ = tx.send(Msg::Toast {
+                    text: format!("Open failed: {reason}"),
+                    failed: true,
+                });
+            }
+        });
     }
 
     /// Replaces the paths a copy takes, so a test copies through tools it names.
@@ -196,6 +227,7 @@ impl<'t, B: Backend> App<'t, B> {
                 // The repaint leaves both buffers blank, so the next draw paints every cell.
                 Effect::Redraw => self.repaint(),
                 Effect::Copy { text } => self.copy(text),
+                Effect::OpenUrl { url } => self.open_url(url),
                 // The modes are off across the stop, so the screen is repainted and the tab read
                 // again once the shell hands it back. A screen with no shell to stop to says so
                 // and keeps drawing, because nothing would continue a screen that stopped itself.

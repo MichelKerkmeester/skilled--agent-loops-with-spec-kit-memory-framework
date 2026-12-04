@@ -643,6 +643,20 @@ pub enum Msg {
         /// Two for a double-click, three for a triple-click.
         count: u8,
     },
+    /// A Cmd-click or Ctrl-click under `--mouse`, which opens the web link under it.
+    OpenAt {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+    },
+    /// A short line for the status row, such as a link that did not open.
+    Toast {
+        /// The words drawn.
+        text: String,
+        /// The line reports a failure.
+        failed: bool,
+    },
     /// What a copy did, back from the clipboard tools.
     Copied(crate::clipboard::Copied),
     /// One bracketed paste, the whole pasted text.
@@ -873,6 +887,11 @@ pub enum Effect {
     Quit {
         /// The exit code.
         code: i32,
+    },
+    /// Open this `http` or `https` link in the browser.
+    OpenUrl {
+        /// The link.
+        url: String,
     },
     /// Put this text on the clipboard.
     Copy {
@@ -1176,6 +1195,18 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             } else {
                 Vec::new()
             }
+        }
+        Msg::OpenAt { column, row } => {
+            mark_touched(state);
+            open_at(state, column, row)
+        }
+        Msg::Toast { text, failed } => {
+            state.toast = Some(Toast {
+                text,
+                failed,
+                until: state.now.saturating_add(TOAST_MS),
+            });
+            Vec::new()
         }
         Msg::Copied(copied) => {
             let (text, failed) = crate::clipboard::toast_text(&copied);
@@ -1770,6 +1801,20 @@ fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
     let region = crate::layout::frame::body_rect(state);
     let inside = region.contains(ratatui::layout::Position::new(column, row));
     (state.mouse && !state.too_small() && inside).then_some((column, row))
+}
+
+/// The effect that opens the web link under a Cmd-click or Ctrl-click in the body. Only `http`
+/// and `https` links open, and a modified click on anything else does nothing.
+fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
+    if press_cell(state, column, row).is_none() {
+        return Vec::new();
+    }
+    let region = crate::layout::frame::body_rect(state);
+    let frame = crate::selection::frame(state);
+    match crate::selection::url_at(&frame, region, column, row) {
+        Some(url) => vec![Effect::OpenUrl { url }],
+        None => Vec::new(),
+    }
 }
 
 /// The effect that copies the selection's text, none while nothing or only blanks are selected.
