@@ -474,7 +474,9 @@ describe('bots channel send', () => {
 
       const unlinked = await verb(world, ['send', 'telegram', '99999999', 'hello'], { telegram: fake });
       expect(unlinked.code).toBe(4);
-      expect(unlinked.stderr).toContain('channel-unlinked');
+      expect(unlinked.stderr).toBe(
+        'bots: channel-unlinked: telegram:99999999; link it with bots channel link telegram\n',
+      );
     } finally {
       vi.useRealTimers();
     }

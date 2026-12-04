@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.14.0
+version: 1.2.15.0
 ---
 
 # Skilled Bots User Guide
@@ -1671,7 +1671,7 @@ The same read prints the listener's health after every channel row: `listener <n
 
 The same read prints one `held <channel> <conversation> <count>` line per chat holding a prompt, sorted by channel then conversation. It adds one `window whatsapp <chatId> <state>` line per linked WhatsApp chat, with ` until <instant>` while the window is open and ` since <instant>` once it closed. It also adds one `notApprover <actor> <n>` line per actor a chat refused. With nothing configured it prints `bots: no channel configured` and then `A channel appears here once a chat is linked with bots channel link <channel>.` `--json` prints one document with `channels`, `notApprover` and `windows`, where each channel row carries `held`, `listener` and `listenerSince` and each `notApprover` row carries `lastAttemptAt`.
 
-Two more refusals on this path. A send to a chat that is not linked is refused `bots: channel-unlinked: <channel>:<conversation>` and exits 4. A text that holds a stored secret is refused `bots: channel-send-secret: the text holds a literal of <kind> <name>` and exits 4. A second send of the same text to the same chat within the same UTC clock minute is the same key, so it enqueues nothing and sends nothing again.
+Two more refusals on this path. A send to a chat that is not linked is refused `bots: channel-unlinked: <channel>:<conversation>; link it with bots channel link <channel>` and exits 4. A text that holds a stored secret is refused `bots: channel-send-secret: the text holds a literal of <kind> <name>` and exits 4. A second send of the same text to the same chat within the same UTC clock minute is the same key, so it enqueues nothing and sends nothing again.
 
 ### 7.10 Keep a listener running
 
@@ -2585,7 +2585,7 @@ Every row below is a line the CLI prints or an exit code it returns. Find your l
 | `bots: answer-not-approver: <name>` | `--as` named someone the roster does not hold | `bots channel roster add <name>` |
 | `bots: channel-listening: held by pid <pid>`, or `bots: channel-listening: lease contended` | a listener already holds that channel, and two pollers on one channel draw a conflict. The second form means two listeners raced for the lease and neither won | stop the other listener |
 | `bots: channel-daemon-unreachable: Signal send failed at <base>: <message>` | the local `signal-cli` daemon refused the connection, so nothing was sent and the queue keeps the entry | `signal-cli daemon --http 127.0.0.1:8080` |
-| `bots: channel-unlinked: <channel>:<conversation>` | the chat is not linked, so the send has nowhere to go | `bots channel link <channel>` |
+| `bots: channel-unlinked: <channel>:<conversation>; link it with bots channel link <channel>` | the chat is not linked, so the send has nowhere to go | `bots channel link <channel>` |
 | `bots: channel-send-secret: the text holds a literal of <kind> <name>` | the text you asked to send holds a stored secret | remove the value from the text |
 | `bots: secret-name-invalid: a whatsapp secret name is at most 48 characters` | the channel's secret name plus its longest suffix passes 64 characters | `bots channel link whatsapp --secret <shorter-name>` |
 | `bots: <id> refused before dispatch (cursor-unreadable)` | the bot declares `cursor` and its stored cursor file did not read, so the fire is refused rather than replacing the file. The detail is the errno code, `not json`, `not an object`, `schemaVersion <n>` or `no cursor value` | repair or remove the bot's cursor file under the state root's `cursors` folder |

@@ -1575,7 +1575,7 @@ async function channelVerb(rt, parsed, checkoutRoot, resolveEnv, transports, io)
       return refused;
     }
     if (links.value.links[link.linkKey(name, conversation)] === undefined) {
-      io.stderr.write(`bots: channel-unlinked: ${name}:${conversation}\n`);
+      io.stderr.write(`bots: channel-unlinked: ${name}:${conversation}; link it with bots channel link ${name}\n`);
       return refused;
     }
     const known = rt.dispatch.collectAllKnownSecrets(io.env, checkoutRoot, stateRoot, identity);
