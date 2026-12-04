@@ -8,704 +8,43 @@
 mod argv;
 /// Starts, waits for and kills a child process.
 mod child;
+/// The read calls: status, lists, refresh and transcripts.
+mod read;
+/// The write calls: answers, operator verbs and the chat send.
+mod write;
 
 // ───────────────────────────────────────────────────────────────────
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use std::collections::HashMap;
-use std::io::{Read as _, Write as _};
-use std::os::unix::process::CommandExt;
-use std::path::PathBuf;
+use std::io::Write as _;
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
 
 #[cfg(test)]
-use std::path::Path;
-
-use serde::Deserialize;
+use std::path::{Path, PathBuf};
+#[cfg(test)]
+use std::sync::atomic::AtomicBool;
+#[cfg(test)]
+use std::time::Duration;
 
 use crate::model::{
     ActivityPayload, ConversationList, InboxPayload, RoutinesPayload, StatusPayload, Transcript,
 };
-use crate::state::{
-    AnswerError, AnswerOk, BotId, ChatError, ChatOk, FailKind, ItemId, Payload, Read, ReadError,
-    Scope, Surface, Verb,
-};
-
-use argv::rerun_command;
-use child::{command, read_output, wait_for, Stop, CHAT_SEND_COUNT};
-
-pub use argv::{verb, Program};
-
-// ───────────────────────────────────────────────────────────────────
-// 2. TYPES
-// ───────────────────────────────────────────────────────────────────
-
-/// The document one refresh call prints: the inbox part and one part per named verb.
-#[derive(Debug, Deserialize)]
-struct RefreshDocument {
-    /// The document contract major.
-    version: u32,
-    /// One part per verb name, the inbox part included.
-    parts: HashMap<String, RefreshPart>,
-}
-
-/// One part of a refresh document: what that verb's own call would print and exit with.
-#[derive(Debug, Deserialize)]
-struct RefreshPart {
-    /// The exit code that call would give.
-    code: i32,
-    /// The stdout that call would print.
-    #[serde(default)]
-    stdout: String,
-    /// The stderr that call would write.
-    #[serde(default)]
-    stderr: String,
-}
-
-// ───────────────────────────────────────────────────────────────────
-// 3. CORE LOGIC
-// ───────────────────────────────────────────────────────────────────
-
-/// Runs one read on the read worker and parses its payload.
-///
-/// Both reads share this path, so a deadline, a quit and a killed process
-/// group behave the same for the transcript as for a surface. The spawn and
-/// exit lines name the whole call, the timeout and quit lines name its verb.
-fn read_call<F>(
-    program: &Program,
-    argv: Vec<String>,
-    call: &str,
-    verb: &str,
-    cancel: &AtomicBool,
-    parse: F,
-) -> Result<Read, ReadError>
-where
-    F: FnOnce(&str) -> Result<Payload, String>,
-{
-    let output = read_output(program, &argv, call, cancel)?;
-
-    match output.stop {
-        Stop::Timeout => Err(ReadError {
-            kind: FailKind::Timeout,
-            line: format!(
-                "bots-ui: {verb} timed out after {}s",
-                program.read_timeout.as_secs()
-            ),
-        }),
-        Stop::Cancel => Err(ReadError {
-            kind: FailKind::Cancelled,
-            line: format!("bots-ui: {verb} stopped at quit"),
-        }),
-        Stop::Exited(0) => match parse(&output.stdout) {
-            Ok(payload) => Ok(Read {
-                payload,
-                warning: first_line(&output.stderr),
-            }),
-            Err(line) => Err(ReadError {
-                kind: FailKind::Parse,
-                line,
-            }),
-        },
-        Stop::Exited(code) => Err(ReadError {
-            kind: FailKind::Exit(code),
-            line: exit_line(call, code, &output.stderr),
-        }),
-    }
-}
-
-/// Runs one read and parses its payload.
-///
-/// # Errors
-///
-/// Returns an error when the surface is the chat surface, which names no bot.
-/// Returns an error when the child does not start. A read that passes its deadline or sees
-/// the quit flag set fails, and so does a child that exits non-zero or prints a payload that
-/// does not parse.
-pub fn read(program: &Program, surface: Surface, cancel: &AtomicBool) -> Result<Read, ReadError> {
-    // The chat read names one bot, so the surface alone cannot build its call.
-    if surface == Surface::Chat {
-        return Err(ReadError {
-            kind: FailKind::Spawn,
-            line: "bots-ui: chat --transcript --json needs a bot".to_string(),
-        });
-    }
-    let verb = verb(surface);
-    read_call(
-        program,
-        program.read_argv(surface),
-        &format!("{verb} --json"),
-        verb,
-        cancel,
-        |stdout| parse_payload(surface, stdout),
-    )
-}
-
-/// Runs one refresh read: the inbox call that answers every surface it names.
-///
-/// The surfaces are in the order inbox first, then the others, and the chat surface never
-/// appears because it is read for one bot. One child answers them all, so a refresh costs one
-/// process rather than one per surface. A child that fails, or a document that does not parse,
-/// gives every surface the same error, because none of them was answered. A merged read that
-/// passes its deadline reads the inbox alone once, because a slow part must not keep needs-you
-/// items off the inbox.
-pub fn read_refresh(
-    program: &Program,
-    surfaces: &[Surface],
-    cancel: &AtomicBool,
-) -> Vec<(Surface, Result<Read, ReadError>)> {
-    debug_assert!(
-        !surfaces.contains(&Surface::Chat),
-        "the chat surface is read for one bot"
-    );
-    let names = surfaces
-        .iter()
-        .skip(1)
-        .map(|surface| verb(*surface))
-        .collect::<Vec<&str>>()
-        .join(",");
-    let call = format!("inbox --json --with {names}");
-    let mut argv = program.leading.clone();
-    argv.push("inbox".to_string());
-    argv.push("--json".to_string());
-    argv.push("--with".to_string());
-    argv.push(names);
-    argv.push("--repo".to_string());
-    argv.push(program.repo.to_string_lossy().into_owned());
-
-    let failed = |error: ReadError| -> Vec<(Surface, Result<Read, ReadError>)> {
-        surfaces
-            .iter()
-            .map(|surface| (*surface, Err(error.clone())))
-            .collect()
-    };
-
-    let output = match read_output(program, &argv, &call, cancel) {
-        Ok(output) => output,
-        Err(error) => return failed(error),
-    };
-
-    match output.stop {
-        Stop::Timeout => {
-            let error = ReadError {
-                kind: FailKind::Timeout,
-                line: format!(
-                    "bots-ui: inbox timed out after {}s",
-                    program.read_timeout.as_secs()
-                ),
-            };
-            // A slow part must not keep needs-you items off the inbox, so the inbox is read
-            // alone once when the merged read times out.
-            surfaces
-                .iter()
-                .map(|surface| {
-                    let outcome = if *surface == Surface::Inbox {
-                        read(program, Surface::Inbox, cancel)
-                    } else {
-                        Err(error.clone())
-                    };
-                    (*surface, outcome)
-                })
-                .collect()
-        }
-        Stop::Cancel => failed(ReadError {
-            kind: FailKind::Cancelled,
-            line: "bots-ui: inbox stopped at quit".to_string(),
-        }),
-        Stop::Exited(0) => match parse_refresh(&call, &output.stdout) {
-            Ok(document) => match missing_part(&call, surfaces, &document) {
-                Some(line) => failed(ReadError {
-                    kind: FailKind::Parse,
-                    line,
-                }),
-                None => surfaces
-                    .iter()
-                    .map(|surface| {
-                        let part = document
-                            .parts
-                            .get(verb(*surface))
-                            .expect("every requested part was checked");
-                        (*surface, part_read(*surface, part))
-                    })
-                    .collect(),
-            },
-            Err(line) => failed(ReadError {
-                kind: FailKind::Parse,
-                line,
-            }),
-        },
-        Stop::Exited(code) => failed(ReadError {
-            kind: FailKind::Exit(code),
-            line: exit_line(&call, code, &output.stderr),
-        }),
-    }
-}
-
-/// Parses one refresh document and checks its version.
-///
-/// # Errors
-///
-/// Returns an error when the stdout does not parse as the document or speaks a contract
-/// version newer than this build reads.
-fn parse_refresh(call: &str, stdout: &str) -> Result<RefreshDocument, String> {
-    let document: RefreshDocument =
-        serde_json::from_str(stdout).map_err(|error| no_payload_for(call, &error))?;
-    check_version_for(call, document.version)?;
-    Ok(document)
-}
-
-/// The line a refresh document composes when it omits a requested part.
-fn missing_part(call: &str, surfaces: &[Surface], document: &RefreshDocument) -> Option<String> {
-    surfaces
-        .iter()
-        .map(|surface| verb(*surface))
-        .find(|name| !document.parts.contains_key(*name))
-        .map(|name| format!("bots-ui: {call} printed no {name} part"))
-}
-
-/// The result one surface takes from its part of a refresh document.
-///
-/// A part is the answer that verb's own call would give, so a zero code parses the payload and
-/// keeps the first stderr line as its warning, and a non-zero code composes the exit line.
-fn part_read(surface: Surface, part: &RefreshPart) -> Result<Read, ReadError> {
-    let verb = verb(surface);
-    if part.code == 0 {
-        match parse_payload(surface, &part.stdout) {
-            Ok(payload) => Ok(Read {
-                payload,
-                warning: first_line(&part.stderr),
-            }),
-            Err(line) => Err(ReadError {
-                kind: FailKind::Parse,
-                line,
-            }),
-        }
-    } else {
-        Err(ReadError {
-            kind: FailKind::Exit(part.code),
-            line: exit_line(&format!("{verb} --json"), part.code, &part.stderr),
-        })
-    }
-}
-
-/// Reads the chosen bot's conversation on the read worker, under the read deadline.
-///
-/// # Errors
-///
-/// Returns an error when the child does not start. A read that passes its deadline or sees
-/// the quit flag set fails, and so does a child that exits non-zero or prints a transcript
-/// that does not parse or names another conversation.
-pub fn chat_transcript(
-    program: &Program,
-    bot: &BotId,
-    cancel: &AtomicBool,
-) -> Result<Read, ReadError> {
-    read_call(
-        program,
-        program.chat_transcript_argv(bot),
-        "chat --transcript --json",
-        "chat",
-        cancel,
-        |stdout| parse_transcript(bot, stdout),
-    )
-}
-
-/// Reads one named conversation of the chosen bot on the read worker, under the read deadline.
-///
-/// # Errors
-///
-/// Returns an error when the child does not start. A read that passes its deadline or sees
-/// the quit flag set fails, and so does a child that exits non-zero or prints a transcript
-/// that does not parse or names another conversation.
-pub fn chat_transcript_in(
-    program: &Program,
-    bot: &BotId,
-    conversation: &str,
-    cancel: &AtomicBool,
-) -> Result<Read, ReadError> {
-    read_call(
-        program,
-        program.chat_transcript_in_argv(bot, conversation),
-        "chat --transcript --json",
-        "chat",
-        cancel,
-        |stdout| parse_transcript_as(conversation, stdout),
-    )
-}
-
-/// Reads one bot's conversation list on the read worker, under the read deadline.
-///
-/// # Errors
-///
-/// Returns an error when the child does not start. A read that passes its deadline or sees
-/// the quit flag set fails, and so does a child that exits non-zero or prints a list
-/// that does not parse or names another bot.
-pub fn chat_list(program: &Program, bot: &BotId, cancel: &AtomicBool) -> Result<Read, ReadError> {
-    read_call(
-        program,
-        program.chat_list_argv(bot),
-        "chat --list --json",
-        "chat",
-        cancel,
-        |stdout| parse_conversations(bot, stdout),
-    )
-}
-
-/// Runs one write and reports whether it landed, with every composed line naming `call`.
-///
-/// Both write calls share this path, so the deadline, the quit flag and the stderr line behave
-/// the same for an answer as for an operator verb. A call given no deadline waits until its
-/// child exits or the screen quits.
-///
-/// The child is left running when the deadline passes or the screen quits,
-/// because a kill could land between the item write and the print and turn a
-/// landed answer into a reported failure.
-///
-/// # Errors
-///
-/// Returns an error when the child does not start or exits non-zero. A write that passes its
-/// deadline, or one given no deadline that sees the quit flag set, fails with a line that says
-/// it may have landed, and the error carries the command that re-runs it.
-#[allow(clippy::zombie_processes)]
-fn write_call(
-    program: &Program,
-    argv: &[String],
-    call: &str,
-    deadline: Option<Duration>,
-    cancel: &AtomicBool,
-) -> Result<AnswerOk, AnswerError> {
-    let mut child = command(program, argv)
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .process_group(0)
-        .spawn()
-        .map_err(|error| AnswerError {
-            kind: FailKind::Spawn,
-            refusal: None,
-            rerun: None,
-            line: format!("bots-ui: {call} did not start: {error}"),
-        })?;
-
-    let stderr_pipe = child.stderr.take();
-
-    // A plain thread rather than a scoped one, so this call can return while
-    // the child still runs. Stdout is null because nothing reads it. Stderr
-    // keeps its reader because a refused answer's line is the child's first
-    // stderr line.
-    let stderr_reader = stderr_pipe.map(|mut pipe| {
-        std::thread::spawn(move || {
-            let mut buffer = Vec::new();
-            let _ = pipe.read_to_end(&mut buffer);
-            buffer
-        })
-    });
-
-    // A call given no deadline waits until its child exits, so it only ever stops at quit.
-    let timeout = deadline.unwrap_or(Duration::MAX);
-    match wait_for(&mut child, timeout, cancel) {
-        Stop::Timeout => Err(AnswerError {
-            kind: FailKind::Timeout,
-            refusal: None,
-            rerun: Some(rerun_command(program, argv)),
-            line: format!(
-                "bots-ui: {call} timed out after {}s, it may have landed",
-                timeout.as_secs()
-            ),
-        }),
-        Stop::Cancel => Err(AnswerError {
-            kind: FailKind::Timeout,
-            refusal: None,
-            rerun: Some(rerun_command(program, argv)),
-            line: match deadline {
-                Some(_) => format!(
-                    "bots-ui: {call} timed out after {}s, it may have landed",
-                    timeout.as_secs()
-                ),
-                None => format!(
-                    "bots-ui: {call} was left running when the screen quit, it may have landed"
-                ),
-            },
-        }),
-        Stop::Exited(code) => {
-            let stderr = stderr_reader
-                .map(|reader| reader.join().unwrap_or_default())
-                .unwrap_or_default();
-            let stderr = String::from_utf8_lossy(&stderr).into_owned();
-            if code == 0 {
-                Ok(AnswerOk {
-                    warning: first_line(&stderr),
-                })
-            } else {
-                Err(AnswerError {
-                    kind: FailKind::Exit(code),
-                    refusal: first_line(&stderr).as_deref().and_then(refusal_name),
-                    rerun: None,
-                    line: match first_line(&stderr) {
-                        Some(line) => line,
-                        None => format!("bots-ui: {call} exited {code}"),
-                    },
-                })
-            }
-        }
-    }
-}
-
-/// Runs one write and reports whether it landed.
-///
-/// The child is left running when the deadline passes or the screen quits,
-/// because a kill could land between the item write and the print and turn a
-/// landed answer into a reported failure.
-///
-/// # Errors
-///
-/// Returns an error when the child does not start or exits non-zero. A write that passes its
-/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
-/// error carries the command that re-runs it.
-pub fn answer(
-    program: &Program,
-    id: &ItemId,
-    text: &str,
-    scope: Scope,
-    cancel: &AtomicBool,
-) -> Result<AnswerOk, AnswerError> {
-    let argv = program.answer_argv(id, text, scope);
-    write_call(
-        program,
-        &argv,
-        "answer",
-        Some(program.answer_timeout),
-        cancel,
-    )
-}
-
-/// Runs one operator verb on one bot as a write, with the deadline, quit flag and stderr line an answer has.
-///
-/// # Errors
-///
-/// Returns an error when the child does not start or exits non-zero. A write that passes its
-/// deadline or sees the quit flag set fails with a line that says it may have landed, and the
-/// error carries the command that re-runs it.
-pub fn send_verb(
-    program: &Program,
-    verb: Verb,
-    bot: &BotId,
-    cancel: &AtomicBool,
-) -> Result<AnswerOk, AnswerError> {
-    let argv = program.verb_argv(verb, bot);
-    write_call(
-        program,
-        &argv,
-        verb.word(),
-        Some(program.answer_timeout),
-        cancel,
-    )
-}
-
-/// Runs one operator verb on one bot with no deadline, so a run that outlasts the write bound still reports.
-///
-/// A bot run lasts as long as its own bound, so the call waits with no
-/// deadline and returns on the quit flag with the child left running.
-///
-/// # Errors
-///
-/// Returns an error when the child does not start or exits non-zero. A call that sees the quit
-/// flag set fails with a line that says it may have landed, and the error carries the command
-/// that re-runs it.
-pub fn send_verb_unbounded(
-    program: &Program,
-    verb: Verb,
-    bot: &BotId,
-    cancel: &AtomicBool,
-) -> Result<AnswerOk, AnswerError> {
-    let argv = program.verb_argv(verb, bot);
-    write_call(program, &argv, verb.word(), None, cancel)
-}
-
-/// Runs one write on a thread of its own, so a closed overlay still completes it.
-///
-/// The child is never waited for, because the write outlives the screen and a
-/// wait here would hold the quit path open.
-///
-/// # Errors
-///
-/// Returns an error when the child cannot be spawned.
-#[allow(clippy::zombie_processes)]
-pub fn answer_detached(
-    program: &Program,
-    id: &ItemId,
-    text: &str,
-    scope: Scope,
-) -> std::io::Result<()> {
-    let argv = program.answer_argv(id, text, scope);
-    command(program, &argv)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .process_group(0)
-        .spawn()?;
-    Ok(())
-}
-
-/// Runs one operator verb on a thread of its own, so a closed overlay still completes it.
-///
-/// The child is never waited for, because the write outlives the screen and a
-/// wait here would hold the quit path open.
-///
-/// # Errors
-///
-/// Returns an error when the child cannot be spawned.
-#[allow(clippy::zombie_processes)]
-pub fn send_verb_detached(program: &Program, verb: Verb, bot: &BotId) -> std::io::Result<()> {
-    let argv = program.verb_argv(verb, bot);
-    command(program, &argv)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .process_group(0)
-        .spawn()?;
-    Ok(())
-}
-
-/// The stderr file path one chat send writes, unique across processes and calls.
-fn chat_stderr_path() -> PathBuf {
-    let nanos = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|elapsed| elapsed.as_nanos())
-        .unwrap_or(0);
-    let count = CHAT_SEND_COUNT.fetch_add(1, Ordering::Relaxed);
-    let path = std::env::temp_dir().join(format!(
-        "bots-ui-chat-{}-{}-{}.err",
-        std::process::id(),
-        nanos,
-        count
-    ));
-    #[cfg(test)]
-    LAST_CHAT_STDERR.with(|last| *last.borrow_mut() = Some(path.clone()));
-    path
-}
+use crate::state::{BotId, Payload, Surface};
 
 #[cfg(test)]
-thread_local! {
-    /// The stderr path the last chat send on this thread made, so a test checks its own file
-    /// and never another test's send still in flight.
-    static LAST_CHAT_STDERR: std::cell::RefCell<Option<PathBuf>> =
-        const { std::cell::RefCell::new(None) };
-}
+use crate::state::{FailKind, ItemId, Scope};
 
-/// The stderr a chat send leaves once the progress line it prints before the drain is dropped.
-///
-/// The screen draws that line itself, so reading it back would put the progress text in the
-/// status row. The executor's audit note is dropped too: it says how much child output the run
-/// kept back, which is a diagnostic of a send that went through and never a failure to show.
-fn without_progress(stderr: &str) -> String {
-    stderr
-        .lines()
-        .filter(|line| {
-            let line = line.trim();
-            let progress = line.starts_with("· ") && line.ends_with(" · working…");
-            !(progress || line.starts_with("[executor-audit]"))
-        })
-        .collect::<Vec<&str>>()
-        .join("\n")
-}
+pub use argv::{verb, Program};
+pub use read::{chat_list, chat_transcript, chat_transcript_in, read, read_refresh};
+pub use write::{
+    answer, answer_detached, chat_send, chat_send_in, send_verb, send_verb_detached,
+    send_verb_unbounded,
+};
 
-/// Runs one chat send to the bot's own conversation and waits for it with no deadline, because a bot run lasts as long as its own bound.
-///
-/// # Errors
-///
-/// Returns an error when the stderr file cannot be created or the child does not start, and
-/// when the child exits 2 or 4, which are the usage and refusal codes.
-pub fn chat_send(program: &Program, bot: &BotId, text: &str) -> Result<ChatOk, ChatError> {
-    chat_send_in(program, bot, None, text)
-}
-
-/// Runs one chat send to the bot's own conversation or to the named one the caller chose. The send
-/// is waited for with no deadline, because a bot run lasts as long as its own bound.
-///
-/// The child leads its own process group, so a signal to the screen's group does not stop the
-/// run. Its stdout is null, because the reply is read from the transcript. The draft goes to its
-/// stdin as one line. Its stderr goes to a temporary file that is read after it exits and then
-/// removed, so no pipe reader has to outlive the screen.
-///
-/// # Errors
-///
-/// Returns an error when the stderr file cannot be created or the child does not start, and
-/// when the child exits 2 or 4, which are the usage and refusal codes.
-pub fn chat_send_in(
-    program: &Program,
-    bot: &BotId,
-    conversation: Option<&str>,
-    text: &str,
-) -> Result<ChatOk, ChatError> {
-    let stderr_path = chat_stderr_path();
-    let file = std::fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&stderr_path)
-        .map_err(|error| ChatError {
-            kind: FailKind::Spawn,
-            line: format!("bots-ui: chat send did not start: {error}"),
-        })?;
-
-    // Only a named send carries `--conversation`, so the bot's own conversation keeps the argv it had.
-    let argv = match conversation {
-        Some(conversation) => program.chat_send_in_argv(bot, conversation),
-        None => program.chat_send_argv(bot),
-    };
-    let mut child = match command(program, &argv)
-        .stdin(Stdio::piped())
-        .stdout(Stdio::null())
-        .stderr(Stdio::from(file))
-        .process_group(0)
-        .spawn()
-    {
-        Ok(child) => child,
-        Err(error) => {
-            let _ = std::fs::remove_file(&stderr_path);
-            return Err(ChatError {
-                kind: FailKind::Spawn,
-                line: format!("bots-ui: chat send did not start: {error}"),
-            });
-        }
-    };
-
-    // The draft goes in as one line and stdin is then dropped, so the child reads it and sees EOF.
-    if let Some(mut stdin) = child.stdin.take() {
-        let _ = stdin.write_all(format!("{text}\n").as_bytes());
-    }
-
-    // A wait that fails leaves the exit unknown, so it is reported as the no-code exit.
-    let code = match child.wait() {
-        Ok(status) => status.code().unwrap_or(-1),
-        Err(_) => -1,
-    };
-
-    let stderr = std::fs::read(&stderr_path)
-        .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
-        .unwrap_or_default();
-    let _ = std::fs::remove_file(&stderr_path);
-    let stderr = without_progress(&stderr);
-
-    match code {
-        2 | 4 => Err(ChatError {
-            kind: FailKind::Exit(code),
-            line: match first_line(&stderr) {
-                Some(line) => line,
-                None => format!("bots-ui: chat --message exited {code}"),
-            },
-        }),
-        0 | 5 => Ok(ChatOk {
-            code,
-            warning: first_line(&stderr),
-        }),
-        _ => Ok(ChatOk {
-            code,
-            warning: Some(exit_line("chat --message", code, &stderr)),
-        }),
-    }
-}
+// ───────────────────────────────────────────────────────────────────
+// 2. CORE LOGIC
+// ───────────────────────────────────────────────────────────────────
 
 /// Parses one read's stdout into the payload its surface carries.
 ///
@@ -804,7 +143,7 @@ fn no_payload(verb: &str, error: &serde_json::Error) -> String {
 }
 
 /// The line a call composes when its stdout does not parse, named by its whole call.
-fn no_payload_for(call: &str, error: &serde_json::Error) -> String {
+pub(crate) fn no_payload_for(call: &str, error: &serde_json::Error) -> String {
     format!("bots-ui: {call} printed no payload: {error}")
 }
 
@@ -814,7 +153,7 @@ fn check_version(verb: &str, version: u32) -> Result<(), String> {
 }
 
 /// Rejects a document whose contract major is newer than this build reads, named by its whole call.
-fn check_version_for(call: &str, version: u32) -> Result<(), String> {
+pub(crate) fn check_version_for(call: &str, version: u32) -> Result<(), String> {
     if version > crate::CONTRACT {
         Err(format!(
             "bots-ui: {call} speaks version {version}, the screen reads version {}",
@@ -826,7 +165,7 @@ fn check_version_for(call: &str, version: u32) -> Result<(), String> {
 }
 
 /// The failure line one call composes from its exit code and its stderr.
-fn exit_line(call: &str, code: i32, stderr: &str) -> String {
+pub(crate) fn exit_line(call: &str, code: i32, stderr: &str) -> String {
     match first_line(stderr) {
         Some(line) => {
             let rest = line.strip_prefix("bots: ").unwrap_or(line.as_str());
@@ -902,7 +241,7 @@ pub fn refusal_name(line: &str) -> Option<String> {
 }
 
 // ───────────────────────────────────────────────────────────────────
-// 4. TESTS
+// 3. TESTS
 // ───────────────────────────────────────────────────────────────────
 
 /// A fresh temporary directory for one test.
@@ -940,7 +279,8 @@ pub(crate) fn test_program(log: &Path, scenario: &str) -> Program {
 
 #[cfg(test)]
 mod tests {
-    use super::child::{poll_step, wait_with};
+    use super::child::{poll_step, wait_with, Stop};
+    use super::write::{without_progress, LAST_CHAT_STDERR};
     use super::*;
     use std::time::Instant;
 
