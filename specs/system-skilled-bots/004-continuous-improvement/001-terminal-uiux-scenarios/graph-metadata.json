@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "packet_id": "system-skilled-bots/004-continuous-improvement/001-terminal-uiux-scenarios",
+  "spec_folder": "system-skilled-bots/004-continuous-improvement/001-terminal-uiux-scenarios",
+  "parent_id": "system-skilled-bots/004-continuous-improvement",
+  "children_ids": [],
+  "manual": {
+    "depends_on": [],
+    "supersedes": [],
+    "related_to": []
+  },
+  "derived": {
+    "trigger_phrases": [
+      "terminal uiux scenarios",
+      "terminal app ui ux testing scenarios and conversations",
+      "bots-ui playbook scenarios",
+      "terminal uiux scenarios plan",
+      "terminal uiux scenarios tasks",
+      "terminal uiux scenarios implementation summary"
+    ],
+    "key_topics": [
+      "terminal",
+      "uiux",
+      "scenarios",
+      "app",
+      "testing",
+      "conversations",
+      "bots-ui",
+      "playbook",
+      "plan",
+      "tasks",
+      "implementation",
+      "summary"
+    ],
+    "importance_tier": "normal",
+    "status": "complete",
+    "key_files": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md",
+      ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+      "scratch/uiux-inventory.md",
+      "scratch/worker-guide.md"
+    ],
+    "entities": [
+      {
+        "name": "spec.md",
+        "kind": "doc",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "plan.md",
+        "kind": "doc",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "tasks.md",
+        "kind": "doc",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "implementation-summary.md",
+        "kind": "doc",
+        "path": "implementation-summary.md",
+        "source": "derived"
+      },
+      {
+        "name": "manual-testing-playbook.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md",
+        "source": "derived"
+      },
+      {
+        "name": "uiux-inventory.md",
+        "kind": "doc",
+        "path": "scratch/uiux-inventory.md",
+        "source": "derived"
+      },
+      {
+        "name": "worker-guide.md",
+        "kind": "doc",
+        "path": "scratch/worker-guide.md",
+        "source": "derived"
+      },
+      {
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Problem Statement The",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Purpose An",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Measured Behavior",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "In Scope",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "File Path",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
+        "name": "Implementation Plan",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Technical Context",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Overview An",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Pattern One",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Key Components",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Data Flow The",
+        "kind": "proper_noun",
+        "path": "plan.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Format",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Task Notation",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Completion Criteria",
+        "kind": "proper_noun",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "Q130",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      },
+      {
+        "name": "every",
+        "kind": "key_phrase",
+        "path": "tasks.md",
+        "source": "derived"
+      }
+    ],
+    "causal_summary": "The `bots-ui` terminal app draws four tabs, a composer, panels, themes, mouse selection and links, yet the skill's playbook holds three terminal scenarios, BOT-043 to BOT-045, and each runs a test or searches the source",
+    "created_at": "2026-12-04T15:10:48Z",
+    "last_save_at": "2026-12-04T16:15:29.386Z",
+    "save_lineage": "graph_only",
+    "last_accessed_at": null,
+    "source_docs": [
+      "spec.md",
+      "plan.md",
+      "tasks.md",
+      "implementation-summary.md"
+    ],
+    "source_fingerprint": "sha256:58712130a790e97df83c4ff9f7c8bdccad5c1d69a5d3b42cfab0883573b4c17b",
+    "source_fingerprint_docset": 3,
+    "source_doc_hashes": {
+      "spec.md": "226bbd5b1071da0ed459a661a5ae3c46dc6ecf83e199ae5c47bea9cf37452206",
+      "plan.md": "1db354d2a63fc26a7b5186dc5abb6f6017a9e28394db7e93c79f0831fb816fd4",
+      "tasks.md": "3cd8b3d1f84069b76d689596e96c1ccb5fc7c5e4a7c2ba588d2b859e16a7540d",
+      "implementation-summary.md": "c7a250be1eb25f474bc480ff1cdccdd0fa17dec40c106e6957915f1e20911d73"
+    },
+    "last_active_at": null
+  }
+}
