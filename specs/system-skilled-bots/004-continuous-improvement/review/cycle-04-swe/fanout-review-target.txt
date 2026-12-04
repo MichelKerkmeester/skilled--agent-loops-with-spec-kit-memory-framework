@@ -1,0 +1,1 @@
+system-skilled-bots CLI UX: the bots CLI (.skilled/bin/bots.cjs) and the runtime text it prints: help and usage lines, refusal and error messages, exit codes, and the first-run and guided setup flow (runtime/lib/first-run-setup.ts, setup-steps.ts, secrets.ts, channel-setup.ts)

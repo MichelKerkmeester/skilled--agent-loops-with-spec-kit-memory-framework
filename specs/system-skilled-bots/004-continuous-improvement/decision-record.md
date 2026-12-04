@@ -10,7 +10,7 @@ _memory:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
     last_updated_by: "cycle-02"
-    recent_action: "Recorded the cycle 02 AUTO-DECISION (ADR-004)"
+    recent_action: "Recorded the cycle 04 AUTO-DECISION (ADR-006)"
     next_safe_action: "Add an ADR when a later cycle takes a new decision"
     blockers: []
     key_files: []
@@ -499,6 +499,96 @@ Cycle 03 reviewed the `/bots:*` and `/doctor:bots` commands against the CLI. Two
 **How to roll back**: revert the cycle 03 commits one by one; each is one fix.
 <!-- /ANCHOR:adr-005-impl -->
 <!-- /ANCHOR:adr-005 -->
+
+---
+
+<!-- ANCHOR:adr-006 -->
+## ADR-006: Cycle 04 fixes the CLI text and parser gaps and keeps each verb's exit codes
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted (AUTO-DECISION under Q110) |
+| **Date** | 2026-12-04 |
+| **Deciders** | The cycle 04 lane |
+
+---
+
+<!-- ANCHOR:adr-006-context -->
+### Context
+
+Cycle 04 reviewed the CLI's help, refusals, exit codes and setup flow. Most findings were refusals with no next step or flags the parser took and ignored. A second group asked to change exit codes so one kind of outcome has one code on every verb: not-found removals exit 0, 2 or 4 by verb, a bad `--hostname` exits 1 or 4, a malformed `--expires` is a refusal at 4, and a broken secrets store exits 4. A third group asked to change documented behaviour: the bare `bots: child-write-refused` line, the refusal of every `bots setup` form inside a bot run, and the keychain program found on `PATH`.
+
+### Constraints
+
+- Exit codes are a documented contract that the guides, the playbook and scripts read.
+- A behaviour or message change gets a test that fails first, and every doc that quotes it changes with it.
+<!-- /ANCHOR:adr-006-context -->
+
+---
+
+<!-- ANCHOR:adr-006-decision -->
+### Decision
+
+**We chose**: fix the refusal text and the parser gaps, one commit each, and keep every verb's exit code as documented. The harmonization is saved as 07:00 question 24. The bare child refusal stays, because the user guide documents it as the one line for every verb with no read form. Help inside a bot run stays refused with the rest of `bots setup`. The `PATH` lookup of the keychain program is rejected: whoever controls `PATH` already controls every program the CLI starts.
+
+**How it works**: each fix carries a test that failed on the old text and updates the guides, the feature catalog or the playbook scenario that quote it.
+<!-- /ANCHOR:adr-006-decision -->
+
+---
+
+<!-- ANCHOR:adr-006-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Fix the text, keep the codes** | Each refusal says what to do; no script sees a new code | The codes stay uneven across verbs | 8/10 |
+| Harmonize the exit codes now | One code per outcome | Changes a documented contract overnight, across tests, guides and scenarios | 4/10 |
+| Name the verb in every child refusal | One refusal shape | Rewrites a line the guide documents as deliberate, for a reader that is a bot | 3/10 |
+
+**Why this one**: the text fixes are safe and local; the code changes are the operator's call.
+<!-- /ANCHOR:adr-006-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-006-consequences -->
+### Consequences
+
+**What improves**:
+- An operator who hits a refusal in setup, answer, channel, enqueue or the screen build is told the next command.
+
+**What it costs**:
+- Scripts still have to read the exit code per verb until question 24 is answered.
+<!-- /ANCHOR:adr-006-consequences -->
+
+---
+
+<!-- ANCHOR:adr-006-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Each fixed finding was read against the code and failed a test first |
+| 2 | **Beyond Local Maxima?** | PASS | The exit-code sweep was weighed |
+| 3 | **Sufficient?** | PASS | The runtime suite passes with 9 new tests |
+| 4 | **Fits Goal?** | PASS | Cycle area 4 is CLI UX |
+| 5 | **Open Horizons?** | PASS | Questions 24 and 25 are saved for the operator |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-006-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-006-impl -->
+### Implementation
+
+**What changes**:
+- `.skilled/bin/bots.cjs`, `runtime/lib/secrets.ts`, `first-run-setup.ts`, `channel-setup.ts` and `answer.ts`, their tests, and the guides, catalog entry, status README and playbook scenarios that quote the changed lines.
+
+**How to roll back**: revert the cycle 04 commits one by one; each is one fix.
+<!-- /ANCHOR:adr-006-impl -->
+<!-- /ANCHOR:adr-006 -->
 
 ---
 

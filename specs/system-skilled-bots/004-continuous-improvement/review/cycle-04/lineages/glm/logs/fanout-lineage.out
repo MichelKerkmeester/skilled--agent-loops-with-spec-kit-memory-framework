@@ -1,0 +1,17 @@
+All 22 final-gate checks pass. The glm lineage is complete and its stop row is in the ledger.
+
+## Review lineage complete — glm
+
+**Stop:** `maxIterationsReached` (cap 2 reached; the cap is evaluated before every veto). Terminal gates at the stop: evidence **pass**, scope **pass**, coverage **fail** (security + maintainability uncovered by the cap) → registry-derived verdict **FAIL**, hasAdvisories=false.
+
+**Findings (0 P0 / 1 P1 / 4 P2, all file:line-verified twice):**
+- **P1 glm-i1-1** — not-found drop requests exit three different ways: `remember --forget` → 2 (usage), `grants revoke` → 4 (refused), `secret forget` → 0 (idempotent), against the usage line's own taxonomy (bots.cjs:1372-1375 / 940-944 / 2518-2529 / 177)
+- **P2s:** bare `child-write-refused` for ten verbs (3357-3360); `channel roster list` dead-end breaking the EMPTY_TEACHING convention (1620-1624); `resolveSecret` advising a `secret set` that would refuse the same name (secrets.ts:185, 954); roster step's `no operator name resolved` never naming `--as` (channel-setup.ts:414)
+
+**Traceability:** spec_code **pass**; checklist_evidence **partial** (CHK-011 + T015 anchor command-verified; suite items left to their recorded evidence — repo tooling writes outside the lineage; CHK-023's per-refusal evidence is exactly what missed the cross-verb exit-code gap). Help/parse agreement checked verb-by-verb: clean.
+
+**Artifacts** (all inside `.../review/cycle-04/lineages/glm/`): 2 iteration narratives + verdict lines, 2 deltas, 2 prompt packs, state log (2 iteration records, 2 graph-convergence, 2 claim-adjudication, 1 terminal_gates, 1 synthesis_complete — every row gateway-appended, zero direct writes), findings registry, strategy, dashboard, resource-map, review-report.md with Planning Packet, config status complete, lock released. Containment held: no writes outside the lineage; the review targets were never modified. Continuity save was not run (generate-context.js writes outside the lineage — that's the parent run's step).
+
+The one thing left to the operator: nothing in this lineage — the cross-lineage merge (deepseek/luna/glm) is the parent's next step.
+
+FANOUT_LINEAGE_COMPLETE:glm
