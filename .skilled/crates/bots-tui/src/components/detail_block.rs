@@ -804,6 +804,15 @@ pub fn chat_detail(
     };
     lines.push(chat_detail_line("conversation", &bot.0, width, look));
     lines.push(chat_detail_line("default bot", &bot.0, width, look));
+    // The raw line a failed read came with stays here, since the status row says it in words.
+    if let Some(error) = state
+        .chat
+        .error
+        .as_deref()
+        .and_then(|line| line.lines().next())
+    {
+        lines.push(chat_detail_line("error", error, width, look));
+    }
     if matches!(pane, PaneState::Loading | PaneState::Error) {
         return lines;
     }

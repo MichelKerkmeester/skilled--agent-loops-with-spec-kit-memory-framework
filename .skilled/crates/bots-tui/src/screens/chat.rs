@@ -26,7 +26,8 @@ use crate::components::working_line;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_ask_item, chat_bots, chat_captioned, chat_composer_framed, chat_transcript_rows,
-    chat_window, chat_window_rows, BotId, ChatLine, ChatMode, PaneState, State,
+    chat_window, chat_window_rows, refusal_of, refusal_words, BotId, ChatLine, ChatMode, PaneState,
+    State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -205,14 +206,25 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                     .as_deref()
                     .and_then(|line| line.lines().next())
                     .unwrap_or_default();
-                // The two spaces that indent the line come out of the list width, so it still fits.
-                let text = clip(&printable(first), g.width.saturating_sub(2), ellipsis);
-                lines.push(Line::styled(
-                    format!("  {text}"),
-                    look.role(|roles| roles.note),
-                ));
-                lines.push(Line::from(""));
-                lines.push(note_line(look, CHAT_ERROR_NOTE, g.width));
+                // A refusal is said once, in words, on the status row, so the body gives the next
+                // step in its place. Any other failure keeps its line here.
+                match refusal_of(first) {
+                    Some((reason, detail)) => {
+                        let step = refusal_words(&reason, &detail).1;
+                        lines.push(note_line(look, step.unwrap_or(CHAT_ERROR_NOTE), g.width));
+                    }
+                    None => {
+                        // The two spaces that indent the line come out of the list width, so it
+                        // still fits.
+                        let text = clip(&printable(first), g.width.saturating_sub(2), ellipsis);
+                        lines.push(Line::styled(
+                            format!("  {text}"),
+                            look.role(|roles| roles.note),
+                        ));
+                        lines.push(Line::from(""));
+                        lines.push(note_line(look, CHAT_ERROR_NOTE, g.width));
+                    }
+                }
                 composer = Some(chat_composer_block(state, look, bot, g.width, framed));
             }
             _ if messages.is_empty() && state.chat_view.sending_to_chosen().is_none() => {

@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.25.0
+version: 1.0.26.0
 ---
 
 # Bots Terminal Screen
@@ -479,7 +479,7 @@ The column takes no key. Every key that acts on a row acts on the pane beside it
 
 The chat draws one column at every width and no detail column beside it. Its first line names the conversation, `<bot> · <n> messages`, with ` · working` while a send is out and ` · stale <n>m` when the last read failed. In picking mode it reads `choose a bot`, and while the first read is loading or has failed it names the bot alone. A body shorter than the composer's frame drops that line and the blank row under it, so no row is spent on a name the tab already carries.
 
-The body draws one of five things. A loading line reads `  Loading…  bots chat <bot> --transcript --json`. A failed read draws its first stderr line and `  No messages yet. The last read failed.` An empty conversation draws `  No messages yet.` and one line saying how to send one. A conversation with messages draws the transcript window and then the composer. With no bot chosen it draws `  No bots installed.` or `  No bot chosen. Press b to choose one.`
+The body draws one of five things. A loading line reads `  Loading…  bots chat <bot> --transcript --json`. A failed read draws its first stderr line and `  No messages yet. The last read failed.` A read the runtime refused with its JSON object is said once, in words, on the status row, such as `hello is not a bot in this repository.`, and the body draws the next step in its place, `Press b to choose another bot, or run /bots:create.`, or the note when the reason has no step. A reason with no sentence of its own reads as `<reason>: <detail>`. The raw line stays in the Chat fields panel (`d`) as its `error` field. An empty conversation draws `  No messages yet.` and one line saying how to send one. A conversation with messages draws the transcript window and then the composer. With no bot chosen it draws `  No bots installed.` or `  No bot chosen. Press b to choose one.`
 
 A turn is its text and one muted facts line under it. The operator's turn opens `❯` on a band behind the whole turn, and the band draws only where the look keeps a background, so at 16 colours, under mono and in ASCII the mark alone names the turn. A reply opens `•`, or `●` for a text beginning `needs you: `, `✗` for one beginning `failed: ` and `?` for a role the build does not know.
 

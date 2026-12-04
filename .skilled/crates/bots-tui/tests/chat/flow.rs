@@ -1396,3 +1396,48 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
         }
     }
 }
+
+/// A chat read the runtime refuses with its JSON object reads as a sentence with a next step, said
+/// once, with no brace on the error line or in the frame. The raw line stays in the fields panel.
+/// A reason with no sentence of its own reads as its reason and detail.
+#[test]
+fn a_chat_read_refusal_reads_as_a_sentence_with_a_step() {
+    let step = "Press b to choose another bot, or run /bots:create.";
+    for (reason, sentence) in [
+        ("bot-unknown", "hello is not a bot in this repository."),
+        ("odd-thing", "odd-thing: hello"),
+    ] {
+        let fx = fixture(
+            &format!("chat-read-refusal-{reason}"),
+            &format!("chat-read-refuse-{reason}"),
+        );
+        let error = chat_transcript(&fx.program, &hello(), &AtomicBool::new(false))
+            .expect_err("the read is refused");
+        assert!(error.line.contains('{'), "the raw line keeps the object");
+        for (cols, rows) in [(80u16, 24u16), (141, 40)] {
+            let mut state = base(cols, rows);
+            state.chat_view.bot = Some(hello());
+            fail_chat(&mut state, &error.line);
+            let status = state
+                .last_error
+                .as_ref()
+                .map(|line| line.text.clone())
+                .unwrap_or_default();
+            assert!(!status.contains('{'), "{status}");
+            let frame = draw_frame(&state, cols, rows).join("\n");
+            assert!(!frame.contains('{'), "{reason} at {cols}x{rows}:\n{frame}");
+            assert_eq!(frame.matches(sentence).count(), 1, "{frame}");
+            assert_eq!(
+                frame.contains(step),
+                reason == "bot-unknown",
+                "{reason} at {cols}x{rows}:\n{frame}"
+            );
+            update(&mut state, Msg::Key(Key::Char('d')));
+            let fields = draw_frame(&state, cols, rows).join("\n");
+            assert!(
+                fields.contains('{'),
+                "the fields panel keeps the raw line:\n{fields}"
+            );
+        }
+    }
+}

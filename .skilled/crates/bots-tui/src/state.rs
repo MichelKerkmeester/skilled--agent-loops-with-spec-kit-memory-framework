@@ -1355,9 +1355,10 @@ pub fn on_fetched(
             // A failed read is not a quiet poll, so the next one comes sooner.
             state.quiet = false;
             mark_read_failed(state, surface, error.line.clone());
+            // The surface keeps the raw line for its fields, and the status row says it in words.
             state.last_error = Some(StatusLine {
                 source: Source::Read(surface),
-                text: error.line,
+                text: read_failure_text(&error.line),
             });
         }
     }
@@ -4511,6 +4512,30 @@ pub fn refusal_of(line: &str) -> Option<(String, String)> {
         .unwrap_or_default()
         .to_string();
     Some((reason, detail))
+}
+
+/// What a refusal says to the operator: one sentence, and the next step when the reason has one.
+///
+/// A reason with no sentence of its own reads as the reason and its detail, never as the object
+/// the runtime printed.
+pub fn refusal_words(reason: &str, detail: &str) -> (String, Option<&'static str>) {
+    match reason {
+        "bot-unknown" if !detail.is_empty() => (
+            format!("{detail} is not a bot in this repository."),
+            Some("Press b to choose another bot, or run /bots:create."),
+        ),
+        _ if detail.is_empty() => (reason.to_string(), None),
+        _ => (format!("{reason}: {detail}"), None),
+    }
+}
+
+/// The line the status row draws for a failed read: a refusal as its sentence, any other failure
+/// as the line it came with.
+pub fn read_failure_text(line: &str) -> String {
+    match line.lines().next().and_then(refusal_of) {
+        Some((reason, detail)) => refusal_words(&reason, &detail).0,
+        None => line.to_string(),
+    }
 }
 
 /// The words a held composer shows in place of a draft, while the chosen bot's last read was a

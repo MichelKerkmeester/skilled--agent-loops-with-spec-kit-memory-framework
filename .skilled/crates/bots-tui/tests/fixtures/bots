@@ -34,6 +34,7 @@
 #   chat-empty        chat --transcript prints the empty transcript
 #   chat-refuse-REASON  chat --message exits 4 with "bots: REASON"
 #   chat-usage        chat --message exits 2 with an empty-message error
+#   chat-read-refuse-REASON  chat --transcript exits 4 with the JSON refusal object for REASON
 #   chat-sleep        chat --message sleeps a minute then answers
 #   chat-slow         chat --message sleeps two seconds then answers
 #   chat-park         chat --message appends a needs-you reply and exits 5
@@ -327,6 +328,10 @@ if [ "$VERB" = "chat" ]; then
   fi
 
   if [ "$CHAT_SHAPE" = "--transcript" ]; then
+    if [ "${SCENARIO#chat-read-refuse-}" != "$SCENARIO" ]; then
+      printf '{"version":1,"reason":"%s","class":null,"detail":"%s"}\n' "${SCENARIO#chat-read-refuse-}" "$CHAT_BOT" >&2
+      exit 4
+    fi
     if [ "$SCENARIO" = "empty" ] || [ "$SCENARIO" = "chat-empty" ]; then
       cat "$PAYLOADS/chat-empty.json"
       exit 0
