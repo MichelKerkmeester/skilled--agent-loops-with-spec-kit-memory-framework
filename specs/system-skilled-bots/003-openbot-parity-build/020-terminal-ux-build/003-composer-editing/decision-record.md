@@ -221,11 +221,11 @@ D4 names Vibe `deepseek-flash` workers. `vibe-worker.sh` reads the keychain and 
 <!-- ANCHOR:adr-003-context -->
 ### Context
 
-The key map says help lists `Shift+Enter new line` only when the terminal granted the keyboard enhancement flags. Knowing that needs crossterm's support query, which waits up to two seconds on a terminal that never answers, as every pty test and tmux without extended-keys do. Question #22 in the 07:00 file asks the operator.
+The key map says help lists `Shift+Enter new line` only when the terminal granted the keyboard enhancement flags. Knowing that needs crossterm's support query. In crossterm 0.29.0 (`src/terminal/sys/unix.rs`) the query sends the flags query and the primary device attributes query together, and returns on whichever reply comes first. A terminal emulator answers the device attributes query, tmux without extended-keys included, so a real terminal pays a round trip, not a wait. Only a pty with no emulator behind it, as in the pty tests, waits out the two second timeout. This reading comes from the source; no timed call inside tmux was run. Question #22 in the 07:00 file asks the operator.
 
 ### Constraints
 
-- A two second startup wait on common terminals is a regression.
+- The query costs one round trip on a real terminal and a two second wait on an emulator-less pty, so the tests would need a way to skip it.
 - A terminal that does not support the flags ignores the push and the pop.
 <!-- /ANCHOR:adr-003-context -->
 
@@ -245,7 +245,7 @@ The key map says help lists `Shift+Enter new line` only when the terminal grante
 | Option | Pros | Cons | Score |
 |--------|------|------|-------|
 | **Push without a query, list always (chosen)** | no startup wait and a stable help panel | help names a key some terminals cannot send | 7/10 |
-| Query at startup | help is exact | adds up to two seconds of startup on silent terminals | 4/10 |
+| Query at startup | help is exact | a round trip at startup, a help fact to carry, and a two second wait in every pty test unless they skip it | 5/10 |
 | Leave the label out of help | no false promise | hides the key where it works | 3/10 |
 
 **Why this one**: it keeps the approved behaviour and the tests honest under Q110.
