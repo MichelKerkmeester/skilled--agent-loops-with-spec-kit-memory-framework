@@ -362,6 +362,8 @@ export async function drainQueue(input: DrainInput): Promise<Result<DrainReport>
     if (detail === null) continue;
     const requestId = name.replace(/\.json$/, '');
     const moved = quarantineRequest(folders, name, requestId, ORPHANED_CLAIM_REASON, detail);
+    // A pass that started beside this one quarantined the orphan first and reports it itself.
+    if (!moved.ok && moved.reason === 'request-vanished') continue;
     if (!moved.ok) return moved;
     lines.push({ requestId, outcome: 'quarantined', reason: ORPHANED_CLAIM_REASON, runId: null, run: null, reply: null });
   }
