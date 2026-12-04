@@ -331,6 +331,8 @@ pub struct Finished {
     pub bot: String,
     /// Done or failed.
     pub state: RunState,
+    /// How many other runs finished in the same read, which the row counts after the name.
+    pub more: usize,
     /// The instant the status row stops naming it.
     pub until: EpochMs,
 }
@@ -4326,17 +4328,17 @@ pub fn working_count(state: &State) -> usize {
 }
 
 /// The first run that was working in the read before and is done or failed in this one,
-/// matched by bot and run id.
+/// matched by bot and run id, with a count of the others that finished in the same read.
 pub fn finished_run(
     before: &[ActivityGroup],
     after: &[ActivityGroup],
     now: EpochMs,
 ) -> Option<Finished> {
-    after
+    let mut finished = after
         .iter()
         .flat_map(|group| group.rows.iter())
         .filter(|row| matches!(row.state, RunState::Done | RunState::Failed))
-        .find(|row| {
+        .filter(|row| {
             before
                 .iter()
                 .flat_map(|group| group.rows.iter())
@@ -4345,12 +4347,15 @@ pub fn finished_run(
                         && old.run_id == row.run_id
                         && old.state == RunState::Working
                 })
-        })
-        .map(|row| Finished {
-            bot: row.bot_id.clone(),
-            state: row.state.clone(),
-            until: now + FINISHED_MS,
-        })
+        });
+    let first = finished.next()?;
+    let more = finished.count();
+    Some(Finished {
+        bot: first.bot_id.clone(),
+        state: first.state.clone(),
+        more,
+        until: now + FINISHED_MS,
+    })
 }
 
 /// Whether the working mark is moving, which is while a chat send is out. The clock ticks
@@ -5142,6 +5147,7 @@ mod tests {
             Some(Finished {
                 bot: "hello".to_string(),
                 state: RunState::Failed,
+                more: 0,
                 until: now + FINISHED_MS,
             })
         );
