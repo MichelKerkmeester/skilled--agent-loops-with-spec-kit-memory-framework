@@ -1,0 +1,1177 @@
+{
+  "mergedFrom": [
+    "deepseek",
+    "glm",
+    "luna"
+  ],
+  "lineageExecutors": {
+    "deepseek": {
+      "kind": "cli-pi",
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoningEffort": "max"
+    },
+    "glm": {
+      "kind": "cli-pi",
+      "model": "glm-5.3-flash",
+      "reasoningEffort": "max"
+    },
+    "luna": {
+      "kind": "cli-codex",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "xhigh"
+    }
+  },
+  "mergedVerdict": "FAIL",
+  "failedRequiredGateIds": [
+    "coverage"
+  ],
+  "openFindings": [
+    {
+      "findingId": "R1-P1-002",
+      "severity": "P1",
+      "title": "A dead drain quarantines a request claimed just before dispatch",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 357,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ]
+    },
+    {
+      "findingId": "R1-P2-003--23480d6e9beb",
+      "severity": "P2",
+      "title": "A retry after a failed inbox rename reports duplicate for an event that never queued",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 162,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-003",
+      "_conflict_id": "R1-P2-003--23480d6e9beb",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-003",
+          "peerId": "R1-P2-003--82c551b352b3",
+          "peerLineages": [
+            "glm"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P1-001--db53f20935ac",
+      "severity": "P1",
+      "title": "A seen marker can permanently suppress an unpublished enqueue",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 162,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ],
+      "_conflictOf": "R1-P1-001",
+      "_conflict_id": "R1-P1-001--db53f20935ac",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--cf1df1395095",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        },
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--1aa081b052ce",
+          "peerLineages": [
+            "glm"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P1-001--cf1df1395095",
+      "severity": "P1",
+      "title": "Chain progress is not crash-consistent: a killed drain leaves the remaining steps never queued",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 446,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P1-001",
+      "_conflict_id": "R1-P1-001--cf1df1395095",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--db53f20935ac",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        },
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--1aa081b052ce",
+          "peerLineages": [
+            "glm"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-001--d228ac08fd8a",
+      "severity": "P2",
+      "title": "Clock rollback can leave the routine's last-run state stale",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      "line": 262,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "luna"
+      ],
+      "_conflictOf": "R1-P2-001",
+      "_conflict_id": "R1-P2-001--d228ac08fd8a",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--1e8cb060cb3b",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        },
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--6561a5228223",
+          "peerLineages": [
+            "glm"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P1-001--1aa081b052ce",
+      "severity": "P1",
+      "title": "Concurrent routine-state writers lose the operator enable (unlocked read-modify-write on routine-state.json)",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      "line": 229,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ],
+      "_conflictOf": "R1-P1-001",
+      "_conflict_id": "R1-P1-001--1aa081b052ce",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--db53f20935ac",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        },
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P1-001",
+          "peerId": "R1-P1-001--cf1df1395095",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-004--461dd292a82b",
+      "severity": "P2",
+      "title": "Crash between a claimed request move and removeOwner leaks its owner sidecar forever",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 461,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ],
+      "_conflictOf": "R1-P2-004",
+      "_conflict_id": "R1-P2-004--461dd292a82b",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-004",
+          "peerId": "R1-P2-004--f56562509827",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-001--1e8cb060cb3b",
+      "severity": "P2",
+      "title": "Generation stamp is not atomic with the change it announces",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      "line": 688,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-001",
+      "_conflict_id": "R1-P2-001--1e8cb060cb3b",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--d228ac08fd8a",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        },
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--6561a5228223",
+          "peerLineages": [
+            "glm"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-001--6561a5228223",
+      "severity": "P2",
+      "title": "registered-roots read-modify-write loses concurrent registrations and retirements",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      "line": 758,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ],
+      "_conflictOf": "R1-P2-001",
+      "_conflict_id": "R1-P2-001--6561a5228223",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--d228ac08fd8a",
+          "peerLineages": [
+            "luna"
+          ],
+          "basis": "same-id-different-content"
+        },
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-001",
+          "peerId": "R1-P2-001--1e8cb060cb3b",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-002--2193bbdd6990",
+      "severity": "P2",
+      "title": "Routine-state rewrites are last-writer-wins, so an enable can be undone by a finalizing run",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      "line": 229,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-002",
+      "_conflict_id": "R1-P2-002--2193bbdd6990",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-002",
+          "peerId": "R1-P2-002--e3039e88cf5b",
+          "peerLineages": [
+            "glm"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-003--82c551b352b3",
+      "severity": "P2",
+      "title": "Run record full-overwrite RMW: setRunWorkflow and stampAnsweredBy can drop each other field",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+      "line": 560,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ],
+      "_conflictOf": "R1-P2-003",
+      "_conflict_id": "R1-P2-003--82c551b352b3",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-003",
+          "peerId": "R1-P2-003--23480d6e9beb",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-004--f56562509827",
+      "severity": "P2",
+      "title": "Two drains can quarantine the same orphan and the loser aborts its pass",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 360,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ],
+      "_conflictOf": "R1-P2-004",
+      "_conflict_id": "R1-P2-004--f56562509827",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-004",
+          "peerId": "R1-P2-004--461dd292a82b",
+          "peerLineages": [
+            "glm"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    },
+    {
+      "findingId": "R1-P2-005",
+      "severity": "P2",
+      "title": "Whole-record rewrites of one run record by the drain and by bots answer are last-writer-wins",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+      "line": 560,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "deepseek"
+      ]
+    },
+    {
+      "findingId": "R1-P2-002--e3039e88cf5b",
+      "severity": "P2",
+      "title": "writeGenerationStamp read-modify-write drops increments under concurrent writers",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      "line": 688,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": [],
+      "_lineages": [
+        "glm"
+      ],
+      "_conflictOf": "R1-P2-002",
+      "_conflict_id": "R1-P2-002--e3039e88cf5b",
+      "_conflicts": [
+        {
+          "relation": "CONTRADICTS",
+          "originalId": "R1-P2-002",
+          "peerId": "R1-P2-002--2193bbdd6990",
+          "peerLineages": [
+            "deepseek"
+          ],
+          "basis": "same-id-different-content"
+        }
+      ]
+    }
+  ],
+  "resolvedFindings": [],
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 4,
+    "P2": 10
+  },
+  "openFindingsCount": 14,
+  "resolvedFindingsCount": 0,
+  "activeP0": 0,
+  "activeP1": 4,
+  "activeP2": 10,
+  "searchDebt": [
+    {
+      "iteration": 1,
+      "id": "SL-008",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts"
+      ],
+      "bugClass": "cron_dst_gap_or_repeat",
+      "disposition": "blocked",
+      "rationale": "The implementation that enumerates local calendar slots is not in the pre-bound target list.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:13",
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts:327-351",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts:152-185"
+      ],
+      "reason": "Need the slot-enumeration implementation in review scope to confirm or rule out DST gaps and repeats."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-006",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts"
+      ],
+      "bugClass": "result_ledger_recovery",
+      "disposition": "deferred",
+      "rationale": "The target boundary delegates durable append behavior to imported ledger code that was not reviewed.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/result-ledger.ts:140-220"
+      ],
+      "reason": "Review append and recovery behavior when the imported ledger implementation is within scope."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-005",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts"
+      ],
+      "bugClass": "run_record_crash_atomicity",
+      "disposition": "deferred",
+      "rationale": "Atomicity depends on an imported helper outside the pre-bound source list.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts:503-509"
+      ],
+      "reason": "Verify the imported helper in a future pass that includes the integration surface."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-004",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts"
+      ],
+      "bugClass": "state_root_lock_races",
+      "disposition": "deferred",
+      "rationale": "The focused pass did not establish a user-visible lost update or a stale-index sequence with evidence confined to the pre-bound target list.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts:681-700"
+      ],
+      "reason": "Carry the generation-stamp and shared-lock review into a follow-up correctness pass."
+    }
+  ],
+  "dimensionCoverage": {
+    "correctness": true,
+    "maintainability": false,
+    "security": false,
+    "traceability": false
+  },
+  "traceability": {
+    "summary": {
+      "required": 0,
+      "executed": 0,
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 2,
+      "notApplicable": 0,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "blocked",
+        "summary": "No acceptance checklist was in the pre-bound code-file scope."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/review/cycle-06/lineages/luna/review-scope-files.txt:1"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "blocked",
+        "summary": "The declared scope contains code files only; no spec-code pair was assessed."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "checklist_evidence",
+      "spec_code"
+    ]
+  },
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "answer_duplicate_application",
+      "crash_recovery",
+      "cron_dst_gap_or_repeat",
+      "enqueue_drain_answer_idempotency",
+      "orphan_claim_before_dispatch",
+      "queue_publication_crash",
+      "result_ledger_recovery",
+      "routine_clock_rollback",
+      "run_record_crash_atomicity",
+      "schedule_clock_timezone",
+      "state_root_lock_race",
+      "state_root_lock_races"
+    ],
+    "covered": [
+      "crash_recovery",
+      "enqueue_drain_answer_idempotency",
+      "orphan_claim_before_dispatch",
+      "queue_publication_crash",
+      "routine_clock_rollback",
+      "state_root_lock_race"
+    ],
+    "ruledOut": [
+      "answer_duplicate_application",
+      "lock_release_on_exception",
+      "schedule_clock_timezone",
+      "torn_read"
+    ],
+    "deferred": [
+      "result_ledger_recovery",
+      "run_record_crash_atomicity",
+      "state_root_lock_races"
+    ],
+    "blocked": [
+      "cron_dst_gap_or_repeat"
+    ],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "candidateCoverage": {
+    "covered": [
+      "crash_recovery",
+      "enqueue_drain_answer_idempotency",
+      "orphan_claim_before_dispatch",
+      "queue_publication_crash",
+      "routine_clock_rollback",
+      "state_root_lock_race"
+    ],
+    "ruledOut": [
+      "answer_duplicate_application",
+      "enqueue_drain_answer_idempotency",
+      "lock_release_on_exception",
+      "schedule_clock_timezone",
+      "torn_read"
+    ],
+    "deferred": [
+      "result_ledger_recovery",
+      "run_record_crash_atomicity",
+      "state_root_lock_races"
+    ],
+    "blocked": [
+      "cron_dst_gap_or_repeat"
+    ],
+    "byBugClass": {
+      "answer_duplicate_application": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "crash_recovery": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "cron_dst_gap_or_repeat": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": true,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "enqueue_drain_answer_idempotency": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "lock_release_on_exception": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "orphan_claim_before_dispatch": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "queue_publication_crash": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "result_ledger_recovery": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "routine_clock_rollback": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "run_record_crash_atomicity": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "schedule_clock_timezone": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "state_root_lock_race": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      },
+      "state_root_lock_races": {
+        "covered": false,
+        "ruledOut": false,
+        "deferred": true,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "luna"
+        ]
+      },
+      "torn_read": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ],
+        "lineages": [
+          "deepseek"
+        ]
+      }
+    }
+  },
+  "divergenceByLineage": {
+    "deepseek": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "glm": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    },
+    "luna": {
+      "started": [],
+      "completed": [],
+      "failed": [],
+      "overrides": [],
+      "saturatedDirections": [],
+      "remainingFrontier": [],
+      "currentFocus": ""
+    }
+  },
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-007",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts"
+      ],
+      "bugClass": "schedule_clock_timezone",
+      "disposition": "ruled_out",
+      "rationale": "No fire-twice or never-fire path in the reviewed accounting.",
+      "evidenceRefs": [
+        "slot-accounting.ts:226",
+        "cron-translator.ts:291"
+      ],
+      "reason": "The snapshot plus first-fire fallback never re-dispatches, and DST gaps are accounted as skipped rather than backfilled.",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-008",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts"
+      ],
+      "bugClass": "torn_read",
+      "disposition": "ruled_out",
+      "rationale": "No torn-read defect with a production reach.",
+      "evidenceRefs": [
+        "request-queue.ts:454",
+        "routine-state.ts:130"
+      ],
+      "reason": "Per-request files, not a JSONL log, and every production reader returns a refusal on a parse failure.",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-009",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts"
+      ],
+      "bugClass": "lock_release_on_exception",
+      "disposition": "ruled_out",
+      "rationale": "No exception path leaves either lock held.",
+      "evidenceRefs": [
+        "answer.ts:375",
+        "chain.ts:381"
+      ],
+      "reason": "The item lock and the chain lock are both released in a finally block.",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-010",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
+      ],
+      "bugClass": "enqueue_drain_answer_idempotency",
+      "disposition": "ruled_out",
+      "rationale": "No double-application path.",
+      "evidenceRefs": [
+        "answer.ts:528",
+        "request-record.ts:237"
+      ],
+      "reason": "A repeat answer finds the stored answer, compares text and scope, and returns the existing resume request id.",
+      "lineage": "deepseek"
+    },
+    {
+      "iteration": 1,
+      "id": "SL-003",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts"
+      ],
+      "bugClass": "answer_duplicate_application",
+      "disposition": "ruled_out",
+      "rationale": "The same item is serialized and a replay reuses its recorded resume request ID.",
+      "evidenceRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts:371-377",
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts:527-555"
+      ],
+      "reason": "Direct inspection confirmed the lock and duplicate return path.",
+      "lineage": "luna"
+    }
+  ]
+}

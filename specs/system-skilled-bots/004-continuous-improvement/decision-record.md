@@ -682,6 +682,97 @@ Cycle 05 reviewed the runtime tests. The lineages and the SWE-2 pass named untes
 
 ---
 
+<!-- ANCHOR:adr-008 -->
+## ADR-008: Cycle 06 fixes the drain and enqueue failure paths and holds the unlocked state rewrites
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted (AUTO-DECISION under Q110) |
+| **Date** | 2026-12-04 |
+| **Deciders** | The cycle 06 lane |
+
+---
+
+<!-- ANCHOR:adr-008-context -->
+### Context
+
+Cycle 06 reviewed the runtime under failure: locks, crash windows, idempotency and clock edges. It was a short cycle with one iteration per lineage. Three lineages named the same unlocked read-modify-write of `routine-state.json`. GLM and SWE-2 rated it P1 and DeepSeek rated it P2. Luna rated two documented design choices as P1: the seen marker kept after a failed inbox rename, and the quarantine of a claim whose drain died.
+
+### Constraints
+
+- Only confirmed P0 and P1 findings, plus P2s that take a few minutes, are fixed this cycle.
+- A behaviour fix gets a test that fails first.
+<!-- /ANCHOR:adr-008-context -->
+
+---
+
+<!-- ANCHOR:adr-008-decision -->
+### Decision
+
+**We chose**: fix three failure paths, each with a failing-first test. A drain pass that loses the quarantine move of an orphaned claim to a concurrent pass skips it instead of ending. The drain follows a completed step's chain before moving the request to `done/`. An enqueue whose tmp write fails returns `enqueue-write-failed` instead of throwing. Hold the unlocked rewrites of routine state, run records, the registered-roots file and the slot snapshot as P2. Each is a synchronous read and write well under a millisecond apart, and the routine-state case needs an operator's `bots enable` to land inside that window. A per-file lock is a change for a later cycle. Reject the two Luna P1s as the documented at-most-once design.
+
+**How it works**: each fix is its own commit, and its body names the failure sequence and the test.
+<!-- /ANCHOR:adr-008-decision -->
+
+---
+
+<!-- ANCHOR:adr-008-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Fix the bounded failure paths, hold the lock work** | Fits the short cycle; every fix has a failing test | The unlocked rewrites stay until a later cycle | 8/10 |
+| Add a per-bot routine-state lock now | Closes the race three lineages named | A new lock with stale-owner rules, and no time this cycle to prove it | 5/10 |
+
+**Why this one**: the deadline allows bounded fixes only, and the held race needs a sub-millisecond operator overlap.
+<!-- /ANCHOR:adr-008-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-008-consequences -->
+### Consequences
+
+**What improves**:
+- A hand-run drain beside the scheduled one no longer ends its pass on an orphan the other pass quarantined.
+- A drain killed after a chain step completes leaves an orphaned claim the next pass reports, not a chain that stops without a word.
+- Every enqueue failure is a named refusal.
+
+**What it costs**:
+- A kill inside the chain follow itself, after a step is queued and before the progress write, still stalls the chain; it needs a recovery sweep from the run records.
+<!-- /ANCHOR:adr-008-consequences -->
+
+---
+
+<!-- ANCHOR:adr-008-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Each new test failed on the code before its fix |
+| 2 | **Beyond Local Maxima?** | PASS | A routine-state lock was weighed and held |
+| 3 | **Sufficient?** | PASS | The runtime suite passes on the cycle head |
+| 4 | **Fits Goal?** | PASS | Rotation item 6 is runtime logic with a failure focus |
+| 5 | **Open Horizons?** | PASS | The held items are named in `cycles.md` |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-008-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-008-impl -->
+### Implementation
+
+**What changes**:
+- `runtime/lib/request-drain.ts`, `runtime/lib/request-queue.ts`, and tests in `chain.vitest.ts`, `request-queue.vitest.ts` and the new `orphan-race.vitest.ts`.
+
+**How to roll back**: revert the three cycle 06 fix commits one by one.
+<!-- /ANCHOR:adr-008-impl -->
+<!-- /ANCHOR:adr-008 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 

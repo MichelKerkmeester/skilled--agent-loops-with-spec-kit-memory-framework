@@ -1,0 +1,14 @@
+Deep semantic match confirmed — the state-log record and the delta's first line are the same record modulo the gateway's own `claimedTimestamp`/re-stamp canonicalization. All verification gates pass.
+
+## Review Iteration 1 Complete
+
+- **Focus:** correctness (+ operator review focus: correctness under failure — lock races, crash recovery, idempotency, clock edges)
+- **Findings:** 5 total — P0=0, P1=1, P2=4 (newFindingsRatio 1.0: first and only iteration, all findings new)
+- **Dimensions completed / remaining:** correctness 1/4; security, traceability, maintainability uncovered (1-iteration cap)
+- **Edge cases:** runner.ts reach ambiguity (confidence 0.75 + downgradeTrigger), bots.cjs partial coverage named, marker-before-rename loss adjudicated as documented tradeoff
+- **Integration evidence:** chain lock surface (chain.ts:347-383 via request-drain.ts:310-325) named and checked
+- **Verdict:** iteration self-report `Review verdict: CONDITIONAL` (findings-only mapping); registry-recomputed release verdict **FAIL** — required coverage gate failing at the terminal stop, terminal gates row recorded (`evidence` pass, `scope` pass, `coverage` fail / `missing-dimensions`)
+- **Files written (all inside the lineage dir):** `iterations/iteration-001.md`, `deltas/iter-001.jsonl`, `deep-review-strategy.md`, `deep-review-config.json` (status complete), `review-report.md`, `resource-map.md`; state records handed to the append gateway only (ledger sequences 1-6: run-open, iteration, claim-adjudication ×2, terminal-gates, synthesis_complete with `stopReason: maxIterationsReached`), reducer run after every append, graph seeded/upserted into `graph-db`, packet lock released
+- **Status:** `complete` — no review-target file was touched (git-verified); `phase_save` intentionally skipped per the dispatch's write-surface binding (continuity save belongs to the root run after merge)
+
+FANOUT_LINEAGE_COMPLETE:glm

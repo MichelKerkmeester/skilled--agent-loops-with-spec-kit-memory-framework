@@ -1,0 +1,1 @@
+system-skilled-bots runtime logic under failure: state-root locking and atomic writes, the request queue, drain and answer paths, run and result records, routines and the cron translator in .skilled/skills/system-skilled-bots/runtime/lib and .skilled/bin/bots.cjs

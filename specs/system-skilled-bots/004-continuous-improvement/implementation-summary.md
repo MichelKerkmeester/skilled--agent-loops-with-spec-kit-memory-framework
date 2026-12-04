@@ -9,9 +9,9 @@ _memory:
   continuity:
     packet_pointer: "system-skilled-bots/004-continuous-improvement"
     last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "cycle-05"
-    recent_action: "Cycle 05 reviewed the tests and wrote the operator summary for the night"
-    next_safe_action: "A next cycle returns to rotation item 1 with a new focus; the operator answers questions 16, 17, 23, 24 and 25"
+    last_updated_by: "cycle-06"
+    recent_action: "Cycle 06 fixed three runtime failure paths"
+    next_safe_action: "Next cycle: rotation item 2"
     blockers: []
     key_files:
       - "specs/system-skilled-bots/004-continuous-improvement/cycles.md"
@@ -41,7 +41,7 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 004-continuous-improvement |
-| **Completed** | Cycles 01 to 05 of the overnight loop on 2026-12-04 |
+| **Completed** | Cycles 01 to 06 of the overnight loop on 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -52,7 +52,7 @@ _memory:
 
 ### Summary for the operator: the night of 2026-12-04
 
-Five cycles ran between about 00:30 and 06:30, one per area of the rotation. Each one reviewed its area with DeepSeek V4.1 Flash max, GLM 5.3 Flash max and Luna xhigh fast as `/deep:review` lineages, plus a SWE-2 max pass. Each finding was checked against the code before it was fixed, and each fix landed as its own commit with a test that failed first. Nothing was pushed or merged by the loop; the coordinator merges WT 648 after each cycle.
+Six cycles ran between about 00:30 and 06:40, one per area of the rotation, the sixth returning to runtime logic with a failure focus. Each one reviewed its area with DeepSeek V4.1 Flash max, GLM 5.3 Flash max and Luna xhigh fast as `/deep:review` lineages, plus a SWE-2 max pass. Each finding was checked against the code before it was fixed, and each fix landed as its own commit with a test that failed first. Nothing was pushed or merged by the loop; the coordinator merges WT 648 after each cycle.
 
 | Cycle | Area | Fixed | Last gate numbers | Questions saved |
 |-------|------|-------|-------------------|-----------------|
@@ -61,6 +61,7 @@ Five cycles ran between about 00:30 and 06:30, one per area of the rotation. Eac
 | 03 | Slash commands and their assets | 8, two P1 (schedule ids and read-back, `channel setup` in the run workflows) | 1628 tests pass, typecheck 0, playbook 58/0, route sync 0, strict PASSED | 23 (narrow the plain `Bash` grant) |
 | 04 | CLI UX: help, refusals, exit codes, setup | 14, five P1 | 1637 tests pass, typecheck 0, playbook 58/0, route sync 0, bridges 0, strict PASSED | 24 (exit-code harmonization), 25 (state root under an exported `SKILLED_BOTS_STATE_ROOT`) |
 | 05 | Tests: gaps, flaky ones, recent changes | 16: nine test gaps, each proved by mutation (three P1), and seven cycle 04 P2s | 1647 tests pass (+10), typecheck 0, playbook 58/0, route sync 0, bridges 0, strict PASSED | None: the held test gaps are engineering work for a later tests cycle, listed in `cycles.md` |
+| 06 | Runtime logic under failure: locks, crash windows, idempotency, clocks | 3, one P1 (a chain stalled by a drain killed after its step finished) | 1651 tests pass (+1 merged, +3 new), typecheck 0, playbook 58/0, route sync 0, bridges 0, strict PASSED | None: the held items (a per-file lock for routine state and records, a chain recovery sweep) are engineering work, listed in `cycles.md` |
 
 What is yours to decide at 07:00 is in `questions-for-0700.md` in the overnight state folder: questions 16, 17, 23, 24 and 25 come from this loop. Each was taken with the recommended option under Q110 and is recorded as an ADR here.
 
@@ -106,6 +107,14 @@ Cycle 05 reviewed the tests. Every gap was proved first: the code was changed in
 - The answer race test now fails when the two children never raced, instead of passing on two answers in turn; the enqueue identity refusal pins exit 4; the WhatsApp handshake mismatch test checks the reason, not only the prefix.
 - Seven of the cycle 04 P2s: `remember --list` refuses `--type` and `--as`; `channel listen` names the secret to replace or the daemon to start; a damaged secrets index names its file; a keychain-less host is told `use --store file`; a bad secret name is told the grammar; a run that resolves such a name is no longer told to set it; a 200 that does not echo the WhatsApp challenge is named as that.
 
+Cycle 06 went back to the runtime, this time asking what happens when a process dies mid-step, two processes race, or the clock moves. You get these fixes:
+
+- A drain killed right after a workflow step completes no longer leaves the chain stopped for good with no error. The drain now moves the chain on before it files the request as done, so a kill at that point leaves an orphaned claim the next pass reports.
+- A hand-run `bots drain` that starts beside the scheduled one no longer ends its whole pass, and backs off the schedule, because the other pass quarantined a dead drain's claim first.
+- An enqueue on a full disk or an unwritable `tmp/` returns `enqueue-write-failed` instead of throwing.
+
+Held for a later cycle: the routine-state, run-record and registered-roots files are rewritten with no lock, so two writers can lose a field. Three reviewers named the routine-state case, where a run closing at the same moment can undo `bots enable`. Each read and write sits in one synchronous call, so it needs an overlap of about a millisecond; the fix is a small per-file lock.
+
 ### Files Changed
 
 | File | Action | Purpose |
@@ -119,6 +128,7 @@ Cycle 05 reviewed the tests. Every gap was proved first: the code was changed in
 | `.skilled/commands/bots/**`, `.skilled/commands/doctor/bots.md` and its assets, `command-metadata.json`, the command index rows, the generated command bridge, the hub routing catalog entry | Modified | Cycle 03 command fixes, one fix per commit |
 | `.skilled/bin/bots.cjs`, `runtime/lib/secrets.ts`, `first-run-setup.ts`, `channel-setup.ts`, `answer.ts`, their tests, the guides, the terminal-screen catalog entry, the status README and two playbook scenarios | Modified | Cycle 04 CLI UX fixes, one fix per commit |
 | `.skilled/bin/bots.cjs`, `runtime/lib/secrets.ts`, `channel-setup.ts`, nine test files, `USER-GUIDE.md`, `INSTALL-GUIDE.md` | Modified | Cycle 05 test gaps and cycle 04 P2 text fixes, one per commit |
+| `runtime/lib/request-drain.ts`, `runtime/lib/request-queue.ts`, `chain.vitest.ts`, `request-queue.vitest.ts`, the new `orphan-race.vitest.ts` | Modified, created | Cycle 06 failure-path fixes, one per commit |
 | `specs/system-skilled-bots/004-continuous-improvement/` | Created | This packet, `cycles.md` and `review/cycle-01/` |
 <!-- /ANCHOR:what-built -->
 
@@ -161,6 +171,9 @@ Each fix went to one CLI worker as a one-change brief. Then the orchestrator ran
 | Cycle 04 typecheck, playbook, routes and bridges | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0; `derive-command-bridges.cjs --check` exit 0 |
 | Cycle 05 runtime suite on `562d397b376` | PASS, 73 files, 1647 tests (cycle 04 head 1637, 10 new), exit 0 |
 | Cycle 05 typecheck, playbook, routes and bridges | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0; `derive-command-bridges.cjs --check` exit 0 |
+| Cycle 06 runtime suite on `cfb0d5fba2e` | PASS, 74 files, 1651 tests (cycle 05 head 1647, +1 from the merged 020.004 build, +3 new), exit 0 |
+| Cycle 06 typecheck, playbook, routes and bridges | PASS, exit 0; scenarios=58 violations=0; `compiled-route-sync.cjs --check` exit 0; `derive-command-bridges.cjs --check` exit 0 |
+| Cycle 06 failing-first tests | Each of the three new tests failed on the code before its fix: `request-vanished`, an empty chain inbox, a raw EACCES throw |
 | Cycle 05 gap proofs | Each new test was shown red under the mutation the old suite let through, and every mutated file was restored with an empty diff |
 <!-- /ANCHOR:verification -->
 
@@ -171,7 +184,9 @@ Each fix went to one CLI worker as a one-change brief. Then the orchestrator ran
 
 1. **A run request can still share a resume's key through another source.** `bots enqueue <bot> --source webhook --key <item-id>` still lands on the resume's slot. Only someone who copies a needs-you item id as a key hits it; operator question 17 decides the namespace change.
 2. **Some tests still lean on the clock.** The answer lock-wait lower bound, the intake listener deadline and the probabilistic claim count in `race.vitest.ts` can flake on a loaded host; cycle 05 held them for a later tests cycle.
-3. **Seven cycle 04 P2s are still open**, listed in the cycle 05 row of `cycles.md`; the `chat` usage line waits on a doc outside this loop's bounds.
+3. **State files are rewritten with no lock.** Routine state, run records, the registered-roots file and the slot snapshot can lose a field when two writers overlap within about a millisecond; cycle 06 held the lock change.
+4. **A kill inside a chain follow can still stall the chain.** After a step is queued and before the progress write, nothing re-drives the chain; it needs a recovery sweep from the run records.
+5. **Seven cycle 04 P2s are still open**, listed in the cycle 05 row of `cycles.md`; the `chat` usage line waits on a doc outside this loop's bounds.
 <!-- /ANCHOR:limitations -->
 
 ---

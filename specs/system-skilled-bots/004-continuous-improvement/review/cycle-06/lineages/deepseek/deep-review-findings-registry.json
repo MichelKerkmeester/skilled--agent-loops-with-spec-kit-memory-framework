@@ -1,0 +1,504 @@
+{
+  "sessionId": "fanout-deepseek-1796360398699-g6nv7a",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 1,
+    "timestamp": "2026-12-04T05:09:22.039Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "Chain progress is not crash-consistent: a killed drain leaves the remaining steps never queued",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 446,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "Generation stamp is not atomic with the change it announces",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/state-root.ts",
+      "line": 688,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "Routine-state rewrites are last-writer-wins, so an enable can be undone by a finalizing run",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts",
+      "line": 229,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "A retry after a failed inbox rename reports duplicate for an event that never queued",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+      "line": 162,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-004",
+      "severity": "P2",
+      "title": "Two drains can quarantine the same orphan and the loser aborts its pass",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
+      "line": 360,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-005",
+      "severity": "P2",
+      "title": "Whole-record rewrites of one run record by the drain and by bots answer are last-writer-wins",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+      "line": 560,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 1,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": false,
+    "traceability": false,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 5
+  },
+  "openFindingsCount": 6,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [
+      "crash_recovery",
+      "enqueue_drain_answer_idempotency",
+      "state_root_lock_race"
+    ],
+    "ruledOut": [
+      "enqueue_drain_answer_idempotency",
+      "lock_release_on_exception",
+      "schedule_clock_timezone",
+      "torn_read"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {
+      "state_root_lock_race": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "crash_recovery": {
+        "covered": true,
+        "ruledOut": false,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "enqueue_drain_answer_idempotency": {
+        "covered": true,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "schedule_clock_timezone": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "torn_read": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      },
+      "lock_release_on_exception": {
+        "covered": false,
+        "ruledOut": true,
+        "deferred": false,
+        "blocked": false,
+        "iterations": [
+          1
+        ]
+      }
+    }
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [
+    {
+      "iteration": 1,
+      "id": "SL-007",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts"
+      ],
+      "bugClass": "schedule_clock_timezone",
+      "disposition": "ruled_out",
+      "rationale": "No fire-twice or never-fire path in the reviewed accounting.",
+      "evidenceRefs": [
+        "slot-accounting.ts:226",
+        "cron-translator.ts:291"
+      ],
+      "reason": "The snapshot plus first-fire fallback never re-dispatches, and DST gaps are accounted as skipped rather than backfilled."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-008",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts"
+      ],
+      "bugClass": "torn_read",
+      "disposition": "ruled_out",
+      "rationale": "No torn-read defect with a production reach.",
+      "evidenceRefs": [
+        "request-queue.ts:454",
+        "routine-state.ts:130"
+      ],
+      "reason": "Per-request files, not a JSONL log, and every production reader returns a refusal on a parse failure."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-009",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts"
+      ],
+      "bugClass": "lock_release_on_exception",
+      "disposition": "ruled_out",
+      "rationale": "No exception path leaves either lock held.",
+      "evidenceRefs": [
+        "answer.ts:375",
+        "chain.ts:381"
+      ],
+      "reason": "The item lock and the chain lock are both released in a finally block."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-010",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
+      ],
+      "bugClass": "enqueue_drain_answer_idempotency",
+      "disposition": "ruled_out",
+      "rationale": "No double-application path.",
+      "evidenceRefs": [
+        "answer.ts:528",
+        "request-record.ts:237"
+      ],
+      "reason": "A repeat answer finds the stored answer, compares text and scope, and returns the existing resume request id."
+    }
+  ],
+  "cleanSearchProof": [
+    {
+      "iteration": 1,
+      "id": "SL-007",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/cron-translator.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/slot-accounting.ts"
+      ],
+      "bugClass": "schedule_clock_timezone",
+      "disposition": "ruled_out",
+      "rationale": "No fire-twice or never-fire path in the reviewed accounting.",
+      "evidenceRefs": [
+        "slot-accounting.ts:226",
+        "cron-translator.ts:291"
+      ],
+      "proof": "The snapshot plus first-fire fallback never re-dispatches, and DST gaps are accounted as skipped rather than backfilled."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-008",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-queue.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/run-record.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/routine-state.ts"
+      ],
+      "bugClass": "torn_read",
+      "disposition": "ruled_out",
+      "rationale": "No torn-read defect with a production reach.",
+      "evidenceRefs": [
+        "request-queue.ts:454",
+        "routine-state.ts:130"
+      ],
+      "proof": "Per-request files, not a JSONL log, and every production reader returns a refusal on a parse failure."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-009",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/chain.ts"
+      ],
+      "bugClass": "lock_release_on_exception",
+      "disposition": "ruled_out",
+      "rationale": "No exception path leaves either lock held.",
+      "evidenceRefs": [
+        "answer.ts:375",
+        "chain.ts:381"
+      ],
+      "proof": "The item lock and the chain lock are both released in a finally block."
+    },
+    {
+      "iteration": 1,
+      "id": "SL-010",
+      "dimension": "correctness",
+      "targetRefs": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/answer.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/request-record.ts"
+      ],
+      "bugClass": "enqueue_drain_answer_idempotency",
+      "disposition": "ruled_out",
+      "rationale": "No double-application path.",
+      "evidenceRefs": [
+        "answer.ts:528",
+        "request-record.ts:237"
+      ],
+      "proof": "A repeat answer finds the stored answer, compares text and scope, and returns the existing resume request id."
+    }
+  ],
+  "searchCoverage": {
+    "requiredBugClasses": [
+      "state_root_lock_race",
+      "crash_recovery",
+      "enqueue_drain_answer_idempotency",
+      "schedule_clock_timezone"
+    ],
+    "covered": [
+      "state_root_lock_race",
+      "crash_recovery",
+      "enqueue_drain_answer_idempotency"
+    ],
+    "ruledOut": [
+      "schedule_clock_timezone",
+      "torn_read",
+      "lock_release_on_exception"
+    ],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": "graphless_fallback"
+  },
+  "traceability": {
+    "summary": {
+      "required": 0,
+      "executed": 0,
+      "pass": 0,
+      "partial": 0,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 2,
+      "gatingFailures": 0
+    },
+    "results": [
+      {
+        "applicable": false,
+        "evidence": [
+          "specs/system-skilled-bots/004-continuous-improvement/spec.md:25"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "notApplicable",
+        "summary": "The packet spec describes the improvement loop, not the reviewed runtime modules."
+      },
+      {
+        "applicable": false,
+        "evidence": [],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "No checklist.md exists in the packet, so there is no checklist evidence to reconcile."
+      }
+    ],
+    "unfinishedCoreProtocols": []
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

@@ -59,6 +59,8 @@ contextType: "general"
 - [x] T024 Fix the confirmed CLI UX findings and the two items cycle 02 held, one fix per commit (`.skilled/bin/bots.cjs`, `RT/lib`, the guides). Verify: `git log --oneline d69bb25f9fc..HEAD -- .skilled` lists fourteen cycle 04 commits.
 - [x] T027 Run the cycle 05 review fan-out on the tests (`PKT/review/cycle-05/`), plus a SWE-2 max pass (`PKT/review/cycle-05-swe/`). Verify: `ls PKT/review/cycle-05/lineages/*/iterations` lists the iterations each lineage wrote.
 - [x] T028 Prove each test gap by mutation, then add the test and the safe cycle 04 P2 fixes, one per commit (`RT/tests`, `.skilled/bin/bots.cjs`, `RT/lib/secrets.ts`, `RT/lib/channel-setup.ts`, the guides). Verify: each commit body names the surviving mutation or the failing-first test.
+- [x] T031 Run the cycle 06 review fan-out on the runtime under failure (`PKT/review/cycle-06/`), plus a SWE-2 max pass (`PKT/review/cycle-06-swe/`). Verify: `ls PKT/review/cycle-06/lineages/*/iterations` lists one iteration per lineage.
+- [x] T032 Fix the confirmed failure-path findings, one fix per commit with a failing-first test (`RT/lib/request-drain.ts`, `RT/lib/request-queue.ts`, `RT/tests`). Verify: `git log --oneline 9a8df0771c9..HEAD -- .skilled` lists three cycle 06 commits.
 <!-- /ANCHOR:phase-2 -->
 
 ---
@@ -77,6 +79,8 @@ contextType: "general"
 - [x] T026 Write the cycle 04 row (`PKT/cycles.md`). Verify: `rg -n '^\| 04 ' PKT/cycles.md` prints four lines: the cycle row, the crate hand-off row and two route notes.
 - [x] T029 Run the full gates on the cycle 05 head (`RT`). Verify: `LOCK RT npm test` and typecheck exit 0, the playbook validator prints `scenarios=58 violations=0`, and `compiled-route-sync.cjs --check` and `derive-command-bridges.cjs --check` exit 0.
 - [x] T030 Write the cycle 05 row and the operator summary for the night (`PKT/cycles.md`, `PKT/implementation-summary.md`). Verify: `rg -n '^\| 05 ' PKT/cycles.md` prints the cycle row and the crate hand-off row.
+- [x] T033 Run the full gates on the cycle 06 head (`RT`). Verify: `LOCK RT npm test` and typecheck exit 0, the playbook validator prints `scenarios=58 violations=0`, and `compiled-route-sync.cjs --check` and `derive-command-bridges.cjs --check` exit 0.
+- [x] T034 Write the cycle 06 row and add cycle 06 to the night summary (`PKT/cycles.md`, `PKT/implementation-summary.md`). Verify: `rg -n '^\| 06 ' PKT/cycles.md` prints the cycle row and the crate hand-off row.
 <!-- /ANCHOR:phase-3 -->
 
 ---
