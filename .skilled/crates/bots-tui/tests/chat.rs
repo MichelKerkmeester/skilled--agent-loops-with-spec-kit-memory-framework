@@ -2102,6 +2102,22 @@ fn tx_26_a_drag_selects_transcript_text_and_a_key_clears_it() {
             update(&mut cleared, Msg::Key(key));
             assert_eq!(cleared.selection, None, "{key:?} at {cols}x{rows}");
         }
+        // A wheel step, a tab change and a resize each leave the selected cells behind too.
+        for (msg, name) in [
+            (Msg::Wheel { up: true }, "a wheel step"),
+            (Msg::Key(Key::Alt('2')), "a tab change"),
+            (
+                Msg::Resize {
+                    cols: cols + 1,
+                    rows,
+                },
+                "a resize",
+            ),
+        ] {
+            let mut cleared = state.clone();
+            update(&mut cleared, msg);
+            assert_eq!(cleared.selection, None, "{name} at {cols}x{rows}");
+        }
         // A drag that starts on the tab bar or the footer selects nothing.
         for start in [0, rows - 1] {
             let mut off = state.clone();
@@ -2132,6 +2148,18 @@ fn tx_26_a_drag_selects_transcript_text_and_a_key_clears_it() {
             },
         );
         assert_eq!(native.selection, None);
+        // Nor does a double-click or a triple-click.
+        for count in [2, 3] {
+            update(
+                &mut native,
+                Msg::MultiClick {
+                    column: x + 2,
+                    row: y,
+                    count,
+                },
+            );
+            assert_eq!(native.selection, None, "a {count}-click without capture");
+        }
     }
 }
 
