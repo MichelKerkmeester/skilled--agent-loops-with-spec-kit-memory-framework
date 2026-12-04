@@ -153,6 +153,7 @@ _memory:
 | Q117 | The `bots-tui` crate's `Cargo.toml` licence field reads `"MIT AND Apache-2.0"`, because the crate now holds Apache-2.0 files ported from Codex (TX-01, then TX-10). The freeze on `Cargo.toml` in the 020 units covers dependencies, not this metadata field. | A Fable narrow check of the TX-01 port found the field still read `"MIT"`. Asked, the operator chose "Set \"MIT AND Apache-2.0\" (Recommended)" on 2026-12-04 at about 08:10. | Leave `"MIT"` and record a known gap | `020-terminal-ux-build/002-status-signals` REQ-011 and its fix round; `.skilled/crates/bots-tui/Cargo.toml` |
 | Q118 | Four 020 crate questions are ruled. The list row click under `--mouse` is built in 020.004 once each screen exports where it draws its rows, which clears its AC-006 and AC-011 (#27). The Chat tab `d` from the approved key map is built in 020.004 with its own requirement and a red-first test (#26). `d` keeps opening a list row's detail below 100 columns, as drawn, and the key map line is corrected to 100 (#28, 020.004 ADR-002 confirmed). The 020.002 status line leads with a failure whenever a failed run finished in the same window, reversing 020.002 ADR-008 (#21). | Asked through AskUserQuestion, the operator chose "Build it in 020.004 (Recommended)", "Build in 020.004 (Recommended)", "Keep 100 (Recommended)" and "Lead with the failure (Recommended)" on 2026-12-04 at about 09:45. | Move the row click or the Chat `d` to a later child, or drop either; move the threshold to 120; keep read order | `020-terminal-ux-build/004-navigation-and-help` and `002-status-signals` follow-up rounds; `001-key-map-delta/design/key-map.md` |
 | Q119 | Two 020.005 theme choices taken by the build stand. Above 16 colours quiet text uses the greys 241 (`#636363`) on light and 248 (`#a8a8a8`) on dark, while at 16 colours PD-5's Black and Gray hold, so quiet text stays visibly quieter (#29, 020.005 ADR-003 confirmed). `Esc` in the theme list restores the theme that was active when the list opened, not the launch theme (#30, 020.005 ADR-005 confirmed). | Asked through AskUserQuestion, the operator chose "Keep the greys (Recommended)" and "Restore the opening theme (Recommended)" on 2026-12-04 at about 10:30. | PD-5 colours at every depth; restore the launch theme | `020-terminal-ux-build/005-rendering-and-theme` ADR-003 and ADR-005 |
+| Q120 | 020.007 TX-15 gets its lift source the way TX-01 and TX-10 did: one read-only fetch of the public, Apache-2.0 Codex file `codex-rs/tui/src/external_editor.rs` at the pinned commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, kept in the state folder's `codex-lift-7fbe0a8/` with sha256 `63d4c7a0e989ba14a9b8b4ad95185214cf8bce5feca0f12b10522b944b34cad7`. The port keeps its notice (D5) and replaces the source's `tokio`, `tempfile`, `thiserror`, `color_eyre` and `codex_protocol` uses with std, as PD-14 allows no new dependency. | Asked through AskUserQuestion, the operator chose "Allow one read-only fetch (Recommended)" on 2026-12-04 at about 10:40. The fetch ran once and printed 316 lines. | Write TX-15 fresh and amend D8; hold TX-15 | `020-terminal-ux-build/007-composer-extras` D8 and REQ-005 |
 <!-- /ANCHOR:operator-decisions -->
 
 ---
@@ -2280,5 +2281,10 @@ Questions and answers:
 ```text
 #29 quiet-text greys above 16 colours -> Keep the greys (Recommended)
 #30 Esc in the theme list -> Restore the opening theme (Recommended)
+```
+### Q120
+Question and answer:
+```text
+020.007 TX-15 lift source (Codex external_editor.rs at 7fbe0a8) -> Allow one read-only fetch (Recommended)
 ```
 <!-- /ANCHOR:operator-answers-verbatim -->
