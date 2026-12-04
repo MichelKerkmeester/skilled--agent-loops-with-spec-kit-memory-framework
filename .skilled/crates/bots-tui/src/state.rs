@@ -3867,9 +3867,6 @@ pub fn on_conversations_listed(
     Vec::new()
 }
 
-/// Inserts a pasted text into the chat draft at the caret while typing, keeping its line feeds. A
-/// carriage return and line feed pair or a lone carriage return each reads as one line feed. A
-/// paste never sends.
 /// The most lines a paste may hold and still land in the draft as its text rather than a chip.
 const PASTE_CHIP_LINES: usize = 10;
 
@@ -3953,6 +3950,10 @@ fn keep_chips_whole(view: &mut ChatView, before: &str, action: Action) {
         .retain(|(chip, _)| held.iter().any(|text| text.contains(chip.as_str())));
 }
 
+/// Inserts a pasted text into the chat draft at the caret while typing, keeping its line feeds. A
+/// carriage return and line feed pair or a lone carriage return each reads as one line feed. A
+/// paste of more than ten lines lands as one chip naming its line count, which the send replaces
+/// with the whole paste. A paste never sends.
 fn chat_on_paste(state: &mut State, text: &str) {
     if state.active_tab != Tab::Chat || state.overlay.is_some() || state.palette.is_some() {
         return;
