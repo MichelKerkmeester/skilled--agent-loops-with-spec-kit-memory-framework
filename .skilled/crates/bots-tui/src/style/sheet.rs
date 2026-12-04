@@ -134,6 +134,63 @@ pub const SHEET: Sheet = Sheet {
         chat_detail_label: 13,
         palette_name: 9,
     },
+
+    // Surfaces: one fill and five inks per plane. The fills are fixed greys, so a terminal that
+    // reports its background can replace them with fills derived from the page it draws on.
+    surfaces: Surfaces {
+        dark: PairSet {
+            chrome: pair(
+                tiers(DEFAULT, idx(236), hex("#303030")),
+                tiers(DEFAULT, idx(254), hex("#e4e4e4")),
+                tiers(DEFAULT, idx(248), hex("#a8a8a8")),
+                tiers(DEFAULT, idx(166), hex("#ea580c")),
+                tiers(DEFAULT, idx(136), hex("#be8104")),
+                tiers(DEFAULT, idx(203), hex("#ff5f5f")),
+            ),
+            raised: pair(
+                tiers(DEFAULT, idx(235), hex("#262626")),
+                tiers(DEFAULT, idx(252), hex("#d0d0d0")),
+                tiers(DEFAULT, idx(244), hex("#808080")),
+                tiers(DEFAULT, idx(166), hex("#ea580c")),
+                tiers(DEFAULT, idx(136), hex("#be8104")),
+                tiers(DEFAULT, idx(203), hex("#ff5f5f")),
+            ),
+            selection: pair(
+                tiers(DEFAULT, idx(237), hex("#3a3a3a")),
+                tiers(DEFAULT, idx(255), hex("#eeeeee")),
+                tiers(DEFAULT, idx(248), hex("#a8a8a8")),
+                tiers(DEFAULT, idx(208), hex("#ff8700")),
+                tiers(DEFAULT, idx(178), hex("#d7af00")),
+                tiers(DEFAULT, idx(203), hex("#ff5f5f")),
+            ),
+        },
+        light: PairSet {
+            chrome: pair(
+                tiers(DEFAULT, idx(253), hex("#dadada")),
+                tiers(DEFAULT, idx(234), hex("#1c1c1c")),
+                tiers(DEFAULT, idx(240), hex("#585858")),
+                tiers(DEFAULT, idx(130), hex("#af5f00")),
+                tiers(DEFAULT, idx(94), hex("#875f00")),
+                tiers(DEFAULT, idx(124), hex("#af0000")),
+            ),
+            raised: pair(
+                tiers(DEFAULT, idx(254), hex("#e4e4e4")),
+                tiers(DEFAULT, idx(234), hex("#1c1c1c")),
+                tiers(DEFAULT, idx(240), hex("#585858")),
+                tiers(DEFAULT, idx(130), hex("#af5f00")),
+                tiers(DEFAULT, idx(94), hex("#875f00")),
+                tiers(DEFAULT, idx(124), hex("#af0000")),
+            ),
+            selection: pair(
+                tiers(DEFAULT, idx(252), hex("#d0d0d0")),
+                tiers(DEFAULT, idx(232), hex("#080808")),
+                tiers(DEFAULT, idx(238), hex("#444444")),
+                tiers(DEFAULT, idx(94), hex("#875f00")),
+                tiers(DEFAULT, idx(58), hex("#5f5f00")),
+                tiers(DEFAULT, idx(88), hex("#870000")),
+            ),
+        },
+    },
 };
 
 // Dark: the sheet with its quiet inks lifted, so secondary text reads on a dark background.
