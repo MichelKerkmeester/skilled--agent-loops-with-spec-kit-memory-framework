@@ -1454,6 +1454,26 @@ fn tx_27_a_chip_put_back_twice_sends_the_paste_twice() {
     );
 }
 
+/// A chip pasted later but standing earlier in the draft still sends its paste, so the chips fill
+/// in the order they stand and not the order they were pasted.
+#[test]
+fn tx_27_a_chip_pasted_before_an_older_chip_sends_in_draft_order() {
+    let twelve = (1..=12)
+        .map(|n| format!("note {n}"))
+        .collect::<Vec<String>>()
+        .join("\n");
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Home));
+    assert_eq!(state.chat_view.caret, 0);
+    update(&mut state, Msg::Paste(twelve.clone()));
+    assert_eq!(state.chat_view.draft, "[pasted 12 lines][pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        format!("{twelve}{}", thirty_lines())
+    );
+}
+
 /// A draft set aside with Ctrl+S is an unsent draft too, so with an empty composer the exit hint
 /// still names the draft it would drop.
 #[test]
