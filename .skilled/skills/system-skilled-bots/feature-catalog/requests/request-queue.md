@@ -6,7 +6,7 @@ trigger_phrases:
   - "bots enqueue"
   - "enqueue a bot run"
   - "bot request dedupe"
-version: 1.0.1.0
+version: 1.0.2.0
 ---
 
 # Request queue (bots enqueue)
@@ -15,7 +15,7 @@ version: 1.0.1.0
 
 Queues run requests as files under the user-level state root, where each state change is one rename and a re-sent event is stored once.
 
-Every producer (a typed enqueue, an answered needs-you item, a commit and one provider's event intake) writes the same request record, so the drain reads one shape and dedupe works the same way for all of them. `bots enqueue <id> --source <name> (--event-id <id> | --key <key>)` is the operator's entry point.
+Every producer (a typed enqueue, an answered needs-you item, a commit, a chat message, a workflow step the drain queues and one provider's event intake) writes the same request record, so the drain reads one shape and dedupe works the same way for all of them. `bots enqueue <id> --source <name> (--event-id <id> | --key <key>)` is the operator's entry point. It refuses with exit 2 the three sources that belong to their own producers, `chain`, `answer` and `git-commit`, and a second positional word.
 
 ---
 
