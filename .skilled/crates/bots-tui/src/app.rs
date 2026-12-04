@@ -235,7 +235,9 @@ impl<'t, B: Backend> App<'t, B> {
                 if self.burst.append_control_char_if_active('\n', now) {
                     return None;
                 }
-                if self.burst.newline_should_insert_instead_of_submit(now) {
+                // A character the detector never holds is already in the draft, so a return
+                // right behind it is a line of the same paste too.
+                if self.burst.direct_insert_newline_should_insert(now) {
                     return self.handle(Msg::Paste("\n".to_string()));
                 }
                 self.handle(msg)
@@ -1119,6 +1121,22 @@ mod tests {
     #[test]
     fn tx_10_a_held_key_before_two_non_ascii_characters_is_kept() {
         assert_eq!(burst_draft("tx-10-aeeb", "aééb"), "aééb");
+    }
+
+    /// A pasted first line of two characters the detector never holds is still a line of the
+    /// paste, so its return adds a line feed and sends nothing.
+    #[test]
+    fn tx_10_a_short_non_ascii_first_line_is_not_sent() {
+        let mut terminal = test_terminal();
+        let mut app = typing_app(&mut terminal, "tx-10-cjk");
+        let t0 = Instant::now();
+        feed_burst(&mut app, "你好\n世界世界", t0);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(200)), None);
+        assert!(
+            app.state.chat_view.sending.is_none(),
+            "the first line was sent"
+        );
+        assert_eq!(app.state.chat_view.draft, "你好\n世界世界");
     }
 
     /// Keys that reach the loop together on a screen that takes no text are keys, not a paste:
