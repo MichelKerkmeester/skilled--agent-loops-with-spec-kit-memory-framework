@@ -378,7 +378,7 @@ fn footer_names_alt_1_4_brackets_help_ctrl_d() {
 fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
     let mut state = State {
         active_tab: Tab::Chat,
-        ..shell(80, 60)
+        ..shell(80, 70)
     };
     state.chat_view.bot = Some(BotId("hello".to_string()));
 
@@ -392,7 +392,7 @@ fn ui_02_question_mark_on_chat_opens_help_and_a_second_closes_it() {
         "the question mark opened the command menu"
     );
     // One key per row makes the list taller than 24 rows hold, so the frame is tall enough for it.
-    let drawn = draw(&state, 80, 60).join("\n");
+    let drawn = draw(&state, 80, 70).join("\n");
     // The panel carries no title, so the sections only the Chat tab lists are what says whose
     // keys it draws.
     for text in ["Enter type", "b bot", "Typing a message", "Choosing a bot"] {
@@ -4224,6 +4224,47 @@ fn tx_26_the_screen_starts_on_chat_with_the_composer_focused() {
             "the composer lost its focus"
         );
     }
+}
+
+/// Keys typed before the first status read are kept and land as the draft once the read focuses
+/// the composer, so the first characters typed as the screen appears are not lost.
+#[test]
+fn tx_26_keys_typed_before_the_first_read_land_in_the_draft() {
+    let mut state = bots_tui::state::start_state(Some("/r/mine".to_string()));
+    state.size = Size { cols: 80, rows: 24 };
+    for c in ['2', 'h', 'i', '?'] {
+        press(&mut state, Key::Char(c));
+    }
+    assert!(state.help.is_none(), "? after text is a letter");
+    press(&mut state, Key::Backspace);
+    assert_eq!(
+        state.active_tab,
+        Tab::Chat,
+        "2 switched tabs before the read"
+    );
+    let payload = StatusPayload {
+        rows: vec![StatusRow {
+            kind: "bot".to_string(),
+            bot_id: "solo".to_string(),
+            ..StatusRow::default()
+        }],
+        ..StatusPayload::default()
+    };
+    state.status.generation = 1;
+    update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Status,
+            generation: 1,
+            outcome: Ok(Read {
+                payload: Payload::Status(payload),
+                warning: None,
+            }),
+        },
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    assert_eq!(state.chat_view.draft, "2hi");
+    assert_eq!(state.chat_view.caret, 3);
 }
 
 /// A Chat state on `hello`, its transcript read landed with no turn, the composer focused.

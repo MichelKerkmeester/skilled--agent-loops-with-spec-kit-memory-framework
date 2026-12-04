@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 006-history-and-search |
-| **Status** | Draft |
-| **Completed** | Not yet |
+| **Status** | In Progress |
+| **Completed** | Not yet: five of six rows built, TX-25 held |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Nothing yet. The plan is written.
+Built on 2026-12-04 by the 020.006 build agent (ADR-001): row 0, which fixes the seven findings of the Opus medium review of 020.004's reopened rounds (`75622582fae` to `9d5ee7b4b0b`, records `464e5965a55`), then TX-12 (`f5092e3568e`), TX-18 with the carried F-1 (`801522ac772`), TX-05 (`56616d258c8`), TX-16 (`f5755d4eb41`) and TX-22 (`a28d9836fbf`), each red first, and the coordinator's extra row that narrows `chat_send_leaves_no_stderr_file` to its own file (`da40db094c0`). TX-25, the `print` menu command, is held at the context limit (ADR-004), so the unit stays In Progress. The keys of each open line are owned by that line (ADR-002), and search matches take the `row_selected` role (ADR-003). The plan text below is kept as written.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$CR` for `.skilled/crates/bots-tui`, `$SK` for `.skilled/skills/system-skilled-bots`, `$TS` for `$SK/skilled-bot-status/references/terminal-screen.md`, `$UG` for `$SK/USER-GUIDE.md`, `$F` for `$N/006-history-and-search` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 

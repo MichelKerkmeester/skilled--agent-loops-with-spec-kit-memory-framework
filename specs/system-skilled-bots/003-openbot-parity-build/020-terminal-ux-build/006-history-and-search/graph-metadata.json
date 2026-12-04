@@ -39,13 +39,14 @@
       "research"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md",
       ".skilled/crates/bots-tui/src/keys.rs",
       ".skilled/crates/bots-tui/src/state.rs",
@@ -57,9 +58,9 @@
       ".skilled/crates/bots-tui/README.md",
       ".skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md",
       ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      "evidence/review.md",
       ".skilled/crates/bots-tui/design/mockups.md",
-      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
-      ".github/workflows/bots-runtime.yml"
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -90,6 +91,12 @@
         "name": "goal.md",
         "kind": "doc",
         "path": "goal.md",
+        "source": "derived"
+      },
+      {
+        "name": "decision-record.md",
+        "kind": "doc",
+        "path": "decision-record.md",
         "source": "derived"
       },
       {
@@ -159,6 +166,12 @@
         "source": "derived"
       },
       {
+        "name": "review.md",
+        "kind": "doc",
+        "path": "evidence/review.md",
+        "source": "derived"
+      },
+      {
         "name": "mockups.md",
         "kind": "doc",
         "path": ".skilled/crates/bots-tui/design/mockups.md",
@@ -171,13 +184,13 @@
         "source": "derived"
       },
       {
-        "name": "bots-runtime.yml",
-        "kind": "config",
-        "path": ".github/workflows/bots-runtime.yml",
+        "name": "Feature Specification",
+        "kind": "proper_noun",
+        "path": "spec.md",
         "source": "derived"
       },
       {
-        "name": "Feature Specification",
+        "name": "In Progress",
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
@@ -193,23 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Handoff Criteria",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
-        "name": "Phase Context This",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:37Z",
-    "last_save_at": "2026-12-03T12:14:05.799Z",
+    "last_save_at": "2026-12-04T15:30:49.362Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -218,15 +219,17 @@
       "tasks.md",
       "acceptance-criteria.md",
       "goal.md",
+      "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:c92f65d0d19e53fede6e3db4ca5fb8c10206577c806000dc8c0e0bcfd6b1f5f1",
+    "source_fingerprint": "sha256:271e904dd95b96727e7febbc74f71a4c5f23b0a03d34cd62a31786297bc625a7",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "aad41ed32d320a70a5ea099d9a54a8b1827882f49136020feee2de1a8411c7b8",
+      "spec.md": "0e0ccaacc2551b51c8563b445e9a01ecf4616d845e6768d2c6e03df8961ca0d6",
       "plan.md": "7e347f44d866c234f33b85ccffb0b1afaac1a2bbc29692e1743ec44370754699",
       "tasks.md": "1775af0c38d20e264e191e10e2f43b87b0c393515c292814e3f7781d23dac521",
-      "implementation-summary.md": "85f04a8808f1c0e9bc9ed19e712d8822fe3a6aa38bcc460f0397b4d18fe9b70c"
+      "decision-record.md": "662b3e6b0c2f840c3c6489713abae1aa2a72e782e318ef8168c22286d3f0c708",
+      "implementation-summary.md": "d4e3dcea1e9db656cb9c1a14b08fbaabf477853b22799682555a361a9f69370b"
     },
     "last_active_at": null
   }

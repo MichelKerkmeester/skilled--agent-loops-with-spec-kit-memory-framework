@@ -26,9 +26,10 @@ use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_held, chat_held_step, chat_held_step_words, chat_notice,
-    chat_transcript_rows, chat_window, chat_window_rows, draft_caret, draft_index_at,
-    notice_key_label, picker_rows, refusal_of, refusal_words, BotId, ChatLine, ChatMode, NoticeKey,
-    PaneState, PickerRow, State,
+    chat_search_line, chat_transcript_rows, chat_window, chat_window_rows, draft_caret,
+    draft_index_at, notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines,
+    viewer_max, viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState,
+    PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -60,7 +61,15 @@ fn chat_line(
     width: usize,
 ) -> Line<'static> {
     match line {
-        ChatLine::Earlier(n) => scroll_marker::earlier_line(*n, width, look),
+        ChatLine::Earlier(n) => {
+            // The newest operator line among the turns cut above the window.
+            let above = state.chat.rows.messages[..(*n).min(state.chat.rows.messages.len())]
+                .iter()
+                .rev()
+                .find(|message| matches!(message.role, crate::model::Role::Human))
+                .map(|message| message.text.as_str());
+            scroll_marker::earlier_line_naming(*n, above, width, look)
+        }
         ChatLine::Newer(n) => scroll_marker::newer_line(*n, width, look),
         ChatLine::Text(text) => turn::text_line(state, look, text, width),
         ChatLine::Meta(index) => turn::meta_line(state, look, *index, width),
@@ -391,6 +400,69 @@ pub fn composer_index_at(
 }
 
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
+/// What each drawn transcript row holds, by screen row, so a copy and a link read the message's
+/// own text: a text row names the column its text starts on and how it joins the row above, and a
+/// facts line or a marker, which a copy leaves out, holds `None`. Empty off a conversation.
+pub fn transcript_rows(
+    state: &State,
+    look: &Look,
+    area: Rect,
+) -> Vec<(u16, Option<(u16, crate::text::markdown::Join)>)> {
+    if state.chat_view.mode == ChatMode::Picking || state.chat_view.bot.is_none() {
+        return Vec::new();
+    }
+    if welcome_form(state).is_some() {
+        return Vec::new();
+    }
+    let (body, _) = chat_pane(state, look, area);
+    let kind = if state.sidebar() {
+        PaneKind::SidebarPage
+    } else {
+        PaneKind::Chat
+    };
+    let list = list_rect(area, kind, !body.title.spans.is_empty());
+    let width = geometry(area, kind).width;
+    let rows = chat_window_rows(state);
+    let window = chat_window(state, width, rows);
+    let head = if chat_captioned(state) { 2 } else { 0 };
+    let pad = if from_the_top(state) {
+        0
+    } else {
+        rows.saturating_sub(window.len())
+    };
+    let from = list.x.saturating_add(2);
+    window
+        .iter()
+        .enumerate()
+        .filter_map(|(at, line)| {
+            let kind = match line {
+                ChatLine::Text(text) => Some((from, text.join)),
+                ChatLine::Meta(_) | ChatLine::Earlier(_) | ChatLine::Newer(_) => None,
+                _ => return None,
+            };
+            let y = list.y.checked_add(u16::try_from(head + pad + at).ok()?)?;
+            (y < list.bottom()).then_some((y, kind))
+        })
+        .collect()
+}
+
+/// The full-screen viewer's lines: the whole transcript from its first drawn line, as many as its
+/// rows hold, each styled as the pane styles it.
+pub fn viewer_body(state: &State, look: &Look) -> Vec<Line<'static>> {
+    let Some(bot) = state.chat_view.bot.as_ref() else {
+        return Vec::new();
+    };
+    let width = viewer_width(state);
+    let lines = viewer_lines(state);
+    let top = state.viewer.unwrap_or(0).min(viewer_max(state));
+    lines
+        .iter()
+        .skip(top)
+        .take(viewer_rows(state))
+        .map(|line| chat_line(state, look, line, bot, width))
+        .collect()
+}
+
 pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Composer>) {
     // The chat holds one column at every width, so beside the bots sidebar it starts at the pane's
     // own first column, where the blank column and the divider in front of the pane are the margin
@@ -480,6 +552,12 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             }
             if let Some(step) = chat_held_step(state) {
                 lines.push(note_line(look, &format!("  {step}"), g.width));
+            }
+            if let Some(search) = chat_search_line(state) {
+                lines.push(Line::styled(
+                    clip(&format!("  {search}"), g.width, ellipsis),
+                    look.role(|roles| roles.hint),
+                ));
             }
         }
     } else {

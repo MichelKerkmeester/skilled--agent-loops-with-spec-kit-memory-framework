@@ -892,7 +892,7 @@ fn tx_26_a_release_copies_through_the_local_tool_and_the_toast_names_it() {
     assert!(row.contains("Copy failed"), "{row}");
 }
 
-/// Over SSH the copy goes out as OSC 52 through the sink, and the toast names OSC 52.
+/// Over SSH the copy goes out as OSC 52 through the sink, and the toast says it was sent.
 #[test]
 fn tx_26_over_ssh_the_copy_goes_out_as_osc52() {
     let fx = common::fixture::fixture("tx-26-copy-osc52", "ok");
@@ -916,7 +916,7 @@ fn tx_26_over_ssh_the_copy_goes_out_as_osc52() {
     assert_eq!(
         app.state.toast.clone().map(|toast| toast.text),
         Some(format!(
-            "Copied {} with OSC 52",
+            "Copied {}, sent with OSC 52",
             bots_tui::text::count(text.chars().count(), "character", "characters")
         ))
     );

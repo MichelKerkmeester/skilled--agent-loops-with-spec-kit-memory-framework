@@ -10290,7 +10290,7 @@ cursor 3,6
 === sizes: the chat composer 40x12 color
  1  2  3  4 Chat                 4 bots
 ─────────━━━━━━━━───────────────────────
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @dige…
 
  • Two threads wait on you: the
    release notes and the cache key.
@@ -10309,6 +10309,7 @@ style 0:33-38 fg=Reset bg=Reset mod=DIM
 style 1:0-8 fg=Reset bg=Reset mod=DIM
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-39 fg=Reset bg=Reset mod=DIM
+style 2:33-38 fg=Reset bg=Reset mod=DIM
 style 6:1-17 fg=Reset bg=Reset mod=DIM
 style 8:1-1 fg=Reset bg=Reset mod=BOLD
 style 9:11-11 fg=Yellow bg=Reset mod=BOLD
@@ -10321,7 +10322,7 @@ cursor 3,8
 ───────────────────────────────────────────────━━━━━━━━─────
  hello · 4 messages
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the ope…
 
  • Two threads wait on you: the release notes and the
    cache key.
@@ -10347,6 +10348,7 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-59 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 4:33-58 fg=Reset bg=Reset mod=DIM
 style 8:1-17 fg=Reset bg=Reset mod=DIM
 style 10:1-58 fg=Reset bg=Reset mod=DIM
 style 11:1-1 fg=Reset bg=Reset mod=BOLD
@@ -10564,7 +10566,7 @@ cursor 3,4
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
 
-   ↑ 3 earlier messages · PgUp
+   ↑ 3 earlier messages · PgUp · @digest summarize the open review threads
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -10587,6 +10589,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
+style 3:33-73 fg=Reset bg=Reset mod=DIM
 style 6:1-17 fg=Reset bg=Reset mod=DIM
 style 8:1-1 fg=Reset bg=Reset mod=BOLD
 style 9:51-51 fg=Yellow bg=Reset mod=BOLD
@@ -10598,7 +10601,7 @@ cursor 3,8
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -----------------------------------------------========-------------------------
 
-   ^ 3 earlier messages - PgUp
+   ^ 3 earlier messages - PgUp - @digest summarize the open review threads
 
  + Two threads wait on you: the release notes and the cache key.
    digest - 9m ago
@@ -10621,6 +10624,7 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
+style 3:33-73 fg=Reset bg=Reset mod=DIM
 style 6:1-17 fg=Reset bg=Reset mod=DIM
 style 8:1-1 fg=Reset bg=Reset mod=BOLD
 style 9:51-51 fg=Yellow bg=Reset mod=BOLD

@@ -2102,6 +2102,22 @@ fn tx_26_a_drag_selects_transcript_text_and_a_key_clears_it() {
             update(&mut cleared, Msg::Key(key));
             assert_eq!(cleared.selection, None, "{key:?} at {cols}x{rows}");
         }
+        // A wheel step, a tab change and a resize each leave the selected cells behind too.
+        for (msg, name) in [
+            (Msg::Wheel { up: true }, "a wheel step"),
+            (Msg::Key(Key::Alt('2')), "a tab change"),
+            (
+                Msg::Resize {
+                    cols: cols + 1,
+                    rows,
+                },
+                "a resize",
+            ),
+        ] {
+            let mut cleared = state.clone();
+            update(&mut cleared, msg);
+            assert_eq!(cleared.selection, None, "{name} at {cols}x{rows}");
+        }
         // A drag that starts on the tab bar or the footer selects nothing.
         for start in [0, rows - 1] {
             let mut off = state.clone();
@@ -2132,6 +2148,18 @@ fn tx_26_a_drag_selects_transcript_text_and_a_key_clears_it() {
             },
         );
         assert_eq!(native.selection, None);
+        // Nor does a double-click or a triple-click.
+        for count in [2, 3] {
+            update(
+                &mut native,
+                Msg::MultiClick {
+                    column: x + 2,
+                    row: y,
+                    count,
+                },
+            );
+            assert_eq!(native.selection, None, "a {count}-click without capture");
+        }
     }
 }
 
@@ -2401,4 +2429,437 @@ fn tx_26_a_modified_click_opens_a_web_link_and_a_plain_click_selects_nothing() {
         state.selection, None,
         "a plain click on a link selects nothing"
     );
+}
+
+/// A link longer than the transcript row wraps, and a Cmd-click or Ctrl-click on either half opens
+/// the whole link, read from the reply's text rather than from the one drawn row.
+#[test]
+fn tx_26_a_modified_click_on_either_half_of_a_wrapped_link_opens_it_whole() {
+    use bots_tui::state::Effect;
+    let url = "https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/wraps/the/row/index.html";
+    let mut transcript = fresh_transcript();
+    transcript
+        .messages
+        .push(message(Role::Bot, &format!("See {url} now."), "bot"));
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state.mouse = true;
+    let (x, y) = cell_of(&state, "https://example.com/a/");
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    let first = drawn[usize::from(y)].trim_end();
+    assert!(
+        !first.contains("index.html"),
+        "the link wraps:\n{}",
+        drawn.join("\n")
+    );
+    let last = UnicodeWidthStr::width(first) as u16 - 1;
+    let next = drawn[usize::from(y) + 1].as_str();
+    let start = (next.len() - next.trim_start().len()) as u16;
+    for (column, row, half) in [
+        (x + 3, y, "head"),
+        (last, y, "head's end"),
+        (start, y + 1, "tail"),
+    ] {
+        assert_eq!(
+            update(&mut state, Msg::OpenAt { column, row }),
+            vec![Effect::OpenUrl {
+                url: url.to_string()
+            }],
+            "a click on the {half} at {column},{row}:\n{}",
+            drawn.join("\n")
+        );
+    }
+}
+
+/// A drag over wrapped turns copies the messages' own text: a wrapped line joins back into one
+/// line with no break and no indent, a wrapped link pastes whole, and the turns' facts lines stay
+/// out of the copy.
+#[test]
+fn tx_26_a_drag_over_wrapped_turns_copies_the_message_text() {
+    use bots_tui::state::Effect;
+    let url = "https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/wraps/the/row/index.html";
+    let mut transcript = fresh_transcript();
+    transcript
+        .messages
+        .push(message(Role::Bot, &format!("See {url} now."), "bot"));
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state.mouse = true;
+    let (x, y) = cell_of(&state, "Three merges");
+    let (ex, ey) = cell_of(&state, "index.html now.");
+    update(&mut state, Msg::Click { column: x, row: y });
+    update(
+        &mut state,
+        Msg::Drag {
+            column: ex + 14,
+            row: ey,
+        },
+    );
+    assert_eq!(
+        update(&mut state, Msg::Release),
+        vec![Effect::Copy {
+            text: format!(
+                "Three merges: the lint fix, the changelog and the CI cache bump.\n\nSee {url} now."
+            )
+        }]
+    );
+}
+
+/// A read that changes the text under a held drag clears the selection, so the release copies
+/// nothing the operator did not select; a read that leaves that text where it was keeps it.
+#[test]
+fn tx_26_a_read_that_moves_the_text_under_a_selection_clears_it() {
+    let mut state = chat_in("rows", 80, 24);
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Esc));
+    let (x, y) = cell_of(&state, "Three merges");
+    update(&mut state, Msg::Click { column: x, row: y });
+    update(
+        &mut state,
+        Msg::Drag {
+            column: x + 11,
+            row: y,
+        },
+    );
+    let mut same = state.clone();
+    land(&mut same, Surface::Chat, Payload::Chat(fresh_transcript()));
+    assert!(
+        same.selection.is_some(),
+        "the same text keeps the selection"
+    );
+    let mut longer = fresh_transcript();
+    for n in 0..6 {
+        longer
+            .messages
+            .push(message(Role::Bot, &format!("Another reply {n}"), "bot"));
+    }
+    land(&mut state, Surface::Chat, Payload::Chat(longer));
+    assert_eq!(state.selection, None);
+    assert!(update(&mut state, Msg::Release).is_empty());
+}
+
+/// A transcript of `n` turns, each one line, numbered so a frame names which ones it draws.
+fn numbered_transcript(n: usize) -> Transcript {
+    let mut transcript = fresh_transcript();
+    transcript.messages = (1..=n)
+        .map(|at| {
+            let mut one = message(Role::Bot, &format!("reply number {at}"), "bot");
+            one.id = format!("m-{at}");
+            one
+        })
+        .collect();
+    transcript
+}
+
+/// A Chat state on `hello` at rest, the composer not focused, with this transcript landed.
+fn chat_at_rest(cols: u16, rows: u16, transcript: Transcript) -> State {
+    let mut state = chat_state_at(cols, rows, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state
+}
+
+/// `Home` at rest jumps to the first message and `End` back to the newest, drawn on the last
+/// transcript row with no newer marker, and the follow holds again. While typing both keys stay
+/// with the caret.
+#[test]
+fn tx_12_home_and_end_jump_to_either_end_of_the_transcript() {
+    for (cols, rows) in [(80u16, 24u16), (120, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        update(&mut state, Msg::Key(Key::Home));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom,
+            bots_tui::state::chat_max_scroll(&state),
+            "{cols}x{rows}: Home reaches the top"
+        );
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        let text = drawn.join("\n");
+        assert!(
+            text.contains("reply number 1\n") || text.contains("reply number 1 "),
+            "{text}"
+        );
+        assert!(!text.contains("reply number 40"), "{text}");
+        update(&mut state, Msg::Key(Key::End));
+        assert_eq!(state.chat_view.scroll_from_bottom, 0);
+        let (drawn, _) = frame_and_cursor(&state, cols, rows);
+        let text = drawn.join("\n");
+        assert!(text.contains("reply number 40"), "{text}");
+        assert!(!text.contains("Jump to bottom"), "{text}");
+        // While typing, Home moves the caret and leaves the scroll alone.
+        let mut typing = state.clone();
+        update(&mut typing, Msg::Key(Key::Enter));
+        for c in "hi".chars() {
+            update(&mut typing, Msg::Key(Key::Char(c)));
+        }
+        update(&mut typing, Msg::Key(Key::Home));
+        assert_eq!(typing.chat_view.caret, 0);
+        assert_eq!(typing.chat_view.scroll_from_bottom, 0);
+    }
+}
+
+/// `Ctrl+O` opens the whole transcript full screen, from rest or from the focused input; the
+/// arrows, the page keys, `Home` and `End` scroll it; `Esc` or `Ctrl+O` closes it and the Chat
+/// window is where it was.
+#[test]
+fn tx_18_the_viewer_reads_the_whole_transcript_and_restores_the_scroll() {
+    for (cols, rows) in [(80u16, 24u16), (120, 40)] {
+        let mut state = chat_at_rest(cols, rows, numbered_transcript(40));
+        for _ in 0..3 {
+            update(&mut state, Msg::Key(Key::Up));
+        }
+        let scroll = state.chat_view.scroll_from_bottom;
+        assert!(scroll > 0);
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        let text = frame_and_cursor(&state, cols, rows).0.join("\n");
+        assert!(
+            text.contains("reply number 40"),
+            "the viewer opens on the newest:\n{text}"
+        );
+        assert!(text.contains("Esc/Ctrl+O close"), "{text}");
+        update(&mut state, Msg::Key(Key::Home));
+        let drawn = frame_and_cursor(&state, cols, rows).0;
+        assert!(
+            drawn[2].contains("reply number 1"),
+            "Home:\n{}",
+            drawn.join("\n")
+        );
+        update(&mut state, Msg::Key(Key::PageDown));
+        update(&mut state, Msg::Key(Key::Down));
+        update(&mut state, Msg::Key(Key::PageUp));
+        update(&mut state, Msg::Key(Key::Up));
+        let drawn = frame_and_cursor(&state, cols, rows).0;
+        assert!(
+            drawn[2].contains("reply number 1"),
+            "back at the top:\n{}",
+            drawn.join("\n")
+        );
+        update(&mut state, Msg::Key(Key::End));
+        let text = frame_and_cursor(&state, cols, rows).0.join("\n");
+        assert!(text.contains("reply number 40"), "End:\n{text}");
+        // A resize keeps the viewer open.
+        update(
+            &mut state,
+            Msg::Resize {
+                cols: cols + 4,
+                rows,
+            },
+        );
+        update(&mut state, Msg::Key(Key::Esc));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, scroll,
+            "Esc restores the scroll"
+        );
+        let text = frame_and_cursor(&state, cols + 4, rows).0.join("\n");
+        assert!(!text.contains("Esc/Ctrl+O close"), "{text}");
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        assert_eq!(
+            state.chat_view.scroll_from_bottom, scroll,
+            "Ctrl+O closes too"
+        );
+        // From the focused input the draft stays as typed.
+        update(&mut state, Msg::Key(Key::Enter));
+        update(&mut state, Msg::Key(Key::Char('h')));
+        update(&mut state, Msg::Key(Key::Ctrl('o')));
+        let text = frame_and_cursor(&state, cols + 4, rows).0.join("\n");
+        assert!(text.contains("Esc/Ctrl+O close"), "{text}");
+        update(&mut state, Msg::Key(Key::Char('x')));
+        update(&mut state, Msg::Key(Key::Esc));
+        assert_eq!(state.chat_view.draft, "h");
+        assert_eq!(state.chat_view.mode, bots_tui::state::ChatMode::Typing);
+    }
+}
+
+/// A reply taller than the pane is read whole in the viewer: walking it from the top with `Down`
+/// draws every one of its lines.
+#[test]
+fn tx_18_a_turn_taller_than_the_pane_is_read_whole_in_the_viewer() {
+    let text: Vec<String> = (1..=61).map(|at| format!("tall line {at:02}")).collect();
+    let mut transcript = numbered_transcript(2);
+    transcript
+        .messages
+        .push(message(Role::Bot, &text.join("\n"), "bot"));
+    let mut state = chat_at_rest(60, 40, transcript);
+    update(&mut state, Msg::Key(Key::Ctrl('o')));
+    update(&mut state, Msg::Key(Key::Home));
+    let mut seen = std::collections::BTreeSet::new();
+    for _ in 0..80 {
+        for row in frame_and_cursor(&state, 60, 40).0 {
+            if let Some(at) = row.find("tall line ") {
+                seen.insert(row[at..at + 12].to_string());
+            }
+        }
+        update(&mut state, Msg::Key(Key::Down));
+    }
+    assert_eq!(seen.len(), 61, "{seen:?}");
+}
+
+/// A Chat state on `hello` with the composer focused, the draft `keep` and this history.
+fn typing_with_history(history: &[&str]) -> State {
+    let mut state = chat_at_rest(80, 24, fresh_transcript());
+    state.chat_view.history = history.iter().map(|line| line.to_string()).collect();
+    update(&mut state, Msg::Key(Key::Enter));
+    for c in "keep".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    state
+}
+
+/// `Ctrl+R` while typing searches the history newest first: typing narrows to the newest line
+/// holding the text, `Ctrl+R` again steps older, `Enter` puts the match in the draft and sends
+/// nothing, and `Esc` restores the draft. No match, or an empty history, leaves the draft alone.
+#[test]
+fn tx_05_ctrl_r_searches_the_history_newest_first() {
+    let mut state = typing_with_history(&["status", "run triage", "run digest"]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    for c in "run".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    assert_eq!(state.chat_view.draft, "run digest");
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("history: run"), "{text}");
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    assert_eq!(state.chat_view.draft, "run triage");
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    assert_eq!(
+        state.chat_view.draft, "run triage",
+        "no older match stays put"
+    );
+    assert!(
+        update(&mut state, Msg::Key(Key::Enter)).is_empty(),
+        "Enter sends nothing"
+    );
+    assert_eq!(state.chat_view.draft, "run triage");
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(!text.contains("history: "), "{text}");
+
+    let mut state = typing_with_history(&["status", "run triage", "run digest"]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    for c in "run".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(state.chat_view.draft, "keep", "Esc restores the draft");
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+
+    let mut state = typing_with_history(&["status"]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    for c in "zzz".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    assert_eq!(state.chat_view.draft, "keep");
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("no match"), "{text}");
+    update(&mut state, Msg::Key(Key::Backspace));
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.draft, "keep", "no match leaves the draft");
+
+    let mut state = typing_with_history(&[]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    update(&mut state, Msg::Key(Key::Char('s')));
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        state.chat_view.draft, "keep",
+        "an empty history leaves the draft"
+    );
+}
+
+/// `Ctrl+F` searches the transcript: typing highlights every match, `Enter` brings the newest into
+/// view, `n` and `N` step older and newer, and `Esc` closes the search with the scroll restored.
+/// A search with no match moves nothing.
+#[test]
+fn tx_16_ctrl_f_finds_and_steps_through_transcript_matches() {
+    let mut transcript = numbered_transcript(40);
+    for at in [4usize, 19, 34] {
+        transcript.messages[at].text = format!("deploy number {}", at + 1);
+    }
+    let mut state = chat_at_rest(80, 24, transcript);
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    for c in "deploy".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("search: deploy"), "{text}");
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "typing moves nothing"
+    );
+    update(&mut state, Msg::Key(Key::Enter));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 35"), "Enter:\n{text}");
+    let (x, y) = cell_of(&state, "deploy number 35");
+    let frame = bots_tui::selection::frame(&state);
+    assert!(
+        frame[(x + 1, y)]
+            .modifier
+            .contains(ratatui::style::Modifier::BOLD),
+        "a match is highlighted"
+    );
+    update(&mut state, Msg::Key(Key::Char('n')));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 20"), "n:\n{text}");
+    update(&mut state, Msg::Key(Key::Char('n')));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 5"), "n again:\n{text}");
+    update(&mut state, Msg::Key(Key::Char('N')));
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("deploy number 20"), "N:\n{text}");
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "Esc restores the scroll"
+    );
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(!text.contains("search: "), "{text}");
+
+    // No match: the line says so and Enter moves nothing; from the focused input too.
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Char('h')));
+    update(&mut state, Msg::Key(Key::Ctrl('f')));
+    for c in "zzz".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("no match"), "{text}");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.scroll_from_bottom, 0);
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(state.chat_view.draft, "h", "the draft is kept");
+}
+
+/// While turns are cut from the top of the window, its first row names the newest operator line
+/// above it beside the earlier count, clipped to the row, and names none when no operator line is
+/// above it.
+#[test]
+fn tx_22_the_earlier_marker_names_the_operator_line_above_the_window() {
+    let mut transcript = numbered_transcript(20);
+    transcript.messages.insert(
+        0,
+        message(Role::Human, "status of every bot right now", "ada"),
+    );
+    transcript
+        .messages
+        .insert(1, message(Role::Human, "run triage 中文 please", "ada"));
+    for (cols, rows) in [(80u16, 24u16), (40, 24)] {
+        let state = chat_at_rest(cols, rows, transcript.clone());
+        let drawn = frame_and_cursor(&state, cols, rows).0;
+        let top = drawn
+            .iter()
+            .find(|row| row.contains("earlier"))
+            .unwrap_or_else(|| panic!("no earlier marker:\n{}", drawn.join("\n")));
+        let named = if cols >= 80 { "run triage 中" } else { "run" };
+        assert!(top.contains(named), "{cols}: {top}");
+        assert!(!top.contains("status of every"), "{cols}: only the newest");
+        assert!(UnicodeWidthStr::width(top.trim_end()) <= usize::from(cols));
+    }
+    let state = chat_at_rest(80, 24, numbered_transcript(20));
+    let drawn = frame_and_cursor(&state, 80, 24).0;
+    let top = drawn
+        .iter()
+        .find(|row| row.contains("earlier"))
+        .expect("a marker");
+    assert!(top.trim_end().ends_with("PgUp"), "no operator line: {top}");
 }

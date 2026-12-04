@@ -482,6 +482,12 @@ pub struct State {
     pub open_count: Option<usize>,
     /// The in-app text selection, absent while nothing is selected.
     pub selection: Option<crate::selection::Selection>,
+    /// The full-screen transcript viewer's first drawn line, absent while the viewer is closed.
+    pub viewer: Option<usize>,
+    /// The reverse history search over the chat history, absent while it is closed.
+    pub history_search: Option<HistorySearch>,
+    /// The search over the Chat transcript, absent while it is closed.
+    pub transcript_search: Option<TranscriptSearch>,
     /// The body cell the left button went down on, which a drag selects from.
     pub press: Option<(u16, u16)>,
     /// The short line a copy leaves on the status row, until its time runs out.
@@ -548,6 +554,9 @@ impl Default for State {
             foreign_items: Default::default(),
             open_count: Default::default(),
             selection: None,
+            viewer: None,
+            history_search: None,
+            transcript_search: None,
             press: None,
             toast: None,
         }
@@ -970,6 +979,36 @@ pub struct TextLine {
     /// The line as a reply's markdown renders it, absent for the operator's own turn, whose text
     /// draws as it was typed.
     pub md: Option<crate::text::markdown::MdLine>,
+    /// How the line joins the one above it in the message's text, so a copy can undo the wrap.
+    pub join: crate::text::markdown::Join,
+}
+
+/// The reverse history search: the text typed, how many older matches it has stepped past, and
+/// the draft and caret it set aside, which `Esc` puts back.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct HistorySearch {
+    /// The text typed into the search line.
+    pub query: String,
+    /// The matches stepped past, newest first.
+    pub skip: usize,
+    /// The draft as it stood when the search opened.
+    pub draft: String,
+    /// The caret as it stood when the search opened.
+    pub caret: usize,
+}
+
+/// The search over the Chat transcript: the text typed, whether the line still takes typing, the
+/// match it stands on, newest first, and the scroll it opened at, which `Esc` puts back.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct TranscriptSearch {
+    /// The text typed into the search line.
+    pub query: String,
+    /// Whether the line still takes typing, before `Enter`.
+    pub typing: bool,
+    /// The match the search stands on, newest first.
+    pub at: usize,
+    /// The transcript scroll the search opened at.
+    pub scroll: usize,
 }
 
 /// One display line of the chat transcript, before the view styles it.
@@ -1164,6 +1203,46 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             ) {
                 state.selection = None;
             }
+            // The transcript search line takes the keys it names while it is open.
+            if state.transcript_search.is_some() {
+                if let Some(effects) = transcript_search_key(state, key) {
+                    return effects;
+                }
+            }
+            // The history search line takes the keys it names while it is open.
+            if state.history_search.is_some() {
+                if let Some(effects) = history_search_key(state, key) {
+                    return effects;
+                }
+            }
+            // The viewer is read-only and full screen, so it takes every key but the exit keys.
+            if state.viewer.is_some() {
+                if let Some(effects) = viewer_key(state, key) {
+                    return effects;
+                }
+            }
+            // Before the first status read chooses a bot the composer does not exist yet, so a
+            // typed character waits in the draft, which the composer shows once the read focuses it.
+            if early_draft(state) {
+                match key {
+                    // On an empty draft `?` and `/` keep opening help and the menu, as `?` does
+                    // in a focused composer, so the first key can still reach them.
+                    Key::Char('?' | '/') if state.chat_view.draft.is_empty() => {}
+                    Key::Char(c) => {
+                        let at = byte_at(&state.chat_view.draft, state.chat_view.caret);
+                        state.chat_view.draft.insert(at, c);
+                        state.chat_view.caret += 1;
+                        return Vec::new();
+                    }
+                    Key::Backspace if state.chat_view.caret > 0 => {
+                        state.chat_view.caret -= 1;
+                        let at = byte_at(&state.chat_view.draft, state.chat_view.caret);
+                        state.chat_view.draft.remove(at);
+                        return Vec::new();
+                    }
+                    _ => {}
+                }
+            }
             let tab = state.active_tab;
             let effects = on_key(state, key);
             if state.active_tab != tab {
@@ -1175,6 +1254,10 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             mark_touched(state);
             // The selection holds cells, so text scrolled under it is not what was selected.
             state.selection = None;
+            if state.viewer.is_some() {
+                let key = if up { Key::Up } else { Key::Down };
+                return viewer_key(state, key).unwrap_or_default();
+            }
             on_wheel(state, up)
         }
         Msg::Click { column, row } => {
@@ -1224,6 +1307,15 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         // A paste is one message and never a key, so it can only add text to a typed line.
         Msg::Paste(text) => {
             mark_touched(state);
+            if let Some(search) = state.history_search.as_mut() {
+                // A paste types its first line into the search text, never into the draft.
+                search
+                    .query
+                    .push_str(text.lines().next().unwrap_or_default());
+                search.skip = 0;
+                history_preview(state);
+                return Vec::new();
+            }
             overlay_on_paste(state, &text);
             palette_on_paste(state, &text);
             chat_on_paste(state, &text);
@@ -1430,6 +1522,22 @@ pub fn on_fetched(
         return;
     }
     set_in_flight(state, surface, false);
+    // A selection holds cells, so the text under it is read before and after the read: a read that
+    // moves other text under it clears it, and the release then copies nothing.
+    let selected = state
+        .selection
+        .map(|selection| selection.text(&crate::selection::frame(state)));
+    on_read(state, surface, generation, outcome);
+    if let (Some(before), Some(selection)) = (selected, state.selection) {
+        if selection.text(&crate::selection::frame(state)) != before {
+            state.selection = None;
+            state.press = None;
+        }
+    }
+}
+
+/// Stores one read's reply, once `on_fetched` has matched its generation.
+fn on_read(state: &mut State, surface: Surface, generation: u64, outcome: Result<Read, ReadError>) {
     // A transcript read that lands while the window is scrolled keeps the window where it was, so
     // the lines the read added above it do not move it.
     let before =
@@ -1811,10 +1919,35 @@ fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
     }
     let region = crate::layout::frame::body_rect(state);
     let frame = crate::selection::frame(state);
-    match crate::selection::url_at(&frame, region, column, row) {
+    let rows = select_rows(state);
+    let row_of = |y: u16| {
+        rows.iter()
+            .find(|(at, _)| *at == y)
+            .map_or(crate::selection::Row::Drawn, |(_, kind)| *kind)
+    };
+    match crate::selection::url_at(&frame, region, column, row, &row_of) {
         Some(url) => vec![Effect::OpenUrl { url }],
         None => Vec::new(),
     }
+}
+
+/// What each drawn row of the body holds for a copy or a link: the transcript's rows on the Chat
+/// tab, and nothing elsewhere, where every row copies as it is drawn.
+fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
+    if state.active_tab != Tab::Chat || state.viewer.is_some() {
+        return Vec::new();
+    }
+    let area = crate::layout::frame::body_rect(state);
+    crate::screens::chat::transcript_rows(state, &plain_look(), area)
+        .into_iter()
+        .map(|(y, kind)| {
+            let kind = match kind {
+                Some((from, join)) => crate::selection::Row::Text { from, join },
+                None => crate::selection::Row::Skip,
+            };
+            (y, kind)
+        })
+        .collect()
 }
 
 /// The effect that copies the selection's text, none while nothing or only blanks are selected.
@@ -1822,7 +1955,13 @@ fn copy_selection(state: &State) -> Vec<Effect> {
     let Some(selection) = state.selection else {
         return Vec::new();
     };
-    let text = selection.text(&crate::selection::frame(state));
+    let rows = select_rows(state);
+    let row_of = |y: u16| {
+        rows.iter()
+            .find(|(at, _)| *at == y)
+            .map_or(crate::selection::Row::Drawn, |(_, kind)| *kind)
+    };
+    let text = selection.text_in(&crate::selection::frame(state), &row_of);
     if text.trim().is_empty() {
         return Vec::new();
     }
@@ -2481,6 +2620,35 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
     match action {
         Action::Quit => vec![Effect::Quit { code: 0 }],
+        Action::TranscriptSearch => {
+            if chat && state.chat_view.bot.is_some() {
+                state.transcript_search = Some(TranscriptSearch {
+                    query: String::new(),
+                    typing: true,
+                    at: 0,
+                    scroll: state.chat_view.scroll_from_bottom,
+                });
+            }
+            Vec::new()
+        }
+        Action::HistorySearch => {
+            if state.chat_view.mode == ChatMode::Typing {
+                state.history_search = Some(HistorySearch {
+                    query: String::new(),
+                    skip: 0,
+                    draft: state.chat_view.draft.clone(),
+                    caret: state.chat_view.caret,
+                });
+            }
+            Vec::new()
+        }
+        Action::OpenViewer => {
+            if chat && state.chat_view.bot.is_some() {
+                state.selection = None;
+                state.viewer = Some(viewer_max(state));
+            }
+            Vec::new()
+        }
         // The loop clears the terminal on this effect, so no field of the state moves.
         Action::Redraw => vec![Effect::Redraw],
         Action::ToggleHighlight => {
@@ -2586,6 +2754,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::CaretHome
         | Action::CaretEnd
         | Action::JumpToBottom
+        | Action::JumpToTop
         | Action::WordLeft
         | Action::WordRight
         | Action::DeleteWordBefore
@@ -2940,6 +3109,270 @@ pub fn start_state(checkout: Option<String>) -> State {
         start_on_chat: true,
         ..State::default()
     }
+}
+
+/// The history lines holding the search text, newest first, each once. An empty search text holds
+/// no match, so the draft stays as it was until something is typed.
+pub fn history_matches(state: &State) -> Vec<String> {
+    let Some(search) = &state.history_search else {
+        return Vec::new();
+    };
+    if search.query.is_empty() {
+        return Vec::new();
+    }
+    let needle = search.query.to_lowercase();
+    let mut found: Vec<String> = Vec::new();
+    for line in state.chat_view.history.iter().rev() {
+        if line.to_lowercase().contains(&needle) && !found.contains(line) {
+            found.push(line.clone());
+        }
+    }
+    found
+}
+
+/// Shows the search's current match in the draft, or the draft it set aside when nothing matches.
+fn history_preview(state: &mut State) {
+    let Some(search) = &state.history_search else {
+        return;
+    };
+    let shown = history_matches(state)
+        .get(search.skip)
+        .cloned()
+        .unwrap_or_else(|| search.draft.clone());
+    state.chat_view.caret = shown.chars().count();
+    state.chat_view.draft = shown;
+}
+
+/// A key while the history search is open: a character and Backspace edit the search text, `Ctrl+R`
+/// steps to the next older match, `Enter` keeps the match in the draft and `Esc` puts the draft
+/// back. The exit keys fall through to the shell; every other key does nothing.
+fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    let search = state.history_search.as_mut()?;
+    match key {
+        Key::Ctrl('c') | Key::Ctrl('d') | Key::Ctrl('z') | Key::Ctrl('l') => return None,
+        Key::Char(c) => {
+            search.query.push(c);
+            search.skip = 0;
+        }
+        Key::Backspace => {
+            search.query.pop();
+            search.skip = 0;
+        }
+        Key::Ctrl('r') => {
+            let next = search.skip + 1;
+            if next < history_matches(state).len() {
+                if let Some(search) = state.history_search.as_mut() {
+                    search.skip = next;
+                }
+            }
+        }
+        Key::Enter => {
+            history_preview(state);
+            state.history_search = None;
+            state.chat_view.history_index = None;
+            return Some(Vec::new());
+        }
+        Key::Esc => {
+            if let Some(search) = state.history_search.take() {
+                state.chat_view.draft = search.draft;
+                state.chat_view.caret = search.caret;
+            }
+            return Some(Vec::new());
+        }
+        _ => return Some(Vec::new()),
+    }
+    history_preview(state);
+    Some(Vec::new())
+}
+
+/// The transcript's display lines holding the search text, as indexes into `chat_lines`, newest
+/// first. An empty search text holds no match.
+pub fn transcript_matches(state: &State) -> Vec<usize> {
+    let Some(search) = &state.transcript_search else {
+        return Vec::new();
+    };
+    if search.query.is_empty() {
+        return Vec::new();
+    }
+    let needle = search.query.to_lowercase();
+    chat_lines(state, chat_width(state))
+        .iter()
+        .enumerate()
+        .filter(|(_, line)| {
+            matches!(line, ChatLine::Text(text) if text.line.to_lowercase().contains(&needle))
+        })
+        .map(|(at, _)| at)
+        .rev()
+        .collect()
+}
+
+/// Scrolls the transcript so the match the search stands on is in view, a line above the window's
+/// end so the turn's facts line shows under it.
+fn transcript_search_jump(state: &mut State) {
+    let Some(at) = state.transcript_search.as_ref().map(|search| search.at) else {
+        return;
+    };
+    let Some(line) = transcript_matches(state).get(at).copied() else {
+        return;
+    };
+    let len = chat_lines(state, chat_width(state)).len();
+    state.chat_view.scroll_from_bottom = len
+        .saturating_sub(line + 1)
+        .saturating_sub(1)
+        .min(chat_max_scroll(state));
+}
+
+/// A key while the transcript search is open. While it takes typing, a character and Backspace
+/// edit the search text and `Enter` jumps to the newest match; after that `n` and `N` step to the
+/// next older and newer match and `Ctrl+F` takes typing again. `Esc` closes it with the scroll put
+/// back. The scroll keys and the exit keys fall through; every other key does nothing.
+fn transcript_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    let search = state.transcript_search.as_mut()?;
+    match key {
+        Key::Ctrl('c')
+        | Key::Ctrl('d')
+        | Key::Ctrl('z')
+        | Key::Ctrl('l')
+        | Key::Up
+        | Key::Down
+        | Key::PageUp
+        | Key::PageDown
+        | Key::Home
+        | Key::End => return None,
+        Key::Esc => {
+            let scroll = search.scroll;
+            state.transcript_search = None;
+            state.chat_view.scroll_from_bottom = scroll.min(chat_max_scroll(state));
+        }
+        Key::Char(c) if search.typing => {
+            search.query.push(c);
+            search.at = 0;
+        }
+        Key::Backspace if search.typing => {
+            search.query.pop();
+            search.at = 0;
+        }
+        Key::Enter if search.typing => {
+            search.typing = false;
+            search.at = 0;
+            transcript_search_jump(state);
+        }
+        Key::Char('n') => {
+            let last = transcript_matches(state).len().saturating_sub(1);
+            if let Some(search) = state.transcript_search.as_mut() {
+                search.at = (search.at + 1).min(last);
+            }
+            transcript_search_jump(state);
+        }
+        Key::Char('N') => {
+            search.at = search.at.saturating_sub(1);
+            transcript_search_jump(state);
+        }
+        Key::Ctrl('f') => search.typing = true,
+        _ => {}
+    }
+    Some(Vec::new())
+}
+
+/// The search line drawn above the composer while a search is open: the transcript search's text,
+/// its place among the matches and its keys, or the history search's text and keys.
+pub fn chat_search_line(state: &State) -> Option<String> {
+    if let Some(search) = &state.transcript_search {
+        let found = transcript_matches(state).len();
+        let query = crate::text::printable(&search.query);
+        let place = match (search.query.is_empty(), found) {
+            (true, _) => String::new(),
+            (false, 0) => " (no match)".to_string(),
+            (false, n) if search.typing => {
+                format!(" · {}", crate::text::count(n, "match", "matches"))
+            }
+            (false, n) => format!(" · {} of {n}", search.at + 1),
+        };
+        let keys = if search.typing {
+            "Enter jump · Esc close"
+        } else {
+            "n N match · Esc end search"
+        };
+        return Some(format!("search: {query}{place} · {keys}"));
+    }
+    let search = state.history_search.as_ref()?;
+    let found = if search.query.is_empty() || !history_matches(state).is_empty() {
+        ""
+    } else {
+        " (no match)"
+    };
+    Some(format!(
+        "history: {}{found} · Ctrl+R older · Enter use · Esc cancel",
+        crate::text::printable(&search.query)
+    ))
+}
+
+/// The display lines the transcript viewer reads, the whole transcript at the body's width.
+pub fn viewer_lines(state: &State) -> Vec<ChatLine> {
+    chat_lines(state, viewer_width(state))
+}
+
+/// The columns the viewer's lines wrap to: the whole body less the one-column margin each side.
+pub fn viewer_width(state: &State) -> usize {
+    usize::from(state.size.cols).saturating_sub(2).max(1)
+}
+
+/// The rows the viewer draws lines in: the whole body, since its keys take the footer.
+pub fn viewer_rows(state: &State) -> usize {
+    state.body_rows().max(1)
+}
+
+/// The viewer's largest first line, the one that puts the newest line on its last row.
+pub fn viewer_max(state: &State) -> usize {
+    viewer_lines(state).len().saturating_sub(viewer_rows(state))
+}
+
+/// A key while the viewer is open: the arrows and the page keys scroll it, `Home` and `End` jump
+/// to either end, and `Esc` or `Ctrl+O` close it, leaving the Chat window where it was. The exit
+/// keys fall through to the shell; every other key does nothing.
+fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    if matches!(
+        key,
+        Key::Ctrl('c') | Key::Ctrl('d') | Key::Ctrl('z') | Key::Ctrl('l')
+    ) {
+        return None;
+    }
+    let max = viewer_max(state);
+    let page = viewer_rows(state);
+    let top = state.viewer.unwrap_or(max).min(max);
+    let next = match key {
+        Key::Esc | Key::Ctrl('o') => {
+            state.viewer = None;
+            return Some(Vec::new());
+        }
+        Key::Up => top.saturating_sub(1),
+        Key::Down => (top + 1).min(max),
+        Key::PageUp => top.saturating_sub(page),
+        Key::PageDown => (top + page).min(max),
+        Key::Home => 0,
+        Key::End => max,
+        _ => top,
+    };
+    state.viewer = Some(next);
+    Some(Vec::new())
+}
+
+/// Whether the screen is still waiting at start-up for the read that chooses a bot and focuses the
+/// composer, on the Chat tab with no panel open, so a typed key belongs to the draft to come.
+fn early_draft(state: &State) -> bool {
+    state.start_on_chat
+        && state.active_tab == Tab::Chat
+        && state.chat_view.bot.is_none()
+        && state.chat_view.mode == ChatMode::Main
+        && state.help.is_none()
+        && state.palette.is_none()
+}
+
+/// The byte index of a character index in a string, its end past the last character.
+fn byte_at(text: &str, index: usize) -> usize {
+    text.char_indices()
+        .nth(index)
+        .map_or(text.len(), |(at, _)| at)
 }
 
 /// Picks the pane's first bot when none is chosen: one listed bot is chosen, more open the picker.
@@ -3501,6 +3934,10 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Action::JumpToBottom => {
                 state.chat_view.scroll_from_bottom = 0;
+                Vec::new()
+            }
+            Action::JumpToTop => {
+                state.chat_view.scroll_from_bottom = chat_max_scroll(state);
                 Vec::new()
             }
             Action::EnterText => {
@@ -4938,6 +5375,7 @@ fn chat_head_rows(state: &State) -> usize {
         + usize::from(chat_ask_item(state).is_some())
         + usize::from(chat_notice(state).is_some())
         + usize::from(chat_held_step(state).is_some())
+        + usize::from(chat_search_line(state).is_some())
 }
 
 /// The next step a held composer's refusal gives, while the composer is held.
@@ -5329,11 +5767,19 @@ const CHAT_TEXT_MAX: usize = 100;
 /// The column leaves two cells for the turn's mark and never grows past its own widest measure,
 /// so a reply reads as one column on a terminal of any width.
 pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
+    chat_text_rows(text, width)
+        .into_iter()
+        .map(|(line, _)| line)
+        .collect()
+}
+
+/// The lines `chat_text_lines` gives, each with how it joins the line above it.
+fn chat_text_rows(text: &str, width: usize) -> Vec<(String, crate::text::markdown::Join)> {
     let budget = chat_text_budget(width);
     let mut lines = Vec::new();
     for piece in text.split('\n') {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
-        lines.extend(wrap(&crate::text::printable(piece), budget));
+        lines.extend(wrap_joined(&crate::text::printable(piece), budget));
     }
     lines
 }
@@ -5353,14 +5799,15 @@ pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLin
         return Vec::new();
     };
     if matches!(message.role, Role::Human) {
-        return chat_text_lines(&message.text, width)
+        return chat_text_rows(&message.text, width)
             .into_iter()
             .enumerate()
-            .map(|(at, line)| TextLine {
+            .map(|(at, (line, join))| TextLine {
                 index,
                 line,
                 first: at == 0,
                 md: None,
+                join,
             })
             .collect();
     }
@@ -5371,6 +5818,7 @@ pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLin
             index,
             line: md.text(),
             first: at == 0,
+            join: md.join,
             md: Some(md),
         })
         .collect()
@@ -5378,9 +5826,19 @@ pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLin
 
 /// Wraps one line at a display width, breaking at the last space that fits and never splitting a wide cell.
 pub fn wrap(text: &str, width: usize) -> Vec<String> {
+    wrap_joined(text, width)
+        .into_iter()
+        .map(|(line, _)| line)
+        .collect()
+}
+
+/// The lines `wrap` gives, each with how it joins the line above it.
+fn wrap_joined(text: &str, width: usize) -> Vec<(String, crate::text::markdown::Join)> {
+    use crate::text::markdown::Join;
     let mut lines = Vec::new();
     let mut line = String::new();
     let mut used = 0;
+    let mut join = Join::Line;
     for c in text.chars() {
         let step = UnicodeWidthChar::width(c).unwrap_or(0);
         if used + step > width && !line.is_empty() {
@@ -5389,12 +5847,14 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
                     // The space is dropped and the rest of the line carries over to the next one.
                     let rest = line[at + 1..].to_string();
                     line.truncate(at);
-                    lines.push(std::mem::take(&mut line));
+                    lines.push((std::mem::take(&mut line), join));
+                    join = Join::Space;
                     line = rest;
                     used = UnicodeWidthStr::width(line.as_str());
                 }
                 None => {
-                    lines.push(std::mem::take(&mut line));
+                    lines.push((std::mem::take(&mut line), join));
+                    join = Join::Cut;
                     used = 0;
                 }
             }
@@ -5402,7 +5862,7 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
         line.push(c);
         used += step;
     }
-    lines.push(line);
+    lines.push((line, join));
     lines
 }
 

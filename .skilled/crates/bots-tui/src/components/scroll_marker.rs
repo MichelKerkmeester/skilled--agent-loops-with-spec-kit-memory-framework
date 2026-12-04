@@ -9,11 +9,11 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use ratatui::text::Line;
+use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::style::look::Look;
-use crate::text::{clip, count};
+use crate::text::{clip, count, printable};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CORE LOGIC
@@ -51,15 +51,37 @@ pub fn newer_marker(n: usize, width: usize, look: &Look) -> String {
 
 /// The line naming the messages above the scrolled window, with the key that returns to them.
 pub fn earlier_line(n: usize, width: usize, look: &Look) -> Line<'static> {
+    earlier_line_naming(n, None, width, look)
+}
+
+/// The earlier marker naming the newest operator line above the window after the count, in the
+/// muted ink of a row's facts, so a scrolled reader knows which question the turns below answer.
+/// The line is clipped to the row and drawn on its first line only.
+pub fn earlier_line_naming(
+    n: usize,
+    above: Option<&str>,
+    width: usize,
+    look: &Look,
+) -> Line<'static> {
     let up = look.glyph(|glyphs| glyphs.arrow_up);
     let separator = look.glyph(|glyphs| glyphs.separator);
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let text = format!(
         "  {up} {} {separator} PgUp",
         count(n, "earlier message", "earlier messages")
     );
-    Line::styled(
-        clip(&text, width, look.glyph(|glyphs| glyphs.ellipsis)),
-        look.role(|roles| roles.note),
+    let Some(above) = above else {
+        return Line::styled(clip(&text, width, ellipsis), look.role(|roles| roles.note));
+    };
+    let first = printable(above.lines().next().unwrap_or_default());
+    crate::components::clip_spans(
+        vec![
+            Span::styled(text, look.role(|roles| roles.note)),
+            Span::styled(format!(" {separator} "), look.role(|roles| roles.note)),
+            Span::styled(first, look.role(|roles| roles.row_meta)),
+        ],
+        width,
+        ellipsis,
     )
 }
 

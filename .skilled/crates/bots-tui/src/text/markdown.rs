@@ -49,6 +49,18 @@ pub struct Seg {
     pub mark: Mark,
 }
 
+/// How a display line joins the line above it in the text it was wrapped from.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Join {
+    /// The line starts a line of its own text.
+    #[default]
+    Line,
+    /// The wrap broke the text at a space, which it dropped.
+    Space,
+    /// The wrap cut a word that had no space to break at.
+    Cut,
+}
+
 /// One display line of a rendered reply.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct MdLine {
@@ -56,6 +68,8 @@ pub struct MdLine {
     pub segs: Vec<Seg>,
     /// The tag of the fenced block this line belongs to, lowercased, empty for an untagged block, None outside a block.
     pub code: Option<String>,
+    /// How the line joins the one above it, so a copy can undo the wrap.
+    pub join: Join,
 }
 
 /// A fence line: the character it is drawn in, how many of them, its indent and its tag.
@@ -207,6 +221,7 @@ fn block_lines(line: &str, tag: &str, width: usize) -> Vec<MdLine> {
         return vec![MdLine {
             segs: Vec::new(),
             code,
+            join: Join::Line,
         }];
     }
     let mut glyphs: Vec<Glyph> = Vec::with_capacity(text.len());
@@ -227,13 +242,16 @@ fn block_lines(line: &str, tag: &str, width: usize) -> Vec<MdLine> {
     let mut lines = Vec::new();
     let mut row: Row = Vec::new();
     let mut used = 0usize;
+    let mut join = Join::Line;
     for glyph in glyphs {
         let step = UnicodeWidthChar::width(glyph.0).unwrap_or(0);
         if used.saturating_add(step) > width && !row.is_empty() {
             lines.push(MdLine {
                 segs: segs_of(&std::mem::take(&mut row)),
                 code: code.clone(),
+                join,
             });
+            join = Join::Cut;
             used = 0;
         }
         row.push(glyph);
@@ -242,6 +260,7 @@ fn block_lines(line: &str, tag: &str, width: usize) -> Vec<MdLine> {
     lines.push(MdLine {
         segs: segs_of(&row),
         code,
+        join,
     });
     lines
 }
@@ -394,14 +413,18 @@ fn row_lines(glyphs: &[Glyph], width: usize, hang: Option<&str>) -> Vec<MdLine> 
     };
     let rows = wrap_glyphs(glyphs, width, rest);
     let mut lines = Vec::with_capacity(rows.len());
-    for (at, row) in rows.iter().enumerate() {
+    for (at, (row, join)) in rows.iter().enumerate() {
         let mut segs = Vec::new();
         let hang = if at == 0 { None } else { hang };
         if let Some(hang) = hang {
             push_seg(&mut segs, hang, Mark::Plain);
         }
         segs.extend(segs_of(row));
-        lines.push(MdLine { segs, code: None });
+        lines.push(MdLine {
+            segs,
+            code: None,
+            join: *join,
+        });
     }
     lines
 }
@@ -412,8 +435,9 @@ fn row_lines(glyphs: &[Glyph], width: usize, hang: Option<&str>) -> Vec<MdLine> 
 /// as one column. Each glyph keeps its meaning across a break. The first row takes `first` cells
 /// and every row after it `rest`, so a row that is hung later still fits the width. A wide
 /// character on a row of one cell is the one glyph that still overflows, since it cannot split.
-fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
-    let mut rows: Vec<Row> = Vec::new();
+fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<(Row, Join)> {
+    let mut rows: Vec<(Row, Join)> = Vec::new();
+    let mut join = Join::Line;
     let mut row: Row = Vec::new();
     let mut used = 0usize;
     for &(c, mark) in glyphs {
@@ -440,7 +464,8 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
                     // The space is dropped and what follows it carries over to the next row.
                     let rest = row.split_off(at + 1);
                     row.truncate(at);
-                    rows.push(std::mem::take(&mut row));
+                    rows.push((std::mem::take(&mut row), join));
+                    join = Join::Space;
                     row = rest;
                     used = width_of(&row);
                 }
@@ -456,7 +481,8 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
                         used = used.saturating_sub(1);
                         continue;
                     }
-                    rows.push(std::mem::take(&mut row));
+                    rows.push((std::mem::take(&mut row), join));
+                    join = Join::Cut;
                     used = 0;
                 }
             }
@@ -464,7 +490,7 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
         row.push((c, mark));
         used = used.saturating_add(step);
     }
-    rows.push(row);
+    rows.push((row, join));
     rows
 }
 

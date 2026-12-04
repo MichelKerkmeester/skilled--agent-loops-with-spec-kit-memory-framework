@@ -63,11 +63,62 @@ pub fn draw(frame: &mut Frame, state: &State, opts: &Options) {
         too_small::draw(frame, area, &theme.look());
     } else {
         draw_shell(frame, area, state, &theme);
+        draw_search_marks(frame, state, &theme.look());
         draw_selection(frame, state, &theme.look());
     }
     // The last pass of an ASCII frame, so no path that draws can leave a byte at or above 0x80.
     if theme.ascii {
         ascii_pass(frame, area);
+    }
+}
+
+/// Patches every transcript cell that draws the transcript search's text, case aside, with the
+/// selected-row role, so each match stands out in colour and in Mono alike.
+fn draw_search_marks(frame: &mut Frame, state: &State, look: &Look) {
+    let Some(search) = &state.transcript_search else {
+        return;
+    };
+    if search.query.is_empty() || state.active_tab != Tab::Chat || state.viewer.is_some() {
+        return;
+    }
+    let needle: Vec<char> = search.query.to_lowercase().chars().collect();
+    let area = crate::layout::frame::body_rect(state);
+    let role = look.role(|roles| roles.row_selected);
+    for (y, kind) in crate::screens::chat::transcript_rows(state, look, area) {
+        if kind.is_none() {
+            continue;
+        }
+        let buffer = frame.buffer_mut();
+        // Each drawn character with the first cell it takes, a wide one's second cell skipped.
+        let mut cells: Vec<(u16, char, u16)> = Vec::new();
+        let mut x = area.x;
+        while x < area.right() {
+            let symbol = buffer.cell((x, y)).map_or(" ", |cell| cell.symbol());
+            let width = UnicodeWidthStr::width(symbol).max(1) as u16;
+            for c in symbol.to_lowercase().chars() {
+                cells.push((x, c, width));
+            }
+            x = x.saturating_add(width);
+        }
+        let mut at = 0;
+        while at + needle.len() <= cells.len() {
+            if cells[at..at + needle.len()]
+                .iter()
+                .zip(&needle)
+                .all(|((_, c, _), n)| c == n)
+            {
+                for (column, _, width) in &cells[at..at + needle.len()] {
+                    for step in 0..*width {
+                        if let Some(cell) = buffer.cell_mut((column + step, y)) {
+                            cell.set_style(role);
+                        }
+                    }
+                }
+                at += needle.len();
+            } else {
+                at += 1;
+            }
+        }
     }
 }
 
@@ -139,6 +190,46 @@ fn draw_shell(frame: &mut Frame, area: Rect, state: &State, theme: &Theme) {
     if let Some(lines) = fields {
         draw_chat_fields(frame, fields_main, lines, &look);
     }
+    if state.viewer.is_some() {
+        draw_viewer(frame, b.body, b.footer, state, &look);
+    }
+}
+
+/// Draws the transcript viewer over the whole body, the sidebar and any panel included, and its
+/// keys over the footer, since no other key acts while it is open.
+fn draw_viewer(frame: &mut Frame, body: Rect, footer: Rect, state: &State, look: &Look) {
+    frame.render_widget(Clear, body);
+    let inner = Rect::new(
+        body.x.saturating_add(1),
+        body.y,
+        body.width.saturating_sub(2),
+        body.height,
+    );
+    frame.render_widget(
+        Paragraph::new(crate::screens::chat::viewer_body(state, look)),
+        inner,
+    );
+    frame.render_widget(Clear, footer);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let up = look.glyph(|glyphs| glyphs.arrow_up);
+    let down = look.glyph(|glyphs| glyphs.arrow_down);
+    let keys = format!(
+        "{up}{down} scroll {separator} PgUp/PgDn page {separator} Home End jump {separator} Esc/Ctrl+O close"
+    );
+    let width = usize::from(footer.width.saturating_sub(1));
+    let line = Line::styled(
+        crate::text::clip(&keys, width, look.glyph(|glyphs| glyphs.ellipsis)),
+        look.role(|roles| roles.footer),
+    );
+    frame.render_widget(
+        Paragraph::new(line),
+        Rect::new(
+            footer.x.saturating_add(1),
+            footer.y,
+            footer.width.saturating_sub(1),
+            footer.height.min(1),
+        ),
+    );
 }
 
 /// The Chat tab's fields while their panel is open: the conversation, its newest reply and what it

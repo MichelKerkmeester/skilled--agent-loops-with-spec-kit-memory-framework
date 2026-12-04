@@ -4401,8 +4401,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
                          quits
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
- End bottom              Jump to the newest line and follow new messages again
- Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+F search           Search the transcript, then n and N to step
+ Ctrl+O transcript       Read the whole transcript full screen
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
@@ -4446,8 +4446,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
                          quits
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
- End bottom              Jump to the newest line and follow new messages again
- Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+F search           Search the transcript, then n and N to step
+ Ctrl+O transcript       Read the whole transcript full screen
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
@@ -4491,8 +4491,8 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
                          quits
  Ctrl+P commands         Open the command menu for the tab you are on
  r refresh               Read the tab's data again now
- End bottom              Jump to the newest line and follow new messages again
- Ctrl+L redraw           Clear the terminal and draw the whole screen again
+ Ctrl+F search           Search the transcript, then n and N to step
+ Ctrl+O transcript       Read the whole transcript full screen
  --------------------------------------------------------------------- hello --
  > Enter to type
  ------------------------------------------------------------------------------
@@ -4811,11 +4811,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                   4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────────────────
- Commands                                                                           1 of 15
+ Commands                                                                           1 of 16
 
  /
 
- ❯ run             bots run -- hello
+ ❯ run               bots run -- hello
  ❯ Enter to type
 
  ↑↓ select · type to filter · Bksp delete · Enter select · Esc close
@@ -4837,7 +4837,7 @@ style 2:1-90 fg=Reset bg=Reset mod=BOLD
 style 3:1-8 fg=Reset bg=Reset mod=BOLD
 style 3:84-90 fg=Reset bg=Reset mod=DIM
 style 7:1-2 fg=Reset bg=Reset mod=BOLD
-style 7:19-35 fg=Reset bg=Reset mod=DIM
+style 7:21-37 fg=Reset bg=Reset mod=DIM
 style 8:1-15 fg=Reset bg=Reset mod=DIM
 style 10:1-91 fg=Reset bg=Reset mod=DIM
 style 11:1-91 fg=Reset bg=Reset mod=DIM
@@ -4845,7 +4845,7 @@ style 11:1-91 fg=Reset bg=Reset mod=DIM
 === chat: the menu docks above the input on a short body 80x10 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
- Commands                                                               1 of 15
+ Commands                                                               1 of 16
 
  /
 
