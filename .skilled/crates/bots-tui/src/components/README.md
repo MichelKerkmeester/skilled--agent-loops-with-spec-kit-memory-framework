@@ -80,7 +80,7 @@ src/components/
 ├── rule.rs             # the rule under the top bar, heavy under the active tab
 ├── scroll_marker.rs    # the markers naming the messages a scrolled transcript hides
 ├── sidebar.rs          # the bots sidebar: its count, the tile, the name and the newest line of each bot
-├── status_line.rs      # the status row: the exit hint, the failure, the unplaced flag or the working text
+├── status_line.rs      # the status row: the exit hint, the failure, the unplaced flag, a run that just finished or the working text
 ├── status_mark.rs      # the marker glyph one run state draws and the style it draws in
 ├── tab_bar.rs          # the tab row: its four forms and the columns the active tab's underline covers
 ├── too_small.rs        # the one line drawn below the size floor

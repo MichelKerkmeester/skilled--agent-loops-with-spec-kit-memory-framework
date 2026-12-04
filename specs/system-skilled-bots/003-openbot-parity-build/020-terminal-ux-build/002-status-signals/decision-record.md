@@ -1,6 +1,6 @@
 ---
 title: "Decision Record: Phase 2: status-signals"
-description: "The build-time readings the unit orchestrator took while the operator slept under Q110: TX-01 held offline, the spinner's reach and the non-tty Mono rule."
+description: "The readings the unit orchestrator took while the operator slept under Q110: the build-time readings of TX-01 held offline, the spinner's reach and the non-tty Mono rule, and the fix-round readings that answered the Z2 round 1 review."
 trigger_phrases:
   - "status signals decision record"
 importance_tier: "normal"
@@ -406,3 +406,383 @@ D9 says the tick is 250 ms "while any send or run is working". REQ-012 says one 
 **How to roll back**: revert the fix commit, which brings back D9's wording and the measured idle cost.
 <!-- /ANCHOR:adr-004-impl -->
 <!-- /ANCHOR:adr-004 -->
+
+---
+
+<!-- ANCHOR:adr-005 -->
+## ADR-005: The exit hint ages by the tick clock, two seconds from the tick before the press
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-005-context -->
+### Context
+
+The Z2 round 1 review's P1-1, "the fast tick cuts the exit hint to half a second while a send is out". The hint cleared on its second tick counted in ticks, and while a send is out a tick is 250 ms, so the hint stood 250 to 500 ms against the one to two seconds it stood before TX-07. The operator is asleep and the order Q110 asks for the sound option.
+
+### Constraints
+
+- The reducer only sees tick times, so the press is stamped with the last tick, which can be up to one tick old.
+- A two-second threshold keeps the old one-to-two-second hint on the idle tick and gives 1.75 to 2 s during a send.
+<!-- /ANCHOR:adr-005-context -->
+
+---
+
+<!-- ANCHOR:adr-005-decision -->
+### Decision
+
+**We chose**: `ExitHint` keeps the press instant as a tick time, and `on_tick` clears the hint once `now - at >= 2_000`.
+
+**How it works**: at the idle tick the stamp is up to a second old, so the hint stands one to two seconds as before. During a send the stamp is up to 250 ms old, so the hint stands 1.75 to 2 s.
+<!-- /ANCHOR:adr-005-decision -->
+
+---
+
+<!-- ANCHOR:adr-005-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Age by the tick clock (chosen)** | one clock rule and the same bound in both tick regimes | the stamp can be up to a tick old | 8/10 |
+| Count only whole-second ticks | the wording stays in ticks | a second clock rule beside the first | 4/10 |
+| One second from the press | a tighter lower bound | the press time is unknown to the reducer and the hint could stand under a second | 3/10 |
+
+**Why this one**: it holds the hint near its old span with one rule and needs no second clock.
+<!-- /ANCHOR:adr-005-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-005-consequences -->
+### Consequences
+
+**What improves**:
+- a reader gets about two seconds to read the hint in both tick regimes, so quitting during a send is again a double press inside two seconds.
+
+**What it costs**:
+- the hint's lower bound during a send is 1.75 s against the idle floor of 1 s.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A later shorter tick seems to shrink the floor again | L | the bound is in milliseconds, so a faster tick raises the floor toward 2 s, never below 2 s minus one tick |
+<!-- /ANCHOR:adr-005-consequences -->
+
+---
+
+<!-- ANCHOR:adr-005-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the hint stood under half a second during a send |
+| 2 | **Beyond Local Maxima?** | PASS | three bounds were weighed |
+| 3 | **Sufficient?** | PASS | one stamp and one threshold |
+| 4 | **Fits Goal?** | PASS | it restores the pre-TX-07 behaviour no row asked to change |
+| 5 | **Open Horizons?** | PASS | a real press instant can replace the tick stamp later |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-005-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-005-impl -->
+### Implementation
+
+**What changes**: `src/state.rs`, `src/components/status_line.rs`, `tests/render_keys.rs`, `tests/gallery/frame.rs` and `terminal-screen.md`, commit `c64a42f2770`. The new test `tx_07_the_exit_hint_stands_a_second_while_a_send_is_out` failed on the old code with "500 ms after the press cleared the hint".
+
+**How to roll back**: revert the commit, which brings back the two-tick count and its half-second hint during a send.
+<!-- /ANCHOR:adr-005-impl -->
+<!-- /ANCHOR:adr-005 -->
+
+---
+
+<!-- ANCHOR:adr-006 -->
+## ADR-006: The App owns the working flag and hands it to the event source through `EventSource::watch_working`
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-006-context -->
+### Context
+
+The Z2 round 1 review's P1-2, "no test holds the wiring of TX-07 or TX-23, so each verify command passes with the row disconnected". Deleting the flag call in `App::handle` and the `with_tty_mono` call in `main_with_env` left the whole suite green. The flag was a process-wide static, and a static shared by all tests cannot be held by one test without races, so no test could cut the wire and go red. The operator is asleep and the order Q110 asks for the sound option.
+
+### Constraints
+
+- The review asks for a test that fails when the wire is cut.
+- A flag a test holds cannot be shared with the tests that run beside it.
+<!-- /ANCHOR:adr-006-context -->
+
+---
+
+<!-- ANCHOR:adr-006-decision -->
+### Decision
+
+**We chose**: the `App` owns the working flag as an `Arc<AtomicBool>` and hands it to the event source through `EventSource::watch_working`, replacing the process-wide static.
+
+**How it works**: `app.working()` returns the flag, `App::handle` stores `spinner_moving` into it after every message, and `events.watch_working(app.working())` hands the same `Arc` to the pump in `run`. A test drives `App::handle` through a chat send and reads the flag back.
+<!-- /ANCHOR:adr-006-decision -->
+
+---
+
+<!-- ANCHOR:adr-006-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **The App owns the flag (chosen)** | a test can hold the flag and cut the wire | the `App` carries one more field | 8/10 |
+| A reader beside the static | the static stays | racy under parallel tests | 3/10 |
+| A pty test of the spinner | no code change | slow and timing-bound | 3/10 |
+
+**Why this one**: it is the only option that lets a test cut the wire without racing the rest of the suite.
+<!-- /ANCHOR:adr-006-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-006-consequences -->
+### Consequences
+
+**What improves**:
+- the TX-07 wiring goes red when either call is cut: the flag store in `App::handle` and the `watch_working` hand-off in `run`.
+
+**What it costs**:
+- the flag lives a hop away from the event source, so a later consumer asks the `App` for it.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A second event source misses `watch_working` | M | `tx_07_the_loop_hands_its_working_flag_to_the_event_source` holds the hand-off |
+<!-- /ANCHOR:adr-006-consequences -->
+
+---
+
+<!-- ANCHOR:adr-006-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the suite stayed green with both wires cut |
+| 2 | **Beyond Local Maxima?** | PASS | three shapes were weighed |
+| 3 | **Sufficient?** | PASS | one field, one store and one hand-off |
+| 4 | **Fits Goal?** | PASS | the row's wiring is now testable, as D6 asks |
+| 5 | **Open Horizons?** | PASS | any later consumer takes the same `Arc` |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-006-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-006-impl -->
+### Implementation
+
+**What changes**: `src/app.rs` and `src/event.rs`, commit `702827c9267`. Deleting the flag store in `App::handle` fails `tx_07_a_chat_send_sets_the_working_flag_and_its_reply_clears_it`, and deleting `events.watch_working(app.working())` in `run` fails `tx_07_the_loop_hands_its_working_flag_to_the_event_source`. The finding's TX-23 half takes no decision of its own: commit `ed5d3466738` adds `tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour`, which runs the real binary with stdout on a pipe and fails when `.with_tty_mono(std::io::stdout().is_terminal())` is deleted.
+
+**How to roll back**: revert the commit, which brings back the process-wide static and its racy reads under tests.
+<!-- /ANCHOR:adr-006-impl -->
+<!-- /ANCHOR:adr-006 -->
+
+---
+
+<!-- ANCHOR:adr-007 -->
+## ADR-007: The pump caps the wait after an input event at one spinner step and re-reads the flag at the tick check
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-007-context -->
+### Context
+
+The Z2 round 1 review's P2-2, "the first spinner step can lag up to a second after the send". The pump reads the flag once at the top of a pass, so a send that lands mid-pass waits out the rest of the idle second before the fast tick starts. The review suggested ticking from the draw loop's 250 ms timeout instead. The operator is asleep and the order Q110 asks for the sound option.
+
+### Constraints
+
+- One tick source keeps the idle behaviour already measured, and the `tx07` idle measurements stand only while a pass with no input and no change keeps its idle wait.
+- NFR-P01 bars a short fixed poll, which would wake the idle screen.
+<!-- /ANCHOR:adr-007-context -->
+
+---
+
+<!-- ANCHOR:adr-007-decision -->
+### Decision
+
+**We chose**: the pump caps the wait after an input event at one spinner step and re-reads the flag at the tick check, instead of the review's suggestion to tick from the draw loop's 250 ms timeout.
+
+**How it works**: `wait = wait.min(WORKING_TICK)` after an event, and the flag is read where the tick length is decided, so the first fast tick lands about 250 ms after the key. A pass with no input and no change keeps its idle wait, so the measured idle cost is unchanged and the `tx07` idle measurements stand.
+<!-- /ANCHOR:adr-007-decision -->
+
+---
+
+<!-- ANCHOR:adr-007-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Cap the wait after input (chosen)** | one tick source, the idle measurements stand, two lines with a test that failed first | the flag is still read once per pass | 8/10 |
+| Draw-loop ticks | no pump wait at all | two tick sources and a re-measure of the idle cost | 5/10 |
+| A fixed short poll | simple | idle wake-ups, against NFR-P01 | 2/10 |
+
+**Why this one**: it fixes the lag with the smallest change that keeps the idle cost the round already measured.
+<!-- /ANCHOR:adr-007-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-007-consequences -->
+### Consequences
+
+**What improves**:
+- the first spinner step lands about a quarter second after the send instead of up to a second late.
+
+**What it costs**:
+- nothing to the idle path, whose wait is untouched when nothing arrives.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A send that lands just after the tick check still waits one step | L | the cap is one step, 250 ms, which the new test asserts |
+<!-- /ANCHOR:adr-007-consequences -->
+
+---
+
+<!-- ANCHOR:adr-007-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the first step came about 950 ms after the key |
+| 2 | **Beyond Local Maxima?** | PASS | three fixes were weighed |
+| 3 | **Sufficient?** | PASS | two lines in `pump` |
+| 4 | **Fits Goal?** | PASS | NFR-P01's idle rule and the measured cost both hold |
+| 5 | **Open Horizons?** | PASS | draw-loop ticks stay available if a second mover needs them |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-007-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-007-impl -->
+### Implementation
+
+**What changes**: `src/event.rs`, commit `27f9df698bf`. The new test `tx_07_the_first_step_comes_a_quarter_second_after_the_key` failed three of three on the old pump, the step came about 950 ms after the key.
+
+**How to roll back**: revert the commit, which brings back the once-per-pass flag read and the late first step.
+<!-- /ANCHOR:adr-007-impl -->
+<!-- /ANCHOR:adr-007 -->
+
+---
+
+<!-- ANCHOR:adr-008 -->
+## ADR-008: The finished-run line names the first run and adds `+N` for the rest, and a failed run draws in the failed roles
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-008-context -->
+### Context
+
+The Z2 round 1 review's P2-5, "small behaviour notes on the finished-run line". `✗ <bot> failed` drew whole in the muted status role, mark included, so a failed run read no louder than a done one in colour, and when several runs finished in one read only the first was named. The operator is asleep and the order Q110 asks for the sound option.
+
+### Constraints
+
+- The line lives on one row, so rotating names needs a timer and hides names between frames.
+- The failure line's convention is a mark in the failed mark role plus words in the failed status role, both through the sheet.
+<!-- /ANCHOR:adr-008-context -->
+
+---
+
+<!-- ANCHOR:adr-008-decision -->
+### Decision
+
+**We chose**: the line names the first run and adds `+N` for the rest, and a failed run draws its mark in `roles.mark_failed` and its words in `roles.status_failed`.
+
+**How it works**: naming the first and counting the rest needs no timer and fits one row. The failed pair is the one the failure line already uses, through the sheet, so a failed run reads exactly like the failure line it answers.
+<!-- /ANCHOR:adr-008-decision -->
+
+---
+
+<!-- ANCHOR:adr-008-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Name the first and count the rest (chosen)** | no timer, fits one row | the later names read as a count | 7/10 |
+| Rotate the names | every name shows | needs a timer and hides names between frames | 4/10 |
+| Draw the whole failed line in the mark role | louder still | breaks the failure line's convention of mark plus status text | 3/10 |
+
+**Why this one**: it answers both notes on the one row the line has, and the failed pair matches the convention the sheet already carries.
+<!-- /ANCHOR:adr-008-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-008-consequences -->
+### Consequences
+
+**What improves**:
+- a failed run reads as loud as the failure line, and every run that finished in the read is counted.
+
+**What it costs**:
+- runs past the first read as `+N`, not names, for the five seconds the line stands.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The count grows past what the row can show | L | the row truncates as any status row does |
+<!-- /ANCHOR:adr-008-consequences -->
+
+---
+
+<!-- ANCHOR:adr-008-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | a failed run read no louder than a done one |
+| 2 | **Beyond Local Maxima?** | PASS | three shapes were weighed |
+| 3 | **Sufficient?** | PASS | a count and two roles |
+| 4 | **Fits Goal?** | PASS | REQ-003's "names the bot and the outcome" holds on the first name |
+| 5 | **Open Horizons?** | PASS | rotation can still come back with its own timer |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-008-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-008-impl -->
+### Implementation
+
+**What changes**: `src/state.rs`, `src/components/status_line.rs` and `tests/panes.rs`, commit `65c37347c39`. Both new pane tests failed on the old code: no `+1` on the row, and the failed mark drew in the plain ink (left Reset, right Red).
+
+**How to roll back**: revert the commit, which brings back the single name and the muted failed mark.
+<!-- /ANCHOR:adr-008-impl -->
+<!-- /ANCHOR:adr-008 -->

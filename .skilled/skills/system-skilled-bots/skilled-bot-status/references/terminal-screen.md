@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.15.0
+version: 1.0.16.0
 ---
 
 # Bots Terminal Screen
@@ -446,7 +446,7 @@ A failure draws its first line behind the `✗` mark in the error colour, with e
 
 The flag the top bar could not hold draws alone, by the bar's own rule: a failed read or a listener that is down draws in the error colour and a stale age draws in the stale colour.
 
-A run that was working in the last Activity read and is done or failed in the next one draws `✓ <bot> done` or `✗ <bot> failed` for five seconds, then the row goes back to the working text.
+A run that was working in the last Activity read and is done or failed in the next one draws `✓ <bot> done` or `✗ <bot> failed` for five seconds, then the row goes back to the working text. A failed run draws its `✗` in the failed mark role and its words in the failed status role, the same pair the failure line uses. When several runs finish in one read, the first is named and the rest are counted, as `✓ <bot> done +1`.
 
 At rest the row reads `<n> working · read <age> ago` while the last good Activity read is younger than 30 seconds and holds a working row. A fresh read with nothing working, and any read past 30 seconds, gives way to `Activity read <age> ago`, because a count from a poll two minutes ago describes the last read and not the screen. The row draws nothing until an activity read lands.
 

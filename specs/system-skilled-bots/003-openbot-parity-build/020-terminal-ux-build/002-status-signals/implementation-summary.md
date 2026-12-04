@@ -53,7 +53,7 @@ The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`
 
 ### Phase 2: status-signals
 
-The five status-signal rows of the 016.006 research land in the `bots-tui` crate. TX-01 posts an OSC 9 desktop notification naming the open count when it rises under `--bell`, wrapped for tmux and falling back to BEL elsewhere. TX-07 cycles the working marker through spinner frames on a 250 ms tick that returns to the idle tick when nothing works. TX-08 draws a five-second status line naming the bot and the outcome when a working run becomes done or failed. TX-23 draws as Mono when stdout is not a terminal, so the frames carry no SGR colour or style sequence. TX-21 records the `ui-idle` ready metric in the 019 harness and compares a later run against that baseline rather than a fixed figure.
+The five status-signal rows of the 016.006 research land in the `bots-tui` crate. TX-01 is held under ADR-001 and posts nothing, because its OSC 9 lift source is not on disk and the overnight order bars network. TX-07 steps the working marker through spinner frames on a 250 ms tick only while a chat send is out, and the tick returns to one second when nothing moves (ADR-004). TX-08 draws a five-second status line naming the bot and the outcome when a working run becomes done or failed, counts the runs past the first with `+N` and draws a failed run in the failed mark and status roles (ADR-008). TX-23 draws as Mono when stdout is not a terminal, so the frames carry no SGR colour sequence while Mono's bold and dim stay (ADR-003). TX-21 records the `ui-idle` ready metric in the 019 harness and compares a later run against that baseline rather than a fixed figure.
 
 Each crate row gets a test named after it, so `ct tx_NN_` finds it. TX-21 has no crate test, because its edits live in 019.001's harness, `cases.json` and `measure.mjs` (PD-10, PD-16).
 
@@ -61,25 +61,32 @@ Each crate row gets a test named after it, so `ct tx_NN_` finds it. TX-21 has no
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `.skilled/crates/bots-tui/src/notify_osc.rs` | Created | The lifted OSC 9 module of TX-01, with its Apache-2.0 header and attribution lines (D8) |
-| `.skilled/crates/bots-tui/src/app.rs` | Modified | Posts the OSC 9 notification when a read raises the open count (TX-01) |
-| `.skilled/crates/bots-tui/src/lib.rs` | Modified | Registers `notify_osc` and draws Mono when stdout is not a terminal (TX-01, TX-23) |
-| `.skilled/crates/bots-tui/src/event.rs` | Modified | The 250 ms tick while a send or run is working, back to the idle tick when nothing works (TX-07) |
-| `.skilled/crates/bots-tui/src/theme.rs` | Modified | The spinner frames of TX-07 (D9) |
-| `.skilled/crates/bots-tui/src/state.rs` | Modified | The working-to-done or failed transition the toast reads (TX-08) |
-| `.skilled/crates/bots-tui/src/view/panes.rs` | Modified | The spinner marker in the working line (TX-07) |
-| `.skilled/crates/bots-tui/src/view/footer.rs` | Modified | The five-second finish or fail line on the status row (TX-08) |
-| `.skilled/crates/bots-tui/tests/end_to_end.rs` | Modified | The `tx_01_` and `tx_23_` tests |
-| `.skilled/crates/bots-tui/tests/panes.rs` | Modified | The `tx_07_` and `tx_08_` tests |
-| `.skilled/crates/bots-tui/README.md` | Modified | The licence section names the lifted file, the glyph table lists the spinner frames, and the line that says the screen reads `NO_COLOR` and `TERM` names the non-tty rule (TX-01, TX-07, TX-23) |
-| `.skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` | Modified | Names `codex-rs/tui/src/notifications/osc.rs` as the lifted source path (TX-01) |
+| `.skilled/crates/bots-tui/src/app.rs` | Modified | The `App` owns the working flag and stores `spinner_moving` into it after every message (TX-07) |
+| `.skilled/crates/bots-tui/src/event.rs` | Modified | The 250 ms tick while a send is out, the `watch_working` hand-off and the one-step cap after an input event (TX-07) |
+| `.skilled/crates/bots-tui/src/state.rs` | Modified | `spinner_moving`, the exit hint aged by the clock and `finished_run` with the `+N` count (TX-07, TX-08) |
+| `.skilled/crates/bots-tui/src/lib.rs` | Modified | `with_tty_mono(std::io::stdout().is_terminal())` (TX-23) |
+| `.skilled/crates/bots-tui/src/style/sheet.rs` | Modified | `SHEET.spinner` and the failed mark and status roles (TX-07, TX-08) |
+| `.skilled/crates/bots-tui/src/style/look.rs` | Modified | `Look::spinner` reads the frame from the screen's clock (TX-07) |
+| `.skilled/crates/bots-tui/src/components/working_line.rs` | Modified | The working mark draws the spinner frame (TX-07) |
+| `.skilled/crates/bots-tui/src/components/status_line.rs` | Modified | The five-second finished line, the `+N` count and the failed roles (TX-08) |
+| `.skilled/crates/bots-tui/src/style/README.md` | Modified | The sheet counts six parts, `spinner` included (fix round 1) |
+| `.skilled/crates/bots-tui/src/components/README.md` | Modified | The status row's cases name the finished run (fix round 1) |
+| `.skilled/crates/bots-tui/tests/panes.rs` | Modified | The `tx_07_` and `tx_08_` pane tests, among them the 4 999 ms bound and the failed roles (TX-07, TX-08) |
+| `.skilled/crates/bots-tui/tests/render_keys.rs` | Modified | The `tx_07_` exit-hint test through the key path (TX-07) |
+| `.skilled/crates/bots-tui/tests/end_to_end.rs` | Modified | The `tx_23_` builder test (TX-23) |
+| `.skilled/crates/bots-tui/tests/pty_smoke.rs` | Modified | `tx_23_` runs the real binary with stdout on a pipe (TX-23) |
+| `.skilled/crates/bots-tui/tests/gallery/frame.rs` | Modified | The exit-hint frame follows the clock-aged hint (TX-07) |
+| `.skilled/crates/bots-tui/tests/golden/chat.txt` and `tests/golden/lists.txt` | Modified | The frames the new draws produce (TX-07, TX-08) |
+| `.skilled/crates/bots-tui/README.md` | Modified | The spinner frames, the status row order with the finished-run line and the non-tty Mono rule (TX-07, TX-08, TX-23) |
+| `.skilled/crates/bots-tui/design/chat-mockups.md` and its packet copy `specs/system-skilled-bots/003-openbot-parity-build/010-conversations/001-chat-ux-and-pane-map/design/mockups.md` | Modified | The frames TX-07 and TX-08 change, both copies in one commit (PD-11) |
+| `.skilled/skills/system-skilled-bots/skilled-bot-status/references/terminal-screen.md` | Modified | The five-case order, the clock-aged hint and the tick sentence (TX-07, TX-08) |
 | `specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/cases.json` | Modified | Records the `ui-idle` ready metric the compare reads (TX-21, PD-10, PD-16) |
 | `specs/system-skilled-bots/003-openbot-parity-build/019-performance-audit/001-measure-and-audit/scratch/harness/measure.mjs` | Modified | The `--report` step prints a `ui-idle` run's ready median beside 019.001's baseline ready median (TX-21, PD-16) |
 | `scratch/tx21.md` | Created | The exact TX-21 harness edit, written at T000 before that task runs (PD-10) |
+| `scratch/` run records | Created | The `tx07-before`, `tx07-after` and `tx21-run` jsonl and report pairs (REQ-010, REQ-012) |
+| `decision-record.md` | Created | ADR-001 to ADR-008 |
 | `evidence/review.md` | Created | The review rows |
-| `.skilled/crates/bots-tui/design/mockups.md` and `design/chat-mockups.md` with their packet copies | Modified | Only when a row changes a frame, both copies in one commit (PD-11) |
-| `.skilled/skills/system-skilled-bots/ARCHITECTURE.md` and `assets/architecture-map.html` | Modified | Only when a row changes how parts connect |
-| `.skilled/skills/system-skilled-bots/manual-testing-playbook/` | Modified | Only by updating an existing scenario, so the count stays 58 |
+| The packet's remaining docs | Modified | `spec.md`, `tasks.md`, `goal.md`, `acceptance-criteria.md`, this summary and `graph-metadata.json` record the build and fix round 1 |
 
 ### Gates
 
@@ -113,6 +120,13 @@ Base: 2613b488f3ea5c99788c26ddf75a261a3b8378c0
 | `e5ad86fa3aa` | T006 README | cli-pi | the non-tty sentence landed, the TX-01 sentence held (ADR-001) |
 | `9ce4856e822` | Z1 `terminal-screen.md` | cli-pi | playbook `PASS` with `scenarios=58` and `violations=0` |
 | `920c371464e` | idle and startup run records | not recorded | `tx21-run.md` and the `tx07-before` and `tx07-after` records |
+| `c64a42f2770` | Fix round 1: P1-1, the exit hint ages by the clock | cli-pi | the new `tx_07_the_exit_hint_stands_a_second_while_a_send_is_out` failed on the old code with "500 ms after the press cleared the hint" |
+| `fb243b55a52` | Fix round 1: P2-1, the finished line bounded from below | cli-pi | `FINISHED_MS` at 4 000 and at 1 each fail `tx_08_a_finished_run_is_named_for_five_seconds` at the new 4 999 ms check |
+| `702827c9267` | Fix round 1: P1-2, the `App` owns the working flag | cli-devin swe-2-max | deleting the flag store in `App::handle` fails `tx_07_a_chat_send_sets_the_working_flag_and_its_reply_clears_it`, and deleting `events.watch_working` fails `tx_07_the_loop_hands_its_working_flag_to_the_event_source` |
+| `ed5d3466738` | Fix round 1: P1-2, `tx_23_` runs the real binary piped | cli-pi GLM | deleting `.with_tty_mono(std::io::stdout().is_terminal())` fails `tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour` |
+| `65c37347c39` | Fix round 1: P2-5, the failed roles and the `+N` count | cli-pi | both new pane tests failed on the old code: no `+1` on the row, and the failed mark drew in the plain ink |
+| `27f9df698bf` | Fix round 1: P2-2, the pump re-reads the flag after a key | cli-devin swe-2-max | `tx_07_the_first_step_comes_a_quarter_second_after_the_key` failed three of three on the old pump |
+| the docs commit of fix round 1 | Fix round 1: P2-3 stale docs and P2-4 AC rows | cli-pi and cli-devin | the docs-round `rg` checks and strict validation |
 
 ### Waves to Come
 
@@ -165,10 +179,10 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 | Check | Result |
 |-------|--------|
 | REQ-001 `ct tx_01_` prints at least `1` | Held: ADR-001 |
-| REQ-002 `ct tx_07_` prints at least `1` | Observed: `ct tx_07_` prints `4` in the lib target and `1` in the panes target at `9ce4856e822` |
-| REQ-003 `ct tx_08_` prints at least `1` | Observed: `ct tx_08_` prints `1` in the lib target and `1` in the panes target at `9ce4856e822` |
-| REQ-004 `ct tx_23_` prints at least `1` | Observed: `ct tx_23_` prints `1` in the lib target and `1` in the panes target at `9ce4856e822`. The piped frames keep Mono's bold and dim (ADR-003) |
-| REQ-005 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Observed at `9ce4856e822`: `cargo fmt --check` and `cargo clippy --all-targets -D warnings` both exit 0, and the full crate suite through the suite lock exits 0 with 735 passed, 0 failed and 1 ignored across 13 binaries |
+| REQ-002 `ct tx_07_` prints at least `1` | Observed: `ct tx_07_` prints `7` in the lib target, `1` in the panes target and `1` in the render_keys target at `27f9df698bf` |
+| REQ-003 `ct tx_08_` prints at least `1` | Observed: `ct tx_08_` prints `1` in the lib target and `3` in the panes target at `27f9df698bf` |
+| REQ-004 `ct tx_23_` prints at least `1` | Observed: `ct tx_23_` prints `1` in the lib target, `1` in the end_to_end target and `1` in the pty_smoke target at `27f9df698bf`. The piped frames keep Mono's bold and dim (ADR-003) |
+| REQ-005 `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0 | Observed at `27f9df698bf`: `cargo fmt --check` and `cargo clippy --all-targets -D warnings` both exit 0, and the full crate suite through the suite lock exits 0 with 742 passed, 0 failed and 1 ignored across 13 binaries |
 | REQ-006 `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0` | Observed: `PASS` with `scenarios=58` and `violations=0` at `9ce4856e822` |
 | REQ-007 `rg -c 'codex-rs/tui/src/notifications/osc\.rs' $TP` prints at least `1` | Held: ADR-001 |
 | REQ-008 `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1` and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing | Pending: the coordinator's Fable review |
@@ -188,7 +202,7 @@ The plan unit recorded these deviations from the phase's default shape, each wit
 3. **The 019.001 and 019.003 waits have no command in the design sheet.** The Gates rows record the waits, and T000 proves them by writing `scratch/tx21.md` before T005 runs (PD-16).
 4. **A frame fixture may change.** TX-07 changes the working marker, so its frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).
 5. **A playbook gap is recorded here.** A gap a row records goes under this heading, owned by the operator. It also goes into the closing `### Playbook gaps` note of 020's parent `spec.md`, because 018.016 has merged before 020 starts (PD-13). No gap is known at plan time.
-6. **Activity rows keep their working glyph, and the fast tick follows only a send.** Every Working mark outside the chat working line keeps `◑`, and the 250 ms tick runs only while a chat send is out (ADR-002, ADR-004).
+6. **Activity rows keep their working glyph, and the fast tick follows only a send.** Every Working mark outside the chat working line keeps `◑`, the 250 ms tick runs only while a chat send is out (ADR-002, ADR-004), and the exit hint ages by the clock, two seconds from the tick before the press (ADR-005).
 <!-- /ANCHOR:limitations -->
 
 ---

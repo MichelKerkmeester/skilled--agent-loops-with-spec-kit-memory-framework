@@ -16,7 +16,7 @@ version: 1.0.0.0
 
 `style/` decides how bots-ui looks. `sheet.rs` holds every value the screen draws with, one line per entry, and `look.rs` holds the types behind those entries and the resolver that turns a role into a ratatui `Style`. A component takes a `Look` and names a role or a key, so the value is decided here and nowhere else.
 
-The sheet has five parts: 18 inks, 40 roles, 24 glyphs, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
+The sheet has six parts: 18 inks, 40 roles, 24 glyphs, the working mark's ten spinner frames and their four ASCII stand-ins, one border and two column widths. An ink is a colour of three tiers. A role is an ink, an optional background and the weights it adds, with a second weight set for the 16-colour tier. A glyph is the character and the ASCII stand-in for it. The parts are closed lists, so a role, a glyph or a width the sheet does not name does not compile.
 
 The sheet is a `const`, so no file is read at run time. There is no parse of a value and no start-up error, and a bad value fails the build at the line that holds it. `Theme::look()` returns the one look a frame draws with. The tier it draws at is read once at start: `COLORTERM` naming `truecolor` or `24bit` gives the 24-bit values, a `TERM` holding `256color` gives the indexed ones and every other terminal gets the 16 words.
 
@@ -195,7 +195,7 @@ style/
 ├── look.rs       # the sheet's types, their const builders and the resolver
 ├── metrics.rs    # the sizes the drawing code and the key logic both read
 ├── mod.rs        # the theme, the palette and the Mono rule
-├── sheet.rs      # the values: inks, roles, glyphs, borders and column widths
+├── sheet.rs      # the values: inks, roles, glyphs, spinner frames, borders and column widths
 └── README.md
 ```
 
@@ -207,8 +207,8 @@ The folder is flat and holds no subfolder.
 
 | File | Responsibility |
 |---|---|
-| `sheet.rs` | `SHEET`, the one value every frame draws with: its `colors`, `roles`, `glyphs`, `borders` and `spacing` blocks. Its tests sweep every glyph and every role. |
-| `look.rs` | The types: `Colour`, `Ink`, `Inks`, `Role`, `Roles`, `Glyph`, `Glyphs`, `BorderKind`, `Borders`, `Spacing`, `Sheet`, `Tier` and `Look`. The 17 colour constants and `PLAIN`. The builders `idx`, `hex`, `tiers`, `role`, `on_top` and `glyph`, plus the weight and background methods on `Role`. The resolver `Look::new`, `role`, `filled`, `banded`, `glyph`, `spacing` and `panel_box`. |
+| `sheet.rs` | `SHEET`, the one value every frame draws with: its `colors`, `roles`, `glyphs`, `spinner`, `borders` and `spacing` blocks. Its tests sweep every glyph and every role. |
+| `look.rs` | The types: `Colour`, `Ink`, `Inks`, `Role`, `Roles`, `Glyph`, `Glyphs`, `Frames`, `BorderKind`, `Borders`, `Spacing`, `Sheet`, `Tier` and `Look`. The 17 colour constants and `PLAIN`. The builders `idx`, `hex`, `tiers`, `role`, `on_top` and `glyph`, plus the weight and background methods on `Role`. The resolver `Look::new`, `role`, `filled`, `banded`, `glyph`, `spacing` and `panel_box`. |
 | `metrics.rs` | The 23 frame sizes the key logic reads beside the drawing code (section 4). |
 | `mod.rs` | `Theme` with its `mono`, `ascii` and `tier` fields. The methods `Theme::new`, `Theme::look` and `Theme::colors`. `Colors`, the 13-colour palette with `Colors::all`. `NO_COLOUR`, the palette a Mono screen draws. |
 | `ascii.rs` | `ascii_symbol`, the last ASCII pass of a frame, with its fallback table. |
