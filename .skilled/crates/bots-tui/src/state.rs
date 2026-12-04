@@ -1432,6 +1432,22 @@ pub fn on_fetched(
         return;
     }
     set_in_flight(state, surface, false);
+    // A selection holds cells, so the text under it is read before and after the read: a read that
+    // moves other text under it clears it, and the release then copies nothing.
+    let selected = state
+        .selection
+        .map(|selection| selection.text(&crate::selection::frame(state)));
+    on_read(state, surface, generation, outcome);
+    if let (Some(before), Some(selection)) = (selected, state.selection) {
+        if selection.text(&crate::selection::frame(state)) != before {
+            state.selection = None;
+            state.press = None;
+        }
+    }
+}
+
+/// Stores one read's reply, once `on_fetched` has matched its generation.
+fn on_read(state: &mut State, surface: Surface, generation: u64, outcome: Result<Read, ReadError>) {
     // A transcript read that lands while the window is scrolled keeps the window where it was, so
     // the lines the read added above it do not move it.
     let before =

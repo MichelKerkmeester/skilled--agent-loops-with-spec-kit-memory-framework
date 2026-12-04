@@ -2478,3 +2478,36 @@ fn tx_26_a_drag_over_wrapped_turns_copies_the_message_text() {
         }]
     );
 }
+
+/// A read that changes the text under a held drag clears the selection, so the release copies
+/// nothing the operator did not select; a read that leaves that text where it was keeps it.
+#[test]
+fn tx_26_a_read_that_moves_the_text_under_a_selection_clears_it() {
+    let mut state = chat_in("rows", 80, 24);
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Esc));
+    let (x, y) = cell_of(&state, "Three merges");
+    update(&mut state, Msg::Click { column: x, row: y });
+    update(
+        &mut state,
+        Msg::Drag {
+            column: x + 11,
+            row: y,
+        },
+    );
+    let mut same = state.clone();
+    land(&mut same, Surface::Chat, Payload::Chat(fresh_transcript()));
+    assert!(
+        same.selection.is_some(),
+        "the same text keeps the selection"
+    );
+    let mut longer = fresh_transcript();
+    for n in 0..6 {
+        longer
+            .messages
+            .push(message(Role::Bot, &format!("Another reply {n}"), "bot"));
+    }
+    land(&mut state, Surface::Chat, Payload::Chat(longer));
+    assert_eq!(state.selection, None);
+    assert!(update(&mut state, Msg::Release).is_empty());
+}
