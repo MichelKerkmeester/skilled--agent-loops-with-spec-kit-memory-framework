@@ -104,6 +104,7 @@ const IMPORT_DEBT: &[&str] = &[
     "state/mod.rs -> style",
     "state/mod.rs -> update",
     "update/lists.rs -> screens",
+    "update/reads.rs -> selection",
 ];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.

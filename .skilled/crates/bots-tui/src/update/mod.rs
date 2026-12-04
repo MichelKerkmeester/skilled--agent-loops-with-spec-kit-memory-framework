@@ -13,6 +13,9 @@ pub mod lists;
 /// The answer panel's actions.
 pub mod overlay;
 
+/// Reads, replies, generations and identity.
+pub mod reads;
+
 #[cfg(test)]
 /// Fixtures the reducer tests share.
 pub(crate) mod test_support;
