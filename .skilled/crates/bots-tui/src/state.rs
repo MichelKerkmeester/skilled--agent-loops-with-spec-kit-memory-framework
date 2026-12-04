@@ -36,6 +36,10 @@ pub const GRANT_HOURS: u32 = 1;
 /// How long the status row names a run that just finished.
 pub const FINISHED_MS: EpochMs = 5_000;
 
+/// How long the exit hint stands, counted from the tick before the press, so the hint stands one to
+/// two seconds whatever the tick interval.
+pub const EXIT_HINT_MS: EpochMs = 2_000;
+
 /// An inbox item's id, the selection key and the only target an answer carries.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Deserialize)]
 #[serde(transparent)]
@@ -311,13 +315,13 @@ pub struct RowFilters {
     pub routines: String,
 }
 
-/// The exit hint: the key that drew it and the ticks seen since the press.
+/// The exit hint: the key that drew it and the tick time it was drawn at.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ExitHint {
     /// The key that drew the hint.
     pub key: ExitKey,
-    /// The ticks seen since the press.
-    pub ticks: u8,
+    /// The tick time the press landed at, the clock the hint ages by.
+    pub at: EpochMs,
 }
 
 /// A run the newest Activity read saw finish, which the status row names until `until`.
@@ -1054,7 +1058,7 @@ fn mark_touched(state: &mut State) {
 
 /// Sets the clock and refreshes when the poll is due.
 pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
-    tick_exit_hint(state);
+    tick_exit_hint(state, now);
     state.now = now;
     if now >= state.next_poll_at {
         refresh(state)
@@ -1063,14 +1067,14 @@ pub fn on_tick(state: &mut State, now: EpochMs) -> Vec<Effect> {
     }
 }
 
-/// Ages the exit hint by one tick and clears it on the second, so a press the operator walked away
-/// from stops offering to quit.
-fn tick_exit_hint(state: &mut State) {
-    let Some(hint) = state.exit_hint.as_mut() else {
+/// Clears the exit hint once two seconds have passed since the tick before the press, so a press
+/// the operator walked away from stops offering to quit, and the hint stands as long while a send
+/// ticks fast as on the idle tick.
+fn tick_exit_hint(state: &mut State, now: EpochMs) {
+    let Some(hint) = state.exit_hint.as_ref() else {
         return;
     };
-    hint.ticks = hint.ticks.saturating_add(1);
-    if hint.ticks >= 2 {
+    if now.saturating_sub(hint.at) >= EXIT_HINT_MS {
         state.exit_hint = None;
     }
 }
@@ -1821,7 +1825,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
             // A second exit press while the hint is drawn is the one that leaves the screen.
             Some(_) => vec![Effect::Quit { code: 0 }],
             None => {
-                state.exit_hint = Some(ExitHint { key, ticks: 0 });
+                state.exit_hint = Some(ExitHint { key, at: state.now });
                 Vec::new()
             }
         },

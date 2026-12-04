@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.14.0
+version: 1.0.15.0
 ---
 
 # Bots Terminal Screen
@@ -440,7 +440,7 @@ The picker draws one row per bot with the named conversations indented two colum
 
 The row keeps one blank column at each end and draws one of five things, in this order: an exit hint, a failure, the flag the top bar could not hold, a run that just finished, or the working text beside the needs-you notice.
 
-An exit hint outranks the rest: the first `Ctrl+C` or `Ctrl+D` press draws `Second <key> quits`, or `Second <key> quits and drops the unsent draft to <bot>` while a chat draft is unsent, shortened to `<key> again drops draft` when the row is too narrow, and the hint clears after two ticks.
+An exit hint outranks the rest: the first `Ctrl+C` or `Ctrl+D` press draws `Second <key> quits`, or `Second <key> quits and drops the unsent draft to <bot>` while a chat draft is unsent, shortened to `<key> again drops draft` when the row is too narrow, and the hint clears two seconds after the tick before the press, so it stands one to two seconds whether the screen ticks each second or each quarter second while a send is out.
 
 A failure draws its first line behind the `✗` mark in the error colour, with every control character replaced by `?`. Only the first line is kept, so a stack trace cannot push the footer off the screen. A send that removed hidden characters from the draft is a notice and not a failure, so it draws plain in the text colour: `Removed <n> hidden characters before sending.`, with `character` in the singular.
 

@@ -411,7 +411,7 @@ mod tests {
         });
         state.exit_hint = Some(ExitHint {
             key: ExitKey::CtrlC,
-            ticks: 0,
+            at: 0,
         });
         assert_eq!(status_row(&state, 80, &look()), "Second Ctrl+C quits");
         assert_eq!(

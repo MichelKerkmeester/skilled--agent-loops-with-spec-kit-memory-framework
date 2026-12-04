@@ -1822,6 +1822,47 @@ fn ui_09_the_hint_clears_on_the_second_tick_and_on_another_key() {
     assert_eq!(state.active_tab, Tab::Inbox);
 }
 
+/// While a send is out the screen ticks every quarter second, and the hint still stands a second
+/// after the press, because it ages by the clock and not by the count of ticks.
+#[test]
+fn tx_07_the_exit_hint_stands_a_second_while_a_send_is_out() {
+    let mut state = shell(80, 24);
+    state.chat_view.sending = Some(ChatSending {
+        bot: BotId("hello".to_string()),
+        text: "is the release ready?".to_string(),
+        removed: 0,
+        started_at: state.now,
+    });
+    assert_eq!(
+        bots_tui::event::tick_interval(bots_tui::state::spinner_moving(&state)),
+        std::time::Duration::from_millis(250),
+        "a send out does not tick every quarter second"
+    );
+
+    let now = state.now;
+    press(&mut state, Key::Ctrl('d'));
+    assert!(state.exit_hint.is_some(), "the exit key drew no hint");
+
+    for ms in [250_i64, 500, 750, 1_000] {
+        update(&mut state, Msg::Tick { now: now + ms });
+        assert!(
+            state.exit_hint.is_some(),
+            "{ms} ms after the press cleared the hint"
+        );
+    }
+
+    update(&mut state, Msg::Tick { now: now + 1_750 });
+    assert!(
+        state.exit_hint.is_some(),
+        "1750 ms after the press cleared the hint"
+    );
+    update(&mut state, Msg::Tick { now: now + 2_000 });
+    assert!(
+        state.exit_hint.is_none(),
+        "2000 ms after the press kept the hint"
+    );
+}
+
 /// The too-small screen keeps its single Ctrl+D, so a screen with no room for the hint still leaves.
 #[test]
 fn ui_09_too_small_keeps_one_ctrl_d() {

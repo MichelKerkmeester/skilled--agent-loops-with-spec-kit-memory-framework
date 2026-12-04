@@ -304,7 +304,7 @@ pub fn entries() -> Vec<Entry> {
             let mut state = activity_state();
             state.exit_hint = Some(ExitHint {
                 key: ExitKey::CtrlC,
-                ticks: 1,
+                at: 0,
             });
             status_line::draw_status(frame, area, &state, look)
         }),
@@ -317,7 +317,7 @@ pub fn entries() -> Vec<Entry> {
                 let mut state = activity_state();
                 state.exit_hint = Some(ExitHint {
                     key: ExitKey::CtrlC,
-                    ticks: 1,
+                    at: 0,
                 });
                 state.chat_view.bot = Some(BotId("hello".to_string()));
                 state.chat_view.draft = "is the release ready?".to_string();
