@@ -451,3 +451,18 @@ pub fn chat_unanswered(state: &State, index: usize) -> bool {
     }
     true
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The open file list hands only the exit, redraw and suspend keys to the table, so every
+    /// other key while the list is open stays the list's own.
+    #[test]
+    fn file_list_passes_the_exit_redraw_and_suspend_keys() {
+        assert!(file_list_passes(Key::Ctrl('d')));
+        assert!(file_list_passes(Key::Ctrl('l')));
+        assert!(file_list_passes(Key::Ctrl('z')));
+        assert!(!file_list_passes(Key::Char('l')));
+    }
+}
