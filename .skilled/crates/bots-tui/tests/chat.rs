@@ -2863,3 +2863,63 @@ fn tx_22_the_earlier_marker_names_the_operator_line_above_the_window() {
         .expect("a marker");
     assert!(top.trim_end().ends_with("PgUp"), "no operator line: {top}");
 }
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Send Outcome Fixes
+// ───────────────────────────────────────────────────────────────────
+
+/// A chat on `hello` with the fixture transcript, the composer focused and `hi` sent, so the send
+/// is out and the reply is the next message.
+fn hello_sent() -> State {
+    let mut state = support::base(80, 24);
+    land_chat(&mut state, "chat-transcript.json");
+    update(&mut state, Msg::Key(Key::Enter));
+    for c in "hi".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(effects.len(), 1, "the send goes out: {effects:?}");
+    state
+}
+
+/// The reply to the `hi` send of `hello_sent`, with the exit code and the line it left.
+fn reply(state: &mut State, code: i32, warning: Option<&str>) -> Vec<Effect> {
+    update(
+        state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            text: "hi".to_string(),
+            outcome: Ok(bots_tui::state::ChatOk {
+                code,
+                warning: warning.map(str::to_string),
+            }),
+        },
+    )
+}
+
+/// A send whose run failed after the message was appended puts the line back in the draft, so the
+/// notice's `Enter send again` sends it, and a send that went through with a stray stderr line
+/// never offers a resend that would send nothing.
+#[test]
+fn tx_00_a_failed_send_offers_enter_send_again_only_with_its_text_back() {
+    let mut state = hello_sent();
+    reply(&mut state, 1, Some("bots: chat --message exited 1: run failed"));
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(drawn.contains("Enter send again"), "{drawn}");
+    assert_eq!(state.chat_view.draft, "hi", "the failed line is back to send again");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        vec![Effect::ChatSend {
+            bot: support::hello(),
+            text: "hi".to_string(),
+        }],
+        "Enter sends the failed line again"
+    );
+
+    let mut state = hello_sent();
+    reply(&mut state, 0, Some("bots: a note the send left"));
+    assert_eq!(state.chat_view.draft, "", "a send that went through keeps no draft");
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(!drawn.contains("send again"), "{drawn}");
+}

@@ -5090,6 +5090,11 @@ pub fn on_chat_sent(
     state.chat_view.sending = None;
     match outcome {
         Ok(ok) => {
+            // A run that failed after the message was appended puts the line back, so the
+            // notice's resend key sends it again, as a refused send's line is put back below.
+            if !matches!(ok.code, 0 | 5) {
+                restore_failed_text(state, &bot, text);
+            }
             match ok.warning {
                 Some(warning) => {
                     state.last_error = Some(StatusLine {
@@ -5116,15 +5121,7 @@ pub fn on_chat_sent(
         Err(error) => {
             // Nothing was appended, so the text goes back to be edited and sent again, but only
             // into the conversation it was written for.
-            if state.chat_view.bot.as_ref() == Some(&bot) {
-                if state.chat_view.draft.trim().is_empty() {
-                    state.chat_view.draft = text;
-                } else {
-                    state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
-                }
-                state.chat_view.caret = state.chat_view.draft.chars().count();
-            }
-            state.chat_view.history_index = None;
+            restore_failed_text(state, &bot, text);
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
                 text: error.line,
@@ -5132,6 +5129,20 @@ pub fn on_chat_sent(
             Vec::new()
         }
     }
+}
+
+/// Puts a failed send's text back in front of the draft, so `Enter` sends it again, but only into
+/// the conversation it was written for.
+fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
+    if state.chat_view.bot.as_ref() == Some(bot) {
+        if state.chat_view.draft.trim().is_empty() {
+            state.chat_view.draft = text;
+        } else {
+            state.chat_view.draft = format!("{text} {}", state.chat_view.draft);
+        }
+        state.chat_view.caret = state.chat_view.draft.chars().count();
+    }
+    state.chat_view.history_index = None;
 }
 
 /// Reads the chosen bot's conversation list, once at a time.
@@ -5471,6 +5482,14 @@ pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
     let line = state.last_error.as_ref()?;
     match line.source {
         Source::ChatSend if is_notice(line) => Some((line, None)),
+        // A focused composer offers the resend key only while its draft holds a line for `Enter`
+        // to send. At rest the key focuses the composer, which is still a step the reader can take.
+        Source::ChatSend
+            if state.chat_view.mode == ChatMode::Typing
+                && state.chat_view.draft.trim().is_empty() =>
+        {
+            Some((line, None))
+        }
         Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
         Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
         _ => None,
