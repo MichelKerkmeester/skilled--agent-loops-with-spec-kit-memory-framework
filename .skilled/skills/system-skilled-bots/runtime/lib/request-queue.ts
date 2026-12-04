@@ -157,7 +157,13 @@ export function enqueueRequest(stateRoot: string, request: QueuedRequest): Resul
   if (!valid.ok) return valid;
   const folders = queueFolders(stateRoot, request.target.identity);
   const temp = join(folders.tmp, `${request.id}.${process.pid}-${randomBytes(6).toString('hex')}.json`);
-  writeFileSync(temp, `${JSON.stringify(request, null, 2)}\n`, { flag: 'wx', mode: FILE_MODE });
+  try {
+    writeFileSync(temp, `${JSON.stringify(request, null, 2)}\n`, { flag: 'wx', mode: FILE_MODE });
+  } catch (error: unknown) {
+    // A full disk or an unwritable tmp/ is a refusal like every later step, so no caller meets a raw throw.
+    rmSync(temp, { force: true });
+    return { ok: false, reason: 'enqueue-write-failed', detail: errorCode(error) };
+  }
   try {
     writeFileSync(join(folders.seen, eventDigest(request.workflowId, request.idempotencyKey)), seenMarkerText(request), {
       flag: 'wx',
