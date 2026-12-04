@@ -2839,15 +2839,40 @@ fn tx_24_the_detail_closes_before_the_drill_returns() {
     assert_eq!(state.active_tab, Tab::Routines);
 }
 
-/// The crumb draws at a wide and a narrow terminal, and the narrow bar still names the active tab.
+/// The crumb draws at a wide terminal and at 80 columns, where the full bar still fits it, and the
+/// bar still names the tabs.
 #[test]
 fn tx_24_the_crumb_draws_wide_and_narrow() {
-    for (cols, rows) in [(120, 40), (60, 24)] {
+    for (cols, rows) in [(120, 40), (80, 24)] {
         let mut state = routines_with_runs(cols, rows);
         press(&mut state, Key::Enter);
         let drawn = draw(&state, cols, rows);
         assert!(drawn[0].contains("from Routines"), "{cols}: {:?}", drawn[0]);
         assert!(drawn[0].contains("Activity"), "{cols}: {:?}", drawn[0]);
+    }
+}
+
+/// On a narrow bar the crumb gives way: the header's right-hand text and the tab labels the bar
+/// drew before the drill stay, since the right-hand text is where stale and listener marks draw.
+#[test]
+fn tx_24_the_crumb_never_costs_the_bar_its_labels_or_right_hand_text() {
+    for (cols, rows) in [(40, 24), (60, 24)] {
+        let mut state = routines_with_runs(cols, rows);
+        let before = draw(&state, cols, rows)[0].clone();
+        assert!(before.contains("bots"), "{cols}: {before:?}");
+        press(&mut state, Key::Enter);
+        assert!(state.drill_origin.is_some(), "{cols}: no drill");
+        let after = draw(&state, cols, rows)[0].clone();
+        let right = before.trim_end().rsplit("   ").next().unwrap_or("").trim();
+        assert!(
+            after.trim_end().ends_with(right),
+            "{cols}: right-hand text {right:?} lost: {after:?}"
+        );
+        if cols == 60 {
+            for label in ["Activity", "Inbox", "Routines", "Chat"] {
+                assert!(after.contains(label), "{cols}: {label} lost: {after:?}");
+            }
+        }
     }
 }
 
