@@ -3359,8 +3359,13 @@ fn viewer_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
 
 /// Whether the screen is still waiting at start-up for the read that chooses a bot and focuses the
 /// composer, on the Chat tab with no panel open, so a typed key belongs to the draft to come.
+///
+/// The window ends when the first status read lands, whatever it returns: a read that lists no
+/// bot or fails focuses no composer, so its keys must keep their bindings.
 fn early_draft(state: &State) -> bool {
     state.start_on_chat
+        && state.status.last_ok_at.is_none()
+        && state.status.error.is_none()
         && state.active_tab == Tab::Chat
         && state.chat_view.bot.is_none()
         && state.chat_view.mode == ChatMode::Main

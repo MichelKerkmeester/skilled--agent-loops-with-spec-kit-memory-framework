@@ -4703,3 +4703,65 @@ fn tx_26_a_click_on_an_ask_choice_takes_the_key_path() {
         );
     }
 }
+
+/// The status read a fresh start-up state takes first: a listing of no bot, or a failure.
+fn first_status_read(state: &mut State, outcome: Result<Read, ReadError>) {
+    state.status.generation = 1;
+    update(
+        state,
+        Msg::Fetched {
+            surface: Surface::Status,
+            generation: 1,
+            outcome,
+        },
+    );
+}
+
+/// A first status read that lists no bot, or fails, ends the start-up typing window, so `r`
+/// reads again, `b` opens the picker and `?` opens help instead of landing in a hidden draft.
+#[test]
+fn tx_26_a_first_read_with_no_bot_or_a_failure_ends_the_early_typing() {
+    let outcomes: [(&str, Result<Read, ReadError>); 2] = [
+        (
+            "no bot",
+            Ok(Read {
+                payload: Payload::Status(StatusPayload::default()),
+                warning: None,
+            }),
+        ),
+        (
+            "failed",
+            Err(ReadError {
+                kind: FailKind::Spawn,
+                line: "bots: not found".to_string(),
+            }),
+        ),
+    ];
+    for (name, outcome) in outcomes {
+        let mut state = bots_tui::state::start_state(Some("/r/mine".to_string()));
+        state.size = Size { cols: 80, rows: 24 };
+        first_status_read(&mut state, outcome);
+        let effects = press(&mut state, Key::Char('r'));
+        assert!(
+            effects.iter().any(|effect| matches!(
+                effect,
+                Effect::Fetch {
+                    surface: Surface::Status,
+                    ..
+                }
+            )),
+            "{name}: r asked for no status read: {effects:?}"
+        );
+        assert_eq!(state.chat_view.draft, "", "{name}: r was typed");
+        press(&mut state, Key::Char('b'));
+        assert_eq!(
+            state.chat_view.mode,
+            ChatMode::Picking,
+            "{name}: b opened no picker"
+        );
+        press(&mut state, Key::Esc);
+        press(&mut state, Key::Char('?'));
+        assert!(state.help.is_some(), "{name}: ? opened no help");
+        assert_eq!(state.chat_view.draft, "", "{name}: a key was typed");
+    }
+}
