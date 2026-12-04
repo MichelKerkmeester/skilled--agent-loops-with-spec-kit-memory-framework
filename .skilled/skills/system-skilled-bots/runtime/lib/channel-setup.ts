@@ -636,7 +636,9 @@ async function answerHandshake(
     const response = await options.host.fetch(url, { method: 'GET' });
     if (response.status !== 200) return `bots: whatsapp handshake failed at ${shown}: HTTP ${response.status}`;
     const body = await response.text();
-    return body === challenge ? null : `bots: whatsapp handshake failed at ${shown}: HTTP ${response.status}`;
+    return body === challenge
+      ? null
+      : `bots: whatsapp handshake failed at ${shown}: the listener answered 200 but did not echo the challenge`;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     const reason = message

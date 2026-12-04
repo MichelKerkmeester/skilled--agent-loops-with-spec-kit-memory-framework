@@ -766,6 +766,36 @@ describe('CS-07 the handshake and the callback URL', () => {
     );
   });
 
+  it('names a 200 that answers something other than the challenge as a mismatch, not as a status', async () => {
+    const world = setupWorld('whatsapp', { tunnel: 'named', hostname: 'bots.example.com' });
+    writeFakeTool(world, 'cloudflared');
+    world.answers.secrets = ['wa-access-planted', 'wa-app-secret-planted', 'wa-phone-id-planted'];
+    world.answers.confirm = [true, true, true];
+
+    // A 200 only says something answered on the port. The step asks whether the listener echoes the
+    // challenge back, so a body that is not it has to be named as that, never as a passing status.
+    world.options.host.fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (!url.startsWith('http://127.0.0.1:8787') && !url.startsWith('https://bots.example.com')) {
+        throw new TypeError(`unexpected fetch: ${url}`);
+      }
+      world.fetchUrls.push(url.split('?')[0]);
+      return new Response('nope', { status: 200 });
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({ kind: 'failed', step: 'handshake' });
+    const failed = world.out.filter((line) =>
+      line.startsWith('bots: whatsapp handshake failed at http://127.0.0.1:8787/'),
+    );
+    expect(failed.length).toBeGreaterThan(0);
+    for (const line of failed) {
+      expect(line).toContain('did not echo the challenge');
+      expect(line).not.toContain('HTTP 200');
+    }
+  });
+
   it('reads an own tunnel back on a flagless check', async () => {
     const world = setupWorld('whatsapp', { tunnel: 'own', hostname: 'bots.example.com' });
     writeFakeTool(world, 'cloudflared');
