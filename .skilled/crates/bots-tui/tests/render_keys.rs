@@ -4847,6 +4847,26 @@ fn tx_25_print_is_a_chat_menu_command_that_arms_plain_text() {
     );
 }
 
+/// `print` keeps a tab, so a code block indented by tabs reads in the shell as it was sent, while
+/// every other control character still prints as `?`.
+#[test]
+fn tx_25_print_keeps_a_tab_and_masks_other_controls() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    run_print(&mut state);
+    state.chat.rows.messages = vec![print_message(
+        bots_tui::model::Role::Bot,
+        "func main() {\n\tfmt.Println(\"hi\")\n}\x1b\u{9b}",
+    )];
+    assert_eq!(
+        bots_tui::state::print_text(&state).as_deref(),
+        Some("func main() {\n\tfmt.Println(\"hi\")\n}??\n")
+    );
+}
+
 /// Opens the menu, types `print` and runs it.
 fn run_print(state: &mut State) {
     press(state, Key::Ctrl('p'));

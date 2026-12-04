@@ -2421,7 +2421,10 @@ pub fn print_text(state: &State) -> Option<String> {
             if human {
                 text.push_str("> ");
             }
-            text.push_str(&crate::text::printable(line));
+            // A tab is kept, so indented code reads as it was sent; every other control
+            // character is masked as the screen masks it.
+            let masked: Vec<String> = line.split('\t').map(crate::text::printable).collect();
+            text.push_str(&masked.join("\t"));
             text.push('\n');
         }
     }
