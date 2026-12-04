@@ -946,13 +946,15 @@ thread_local! {
 /// The stderr a chat send leaves once the progress line it prints before the drain is dropped.
 ///
 /// The screen draws that line itself, so reading it back would put the progress text in the
-/// status row.
+/// status row. The executor's audit note is dropped too: it says how much child output the run
+/// kept back, which is a diagnostic of a send that went through and never a failure to show.
 fn without_progress(stderr: &str) -> String {
     stderr
         .lines()
         .filter(|line| {
             let line = line.trim();
             !(line.starts_with("· ") && line.ends_with(" · working…"))
+                && !line.starts_with("[executor-audit]")
         })
         .collect::<Vec<&str>>()
         .join("\n")
@@ -1841,6 +1843,18 @@ mod tests {
         assert_eq!(first_line(&only_progress), None);
 
         let with_failure = without_progress("· hello · working…\nbots: x\n");
+        assert_eq!(first_line(&with_failure), Some("bots: x".to_string()));
+    }
+
+    /// The executor's audit note on stderr is a diagnostic of a send that went through, so it is
+    /// never the warning a notice draws in the failure ink.
+    #[test]
+    fn tx_00_an_executor_audit_line_is_not_a_warning() {
+        let only_audit = without_progress("[executor-audit] child stdout 812 bytes, not echoed\n");
+        assert_eq!(first_line(&only_audit), None);
+
+        let with_failure =
+            without_progress("[executor-audit] child stdout 812 bytes, not echoed\nbots: x\n");
         assert_eq!(first_line(&with_failure), Some("bots: x".to_string()));
     }
 
