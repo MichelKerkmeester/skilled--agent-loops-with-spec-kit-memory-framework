@@ -38,7 +38,7 @@ _memory:
 |-------|-------|
 | **Spec Folder** | 006-history-and-search |
 | **Status** | In Progress |
-| **Completed** | Not yet: five of six rows built, TX-25 held |
+| **Completed** | Not yet: all six rows built, the Opus medium review pending |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Built on 2026-12-04 by the 020.006 build agent (ADR-001): row 0, which fixes the seven findings of the Opus medium review of 020.004's reopened rounds (`75622582fae` to `9d5ee7b4b0b`, records `464e5965a55`), then TX-12 (`f5092e3568e`), TX-18 with the carried F-1 (`801522ac772`), TX-05 (`56616d258c8`), TX-16 (`f5755d4eb41`) and TX-22 (`a28d9836fbf`), each red first, and the coordinator's extra row that narrows `chat_send_leaves_no_stderr_file` to its own file (`da40db094c0`). TX-25, the `print` menu command, is held at the context limit (ADR-004), so the unit stays In Progress. The keys of each open line are owned by that line (ADR-002), and search matches take the `row_selected` role (ADR-003). The plan text below is kept as written.
+Built on 2026-12-04 by the 020.006 build agent (ADR-001): row 0, which fixes the seven findings of the Opus medium review of 020.004's reopened rounds (`75622582fae` to `9d5ee7b4b0b`, records `464e5965a55`), then TX-12 (`f5092e3568e`), TX-18 with the carried F-1 (`801522ac772`), TX-05 (`56616d258c8`), TX-16 (`f5755d4eb41`) and TX-22 (`a28d9836fbf`), each red first, and the coordinator's extra row that narrows `chat_send_leaves_no_stderr_file` to its own file (`da40db094c0`). Round 2 first built the coordinator's four items from the narrow check of 020.004's round 3, each red first: the start-up typing window ends when the first status read lands (`2e5743cf3f9`), `?` and `/` as the first key are held by a test (`ae5a87dd755`), a link glued to CJK text opens (`a41b263d28e`), and ADR-020 and the selection module's doc match the copy (`cd3d593d7e5`), recorded in 020.004's review log (`999c0e84d10`). Then TX-25, the `print` menu command (`8b324817fe0`, ADR-005), a golden frame of the transcript viewer (`9d53cf5a614`) and the three guides (`6d38f15138a`). The unit stays In Progress until the coordinator's Opus medium review. The keys of each open line are owned by that line (ADR-002), and search matches take the `row_selected` role (ADR-003). The plan text below is kept as written.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$CR` for `.skilled/crates/bots-tui`, `$SK` for `.skilled/skills/system-skilled-bots`, `$TS` for `$SK/skilled-bot-status/references/terminal-screen.md`, `$UG` for `$SK/USER-GUIDE.md`, `$F` for `$N/006-history-and-search` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -148,6 +148,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 | D7: no change lets a bot start, queue, schedule or answer another bot, and none reopens the build goal's D1 to D6, with no Anthropic branding, logo or wording | The child is a terminal UX change, so the bot lifecycle and the branding bar stay as the build goal set them |
 | D8: history search covers only the seeded in-memory history, with no history file | The screen already holds the seeded history in memory, so a file on disk would add a second source of truth and a write path the rows do not need |
 | D9: `print` is a menu command, not a key | The key map has no free key for it, and a menu command keeps the key table as the approved delta wrote it |
+| T006's open question: `print` is listed on the Chat tab when a bot is chosen, sixth after the five verbs, and prints only after a clean exit (ADR-005) | Only the Chat tab shows a conversation, and only the operator's own quit should write to the shell |
 <!-- /ANCHOR:decisions -->
 
 ---
@@ -177,7 +178,7 @@ None. The plan unit wrote these docs from the 020 plan as it stands.
 
 1. **Nothing is built.** Every row of `acceptance-criteria.md` reads `Unmet` and every task of `tasks.md` reads `[ ]`.
 2. **The four key-changing rows wait on the operator.** TX-05, TX-12, TX-16 and TX-18 bind no key until the last line of `001-key-map-delta/design/key-map.md` reads approved and met.
-3. **The `print` menu context is an open question.** Which menu context lists the `print` command is not stated in the phase plan, so T006 records the answer under Key Decisions before TX-25 lands.
+3. **The `print` menu context is answered.** `print` lists on the Chat tab only (ADR-005, Key Decisions). A quit by signal prints nothing, even after `print`.
 4. **History search reads memory only.** TX-05 covers the seeded in-memory history, with no history file on disk (D8), so a line from an earlier screen session is not searchable.
 5. **The crate order is serial.** The child cannot start until 019.003 is closed as a whole unit or released by an escape clause of PD-15, and 020.005 has merged, so its six rows run one after another in one worker slot.
 6. **A frame fixture may change.** TX-12 changes the newer marker and TX-22 adds a top row, so a frame may change. When it does, the crate copy and the packet copy change in one commit (PD-11).

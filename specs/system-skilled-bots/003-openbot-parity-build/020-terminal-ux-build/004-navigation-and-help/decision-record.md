@@ -1729,7 +1729,7 @@ Q129 adds the selection set Claude Code's fullscreen docs describe: drag, double
 
 | Option | Pros | Cons | Score |
 |--------|------|------|-------|
-| **Cells of the drawn frame (chosen)** | copies what is seen, one rule for every panel | wrapped rows copy as separate lines | 8/10 |
+| **Cells of the drawn frame (chosen)** | copies what is seen, one rule for every panel | a wrapped transcript line had to be joined back from its rows (amended by ADR-021: a copy joins the wrapped rows into the message text) | 8/10 |
 | Selection over the transcript's model text | unwrapped text | a second hit-test per panel, the detail panels not covered | 6/10 |
 | A clipboard crate | fewer process calls | a new dependency, which the round forbids | 2/10 |
 
@@ -1743,7 +1743,7 @@ Q129 adds the selection set Claude Code's fullscreen docs describe: drag, double
 
 **What improves**: text in the screen can be selected, copied and opened without leaving capture, as in Claude Code.
 
-**What it costs**: a copy re-renders the frame once, and a wrapped reply copies with its row breaks.
+**What it costs**: a copy re-renders the frame once. A wrapped reply copies as the message text with its wrapped rows joined, as amended by ADR-021; rows off the transcript copy as drawn.
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|

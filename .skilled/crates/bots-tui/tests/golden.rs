@@ -1258,6 +1258,14 @@ fn chat_state(cols: u16, rows: u16) -> State {
     state
 }
 
+/// The transcript fixture read in the full-screen viewer `Ctrl+O` opens.
+fn chat_viewer(cols: u16, rows: u16) -> State {
+    let mut state = chat_state(cols, rows);
+    pane_support::press(&mut state, Key::Ctrl('o'));
+    assert!(state.viewer.is_some(), "Ctrl+O opened no viewer");
+    state
+}
+
 /// A reply drawn as markdown: a heading, a list with bold and italic, a highlighted rust block,
 /// a diff block and inline code.
 fn chat_rendered_reply(cols: u16, rows: u16) -> State {
@@ -2679,6 +2687,17 @@ fn chat_state_entries() -> Vec<Entry> {
             chat_picker_on_bot_row,
         ),
         state_entry("chat: the transcript fixture", CHAT_HEIGHTS, chat_state),
+        state_entry(
+            "chat: the transcript viewer",
+            &[
+                (80, 24, Mode::Color),
+                (120, 40, Mode::Color),
+                (24, 8, Mode::Color),
+                (80, 24, Mode::Mono),
+                (80, 24, Mode::Ascii),
+            ],
+            chat_viewer,
+        ),
         state_entry(
             "chat: a rendered reply with a highlighted block",
             SYSTEM_AND_MONO,

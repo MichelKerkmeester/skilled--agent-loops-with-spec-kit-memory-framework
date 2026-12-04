@@ -194,6 +194,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Command menu | Any printable character | Filter the commands, those whose name or a detail word starts with the text first |
 | Command menu | `Backspace` | Delete the last filter character |
 | Command menu | `Enter` | Run a read command at once, and draw a confirm line for `run`, `pause`, `resume`, `enable` and `disable` |
+| Command menu, Chat tab | `Enter` on `print` | Write the shown conversation to the shell as plain text once the screen exits cleanly, after the terminal is restored; `print` is a menu command, not a key |
 | Command menu | `Enter` or `y`, on the confirm line | Send the confirmed verb, only while its line is shown whole |
 | Command menu | `Esc`, on the confirm line | Go back to the list, sending nothing |
 | Command menu | `Esc` | Close the menu |

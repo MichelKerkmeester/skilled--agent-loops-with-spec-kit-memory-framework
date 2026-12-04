@@ -4811,7 +4811,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                                   4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────────────────
  ──────────────────────────────────────────────────────────────────────────────────────────
- Commands                                                                           1 of 16
+ Commands                                                                           1 of 17
 
  /
 
@@ -4845,7 +4845,7 @@ style 11:1-91 fg=Reset bg=Reset mod=DIM
 === chat: the menu docks above the input on a short body 80x10 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       4 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
- Commands                                                               1 of 16
+ Commands                                                               1 of 17
 
  /
 

@@ -809,6 +809,13 @@ fn start_screen_env(
 /// Stdout on the write end of a pipe is read to its end on a thread of its own, so the screen
 /// never blocks on a full pipe, and the master is always read too, so the terminal never fills.
 fn piped_screen_bytes(dir: &Path, stdout_on_pipe: bool) -> Vec<u8> {
+    piped_screen_steps(dir, stdout_on_pipe, &[])
+}
+
+/// Runs the screen as `piped_screen_bytes` does and, before the quit, presses each step's bytes
+/// and waits until the screen drawn from stdout holds the step's text, so a key never lands
+/// before the frame it answers.
+fn piped_screen_steps(dir: &Path, stdout_on_pipe: bool, steps: &[(&[u8], &str)]) -> Vec<u8> {
     let tree = dir.join("tree");
     let repo = dir.join("repo");
     std::fs::create_dir_all(&repo).expect("the repo folder is created");
@@ -906,6 +913,32 @@ fn piped_screen_bytes(dir: &Path, stdout_on_pipe: bool) -> Vec<u8> {
             String::from_utf8_lossy(&so_far)
         );
         std::thread::sleep(POLL);
+    }
+
+    for (bytes, text) in steps {
+        press(&mut keys, bytes);
+        let started = Instant::now();
+        loop {
+            let so_far = stdout
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner())
+                .clone();
+            if screen(&so_far).iter().any(|row| row.contains(text)) {
+                break;
+            }
+            if started.elapsed() >= limit {
+                // SAFETY: the pid is the child this test spawned and `SIGKILL` only ends it.
+                unsafe {
+                    libc::kill(running.child.id() as libc::pid_t, libc::SIGKILL);
+                }
+                let _ = running.child.wait();
+                panic!(
+                    "stdout never drew {text:?} within {limit:?} after {bytes:?}:\n{:#?}",
+                    screen(&so_far)
+                );
+            }
+            std::thread::sleep(POLL);
+        }
     }
 
     // The first press draws the exit hint, and the second one leaves.
@@ -2406,4 +2439,64 @@ fn tx_26_mouse_capture_by_default_off_under_no_mouse_and_the_wheel_moves_a_row()
     );
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// The conversation `print` writes for the transcript fixture: each operator turn after `> `, each
+/// reply as it was written, one blank line between two turns.
+const PRINTED: &str = "> what changed on main since yesterday?\n\n\
+Three merges: the lint fix, the changelog and the CI cache bump.\n\n\
+> @digest summarize the open review threads\n\n\
+Two threads wait on you: the release notes and the cache key.\n";
+
+/// The keys that choose `print` from the menu on the Chat tab the screen opens on: wait for the
+/// transcript, leave the composer, open the menu, type the command and run it.
+const PRINT_STEPS: &[(&[u8], &str)] = &[
+    (b"", "the cache key."),
+    (b"\x1b", "Enter to type"),
+    (b"\x10", "Commands"),
+    // One key per step, because a run of keys inside the paste window reads as a paste.
+    (b"p", "/p "),
+    (b"r", "/pr "),
+    (b"i", "/pri "),
+    (b"n", "/prin "),
+    (b"t", "/print "),
+    (b"\r", "prints on exit"),
+];
+
+/// What the screen wrote after it left the alternate screen for the last time, with the line feed
+/// the terminal turns into a carriage return and a line feed read back as a line feed.
+fn after_the_screen(bytes: &[u8]) -> String {
+    let left = bytes
+        .windows(8)
+        .rposition(|window| window == b"\x1b[?1049l")
+        .unwrap_or_else(|| panic!("the screen never left the alternate screen"));
+    String::from_utf8_lossy(&bytes[left + 8..]).replace("\r\n", "\n")
+}
+
+/// `print` from the menu, then two Ctrl+D presses, leave the conversation in the shell's
+/// scrollback as plain text, on a terminal and on a piped stdout alike, after every mode the
+/// screen set is off.
+#[test]
+fn tx_25_print_writes_the_conversation_to_the_scrollback_on_exit() {
+    for stdout_on_pipe in [false, true] {
+        let dir = std::env::temp_dir().join(format!(
+            "bots-tui-pty-tx25-{stdout_on_pipe}-{}",
+            std::process::id()
+        ));
+        if dir.exists() {
+            std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+        }
+        std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+        let bytes = piped_screen_steps(&dir, stdout_on_pipe, PRINT_STEPS);
+        let tail = after_the_screen(&bytes);
+        let at = tail.find(PRINTED).unwrap_or_else(|| {
+            panic!("pipe {stdout_on_pipe}: the shell output holds no conversation:\n{tail:?}")
+        });
+        assert!(
+            !tail[at..].contains('\x1b'),
+            "pipe {stdout_on_pipe}: the printed conversation is not plain text: {tail:?}"
+        );
+        std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+    }
 }

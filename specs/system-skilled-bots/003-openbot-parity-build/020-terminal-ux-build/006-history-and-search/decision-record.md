@@ -297,7 +297,7 @@ Q127 ended Fable reviews: every review now runs on Opus 5.5 medium. REQ-010, AC-
 <!-- ANCHOR:adr-004-decision -->
 ### Decision
 
-**We chose**: REQ-010, AC-010 and the goal's review criterion accept a pass from either model, checked as two commands so the escaped pipe inside a table cell cannot break an alternation, as 020.005's ADR-010 did: `rg -c '\| fable \| medium \| pass \|$'` or `rg -c '\| opus \| medium \| pass \|$'` prints at least `1`. TX-25, the `print` menu command, is held: AC-006 stays `Unmet` and the unit stays In Progress until a later round builds it with its pty test and the `tx_14_` update PD-20 names.
+**We chose**: REQ-010, AC-010 and the goal's review criterion accept a pass from either model, checked as two commands so the escaped pipe inside a table cell cannot break an alternation, as 020.005's ADR-010 did: `rg -c '\| fable \| medium \| pass \|$'` or `rg -c '\| opus \| medium \| pass \|$'` prints at least `1`. TX-25, the `print` menu command, is held: AC-006 stays `Unmet` and the unit stays In Progress until a later round builds it with its pty test and the `tx_14_` update PD-20 names. Round 2 built TX-25 (ADR-005), so the hold has ended; the review half stands.
 <!-- /ANCHOR:adr-004-decision -->
 
 ---
@@ -353,3 +353,92 @@ Q127 ended Fable reviews: every review now runs on Opus 5.5 medium. REQ-010, AC-
 **How to roll back**: restore the fable-only check.
 <!-- /ANCHOR:adr-004-impl -->
 <!-- /ANCHOR:adr-004 -->
+
+<!-- ANCHOR:adr-005 -->
+## ADR-005: `print` lists on the Chat tab, prints after a clean exit, and the coordinator's 020.004 items ran first
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The 020.006 build agent under Q110, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-005-context -->
+### Context
+
+Round 2 builds TX-25, which ADR-004 held. REQ-006 says `print` writes the shown conversation as plain text to the shell scrollback when the screen exits, as the sixth menu entry (D9, PD-20), and T006 leaves open which menu context lists it and what plain text means. The plan names `src/terminal.rs` for the write, but the guard is dropped in `src/lib.rs`, after the loop returns. Mid-round the coordinator ordered four items from the narrow check of 020.004's round 3 built first.
+<!-- /ANCHOR:adr-005-context -->
+
+---
+
+<!-- ANCHOR:adr-005-decision -->
+### Decision
+
+**We chose**:
+
+1. **Context.** `print` is listed on the Chat tab when a bot is chosen, right after the five verbs, so it is the sixth entry there. Other tabs show no conversation and do not list it.
+2. **When.** Running it closes the menu, arms the write and draws a toast. The text is taken at exit, so a reply that lands later is printed too. Only a clean exit (code 0) prints. A signal, a lost thread or a dead terminal does not.
+3. **Where.** `app::run_to_exit` returns the code and the text, and `src/lib.rs` writes the text after the guard is dropped, so every mode is off first. The write goes to stdout, so a piped stdout gets it on the pipe after the frames. `src/terminal.rs` is not changed, a re-anchor of the plan's file list.
+4. **Plain text.** Each operator line follows `> `, each reply line is written as it was sent, markdown source included, and one blank line stands between turns. The facts lines are left out. Every control character is made printable, so no escape sequence reaches the shell.
+5. **Empty.** An empty conversation writes nothing on stdout and the line `bots-ui: print: the conversation holds no message` on stderr.
+6. **Order.** The four 020.004 items ran first, each red first in its own commit, and the TX-25 work in progress was set aside as a patch outside the tree and put back after them.
+<!-- /ANCHOR:adr-005-decision -->
+
+---
+
+<!-- ANCHOR:adr-005-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Chat tab, clean exit, write after the guard (chosen)** | the text lands in the scrollback, not in the alternate screen | one new return type | 8/10 |
+| List `print` on every tab | one entry everywhere | prints a conversation that is not shown | 4/10 |
+| Write the drawn rows as they look | matches the screen | wrapped rows and marks break terminal search and copy | 3/10 |
+
+**Why this one**: it keeps the approved behaviour and the tests honest at the least change.
+<!-- /ANCHOR:adr-005-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-005-consequences -->
+### Consequences
+
+**What improves**: after quitting, the terminal's own search and copy work on the conversation.
+
+**What it costs**: a quit by signal prints nothing, even after `print`.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The operator wants the facts lines or rendered markdown | L | the format is one function, `state::print_text` |
+<!-- /ANCHOR:adr-005-consequences -->
+
+---
+
+<!-- ANCHOR:adr-005-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | the context above |
+| 2 | **Beyond Local Maxima?** | PASS | the alternatives above |
+| 3 | **Sufficient?** | PASS | `tx_25_` in `tests/pty_smoke.rs` and `tests/render_keys.rs` |
+| 4 | **Fits Goal?** | PASS | REQ-006 and D9 |
+| 5 | **Open Horizons?** | PASS | revisable by the operator |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-005-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-005-impl -->
+### Implementation
+
+**What changes**: `src/state.rs`, `src/app.rs`, `src/lib.rs`, `tests/render_keys.rs`, `tests/pty_smoke.rs` and the golden files.
+
+**How to roll back**: revert the TX-25 commit `8b324817fe0`.
+<!-- /ANCHOR:adr-005-impl -->
+<!-- /ANCHOR:adr-005 -->
