@@ -46,7 +46,8 @@
       ".skilled/bin/bots.cjs",
       ".skilled/skills/system-skilled-bots/runtime/lib/request-drain.ts",
       ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
-      ".skilled/skills/system-skilled-bots/USER-GUIDE.md"
+      ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      ".skilled/skills/system-skilled-bots/ARCHITECTURE.md"
     ],
     "entities": [
       {
@@ -107,6 +108,12 @@
         "name": "USER-GUIDE.md",
         "kind": "doc",
         "path": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+        "source": "derived"
+      },
+      {
+        "name": "ARCHITECTURE.md",
+        "kind": "doc",
+        "path": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
         "source": "derived"
       },
       {
@@ -186,17 +193,11 @@
         "kind": "proper_noun",
         "path": "tasks.md",
         "source": "derived"
-      },
-      {
-        "name": "Task Notation",
-        "kind": "proper_noun",
-        "path": "tasks.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The `system-skilled-bots` skill grew fast through the OpenBot parity build, and each unit was reviewed against its own plan rather than against the skill as a whole",
     "created_at": "2026-12-03T23:09:33Z",
-    "last_save_at": "2026-12-04T00:35:14.469Z",
+    "last_save_at": "2026-12-04T01:32:36.488Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -207,14 +208,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:3e1cd66707e8d73667c81e3c8d1f3c5531623bad3548e494301ca6a70f6b91f9",
+    "source_fingerprint": "sha256:a13348b8cb1ee45110fe5e7dd4bccad2f0c8309a130cbcdd9c9fba83581769b6",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "87c023b199e960cb4685b7557592710ba256ccf611404499edcb9615c1421cb2",
       "plan.md": "7b11b61099411d87d1257241a48a81494f0ea0e8a0a63bfed3a998afa4c04ce4",
-      "tasks.md": "649c8958e103cce3718e1d630d634638ec81df429910c305181571addfc55837",
-      "decision-record.md": "ccaedcb8c31390406c74115798265b23a5986a95074d85896796cf70ebc752c4",
-      "implementation-summary.md": "c1bf451b6b1731541e710569607fdc809c0160af6f1cd718d5c0c5be6874da82"
+      "tasks.md": "ef675a92f005e3e5d1844158a634ca9a0285c7e2e2ac8aadf32c29029b996b58",
+      "decision-record.md": "e7d29702211fb8730df48ef1664336482e3b3a18b917a2c65b64db665dca9191",
+      "implementation-summary.md": "674705b66df10e2c6f9fd1c4cf59230fb76f13ebae3be46007ae599d77a8de9a"
     },
     "last_active_at": null
   }

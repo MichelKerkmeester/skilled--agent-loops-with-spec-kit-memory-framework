@@ -1,0 +1,20 @@
+The glm lineage is complete and verified end-to-end.
+
+## Review Loop Complete — glm lineage (`fanout-glm-1796345003084-kjg7y1`)
+
+**Executed:** phase_init → 3 iterations (correctness → security → traceability) → terminal gates → synthesis, all in this session, with every state record through the append gateway (12 ledger rows, seq 1-12, all exit 0 receipts; reducer run after each append; `verify-iteration.cjs` OK ×3).
+
+**Findings (active, registry-derived):** 0 P0 / 1 P1 / 2 P2
+- **R1-P1-001** — ARCHITECTURE.md §6 child-write-bar Evidence column cites ten stale `bots.cjs` line anchors (e.g. `:3340` → actual secret check at `:3364`); claims true, anchors wrong (correctness, i1)
+- **R1-P2-001** — `secret-no-input` prompt-abort producer (Ctrl+C/Ctrl+D, even after bytes; `bots.cjs:2591`) undocumented at USER-GUIDE.md:2474 (i1)
+- **R2-P2-001** — keychain bound: doc says flat 1984-byte value limit; code enforces a 4095-byte line bound (`secrets.ts:68,711-712`) (security, i2)
+
+**Operator focus:** all five named code changes verified — enqueue `--source` refusals/exit 2/extra-positional word already correctly documented (USER-GUIDE.md:2394 ↔ bots.cjs:405,409-411); drained-id `.json`, `secret list` state-writes, and setup job-undo-id changes leave no contradicting in-scope doc claim (ruled out with evidence).
+
+**Verdict: FAIL** (`review-verdict.cjs`: required **coverage** gate failing at stop — `maintainability` never dispatched under the 3-iteration cap; recorded in `failedRequiredGateIds: ["coverage"]`). Stop reason `maxIterationsReached` in both the terminal_gates row (seq 10) and synthesis_complete (seq 12). Dimension coverage 3/4.
+
+**Deviations (recorded, per dispatch write limits):** `phase_save`/`generate-context.js` skipped (explicitly banned by the dispatch prompt; continuity recovers from packet docs); `step_stage_artifact_dir` skipped (git writes banned + its own fan-out skip_when); rendered prompt files not written (executor-dispatch steps pre-satisfied); review targets confirmed untouched (git clean).
+
+**Files written (all inside the lineage dir):** `deep-review-config.json`, `deep-review-state.jsonl` (via gateway), `deep-review-findings-registry.json`, `deep-review-strategy.md`, `deep-review-dashboard.md`, `iterations/iteration-001..003.md`, `deltas/iter-001..003.jsonl`, `review-report.md`, `resource-map.md`, `graph-db/`, ledgers/lock.
+
+FANOUT_LINEAGE_COMPLETE:glm

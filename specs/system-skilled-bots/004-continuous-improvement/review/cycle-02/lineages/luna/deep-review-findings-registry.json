@@ -1,0 +1,256 @@
+{
+  "sessionId": "fanout-luna-1796345003084-kjg7y1",
+  "parentSessionId": null,
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 3,
+    "timestamp": "2026-12-04T01:15:02.009Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "The enqueue command reference omits reserved source refusals",
+      "file": ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md",
+      "line": 43,
+      "description": "",
+      "findingClass": null,
+      "deltaStatus": null,
+      "scopeProof": null,
+      "affectedSurfaceHints": [],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "The README says no mode or command runs bots secret list",
+      "file": ".skilled/skills/system-skilled-bots/README.md",
+      "line": 49,
+      "description": "",
+      "findingClass": "instance-only",
+      "deltaStatus": null,
+      "scopeProof": "All 11 manifest docs were searched for secret-list and child-run claims; USER-GUIDE.md:1724 correctly lists secret list among child-readable forms, contrasting README.md:49.",
+      "affectedSurfaceHints": [
+        "README secret command summary",
+        "bot-child secret command boundary"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-002",
+      "severity": "P2",
+      "title": "The secret error list omits prompt aborts as a no-input case",
+      "file": ".skilled/skills/system-skilled-bots/USER-GUIDE.md",
+      "line": 2474,
+      "description": "",
+      "findingClass": "instance-only",
+      "deltaStatus": null,
+      "scopeProof": "The manifest docs were searched for secret-no-input, Ctrl+C and Ctrl+D; the guide documents the empty-pipe condition but not the prompt abort condition verified in the CLI.",
+      "affectedSurfaceHints": [
+        "USER-GUIDE secret error reference",
+        "bots secret set terminal prompt"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "security",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "security"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R3-P2-001",
+      "severity": "P2",
+      "title": "The setup engine cross-reference points at imports and a closing brace",
+      "file": ".skilled/skills/system-skilled-bots/ARCHITECTURE.md",
+      "line": 297,
+      "description": "",
+      "findingClass": "instance-only",
+      "deltaStatus": null,
+      "scopeProof": "The architecture line is in the manifest; both its cited code locations and the current call sites were read directly.",
+      "affectedSurfaceHints": [
+        "ARCHITECTURE calls-between-modules reference",
+        "channel setup run/check/removal paths"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "traceability",
+      "firstSeen": 3,
+      "lastSeen": 3,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 3,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "traceability"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 3,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": false
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 4
+  },
+  "openFindingsCount": 4,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0.75,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {}
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [],
+  "cleanSearchProof": [],
+  "searchCoverage": {
+    "requiredBugClasses": [],
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 1,
+      "executed": 1,
+      "pass": 0,
+      "partial": 1,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 1,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "applicable": true,
+        "counts": {
+          "fail": 0,
+          "partial": 1,
+          "pass": 0
+        },
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/ARCHITECTURE.md:297",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1059",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1072",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1213",
+          ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:374"
+        ],
+        "findingRefs": [
+          "R3-P2-001"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "partial",
+        "summary": "The setup-engine code reference is stale; the job undo id requirement has no conflicting documentation claim."
+      },
+      {
+        "applicable": false,
+        "counts": {
+          "fail": 0,
+          "partial": 0,
+          "pass": 0
+        },
+        "evidence": [],
+        "findingRefs": [],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "No acceptance checklist is in the declared documentation review target."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "spec_code"
+    ]
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

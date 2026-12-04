@@ -1,0 +1,11 @@
+.skilled/skills/system-skilled-bots/feature-catalog/requests/commit-triggered-requests.md
+.skilled/skills/system-skilled-bots/feature-catalog/requests/queue-drain.md
+.skilled/skills/system-skilled-bots/feature-catalog/requests/request-queue.md
+.skilled/skills/system-skilled-bots/feature-catalog/vault/secret-vault.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/commit-enqueues-request.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/drain-quarantines-paused-bot.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/drift-refused-before-run.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/request-queue/enqueue-dedupe-and-drain.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-in-output-redacted.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-reaches-child.md
+.skilled/skills/system-skilled-bots/manual-testing-playbook/vault/secret-set-and-list.md
