@@ -39,7 +39,7 @@
       "implementation"
     ],
     "importance_tier": "normal",
-    "status": "draft",
+    "status": "in_progress",
     "key_files": [
       "spec.md",
       "plan.md",
@@ -190,6 +190,12 @@
         "source": "derived"
       },
       {
+        "name": "In Progress",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
+      },
+      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -200,17 +206,11 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
-      },
-      {
-        "name": "Handoff Criteria",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
       }
     ],
     "causal_summary": "The 016.006 research ranked 28 rows that bring the terminal app closer to Claude Code, its review ended `Final verdict: PASS`, and none is built",
     "created_at": "2026-12-02T02:30:33Z",
-    "last_save_at": "2026-12-03T23:36:37.406Z",
+    "last_save_at": "2026-12-04T00:16:50.969Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:aea44ef59648d48137f765366ef5c62fc74b15e848c6883857501e7d6694e2ab",
+    "source_fingerprint": "sha256:f48670a01dfb6d47b76616a35b5331001567b5925f1864e26fccfcdb3cf0819b",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "4135b50d85d50b781da4d6e62083be00520ee620651c9107091d413fa444f7b2",
+      "spec.md": "f411ef0314547e498ae05ed6f2e3683f183dd83bcc7a5521233f694c573156ce",
       "plan.md": "c46d05992e3201be7302a449d79cc9c88294a3d8321db3b2023a761d6b41a264",
-      "tasks.md": "fa2e773f6740320f499ac1d2fe1213970f15df298c625a9301627d38ebecde9d",
+      "tasks.md": "45700dcdd8a4d81393f51eb0e54d1e0129bc5fc3efdc90b0c453eed7223c66ca",
       "decision-record.md": "58e1c2fcbea1daefe2b800e1d47b12bde6224d6d39400e2821efc30f8b2f1921",
-      "implementation-summary.md": "f0257851a5b106b025e0ad786a5084451228ba83c583f9d538168c6481c7d702"
+      "implementation-summary.md": "f0ceabf7533f082d0b0606d3fc36ef386ee0ffeddc3f30011558d540a1f81829"
     },
     "last_active_at": null
   }
