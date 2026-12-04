@@ -2339,14 +2339,36 @@ fn tx_03_the_detail_closes_its_context_when_its_row_is_gone() {
         }),
     );
     assert_eq!(state.activity_view.selected, None);
+    assert!(!state.detail, "the detail stays open with no row under it");
     assert_eq!(
         bots_tui::state::context_stack(&state),
         vec![Context::Main, Context::List]
     );
     let drawn = draw(&state, 80, 24).join("\n");
     assert!(!drawn.contains("d/Esc close"), "{drawn}");
+    // A selected row on another tab must not bring back a page nobody opened there.
+    let generation = state.inbox.generation;
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        generation,
+        Ok(Read {
+            payload: Payload::Inbox(vec![InboxItem {
+                id: ItemId("i1".to_string()),
+                bot_id: "digest".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                ..InboxItem::default()
+            }]),
+            warning: None,
+        }),
+    );
     press(&mut state, Key::Alt('2'));
     assert_eq!(state.active_tab, Tab::Inbox);
+    assert_eq!(
+        bots_tui::state::context_stack(&state),
+        vec![Context::Inbox, Context::List]
+    );
 }
 
 /// Help lists d detail on a narrow list and not where the column already draws.

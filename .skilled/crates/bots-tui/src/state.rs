@@ -3342,6 +3342,11 @@ pub fn reconcile_selection(state: &mut State, surface: Surface) {
             }
         }
     }
+    // A detail page with no row left under it closes for good, so a later selection on this tab
+    // or another one never reopens a page the operator did not ask for there.
+    if !selected_row(state) {
+        state.detail = false;
+    }
     clamp_scroll(state);
 }
 
