@@ -2366,8 +2366,22 @@ fn store_read(state: &mut State, surface: Surface, payload: Payload) {
         Surface::Activity => {
             if let Payload::Activity(rows) = payload {
                 // A run that finished between two reads is news the rows alone would not say.
-                if let Some(finished) = finished_run(&state.activity.rows, &rows, now) {
-                    state.finished = Some(finished);
+                if let Some(fresh) = finished_run(&state.activity.rows, &rows, now) {
+                    state.finished = Some(match state.finished.take() {
+                        // A failure still in its window holds the line against runs that only
+                        // finished well, which join its count. A newer failure replaces it.
+                        Some(held)
+                            if held.state == RunState::Failed
+                                && now < held.until
+                                && fresh.state != RunState::Failed =>
+                        {
+                            Finished {
+                                more: held.more + fresh.more + 1,
+                                ..held
+                            }
+                        }
+                        _ => fresh,
+                    });
                 }
                 state.activity.rows = rows;
             }

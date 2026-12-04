@@ -1906,6 +1906,103 @@ fn tx_08_a_failure_leads_the_line_when_a_done_run_reads_first() {
     );
 }
 
+/// A failure holds the finished-run line for its five seconds: a later read in which a run only
+/// finished well adds to its count and does not replace it. Once the five seconds pass, a run
+/// that finished well leads a later read again.
+#[test]
+fn tx_08_a_failure_holds_the_line_for_its_five_seconds() {
+    let row = |bot: &str, state: RunState, run_id: &str| ActivityRow {
+        bot_id: bot.to_string(),
+        identity: "skilled-scratch/hello".to_string(),
+        state,
+        at: NOW.to_string(),
+        actor: Some("ada".to_string()),
+        run_id: Some(run_id.to_string()),
+        schedule: None,
+    };
+    let today = |rows: Vec<ActivityRow>| {
+        vec![ActivityGroup {
+            id: "today".to_string(),
+            title: "Today".to_string(),
+            rows,
+        }]
+    };
+    let rows_of = |state: &State| -> (Buffer, Vec<String>) {
+        let cells = drawn_cells(state, 80, 24, &Options::default());
+        let rows = (0..24).map(|y| row_at(&cells, y, 80)).collect();
+        (cells, rows)
+    };
+
+    let mut state = base(80, 24, Tab::Activity);
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Working, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Working, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    let failed_at = state.now;
+    bots_tui::state::update(
+        &mut state,
+        Msg::Tick {
+            now: failed_at + 2_000,
+        },
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Working, "r3"),
+        ])),
+    );
+    let (cells, rows) = rows_of(&state);
+    let y = rows
+        .iter()
+        .position(|row| row.contains("\u{2717} digest failed +1"))
+        .unwrap_or_else(|| panic!("the failure did not hold the line: {rows:#?}"));
+    assert!(!rows[y].contains("hello done"), "{}", rows[y]);
+    let mark_x = column_of(&rows[y], "\u{2717}");
+    let y = u16::try_from(y).expect("a row of the frame");
+    let look = Look::new(&SHEET, Tier::C16, false, false);
+    assert_role(&cells, (mark_x, y), look.role(|roles| roles.mark_failed));
+    assert_role(
+        &cells,
+        (mark_x + 2, y),
+        look.role(|roles| roles.status_failed),
+    );
+
+    bots_tui::state::update(
+        &mut state,
+        Msg::Tick {
+            now: failed_at + 6_000,
+        },
+    );
+    land(
+        &mut state,
+        Payload::Activity(today(vec![
+            row("hello", RunState::Done, "r1"),
+            row("digest", RunState::Failed, "r2"),
+            row("nightly", RunState::Done, "r3"),
+        ])),
+    );
+    let (_, rows) = rows_of(&state);
+    assert!(
+        rows.iter().any(|row| row.contains("\u{2713} nightly done")),
+        "a done run leads once the window passed: {rows:#?}"
+    );
+    assert!(!rows.iter().any(|row| row.contains("digest failed")));
+}
+
 // ───────────────────────────────────────────────────────────────────
 // MODULE: Themes
 // ───────────────────────────────────────────────────────────────────
