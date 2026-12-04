@@ -272,6 +272,25 @@ Copyright (c) 2016-2022 Florian Dehau
 Copyright (c) 2023-2025 The Ratatui Developers
 ```
 
+## 020-terminal-ux-build: paste burst
+
+`.skilled/crates/bots-tui/src/paste_burst.rs` lifts the paste-burst detector from OpenAI Codex, at `codex-rs/tui/src/bottom_pane/paste_burst.rs`, read at commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`.
+
+What was lifted is the whole file: the `PasteBurst` state machine with its thresholds, the `CharDecision`, `RetroGrab` and `FlushResult` types, `retro_start_index`, the doc comments and the five tests. It imports only `std`.
+
+What changed: a licence header, the NOTICE lines and a statement of changes were added at the top of the file, with the crate's section banners. The `if let ... &&` chain in `on_plain_char` became a nested `if`, because the crate builds on the 2021 edition. Every `pub(crate)` and `pub(super)` item became `pub`, except the test-only `recommended_active_flush_delay`, so the module is public to the crate's callers. The tests use the standard `assert_eq!` in place of `pretty_assertions`, and one of their asserts is wrapped as the crate's rustfmt lays it out. The code that feeds the detector, in `src/app.rs`, was written fresh for this crate.
+
+The licence is Apache-2.0 (Apache License, Version 2.0), Copyright 2025 OpenAI. The full licence text is the copy in the 008-vault section above, and it applies to this section unchanged. The project's `NOTICE` file reads, verbatim:
+
+```text
+OpenAI Codex
+Copyright 2025 OpenAI
+
+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
+Copyright (c) 2016-2022 Florian Dehau
+Copyright (c) 2023-2025 The Ratatui Developers
+```
+
 ## Orca
 
 `.skilled/crates/bots-tui` takes its look from Orca, by Lovecast Inc., read at pin `5c723d9c7a6fa450a5903b1e208f5f2cf89199fe`. The file names below are names in that project.
