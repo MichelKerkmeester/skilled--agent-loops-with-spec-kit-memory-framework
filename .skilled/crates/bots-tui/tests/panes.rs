@@ -16,6 +16,8 @@ mod clip;
 mod common;
 #[path = "panes/dl_04.rs"]
 mod dl_04;
+#[path = "panes/dl_05.rs"]
+mod dl_05;
 #[path = "panes/dl_12.rs"]
 mod dl_12;
 #[path = "panes/filter.rs"]

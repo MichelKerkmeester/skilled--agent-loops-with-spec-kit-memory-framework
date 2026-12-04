@@ -26,11 +26,10 @@
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-17 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Indexed(244) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -126,11 +125,10 @@ style 23:1-79 fg=Indexed(244) bg=Reset mod=NONE
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-17 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Indexed(244) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -237,11 +235,10 @@ style 39:1-119 fg=Indexed(244) bg=Reset mod=NONE
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-17 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Indexed(244) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -393,11 +390,9 @@ style 39:1-139 fg=Indexed(244) bg=Reset mod=NONE
                  ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select
  ? help · Ctrl+C exit · Ctrl+D exit
-style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
-style 0:1-1 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:2-2 fg=Reset bg=Indexed(236) mod=NONE
-style 0:3-10 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:11-12 fg=Reset bg=Indexed(236) mod=NONE
+style 0:1-1 fg=Indexed(244) bg=Reset mod=NONE
+style 0:3-10 fg=Reset bg=Reset mod=BOLD
+style 0:12-12 fg=Reset bg=Indexed(236) mod=NONE
 style 0:13-13 fg=Indexed(254) bg=Indexed(236) mod=BOLD
 style 0:14-15 fg=Reset bg=Indexed(236) mod=NONE
 style 0:16-16 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -465,11 +460,10 @@ style 35:1-45 fg=Indexed(244) bg=Reset mod=NONE
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-17 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Indexed(244) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -511,11 +505,9 @@ style 11:1-91 fg=Indexed(244) bg=Reset mod=NONE
    ● 2 need you · Alt+2
  Alt+1..4 tabs
  ? help · Ctrl+D exit
-style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
-style 0:1-1 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:2-2 fg=Reset bg=Indexed(236) mod=NONE
-style 0:3-10 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:11-12 fg=Reset bg=Indexed(236) mod=NONE
+style 0:1-1 fg=Indexed(244) bg=Reset mod=NONE
+style 0:3-10 fg=Reset bg=Reset mod=BOLD
+style 0:12-12 fg=Reset bg=Indexed(236) mod=NONE
 style 0:13-13 fg=Indexed(254) bg=Indexed(236) mod=BOLD
 style 0:14-15 fg=Reset bg=Indexed(236) mod=NONE
 style 0:16-16 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -562,11 +554,10 @@ style 7:1-23 fg=Indexed(244) bg=Reset mod=NONE
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-17 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -662,11 +653,10 @@ style 23:1-79 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-17 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -773,11 +763,10 @@ style 39:1-119 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-17 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -929,11 +918,9 @@ style 39:1-139 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
                  ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ jk select
  ? help · Ctrl+C exit · Ctrl+D exit
-style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:1-1 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:2-2 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:3-10 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:11-12 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:1-1 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:3-10 fg=Reset bg=Reset mod=BOLD
+style 0:12-12 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:13-13 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
 style 0:14-15 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:16-16 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1001,11 +988,10 @@ style 35:1-45 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
  / commands · ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-17 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1047,11 +1033,9 @@ style 11:1-91 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
    ● 2 need you · Alt+2
  Alt+1..4 tabs
  ? help · Ctrl+D exit
-style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:1-1 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:2-2 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:3-10 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:11-12 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:1-1 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:3-10 fg=Reset bg=Reset mod=BOLD
+style 0:12-12 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:13-13 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
 style 0:14-15 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:16-16 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1102,11 +1086,10 @@ style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
 style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
 style 0:10-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
-style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
-style 0:23-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
+style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
+style 0:21-21 fg=Indexed(244) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -1186,11 +1169,10 @@ style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
 style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
 style 0:10-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
-style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
-style 0:23-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
+style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
+style 0:21-21 fg=Indexed(244) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -1276,11 +1258,10 @@ style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
 style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
 style 0:10-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
-style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
-style 0:23-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
+style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
+style 0:21-21 fg=Indexed(244) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -1410,11 +1391,10 @@ style 39:1-139 fg=Indexed(244) bg=Reset mod=NONE
  ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-1 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:2-3 fg=Reset bg=Indexed(236) mod=NONE
-style 0:4-4 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:5-5 fg=Reset bg=Indexed(236) mod=NONE
-style 0:6-14 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:15-16 fg=Reset bg=Indexed(236) mod=NONE
+style 0:2-2 fg=Reset bg=Indexed(236) mod=NONE
+style 0:4-4 fg=Indexed(244) bg=Reset mod=NONE
+style 0:6-14 fg=Reset bg=Reset mod=BOLD
+style 0:16-16 fg=Reset bg=Indexed(236) mod=NONE
 style 0:17-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
 style 0:20-20 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -1467,11 +1447,10 @@ style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
 style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
 style 0:10-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
-style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
-style 0:23-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
+style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
+style 0:21-21 fg=Indexed(244) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -1510,11 +1489,10 @@ style 11:1-91 fg=Indexed(244) bg=Reset mod=NONE
  ? help · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-1 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:2-3 fg=Reset bg=Indexed(236) mod=NONE
-style 0:4-4 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:5-5 fg=Reset bg=Indexed(236) mod=NONE
-style 0:6-14 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:15-16 fg=Reset bg=Indexed(236) mod=NONE
+style 0:2-2 fg=Reset bg=Indexed(236) mod=NONE
+style 0:4-4 fg=Indexed(244) bg=Reset mod=NONE
+style 0:6-14 fg=Reset bg=Reset mod=BOLD
+style 0:16-16 fg=Reset bg=Indexed(236) mod=NONE
 style 0:17-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
 style 0:20-20 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -1561,11 +1539,10 @@ style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:10-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:23-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:21-21 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1645,11 +1622,10 @@ style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:10-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:23-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:21-21 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1735,11 +1711,10 @@ style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:10-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:23-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:21-21 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1869,11 +1844,10 @@ style 39:1-139 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
  ? help · Ctrl+C exit · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-1 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:2-3 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:4-4 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:5-5 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:6-14 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:15-16 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:2-2 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:4-4 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:6-14 fg=Reset bg=Reset mod=BOLD
+style 0:16-16 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:17-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:20-20 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1926,11 +1900,10 @@ style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:10-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:23-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:21-21 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:23-31 fg=Reset bg=Reset mod=BOLD
+style 0:33-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -1969,11 +1942,10 @@ style 11:1-91 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
  ? help · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-1 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:2-3 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:4-4 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:5-5 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:6-14 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:15-16 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:2-2 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:4-4 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:6-14 fg=Reset bg=Reset mod=BOLD
+style 0:16-16 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:17-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:20-20 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -2025,11 +1997,10 @@ style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:28-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
-style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
-style 0:37-44 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
+style 0:32-33 fg=Reset bg=Indexed(236) mod=NONE
+style 0:35-35 fg=Indexed(244) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Indexed(236) mod=NONE
 style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
 style 0:50-53 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -2108,11 +2079,10 @@ style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:28-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
-style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
-style 0:37-44 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
+style 0:32-33 fg=Reset bg=Indexed(236) mod=NONE
+style 0:35-35 fg=Indexed(244) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Indexed(236) mod=NONE
 style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
 style 0:50-53 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -2196,11 +2166,10 @@ style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:28-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
-style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
-style 0:37-44 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
+style 0:32-33 fg=Reset bg=Indexed(236) mod=NONE
+style 0:35-35 fg=Indexed(244) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Indexed(236) mod=NONE
 style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
 style 0:50-53 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -2323,11 +2292,10 @@ style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-1 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:2-3 fg=Reset bg=Indexed(236) mod=NONE
 style 0:4-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
-style 0:7-7 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Reset bg=Indexed(236) mod=NONE
-style 0:9-16 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:17-18 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-5 fg=Reset bg=Indexed(236) mod=NONE
+style 0:7-7 fg=Indexed(244) bg=Reset mod=NONE
+style 0:9-16 fg=Reset bg=Reset mod=BOLD
+style 0:18-18 fg=Reset bg=Indexed(236) mod=NONE
 style 0:19-19 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:20-38 fg=Reset bg=Indexed(236) mod=NONE
 style 0:39-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -2381,11 +2349,10 @@ style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:28-31 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
-style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
-style 0:37-44 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
+style 0:32-33 fg=Reset bg=Indexed(236) mod=NONE
+style 0:35-35 fg=Indexed(244) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Indexed(236) mod=NONE
 style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
 style 0:50-53 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -2423,11 +2390,10 @@ style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-1 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:2-3 fg=Reset bg=Indexed(236) mod=NONE
 style 0:4-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
-style 0:7-7 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Reset bg=Indexed(236) mod=NONE
-style 0:9-16 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:17-18 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-5 fg=Reset bg=Indexed(236) mod=NONE
+style 0:7-7 fg=Indexed(244) bg=Reset mod=NONE
+style 0:9-16 fg=Reset bg=Reset mod=BOLD
+style 0:18-18 fg=Reset bg=Indexed(236) mod=NONE
 style 0:19-19 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:20-23 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-5 fg=Indexed(244) bg=Reset mod=NONE
@@ -2479,11 +2445,10 @@ style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:28-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:37-44 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:32-33 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:35-35 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:50-53 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -2562,11 +2527,10 @@ style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:28-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:37-44 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:32-33 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:35-35 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:50-53 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -2650,11 +2614,10 @@ style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:28-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:37-44 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:32-33 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:35-35 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:50-53 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -2777,11 +2740,10 @@ style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-1 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:2-3 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:4-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:7-7 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-16 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:17-18 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-5 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:7-7 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:9-16 fg=Reset bg=Reset mod=BOLD
+style 0:18-18 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:19-19 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:20-38 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:39-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -2835,11 +2797,10 @@ style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:28-31 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:37-44 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:32-33 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:35-35 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:37-44 fg=Reset bg=Reset mod=BOLD
+style 0:46-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:50-53 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -2877,11 +2838,10 @@ style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-1 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:2-3 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:4-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:7-7 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-16 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:17-18 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-5 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:7-7 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:9-16 fg=Reset bg=Reset mod=BOLD
+style 0:18-18 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:19-19 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:20-23 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-5 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -2937,11 +2897,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-72 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Indexed(236) mod=NONE
 style 0:73-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:79-79 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -3019,11 +2978,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-112 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Indexed(236) mod=NONE
 style 0:113-118 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:119-119 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -3101,11 +3059,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-132 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-132 fg=Reset bg=Indexed(236) mod=NONE
 style 0:133-138 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:139-139 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -3222,11 +3179,10 @@ style 0:2-3 fg=Reset bg=Indexed(236) mod=NONE
 style 0:4-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
 style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
 style 0:7-7 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:8-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-10 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:11-11 fg=Reset bg=Indexed(236) mod=NONE
-style 0:12-15 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:16-38 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Reset bg=Indexed(236) mod=NONE
+style 0:10-10 fg=Indexed(244) bg=Reset mod=NONE
+style 0:12-15 fg=Reset bg=Reset mod=BOLD
+style 0:17-38 fg=Reset bg=Indexed(236) mod=NONE
 style 0:39-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:45-45 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-8 fg=Indexed(244) bg=Reset mod=NONE
@@ -3276,11 +3232,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-84 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-84 fg=Reset bg=Indexed(236) mod=NONE
 style 0:85-90 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:91-91 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -3308,11 +3263,10 @@ style 0:2-3 fg=Reset bg=Indexed(236) mod=NONE
 style 0:4-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
 style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
 style 0:7-7 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:8-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-10 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:11-11 fg=Reset bg=Indexed(236) mod=NONE
-style 0:12-15 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:16-23 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Reset bg=Indexed(236) mod=NONE
+style 0:10-10 fg=Indexed(244) bg=Reset mod=NONE
+style 0:12-15 fg=Reset bg=Reset mod=BOLD
+style 0:17-23 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-8 fg=Indexed(244) bg=Reset mod=NONE
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Indexed(244) bg=Reset mod=NONE
@@ -3362,11 +3316,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:73-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:79-79 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -3444,11 +3397,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:113-118 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:119-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -3526,11 +3478,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-132 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-132 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:133-138 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:139-139 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -3647,11 +3598,10 @@ style 0:2-3 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:4-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
 style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:7-7 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-10 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:11-11 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:12-15 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:16-38 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:10-10 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:12-15 fg=Reset bg=Reset mod=BOLD
+style 0:17-38 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:39-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:45-45 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -3701,11 +3651,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-84 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-84 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:85-90 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:91-91 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -3733,11 +3682,10 @@ style 0:2-3 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:4-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
 style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:7-7 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-10 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:11-11 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:12-15 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:16-23 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:10-10 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:12-15 fg=Reset bg=Reset mod=BOLD
+style 0:17-23 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
 style 1:9-16 fg=Reset bg=Reset mod=BOLD
 style 1:17-23 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -3787,11 +3735,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-72 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Indexed(236) mod=NONE
 style 0:73-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:79-79 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -3870,11 +3817,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-112 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Indexed(236) mod=NONE
 style 0:113-118 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:119-119 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -3937,11 +3883,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:73-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:79-79 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -4020,11 +3965,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:113-118 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:119-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -4087,11 +4031,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-72 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Indexed(236) mod=NONE
 style 0:73-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:79-79 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -4158,11 +4101,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-112 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Indexed(236) mod=NONE
 style 0:113-118 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:119-119 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -4213,11 +4155,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:73-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:79-79 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -4284,11 +4225,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:113-118 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:119-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -4330,11 +4270,10 @@ style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
 style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
 style 0:10-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
-style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
-style 0:23-27 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:28-30 fg=Reset bg=Indexed(236) mod=NONE
+style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
+style 0:21-21 fg=Indexed(244) bg=Reset mod=NONE
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:29-30 fg=Reset bg=Indexed(236) mod=NONE
 style 0:31-31 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:32-32 fg=Reset bg=Indexed(236) mod=NONE
 style 0:33-40 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -4406,11 +4345,10 @@ style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
 style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
 style 0:10-17 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
-style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
-style 0:23-27 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:28-30 fg=Reset bg=Indexed(236) mod=NONE
+style 0:18-19 fg=Reset bg=Indexed(236) mod=NONE
+style 0:21-21 fg=Indexed(244) bg=Reset mod=NONE
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:29-30 fg=Reset bg=Indexed(236) mod=NONE
 style 0:31-31 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:32-32 fg=Reset bg=Indexed(236) mod=NONE
 style 0:33-40 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -4466,11 +4404,10 @@ style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:10-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:23-27 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:28-30 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:21-21 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:29-30 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:31-31 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:32-32 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:33-40 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -4542,11 +4479,10 @@ style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:10-17 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:23-27 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:28-30 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:18-19 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:21-21 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:23-27 fg=Reset bg=Reset mod=BOLD
+style 0:29-30 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:31-31 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:32-32 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:33-40 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -4606,11 +4542,10 @@ style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:28-30 fg=Reset bg=Indexed(236) mod=NONE
-style 0:31-31 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:32-32 fg=Reset bg=Indexed(236) mod=NONE
-style 0:33-40 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:41-43 fg=Reset bg=Indexed(236) mod=NONE
+style 0:28-29 fg=Reset bg=Indexed(236) mod=NONE
+style 0:31-31 fg=Indexed(244) bg=Reset mod=NONE
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:42-43 fg=Reset bg=Indexed(236) mod=NONE
 style 0:44-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:45-45 fg=Reset bg=Indexed(236) mod=NONE
 style 0:46-49 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -4693,11 +4628,10 @@ style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:28-30 fg=Reset bg=Indexed(236) mod=NONE
-style 0:31-31 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:32-32 fg=Reset bg=Indexed(236) mod=NONE
-style 0:33-40 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:41-43 fg=Reset bg=Indexed(236) mod=NONE
+style 0:28-29 fg=Reset bg=Indexed(236) mod=NONE
+style 0:31-31 fg=Indexed(244) bg=Reset mod=NONE
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:42-43 fg=Reset bg=Indexed(236) mod=NONE
 style 0:44-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:45-45 fg=Reset bg=Indexed(236) mod=NONE
 style 0:46-49 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -4764,11 +4698,10 @@ style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:28-30 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:31-31 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:32-32 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:33-40 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:41-43 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:28-29 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:31-31 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:42-43 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:44-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:45-45 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:46-49 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -4851,11 +4784,10 @@ style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:28-30 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:31-31 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:32-32 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:33-40 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:41-43 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:28-29 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:31-31 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:33-40 fg=Reset bg=Reset mod=BOLD
+style 0:42-43 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:44-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:45-45 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:46-49 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -4914,11 +4846,10 @@ style 39:1-119 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
  Ctrl+C close · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-17 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Indexed(244) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -4984,11 +4915,10 @@ style 23:1-79 fg=Indexed(244) bg=Reset mod=NONE
  Ctrl+C close · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-17 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Indexed(244) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -5040,11 +4970,10 @@ style 39:1-119 fg=Indexed(244) bg=Reset mod=NONE
  Ctrl+C close · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-17 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -5110,11 +5039,10 @@ style 23:1-79 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
  Ctrl+C close · Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-17 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
@@ -5179,11 +5107,10 @@ style 0:32-34 fg=Reset bg=Indexed(253) mod=NONE
 style 0:35-35 fg=Indexed(240) bg=Indexed(253) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(253) mod=NONE
 style 0:37-44 fg=Indexed(240) bg=Indexed(253) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(253) mod=NONE
-style 0:48-48 fg=Indexed(240) bg=Indexed(253) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(253) mod=NONE
-style 0:50-53 fg=Indexed(234) bg=Indexed(253) mod=BOLD
-style 0:54-72 fg=Reset bg=Indexed(253) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(253) mod=NONE
+style 0:48-48 fg=Indexed(241) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Indexed(253) mod=NONE
 style 0:73-78 fg=Indexed(240) bg=Indexed(253) mod=NONE
 style 0:79-79 fg=Reset bg=Indexed(253) mod=NONE
 style 1:0-46 fg=Indexed(241) bg=Reset mod=NONE
@@ -5259,11 +5186,10 @@ style 0:32-34 fg=Reset bg=Indexed(253) mod=NONE
 style 0:35-35 fg=Indexed(240) bg=Indexed(253) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(253) mod=NONE
 style 0:37-44 fg=Indexed(240) bg=Indexed(253) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(253) mod=NONE
-style 0:48-48 fg=Indexed(240) bg=Indexed(253) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(253) mod=NONE
-style 0:50-53 fg=Indexed(234) bg=Indexed(253) mod=BOLD
-style 0:54-112 fg=Reset bg=Indexed(253) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(253) mod=NONE
+style 0:48-48 fg=Indexed(241) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Indexed(253) mod=NONE
 style 0:113-118 fg=Indexed(240) bg=Indexed(253) mod=NONE
 style 0:119-119 fg=Reset bg=Indexed(253) mod=NONE
 style 1:0-46 fg=Indexed(241) bg=Reset mod=NONE
@@ -5327,11 +5253,10 @@ style 0:32-34 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 0:35-35 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 0:37-44 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
-style 0:48-48 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
-style 0:50-53 fg=Rgb(28, 28, 28) bg=Rgb(218, 218, 218) mod=BOLD
-style 0:54-72 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
+style 0:48-48 fg=Rgb(99, 99, 99) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 0:73-78 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
 style 0:79-79 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 1:0-46 fg=Rgb(99, 99, 99) bg=Reset mod=NONE
@@ -5407,11 +5332,10 @@ style 0:32-34 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 0:35-35 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 0:37-44 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
-style 0:48-48 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
-style 0:50-53 fg=Rgb(28, 28, 28) bg=Rgb(218, 218, 218) mod=BOLD
-style 0:54-112 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
+style 0:48-48 fg=Rgb(99, 99, 99) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 0:113-118 fg=Rgb(88, 88, 88) bg=Rgb(218, 218, 218) mod=NONE
 style 0:119-119 fg=Reset bg=Rgb(218, 218, 218) mod=NONE
 style 1:0-46 fg=Rgb(99, 99, 99) bg=Reset mod=NONE
@@ -5475,11 +5399,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-72 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Indexed(236) mod=NONE
 style 0:73-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:79-79 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -5552,11 +5475,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-112 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Indexed(236) mod=NONE
 style 0:113-118 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:119-119 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -5613,11 +5535,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:73-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:79-79 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -5690,11 +5611,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:113-118 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:119-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -5751,11 +5671,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-72 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Indexed(236) mod=NONE
 style 0:73-78 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:79-79 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -5834,11 +5753,10 @@ style 0:32-34 fg=Reset bg=Indexed(236) mod=NONE
 style 0:35-35 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:36-36 fg=Reset bg=Indexed(236) mod=NONE
 style 0:37-44 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:45-47 fg=Reset bg=Indexed(236) mod=NONE
-style 0:48-48 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:49-49 fg=Reset bg=Indexed(236) mod=NONE
-style 0:50-53 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:54-112 fg=Reset bg=Indexed(236) mod=NONE
+style 0:45-46 fg=Reset bg=Indexed(236) mod=NONE
+style 0:48-48 fg=Indexed(244) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Indexed(236) mod=NONE
 style 0:113-118 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:119-119 fg=Reset bg=Indexed(236) mod=NONE
 style 1:0-46 fg=Indexed(244) bg=Reset mod=NONE
@@ -5901,11 +5819,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-72 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:73-78 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:79-79 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -5984,11 +5901,10 @@ style 0:32-34 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:35-35 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:36-36 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:37-44 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:45-47 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:48-48 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:49-49 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:50-53 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:54-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:45-46 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:48-48 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:50-53 fg=Reset bg=Reset mod=BOLD
+style 0:55-112 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:113-118 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:119-119 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 1:0-46 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
@@ -6038,11 +5954,10 @@ cursor 3,35
  Ctrl+D exit
 style 0:0-0 fg=Reset bg=Indexed(236) mod=NONE
 style 0:1-4 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:5-7 fg=Reset bg=Indexed(236) mod=NONE
-style 0:8-8 fg=Indexed(248) bg=Indexed(236) mod=NONE
-style 0:9-9 fg=Reset bg=Indexed(236) mod=NONE
-style 0:10-17 fg=Indexed(254) bg=Indexed(236) mod=BOLD
-style 0:18-20 fg=Reset bg=Indexed(236) mod=NONE
+style 0:5-6 fg=Reset bg=Indexed(236) mod=NONE
+style 0:8-8 fg=Indexed(244) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Indexed(236) mod=NONE
 style 0:21-21 fg=Indexed(248) bg=Indexed(236) mod=NONE
 style 0:22-22 fg=Reset bg=Indexed(236) mod=NONE
 style 0:23-27 fg=Indexed(248) bg=Indexed(236) mod=NONE
@@ -6101,11 +6016,10 @@ style 23:1-79 fg=Indexed(244) bg=Reset mod=NONE
  Ctrl+D exit
 style 0:0-0 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:1-4 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:5-7 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:8-8 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
-style 0:9-9 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
-style 0:10-17 fg=Rgb(228, 228, 228) bg=Rgb(48, 48, 48) mod=BOLD
-style 0:18-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:5-6 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
+style 0:8-8 fg=Rgb(128, 128, 128) bg=Reset mod=NONE
+style 0:10-17 fg=Reset bg=Reset mod=BOLD
+style 0:19-20 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:21-21 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
 style 0:22-22 fg=Reset bg=Rgb(48, 48, 48) mod=NONE
 style 0:23-27 fg=Rgb(168, 168, 168) bg=Rgb(48, 48, 48) mod=NONE
