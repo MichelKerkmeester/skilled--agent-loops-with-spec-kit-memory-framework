@@ -68,7 +68,7 @@ The argument failure wording, the setup dashboard, the check report, result temp
 ## 6. WORKFLOW SUMMARY
 
 The bound workflow YAML runs `bot-check.cjs` once on the repository, shows every finding line as printed with its invariant id, and maps the exit status to a result: 0 passes, 1 names the failed invariants, 2 means the audit could not finish.
-Lines whose invariant id is `workflow`, `workflow-steps` or starts with `workflow.` report the declared workflow files beside the bot folders, and the presentation contract shows them in their own block beside the bot findings.
+Lines whose invariant id is `workflow`, `workflow-steps`, `workflow-chain` or starts with `workflow.` report the declared workflow files beside the bot folders, and the presentation contract shows them in their own block beside the bot findings.
 After the checker, the workflow runs `node .skilled/bin/bots.cjs setup --check --json` once and shows each setup step with its state and the next command. That leg reads local state only, never runs setup and never changes the status, and it names `node .skilled/bin/bots.cjs setup` when a step is left.
 `:auto` executes autonomously.
 `:confirm` stops once, before the checker runs.

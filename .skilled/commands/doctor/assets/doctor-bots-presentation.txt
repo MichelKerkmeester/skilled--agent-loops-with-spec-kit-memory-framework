@@ -52,11 +52,11 @@ Show every finding line exactly as the checker prints it, one `PASS`, `FAIL`, `W
 
 ### Workflow Findings
 
-Show the lines whose invariant id is `workflow`, `workflow-steps` or starts with `workflow.` in their own block, directly under the bot findings, in the order the checker printed them. A workflow file is `bots/<workflow-id>.workflow.yaml`, and each of its lines names the file and, for a step, the step. When no such line exists, show `Workflow findings: none`.
+Show the lines whose invariant id is `workflow`, `workflow-steps`, `workflow-chain` or starts with `workflow.` in their own block, directly under the bot findings, in the order the checker printed them. A workflow file is `bots/<workflow-id>.workflow.yaml`, and each of its lines names the file and, for a step, the step. When no such line exists, show `Workflow findings: none`.
 
 ```text
 Workflow findings
-- [each PASS, FAIL, WARN or INFO line whose invariant id is workflow, workflow-steps or starts with workflow.]
+- [each PASS, FAIL, WARN or INFO line whose invariant id is workflow, workflow-steps, workflow-chain or starts with workflow.]
 ```
 
 To re-check the workflow files alone, run `bots workflow check`. It is read-only and runs the same checker.
