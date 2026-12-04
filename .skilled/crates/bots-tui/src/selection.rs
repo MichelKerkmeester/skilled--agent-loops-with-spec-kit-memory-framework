@@ -20,6 +20,7 @@ use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
 use crate::state::State;
+use crate::text::markdown::Join;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
@@ -34,6 +35,24 @@ pub struct Selection {
     pub head: (u16, u16),
     /// The body the selection stays inside.
     pub region: Rect,
+}
+
+/// What one drawn row of the body holds, so a copy and a link read the text it was drawn from.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Row {
+    /// A row a copy keeps as it is drawn.
+    #[default]
+    Drawn,
+    /// A row of a message's text: the column its text starts on, after the turn's mark, and how
+    /// it joins the row above in the message.
+    Text {
+        /// The first column of the message's text.
+        from: u16,
+        /// How the row joins the row above it.
+        join: Join,
+    },
+    /// A row a copy leaves out, such as a turn's facts line or a scroll marker.
+    Skip,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -139,17 +158,7 @@ fn word_cell(symbol: &str) -> bool {
 /// The word, file path or URL under a cell, as the selection a double-click makes, with the
 /// punctuation that ends a sentence dropped from its end. Absent on a blank.
 pub fn word_at(buffer: &Buffer, region: Rect, column: u16, row: u16) -> Option<Selection> {
-    if !region.contains(Position::new(column, row)) || !word_cell(symbol(buffer, column, row)) {
-        return None;
-    }
-    let mut left = column;
-    while left > region.x && word_cell(symbol(buffer, left - 1, row)) {
-        left -= 1;
-    }
-    let mut right = column;
-    while right + 1 < region.right() && word_cell(symbol(buffer, right + 1, row)) {
-        right += 1;
-    }
+    let (left, mut right) = run_at(buffer, region, column, row)?;
     while right > left
         && matches!(
             symbol(buffer, right, row),
@@ -163,6 +172,40 @@ pub fn word_at(buffer: &Buffer, region: Rect, column: u16, row: u16) -> Option<S
         head: (right, row),
         region,
     })
+}
+
+/// The first and the last column of the unbroken run of word cells under a cell, absent on a blank.
+fn run_at(buffer: &Buffer, region: Rect, column: u16, row: u16) -> Option<(u16, u16)> {
+    if !region.contains(Position::new(column, row)) || !word_cell(symbol(buffer, column, row)) {
+        return None;
+    }
+    let mut left = column;
+    while left > region.x && word_cell(symbol(buffer, left - 1, row)) {
+        left -= 1;
+    }
+    let mut right = column;
+    while right + 1 < region.right() && word_cell(symbol(buffer, right + 1, row)) {
+        right += 1;
+    }
+    Some((left, right))
+}
+
+/// The text of the cells from `left` to `right` on one row.
+fn cells(buffer: &Buffer, region: Rect, row: u16, left: u16, right: u16) -> String {
+    Selection {
+        anchor: (left, row),
+        head: (right, row),
+        region,
+    }
+    .text(buffer)
+}
+
+/// The first drawn cell of a row at or after `from`, and the last drawn cell of the row.
+fn drawn_ends(buffer: &Buffer, region: Rect, row: u16, from: u16) -> Option<(u16, u16)> {
+    let drawn = |column: &u16| !symbol(buffer, *column, row).trim().is_empty();
+    let first = (from.max(region.x)..region.right()).find(drawn)?;
+    let last = (region.x..region.right()).rev().find(drawn)?;
+    Some((first, last))
 }
 
 /// The drawn text of one row, as the selection a triple-click makes. Absent on a blank row.
@@ -183,9 +226,68 @@ pub fn line_at(buffer: &Buffer, region: Rect, row: u16) -> Option<Selection> {
 }
 
 /// The `http` or `https` link under a cell, absent on any other word.
-pub fn url_at(buffer: &Buffer, region: Rect, column: u16, row: u16) -> Option<String> {
-    let word = word_at(buffer, region, column, row)?;
-    let text = word.text(buffer);
+///
+/// A link the wrap cut over two or more rows is read whole from either part: the run carries on
+/// into a row that `rows` says continues the one above it with a cut word, as long as the run
+/// reaches the end of the row it is on and the start of the row it carries into.
+pub fn url_at(
+    buffer: &Buffer,
+    region: Rect,
+    column: u16,
+    row: u16,
+    rows: &dyn Fn(u16) -> Row,
+) -> Option<String> {
+    let (left, right) = run_at(buffer, region, column, row)?;
+    let mut text = cells(buffer, region, row, left, right);
+    let (mut top, mut start) = (row, left);
+    while let Row::Text {
+        from,
+        join: Join::Cut,
+    } = rows(top)
+    {
+        if top <= region.y
+            || drawn_ends(buffer, region, top, from).map(|ends| ends.0) != Some(start)
+        {
+            break;
+        }
+        let above = top - 1;
+        let Some((_, end)) = drawn_ends(buffer, region, above, region.x) else {
+            break;
+        };
+        let Some((head, tail)) = run_at(buffer, region, end, above) else {
+            break;
+        };
+        text.insert_str(0, &cells(buffer, region, above, head, tail));
+        (top, start) = (above, head);
+    }
+    let (mut bottom, mut end) = (row, right);
+    while bottom + 1 < region.bottom() {
+        let below = bottom + 1;
+        let Row::Text {
+            from,
+            join: Join::Cut,
+        } = rows(below)
+        else {
+            break;
+        };
+        if drawn_ends(buffer, region, bottom, region.x).map(|ends| ends.1) != Some(end) {
+            break;
+        }
+        let Some((first, _)) = drawn_ends(buffer, region, below, from) else {
+            break;
+        };
+        let Some((head, tail)) = run_at(buffer, region, first, below) else {
+            break;
+        };
+        if head != first {
+            break;
+        }
+        text.push_str(&cells(buffer, region, below, head, tail));
+        (bottom, end) = (below, tail);
+    }
+    let text = text
+        .trim_end_matches(['.', ',', ';', ':', '!', '?'])
+        .to_string();
     (text.starts_with("https://") || text.starts_with("http://")).then_some(text)
 }
 
@@ -235,10 +337,11 @@ mod tests {
         assert_eq!(path.text(&drawn), "src/app.rs");
         let url = word_at(&drawn, region, 25, 0).expect("a url");
         assert_eq!(url.text(&drawn), "https://example.com/a?b=1");
+        let plain = |_: u16| Row::Drawn;
         assert_eq!(
-            url_at(&drawn, region, 25, 0).as_deref(),
+            url_at(&drawn, region, 25, 0, &plain).as_deref(),
             Some("https://example.com/a?b=1")
         );
-        assert_eq!(url_at(&drawn, region, 6, 0), None);
+        assert_eq!(url_at(&drawn, region, 6, 0, &plain), None);
     }
 }

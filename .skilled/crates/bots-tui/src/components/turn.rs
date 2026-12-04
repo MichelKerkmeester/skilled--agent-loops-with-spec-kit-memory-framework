@@ -264,6 +264,7 @@ mod tests {
             line,
             first: true,
             md: None,
+            join: Default::default(),
         }
     }
 
@@ -308,6 +309,7 @@ mod tests {
             line: "and since when?".to_string(),
             first: false,
             md: None,
+            join: Default::default(),
         };
         let line = text_line(&state, &look, &wrapped, 80);
         assert_eq!(line.spans.len(), 1);
@@ -394,6 +396,7 @@ mod tests {
                 line: "- a list item".to_string(),
                 first: false,
                 md: None,
+                join: Default::default(),
             },
             80,
         );

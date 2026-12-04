@@ -970,6 +970,8 @@ pub struct TextLine {
     /// The line as a reply's markdown renders it, absent for the operator's own turn, whose text
     /// draws as it was typed.
     pub md: Option<crate::text::markdown::MdLine>,
+    /// How the line joins the one above it in the message's text, so a copy can undo the wrap.
+    pub join: crate::text::markdown::Join,
 }
 
 /// One display line of the chat transcript, before the view styles it.
@@ -1811,10 +1813,35 @@ fn open_at(state: &State, column: u16, row: u16) -> Vec<Effect> {
     }
     let region = crate::layout::frame::body_rect(state);
     let frame = crate::selection::frame(state);
-    match crate::selection::url_at(&frame, region, column, row) {
+    let rows = select_rows(state);
+    let row_of = |y: u16| {
+        rows.iter()
+            .find(|(at, _)| *at == y)
+            .map_or(crate::selection::Row::Drawn, |(_, kind)| *kind)
+    };
+    match crate::selection::url_at(&frame, region, column, row, &row_of) {
         Some(url) => vec![Effect::OpenUrl { url }],
         None => Vec::new(),
     }
+}
+
+/// What each drawn row of the body holds for a copy or a link: the transcript's rows on the Chat
+/// tab, and nothing elsewhere, where every row copies as it is drawn.
+fn select_rows(state: &State) -> Vec<(u16, crate::selection::Row)> {
+    if state.active_tab != Tab::Chat {
+        return Vec::new();
+    }
+    let area = crate::layout::frame::body_rect(state);
+    crate::screens::chat::transcript_rows(state, &plain_look(), area)
+        .into_iter()
+        .map(|(y, kind)| {
+            let kind = match kind {
+                Some((from, join)) => crate::selection::Row::Text { from, join },
+                None => crate::selection::Row::Skip,
+            };
+            (y, kind)
+        })
+        .collect()
 }
 
 /// The effect that copies the selection's text, none while nothing or only blanks are selected.
@@ -5329,11 +5356,19 @@ const CHAT_TEXT_MAX: usize = 100;
 /// The column leaves two cells for the turn's mark and never grows past its own widest measure,
 /// so a reply reads as one column on a terminal of any width.
 pub fn chat_text_lines(text: &str, width: usize) -> Vec<String> {
+    chat_text_rows(text, width)
+        .into_iter()
+        .map(|(line, _)| line)
+        .collect()
+}
+
+/// The lines `chat_text_lines` gives, each with how it joins the line above it.
+fn chat_text_rows(text: &str, width: usize) -> Vec<(String, crate::text::markdown::Join)> {
     let budget = chat_text_budget(width);
     let mut lines = Vec::new();
     for piece in text.split('\n') {
         let piece = piece.strip_suffix('\r').unwrap_or(piece);
-        lines.extend(wrap(&crate::text::printable(piece), budget));
+        lines.extend(wrap_joined(&crate::text::printable(piece), budget));
     }
     lines
 }
@@ -5353,14 +5388,15 @@ pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLin
         return Vec::new();
     };
     if matches!(message.role, Role::Human) {
-        return chat_text_lines(&message.text, width)
+        return chat_text_rows(&message.text, width)
             .into_iter()
             .enumerate()
-            .map(|(at, line)| TextLine {
+            .map(|(at, (line, join))| TextLine {
                 index,
                 line,
                 first: at == 0,
                 md: None,
+                join,
             })
             .collect();
     }
@@ -5371,6 +5407,7 @@ pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLin
             index,
             line: md.text(),
             first: at == 0,
+            join: md.join,
             md: Some(md),
         })
         .collect()
@@ -5378,9 +5415,19 @@ pub fn chat_turn_lines(state: &State, index: usize, width: usize) -> Vec<TextLin
 
 /// Wraps one line at a display width, breaking at the last space that fits and never splitting a wide cell.
 pub fn wrap(text: &str, width: usize) -> Vec<String> {
+    wrap_joined(text, width)
+        .into_iter()
+        .map(|(line, _)| line)
+        .collect()
+}
+
+/// The lines `wrap` gives, each with how it joins the line above it.
+fn wrap_joined(text: &str, width: usize) -> Vec<(String, crate::text::markdown::Join)> {
+    use crate::text::markdown::Join;
     let mut lines = Vec::new();
     let mut line = String::new();
     let mut used = 0;
+    let mut join = Join::Line;
     for c in text.chars() {
         let step = UnicodeWidthChar::width(c).unwrap_or(0);
         if used + step > width && !line.is_empty() {
@@ -5389,12 +5436,14 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
                     // The space is dropped and the rest of the line carries over to the next one.
                     let rest = line[at + 1..].to_string();
                     line.truncate(at);
-                    lines.push(std::mem::take(&mut line));
+                    lines.push((std::mem::take(&mut line), join));
+                    join = Join::Space;
                     line = rest;
                     used = UnicodeWidthStr::width(line.as_str());
                 }
                 None => {
-                    lines.push(std::mem::take(&mut line));
+                    lines.push((std::mem::take(&mut line), join));
+                    join = Join::Cut;
                     used = 0;
                 }
             }
@@ -5402,7 +5451,7 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
         line.push(c);
         used += step;
     }
-    lines.push(line);
+    lines.push((line, join));
     lines
 }
 

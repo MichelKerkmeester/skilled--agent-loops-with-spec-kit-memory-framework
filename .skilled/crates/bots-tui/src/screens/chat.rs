@@ -391,6 +391,52 @@ pub fn composer_index_at(
 }
 
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
+/// What each drawn transcript row holds, by screen row, so a copy and a link read the message's
+/// own text: a text row names the column its text starts on and how it joins the row above, and a
+/// facts line or a marker, which a copy leaves out, holds `None`. Empty off a conversation.
+pub fn transcript_rows(
+    state: &State,
+    look: &Look,
+    area: Rect,
+) -> Vec<(u16, Option<(u16, crate::text::markdown::Join)>)> {
+    if state.chat_view.mode == ChatMode::Picking || state.chat_view.bot.is_none() {
+        return Vec::new();
+    }
+    if welcome_form(state).is_some() {
+        return Vec::new();
+    }
+    let (body, _) = chat_pane(state, look, area);
+    let kind = if state.sidebar() {
+        PaneKind::SidebarPage
+    } else {
+        PaneKind::Chat
+    };
+    let list = list_rect(area, kind, !body.title.spans.is_empty());
+    let width = geometry(area, kind).width;
+    let rows = chat_window_rows(state);
+    let window = chat_window(state, width, rows);
+    let head = if chat_captioned(state) { 2 } else { 0 };
+    let pad = if from_the_top(state) {
+        0
+    } else {
+        rows.saturating_sub(window.len())
+    };
+    let from = list.x.saturating_add(2);
+    window
+        .iter()
+        .enumerate()
+        .filter_map(|(at, line)| {
+            let kind = match line {
+                ChatLine::Text(text) => Some((from, text.join)),
+                ChatLine::Meta(_) | ChatLine::Earlier(_) | ChatLine::Newer(_) => None,
+                _ => return None,
+            };
+            let y = list.y.checked_add(u16::try_from(head + pad + at).ok()?)?;
+            (y < list.bottom()).then_some((y, kind))
+        })
+        .collect()
+}
+
 pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Composer>) {
     // The chat holds one column at every width, so beside the bots sidebar it starts at the pane's
     // own first column, where the blank column and the divider in front of the pane are the margin

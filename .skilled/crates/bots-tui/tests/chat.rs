@@ -2402,3 +2402,44 @@ fn tx_26_a_modified_click_opens_a_web_link_and_a_plain_click_selects_nothing() {
         "a plain click on a link selects nothing"
     );
 }
+
+/// A link longer than the transcript row wraps, and a Cmd-click or Ctrl-click on either half opens
+/// the whole link, read from the reply's text rather than from the one drawn row.
+#[test]
+fn tx_26_a_modified_click_on_either_half_of_a_wrapped_link_opens_it_whole() {
+    use bots_tui::state::Effect;
+    let url = "https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/wraps/the/row/index.html";
+    let mut transcript = fresh_transcript();
+    transcript
+        .messages
+        .push(message(Role::Bot, &format!("See {url} now."), "bot"));
+    let mut state = chat_state_at(80, 24, transcript);
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId(support::HELLO.to_string()));
+    state.mouse = true;
+    let (x, y) = cell_of(&state, "https://example.com/a/");
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    let first = drawn[usize::from(y)].trim_end();
+    assert!(
+        !first.contains("index.html"),
+        "the link wraps:\n{}",
+        drawn.join("\n")
+    );
+    let last = UnicodeWidthStr::width(first) as u16 - 1;
+    let next = drawn[usize::from(y) + 1].as_str();
+    let start = (next.len() - next.trim_start().len()) as u16;
+    for (column, row, half) in [
+        (x + 3, y, "head"),
+        (last, y, "head's end"),
+        (start, y + 1, "tail"),
+    ] {
+        assert_eq!(
+            update(&mut state, Msg::OpenAt { column, row }),
+            vec![Effect::OpenUrl {
+                url: url.to_string()
+            }],
+            "a click on the {half} at {column},{row}:\n{}",
+            drawn.join("\n")
+        );
+    }
+}
