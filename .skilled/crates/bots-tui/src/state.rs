@@ -1019,7 +1019,7 @@ pub struct HistorySearch {
 }
 
 /// The search over the Chat transcript: the text typed, whether the line still takes typing, the
-/// match it stands on, newest first, and the scroll it opened at, which `Esc` puts back.
+/// match it stands on in reading order, and the scroll it opened at, which `Esc` puts back.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct TranscriptSearch {
     /// The text typed into the search line.

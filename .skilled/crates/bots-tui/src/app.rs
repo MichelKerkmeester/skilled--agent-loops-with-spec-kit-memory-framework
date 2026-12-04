@@ -602,14 +602,18 @@ fn run_with_detect<B: Backend>(
 ) -> Exit {
     let mut app = App::new(terminal, program, opts);
     let code = drive(&mut app, events, bell, detect);
-    // A signal, a lost thread or a dead terminal is not the operator's own quit, so only a clean
-    // exit prints.
-    let print = if code == 0 {
-        crate::state::print_text(&app.state)
+    let print = exit_print(code, &app.state);
+    Exit { code, print }
+}
+
+/// The conversation an exit writes to the shell. A signal, a lost thread or a dead terminal is not
+/// the operator's own quit, so only a clean exit prints.
+fn exit_print(code: i32, state: &crate::state::State) -> Option<String> {
+    if code == 0 {
+        crate::state::print_text(state)
     } else {
         None
-    };
-    Exit { code, print }
+    }
 }
 
 /// Runs the loop of an app until it quits and returns its exit code.
@@ -1084,6 +1088,28 @@ mod tests {
             found.is_some(),
             "a --bell start keeps what the detection found"
         );
+    }
+
+    /// An armed print is written on a clean exit only: an exit by a signal or a lost thread
+    /// prints nothing.
+    #[test]
+    fn tx_25_only_a_clean_exit_prints_the_conversation() {
+        let mut state = crate::state::State {
+            print_on_exit: true,
+            ..crate::state::State::default()
+        };
+        state.chat.rows.messages = vec![crate::model::Message {
+            role: crate::model::Role::Bot,
+            text: "done".to_string(),
+            ..Default::default()
+        }];
+        assert_eq!(exit_print(0, &state).as_deref(), Some("done\n"));
+        assert_eq!(
+            exit_print(128 + 15, &state),
+            None,
+            "a signal prints nothing"
+        );
+        assert_eq!(exit_print(1, &state), None, "a lost thread prints nothing");
     }
 
     /// The loop asks for the terminal variables only on a `--bell` start.

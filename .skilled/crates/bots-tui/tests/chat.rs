@@ -3426,3 +3426,97 @@ fn tx_16_matches_keep_their_place_while_replies_land() {
     let drawn = draw_frame(&state, 80, 24).join("\n");
     assert!(drawn.contains("deploy thirty-one"), "{drawn}");
 }
+
+/// Whether the effects quit the screen.
+fn quits(effects: &[Effect]) -> bool {
+    effects
+        .iter()
+        .any(|effect| matches!(effect, Effect::Quit { .. }))
+}
+
+/// A paste types its first line into the open history search, never into the draft.
+#[test]
+fn tx_05_a_paste_types_into_the_history_search() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+    update(&mut state, Msg::Key(Key::Enter));
+    state.chat_view.history = vec!["alpha line".to_string(), "beta line".to_string()];
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    update(&mut state, Msg::Paste("alp\nignored".to_string()));
+    let search = state
+        .history_search
+        .as_ref()
+        .expect("the history search is open");
+    assert_eq!(search.query, "alp");
+    assert_eq!(
+        state.chat_view.draft, "alpha line",
+        "the match is previewed"
+    );
+}
+
+/// With the history search or the viewer open, two `Ctrl+D` presses still quit the screen.
+#[test]
+fn tx_05_the_exit_keys_pass_through_the_history_search_and_the_viewer() {
+    for open in ["history", "viewer"] {
+        let mut state = chat_at_rest(80, 24, numbered_transcript(4));
+        if open == "history" {
+            update(&mut state, Msg::Key(Key::Enter));
+            state.chat_view.history = vec!["alpha line".to_string()];
+            update(&mut state, Msg::Key(Key::Ctrl('r')));
+        } else {
+            update(&mut state, Msg::Key(Key::Ctrl('o')));
+        }
+        let first = update(&mut state, Msg::Key(Key::Ctrl('d')));
+        let second = update(&mut state, Msg::Key(Key::Ctrl('d')));
+        assert!(
+            quits(&first) || quits(&second),
+            "{open}: Ctrl+D twice did not quit: {first:?} {second:?}"
+        );
+    }
+}
+
+/// The mouse wheel scrolls the open viewer and leaves the Chat window under it where it was.
+#[test]
+fn tx_18_the_wheel_scrolls_the_viewer() {
+    let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Ctrl('o')));
+    let max = bots_tui::state::viewer_max(&state);
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.viewer, Some(max - 1), "the wheel scrolls the viewer");
+    assert_eq!(
+        state.chat_view.scroll_from_bottom, 0,
+        "the Chat window stays"
+    );
+}
+
+/// The transcript search marks its matches on the Chat pane only: never over the viewer and
+/// never on another tab.
+#[test]
+fn tx_16_search_marks_draw_only_on_the_chat_pane() {
+    let buffer = |state: &State| {
+        let mut terminal =
+            Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+        terminal
+            .draw(|frame| screens::draw(frame, state, &Options::default()))
+            .expect("the frame draws");
+        terminal.backend().buffer().clone()
+    };
+    // Whether the search changes any body cell's look against the same frame without it.
+    let marked = |state: &State| {
+        let mut plain = state.clone();
+        plain.transcript_search = None;
+        let (with, without) = (buffer(state), buffer(&plain));
+        (2..21u16).any(|y| (0..80u16).any(|x| with[(x, y)].style() != without[(x, y)].style()))
+    };
+    let mut state = chat_at_rest(80, 24, numbered_transcript(40));
+    state.transcript_search = Some(bots_tui::state::TranscriptSearch {
+        query: "reply".to_string(),
+        ..Default::default()
+    });
+    assert!(marked(&state), "the pane marks its matches");
+    state.viewer = Some(0);
+    assert!(!marked(&state), "a mark landed on the viewer");
+    state.viewer = None;
+    state.active_tab = Tab::Activity;
+    assert!(!marked(&state), "a mark landed on another tab");
+}
