@@ -489,7 +489,9 @@ fn inline(text: &str) -> Vec<Seg> {
             continue;
         }
         if matches!(c, '*' | '_') && chars.get(at + 1) == Some(&c) {
-            if let Some(end) = pair_closer(&chars, at + 2, c) {
+            // A pair before a space opens nothing, so an operator such as `2 ** 3` stays text.
+            let opens = matches!(chars.get(at + 2), Some(next) if *next != ' ');
+            if let Some(end) = pair_closer(&chars, at + 2, c).filter(|_| opens) {
                 push_seg(&mut segs, &std::mem::take(&mut plain), Mark::Plain);
                 push_body(&mut segs, &chars[at + 2..end], Mark::Bold);
                 at = end + 2;
@@ -541,11 +543,18 @@ fn closer(chars: &[char], start: usize, c: char) -> Option<usize> {
     None
 }
 
-/// The index of the next pair of `c` at or after `start`.
+/// The index of the next pair of `c` at or after `start` that follows a character other than a
+/// space.
+///
+/// In a closing run of three the pair is its last two, so the first closes the italic run the
+/// body holds, as in `**bold *it***`.
 fn pair_closer(chars: &[char], start: usize, c: char) -> Option<usize> {
     let mut at = start;
     while at + 1 < chars.len() {
-        if chars[at] == c && chars[at + 1] == c {
+        if chars[at] == c && chars[at + 1] == c && chars[at - 1] != ' ' {
+            if chars.get(at + 2) == Some(&c) && chars.get(at + 3) != Some(&c) {
+                return Some(at + 1);
+            }
             return Some(at);
         }
         at += 1;
@@ -578,8 +587,14 @@ fn italic_closer(chars: &[char], at: usize, c: char) -> Option<usize> {
         if *found != c || chars[end - 1] == ' ' {
             continue;
         }
-        // A marker beside another of its kind is half of a pair, which a body read again owns.
-        if chars[end - 1] == c || chars.get(end + 1) == Some(&c) {
+        // A marker beside another of its kind is half of a pair, which a body read again owns,
+        // except the last of a closing run of three, whose first two close the bold run inside.
+        let ends_three = end >= 3
+            && chars[end - 1] == c
+            && chars[end - 2] == c
+            && chars[end - 3] != c
+            && chars.get(end + 1) != Some(&c);
+        if !ends_three && (chars[end - 1] == c || chars.get(end + 1) == Some(&c)) {
             continue;
         }
         if c == '_' && matches!(chars.get(end + 1), Some(after) if after.is_alphanumeric()) {
@@ -825,6 +840,26 @@ mod tests {
             marks(&lines[0]),
             vec![Mark::Italic, Mark::Bold, Mark::Italic]
         );
+    }
+
+    /// A run of three stars opens or closes a bold and an italic run together, so a bold-italic
+    /// word draws no star, and a pair with a space on both sides is text, as in a power.
+    #[test]
+    fn tx_04_three_star_runs_draw_no_star_and_a_spaced_pair_is_text() {
+        let both = render("***both***", 40);
+        assert_eq!(texts(&both), vec!["both".to_string()]);
+        let inner = render("*note: **important***", 40);
+        assert_eq!(texts(&inner), vec!["note: important".to_string()]);
+        assert_eq!(marks(&inner[0]), vec![Mark::Italic, Mark::Bold]);
+        let outer = render("**bold *it***", 40);
+        assert_eq!(texts(&outer), vec!["bold it".to_string()]);
+        assert_eq!(marks(&outer[0]), vec![Mark::Bold, Mark::Italic]);
+        let code = render("***`x`***", 40);
+        assert_eq!(texts(&code), vec!["x".to_string()]);
+        assert_eq!(marks(&code[0]), vec![Mark::Code]);
+        let power = render("2 ** 3 ** 2", 40);
+        assert_eq!(texts(&power), vec!["2 ** 3 ** 2".to_string()]);
+        assert_eq!(marks(&power[0]), vec![Mark::Plain]);
     }
 
     /// A heading's closing hashes draw nothing, and a hash glued to a word is kept.
