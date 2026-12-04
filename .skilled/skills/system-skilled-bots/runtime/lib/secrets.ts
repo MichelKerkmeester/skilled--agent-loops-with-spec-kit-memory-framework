@@ -709,7 +709,9 @@ function securityBackend(path: string, folder: string, options: SecretStoreOptio
       // The stdin form splits a line over the bound into separate commands, which write a cut
       // value into the default keychain and echo the rest, so the bound is checked before any spawn.
       if (Buffer.byteLength(line(name, value), 'utf8') <= KEYCHAIN_LINE_MAX_BYTES) return null;
-      return 'the keychain holds at most 1984 bytes for one value, use --store file';
+      const room = KEYCHAIN_LINE_MAX_BYTES - Buffer.byteLength(line(name, ''), 'utf8');
+      const most = Math.floor(room / 2);
+      return `the keychain holds at most ${most} bytes for a value named ${name}, use --store file`;
     },
     write(name, value) {
       const run = runKeychain(path, ['-q', '-i'], `${line(name, value)}\n`, options);

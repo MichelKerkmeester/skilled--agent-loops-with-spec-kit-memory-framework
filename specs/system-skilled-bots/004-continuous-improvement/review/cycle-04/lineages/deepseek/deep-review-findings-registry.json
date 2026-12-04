@@ -1,0 +1,482 @@
+{
+  "sessionId": "fanout-deepseek-1796352779668-mi7o2a",
+  "parentSessionId": "2026-12-04T02:52:49Z",
+  "generation": 1,
+  "lineageMode": "new",
+  "continuedFromRun": null,
+  "terminalStop": {
+    "stopReason": "maxIterationsReached",
+    "totalIterations": 2,
+    "timestamp": "2026-12-04T03:00:51.926Z"
+  },
+  "status": "COMPLETE",
+  "openFindings": [
+    {
+      "findingId": "R1-P1-001",
+      "severity": "P1",
+      "title": "The first-run commit-trigger step tells the operator to run /doctor:git setup to install the post-commit hook, and that route is contract-bound to install nothing",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 837,
+      "description": "The first-run commit-trigger step names /doctor:git setup as the installer of the post-commit hook, but that route must write nothing, so an operator who follows the line installs no hook and the git-hook bot is never queued.",
+      "findingClass": "behavior-contract",
+      "deltaStatus": "active",
+      "scopeProof": "The printed line is in scope at first-run-setup.ts:837 (repeated at INSTALL-GUIDE.md:143); the contradicting route contract is read-only context at .skilled/commands/doctor/git.md:89 and doctor-git-setup.yaml:28; the real installer is .skilled/scripts/install-git-hooks.sh:13.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P1",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-001",
+      "severity": "P2",
+      "title": "bots setup --check reports the commit-trigger step done while the hook it depends on is absent, so the setup check can never see the half-installed state",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 816,
+      "description": "The commit-trigger check reads only bots/config.json, so it reports done for a repository whose post-commit hook is not installed.",
+      "findingClass": "check-coverage",
+      "deltaStatus": "active",
+      "scopeProof": "The check body is in scope at first-run-setup.ts:813-818; the hook surface it omits is read-only context at .skilled/scripts/install-git-hooks.sh:5 and git-setup-check.cjs:420.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts",
+        ".skilled/commands/doctor/bots.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-002",
+      "severity": "P2",
+      "title": "The standing-grant refusal collapses flag-not-given, not-a-number and zero into the bare reason grant-expiry-required, and the over-cap refusal names no cap",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 906,
+      "description": "bots answer --scope always prints one bare reason code for a missing, non-numeric or zero --expires, and an over-cap refusal that names neither the cap nor the remedy.",
+      "findingClass": "refusal-clarity",
+      "deltaStatus": "active",
+      "scopeProof": "The forwarding line and its comment are in scope at bots.cjs:906-907, the unvalidated scope pairing at bots.cjs:347, the documented range at bots.cjs:82; the runtime reason is read-only context at answer.ts:345-346.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-003",
+      "severity": "P2",
+      "title": "A well-formed id that names nothing exits three different ways across three verbs: remember --forget 2, grants revoke 4 and secret forget 0",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 1373,
+      "description": "Three verbs answer a well-formed id that names nothing with three different exit codes and three differently shaped lines.",
+      "findingClass": "exit-code-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The three return sites are in scope at bots.cjs:1372-1375, bots.cjs:940-944 and bots.cjs:2522-2528; the grant reasons are read-only context at state-root.ts:517-522.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/run-queue-and-answer.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-004",
+      "severity": "P2",
+      "title": "--port means two different ranges on the two verbs that start an intake listener: 1024-65535 for an installed intake, 1-65535 for intake listen, and only the installed form states a range",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 640,
+      "description": "The same --port idea has two accepted ranges depending on the verb, and the listener verb documents no range while accepting ports an installed intake refuses.",
+      "findingClass": "flag-contract-drift",
+      "deltaStatus": "active",
+      "scopeProof": "The intake listen parser is in scope at bots.cjs:640, the installed-intake parser and its constant at bots.cjs:601 and bots.cjs:212, the help lines at bots.cjs:62-66 and bots.cjs:118-121.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/messaging-channels.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R1-P2-005",
+      "severity": "P2",
+      "title": "bots channel setup|link --secret <name> accepts a vault name the vault refuses, so the operator types the value before the name is rejected, at a different exit code than bots secret set gives",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 250,
+      "description": "A --secret value that breaks the vault grammar parses on the channel verb, is prompted for, and only fails at the store, at exit 1 rather than the exit 2 bots secret set gives the same name.",
+      "findingClass": "validation-order",
+      "deltaStatus": "active",
+      "scopeProof": "The channel option table is in scope at bots.cjs:250, the setup sub-parser without the check at bots.cjs:505-516, the parse-time check on the secret verb at bots.cjs:2459-2462; the prompt-then-store order is in scope at channel-setup.ts:269-277, the grammar is read-only context at secrets.ts:150-160.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 1,
+      "lastSeen": 1,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 1,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-001",
+      "severity": "P2",
+      "title": "A bad --hostname is a failed step named hostname at exit 1 in setup, a refusal at exit 4 under --check, and exit 2 for a bad --tunnel",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+      "line": 1054,
+      "description": "One class of bad flag value produces a failed setup step at exit 1, a refusal at exit 4 and a usage error at exit 2, and the failed-step line names a step no check table contains.",
+      "findingClass": "validation-class",
+      "deltaStatus": "active",
+      "scopeProof": "The refusal and its two consumers are in scope at channel-setup.ts:1026-1035, channel-setup.ts:1051-1055 and channel-setup.ts:1096-1097; the three printed forms at bots.cjs:2132-2134, bots.cjs:2335-2337 and bots.cjs:516.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/INSTALL-GUIDE.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-002",
+      "severity": "P2",
+      "title": "bots setup --check reports a pending channel as missing with no detail while bots channel setup <channel> --check reports the failing step and its detail",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+      "line": 1018,
+      "description": "The first-run channel step discards the detail its own channel check produced, so the report an operator runs to decide what to do next says only that the channel is missing.",
+      "findingClass": "diagnostic-loss",
+      "deltaStatus": "active",
+      "scopeProof": "The reduction is in scope at first-run-setup.ts:1015-1018; the discarded rows are produced in scope at channel-setup.ts:1105-1118; the two printed forms at bots.cjs:2335-2337 and bots.cjs:2132-2134.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts",
+        ".skilled/commands/doctor/bots.md"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-003",
+      "severity": "P2",
+      "title": "The setup waiting line is composed in three places, so a channel wait inside bots setup ends on bots: setup-waiting: channel:telegram: telegram: setup-waiting with no cause",
+      "file": ".skilled/bin/bots.cjs",
+      "line": 2363,
+      "description": "Three layers compose one waiting line and each adds a token rather than information, so the line a log keeps names neither the waiting step nor the next action.",
+      "findingClass": "message-composition",
+      "deltaStatus": "active",
+      "scopeProof": "The generic details are in scope at channel-setup.ts:766, channel-setup.ts:227 and channel-setup.ts:447; the re-wrap at first-run-setup.ts:1026; the two prints at bots.cjs:2160-2166 and bots.cjs:2357-2363.",
+      "affectedSurfaceHints": [
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    },
+    {
+      "findingId": "R2-P2-004",
+      "severity": "P2",
+      "title": "bots secret set resolves the keychain program from PATH and hands it the stored value on stdin, with no check that the program is the platform own",
+      "file": ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+      "line": 239,
+      "description": "Any executable named security or secret-tool earlier on PATH receives the stored value in plain hex on stdin, because the resolved path is never compared with the system location.",
+      "findingClass": "secret-exposure",
+      "deltaStatus": "active",
+      "scopeProof": "The lookup is in scope at secrets.ts:239-250 and secrets.ts:257-270, the write path at secrets.ts:696-712, and the environment the CLI passes at bots.cjs:2476-2478 and bots.cjs:2408.",
+      "affectedSurfaceHints": [
+        ".skilled/skills/system-skilled-bots/runtime/lib/secrets.ts",
+        ".skilled/bin/bots.cjs",
+        ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts"
+      ],
+      "contentHash": null,
+      "refines": null,
+      "dimension": "correctness",
+      "firstSeen": 2,
+      "lastSeen": 2,
+      "status": "active",
+      "transitions": [
+        {
+          "iteration": 2,
+          "from": null,
+          "to": "P2",
+          "reason": "Initial discovery (delta)"
+        }
+      ],
+      "dimensions": [
+        "correctness"
+      ],
+      "mergedFindingIds": []
+    }
+  ],
+  "resolvedFindings": [],
+  "blockedStopHistory": [],
+  "terminalGates": {
+    "run": 2,
+    "stopReason": "maxIterationsReached",
+    "failedRequiredGateIds": [
+      "coverage"
+    ]
+  },
+  "persistentSameSeverity": [],
+  "severityChanged": [],
+  "repeatedFindings": [],
+  "dimensionCoverage": {
+    "correctness": true,
+    "security": true,
+    "traceability": true,
+    "maintainability": true
+  },
+  "findingsBySeverity": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 9
+  },
+  "openFindingsCount": 10,
+  "resolvedFindingsCount": 0,
+  "convergenceScore": 0,
+  "graphConvergenceScore": 0,
+  "graphDecision": null,
+  "graphBlockers": [],
+  "graphSignals": {},
+  "candidateCoverage": {
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "byBugClass": {}
+  },
+  "searchDebt": [],
+  "ruledOutCandidates": [],
+  "cleanSearchProof": [],
+  "searchCoverage": {
+    "requiredBugClasses": [],
+    "covered": [],
+    "ruledOut": [],
+    "deferred": [],
+    "blocked": [],
+    "graphCoverageMode": null
+  },
+  "traceability": {
+    "summary": {
+      "required": 3,
+      "executed": 3,
+      "pass": 1,
+      "partial": 2,
+      "fail": 0,
+      "blocked": 0,
+      "notApplicable": 2,
+      "gatingFailures": 1
+    },
+    "results": [
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:90",
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:1026-1035",
+          ".skilled/skills/system-skilled-bots/runtime/lib/first-run-setup.ts:1015-1018"
+        ],
+        "gateClass": "hard",
+        "protocolId": "spec_code",
+        "status": "partial",
+        "summary": "The setup verbs' documented exit table matches SETUP_EXIT and every documented --check form; four claims about that surface drift (R2-P2-001 to R2-P2-004)."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:90"
+        ],
+        "gateClass": "hard",
+        "protocolId": "checklist_evidence",
+        "status": "notApplicable",
+        "summary": "No checklist.md governs a CLI target; recorded notApplicable rather than a silent pass."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/runtime/lib/channel-setup.ts:935-1005",
+          ".skilled/skills/system-skilled-bots/skilled-bot-execution/references/messaging-channels.md:60-110"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "skill_agent",
+        "status": "pass",
+        "summary": "The channel step tables match the ids the references name, in the reference dependency order."
+      },
+      {
+        "applicable": true,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/feature-catalog/feature-catalog.md:70",
+          ".skilled/skills/system-skilled-bots/runtime/lib/setup-steps.ts:493-497"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "feature_catalog_code",
+        "status": "partial",
+        "summary": "The catalog's exit-code statement matches the code; its claim that setup ends by naming the next commands holds on the done path only (R2-P2-003)."
+      },
+      {
+        "applicable": false,
+        "evidence": [
+          ".skilled/skills/system-skilled-bots/manual-testing-playbook/manual-testing-playbook.md:1"
+        ],
+        "gateClass": "advisory",
+        "protocolId": "playbook_capability",
+        "status": "notApplicable",
+        "summary": "The playbook names CLI capability flows, not the setup verbs' exit codes; recorded notApplicable."
+      }
+    ],
+    "unfinishedCoreProtocols": [
+      "spec_code"
+    ]
+  },
+  "divergence": {
+    "started": [],
+    "completed": [],
+    "failed": [],
+    "overrides": [],
+    "saturatedDirections": [],
+    "remainingFrontier": [],
+    "currentFocus": ""
+  },
+  "fieldWarnings": [],
+  "corruptionWarnings": []
+}

@@ -329,7 +329,7 @@ describe('keychain backend', () => {
     expect((KEYCHAIN_LINE_MAX_BYTES + 1 - prefixBytes) % 2).toBe(0);
     const longest = (KEYCHAIN_LINE_MAX_BYTES + 1 - prefixBytes) / 2;
     const base = { stateRoot: v.root, identity: v.identity, name: 'demo', setBy: null, ...mac(k) };
-    expect(setSecret({ ...base, value: 'x'.repeat(longest) })).toMatchObject({ ok: false, reason: 'secret-too-long' });
+    expect(setSecret({ ...base, value: 'x'.repeat(longest) })).toMatchObject({ ok: false, reason: 'secret-too-long', detail: `the keychain holds at most ${longest - 1} bytes for a value named demo, use --store file` });
     expect(k.log()).toEqual([]);
     expect(valueOf(setSecret({ ...base, value: 'x'.repeat(longest - 1) })).backend).toBe('keychain');
   });

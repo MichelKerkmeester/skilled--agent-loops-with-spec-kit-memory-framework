@@ -198,7 +198,7 @@
     ],
     "causal_summary": "The `system-skilled-bots` skill grew fast through the OpenBot parity build, and each unit was reviewed against its own plan rather than against the skill as a whole",
     "created_at": "2026-12-03T23:09:33Z",
-    "last_save_at": "2026-12-04T02:42:41.585Z",
+    "last_save_at": "2026-12-04T03:42:11.648Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -209,14 +209,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:8eec627d3adfe44cf404035395bdbe817d966c3fd383c57114b3fc837e8d71cc",
+    "source_fingerprint": "sha256:4b43472fcbc3119d7f31aefbabbb38d611d37374799505260ca4762243f2782a",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "87c023b199e960cb4685b7557592710ba256ccf611404499edcb9615c1421cb2",
       "plan.md": "7b11b61099411d87d1257241a48a81494f0ea0e8a0a63bfed3a998afa4c04ce4",
-      "tasks.md": "cd02ec0d27026f2f7201e81316097ce683668ee6633d30ed2b01a0ca6ab4f9ef",
-      "decision-record.md": "c56e5a2ff1b2be3d26bdf803b3c09c67ec7c8599cb973c7bac3c09fab8528a86",
-      "implementation-summary.md": "153f996d06a46557c7574c623c5107c0f9b7b41ecd0356b1ee4b933b7cf9ff55"
+      "tasks.md": "4d31bebe17c894c1df7ddaa6d956261ef657499f4183fa475f8afcdd605d6871",
+      "decision-record.md": "f44ebc6a79904ea9848118a7edc7bf5b5582029d2b34a68018511d8721470657",
+      "implementation-summary.md": "3f2597c302d94e97e941300a299598e1369d668e2ec22d33abb0d83729d9d916"
     },
     "last_active_at": null
   }

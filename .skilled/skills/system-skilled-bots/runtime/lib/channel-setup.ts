@@ -411,7 +411,12 @@ function rosterStep(options: ChannelSetupOptions): SetupStep {
         ? { state: 'missing', detail: null }
         : { state: 'done', detail: null },
     apply: async () => {
-      if (options.actor === null) return { state: 'failed', detail: 'no operator name resolved' };
+      if (options.actor === null) {
+        return {
+          state: 'failed',
+          detail: `no operator name resolved; rerun bots channel setup ${options.channel} --as <name>`,
+        };
+      }
       if (!(await options.io.confirm([command()]))) return { state: 'waiting', detail: 'setup-waiting' };
       const added = rosterAdd(options.stateRoot, options.identity, options.actor, 'owner');
       if (!added.ok) return { state: 'failed', detail: added.reason };
@@ -945,7 +950,8 @@ export function channelSteps(options: ChannelSetupOptions): SetupStep[] {
         ? 'bots: warning: an own tunnel is yours to keep running; setup installs no tunnel job and checks only the handshake'
         : null;
     return [
-      toolStep(filled, HOST_TOOLS.cloudflared),
+      // An own tunnel runs no cloudflared command, so its walk starts with no tool step to find or install.
+      ...(tunnelKind(filled) === 'own' ? [] : [toolStep(filled, HOST_TOOLS.cloudflared)]),
       secretStep(filled, base),
       secretStep(filled, `${base}${WHATSAPP_APP_SECRET_SUFFIX}`),
       verifyTokenStep(filled, `${base}${WHATSAPP_VERIFY_TOKEN_SUFFIX}`),

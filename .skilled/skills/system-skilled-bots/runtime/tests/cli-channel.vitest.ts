@@ -166,6 +166,18 @@ describe('bots channel link', () => {
     }
   }, 120_000);
 
+  it('refuses a --secret the vault would refuse before anything is asked', () => {
+    const world = temporaryStateRoot();
+    for (const args of [
+      ['channel', 'link', 'telegram', '--secret', 'Bad_Name'],
+      ['channel', 'setup', 'telegram', '--secret', 'Bad_Name'],
+    ]) {
+      const refused = runBots(world, args);
+      expect(refused.status, args.join(' ')).toBe(2);
+      expect(refused.stderr.split('\n')[0], args.join(' ')).toBe('bots: --secret takes a secret name');
+    }
+  });
+
   it('unlinks a chat', () => {
     const world = temporaryStateRoot();
     const me = userInfo().username;
@@ -282,7 +294,9 @@ describe('bots channel roster', () => {
     const listed = runBots(world, ['channel', 'roster', 'list']);
     expect(listed.status).toBe(0);
     expect(listed.stdout).toBe('');
-    expect(listed.stderr).toBe('bots: no roster\n');
+    expect(listed.stderr).toBe(
+      'bots: no roster\nA name appears here once you add it with bots channel roster add <name> --role owner.\n',
+    );
     expect(existsSync(rosterPath(world))).toBe(false);
 
     const refused = runBots(world, ['channel', 'link', 'telegram']);
@@ -460,7 +474,9 @@ describe('bots channel send', () => {
 
       const unlinked = await verb(world, ['send', 'telegram', '99999999', 'hello'], { telegram: fake });
       expect(unlinked.code).toBe(4);
-      expect(unlinked.stderr).toContain('channel-unlinked');
+      expect(unlinked.stderr).toBe(
+        'bots: channel-unlinked: telegram:99999999; link it with bots channel link telegram\n',
+      );
     } finally {
       vi.useRealTimers();
     }

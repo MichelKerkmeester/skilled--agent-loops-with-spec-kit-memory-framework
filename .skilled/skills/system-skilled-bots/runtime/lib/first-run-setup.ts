@@ -800,8 +800,8 @@ function drainStep(options: FirstRunOptions): SetupStep {
  * a git hook.
  *
  * The shared hook installer installs every Skilled hook, the pre-commit and
- * pre-push gates included, so setup only sets the key and names the doctor
- * route that installs the hook. This step never spawns anything.
+ * pre-push gates included, so setup only sets the key and names the installer
+ * command that installs the hook. This step never spawns anything.
  */
 function commitTriggerStep(options: FirstRunOptions): SetupStep {
   const command = (): string => `set gitHookTrigger to true in ${CONFIG_FILE}`;
@@ -834,7 +834,7 @@ function commitTriggerStep(options: FirstRunOptions): SetupStep {
       if (!target.ok) return { state: 'failed', detail: `config-path-outside: ${target.detail ?? target.reason}` };
       mkdirSync(dirname(target.value), { recursive: true });
       writeFileSync(target.value, text);
-      options.io.out('bots: run /doctor:git setup to install the post-commit hook that queues these bots');
+      options.io.out('bots: run bash .skilled/scripts/install-git-hooks.sh from the repository root to install the post-commit hook that queues these bots');
       return {
         state: 'done',
         detail: `for ${ids.join(', ')}`,
@@ -1015,7 +1015,11 @@ function channelStep(options: FirstRunOptions, channel: ConfiguredChannel): Setu
       if (entry?.state === 'skipped' && entry.detail === CHANNEL_NO) return { state: 'skipped', detail: CHANNEL_NO };
       const checked = await seams.check(channelOptions());
       if (!checked.ok) return { state: 'missing', detail: refusalText(checked) };
-      return checked.value.exit === 0 ? { state: 'done', detail: null } : { state: 'missing', detail: null };
+      if (checked.value.exit === 0) return { state: 'done', detail: null };
+      // The channel's own check knows which step is pending, so the first-run report carries it
+      // rather than a bare missing the operator cannot act on.
+      const pending = checked.value.rows.find((row) => row.state !== 'done' && row.state !== 'skipped');
+      return { state: 'missing', detail: pending === undefined ? null : `${pending.id}: ${pending.detail ?? pending.state}` };
     },
     apply: async () => {
       const answer = ((await options.io.ask(`Set up ${channel} now? yes, no or later [later]: `)) ?? '').trim();

@@ -342,8 +342,8 @@ export function answerItem(input: AnswerInput): Result<AnswerResult> {
   let standing: StandingAsk | null = null;
   if (standingAsked) {
     const hours = input.expires;
-    if (hours === null || hours === undefined || !Number.isInteger(hours) || hours < 1) return { ok: false, reason: 'grant-expiry-required' };
-    if (hours > GRANT_MAX_HOURS) return { ok: false, reason: 'grant-expiry-over-cap', detail: String(hours) };
+    if (hours === null || hours === undefined || !Number.isInteger(hours) || hours < 1) return { ok: false, reason: 'grant-expiry-required', detail: `--scope always needs --expires <hours>, a whole number from 1 to ${GRANT_MAX_HOURS}` };
+    if (hours > GRANT_MAX_HOURS) return { ok: false, reason: 'grant-expiry-over-cap', detail: `${hours} hours passes the ${GRANT_MAX_HOURS}-hour cap, pass --expires 1 to ${GRANT_MAX_HOURS}` };
     // A grant approves, so a NO given with the scope always is refused rather than stored as a standing denial.
     if (grantScopeFor(input.text, 'once') === 'deny') return { ok: false, reason: 'grant-answer-is-no', detail: input.text.trim() };
     standing = { hours };

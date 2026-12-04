@@ -1,0 +1,21 @@
+Deep-review lineage `deepseek` ran to completion. Both iterations executed inline (no nested dispatch), every state row went through the append gateway, and the reducer refreshed registry/dashboard/strategy after each iteration and again after synthesis.
+
+BINDING: target=system-skilled-bots CLI UX: the bots CLI (.skilled/bin/bots.cjs) and the runtime text it prints
+BINDING: maxIterations=2
+BINDING: convergence=0.1
+BINDING: mode=review
+BINDING: dimensions=correctness,security,traceability,maintainability
+BINDING: specFolder=specs/system-skilled-bots/004-continuous-improvement
+
+**Outcome**
+- Iterations: 2 of 2, stop `maxIterationsReached` (convergence computed by `convergence.cjs`, no stop candidate in either pass).
+- Findings: **P0=0, P1=1, P2=9** (10 active, 0 resolved), all with file:line + parser/help/command-run evidence.
+- Terminal gates (recorded through the gateway): evidence **pass**, scope **pass**, coverage **fail** (`traceability-incomplete`).
+- Verdict: **FAIL** — driven by the failed required coverage gate while `spec_code` stays `partial` because the drift *is* the finding set; release-readiness `in-progress`.
+- Headline P1: the first-run commit-trigger step tells the operator to run `/doctor:git setup` to install the post-commit hook, but that route is contract-bound to write nothing (`doctor/git.md:89`, `doctor-git-setup.yaml:28`), and its check never looks at the hook — a git-hook bot silently never queues.
+- P2 cluster: a bare `grant-expiry-required` for three different `--expires` causes; not-found exiting 2/4/0 across `remember`/`grants`/`secret`; `--port` with two ranges; `--secret` validated after the value is typed; bad `--hostname` at exit 1/4/2 with a phantom "hostname step"; the nested `setup-waiting: …: setup-waiting` line; and the keychain program chosen by `PATH` receiving the value on stdin.
+- Skipped and recorded: `phase_save` (dispatch forbids `generate-context.js` / writes outside the lineage), lock release (no lock owned by the lineage), and the `graph_convergence_evaluated` row (its signal schema needs a novelty ratio this loop does not compute). Working files stayed inside the lineage; `git status` shows no write outside it.
+
+Files written (all under `specs/system-skilled-bots/004-continuous-improvement/review/cycle-04/lineages/deepseek/`): `iterations/iteration-001.md`, `iterations/iteration-002.md`, `deltas/iter-001.jsonl`, `deltas/iter-002.jsonl`, `deep-review-strategy.md`, `deep-review-config.json` (status `complete`), `review-report.md`; registry, dashboard and state log are gateway/reducer-owned and refreshed.
+
+FANOUT_LINEAGE_COMPLETE:deepseek

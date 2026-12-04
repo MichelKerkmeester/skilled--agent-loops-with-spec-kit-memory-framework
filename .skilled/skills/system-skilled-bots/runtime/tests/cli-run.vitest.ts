@@ -112,6 +112,31 @@ describe('bots run usage text', () => {
   });
 });
 
+describe('bots argument refusals', () => {
+  const { parseArgs } = createRequire(import.meta.url)(BOTS_CLI) as {
+    parseArgs: (argv: string[]) => { help?: boolean; error?: string };
+  };
+
+  it('refuses enqueue given both --event-id and --key, which the usage offers as one or the other', () => {
+    expect(parseArgs(['enqueue', 'one', '--source', 'manual', '--event-id', 'e', '--key', 'k'])).toEqual({
+      error: 'enqueue takes --event-id or --key, not both',
+    });
+    expect(parseArgs(['enqueue', 'one', '--source', 'manual', '--key', 'k']).error).toBeUndefined();
+  });
+
+  it('refuses --as on channel setup --remove, which names no operator', () => {
+    expect(parseArgs(['channel', 'setup', 'telegram', '--remove', '--as', 'alice'])).toEqual({
+      error: 'channel setup --remove takes no --as',
+    });
+  });
+
+  it('reports an unknown verb even when --help follows it', () => {
+    expect(parseArgs(['badverb', '--help'])).toEqual({ error: 'unknown verb: badverb' });
+    expect(parseArgs(['run', '--help'])).toEqual({ help: true });
+    expect(parseArgs(['--help'])).toEqual({ help: true });
+  });
+});
+
 // ───────────────────────────────────────────────────────────────────
 // ACTIVITY, INBOX, ANSWER AND THE FULL-ACCESS GRANT
 // ───────────────────────────────────────────────────────────────────
