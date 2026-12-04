@@ -4267,6 +4267,25 @@ fn tx_26_keys_typed_before_the_first_read_land_in_the_draft() {
     assert_eq!(state.chat_view.caret, 3);
 }
 
+/// Before the first status read lands, `?` and `/` as the first key still open help and the menu,
+/// so the start-up typing window takes no key the screen names on its footer.
+#[test]
+fn tx_26_question_mark_and_slash_first_open_help_and_the_menu_before_the_read() {
+    let fresh = || {
+        let mut state = bots_tui::state::start_state(Some("/r/mine".to_string()));
+        state.size = Size { cols: 80, rows: 24 };
+        state
+    };
+    let mut state = fresh();
+    press(&mut state, Key::Char('?'));
+    assert!(state.help.is_some(), "? opened no help");
+    assert_eq!(state.chat_view.draft, "");
+    let mut state = fresh();
+    press(&mut state, Key::Char('/'));
+    assert!(state.palette.is_some(), "/ opened no menu");
+    assert_eq!(state.chat_view.draft, "");
+}
+
 /// A Chat state on `hello`, its transcript read landed with no turn, the composer focused.
 fn welcome_state(cols: u16, rows: u16) -> State {
     let mut state = State {
