@@ -1976,8 +1976,9 @@ fn tx_23_a_screen_whose_stdout_is_a_pipe_writes_no_colour() {
     std::fs::remove_dir_all(&tty_dir).expect("the tty temp folder is removed");
 }
 
-/// The screen asks for disambiguated keys on entry and gives them back on exit, and the sequence a
-/// terminal that grants them sends for Shift+Enter adds a line feed to the draft and sends nothing.
+/// The screen asks for disambiguated keys on entry and gives them back on exit, and the sequences a
+/// terminal sends for Shift+Enter, once granted the flags, and for Alt+Enter each add a line feed
+/// to the draft and send nothing.
 #[test]
 fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
     let dir = std::env::temp_dir().join(format!("bots-tui-pty-shift-enter-{}", std::process::id()));
@@ -2008,6 +2009,14 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
     press(&mut session.keys, b"b");
     wait_draft_rows(&session.output, "a", "b", Duration::from_secs(10));
 
+    // Every terminal sends Alt+Enter as ESC and a carriage return, the new-line key that needs no
+    // flags. Ctrl+U clears the draft first, so the two rows can only come from this key.
+    press(&mut session.keys, b"\x15");
+    press(&mut session.keys, b"x");
+    press(&mut session.keys, b"\x1b\r");
+    press(&mut session.keys, b"y");
+    wait_draft_rows(&session.output, "x", "y", Duration::from_secs(10));
+
     let logged = std::fs::read_to_string(&log).unwrap_or_default();
     let sent: Vec<&str> = logged
         .lines()
@@ -2015,7 +2024,7 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
         .collect();
     assert!(
         sent.is_empty(),
-        "Shift+Enter sent a message instead of typing a line feed: {sent:?}"
+        "Shift+Enter or Alt+Enter sent a message instead of typing a line feed: {sent:?}"
     );
 
     // The first press draws the exit hint, and the second one leaves.
