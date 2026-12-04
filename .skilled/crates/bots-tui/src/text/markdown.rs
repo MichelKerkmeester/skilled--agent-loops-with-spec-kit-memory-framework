@@ -101,8 +101,9 @@ pub fn render(text: &str, width: usize) -> Vec<MdLine> {
     let width = width.max(1);
     let mut lines: Vec<MdLine> = Vec::new();
     let mut block: Option<Fence> = None;
-    // The column a list item's text starts at, while the lines read sit inside that item.
-    let mut item: Option<usize> = None;
+    // The columns the open list items' text starts at, outermost first, so a line that steps
+    // out of a nested item still sits inside its parent.
+    let mut items: Vec<usize> = Vec::new();
     for source in text.split('\n') {
         let source = source.strip_suffix('\r').unwrap_or(source);
         if let Some(open) = block.take() {
@@ -122,16 +123,23 @@ pub fn render(text: &str, width: usize) -> Vec<MdLine> {
             continue;
         }
         // A fence under a list item may stand as deep as the item's text plus three.
-        let reach = item.map_or(3, |column| column + 3);
+        let reach = items.last().map_or(3, |column| column + 3);
         if let Some(open) = fence_at(source, reach) {
             block = Some(open);
             continue;
         }
-        if let Some((indent, _)) = bullet_parts(source) {
-            item = Some(indent.len() + 2);
-        } else if !source.trim().is_empty() && item.is_some_and(|column| indent_of(source) < column)
-        {
-            item = None;
+        if let Some(column) = item_column(source) {
+            // A new item closes its siblings and anything nested deeper than its own mark.
+            let indent = indent_of(source);
+            while items.last().is_some_and(|open| *open > indent) {
+                items.pop();
+            }
+            items.push(column);
+        } else if !source.trim().is_empty() {
+            let indent = indent_of(source);
+            while items.last().is_some_and(|open| indent < *open) {
+                items.pop();
+            }
         }
         lines.extend(inline_lines(source, width));
     }
@@ -322,6 +330,28 @@ fn bullet_parts(text: &str) -> Option<(&str, &str)> {
     Some((&text[..indent], &rest[2..]))
 }
 
+/// The column a list item's text starts at, or None when the line opens no item.
+///
+/// A bullet and a numbered item both count, a number being up to nine digits and a `.` or a
+/// `)`, so a fence under either may stand as deep as the item's text.
+fn item_column(text: &str) -> Option<usize> {
+    if let Some((indent, _)) = bullet_parts(text) {
+        return Some(indent.len() + 2);
+    }
+    let indent = indent_of(text);
+    let rest = &text[indent..];
+    let digits = rest.chars().take_while(char::is_ascii_digit).count();
+    if digits == 0 || digits > 9 {
+        return None;
+    }
+    // Digits are one byte each, so their count is also the offset of the delimiter.
+    let mut after = rest[digits..].chars();
+    if !matches!(after.next(), Some('.' | ')')) || after.next() != Some(' ') {
+        return None;
+    }
+    Some(indent + digits + 2)
+}
+
 /// Re-marks a heading's runs, keeping the code runs it holds apart.
 ///
 /// Code inside a heading is still code, so it keeps the verbatim look the backticks asked for.
@@ -415,6 +445,17 @@ fn wrap_glyphs(glyphs: &[Glyph], first: usize, rest: usize) -> Vec<Row> {
                     used = width_of(&row);
                 }
                 None => {
+                    // A row with no text yet gives up a space of its indent instead, so a deep
+                    // item keeps its mark with its first character rather than end a row on it.
+                    let bare = lead == row.len()
+                        && row
+                            .first()
+                            .is_some_and(|(c, mark)| *c == ' ' && *mark != Mark::Bullet);
+                    if bare {
+                        row.remove(0);
+                        used = used.saturating_sub(1);
+                        continue;
+                    }
                     rows.push(std::mem::take(&mut row));
                     used = 0;
                 }
@@ -489,7 +530,9 @@ fn inline(text: &str) -> Vec<Seg> {
             continue;
         }
         if matches!(c, '*' | '_') && chars.get(at + 1) == Some(&c) {
-            if let Some(end) = pair_closer(&chars, at + 2, c) {
+            // A pair before a space opens nothing, so an operator such as `2 ** 3` stays text.
+            let opens = matches!(chars.get(at + 2), Some(next) if *next != ' ');
+            if let Some(end) = pair_closer(&chars, at + 2, c).filter(|_| opens) {
                 push_seg(&mut segs, &std::mem::take(&mut plain), Mark::Plain);
                 push_body(&mut segs, &chars[at + 2..end], Mark::Bold);
                 at = end + 2;
@@ -541,11 +584,18 @@ fn closer(chars: &[char], start: usize, c: char) -> Option<usize> {
     None
 }
 
-/// The index of the next pair of `c` at or after `start`.
+/// The index of the next pair of `c` at or after `start` that follows a character other than a
+/// space.
+///
+/// In a closing run of three the pair is its last two, so the first closes the italic run the
+/// body holds, as in `**bold *it***`.
 fn pair_closer(chars: &[char], start: usize, c: char) -> Option<usize> {
     let mut at = start;
     while at + 1 < chars.len() {
-        if chars[at] == c && chars[at + 1] == c {
+        if chars[at] == c && chars[at + 1] == c && chars[at - 1] != ' ' {
+            if chars.get(at + 2) == Some(&c) && chars.get(at + 3) != Some(&c) {
+                return Some(at + 1);
+            }
             return Some(at);
         }
         at += 1;
@@ -578,8 +628,14 @@ fn italic_closer(chars: &[char], at: usize, c: char) -> Option<usize> {
         if *found != c || chars[end - 1] == ' ' {
             continue;
         }
-        // A marker beside another of its kind is half of a pair, which a body read again owns.
-        if chars[end - 1] == c || chars.get(end + 1) == Some(&c) {
+        // A marker beside another of its kind is half of a pair, which a body read again owns,
+        // except the last of a closing run of three, whose first two close the bold run inside.
+        let ends_three = end >= 3
+            && chars[end - 1] == c
+            && chars[end - 2] == c
+            && chars[end - 3] != c
+            && chars.get(end + 1) != Some(&c);
+        if !ends_three && (chars[end - 1] == c || chars.get(end + 1) == Some(&c)) {
             continue;
         }
         if c == '_' && matches!(chars.get(end + 1), Some(after) if after.is_alphanumeric()) {
@@ -827,6 +883,26 @@ mod tests {
         );
     }
 
+    /// A run of three stars opens or closes a bold and an italic run together, so a bold-italic
+    /// word draws no star, and a pair with a space on both sides is text, as in a power.
+    #[test]
+    fn tx_04_three_star_runs_draw_no_star_and_a_spaced_pair_is_text() {
+        let both = render("***both***", 40);
+        assert_eq!(texts(&both), vec!["both".to_string()]);
+        let inner = render("*note: **important***", 40);
+        assert_eq!(texts(&inner), vec!["note: important".to_string()]);
+        assert_eq!(marks(&inner[0]), vec![Mark::Italic, Mark::Bold]);
+        let outer = render("**bold *it***", 40);
+        assert_eq!(texts(&outer), vec!["bold it".to_string()]);
+        assert_eq!(marks(&outer[0]), vec![Mark::Bold, Mark::Italic]);
+        let code = render("***`x`***", 40);
+        assert_eq!(texts(&code), vec!["x".to_string()]);
+        assert_eq!(marks(&code[0]), vec![Mark::Code]);
+        let power = render("2 ** 3 ** 2", 40);
+        assert_eq!(texts(&power), vec!["2 ** 3 ** 2".to_string()]);
+        assert_eq!(marks(&power[0]), vec![Mark::Plain]);
+    }
+
     /// A heading's closing hashes draw nothing, and a hash glued to a word is kept.
     #[test]
     fn tx_04_a_heading_drops_its_closing_hashes() {
@@ -848,6 +924,19 @@ mod tests {
         );
         assert_eq!(lines[0].code.as_deref(), Some("sh"));
         assert_eq!(lines[1].code, None);
+
+        // A fence of the other character is a line of the block, not its end.
+        let mixed = render("```sh\n~~~\necho hi\n```\nafter", 40);
+        assert_eq!(
+            texts(&mixed),
+            vec![
+                "~~~".to_string(),
+                "echo hi".to_string(),
+                "after".to_string()
+            ]
+        );
+        assert_eq!(mixed[1].code.as_deref(), Some("sh"));
+        assert_eq!(mixed[2].code, None);
     }
 
     /// A fence indented under a list item opens a block at that item's indent, and its code
@@ -863,6 +952,47 @@ mod tests {
         for line in &lines {
             assert!(!line.text().contains('`'), "{:?}", line.text());
         }
+        assert_eq!(lines.last().map(MdLine::text), Some("after".to_string()));
+    }
+
+    /// A fence under a numbered item may stand as deep as the item's text plus three, as under a
+    /// bullet, whatever the number's width.
+    #[test]
+    fn tx_04_a_fence_under_a_numbered_item_opens_a_block() {
+        for reply in [
+            "10. step
+    ```sh
+    echo hi
+    ```
+after",
+            "1. step
+    ```sh
+    echo hi
+    ```
+after",
+            "2) step
+      ```sh
+      echo hi
+      ```
+after",
+        ] {
+            let lines = render(reply, 40);
+            let block: Vec<&MdLine> = lines.iter().filter(|line| line.code.is_some()).collect();
+            assert_eq!(block.len(), 1, "{reply:?} drew {:?}", texts(&lines));
+            assert_eq!(block[0].text(), "echo hi");
+            assert_eq!(block[0].code.as_deref(), Some("sh"));
+        }
+    }
+
+    /// A line that steps back out of a nested item still sits in its parent, so a fence under
+    /// the parent's text opens a block.
+    #[test]
+    fn tx_04_a_fence_after_leaving_a_nested_item_opens_under_its_parent() {
+        let reply = "- a\n  - b\n  tail\n    ```rust\n    let x = 1;\n    ```\nafter";
+        let lines = render(reply, 40);
+        let block: Vec<&MdLine> = lines.iter().filter(|line| line.code.is_some()).collect();
+        assert_eq!(block.len(), 1, "{:?}", texts(&lines));
+        assert_eq!(block[0].text(), "let x = 1;");
         assert_eq!(lines.last().map(MdLine::text), Some("after".to_string()));
     }
 
@@ -898,6 +1028,20 @@ mod tests {
         assert_eq!(texts(&item)[1], "  ijklmnop");
     }
 
+    /// A deep item on a narrow row gives up indent before it leaves its mark alone at the end of
+    /// a row, so the mark and the item's first character share the first row.
+    #[test]
+    fn tx_04_a_deep_item_on_a_narrow_row_keeps_its_mark_with_its_text() {
+        let lines = render("        - x", 10);
+        let first = texts(&lines)[0].clone();
+        assert!(!first.ends_with("- "), "{first:?} ends with a bare mark");
+        assert!(first.trim_start().starts_with("- x"), "{:?}", texts(&lines));
+        for line in &lines {
+            let drawn = line.text();
+            assert!(UnicodeWidthStr::width(drawn.as_str()) <= 10, "{drawn:?}");
+        }
+    }
+
     /// Inline code inside a heading keeps the code mark, the rest of the line the heading one.
     #[test]
     fn tx_04_code_in_a_heading_keeps_its_own_mark() {
@@ -920,6 +1064,12 @@ mod tests {
         let three = render("   ```sh\n   echo hi\n   ```", 40);
         assert_eq!(three.len(), 1);
         assert_eq!(three[0].code.as_deref(), Some("sh"));
+
+        // Once a line steps out of the list, the item's reach ends and the deep fence is text.
+        let after = render("- step\nplain\n    ```sh\n    echo hi\n    ```", 40);
+        for line in &after {
+            assert_eq!(line.code, None, "{:?} opened a block", line.text());
+        }
     }
 
     /// A list item indented as deep as the width drops its hang, so no hung row draws past it.

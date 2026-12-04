@@ -168,7 +168,7 @@ Every write lands under the eleven children's own folders, except the product fi
 | 2 | `002-status-signals/` | TX-01, TX-07, TX-08, TX-21 and TX-23: the desktop notification, the spinner, the finish and fail toast, the startup baseline and colour off when stdout is not a terminal | Complete |
 | 3 | `003-composer-editing/` | TX-02, TX-10, TX-11, TX-13 and TX-27: readline keys, the paste burst, modified Enter, the draft stash and the paste chip | Complete |
 | 4 | `004-navigation-and-help/` | TX-03, TX-09, TX-14, TX-20, TX-24 and TX-26: detail at any width, described help, the palette over actions, match highlight, back after a drill and the mouse flag | In Progress (reopened for the mouse and start-up round, Q122, Q123) |
-| 5 | `005-rendering-and-theme/` | TX-04, TX-17 and TX-19: markdown replies, themes and code highlight | Pending |
+| 5 | `005-rendering-and-theme/` | TX-04, TX-17 and TX-19: markdown replies, themes and code highlight | Complete |
 | 6 | `006-history-and-search/` | TX-05, TX-12, TX-16, TX-18, TX-22 and TX-25: reverse history search, transcript jumps, transcript search, the transcript viewer, the sticky header and print to scrollback | Pending |
 | 7 | `007-composer-extras/` | TX-06, TX-15 and TX-28: queue a line during a send, the external editor and the at-sign file list | Pending |
 | 8 | `008-screen-captures/` | Screen captures of every screen and UI state of the terminal app as PNG, a before set now and an after set once 007 has merged, through tmux emulation and a real Terminal window. It builds no row and writes no product file (Q070 to Q074) | Pending |

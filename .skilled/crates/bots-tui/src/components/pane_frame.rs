@@ -374,6 +374,48 @@ mod tests {
         assert_eq!(drawn_row(&terminal, 3, 20).trim(), "draft");
     }
 
+    /// A composer with more rows than its pane holds draws only the rows that fit, ending on the
+    /// caret's row, so nothing lands above the pane and the caret stays drawn.
+    #[test]
+    fn a_composer_taller_than_its_pane_keeps_the_caret_row_inside_the_pane() {
+        let look = Look::new(&SHEET, Tier::C16, false, false);
+        let mut terminal = Terminal::new(TestBackend::new(20, 6)).expect("the test terminal opens");
+        let body = Body {
+            title: Line::from(""),
+            lines: Vec::new(),
+            detail: Vec::new(),
+            kind: PaneKind::Chat,
+        };
+        let composer = Composer {
+            top: Some(Line::from("top rule")),
+            lines: (0..4).map(|at| Line::from(format!("row {at}"))).collect(),
+            caret_row: 3,
+            caret: 5,
+            bottom: Some(Line::from("bottom rule")),
+        };
+        terminal
+            .draw(|frame| {
+                paint(
+                    frame,
+                    Rect::new(0, 2, 20, 2),
+                    &look,
+                    body,
+                    Some(composer),
+                    true,
+                );
+            })
+            .expect("the frame draws");
+        assert_eq!(drawn_row(&terminal, 0, 20).trim(), "");
+        assert_eq!(drawn_row(&terminal, 1, 20).trim(), "");
+        assert_eq!(drawn_row(&terminal, 2, 20).trim(), "row 2");
+        assert_eq!(drawn_row(&terminal, 3, 20).trim(), "row 3");
+        assert_eq!(drawn_row(&terminal, 4, 20).trim(), "");
+        let backend = terminal.backend();
+        assert!(backend.cursor_visible(), "the caret is hidden");
+        let at = backend.cursor_position();
+        assert_eq!(at.y, 3, "the caret left its row");
+    }
+
     /// A narrow and tall list body draws its detail in the dock under the rule, and the list keeps
     /// every row above that rule, so the facts a phone reader came for stand under the row they
     /// belong to rather than in a column the body never had.

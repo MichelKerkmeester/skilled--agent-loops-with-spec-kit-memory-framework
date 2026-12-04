@@ -25,9 +25,10 @@ use crate::components::working_line;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
-    chat_draft_width, chat_notice, chat_transcript_rows, chat_window, chat_window_rows,
-    draft_caret, draft_index_at, notice_key_label, picker_rows, refusal_of, refusal_words, BotId,
-    ChatLine, ChatMode, NoticeKey, PaneState, PickerRow, State,
+    chat_draft_width, chat_held, chat_held_step, chat_held_step_words, chat_notice,
+    chat_transcript_rows, chat_window, chat_window_rows, draft_caret, draft_index_at,
+    notice_key_label, picker_rows, refusal_of, refusal_words, BotId, ChatLine, ChatMode, NoticeKey,
+    PaneState, PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -203,6 +204,12 @@ fn welcome_form(state: &State) -> Option<Form> {
     let bot = state.chat_view.bot.as_ref()?;
     if state.chat_view.mode == ChatMode::Picking {
         return None;
+    }
+    // A held composer takes no line, so an empty conversation gives the refusal's step instead of
+    // the send line.
+    if chat_held(state).is_some() && state.chat.rows.messages.is_empty() {
+        let step = chat_held_step_words(state).unwrap_or(CHAT_ERROR_NOTE);
+        return Some(Form::Refused(vec![step.to_string()]));
     }
     match state.chat.pane_state() {
         PaneState::Loading => Some(Form::Loading(bot.0.clone())),
@@ -470,6 +477,9 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             }
             if let Some(notice) = notice_line(state, look, g.width) {
                 lines.push(notice.0);
+            }
+            if let Some(step) = chat_held_step(state) {
+                lines.push(note_line(look, &format!("  {step}"), g.width));
             }
         }
     } else {

@@ -178,12 +178,6 @@
         "source": "derived"
       },
       {
-        "name": "In Progress",
-        "kind": "proper_noun",
-        "path": "spec.md",
-        "source": "derived"
-      },
-      {
         "name": "Parent Spec",
         "kind": "proper_noun",
         "path": "spec.md",
@@ -206,11 +200,17 @@
         "kind": "proper_noun",
         "path": "spec.md",
         "source": "derived"
+      },
+      {
+        "name": "Scope Boundary",
+        "kind": "proper_noun",
+        "path": "spec.md",
+        "source": "derived"
       }
     ],
     "causal_summary": "The Chat transcript draws a reply's markdown as raw text, so a heading arrives as a hash, a bullet as an asterisk and a fenced block as a wall of backticks, and a code block carries no colour at all",
     "created_at": "2026-12-02T02:30:36Z",
-    "last_save_at": "2026-12-04T11:12:24.582Z",
+    "last_save_at": "2026-12-04T14:03:58.638Z",
     "save_lineage": "graph_only",
     "last_accessed_at": null,
     "source_docs": [
@@ -222,14 +222,14 @@
       "decision-record.md",
       "implementation-summary.md"
     ],
-    "source_fingerprint": "sha256:0c72725952fa3e16246dcf177766efc64b7701d22f2e23058417e8cdf15126a7",
+    "source_fingerprint": "sha256:13616850d59b317a98f883d62df8787b1713ac0188ec15c833cf0ca283cea344",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
-      "spec.md": "d9b899d0a9aeb7396649c90623837978c55d62620c3a9d59b021f32b6861fde1",
+      "spec.md": "5978cc28e2682c422dfbbac63ce342858b710caf216484d7750eff20faef290f",
       "plan.md": "61b387fe6aec3531721eaa529ead2117b700a4f818e4387a40855d23b55ef725",
-      "tasks.md": "889938d56ad8deaddf797920d0c7397199598ece98e95deb291d331423e3d88a",
-      "decision-record.md": "d0f18b50d04222993af2a821634e7ca554ce29b6a7d735102d3b15d9e981cdad",
-      "implementation-summary.md": "87bd38a77d87a1b21bb68c1212387e7bb55bc41dc699412ad5cb8f9a7c07734c"
+      "tasks.md": "91d1398a978e20c8cac8fd1ed51b81ff7af53f6ae97cf7613d0b6c233fb3b0e3",
+      "decision-record.md": "8f47954ede7652820149ec4b09b229d6bc1fbad468422e56240801c3448ea3df",
+      "implementation-summary.md": "18ae9f8d5dda7fff7f5a392cdd95df506d848e32fbad6806bc72f60d7ddbdae5"
     },
     "last_active_at": null
   }

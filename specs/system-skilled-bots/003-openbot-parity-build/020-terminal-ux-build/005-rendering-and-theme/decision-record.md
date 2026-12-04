@@ -802,3 +802,98 @@ The fix round's plan row 6 asks for one test that draws the Chat composer with e
 **How to roll back**: drop the two lines that bound the composer's rows by the pane in `paint` and rewrite the golden.
 <!-- /ANCHOR:adr-009-impl -->
 <!-- /ANCHOR:adr-009 -->
+
+---
+
+<!-- ANCHOR:adr-010 -->
+## ADR-010: Four readings in the close batch of Z2 round 2
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The build agent of the close batch, under the overnight order Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-010-context -->
+### Context
+
+The close batch builds the five P2 items and O-1 of Z2 round 2 and three trial-review findings. Four of them left a choice the task did not make. Round 2A of 020.004 had already moved the empty chat body to a welcome block and the read failure to a notice row above the composer, so the review's "empty hint" now lives in the welcome block, and the review's footer item was already conditioned on the hold. The task asked for the Z2 round 1 row to read `| fable | medium | fail |`, while AC-008 and the goal require that no row ends in `| fail |`.
+
+### Constraints
+
+- The transcript window, the notice row and the composer's rules share the body's rows, so a new row must be counted where the state counts the head rows.
+- No criterion may be loosened to fit a record.
+<!-- /ANCHOR:adr-010-context -->
+
+---
+
+<!-- ANCHOR:adr-010-decision -->
+### Decision
+
+**We chose**:
+1. **The held step.** With an empty conversation the welcome block gives the refusal's step in place of its send line. Once turns are drawn the step stands on its own row under the notice row, counted in `chat_head_rows`, so the transcript window gives it the row. The held composer's own row still names the reason, as plan row 1 ruled.
+2. **The caret at a full row.** `wrap_draft` and the caret walk add an empty row after any draft row the width fills, starting where its line ends. The caret lands on that row's first cell, as a terminal's own line editor does, and the composer draws one row more while the row is full.
+3. **`code_spans` stays.** It has no screen caller, but the gallery draws single lines of each language with it. It stays as that helper, and its guide row, tree line and doc comment say so.
+4. **The round 1 verdict reads `revise`.** The review returned VERDICT revise, and 001 to 003 record a first round as `revise`, so the row reads `| fable | medium | revise |`. The task's `fail` would break AC-008's own check.
+<!-- /ANCHOR:adr-010-decision -->
+
+---
+
+<!-- ANCHOR:adr-010-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **The four readings above (chosen)** | each keeps the approved behaviour and the checks honest | one more body row while held with turns, one more composer row while a row is full | 8/10 |
+| Put the step on the notice row | no new row | clipped at 80 columns beside the sentence and the `r retry` key | 4/10 |
+| Show the step in the held composer row | no new row | drops the reason plan row 1 put there | 4/10 |
+| Delete `code_spans` and move the gallery to `token_style` | one fewer public function | the gallery repeats the tokenize-and-style walk | 6/10 |
+| Write the round 1 row as `fail` | the task's literal words | AC-008 and the goal criterion then fail | 1/10 |
+
+**Why this one**: it closes each finding without undoing an earlier ruling or a criterion.
+<!-- /ANCHOR:adr-010-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-010-consequences -->
+### Consequences
+
+**What improves**: a held composer is never offered typing, its step stays on screen in every state, and the cursor stays drawn at any width.
+
+**What it costs**: the transcript gives up one row while a held refusal stands over turns.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The extra draft row reads as a blank line to type on | L | it holds the caret only while the row before it is full, and typing fills it |
+<!-- /ANCHOR:adr-010-consequences -->
+
+---
+
+<!-- ANCHOR:adr-010-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | each reading answers a review or trial finding |
+| 2 | **Beyond Local Maxima?** | PASS | the options were weighed |
+| 3 | **Sufficient?** | PASS | each code change has a test red first |
+| 4 | **Fits Goal?** | PASS | the criteria stand unchanged apart from the Q127 amendment |
+| 5 | **Open Horizons?** | PASS | each is small enough to revisit on a ruling |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-010-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-010-impl -->
+### Implementation
+
+**What changes**: `src/state.rs` (`chat_held_step`, `wrap_draft`, `draft_rows`), `src/screens/chat.rs` (the held welcome form and step row), `src/components/highlight.rs` and `src/components/README.md`, and `evidence/review.md`.
+
+**How to roll back**: revert `ee5b5b1a376`, `d2176a01c39` and `ca46bfdaa1e`.
+<!-- /ANCHOR:adr-010-impl -->
+<!-- /ANCHOR:adr-010 -->

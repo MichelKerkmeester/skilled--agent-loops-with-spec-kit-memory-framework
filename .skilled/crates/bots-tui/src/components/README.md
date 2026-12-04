@@ -66,7 +66,7 @@ src/components/
 ├── footer_keys.rs      # the two key lines under the body, read from the key table
 ├── group_heading.rs    # the heading line over a group of activity rows
 ├── header.rs           # the top bar: the brand, the four tabs and the warning or the bot count at its right edge
-├── highlight.rs        # one line of a fenced block, each run in the role its kind of code names
+├── highlight.rs        # the role each kind of code draws in, and a one-line block helper the gallery draws with
 ├── help_panel.rs       # the help panel: the bold rule it docks under and the sections of keys it pages
 ├── inbox_row.rs        # one inbox row: the focus mark, the needs-you gutter and four columns
 ├── loading.rs          # the body a pane draws before its first read lands
@@ -105,7 +105,7 @@ src/components/
 | `panel.rs` | `rule_line`, `block` | `rule_line` is the bold rule a docked panel draws across its top row, the one mark that sets it off from the pane above. `block` is the bordered box a frame may still draw a panel's rows inside, and a nonzero `above` or `below` adds a right-aligned count of the rows it hides. |
 | `sidebar.rs` | `sidebar_lines`, `sidebar_lines_with_tiles` | The column of bots, two lines per bot in a tall column and one line each in a short one, with the mark in the first column on the bot the main pane draws. |
 | `markdown.rs` | `md_spans` | The spans of one rendered reply line: the sheet's list mark in place of the typed marker and each block run in its kind's role while highlighting is on. |
-| `highlight.rs` | `code_spans`, `token_style` | The spans of one block line by its tag, and the one place a kind of code meets its role. |
+| `highlight.rs` | `token_style`, `code_spans` | `token_style` is the one place a kind of code meets its role, and a rendered reply's block runs reach it through `md_spans`. `code_spans` tokenizes one standalone line by its tag. No screen calls it: the gallery and this file's tests draw with it. |
 | `theme_list.rs` | `theme_lines`, `draw_themes` | The theme list's rows and its draw, a window around the cursor on a short body. |
 | `status_mark.rs` | `marker`, `state_color` | The one place a `RunState` becomes a character and the one place it becomes a style, so a state reads the same in every list. |
 | `pane_title.rs` | `stale_title`, `filtered_title`, `chat_title` | The caption lines a pane draws, with the tab filter, the age of the last good read and the chat conversation's own state. |

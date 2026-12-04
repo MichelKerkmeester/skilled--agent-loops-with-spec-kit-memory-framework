@@ -1562,22 +1562,85 @@ fn chat_composer_draws_in_every_state_with_a_bot() {
 /// `Enter` does not enter typing.
 #[test]
 fn chat_composer_draws_held_on_a_refusal_typing_cannot_fix() {
-    for (cols, rows) in [(80u16, 24u16), (92, 12), (141, 40)] {
-        let mut state = chat_in("loading", cols, rows);
-        state.chat.error = Some(
-            "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}"
-                .to_string(),
-        );
-        update(&mut state, Msg::Key(Key::Enter));
-        assert_eq!(state.chat_view.mode, ChatMode::Main, "{cols}x{rows}");
-        let (drawn, _) = frame_and_cursor(&state, cols, rows);
-        let composer = drawn
-            .iter()
-            .rfind(|row| row.contains('\u{276f}'))
-            .unwrap_or_else(|| panic!("{cols}x{rows} drew no composer:\n{}", drawn.join("\n")));
-        assert!(composer.contains("hello"), "{composer}");
-        assert!(!composer.contains("Enter to type"), "{composer}");
+    for reason in ["bot-unknown", "identity-unknown"] {
+        for (cols, rows) in [(80u16, 24u16), (92, 12), (141, 40)] {
+            held_composer_case(reason, cols, rows);
+        }
     }
+}
+
+/// A draft whose last row fills the composer's width moves the caret to a new row, so the cursor
+/// stays drawn inside the body at a narrow width.
+#[test]
+fn chat_the_caret_wraps_to_a_new_row_when_the_draft_fills_its_row() {
+    for (cols, rows) in [(24u16, 8u16), (24, 10), (30, 10)] {
+        for words in [1usize, 3, 4, 8] {
+            let mut state = chat_in("rows", cols, rows);
+            update(&mut state, Msg::Key(Key::Enter));
+            for c in "word ".repeat(words).chars() {
+                update(&mut state, Msg::Key(Key::Char(c)));
+            }
+            let (drawn, cursor) = frame_and_cursor(&state, cols, rows);
+            let Some((x, y)) = cursor else {
+                panic!(
+                    "{words} words at {cols}x{rows} hid the cursor:\n{}",
+                    drawn.join("\n")
+                );
+            };
+            assert!(
+                x < cols && y < rows,
+                "{words} words at {cols}x{rows}: {x},{y}"
+            );
+        }
+    }
+}
+
+/// A held composer is told to type nowhere: not in the footer, not in the body, whatever the
+/// conversation holds, and the refusal's next step stays drawn once rows are drawn.
+#[test]
+fn chat_a_held_composer_offers_no_typing_and_keeps_its_step() {
+    for name in ["loading", "empty", "rows"] {
+        for (cols, rows) in [(80u16, 24u16), (141, 40)] {
+            let mut state = chat_in(name, cols, rows);
+            support::fail_chat(
+                &mut state,
+                "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}",
+            );
+            let (drawn, _) = frame_and_cursor(&state, cols, rows);
+            let all = drawn.join("\n");
+            for offer in ["Enter type", "Press Enter", "type + Enter", "Enter to type"] {
+                assert!(
+                    !all.contains(offer),
+                    "{name} at {cols}x{rows} offers {offer:?}:\n{all}"
+                );
+            }
+            assert!(
+                all.contains("Press b to choose another bot"),
+                "{name} at {cols}x{rows} drew no step:\n{all}"
+            );
+        }
+    }
+}
+
+/// One held-composer case: a read refused for `reason` at one terminal size.
+fn held_composer_case(reason: &str, cols: u16, rows: u16) {
+    let mut state = chat_in("loading", cols, rows);
+    state.chat.error = Some(format!(
+        "bots: chat --transcript --json exited 4: {{\"version\":1,\"reason\":\"{reason}\",\"class\":null,\"detail\":\"hello\"}}"
+    ));
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Main,
+        "{reason} at {cols}x{rows}"
+    );
+    let (drawn, _) = frame_and_cursor(&state, cols, rows);
+    let composer = drawn
+        .iter()
+        .rfind(|row| row.contains('\u{276f}'))
+        .unwrap_or_else(|| panic!("{cols}x{rows} drew no composer:\n{}", drawn.join("\n")));
+    assert!(composer.contains("hello"), "{composer}");
+    assert!(!composer.contains("Enter to type"), "{composer}");
 }
 
 /// The theme list is exclusive, so a wheel step under it scrolls no transcript and moves nothing.
