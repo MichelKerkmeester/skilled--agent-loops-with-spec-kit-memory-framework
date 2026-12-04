@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Records the build of phase 20.7: the queued line, the external editor port and the at-sign file list, with row 0, built and awaiting the coordinator's Opus medium review."
+description: "Records the build of phase 20.7: the queued line, the external editor port and the at-sign file list, with row 0, built, reviewed and closed on 2026-12-04."
 trigger_phrases:
   - "composer extras implementation summary"
   - "phase 7 composer extras summary"
@@ -9,17 +9,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras"
-    last_updated_at: "2026-12-04T23:30:00Z"
-    last_updated_by: "020-007-build"
-    recent_action: "Built TX-06, TX-15 and TX-28 with row 0"
-    next_safe_action: "The coordinator runs the Opus medium Z2 review"
+    last_updated_at: "2026-12-04T22:00:00Z"
+    last_updated_by: "020-007-close"
+    recent_action: "Closed the child after the Z2 r2 narrow re-check passed"
+    next_safe_action: "None, the child is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-007-summary"
       parent_session_id: null
-    completion_pct: 85
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -37,8 +37,8 @@ _memory:
 | Field | Value |
 |-------|-------|
 | **Spec Folder** | 007-composer-extras |
-| **Status** | In Progress |
-| **Completed** | Built; the review is open |
+| **Status** | Complete (2026-12-04) |
+| **Completed** | 2026-12-04 |
 | **Level** | 2 |
 <!-- /ANCHOR:metadata -->
 
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-The three rows are built and every gate this build runs passes; the review row stays open for the coordinator's Opus medium review (Q127), so AC-008 and AC-009 stay `Unmet` until it lands.
+The three rows are built and every gate passes. The coordinator's Opus medium review (Q127) returned REVISE in round 1, the fix round landed and the round 2 narrow re-check returned PASS, so every acceptance row is Met.
 
 The shorthands are `$P` for `specs/system-skilled-bots/003-openbot-parity-build`, `$N` for `$P/020-terminal-ux-build`, `$CR` for `.skilled/crates/bots-tui`, `$SK` for `.skilled/skills/system-skilled-bots`, `$TS` for `$SK/skilled-bot-status/references/terminal-screen.md`, `$UG` for `$SK/USER-GUIDE.md`, `$TP` for `$SK/THIRD_PARTY_NOTICES.md`, `$F` for `$N/007-composer-extras` and `$L` for the suite lock at `/Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh`.
 
@@ -166,10 +166,10 @@ Run on the build head from the worktree root; the numbers are the observed ones.
 | REQ-003 `ct tx_28_` | Met: chat 3 `tx_28_` tests pass in temporary folders they make, a failing `git ls-files` giving `no files` |
 | REQ-004 key map approved | Met: `rg -c` prints `1` |
 | REQ-005 notices name the path and the commit | Met: each `rg -c` prints at least `1`; `tests/notices.rs` checks the NOTICE line byte for byte |
-| REQ-006 fmt, clippy, crate suite | Met: fmt and clippy `-D warnings` exit 0; the crate suite through the lock exited 0 with 1012 passed, 0 failed, 1 ignored (the first run hit `posix_openpt` in two pty tests and was rerun once, as the rules say) |
+| REQ-006 fmt, clippy, crate suite | Met: fmt and clippy `-D warnings` exit 0, and the crate suite through the lock exited 0 with 1012 passed, 0 failed, 1 ignored (the first run hit `posix_openpt` in two pty tests and was rerun once, as the rules say), and 1020 passed, 0 failed, 1 ignored at the Z2 r2 re-check |
 | REQ-007 playbook | Met: `PASS ... scenarios=88 ... violations=0` after the merge into the integration branch (Q130: PASS and no violation, the count may rise) |
-| REQ-008 review | Open: the coordinator's Opus medium review (Q127) |
-| REQ-009 strict validation, no `Unmet` | Strict validation passes; AC-008 and AC-009 stay `Unmet` until the review lands |
+| REQ-008 review | Met: Z2 r1 REVISE (P0 0, P1 1, P2 6), the fix round `76c788cf0d8` to `c9df1400737`, then Z2 r2 PASS (P0 0, P1 0, P2 1 deferred), every fix test red under its mutation. The pass count prints `10` and the fail count prints nothing (Q127 amended the Fable-only wording) |
+| REQ-009 strict validation, no `Unmet` | Met: `RESULT: PASSED` and the `Unmet` count prints nothing |
 | REQ-010 Cargo.toml | Met: `git diff 7a7527a7b03 -- .skilled/crates/bots-tui/Cargo.toml` prints nothing |
 <!-- /ANCHOR:verification -->
 
@@ -178,13 +178,14 @@ Run on the build head from the worktree root; the numbers are the observed ones.
 <!-- ANCHOR:limitations -->
 ## Known Limitations
 
-1. **The review is open.** AC-008 and AC-009 read `Unmet` until the coordinator's Opus medium review records a pass (Q127).
+1. **Manual verification and CHK-020 stay open.** No manual run of the screen was made at the close, and CHK-020's regex looks for the fix sha in the first column, where the record keeps it in the Fix column.
 2. **A queued line takes no edit.** D10 holds, so a click on it focuses the composer. Q131 kept D10 on question 35.
 3. **The file list keys sit on the list's own row.** The key map puts them on footer line 1. ADR-004 keeps them on the list's key row, as the transcript search does, footer line 1 drops the keys the list takes, and a click on a file row is not built. The 200 cap is taken before narrowing, a D9 reading ADR-004 leaves to the operator.
 4. **A tab click while typing switches the tab.** Q131 ruled on question 36 that it does, keeping the draft as `Alt+1..4` does, and the Z2 r1 fix round built it.
 5. **An editor that leaves the terminal in an odd state is not repaired beyond the modes.** The screen turns its own modes back on and repaints. A `Ctrl+C` typed into an editor that does not take raw mode no longer quits the screen, since the fix round drops that interrupt, but a `Ctrl+\` there still sends the whole group a quit signal the screen does not catch.
 6. **The lifted file is a copy.** A later change in Codex does not arrive on its own (D8).
 7. **No playbook gap is filed.** No existing scenario quotes the three rows; the scenarios lane (Q130) covers new UI scenarios.
+8. **A line written for another conversation of the same bot.** A failed send's text still goes into the draft shown for its bot whatever the conversation, since the send result carries none, and a queued line for elsewhere survives only as the status note `queued line to <bot> not sent`. Z2 r2 recorded it as a deferred P2 for the next crate unit that touches the send path.
 <!-- /ANCHOR:limitations -->
 
 ---

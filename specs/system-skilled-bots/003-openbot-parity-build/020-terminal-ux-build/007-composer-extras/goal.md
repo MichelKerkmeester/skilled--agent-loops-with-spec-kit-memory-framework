@@ -65,8 +65,8 @@ Frozen choices. Changing one is an amendment.
 - [x] `for t in tx_06_ tx_15_ tx_28_; do out=$(cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml "$t" 2>&1) && printf '%s\n' "$out" | rg -c 'test result: ok\. [1-9][0-9]* passed' || echo "fail $t"; done` prints one number of at least `1` per prefix and no `fail` line.
 - [x] `cargo fmt --check --manifest-path .skilled/crates/bots-tui/Cargo.toml && cargo clippy --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml --all-targets -- -D warnings && bash /Users/michelkerkmeester/MEGA/Development/Skilled/.skilled/skills/.state/openbot-build/suite-lock.sh "$PWD" cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 - [x] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `violations=0` (amended under Q130: the scenarios lane raises the count).
-- [ ] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras/evidence/review.md` prints nothing.
-- [ ] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras/acceptance-criteria.md` prints nothing.
+- [x] `rg -c '\| (fable|opus) \| medium \| pass \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras/evidence/review.md` prints nothing.
+- [x] `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras/acceptance-criteria.md` prints nothing.
 - [x] `rg -c '^\| \*\*Approved\*\* \| Met \|' specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/001-key-map-delta/design/key-map.md` prints `1`.
 - [x] `rg -c 'codex-rs/tui/src/external_editor\.rs' .skilled/skills/system-skilled-bots/THIRD_PARTY_NOTICES.md` prints at least `1`.
 <!-- /ANCHOR:completion -->
@@ -85,7 +85,8 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras` prints `RESULT: PASSED` |
-| Build | Done, review open | TX-06 `d5214ff8d8d`, TX-15 `e6f7fcdbf73`, TX-28 `e061e63c7d1`, with row 0; the locked crate suite passes 1012, 0 failed; the review row waits on the coordinator's Opus medium review |
+| Build | Done | TX-06 `d5214ff8d8d`, TX-15 `e6f7fcdbf73`, TX-28 `e061e63c7d1`, with row 0. The locked crate suite passes 1012, 0 failed |
+| Review and close | Done 2026-12-04 | Z2 r1 REVISE, the fix round `76c788cf0d8` to `c9df1400737`, then the Z2 r2 narrow re-check PASS with P0 0, P1 0 and P2 1 deferred. The suite passes 1020, 0 failed. Strict validation prints `RESULT: PASSED` and no acceptance row reads `Unmet`. D5's Fable-only review and D6's 58 scenarios were amended under Q127 and Q130 |
 
 ### Deviations and findings
 

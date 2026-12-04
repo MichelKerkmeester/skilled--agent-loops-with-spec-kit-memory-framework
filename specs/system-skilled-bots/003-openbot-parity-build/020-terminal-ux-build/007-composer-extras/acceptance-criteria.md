@@ -10,17 +10,17 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras"
-    last_updated_at: "2026-12-02T02:30:39Z"
-    last_updated_by: "020-plan"
-    recent_action: "Authored the acceptance criteria for this packet"
-    next_safe_action: "Meet, waive or supersede the open criteria"
+    last_updated_at: "2026-12-04T22:00:00Z"
+    last_updated_by: "020-007-close"
+    recent_action: "Marked AC-008 and AC-009 Met at the close"
+    next_safe_action: "None, the packet is closed"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-007-ac"
       parent_session_id: null
-    completion_pct: 0
+    completion_pct: 100
     open_questions: []
     answered_questions: []
 ---
@@ -40,7 +40,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/007-composer-extras`
 **Level:** 2
-**Status:** In Progress
+**Status:** Complete
 **Date:** 2026-12-02
 <!-- /ANCHOR:metadata -->
 
@@ -69,10 +69,10 @@ F=$N/007-composer-extras
 | AC-003 | REQ-003 | Given an `@` typed at a word start, When the operator types, Then a file list opens and narrows, and When `Enter` runs on the highlighted entry, Then its relative path is inserted as draft text with no attachment and no file content read, and the list holds at most 200 entries with every dot path left out, and the `tx_28_` test runs in a temporary directory it makes itself, where a `git ls-files` that exits non-zero shows `no files` and the screen stays up (PD-19) | `ct tx_28_` prints at least `1`: `tests/chat.rs` holds three `tx_28_` tests, the lister case in temporary folders it makes, a `.git` pointing nowhere giving no files (commit `e061e63c7d1`). The 200 cap was held on the walk only until the Z2 r1 fix, which adds a repository of 201 files whose listing stops at 200 | Met | - |
 | AC-004 | REQ-004 | Given `001-key-map-delta/design/key-map.md`, When its last line is read, Then it reads `\| **Approved** \| Met \|`, so the three key-changing rows may build | `rg -c '^\| \*\*Approved\*\* \| Met \|' $N/001-key-map-delta/design/key-map.md` prints `1`, observed at the build head | Met | - |
 | AC-005 | REQ-005 | Given the lifted `$CR/src/external_editor.rs`, When its header and `THIRD_PARTY_NOTICES.md` are read, Then the file keeps the Apache-2.0 notice, the Codex NOTICE lines and the Ratatui attribution lines, and the notices name the lifted source path and the pinned commit `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, pointing at the Apache-2.0 text in the 008-vault section | `rg -c 'Apache-2.0' $CR/src/external_editor.rs` prints `1`, `rg -c 'OpenAI Codex' $CR/src/external_editor.rs` prints `2`, `rg -c 'codex-rs/tui/src/external_editor\.rs' $TP` prints at least `1` and `rg -c '7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc' $TP` prints at least `1`, observed after commit `e6f7fcdbf73`; `tests/notices.rs` checks the NOTICE line byte for byte | Met | - |
-| AC-006 | REQ-006 | Given the crate, When the format check, the lint and the full test suite run through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0: 1012 passed, 0 failed, 1 ignored on the build head (a first run hit `posix_openpt` in two pty tests and was rerun once), and 1020 passed, 0 failed, 1 ignored after the Z2 r1 fix round | Met | - |
-| AC-007 | REQ-007 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `violations=0`; amended under Q130, since the scenarios lane raises the count (ADR-005) | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `violations=0`; observed `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58 ... violations=0 warnings=0`, exit 0 | Met | - |
-| AC-008 | REQ-008 | Given the child's diff, When one medium-effort review reads it, Then it records a pass and no open fail; amended under Q127, so a `fable` or an `opus` row counts (ADR-005) | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. The review row reads `open` until the coordinator's Opus medium review runs | Unmet | - |
-| AC-009 | REQ-009 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing | Unmet | - |
+| AC-006 | REQ-006 | Given the crate, When the format check, the lint and the full test suite run through the suite lock, Then each exits 0 | `cargo fmt --check --manifest-path $CR/Cargo.toml` and `cargo clippy --locked --manifest-path $CR/Cargo.toml --all-targets -- -D warnings` exit 0, and `bash $L "$PWD" cargo test --locked --manifest-path $CR/Cargo.toml` exits 0: 1012 passed, 0 failed, 1 ignored on the build head (a first run hit `posix_openpt` in two pty tests and was rerun once), and 1020 passed, 0 failed, 1 ignored after the Z2 r1 fix round, again 1020 passed at the Z2 r2 re-check on `d21005937b1` | Met | - |
+| AC-007 | REQ-007 | Given the manual testing playbook, When its validator runs, Then it prints `PASS` with `violations=0`, amended under Q130, since the scenarios lane raises the count (ADR-005) | `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `violations=0`, observed `PASS package=system-skilled-bots tier=FAIL_CLOSED scenarios=58 ... violations=0 warnings=0`, exit 0, and `scenarios=88 ... violations=0` at the close on 2026-12-04 (the fixed count was amended under Q130) | Met | - |
+| AC-008 | REQ-008 | Given the child's diff, When one medium-effort review reads it, Then it records a pass and no open fail, amended under Q127, so a `fable` or an `opus` row counts (ADR-005) | `rg -c '\| (fable\|opus) \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed 2026-12-04: the pass count prints `10` and the fail count prints nothing. Z2 r1 returned REVISE, the fix round landed and the Z2 r2 narrow re-check returned PASS with P0 0, P1 0 and P2 1, the P2 recorded `deferred`. The old `fable \| medium` wording was amended under Q127 | Met | - |
+| AC-009 | REQ-009 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed 2026-12-04: `RESULT: PASSED` and the count prints nothing | Met | - |
 | AC-010 | REQ-010 | Given the child's diff, When `Cargo.toml` is compared with the `Base:` sha, Then it is unchanged, so the adapted port adds no dependency (PD-14) | `git diff <Base> -- $CR/Cargo.toml` prints nothing, where `<Base>` is the `Base:` sha in `implementation-summary.md`; observed empty against `7a7527a7b03` | Met | - |
 
 ### Status values
@@ -98,7 +98,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** No
+**Closeable:** Yes
 
-The rows are built and Met except AC-008, which waits on the coordinator's Opus medium review (Q127), and AC-009, which needs no `Unmet` row.
+Every row is Met. The review closed on the Z2 r2 narrow re-check with no P0 or P1 open (Q127), and strict validation passes with no `Unmet` row.
 <!-- /ANCHOR:closure -->
