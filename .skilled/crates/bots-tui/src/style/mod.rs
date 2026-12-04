@@ -19,7 +19,7 @@ pub mod sheet;
 
 use ratatui::style::Color;
 
-use crate::style::look::{Colour, Look, ThemeName, Tier};
+use crate::style::look::{Colour, Ground, Look, ThemeName, Tier};
 use crate::style::sheet::sheet_for;
 use crate::Options;
 
@@ -60,6 +60,8 @@ pub struct Theme {
     pub tier: Tier,
     /// The theme whose sheet the look reads.
     pub name: ThemeName,
+    /// What the terminal reported about its background at start.
+    pub ground: Ground,
 }
 
 /// One colour per meaning the screen draws.
@@ -114,6 +116,7 @@ impl Theme {
             ascii: opts.ascii,
             tier: opts.tier,
             name: opts.theme,
+            ground: opts.ground,
         }
     }
 
@@ -133,7 +136,8 @@ impl Theme {
     /// The look a component draws with, so a component holds a look and never a value.
     ///
     /// The sheet is the one source of every colour, glyph and width, and the theme's tier is read
-    /// once at start.
+    /// once at start. The ground the terminal reported travels with the look, so a fill is derived
+    /// from the page the screen is actually drawn on.
     pub fn look(&self) -> Look {
         Look::new(
             sheet_for(self.name),
@@ -141,6 +145,7 @@ impl Theme {
             self.draws_mono(),
             self.ascii,
         )
+        .grounded(self.ground)
     }
 
     /// The palette this theme draws with.
@@ -210,6 +215,7 @@ mod tests {
             ascii: false,
             tier: Tier::C16,
             name: ThemeName::System,
+            ground: Ground::default(),
         }
         .colors();
         let pairs = [
@@ -250,6 +256,7 @@ mod tests {
             ascii: false,
             tier: Tier::C16,
             name: ThemeName::System,
+            ground: Ground::default(),
         }
         .colors();
         let fields = [
