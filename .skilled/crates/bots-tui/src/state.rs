@@ -419,6 +419,8 @@ pub struct State {
     pub detail: bool,
     /// The tab and row the last drill left, which Esc returns to, absent with no drill pending.
     pub drill_origin: Option<DrillOrigin>,
+    /// The mouse is captured under `--mouse`, so help names the wheel and the click.
+    pub mouse: bool,
     /// The row filter of each list tab.
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
@@ -469,6 +471,7 @@ impl Default for State {
             help: Default::default(),
             detail: false,
             drill_origin: None,
+            mouse: false,
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
@@ -543,6 +546,18 @@ pub struct AnsweredRow {
 pub enum Msg {
     /// One key press, mapped from crossterm.
     Key(Key),
+    /// One wheel step under `--mouse`, up or down.
+    Wheel {
+        /// The wheel turned up, away from the operator.
+        up: bool,
+    },
+    /// A left click under `--mouse`, at a cell of the frame.
+    Click {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+    },
     /// One bracketed paste, the whole pasted text.
     Paste(String),
     /// The terminal's size.
@@ -1024,6 +1039,14 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             mark_touched(state);
             on_key(state, key)
         }
+        Msg::Wheel { up } => {
+            mark_touched(state);
+            on_wheel(state, up)
+        }
+        Msg::Click { column, row } => {
+            mark_touched(state);
+            on_click(state, column, row)
+        }
         // A paste is one message and never a key, so it can only add text to a typed line.
         Msg::Paste(text) => {
             mark_touched(state);
@@ -1493,6 +1516,66 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
     }
 }
 
+/// One wheel step: it scrolls the open panel, or else the body's list or transcript, one step.
+///
+/// The help panel, the menu and the prompt each hold the keys while open, so the wheel moves what
+/// the operator is reading there. The open detail has nothing to scroll.
+fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
+    if state.too_small() || state.detail {
+        return Vec::new();
+    }
+    let step = if up { Action::MoveUp } else { Action::MoveDown };
+    if state.help.is_some() {
+        scroll_help(state, up, 1);
+        return Vec::new();
+    }
+    if let Some(palette) = state.palette.as_ref() {
+        // The confirm line holds the menu still, so a wheel step never moves past the verb it names.
+        if palette.confirm.is_some() {
+            return Vec::new();
+        }
+        let move_row = if up {
+            Action::PaletteUp
+        } else {
+            Action::PaletteDown
+        };
+        return on_shell_action(state, move_row);
+    }
+    if state.overlay.is_some() {
+        return on_overlay_action(state, step);
+    }
+    match state.active_tab {
+        // The picker is a list, so the wheel walks it. Otherwise the wheel scrolls the transcript,
+        // also while a draft is typed, where the arrows walk the draft and the history instead.
+        Tab::Chat if state.chat_view.mode == ChatMode::Picking => on_chat_action(state, step),
+        Tab::Chat => {
+            let most = chat_max_scroll(state);
+            let view = &mut state.chat_view;
+            view.scroll_from_bottom = if up {
+                (view.scroll_from_bottom + 1).min(most)
+            } else {
+                view.scroll_from_bottom.saturating_sub(1)
+            };
+            Vec::new()
+        }
+        Tab::Activity | Tab::Inbox | Tab::Routines => on_list_action(state, step),
+    }
+}
+
+/// A left click: on the tab bar it selects the tab under the pointer, as its Alt key does.
+///
+/// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys.
+fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
+    let stack = context_stack(state);
+    if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) || row != 0 {
+        return Vec::new();
+    }
+    match crate::components::tab_bar::tab_at(state, state.size.cols, column) {
+        Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
+        None => Vec::new(),
+    }
+}
+
 /// The exit hint at a row width, naming an unsent chat draft.
 ///
 /// A draft set aside with Ctrl+S is lost on exit as the composer's is, so it counts as unsent too.
@@ -1865,6 +1948,10 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
             .filter(|label| !exits.contains(label))
             .collect();
         groups.push(("Answering a prompt".to_string(), labels));
+    }
+    // The wheel and the click bind only under `--mouse`, so help names them only then.
+    if state.mouse {
+        groups.push(("Mouse".to_string(), keys::MOUSE_LABELS.to_vec()));
     }
     let closed = Cond::default();
     let confirming = Cond {

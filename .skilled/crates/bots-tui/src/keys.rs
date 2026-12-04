@@ -1309,6 +1309,18 @@ pub const CHAT_ROWS: &[Row] = &[
     },
 ];
 
+/// The mouse's labels under `--mouse`, which help lists in a group of their own.
+pub const MOUSE_LABELS: [&str; 2] = ["wheel scroll", "click select"];
+
+/// What the wheel and the click do, written out for the help panel.
+const MOUSE_HELP: [(&str, &str); 2] = [
+    (
+        "wheel scroll",
+        "Scroll the open panel, the list or the transcript one step",
+    ),
+    ("click select", "Select the tab under the pointer"),
+];
+
 /// The SHELL_ROWS rows that come before the chat rows: the main context's tab and palette keys, ahead of its two quit keys.
 const SHELL_SPLIT: usize = 11;
 
@@ -1735,11 +1747,19 @@ pub fn palette_action_in<'a>(
         .map(|row| row.action)
 }
 
-/// The description of the first row with this label, which the help panel draws beside it.
+/// The description of the first row with this label, which the help panel draws beside it. The
+/// mouse labels hold no key row, so their descriptions are read from their own list.
 pub fn description_of(label: &str) -> &'static str {
     rows()
         .find(|row| row.label == label)
-        .map_or("", |row| row.description)
+        .map(|row| row.description)
+        .or_else(|| {
+            MOUSE_HELP
+                .iter()
+                .find(|(listed, _)| *listed == label)
+                .map(|(_, description)| *description)
+        })
+        .unwrap_or("")
 }
 
 /// The action of the first row with this label that is bound where the palette was opened.

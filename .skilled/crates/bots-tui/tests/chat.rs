@@ -1487,3 +1487,24 @@ fn tx_13_a_stashed_draft_counts_as_unsent_for_the_exit_hint() {
         Some("Second Ctrl+D quits and drops the unsent draft to hello".to_string())
     );
 }
+
+/// Under the flag a wheel step over the transcript scrolls it one step each way, and while a
+/// draft is typed the wheel still scrolls and never walks the history.
+#[test]
+fn tx_26_a_wheel_step_scrolls_the_transcript_one_step() {
+    let mut state = chat_state_at(80, 24, ten_turns());
+    state.active_tab = Tab::Chat;
+    state.chat_view.bot = Some(BotId("hello".into()));
+    assert!(bots_tui::state::chat_max_scroll(&state) >= 2);
+    update(&mut state, Msg::Wheel { up: true });
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.chat_view.scroll_from_bottom, 2);
+    update(&mut state, Msg::Wheel { up: false });
+    assert_eq!(state.chat_view.scroll_from_bottom, 1);
+
+    state.chat_view.mode = bots_tui::state::ChatMode::Typing;
+    state.chat_view.history = vec!["older line".to_string()];
+    update(&mut state, Msg::Wheel { up: true });
+    assert_eq!(state.chat_view.scroll_from_bottom, 2);
+    assert_eq!(state.chat_view.draft, "");
+}

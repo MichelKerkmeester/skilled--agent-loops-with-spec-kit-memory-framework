@@ -69,6 +69,7 @@ impl<'t, B: Backend> App<'t, B> {
             // Every clock the screen draws reads the machine's own zone, because a routine's next
             // fire is a time the operator has to act on.
             local_offset: crate::local_offset,
+            mouse: opts.mouse,
             ..State::default()
         };
         // The loop thread never starts a process, so every read and write goes to the read worker

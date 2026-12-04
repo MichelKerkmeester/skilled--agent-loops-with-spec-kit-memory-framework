@@ -2819,3 +2819,99 @@ fn tx_24_the_crumb_draws_wide_and_narrow() {
         assert!(drawn[0].contains("Activity"), "{cols}: {:?}", drawn[0]);
     }
 }
+
+/// A wheel step under the flag, as the event source maps it.
+fn wheel(state: &mut State, up: bool) -> Vec<Effect> {
+    update(state, Msg::Wheel { up })
+}
+
+/// The wheel moves a list's selection one step, and over an open help panel it scrolls the panel.
+#[test]
+fn tx_26_the_wheel_moves_the_list_and_scrolls_help() {
+    let mut state = activity_two_rows(80, 24);
+    let second = state.activity_view.selected.clone();
+    wheel(&mut state, true);
+    assert_ne!(state.activity_view.selected, second);
+    wheel(&mut state, false);
+    assert_eq!(state.activity_view.selected, second);
+
+    press(&mut state, Key::Char('?'));
+    let selected = state.activity_view.selected.clone();
+    wheel(&mut state, false);
+    assert_eq!(state.help.as_ref().map(|help| help.scroll), Some(1));
+    assert_eq!(
+        state.activity_view.selected, selected,
+        "the list moved under help"
+    );
+}
+
+/// The wheel walks the menu's entries, and the confirm line holds it still.
+#[test]
+fn tx_26_the_wheel_walks_the_menu_and_stops_at_the_confirm_line() {
+    let mut state = routines_state();
+    press(&mut state, Key::Ctrl('p'));
+    wheel(&mut state, false);
+    assert_eq!(
+        state.palette.as_ref().map(|palette| palette.selected),
+        Some(1)
+    );
+    press(&mut state, Key::Enter);
+    assert!(state
+        .palette
+        .as_ref()
+        .is_some_and(|palette| palette.confirm.is_some()));
+    let before = state.palette.clone();
+    wheel(&mut state, false);
+    assert_eq!(state.palette, before);
+}
+
+/// A click on a tab's label or digit selects that tab, and a click elsewhere or under an open
+/// panel does nothing.
+#[test]
+fn tx_26_a_click_on_the_tab_bar_selects_the_tab() {
+    let mut state = shell(80, 24);
+    let bar = draw(&state, 80, 24)[0].clone();
+    let at = bar.find("Routines").expect("the bar names Routines") as u16;
+    update(
+        &mut state,
+        Msg::Click {
+            column: at + 2,
+            row: 0,
+        },
+    );
+    assert_eq!(state.active_tab, Tab::Routines);
+    let digit = bar.find("2 Inbox").expect("the bar names Inbox") as u16;
+    update(
+        &mut state,
+        Msg::Click {
+            column: digit,
+            row: 0,
+        },
+    );
+    assert_eq!(state.active_tab, Tab::Inbox);
+
+    // The brand and a body row are no tab.
+    update(&mut state, Msg::Click { column: 1, row: 0 });
+    update(&mut state, Msg::Click { column: at, row: 5 });
+    assert_eq!(state.active_tab, Tab::Inbox);
+
+    press(&mut state, Key::Char('?'));
+    update(&mut state, Msg::Click { column: at, row: 0 });
+    assert_eq!(
+        state.active_tab,
+        Tab::Inbox,
+        "a click went through the help panel"
+    );
+}
+
+/// Help names the wheel and the click only while the flag is on.
+#[test]
+fn tx_26_help_names_the_mouse_only_under_the_flag() {
+    let mut state = shell(80, 60);
+    press(&mut state, Key::Char('?'));
+    assert!(!draw(&state, 80, 60).join("\n").contains("wheel scroll"));
+    state.mouse = true;
+    let drawn = draw(&state, 80, 60).join("\n");
+    assert!(drawn.contains("wheel scroll"), "{drawn}");
+    assert!(drawn.contains("click select"), "{drawn}");
+}
