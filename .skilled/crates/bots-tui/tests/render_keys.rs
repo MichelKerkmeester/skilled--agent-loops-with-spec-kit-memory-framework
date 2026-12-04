@@ -481,14 +481,14 @@ fn chat_footer_draws_the_four_lines() {
         (
             ChatMode::Typing,
             None,
-            " type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
-            " Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            " Enter send · Ctrl+J new line · Esc leave · ? every key",
+            " Ctrl+D exit",
         ),
         (
             ChatMode::Typing,
             Some("hi"),
-            " type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear",
-            " Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit",
+            " Ctrl+J new line · Esc leave · ? every key",
+            " Ctrl+D exit",
         ),
         (
             ChatMode::Picking,
@@ -536,8 +536,8 @@ fn vr_05_footer_keeps_every_label_in_one_muted_weight() {
     state.chat_view.mode = ChatMode::Typing;
 
     let lines = [
-        " type message \u{b7} Enter send \u{b7} \u{2191}\u{2193} history \u{b7} Bksp delete \u{b7} Esc leave \u{b7} Ctrl+U clear",
-        " Ctrl+J new line \u{b7} \u{2190}\u{2192} Home End move \u{b7} Ctrl+C leave \u{b7} Ctrl+D exit",
+        " Enter send \u{b7} Ctrl+J new line \u{b7} Esc leave \u{b7} ? every key",
+        " Ctrl+D exit",
     ];
     let footer = Look::new(&SHEET, Tier::C16, false, false).role(|roles| roles.footer);
     assert!(
@@ -3913,4 +3913,123 @@ fn tx_26_only_this_checkouts_bots_draw_and_chat() {
         !activity.contains("hello"),
         "another repository's run drew:\n{activity}"
     );
+}
+
+/// The two footer rows of a frame, the first key line and the second.
+fn footer_rows(frame: &[String], rows: u16) -> (usize, usize) {
+    (usize::from(rows) - 2, usize::from(rows) - 1)
+}
+
+/// The first and the last column a footer label takes on its row.
+fn label_cells(frame: &[String], row: usize, label: &str) -> (u16, u16) {
+    let line = &frame[row];
+    let at = line
+        .find(label)
+        .unwrap_or_else(|| panic!("no {label:?} on row {row}:\n{}", frame.join("\n")));
+    let first = line[..at].chars().count() as u16;
+    (first, first + label.chars().count() as u16 - 1)
+}
+
+/// A click on a footer key hint runs that key in the current context, on its first and its last
+/// cell, at four widths, and a click on the blank before it, on a hint that names several keys
+/// or on the band past the last hint runs nothing.
+#[test]
+fn tx_26_a_click_on_a_footer_hint_runs_its_key() {
+    for cols in [80u16, 100, 120, 140] {
+        let rows = 24u16;
+        for edge in [0usize, 1] {
+            let mut state = shell(cols, rows);
+            state.mouse = true;
+            let frame = draw(&state, cols, rows);
+            let (_, two) = footer_rows(&frame, rows);
+            let (first, last) = label_cells(&frame, two, "? help");
+            let column = if edge == 0 { first } else { last };
+            click(&mut state, column, two as u16);
+            assert!(
+                state.help.is_some(),
+                "{cols}: the ? help hint did not open help"
+            );
+            // Help's own footer names its close key, and a click on it closes help as the key does.
+            let open = draw(&state, cols, rows);
+            let (one, _) = footer_rows(&open, rows);
+            let (close, _) = label_cells(&open, one, "Esc/? close");
+            click(&mut state, close, one as u16);
+            assert!(
+                state.help.is_none(),
+                "{cols}: the close hint left help open"
+            );
+        }
+        let mut state = shell(cols, rows);
+        let frame = draw(&state, cols, rows);
+        let (one, two) = footer_rows(&frame, rows);
+        let (first, _) = label_cells(&frame, two, "? help");
+        let before = state.clone();
+        // The blank in front of the label, the hint that names four tabs and the band's far end.
+        click(&mut state, first - 2, two as u16);
+        let (tabs, _) = label_cells(&frame, one, "Alt+1..4 tabs");
+        click(&mut state, tabs, one as u16);
+        click(&mut state, cols - 1, one as u16);
+        state.mouse = before.mouse;
+        assert_eq!(state.help, None, "{cols}");
+        assert_eq!(state.palette, None, "{cols}");
+        assert_eq!(state.active_tab, before.active_tab, "{cols}");
+        // The menu hint opens the menu.
+        let (menu, _) = label_cells(&frame, two, "/ commands");
+        click(&mut state, menu, two as u16);
+        assert!(
+            state.palette.is_some(),
+            "{cols}: the / commands hint did not open the menu"
+        );
+    }
+}
+
+/// While a message is typed the footer is one line of four keys, and `?` opens help on an empty
+/// draft and is a letter once the draft holds text.
+#[test]
+fn tx_26_the_typing_footer_is_one_line_and_question_mark_opens_help_on_an_empty_draft() {
+    for cols in [80u16, 140] {
+        let mut state = State {
+            active_tab: Tab::Chat,
+            ..shell(cols, 24)
+        };
+        state.chat_view.bot = Some(BotId("hello".to_string()));
+        state.chat.last_ok_at = Some(state.now);
+        press(&mut state, Key::Enter);
+        let frame = draw(&state, cols, 24);
+        assert_eq!(
+            frame[22].trim_end(),
+            " Enter send \u{b7} Ctrl+J new line \u{b7} Esc leave \u{b7} ? every key",
+            "{cols}:\n{}",
+            frame.join("\n")
+        );
+        press(&mut state, Key::Char('?'));
+        assert!(
+            state.help.is_some(),
+            "{cols}: ? on an empty draft did not open help"
+        );
+        press(&mut state, Key::Esc);
+        assert!(state.help.is_none());
+        press(&mut state, Key::Char('a'));
+        press(&mut state, Key::Char('?'));
+        assert_eq!(state.chat_view.draft, "a?", "{cols}");
+        assert!(state.help.is_none(), "{cols}: ? with text opened help");
+    }
+}
+
+/// A held composer takes no typing, so its footer offers no `Enter type`.
+#[test]
+fn tx_26_the_held_composer_footer_offers_no_enter_type() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    let rest = draw(&state, 80, 24);
+    assert!(rest[22].contains("Enter type"), "{}", rest.join("\n"));
+    state.chat.error = Some(
+        "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}"
+            .to_string(),
+    );
+    let held = draw(&state, 80, 24).join("\n");
+    assert!(!held.contains("Enter type"), "{held}");
 }

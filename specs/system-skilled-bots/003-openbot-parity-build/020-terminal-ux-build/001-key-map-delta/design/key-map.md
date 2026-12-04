@@ -223,12 +223,12 @@ At 100 and at 140 columns every line below fits whole, because the widest is 80 
 | `main`, Activity and Routines, a drill pending | 1 | `Alt+1..4 tabs · Tab cycle · Esc back · ↑↓ jk select` | `Tab cycle · Esc back · ↑↓ jk select` |
 | `main` and `inbox` | 2 | `/ commands · ? help · Ctrl+D exit` | The same |
 | `inbox` | 1 | `Alt+1..4 tabs · Tab cycle · ↑↓ jk select · Enter open` | `Tab cycle · ↑↓ jk select · Enter open` |
-| `main`, Chat tab | 1 | `Alt+1..4 tabs · Tab cycle · ↑↓ scroll · Enter type` | `Tab cycle · ↑↓ scroll · Enter type` |
+| `main`, Chat tab | 1 | `Alt+1..4 tabs · Tab cycle · ↑↓ scroll · Enter type`, with no `Enter type` while the composer is held (Q126) | `Tab cycle · ↑↓ scroll · Enter type` |
 | `main`, Chat tab | 2 | `/ commands · ? help · b bot · Ctrl+D exit` | The same |
 | `main`, Chat tab, search results | 1 | `n N match · Esc end search · Alt+1..4 tabs · Tab cycle · ↑↓ scroll · Enter type` | `n N match · Esc end search · Enter type` |
-| `chat`, typing | 1 | `type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear` | `Enter send · ↑↓ history · Esc leave` |
+| `chat`, typing | 1 | `Enter send · Ctrl+J new line · Esc leave · ? every key`, the last only while the draft is empty (Q125); the editing keys are listed in help | The same |
 | `chat`, typing, a send out, no line queued | 1 | `type message · Enter queue · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear` | `Enter queue · ↑↓ history · Esc leave` |
-| `chat`, typing | 2 | `Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit` | `←→ Home End move · Ctrl+C leave · Ctrl+D exit` |
+| `chat`, typing | 2 | `Ctrl+D exit` (Q125: `Ctrl+J` moves to line 1, `←→ Home End move` and `Ctrl+C leave` to help) | The same |
 | `overlay`, list, a decision item | 1 | `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close` | `↑↓ move · n deny · y approve once · Esc close` |
 | `overlay`, list, a choice item | 1 | `↑↓ move · 1-9 pick · t type · n deny · Esc close` | `↑↓ move · 1-9 pick · n deny · Esc close` |
 | `overlay`, list | 2 | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` | `Enter pick · Ctrl+C close · Ctrl+D exit` |

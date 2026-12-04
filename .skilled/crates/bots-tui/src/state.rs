@@ -1609,14 +1609,21 @@ fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
     }
 }
 
-/// A left click: on the tab bar it selects the tab under the pointer, as its Alt key does, and on
-/// a list row it selects that row, as the arrow keys would.
+/// A left click: on a footer key hint it runs that key, on the tab bar it selects the tab under the
+/// pointer, as its Alt key does, and on a list row it selects that row, as the arrow keys would.
 ///
 /// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys,
 /// and only under `--mouse`, as the wheel.
 fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     if !state.mouse {
         return Vec::new();
+    }
+    // A key hint on the footer runs its key in whatever context the footer draws, so a click on
+    // `Esc close` closes the open panel as `Esc` would.
+    if !state.too_small() {
+        if let Some(key) = crate::components::footer_keys::key_at(state, column, row) {
+            return update(state, Msg::Key(key));
+        }
     }
     let stack = context_stack(state);
     if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) {
@@ -1774,6 +1781,8 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
         picking: chat && state.chat_view.mode == ChatMode::Picking,
         detail_column: state.detail_column(),
         drill_pending: state.drill_origin.is_some(),
+        empty_draft: state.chat_view.draft.is_empty(),
+        held: state.active_tab == Tab::Chat && chat_held(state).is_some(),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0

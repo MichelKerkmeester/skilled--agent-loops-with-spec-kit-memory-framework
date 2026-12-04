@@ -344,8 +344,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯ is the release ready?
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 ```
 
 **120x40**
@@ -389,8 +389,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯ is the release ready?
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
- type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Enter send · Ctrl+J new line · Esc leave
+ Ctrl+D exit
 ```
 
 ### Chat, sending
@@ -420,8 +420,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
 ```
 
 **120x40**
@@ -465,8 +465,8 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
- type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear
- Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit
+ Ctrl+J new line · Esc leave · ? every key
+ Ctrl+D exit
 ```
 
 ### Chat, reply arrived

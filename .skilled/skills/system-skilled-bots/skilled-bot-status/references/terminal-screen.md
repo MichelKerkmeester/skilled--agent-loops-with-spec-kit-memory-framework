@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.28.0
+version: 1.0.29.0
 ---
 
 # Bots Terminal Screen
@@ -183,7 +183,8 @@ Both shapes draw one numbered list. A decision lists `Approve once`, `Deny` and 
 | `PgDn` | main, Chat tab | Move the transcript window down one window | `PgUp/PgDn page` | 1 |
 | `Enter` | main, Chat tab | Enter typing mode, keeping the draft | `Enter type` | 1 |
 | `b` | main, Chat tab | Open the bot picker | `b bot` | 2 |
-| any printable character | chat, typing | Append it to the draft at the caret | `type message` | 1 |
+| `?` | chat, typing, the draft empty | Open help | `? every key` | 1 |
+| any printable character | chat, typing | Append it to the draft at the caret | `type message` | help |
 | `Enter` | chat, typing, no send in flight | Send the draft, unless it is blank after trimming | `Enter send` | 1 |
 | `Up` | chat, typing | Move the caret up a draft row, and recall the previous sent line from the first row | `↑↓ history` | 1 |
 | `Down` | chat, typing | Move the caret down a draft row, and step to the next sent line or the kept draft from the last row | `↑↓ history` | 1 |
@@ -274,8 +275,8 @@ The footer is two lines of whole labels separated by ` · `. A label is drawn on
 | Inbox | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page · Enter open` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
 | Routines | `Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page` | `/ commands · ? help · Ctrl+C exit · Ctrl+D exit` |
 | Chat, main | `Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type` | `/ commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit` |
-| Chat, typing | `type message · Enter send · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear` | `Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit` |
-| Chat, typing, a send in flight | `type message · ↑↓ history · Bksp delete · Esc leave · Ctrl+U clear` | `Ctrl+J new line · ←→ Home End move · Ctrl+C leave · Ctrl+D exit` |
+| Chat, typing | `Enter send · Ctrl+J new line · Esc leave · ? every key`, the last only while the draft is empty, when `?` opens help; with text typed `?` is a letter | `Ctrl+D exit` |
+| Chat, typing, a send in flight | `Ctrl+J new line · Esc leave · ? every key` | `Ctrl+D exit` |
 | Chat, picking | `↑↓ select · Enter choose · Esc close` | `Ctrl+C close · Ctrl+D exit` |
 | Overlay, decision | `↑↓ move · 1-9 pick · t type · n deny · y approve once · Esc close` | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |
 | Overlay, choice | `↑↓ move · 1-9 pick · t type · n deny · Esc close` | `Enter pick · PgUp/PgDn page · Ctrl+C close · Ctrl+D exit` |

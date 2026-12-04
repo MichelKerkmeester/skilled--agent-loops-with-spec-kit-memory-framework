@@ -1090,7 +1090,7 @@ pub const CHAT_ROWS: &[Row] = &[
     Row {
         context: Context::Main,
         key: KeyMatch::Exact(Key::Enter),
-        when: &[When::ChatTab],
+        when: &[When::ChatTab, When::NotHeld],
         action: Action::EnterText,
         label: "Enter type",
         description: "Start typing a message to the bot",
@@ -1104,15 +1104,6 @@ pub const CHAT_ROWS: &[Row] = &[
         label: "b bot",
         description: "Choose which bot the chat talks to",
         line: FooterLine::Two,
-    },
-    Row {
-        context: Context::Chat,
-        key: KeyMatch::Printable,
-        when: &[When::Typing],
-        action: Action::TypeChar(' '),
-        label: "type message",
-        description: "Type the message to the bot",
-        line: FooterLine::One,
     },
     Row {
         context: Context::Chat,
@@ -1134,29 +1125,11 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
-        key: KeyMatch::Exact(Key::Up),
+        key: KeyMatch::Exact(Key::Ctrl('j')),
         when: &[When::Typing],
-        action: Action::ChatHistoryUp,
-        label: "↑↓ history",
-        description: "Recall an older or newer sent line into the draft",
-        line: FooterLine::One,
-    },
-    Row {
-        context: Context::Chat,
-        key: KeyMatch::Exact(Key::Down),
-        when: &[When::Typing],
-        action: Action::ChatHistoryDown,
-        label: "↑↓ history",
-        description: "Recall an older or newer sent line into the draft",
-        line: FooterLine::One,
-    },
-    Row {
-        context: Context::Chat,
-        key: KeyMatch::Exact(Key::Backspace),
-        when: &[When::Typing],
-        action: Action::DeleteChar,
-        label: "Bksp delete",
-        description: "Delete the character before the caret",
+        action: Action::TypeChar('\n'),
+        label: "Ctrl+J new line",
+        description: "Add a new line to the draft without sending it",
         line: FooterLine::One,
     },
     Row {
@@ -1170,12 +1143,58 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Char('?')),
+        when: &[When::Typing, When::EmptyDraft],
+        action: Action::OpenHelp,
+        label: "? every key",
+        description:
+            "Open the list of keys while the message is empty; with text typed, ? is a letter",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Printable,
+        when: &[When::Typing],
+        action: Action::TypeChar(' '),
+        label: "type message",
+        description: "Type the message to the bot",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Up),
+        when: &[When::Typing],
+        action: Action::ChatHistoryUp,
+        label: "↑↓ history",
+        description: "Recall an older or newer sent line into the draft",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Down),
+        when: &[When::Typing],
+        action: Action::ChatHistoryDown,
+        label: "↑↓ history",
+        description: "Recall an older or newer sent line into the draft",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Backspace),
+        when: &[When::Typing],
+        action: Action::DeleteChar,
+        label: "Bksp delete",
+        description: "Delete the character before the caret",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('u')),
         when: &[When::Typing],
         action: Action::ChatClear,
         label: "Ctrl+U clear",
         description: "Clear the whole draft and keep it in the history",
-        line: FooterLine::One,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -1185,15 +1204,6 @@ pub const CHAT_ROWS: &[Row] = &[
         label: "Ctrl+S stash",
         description: "Set the draft aside, and press again to bring it back",
         line: FooterLine::Help,
-    },
-    Row {
-        context: Context::Chat,
-        key: KeyMatch::Exact(Key::Ctrl('j')),
-        when: &[When::Typing],
-        action: Action::TypeChar('\n'),
-        label: "Ctrl+J new line",
-        description: "Add a new line to the draft without sending it",
-        line: FooterLine::Two,
     },
     Row {
         context: Context::Chat,
@@ -1220,7 +1230,7 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::CaretLeft,
         label: "←→ Home End move",
         description: "Move the caret by a character, or to the start or end of the line",
-        line: FooterLine::Two,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -1229,7 +1239,7 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::CaretRight,
         label: "←→ Home End move",
         description: "Move the caret by a character, or to the start or end of the line",
-        line: FooterLine::Two,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -1238,7 +1248,7 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::CaretHome,
         label: "←→ Home End move",
         description: "Move the caret by a character, or to the start or end of the line",
-        line: FooterLine::Two,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -1247,7 +1257,7 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::CaretEnd,
         label: "←→ Home End move",
         description: "Move the caret by a character, or to the start or end of the line",
-        line: FooterLine::Two,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -1328,7 +1338,7 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::Close,
         label: "Ctrl+C leave",
         description: "Stop typing and keep the draft",
-        line: FooterLine::Two,
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -1568,6 +1578,10 @@ pub enum When {
     DrillPending,
     /// The body draws no detail column beside its list.
     NoDetailColumn,
+    /// The chat draft holds no text.
+    EmptyDraft,
+    /// The chat composer is not held by a refusal no typed line can fix.
+    NotHeld,
 }
 
 /// The footer line a label lands on.
@@ -1777,6 +1791,10 @@ pub struct Cond {
     pub detail_column: bool,
     /// A drill left a tab and row that Esc returns to.
     pub drill_pending: bool,
+    /// The chat draft holds no text.
+    pub empty_draft: bool,
+    /// The chat composer is held by a refusal no typed line can fix.
+    pub held: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1963,6 +1981,8 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::NotConfirming => !cond.confirming,
         When::NoDetailColumn => !cond.detail_column,
         When::DrillPending => cond.drill_pending,
+        When::EmptyDraft => cond.empty_draft,
+        When::NotHeld => !cond.held,
     }
 }
 
@@ -2857,8 +2877,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_thirty_nine_rows() {
-        assert_eq!(CHAT_ROWS.len(), 39);
+    fn chat_rows_hold_forty_rows() {
+        assert_eq!(CHAT_ROWS.len(), 40);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2871,7 +2891,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            33
+            34
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS
