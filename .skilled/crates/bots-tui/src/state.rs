@@ -4730,6 +4730,25 @@ fn chat_head_rows(state: &State) -> usize {
     caption
         + usize::from(chat_ask_item(state).is_some())
         + usize::from(chat_notice(state).is_some())
+        + usize::from(chat_held_step(state).is_some())
+}
+
+/// The next step a held composer's refusal gives, while the composer is held.
+pub fn chat_held_step_words(state: &State) -> Option<&'static str> {
+    chat_held(state)?;
+    let line = state.chat.error.as_deref()?.lines().next()?;
+    let (reason, detail) = refusal_of(line)?;
+    refusal_words(&reason, &detail).1
+}
+
+/// The row under the notice that gives a held composer's next step once the transcript holds
+/// turns, where no welcome block is left to give it.
+pub fn chat_held_step(state: &State) -> Option<&'static str> {
+    chat_notice(state)?;
+    if state.chat.rows.messages.is_empty() {
+        return None;
+    }
+    chat_held_step_words(state)
 }
 
 /// The key a chat notice names: a refused send's draft is back to send again, and a failed read

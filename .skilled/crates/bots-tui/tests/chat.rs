@@ -1569,6 +1569,33 @@ fn chat_composer_draws_held_on_a_refusal_typing_cannot_fix() {
     }
 }
 
+/// A held composer is told to type nowhere: not in the footer, not in the body, whatever the
+/// conversation holds, and the refusal's next step stays drawn once rows are drawn.
+#[test]
+fn chat_a_held_composer_offers_no_typing_and_keeps_its_step() {
+    for name in ["loading", "empty", "rows"] {
+        for (cols, rows) in [(80u16, 24u16), (141, 40)] {
+            let mut state = chat_in(name, cols, rows);
+            support::fail_chat(
+                &mut state,
+                "bots: chat --transcript --json exited 4: {\"version\":1,\"reason\":\"bot-unknown\",\"class\":null,\"detail\":\"hello\"}",
+            );
+            let (drawn, _) = frame_and_cursor(&state, cols, rows);
+            let all = drawn.join("\n");
+            for offer in ["Enter type", "Press Enter", "type + Enter", "Enter to type"] {
+                assert!(
+                    !all.contains(offer),
+                    "{name} at {cols}x{rows} offers {offer:?}:\n{all}"
+                );
+            }
+            assert!(
+                all.contains("Press b to choose another bot"),
+                "{name} at {cols}x{rows} drew no step:\n{all}"
+            );
+        }
+    }
+}
+
 /// One held-composer case: a read refused for `reason` at one terminal size.
 fn held_composer_case(reason: &str, cols: u16, rows: u16) {
     let mut state = chat_in("loading", cols, rows);
