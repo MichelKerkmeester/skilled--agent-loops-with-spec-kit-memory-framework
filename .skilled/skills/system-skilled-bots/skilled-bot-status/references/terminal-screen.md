@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.37.0
+version: 1.0.38.0
 ---
 
 # Bots Terminal Screen
@@ -306,11 +306,12 @@ The menu lists its commands, then the keys of the context it was opened from, wh
 | `resume` | Send `bots resume -- <bot>` after the confirm line |
 | `enable` | Send `bots enable -- <bot>` after the confirm line |
 | `disable` | Send `bots disable -- <bot>` after the confirm line |
+| `print` | Write the shown conversation to the shell as plain text once the screen exits cleanly: each operator line after `> `, each reply as written, a blank line between turns. An empty conversation writes one line on stderr instead |
 | `Enter open` | Open the selected item's prompt on the Inbox, and drill into the selected row on Activity and Routines |
 | `bot` | Choose the bot and show it on the Chat tab |
 | `filter` | Keep the opening list's rows whose bot id contains the text after the command word |
 
-The five verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `Enter open` and `d detail` are listed on Activity, Inbox and Routines whether or not a row is selected, `d detail` only where no detail column is drawn, and on an empty list `Enter` on either runs nothing. `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the five verbs and `bot`, and no `filter`, because it draws no list.
+The five verbs are listed when the opening tab names a bot: the selected row on Activity, Inbox or Routines, or the chosen bot on Chat. `Enter open` and `d detail` are listed on Activity, Inbox and Routines whether or not a row is selected, `d detail` only where no detail column is drawn, and on an empty list `Enter` on either runs nothing. `bot` when that bot is one of the Chat tab's, and `filter` on Activity, Inbox and Routines. The Chat tab lists the five verbs, then `print` as the sixth entry, then `bot`, and no `filter`, because it draws no list. `print` is a menu command, not a key. It arms the write and draws a toast, and the text is taken at exit, so a reply that lands after it is printed too. The write comes after the terminal is restored, so it lands in the shell's scrollback, or on the pipe a redirected stdout names.
 
 Every key entry is named by its key label and described by its help text, and `Enter` on one runs what that key does there, so `r refresh` reads the visible tab again and `Enter open` opens the selected item's prompt on the Inbox and drills into the selected row on Activity and Routines.
 
