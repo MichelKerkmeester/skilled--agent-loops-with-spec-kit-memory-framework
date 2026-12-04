@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "indexPath": "/Users/ada/.local/state/system-skilled-bots/index/status.sqlite",
+  "builtAt": "2026-11-25T09:00:00.000Z",
+  "updatedAt": "2026-11-25T21:13:52.000Z",
+  "stale": false,
+  "staleIdentities": [],
+  "rows": [
+    {
+      "kind": "bot",
+      "identity": "skilled-scratch/hello",
+      "botId": "hello",
+      "state": "held",
+      "flags": [
+        "held"
+      ],
+      "path": "/Users/ada/code/hello",
+      "pathState": "present",
+      "previousPath": null,
+      "installed": false,
+      "labels": [],
+      "launchd": [],
+      "reinstall": [],
+      "fix": null,
+      "heldBy": "20261125T211204Z-7c1e9a40",
+      "lastRun": {
+        "runId": "20261125T211204Z-7c1e9a40",
+        "dispatchedAt": "2026-11-25T21:12:04.000Z",
+        "exitReason": "awaiting-decision",
+        "exitClass": "operator",
+        "needsYouItemId": "20261125T211204Z-7c1e9a40",
+        "delivery": [],
+        "branch": null,
+        "worktreePath": null
+      }
+    },
+    {
+      "kind": "needs-you",
+      "identity": "skilled-scratch/hello",
+      "itemId": "20261125T211204Z-7c1e9a40",
+      "botId": "hello",
+      "runId": "20261125T211204Z-7c1e9a40",
+      "state": "needs-you",
+      "createdAt": "2026-11-25T21:12:04.000Z",
+      "expiresAt": "2026-11-26T21:12:04.000Z"
+    }
+  ],
+  "duplicateRoots": [],
+  "notes": [],
+  "listeners": [
+    {
+      "identity": "skilled-scratch/hello",
+      "channel": "telegram",
+      "state": "up",
+      "since": "2026-11-25T08:00:00.000Z"
+    }
+  ]
+}
