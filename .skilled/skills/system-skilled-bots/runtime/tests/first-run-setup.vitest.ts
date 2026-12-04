@@ -1260,6 +1260,32 @@ describe('FS-08 one question per channel', () => {
     expect(checked.value.rows.find((row) => row.id === 'channel:slack')).toMatchObject({ state: 'missing' });
   });
 
+  it('a pending channel names its first unfinished step in the check', async () => {
+    const run = world({ checkoutRoot: readyRepo('{kind: manual}') });
+    run.options.channels = {
+      setup: async () => ({ kind: 'done' }),
+      check: async (options) => ({
+        ok: true,
+        value: {
+          rows: [
+            { id: 'secret', state: 'done', by: 'found', detail: null, commands: [] },
+            { id: 'roster', state: 'missing', by: null, detail: 'no owner in the roster', commands: [] },
+          ],
+          document: { version: 1, scope: `channel:${options.channel}`, steps: [], next: 'x' },
+          exit: 1,
+        },
+      }),
+    };
+
+    const checked = await checkFirstRun(run.options);
+    expect(checked.ok).toBe(true);
+    if (!checked.ok) return;
+    expect(checked.value.rows.find((row) => row.id === 'channel:telegram')).toMatchObject({
+      state: 'missing',
+      detail: 'roster: no owner in the roster',
+    });
+  });
+
   it('a later lets the run go on to the next channel', async () => {
     const setupCalls: string[] = [];
     const run = world({
