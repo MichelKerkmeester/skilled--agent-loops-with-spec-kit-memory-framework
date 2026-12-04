@@ -408,6 +408,18 @@ describe('bots answer', () => {
     expect(after.value.answer?.text).toBe('enabled');
   }, 60_000);
 
+  it('drops a resume an earlier answer queued when the same answer comes back with no resume', () => {
+    const world = botWorld();
+    const item = writeItem(world, 'manual-ok');
+    const first = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'enabled', env: world.env, surface: 'terminal' });
+    expect(first).toMatchObject({ ok: true });
+    expect(entries(queueOf(world).inbox)).toHaveLength(1);
+
+    const stop = answerItem({ checkoutRoot: world.checkoutRoot, itemId: item.id, text: 'enabled', resume: false, env: world.env, surface: 'terminal' });
+    expect(stop).toMatchObject({ ok: true });
+    expect(entries(queueOf(world).inbox)).toEqual([]);
+  }, 60_000);
+
   it('records the scope the answer grants', () => {
     const world = botWorld();
     const cases: Array<{ text: string; scope?: AnswerScope; expected: AnswerScope }> = [
