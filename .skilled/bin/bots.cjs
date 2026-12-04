@@ -369,6 +369,8 @@ function checkRemember(parsed) {
   const forget = options.forget !== undefined;
   if (list && forget) return 'remember takes --list or --forget, not both';
   if (list && fact !== undefined) return 'remember --list takes no fact';
+  if (list && options.type !== undefined) return 'remember --list takes no --type';
+  if (list && options.as !== undefined) return 'remember --list takes no --as';
   if (forget && fact !== undefined) return 'remember --forget takes no fact';
   if (!list && !forget && (fact === undefined || fact.trim() === '')) return 'remember needs a fact';
   if (options.json === true && !list) return '--json needs --list';

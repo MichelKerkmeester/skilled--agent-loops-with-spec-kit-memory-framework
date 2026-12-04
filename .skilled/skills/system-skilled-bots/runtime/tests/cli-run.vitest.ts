@@ -1414,6 +1414,15 @@ describe('bots remember', () => {
     expect(both.status).toBe(2);
     expect(firstLine(both.stderr)).toBe('bots: remember takes --list or --forget, not both');
 
+    // The list reads every entry, so a filter it would ignore is refused rather than dropped.
+    const typed = runCli(world, ['remember', '--list', '--type', 'user']);
+    expect(typed.status).toBe(2);
+    expect(firstLine(typed.stderr)).toBe('bots: remember --list takes no --type');
+
+    const named = runCli(world, ['remember', '--list', '--as', 'ada']);
+    expect(named.status).toBe(2);
+    expect(firstLine(named.stderr)).toBe('bots: remember --list takes no --as');
+
     const shortId = runCli(world, ['remember', '--forget', '1']);
     expect(shortId.status).toBe(2);
     expect(firstLine(shortId.stderr)).toBe('bots: --forget takes an entry id');
