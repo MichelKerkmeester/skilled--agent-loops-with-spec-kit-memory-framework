@@ -48,12 +48,15 @@ set -u
 # failed stat as "not the same file". A false null needs the same device and
 # inode, so any one try that matches is enough. Call it on the fd itself, never
 # inside a command substitution, which would make stdout a pipe of its own.
+# The pause after a failed try moves the next one out of the burst of stats that
+# made it fail, at no cost when the first try matches.
 fd_is_null() {
   local _try
   for _try in 1 2 3 4 5; do
     if [ "$1" -ef /dev/null ]; then
       return 0
     fi
+    sleep 0.01
   done
   return 1
 }
