@@ -261,6 +261,15 @@ fn every_bound_label_is_drawn() {
                 } else {
                     ChatMode::Typing
                 };
+                // The queue key binds only while a send is out.
+                if row.when.contains(&When::Sending) {
+                    state.chat_view.sending = Some(ChatSending {
+                        bot: BotId("hello".to_string()),
+                        text: "hi".to_string(),
+                        removed: 0,
+                        started_at: state.now,
+                    });
+                }
                 (80, 24)
             }
             Context::Help => {
@@ -487,7 +496,7 @@ fn chat_footer_draws_the_four_lines() {
         (
             ChatMode::Typing,
             Some("hi"),
-            " Ctrl+J new line · Esc leave · ? every key",
+            " Enter queue · Ctrl+J new line · Esc leave · ? every key",
             " Ctrl+D exit",
         ),
         (

@@ -1161,6 +1161,15 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Enter),
+        when: &[When::Typing, When::Sending, When::NotQueued],
+        action: Action::QueueText,
+        label: "Enter queue",
+        description: "Hold the draft and send it when the reply to the last line is in",
+        line: FooterLine::One,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('j')),
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
@@ -1712,6 +1721,10 @@ pub enum When {
     EmptyDraft,
     /// The chat composer is not held by a refusal no typed line can fix.
     NotHeld,
+    /// A chat send is out.
+    Sending,
+    /// No chat line is queued behind the send that is out.
+    NotQueued,
 }
 
 /// The footer line a label lands on.
@@ -1890,6 +1903,8 @@ pub enum Action {
     PutBack,
     /// Send the typed line.
     SendText,
+    /// Hold the typed line until the send that is out returns, then send it.
+    QueueText,
     /// Open the chat pane's bot picker.
     ChatPick,
     /// Choose the selected bot and read its conversation.
@@ -1935,6 +1950,8 @@ pub struct Cond {
     pub empty_draft: bool,
     /// The chat composer is held by a refusal no typed line can fix.
     pub held: bool,
+    /// A chat line is queued behind the send that is out.
+    pub queued: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -2123,6 +2140,8 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::DrillPending => cond.drill_pending,
         When::EmptyDraft => cond.empty_draft,
         When::NotHeld => !cond.held,
+        When::Sending => cond.sending,
+        When::NotQueued => !cond.queued,
     }
 }
 
@@ -3018,7 +3037,7 @@ mod tests {
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
     fn chat_rows_keep_their_count() {
-        assert_eq!(CHAT_ROWS.len(), 51);
+        assert_eq!(CHAT_ROWS.len(), 52);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -3031,7 +3050,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            41
+            42
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

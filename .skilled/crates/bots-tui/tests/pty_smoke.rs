@@ -2500,3 +2500,114 @@ fn tx_25_print_writes_the_conversation_to_the_scrollback_on_exit() {
         std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
     }
 }
+
+/// The file whose presence lets the holding shim finish the chat send it holds open.
+const RELEASE_MARKER: &str = "release-the-send";
+
+/// Writes a shim that hands every call to the fake bots CLI, as `write_shim` does, and holds every
+/// chat send open until a marker file stands beside the log. Each chat send writes a start line to
+/// `starts.log` before it waits, so a test counts the sends the screen started.
+fn write_holding_shim(path: &Path, log: &Path) {
+    let fixture = serde_json::to_string(FIXTURE).expect("the fixture path quotes");
+    let marker = log.with_file_name(RELEASE_MARKER);
+    let marker =
+        serde_json::to_string(marker.to_string_lossy().as_ref()).expect("the marker path quotes");
+    let starts = log.with_file_name("starts.log");
+    let starts =
+        serde_json::to_string(starts.to_string_lossy().as_ref()).expect("the starts path quotes");
+    let log = serde_json::to_string(log.to_string_lossy().as_ref()).expect("the log path quotes");
+    let text = format!(
+        "const {{ spawnSync }} = require('node:child_process');\n\
+         const fs = require('node:fs');\n\
+         const args = process.argv.slice(2);\n\
+         if (args.includes('--message')) {{\n\
+           fs.appendFileSync({starts}, 'start\\n');\n\
+           const nap = new Int32Array(new SharedArrayBuffer(4));\n\
+           const until = Date.now() + 30000;\n\
+           while (!fs.existsSync({marker}) && Date.now() < until) Atomics.wait(nap, 0, 0, 50);\n\
+         }}\n\
+         const result = spawnSync('bash', [{fixture}, '--fixture-log', {log}, \
+         '--fixture-scenario', 'ok', ...args], {{ stdio: 'inherit' }});\n\
+         process.exit(result.status === null ? 1 : result.status);\n"
+    );
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).expect("the shim folder is created");
+    }
+    std::fs::write(path, text).expect("the shim is written");
+}
+
+/// With the fake CLI holding a send open, `Enter` on a second draft draws it as the queued line
+/// and starts no second send, and the fake CLI reads the queued line on stdin only after the
+/// first send exits.
+#[test]
+fn tx_06_a_line_queued_during_a_held_send_goes_out_after_it() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-queue-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+    let log = dir.join("argv.log");
+    let starts = dir.join("starts.log");
+
+    let mut session = start_screen_env(&dir, COLS, ROWS, &[], &[], write_holding_shim);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    press(&mut session.keys, b"\x1b4");
+    open_the_picker(&session.output, &mut session.keys, COLS, ROWS);
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\x1b[B");
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
+
+    // Each run of keys waits for its frame, so the paste detector reads them as typed keys.
+    press(&mut session.keys, b"first");
+    wait_screen(&session.output, "first", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "Enter queue", Duration::from_secs(10));
+    press(&mut session.keys, b"second");
+    wait_screen(&session.output, "second", Duration::from_secs(10));
+    std::thread::sleep(Duration::from_millis(300));
+    press(&mut session.keys, b"\r");
+    wait_screen(&session.output, "queued", Duration::from_secs(10));
+
+    let started = std::fs::read_to_string(&starts).unwrap_or_default();
+    assert_eq!(
+        started.lines().count(),
+        1,
+        "the queued line started no send"
+    );
+    let logged = std::fs::read_to_string(&log).unwrap_or_default();
+    assert!(
+        !logged.contains("fixture-chat-stdin second"),
+        "the queued line went out early:\n{logged}"
+    );
+
+    std::fs::write(dir.join(RELEASE_MARKER), "").expect("the marker is written");
+    let begun = Instant::now();
+    let logged = loop {
+        let logged = std::fs::read_to_string(&log).unwrap_or_default();
+        if logged.contains("fixture-chat-stdin second") {
+            break logged;
+        }
+        assert!(
+            begun.elapsed() < Duration::from_secs(20),
+            "the queued line never went out:\n{logged}"
+        );
+        std::thread::sleep(POLL);
+    };
+    let first = logged
+        .find("fixture-chat-stdin first")
+        .expect("the first line went out");
+    let second = logged
+        .find("fixture-chat-stdin second")
+        .expect("the queued line went out");
+    assert!(
+        first < second,
+        "the queued line goes out after the first:\n{logged}"
+    );
+
+    drop(quit_and_read(session));
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}

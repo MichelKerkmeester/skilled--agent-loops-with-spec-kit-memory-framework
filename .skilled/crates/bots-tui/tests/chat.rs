@@ -2903,10 +2903,17 @@ fn reply(state: &mut State, code: i32, warning: Option<&str>) -> Vec<Effect> {
 #[test]
 fn tx_00_a_failed_send_offers_enter_send_again_only_with_its_text_back() {
     let mut state = hello_sent();
-    reply(&mut state, 1, Some("bots: chat --message exited 1: run failed"));
+    reply(
+        &mut state,
+        1,
+        Some("bots: chat --message exited 1: run failed"),
+    );
     let drawn = draw_frame(&state, 80, 24).join("\n");
     assert!(drawn.contains("Enter send again"), "{drawn}");
-    assert_eq!(state.chat_view.draft, "hi", "the failed line is back to send again");
+    assert_eq!(
+        state.chat_view.draft, "hi",
+        "the failed line is back to send again"
+    );
     let effects = update(&mut state, Msg::Key(Key::Enter));
     assert_eq!(
         effects,
@@ -2919,7 +2926,10 @@ fn tx_00_a_failed_send_offers_enter_send_again_only_with_its_text_back() {
 
     let mut state = hello_sent();
     reply(&mut state, 0, Some("bots: a note the send left"));
-    assert_eq!(state.chat_view.draft, "", "a send that went through keeps no draft");
+    assert_eq!(
+        state.chat_view.draft, "",
+        "a send that went through keeps no draft"
+    );
     let drawn = draw_frame(&state, 80, 24).join("\n");
     assert!(!drawn.contains("send again"), "{drawn}");
 }
@@ -2947,4 +2957,229 @@ fn tx_00_an_empty_reply_draws_a_muted_empty_reply_line() {
         .find(|span| span.content.contains("(empty reply)"))
         .expect("the words are one span");
     assert_eq!(span.style, look.role(|roles| roles.row_meta), "muted ink");
+}
+
+// ───────────────────────────────────────────────────────────────────
+// MODULE: Queued Line
+// ───────────────────────────────────────────────────────────────────
+
+/// Types each character of `text` into the focused composer.
+fn type_text(state: &mut State, text: &str) {
+    for c in text.chars() {
+        update(state, Msg::Key(Key::Char(c)));
+    }
+}
+
+/// The text of the queued line, absent when none is held.
+fn queued_text(state: &State) -> Option<String> {
+    state
+        .chat_view
+        .queued
+        .as_ref()
+        .map(|queued| queued.text.clone())
+}
+
+/// `Enter` during a send holds the draft as one queued line, drawn in the muted ink on the row
+/// directly above the composer, and sends nothing until the first send returns. Then the queued
+/// line goes out as typed to the same bot.
+#[test]
+fn tx_06_enter_during_a_send_queues_the_draft_and_sends_it_when_the_send_returns() {
+    let mut state = hello_sent();
+    let drawn = draw_frame(&state, 80, 24).join("\n");
+    assert!(
+        drawn.contains("Enter queue"),
+        "the footer offers the queue:\n{drawn}"
+    );
+    type_text(&mut state, "next one");
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        effects,
+        Vec::new(),
+        "nothing is sent while the first send is out"
+    );
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(queued_text(&state).as_deref(), Some("next one"));
+
+    let frame = draw_frame(&state, 80, 24);
+    let rule = top_rule_row(&frame);
+    assert!(
+        frame[rule - 1].contains("next one"),
+        "the queued line stands directly above the composer:\n{}",
+        frame.join("\n")
+    );
+    assert!(
+        !frame.join("\n").contains("Enter queue"),
+        "one line at a time"
+    );
+    let look = Look::new(&SHEET, Tier::C256, true, false);
+    let last = body_lines(&state, &look)
+        .pop()
+        .expect("the pane draws rows");
+    assert!(words(&last).contains("next one"), "{}", words(&last));
+    for span in &last.spans {
+        assert_eq!(
+            last.style.patch(span.style),
+            look.role(|roles| roles.row_meta),
+            "muted ink"
+        );
+    }
+
+    let effects = reply(&mut state, 0, None);
+    assert!(
+        effects.contains(&Effect::ChatSend {
+            bot: support::hello(),
+            text: "next one".to_string(),
+        }),
+        "the queued line goes out when the send returns: {effects:?}"
+    );
+    assert_eq!(queued_text(&state), None);
+    assert_eq!(
+        state
+            .chat_view
+            .sending
+            .as_ref()
+            .map(|sending| sending.text.as_str()),
+        Some("next one")
+    );
+}
+
+/// An empty draft queues nothing, and with a line queued a second `Enter` keeps its draft.
+#[test]
+fn tx_06_an_empty_draft_or_a_second_enter_queues_nothing() {
+    let mut state = hello_sent();
+    assert_eq!(update(&mut state, Msg::Key(Key::Enter)), Vec::new());
+    assert_eq!(queued_text(&state), None, "an empty draft queues nothing");
+    type_text(&mut state, "   ");
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(queued_text(&state), None, "a blank draft queues nothing");
+    update(&mut state, Msg::Key(Key::Ctrl('u')));
+
+    type_text(&mut state, "first");
+    update(&mut state, Msg::Key(Key::Enter));
+    type_text(&mut state, "second");
+    assert_eq!(update(&mut state, Msg::Key(Key::Enter)), Vec::new());
+    assert_eq!(queued_text(&state).as_deref(), Some("first"));
+    assert_eq!(state.chat_view.draft, "second", "the second draft stays");
+}
+
+/// `Up` keeps its meaning and recalls a sent line into the draft, and the queued line goes out as
+/// it was typed whatever the draft does meanwhile.
+#[test]
+fn tx_06_up_recalls_history_and_the_queued_line_stays_as_typed() {
+    let mut state = hello_sent();
+    type_text(&mut state, "as typed");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Up));
+    assert!(!state.chat_view.draft.is_empty(), "Up recalls a sent line");
+    type_text(&mut state, " edited");
+    update(&mut state, Msg::Key(Key::Ctrl('w')));
+    assert_eq!(queued_text(&state).as_deref(), Some("as typed"));
+    let effects = reply(&mut state, 0, None);
+    assert!(
+        effects.contains(&Effect::ChatSend {
+            bot: support::hello(),
+            text: "as typed".to_string(),
+        }),
+        "{effects:?}"
+    );
+}
+
+/// A first send that fails sends no queued line after it: both lines go back to the draft, the
+/// failed one first, so nothing typed is lost and nothing goes out of order.
+#[test]
+fn tx_06_a_failed_send_returns_the_queued_line_to_the_draft_after_the_failed_one() {
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    let effects = update(
+        &mut state,
+        Msg::ChatSent {
+            bot: support::hello(),
+            text: "hi".to_string(),
+            outcome: Err(ChatError {
+                kind: FailKind::Exit(2),
+                line: "bots: chat --message exited 2: nothing appended".to_string(),
+            }),
+        },
+    );
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. } | Effect::ChatSendTo { .. })),
+        "{effects:?}"
+    );
+    assert_eq!(queued_text(&state), None);
+    assert_eq!(state.chat_view.draft, "hi later");
+
+    let mut state = hello_sent();
+    type_text(&mut state, "later");
+    update(&mut state, Msg::Key(Key::Enter));
+    let effects = reply(
+        &mut state,
+        1,
+        Some("bots: chat --message exited 1: run failed"),
+    );
+    assert!(
+        !effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. } | Effect::ChatSendTo { .. })),
+        "a failed run sends no queued line: {effects:?}"
+    );
+    assert_eq!(state.chat_view.draft, "hi later");
+}
+
+/// A click on the queued line focuses the composer and leaves the line as typed, and with the
+/// queued line drawn under it the notice row's key label still takes its own click.
+#[test]
+fn tx_06_a_click_on_the_queued_line_focuses_the_composer_and_the_notice_keeps_its_click() {
+    let mut state = hello_sent();
+    state.mouse = true;
+    type_text(&mut state, "waiting");
+    update(&mut state, Msg::Key(Key::Enter));
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(state.chat_view.mode, ChatMode::Main);
+    let frame = draw_frame(&state, 80, 24);
+    let row = frame
+        .iter()
+        .position(|line| line.contains("waiting"))
+        .expect("the queued line is drawn");
+    update(
+        &mut state,
+        Msg::Click {
+            column: 6,
+            row: row as u16,
+        },
+    );
+    assert_eq!(state.chat_view.mode, ChatMode::Typing, "the click focuses");
+    assert_eq!(queued_text(&state).as_deref(), Some("waiting"));
+    update(&mut state, Msg::Release);
+
+    update(&mut state, Msg::Key(Key::Esc));
+    state.last_error = Some(StatusLine {
+        source: Source::ChatSend,
+        text: "bots: chat --message exited 2: refused".to_string(),
+    });
+    let frame = draw_frame(&state, 80, 24);
+    let notice = frame
+        .iter()
+        .position(|line| line.contains("Enter type") && line.contains("refused"))
+        .unwrap_or_else(|| panic!("no notice:\n{}", frame.join("\n")));
+    assert!(
+        frame[notice + 1].contains("waiting"),
+        "the queued line stands under the notice"
+    );
+    let column = frame[notice].find("Enter type").expect("the label") as u16;
+    let column = frame[notice][..usize::from(column)].chars().count() as u16;
+    update(
+        &mut state,
+        Msg::Click {
+            column: column + 1,
+            row: notice as u16,
+        },
+    );
+    assert_eq!(
+        state.chat_view.mode,
+        ChatMode::Typing,
+        "the label's click runs Enter"
+    );
 }

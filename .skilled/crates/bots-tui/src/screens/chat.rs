@@ -26,10 +26,10 @@ use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_held, chat_held_step, chat_held_step_words, chat_notice,
-    chat_search_line, chat_transcript_rows, chat_window, chat_window_rows, draft_caret,
-    draft_index_at, notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines,
-    viewer_max, viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState,
-    PickerRow, State,
+    chat_queued_line, chat_search_line, chat_transcript_rows, chat_window, chat_window_rows,
+    draft_caret, draft_index_at, notice_key_label, picker_rows, refusal_of, refusal_words,
+    viewer_lines, viewer_max, viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey,
+    PaneState, PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -349,11 +349,54 @@ pub fn notice_at(
     let (_, range) = notice_line(state, look, width)?;
     let (start, end, key) = range?;
     let mut keys: Vec<Option<()>> = vec![None; body.lines.len()];
-    *keys.last_mut()? = Some(());
+    let at = body.lines.len().checked_sub(1 + rows_below_notice(state))?;
+    *keys.get_mut(at)? = Some(());
     row_at(area, &body, &keys, column, row)?;
     let list = list_rect(area, body.kind, !body.title.spans.is_empty());
     let cell = usize::from(column.checked_sub(list.x)?);
     (cell >= start && cell < end).then_some(key)
+}
+
+/// The rows the pane draws between the notice row and the composer: the held step, the search
+/// line and the queued line, in that order.
+fn rows_below_notice(state: &State) -> usize {
+    usize::from(chat_held_step(state).is_some())
+        + usize::from(chat_search_line(state).is_some())
+        + usize::from(chat_queued_line(state).is_some())
+}
+
+/// The queued line, on the row directly above the composer: the line as typed, in the muted ink,
+/// so it reads as waiting rather than sent.
+fn queued_row(state: &State, look: &Look, width: usize) -> Option<Line<'static>> {
+    let queued = chat_queued_line(state)?;
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let first = queued.text.lines().next().unwrap_or_default();
+    let more = if queued.text.lines().nth(1).is_some() {
+        format!(" {ellipsis}")
+    } else {
+        String::new()
+    };
+    Some(Line::styled(
+        clip(
+            &format!("  queued {separator} {}{more}", printable(first)),
+            width,
+            ellipsis,
+        ),
+        look.role(|roles| roles.row_meta),
+    ))
+}
+
+/// Whether a click lands on the queued line's row.
+pub fn queued_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) -> bool {
+    chat_queued_line(state).is_some() && {
+        let (body, _) = chat_pane(state, look, area);
+        let mut keys: Vec<Option<()>> = vec![None; body.lines.len()];
+        if let Some(last) = keys.last_mut() {
+            *last = Some(());
+        }
+        row_at(area, &body, &keys, column, row).is_some()
+    }
 }
 
 /// The draft index a click on one composer cell puts the caret at, absent off the composer's own
@@ -558,6 +601,9 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
                     clip(&format!("  {search}"), g.width, ellipsis),
                     look.role(|roles| roles.hint),
                 ));
+            }
+            if let Some(queued) = queued_row(state, look, g.width) {
+                lines.push(queued);
             }
         }
     } else {

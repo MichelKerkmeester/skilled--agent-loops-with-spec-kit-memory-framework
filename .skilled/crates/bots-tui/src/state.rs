@@ -278,6 +278,20 @@ pub struct ChatSending {
     pub started_at: EpochMs,
 }
 
+/// A line typed while a send was out, held until that send returns and then sent as typed to the
+/// bot and conversation it was written for.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ChatQueued {
+    /// The bot the line goes to.
+    pub bot: BotId,
+    /// The named conversation the line goes to, absent for the bot's own conversation.
+    pub conversation: Option<String>,
+    /// The text the line carries, its chips already expanded and its hidden characters removed.
+    pub text: String,
+    /// The hidden characters the line removed from the draft, 0 when it removed none.
+    pub removed: usize,
+}
+
 /// The chat pane's own state, kept across tab switches.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ChatView {
@@ -309,6 +323,8 @@ pub struct ChatView {
     pub scroll_from_bottom: usize,
     /// The send in flight, absent when none is out.
     pub sending: Option<ChatSending>,
+    /// The line queued behind the send in flight, absent when none is held.
+    pub queued: Option<ChatQueued>,
     /// The highlighted bot, by id, absent when no bot is listed.
     pub picker_selected: Option<BotId>,
     /// The highlighted conversation row, absent while a bot row is highlighted.
@@ -2072,6 +2088,14 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
             Target::Menu => on_shell_action(state, Action::OpenPalette),
         });
     }
+    // A queued line is sent as typed and no key edits it, so a click on it focuses the composer
+    // under it, as `Enter` at rest does, and leaves the line as it is.
+    if crate::screens::chat::queued_at(state, &look, area, column, row) {
+        if state.chat_view.mode != ChatMode::Typing {
+            return Some(update(state, Msg::Key(Key::Enter)));
+        }
+        return Some(Vec::new());
+    }
     // A click in the composer focuses it, as `Enter` at rest does, and in a focused composer puts
     // the caret on the clicked cell, so a wide character or a wrapped row is reached the way the
     // arrows reach it.
@@ -2239,6 +2263,7 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
         drill_pending: state.drill_origin.is_some(),
         empty_draft: state.chat_view.draft.is_empty(),
         held: state.active_tab == Tab::Chat && chat_held(state).is_some(),
+        queued: state.chat_view.queued.is_some(),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0
@@ -2779,6 +2804,7 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::TypeChar(_)
         | Action::DeleteChar
         | Action::SendText
+        | Action::QueueText
         | Action::BackslashNewLine => {
             if chat {
                 on_chat_action(state, action)
@@ -4195,52 +4221,38 @@ fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::SendText => {
-                // The hidden characters leave the draft before the send, so the line that goes out
-                // and the line the history keeps are the one the reader can see.
-                let (cleaned, mut removed) = crate::text::strip_hidden(&state.chat_view.draft);
-                state.chat_view.draft = cleaned;
-                state.chat_view.caret = state.chat_view.draft.chars().count();
-                // A chip sends the whole paste it stands for, cleaned of hidden characters too.
-                let (full, hidden) = crate::text::strip_hidden(&expand_pastes(
-                    &state.chat_view.draft,
-                    &state.chat_view.pastes,
-                ));
-                removed += hidden;
-                if removed > 0 {
-                    state.last_error = Some(StatusLine {
-                        source: Source::ChatSend,
-                        text: removed_notice(removed),
-                    });
-                }
-                let text = full.trim().to_string();
+                let (text, removed) = draft_for_send(state);
                 let Some(bot) = state.chat_view.bot.clone() else {
                     return Vec::new();
                 };
                 if text.is_empty() || state.chat_view.sending.is_some() {
                     return Vec::new();
                 }
-                // A line equal to the newest one is not added twice, so a retry does not fill the history.
-                if state.chat_view.history.last() != Some(&text) {
-                    state.chat_view.history.push(text.clone());
+                take_sent_draft(state, &text);
+                let conversation = state.chat_view.conversation.clone();
+                start_chat_send(state, bot, conversation, text, removed)
+            }
+            Action::QueueText => {
+                // One line waits at a time, and it goes to the conversation it was typed in even
+                // when the operator reads another one before the send returns.
+                let (text, removed) = draft_for_send(state);
+                let Some(bot) = state.chat_view.bot.clone() else {
+                    return Vec::new();
+                };
+                if text.is_empty()
+                    || state.chat_view.sending.is_none()
+                    || state.chat_view.queued.is_some()
+                {
+                    return Vec::new();
                 }
-                state.chat_view.history_index = None;
-                state.chat_view.saved_draft.clear();
-                state.chat_view.draft.clear();
-                state.chat_view.caret = state.chat_view.draft.chars().count();
-                state.chat_view.sending = Some(ChatSending {
-                    bot: bot.clone(),
-                    text: text.clone(),
+                take_sent_draft(state, &text);
+                state.chat_view.queued = Some(ChatQueued {
+                    bot,
+                    conversation: state.chat_view.conversation.clone(),
+                    text,
                     removed,
-                    started_at: state.now,
                 });
-                match state.chat_view.conversation.clone() {
-                    Some(conversation) => vec![Effect::ChatSendTo {
-                        bot,
-                        conversation,
-                        text,
-                    }],
-                    None => vec![Effect::ChatSend { bot, text }],
-                }
+                Vec::new()
             }
             Action::Close => {
                 // The draft is kept, so a half-written message survives a look at another tab.
@@ -5093,6 +5105,7 @@ pub fn on_chat_sent(
             // A run that failed after the message was appended puts the line back, so the
             // notice's resend key sends it again, as a refused send's line is put back below.
             if !matches!(ok.code, 0 | 5) {
+                restore_queued_text(state);
                 restore_failed_text(state, &bot, text);
             }
             match ok.warning {
@@ -5112,15 +5125,28 @@ pub fn on_chat_sent(
                     }
                 }
             }
-            if state.chat_view.bot.as_ref() == Some(&bot) {
+            let mut effects: Vec<Effect> = if state.chat_view.bot.as_ref() == Some(&bot) {
                 issue_chat_fetch(state).into_iter().collect()
             } else {
                 Vec::new()
+            };
+            // The line queued behind this send goes out now that the send has returned.
+            if let Some(queued) = state.chat_view.queued.take() {
+                effects.extend(start_chat_send(
+                    state,
+                    queued.bot,
+                    queued.conversation,
+                    queued.text,
+                    queued.removed,
+                ));
             }
+            effects
         }
         Err(error) => {
             // Nothing was appended, so the text goes back to be edited and sent again, but only
-            // into the conversation it was written for.
+            // into the conversation it was written for. A line queued behind it is not sent out
+            // of order: it goes back too, after the failed one.
+            restore_queued_text(state);
             restore_failed_text(state, &bot, text);
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
@@ -5129,6 +5155,74 @@ pub fn on_chat_sent(
             Vec::new()
         }
     }
+}
+
+/// The draft as a send carries it, with the count of hidden characters it removed.
+///
+/// The hidden characters leave the draft first, so the line that goes out and the line the
+/// history keeps are the one the reader can see, and a chip carries the whole paste it stands for,
+/// cleaned the same way. A removal draws its notice.
+fn draft_for_send(state: &mut State) -> (String, usize) {
+    let (cleaned, mut removed) = crate::text::strip_hidden(&state.chat_view.draft);
+    state.chat_view.draft = cleaned;
+    state.chat_view.caret = state.chat_view.draft.chars().count();
+    let (full, hidden) = crate::text::strip_hidden(&expand_pastes(
+        &state.chat_view.draft,
+        &state.chat_view.pastes,
+    ));
+    removed += hidden;
+    if removed > 0 {
+        state.last_error = Some(StatusLine {
+            source: Source::ChatSend,
+            text: removed_notice(removed),
+        });
+    }
+    (full.trim().to_string(), removed)
+}
+
+/// Empties the draft a line was sent or queued from and keeps the line as the newest history
+/// line, once, so a retry does not fill the history.
+fn take_sent_draft(state: &mut State, text: &str) {
+    if state.chat_view.history.last().map(String::as_str) != Some(text) {
+        state.chat_view.history.push(text.to_string());
+    }
+    state.chat_view.history_index = None;
+    state.chat_view.saved_draft.clear();
+    state.chat_view.draft.clear();
+    state.chat_view.caret = 0;
+}
+
+/// Marks a send as out and gives the effect that runs it.
+fn start_chat_send(
+    state: &mut State,
+    bot: BotId,
+    conversation: Option<String>,
+    text: String,
+    removed: usize,
+) -> Vec<Effect> {
+    state.chat_view.sending = Some(ChatSending {
+        bot: bot.clone(),
+        text: text.clone(),
+        removed,
+        started_at: state.now,
+    });
+    match conversation {
+        Some(conversation) => vec![Effect::ChatSendTo {
+            bot,
+            conversation,
+            text,
+        }],
+        None => vec![Effect::ChatSend { bot, text }],
+    }
+}
+
+/// The queued line the Chat pane draws above its composer: the one written for the conversation
+/// on screen.
+pub fn chat_queued_line(state: &State) -> Option<&ChatQueued> {
+    state.chat_view.queued.as_ref().filter(|queued| {
+        state.chat_view.bot.as_ref() == Some(&queued.bot)
+            && state.chat_view.conversation == queued.conversation
+    })
 }
 
 /// Puts a failed send's text back in front of the draft, so `Enter` sends it again, but only into
@@ -5143,6 +5237,14 @@ fn restore_failed_text(state: &mut State, bot: &BotId, text: String) {
         state.chat_view.caret = state.chat_view.draft.chars().count();
     }
     state.chat_view.history_index = None;
+}
+
+/// Puts the queued line back in front of the draft instead of sending it, as a failed send's text
+/// is put back, so a failed first send never lets the line behind it go out of order.
+fn restore_queued_text(state: &mut State) {
+    if let Some(queued) = state.chat_view.queued.take() {
+        restore_failed_text(state, &queued.bot, queued.text);
+    }
 }
 
 /// Reads the chosen bot's conversation list, once at a time.
@@ -5442,6 +5544,7 @@ fn chat_head_rows(state: &State) -> usize {
         + usize::from(chat_notice(state).is_some())
         + usize::from(chat_held_step(state).is_some())
         + usize::from(chat_search_line(state).is_some())
+        + usize::from(chat_queued_line(state).is_some())
 }
 
 /// The next step a held composer's refusal gives, while the composer is held.

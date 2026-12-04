@@ -934,13 +934,21 @@ fn surrounding_state(case: &str, cols: u16, rows: u16) -> bots_tui::state::State
         ),
         _ => chat_support::land_chat(&mut state, "chat-transcript.json"),
     }
-    if case == "notice" {
+    if case == "notice" || case == "queued" {
         state.last_error = Some(bots_tui::state::StatusLine {
             source: bots_tui::state::Source::ChatSend,
             text: "bots-ui: chat refused".to_string(),
         });
     }
-    if case == "working" {
+    if case == "queued" {
+        state.chat_view.queued = Some(bots_tui::state::ChatQueued {
+            bot: chat_support::hello(),
+            conversation: None,
+            text: "and the tests?".to_string(),
+            removed: 0,
+        });
+    }
+    if case == "working" || case == "queued" {
         state.chat_view.sending = Some(ChatSending {
             bot: chat_support::hello(),
             text: "is it done?".to_string(),
@@ -952,7 +960,8 @@ fn surrounding_state(case: &str, cols: u16, rows: u16) -> bots_tui::state::State
 }
 
 /// The composer stands with every neighbour it has today: the caption, the welcome block, the
-/// folded ask and the notice row above it, the transcript and the working line above them, the
+/// folded ask, the notice row and the queued line above it, the transcript and the working line
+/// above them, the
 /// status row and the footer below it,
 /// and the fields panel, the command menu, help and the theme list docked under it. At four sizes
 /// each neighbour keeps its order, none shares the composer's row, the prompt row is drawn and,
@@ -963,7 +972,9 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
     use bots_tui::state::{update, Msg};
     for (cols, rows) in SURROUNDING_SIZES {
         let status_row = usize::from(rows) - 3;
-        for case in ["loading", "failed", "empty", "rows", "working", "notice"] {
+        for case in [
+            "loading", "failed", "empty", "rows", "working", "notice", "queued",
+        ] {
             let mut state = surrounding_state(case, cols, rows);
             if case != "working" {
                 update(&mut state, Msg::Key(Key::Enter));
@@ -998,6 +1009,29 @@ fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
             }
             // A chat failure stands on the notice row right above the composer's top rule, or on
             // the status row where the composer has no rules.
+            // The queued line stands directly above the composer: on the row above its top rule,
+            // or on the row above its bare prompt, and under the notice row.
+            if case == "queued" {
+                let framed = drawn.prompt >= 3
+                    && drawn.rows[drawn.prompt - 1].contains(&"\u{2500}".repeat(20));
+                let want = if framed {
+                    drawn.prompt - 2
+                } else {
+                    drawn.prompt - 1
+                };
+                assert!(
+                    drawn.rows[want].contains("and the tests?"),
+                    "queued at {cols}x{rows}:\n{}",
+                    drawn.rows.join("\n")
+                );
+                if framed {
+                    assert!(
+                        drawn.rows[want - 1].contains("chat refused"),
+                        "notice above the queued line at {cols}x{rows}:\n{}",
+                        drawn.rows.join("\n")
+                    );
+                }
+            }
             if case == "notice" {
                 let at = drawn
                     .rows

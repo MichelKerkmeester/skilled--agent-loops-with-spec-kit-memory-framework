@@ -420,7 +420,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 ```
 
@@ -465,7 +465,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ❯
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                            ● 2 need you · Alt+2 → inbox
- Ctrl+J new line · Esc leave · ? every key
+ Enter queue · Ctrl+J new line · Esc leave · ? every key
  Ctrl+D exit
 ```
 
