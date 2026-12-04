@@ -1268,3 +1268,91 @@ fn tx_27_backspace_after_a_chip_removes_it_whole() {
     assert_eq!(state.chat_view.draft, ten);
     assert!(state.chat_view.pastes.is_empty());
 }
+
+/// The text a key's effects send to the bot, or a panic naming the effects when none is a send.
+fn sent_text(effects: &[Effect]) -> String {
+    effects
+        .iter()
+        .find_map(|effect| match effect {
+            Effect::ChatSend { text, .. } => Some(text.clone()),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no send: {effects:?}"))
+}
+
+/// A chip set aside with Ctrl+S survives the send of another draft, so it still sends in full
+/// when it comes back.
+#[test]
+fn tx_27_a_stashed_chip_sends_in_full_after_another_send() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    update(&mut state, Msg::Key(Key::Char('h')));
+    update(&mut state, Msg::Key(Key::Char('i')));
+    assert_eq!(sent_text(&update(&mut state, Msg::Key(Key::Enter))), "hi");
+    state.chat_view.sending = None;
+
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        thirty_lines()
+    );
+}
+
+/// Ctrl+W just after a chip takes the whole chip, and Ctrl+Y puts back a chip that still sends in
+/// full.
+#[test]
+fn tx_27_ctrl_w_takes_a_chip_whole_and_ctrl_y_brings_it_back() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Ctrl('w')));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        thirty_lines()
+    );
+}
+
+/// The caret never rests inside a chip: Left from a chip's end lands on its start, so a typed
+/// character goes before the chip and the chip still sends in full.
+#[test]
+fn tx_27_the_caret_steps_over_a_chip_and_typing_keeps_it_whole() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Left));
+    assert_eq!(state.chat_view.caret, 0);
+    update(&mut state, Msg::Key(Key::Right));
+    assert_eq!(state.chat_view.caret, 17);
+    update(&mut state, Msg::Key(Key::Left));
+    update(&mut state, Msg::Key(Key::Char('x')));
+    assert_eq!(state.chat_view.draft, "x[pasted 30 lines]");
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        format!("x{}", thirty_lines())
+    );
+}
+
+/// Ctrl+U keeps the whole paste as the history line, so the recalled line sends in full after
+/// another send.
+#[test]
+fn tx_27_ctrl_u_keeps_the_full_paste_in_the_history() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Ctrl('u')));
+    update(&mut state, Msg::Key(Key::Char('h')));
+    update(&mut state, Msg::Key(Key::Char('i')));
+    assert_eq!(sent_text(&update(&mut state, Msg::Key(Key::Enter))), "hi");
+    state.chat_view.sending = None;
+
+    update(&mut state, Msg::Key(Key::Up));
+    update(&mut state, Msg::Key(Key::Up));
+    assert_eq!(
+        sent_text(&update(&mut state, Msg::Key(Key::Enter))),
+        thirty_lines()
+    );
+}

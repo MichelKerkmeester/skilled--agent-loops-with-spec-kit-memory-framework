@@ -2625,7 +2625,20 @@ fn choose_chat_bot(state: &mut State, bot: BotId) -> Vec<Effect> {
 }
 
 /// The chat pane's own actions: the transcript window, the draft and its history, the send and the bot picker.
+///
+/// A chip is one unit while a draft is typed, so a typed action never leaves part of one behind.
 pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
+    if state.chat_view.mode != ChatMode::Typing {
+        return chat_action(state, action);
+    }
+    let before = state.chat_view.draft.clone();
+    let effects = chat_action(state, action);
+    keep_chips_whole(&mut state.chat_view, &before, action);
+    effects
+}
+
+/// The chat pane's actions before the chip rule is applied.
+fn chat_action(state: &mut State, action: Action) -> Vec<Effect> {
     match state.chat_view.mode {
         ChatMode::Main => match action {
             Action::MoveUp => {
@@ -2696,7 +2709,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                     .iter()
                     .position(|(chip, _)| view.draft[..end].ends_with(chip.as_str()));
                 if let Some(index) = chip {
-                    let (chip, _) = view.pastes.remove(index);
+                    let chip = view.pastes[index].0.clone();
                     view.draft.replace_range(end - chip.len()..end, "");
                     view.caret -= chip.chars().count();
                     view.history_index = None;
@@ -2831,11 +2844,11 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::ChatClear => {
-                // A non-blank draft is kept as the newest line, so Up brings it back.
-                if !state.chat_view.draft.trim().is_empty()
-                    && state.chat_view.history.last() != Some(&state.chat_view.draft)
-                {
-                    let draft = state.chat_view.draft.clone();
+                // A non-blank draft is kept as the newest line, so Up brings it back. Its chips are
+                // kept as the pastes they stand for, as a send keeps them, so the recalled line
+                // still holds the paste once its chip has left the store.
+                let draft = expand_pastes(&state.chat_view.draft, &state.chat_view.pastes);
+                if !draft.trim().is_empty() && state.chat_view.history.last() != Some(&draft) {
                     state.chat_view.history.push(draft);
                 }
                 state.chat_view.draft.clear();
@@ -2876,7 +2889,6 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 state.chat_view.draft.clear();
-                state.chat_view.pastes.clear();
                 state.chat_view.caret = state.chat_view.draft.chars().count();
                 state.chat_view.sending = Some(ChatSending {
                     bot: bot.clone(),
@@ -3861,12 +3873,81 @@ const PASTE_CHIP_LINES: usize = 10;
 /// The draft with every chip it still holds replaced by the paste it stands for.
 fn expand_pastes(draft: &str, pastes: &[(String, String)]) -> String {
     let mut full = draft.to_string();
+    // A put back can hold one chip twice, and each copy sends the paste.
     for (chip, text) in pastes {
-        if let Some(at) = full.find(chip.as_str()) {
-            full.replace_range(at..at + chip.len(), text);
-        }
+        full = full.replace(chip.as_str(), text);
     }
     full
+}
+
+/// The character spans of every chip the draft holds, in the order they stand.
+fn chip_spans(draft: &str, pastes: &[(String, String)]) -> Vec<(usize, usize)> {
+    let mut spans: Vec<(usize, usize)> = pastes
+        .iter()
+        .flat_map(|(chip, _)| {
+            draft.match_indices(chip.as_str()).map(|(at, _)| {
+                let start = draft[..at].chars().count();
+                (start, start + chip.chars().count())
+            })
+        })
+        .collect();
+    spans.sort_unstable();
+    spans
+}
+
+/// Keeps every chip of the draft whole after one typed action, and keeps the paste store to the
+/// chips the pane still holds.
+///
+/// A delete whose range cuts into a chip takes the whole chip, and the word and line deletes keep
+/// it for the put back. A caret left inside a chip moves to the edge the key was heading for, so
+/// typed text never lands in one. A paste leaves the store only once no draft, stash, saved draft
+/// or put back text holds its chip, so a chip that comes back still sends in full.
+fn keep_chips_whole(view: &mut ChatView, before: &str, action: Action) {
+    let old: Vec<char> = before.chars().collect();
+    let new_len = view.draft.chars().count();
+    let delete = matches!(
+        action,
+        Action::DeleteChar
+            | Action::DeleteWordBefore
+            | Action::DeleteWordAfter
+            | Action::DeleteToEnd
+    );
+    if delete && new_len < old.len() {
+        let from = view.caret.min(new_len);
+        let to = from + old.len() - new_len;
+        let cut: String = old[..from].iter().chain(&old[to..]).collect();
+        if cut == view.draft {
+            let (mut start, mut end) = (from, to);
+            for (chip_start, chip_end) in chip_spans(before, &view.pastes) {
+                if chip_start < end && chip_end > start {
+                    start = start.min(chip_start);
+                    end = end.max(chip_end);
+                }
+            }
+            if (start, end) != (from, to) {
+                view.draft = old[..start].iter().chain(&old[end..]).collect();
+                view.caret = start;
+                if matches!(action, Action::DeleteWordBefore | Action::DeleteToEnd) {
+                    view.killed = old[start..end].iter().collect();
+                }
+            }
+        }
+    }
+    let caret = view.caret;
+    if let Some((start, end)) = chip_spans(&view.draft, &view.pastes)
+        .into_iter()
+        .find(|(start, end)| *start < caret && caret < *end)
+    {
+        view.caret = match action {
+            Action::CaretLeft | Action::WordLeft => start,
+            Action::CaretRight | Action::WordRight => end,
+            _ if caret - start <= end - caret => start,
+            _ => end,
+        };
+    }
+    let held = [&view.draft, &view.stash, &view.saved_draft, &view.killed];
+    view.pastes
+        .retain(|(chip, _)| held.iter().any(|text| text.contains(chip.as_str())));
 }
 
 fn chat_on_paste(state: &mut State, text: &str) {
