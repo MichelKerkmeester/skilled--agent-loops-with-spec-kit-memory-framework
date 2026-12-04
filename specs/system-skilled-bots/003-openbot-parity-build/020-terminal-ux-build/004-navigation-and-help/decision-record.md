@@ -1420,3 +1420,90 @@ Row 6 was held as a patch (ADR-015) because thirteen pseudo-terminal flows expec
 **How to roll back**: revert the two row 6 commits; the screen then opens on Activity again.
 <!-- /ANCHOR:adr-016-impl -->
 <!-- /ANCHOR:adr-016 -->
+
+<!-- ANCHOR:adr-017 -->
+## ADR-017: The welcome block is centred text with one form per empty state and Q128's keys
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q123, Q125 and Q128, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-017-context -->
+### Context
+
+Row 7 asks for a centred block while the transcript is empty, with key lines `1 2 3  Activity Inbox Routines` and `/  command menu`; plan row 4 makes it plain text with a form for no bot, loading and refused, always above the composer, and the empty composer's placeholder `Message <bot>`. Q128 later made every typed key text while the composer is focused, so a bare digit and a bare `/` no longer act from the screen's start state.
+
+### Constraints
+
+- Key lines name keys that work from the focused composer the screen starts in.
+- No fill and no border (P5, Q116, Q125).
+<!-- /ANCHOR:adr-017-context -->
+
+---
+
+<!-- ANCHOR:adr-017-decision -->
+### Decision
+
+**We chose**: the tab line reads `Alt+1 2 3  Activity Inbox Routines` and each tab word is its own click target; the menu line reads `Esc /  command menu` and its click opens the menu; `?  every key` opens help (a `?` on an empty draft does too); the send line and the click line focus the composer on a click, and a focused composer stays as it is. The refused form drops the send line, and the no-bot forms have no composer to sit above, because there is no bot to send to: they say `No bots in this repository yet.` with `/bots:create`, or `No bot chosen.` with `b`. The block folds to `? help` below three rows or where its key column does not fit. The typing placeholder is `Message <bot>`; at rest it stays `Enter to type`, the key that focuses it. Colours and the separator come from the sheet.
+<!-- /ANCHOR:adr-017-decision -->
+
+---
+
+<!-- ANCHOR:adr-017-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Keys as they work from the focused composer (chosen)** | every line is true where the screen starts | the lines differ from the mockup's `1 2 3` and `/` | 8/10 |
+| The mockup's `1 2 3` and `/` as drawn | matches the picture | both are text under Q128, so the lines would lie | 2/10 |
+| Add `/` on an empty draft as the menu key | a shorter line | a message may start with `/`, which the CLI's chat reads as a command | 4/10 |
+
+**Why this one**: a key line that does not work where it is read is worse than a longer label.
+<!-- /ANCHOR:adr-017-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-017-consequences -->
+### Consequences
+
+**What improves**: a first-time operator sees the bot, its last run and how to move, and can click every line.
+
+**What it costs**: two labels are longer than the approved mockup.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A terminal without Option as Meta cannot send Alt digits | M | the tab words take a click and `[` `]` `Tab` still switch from the main screen |
+<!-- /ANCHOR:adr-017-consequences -->
+
+---
+
+<!-- ANCHOR:adr-017-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | Q123 row 7 and plan row 4 name the block |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_the_welcome_block_draws_each_form` and `tx_26_a_click_on_a_welcome_key_line_runs_its_key` at 80, 100, 120 and 140 columns and 92x12, and the gallery's five welcome states |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-017-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-017-impl -->
+### Implementation
+
+**What changes**: `src/components/welcome.rs`, `src/screens/chat.rs`, `src/components/composer.rs`, `src/state.rs`, tests, frames and the guide.
+
+**How to roll back**: revert the row 7 commit; the pane then draws its one-line empty notes again.
+<!-- /ANCHOR:adr-017-impl -->
+<!-- /ANCHOR:adr-017 -->

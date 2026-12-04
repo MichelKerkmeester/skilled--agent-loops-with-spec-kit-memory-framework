@@ -1478,7 +1478,7 @@ fn ui_19_ctrl_j_reaches_the_screen_as_its_own_key() {
     press(&mut session.keys, b"\r");
     wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
     press(&mut session.keys, b"\r");
-    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
 
     // The three bytes are the one key, a line feed and the next character. A line feed read as
     // Enter would send "a" and clear the draft, so the two rows would never be drawn.
@@ -2008,7 +2008,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         |rows| !panel_open(rows),
     );
 
-    // Enter on Chat opens the composer, which the pane words with Enter sends once a line is being
+    // Enter on Chat opens the composer, which the pane words with `Message hello` once a line is being
     // written. The typed line, its last character removed and the draft the clear key empties all
     // land on the composer row, where the phone shows them.
     press(&mut session.keys, b"\x1b4");
@@ -2021,7 +2021,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the composer taking a line",
         PHONE_LIMIT,
-        |rows| holds(rows, "Enter sends"),
+        |rows| holds(rows, "Message hello"),
     );
     press(&mut session.keys, b"hi");
     wait_screen_from(
@@ -2051,7 +2051,7 @@ fn vr_16_phone_rail_bytes_reach_every_action() {
         PHONE_ROWS,
         "the draft cleared",
         PHONE_LIMIT,
-        |rows| holds(rows, "Enter sends") && !holds(rows, "❯ h"),
+        |rows| holds(rows, "Message hello") && !holds(rows, "❯ h"),
     );
     // A bracketed paste arrives as one event, so its five letters land in the draft together.
     press(&mut session.keys, b"\x1b[200~hello\x1b[201~");
@@ -2193,7 +2193,7 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
     press(&mut session.keys, b"\r");
     wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
     press(&mut session.keys, b"\r");
-    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
 
     // A terminal that grants the flags sends Shift+Enter as CSI 13;2u. Read as a plain Enter it
     // would send "a" and clear the draft, so the two rows would never be drawn.
@@ -2286,7 +2286,7 @@ fn tx_10_a_pasted_run_with_a_return_lands_in_the_draft_and_sends_nothing() {
     press(&mut session.keys, b"\r");
     wait_screen(&session.output, "Enter to type", Duration::from_secs(10));
     press(&mut session.keys, b"\r");
-    wait_screen(&session.output, "Enter sends", Duration::from_secs(10));
+    wait_screen(&session.output, "Message hello", Duration::from_secs(10));
 
     // Read key by key, the return would send "ab" and leave "cd" alone in the draft.
     press(&mut session.keys, b"ab\rcd");

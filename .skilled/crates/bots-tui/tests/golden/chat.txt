@@ -4,16 +4,16 @@
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
+                              hello · 4 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -39,6 +39,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:27-51 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -51,7 +58,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
@@ -63,12 +69,13 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+                                                  hello · 4 bots ready
+                                               Loading the conversation.
 
-
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -102,6 +109,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 15:50-54 fg=Reset bg=Reset mod=BOLD
+style 15:55-69 fg=Reset bg=Reset mod=DIM
+style 16:47-71 fg=Reset bg=Reset mod=DIM
+style 18:56-68 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -112,7 +126,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 === Chat, loading 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-   Loading…  bots chat…
+         ? help
 
  ❯ Enter to type
    ● 2 need you · Alt+2
@@ -136,16 +150,16 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
+                              hello · 4 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -171,6 +185,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:27-51 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -183,16 +204,16 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello
 
-   Loading...  bots chat hello --transcript --json
 
 
 
+                              hello - 4 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -218,6 +239,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:27-51 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -230,7 +258,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
@@ -242,12 +269,13 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+                                                  hello · 4 bots ready
+                                               Loading the conversation.
 
-
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -281,6 +309,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 15:50-54 fg=Reset bg=Reset mod=BOLD
+style 15:55-69 fg=Reset bg=Reset mod=DIM
+style 16:47-71 fg=Reset bg=Reset mod=DIM
+style 18:56-68 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -293,7 +328,6 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-----------------------------------------------------------------
  hello
 
-   Loading...  bots chat hello --transcript --json
 
 
 
@@ -305,12 +339,13 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
+                                                  hello - 4 bots ready
+                                               Loading the conversation.
 
-
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -344,6 +379,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 15:50-54 fg=Reset bg=Reset mod=BOLD
+style 15:55-69 fg=Reset bg=Reset mod=DIM
+style 16:47-71 fg=Reset bg=Reset mod=DIM
+style 18:56-68 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -356,16 +398,16 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
+                              hello · 4 bots ready
+                            ✓ Last run ended 2m ago
 
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -391,6 +433,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:28-50 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -403,8 +452,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
@@ -416,11 +463,13 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+                                                  hello · 4 bots ready
+                                                ✓ Last run ended 2m ago
 
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -454,6 +503,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 15:50-54 fg=Reset bg=Reset mod=BOLD
+style 15:55-69 fg=Reset bg=Reset mod=DIM
+style 16:48-70 fg=Reset bg=Reset mod=DIM
+style 18:56-68 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -464,8 +520,8 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 === Chat, empty 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-   No messages yet.
-   Press Enter, type a…
+         ? help
+
  ❯ Enter to type
    ● 2 need you · Alt+2
  Alt+1..4 tabs
@@ -488,16 +544,16 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
+                              hello · 4 bots ready
+                            ✓ Last run ended 2m ago
 
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -523,6 +579,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:28-50 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -535,16 +598,16 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
+                              hello - 4 bots ready
+                            + Last run ended 2m ago
 
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -570,6 +633,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 7:30-34 fg=Reset bg=Reset mod=BOLD
+style 7:35-49 fg=Reset bg=Reset mod=DIM
+style 8:28-50 fg=Reset bg=Reset mod=DIM
+style 10:36-48 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -582,8 +652,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
@@ -595,11 +663,13 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+                                                  hello · 4 bots ready
+                                                ✓ Last run ended 2m ago
 
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -633,6 +703,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 15:50-54 fg=Reset bg=Reset mod=BOLD
+style 15:55-69 fg=Reset bg=Reset mod=DIM
+style 16:48-70 fg=Reset bg=Reset mod=DIM
+style 18:56-68 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -645,8 +722,6 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-----------------------------------------------------------------
  hello - 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
@@ -658,11 +733,13 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
+                                                  hello - 4 bots ready
+                                                + Last run ended 2m ago
 
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -696,6 +773,13 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
+style 15:50-54 fg=Reset bg=Reset mod=BOLD
+style 15:55-69 fg=Reset bg=Reset mod=DIM
+style 16:48-70 fg=Reset bg=Reset mod=DIM
+style 18:56-68 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -4158,16 +4242,16 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
 
+     bots: chat --transcript --json exited 1: conversation file unreadable
+                     No messages yet. The last read failed.
 
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -4193,6 +4277,11 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 8:5-73 fg=Reset bg=Reset mod=DIM
+style 9:21-58 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -4205,9 +4294,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
@@ -4220,9 +4306,12 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+                         bots: chat --transcript --json exited 1: conversation file unreadable
+                                         No messages yet. The last read failed.
 
-
-
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -4256,6 +4345,11 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 16:25-93 fg=Reset bg=Reset mod=DIM
+style 17:41-78 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -4266,7 +4360,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 === Chat, load error with no rows 24x8 color
  1  2  3  4 Chat
 ─────────━━━━━━━━───────
-   bots: chat --transc…
+         ? help
 
  ❯ Enter to type
  ✗ bots: chat --transcr
@@ -4290,16 +4384,16 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
 
+     bots: chat --transcript --json exited 1: conversation file unreadable
+                     No messages yet. The last read failed.
 
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -4325,6 +4419,11 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 8:5-73 fg=Reset bg=Reset mod=DIM
+style 9:21-58 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -4336,16 +4435,16 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
 
+     bots: chat --transcript --json exited 1: conversation file unreadable
+                     No messages yet. The last read failed.
 
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -4371,6 +4470,11 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 8:5-73 fg=Reset bg=Reset mod=DIM
+style 9:21-58 fg=Reset bg=Reset mod=DIM
+style 11:36-58 fg=Reset bg=Reset mod=DIM
+style 12:36-44 fg=Reset bg=Reset mod=DIM
+style 13:36-47 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
@@ -4383,9 +4487,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
@@ -4398,9 +4499,12 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+                         bots: chat --transcript --json exited 1: conversation file unreadable
+                                         No messages yet. The last read failed.
 
-
-
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -4434,6 +4538,11 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 16:25-93 fg=Reset bg=Reset mod=DIM
+style 17:41-78 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -4445,9 +4554,6 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-----------------------------------------------------------------
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
@@ -4460,9 +4566,12 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
+                         bots: chat --transcript --json exited 1: conversation file unreadable
+                                         No messages yet. The last read failed.
 
-
-
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -4496,6 +4605,11 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
+style 16:25-93 fg=Reset bg=Reset mod=DIM
+style 17:41-78 fg=Reset bg=Reset mod=DIM
+style 19:56-78 fg=Reset bg=Reset mod=DIM
+style 20:56-64 fg=Reset bg=Reset mod=DIM
+style 21:56-67 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
@@ -4840,17 +4954,17 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 === chat: three bots and no bot chosen 80x24 color
  bots   1 Activity   2 Inbox   3 Routines   4 Chat                       3 bots
 ───────────────────────────────────────────━━━━━━━━─────────────────────────────
-   No bot chosen. Press b to choose one.
 
 
 
 
 
+                                 No bot chosen.
+                             Press b to choose one.
 
-
-
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -4875,6 +4989,11 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-42 fg=Reset bg=Reset mod=DIM
 style 1:43-50 fg=Reset bg=Reset mod=BOLD
 style 1:51-79 fg=Reset bg=Reset mod=DIM
+style 7:33-46 fg=Reset bg=Reset mod=BOLD
+style 8:29-50 fg=Reset bg=Reset mod=DIM
+style 10:36-58 fg=Reset bg=Reset mod=DIM
+style 11:36-44 fg=Reset bg=Reset mod=DIM
+style 12:36-47 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4898,7 +5017,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
    digest · 9m ago
 
  ───────────────────────────────────────────────────────────────────── hello ──
- ❯   Enter sends
+ ❯   Message hello
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  Enter send · Ctrl+J new line · Esc leave · ? every key
@@ -4924,7 +5043,7 @@ style 13:1-23 fg=Reset bg=Reset mod=DIM
 style 16:1-17 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-1 fg=Reset bg=Reset mod=BOLD
-style 19:2-15 fg=Reset bg=Reset mod=DIM
+style 19:2-17 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
@@ -5832,7 +5951,7 @@ style 23:1-79 fg=Black bg=Reset mod=DIM
    digest · 9m ago
 
  ───────────────────────────────────────────────────────────────────── hello ──
- ❯   Enter sends
+ ❯   Message hello
  ──────────────────────────────────────────────────────────────────────────────
                                                    ● 2 need you · Alt+2 → inbox
  Enter send · Ctrl+J new line · Esc leave · ? every key
@@ -5858,7 +5977,7 @@ style 13:1-23 fg=Reset bg=Reset mod=DIM
 style 16:1-17 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-1 fg=Reset bg=Reset mod=BOLD
-style 19:2-15 fg=Reset bg=Reset mod=DIM
+style 19:2-17 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
 style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM

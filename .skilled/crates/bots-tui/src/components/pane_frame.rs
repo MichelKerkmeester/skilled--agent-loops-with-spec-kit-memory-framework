@@ -94,7 +94,7 @@ pub struct Composer {
 /// A body that names itself elsewhere carries no caption, so its list takes the caption row and
 /// the gap row under it as well. A docked detail takes the bottom of the pane, so the list keeps
 /// the rows above it and never draws a row the rule would cover.
-fn list_rect(area: Rect, kind: PaneKind, captioned: bool) -> Rect {
+pub fn list_rect(area: Rect, kind: PaneKind, captioned: bool) -> Rect {
     let g = geometry(area, kind);
     let caption = if captioned { 2 } else { 0 };
     let mut list = Rect::new(

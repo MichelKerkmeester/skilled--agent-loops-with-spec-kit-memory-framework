@@ -88,6 +88,7 @@ src/components/
 ├── theme_list.rs       # the theme list: its rule, its title and one row per theme, the cursor marked
 ├── too_small.rs        # the one line drawn below the size floor
 ├── turn.rs             # one transcript turn: its mark, its text and the muted facts under it
+├── welcome.rs          # the Chat block centred while a conversation holds no turn: its forms and key lines
 ├── working_line.rs     # the line a chat turn draws while the bot behind it works
 └── README.md
 ```

@@ -24,18 +24,24 @@ use crate::text::{clip, printable};
 // 2. CORE LOGIC
 // ───────────────────────────────────────────────────────────────────
 
-/// The words a composer line shows in place of a draft: `Enter to type` at rest and `Enter sends`
-/// while typing, absent while a send is out because Enter is unbound until it lands. A held
-/// composer shows the refusal that holds it.
+/// The words a composer line shows in place of a draft: `Enter to type` at rest and `Message` with
+/// the bot's name while typing, absent while a send is out because Enter is unbound until it
+/// lands. A held composer shows the refusal that holds it.
 fn chat_hint(state: &State) -> Option<String> {
     if state.chat_view.mode != ChatMode::Typing {
         return Some(chat_held(state).unwrap_or_else(|| "Enter to type".to_string()));
     }
+    let bot = state
+        .chat_view
+        .bot
+        .as_ref()
+        .map(|bot| printable(&bot.0))
+        .unwrap_or_default();
     state
         .chat_view
         .sending
         .is_none()
-        .then(|| "Enter sends".to_string())
+        .then(|| format!("Message {bot}").trim_end().to_string())
 }
 
 /// The one row an empty composer draws: the prompt, then the words for whoever holds the keys.
@@ -373,7 +379,7 @@ mod tests {
         let block = chat_composer_block(&state, &look(), &hello(), COLS.into(), true);
         assert_eq!(
             text(&drawn(block.lines[0].clone(), COLS)),
-            "❯   Enter sends"
+            "❯   Message hello"
         );
         assert_eq!((block.caret_row, block.caret), (0, 2));
         let buffer = drawn(block.lines[0].clone(), COLS);

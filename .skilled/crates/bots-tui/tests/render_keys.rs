@@ -3902,7 +3902,7 @@ fn tx_26_only_this_checkouts_bots_draw_and_chat() {
     assert_eq!(state.chat_view.bot, None);
     assert!(bots_tui::state::chat_bots(&state).is_empty());
     let chat = draw(&state, 140, 30).join("\n");
-    assert!(chat.contains("No bots installed."), "{chat}");
+    assert!(chat.contains("No bots in this repository yet."), "{chat}");
     assert!(
         !chat.contains("hello"),
         "another repository's bot drew:\n{chat}"
@@ -4222,6 +4222,175 @@ fn tx_26_the_screen_starts_on_chat_with_the_composer_focused() {
             state.chat_view.mode,
             ChatMode::Typing,
             "the composer lost its focus"
+        );
+    }
+}
+
+/// A Chat state on `hello`, its transcript read landed with no turn, the composer focused.
+fn welcome_state(cols: u16, rows: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(cols, rows)
+    };
+    state.status.rows.rows = vec![StatusRow {
+        kind: "bot".to_string(),
+        bot_id: "hello".to_string(),
+        ..StatusRow::default()
+    }];
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat.last_ok_at = Some(state.now);
+    state.mouse = true;
+    state
+}
+
+/// While the conversation holds no turn the transcript's space centres the welcome block in plain
+/// text with no fill, one form per empty state: ready, loading, refused and no bot. The focused
+/// composer's placeholder names the bot. A short body folds the block, and a turn removes it.
+#[test]
+fn tx_26_the_welcome_block_draws_each_form() {
+    for (cols, rows) in [(80u16, 24u16), (100, 24), (120, 24), (140, 24), (92, 12)] {
+        let tall = rows >= 24;
+        let ready = welcome_state(cols, rows);
+        let frame = draw(&ready, cols, rows);
+        let text = frame.join("\n");
+        assert!(text.contains("Message hello"), "{cols}x{rows}:\n{text}");
+        if tall {
+            for words in [
+                "hello · 1 bot ready",
+                "No run yet",
+                "send to hello",
+                "every key",
+            ] {
+                assert!(text.contains(words), "{cols}x{rows} {words}:\n{text}");
+            }
+            // The block is centred: its heading stands clear of the pane's left edge.
+            let (column, row) = cell_of(&frame, 2, "hello · 1 bot ready");
+            assert!(column > 10, "{cols}: the heading is not centred");
+            let buffer = drawn_buffer(&ready, cols, rows);
+            let blank = buffer[(column - 2, row)].bg;
+            assert_eq!(
+                buffer[(column, row)].bg,
+                blank,
+                "{cols}: the block has a fill"
+            );
+        } else {
+            assert!(
+                text.contains("? help") || text.contains("hello · 1 bot ready"),
+                "{cols}x{rows}:\n{text}"
+            );
+        }
+
+        let mut loading = welcome_state(cols, rows);
+        loading.chat.last_ok_at = None;
+        let text = draw(&loading, cols, rows).join("\n");
+        assert!(
+            text.contains("Message hello"),
+            "{cols}x{rows} loading:\n{text}"
+        );
+        if tall {
+            assert!(
+                text.contains("Loading the conversation."),
+                "{cols}:\n{text}"
+            );
+        }
+
+        let mut refused = welcome_state(cols, rows);
+        refused.chat.last_ok_at = None;
+        refused.chat.error = Some("bots-ui: index locked".to_string());
+        let text = draw(&refused, cols, rows).join("\n");
+        if tall {
+            assert!(text.contains("The last read failed."), "{cols}:\n{text}");
+            assert!(
+                !text.contains("send to hello"),
+                "{cols}: a refused read offers a send"
+            );
+        }
+
+        let mut none = welcome_state(cols, rows);
+        none.status.rows.rows.clear();
+        none.chat_view.bot = None;
+        none.chat_view.mode = ChatMode::Main;
+        let text = draw(&none, cols, rows).join("\n");
+        assert!(
+            text.contains("No bots in this repository yet.") || text.contains("? help"),
+            "{cols}x{rows} no bot:\n{text}"
+        );
+        if tall {
+            assert!(
+                text.contains("Create one with /bots:create."),
+                "{cols}:\n{text}"
+            );
+        }
+
+        let mut spoken = welcome_state(cols, rows);
+        spoken.chat.rows.messages.push(bots_tui::model::Message {
+            role: bots_tui::model::Role::Bot,
+            bot_id: "hello".to_string(),
+            text: "hi".to_string(),
+            ..bots_tui::model::Message::default()
+        });
+        let text = draw(&spoken, cols, rows).join("\n");
+        assert!(
+            !text.contains("send to hello"),
+            "{cols}x{rows}: the block covers a turn"
+        );
+    }
+}
+
+/// Each welcome key line takes a click as its key: a tab word picks that tab, `every key` opens
+/// help and `command menu` opens the menu. The blank row above the keys, the cell past a line's
+/// end and a line under open help select nothing, and without the mouse the click line is gone.
+#[test]
+fn tx_26_a_click_on_a_welcome_key_line_runs_its_key() {
+    for cols in [80u16, 100, 120, 140] {
+        let state = welcome_state(cols, 24);
+        let frame = draw(&state, cols, 24);
+        assert!(frame.iter().any(|row| row.contains("any tab, row, button")));
+
+        let mut tab = state.clone();
+        let (column, row) = cell_of(&frame, 2, "Inbox Routines");
+        click(&mut tab, column, row);
+        assert_eq!(tab.active_tab, Tab::Inbox, "{cols}: the Inbox word");
+
+        let mut help = state.clone();
+        let (column, row) = cell_of(&frame, 2, "every key");
+        click(&mut help, column + 2, row);
+        assert!(help.help.is_some(), "{cols}: every key opened no help");
+        // Help covers the block, so a click on a tab word under it picks nothing.
+        let (column, row) = cell_of(&frame, 2, "Inbox Routines");
+        click(&mut help, column, row);
+        assert_eq!(
+            help.active_tab,
+            Tab::Chat,
+            "{cols}: a click went under help"
+        );
+
+        let mut menu = state.clone();
+        let (column, row) = cell_of(&frame, 2, "command menu");
+        click(&mut menu, column, row);
+        assert!(
+            menu.palette.is_some(),
+            "{cols}: command menu opened nothing"
+        );
+
+        let mut gap = state.clone();
+        let (_, keys_row) = cell_of(&frame, 2, "type + Enter");
+        click(&mut gap, column, keys_row - 1);
+        let (column, row) = cell_of(&frame, 2, "Routines");
+        click(&mut gap, column + 9, row);
+        assert_eq!(gap.active_tab, Tab::Chat, "{cols}: a gap picked a tab");
+        assert!(
+            gap.help.is_none() && gap.palette.is_none(),
+            "{cols}: a gap acted"
+        );
+
+        let mut quiet = state.clone();
+        quiet.mouse = false;
+        let text = draw(&quiet, cols, 24).join("\n");
+        assert!(
+            !text.contains("any tab, row, button"),
+            "{cols}: the click line under --no-mouse"
         );
     }
 }

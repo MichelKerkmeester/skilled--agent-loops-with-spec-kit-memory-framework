@@ -14,20 +14,19 @@ use ratatui::text::{Line, Span};
 use crate::components::banner;
 use crate::components::clip_spans;
 use crate::components::composer::chat_composer_block;
-use crate::components::empty_state::{
-    chat_empty_lines, note_line, CHAT_ERROR_NOTE, CHAT_NO_BOT, CHAT_NO_BOTS,
-};
-use crate::components::pane_frame::{row_at, Body, Composer};
+use crate::components::empty_state::{note_line, CHAT_ERROR_NOTE};
+use crate::components::pane_frame::{list_rect, row_at, Body, Composer};
 use crate::components::pane_title::chat_title;
 use crate::components::picker_row::{chat_picker_lines, chat_picker_row_title, picker_window};
 use crate::components::scroll_marker;
 use crate::components::turn;
+use crate::components::welcome::{form_for_no_bot, welcome_rows, Form, Target};
 use crate::components::working_line;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
-    chat_ask_item, chat_bots, chat_captioned, chat_composer_framed, chat_transcript_rows,
-    chat_window, chat_window_rows, picker_rows, refusal_of, refusal_words, BotId, ChatLine,
-    ChatMode, PaneState, PickerRow, State,
+    chat_ask_item, chat_captioned, chat_composer_framed, chat_transcript_rows, chat_window,
+    chat_window_rows, picker_rows, refusal_of, refusal_words, BotId, ChatLine, ChatMode, PaneState,
+    PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -197,6 +196,83 @@ pub fn marker_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) 
     row_at(area, &body, &keys, column, row)
 }
 
+/// The welcome block's form while the chosen bot's conversation holds no turn: loading, refused or
+/// ready. Absent once a turn is there or a send is out, so the block never covers a turn.
+fn welcome_form(state: &State) -> Option<Form> {
+    let bot = state.chat_view.bot.as_ref()?;
+    if state.chat_view.mode == ChatMode::Picking {
+        return None;
+    }
+    match state.chat.pane_state() {
+        PaneState::Loading => Some(Form::Loading(bot.0.clone())),
+        PaneState::Error => {
+            let first = state
+                .chat
+                .error
+                .as_deref()
+                .and_then(|line| line.lines().next())
+                .unwrap_or_default();
+            // A refusal is said once, in words, on the status row, so the block gives the next
+            // step in its place. Any other failure keeps its line here.
+            let lines = match refusal_of(first) {
+                Some((reason, detail)) => vec![refusal_words(&reason, &detail)
+                    .1
+                    .unwrap_or(CHAT_ERROR_NOTE)
+                    .to_string()],
+                None => vec![printable(first), CHAT_ERROR_NOTE.to_string()],
+            };
+            Some(Form::Refused(lines))
+        }
+        _ if state.chat.rows.messages.is_empty()
+            && state.chat_view.sending_to_chosen().is_none() =>
+        {
+            Some(Form::Ready(bot.0.clone()))
+        }
+        _ => None,
+    }
+}
+
+/// The welcome block's click target at one screen cell, absent on every other cell.
+pub fn welcome_at(state: &State, look: &Look, area: Rect, column: u16, row: u16) -> Option<Target> {
+    if state.chat_view.mode == ChatMode::Picking {
+        return None;
+    }
+    let (form, rows, head) = match state.chat_view.bot.as_ref() {
+        Some(_) => (
+            welcome_form(state)?,
+            chat_transcript_rows(state),
+            if chat_captioned(state) { 2 } else { 0 },
+        ),
+        None => {
+            let kind = if state.sidebar() {
+                PaneKind::SidebarPage
+            } else {
+                PaneKind::Chat
+            };
+            (form_for_no_bot(state), geometry(area, kind).visible, 0)
+        }
+    };
+    let (body, _) = chat_pane(state, look, area);
+    let kind = body.kind;
+    let width = geometry(area, kind).width;
+    let mut keys: Vec<Option<Vec<(usize, usize, Target)>>> = vec![None; body.lines.len()];
+    for (at, (_, targets)) in welcome_rows(state, look, &form, width, rows)
+        .into_iter()
+        .enumerate()
+    {
+        if let Some(slot) = keys.get_mut(head + at) {
+            *slot = Some(targets);
+        }
+    }
+    let targets = row_at(area, &body, &keys, column, row)?;
+    let list = list_rect(area, kind, !body.title.spans.is_empty());
+    let cell = usize::from(column.checked_sub(list.x)?);
+    targets
+        .into_iter()
+        .find(|(start, end, _)| cell >= *start && cell < *end)
+        .map(|(_, _, target)| target)
+}
+
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
 pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Composer>) {
     // The chat holds one column at every width, so beside the bots sidebar it starts at the pane's
@@ -211,7 +287,6 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
     let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
     let bot = state.chat_view.bot.as_ref();
     let mode = state.chat_view.mode;
-    let messages = &state.chat.rows.messages;
     let pane = state.chat.pane_state();
     let framed = chat_composer_framed(state);
     // The transcript's own rows, which the caption, the composer and the ask have already left.
@@ -255,44 +330,14 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             lines.push(Line::from(""));
         }
         match pane {
-            PaneState::Loading => {
-                let line = format!(
-                    "  Loading{ellipsis}  bots chat {} --transcript --json",
-                    printable(&bot.0)
-                );
-                lines.push(note_line(look, &line, g.width));
-                composer = Some(chat_composer_block(state, look, bot, g.width, framed));
-            }
-            PaneState::Error => {
-                let first = state
-                    .chat
-                    .error
-                    .as_deref()
-                    .and_then(|line| line.lines().next())
-                    .unwrap_or_default();
-                // A refusal is said once, in words, on the status row, so the body gives the next
-                // step in its place. Any other failure keeps its line here.
-                match refusal_of(first) {
-                    Some((reason, detail)) => {
-                        let step = refusal_words(&reason, &detail).1;
-                        lines.push(note_line(look, step.unwrap_or(CHAT_ERROR_NOTE), g.width));
-                    }
-                    None => {
-                        // The two spaces that indent the line come out of the list width, so it
-                        // still fits.
-                        let text = clip(&printable(first), g.width.saturating_sub(2), ellipsis);
-                        lines.push(Line::styled(
-                            format!("  {text}"),
-                            look.role(|roles| roles.note),
-                        ));
-                        lines.push(Line::from(""));
-                        lines.push(note_line(look, CHAT_ERROR_NOTE, g.width));
-                    }
+            _ if welcome_form(state).is_some() => {
+                if let Some(form) = welcome_form(state) {
+                    lines.extend(
+                        welcome_rows(state, look, &form, g.width, rows)
+                            .into_iter()
+                            .map(|(line, _)| line),
+                    );
                 }
-                composer = Some(chat_composer_block(state, look, bot, g.width, framed));
-            }
-            _ if messages.is_empty() && state.chat_view.sending_to_chosen().is_none() => {
-                lines.extend(chat_empty_lines(look, &bot.0, g.width));
                 composer = Some(chat_composer_block(state, look, bot, g.width, framed));
             }
             _ => {
@@ -315,12 +360,12 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             }
         }
     } else {
-        let line = if chat_bots(state).is_empty() {
-            CHAT_NO_BOTS
-        } else {
-            CHAT_NO_BOT
-        };
-        lines.push(note_line(look, line, g.width));
+        let form = form_for_no_bot(state);
+        lines.extend(
+            welcome_rows(state, look, &form, g.width, g.visible)
+                .into_iter()
+                .map(|(line, _)| line),
+        );
     }
 
     (
@@ -575,8 +620,9 @@ mod tests {
         assert_eq!(line.spans[2].style, look().role(|roles| roles.hint));
     }
 
-    /// A conversation with no turn yet keeps its empty page at the top and the composer at the
-    /// bottom, so the rows the first reply lands on are already the rows it will stand in.
+    /// A conversation with no turn yet centres the welcome block in the transcript's rows and keeps
+    /// the composer at the bottom, so the rows the first reply lands on are already the rows it
+    /// will stand in.
     #[test]
     fn an_empty_conversation_keeps_the_composer_at_the_bottom() {
         let (mut state, area) = state_at(140, 40);
@@ -585,7 +631,18 @@ mod tests {
         let drawn = rows(&body);
         assert_eq!(drawn[0], "hello · 0 messages");
         assert_eq!(drawn[1], "");
-        assert_eq!(drawn[2], "  No messages yet.");
+        assert_eq!(drawn[2], "", "the block is centred, not at the top");
+        let heading = drawn
+            .iter()
+            .position(|row| row.trim() == "hello · 4 bots ready")
+            .unwrap_or_else(|| panic!("the block names the bot: {drawn:#?}"));
+        assert!(heading > 2 && heading < 20, "{drawn:#?}");
+        assert!(
+            drawn.iter().any(
+                |row| row.contains("type + Enter") && row.trim_end().ends_with("send to hello")
+            ),
+            "{drawn:#?}"
+        );
         assert_eq!(drawn[30], "", "the blank row under the empty page");
         assert_eq!(drawn[31], "● hello asks: Ship the release? · Alt+2 → inbox");
         assert_eq!(body.lines.len(), 32, "the rows the composer leaves");
@@ -628,7 +685,11 @@ mod tests {
         none.chat_view.bot = None;
         let body = pane(&none, &look(), area);
         assert!(body.title.spans.is_empty(), "a pane with no bot names none");
-        assert_eq!(rows(&body)[0], "  No bot chosen. Press b to choose one.");
+        assert!(
+            rows(&body).iter().any(|row| row.trim() == "No bot chosen."),
+            "{:#?}",
+            rows(&body)
+        );
     }
 
     /// The composer block of one frame, read for the rows it draws.

@@ -98,16 +98,16 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
+                              hello · 4 bots ready
+                           Loading the conversation.
 
-
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -127,7 +127,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   Loading…  bots chat hello --transcript --json
 
 
 
@@ -139,12 +138,13 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+                                                  hello · 4 bots ready
+                                               Loading the conversation.
 
-
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -174,16 +174,16 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
+                              hello · 4 bots ready
+                            ✓ Last run ended 2m ago
 
-
-
-
-
+                     type + Enter   send to hello
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -203,8 +203,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello · 0 messages
 
-   No messages yet.
-   Press Enter, type a line and press Enter to send it to hello.
 
 
 
@@ -216,11 +214,13 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+                                                  hello · 4 bots ready
+                                                ✓ Last run ended 2m ago
 
-
-
-
-
+                                         type + Enter   send to hello
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 
@@ -934,16 +934,16 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
 
+     bots: chat --transcript --json exited 1: conversation file unreadable
+                     No messages yet. The last read failed.
 
-
-
+                     Alt+1 2 3      Activity Inbox Routines
+                     ?              every key
+                     Esc /          command menu
 
 
 
@@ -963,9 +963,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────────────────────────────────────────────
  hello
 
-   bots: chat --transcript --json exited 1: conversation file unreadable
-
-   No messages yet. The last read failed.
 
 
 
@@ -978,9 +975,12 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+                         bots: chat --transcript --json exited 1: conversation file unreadable
+                                         No messages yet. The last read failed.
 
-
-
+                                         Alt+1 2 3      Activity Inbox Routines
+                                         ?              every key
+                                         Esc /          command menu
 
 
 

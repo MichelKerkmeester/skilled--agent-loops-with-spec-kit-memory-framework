@@ -21,6 +21,7 @@ use bots_tui::components::markdown::md_spans;
 use bots_tui::components::picker_row::{chat_picker_lines, chat_picker_row_title};
 use bots_tui::components::scroll_marker::{earlier_line, newer_line};
 use bots_tui::components::turn::{meta_line, text_line};
+use bots_tui::components::welcome::{welcome_rows, Form};
 use bots_tui::components::working_line;
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::state::{
@@ -337,6 +338,7 @@ pub fn entries() -> Vec<Entry> {
     entries.extend(highlight_entries());
     entries.extend(marker_entries());
     entries.push(working_entry());
+    entries.extend(welcome_entries());
     entries.extend(composer_entries());
     entries
 }
@@ -474,6 +476,49 @@ fn marker_entries() -> Vec<Entry> {
             newer_line(3, width, look)
         }),
     ]
+}
+
+/// The welcome block's five states: ready, loading, refused, no bot and folded to one line.
+fn welcome_entries() -> Vec<Entry> {
+    let ready = || Form::Ready("hello".to_string());
+    let cases: [(&'static str, Form, u16); 5] = [
+        ("ready", ready(), 10),
+        ("loading", Form::Loading("hello".to_string()), 10),
+        (
+            "refused",
+            Form::Refused(vec!["No messages yet. The last read failed.".to_string()]),
+            10,
+        ),
+        ("no bot", Form::NoBots, 10),
+        ("folded", ready(), 2),
+    ];
+    cases
+        .into_iter()
+        .map(|(name, form, rows)| {
+            let mut state = turn_state(Vec::new());
+            state.mouse = true;
+            entry(
+                "welcome",
+                name,
+                LINE_COLS,
+                rows,
+                move |frame, area, look| {
+                    let rows = welcome_rows(
+                        &state,
+                        look,
+                        &form,
+                        usize::from(area.width),
+                        usize::from(area.height),
+                    );
+                    lines(
+                        frame,
+                        area,
+                        rows.into_iter().map(|(line, _)| line).collect(),
+                    );
+                },
+            )
+        })
+        .collect()
 }
 
 /// The one working line, naming the bot the turn went to and the time since the send.

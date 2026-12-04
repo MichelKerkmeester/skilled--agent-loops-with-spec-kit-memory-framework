@@ -1693,7 +1693,8 @@ fn click_panel(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> 
 }
 
 /// A click on the Chat tab's own rows: a picker row picks that bot or conversation as `Enter`
-/// does, and a transcript marker jumps to the end it names.
+/// does, a welcome key line runs its key's action, and a transcript marker jumps to the end it
+/// names.
 fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
     if state.active_tab != Tab::Chat {
         return None;
@@ -1708,6 +1709,19 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
         state.chat_view.picker_selected = Some(bot);
         state.chat_view.picker_conversation = conversation;
         return Some(update(state, Msg::Key(Key::Enter)));
+    }
+    if let Some(target) = crate::screens::chat::welcome_at(state, &look, area, column, row) {
+        use crate::components::welcome::Target;
+        return Some(match target {
+            // The composer takes the keys as `Enter` at rest gives them, and a focused one stays.
+            Target::Focus if state.chat_view.mode != ChatMode::Typing => {
+                update(state, Msg::Key(Key::Enter))
+            }
+            Target::Focus => Vec::new(),
+            Target::Tab(tab) => on_shell_action(state, Action::SelectTab(tab)),
+            Target::Help => on_shell_action(state, Action::OpenHelp),
+            Target::Menu => on_shell_action(state, Action::OpenPalette),
+        });
     }
     let earlier = crate::screens::chat::marker_at(state, &look, area, column, row)?;
     state.chat_view.scroll_from_bottom = if earlier { chat_max_scroll(state) } else { 0 };
