@@ -924,12 +924,23 @@ fn chat_stderr_path() -> PathBuf {
         .map(|elapsed| elapsed.as_nanos())
         .unwrap_or(0);
     let count = CHAT_SEND_COUNT.fetch_add(1, Ordering::Relaxed);
-    std::env::temp_dir().join(format!(
+    let path = std::env::temp_dir().join(format!(
         "bots-ui-chat-{}-{}-{}.err",
         std::process::id(),
         nanos,
         count
-    ))
+    ));
+    #[cfg(test)]
+    LAST_CHAT_STDERR.with(|last| *last.borrow_mut() = Some(path.clone()));
+    path
+}
+
+#[cfg(test)]
+thread_local! {
+    /// The stderr path the last chat send on this thread made, so a test checks its own file
+    /// and never another test's send still in flight.
+    static LAST_CHAT_STDERR: std::cell::RefCell<Option<PathBuf>> =
+        const { std::cell::RefCell::new(None) };
 }
 
 /// The stderr a chat send leaves once the progress line it prints before the drain is dropped.
@@ -1671,16 +1682,6 @@ mod tests {
         );
     }
 
-    /// The chat stderr files this process has in the temp directory.
-    fn chat_stderr_files(prefix: &str) -> Vec<String> {
-        std::fs::read_dir(std::env::temp_dir())
-            .expect("the temp dir reads")
-            .filter_map(|entry| entry.ok())
-            .map(|entry| entry.file_name().to_string_lossy().into_owned())
-            .filter(|name| name.starts_with(prefix))
-            .collect()
-    }
-
     #[test]
     fn chat_argv_keeps_the_draft_out() {
         let program = Program::production(Path::new("/s"), Path::new("/r"));
@@ -1889,16 +1890,13 @@ mod tests {
         let program = test_program(&dir.join("calls.log"), "chat-fail");
         let bot = BotId("hello".to_string());
         let _ = chat_send(&program, &bot, "ship it");
-        let prefix = format!("bots-ui-chat-{}-", std::process::id());
-        // A send in flight elsewhere in this process still holds its file, so the scan
-        // waits for every send to finish and then reads what was left behind.
-        let deadline = Instant::now() + Duration::from_secs(10);
-        let mut left = chat_stderr_files(&prefix);
-        while !left.is_empty() && Instant::now() < deadline {
-            std::thread::sleep(Duration::from_millis(25));
-            left = chat_stderr_files(&prefix);
-        }
-        assert!(left.is_empty(), "{left:?}");
+        // Only the file this send made is checked, so another test's send still in flight in
+        // this process cannot fail it.
+        let own = LAST_CHAT_STDERR
+            .with(|last| last.borrow().clone())
+            .expect("the send made a stderr file");
+        assert!(own.starts_with(std::env::temp_dir()), "{own:?}");
+        assert!(!own.exists(), "{own:?} was left behind");
     }
 
     /// A list payload that omits the version and carries an unknown key still parses, so a newer
