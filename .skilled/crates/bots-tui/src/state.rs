@@ -7642,7 +7642,10 @@ mod on_chat_action {
         let effects = update(&mut state, Msg::Paste("pa\nuse\rx".to_string()));
         assert!(effects.is_empty());
         assert_eq!(
-            state.palette.as_ref().map(|palette| palette.filter.as_str()),
+            state
+                .palette
+                .as_ref()
+                .map(|palette| palette.filter.as_str()),
             Some("pa")
         );
     }
