@@ -617,6 +617,123 @@ mod tests {
         assert!(*seen.lock().unwrap());
     }
 
+    /// A terminal whose first frame lands and whose later frames fail. The failing draw raises
+    /// SIGTERM first, so the signal is pending when the loop reads the failure.
+    struct FailingBackend {
+        inner: TestBackend,
+        frames: usize,
+    }
+
+    impl Backend for FailingBackend {
+        type Error = std::io::Error;
+
+        fn draw<'a, I>(&mut self, content: I) -> Result<(), Self::Error>
+        where
+            I: Iterator<Item = (u16, u16, &'a ratatui::buffer::Cell)>,
+        {
+            self.frames += 1;
+            if self.frames > 1 {
+                // SAFETY: the installed handler only stores the number into an atomic, so raising
+                // the signal records it instead of ending the test process.
+                unsafe {
+                    libc::raise(libc::SIGTERM);
+                }
+                return Err(std::io::Error::other("the terminal refused the frame"));
+            }
+            let Ok(()) = self.inner.draw(content);
+            Ok(())
+        }
+
+        fn hide_cursor(&mut self) -> Result<(), Self::Error> {
+            let Ok(()) = self.inner.hide_cursor();
+            Ok(())
+        }
+
+        fn show_cursor(&mut self) -> Result<(), Self::Error> {
+            let Ok(()) = self.inner.show_cursor();
+            Ok(())
+        }
+
+        fn get_cursor_position(&mut self) -> Result<ratatui::layout::Position, Self::Error> {
+            let Ok(position) = self.inner.get_cursor_position();
+            Ok(position)
+        }
+
+        fn set_cursor_position<P: Into<ratatui::layout::Position>>(
+            &mut self,
+            position: P,
+        ) -> Result<(), Self::Error> {
+            let Ok(()) = self.inner.set_cursor_position(position);
+            Ok(())
+        }
+
+        fn clear(&mut self) -> Result<(), Self::Error> {
+            let Ok(()) = self.inner.clear();
+            Ok(())
+        }
+
+        fn clear_region(&mut self, clear_type: ClearType) -> Result<(), Self::Error> {
+            let Ok(()) = self.inner.clear_region(clear_type);
+            Ok(())
+        }
+
+        fn size(&self) -> Result<ratatui::layout::Size, Self::Error> {
+            let Ok(size) = self.inner.size();
+            Ok(size)
+        }
+
+        fn window_size(&mut self) -> Result<ratatui::backend::WindowSize, Self::Error> {
+            let Ok(size) = self.inner.window_size();
+            Ok(size)
+        }
+
+        fn flush(&mut self) -> Result<(), Self::Error> {
+            let Ok(()) = self.inner.flush();
+            Ok(())
+        }
+    }
+
+    /// A draw that fails inside the loop leaves through the termination signal waiting behind it,
+    /// so the exit code names the signal rather than the failed draw.
+    #[test]
+    fn a_failed_draw_with_a_pending_sigterm_exits_143() {
+        // The main loop reads the process-wide signal flag, so it must not run
+        // beside a test that raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
+        crate::terminal::install_signal_handler().expect("the signal handler installs");
+        // A signal left by an earlier test would otherwise be the one this test reads.
+        let _ = crate::terminal::take_signal();
+
+        /// Sends one tick and leaves the channel open, so the loop handles it and then draws.
+        struct OneTick;
+        impl EventSource for OneTick {
+            fn run(self: Box<Self>, tx: Sender<Msg>) {
+                let _ = tx.send(Msg::Tick { now: 0 });
+            }
+        }
+
+        let dir = test_dir("a-failed-draw-with-a-pending-sigterm-exits-143");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let mut terminal = Terminal::new(FailingBackend {
+            inner: TestBackend::new(80, 24),
+            frames: 0,
+        })
+        .expect("the failing terminal starts");
+        let code = run(
+            &mut terminal,
+            Box::new(OneTick),
+            program,
+            Options::default(),
+            false,
+        );
+        assert_eq!(code, 128 + libc::SIGTERM);
+        assert!(terminal.backend().frames >= 2, "the loop never drew again");
+        assert_eq!(crate::terminal::take_signal(), None);
+    }
+
     #[test]
     fn ui_16_title_text_reads_bots_or_the_waiting_count() {
         assert_eq!(title_text(0), "bots");
