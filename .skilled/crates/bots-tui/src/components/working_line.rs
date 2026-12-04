@@ -12,9 +12,11 @@ use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
 use crate::components::status_mark::state_color;
+use crate::ids::BotId;
 use crate::model::{Role, RunState};
-use crate::state::{elapsed_label, BotId, State};
+use crate::state::State;
 use crate::style::look::Look;
+use crate::text::age::elapsed_label;
 use crate::text::printable;
 
 // ───────────────────────────────────────────────────────────────────

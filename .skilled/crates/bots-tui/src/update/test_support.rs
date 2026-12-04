@@ -13,7 +13,8 @@ use crate::model::{
     ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow, Transcript,
 };
 
-use crate::state::{update, Effect, Msg, Overlay, Payload, Phase, Read, ReadError, State};
+use crate::state::{Effect, Msg, Overlay, Payload, Phase, Read, ReadError, State};
+use crate::update::update;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. FIXTURES

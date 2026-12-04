@@ -15,9 +15,10 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::layout::frame::body_rect;
 use crate::model::{parse_utc, InboxItem, ItemState};
-use crate::state::{wrap, Overlay, Phase, State};
+use crate::state::{Overlay, Phase, State};
 use crate::style::metrics::PANEL_MARGIN;
 use crate::text::age::{age_label, short_date};
+use crate::text::wrap;
 use crate::text::{head_within, printable, tail_within};
 
 // ───────────────────────────────────────────────────────────────────
@@ -643,8 +644,9 @@ fn mark_line(content: &Content, top: usize, cursor: Option<usize>) -> Option<usi
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ids::ItemId;
     use crate::model::Grant;
-    use crate::state::{ItemId, OverlayView, Size};
+    use crate::state::{OverlayView, Size};
     use unicode_width::UnicodeWidthStr;
 
     /// The clock every case in this module reads.

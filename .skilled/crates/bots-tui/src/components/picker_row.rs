@@ -13,8 +13,9 @@ use ratatui::text::{Line, Span};
 
 use crate::components::clip_spans;
 use crate::components::empty_state::CHAT_NO_BOTS;
+use crate::ids::BotId;
 use crate::layout::palette::window_start;
-use crate::state::{picker_highlighted_row, picker_rows, BotId, PickerRow, State};
+use crate::state::{picker_highlighted_row, picker_rows, PickerRow, State};
 use crate::style::look::Look;
 use crate::text::{clip, printable};
 

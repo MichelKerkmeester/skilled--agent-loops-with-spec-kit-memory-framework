@@ -27,19 +27,37 @@ use std::path::{Path, PathBuf};
 // ───────────────────────────────────────────────────────────────────
 
 /// The import table: a module and the crate modules its files may name.
-/// A module may always name itself, so no row repeats its own name. The rows read in dependency
-/// order, so a row names only modules the rows above it hold, which is what makes a cycle visible.
+/// A module may always name itself, so no row repeats its own name.
 const IMPORT_TABLE: &[(&str, &[&str])] = &[
     ("ids", &[]),
     ("model", &["ids"]),
     ("keys", &["ids"]),
     ("text", &["ids", "model"]),
     ("style", &["lib"]),
-    ("state", &["ids", "model", "keys", "text", "style"]),
+    // The state holds the chosen theme's name and the copy reply, and neither module imports the
+    // state.
+    (
+        "state",
+        &["ids", "model", "keys", "text", "style", "clipboard"],
+    ),
     ("layout", &["ids", "model", "state", "text", "style"]),
+    // The mouse hit tests ask the drawing code where a cell was drawn, and no drawing module
+    // calls update, so the direction stays one way.
     (
         "update",
-        &["ids", "model", "keys", "state", "layout", "text"],
+        &[
+            "ids",
+            "model",
+            "keys",
+            "state",
+            "layout",
+            "text",
+            "style",
+            "clipboard",
+            "selection",
+            "components",
+            "screens",
+        ],
     ),
     ("cli", &["ids", "model", "state", "lib"]),
     ("data", &["ids", "state", "cli"]),
@@ -83,9 +101,10 @@ const RATATUI_TABLE: &[(&str, Option<&str>)] = &[
     ("model", None),
     ("keys", None),
     ("text", None),
-    ("state", None),
+    // The selection keeps the rectangle it was dragged in, a plain geometry value.
+    ("state", Some("ratatui::layout")),
     ("layout", Some("ratatui::layout")),
-    ("update", None),
+    ("update", Some("ratatui::layout")),
     ("cli", None),
     ("data", None),
     ("event", None),
@@ -94,23 +113,7 @@ const RATATUI_TABLE: &[(&str, Option<&str>)] = &[
 
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
-const IMPORT_DEBT: &[&str] = &[
-    "state/chat.rs -> data",
-    "state/chat.rs -> layout",
-    "state/messages.rs -> clipboard",
-    "state/mod.rs -> layout",
-    "state/mod.rs -> selection",
-    "state/mod.rs -> style",
-    "state/mod.rs -> update",
-    "update/lists.rs -> screens",
-    "update/mod.rs -> clipboard",
-    "update/mod.rs -> components",
-    "update/mod.rs -> ratatui",
-    "update/mod.rs -> screens",
-    "update/mod.rs -> selection",
-    "update/mod.rs -> style",
-    "update/reads.rs -> selection",
-];
+const IMPORT_DEBT: &[&str] = &[];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.
 /// The split shrinks this list, and a line leaves it only when the file behind it no longer
@@ -522,9 +525,11 @@ fn import_breaches(path: &str, source: &str) -> Vec<String> {
                 continue;
             }
             // A module that computes a region reads the sheet's metric numbers and nothing else of
-            // the sheet, so a colour and a look stay behind the one API that owns them.
+            // the sheet, so a colour and a look stay behind the one API that owns them. The state
+            // also names the theme the operator picked, which is a name and not a look.
             let metrics_only = module == "layout" || module == "state";
-            if metrics_only && word == "style" && !after.starts_with("::metrics") {
+            let theme_name = module == "state" && after.starts_with("::look::ThemeName");
+            if metrics_only && word == "style" && !after.starts_with("::metrics") && !theme_name {
                 breaches.push(breach(path, word));
                 continue;
             }

@@ -45,13 +45,14 @@ mod wide;
 
 use bots_tui::components::header;
 use bots_tui::event::tick_interval;
+use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::model::{
     ActivityGroup, ActivityRow, Grant, InboxItem, ItemState, LastRun, Message, Role, Routine,
     RunState, Start, Transcript,
 };
 use bots_tui::state::{
-    spinner_moving, BotId, ChatMode, ChatSending, ItemId, Msg, Overlay, Palette, Payload, Phase,
-    Size, Source, State, StatusLine, Surface, Tab,
+    spinner_moving, ChatMode, ChatSending, Msg, Overlay, Palette, Payload, Phase, Size, Source,
+    State, StatusLine,
 };
 use bots_tui::Options;
 
@@ -1702,7 +1703,7 @@ fn tx_08_a_finished_run_is_named_for_five_seconds() {
     let read_at = state.now;
 
     // A line that left early would read Met on a frame nobody sees, so the last millisecond is checked too.
-    bots_tui::state::update(
+    bots_tui::update::update(
         &mut state,
         Msg::Tick {
             now: read_at + 4_999,
@@ -1715,7 +1716,7 @@ fn tx_08_a_finished_run_is_named_for_five_seconds() {
     );
 
     let later = read_at + 5_000;
-    bots_tui::state::update(&mut state, Msg::Tick { now: later });
+    bots_tui::update::update(&mut state, Msg::Tick { now: later });
     let drawn = draw_frame(&state, 80, 24, Options::default());
     assert!(
         !drawn.iter().any(|row| row.contains("hello done")),
@@ -1979,7 +1980,7 @@ fn tx_08_a_failure_holds_the_line_for_its_five_seconds() {
         ])),
     );
     let failed_at = state.now;
-    bots_tui::state::update(
+    bots_tui::update::update(
         &mut state,
         Msg::Tick {
             now: failed_at + 2_000,
@@ -2009,7 +2010,7 @@ fn tx_08_a_failure_holds_the_line_for_its_five_seconds() {
         look.role(|roles| roles.status_failed),
     );
 
-    bots_tui::state::update(
+    bots_tui::update::update(
         &mut state,
         Msg::Tick {
             now: failed_at + 6_000,
@@ -2045,7 +2046,7 @@ fn tx_08_a_failure_holds_the_line_for_its_five_seconds() {
     land(&mut state, with(RunState::Working, RunState::Working));
     land(&mut state, with(RunState::Failed, RunState::Working));
     let held_at = state.now;
-    bots_tui::state::update(
+    bots_tui::update::update(
         &mut state,
         Msg::Tick {
             now: held_at + 1_000,
@@ -2387,11 +2388,11 @@ fn tx_17_ctrl_d_twice_in_the_list_quits() {
     let mut state = themed_state(Tab::Activity);
     press(&mut state, ThemeKey::Alt('t'));
     assert!(state.themes.is_some());
-    let first = bots_tui::state::update(&mut state, Msg::Key(ThemeKey::Ctrl('d')));
+    let first = bots_tui::update::update(&mut state, Msg::Key(ThemeKey::Ctrl('d')));
     assert!(!first
         .iter()
         .any(|effect| matches!(effect, bots_tui::state::Effect::Quit { .. })));
-    let second = bots_tui::state::update(&mut state, Msg::Key(ThemeKey::Ctrl('d')));
+    let second = bots_tui::update::update(&mut state, Msg::Key(ThemeKey::Ctrl('d')));
     assert!(second
         .iter()
         .any(|effect| matches!(effect, bots_tui::state::Effect::Quit { .. })));

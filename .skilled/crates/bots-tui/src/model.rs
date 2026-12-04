@@ -683,7 +683,7 @@ pub fn parse_utc(text: &str) -> Option<EpochMs> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::BotId;
+    use crate::ids::BotId;
 
     #[test]
     fn missing_key_takes_default() {

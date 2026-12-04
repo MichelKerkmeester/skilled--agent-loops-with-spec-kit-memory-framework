@@ -16,12 +16,16 @@ use super::support::*;
 use bots_tui::app::App;
 use bots_tui::cli::{chat_send, chat_transcript};
 use bots_tui::components::footer_keys;
+use bots_tui::ids::{Surface, Tab};
 use bots_tui::keys::{self, FooterLine, Key};
 use bots_tui::model::{Message, Role, Transcript};
 use bots_tui::state::{
-    cond, context_stack, draft_caret, elapsed_label, update, ChatMode, ChatOk, ChatSending, Effect,
-    Msg, Payload, Size, Source, State, StatusLine, Surface, Tab,
+    cond, context_stack, ChatMode, ChatOk, ChatSending, Effect, Msg, Payload, Size, Source, State,
+    StatusLine,
 };
+use bots_tui::text::age::elapsed_label;
+use bots_tui::text::draft::draft_caret;
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// A state at one size on the chat tab with the transcript fixture landed, so a flow test starts
@@ -925,7 +929,7 @@ fn ui_12_a_short_window_keeps_the_working_line() {
     );
     assert!(state.chat_view.sending.is_some(), "the send is in flight");
     assert_eq!(
-        bots_tui::state::chat_window_rows(&state),
+        bots_tui::layout::chat::chat_window_rows(&state),
         2,
         "80x13 gives the transcript a two-row window"
     );
@@ -1240,7 +1244,7 @@ fn ui_11_a_five_row_window_shows_every_message_text_while_scrolling() {
     land(&mut state, Surface::Chat, Payload::Chat(ten_messages()));
     assert_eq!(state.chat_view.mode, ChatMode::Main);
     assert_eq!(
-        bots_tui::state::chat_window_rows(&state),
+        bots_tui::layout::chat::chat_window_rows(&state),
         5,
         "80x16 gives the transcript a five-row window"
     );
@@ -1305,7 +1309,7 @@ fn ui_11_a_transcript_that_fits_does_not_scroll() {
     );
     assert_eq!(state.chat_view.mode, ChatMode::Main);
     assert_eq!(
-        bots_tui::state::chat_window_rows(&state),
+        bots_tui::layout::chat::chat_window_rows(&state),
         13,
         "80x24 gives the transcript a thirteen-row window"
     );
@@ -1365,14 +1369,14 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
             Surface::Chat,
             Payload::Chat(transcript_of(&pairs)),
         );
-        let len = bots_tui::state::chat_lines(&state, 80).len();
+        let len = bots_tui::layout::chat::chat_lines(&state, 80).len();
 
         // A turn is its text and the facts line under it, so the sweep starts at the two rows a
         // turn needs and a one-row window is left out of it.
         for rows in 2..=8 {
             for s in 0..=(len + 2) {
                 state.chat_view.scroll_from_bottom = s;
-                let window = bots_tui::state::chat_window(&state, 80, rows);
+                let window = bots_tui::layout::chat::chat_window(&state, 80, rows);
                 assert!(
                     window.len() <= rows,
                     "{label} rows={rows} s={s}: {} lines for {rows} rows: {window:?}",
@@ -1381,14 +1385,14 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
                 assert!(
                     window
                         .iter()
-                        .any(|line| matches!(line, bots_tui::state::ChatLine::Text(_))),
+                        .any(|line| matches!(line, bots_tui::layout::chat::ChatLine::Text(_))),
                     "{label} rows={rows} s={s}: no message text drawn: {window:?}"
                 );
                 // A marker that counts zero is the jump-to-bottom button over a scroll inside the
                 // newest message's own lines, so it stands only while the window is scrolled.
                 if window
                     .iter()
-                    .any(|line| matches!(line, bots_tui::state::ChatLine::Newer(0)))
+                    .any(|line| matches!(line, bots_tui::layout::chat::ChatLine::Newer(0)))
                 {
                     assert!(s > 0, "{label} rows={rows}: a jump button at the bottom");
                 }
@@ -1398,7 +1402,7 @@ fn ui_11_every_window_and_scroll_step_draws_a_message_text() {
                     assert!(
                         !window
                             .iter()
-                            .any(|line| matches!(line, bots_tui::state::ChatLine::Newer(_))),
+                            .any(|line| matches!(line, bots_tui::layout::chat::ChatLine::Newer(_))),
                         "{label} rows={rows} s={s}: a newer marker over a transcript that fits: \
                          {window:?}"
                     );

@@ -32,34 +32,19 @@ pub mod status;
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-pub use crate::ids::{BotId, EpochMs, ItemId, Surface, Tab};
-pub use crate::layout::chat::{
-    chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows, chat_draft_width,
-    chat_file_list_rows, chat_lines, chat_max_scroll, chat_text_lines, chat_transcript_rows,
-    chat_turn_lines, chat_width, chat_window, chat_window_rows, file_list_window, viewer_lines,
-    viewer_max, viewer_rows, viewer_width, ChatLine, TextLine,
-};
-pub use crate::layout::palette::{help_visible, palette_visible};
+use ratatui::layout::Rect;
+
+use crate::ids::{BotId, EpochMs, ItemId, Tab};
 use crate::model::{ActivityGroup, InboxItem, Routine, StatusPayload, Transcript};
 use crate::style::look::ThemeName;
 use crate::style::metrics::{CHROME_ROWS, DETAIL_FROM, MIN_COLS, MIN_ROWS, SIDEBAR_FROM, WIDE};
-pub use crate::text::age::elapsed_label;
-pub use crate::text::draft::{draft_caret, draft_index_at, wrap_draft};
-pub use crate::text::wrap;
-pub use crate::update::{
-    answers::on_answered,
-    chat::{file_list_passes, on_editor_done},
-    on_key,
-    reads::{on_fetched, refresh},
-    update,
-};
 
 pub use chat::{
-    chat_ask_item, chat_bots, chat_held, chat_held_step, chat_held_step_words, chat_notice,
-    chat_queued_line, chat_search_line, chat_unanswered, file_list_filter, file_list_matches,
-    history_matches, notice_key_label, picker_highlighted_row, picker_rows, print_text, refusal_of,
-    refusal_words, transcript_matches, ChatMode, ChatQueued, ChatSending, ChatView, FileList,
-    HistorySearch, NoticeKey, PickerRow, TranscriptSearch,
+    chat_bots, chat_held, chat_held_step_words, chat_queued_line, chat_unanswered,
+    file_list_filter, file_list_matches, file_list_passes, history_matches, notice_key_label,
+    picker_highlighted_row, picker_rows, print_text, refusal_of, refusal_words, ChatMode,
+    ChatQueued, ChatSending, ChatView, FileList, HistorySearch, NoticeKey, PickerRow,
+    TranscriptSearch,
 };
 
 pub(crate) use chat::history_preview;
@@ -280,7 +265,7 @@ pub struct State {
     /// The open inbox items the last good inbox read counted, absent before the first one.
     pub open_count: Option<usize>,
     /// The in-app text selection, absent while nothing is selected.
-    pub selection: Option<crate::selection::Selection>,
+    pub selection: Option<Selection>,
     /// The full-screen transcript viewer's first drawn line, absent while the viewer is closed.
     pub viewer: Option<usize>,
     /// The reverse history search over the chat history, absent while it is closed.
@@ -293,6 +278,17 @@ pub struct State {
     pub toast: Option<Toast>,
     /// Whether the menu's `print` ran, so a clean exit writes the shown conversation to the shell.
     pub print_on_exit: bool,
+}
+
+/// One selection: the cell the drag began on, the cell it reached, and the body it stays in.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Selection {
+    /// The cell the selection began on, column then row.
+    pub anchor: (u16, u16),
+    /// The cell the selection reached, column then row.
+    pub head: (u16, u16),
+    /// The body the selection stays inside.
+    pub region: Rect,
 }
 
 /// A state that has read no clock, holds nothing and reads UTC, which is where the binary starts

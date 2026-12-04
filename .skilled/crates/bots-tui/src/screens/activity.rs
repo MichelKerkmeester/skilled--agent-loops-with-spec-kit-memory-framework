@@ -22,9 +22,10 @@ use crate::components::overlay_panel;
 use crate::components::pane_frame::{row_at, Body, Pane};
 use crate::components::pane_title::filtered_title;
 use crate::components::sidebar;
+use crate::ids::Tab;
 use crate::layout::pane::{geometry, rhythm, PaneKind};
 use crate::model::{ActivityGroup, ActivityRow, RunState};
-use crate::state::{activity_key, ActivityKey, PaneState, State, Tab};
+use crate::state::{activity_key, ActivityKey, PaneState, State};
 use crate::style::look::Look;
 use crate::style::metrics::DETAIL_WIDTH;
 use crate::text::age::stale_label;
@@ -622,7 +623,7 @@ mod tests {
         let key = activity_key(&state.activity.rows[0], &state.activity.rows[0].rows[0]);
         state.activity_view.selected = Some(key);
         state.inbox.rows = vec![InboxItem {
-            id: crate::state::ItemId("item".to_string()),
+            id: crate::ids::ItemId("item".to_string()),
             bot_id: "hello".to_string(),
             question: "Ship the release?".to_string(),
             state: ItemState::Open,

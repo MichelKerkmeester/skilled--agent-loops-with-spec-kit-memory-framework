@@ -22,23 +22,12 @@ use ratatui::layout::{Position, Rect};
 use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
-use crate::state::State;
+use crate::state::{Selection, State};
 use crate::text::markdown::Join;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES
 // ───────────────────────────────────────────────────────────────────
-
-/// One selection: the cell the drag began on, the cell it reached, and the body it stays in.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Selection {
-    /// The cell the selection began on, column then row.
-    pub anchor: (u16, u16),
-    /// The cell the selection reached, column then row.
-    pub head: (u16, u16),
-    /// The body the selection stays inside.
-    pub region: Rect,
-}
 
 /// What one drawn row of the body holds, so a copy and a link read the text it was drawn from.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

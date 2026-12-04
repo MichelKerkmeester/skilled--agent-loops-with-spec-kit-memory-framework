@@ -524,8 +524,9 @@ mod tests {
     use crate::model::ActivityRow;
     use crate::model::StatusRow;
     use crate::state::{
-        update, AnswerOk, ChatOk, FailKind, Msg, PaneState, Phase, Scope, Size, Verb, FINISHED_MS,
+        AnswerOk, ChatOk, FailKind, Msg, PaneState, Phase, Scope, Size, Verb, FINISHED_MS,
     };
+    use crate::update::update;
 
     #[test]
     fn stale_generation_is_dropped() {

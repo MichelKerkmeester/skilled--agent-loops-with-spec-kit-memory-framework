@@ -10,10 +10,12 @@ use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
 use super::support::*;
+use bots_tui::ids::Tab;
 use bots_tui::keys::Key;
 use bots_tui::model::{ActivityGroup, ActivityRow, RunState};
 use bots_tui::screens;
-use bots_tui::state::{update, ActivityKey, Msg, Payload, State, Tab};
+use bots_tui::state::{ActivityKey, Msg, Payload, State};
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// The body rows a 120x40 terminal leaves for the pane.

@@ -11,9 +11,10 @@
 
 use ratatui::layout::Rect;
 
+use crate::ids::BotId;
 use crate::layout::frame::body_rect;
 use crate::layout::overlay::{dock, rule_rows};
-use crate::state::{BotId, State, Verb};
+use crate::state::{State, Verb};
 use crate::style::metrics::PANEL_MARGIN;
 
 // ───────────────────────────────────────────────────────────────────
@@ -121,7 +122,7 @@ pub fn menu(state: &State, main: Rect) -> Menu {
 /// The rows the confirm line takes at one panel width, its blank row above it aside.
 fn confirm_rows(confirm: &(Verb, BotId), width: usize) -> usize {
     let (verb, bot) = confirm;
-    crate::state::wrap(&confirm_text(*verb, bot, true), width.max(1)).len()
+    crate::text::wrap(&confirm_text(*verb, bot, true), width.max(1)).len()
 }
 
 /// The help panel at one main pane.
@@ -146,7 +147,7 @@ pub fn themes(state: &State, main: Rect) -> Rect {
 
 /// Whether the Chat pane draws its input, so a panel that would cover it docks above it instead.
 pub fn chat_input_drawn(state: &State) -> bool {
-    state.active_tab == crate::state::Tab::Chat
+    state.active_tab == crate::ids::Tab::Chat
         && state.chat_view.bot.is_some()
         && state.chat_view.mode != crate::state::ChatMode::Picking
 }
@@ -180,7 +181,7 @@ pub fn panels_main(state: &State, main: Rect) -> Rect {
 /// The rows of a main pane above the Chat input: its row and, where the body holds them, the two
 /// rules around it.
 pub fn above_input(state: &State, main: Rect) -> Rect {
-    let input = if crate::state::chat_composer_framed(state) {
+    let input = if crate::layout::chat::chat_composer_framed(state) {
         3
     } else {
         1
@@ -364,8 +365,9 @@ pub fn help_visible(state: &State) -> usize {
 mod tests {
     use super::*;
 
+    use crate::ids::Tab;
     use crate::model::Routine;
-    use crate::state::{Help as HelpState, Palette, Tab};
+    use crate::state::{Help as HelpState, Palette};
 
     /// The bot every landed case names, so the menu lists the verbs that act on it.
     const BOT: &str = "digest";

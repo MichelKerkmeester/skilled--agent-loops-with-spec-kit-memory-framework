@@ -31,14 +31,14 @@ use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 
 use bots_tui::cli::{answer, chat_transcript, read, Program};
+use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::Key;
 use bots_tui::model::Grant;
 use bots_tui::model::{ActivityGroup, ActivityRow, InboxItem, ItemState, StatusPayload, StatusRow};
 use bots_tui::screens;
-use bots_tui::state::{
-    on_answered, update, BotId, Effect, FailKind, ItemId, Msg, Overlay, Payload, Phase, Read,
-    Scope, Size, State, Surface, Tab,
-};
+use bots_tui::state::{Effect, FailKind, Msg, Overlay, Payload, Phase, Read, Scope, Size, State};
+use bots_tui::update::answers::on_answered;
+use bots_tui::update::update;
 use bots_tui::Options;
 use support::{
     answer_line, answers, assert_frame, assert_frame_at, draw, draw_at, draw_wide, flow,

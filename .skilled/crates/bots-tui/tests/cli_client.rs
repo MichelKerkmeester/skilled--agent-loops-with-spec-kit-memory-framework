@@ -18,9 +18,10 @@ use unicode_width::UnicodeWidthStr;
 use bots_tui::cli::{
     answer, chat_list, chat_send_in, chat_transcript_in, read, send_verb, send_verb_unbounded,
 };
+use bots_tui::ids::{BotId, Surface};
 use bots_tui::model::{StatusPayload, StatusRow};
 use bots_tui::screens;
-use bots_tui::state::{BotId, FailKind, Payload, Remote, Scope, Size, State, Surface, Verb};
+use bots_tui::state::{FailKind, Payload, Remote, Scope, Size, State, Verb};
 use bots_tui::Options;
 use common::fixture::{fixture, Fixture};
 use common::frames::load_frame;

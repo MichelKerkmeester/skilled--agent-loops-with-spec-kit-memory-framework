@@ -8,9 +8,10 @@ use ratatui::backend::TestBackend;
 
 use super::support::*;
 use bots_tui::app::App;
+use bots_tui::ids::ItemId;
 use bots_tui::keys::Key;
 use bots_tui::model::InboxItem;
-use bots_tui::state::{ItemId, Msg, Phase};
+use bots_tui::state::{Msg, Phase};
 
 /// The id the long-question item carries, so a test can open it by name.
 const LONG: &str = "20261125T211404Z-0400aaaa";

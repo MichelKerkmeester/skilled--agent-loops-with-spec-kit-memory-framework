@@ -15,10 +15,11 @@ use ratatui::Terminal;
 use super::common::fixture::{fixture, Fixture};
 use super::common::frames;
 use bots_tui::app::App;
+use bots_tui::ids::{ItemId, Surface};
 use bots_tui::keys::Key;
 use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::screens;
-use bots_tui::state::{ItemId, Msg, Payload, Phase, Read, Surface};
+use bots_tui::state::{Msg, Payload, Phase, Read};
 use bots_tui::Options;
 
 /// The instant every fixture payload is written against, 2026-11-25T21:14:04Z.
@@ -48,7 +49,7 @@ pub fn flow(name: &str, scenario: &str, body: impl FnOnce(&mut App<'_, TestBacke
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
     // The screen opens on Chat; these flows read the lists, so they start from Activity.
-    app.state.active_tab = bots_tui::state::Tab::Activity;
+    app.state.active_tab = bots_tui::ids::Tab::Activity;
     app.state.start_on_chat = false;
 
     app.handle(Msg::Resize { cols: 80, rows: 24 });

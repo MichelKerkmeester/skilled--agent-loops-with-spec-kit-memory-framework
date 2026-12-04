@@ -164,7 +164,7 @@ mod tests {
     /// The open item every case draws, asked two minutes before the instant.
     fn item() -> InboxItem {
         InboxItem {
-            id: crate::state::ItemId("20261125T211204Z-7c1e9a40".to_string()),
+            id: crate::ids::ItemId("20261125T211204Z-7c1e9a40".to_string()),
             bot_id: "hello".to_string(),
             question: "Ship the release?".to_string(),
             state: ItemState::Open,

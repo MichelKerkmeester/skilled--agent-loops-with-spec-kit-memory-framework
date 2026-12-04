@@ -463,9 +463,9 @@ fn ctrl_c_quits_and_emits_no_answer() {
         size: crate::state::Size { cols: 80, rows: 24 },
         ..crate::state::State::default()
     };
-    let effects = crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
+    let effects = crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
     assert!(effects.is_empty());
-    let effects = crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
+    let effects = crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('c')));
     assert_eq!(effects, vec![crate::state::Effect::Quit { code: 0 }]);
     assert!(!effects
         .iter()
@@ -480,9 +480,9 @@ fn palette_filter_pauses_shortcuts() {
         size: crate::state::Size { cols: 80, rows: 24 },
         ..crate::state::State::default()
     };
-    crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
+    crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
     for c in ['e', 'x', ']', '[', '?'] {
-        crate::state::update(&mut state, crate::state::Msg::Key(Key::Char(c)));
+        crate::update::update(&mut state, crate::state::Msg::Key(Key::Char(c)));
     }
     let palette = state.palette.as_ref().expect("the palette is open");
     assert_eq!(palette.filter, "ex][?");
@@ -492,7 +492,7 @@ fn palette_filter_pauses_shortcuts() {
         Some(Action::PaletteType(']'))
     );
 
-    crate::state::update(&mut state, crate::state::Msg::Key(Key::Backspace));
+    crate::update::update(&mut state, crate::state::Msg::Key(Key::Backspace));
     let palette = state.palette.as_ref().expect("the palette is open");
     assert_eq!(palette.filter, "ex][");
 }
@@ -508,33 +508,33 @@ fn palette_up_and_down_move_the_selection() {
     };
     // A landed routine names the bot its five verbs act on, so the menu holds more than two entries.
     state.routines.rows = vec![crate::model::Routine {
-        bot_id: crate::state::BotId("digest".to_string()),
+        bot_id: crate::ids::BotId("digest".to_string()),
         ..crate::model::Routine::default()
     }];
-    state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
-    crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
+    state.routines_view.selected = Some(crate::ids::BotId("digest".to_string()));
+    crate::update::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
     // The five verbs, the filter command, the six keys of the Routines list and the theme key.
     let count = crate::state::palette_listed(&state).len();
     assert_eq!(count, 13);
 
-    crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
+    crate::update::update(&mut state, crate::state::Msg::Key(Key::Down));
     let palette = state.palette.as_ref().expect("the palette is open");
     assert_eq!(palette.selected, 1);
 
     for _ in 0..20 {
-        crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
+        crate::update::update(&mut state, crate::state::Msg::Key(Key::Down));
     }
     let palette = state.palette.as_ref().expect("the palette is open");
     assert_eq!(palette.selected, count - 1);
     assert!(palette.scroll <= palette.selected);
-    assert!(palette.selected < palette.scroll + crate::state::palette_visible(&state));
+    assert!(palette.selected < palette.scroll + crate::layout::palette::palette_visible(&state));
 
-    crate::state::update(&mut state, crate::state::Msg::Key(Key::Up));
+    crate::update::update(&mut state, crate::state::Msg::Key(Key::Up));
     let palette = state.palette.as_ref().expect("the palette is open");
     assert_eq!(palette.selected, count - 2);
 
     for _ in 0..20 {
-        crate::state::update(&mut state, crate::state::Msg::Key(Key::Up));
+        crate::update::update(&mut state, crate::state::Msg::Key(Key::Up));
     }
     let palette = state.palette.as_ref().expect("the palette is open");
     assert_eq!(palette.selected, 0);
@@ -544,8 +544,11 @@ fn palette_up_and_down_move_the_selection() {
 /// The list keys move each pane's selection by its row key, and the footer names them where they bind.
 #[test]
 fn list_keys_move_the_selection() {
+    use crate::ids::{ItemId, Surface};
     use crate::model::InboxItem;
-    use crate::state::{on_fetched, update, ItemId, Msg, Payload, Read, Size, State, Surface};
+    use crate::state::{Msg, Payload, Read, Size, State};
+    use crate::update::reads::on_fetched;
+    use crate::update::update;
 
     let mut state = State {
         size: Size { cols: 80, rows: 24 },

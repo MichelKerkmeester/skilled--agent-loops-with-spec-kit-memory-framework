@@ -5,8 +5,9 @@
 //! The routines pane: its caption, the lines a routine draws and the empty pane's words.
 
 use super::support::*;
+use bots_tui::ids::{BotId, Tab};
 use bots_tui::model::{Routine, Start};
-use bots_tui::state::{BotId, Payload, Tab};
+use bots_tui::state::Payload;
 use bots_tui::Options;
 
 /// One drawn row with the padding the buffer fills it with taken off.

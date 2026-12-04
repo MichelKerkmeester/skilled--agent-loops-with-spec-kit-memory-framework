@@ -30,9 +30,10 @@ use crate::components::detail_block::chat_detail;
 use crate::components::{
     footer_keys, header, overlay_panel, panel, rule, sidebar, status_line, too_small,
 };
+use crate::ids::Tab;
 use crate::layout::frame::{bands, split_body};
 use crate::layout::overlay;
-use crate::state::{ActivityKey, Size, State, Tab};
+use crate::state::{ActivityKey, Size, State};
 use crate::style::ascii::ascii_symbol;
 use crate::style::look::Look;
 use crate::style::metrics::{MIN_COLS, MIN_ROWS};
@@ -372,7 +373,7 @@ fn ascii_pass(frame: &mut Frame, area: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::components::too_small::TOO_SMALL;
+    use crate::layout::frame::TOO_SMALL;
     use crate::state::Palette;
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
@@ -466,7 +467,7 @@ mod tests {
     #[test]
     fn palette_panel_docks_under_one_rule_at_the_bottom_of_the_pane() {
         let mut state = sized(80, 24);
-        state.active_tab = crate::state::Tab::Routines;
+        state.active_tab = crate::ids::Tab::Routines;
         state.palette = Some(Palette {
             filter: "fil".to_string(),
             ..Palette::default()

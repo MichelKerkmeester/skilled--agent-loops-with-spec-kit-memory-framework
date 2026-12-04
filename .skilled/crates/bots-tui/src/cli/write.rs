@@ -15,9 +15,8 @@ use std::process::Stdio;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use crate::state::{
-    AnswerError, AnswerOk, BotId, ChatError, ChatOk, FailKind, ItemId, Scope, Verb,
-};
+use crate::ids::{BotId, ItemId};
+use crate::state::{AnswerError, AnswerOk, ChatError, ChatOk, FailKind, Scope, Verb};
 
 use super::argv::{rerun_command, Program};
 use super::child::{command, wait_for, Stop, CHAT_SEND_COUNT};

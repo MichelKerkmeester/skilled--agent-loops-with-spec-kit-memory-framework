@@ -119,7 +119,9 @@ mod tests {
     use super::super::test_support::*;
     use super::*;
     use crate::ids::Surface;
-    use crate::state::{on_fetched, update, Msg, Remote};
+    use crate::state::{Msg, Remote};
+    use crate::update::reads::on_fetched;
+    use crate::update::update;
 
     #[test]
     fn answered_issues_no_fetch() {
@@ -215,7 +217,8 @@ mod tests {
 #[cfg(test)]
 mod verb_tests {
     use super::*;
-    use crate::state::{update, FailKind, Msg};
+    use crate::state::{FailKind, Msg};
+    use crate::update::update;
 
     /// Sending a verb hands the worker one write and remembers it until its reply lands.
     #[test]

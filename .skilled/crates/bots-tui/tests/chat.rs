@@ -14,18 +14,20 @@ mod snapshot;
 mod support;
 
 use bots_tui::components::pane_frame::Composer;
+use bots_tui::ids::{BotId, Surface, Tab};
 use bots_tui::keys::Key;
 use bots_tui::layout::frame::body_rect;
 use bots_tui::model::{ConversationSummary, Message, Role, StatusPayload, StatusRow, Transcript};
 use bots_tui::screens;
 use bots_tui::screens::chat::chat_pane;
 use bots_tui::state::{
-    update, BotId, ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Read,
-    Size, Source, State, StatusLine, Surface, Tab,
+    ChatError, ChatMode, ChatSending, Effect, FailKind, Msg, Palette, Payload, Read, Size, Source,
+    State, StatusLine,
 };
 use bots_tui::style::look::{Look, Tier};
 use bots_tui::style::sheet::SHEET;
 use bots_tui::style::Theme;
+use bots_tui::update::update;
 use bots_tui::Options;
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -1624,7 +1626,7 @@ fn chat_the_caret_wraps_to_a_new_row_when_the_draft_fills_its_row() {
     assert!(x < cols && y < rows, "{x},{y}");
     let draft = format!("{}\nb", "x".repeat(width));
     assert_eq!(
-        bots_tui::state::wrap_draft(&draft, width),
+        bots_tui::text::draft::wrap_draft(&draft, width),
         vec!["x".repeat(width), "b".to_string()]
     );
 }
@@ -1700,7 +1702,7 @@ fn tx_17_the_wheel_does_nothing_under_the_theme_list() {
     state.active_tab = Tab::Chat;
     state.mouse = true;
     state.chat_view.bot = Some(BotId("hello".into()));
-    assert!(bots_tui::state::chat_max_scroll(&state) >= 2);
+    assert!(bots_tui::layout::chat::chat_max_scroll(&state) >= 2);
     update(&mut state, Msg::Key(Key::Alt('t')));
     assert!(state.themes.is_some(), "Alt+T opened the list");
     let open = state.clone();
@@ -1718,7 +1720,7 @@ fn tx_26_a_wheel_step_scrolls_the_transcript_one_step() {
     state.active_tab = Tab::Chat;
     state.mouse = true;
     state.chat_view.bot = Some(BotId("hello".into()));
-    assert!(bots_tui::state::chat_max_scroll(&state) >= 2);
+    assert!(bots_tui::layout::chat::chat_max_scroll(&state) >= 2);
     update(&mut state, Msg::Wheel { up: true });
     update(&mut state, Msg::Wheel { up: true });
     assert_eq!(state.chat_view.scroll_from_bottom, 2);
@@ -2002,7 +2004,7 @@ fn tx_26_a_click_on_a_transcript_marker_jumps_to_that_end() {
         state.active_tab = Tab::Chat;
         state.mouse = true;
         state.chat_view.bot = Some(BotId("hello".into()));
-        let most = bots_tui::state::chat_max_scroll(&state);
+        let most = bots_tui::layout::chat::chat_max_scroll(&state);
         assert!(most >= 2, "{cols}");
         let frame = frame_rows(&state, cols, 24);
         let earlier = frame
@@ -2301,7 +2303,7 @@ fn tx_26_a_scrolled_transcript_offers_jump_to_bottom() {
             assert!(
                 up.chat_view.scroll_from_bottom > 0,
                 "{name} scrolls at {cols}x{rows}, max {}",
-                bots_tui::state::chat_max_scroll(&up)
+                bots_tui::layout::chat::chat_max_scroll(&up)
             );
             let (x, y) = cell_of(&up, "Jump to bottom");
             let composer = frame_and_cursor(&up, cols, rows)
@@ -2571,7 +2573,7 @@ fn tx_12_home_and_end_jump_to_either_end_of_the_transcript() {
         update(&mut state, Msg::Key(Key::Home));
         assert_eq!(
             state.chat_view.scroll_from_bottom,
-            bots_tui::state::chat_max_scroll(&state),
+            bots_tui::layout::chat::chat_max_scroll(&state),
             "{cols}x{rows}: Home reaches the top"
         );
         let (drawn, _) = frame_and_cursor(&state, cols, rows);
@@ -3142,7 +3144,7 @@ fn tx_06_a_failed_send_names_a_queued_line_written_for_another_conversation() {
         type_text(&mut state, "later");
         update(&mut state, Msg::Key(Key::Enter));
         if elsewhere == "bot" {
-            state.chat_view.bot = Some(bots_tui::state::BotId("charlie".to_string()));
+            state.chat_view.bot = Some(bots_tui::ids::BotId("charlie".to_string()));
         } else {
             state.chat_view.conversation = Some("other".to_string());
         }
@@ -3447,7 +3449,7 @@ fn tx_16_from_the_focused_input_the_search_takes_the_paste_and_the_scroll_keys()
     assert_eq!(state.chat_view.caret, 1, "Home leaves the caret");
     assert_eq!(
         state.chat_view.scroll_from_bottom,
-        bots_tui::state::chat_max_scroll(&state),
+        bots_tui::layout::chat::chat_max_scroll(&state),
         "Home jumps to the first message"
     );
     update(&mut state, Msg::Key(Key::End));
@@ -3490,7 +3492,7 @@ fn tx_16_matches_keep_their_place_while_replies_land() {
     type_text(&mut state, "deploy");
     update(&mut state, Msg::Key(Key::Enter));
     update(&mut state, Msg::Key(Key::Char('n')));
-    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    let line = bots_tui::layout::chat::chat_search_line(&state).expect("the search line");
     assert!(line.contains("2 of 2"), "{line}");
 
     land(
@@ -3498,7 +3500,7 @@ fn tx_16_matches_keep_their_place_while_replies_land() {
         Surface::Chat,
         Payload::Chat(deploy_transcript(6)),
     );
-    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    let line = bots_tui::layout::chat::chat_search_line(&state).expect("the search line");
     assert!(
         line.contains("8 of 8"),
         "the oldest match is 8 of 8 now: {line}"
@@ -3507,7 +3509,7 @@ fn tx_16_matches_keep_their_place_while_replies_land() {
     assert!(drawn.contains("deploy eleven"), "{drawn}");
 
     update(&mut state, Msg::Key(Key::Char('N')));
-    let line = bots_tui::state::chat_search_line(&state).expect("the search line");
+    let line = bots_tui::layout::chat::chat_search_line(&state).expect("the search line");
     assert!(
         line.contains("7 of 8"),
         "N steps newer from the match on screen: {line}"
@@ -3569,7 +3571,7 @@ fn tx_18_the_wheel_scrolls_the_viewer() {
     let mut state = chat_at_rest(80, 24, numbered_transcript(40));
     state.mouse = true;
     update(&mut state, Msg::Key(Key::Ctrl('o')));
-    let max = bots_tui::state::viewer_max(&state);
+    let max = bots_tui::layout::chat::viewer_max(&state);
     update(&mut state, Msg::Wheel { up: true });
     assert_eq!(state.viewer, Some(max - 1), "the wheel scrolls the viewer");
     assert_eq!(
@@ -3645,11 +3647,14 @@ fn tx_15_the_editor_result_replaces_the_draft_or_names_why_not() {
     let mut state = chat_at_rest(80, 24, numbered_transcript(4));
     update(&mut state, Msg::Key(Key::Enter));
     type_text(&mut state, "before");
-    bots_tui::state::on_editor_done(&mut state, Ok("after\nsecond line\n".to_string()));
+    bots_tui::update::chat::on_editor_done(&mut state, Ok("after\nsecond line\n".to_string()));
     assert_eq!(state.chat_view.draft, "after\nsecond line");
     assert_eq!(state.chat_view.caret, "after\nsecond line".chars().count());
 
-    bots_tui::state::on_editor_done(&mut state, Err("editor exited with status 1".to_string()));
+    bots_tui::update::chat::on_editor_done(
+        &mut state,
+        Err("editor exited with status 1".to_string()),
+    );
     assert_eq!(
         state.chat_view.draft, "after\nsecond line",
         "a failure keeps the draft"
@@ -3657,7 +3662,7 @@ fn tx_15_the_editor_result_replaces_the_draft_or_names_why_not() {
     let line = state.last_error.as_ref().expect("the status row says why");
     assert!(line.text.contains("exited with status 1"), "{}", line.text);
 
-    bots_tui::state::on_editor_done(&mut state, Ok(String::new()));
+    bots_tui::update::chat::on_editor_done(&mut state, Ok(String::new()));
     assert_eq!(
         state.chat_view.draft, "",
         "an emptied file empties the draft"

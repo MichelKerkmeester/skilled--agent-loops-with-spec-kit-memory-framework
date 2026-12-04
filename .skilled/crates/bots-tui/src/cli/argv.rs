@@ -11,7 +11,8 @@
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use crate::state::{BotId, ItemId, Scope, Surface, Verb};
+use crate::ids::{BotId, ItemId, Surface};
+use crate::state::{Scope, Verb};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES

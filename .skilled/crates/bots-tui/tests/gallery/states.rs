@@ -21,8 +21,9 @@ use bots_tui::components::error_body::error_body;
 use bots_tui::components::first_run::first_run_body;
 use bots_tui::components::loading::loading_body;
 use bots_tui::components::pane_frame::{paint, Body, Pane};
+use bots_tui::ids::Tab;
 use bots_tui::model::StatusPayload;
-use bots_tui::state::{Payload, Size, State, Tab};
+use bots_tui::state::{Payload, Size, State};
 use bots_tui::style::look::Look;
 use bots_tui::style::metrics::DETAIL_WIDTH;
 

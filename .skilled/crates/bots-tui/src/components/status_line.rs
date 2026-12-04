@@ -19,6 +19,7 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::banner;
 use crate::components::status_mark::marker;
+use crate::layout::chat::chat_notice;
 use crate::model::RunState;
 use crate::state::{working_count, Source, State};
 use crate::style::look::Look;
@@ -101,7 +102,7 @@ fn working_text(state: &State, look: &Look) -> Option<String> {
 
 /// The status row's text, the failure line or the working text that applies.
 pub fn status_text(state: &State, look: &Look) -> String {
-    if state.last_error.is_some() && crate::state::chat_notice(state).is_none() {
+    if state.last_error.is_some() && chat_notice(state).is_none() {
         return failure_text(state);
     }
     working_text(state, look).unwrap_or_default()
@@ -170,7 +171,7 @@ fn lead_parts(
         )]);
     }
     // A chat failure the Chat pane draws on its own notice row is said there alone.
-    let shown = crate::state::chat_notice(state).is_none();
+    let shown = chat_notice(state).is_none();
     if let Some(line) = state.last_error.as_ref().filter(|_| shown) {
         // A send's removal notice is not a failure, so it draws plain and carries no mark.
         if crate::state::is_notice(line) {
@@ -311,11 +312,12 @@ pub fn draw_status(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ids::{ItemId, Tab};
     use crate::keys::ExitKey;
     use crate::model::{
         ActivityGroup, ActivityRow, InboxItem, ItemState, RunState, StatusPayload, StatusRow,
     };
-    use crate::state::{ExitHint, ItemId, Overlay, Phase, Remote, Size, Source, StatusLine, Tab};
+    use crate::state::{ExitHint, Overlay, Phase, Remote, Size, Source, StatusLine};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
     use ratatui::backend::TestBackend;

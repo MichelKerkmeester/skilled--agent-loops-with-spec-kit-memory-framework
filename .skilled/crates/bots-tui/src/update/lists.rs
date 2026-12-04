@@ -314,7 +314,8 @@ mod tests {
     use super::*;
     use crate::ids::{BotId, ItemId};
     use crate::model::{ActivityGroup, Routine};
-    use crate::state::{on_fetched, ActivityKey, PaneView, Payload, Read, Remote};
+    use crate::state::{ActivityKey, PaneView, Payload, Read, Remote};
+    use crate::update::reads::on_fetched;
     use crate::update::test_support::*;
 
     #[test]

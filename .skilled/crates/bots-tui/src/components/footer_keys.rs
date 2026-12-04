@@ -212,7 +212,8 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::{Palette, Size, Tab};
+    use crate::ids::Tab;
+    use crate::state::{Palette, Size};
     use ratatui::backend::TestBackend;
     use ratatui::Terminal;
 

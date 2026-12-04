@@ -17,10 +17,11 @@ use ratatui::layout::Rect;
 use ratatui::{Terminal, TerminalOptions, Viewport};
 
 use bots_tui::app::App;
+use bots_tui::ids::{ItemId, Surface};
 use bots_tui::keys::Key;
 use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::notify_osc::{NotificationCapabilities, OscBackend};
-use bots_tui::state::{ItemId, Msg, Payload, Read, Surface};
+use bots_tui::state::{Msg, Payload, Read};
 use bots_tui::Options;
 
 /// The zone every clock a frame draws is read in, so the same frame draws on every host and the
@@ -47,7 +48,7 @@ fn scripted_loop_draws_frame_one() {
         {
             let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
             // The design's frame is the Activity tab, so the case moves off the Chat start.
-            app.state.active_tab = bots_tui::state::Tab::Activity;
+            app.state.active_tab = bots_tui::ids::Tab::Activity;
             app.state.start_on_chat = false;
             app.state.local_offset = utc;
             assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
@@ -90,7 +91,7 @@ fn scripted_answer_draws_frame_27() {
         {
             let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
             // The design's frame is the Activity tab, so the case moves off the Chat start.
-            app.state.active_tab = bots_tui::state::Tab::Activity;
+            app.state.active_tab = bots_tui::ids::Tab::Activity;
             app.state.start_on_chat = false;
             app.state.local_offset = utc;
             assert_eq!(app.handle(Msg::Resize { cols, rows }), None);
@@ -483,7 +484,7 @@ fn pf_06_one_child_per_refresh() {
     {
         let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
         // The design's frame is the Activity tab, so the case moves off the Chat start.
-        app.state.active_tab = bots_tui::state::Tab::Activity;
+        app.state.active_tab = bots_tui::ids::Tab::Activity;
         app.state.start_on_chat = false;
         assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
         assert_eq!(
@@ -737,7 +738,7 @@ fn tx_26_quick_presses_on_one_cell_count_as_a_double_and_a_triple_click() {
     let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
     let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
     app.state.mouse = true;
-    app.state.active_tab = bots_tui::state::Tab::Activity;
+    app.state.active_tab = bots_tui::ids::Tab::Activity;
     app.state.start_on_chat = false;
     assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
     // A body cell drawing the empty-state words, which every Activity frame holds.
@@ -949,8 +950,8 @@ fn tx_26_a_ctrl_click_runs_the_opener_with_the_link() {
         app.state.mouse = true;
         app.set_opener(vec![opener.clone()]);
         assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
-        app.state.active_tab = bots_tui::state::Tab::Chat;
-        app.state.chat_view.bot = Some(bots_tui::state::BotId("hello".to_string()));
+        app.state.active_tab = bots_tui::ids::Tab::Chat;
+        app.state.chat_view.bot = Some(bots_tui::ids::BotId("hello".to_string()));
         app.state.chat.rows = bots_tui::model::Transcript {
             version: 1,
             conversation_id: "hello".to_string(),

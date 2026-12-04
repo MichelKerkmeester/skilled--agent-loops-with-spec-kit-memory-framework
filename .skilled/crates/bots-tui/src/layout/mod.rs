@@ -14,3 +14,7 @@ pub mod overlay;
 pub mod palette;
 /// The list and detail geometry of a pane.
 pub mod pane;
+
+// ───────────────────────────────────────────────────────────────────
+// 1. IMPORTS
+// ───────────────────────────────────────────────────────────────────

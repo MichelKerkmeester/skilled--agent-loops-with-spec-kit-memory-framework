@@ -921,7 +921,8 @@ fn surroundings(
 /// The Chat tab with the bot chosen, in one read state, with an open ask and a send out where
 /// the case names them.
 fn surrounding_state(case: &str, cols: u16, rows: u16) -> bots_tui::state::State {
-    use bots_tui::state::{ChatSending, Payload, Surface};
+    use bots_tui::ids::Surface;
+    use bots_tui::state::{ChatSending, Payload};
     let mut state = chat_support::base(cols, rows);
     state.chat_view.bot = Some(chat_support::hello());
     match case {
@@ -969,7 +970,8 @@ fn surrounding_state(case: &str, cols: u16, rows: u16) -> bots_tui::state::State
 #[test]
 fn composer_surroundings_keep_their_order_and_the_cursor_in_the_composer() {
     use bots_tui::keys::Key;
-    use bots_tui::state::{update, Msg};
+    use bots_tui::state::Msg;
+    use bots_tui::update::update;
     for (cols, rows) in SURROUNDING_SIZES {
         let status_row = usize::from(rows) - 3;
         for case in [

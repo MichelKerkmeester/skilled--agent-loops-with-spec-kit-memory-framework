@@ -15,8 +15,9 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
+use crate::ids::Tab;
 use crate::keys::{Action, Context, Key, KeyMatch};
-use crate::state::{open_count, State, Tab};
+use crate::state::{open_count, State};
 use crate::style::look::Look;
 
 // ───────────────────────────────────────────────────────────────────
@@ -131,8 +132,9 @@ pub fn draw(frame: &mut Frame, area: Rect, state: &State, look: &Look) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ids::ItemId;
     use crate::model::{InboxItem, ItemState};
-    use crate::state::{AnsweredRow, Help, ItemId, Outcome, Overlay, Palette, Phase, Remote, Size};
+    use crate::state::{AnsweredRow, Help, Outcome, Overlay, Palette, Phase, Remote, Size};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
     use ratatui::backend::TestBackend;

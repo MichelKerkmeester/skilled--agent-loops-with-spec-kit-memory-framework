@@ -492,14 +492,15 @@ pub(crate) fn overlay_on_paste(state: &mut State, text: &str) {
 mod on_overlay_action {
     use super::super::apply;
     use super::*;
-    use crate::ids::{EpochMs, Tab};
+    use crate::ids::{EpochMs, Surface, Tab};
     use crate::keys::Key;
     use crate::model::InboxItem;
     use crate::state::{
-        cond, list_rows, row_label, update, utc, AnsweredRow, FailKind, Msg, Outcome, Payload,
-        Read, Size, Source, StatusLine, Surface,
+        cond, list_rows, row_label, utc, AnsweredRow, FailKind, Msg, Outcome, Payload, Read, Size,
+        Source, StatusLine,
     };
     use crate::update::test_support::overlay;
+    use crate::update::update;
 
     /// A state at a size the screen draws, so keys resolve against the overlay and not the too-small context.
     fn state_on_inbox() -> State {

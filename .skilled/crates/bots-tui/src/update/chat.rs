@@ -11,8 +11,8 @@
 use crate::ids::{BotId, Surface, Tab};
 use crate::keys::{Action, Key};
 use crate::layout::chat::{
-    chat_draft_width, chat_lines, chat_max_scroll, chat_width, chat_window_rows, viewer_max,
-    viewer_rows,
+    chat_draft_width, chat_lines, chat_max_scroll, chat_width, chat_window_rows,
+    transcript_matches, viewer_max, viewer_rows,
 };
 use crate::model::Transcript;
 use crate::text::draft::{
@@ -23,10 +23,10 @@ use crate::text::draft::{
 use super::reads::issue_chat_fetch;
 use super::{apply, readline_edit};
 use crate::state::{
-    chat_bots, chat_held, file_list_matches, history_matches, history_preview, is_notice,
-    picker_highlighted_row, picker_rows, transcript_matches, ChatError, ChatMode, ChatOk,
-    ChatQueued, ChatSending, ChatView, Effect, FileList, Payload, PickerRow, Read, ReadError,
-    Source, State, StatusLine,
+    chat_bots, chat_held, file_list_matches, file_list_passes, history_matches, history_preview,
+    is_notice, picker_highlighted_row, picker_rows, ChatError, ChatMode, ChatOk, ChatQueued,
+    ChatSending, ChatView, Effect, FileList, Payload, PickerRow, Read, ReadError, Source, State,
+    StatusLine,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -957,12 +957,6 @@ pub(crate) fn file_list_key(state: &mut State, key: Key) -> Option<Vec<Effect>> 
     Some(Vec::new())
 }
 
-/// Whether `key` passes through an open file list to the table: only the exit, redraw and
-/// suspend keys do, so the footer offers only those while the list is open.
-pub fn file_list_passes(key: Key) -> bool {
-    matches!(key, Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z'))
-}
-
 /// The status line `Ctrl+G` draws when neither `VISUAL` nor `EDITOR` names an editor.
 pub const EDITOR_UNSET: &str = "Ctrl+G: set VISUAL or EDITOR to edit the draft in an editor";
 
@@ -1178,7 +1172,8 @@ mod on_chat_action {
         chat_captioned, chat_composer_framed, chat_text_lines, chat_window, ChatLine, TextLine,
     };
     use crate::model::{InboxItem, ItemState, Message, Role, StatusPayload, StatusRow};
-    use crate::state::{context_stack, update, FailKind, Msg, Palette, Size, Verb};
+    use crate::state::{context_stack, FailKind, Msg, Palette, Size, Verb};
+    use crate::update::update;
 
     /// The status payload the picker reads, one bot row per id.
     fn status_with(bots: &[&str]) -> StatusPayload {
@@ -1635,7 +1630,8 @@ mod on_chat_action {
 mod conversation_tests {
     use super::*;
     use crate::model::ConversationSummary;
-    use crate::state::{update, FailKind, Msg};
+    use crate::state::{FailKind, Msg};
+    use crate::update::update;
 
     /// A state with one bot chosen, so a conversation list read has a bot to name.
     fn state_with_hello() -> State {
@@ -1754,7 +1750,9 @@ mod conversation_tests {
 #[cfg(test)]
 mod named_conversation_tests {
     use super::*;
-    use crate::state::{refresh, update, Msg, Size};
+    use crate::state::{Msg, Size};
+    use crate::update::reads::refresh;
+    use crate::update::update;
 
     /// A state on the chat tab with the hello bot chosen and one named conversation picked.
     fn state_on_chat(conversation: Option<&str>) -> State {

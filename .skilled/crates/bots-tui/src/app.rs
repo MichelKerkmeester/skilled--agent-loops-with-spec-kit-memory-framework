@@ -215,7 +215,10 @@ impl<'t, B: Backend> App<'t, B> {
         if let Some(open) = self.title {
             self.write_title(open);
         }
-        crate::state::on_editor_done(&mut self.state, outcome.map_err(|error| error.to_string()));
+        crate::update::chat::on_editor_done(
+            &mut self.state,
+            outcome.map_err(|error| error.to_string()),
+        );
     }
 
     /// Paints every cell of the next frame again without asking the terminal anything.
@@ -231,7 +234,7 @@ impl<'t, B: Backend> App<'t, B> {
     /// Reduces one message, hands off its effects and reports a quit.
     pub fn handle(&mut self, msg: Msg) -> Option<i32> {
         let before = self.state.open_count;
-        let effects = crate::state::update(&mut self.state, msg);
+        let effects = crate::update::update(&mut self.state, msg);
         // The event source ticks faster only while the working mark moves, so the flag follows
         // every message that can start or end a send.
         self.working
@@ -259,7 +262,7 @@ impl<'t, B: Backend> App<'t, B> {
                         if let Some(open) = self.title {
                             self.write_title(open);
                         }
-                        for effect in crate::state::refresh(&mut self.state) {
+                        for effect in crate::update::reads::refresh(&mut self.state) {
                             if let Some(worker) = &self.worker {
                                 worker.submit(&effect);
                             }
@@ -392,7 +395,7 @@ impl<'t, B: Backend> App<'t, B> {
         let state = &self.state;
         state.overlay.is_some()
             || state.palette.is_some()
-            || (state.active_tab == crate::state::Tab::Chat
+            || (state.active_tab == crate::ids::Tab::Chat
                 && state.chat_view.mode == crate::state::ChatMode::Typing)
     }
 
@@ -746,7 +749,8 @@ mod tests {
     use super::*;
     use crate::cli::{test_dir, test_program};
     use crate::event::ScriptedEvents;
-    use crate::state::{BotId, ChatMode, Palette, Tab, Verb};
+    use crate::ids::{BotId, Tab};
+    use crate::state::{ChatMode, Palette, Verb};
     use ratatui::backend::TestBackend;
 
     /// A terminal the loop can draw into without a real screen.

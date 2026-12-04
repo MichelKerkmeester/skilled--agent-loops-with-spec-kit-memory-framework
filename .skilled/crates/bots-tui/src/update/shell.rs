@@ -274,7 +274,8 @@ mod on_shell_action {
     use crate::ids::{BotId, ItemId, Surface};
     use crate::keys::Key;
     use crate::model::{InboxItem, Routine};
-    use crate::state::{update, Msg, Size};
+    use crate::state::{Msg, Size};
+    use crate::update::update;
 
     /// A state at a size the shell draws, so keys resolve against the shell and not the too-small context.
     fn state_on(tab: Tab) -> State {

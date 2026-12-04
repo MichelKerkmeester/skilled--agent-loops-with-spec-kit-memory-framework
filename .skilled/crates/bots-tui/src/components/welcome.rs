@@ -16,8 +16,9 @@ use ratatui::text::{Line, Span};
 use unicode_width::UnicodeWidthStr;
 
 use crate::components::status_mark::{marker, state_color};
+use crate::ids::Tab;
 use crate::model::RunState;
-use crate::state::{chat_bots, State, Tab};
+use crate::state::{chat_bots, State};
 use crate::style::look::Look;
 use crate::text::age::age;
 use crate::text::{clip, printable};

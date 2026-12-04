@@ -9,7 +9,8 @@
 // ───────────────────────────────────────────────────────────────────
 
 use crate::components::pane_frame::Pane;
-use crate::state::{BotId, ChatMode, EpochMs, PaneState, State};
+use crate::ids::{BotId, EpochMs};
+use crate::state::{ChatMode, PaneState, State};
 use crate::style::look::Look;
 use crate::text::{count, printable};
 // ───────────────────────────────────────────────────────────────────

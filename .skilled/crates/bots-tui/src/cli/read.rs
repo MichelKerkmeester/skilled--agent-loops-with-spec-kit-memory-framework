@@ -13,7 +13,8 @@ use std::sync::atomic::AtomicBool;
 
 use serde::Deserialize;
 
-use crate::state::{BotId, FailKind, Payload, Read, ReadError, Surface};
+use crate::ids::{BotId, Surface};
+use crate::state::{FailKind, Payload, Read, ReadError};
 
 use super::argv::{verb, Program};
 use super::child::{read_output, Stop};

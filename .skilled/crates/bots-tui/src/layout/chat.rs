@@ -8,12 +8,13 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use crate::model::Role;
+use crate::ids::{Surface, Tab};
+use crate::model::{InboxItem, ItemState, Role};
 use crate::state::{
-    chat_ask_item, chat_held_step, chat_notice, chat_queued_line, chat_search_line,
-    file_list_matches, ChatMode, PaneState, State, Tab,
+    chat_held_step_words, chat_queued_line, file_list_matches, history_matches, is_notice,
+    ChatMode, NoticeKey, PaneState, Source, State, StatusLine,
 };
-use crate::style::metrics::{COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS};
+use crate::style::metrics::{CHAT_ASK_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS};
 use crate::text::draft::wrap_draft;
 use crate::text::wrap_joined;
 
@@ -110,6 +111,92 @@ pub fn chat_composer_framed(state: &State) -> bool {
 /// the replies it cannot.
 pub fn chat_captioned(state: &State) -> bool {
     state.body_rows() >= COMPOSER_FRAMED_ROWS
+}
+
+/// The open Inbox item the chat's bot waits on, which the chat pane folds above its composer.
+///
+/// The row costs no read, because it comes from the inbox read the app already makes on every tab.
+/// It stays away where the status row already carries the notice, which is under the width the bots
+/// sidebar draws at. It stays away too where the body cannot hold the whole sentence, so one ask is
+/// never said twice and never arrives cut in half.
+pub fn chat_ask_item(state: &State) -> Option<&InboxItem> {
+    if !chat_composer_framed(state) || !state.sidebar() || state.body_rows() < CHAT_ASK_ROWS {
+        return None;
+    }
+    let bot = state.chat_view.bot.as_ref()?;
+    state
+        .inbox
+        .rows
+        .iter()
+        .find(|item| item.state == ItemState::Open && item.bot_id == bot.0)
+}
+
+/// The row under the notice that gives a held composer's next step once the transcript holds
+/// turns, where no welcome block is left to give it.
+pub fn chat_held_step(state: &State) -> Option<&'static str> {
+    chat_notice(state)?;
+    if state.chat.rows.messages.is_empty() {
+        return None;
+    }
+    chat_held_step_words(state)
+}
+
+/// The chat failure the Chat pane draws on its notice row, directly above the composer's top rule,
+/// with the key that acts on it. The status row keeps every screen-wide notice. Absent where the
+/// composer draws no rules, as on a short body, where the status row carries the failure instead.
+pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
+    if state.active_tab != Tab::Chat || !chat_composer_framed(state) {
+        return None;
+    }
+    let line = state.last_error.as_ref()?;
+    match line.source {
+        Source::ChatSend if is_notice(line) => Some((line, None)),
+        // A focused composer offers the resend key only while its draft holds a line for `Enter`
+        // to send. At rest the key focuses the composer, which is still a step the reader can take.
+        Source::ChatSend
+            if state.chat_view.mode == ChatMode::Typing
+                && state.chat_view.draft.trim().is_empty() =>
+        {
+            Some((line, None))
+        }
+        Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
+        Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
+        _ => None,
+    }
+}
+
+/// The search line drawn above the composer while a search is open: the transcript search's text,
+/// its place among the matches and its keys, or the history search's text and keys.
+pub fn chat_search_line(state: &State) -> Option<String> {
+    if let Some(search) = &state.transcript_search {
+        let found = transcript_matches(state).len();
+        let query = crate::text::printable(&search.query);
+        let place = match (search.query.is_empty(), found) {
+            (true, _) => String::new(),
+            (false, 0) => " (no match)".to_string(),
+            (false, n) if search.typing => {
+                format!(" · {}", crate::text::count(n, "match", "matches"))
+            }
+            // The place is counted from the newest match, the one the search starts on.
+            (false, n) => format!(" · {} of {n}", n.saturating_sub(search.at)),
+        };
+        let keys = if search.typing {
+            "Enter jump · Esc close"
+        } else {
+            "n N match · Esc end search"
+        };
+        return Some(format!("search: {query}{place} · {keys}"));
+    }
+    let search = state.history_search.as_ref()?;
+    let found = if search.query.is_empty() || !history_matches(state).is_empty() {
+        ""
+    } else {
+        " (no match)"
+    };
+    Some(format!(
+        "history: {}{found} · Ctrl+R older · Enter use · Esc cancel",
+        crate::text::printable(&search.query)
+    ))
 }
 
 /// The rows above the transcript's window: the caption with the blank row under it, then the row
@@ -317,6 +404,27 @@ pub fn chat_lines(state: &State, width: usize) -> Vec<ChatLine> {
         lines.push(ChatLine::StaleNote);
     }
     lines
+}
+
+/// The transcript's display lines holding the search text, as indexes into `chat_lines`, oldest
+/// first, so a reply that lands at the end keeps every earlier match at its index. An empty search
+/// text holds no match.
+pub fn transcript_matches(state: &State) -> Vec<usize> {
+    let Some(search) = &state.transcript_search else {
+        return Vec::new();
+    };
+    if search.query.is_empty() {
+        return Vec::new();
+    }
+    let needle = search.query.to_lowercase();
+    chat_lines(state, chat_width(state))
+        .iter()
+        .enumerate()
+        .filter(|(_, line)| {
+            matches!(line, ChatLine::Text(text) if text.line.to_lowercase().contains(&needle))
+        })
+        .map(|(at, _)| at)
+        .collect()
 }
 
 /// The rows the marker for the messages below the window takes. A window of four rows or more

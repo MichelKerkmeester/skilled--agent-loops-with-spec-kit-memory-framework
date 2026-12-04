@@ -31,6 +31,7 @@ use ratatui::buffer::{Buffer, Cell};
 use ratatui::style::{Color, Modifier};
 use ratatui::Terminal;
 
+use bots_tui::ids::{BotId, ItemId, Surface, Tab};
 use bots_tui::keys::Key;
 use bots_tui::model::{
     parse_utc, ActivityGroup, ActivityRow, ConversationSummary, Grant, InboxItem, ItemState,
@@ -39,10 +40,12 @@ use bots_tui::model::{
 };
 use bots_tui::screens;
 use bots_tui::state::{
-    on_answered, on_fetched, update, AnswerError, AnsweredRow, BotId, ChatMode, ChatSending,
-    FailKind, ItemId, Msg, Outcome, Overlay, Palette, Payload, Phase, Read, ReadError, Remote,
-    Scope, Size, Source, State, StatusLine, Surface, Tab,
+    AnswerError, AnsweredRow, ChatMode, ChatSending, FailKind, Msg, Outcome, Overlay, Palette,
+    Payload, Phase, Read, ReadError, Remote, Scope, Size, Source, State, StatusLine,
 };
+use bots_tui::update::answers::on_answered;
+use bots_tui::update::reads::on_fetched;
+use bots_tui::update::update;
 use bots_tui::Options;
 
 // ───────────────────────────────────────────────────────────────────

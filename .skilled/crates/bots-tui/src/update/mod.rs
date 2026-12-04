@@ -537,7 +537,7 @@ pub(crate) fn on_drag(state: &mut State, column: u16, row: u16) {
         column.clamp(region.x, region.right().saturating_sub(1)),
         row.clamp(region.y, region.bottom().saturating_sub(1)),
     );
-    state.selection = (head != anchor).then_some(crate::selection::Selection {
+    state.selection = (head != anchor).then_some(crate::state::Selection {
         anchor,
         head,
         region,

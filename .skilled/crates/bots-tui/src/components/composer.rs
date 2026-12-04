@@ -13,11 +13,11 @@ use unicode_width::UnicodeWidthStr;
 
 use crate::components::clip_spans;
 use crate::components::pane_frame::Composer;
-use crate::state::{
-    chat_draft_drawn_rows, chat_draft_rows, chat_draft_width, chat_held, draft_caret, wrap_draft,
-    BotId, ChatMode, State,
-};
+use crate::ids::BotId;
+use crate::layout::chat::{chat_draft_drawn_rows, chat_draft_rows, chat_draft_width};
+use crate::state::{chat_held, ChatMode, State};
 use crate::style::look::Look;
+use crate::text::draft::{draft_caret, wrap_draft};
 use crate::text::{clip, printable};
 
 // ───────────────────────────────────────────────────────────────────
@@ -268,7 +268,8 @@ mod tests {
     use ratatui::widgets::Paragraph;
     use ratatui::Terminal;
 
-    use crate::state::{chat_composer_framed, Size};
+    use crate::layout::chat::chat_composer_framed;
+    use crate::state::Size;
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

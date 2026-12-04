@@ -10,10 +10,11 @@ use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
 use super::support::*;
+use bots_tui::ids::{ItemId, Tab};
 use bots_tui::layout::frame::bands;
 use bots_tui::model::{InboxItem, ItemState};
 use bots_tui::screens;
-use bots_tui::state::{ItemId, Payload, State, Tab};
+use bots_tui::state::{Payload, State};
 use bots_tui::style::Theme;
 use bots_tui::Options;
 

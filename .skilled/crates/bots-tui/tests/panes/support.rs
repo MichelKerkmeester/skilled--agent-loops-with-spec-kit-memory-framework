@@ -12,6 +12,7 @@ use ratatui::Terminal;
 use unicode_width::UnicodeWidthStr;
 
 use super::common::frames;
+use bots_tui::ids::{Surface, Tab};
 use bots_tui::keys::Key;
 use bots_tui::layout::frame::bands;
 use bots_tui::model::{
@@ -19,11 +20,11 @@ use bots_tui::model::{
     RunState, StatusPayload, Transcript,
 };
 use bots_tui::screens;
-use bots_tui::state::{
-    on_answered, on_fetched, update, AnswerOk, FailKind, Msg, Payload, Read, ReadError, Scope,
-    Size, State, Surface, Tab,
-};
+use bots_tui::state::{AnswerOk, FailKind, Msg, Payload, Read, ReadError, Scope, Size, State};
 use bots_tui::style::Theme;
+use bots_tui::update::answers::on_answered;
+use bots_tui::update::reads::on_fetched;
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// The instant every fixture is written against.

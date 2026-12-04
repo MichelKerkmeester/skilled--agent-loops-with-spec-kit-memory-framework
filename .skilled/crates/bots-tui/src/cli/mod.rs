@@ -27,7 +27,9 @@ use std::sync::atomic::AtomicBool;
 use std::time::Duration;
 
 #[cfg(test)]
-use crate::state::{BotId, FailKind, ItemId, Payload, Scope, Surface};
+use crate::ids::{BotId, ItemId, Surface};
+#[cfg(test)]
+use crate::state::{FailKind, Payload, Scope};
 
 pub use argv::{verb, Program};
 pub use parse::{

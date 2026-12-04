@@ -5,9 +5,10 @@
 //! Refusals, gone items and expired items.
 
 use super::support::*;
+use bots_tui::ids::ItemId;
 use bots_tui::keys::Key;
 use bots_tui::model::ItemState;
-use bots_tui::state::{ItemId, Phase};
+use bots_tui::state::Phase;
 
 /// A refusal draws the runtime's own stderr line and leaves the item open to a retry.
 #[test]

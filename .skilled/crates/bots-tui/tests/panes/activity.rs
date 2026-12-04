@@ -8,9 +8,11 @@
 use std::ops::RangeInclusive;
 
 use super::support::*;
+use bots_tui::ids::Tab;
 use bots_tui::keys::Key;
 use bots_tui::model::ActivityGroup;
-use bots_tui::state::{update, Msg, Payload, Tab};
+use bots_tui::state::{Msg, Payload};
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// The list side of one drawn row at a hundred and twenty columns, the columns left of the

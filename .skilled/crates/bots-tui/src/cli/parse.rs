@@ -11,10 +11,11 @@
 use std::io::Write as _;
 use std::process::{Command, Stdio};
 
+use crate::ids::{BotId, Surface};
 use crate::model::{
     ActivityPayload, ConversationList, InboxPayload, RoutinesPayload, StatusPayload, Transcript,
 };
-use crate::state::{BotId, Payload, Surface};
+use crate::state::Payload;
 
 use super::argv::verb;
 

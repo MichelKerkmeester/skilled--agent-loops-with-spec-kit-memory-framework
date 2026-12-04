@@ -5,9 +5,11 @@
 //! The filter command narrowing a list tab's rows and the frame that says so.
 
 use super::support::*;
+use bots_tui::ids::{BotId, Tab};
 use bots_tui::keys::Key;
 use bots_tui::model::{ActivityGroup, ActivityRow, Routine};
-use bots_tui::state::{update, BotId, Msg, Payload, State, Tab};
+use bots_tui::state::{Msg, Payload, State};
+use bots_tui::update::update;
 use bots_tui::Options;
 
 /// Presses one key through the reducer, as the event loop does.

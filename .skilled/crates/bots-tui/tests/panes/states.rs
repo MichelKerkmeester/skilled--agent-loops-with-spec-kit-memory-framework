@@ -5,7 +5,8 @@
 //! The five pane states and their titles.
 
 use super::support::*;
-use bots_tui::state::{PaneState, Payload, Surface, Tab};
+use bots_tui::ids::{Surface, Tab};
+use bots_tui::state::{PaneState, Payload};
 use bots_tui::Options;
 
 /// The body's first row, which a page's title and a list's first line both take.

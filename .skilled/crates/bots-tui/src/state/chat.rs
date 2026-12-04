@@ -8,12 +8,10 @@
 // 1. IMPORTS
 // ───────────────────────────────────────────────────────────────────
 
-use crate::ids::{BotId, EpochMs, Surface, Tab};
-use crate::layout::chat::{chat_composer_framed, chat_lines, chat_width, ChatLine};
-use crate::model::{ConversationSummary, InboxItem, ItemState, Role};
-use crate::style::metrics::CHAT_ASK_ROWS;
+use crate::ids::{BotId, EpochMs};
+use crate::keys::Key;
+use crate::model::{ConversationSummary, Role};
 
-use super::status::{is_notice, Source, StatusLine};
 use super::State;
 
 // ───────────────────────────────────────────────────────────────────
@@ -161,6 +159,10 @@ pub struct TranscriptSearch {
 
 /// The refusals of a chat read that no typed line can fix, so the composer draws held.
 pub(crate) const HELD_REASONS: &[&str] = &["bot-unknown", "identity-unknown"];
+
+/// The most matches the at-sign file list shows. The listing itself is not capped, so a typed
+/// name reaches every path.
+pub const FILE_LIST_MAX: usize = 200;
 
 /// The key a chat notice names: a refused send's draft is back to send again, and a failed read
 /// is read again.
@@ -310,61 +312,6 @@ pub(crate) fn history_preview(state: &mut State) {
     state.chat_view.draft = shown;
 }
 
-/// The transcript's display lines holding the search text, as indexes into `chat_lines`, oldest
-/// first, so a reply that lands at the end keeps every earlier match at its index. An empty search
-/// text holds no match.
-pub fn transcript_matches(state: &State) -> Vec<usize> {
-    let Some(search) = &state.transcript_search else {
-        return Vec::new();
-    };
-    if search.query.is_empty() {
-        return Vec::new();
-    }
-    let needle = search.query.to_lowercase();
-    chat_lines(state, chat_width(state))
-        .iter()
-        .enumerate()
-        .filter(|(_, line)| {
-            matches!(line, ChatLine::Text(text) if text.line.to_lowercase().contains(&needle))
-        })
-        .map(|(at, _)| at)
-        .collect()
-}
-
-/// The search line drawn above the composer while a search is open: the transcript search's text,
-/// its place among the matches and its keys, or the history search's text and keys.
-pub fn chat_search_line(state: &State) -> Option<String> {
-    if let Some(search) = &state.transcript_search {
-        let found = transcript_matches(state).len();
-        let query = crate::text::printable(&search.query);
-        let place = match (search.query.is_empty(), found) {
-            (true, _) => String::new(),
-            (false, 0) => " (no match)".to_string(),
-            (false, n) if search.typing => {
-                format!(" · {}", crate::text::count(n, "match", "matches"))
-            }
-            // The place is counted from the newest match, the one the search starts on.
-            (false, n) => format!(" · {} of {n}", n.saturating_sub(search.at)),
-        };
-        let keys = if search.typing {
-            "Enter jump · Esc close"
-        } else {
-            "n N match · Esc end search"
-        };
-        return Some(format!("search: {query}{place} · {keys}"));
-    }
-    let search = state.history_search.as_ref()?;
-    let found = if search.query.is_empty() || !history_matches(state).is_empty() {
-        ""
-    } else {
-        " (no match)"
-    };
-    Some(format!(
-        "history: {}{found} · Ctrl+R older · Enter use · Esc cancel",
-        crate::text::printable(&search.query)
-    ))
-}
-
 /// The queued line the Chat pane draws above its composer: the one written for the conversation
 /// on screen.
 pub fn chat_queued_line(state: &State) -> Option<&ChatQueued> {
@@ -403,9 +350,15 @@ pub fn file_list_matches(state: &State) -> Vec<String> {
         .iter()
         .filter(|path| path.to_lowercase().contains(&needle))
         // The listing holds every path, so the cap falls on what the list shows.
-        .take(crate::data::FILE_LIST_MAX)
+        .take(FILE_LIST_MAX)
         .cloned()
         .collect()
+}
+
+/// Whether `key` passes through an open file list to the table: only the exit, redraw and
+/// suspend keys do, so the footer offers only those while the list is open.
+pub fn file_list_passes(key: Key) -> bool {
+    matches!(key, Key::Ctrl('d') | Key::Ctrl('l') | Key::Ctrl('z'))
 }
 
 /// The reason and the detail of a refusal the runtime printed as one JSON object under `--json`,
@@ -452,64 +405,12 @@ pub fn chat_held(state: &State) -> Option<String> {
     })
 }
 
-/// The open Inbox item the chat's bot waits on, which the chat pane folds above its composer.
-///
-/// The row costs no read, because it comes from the inbox read the app already makes on every tab.
-/// It stays away where the status row already carries the notice, which is under the width the bots
-/// sidebar draws at. It stays away too where the body cannot hold the whole sentence, so one ask is
-/// never said twice and never arrives cut in half.
-pub fn chat_ask_item(state: &State) -> Option<&InboxItem> {
-    if !chat_composer_framed(state) || !state.sidebar() || state.body_rows() < CHAT_ASK_ROWS {
-        return None;
-    }
-    let bot = state.chat_view.bot.as_ref()?;
-    state
-        .inbox
-        .rows
-        .iter()
-        .find(|item| item.state == ItemState::Open && item.bot_id == bot.0)
-}
-
 /// The next step a held composer's refusal gives, while the composer is held.
 pub fn chat_held_step_words(state: &State) -> Option<&'static str> {
     chat_held(state)?;
     let line = state.chat.error.as_deref()?.lines().next()?;
     let (reason, detail) = refusal_of(line)?;
     refusal_words(&reason, &detail).1
-}
-
-/// The row under the notice that gives a held composer's next step once the transcript holds
-/// turns, where no welcome block is left to give it.
-pub fn chat_held_step(state: &State) -> Option<&'static str> {
-    chat_notice(state)?;
-    if state.chat.rows.messages.is_empty() {
-        return None;
-    }
-    chat_held_step_words(state)
-}
-
-/// The chat failure the Chat pane draws on its notice row, directly above the composer's top rule,
-/// with the key that acts on it. The status row keeps every screen-wide notice. Absent where the
-/// composer draws no rules, as on a short body, where the status row carries the failure instead.
-pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
-    if state.active_tab != Tab::Chat || !chat_composer_framed(state) {
-        return None;
-    }
-    let line = state.last_error.as_ref()?;
-    match line.source {
-        Source::ChatSend if is_notice(line) => Some((line, None)),
-        // A focused composer offers the resend key only while its draft holds a line for `Enter`
-        // to send. At rest the key focuses the composer, which is still a step the reader can take.
-        Source::ChatSend
-            if state.chat_view.mode == ChatMode::Typing
-                && state.chat_view.draft.trim().is_empty() =>
-        {
-            Some((line, None))
-        }
-        Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
-        Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
-        _ => None,
-    }
 }
 
 /// The label of a notice's key in the mode the chat is in: a typed line sends with `Enter` and

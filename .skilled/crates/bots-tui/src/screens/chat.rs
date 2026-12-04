@@ -22,16 +22,20 @@ use crate::components::scroll_marker;
 use crate::components::turn;
 use crate::components::welcome::{form_for_no_bot, welcome_rows, Form, Target};
 use crate::components::working_line;
+use crate::ids::BotId;
+use crate::layout::chat::{
+    chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
+    chat_draft_width, chat_file_list_rows, chat_held_step, chat_notice, chat_search_line,
+    chat_transcript_rows, chat_window, chat_window_rows, file_list_window, viewer_lines,
+    viewer_max, viewer_rows, viewer_width, ChatLine,
+};
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
-    chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
-    chat_draft_width, chat_file_list_rows, chat_held, chat_held_step, chat_held_step_words,
-    chat_notice, chat_queued_line, chat_search_line, chat_transcript_rows, chat_window,
-    chat_window_rows, draft_caret, draft_index_at, file_list_matches, file_list_window,
-    notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines, viewer_max,
-    viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState, PickerRow, State,
+    chat_held, chat_held_step_words, chat_queued_line, file_list_matches, notice_key_label,
+    picker_rows, refusal_of, refusal_words, ChatMode, NoticeKey, PaneState, PickerRow, State,
 };
 use crate::style::look::Look;
+use crate::text::draft::{draft_caret, draft_index_at};
 use crate::text::{clip, printable};
 
 // ───────────────────────────────────────────────────────────────────
@@ -695,9 +699,10 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
 mod tests {
     use super::*;
 
+    use crate::ids::{ItemId, Tab};
     use crate::layout::frame::body_rect;
     use crate::model::{InboxItem, ItemState, Message, Role, StatusPayload, StatusRow, Transcript};
-    use crate::state::{ItemId, Remote, Size, Tab};
+    use crate::state::{Remote, Size};
     use crate::style::look::Tier;
     use crate::style::sheet::SHEET;
 

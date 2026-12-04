@@ -5,8 +5,9 @@
 //! The check page the three list panes draw while the repository holds no bot.
 
 use super::support::*;
+use bots_tui::ids::Tab;
 use bots_tui::model::StatusPayload;
-use bots_tui::state::{Payload, Size, State, Tab};
+use bots_tui::state::{Payload, Size, State};
 use bots_tui::Options;
 
 /// A status payload from a repository with no bot whose index has not been built.
