@@ -1285,6 +1285,93 @@ mod tests {
         assert_eq!(app.state.active_tab, Tab::Routines);
     }
 
+    /// The filter a menu reads after its keys reached the loop on the Activity tab.
+    fn menu_filter_after(steps: &[(&str, u64)], name: &str) -> String {
+        let dir = test_dir(name);
+        let program = test_program(&dir.join("argv.log"), "ok");
+        let mut terminal = test_terminal();
+        let mut app = App::new(&mut terminal, program, Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        assert_eq!(app.state.active_tab, Tab::Activity);
+        let t0 = Instant::now();
+        let mut last = t0;
+        for (keys, at) in steps {
+            last = t0 + Duration::from_millis(*at);
+            feed_burst(&mut app, keys, last);
+        }
+        assert_eq!(app.flush_burst(last + Duration::from_millis(200)), None);
+        app.state
+            .palette
+            .as_ref()
+            .map(|palette| palette.filter.clone())
+            .expect("the menu is open")
+    }
+
+    /// Keys that reach the menu's filter at one instant land as typed text, so none is lost.
+    #[test]
+    fn tx_10_a_command_typed_at_one_instant_lands_whole_in_the_filter() {
+        assert_eq!(
+            menu_filter_after(&[("/pau", 0)], "tx-10-filter-burst"),
+            "pau"
+        );
+    }
+
+    /// A key typed alone and two that follow it together all reach the filter, in order.
+    #[test]
+    fn tx_10_a_batched_pair_after_a_typed_key_lands_in_the_filter() {
+        assert_eq!(
+            menu_filter_after(&[("/", 0), ("r", 100), ("ou", 300)], "tx-10-filter-pair"),
+            "rou"
+        );
+    }
+
+    /// A `y` and a return that reach an open ask at one instant are a paste, so they answer
+    /// nothing and the ask stays idle.
+    #[test]
+    fn tx_10_a_burst_on_an_open_ask_never_answers() {
+        let dir = test_dir("tx-10-ask-burst");
+        let log = dir.join("argv.log");
+        let program = test_program(&log, "ok");
+        let mut terminal = test_terminal();
+        let mut app = App::new(&mut terminal, program, Options::default());
+        assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+        assert_eq!(
+            app.handle(Msg::Tick {
+                now: 1_795_641_244_000
+            }),
+            None
+        );
+        assert!(app.settle(Duration::from_secs(10)));
+        let t0 = Instant::now();
+        assert_eq!(app.feed(Msg::Key(Key::Char(']')), t0), None);
+        assert_eq!(app.feed(Msg::Key(Key::Enter), t0), None);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(200)), None);
+        assert!(
+            app.state
+                .overlay
+                .as_ref()
+                .is_some_and(|overlay| overlay.phase == crate::state::Phase::Idle),
+            "the ask did not open idle"
+        );
+        let t1 = t0 + Duration::from_millis(500);
+        assert_eq!(app.feed(Msg::Key(Key::Char('y')), t1), None);
+        assert_eq!(app.feed(Msg::Key(Key::Enter), t1), None);
+        assert_eq!(app.flush_burst(t1 + Duration::from_millis(200)), None);
+        assert!(
+            app.state
+                .overlay
+                .as_ref()
+                .is_some_and(|overlay| overlay.phase == crate::state::Phase::Idle),
+            "the burst answered the ask"
+        );
+        assert!(app.settle(Duration::from_secs(10)));
+        let calls = logged(&log);
+        assert!(
+            !calls.lines().any(|line| line.starts_with("answer")),
+            "{calls}"
+        );
+    }
+
     #[test]
     fn ui_16_title_text_reads_bots_or_the_waiting_count() {
         assert_eq!(title_text(0), "bots");

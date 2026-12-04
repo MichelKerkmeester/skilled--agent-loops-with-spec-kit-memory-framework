@@ -1051,6 +1051,7 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Paste(text) => {
             mark_touched(state);
             overlay_on_paste(state, &text);
+            palette_on_paste(state, &text);
             chat_on_paste(state, &text);
             Vec::new()
         }
@@ -4016,6 +4017,25 @@ fn overlay_on_paste(state: &mut State, text: &str) {
     let at = draft_byte(&overlay.buffer, overlay.caret);
     overlay.buffer.insert_str(at, &pasted);
     overlay.caret += pasted.chars().count();
+}
+
+/// Types the first line of a paste into the menu's filter, each character as a typed key would,
+/// so keys that reach the loop together land there in order. The confirm line takes no paste,
+/// so a run never confirms a verb.
+fn palette_on_paste(state: &mut State, text: &str) {
+    if state.overlay.is_some() {
+        return;
+    }
+    let Some(palette) = state.palette.as_ref() else {
+        return;
+    };
+    if palette.confirm.is_some() {
+        return;
+    }
+    let first_line = text.split(['\r', '\n']).next().unwrap_or_default();
+    for c in first_line.chars().filter(|c| !c.is_control()) {
+        on_shell_action(state, Action::PaletteType(c));
+    }
 }
 
 /// The status line a send draws when it removed hidden characters from the draft.
