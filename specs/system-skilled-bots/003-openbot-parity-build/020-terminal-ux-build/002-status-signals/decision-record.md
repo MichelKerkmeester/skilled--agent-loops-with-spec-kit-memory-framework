@@ -8,9 +8,9 @@ contextType: "implementation"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals"
-    last_updated_at: "2026-12-04T00:00:00Z"
-    last_updated_by: "020-002-build"
-    recent_action: "Recorded the build-time readings taken under Q110"
+    last_updated_at: "2026-12-04T11:00:00Z"
+    last_updated_by: "020-002-tx01"
+    recent_action: "Recorded TX-01 as built under Q113 and the port readings as ADR-011"
     next_safe_action: "The operator confirms or reverses each reading"
     blockers: []
     key_files: []
@@ -31,7 +31,7 @@ _memory:
 ---
 
 <!-- ANCHOR:adr-001 -->
-## ADR-001: TX-01 is held because its lift source cannot be read offline
+## ADR-001: TX-01 was held because its lift source could not be read offline, and is now built (Q113)
 
 ### Metadata
 
@@ -63,6 +63,8 @@ D8 makes TX-01 an adapted port of `codex-rs/tui/src/notifications/osc.rs` at Cod
 **We chose**: hold TX-01 whole. T001, T007, the TX-01 sentence of T006 and the W10 check stay open, and AC-001 and AC-007 stay `Unmet`.
 
 **How it works**: the other four rows build as planned. `Cargo.toml` stays unchanged, so REQ-011 still holds. When the operator allows the read, T001 and T007 run as written and nothing built here has to move.
+
+**Update, held to built (operator Q113, 2026-12-04)**: the operator allowed one read-only fetch of the pinned Codex files, `osc.rs`, `NOTICE` and `LICENSE` at `7fbe0a8018eb3ea4db1cefa7cd37005c83b24bbc`, and the coordinator made it. TX-01 is built from that copy as D8 states it: `$CR/src/notify_osc.rs` with the Apache-2.0 header, the NOTICE lines, the Ratatui lines and a statement of changes, registered in `$CR/src/lib.rs`, named in `$TP` and in the crate README's licence section, with `Cargo.toml` unchanged. T001 and T007 are done, and AC-001 and AC-007 are Met. The readings the port took are ADR-011.
 <!-- /ANCHOR:adr-001-decision -->
 
 ---
@@ -120,7 +122,7 @@ D8 makes TX-01 an adapted port of `codex-rs/tui/src/notifications/osc.rs` at Cod
 
 **What changes**: nothing in the crate. The Gates table of `implementation-summary.md` records the W10 check as not run.
 
-**How to roll back**: run T001 and T007 once the operator allows the read, and mark AC-001 and AC-007 on their checks.
+**How to roll back**: run T001 and T007 once the operator allows the read, and mark AC-001 and AC-007 on their checks. Both ran under Q113; to undo the port, revert its commit, which removes `notify_osc.rs` and its two notice entries together.
 <!-- /ANCHOR:adr-001-impl -->
 <!-- /ANCHOR:adr-001 -->
 
@@ -916,6 +918,8 @@ The coordinator's close ruling marks every acceptance row Met except AC-001 and 
 **We chose**: AC-009 stays `Unmet`, noting that strict validation passes and that its only gap is the two held rows.
 
 **How it works**: AC-009 turns Met on its own once AC-001 and AC-007 do, with no other change.
+
+**Update (Q113)**: TX-01 is built, AC-001 and AC-007 are Met, and AC-009's own check now passes, so AC-009 is Met.
 <!-- /ANCHOR:adr-010-decision -->
 
 ---
@@ -975,3 +979,107 @@ The coordinator's close ruling marks every acceptance row Met except AC-001 and 
 **How to roll back**: mark the row Met if the operator rules that the held rows do not count against it.
 <!-- /ANCHOR:adr-010-impl -->
 <!-- /ANCHOR:adr-010 -->
+
+---
+
+<!-- ANCHOR:adr-011 -->
+## ADR-011: The ported notifier decides by `TERM_PROGRAM`, `TMUX` and a terminal stdout, and posts OSC 9 only
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator under Q110, revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-011-context -->
+### Context
+
+D8 says the Codex file's `NotificationCapabilities`, which lives in `codex-rs/tui/src/terminal_capabilities.rs`, is not ported but rewritten in `notify_osc.rs` as a `TERM_PROGRAM` check. The one fetch under Q113 took `osc.rs`, `NOTICE` and `LICENSE` only, so that second file was never read. REQ-001 asks for OSC 9 on the terminals the lifted file supports, a tmux wrap and the bell elsewhere, and the round's test list adds a stdout that is not a terminal and a terminal off the allow-list. The lifted file also carries an OSC 777 form that posts under a `Codex` title.
+
+### Constraints
+
+- No second fetch and no network (Q113, the unit's build rules).
+- `Cargo.toml` stays unchanged, so the port uses `std` and `crossterm` only.
+- No branding of another product in what the screen writes.
+<!-- /ANCHOR:adr-011-context -->
+
+---
+
+<!-- ANCHOR:adr-011-decision -->
+### Decision
+
+**We chose**: `NotificationCapabilities::from_env(stdout_is_terminal, TERM_PROGRAM, TMUX)` in `notify_osc.rs`, read once when the loop starts.
+
+**How it works**:
+- A stdout that is not a terminal gets no sequence, so the rise rings the plain bell as it did before.
+- A non-empty `TMUX` means tmux: the OSC 9 sequence is wrapped for tmux to pass through, with no body limit, since the terminal outside tmux is not known.
+- Otherwise `TERM_PROGRAM` must be `iTerm.app`, `WezTerm` or `ghostty`. Ghostty's body limit is 255 bytes, the value the lifted Ghostty test uses. Any other terminal rings the plain bell.
+- Only OSC 9 is posted. The OSC 777 form and its `Codex` title are dropped.
+- The body reads `bots: <n> waiting`, the count after the rise, and a posted notification takes the place of the bell rather than adding one.
+<!-- /ANCHOR:adr-011-decision -->
+
+---
+
+<!-- ANCHOR:adr-011-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Short allow-list, tmux wrap, bell off a terminal (chosen)** | matches D8 and REQ-001, and needs no second read | a terminal that shows OSC 9 but is not listed gets the bell | 8/10 |
+| Port `terminal_capabilities.rs` | follows upstream's own list | the file was not fetched, and D8 says not to port it | 2/10 |
+| A longer allow-list, kitty and others | more terminals notify | each extra entry is unverified here | 5/10 |
+| Under tmux, ring the bell instead | never sends a sequence tmux may drop | contradicts REQ-001's tmux wrap | 3/10 |
+
+**Why this one**: every listed terminal is one the lifted file's own tests or its tmux path cover, and the fallback is the bell the screen already rang.
+<!-- /ANCHOR:adr-011-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-011-consequences -->
+### Consequences
+
+**What improves**:
+- a rise in the open count reaches the desktop on the three listed terminals and inside tmux.
+
+**What it costs**:
+- tmux drops the wrapped sequence unless its `allow-passthrough` option is on, and then no bell rings either.
+- the call in `app::run` that sets the notifier from the environment is held by reading only. A scratch mutation that removed it left every test green, because the tests build the `App` with a chosen notifier.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A listed terminal drops OSC 9 in some version | L | the operator can trim the list; the bell path is unchanged |
+| The `app::run` wire is removed unnoticed | M | the narrow review reads it, and the README names the behaviour |
+<!-- /ANCHOR:adr-011-consequences -->
+
+---
+
+<!-- ANCHOR:adr-011-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | D8 asks for the rewrite and the source of the second file was not read |
+| 2 | **Beyond Local Maxima?** | PASS | four options were weighed |
+| 3 | **Sufficient?** | PASS | one function and one constant |
+| 4 | **Fits Goal?** | PASS | REQ-001's three paths and the round's two edge paths each have a test |
+| 5 | **Open Horizons?** | PASS | the list is one constant |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-011-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-011-impl -->
+### Implementation
+
+**What changes**: `$CR/src/notify_osc.rs`, the notifier slot and its use in `$CR/src/app.rs`, the `tx_01_` tests in `notify_osc.rs` and `$CR/tests/end_to_end.rs`.
+
+**How to roll back**: edit `OSC9_TERMINALS` to change the list, or revert the TX-01 commit to return to the bell alone.
+<!-- /ANCHOR:adr-011-impl -->
+<!-- /ANCHOR:adr-011 -->

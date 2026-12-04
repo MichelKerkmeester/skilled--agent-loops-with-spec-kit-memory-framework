@@ -11,8 +11,8 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals"
     last_updated_at: "2026-12-04T02:40:00Z"
     last_updated_by: "020-002-close"
-    recent_action: "Closed the Z2 round 2 review; TX-01 stays held, so the unit stays In Progress"
-    next_safe_action: "The operator rules on the TX-01 hold (question #18)"
+    recent_action: "Built TX-01 from the fetched Codex copy (Q113); every acceptance row is Met"
+    next_safe_action: "The coordinator's narrow Fable re-review of the TX-01 commits"
     blockers: []
     key_files: []
     session_dedup:
@@ -83,7 +83,7 @@ and findings belong here.
 | Item | State | Evidence |
 |------|-------|----------|
 | Goal authored | Done | `node .skilled/skills/sk-doc/sk-create-goal/scripts/check-goal.cjs specs/system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/002-status-signals` prints `RESULT: PASSED` |
-| Build | In Progress | TX-07, TX-08, TX-21 and TX-23 built; Z2 round 2 returned pass and the close fixed N1 and N2 at `531ecf52c96`. TX-01 held for the operator (ADR-001, question #18), so AC-001, AC-007 and AC-009 stay Unmet |
+| Build | In Progress | TX-07, TX-08, TX-21 and TX-23 built; Z2 round 2 returned pass and the close fixed N1 and N2 at `531ecf52c96`. TX-01 built at `b4e0a222e8a` from the copy the operator allowed under Q113, so every acceptance row is Met; the narrow Fable re-review of the TX-01 commits is pending |
 
 ### Deviations and findings
 
@@ -95,7 +95,8 @@ and findings belong here.
 | PD-10 startup row | The coordinator's revisable choice, as PD-10 in the PD table of ../spec.md states it. |
 | PD-11 frame fixtures | The coordinator's revisable choice, as PD-11 in the PD table of ../spec.md states it. |
 | PD-12 test names | The coordinator's revisable choice, as PD-12 in the PD table of ../spec.md states it. |
-| ADR-001 | TX-01 held, because the lift source is not on disk and Q110 bars network. T001, T007, the TX-01 sentence of T006 and the W10 check stay open. |
+| ADR-001 | TX-01 was held, because the lift source was not on disk and Q110 barred network. Under Q113 it is built from the one fetched copy, and T001, T007 and the TX-01 sentence of T006 are done. |
+| ADR-011 | The ported notifier posts OSC 9 on iTerm2, WezTerm or Ghostty, wraps it inside tmux and rings the bell elsewhere or off a terminal. |
 | ADR-002 | The spinner moves in the chat working line only, and Activity rows keep `◑`. |
 | ADR-003 | A piped screen draws exactly Mono, bold and dim included, so only the colour half of the non-tty rule holds. |
 | ADR-004 | The 250 ms tick runs only while a chat send is out. An earlier build ticked for a working run and failed the idle check. |
