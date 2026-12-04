@@ -143,6 +143,14 @@ pub enum Ink {
     Literal,
     /// A line a highlighted diff adds.
     Added,
+    /// The chip behind a needs-you glyph.
+    ChipQuestion,
+    /// The needs-you glyph on its chip.
+    ChipQuestionText,
+    /// The chip behind a failed glyph.
+    ChipFailed,
+    /// The failed glyph on its chip.
+    ChipFailedText,
 }
 
 /// One colour per ink, so a role names a meaning and the palette decides the value.
@@ -194,6 +202,14 @@ pub struct Inks {
     pub literal: Colour,
     /// A line a highlighted diff adds.
     pub added: Colour,
+    /// The chip behind a needs-you glyph.
+    pub chip_question: Colour,
+    /// The needs-you glyph on its chip.
+    pub chip_question_text: Colour,
+    /// The chip behind a failed glyph.
+    pub chip_failed: Colour,
+    /// The failed glyph on its chip.
+    pub chip_failed_text: Colour,
 }
 
 /// Which side of mid grey the terminal's background sits on.
@@ -355,6 +371,10 @@ pub struct Roles {
     pub mark_recurring: Role,
     /// The mark for a state word this build does not know.
     pub mark_unknown: Role,
+    /// The needs-you glyph on its chip.
+    pub chip_needs_you: Role,
+    /// The failed glyph on its chip.
+    pub chip_failed: Role,
     /// The text of the operator's turn, drawn on the band behind it.
     pub turn_band: Role,
     /// The prompt mark that opens the operator's turn, drawn on the band behind it.
@@ -883,7 +903,11 @@ fn surface_ink(pair: Pair, inks: &Inks, ink: Ink) -> Colour {
         | Ink::Code
         | Ink::Keyword
         | Ink::Literal
-        | Ink::Added => inks.get(ink),
+        | Ink::Added
+        | Ink::ChipQuestion
+        | Ink::ChipQuestionText
+        | Ink::ChipFailed
+        | Ink::ChipFailedText => inks.get(ink),
     }
 }
 
@@ -913,6 +937,10 @@ impl Inks {
             Ink::Keyword => self.keyword,
             Ink::Literal => self.literal,
             Ink::Added => self.added,
+            Ink::ChipQuestion => self.chip_question,
+            Ink::ChipQuestionText => self.chip_question_text,
+            Ink::ChipFailed => self.chip_failed,
+            Ink::ChipFailedText => self.chip_failed_text,
         }
     }
 }
@@ -1280,7 +1308,7 @@ mod tests {
     use crate::style::sheet::SHEET;
 
     /// Every ink, so a sweep can try each one without naming a role.
-    const INKS: [Ink; 22] = [
+    const INKS: [Ink; 26] = [
         Ink::Text,
         Ink::Dim,
         Ink::Accent,
@@ -1303,6 +1331,10 @@ mod tests {
         Ink::Keyword,
         Ink::Literal,
         Ink::Added,
+        Ink::ChipQuestion,
+        Ink::ChipQuestionText,
+        Ink::ChipFailed,
+        Ink::ChipFailedText,
     ];
 
     /// Every surface, so a sweep can try each one.

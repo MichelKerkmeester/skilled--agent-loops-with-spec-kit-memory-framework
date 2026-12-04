@@ -47,6 +47,10 @@ const SIZES: [(u16, u16); 3] = [(140, 40), (120, 40), (24, 8)];
 // 1. THE DRAW
 // ───────────────────────────────────────────────────────────────────
 
+/// The two state chips' fills: a needs-you or failed glyph keeps its own one-cell chip wherever it
+/// stands, so a cell carrying one is the glyph's and not the surface's.
+const CHIPS: [Color; 2] = [Color::Rgb(0xea, 0x58, 0x0c), Color::Rgb(0xe4, 0x00, 0x14)];
+
 /// The options a band is read at: the richest tier, where every surface draws its fill.
 fn colour() -> Options {
     Options {
@@ -182,6 +186,9 @@ fn shown_bot_fill(size: &str, case: &str, state: &State, cells: &Buffer) -> Colo
 fn assert_banded(size: &str, case: &str, cells: &Buffer, rect: Rect, row: u16, fill: Color) {
     for x in rect.left()..rect.right() {
         let cell = &cells[(x, row)];
+        if CHIPS.contains(&cell.bg) {
+            continue;
+        }
         assert_eq!(
             cell.bg,
             fill,
