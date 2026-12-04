@@ -11,15 +11,15 @@ _memory:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
     last_updated_at: "2026-12-04T11:30:00Z"
     last_updated_by: "020-004-q118"
-    recent_action: "Q118 round: row click built, Chat d added as REQ-012, every row Met"
-    next_safe_action: "Coordinator's narrow Fable review of the Q118 commits, then merge"
+    recent_action: "Reopened for the mouse and start-up round (Q122, Q123, Q125, Q126): REQ-013 to REQ-022 added Unmet"
+    next_safe_action: "Build row 0, plan row 3, then rows 1 to 7"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-004-ac"
       parent_session_id: null
-    completion_pct: 100
+    completion_pct: 55
     open_questions: []
     answered_questions: []
 ---
@@ -39,7 +39,7 @@ _memory:
 
 **Packet:** `system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help`
 **Level:** 2
-**Status:** Complete
+**Status:** In Progress
 **Date:** 2026-12-02
 <!-- /ANCHOR:metadata -->
 
@@ -75,6 +75,16 @@ F=$N/004-navigation-and-help
 | AC-010 | REQ-010 | Given the child's diff, When one Fable 5.2 medium review reads it, Then it records a pass and no open fail, with no Opus stand-in | `rg -c '\| fable \| medium \| pass \|$' $F/evidence/review.md` prints at least `1`, and `rg -c '\| fail \|$' $F/evidence/review.md` prints nothing. Observed at the close-up: the first printed `2` (the build row, Z2 round 1 VERDICT pass 0/0/6, and the round 2 row, pass 0/0/2) and the second printed nothing. The seven round-1 `z2-` rows read `closed`; N-1 and N-2 are fixed, N-1 waiting on the coordinator's narrow check | Met | - |
 | AC-011 | REQ-011 | Given this folder, When strict validation runs, Then it prints `RESULT: PASSED` and no acceptance row reads `Unmet` | `bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh $F --strict` prints `RESULT: PASSED`, and `rg -c '\| Unmet \|' $F/acceptance-criteria.md` prints nothing. Observed at the close-up: strict validation printed `RESULT: PASSED` and `rg -c '\| Unmet \|'` printed `2`, AC-006 and this row. Observed at the Q118 close, after AC-006 turned Met with the row click (Q118, ADR-006): strict validation prints `RESULT: PASSED` and `rg -c '\| Unmet \|'` prints nothing (exit 1) | Met | - |
 | AC-012 | REQ-012 | Given the Chat tab with no message typed, at 80 by 24 and at 140 by 40, When `d` runs, Then the chat fields (`conversation`, `default bot`, `messages`) dock in a panel under the transcript with `d/Esc close` on the footer, and When `d` or `Esc` runs, Then the frame drawn before returns. While a message is typed `d` is a letter of the message | `ct tx_03_` prints at least `1`. Observed at `3348c84574c`, the Chat `d` commit: `ct tx_03_` printed `1` (render_keys 8 passed), among them the red-first `tx_03_d_on_the_chat_tab_docks_the_chat_fields_and_d_or_esc_closes_them`, red before the row with `left: [Main] right: [Detail]`. Built under Q118 (ADR-010, ADR-003 superseded) | Met | - |
+| AC-013 | REQ-013 | Given the reopened round, When the row is built, Then: Narrow review fixes (Q118 narrow review r1, Q122): a click keeps the drawn window so a second click on the same cell selects the same row (A-1); tests hold the click guards under a menu, prompt, detail, theme list and row filter, the first-run guard, the anchor and the dock (A-2); the routine gap with each neighbour selected (A-3); Chat `d` opens only with a bot chosen (B-1); on a short body the fields panel leaves the input its row (B-2) and a test and a golden frame hold the rows above the panel (B-3); the spec says 100 columns (C-1); two failures in one read lead with the first (D-1). | `ct tx_26_` and `ct tx_03_` print at least `1` each, with the long-list two-click test, the guard tests and the short-body panel test green | Unmet | - |
+| AC-014 | REQ-014 | Given the reopened round, When the row is built, Then: Only this repository's bots (Q125): the runtime's status payload names the checkout's identity and its defined bot ids, the screen draws Activity, Inbox, Routines and the bot picker for that identity only, Chat offers only defined bots, and with none no transcript read is issued and the no-bot state shows. | A runtime vitest with a state root of another repository's rows yields this checkout's identity and an empty bot list, and a crate `tx_26_` test draws an empty Activity, the no-bot Chat state and issues no transcript fetch | Unmet | - |
+| AC-015 | REQ-015 | Given the reopened round, When the row is built, Then: Mouse on by default (Q122): the binary captures the mouse unless `--no-mouse` is passed, `bots ui` passes `--no-mouse` through, `--mouse` stays accepted, a piped stdout, `TERM=dumb` and a non-tty never enable capture, and help and the guides name the selection modifier per terminal. | `ct tx_26_` prints at least `1` with the default-on and `--no-mouse` cases, the `bots.cjs` vitest passes and the playbook validates at 58/0 | Unmet | - |
+| AC-016 | REQ-016 | Given the reopened round, When the row is built, Then: Footer key hints are click targets (Q122) and the typing footer is one line, `Enter send · Ctrl+J new line · Esc leave · ? every key`, with `?` on an empty draft opening help (Q125). | `ct tx_26_` prints at least `1` with a click on each drawn footer hint at 80, 100, 120 and 140 columns running its key's action, and footer frames at 80 and 140 columns | Unmet | - |
+| AC-017 | REQ-017 | Given the reopened round, When the row is built, Then: Menus and lists take clicks (Q122): a command menu entry runs through its confirm line, a theme list row picks, the help panel's close target closes, a bot picker row picks, a click outside closes nothing a key would not, and the transcript's earlier and newer markers jump to that end. | `ct tx_26_` prints at least `1` with each target, a gap, a label edge and a covered target | Unmet | - |
+| AC-018 | REQ-018 | Given the reopened round, When the row is built, Then: Ask choices take clicks (Q122): approve, deny and answer on a needs-you ask take the key's path, a click never skips a confirmation. | `ct tx_26_` prints at least `1` with each choice and its confirm step | Unmet | - |
+| AC-019 | REQ-019 | Given the reopened round, When the row is built, Then: Chat controls take clicks (Q122, Q125): a click in the composer focuses it and places the caret at the clicked cell, the docked fields panel's controls act as their keys, and chat failures draw on a notice row above the composer with a clickable key. | `ct tx_26_` prints at least `1` with the caret placement over wide characters and wrapped lines and the notice row at 80x24, 141x40 and 92x12 | Unmet | - |
+| AC-020 | REQ-020 | Given the reopened round, When the row is built, Then: Start on Chat (Q123): the app opens on the Chat tab with the composer focused, the bot being the last chatted with, else the only bot, else the first in the picker, and `1` to `4` and a tab click still switch tabs. | `ct tx_26_` prints at least `1` with the start tab, the focused composer and the bot choice | Unmet | - |
+| AC-021 | REQ-021 | Given the reopened round, When the row is built, Then: The welcome block (Q123, Q125): while the transcript is empty a centred text block names the bot, the ready count, the last run and the main keys, each key line a click target, with a form for no bot, loading and refused, always above the composer, and the empty composer's placeholder names the bot. | `ct tx_26_` prints at least `1` with frames per form at 80, 100, 120 and 140 columns and 92x12 | Unmet | - |
+| AC-022 | REQ-022 | Given the reopened round, When the row is built, Then: Short-body panels (Q126): on a short body the fields panel, the command menu and help dock above the chat input and take only the rows left, the held input's footer stops offering `Enter type`, and the composer-surroundings test asserts the input stays with the welcome block, the notice row and the docked fields panel added. | The surroundings gallery test passes with frames at 92x12 and 80x10 | Unmet | - |
 
 ### Status values
 
@@ -99,7 +109,7 @@ waiver is treated as an unmet criterion rather than as a pass.
 <!-- ANCHOR:closure -->
 ## 3. CLOSURE STATEMENT
 
-**Closeable:** Yes
+**Closeable:** No
 
-All twelve rows are Met. The operator ruled the four open questions under Q118 on 2026-12-04: the click on a list row is built here (#27, ADR-006 resolved), so AC-006 and AC-011 are Met; the Chat tab's `d` is built here with its own REQ-012 and AC-012 (#26, ADR-010, ADR-003 superseded); `d` keeps the 100-column threshold and the key map now says so (#28, ADR-002 confirmed). Z2 round 1 and round 2 both returned pass, so AC-010 is Met. The Q118 commits wait on the coordinator's narrow Fable review before the merge.
+Reopened 2026-12-04 for the mouse and start-up round (Q122, Q123, Q125, Q126): rows AC-013 to AC-022 are Unmet until built, so the unit is In Progress again. The first twelve rows stay Met. The operator ruled the four open questions under Q118 on 2026-12-04: the click on a list row is built here (#27, ADR-006 resolved), so AC-006 and AC-011 are Met; the Chat tab's `d` is built here with its own REQ-012 and AC-012 (#26, ADR-010, ADR-003 superseded); `d` keeps the 100-column threshold and the key map now says so (#28, ADR-002 confirmed). Z2 round 1 and round 2 both returned pass, so AC-010 is Met. The Q118 commits wait on the coordinator's narrow Fable review before the merge.
 <!-- /ANCHOR:closure -->
