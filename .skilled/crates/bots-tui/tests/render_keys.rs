@@ -4563,3 +4563,102 @@ fn tx_26_the_fields_panel_closes_from_its_footer_hint() {
         );
     }
 }
+
+/// An Inbox state at a width with one open decision item that carries a grant, its panel open.
+fn ask_open(cols: u16) -> State {
+    let mut state = State {
+        active_tab: Tab::Inbox,
+        ..shell(cols, 24)
+    };
+    on_fetched(
+        &mut state,
+        Surface::Inbox,
+        0,
+        Ok(Read {
+            payload: Payload::Inbox(vec![InboxItem {
+                id: ItemId("i1".to_string()),
+                bot_id: "digest".to_string(),
+                question: "Ship the release?".to_string(),
+                state: ItemState::Open,
+                grants: Some(bots_tui::model::Grant {
+                    kind: "write".to_string(),
+                    rung: "repo".to_string(),
+                }),
+                ..InboxItem::default()
+            }]),
+            warning: None,
+        }),
+    );
+    press(&mut state, Key::Enter);
+    assert!(state.overlay.is_some(), "{cols}: the ask did not open");
+    state
+}
+
+/// Whether the effects hold an answer write.
+fn answers(effects: &[Effect]) -> bool {
+    effects
+        .iter()
+        .any(|effect| matches!(effect, Effect::Answer { .. }))
+}
+
+/// Each choice of an open ask takes a click through the key's own path: deny answers as `n`
+/// does, the grant row opens its confirm line and writes nothing, a click on any row while that
+/// line is open does nothing, and only `Enter` confirms. A click on the question, past the panel
+/// or under it on the list picks nothing.
+#[test]
+fn tx_26_a_click_on_an_ask_choice_takes_the_key_path() {
+    for cols in [80u16, 100, 120, 140] {
+        let state = ask_open(cols);
+        let frame = draw(&state, cols, 24);
+
+        let mut deny = state.clone();
+        let (column, row) = cell_of(&frame, 2, "Deny");
+        assert!(
+            answers(&click(&mut deny, column, row)),
+            "{cols}: deny wrote nothing"
+        );
+
+        let mut question = state.clone();
+        let panel = frame
+            .iter()
+            .position(|line| line.contains("Permission needed  "))
+            .expect("the panel title");
+        let (column, row) = cell_of(&frame, panel + 1, "Ship the release?");
+        assert!(
+            click(&mut question, column, row).is_empty(),
+            "{cols}: the question acted"
+        );
+        assert!(question.overlay.is_some(), "{cols}");
+
+        let mut grant = state.clone();
+        let (column, row) = cell_of(&frame, 2, "stop asking");
+        let effects = click(&mut grant, column, row);
+        assert!(
+            !answers(&effects),
+            "{cols}: the grant row skipped its confirm line"
+        );
+        assert!(
+            grant.overlay_view.confirm,
+            "{cols}: the grant row opened no confirm line"
+        );
+        let (column, row) = cell_of(&frame, 2, "Deny");
+        assert!(
+            !answers(&click(&mut grant, column, row)),
+            "{cols}: a click went past the line"
+        );
+        assert!(
+            answers(&press(&mut grant, Key::Enter)),
+            "{cols}: Enter did not confirm"
+        );
+
+        let mut under = state.clone();
+        assert!(
+            click(&mut under, 4, 3).is_empty(),
+            "{cols}: a click under the panel acted"
+        );
+        assert!(
+            under.overlay.is_some(),
+            "{cols}: a click under the panel closed it"
+        );
+    }
+}

@@ -1632,6 +1632,14 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
     if let Some(effects) = click_panel(state, column, row) {
         return effects;
     }
+    // An ask's list row takes a click as the arrows and `Enter` would take it, so a choice that
+    // opens a confirm line opens it and a click never answers past one.
+    if state.overlay.is_some() && !state.overlay_view.confirm {
+        if let Some(index) = crate::layout::overlay::list_row_at(state, column, row) {
+            state.overlay_view.cursor = Some(index);
+            return on_overlay_action(state, Action::PickRow);
+        }
+    }
     // The Chat pane's own rows take a click while no panel, prompt or fields panel is open, also
     // while the picker or a draft holds the keys.
     let bare = state.palette.is_none()

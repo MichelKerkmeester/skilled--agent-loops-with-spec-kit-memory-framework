@@ -1594,3 +1594,88 @@ Row 5 asks that a composer click focus it and place the caret at the clicked cel
 **How to roll back**: revert the row 5 commit.
 <!-- /ANCHOR:adr-018-impl -->
 <!-- /ANCHOR:adr-018 -->
+
+<!-- ANCHOR:adr-019 -->
+## ADR-019: An ask's choice takes a click as the arrows and Enter take it
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q122, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-019-context -->
+### Context
+
+Row 4 makes approve, deny and answer on a needs-you ask click targets that take the key's path, confirm step included. The panel lists its choices as numbered rows (approve once, the grant, deny, type an answer, or the item's own options), and `Enter` on the cursor row runs the same code a digit does.
+
+### Constraints
+
+- A click never skips a confirmation.
+<!-- /ANCHOR:adr-019-context -->
+
+---
+
+<!-- ANCHOR:adr-019-decision -->
+### Decision
+
+**We chose**: a click on a list row of the open panel moves the cursor to that row and runs `Enter`'s action (`PickRow`), so a plain choice answers as its digit does, the grant row opens its confirm line and writes nothing, a row out of view pages toward it, and the type row starts the typed answer. While the confirm line is open a row click does nothing, so only `Enter` or the footer's `Enter confirm` accepts it. The question, the panel's own rule and the list under the panel pick nothing.
+<!-- /ANCHOR:adr-019-decision -->
+
+---
+
+<!-- ANCHOR:adr-019-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Cursor then `Enter` (chosen)** | one path for every row, a row past nine included | none found | 9/10 |
+| Send the digit | the digit's own words | no digit reaches a tenth row | 6/10 |
+
+**Why this one**: `Enter` on the cursor row is the key path that holds for every row and keeps the confirm line.
+<!-- /ANCHOR:adr-019-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-019-consequences -->
+### Consequences
+
+**What improves**: an ask is answered by click as by key.
+
+**What it costs**: none beyond the hit test.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| The hit test drifts from the drawn window | M | `list_row_at` reads the same layout, rule and marker the panel draws, and the test runs at 80 to 140 columns |
+<!-- /ANCHOR:adr-019-consequences -->
+
+---
+
+<!-- ANCHOR:adr-019-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | row 4 names it |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_a_click_on_an_ask_choice_takes_the_key_path` at 80, 100, 120 and 140 columns |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-019-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-019-impl -->
+### Implementation
+
+**What changes**: `src/layout/overlay.rs`, `src/state.rs`, tests and the guide.
+
+**How to roll back**: revert the row 4 commit.
+<!-- /ANCHOR:adr-019-impl -->
+<!-- /ANCHOR:adr-019 -->
