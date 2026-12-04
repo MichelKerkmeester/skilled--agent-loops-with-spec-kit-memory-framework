@@ -7,7 +7,7 @@ trigger_phrases:
   - "answer the bot"
 importance_tier: normal
 contextType: reference
-version: 1.0.17.0
+version: 1.0.18.0
 ---
 
 # Bot Runs: Run, Queue, Drain and Answer
@@ -40,7 +40,7 @@ Give the run mode every verb this reference covers, `run`, `enqueue`, `drain`, `
 |------|------|
 | `bots run <id>` | Runs one bot now: in the shared checkout, or in its own worktree for a bot whose isolation is `worktree`. It approves the bot's current `BOT.md` and `bots/config.json` for its unattended runs |
 | `bots run <id> --as <name>` | Records who started the run as the run record's `actor`, which `bots activity` prints. Without it the run records the OS user. `--as` follows the same tty rule and name pattern as `bots answer`, so outside a tty the CLI refuses a name that is not the OS user with `bots: --as needs a tty` |
-| `bots enqueue <id> --source <name> (--event-id <id> \| --key <key>)` | Queues one run request. An event sent twice is a duplicate. Three sources belong to their own producers and are refused with exit 2: `--source chain` (written only by the drain), `--source answer` (written only by `bots answer`) and `--source git-commit` (written only by `bots enqueue --git-commit`). A second positional word is refused with `unexpected argument: <word>`, also exit 2 |
+| `bots enqueue <id> --source <name> (--event-id <id> \| --key <key>)` | Queues one run request. An event sent twice is a duplicate. Three sources belong to their own producers and are refused with exit 2: `--source chain` (written only by the drain), `--source answer` (written only by `bots answer`) and `--source git-commit` (written only by `bots enqueue --git-commit`). Giving both `--event-id` and `--key` is refused with exit 2, `bots: enqueue takes --event-id or --key, not both`, because the key would otherwise replace the event id as the dedupe id. A second positional word is refused with `unexpected argument: <word>`, also exit 2 |
 | `bots drain` | Claims every queued request once, runs it and routes the outcome. A request for a bot whose definition is unapproved or changed since approval is quarantined as `definition-unapproved` or `definition-drifted` |
 | `bots answer <item-id> <text>` | Answers a needs-you item and queues the run that continues it |
 | `bots answer <item-id> <text> --as <name>` | Records who answered as the answer's `by`. Without it the answer records the OS user. A name is letters, digits, dot, dash and underscore, at most 64 characters, starting with a letter or digit. Outside a tty the CLI refuses a name that is not the OS user with `bots: --as needs a tty`, so a script cannot answer under another person's name. Two names match only exactly, so `Ada` and `ada` are two people |

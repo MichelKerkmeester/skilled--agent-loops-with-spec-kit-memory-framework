@@ -411,6 +411,8 @@ function checkEnqueue(options, ids) {
   if (options.source === 'answer') return 'enqueue --source answer is written only by bots answer';
   if (options.source === 'git-commit') return 'enqueue --source git-commit is written only by bots enqueue --git-commit';
   if (options['event-id'] === undefined && options.key === undefined) return 'enqueue needs --event-id or --key';
+  // The key would win silently, so the event id the operator named would not be the dedupe id.
+  if (options['event-id'] !== undefined && options.key !== undefined) return 'enqueue takes --event-id or --key, not both';
   return null;
 }
 
@@ -565,7 +567,12 @@ function parseArgs(argv) {
       optionsDone = true;
       continue;
     }
-    if (!optionsDone && (token === '--help' || token === '-h')) return { help: true };
+    if (!optionsDone && (token === '--help' || token === '-h')) {
+      // Help for a verb that does not exist would hide the typo, so the verb is checked first.
+      const named = positional[0];
+      if (named !== undefined && !VERB_SPECS[named]) return { error: `unknown verb: ${named}` };
+      return { help: true };
+    }
     if (!optionsDone && token.startsWith('-')) {
       const name = token.startsWith('--') ? token.slice(2) : '';
       if (!KNOWN_OPTIONS.has(name)) return { error: `unknown option: ${token}` };
