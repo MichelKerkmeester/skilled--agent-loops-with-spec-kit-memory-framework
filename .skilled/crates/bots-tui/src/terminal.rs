@@ -24,6 +24,9 @@ static ACTIVE: Mutex<Option<(Arc<dyn Modes>, Arc<AtomicBool>)>> = Mutex::new(Non
 /// Guards the one-time panic hook install.
 static HOOK: Once = Once::new();
 
+/// Whether the installed guard captures the mouse, so every leave turns capture off and a return
+/// from a suspend turns it on again. Without `--mouse` it stays false and capture is never on.
+static MOUSE: AtomicBool = AtomicBool::new(false);
 /// The termination signal the handler recorded, or 0 when none is pending.
 static SIGNAL: AtomicI32 = AtomicI32::new(0);
 
@@ -47,6 +50,8 @@ pub enum Mode {
     CursorHidden,
     /// The terminal's own title, saved on entry and restored on exit.
     Title,
+    /// Mouse capture, so the wheel and a click arrive as events. On only under `--mouse`.
+    MouseCapture,
 }
 
 /// The terminal mode calls the guard makes.
@@ -112,6 +117,12 @@ impl Modes for CrosstermModes {
                 out.write_all(b"\x1b[23;0t")?;
                 out.flush()
             }
+            (Mode::MouseCapture, true) => {
+                crossterm::execute!(std::io::stdout(), crossterm::event::EnableMouseCapture)
+            }
+            (Mode::MouseCapture, false) => {
+                crossterm::execute!(std::io::stdout(), crossterm::event::DisableMouseCapture)
+            }
         }
     }
 }
@@ -119,6 +130,10 @@ impl Modes for CrosstermModes {
 /// Turns every mode off in the order that leaves the terminal usable, and ignores each error so
 /// one failure cannot skip the rest.
 fn leave_all(modes: &dyn Modes) {
+    // Capture is the last mode on, so it is the first one off, and only when it was turned on.
+    if MOUSE.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::MouseCapture, false);
+    }
     for mode in [
         Mode::Title,
         Mode::CursorHidden,
@@ -153,6 +168,17 @@ impl Guard {
     ///
     /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
     pub fn install(modes: Arc<dyn Modes>) -> std::io::Result<Guard> {
+        Guard::install_with(modes, false)
+    }
+
+    /// Turns the modes on, and mouse capture too when `mouse` is set, and returns the guard that
+    /// turns them all off.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error when a mode cannot be turned on or the signal handler cannot be installed.
+    pub fn install_with(modes: Arc<dyn Modes>, mouse: bool) -> std::io::Result<Guard> {
+        MOUSE.store(false, Ordering::SeqCst);
         for mode in [
             Mode::Raw,
             Mode::AlternateScreen,
@@ -163,6 +189,14 @@ impl Guard {
         ] {
             if let Err(error) = modes.set(mode, true) {
                 leave_all(modes.as_ref());
+                return Err(error);
+            }
+        }
+        if mouse {
+            MOUSE.store(true, Ordering::SeqCst);
+            if let Err(error) = modes.set(Mode::MouseCapture, true) {
+                leave_all(modes.as_ref());
+                MOUSE.store(false, Ordering::SeqCst);
                 return Err(error);
             }
         }
@@ -198,6 +232,7 @@ impl Guard {
     pub fn restore(&self) {
         if !self.restored.swap(true, Ordering::SeqCst) {
             leave_all(self.modes.as_ref());
+            MOUSE.store(false, Ordering::SeqCst);
         }
 
         let mut active = match ACTIVE.lock() {
@@ -259,6 +294,9 @@ pub fn suspend() -> bool {
         Mode::Title,
     ] {
         let _ = modes.set(mode, true);
+    }
+    if MOUSE.load(Ordering::SeqCst) {
+        let _ = modes.set(Mode::MouseCapture, true);
     }
     true
 }
@@ -426,6 +464,50 @@ mod tests {
                 (Mode::Raw, false),
             ]
         );
+    }
+
+    /// Without the flag the guard never turns capture on or off, so native selection stays.
+    #[test]
+    fn tx_26_the_guard_never_captures_the_mouse_without_the_flag() {
+        let _serial = serial();
+        clear_active();
+        let modes = Arc::new(RecordingModes::new(None));
+        let dyn_modes: Arc<dyn Modes> = modes.clone();
+        drop(Guard::install_with(dyn_modes, false).unwrap());
+        assert!(
+            !modes
+                .entries()
+                .iter()
+                .any(|(mode, _)| *mode == Mode::MouseCapture),
+            "{:?}",
+            modes.entries()
+        );
+    }
+
+    /// With the flag the guard turns capture on last and off first, once each.
+    #[test]
+    fn tx_26_the_guard_captures_the_mouse_under_the_flag_and_releases_it() {
+        let _serial = serial();
+        clear_active();
+        let modes = Arc::new(RecordingModes::new(None));
+        let dyn_modes: Arc<dyn Modes> = modes.clone();
+        let guard = Guard::install_with(dyn_modes, true).unwrap();
+        guard.restore();
+        drop(guard);
+        let entries = modes.entries();
+        assert_eq!(entries[6], (Mode::MouseCapture, true), "{entries:?}");
+        assert_eq!(entries[7], (Mode::MouseCapture, false), "{entries:?}");
+        assert_eq!(entries[8..].to_vec(), six_offs(), "{entries:?}");
+        assert_eq!(entries.len(), 14, "{entries:?}");
+        // A guard installed after it without the flag starts with capture off.
+        clear_active();
+        let later = Arc::new(RecordingModes::new(None));
+        let dyn_later: Arc<dyn Modes> = later.clone();
+        drop(Guard::install_with(dyn_later, false).unwrap());
+        assert!(!later
+            .entries()
+            .iter()
+            .any(|(mode, _)| *mode == Mode::MouseCapture));
     }
 
     #[test]

@@ -10,12 +10,11 @@
 // ───────────────────────────────────────────────────────────────────
 
 use ratatui::layout::Rect;
-use unicode_width::UnicodeWidthStr;
 
 use crate::layout::frame::body_rect;
 use crate::layout::overlay::{dock, rule_rows};
 use crate::state::{BotId, State, Verb};
-use crate::style::metrics::{HELP_CELL, PANEL_MARGIN};
+use crate::style::metrics::PANEL_MARGIN;
 
 // ───────────────────────────────────────────────────────────────────
 // 2. CONSTANTS
@@ -27,9 +26,6 @@ const MENU_HEAD_ROWS: usize = 4;
 
 /// The rows the menu leaves blank between its entries and its confirm line.
 const CONFIRM_GAP: usize = 1;
-
-/// The key columns the help panel draws where its width holds them.
-const HELP_COLUMNS: usize = 3;
 
 // ───────────────────────────────────────────────────────────────────
 // 3. TYPES
@@ -54,7 +50,8 @@ pub enum HelpRow {
     Gap,
     /// The name of a section of keys.
     Section(String),
-    /// One row of key labels, each cell padded to `HELP_CELL` columns.
+    /// One key in a cell of `HELP_CELL` columns and its description, or a row the description
+    /// wrapped onto.
     Keys(String),
 }
 
@@ -158,7 +155,6 @@ pub fn pane(state: &State, main: Rect) -> Rect {
 /// The help panel's rows at one width, a section name before the keys it heads and a blank row
 /// between two sections.
 pub fn help_rows(state: &State, width: usize) -> Vec<HelpRow> {
-    let cells = help_columns(width);
     let mut rows: Vec<HelpRow> = Vec::new();
     for (heading, labels) in crate::state::help_groups(state) {
         // A group the mode does not name still lists its keys, so an empty heading takes no row.
@@ -168,24 +164,16 @@ pub fn help_rows(state: &State, width: usize) -> Vec<HelpRow> {
             }
             rows.push(HelpRow::Section(heading));
         }
-        for chunk in labels.chunks(cells) {
-            let mut row = String::new();
-            for label in chunk {
-                // Every label stands in a cell of its own width, so the columns read down the
-                // panel whatever the labels above them are.
-                row.push_str(label);
-                row.push_str(&" ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(*label))));
-            }
-            rows.push(HelpRow::Keys(row.trim_end().to_string()));
+        // One key per row, its description beside it, so each key reads with what it does.
+        for label in labels {
+            rows.extend(
+                crate::state::help_key_rows(label, width)
+                    .into_iter()
+                    .map(HelpRow::Keys),
+            );
         }
     }
     rows
-}
-
-/// The key columns the panel draws at one width: the three the design names where the width holds
-/// them, and as many as fit below that, never none.
-fn help_columns(width: usize) -> usize {
-    (width / HELP_CELL).clamp(1, HELP_COLUMNS)
 }
 
 /// The entry rows the panel draws: the first one and the one past the last.
@@ -381,50 +369,6 @@ mod tests {
         assert_eq!(placed.room, placed.rows.len());
         assert!(placed.panel.y > main(80, 19).y);
         assert_eq!(pane(&state, main(80, 19)).bottom(), placed.panel.y);
-    }
-
-    /// A key row holds its labels in cells of one width, so the columns read down the panel.
-    #[test]
-    fn help_rows_hold_their_labels_in_cells_of_one_width() {
-        let rows = help_rows(&State::default(), 78);
-        let keys = rows
-            .iter()
-            .find_map(|row| match row {
-                HelpRow::Keys(text) if text.contains("  ") => Some(text.clone()),
-                _ => None,
-            })
-            .expect("some row lists more than one label");
-        let mut starts = vec![0usize];
-        let bytes: Vec<char> = keys.chars().collect();
-        let mut at = 0usize;
-        while at < bytes.len() {
-            if bytes[at] == ' ' && bytes.get(at + 1) == Some(&' ') {
-                let mut end = at;
-                while bytes.get(end) == Some(&' ') {
-                    end += 1;
-                }
-                if end < bytes.len() {
-                    starts.push(end);
-                }
-                at = end;
-                continue;
-            }
-            at += 1;
-        }
-        assert!(starts.len() > 1, "{keys:?}");
-        for pair in starts.windows(2) {
-            assert_eq!(pair[1] - pair[0], HELP_CELL, "{keys:?}");
-        }
-    }
-
-    /// A panel narrower than three key cells keeps as many as fit, and never none.
-    #[test]
-    fn help_columns_shrink_with_the_panel() {
-        assert_eq!(help_columns(107), 3);
-        assert_eq!(help_columns(78), 3);
-        assert_eq!(help_columns(60), 2);
-        assert_eq!(help_columns(22), 1);
-        assert_eq!(help_columns(0), 1);
     }
 
     /// The window moves only when the selection would leave it.

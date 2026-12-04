@@ -616,6 +616,11 @@ fn start_screen(dir: &Path) -> Screen {
 /// The frame is drawn at the size the terminal is set to, so a case that reads a phone's own frame
 /// sets that size here instead of drawing a wide one and cutting it.
 fn start_screen_at(dir: &Path, cols: usize, rows: usize) -> Screen {
+    start_screen_with(dir, cols, rows, &[])
+}
+
+/// Starts the screen as `start_screen_at` does, with more flags after the two paths.
+fn start_screen_with(dir: &Path, cols: usize, rows: usize, extra: &[&str]) -> Screen {
     let tree = dir.join("tree");
     let repo = dir.join("repo");
     std::fs::create_dir_all(&repo).expect("the repo folder is created");
@@ -628,6 +633,7 @@ fn start_screen_at(dir: &Path, cols: usize, rows: usize) -> Screen {
     let mut command = Command::new(env!("CARGO_BIN_EXE_bots-ui"));
     command.arg("--repo").arg(&repo);
     command.arg("--skilled-tree").arg(&tree);
+    command.args(extra);
     command.stdin(slave_stdio(slave));
     command.stdout(slave_stdio(slave));
     command.stderr(slave_stdio(slave));
@@ -2067,6 +2073,108 @@ fn tx_11_shift_enter_adds_a_line_feed_and_exit_pops_the_flags() {
         "the flags are popped after they are pushed"
     );
     assert_eq!(count(&bytes, b"\x1b[>1u"), count(&bytes, b"\x1b[<1u"));
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// Leaves the screen with two Ctrl+D presses and returns every byte it wrote.
+fn quit_and_read(mut session: Screen) -> Vec<u8> {
+    press(&mut session.keys, b"\x04");
+    std::thread::sleep(Duration::from_millis(200));
+    press(&mut session.keys, b"\x04");
+    let started = Instant::now();
+    while !session.reader.is_finished() {
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the screen did not exit after Ctrl+D"
+        );
+        std::thread::sleep(POLL);
+    }
+    let _ = session.reader.join();
+    let bytes = session
+        .output
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone();
+    bytes
+}
+
+/// With --mouse the screen turns capture on, a wheel step moves the selection one row and the exit
+/// turns capture off. Without the flag the screen never turns capture on.
+#[test]
+fn tx_26_mouse_capture_only_under_the_flag_and_the_wheel_moves_a_row() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-mouse-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let session = start_screen_with(&dir, COLS, ROWS, &["--mouse"]);
+    wait_screen(&session.output, "need you", Duration::from_secs(15));
+    let started = Instant::now();
+    let first = loop {
+        let bytes = session
+            .output
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone();
+        let rows = screen(&bytes);
+        if let Some(row) = mark_row(&rows) {
+            break row;
+        }
+        assert!(
+            started.elapsed() < Duration::from_secs(15),
+            "no selected row: {rows:#?}"
+        );
+        std::thread::sleep(POLL);
+    };
+    // SGR wheel-down at column 20, row 8, the report a capturing terminal sends.
+    let mut session = session;
+    press(&mut session.keys, b"\x1b[<65;20;8M");
+    let started = Instant::now();
+    let moved = loop {
+        let bytes = session
+            .output
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .clone();
+        let rows = screen(&bytes);
+        if mark_row(&rows).is_some_and(|row| row != first) {
+            break rows;
+        }
+        assert!(
+            started.elapsed() < Duration::from_secs(10),
+            "the wheel moved no row: {rows:#?}"
+        );
+        std::thread::sleep(POLL);
+    };
+    assert!(
+        mark_row(&moved).is_some_and(|row| row > first),
+        "the wheel did not move the selection down: {moved:#?}"
+    );
+    let bytes = quit_and_read(session);
+    let on = find(&bytes, b"\x1b[?1000h").unwrap_or_else(|| {
+        panic!(
+            "--mouse never turned capture on:\n{}",
+            String::from_utf8_lossy(&bytes)
+        )
+    });
+    let off = bytes
+        .windows(8)
+        .rposition(|window| window == b"\x1b[?1000l")
+        .unwrap_or_else(|| panic!("the exit never turned capture off"));
+    assert!(on < off, "capture went off before it went on");
+
+    let plain_dir = dir.join("plain");
+    std::fs::create_dir_all(&plain_dir).expect("the second temp folder is created");
+    let plain = start_screen(&plain_dir);
+    wait_screen(&plain.output, "need you", Duration::from_secs(15));
+    let bytes = quit_and_read(plain);
+    assert_eq!(
+        count(&bytes, b"\x1b[?1000h"),
+        0,
+        "the screen captured the mouse without --mouse"
+    );
 
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }

@@ -388,6 +388,12 @@ fn inbox_body(state: &State, look: &Look, area: Rect, header: Header, filter: &s
     let detail_width = g
         .detail
         .map_or(DETAIL_WIDTH, |rect| usize::from(rect.width));
+    // The open detail takes the whole body, so a terminal without the column reads the page.
+    if let Some(item) = selected_item(state).filter(|_| state.detail) {
+        return Body::detail_page(area, state.sidebar(), |width| {
+            inbox_detail(state, item, width, look)
+        });
+    }
     let detail = match selected_item(state) {
         // A body too narrow for the column and tall enough to spare the bottom rows draws four
         // lines of the same page in the dock there, so the selected item's words stay on screen.

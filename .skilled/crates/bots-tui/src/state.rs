@@ -10,15 +10,16 @@
 
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
-use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key};
+use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key, KeyMatch};
 use crate::layout::overlay::ListLayout;
 use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
     StatusPayload, Transcript,
 };
 use crate::style::metrics::{
-    CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, HELP_CELL, MIN_COLS,
-    MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING, ROUTINE_LINES, SIDEBAR_FROM, WIDE,
+    CHAT_ASK_ROWS, CHROME_ROWS, COMPOSER_FRAMED_ROWS, COMPOSER_MAX_ROWS, DETAIL_FROM, HELP_CELL,
+    HELP_DESCRIPTION_MIN, MIN_COLS, MIN_ROWS, PANEL_MARGIN, PANEL_MAX_COLS, PANEL_PADDING,
+    ROUTINE_LINES, SIDEBAR_FROM, WIDE,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -201,6 +202,25 @@ pub enum Phase {
     Refused(String),
     /// The item is gone and every answer key is disabled.
     Gone,
+}
+
+/// The tab a drill left and the row selected there, which Esc returns to.
+#[derive(Clone, Debug, PartialEq)]
+pub enum DrillOrigin {
+    /// The Activity tab, with its selected row.
+    Activity(Option<ActivityKey>),
+    /// The Routines tab, with its selected routine.
+    Routines(Option<BotId>),
+}
+
+impl DrillOrigin {
+    /// The tab the drill left.
+    pub fn tab(&self) -> Tab {
+        match self {
+            DrillOrigin::Activity(_) => Tab::Activity,
+            DrillOrigin::Routines(_) => Tab::Routines,
+        }
+    }
 }
 
 /// The command menu's filter, selection and scroll.
@@ -395,6 +415,12 @@ pub struct State {
     pub palette: Option<Palette>,
     /// The help panel, absent while it is closed.
     pub help: Option<Help>,
+    /// Whether the selected list row's detail is open over the body.
+    pub detail: bool,
+    /// The tab and row the last drill left, which Esc returns to, absent with no drill pending.
+    pub drill_origin: Option<DrillOrigin>,
+    /// The mouse is captured under `--mouse`, so help names the wheel and the click.
+    pub mouse: bool,
     /// The row filter of each list tab.
     pub filters: RowFilters,
     /// What the status row draws, the newest failure or warning.
@@ -443,6 +469,9 @@ impl Default for State {
             overlay_view: Default::default(),
             palette: Default::default(),
             help: Default::default(),
+            detail: false,
+            drill_origin: None,
+            mouse: false,
             filters: Default::default(),
             last_error: Default::default(),
             finished: Default::default(),
@@ -517,6 +546,18 @@ pub struct AnsweredRow {
 pub enum Msg {
     /// One key press, mapped from crossterm.
     Key(Key),
+    /// One wheel step under `--mouse`, up or down.
+    Wheel {
+        /// The wheel turned up, away from the operator.
+        up: bool,
+    },
+    /// A left click under `--mouse`, at a cell of the frame.
+    Click {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+    },
     /// One bracketed paste, the whole pasted text.
     Paste(String),
     /// The terminal's size.
@@ -783,8 +824,8 @@ pub enum Verb {
 pub enum Command {
     /// An operator verb on the bot the opening tab names, sent after a confirm line.
     Verb(Verb),
-    /// Open the selected inbox item's prompt.
-    Open,
+    /// A key of the context the menu was opened from, named by its label, run as the key runs.
+    Key(&'static str),
     /// Choose the named bot and show it on the Chat tab.
     Bot,
     /// Keep the opening list's rows whose bot id contains the argument.
@@ -944,7 +985,7 @@ impl Command {
     pub fn name(self) -> &'static str {
         match self {
             Command::Verb(verb) => verb.word(),
-            Command::Open => "open",
+            Command::Key(label) => label,
             Command::Bot => "bot",
             Command::Filter => "filter",
         }
@@ -973,6 +1014,12 @@ impl State {
         self.body_rows().saturating_sub(2).max(1)
     }
 
+    /// Whether a list body draws the detail column beside its rows, beside the sidebar or from
+    /// the width the column needs.
+    pub fn detail_column(&self) -> bool {
+        self.sidebar() || self.size.cols >= DETAIL_FROM
+    }
+
     /// Whether the terminal is wide enough for the detail column.
     pub fn wide(&self) -> bool {
         self.size.cols >= WIDE
@@ -991,6 +1038,14 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         Msg::Key(key) => {
             mark_touched(state);
             on_key(state, key)
+        }
+        Msg::Wheel { up } => {
+            mark_touched(state);
+            on_wheel(state, up)
+        }
+        Msg::Click { column, row } => {
+            mark_touched(state);
+            on_click(state, column, row)
         }
         // A paste is one message and never a key, so it can only add text to a typed line.
         Msg::Paste(text) => {
@@ -1461,6 +1516,66 @@ pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
     }
 }
 
+/// One wheel step: it scrolls the open panel, or else the body's list or transcript, one step.
+///
+/// The help panel, the menu and the prompt each hold the keys while open, so the wheel moves what
+/// the operator is reading there. The open detail has nothing to scroll.
+fn on_wheel(state: &mut State, up: bool) -> Vec<Effect> {
+    if state.too_small() || state.detail {
+        return Vec::new();
+    }
+    let step = if up { Action::MoveUp } else { Action::MoveDown };
+    if state.help.is_some() {
+        scroll_help(state, up, 1);
+        return Vec::new();
+    }
+    if let Some(palette) = state.palette.as_ref() {
+        // The confirm line holds the menu still, so a wheel step never moves past the verb it names.
+        if palette.confirm.is_some() {
+            return Vec::new();
+        }
+        let move_row = if up {
+            Action::PaletteUp
+        } else {
+            Action::PaletteDown
+        };
+        return on_shell_action(state, move_row);
+    }
+    if state.overlay.is_some() {
+        return on_overlay_action(state, step);
+    }
+    match state.active_tab {
+        // The picker is a list, so the wheel walks it. Otherwise the wheel scrolls the transcript,
+        // also while a draft is typed, where the arrows walk the draft and the history instead.
+        Tab::Chat if state.chat_view.mode == ChatMode::Picking => on_chat_action(state, step),
+        Tab::Chat => {
+            let most = chat_max_scroll(state);
+            let view = &mut state.chat_view;
+            view.scroll_from_bottom = if up {
+                (view.scroll_from_bottom + 1).min(most)
+            } else {
+                view.scroll_from_bottom.saturating_sub(1)
+            };
+            Vec::new()
+        }
+        Tab::Activity | Tab::Inbox | Tab::Routines => on_list_action(state, step),
+    }
+}
+
+/// A left click: on the tab bar it selects the tab under the pointer, as its Alt key does.
+///
+/// A click counts only where the tab keys bind, so an open panel, prompt or detail keeps the keys.
+fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
+    let stack = context_stack(state);
+    if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) || row != 0 {
+        return Vec::new();
+    }
+    match crate::components::tab_bar::tab_at(state, state.size.cols, column) {
+        Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
+        None => Vec::new(),
+    }
+}
+
 /// The exit hint at a row width, naming an unsent chat draft.
 ///
 /// A draft set aside with Ctrl+S is lost on exit as the composer's is, so it counts as unsent too.
@@ -1500,6 +1615,9 @@ fn stack_of(state: &State, palette_open: bool, help_open: bool) -> Vec<Context> 
     }
     if help_open {
         return vec![Context::Help];
+    }
+    if state.detail {
+        return vec![Context::Detail];
     }
     match state.active_tab {
         Tab::Inbox => vec![Context::Inbox, Context::List],
@@ -1541,6 +1659,8 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
             || (chat && state.chat_view.sending.is_some()),
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
+        detail_column: state.detail_column(),
+        drill_pending: state.drill_origin.is_some(),
         after_backslash: chat
             && state.chat_view.mode == ChatMode::Typing
             && state.chat_view.caret > 0
@@ -1606,18 +1726,6 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
             });
         }
     }
-    if state.active_tab == Tab::Inbox
-        && state
-            .inbox
-            .rows
-            .iter()
-            .any(|item| state.inbox_view.selected.as_ref() == Some(&item.id))
-    {
-        entries.push(MenuEntry {
-            command: Command::Open,
-            detail: "open the selected item's prompt".to_string(),
-        });
-    }
     if let Some(bot) = &bot {
         if chat_bots(state).contains(bot) {
             entries.push(MenuEntry {
@@ -1633,6 +1741,14 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
             detail: "rows whose bot id contains <text>".to_string(),
         });
     }
+    // The keys of the opening context follow the commands, each described as the help panel
+    // describes it.
+    for (label, _) in palette_keys(state) {
+        entries.push(MenuEntry {
+            command: Command::Key(label),
+            detail: keys::description_of(label).to_string(),
+        });
+    }
     let needle = palette_needle(state);
     // A word-start match names the command the operator is typing, so those rows rank above a near match.
     let (at_start, elsewhere): (Vec<MenuEntry>, Vec<MenuEntry>) = entries
@@ -1645,6 +1761,44 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
                 .into_iter()
                 .filter(|entry| entry_inside_word(entry, &needle)),
         )
+        .collect()
+}
+
+/// The keys the menu lists where it was opened, each label with the action its key runs there.
+///
+/// Only the main, inbox and list rows count, so a prompt row such as approve or deny is never one.
+/// A label that names several keys with different actions is left out, because one Enter cannot
+/// press them all, and so are the keys that open the menu itself.
+fn palette_keys(state: &State) -> Vec<(&'static str, Action)> {
+    let stack: Vec<Context> = stack_of(state, false, false)
+        .into_iter()
+        .filter(|context| matches!(context, Context::Main | Context::Inbox | Context::List))
+        .collect();
+    let facts = cond_with(state, false);
+    let mut found: Vec<(&'static str, Option<Action>)> = Vec::new();
+    for row in keys::rows() {
+        if !stack.contains(&row.context) || !keys::row_holds(row, &facts) {
+            continue;
+        }
+        let KeyMatch::Exact(key) = row.key else {
+            continue;
+        };
+        // The action is the one the key resolves to, so an entry runs what pressing it would.
+        let Some(action) = keys::resolve(&stack, &key, &facts) else {
+            continue;
+        };
+        if action == Action::OpenPalette {
+            continue;
+        }
+        match found.iter_mut().find(|(label, _)| *label == row.label) {
+            Some(entry) if entry.1 != Some(action) => entry.1 = None,
+            Some(_) => {}
+            None => found.push((row.label, Some(action))),
+        }
+    }
+    found
+        .into_iter()
+        .filter_map(|(label, action)| action.map(|action| (label, action)))
         .collect()
 }
 
@@ -1686,20 +1840,30 @@ fn palette_needle(state: &State) -> String {
         .to_lowercase()
 }
 
-/// Whether the entry's name opens with the needle, or one word of its detail does.
+/// Whether one word of the entry's name, or one word of its detail, opens with the needle.
+///
+/// A key's detail is its help description, prose that would match almost any needle, so a key
+/// entry matches on its label alone.
 fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
-    entry.command.name().to_lowercase().starts_with(needle)
-        || entry
-            .detail
-            .split_whitespace()
-            .any(|word| word.to_lowercase().starts_with(needle))
+    let named = entry
+        .command
+        .name()
+        .split_whitespace()
+        .any(|word| word.to_lowercase().starts_with(needle));
+    named
+        || (!matches!(entry.command, Command::Key(_))
+            && entry
+                .detail
+                .split_whitespace()
+                .any(|word| word.to_lowercase().starts_with(needle)))
 }
 
 /// Whether the entry holds the needle inside its name or its detail, the near match that ranks after every
-/// word-start match.
+/// word-start match. A key entry matches on its label alone.
 fn entry_inside_word(entry: &MenuEntry, needle: &str) -> bool {
     entry.command.name().to_lowercase().contains(needle)
-        || entry.detail.to_lowercase().contains(needle)
+        || (!matches!(entry.command, Command::Key(_))
+            && entry.detail.to_lowercase().contains(needle))
 }
 
 /// Arms the first row of the open menu when an arrow is pressed with no row armed, so the move lands on a row
@@ -1785,6 +1949,10 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
             .collect();
         groups.push(("Answering a prompt".to_string(), labels));
     }
+    // The wheel and the click bind only under `--mouse`, so help names them only then.
+    if state.mouse {
+        groups.push(("Mouse".to_string(), keys::MOUSE_LABELS.to_vec()));
+    }
     let closed = Cond::default();
     let confirming = Cond {
         confirming: true,
@@ -1809,30 +1977,58 @@ pub fn help_title(state: &State) -> String {
     format!("Keys \u{b7} {tab} tab")
 }
 
-/// The help panel's text rows at its inner width, a heading row before the labels each group lists.
+/// The help panel's text rows at its inner width, a heading row before the keys each group lists and
+/// one row or more per key with its description.
 pub fn help_lines(state: &State) -> Vec<String> {
     // The panel is the command menu's rectangle, less its two borders and its one padding column on each side.
     let width = usize::from(state.size.cols)
         .saturating_sub(usize::from(PANEL_MARGIN))
         .min(usize::from(PANEL_MAX_COLS))
         .saturating_sub(2 + 2 * usize::from(PANEL_PADDING));
-    // One cell holds a label at 24 columns, so a narrow panel still keeps one label per row.
-    let cells = (width.saturating_sub(2) / HELP_CELL).max(1);
     let mut rows: Vec<String> = Vec::new();
     for (heading, labels) in help_groups(state) {
         if !heading.is_empty() {
             rows.push(heading);
         }
-        for chunk in labels.chunks(cells) {
-            let mut row = String::from("  ");
-            for label in chunk {
-                row.push_str(label);
-                row.push_str(&" ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(*label))));
-            }
-            rows.push(row.trim_end().to_string());
+        for label in labels {
+            rows.extend(
+                help_key_rows(label, width.saturating_sub(2))
+                    .into_iter()
+                    .map(|row| format!("  {row}")),
+            );
         }
     }
     rows
+}
+
+/// One key's help rows at a width: the key in a cell of `HELP_CELL` columns, then its description,
+/// which wraps under the description's own column. A width too narrow to hold the cell and some
+/// words beside it puts the description on the rows under the key instead, so no word is cut.
+pub fn help_key_rows(label: &str, width: usize) -> Vec<String> {
+    let description = keys::description_of(label);
+    let room = width.saturating_sub(HELP_CELL);
+    if description.is_empty() {
+        return vec![label.to_string()];
+    }
+    if room < HELP_DESCRIPTION_MIN {
+        let mut rows = vec![label.to_string()];
+        for line in wrap(description, width.saturating_sub(2).max(1)) {
+            rows.push(format!("  {line}"));
+        }
+        return rows;
+    }
+    let pad = " ".repeat(HELP_CELL.saturating_sub(UnicodeWidthStr::width(label)));
+    wrap(description, room)
+        .into_iter()
+        .enumerate()
+        .map(|(at, line)| {
+            if at == 0 {
+                format!("{label}{pad}{line}")
+            } else {
+                format!("{}{line}", " ".repeat(HELP_CELL))
+            }
+        })
+        .collect()
 }
 
 /// The text rows the help panel draws at the state's size, the body less its two borders.
@@ -1932,13 +2128,34 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::PickRow
         | Action::GrantConfirm
         | Action::GrantBack => on_overlay_action(state, action),
-        Action::Refresh | Action::Drill => on_drill_action(state, action),
+        Action::Refresh | Action::Drill | Action::DrillBack => on_drill_action(state, action),
+        Action::OpenDetail => {
+            // A list with no selected row has no detail to show.
+            if selected_row(state) {
+                state.detail = true;
+            }
+            Vec::new()
+        }
+        Action::CloseDetail => {
+            state.detail = false;
+            Vec::new()
+        }
         Action::ChatPick
         | Action::ChatChoose
         | Action::ChatHistoryUp
         | Action::ChatHistoryDown
         | Action::ChatClear
         | Action::ChatStash => on_chat_action(state, action),
+    }
+}
+
+/// Whether the active list tab has a selected row.
+fn selected_row(state: &State) -> bool {
+    match state.active_tab {
+        Tab::Activity => state.activity_view.selected.is_some(),
+        Tab::Inbox => state.inbox_view.selected.is_some(),
+        Tab::Routines => state.routines_view.selected.is_some(),
+        Tab::Chat => false,
     }
 }
 
@@ -2245,8 +2462,10 @@ fn reconcile_picker(state: &mut State) {
 
 /// Moves the help panel's first row by one row or one page, kept between the first row and the last page.
 fn scroll_help(state: &mut State, up: bool, by: usize) {
-    // The text is read before the panel is borrowed, so the last page starts where a whole page still fits.
-    let last = help_lines(state).len().saturating_sub(help_visible(state));
+    // The rows are the ones the panel draws, read before the panel is borrowed, so the last page
+    // starts where a whole page of them still fits.
+    let placed = crate::layout::palette::help(state, crate::layout::frame::body_rect(state));
+    let last = placed.rows.len().saturating_sub(placed.room);
     if let Some(help) = state.help.as_mut() {
         help.scroll = if up {
             help.scroll.saturating_sub(by)
@@ -2260,16 +2479,20 @@ fn scroll_help(state: &mut State, up: bool, by: usize) {
 pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
     match action {
         Action::SelectTab(tab) => {
+            // A tab the operator picks ends the way back, so a later Esc never jumps elsewhere.
+            state.drill_origin = None;
             state.active_tab = tab;
             chat_first_choice(state);
             refresh(state)
         }
         Action::PrevTab => {
+            state.drill_origin = None;
             state.active_tab = state.active_tab.prev();
             chat_first_choice(state);
             refresh(state)
         }
         Action::NextTab => {
+            state.drill_origin = None;
             state.active_tab = state.active_tab.next();
             chat_first_choice(state);
             refresh(state)
@@ -2371,15 +2594,23 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                     }
                     Vec::new()
                 }
-                Command::Open => {
+                Command::Key(label) => {
+                    let action = palette_keys(state)
+                        .into_iter()
+                        .find(|(listed, _)| *listed == label)
+                        .map(|(_, action)| action);
                     state.palette = None;
-                    apply(state, Action::OpenItem)
+                    match action {
+                        Some(action) => apply(state, action),
+                        None => Vec::new(),
+                    }
                 }
                 Command::Bot => {
                     let Some(bot) = menu_bot(state) else {
                         return Vec::new();
                     };
                     state.palette = None;
+                    state.drill_origin = None;
                     // The bot is chosen before the tab changes, so the tab opens on it and not on the picker.
                     let effects = choose_chat_bot(state, bot);
                     state.active_tab = Tab::Chat;
@@ -2557,6 +2788,8 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
                 // selection on that item instead of moving to another bot's item and opening its
                 // prompt.
                 state.filters.inbox.clear();
+                state.drill_origin =
+                    Some(DrillOrigin::Activity(state.activity_view.selected.clone()));
                 state.active_tab = Tab::Inbox;
                 state.inbox_view.selected = Some(item);
                 reconcile_selection(state, Surface::Inbox);
@@ -2578,6 +2811,8 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
                 // A row filter could hide the run row the drill names, so it is cleared before the
                 // selection looks for that row.
                 state.filters.activity.clear();
+                state.drill_origin =
+                    Some(DrillOrigin::Routines(state.routines_view.selected.clone()));
                 state.active_tab = Tab::Activity;
                 // The first row carrying the run id is the row the run moved to, so the selection
                 // follows the run rather than the slot the routine fired from.
@@ -2597,6 +2832,27 @@ pub fn on_drill_action(state: &mut State, action: Action) -> Vec<Effect> {
             }
             Tab::Inbox | Tab::Chat => Vec::new(),
         },
+        Action::DrillBack => {
+            let Some(origin) = state.drill_origin.take() else {
+                return Vec::new();
+            };
+            // The row the drill left is selected again where it still stands, and the reconcile
+            // moves to its neighbour when a read since has dropped it.
+            match origin {
+                DrillOrigin::Activity(selected) => {
+                    state.active_tab = Tab::Activity;
+                    state.activity_view.selected = selected;
+                    reconcile_selection(state, Surface::Activity);
+                }
+                DrillOrigin::Routines(selected) => {
+                    state.active_tab = Tab::Routines;
+                    state.routines_view.selected = selected;
+                    reconcile_selection(state, Surface::Routines);
+                }
+            }
+            clamp_scroll(state);
+            refresh(state)
+        }
         _ => Vec::new(),
     }
 }
@@ -5736,7 +5992,8 @@ mod on_shell_action {
         assert!(state.palette.is_none());
         assert!(state.overlay.is_some());
 
-        // Activity holds no item, so the same filter finds no command and Enter leaves the menu open.
+        // On Activity the same entry runs the key's own action there, the drill, which raises no
+        // prompt with no needs-you row selected.
         let mut state = state_on(Tab::Activity);
         update(&mut state, Msg::Key(Key::Ctrl('p')));
         for c in ['o', 'p', 'e', 'n'] {
@@ -5744,7 +6001,7 @@ mod on_shell_action {
         }
         let effects = update(&mut state, Msg::Key(Key::Enter));
         assert!(effects.is_empty());
-        assert!(state.palette.is_some());
+        assert!(state.palette.is_none());
         assert!(state.overlay.is_none());
     }
 
@@ -5759,7 +6016,7 @@ mod on_shell_action {
         }];
         state.routines_view.selected = Some(BotId("digest".to_string()));
         update(&mut state, Msg::Key(Key::Ctrl('p')));
-        for _ in 0..10 {
+        for _ in 0..20 {
             update(&mut state, Msg::Key(Key::Down));
         }
         let palette = state.palette.as_ref().expect("the palette is open");
@@ -5767,7 +6024,7 @@ mod on_shell_action {
         assert!(palette.selected >= palette.scroll);
         assert!(palette.selected < palette.scroll + palette_visible(&state));
 
-        for _ in 0..10 {
+        for _ in 0..20 {
             update(&mut state, Msg::Key(Key::Up));
         }
         let palette = state.palette.as_ref().expect("the palette is open");

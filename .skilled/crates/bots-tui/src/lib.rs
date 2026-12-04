@@ -71,6 +71,8 @@ pub struct Args {
     pub tier: Tier,
     /// Ring the terminal bell when a read finds more open inbox items than the read before.
     pub bell: bool,
+    /// Capture the mouse, so the wheel scrolls and a click selects a tab.
+    pub mouse: bool,
     /// Print the version line and leave.
     pub version: bool,
 }
@@ -84,6 +86,8 @@ pub struct Options {
     pub ascii: bool,
     /// The colour tier the terminal takes.
     pub tier: Tier,
+    /// The mouse is captured, so help names the wheel and the click.
+    pub mouse: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -97,6 +101,7 @@ impl Args {
             mono: self.mono,
             ascii: self.ascii,
             tier: self.tier,
+            mouse: self.mouse,
         }
     }
 
@@ -184,6 +189,7 @@ pub fn parse_args(argv: &[String]) -> Result<Args, String> {
             "--mono" => args.mono = true,
             "--ascii" => args.ascii = true,
             "--bell" => args.bell = true,
+            "--mouse" => args.mouse = true,
             "--version" => args.version = true,
             other => return Err(format!("unknown option: {other}")),
         }
@@ -238,7 +244,8 @@ pub fn local_offset(at: EpochMs) -> i64 {
 /// The guard restores the terminal however the loop leaves, so it outlives the terminal and
 /// is dropped last.
 pub fn run(args: Args) -> i32 {
-    let guard = match terminal::Guard::install(Arc::new(terminal::CrosstermModes)) {
+    let guard = match terminal::Guard::install_with(Arc::new(terminal::CrosstermModes), args.mouse)
+    {
         Ok(guard) => guard,
         Err(error) => {
             eprintln!("bots-ui: the terminal did not open: {error}");
@@ -308,7 +315,7 @@ pub fn main_with_env(
         Err(message) => {
             eprintln!("bots-ui: {message}");
             eprintln!(
-                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] | --version"
+                "usage: bots-ui --repo <path> --skilled-tree <path> [--mono] [--ascii] [--bell] [--mouse] | --version"
             );
             2
         }
@@ -383,6 +390,26 @@ mod args {
         ]))
         .expect("the flags parse");
         assert!(ringing.bell);
+    }
+
+    /// The mouse stays off until argv asks for it, and the flag reaches the view's options.
+    #[test]
+    fn tx_26_mouse_flag_is_off_until_argv_asks_for_it() {
+        let plain = parse_args(&strings(&["--repo", "/r", "--skilled-tree", "/s"]))
+            .expect("the flags parse");
+        assert!(!plain.mouse);
+        assert!(!plain.options().mouse);
+
+        let mouse = parse_args(&strings(&[
+            "--repo",
+            "/r",
+            "--skilled-tree",
+            "/s",
+            "--mouse",
+        ]))
+        .expect("the flags parse");
+        assert!(mouse.mouse);
+        assert!(mouse.options().mouse);
     }
 
     #[test]

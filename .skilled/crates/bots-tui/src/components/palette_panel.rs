@@ -14,6 +14,7 @@ use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
+use unicode_width::UnicodeWidthStr;
 
 use crate::components::{palette_confirm, panel};
 use crate::layout::overlay::rule_rows;
@@ -67,11 +68,27 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     }
     // A row no match armed is a row Enter ignores, so the mark waits for the key that arms one.
     let armed = crate::state::palette_armed(state);
+    // A key's label can be longer than the sheet's name column, so the column grows to the longest
+    // name plus one blank and every detail still starts in the same one.
+    let columns = entries
+        .iter()
+        .map(|entry| UnicodeWidthStr::width(entry.command.name()) + 1)
+        .max()
+        .unwrap_or(0)
+        .max(look.spacing().palette_name);
+    // The command word the operator is typing, the part of the filter before its first space.
+    let needle = palette.filter.split(' ').next().unwrap_or("");
     for (at, entry) in entries.iter().enumerate() {
         if at < placed.window.0 || at >= placed.window.1 {
             continue;
         }
-        lines.push(entry_line(look, entry, armed && at == palette.selected));
+        lines.push(entry_line(
+            look,
+            entry,
+            armed && at == palette.selected,
+            columns,
+            needle,
+        ));
     }
     if placed.confirm {
         if let Some(confirm) = palette.confirm.as_ref() {
@@ -106,9 +123,14 @@ fn title_line(look: &Look, entries: &[MenuEntry], selected: usize, width: usize)
 
 /// One entry: the mark the selected row opens with, its verb padded to the sheet's column so every
 /// command starts in the same one, and the command the verb runs, muted.
-fn entry_line(look: &Look, entry: &MenuEntry, marked: bool) -> Line<'static> {
+fn entry_line(
+    look: &Look,
+    entry: &MenuEntry,
+    marked: bool,
+    columns: usize,
+    needle: &str,
+) -> Line<'static> {
     let name = entry.command.name();
-    let columns = look.spacing().palette_name;
     let mark = match marked {
         true => Span::styled(
             format!("{} ", look.glyph(|glyphs| glyphs.focus_mark)),
@@ -116,14 +138,50 @@ fn entry_line(look: &Look, entry: &MenuEntry, marked: bool) -> Line<'static> {
         ),
         false => Span::raw("  "),
     };
-    Line::from(vec![
-        mark,
-        Span::styled(format!("{name:<columns$}"), look.role(|roles| roles.row)),
-        Span::styled(
-            crate::text::printable(&entry.detail),
-            look.role(|roles| roles.row_meta),
-        ),
-    ])
+    let row = look.role(|roles| roles.row);
+    let mut spans = vec![mark];
+    // The letters the filter matched draw in the menu's bold, so the operator sees why the entry
+    // is listed. Ascii and mono keep the weight, since it is a modifier and not a colour.
+    let chars: Vec<char> = name.chars().collect();
+    match match_span(&chars, needle) {
+        Some((from, to)) => {
+            spans.push(Span::styled(chars[..from].iter().collect::<String>(), row));
+            spans.push(Span::styled(
+                chars[from..to].iter().collect::<String>(),
+                strong(look),
+            ));
+            spans.push(Span::styled(chars[to..].iter().collect::<String>(), row));
+        }
+        None => spans.push(Span::styled(name.to_string(), row)),
+    }
+    let pad = columns.saturating_sub(UnicodeWidthStr::width(name));
+    spans.push(Span::styled(" ".repeat(pad), row));
+    spans.push(Span::styled(
+        crate::text::printable(&entry.detail),
+        look.role(|roles| roles.row_meta),
+    ));
+    Line::from(spans)
+}
+
+/// The characters of a name the needle matches, case-blind: at the start of a word where one
+/// matches, as the menu ranks it, and else at the first place it lands inside a word.
+fn match_span(name: &[char], needle: &str) -> Option<(usize, usize)> {
+    let needle: Vec<char> = needle.chars().collect();
+    if needle.is_empty() || needle.len() > name.len() {
+        return None;
+    }
+    let same = |at: usize| {
+        needle
+            .iter()
+            .enumerate()
+            .all(|(k, n)| name[at + k].to_lowercase().eq(n.to_lowercase()))
+    };
+    let starts = 0..=name.len() - needle.len();
+    let at = starts
+        .clone()
+        .find(|&at| (at == 0 || name[at - 1] == ' ') && same(at))
+        .or_else(|| starts.clone().find(|&at| same(at)))?;
+    Some((at, at + needle.len()))
 }
 
 /// The menu's one bold weight: the row role with the weight the sheet adds to a row a key acts on.
@@ -187,7 +245,8 @@ mod tests {
     /// draws a box, because the panel's only frame is the rule.
     #[test]
     fn menu_docks_under_one_rule_with_no_box() {
-        let state = state_with("", 80, 19);
+        // The list's keys are entries too, so the filter keeps the one command this layout reads.
+        let state = state_with("filter", 80, 19);
         let rows = drawn(&state, 80, 19);
         assert_eq!(rows[13].trim_end(), format!(" {}", "\u{2500}".repeat(78)));
         for row in &rows[14..] {
@@ -203,10 +262,11 @@ mod tests {
     /// of the entry Enter runs and the command it would send muted beside the verb.
     #[test]
     fn menu_names_its_filter_its_selection_and_the_command_it_runs() {
-        let state = state_with("f", 80, 19);
+        // Two letters keep the one command, since r refresh holds an f inside a word.
+        let state = state_with("fi", 80, 19);
         let rows = drawn(&state, 80, 19);
         assert!(rows[14].trim_end().ends_with("1 of 1"), "{:?}", rows[14]);
-        assert_eq!(rows[16].trim_end(), " /f");
+        assert_eq!(rows[16].trim_end(), " /fi");
         assert_eq!(
             rows[18].trim_end(),
             " \u{276f} filter   rows whose bot id contains <text>"
