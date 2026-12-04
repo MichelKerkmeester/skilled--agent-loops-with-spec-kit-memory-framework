@@ -1020,3 +1020,251 @@ fn ui_18_a_short_row_takes_the_caret_to_its_end() {
     assert_eq!(state.chat_view.draft, "a\nlong");
     assert_eq!(state.chat_view.caret, 1);
 }
+
+/// A chat state typing the given draft with the caret at the given character.
+fn typing(draft: &str, caret: usize) -> State {
+    let mut state = support::base(80, 24);
+    land_chat(&mut state, "chat-transcript.json");
+    state.chat_view.mode = ChatMode::Typing;
+    state.chat_view.draft = draft.to_string();
+    state.chat_view.caret = caret;
+    state
+}
+
+/// Ctrl+W takes the word before the caret, Alt+B steps back one word and Ctrl+K takes the rest of
+/// the line, as a shell edits its line.
+#[test]
+fn tx_02_word_and_line_deletes_edit_the_draft_like_a_shell() {
+    let mut state = typing("run the report", 14);
+
+    assert!(update(&mut state, Msg::Key(Key::Ctrl('w'))).is_empty());
+    assert_eq!(state.chat_view.draft, "run the ");
+    assert_eq!(state.chat_view.caret, 8);
+
+    update(&mut state, Msg::Key(Key::Alt('b')));
+    assert_eq!(state.chat_view.caret, 4);
+    update(&mut state, Msg::Key(Key::Ctrl('k')));
+    assert_eq!(state.chat_view.draft, "run ");
+    assert_eq!(state.chat_view.caret, 4);
+
+    // Ctrl+A and Ctrl+E reach the line ends, and Alt+F steps forward over one word.
+    update(&mut state, Msg::Key(Key::Ctrl('a')));
+    assert_eq!(state.chat_view.caret, 0);
+    update(&mut state, Msg::Key(Key::Alt('f')));
+    assert_eq!(state.chat_view.caret, 3);
+    update(&mut state, Msg::Key(Key::Ctrl('e')));
+    assert_eq!(state.chat_view.caret, 4);
+}
+
+/// Ctrl+Y puts back what Ctrl+K took, and Alt+D takes the word after the caret.
+#[test]
+fn tx_02_put_back_and_next_word_delete() {
+    let mut state = typing("run the report", 3);
+    update(&mut state, Msg::Key(Key::Ctrl('k')));
+    assert_eq!(state.chat_view.draft, "run");
+    update(&mut state, Msg::Key(Key::Ctrl('y')));
+    assert_eq!(state.chat_view.draft, "run the report");
+    assert_eq!(state.chat_view.caret, 14);
+
+    let mut state = typing("run the report", 8);
+    update(&mut state, Msg::Key(Key::Alt('d')));
+    assert_eq!(state.chat_view.draft, "run the ");
+    assert_eq!(state.chat_view.caret, 8);
+}
+
+/// With Option not sent as Meta, macOS sends Option+B and Option+F as the characters ∫ and ƒ, and
+/// they land in the draft as text. Ctrl+U still clears the draft.
+#[test]
+fn tx_02_option_characters_are_text_and_ctrl_u_still_clears() {
+    let mut state = typing("run", 3);
+    update(&mut state, Msg::Key(Key::Char('∫')));
+    update(&mut state, Msg::Key(Key::Char('ƒ')));
+    assert_eq!(state.chat_view.draft, "run∫ƒ");
+    assert_eq!(state.chat_view.caret, 5);
+
+    update(&mut state, Msg::Key(Key::Ctrl('u')));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+}
+
+/// Shift+Enter and Alt+Enter add a line feed while a chat draft is typed, and a backslash before
+/// Enter becomes one in every terminal. Ctrl+J still adds one.
+#[test]
+fn tx_11_modified_enter_and_backslash_enter_add_a_line_feed() {
+    for key in [Key::ShiftEnter, Key::AltEnter, Key::Ctrl('j')] {
+        let mut state = typing("a", 1);
+        let effects = update(&mut state, Msg::Key(key));
+        assert!(effects.is_empty(), "{key:?} sent: {effects:?}");
+        assert_eq!(state.chat_view.draft, "a\n", "{key:?}");
+        assert_eq!(state.chat_view.caret, 2, "{key:?}");
+    }
+
+    let mut state = typing("a\\", 2);
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(effects.is_empty(), "{effects:?}");
+    assert_eq!(state.chat_view.draft, "a\n");
+    assert_eq!(state.chat_view.caret, 2);
+}
+
+/// A backslash that is not just before the caret leaves Enter sending, and outside a chat draft a
+/// modified Enter is the plain Enter a terminal without the modifier sends.
+#[test]
+fn tx_11_enter_still_sends_without_a_backslash_and_elsewhere() {
+    let mut state = typing("a\\ ", 3);
+    let effects = update(&mut state, Msg::Key(Key::Enter));
+    assert!(
+        effects
+            .iter()
+            .any(|effect| matches!(effect, Effect::ChatSend { .. })),
+        "{effects:?}"
+    );
+
+    // In the picker Shift+Enter keeps the highlighted bot, as Enter does.
+    let mut plain = support::base(80, 24);
+    land_chat(&mut plain, "chat-transcript.json");
+    plain.chat_view.mode = ChatMode::Picking;
+    let mut shifted = plain.clone();
+    let enter = update(&mut plain, Msg::Key(Key::Enter));
+    let shift = update(&mut shifted, Msg::Key(Key::ShiftEnter));
+    assert_eq!(shift, enter);
+    assert_eq!(shifted.chat_view.mode, plain.chat_view.mode);
+}
+
+/// The row of a drawn frame that holds the composer's top rule, the one that names the bot.
+fn composer_top_rule(frame: &[String]) -> String {
+    frame
+        .iter()
+        .rev()
+        .find(|row| row.contains("── hello ──"))
+        .cloned()
+        .unwrap_or_else(|| panic!("no composer rule names the bot: {frame:#?}"))
+}
+
+/// Ctrl+S sets the draft aside and draws the stash mark in the composer's top rule, and a second
+/// Ctrl+S puts the text back and drops the mark.
+#[test]
+fn tx_13_ctrl_s_stashes_the_draft_and_brings_it_back() {
+    let mut state = typing("run the report", 14);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    let before = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(!before.contains("stash"), "{before}");
+
+    assert!(update(&mut state, Msg::Key(Key::Ctrl('s'))).is_empty());
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+    assert_eq!(state.chat_view.stash, "run the report");
+    let stashed = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(stashed.contains(" stash ── hello ──"), "{stashed}");
+
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "run the report");
+    assert_eq!(state.chat_view.caret, 14);
+    assert_eq!(state.chat_view.stash, "");
+    let back = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(!back.contains("stash"), "{back}");
+}
+
+/// With a stash and a draft Ctrl+S swaps the two, and with neither it leaves the composer empty and
+/// draws no mark.
+#[test]
+fn tx_13_ctrl_s_swaps_a_draft_with_the_stash_and_ignores_an_empty_pair() {
+    let mut state = typing("second", 6);
+    state.chat_view.stash = "first".to_string();
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "first");
+    assert_eq!(state.chat_view.caret, 5);
+    assert_eq!(state.chat_view.stash, "second");
+
+    let mut state = typing("", 0);
+    state.chat_view.bot = Some(BotId("hello".into()));
+    update(&mut state, Msg::Key(Key::Ctrl('s')));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.stash, "");
+    let rule = composer_top_rule(&draw_frame(&state, 80, 24));
+    assert!(!rule.contains("stash"), "{rule}");
+}
+
+/// Thirty numbered lines, the long paste the chip cases land.
+fn thirty_lines() -> String {
+    (1..=30)
+        .map(|n| format!("line {n}"))
+        .collect::<Vec<String>>()
+        .join("\n")
+}
+
+/// A thirty-line bracketed paste draws as one chip naming its lines, and the fake CLI receives all
+/// thirty lines on send.
+#[test]
+fn tx_27_a_long_paste_draws_one_chip_and_sends_in_full() {
+    let fx = common::fixture::fixture("tx-27-paste-chip", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = bots_tui::app::App::new(&mut terminal, fx.program.clone(), Options::default());
+    app.handle(Msg::Resize { cols: 80, rows: 24 });
+    app.state.active_tab = Tab::Chat;
+    app.state.chat_view.bot = Some(BotId("hello".into()));
+    assert_eq!(app.handle(Msg::Tick { now: now() }), None);
+    assert!(
+        app.settle(std::time::Duration::from_secs(10)),
+        "the first reads land"
+    );
+
+    assert_eq!(app.handle(Msg::Key(Key::Enter)), None);
+    assert_eq!(app.handle(Msg::Key(Key::Char('>'))), None);
+    assert_eq!(app.handle(Msg::Paste(thirty_lines())), None);
+    assert_eq!(app.state.chat_view.draft, ">[pasted 30 lines]");
+    let drawn = draw_frame(&app.state, 80, 24);
+    assert_eq!(
+        drawn
+            .iter()
+            .filter(|row| row.contains("[pasted 30 lines]"))
+            .count(),
+        1,
+        "{drawn:#?}"
+    );
+    assert!(
+        !drawn.iter().any(|row| row.contains("line 2")),
+        "{drawn:#?}"
+    );
+
+    assert_eq!(app.handle(Msg::Key(Key::Enter)), None);
+    assert!(
+        app.settle(std::time::Duration::from_secs(10)),
+        "the send lands"
+    );
+    let logged = fx.logged();
+    let first = logged
+        .iter()
+        .find(|line| line.starts_with("fixture-chat-stdin "))
+        .unwrap_or_else(|| panic!("no send reached the fake CLI: {logged:#?}"));
+    assert_eq!(first, "fixture-chat-stdin >line 1");
+    let more: Vec<&String> = logged
+        .iter()
+        .filter(|line| line.starts_with("fixture-chat-stdin-more "))
+        .collect();
+    assert_eq!(more.len(), 29, "{logged:#?}");
+    assert_eq!(more[28], "fixture-chat-stdin-more line 30");
+}
+
+/// Backspace just after a chip takes the whole chip, a paste of ten lines lands as its text, and a
+/// Backspace anywhere else takes one character.
+#[test]
+fn tx_27_backspace_after_a_chip_removes_it_whole() {
+    let mut state = typing("", 0);
+    update(&mut state, Msg::Paste(thirty_lines()));
+    update(&mut state, Msg::Key(Key::Char('!')));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]!");
+    update(&mut state, Msg::Key(Key::Backspace));
+    assert_eq!(state.chat_view.draft, "[pasted 30 lines]");
+    update(&mut state, Msg::Key(Key::Backspace));
+    assert_eq!(state.chat_view.draft, "");
+    assert_eq!(state.chat_view.caret, 0);
+    assert!(state.chat_view.pastes.is_empty());
+
+    let ten = (1..=10)
+        .map(|n| format!("row {n}"))
+        .collect::<Vec<String>>()
+        .join("\n");
+    update(&mut state, Msg::Paste(ten.clone()));
+    assert_eq!(state.chat_view.draft, ten);
+    assert!(state.chat_view.pastes.is_empty());
+}

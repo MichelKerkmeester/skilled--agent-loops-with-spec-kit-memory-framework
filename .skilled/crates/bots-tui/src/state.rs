@@ -183,6 +183,9 @@ pub struct OverlayView {
     /// Whether the grant row's confirm line is open, so `Enter` sends the standing approval it
     /// names and `Esc` goes back to the list.
     pub confirm: bool,
+    /// The text the last word or line delete took from the typed answer, which the put back
+    /// inserts.
+    pub killed: String,
 }
 
 /// Where the overlay is in the answer flow.
@@ -251,6 +254,12 @@ pub struct ChatView {
     pub caret: usize,
     /// The draft kept aside while a sent line is recalled, put back after the newest.
     pub saved_draft: String,
+    /// The text the last word or line delete took from the draft, which the put back inserts.
+    pub killed: String,
+    /// A draft set aside with Ctrl+S, empty while nothing is set aside.
+    pub stash: String,
+    /// The long pastes the draft holds as chips, each as its chip text and the full text it sends.
+    pub pastes: Vec<(String, String)>,
     /// The lines sent from this pane in this session, newest last.
     pub history: Vec<String>,
     /// The recalled line, absent while the draft is being edited.
@@ -1435,7 +1444,14 @@ pub fn on_verb_sent(
 ///
 /// Any key but an exit key clears the hint first, because only a second exit press may quit.
 pub fn on_key(state: &mut State, key: Key) -> Vec<Effect> {
-    let action = keys::resolve(&context_stack(state), &key, &cond(state));
+    let stack = context_stack(state);
+    let facts = cond(state);
+    // A modified Enter binds only while typing a chat draft, so everywhere else it is the Enter a
+    // terminal without the modifier would have sent.
+    let action = keys::resolve(&stack, &key, &facts).or_else(|| match key {
+        Key::ShiftEnter | Key::AltEnter => keys::resolve(&stack, &Key::Enter, &facts),
+        _ => None,
+    });
     if !matches!(action, Some(Action::Exit(_))) {
         state.exit_hint = None;
     }
@@ -1522,6 +1538,10 @@ fn cond_with(state: &State, palette_open: bool) -> Cond {
             || (chat && state.chat_view.sending.is_some()),
         chat_tab: state.active_tab == Tab::Chat,
         picking: chat && state.chat_view.mode == ChatMode::Picking,
+        after_backslash: chat
+            && state.chat_view.mode == ChatMode::Typing
+            && state.chat_view.caret > 0
+            && state.chat_view.draft.chars().nth(state.chat_view.caret - 1) == Some('\\'),
         // The menu and the prompt never hold the keys at once, so one fact serves both confirm lines.
         confirming: (palette_open
             && state
@@ -1721,9 +1741,12 @@ pub fn help_groups(state: &State) -> Vec<(String, Vec<&'static str>)> {
     let exits = ["Ctrl+D exit", "Ctrl+L redraw", "Ctrl+Z suspend"];
     // A mode group is drawn only where its keys bind, so the panel names no key the tab cannot reach.
     if state.active_tab == Tab::Chat {
+        // The backslash before Enter is one way to type a line feed, so the group names it
+        // wherever the caret stands.
         let typing = Cond {
             chat_tab: true,
             typing: true,
+            after_backslash: true,
             ..Cond::default()
         };
         let picking = Cond {
@@ -1868,7 +1891,11 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
                 on_list_action(state, action)
             }
         }
-        Action::EnterText | Action::TypeChar(_) | Action::DeleteChar | Action::SendText => {
+        Action::EnterText
+        | Action::TypeChar(_)
+        | Action::DeleteChar
+        | Action::SendText
+        | Action::BackslashNewLine => {
             if chat {
                 on_chat_action(state, action)
             } else {
@@ -1877,7 +1904,16 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         }
         // The prompt's typed line and the chat draft each hold a caret, so the open panel takes
         // the key first and the chat pane takes it on every tab without one.
-        Action::CaretLeft | Action::CaretRight | Action::CaretHome | Action::CaretEnd => {
+        Action::CaretLeft
+        | Action::CaretRight
+        | Action::CaretHome
+        | Action::CaretEnd
+        | Action::WordLeft
+        | Action::WordRight
+        | Action::DeleteWordBefore
+        | Action::DeleteWordAfter
+        | Action::DeleteToEnd
+        | Action::PutBack => {
             if state.overlay.is_some() {
                 on_overlay_action(state, action)
             } else if chat {
@@ -1898,7 +1934,8 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
         | Action::ChatChoose
         | Action::ChatHistoryUp
         | Action::ChatHistoryDown
-        | Action::ChatClear => on_chat_action(state, action),
+        | Action::ChatClear
+        | Action::ChatStash => on_chat_action(state, action),
     }
 }
 
@@ -2651,6 +2688,21 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Vec::new()
             }
             Action::DeleteChar => {
+                // A chip just before the caret goes whole, so a long paste is never left half cut.
+                let view = &mut state.chat_view;
+                let end = draft_byte(&view.draft, view.caret);
+                let chip = view
+                    .pastes
+                    .iter()
+                    .position(|(chip, _)| view.draft[..end].ends_with(chip.as_str()));
+                if let Some(index) = chip {
+                    let (chip, _) = view.pastes.remove(index);
+                    view.draft.replace_range(end - chip.len()..end, "");
+                    view.caret -= chip.chars().count();
+                    view.history_index = None;
+                    view.saved_draft.clear();
+                    return Vec::new();
+                }
                 // A caret at the start of the draft has nothing before it, so the key leaves the
                 // draft and the caret alone.
                 if state.chat_view.caret > 0 {
@@ -2680,6 +2732,49 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::CaretEnd => {
                 let caret = state.chat_view.caret;
                 state.chat_view.caret = line_end(&state.chat_view.draft, caret);
+                Vec::new()
+            }
+            Action::ChatStash => {
+                // With nothing set aside the draft goes aside, with an empty draft the stash comes
+                // back, and with both the two change places. An empty draft with nothing aside
+                // stays as it is.
+                let view = &mut state.chat_view;
+                if view.stash.is_empty() && view.draft.is_empty() {
+                    return Vec::new();
+                }
+                std::mem::swap(&mut view.draft, &mut view.stash);
+                view.caret = view.draft.chars().count();
+                view.history_index = None;
+                view.saved_draft.clear();
+                Vec::new()
+            }
+            Action::BackslashNewLine => {
+                // The backslash only marked the Enter, so it leaves the draft and the line feed
+                // takes its place at the caret.
+                let view = &mut state.chat_view;
+                if view.caret > 0 {
+                    let from = draft_byte(&view.draft, view.caret - 1);
+                    let to = draft_byte(&view.draft, view.caret);
+                    view.draft.replace_range(from..to, "\n");
+                }
+                view.history_index = None;
+                view.saved_draft.clear();
+                Vec::new()
+            }
+            Action::WordLeft
+            | Action::WordRight
+            | Action::DeleteWordBefore
+            | Action::DeleteWordAfter
+            | Action::DeleteToEnd
+            | Action::PutBack => {
+                let view = &mut state.chat_view;
+                let changed =
+                    readline_edit(&mut view.draft, &mut view.caret, &mut view.killed, &action);
+                // An edit makes the draft a new line, so a recalled line stops being the history's.
+                if changed {
+                    view.history_index = None;
+                    view.saved_draft.clear();
+                }
                 Vec::new()
             }
             Action::ChatHistoryUp => {
@@ -2752,16 +2847,22 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
             Action::SendText => {
                 // The hidden characters leave the draft before the send, so the line that goes out
                 // and the line the history keeps are the one the reader can see.
-                let (cleaned, removed) = crate::text::strip_hidden(&state.chat_view.draft);
+                let (cleaned, mut removed) = crate::text::strip_hidden(&state.chat_view.draft);
                 state.chat_view.draft = cleaned;
                 state.chat_view.caret = state.chat_view.draft.chars().count();
+                // A chip sends the whole paste it stands for, cleaned of hidden characters too.
+                let (full, hidden) = crate::text::strip_hidden(&expand_pastes(
+                    &state.chat_view.draft,
+                    &state.chat_view.pastes,
+                ));
+                removed += hidden;
                 if removed > 0 {
                     state.last_error = Some(StatusLine {
                         source: Source::ChatSend,
                         text: removed_notice(removed),
                     });
                 }
-                let text = state.chat_view.draft.trim().to_string();
+                let text = full.trim().to_string();
                 let Some(bot) = state.chat_view.bot.clone() else {
                     return Vec::new();
                 };
@@ -2775,6 +2876,7 @@ pub fn on_chat_action(state: &mut State, action: Action) -> Vec<Effect> {
                 state.chat_view.history_index = None;
                 state.chat_view.saved_draft.clear();
                 state.chat_view.draft.clear();
+                state.chat_view.pastes.clear();
                 state.chat_view.caret = state.chat_view.draft.chars().count();
                 state.chat_view.sending = Some(ChatSending {
                     bot: bot.clone(),
@@ -3358,6 +3460,17 @@ pub fn on_overlay_action(state: &mut State, action: Action) -> Vec<Effect> {
                 Action::CaretEnd if overlay.phase == Phase::Typing => {
                     overlay.caret = overlay.buffer.chars().count();
                 }
+                Action::WordLeft
+                | Action::WordRight
+                | Action::DeleteWordBefore
+                | Action::DeleteWordAfter
+                | Action::DeleteToEnd
+                | Action::PutBack
+                    if overlay.phase == Phase::Typing =>
+                {
+                    let killed = &mut state.overlay_view.killed;
+                    readline_edit(&mut overlay.buffer, &mut overlay.caret, killed, &action);
+                }
                 Action::SendText if overlay.phase == Phase::Typing => {
                     if !overlay.buffer.trim().is_empty() && !state.pending_answers.contains(&id) {
                         answer = Some((overlay.buffer.clone(), Scope::Once));
@@ -3742,6 +3855,20 @@ pub fn on_conversations_listed(
 /// Inserts a pasted text into the chat draft at the caret while typing, keeping its line feeds. A
 /// carriage return and line feed pair or a lone carriage return each reads as one line feed. A
 /// paste never sends.
+/// The most lines a paste may hold and still land in the draft as its text rather than a chip.
+const PASTE_CHIP_LINES: usize = 10;
+
+/// The draft with every chip it still holds replaced by the paste it stands for.
+fn expand_pastes(draft: &str, pastes: &[(String, String)]) -> String {
+    let mut full = draft.to_string();
+    for (chip, text) in pastes {
+        if let Some(at) = full.find(chip.as_str()) {
+            full.replace_range(at..at + chip.len(), text);
+        }
+    }
+    full
+}
+
 fn chat_on_paste(state: &mut State, text: &str) {
     if state.active_tab != Tab::Chat || state.overlay.is_some() || state.palette.is_some() {
         return;
@@ -3753,6 +3880,22 @@ fn chat_on_paste(state: &mut State, text: &str) {
     // carriage return, so the pair is read first and both forms land as one feed. A paste that
     // lands where the caret is keeps every other character as it came.
     let pasted = text.replace("\r\n", "\n").replace('\r', "\n");
+    // A paste of more than ten lines would fill the composer, so the draft holds a chip naming its
+    // line count and the send puts the whole paste back in its place.
+    let lines = pasted.lines().count();
+    let pasted = if lines > PASTE_CHIP_LINES {
+        let base = format!("[pasted {lines} lines]");
+        let mut chip = base.clone();
+        let mut n = 1;
+        while state.chat_view.pastes.iter().any(|(held, _)| *held == chip) {
+            n += 1;
+            chip = format!("[pasted {lines} lines #{n}]");
+        }
+        state.chat_view.pastes.push((chip.clone(), pasted));
+        chip
+    } else {
+        pasted
+    };
     let mut at = draft_byte(&state.chat_view.draft, state.chat_view.caret);
     for c in pasted.chars() {
         state.chat_view.draft.insert(at, c);
@@ -3933,6 +4076,76 @@ fn draft_byte(draft: &str, index: usize) -> usize {
         .char_indices()
         .nth(index)
         .map_or(draft.len(), |(at, _)| at)
+}
+
+/// Applies one readline edit to a typed line and its caret, and reports whether the text changed.
+///
+/// A word is a run of letters and digits for the word moves and the next-word delete, and a run of
+/// anything but white space for the word delete before the caret, as a shell reads them. The word
+/// delete before the caret and the delete to the line end keep what they removed in `killed`, so
+/// the put back can insert it again. A delete that removed nothing leaves the kept text alone.
+fn readline_edit(
+    text: &mut String,
+    caret: &mut usize,
+    killed: &mut String,
+    action: &Action,
+) -> bool {
+    let chars: Vec<char> = text.chars().collect();
+    let at = (*caret).min(chars.len());
+    let word = |c: char| c.is_alphanumeric();
+    let mut back = at;
+    let mut ahead = at;
+    match action {
+        Action::WordLeft | Action::DeleteWordBefore => {
+            let inside: &dyn Fn(char) -> bool = if matches!(action, Action::WordLeft) {
+                &word
+            } else {
+                &|c: char| !c.is_whitespace()
+            };
+            while back > 0 && !inside(chars[back - 1]) {
+                back -= 1;
+            }
+            while back > 0 && inside(chars[back - 1]) {
+                back -= 1;
+            }
+        }
+        Action::WordRight | Action::DeleteWordAfter => {
+            while ahead < chars.len() && !word(chars[ahead]) {
+                ahead += 1;
+            }
+            while ahead < chars.len() && word(chars[ahead]) {
+                ahead += 1;
+            }
+        }
+        Action::DeleteToEnd => ahead = line_end(text, at),
+        Action::PutBack => {
+            if killed.is_empty() {
+                return false;
+            }
+            text.insert_str(draft_byte(text, at), killed);
+            *caret = at + killed.chars().count();
+            return true;
+        }
+        _ => return false,
+    }
+    match action {
+        Action::WordLeft => *caret = back,
+        Action::WordRight => *caret = ahead,
+        _ => {
+            if back == ahead {
+                return false;
+            }
+            let (from, to) = (draft_byte(text, back), draft_byte(text, ahead));
+            let removed: String = text[from..to].to_string();
+            text.replace_range(from..to, "");
+            if !matches!(action, Action::DeleteWordAfter) {
+                *killed = removed;
+            }
+            *caret = back;
+            return true;
+        }
+    }
+    false
 }
 
 /// The index just after the nearest line feed before this caret, or 0 when its line is the first.

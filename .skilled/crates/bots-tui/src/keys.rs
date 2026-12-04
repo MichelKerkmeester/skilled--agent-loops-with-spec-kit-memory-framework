@@ -665,6 +665,70 @@ pub const OVERLAY_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('a')),
+        when: &[When::Typing],
+        action: Action::CaretHome,
+        label: "Ctrl+A/E line ends",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('e')),
+        when: &[When::Typing],
+        action: Action::CaretEnd,
+        label: "Ctrl+A/E line ends",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('w')),
+        when: &[When::Typing],
+        action: Action::DeleteWordBefore,
+        label: "Ctrl+W delete word",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('k')),
+        when: &[When::Typing],
+        action: Action::DeleteToEnd,
+        label: "Ctrl+K delete to end",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Ctrl('y')),
+        when: &[When::Typing],
+        action: Action::PutBack,
+        label: "Ctrl+Y put back",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Alt('b')),
+        when: &[When::Typing],
+        action: Action::WordLeft,
+        label: "Alt+B/F word",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Alt('f')),
+        when: &[When::Typing],
+        action: Action::WordRight,
+        label: "Alt+B/F word",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
+        key: KeyMatch::Exact(Key::Alt('d')),
+        when: &[When::Typing],
+        action: Action::DeleteWordAfter,
+        label: "Alt+D delete next word",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Overlay,
         key: KeyMatch::Exact(Key::Enter),
         when: &[
             When::NotTyping,
@@ -787,6 +851,14 @@ pub const CHAT_ROWS: &[Row] = &[
     Row {
         context: Context::Chat,
         key: KeyMatch::Exact(Key::Enter),
+        when: &[When::Typing, When::AfterBackslash],
+        action: Action::BackslashNewLine,
+        label: "\\ Enter new line",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Enter),
         when: &[When::Typing, When::NotSending],
         action: Action::SendText,
         label: "Enter send",
@@ -834,11 +906,35 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('s')),
+        when: &[When::Typing],
+        action: Action::ChatStash,
+        label: "Ctrl+S stash",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('j')),
         when: &[When::Typing],
         action: Action::TypeChar('\n'),
         label: "Ctrl+J new line",
         line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::ShiftEnter),
+        when: &[When::Typing],
+        action: Action::TypeChar('\n'),
+        label: "Shift+Enter new line",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::AltEnter),
+        when: &[When::Typing],
+        action: Action::TypeChar('\n'),
+        label: "Alt+Enter new line",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -871,6 +967,70 @@ pub const CHAT_ROWS: &[Row] = &[
         action: Action::CaretEnd,
         label: "←→ Home End move",
         line: FooterLine::Two,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('a')),
+        when: &[When::Typing],
+        action: Action::CaretHome,
+        label: "Ctrl+A/E line ends",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('e')),
+        when: &[When::Typing],
+        action: Action::CaretEnd,
+        label: "Ctrl+A/E line ends",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('w')),
+        when: &[When::Typing],
+        action: Action::DeleteWordBefore,
+        label: "Ctrl+W delete word",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('k')),
+        when: &[When::Typing],
+        action: Action::DeleteToEnd,
+        label: "Ctrl+K delete to end",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('y')),
+        when: &[When::Typing],
+        action: Action::PutBack,
+        label: "Ctrl+Y put back",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Alt('b')),
+        when: &[When::Typing],
+        action: Action::WordLeft,
+        label: "Alt+B/F word",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Alt('f')),
+        when: &[When::Typing],
+        action: Action::WordRight,
+        label: "Alt+B/F word",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
+        key: KeyMatch::Exact(Key::Alt('d')),
+        when: &[When::Typing],
+        action: Action::DeleteWordAfter,
+        label: "Alt+D delete next word",
+        line: FooterLine::Help,
     },
     Row {
         context: Context::Chat,
@@ -985,6 +1145,10 @@ pub enum Key {
     Ctrl(char),
     /// The Enter key.
     Enter,
+    /// Enter with Shift held, which only a terminal that sends disambiguated keys reports.
+    ShiftEnter,
+    /// Enter with Alt held, which a terminal sends as Esc then a carriage return.
+    AltEnter,
     /// The Esc key.
     Esc,
     /// The Backspace key.
@@ -1041,6 +1205,8 @@ pub enum When {
     ChatTab,
     /// The chat pane's bot picker is open.
     Picking,
+    /// The character before the chat draft's caret is a backslash.
+    AfterBackslash,
     /// The menu's or the prompt's confirm line is drawn.
     Confirming,
     /// No confirm line is drawn.
@@ -1175,6 +1341,22 @@ pub enum Action {
     CaretHome,
     /// Move the typing caret to the end of its line.
     CaretEnd,
+    /// Set the chat draft aside, bring the set-aside draft back, or swap the two.
+    ChatStash,
+    /// Replace the backslash before the chat caret with a line feed.
+    BackslashNewLine,
+    /// Move the typing caret to the start of the word before it.
+    WordLeft,
+    /// Move the typing caret to the end of the word after it.
+    WordRight,
+    /// Delete the word before the typing caret and keep it for the put back.
+    DeleteWordBefore,
+    /// Delete the word after the typing caret.
+    DeleteWordAfter,
+    /// Delete from the typing caret to the end of its line and keep it for the put back.
+    DeleteToEnd,
+    /// Insert the text the last kept delete removed at the typing caret.
+    PutBack,
     /// Send the typed line.
     SendText,
     /// Open the chat pane's bot picker.
@@ -1212,6 +1394,8 @@ pub struct Cond {
     pub picking: bool,
     /// The menu's or the prompt's confirm line is drawn.
     pub confirming: bool,
+    /// The chat draft is being typed and the character before its caret is a backslash.
+    pub after_backslash: bool,
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -1355,6 +1539,7 @@ fn when_holds(when: When, cond: &Cond) -> bool {
         When::NotSending => !cond.sending,
         When::ChatTab => cond.chat_tab,
         When::Picking => cond.picking,
+        When::AfterBackslash => cond.after_backslash,
         When::Confirming => cond.confirming,
         When::NotConfirming => !cond.confirming,
     }
@@ -2021,7 +2206,7 @@ mod tests {
     /// Every overlay row binds in the overlay context and carries a label the footer can draw.
     #[test]
     fn overlay_bindings_carry_labels() {
-        assert_eq!(OVERLAY_ROWS.len(), 23);
+        assert_eq!(OVERLAY_ROWS.len(), 31);
         for row in OVERLAY_ROWS {
             let key = row.key;
             assert_eq!(row.context, Context::Overlay, "row {key:?}");
@@ -2126,6 +2311,14 @@ mod tests {
                 "←→ Home End move",
                 "←→ Home End move",
                 "←→ Home End move",
+                "Ctrl+A/E line ends",
+                "Ctrl+A/E line ends",
+                "Ctrl+W delete word",
+                "Ctrl+K delete to end",
+                "Ctrl+Y put back",
+                "Alt+B/F word",
+                "Alt+B/F word",
+                "Alt+D delete next word",
                 "PgUp/PgDn page",
                 "PgUp/PgDn page",
                 "Ctrl+C close",
@@ -2227,8 +2420,8 @@ mod tests {
 
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
-    fn chat_rows_hold_twenty_seven_rows() {
-        assert_eq!(CHAT_ROWS.len(), 27);
+    fn chat_rows_hold_thirty_nine_rows() {
+        assert_eq!(CHAT_ROWS.len(), 39);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -2241,7 +2434,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            21
+            33
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS

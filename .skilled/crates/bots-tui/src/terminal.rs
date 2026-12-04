@@ -40,6 +40,9 @@ pub enum Mode {
     AlternateScreen,
     /// Bracketed paste, so a paste arrives as one event.
     BracketedPaste,
+    /// Disambiguated keys, so a terminal that supports them reports Shift+Enter apart from Enter.
+    /// A terminal that does not ignores both the push and the pop.
+    KeyboardEnhancement,
     /// The hidden cursor.
     CursorHidden,
     /// The terminal's own title, saved on entry and restored on exit.
@@ -82,6 +85,16 @@ impl Modes for CrosstermModes {
             (Mode::BracketedPaste, false) => {
                 crossterm::execute!(std::io::stdout(), crossterm::event::DisableBracketedPaste)
             }
+            (Mode::KeyboardEnhancement, true) => crossterm::execute!(
+                std::io::stdout(),
+                crossterm::event::PushKeyboardEnhancementFlags(
+                    crossterm::event::KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES
+                )
+            ),
+            (Mode::KeyboardEnhancement, false) => crossterm::execute!(
+                std::io::stdout(),
+                crossterm::event::PopKeyboardEnhancementFlags
+            ),
             (Mode::CursorHidden, true) => {
                 crossterm::execute!(std::io::stdout(), crossterm::cursor::Hide)
             }
@@ -109,6 +122,7 @@ fn leave_all(modes: &dyn Modes) {
     for mode in [
         Mode::Title,
         Mode::CursorHidden,
+        Mode::KeyboardEnhancement,
         Mode::BracketedPaste,
         Mode::AlternateScreen,
         Mode::Raw,
@@ -143,6 +157,7 @@ impl Guard {
             Mode::Raw,
             Mode::AlternateScreen,
             Mode::BracketedPaste,
+            Mode::KeyboardEnhancement,
             Mode::CursorHidden,
             Mode::Title,
         ] {
@@ -239,6 +254,7 @@ pub fn suspend() -> bool {
         Mode::Raw,
         Mode::AlternateScreen,
         Mode::BracketedPaste,
+        Mode::KeyboardEnhancement,
         Mode::CursorHidden,
         Mode::Title,
     ] {
@@ -374,10 +390,11 @@ mod tests {
         *active = None;
     }
 
-    fn five_offs() -> Vec<(Mode, bool)> {
+    fn six_offs() -> Vec<(Mode, bool)> {
         vec![
             (Mode::Title, false),
             (Mode::CursorHidden, false),
+            (Mode::KeyboardEnhancement, false),
             (Mode::BracketedPaste, false),
             (Mode::AlternateScreen, false),
             (Mode::Raw, false),
@@ -398,10 +415,12 @@ mod tests {
                 (Mode::Raw, true),
                 (Mode::AlternateScreen, true),
                 (Mode::BracketedPaste, true),
+                (Mode::KeyboardEnhancement, true),
                 (Mode::CursorHidden, true),
                 (Mode::Title, true),
                 (Mode::Title, false),
                 (Mode::CursorHidden, false),
+                (Mode::KeyboardEnhancement, false),
                 (Mode::BracketedPaste, false),
                 (Mode::AlternateScreen, false),
                 (Mode::Raw, false),
@@ -418,9 +437,9 @@ mod tests {
         let guard = Guard::install(dyn_modes).unwrap();
         let result = std::panic::catch_unwind(|| panic!("guard test panic"));
         assert!(result.is_err());
-        assert_eq!(modes.offs(), five_offs());
+        assert_eq!(modes.offs(), six_offs());
         drop(guard);
-        assert_eq!(modes.offs().len(), 5);
+        assert_eq!(modes.offs().len(), 6);
     }
 
     #[test]
@@ -433,7 +452,7 @@ mod tests {
         guard.restore();
         guard.restore();
         drop(guard);
-        assert_eq!(modes.offs().len(), 5);
+        assert_eq!(modes.offs().len(), 6);
     }
 
     #[test]
@@ -452,6 +471,7 @@ mod tests {
                 (Mode::BracketedPaste, true),
                 (Mode::Title, false),
                 (Mode::CursorHidden, false),
+                (Mode::KeyboardEnhancement, false),
                 (Mode::BracketedPaste, false),
                 (Mode::AlternateScreen, false),
                 (Mode::Raw, false),

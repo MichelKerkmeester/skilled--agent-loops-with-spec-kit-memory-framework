@@ -156,6 +156,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Chat, typing | `Up` and `Down` | Move the caret between draft rows, and recall a sent line from the first or the last row |
 | Chat, typing | `Ctrl+J` | Add a line feed |
 | Chat, typing | `Ctrl+U` | Clear the draft and keep it as the newest history line |
+| Chat, typing | `Ctrl+S` | Set the draft aside, bring it back or swap it with the draft. The composer's top rule reads `stash` while it holds text |
 | Chat, typing | `Backspace` | Delete the character before the caret |
 | Chat, typing | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
 | Chat, typing | `Ctrl+D` | Exit |

@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.6.0
+version: 1.2.7.0
 ---
 
 # Skilled Bots User Guide
@@ -1228,6 +1228,7 @@ The panel's title reads `Keys · <tab> tab`. It lists the labels bound on that t
 | `Up` and `Down` | Move the caret between draft rows, and recall a sent line from the first or the last row |
 | `Ctrl+J` | Add a line feed |
 | `Ctrl+U` | Clear the draft and keep it as the newest history line |
+| `Ctrl+S` | Set the draft aside, bring it back or swap it with the draft. The composer's top rule reads `stash` while it holds text |
 | `Backspace` | Delete the character before the caret |
 | `Esc` or `Ctrl+C` | Leave typing and keep the draft |
 | `Ctrl+L` | Repaint the whole screen |
@@ -1307,7 +1308,7 @@ You get one conversation with one bot, read and written from the screen, and the
 1. Press `Alt+4` to open the Chat tab. With no bot chosen the pane reads `  No bot chosen. Press b to choose one.`
 2. Press `b` to open the bot picker. Its title reads `Chat · choose a bot`. It lists every bot row of the last status read, sorted and without repeats. Under the chosen bot it lists the named conversations that hold one of its messages, read with `bots chat --list --json --repo <checkout> -- <bot>`. A bot row reads `  <bot>`, or `› <bot>` when it is marked, and a conversation row reads `    <name>`, or `  › <name>` when it is marked. Under the rows it draws `  The bot you pick is the default bot of its own conversation.` `Up` and `Down` select the bot above or below and the conversations listed under it. `Enter` chooses the bot and reads its conversation, or reads the conversation under the cursor by name. A chosen conversation adds `--conversation <name>` to the read and to the send. `Esc` closes the picker and keeps the bot chosen before.
 3. Press `Enter` to start typing. In a pane of 6 rows or more the composer sits between two rules, the top one reading `── <bot> ───`, and the draft row starts `> `. Outside typing it reads `> (Enter to type)`, an empty draft while typing shows the dim hint `Enter sends` and the draft wraps to at most 5 rows. A smaller pane keeps the one row, `[<bot>] > (Enter to type)` in main mode and `[<bot>] > <draft>` while typing.
-4. Type the message and press `Enter` to send. `Left` and `Right` move the caret one character. `Home` and `End` move it to the start or the end of its line. `Up` and `Down` move it between draft rows and recall a sent line from the first or the last row. `Ctrl+J` adds a line feed, `Ctrl+U` clears the draft and keeps it as the newest history line and `Backspace` deletes the character before the caret. `Esc` or `Ctrl+C` leaves typing and keeps the draft.
+4. Type the message and press `Enter` to send. `Left` and `Right` move the caret one character. `Home` and `End` move it to the start or the end of its line. `Up` and `Down` move it between draft rows and recall a sent line from the first or the last row. `Ctrl+J` adds a line feed, `Ctrl+U` clears the draft and keeps it as the newest history line and `Backspace` deletes the character before the caret. `Ctrl+S` sets the draft aside to write another one, and a second `Ctrl+S` brings it back. `Esc` or `Ctrl+C` leaves typing and keeps the draft.
 
 The first visit chooses the bot for you when the status read lists one and opens the picker when it lists more.
 
