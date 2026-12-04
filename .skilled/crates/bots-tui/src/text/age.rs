@@ -53,6 +53,19 @@ pub fn stale_label(now: EpochMs, last_ok_at: EpochMs) -> String {
     format!("stale {}", span(now - last_ok_at))
 }
 
+/// How long a send has been out, in whole seconds, as the chat title and the working line draw it.
+///
+/// A negative span counts as no time at all, so a clock that steps back never draws a negative
+/// label. From a minute on the seconds are two digits, so the label keeps one width per minute.
+pub fn elapsed_label(ms: i64) -> String {
+    let s = ms.max(0) / 1000;
+    if s < 60 {
+        format!("{s}s")
+    } else {
+        format!("{}m {:02}s", s / 60, s % 60)
+    }
+}
+
 /// Drops the fraction from a timestamp or draws a question mark when it does not parse.
 pub fn instant(text: &str) -> String {
     if parse_utc(text).is_none() {

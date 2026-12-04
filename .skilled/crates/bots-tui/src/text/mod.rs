@@ -7,6 +7,8 @@
 
 /// The age formatters.
 pub mod age;
+/// The draft's rows, its caret and the paste chips it stands in for.
+pub mod draft;
 /// The runs a fenced block's code splits into, by language.
 pub mod highlight;
 /// The markdown subset a reply draws as structure.
@@ -149,6 +151,48 @@ pub fn tail_within(text: &str, width: usize) -> String {
         kept.push(c);
     }
     kept.iter().rev().collect()
+}
+
+/// Wraps one line at a display width, breaking at the last space that fits and never splitting a wide cell.
+pub fn wrap(text: &str, width: usize) -> Vec<String> {
+    wrap_joined(text, width)
+        .into_iter()
+        .map(|(line, _)| line)
+        .collect()
+}
+
+/// The lines `wrap` gives, each with how it joins the line above it.
+pub(crate) fn wrap_joined(text: &str, width: usize) -> Vec<(String, crate::text::markdown::Join)> {
+    use crate::text::markdown::Join;
+    let mut lines = Vec::new();
+    let mut line = String::new();
+    let mut used = 0;
+    let mut join = Join::Line;
+    for c in text.chars() {
+        let step = UnicodeWidthChar::width(c).unwrap_or(0);
+        if used + step > width && !line.is_empty() {
+            match line.rfind(' ') {
+                Some(at) => {
+                    // The space is dropped and the rest of the line carries over to the next one.
+                    let rest = line[at + 1..].to_string();
+                    line.truncate(at);
+                    lines.push((std::mem::take(&mut line), join));
+                    join = Join::Space;
+                    line = rest;
+                    used = UnicodeWidthStr::width(line.as_str());
+                }
+                None => {
+                    lines.push((std::mem::take(&mut line), join));
+                    join = Join::Cut;
+                    used = 0;
+                }
+            }
+        }
+        line.push(c);
+        used += step;
+    }
+    lines.push((line, join));
+    lines
 }
 
 // ───────────────────────────────────────────────────────────────────
