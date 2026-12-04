@@ -298,6 +298,29 @@ pub fn paint(
         let lines: Vec<Line<'static>> = lines.into_iter().skip(skipped).collect();
         let caret_row = caret_row.saturating_sub(skipped);
         let first = composer_row.saturating_sub(height.saturating_sub(1));
+        // The composer reads as an input editor raised over the page, so its rules and its rows
+        // stand on one sheet. The paint covers the blank cells the rows leave unstyled, and where
+        // the look draws no surface it is empty and the frame is as before.
+        let top_row = if framed {
+            first.saturating_sub(1)
+        } else {
+            first
+        };
+        let bottom_row = if framed {
+            composer_row.saturating_add(1)
+        } else {
+            composer_row
+        };
+        frame.buffer_mut().set_style(
+            Rect::new(
+                area.x,
+                top_row,
+                area.width,
+                bottom_row.saturating_sub(top_row).saturating_add(1),
+            )
+            .intersection(area),
+            look.surface_style(Surface::Raised),
+        );
         if let Some(top) = top.filter(|_| framed) {
             frame.render_widget(
                 Paragraph::new(top),
