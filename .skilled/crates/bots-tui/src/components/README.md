@@ -18,7 +18,7 @@ version: 1.0.0.0
 
 The parts fall into four kinds. A row part builds one line of a list from one payload row. A body part builds the title, list and detail lines of one pane state, wrapped in `pane_frame::Body`. A shell part draws one band of the frame, such as the top bar or the status row. A panel part docks to the bottom of the main pane under one bold rule, such as the command menu, the help panel or the answer panel. The bots sidebar is the one shell part that returns the lines its column is drawn from instead of drawing them.
 
-`mod.rs` declares the 30 part files and holds `clip_spans`, the styled cut that the row parts share.
+`mod.rs` declares the 35 part files and holds `clip_spans`, the styled cut that the row parts share.
 
 ---
 
@@ -81,6 +81,7 @@ src/components/
 ├── routine_row.rs      # one routine's four display lines, the first carrying the focus mark
 ├── rule.rs             # the rule under the top bar, heavy under the active tab
 ├── scroll_marker.rs    # the markers naming the messages a scrolled transcript hides
+├── selection_mark.rs   # the selection role patched over the cells a selection covers
 ├── sidebar.rs          # the bots sidebar: its count, the tile, the name and the newest line of each bot
 ├── status_line.rs      # the status row: the exit hint, the failure, the unplaced flag, a run that just finished or the working text
 ├── status_mark.rs      # the marker glyph one run state draws and the style it draws in
@@ -143,7 +144,7 @@ Expected result: the run prints each component name, each state name and the dra
 
 The gallery holds four checks:
 
-- `every_component_has_every_state` compares the `STATES` table with the files on disk, so a file without a row, a row without a file, a wrong count and a state drawn twice all fail. The table names 131 states across the 30 files.
+- `every_component_has_every_state` compares the `STATES` table with the files on disk, so a file without a row, a row without a file, a wrong count and a state drawn twice all fail. The table names 143 states across the 35 files.
 - `every_state_draws` draws each entry into a test terminal a margin larger than its area, so a blank state and a draw that lands outside its area both fail.
 - `every_key_reaches_a_cell` moves one line of the style sheet at a time and fails when no drawn state changes, so a key that no part reads is named.
 - `gallery_shows_every_component` prints and writes the frames.

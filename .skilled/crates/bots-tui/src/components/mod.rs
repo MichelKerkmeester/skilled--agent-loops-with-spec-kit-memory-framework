@@ -54,6 +54,8 @@ pub mod routine_row;
 pub mod rule;
 /// The markers naming the messages a scrolled transcript hides above and below.
 pub mod scroll_marker;
+/// The mark an in-app text selection leaves on the cells it covers.
+pub mod selection_mark;
 /// The bots sidebar: its count, the tile, the name and the newest line of each bot.
 pub mod sidebar;
 /// The status row above the key lines.

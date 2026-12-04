@@ -270,6 +270,11 @@ pub fn map_event(event: Event) -> Option<Msg> {
                 column: mouse.column,
                 row: mouse.row,
             }),
+            MouseEventKind::Drag(MouseButton::Left) => Some(Msg::Drag {
+                column: mouse.column,
+                row: mouse.row,
+            }),
+            MouseEventKind::Up(MouseButton::Left) => Some(Msg::Release),
             _ => None,
         },
         _ => None,

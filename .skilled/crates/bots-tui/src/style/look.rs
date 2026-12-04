@@ -245,6 +245,8 @@ pub struct Roles {
     pub tile: Role,
     /// The row the cursor is on, which patches the row it lies over.
     pub row_selected: Role,
+    /// The cells an in-app text selection covers, which patches the cells it lies over.
+    pub selection: Role,
     /// A line of a detail column.
     pub detail: Role,
     /// The mark for a run waiting for an answer.

@@ -2054,3 +2054,122 @@ fn tx_26_a_click_on_a_transcript_marker_jumps_to_that_end() {
         );
     }
 }
+
+/// The cell a text starts on in the drawn frame, column then row.
+fn cell_of(state: &State, text: &str) -> (u16, u16) {
+    let (drawn, _) = frame_and_cursor(state, state.size.cols, state.size.rows);
+    for (y, row) in drawn.iter().enumerate() {
+        if let Some(at) = row.find(text) {
+            let column = UnicodeWidthStr::width(&row[..at]);
+            return (column as u16, y as u16);
+        }
+    }
+    panic!("{text:?} is not drawn:\n{}", drawn.join("\n"));
+}
+
+/// A drag in the transcript selects the cells it covers in reading order, draws them in the
+/// selection role, and an arrow, Enter or a typed key clears it. A drag that starts off the body
+/// selects nothing.
+#[test]
+fn tx_26_a_drag_selects_transcript_text_and_a_key_clears_it() {
+    for (cols, rows) in [(80u16, 24u16), (120, 40)] {
+        let mut state = chat_in("rows", cols, rows);
+        state.mouse = true;
+        update(&mut state, Msg::Key(Key::Esc));
+        let (x, y) = cell_of(&state, "Three merges");
+        update(&mut state, Msg::Click { column: x, row: y });
+        update(
+            &mut state,
+            Msg::Drag {
+                column: x + 11,
+                row: y,
+            },
+        );
+        update(&mut state, Msg::Release);
+        let selection = state.selection.expect("the drag selects");
+        let frame = bots_tui::selection::frame(&state);
+        assert_eq!(selection.text(&frame), "Three merges", "{cols}x{rows}");
+        let cell = &frame[(x + 3, y)];
+        assert!(
+            cell.modifier.contains(ratatui::style::Modifier::REVERSED),
+            "{cols}x{rows}: the selected cell draws in the selection role"
+        );
+        assert!(!frame[(x + 12, y)]
+            .modifier
+            .contains(ratatui::style::Modifier::REVERSED));
+        for key in [Key::Down, Key::Enter, Key::Char('x'), Key::Left] {
+            let mut cleared = state.clone();
+            update(&mut cleared, Msg::Key(key));
+            assert_eq!(cleared.selection, None, "{key:?} at {cols}x{rows}");
+        }
+        // A drag that starts on the tab bar or the footer selects nothing.
+        for start in [0, rows - 1] {
+            let mut off = state.clone();
+            update(
+                &mut off,
+                Msg::Click {
+                    column: 2,
+                    row: start,
+                },
+            );
+            update(
+                &mut off,
+                Msg::Drag {
+                    column: x + 5,
+                    row: y,
+                },
+            );
+            assert_eq!(off.selection, None, "a drag from row {start}");
+        }
+        // Without capture no drag reaches the screen as a selection.
+        let mut native = chat_in("rows", cols, rows);
+        update(&mut native, Msg::Click { column: x, row: y });
+        update(
+            &mut native,
+            Msg::Drag {
+                column: x + 11,
+                row: y,
+            },
+        );
+        assert_eq!(native.selection, None);
+    }
+}
+
+/// A double-click selects the word under the pointer without the punctuation after it, and a
+/// triple-click the whole drawn row.
+#[test]
+fn tx_26_a_double_click_selects_a_word_and_a_triple_click_its_line() {
+    let mut state = chat_in("rows", 80, 24);
+    state.mouse = true;
+    update(&mut state, Msg::Key(Key::Esc));
+    let (x, y) = cell_of(&state, "merges");
+    update(
+        &mut state,
+        Msg::MultiClick {
+            column: x + 2,
+            row: y,
+            count: 2,
+        },
+    );
+    let frame = bots_tui::selection::frame(&state);
+    let word = state.selection.expect("a double-click selects");
+    assert_eq!(word.text(&frame), "merges");
+    update(
+        &mut state,
+        Msg::MultiClick {
+            column: x + 2,
+            row: y,
+            count: 3,
+        },
+    );
+    let line = state.selection.expect("a triple-click selects");
+    let (drawn, _) = frame_and_cursor(&state, 80, 24);
+    let region = body_rect(&state);
+    let row: String = drawn[usize::from(y)]
+        .chars()
+        .skip(usize::from(region.x))
+        .take(usize::from(region.width))
+        .collect();
+    assert_eq!(line.text(&frame), row.trim());
+    assert!(line.text(&frame).contains("Three merges"));
+}

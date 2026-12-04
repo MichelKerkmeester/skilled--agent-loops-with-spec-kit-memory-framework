@@ -51,7 +51,12 @@ pub struct App<'t, B: Backend> {
     working: Arc<AtomicBool>,
     /// The paste-burst detector every message from the event source passes through.
     burst: PasteBurst,
+    /// The last press: when, on which cell, and how many quick presses on that cell it ends.
+    last_click: Option<(Instant, u16, u16, u8)>,
 }
+
+/// How soon a second press on the same cell counts as a double-click, and a third as a triple.
+pub const MULTI_CLICK: Duration = Duration::from_millis(500);
 
 // ───────────────────────────────────────────────────────────────────
 // 3. CORE LOGIC
@@ -101,6 +106,7 @@ impl<'t, B: Backend> App<'t, B> {
             out: Box::new(std::io::stdout()),
             working: Arc::new(AtomicBool::new(false)),
             burst: PasteBurst::default(),
+            last_click: None,
         }
     }
 
@@ -218,6 +224,34 @@ impl<'t, B: Backend> App<'t, B> {
     /// shortcut, a confirm or a send. A key typed at a person's pace waits one window and then
     /// reaches the reducer as that key.
     pub fn feed(&mut self, msg: Msg, now: Instant) -> Option<i32> {
+        // A quick second or third press on one cell is a double- or triple-click, reduced after
+        // the press itself, so the press keeps every meaning a single click has.
+        let multi = match msg {
+            Msg::Click { column, row } => self.count_click(column, row, now),
+            _ => None,
+        };
+        if let Some(code) = self.feed_one(msg, now) {
+            return Some(code);
+        }
+        multi.and_then(|msg| self.handle(msg))
+    }
+
+    /// Counts a press on a cell against the last one and gives the multi-click it makes.
+    fn count_click(&mut self, column: u16, row: u16, now: Instant) -> Option<Msg> {
+        let count = match self.last_click {
+            Some((at, c, r, n))
+                if c == column && r == row && now.saturating_duration_since(at) <= MULTI_CLICK =>
+            {
+                (n + 1).min(3)
+            }
+            _ => 1,
+        };
+        self.last_click = Some((now, column, row, count));
+        (count >= 2).then_some(Msg::MultiClick { column, row, count })
+    }
+
+    /// Hands one message to the reducer through the paste-burst detector.
+    fn feed_one(&mut self, msg: Msg, now: Instant) -> Option<i32> {
         // A run means a paste only where a paste lands. Every other screen binds its keys and
         // drops a paste, so there the keys pass straight through and keys that arrive together,
         // from a link that batches its writes or a loop that fell behind, each still act.

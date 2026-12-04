@@ -710,3 +710,45 @@ fn tx_17_a_mono_start_limits_the_list_to_mono() {
         &[ThemeName::Mono]
     );
 }
+
+/// Two quick presses on one cell select its word and a third its line, while presses on other
+/// cells or after the multi-click window stay single clicks.
+#[test]
+fn tx_26_quick_presses_on_one_cell_count_as_a_double_and_a_triple_click() {
+    let fx = common::fixture::fixture("tx-26-multi-click", "ok");
+    let mut terminal = Terminal::new(TestBackend::new(80, 24)).expect("the test terminal opens");
+    let mut app = App::new(&mut terminal, fx.program.clone(), Options::default());
+    app.state.mouse = true;
+    app.state.active_tab = bots_tui::state::Tab::Activity;
+    app.state.start_on_chat = false;
+    assert_eq!(app.handle(Msg::Resize { cols: 80, rows: 24 }), None);
+    // A body cell drawing the empty-state words, which every Activity frame holds.
+    let region = bots_tui::layout::frame::body_rect(&app.state);
+    let frame = bots_tui::selection::frame(&app.state);
+    let (column, row) = (region.y..region.bottom())
+        .flat_map(|y| (region.x..region.right()).map(move |x| (x, y)))
+        .find(|(x, y)| {
+            frame[(*x, *y)].symbol().chars().all(char::is_alphanumeric)
+                && !frame[(*x, *y)].symbol().trim().is_empty()
+        })
+        .expect("a drawn word in the body");
+    let start = std::time::Instant::now();
+    let click = Msg::Click { column, row };
+    app.feed(click.clone(), start);
+    assert_eq!(app.state.selection, None, "one press selects nothing");
+    app.feed(click.clone(), start + Duration::from_millis(120));
+    let word = app
+        .state
+        .selection
+        .expect("a double-click selects the word");
+    app.feed(click.clone(), start + Duration::from_millis(240));
+    let line = app
+        .state
+        .selection
+        .expect("a triple-click selects the line");
+    assert!(line.text(&frame).len() >= word.text(&frame).len());
+    assert_eq!(line.anchor.1, row);
+    // A press after the window is a single click again, and clears the selection.
+    app.feed(click, start + Duration::from_millis(2_000));
+    assert_eq!(app.state.selection, None);
+}

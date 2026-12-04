@@ -363,6 +363,22 @@ pub fn entries() -> Vec<Entry> {
             state.help = Some(Help::default());
             footer_keys::draw(frame, area, &state, look)
         }),
+        // A drag over two rows marks the end of the first and the start of the second.
+        entry("selection_mark", "two rows", 20, 2, |frame, area, look| {
+            frame.render_widget(
+                Paragraph::new(vec![
+                    Line::from("one two three"),
+                    Line::from("four five six"),
+                ]),
+                area,
+            );
+            bots_tui::components::selection_mark::draw(
+                frame,
+                area,
+                |column, row| (row == 0 && column >= 4) || (row == 1 && column <= 3),
+                look,
+            );
+        }),
         // A label that does not fit is dropped whole, so a narrow row keeps the keys that matter.
         entry("footer_keys", "shortened", 30, 2, |frame, area, look| {
             footer_keys::draw(frame, area, &state_on(Tab::Activity), look)

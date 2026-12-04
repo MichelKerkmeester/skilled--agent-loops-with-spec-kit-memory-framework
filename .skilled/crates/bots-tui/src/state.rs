@@ -480,6 +480,10 @@ pub struct State {
     pub foreign_items: Vec<ItemId>,
     /// The open inbox items the last good inbox read counted, absent before the first one.
     pub open_count: Option<usize>,
+    /// The in-app text selection, absent while nothing is selected.
+    pub selection: Option<crate::selection::Selection>,
+    /// The body cell the left button went down on, which a drag selects from.
+    pub press: Option<(u16, u16)>,
 }
 
 /// A state that has read no clock, holds nothing and reads UTC, which is where the binary starts
@@ -527,6 +531,8 @@ impl Default for State {
             own_identity: Default::default(),
             foreign_items: Default::default(),
             open_count: Default::default(),
+            selection: None,
+            press: None,
         }
     }
 }
@@ -601,6 +607,24 @@ pub enum Msg {
         column: u16,
         /// The cell's row.
         row: u16,
+    },
+    /// The pointer moved with the left button held under `--mouse`, to a cell of the frame.
+    Drag {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+    },
+    /// The left button came up under `--mouse`.
+    Release,
+    /// The second or third click on one cell in quick succession: a word, then a line.
+    MultiClick {
+        /// The cell's column.
+        column: u16,
+        /// The cell's row.
+        row: u16,
+        /// Two for a double-click, three for a triple-click.
+        count: u8,
     },
     /// One bracketed paste, the whole pasted text.
     Paste(String),
@@ -1084,15 +1108,43 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
     match msg {
         Msg::Key(key) => {
             mark_touched(state);
-            on_key(state, key)
+            // Moving, confirming or typing leaves the selection behind, as a terminal's does.
+            if matches!(
+                key,
+                Key::Up | Key::Down | Key::Left | Key::Right | Key::Enter | Key::Char(_)
+            ) {
+                state.selection = None;
+            }
+            let tab = state.active_tab;
+            let effects = on_key(state, key);
+            if state.active_tab != tab {
+                state.selection = None;
+            }
+            effects
         }
         Msg::Wheel { up } => {
             mark_touched(state);
+            // The selection holds cells, so text scrolled under it is not what was selected.
+            state.selection = None;
             on_wheel(state, up)
         }
         Msg::Click { column, row } => {
             mark_touched(state);
+            state.selection = None;
+            state.press = press_cell(state, column, row);
             on_click(state, column, row)
+        }
+        Msg::Drag { column, row } => {
+            on_drag(state, column, row);
+            Vec::new()
+        }
+        Msg::Release => {
+            state.press = None;
+            Vec::new()
+        }
+        Msg::MultiClick { column, row, count } => {
+            on_multi_click(state, column, row, count);
+            Vec::new()
         }
         // A paste is one message and never a key, so it can only add text to a typed line.
         Msg::Paste(text) => {
@@ -1103,6 +1155,8 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             Vec::new()
         }
         Msg::Resize { cols, rows } => {
+            state.selection = None;
+            state.press = None;
             on_resize(state, cols, rows);
             Vec::new()
         }
@@ -1664,6 +1718,48 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
         None => Vec::new(),
     }
+}
+
+/// The body cell a press lands on, where a drag may start a selection, absent off the body, too
+/// small a screen, or without capture.
+fn press_cell(state: &State, column: u16, row: u16) -> Option<(u16, u16)> {
+    let region = crate::layout::frame::body_rect(state);
+    let inside = region.contains(ratatui::layout::Position::new(column, row));
+    (state.mouse && !state.too_small() && inside).then_some((column, row))
+}
+
+/// A drag from a body press selects every cell from the press to the pointer in reading order,
+/// held inside the body.
+fn on_drag(state: &mut State, column: u16, row: u16) {
+    let Some(anchor) = state.press else {
+        return;
+    };
+    let region = crate::layout::frame::body_rect(state);
+    let head = (
+        column.clamp(region.x, region.right().saturating_sub(1)),
+        row.clamp(region.y, region.bottom().saturating_sub(1)),
+    );
+    state.selection = (head != anchor).then_some(crate::selection::Selection {
+        anchor,
+        head,
+        region,
+    });
+}
+
+/// A double-click selects the word, file path or URL under the pointer, a triple-click its row.
+fn on_multi_click(state: &mut State, column: u16, row: u16, count: u8) {
+    if press_cell(state, column, row).is_none() {
+        return;
+    }
+    let region = crate::layout::frame::body_rect(state);
+    let frame = crate::selection::frame(state);
+    state.selection = if count >= 3 {
+        crate::selection::line_at(&frame, region, row)
+    } else {
+        crate::selection::word_at(&frame, region, column, row)
+    };
+    // The selection is made, so a drag after it does not start another.
+    state.press = None;
 }
 
 /// A click on an open panel's own row: a command menu entry runs as `Enter` on it would, through

@@ -27,6 +27,8 @@ pub mod notify_osc;
 pub mod paste_burst;
 /// What stands where on the screen.
 pub mod screens;
+/// The in-app text selection and the text it holds.
+pub mod selection;
 /// The screen state.
 pub mod state;
 /// How the app looks and the sizes it draws at.
