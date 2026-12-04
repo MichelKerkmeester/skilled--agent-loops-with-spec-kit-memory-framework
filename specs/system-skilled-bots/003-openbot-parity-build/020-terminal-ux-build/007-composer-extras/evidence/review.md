@@ -17,3 +17,4 @@ The build of 020.007 was reviewed by the coordinator's Opus 5.5 medium agent (Q1
 | z2 r2: narrow re-check of the fix round | PASS, P0 0, P1 0, P2 1 | opus | medium | pass |
 | z2 r2 P2-1: a failed line written for another conversation of the same bot goes into the shown draft, and a queued line for elsewhere survives only as a status note | goes to the next crate unit that touches the send path, as Known Limitations item 8 of `implementation-summary.md` names it (carry the conversation on the send result) | opus | medium | deferred |
 | Q132 on review P2-5: the cap applies to matches | `3f51fd3e7ca`, red first `tx_28_a_file_past_the_first_200_is_found_by_its_name` | opus | medium | open |
+| Q132 follow-up: the folder walk outside a repository gets the two-second limit, and goal D9 carries the Q132 reading | `2544a689d55`, red with the limit removed `data::tests::tx_28_a_walk_past_the_limit_gives_no_files` | opus | medium | open |
