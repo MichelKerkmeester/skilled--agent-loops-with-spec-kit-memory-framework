@@ -148,6 +148,7 @@ fn pump(
     // The tick is measured on the monotonic clock, so a wall clock jump cannot stall it
     // or flood it.
     let mut last_tick = Instant::now();
+    let mut woke = false;
     loop {
         let interval = tick_interval(working.load(Ordering::Relaxed));
         if let Some(message) = signal_message() {
@@ -165,7 +166,16 @@ fn pump(
         // The wait ends at the next tick, so the tick timer is the loop's only timer. A
         // due tick makes the wait zero and is sent in this same pass, so a zero wait never
         // spins.
-        match poll(poll_wait(last_tick.elapsed(), interval)) {
+        let mut wait = poll_wait(last_tick.elapsed(), interval);
+        // A key can start a send on the draw thread after this pass read the flag, so the
+        // wait after an input event ends within one spinner step and the next pass reads
+        // the flag again. With no input the wait is unchanged, so an idle screen wakes no
+        // more often.
+        if woke {
+            wait = wait.min(WORKING_TICK);
+        }
+        woke = false;
+        match poll(wait) {
             Ok(true) => {
                 let Ok(event) = read() else {
                     let _ = tx.send(Msg::InputClosed);
@@ -174,6 +184,7 @@ fn pump(
                 if map_event(event).is_some_and(|message| tx.send(message).is_err()) {
                     return;
                 }
+                woke = true;
             }
             Ok(false) => {}
             // A poll error means the terminal went away, so the loop reports closed input.
@@ -182,7 +193,7 @@ fn pump(
                 return;
             }
         }
-        if last_tick.elapsed() >= interval {
+        if last_tick.elapsed() >= tick_interval(working.load(Ordering::Relaxed)) {
             if tx.send(Msg::Tick { now: clock.now() }).is_err() {
                 return;
             }
@@ -342,6 +353,57 @@ mod tests {
         assert!(waits.iter().any(|wait| *wait > Duration::from_millis(100)));
         assert_eq!(tick_interval(true), Duration::from_millis(250));
         assert_eq!(tick_interval(false), Duration::from_secs(1));
+    }
+
+    /// A key that starts a send is answered by the draw thread a moment after the pump sent it, so
+    /// the pump's next wait must end within one spinner step and read the flag again, or the first
+    /// step would wait out the idle second.
+    #[test]
+    fn tx_07_the_first_step_comes_a_quarter_second_after_the_key() {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let calls = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let counted = std::sync::Arc::clone(&calls);
+        let poll = move |wait: Duration| -> std::io::Result<bool> {
+            if counted.fetch_add(1, Ordering::Relaxed) == 0 {
+                std::thread::sleep(Duration::from_millis(50));
+                return Ok(true);
+            }
+            std::thread::sleep(wait);
+            Ok(false)
+        };
+        let read = || -> std::io::Result<Event> {
+            Ok(Event::Key(KeyEvent::new(
+                KeyCode::Enter,
+                KeyModifiers::NONE,
+            )))
+        };
+        let working = std::sync::Arc::new(AtomicBool::new(false));
+        let flag = std::sync::Arc::clone(&working);
+        let source = std::thread::spawn(move || pump(&tx, &SystemClock, false, &flag, poll, read));
+        let pressed = loop {
+            match rx.recv_timeout(Duration::from_secs(5)) {
+                Ok(Msg::Key(Key::Enter)) => break Instant::now(),
+                Ok(Msg::Tick { .. }) => panic!("a tick came before the key"),
+                Ok(_) => {}
+                Err(_) => panic!("the key did not arrive within five seconds"),
+            }
+        };
+        // The draw thread takes a moment to handle the key and mark the send as working.
+        std::thread::sleep(Duration::from_millis(20));
+        working.store(true, Ordering::Relaxed);
+        let stepped = loop {
+            match rx.recv_timeout(Duration::from_secs(5)) {
+                Ok(Msg::Tick { .. }) => break pressed.elapsed(),
+                Ok(_) => {}
+                Err(_) => panic!("the first step did not arrive within five seconds"),
+            }
+        };
+        drop(rx);
+        source.join().unwrap();
+        assert!(
+            stepped <= Duration::from_millis(500),
+            "the first step came {stepped:?} after the key"
+        );
     }
 
     #[test]
