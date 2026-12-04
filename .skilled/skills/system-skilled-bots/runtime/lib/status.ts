@@ -27,6 +27,7 @@ import { processAlive } from '../../../system-deep-loop/runtime/lib/deep-loop/lo
 import { buildActivity } from './activity.js';
 import { CONFIGURED_CHANNELS, readChannelConfig, readListenerHealth } from './channel.js';
 import { translateCronStarts } from './cron-translator.js';
+import { listBots } from './conversation.js';
 import { identityGuard, identityKey } from './identity.js';
 import { checkInstalls, checkInstallsFor, defaultSeams, isBotId, jobCheckout, jobEnv, readInstallRecord } from './installer.js';
 import { printLabel, UNKNOWN } from './launchctl-print.js';
@@ -178,6 +179,16 @@ export interface StatusReport {
   listeners: ListenerStatusRow[];
   /** Each identity's quarantined requests, grouped by reason. */
   quarantined: QuarantineStatusRow[];
+  /** The checkout the read was made from, present when the CLI made it from one. */
+  checkout?: CheckoutScope;
+}
+
+/** The checkout a status read is made from: its identity and the bots it defines. */
+export interface CheckoutScope {
+  /** The checkout's identity, or null while it has none. */
+  identity: string | null;
+  /** The ids of the bots the checkout defines, sorted. */
+  bots: string[];
 }
 
 /** What a status read takes: the state root, the caller's environment and the seams. */
@@ -505,6 +516,19 @@ function snapshotKeys(stateRoot: string, snapshot: IndexSnapshot): string[] {
 function identityForKey(snapshot: IndexSnapshot, key: string): string {
   const fromIndex = snapshot.runs.find((run) => run.identityKey === key)?.identity ?? snapshot.items.find((item) => item.identityKey === key)?.identity;
   return fromIndex ?? decodeURIComponent(key);
+}
+
+/**
+ * The checkout a status read is made from, so a screen can show this repository's bots alone and
+ * offer a chat only with a bot the checkout defines.
+ *
+ * @param checkoutRoot - The checkout the caller acts for.
+ * @param env - The environment the identity resolves under.
+ * @returns The identity, null while the checkout has none, and the bots it defines.
+ */
+export function checkoutScope(checkoutRoot: string, env: NodeJS.ProcessEnv = process.env): CheckoutScope {
+  const resolved = identityGuard(checkoutRoot, env);
+  return { identity: resolved.ok ? resolved.value.identity : null, bots: listBots(checkoutRoot) };
 }
 
 /**

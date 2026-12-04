@@ -9,7 +9,7 @@ trigger_phrases:
   - "bots ui payloads"
 importance_tier: normal
 contextType: reference
-version: 1.0.26.0
+version: 1.0.27.0
 ---
 
 # Bots Terminal Screen
@@ -571,6 +571,9 @@ Each payload's envelope key, `rows`, `groups`, `items` or `routines`, is require
 | `listeners[].state` | string | A listener is flagged only when this is `down` |
 | `listeners[].identity` | string | Read and not drawn |
 | `listeners[].since` | string or null | Read and not drawn |
+| `checkout` | object or absent | The checkout the read was made from. Present, it decides which rows are this repository's: every row, run and needs-you item of another identity is dropped, and with no identity every one of them is |
+| `checkout.identity` | string or null | The identity whose rows the panes and the sidebar draw. Absent `checkout` leaves the screen to learn it from the bot row whose `path` is the checkout, as older runtimes print no `checkout` |
+| `checkout.bots` | array of strings | The bots the Chat picker offers, the only bots Chat reads a transcript for. Empty, Chat shows `No bots installed.` and issues no transcript read |
 
 Every other key in the payload is ignored, `indexPath`, `staleIdentities`, `duplicateRoots`, `notes` and the launchd block included.
 

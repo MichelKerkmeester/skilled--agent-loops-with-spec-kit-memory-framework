@@ -2923,7 +2923,10 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: p
   const report = status.statusReport(input);
   if (!report.ok) return indexFailure(report);
   if (options.json === true) {
-    io.stdout.write(`${JSON.stringify(report.value, null, 2)}\n`);
+    // The checkout's identity and its defined bots travel with the payload, so the terminal
+    // screen shows and chats with this repository's bots alone.
+    const scoped = { ...report.value, checkout: status.checkoutScope(checkoutRoot, resolveEnv) };
+    io.stdout.write(`${JSON.stringify(scoped, null, 2)}\n`);
   } else {
     for (const line of status.formatStatus(report.value)) io.stdout.write(`${line}\n`);
     if (report.value.rows.length === 0) io.stdout.write(`${EMPTY_TEACHING.status}\n`);

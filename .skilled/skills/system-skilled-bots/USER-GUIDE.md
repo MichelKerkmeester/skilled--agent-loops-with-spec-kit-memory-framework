@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.23.0
+version: 1.2.24.0
 ---
 
 # Skilled Bots User Guide
@@ -1122,6 +1122,8 @@ Alt+1..4 tabs · [ ] cycle · ↑↓ jk select · PgUp/PgDn page
 The header reads `bots · <n> bots · index <age>`, and `bots · 1 bot · index <age>` when the status read lists one bot. The same row carries a right-aligned flag: `status failed` when the status read failed, `stale <age>` when the index is stale or `listener down: <channel>, <channel>` when a listener is down, each channel listed once and sorted. When the title and the flag do not both fit the row, the frame draws the flag alone. The active tab is wrapped in `[ ]`, the banner counts the items waiting on an answer and the footer holds two lines of key labels. The body holds 17 rows at this size, and the pane's title and its blank line leave 15 for the list, so the two Recurring rows sit one page-step below the `Recurring` heading. `PgDn` reaches them.
 
 A failed read never blanks a pane that has rows. The rows from the last good read stay on screen and the pane title reads `<Pane> · stale <age>` in place of its counts, where the age is the largest whole unit that fits: `59s`, `2m`, `3h` or `2d`.
+
+The screen shows this repository's bots only. The status read names the checkout's identity and the bots it defines, so another repository's runs, items and bots draw nowhere, and Chat offers only a bot this repository defines. With none, Chat reads `No bots installed.` and reads no transcript.
 
 A repository with no bot draws a check page on the Activity, Inbox and Routines tabs once a status read has landed. Its title reads `First run · no bot in this repository yet`, and its body reads:
 

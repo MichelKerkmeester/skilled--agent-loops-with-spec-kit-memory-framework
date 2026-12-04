@@ -373,6 +373,21 @@ describe('bots status', () => {
     expect(value.indexPath).toBe(statusIndexFile(world.stateRoot));
   });
 
+  it('names the checkout identity and its defined bots, never another repository rows', () => {
+    const world = statusWorld();
+    const checkout = statusCheckout(world, 'acme/tool');
+    const foreign = statusCheckout(world, 'other/scratch');
+    writeRecord(world.stateRoot, { identity: 'other/scratch', botId: 'hello', runId: 'f1', dispatchedAt: at(1), repositoryPath: foreign, skilledTree: world.skilledTree });
+    const value = cliJson(world, checkout);
+    expect(value.checkout).toEqual({ identity: 'acme/tool', bots: [] });
+    expect(bot(value, 'other/scratch', 'hello').identity).toBe('other/scratch');
+
+    mkdirSync(join(checkout, 'bots', 'digest'), { recursive: true });
+    writeFileSync(join(checkout, 'bots', 'digest', 'BOT.md'), '---\nid: digest\n---\n');
+    mkdirSync(join(checkout, 'bots', 'empty'), { recursive: true });
+    expect(cliJson(world, checkout).checkout).toEqual({ identity: 'acme/tool', bots: ['digest'] });
+  });
+
   it('prints the same rows before deleting the index and after --rebuild, then says stale with builtAt', () => {
     const world = statusWorld();
     const checkout = statusCheckout(world, 'acme/tool');
