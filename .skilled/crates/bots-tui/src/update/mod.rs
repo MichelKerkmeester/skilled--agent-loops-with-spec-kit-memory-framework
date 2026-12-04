@@ -4,6 +4,9 @@
 
 //! How the state changes: the reducer, one file per area.
 
+/// Answers and operator verbs.
+pub mod answers;
+
 /// The chat's actions and replies.
 pub mod chat;
 
