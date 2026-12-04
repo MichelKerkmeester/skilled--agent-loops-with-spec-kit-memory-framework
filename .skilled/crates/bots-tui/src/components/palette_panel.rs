@@ -14,6 +14,7 @@ use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Clear, Paragraph};
 use ratatui::Frame;
+use unicode_width::UnicodeWidthStr;
 
 use crate::components::{palette_confirm, panel};
 use crate::layout::overlay::rule_rows;
@@ -67,11 +68,24 @@ pub fn draw_palette(frame: &mut Frame, body: Rect, state: &State, look: &Look) {
     }
     // A row no match armed is a row Enter ignores, so the mark waits for the key that arms one.
     let armed = crate::state::palette_armed(state);
+    // A key's label can be longer than the sheet's name column, so the column grows to the longest
+    // name plus one blank and every detail still starts in the same one.
+    let columns = entries
+        .iter()
+        .map(|entry| UnicodeWidthStr::width(entry.command.name()) + 1)
+        .max()
+        .unwrap_or(0)
+        .max(look.spacing().palette_name);
     for (at, entry) in entries.iter().enumerate() {
         if at < placed.window.0 || at >= placed.window.1 {
             continue;
         }
-        lines.push(entry_line(look, entry, armed && at == palette.selected));
+        lines.push(entry_line(
+            look,
+            entry,
+            armed && at == palette.selected,
+            columns,
+        ));
     }
     if placed.confirm {
         if let Some(confirm) = palette.confirm.as_ref() {
@@ -106,9 +120,8 @@ fn title_line(look: &Look, entries: &[MenuEntry], selected: usize, width: usize)
 
 /// One entry: the mark the selected row opens with, its verb padded to the sheet's column so every
 /// command starts in the same one, and the command the verb runs, muted.
-fn entry_line(look: &Look, entry: &MenuEntry, marked: bool) -> Line<'static> {
+fn entry_line(look: &Look, entry: &MenuEntry, marked: bool, columns: usize) -> Line<'static> {
     let name = entry.command.name();
-    let columns = look.spacing().palette_name;
     let mark = match marked {
         true => Span::styled(
             format!("{} ", look.glyph(|glyphs| glyphs.focus_mark)),
@@ -187,7 +200,8 @@ mod tests {
     /// draws a box, because the panel's only frame is the rule.
     #[test]
     fn menu_docks_under_one_rule_with_no_box() {
-        let state = state_with("", 80, 19);
+        // The list's keys are entries too, so the filter keeps the one command this layout reads.
+        let state = state_with("filter", 80, 19);
         let rows = drawn(&state, 80, 19);
         assert_eq!(rows[13].trim_end(), format!(" {}", "\u{2500}".repeat(78)));
         for row in &rows[14..] {
@@ -203,10 +217,11 @@ mod tests {
     /// of the entry Enter runs and the command it would send muted beside the verb.
     #[test]
     fn menu_names_its_filter_its_selection_and_the_command_it_runs() {
-        let state = state_with("f", 80, 19);
+        // Two letters keep the one command, since r refresh holds an f inside a word.
+        let state = state_with("fi", 80, 19);
         let rows = drawn(&state, 80, 19);
         assert!(rows[14].trim_end().ends_with("1 of 1"), "{:?}", rows[14]);
-        assert_eq!(rows[16].trim_end(), " /f");
+        assert_eq!(rows[16].trim_end(), " /fi");
         assert_eq!(
             rows[18].trim_end(),
             " \u{276f} filter   rows whose bot id contains <text>"

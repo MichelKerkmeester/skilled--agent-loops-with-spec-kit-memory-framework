@@ -10,7 +10,7 @@
 
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
-use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key};
+use crate::keys::{self, Action, Cond, Context, ExitKey, FooterLine, Key, KeyMatch};
 use crate::layout::overlay::ListLayout;
 use crate::model::{
     ActivityGroup, ActivityRow, ConversationSummary, InboxItem, ItemState, Role, Routine, RunState,
@@ -787,8 +787,8 @@ pub enum Verb {
 pub enum Command {
     /// An operator verb on the bot the opening tab names, sent after a confirm line.
     Verb(Verb),
-    /// Open the selected inbox item's prompt.
-    Open,
+    /// A key of the context the menu was opened from, named by its label, run as the key runs.
+    Key(&'static str),
     /// Choose the named bot and show it on the Chat tab.
     Bot,
     /// Keep the opening list's rows whose bot id contains the argument.
@@ -948,7 +948,7 @@ impl Command {
     pub fn name(self) -> &'static str {
         match self {
             Command::Verb(verb) => verb.word(),
-            Command::Open => "open",
+            Command::Key(label) => label,
             Command::Bot => "bot",
             Command::Filter => "filter",
         }
@@ -1620,18 +1620,6 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
             });
         }
     }
-    if state.active_tab == Tab::Inbox
-        && state
-            .inbox
-            .rows
-            .iter()
-            .any(|item| state.inbox_view.selected.as_ref() == Some(&item.id))
-    {
-        entries.push(MenuEntry {
-            command: Command::Open,
-            detail: "open the selected item's prompt".to_string(),
-        });
-    }
     if let Some(bot) = &bot {
         if chat_bots(state).contains(bot) {
             entries.push(MenuEntry {
@@ -1647,6 +1635,14 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
             detail: "rows whose bot id contains <text>".to_string(),
         });
     }
+    // The keys of the opening context follow the commands, each described as the help panel
+    // describes it.
+    for (label, _) in palette_keys(state) {
+        entries.push(MenuEntry {
+            command: Command::Key(label),
+            detail: keys::description_of(label).to_string(),
+        });
+    }
     let needle = palette_needle(state);
     // A word-start match names the command the operator is typing, so those rows rank above a near match.
     let (at_start, elsewhere): (Vec<MenuEntry>, Vec<MenuEntry>) = entries
@@ -1659,6 +1655,44 @@ pub fn palette_listed(state: &State) -> Vec<MenuEntry> {
                 .into_iter()
                 .filter(|entry| entry_inside_word(entry, &needle)),
         )
+        .collect()
+}
+
+/// The keys the menu lists where it was opened, each label with the action its key runs there.
+///
+/// Only the main, inbox and list rows count, so a prompt row such as approve or deny is never one.
+/// A label that names several keys with different actions is left out, because one Enter cannot
+/// press them all, and so are the keys that open the menu itself.
+fn palette_keys(state: &State) -> Vec<(&'static str, Action)> {
+    let stack: Vec<Context> = stack_of(state, false, false)
+        .into_iter()
+        .filter(|context| matches!(context, Context::Main | Context::Inbox | Context::List))
+        .collect();
+    let facts = cond_with(state, false);
+    let mut found: Vec<(&'static str, Option<Action>)> = Vec::new();
+    for row in keys::rows() {
+        if !stack.contains(&row.context) || !keys::row_holds(row, &facts) {
+            continue;
+        }
+        let KeyMatch::Exact(key) = row.key else {
+            continue;
+        };
+        // The action is the one the key resolves to, so an entry runs what pressing it would.
+        let Some(action) = keys::resolve(&stack, &key, &facts) else {
+            continue;
+        };
+        if action == Action::OpenPalette {
+            continue;
+        }
+        match found.iter_mut().find(|(label, _)| *label == row.label) {
+            Some(entry) if entry.1 != Some(action) => entry.1 = None,
+            Some(_) => {}
+            None => found.push((row.label, Some(action))),
+        }
+    }
+    found
+        .into_iter()
+        .filter_map(|(label, action)| action.map(|action| (label, action)))
         .collect()
 }
 
@@ -1700,20 +1734,30 @@ fn palette_needle(state: &State) -> String {
         .to_lowercase()
 }
 
-/// Whether the entry's name opens with the needle, or one word of its detail does.
+/// Whether one word of the entry's name, or one word of its detail, opens with the needle.
+///
+/// A key's detail is its help description, prose that would match almost any needle, so a key
+/// entry matches on its label alone.
 fn entry_at_word_start(entry: &MenuEntry, needle: &str) -> bool {
-    entry.command.name().to_lowercase().starts_with(needle)
-        || entry
-            .detail
-            .split_whitespace()
-            .any(|word| word.to_lowercase().starts_with(needle))
+    let named = entry
+        .command
+        .name()
+        .split_whitespace()
+        .any(|word| word.to_lowercase().starts_with(needle));
+    named
+        || (!matches!(entry.command, Command::Key(_))
+            && entry
+                .detail
+                .split_whitespace()
+                .any(|word| word.to_lowercase().starts_with(needle)))
 }
 
 /// Whether the entry holds the needle inside its name or its detail, the near match that ranks after every
-/// word-start match.
+/// word-start match. A key entry matches on its label alone.
 fn entry_inside_word(entry: &MenuEntry, needle: &str) -> bool {
     entry.command.name().to_lowercase().contains(needle)
-        || entry.detail.to_lowercase().contains(needle)
+        || (!matches!(entry.command, Command::Key(_))
+            && entry.detail.to_lowercase().contains(needle))
 }
 
 /// Arms the first row of the open menu when an arrow is pressed with no row armed, so the move lands on a row
@@ -2436,9 +2480,16 @@ pub fn on_shell_action(state: &mut State, action: Action) -> Vec<Effect> {
                     }
                     Vec::new()
                 }
-                Command::Open => {
+                Command::Key(label) => {
+                    let action = palette_keys(state)
+                        .into_iter()
+                        .find(|(listed, _)| *listed == label)
+                        .map(|(_, action)| action);
                     state.palette = None;
-                    apply(state, Action::OpenItem)
+                    match action {
+                        Some(action) => apply(state, action),
+                        None => Vec::new(),
+                    }
                 }
                 Command::Bot => {
                     let Some(bot) = menu_bot(state) else {
@@ -5801,7 +5852,8 @@ mod on_shell_action {
         assert!(state.palette.is_none());
         assert!(state.overlay.is_some());
 
-        // Activity holds no item, so the same filter finds no command and Enter leaves the menu open.
+        // On Activity the same entry runs the key's own action there, the drill, which raises no
+        // prompt with no needs-you row selected.
         let mut state = state_on(Tab::Activity);
         update(&mut state, Msg::Key(Key::Ctrl('p')));
         for c in ['o', 'p', 'e', 'n'] {
@@ -5809,7 +5861,7 @@ mod on_shell_action {
         }
         let effects = update(&mut state, Msg::Key(Key::Enter));
         assert!(effects.is_empty());
-        assert!(state.palette.is_some());
+        assert!(state.palette.is_none());
         assert!(state.overlay.is_none());
     }
 
@@ -5824,7 +5876,7 @@ mod on_shell_action {
         }];
         state.routines_view.selected = Some(BotId("digest".to_string()));
         update(&mut state, Msg::Key(Key::Ctrl('p')));
-        for _ in 0..10 {
+        for _ in 0..20 {
             update(&mut state, Msg::Key(Key::Down));
         }
         let palette = state.palette.as_ref().expect("the palette is open");
@@ -5832,7 +5884,7 @@ mod on_shell_action {
         assert!(palette.selected >= palette.scroll);
         assert!(palette.selected < palette.scroll + palette_visible(&state));
 
-        for _ in 0..10 {
+        for _ in 0..20 {
             update(&mut state, Msg::Key(Key::Up));
         }
         let palette = state.palette.as_ref().expect("the palette is open");

@@ -878,9 +878,26 @@ fn palette_lists_every_binding() {
     press(&mut state, Key::Ctrl('p'));
     let entries = bots_tui::state::palette_listed(&state);
     let names: Vec<&str> = entries.iter().map(|entry| entry.command.name()).collect();
+    // The commands come first, then the keys of the Routines list in table order.
     assert_eq!(
         names,
-        ["run", "pause", "resume", "enable", "disable", "bot", "filter"]
+        [
+            "run",
+            "pause",
+            "resume",
+            "enable",
+            "disable",
+            "bot",
+            "filter",
+            "? help",
+            "r refresh",
+            "Ctrl+C exit",
+            "Ctrl+L redraw",
+            "Ctrl+Z suspend",
+            "Ctrl+D exit",
+            "Enter open",
+            "d detail"
+        ]
     );
     for (index, name) in names.iter().enumerate() {
         assert!(
@@ -1011,8 +1028,13 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
     let mut state = shell(80, 24);
     press(&mut state, Key::Ctrl('p'));
     let listed = bots_tui::state::palette_listed(&state);
+    // The keys of the list are entries too, so only the commands beside them are counted here.
     assert_eq!(
-        listed.iter().map(|entry| entry.command).collect::<Vec<_>>(),
+        listed
+            .iter()
+            .map(|entry| entry.command)
+            .filter(|command| !matches!(command, Command::Key(_)))
+            .collect::<Vec<_>>(),
         vec![Command::Filter],
         "the Activity menu lists commands that do not run there: {listed:?}"
     );
@@ -1027,7 +1049,9 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
     press(&mut inbox, Key::Ctrl('p'));
     let listed = bots_tui::state::palette_listed(&inbox);
     assert!(
-        listed.iter().any(|entry| entry.command == Command::Open),
+        listed
+            .iter()
+            .any(|entry| entry.command == Command::Key("Enter open")),
         "the Inbox menu drops the command that runs there: {listed:?}"
     );
 
@@ -1045,13 +1069,14 @@ fn ui_08_the_palette_lists_what_runs_here_and_names_a_miss() {
 /// as its content the body it docks in holds every entry.
 #[test]
 fn ui_23_the_palette_fills_the_body_and_counts_the_position() {
-    // The routines menu holds the five verbs, the chat command and the filter command, so the drawn
-    // window must hold seven rows.
-    let (cols, rows) = (80u16, 24u16);
+    // The routines menu holds the five verbs, the chat command, the filter command and the eight
+    // keys of the list, so the drawn window of a 40-row terminal must hold fifteen rows.
+    let (cols, rows) = (80u16, 40u16);
     let mut state = with_bot_row(routines_state());
+    state.size = Size { cols, rows };
     press(&mut state, Key::Ctrl('p'));
     let matches = bots_tui::state::palette_listed(&state).len();
-    assert_eq!(matches, 7, "the Routines menu lists {matches} commands");
+    assert_eq!(matches, 15, "the Routines menu lists {matches} commands");
 
     let details: Vec<String> = bots_tui::state::palette_listed(&state)
         .into_iter()
@@ -1736,9 +1761,25 @@ fn ui_17_word_start_matches_rank_first() {
         bots_tui::state::palette_armed(&state),
         "a word-start match armed no row"
     );
+    // The keys whose label holds a word starting with e rank with enable, and the rest follow.
     assert_eq!(
         named,
-        ["enable", "run", "pause", "resume", "disable", "filter"],
+        [
+            "enable",
+            "Ctrl+C exit",
+            "Ctrl+D exit",
+            "Enter open",
+            "run",
+            "pause",
+            "resume",
+            "disable",
+            "filter",
+            "? help",
+            "r refresh",
+            "Ctrl+L redraw",
+            "Ctrl+Z suspend",
+            "d detail"
+        ],
         "the matches inside a word do not follow the word-start match in table order"
     );
 }
@@ -2381,4 +2422,147 @@ fn tx_09_the_help_scroll_ends_on_the_drawn_last_page() {
         end,
         "the first Up after the end moved nothing"
     );
+}
+
+/// The names the open menu lists, in order.
+fn menu_names(state: &State) -> Vec<String> {
+    bots_tui::state::palette_listed(state)
+        .iter()
+        .map(|entry| entry.command.name().to_string())
+        .collect()
+}
+
+/// Types a filter into the open menu.
+fn type_filter(state: &mut State, text: &str) {
+    for c in text.chars() {
+        press(state, Key::Char(c));
+    }
+}
+
+/// Ctrl+P on the Inbox lists Enter open and r refresh beside the five verbs and no approve or deny
+/// entry, and Enter on Enter open opens the selected item's prompt.
+#[test]
+fn tx_14_ctrl_p_on_inbox_lists_the_inbox_keys_and_enter_open_opens_the_prompt() {
+    let mut state = inbox_with_item();
+    state.inbox_view.selected = Some(ItemId("i1".to_string()));
+    press(&mut state, Key::Ctrl('p'));
+    let names = menu_names(&state);
+    for name in [
+        "run",
+        "pause",
+        "resume",
+        "enable",
+        "disable",
+        "Enter open",
+        "r refresh",
+    ] {
+        assert!(
+            names.iter().any(|listed| listed == name),
+            "{name:?} missing: {names:?}"
+        );
+    }
+    for word in ["approve", "deny", "pick"] {
+        assert!(
+            !names.iter().any(|listed| listed.contains(word)),
+            "the menu lists a prompt row: {names:?}"
+        );
+    }
+    let drawn = draw(&state, 80, 24).join("\n");
+    assert!(drawn.contains("r refresh"), "{drawn}");
+
+    type_filter(&mut state, "enter");
+    assert_eq!(menu_names(&state)[0], "Enter open");
+    press(&mut state, Key::Enter);
+    assert!(state.palette.is_none(), "the menu stayed open");
+    assert_eq!(
+        state.overlay.as_ref().map(|open| open.item_id.clone()),
+        Some(ItemId("i1".to_string()))
+    );
+}
+
+/// Enter on r refresh does what r does.
+#[test]
+fn tx_14_r_refresh_from_the_menu_runs_as_the_key_does() {
+    let mut by_key = inbox_with_item();
+    let mut by_menu = by_key.clone();
+    let key_effects = press(&mut by_key, Key::Char('r'));
+    press(&mut by_menu, Key::Ctrl('p'));
+    type_filter(&mut by_menu, "refresh");
+    let menu_effects = press(&mut by_menu, Key::Enter);
+    assert_eq!(menu_effects, key_effects);
+    assert_eq!(by_menu, by_key);
+}
+
+/// From Routines, Enter open drills to the run as the key does, and a verb still waits on the
+/// confirm line.
+#[test]
+fn tx_14_routines_enter_open_drills_and_a_verb_still_confirms() {
+    let mut state = routines_state();
+    state.routines.rows[0].last_run = Some(LastRun {
+        run_id: "r1".to_string(),
+        ..LastRun::default()
+    });
+    let mut by_key = state.clone();
+    press(&mut by_key, Key::Enter);
+    press(&mut state, Key::Ctrl('p'));
+    type_filter(&mut state, "enter");
+    press(&mut state, Key::Enter);
+    assert_eq!(state.active_tab, Tab::Activity);
+    assert_eq!(state.active_tab, by_key.active_tab);
+
+    let mut verb = routines_state();
+    press(&mut verb, Key::Ctrl('p'));
+    type_filter(&mut verb, "pause");
+    assert!(press(&mut verb, Key::Enter).is_empty());
+    assert_eq!(
+        verb.palette
+            .as_ref()
+            .and_then(|palette| palette.confirm.clone()),
+        Some((Verb::Pause, BotId("digest".to_string())))
+    );
+}
+
+/// A label that names several keys, and the keys that open the menu itself, are not entries,
+/// because one Enter cannot press several keys.
+#[test]
+fn tx_14_multi_key_labels_and_the_menu_keys_are_not_listed() {
+    let mut state = activity_two_rows(80, 24);
+    press(&mut state, Key::Ctrl('p'));
+    let names = menu_names(&state);
+    for name in [
+        "Alt+1..4 tabs",
+        "[ ] cycle",
+        "↑↓ jk select",
+        "PgUp/PgDn page",
+        "/ commands",
+        "Ctrl+P commands",
+    ] {
+        assert!(
+            !names.iter().any(|listed| listed == name),
+            "{name:?} listed: {names:?}"
+        );
+    }
+    for name in ["Enter open", "r refresh", "? help", "d detail"] {
+        assert!(
+            names.iter().any(|listed| listed == name),
+            "{name:?} missing: {names:?}"
+        );
+    }
+}
+
+/// On the Chat tab the menu lists the main rows of that tab, and Enter type starts a draft.
+#[test]
+fn tx_14_chat_lists_its_main_rows_and_enter_type_starts_a_draft() {
+    let mut state = State {
+        active_tab: Tab::Chat,
+        ..shell(80, 24)
+    };
+    state.chat_view.bot = Some(BotId("hello".to_string()));
+    press(&mut state, Key::Ctrl('p'));
+    let names = menu_names(&state);
+    assert!(names.iter().any(|name| name == "b bot"), "{names:?}");
+    type_filter(&mut state, "type");
+    assert_eq!(menu_names(&state)[0], "Enter type");
+    press(&mut state, Key::Enter);
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
 }

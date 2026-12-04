@@ -9290,25 +9290,25 @@ cursor 3,4
 === sweep: the palette over activity 80x24 ascii
  bots   1 Activity   2 Inbox (2)   3 Routines   4 Chat                   4 bots
 -------============-------------------------------------------------------------
- 2 need you - 1 working - 1 failed
- Needs you 2
-   ! hello                                                               2m ago
-     Ship the release?
-   ! digest                                                              9m ago
-     Which channel?
-
  ------------------------------------------------------------------------------
- Commands                                                                1 of 7
+ Commands                                                               1 of 15
 
  /
 
- > run      bots run -- hello
-   pause    bots pause -- hello
-   resume   bots resume -- hello
-   enable   bots enable -- hello
-   disable  bots disable -- hello
-   bot      go to hello on the Chat tab
-   filter   rows whose bot id contains <text>
+ > run            bots run -- hello
+   pause          bots pause -- hello
+   resume         bots resume -- hello
+   enable         bots enable -- hello
+   disable        bots disable -- hello
+   bot            go to hello on the Chat tab
+   filter         rows whose bot id contains <text>
+   ? help         Open this list of keys for the tab you are on
+   r refresh      Read the tab's data again now
+   Ctrl+C exit    Press twice to leave the screen
+   Ctrl+L redraw  Clear the terminal and draw the whole screen again
+   Ctrl+Z suspend Suspend the screen to the shell, fg brings it back
+   Ctrl+D exit    Press twice to leave the screen, the second press quits
+   Enter open     Open the selected row
  1 working - read 0s ago
  ^v select - type to filter - Bksp delete - Enter select - Esc close
  Ctrl+C close - Ctrl+D exit
@@ -9326,34 +9326,31 @@ style 0:73-78 fg=Reset bg=Reset mod=DIM
 style 1:0-6 fg=Reset bg=Reset mod=DIM
 style 1:7-18 fg=Reset bg=Reset mod=BOLD
 style 1:19-79 fg=Reset bg=Reset mod=DIM
-style 2:1-33 fg=Reset bg=Reset mod=DIM
-style 3:1-11 fg=Reset bg=Reset mod=DIM
-style 4:1-2 fg=Reset bg=Reset mod=BOLD
-style 4:3-3 fg=Yellow bg=Reset mod=BOLD
-style 4:4-9 fg=Reset bg=Reset mod=BOLD
-style 4:10-78 fg=Reset bg=Reset mod=DIM
-style 5:1-21 fg=Reset bg=Reset mod=DIM
-style 6:3-3 fg=Yellow bg=Reset mod=BOLD
-style 6:11-78 fg=Reset bg=Reset mod=DIM
-style 7:1-18 fg=Reset bg=Reset mod=DIM
-style 9:1-78 fg=Reset bg=Reset mod=BOLD
-style 10:1-8 fg=Reset bg=Reset mod=BOLD
-style 10:73-78 fg=Reset bg=Reset mod=DIM
-style 14:1-2 fg=Reset bg=Reset mod=BOLD
-style 14:12-28 fg=Reset bg=Reset mod=DIM
-style 15:12-30 fg=Reset bg=Reset mod=DIM
-style 16:12-31 fg=Reset bg=Reset mod=DIM
-style 17:12-31 fg=Reset bg=Reset mod=DIM
-style 18:12-32 fg=Reset bg=Reset mod=DIM
-style 19:12-38 fg=Reset bg=Reset mod=DIM
-style 20:12-44 fg=Reset bg=Reset mod=DIM
+style 2:1-78 fg=Reset bg=Reset mod=BOLD
+style 3:1-8 fg=Reset bg=Reset mod=BOLD
+style 3:72-78 fg=Reset bg=Reset mod=DIM
+style 7:1-2 fg=Reset bg=Reset mod=BOLD
+style 7:18-34 fg=Reset bg=Reset mod=DIM
+style 8:18-36 fg=Reset bg=Reset mod=DIM
+style 9:18-37 fg=Reset bg=Reset mod=DIM
+style 10:18-37 fg=Reset bg=Reset mod=DIM
+style 11:18-38 fg=Reset bg=Reset mod=DIM
+style 12:18-44 fg=Reset bg=Reset mod=DIM
+style 13:18-50 fg=Reset bg=Reset mod=DIM
+style 14:18-62 fg=Reset bg=Reset mod=DIM
+style 15:18-46 fg=Reset bg=Reset mod=DIM
+style 16:18-48 fg=Reset bg=Reset mod=DIM
+style 17:18-67 fg=Reset bg=Reset mod=DIM
+style 18:18-67 fg=Reset bg=Reset mod=DIM
+style 19:18-72 fg=Reset bg=Reset mod=DIM
+style 20:18-38 fg=Reset bg=Reset mod=DIM
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 === sweep: the palette over activity 24x8 ascii
  1 Activity  2  3  4
 ============------------
- Commands        1 of 7
+ Commands       1 of 15
 
  /
  1 working - read 0s ag
@@ -9367,7 +9364,7 @@ style 0:19-19 fg=Reset bg=Reset mod=DIM
 style 1:0-11 fg=Reset bg=Reset mod=BOLD
 style 1:12-23 fg=Reset bg=Reset mod=DIM
 style 2:1-8 fg=Reset bg=Reset mod=BOLD
-style 2:17-22 fg=Reset bg=Reset mod=DIM
+style 2:16-22 fg=Reset bg=Reset mod=DIM
 style 6:1-23 fg=Reset bg=Reset mod=DIM
 style 7:1-23 fg=Reset bg=Reset mod=DIM
 

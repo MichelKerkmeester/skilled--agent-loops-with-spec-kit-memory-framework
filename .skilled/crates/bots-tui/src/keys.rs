@@ -2268,14 +2268,15 @@ mod tests {
         }];
         state.routines_view.selected = Some(crate::state::BotId("digest".to_string()));
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Ctrl('p')));
+        // The five verbs, the filter command and the eight keys of the Routines list.
         let count = crate::state::palette_listed(&state).len();
-        assert_eq!(count, 6);
+        assert_eq!(count, 14);
 
         crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
         let palette = state.palette.as_ref().expect("the palette is open");
         assert_eq!(palette.selected, 1);
 
-        for _ in 0..10 {
+        for _ in 0..20 {
             crate::state::update(&mut state, crate::state::Msg::Key(Key::Down));
         }
         let palette = state.palette.as_ref().expect("the palette is open");
@@ -2287,7 +2288,7 @@ mod tests {
         let palette = state.palette.as_ref().expect("the palette is open");
         assert_eq!(palette.selected, count - 2);
 
-        for _ in 0..10 {
+        for _ in 0..20 {
             crate::state::update(&mut state, crate::state::Msg::Key(Key::Up));
         }
         let palette = state.palette.as_ref().expect("the palette is open");
