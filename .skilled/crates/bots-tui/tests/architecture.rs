@@ -95,15 +95,18 @@ const RATATUI_TABLE: &[(&str, Option<&str>)] = &[
 /// A line lives here only until the table or the code that made it is fixed.
 const IMPORT_DEBT: &[&str] = &[
     "state/mod.rs -> clipboard",
-    "state/mod.rs -> components",
     "state/mod.rs -> data",
     "state/mod.rs -> layout",
-    "state/mod.rs -> ratatui",
-    "state/mod.rs -> screens",
     "state/mod.rs -> selection",
     "state/mod.rs -> style",
     "state/mod.rs -> update",
     "update/lists.rs -> screens",
+    "update/mod.rs -> clipboard",
+    "update/mod.rs -> components",
+    "update/mod.rs -> ratatui",
+    "update/mod.rs -> screens",
+    "update/mod.rs -> selection",
+    "update/mod.rs -> style",
     "update/reads.rs -> selection",
 ];
 

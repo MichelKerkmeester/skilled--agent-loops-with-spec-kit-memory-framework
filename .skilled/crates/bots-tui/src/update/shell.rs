@@ -13,13 +13,13 @@ use crate::keys::Action;
 use crate::layout::palette::{help_visible, palette_visible};
 
 use super::answers::send_verb;
+use super::apply;
 use super::chat::{chat_first_choice, choose_chat_bot, close_chat_lines};
 use super::lists::{clamp_scroll, reconcile_selection};
 use super::reads::refresh;
 use crate::state::status::{Toast, TOAST_MS};
 use crate::state::{
-    apply, menu_bot, palette_armed, palette_keys, palette_listed, Command, Effect, Help, Palette,
-    State,
+    menu_bot, palette_armed, palette_keys, palette_listed, Command, Effect, Help, Palette, State,
 };
 
 // ───────────────────────────────────────────────────────────────────

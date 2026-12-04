@@ -14,9 +14,10 @@ use crate::layout::overlay::ListLayout;
 use crate::model::ItemState;
 use crate::text::draft::draft_byte;
 
+use super::readline_edit;
 use crate::state::{
-    list_rows, readline_edit, AnswerError, AnswerOk, Effect, ListRow, Overlay, OverlayView, Phase,
-    Scope, State, GRANT_HOURS,
+    list_rows, AnswerError, AnswerOk, Effect, ListRow, Overlay, OverlayView, Phase, Scope, State,
+    GRANT_HOURS,
 };
 
 // ───────────────────────────────────────────────────────────────────
@@ -489,13 +490,14 @@ pub(crate) fn overlay_on_paste(state: &mut State, text: &str) {
 
 #[cfg(test)]
 mod on_overlay_action {
+    use super::super::apply;
     use super::*;
     use crate::ids::{EpochMs, Tab};
     use crate::keys::Key;
     use crate::model::InboxItem;
     use crate::state::{
-        apply, cond, list_rows, row_label, update, utc, AnsweredRow, FailKind, Msg, Outcome,
-        Payload, Read, Size, Source, StatusLine, Surface,
+        cond, list_rows, row_label, update, utc, AnsweredRow, FailKind, Msg, Outcome, Payload,
+        Read, Size, Source, StatusLine, Surface,
     };
     use crate::update::test_support::overlay;
 

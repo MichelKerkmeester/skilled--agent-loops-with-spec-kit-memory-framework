@@ -20,11 +20,13 @@ use crate::text::draft::{
     wrap_draft, PASTE_CHIP_LINES,
 };
 
+use super::reads::issue_chat_fetch;
+use super::{apply, readline_edit};
 use crate::state::{
-    apply, chat_bots, chat_held, file_list_matches, history_matches, history_preview, is_notice,
-    issue_chat_fetch, picker_highlighted_row, picker_rows, readline_edit, transcript_matches,
-    ChatError, ChatMode, ChatOk, ChatQueued, ChatSending, ChatView, Effect, FileList, Payload,
-    PickerRow, Read, ReadError, Source, State, StatusLine,
+    chat_bots, chat_held, file_list_matches, history_matches, history_preview, is_notice,
+    picker_highlighted_row, picker_rows, transcript_matches, ChatError, ChatMode, ChatOk,
+    ChatQueued, ChatSending, ChatView, Effect, FileList, Payload, PickerRow, Read, ReadError,
+    Source, State, StatusLine,
 };
 
 // ───────────────────────────────────────────────────────────────────
