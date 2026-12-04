@@ -91,7 +91,7 @@ Each code folder carries its own README:
 Run from the repository root:
 
 ```bash
-cargo build --release --manifest-path .skilled/crates/bots-tui/Cargo.toml
+cargo build --release --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml
 ```
 
 The binary lands at `.skilled/crates/bots-tui/target/release/bots-ui`.
