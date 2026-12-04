@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { BOT_ID_PATTERN, readDefinition } from './definition.js';
 import { buildBotPrompt, findSecretLiteral } from './dispatch.js';
 import { escapeReservedTags } from './memory.js';
-import { identityStatePaths, isSafeSegment, STATE_DIR_MODE } from './state-root.js';
+import { identityStatePaths, isSafeSegment, STATE_DIR_MODE, writeStateFile } from './state-root.js';
 
 import type { KnownSecrets } from './dispatch.js';
 import type { Result } from './repo-config.js';
@@ -381,6 +381,40 @@ export function unansweredIds(messages: readonly ConversationMessage[]): Set<str
 // ───────────────────────────────────────────────────────────────────
 // 7. ROUTING & BOUND
 // ───────────────────────────────────────────────────────────────────
+
+/**
+ * The record of the bot this identity last chatted with, in its owner-only state folder, so the
+ * terminal screen opens a chat with that bot again. Creates nothing.
+ */
+export function lastChatFile(stateRoot: string, identity: string): string {
+  return join(identityStatePaths(stateRoot, identity).base, 'last-chat.json');
+}
+
+/**
+ * Record the bot a send went to. A failed write is reported, never thrown, because the message is
+ * already sent and the record only picks where the screen opens next time.
+ */
+export function recordLastChat(stateRoot: string, identity: string, botId: string, at: Date = new Date()): Result<string> {
+  if (!BOT_ID_PATTERN.test(botId)) return { ok: false, reason: 'bot-unknown', detail: botId };
+  try {
+    writeStateFile(lastChatFile(stateRoot, identity), { botId, at: at.toISOString() });
+    return { ok: true, value: botId };
+  } catch (error) {
+    return { ok: false, reason: 'state-write-failed', detail: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+/** The bot this identity last chatted with, or null when no send recorded one or the record does not read. */
+export function readLastChat(stateRoot: string, identity: string): string | null {
+  try {
+    const raw: unknown = JSON.parse(readFileSync(lastChatFile(stateRoot, identity), 'utf8'));
+    if (typeof raw !== 'object' || raw === null) return null;
+    const botId = (raw as { botId?: unknown }).botId;
+    return typeof botId === 'string' && BOT_ID_PATTERN.test(botId) ? botId : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Whether an id names an authored bot. The id must be a safe segment and its

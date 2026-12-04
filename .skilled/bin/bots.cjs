@@ -1274,6 +1274,10 @@ async function sendMessage(chat, rawText, inLoop) {
     return chat.rt.runner.EXIT_CODES.runFailure;
   }
   const requestId = queued.value.requestId;
+  // The send is in, so the screen opens a chat with this conversation's bot next time. A record
+  // that fails to write is said and never fails the send.
+  const remembered = chat.rt.conversation.recordLastChat(chat.stateRoot, chat.identity, chat.defaultBot);
+  if (!remembered.ok) process.stderr.write(`bots: the last chat was not recorded: ${remembered.detail ?? remembered.reason}\n`);
   if (queued.value.status === 'duplicate') {
     process.stderr.write(`bots: ${requestId} duplicate\n`);
     return chat.rt.runner.EXIT_CODES.runFailure;
@@ -2926,7 +2930,7 @@ async function statusVerb(rt, parsed, checkoutRoot, resolveEnv, io = { stdout: p
   if (options.json === true) {
     // The checkout's identity and its defined bots travel with the payload, so the terminal
     // screen shows and chats with this repository's bots alone.
-    const scoped = { ...report.value, checkout: status.checkoutScope(checkoutRoot, resolveEnv) };
+    const scoped = { ...report.value, checkout: status.checkoutScope(checkoutRoot, resolveEnv, stateRoot) };
     io.stdout.write(`${JSON.stringify(scoped, null, 2)}\n`);
   } else {
     for (const line of status.formatStatus(report.value)) io.stdout.write(`${line}\n`);
