@@ -295,6 +295,11 @@ mod tests {
 
     #[test]
     fn pf_12_the_loop_waits_until_the_next_tick() {
+        // The loop reads the process-wide signal flag, so it must not run beside a test that
+        // raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let (tx, rx) = std::sync::mpsc::channel();
         let waits = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
         let recorded = std::sync::Arc::clone(&waits);
@@ -326,6 +331,11 @@ mod tests {
 
     #[test]
     fn tx_07_the_loop_ticks_a_quarter_second_while_something_works() {
+        // The loop reads the process-wide signal flag, so it must not run beside a test that
+        // raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let (tx, rx) = std::sync::mpsc::channel();
         let waits = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
         let recorded = std::sync::Arc::clone(&waits);
@@ -362,6 +372,11 @@ mod tests {
     /// step would wait out the idle second.
     #[test]
     fn tx_07_the_first_step_comes_a_quarter_second_after_the_key() {
+        // The loop reads the process-wide signal flag, so it must not run beside a test that
+        // raises one.
+        let _serial = crate::terminal::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|error| error.into_inner());
         let (tx, rx) = std::sync::mpsc::channel();
         let calls = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
         let counted = std::sync::Arc::clone(&calls);
