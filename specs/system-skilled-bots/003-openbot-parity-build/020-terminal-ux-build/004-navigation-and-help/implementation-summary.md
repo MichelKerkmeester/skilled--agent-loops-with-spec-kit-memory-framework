@@ -1,6 +1,6 @@
 ---
 title: "Implementation Summary"
-description: "Phase 20.4 built and through fix round 1: the six navigation and help rows, with the Chat d and the list row click held for the operator."
+description: "Phase 20.4 built, through fix round 1 and the close-up: the six navigation and help rows, with the Chat d and the list row click held for the operator."
 trigger_phrases:
   - "navigation and help implementation summary"
   - "phase 4 navigation and help summary"
@@ -9,10 +9,10 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
-    last_updated_at: "2026-12-04T07:30:00Z"
-    last_updated_by: "020-004-fix"
-    recent_action: "Fix round 1 on the Z2 review, the fixture flake and the close records"
-    next_safe_action: "Narrow Fable re-review of fix round 1, then the operator rules on questions #26 to #28"
+    last_updated_at: "2026-12-04T10:30:00Z"
+    last_updated_by: "020-004-close"
+    recent_action: "Close-up on Z2 round 2: the stale detail flag and the probe pause"
+    next_safe_action: "Narrow Fable check of the detail flag fix, then the operator rules on questions #26 to #28"
     blockers: []
     key_files: []
     session_dedup:
@@ -47,7 +47,7 @@ _memory:
 <!-- ANCHOR:what-built -->
 ## What Was Built
 
-Built on 2026-12-04 from the base below, one commit per row, each with its red run in the commit body. The Z2 review (Fable 5.2 medium) returned pass with 0 P0, 0 P1 and 6 P2 and named a test-fixture flake outside the diff. Fix round 1 answered all seven in new commits, each behaviour fix red first. Nine acceptance rows are Met. AC-006 and AC-011 stay Unmet while the list row click is held (question #27), so the unit stays In Progress.
+Built on 2026-12-04 from the base below, one commit per row, each with its red run in the commit body. The Z2 review (Fable 5.2 medium) returned pass with 0 P0, 0 P1 and 6 P2 and named a test-fixture flake outside the diff. Fix round 1 answered all seven in new commits, each behaviour fix red first. The narrow re-review (round 2) passed with 0 P0, 0 P1 and 2 P2, and the close-up fixed both. Nine acceptance rows are Met. AC-006 and AC-011 stay Unmet while the list row click is held (question #27), so the unit stays In Progress.
 
 ### Phase 4: navigation-and-help
 
@@ -134,6 +134,8 @@ The orchestrator wrote the crate rows in sequence in its own hands, one commit p
 | `1c8135f144f` | Fix round 1: the bound-label test opens the detail over a row |
 | `f17f11ae48c` | Fix round 1: P2-6, no exit keys in the menu (ADR-009) |
 | `94e23f50712` | Fix round 1: P2-4, eight tests, each proved by its mutation |
+| `db698af4441` | Close-up: N-1, a read that leaves no row clears the detail flag |
+| `5ea7fb0f1d1` | Close-up: N-2, the fd probe pauses after a failed try |
 
 ### Deviations
 
@@ -142,7 +144,7 @@ The orchestrator wrote the crate rows in sequence in its own hands, one commit p
 - The Chat tab's `d` is not built (ADR-003, question #26), and a click on a list row is held (ADR-006, question #27).
 - The build started on the dispatch while 020.003 still had held rows, so the literal crate order check under Gates does not pass (ADR-008).
 - Fix round 1: P2-3's fix made `every_bound_label_is_drawn` red, because it opened the detail with no row. A separate commit, `1c8135f144f`, moves that case onto a selected row. `tx_24_the_crumb_draws_wide_and_narrow` read the crumb at 60 columns, which P2-2 removes on purpose, so its narrow case moved to 80.
-- Fix round 1: the fd probe stress left 1 false `open` in 4,500 after the fix, against 90 in 1,500 before. The five tries run back to back, so one long burst can span them; the contract asks for five tries and no more.
+- Fix round 1: the fd probe stress left 1 false `open` in 4,500 after the fix, against 90 in 1,500 before. The close-up adds a 10 ms pause after a failed try so one burst cannot span the five tries. Its gain is argued, not measured: the review's 1,500-run stress gave 0 with and without it, so its commit carries no red run.
 <!-- /ANCHOR:how-delivered -->
 
 ---
@@ -169,16 +171,16 @@ The orchestrator wrote the crate rows in sequence in its own hands, one commit p
 <!-- ANCHOR:verification -->
 ## Verification
 
-Each result was read from the command's output and exit status at `94e23f50712`, the last code commit of fix round 1.
+Each result was read from the command's output and exit status at `94e23f50712`, the last code commit of fix round 1, and the gates again at `5ea7fb0f1d1`, the last code commit of the close-up.
 
 | Check | Result |
 |-------|--------|
 | `ct tx_03_`, `ct tx_09_`, `ct tx_14_`, `ct tx_20_`, `ct tx_24_` and `ct tx_26_` | Each printed at least `1`: render_keys `tx_03_` 7, `tx_09_` 5, `tx_14_` 6, `tx_20_` 3 and `tx_24_` 9 passed, and `tx_26_` 15 across lib, chat, end_to_end, pty_smoke and render_keys |
-| `cargo fmt --check`, `cargo clippy --locked --all-targets -D warnings` and the full `cargo test --locked` through `suite-lock.sh` | fmt exit 0, clippy exit 0 with no warning, the suite exit 0 with 807 passed, 0 failed and 1 ignored (797 at the review, plus ten new tests) |
+| `cargo fmt --check`, `cargo clippy --locked --all-targets -D warnings` and the full `cargo test --locked` through `suite-lock.sh` | fmt exit 0, clippy exit 0 with no warning, the suite exit 0 with 807 passed, 0 failed and 1 ignored (797 at the review, plus ten new tests). At the close-up the same: 807 passed, since N-1 added checks to an existing test |
 | The playbook validator | `PASS`, `scenarios=58`, `violations=0` |
 | The approval line of `001-key-map-delta/design/key-map.md` | printed `1` |
 | The npm suite and typecheck through `suite-lock.sh` | npm exit 0 with 73 files and 1,648 tests passed, typecheck exit 0 |
-| The Fable 5.2 medium review rows in `evidence/review.md` | The build row reads pass, and no row reads fail. The seven `z2-` rows read open until the narrow re-review |
+| The Fable 5.2 medium review rows in `evidence/review.md` | The round 1 and round 2 rows read pass, and no row reads fail. The seven round-1 `z2-` rows read closed, and N-1 and N-2 read fixed |
 | `validate.sh --strict` and the acceptance rows | `RESULT: PASSED` with 0 errors and 0 warnings, and check-goal `RESULT: PASSED (5/5 checks)`. Nine rows Met; AC-006 and AC-011 Unmet on question #27 |
 <!-- /ANCHOR:verification -->
 
@@ -192,7 +194,7 @@ Each result was read from the command's output and exit status at `94e23f50712`,
 3. **A long detail page is cut at the body's last row.** Nothing scrolls it and no mark names the cut. The side column cuts the same way, and `Enter` opens the whole ask.
 4. **Some cells of the tab bar are dead to a click.** The blank between a tab's digit and its label and the ` (n)` count after `Inbox` select nothing; the digit and the label do.
 5. **`suspend` itself is not under test.** It stops the whole process group, so a test cannot call it. The modes it sets again on return are held through `enter_all`, but the call from `suspend` is not.
-6. **The fd probe can still misread under heavy stress.** Five back-to-back tries left 1 false `open` in 4,500 beside six processes that stat `/dev/fd/1`; in a suite the only colliders are the fixture's own probes.
+6. **The fd probe can still misread under heavy stress.** Five tries left 1 false `open` in 4,500 beside six processes that stat `/dev/fd/1`; in a suite the only colliders are the fixture's own probes. The pause after a failed try should lower that further, but no run has measured it.
 7. **`--mouse` is off by default.** Without the flag the guard never enables capture, and a mouse report that still arrives does nothing, so native selection stays (D9).
 <!-- /ANCHOR:limitations -->
 
