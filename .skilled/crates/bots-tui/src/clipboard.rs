@@ -69,11 +69,15 @@ impl Clipboard {
     /// Over SSH (`SSH_CONNECTION` set) the local tools would copy on the remote host, so the copy
     /// goes out as OSC 52 instead. Otherwise macOS takes `pbcopy`, and Linux takes `wl-copy` under
     /// Wayland, then `xclip`, then `xsel`. Inside tmux (`TMUX` set) the tmux paste buffer takes the
-    /// copy too.
+    /// copy too, loaded with `-w` so tmux 3.2 and later send it on to the terminal's clipboard.
+    /// tmux's default `set-clipboard external` drops an OSC 52 an application writes, so inside
+    /// tmux the screen writes none, and over SSH the tmux path names the setting it relies on.
     pub fn plan(var: impl Fn(&str) -> Option<String>, macos: bool) -> Clipboard {
         let set = |name: &str| var(name).is_some_and(|value| !value.is_empty());
-        let osc52 = set("SSH_CONNECTION");
-        let local = if osc52 {
+        let ssh = set("SSH_CONNECTION");
+        let in_tmux = set("TMUX");
+        let osc52 = ssh && !in_tmux;
+        let local = if ssh {
             Vec::new()
         } else if macos {
             vec![tool("pbcopy", "pbcopy", &[])]
@@ -86,7 +90,12 @@ impl Clipboard {
             tools.push(tool("xsel", "xsel", &["--clipboard", "--input"]));
             tools
         };
-        let tmux = set("TMUX").then(|| tool("tmux", "tmux", &["load-buffer", "-"]));
+        let label = if ssh {
+            "tmux (set-clipboard on or external)"
+        } else {
+            "tmux"
+        };
+        let tmux = in_tmux.then(|| tool(label, "tmux", &["load-buffer", "-w", "-"]));
         Clipboard { local, tmux, osc52 }
     }
 
@@ -121,6 +130,20 @@ impl Clipboard {
         if let Some(tmux) = &self.tmux {
             match run_helper(&tmux.program, &tmux.args, Some(text)) {
                 Ok(()) => copied.via.push(tmux.label.clone()),
+                // A tmux older than 3.2 refuses -w, so the buffer is loaded without it and named
+                // as the tmux buffer alone, since it then stays inside tmux.
+                Err(reason) if tmux.args.iter().any(|arg| arg == "-w") => {
+                    let args: Vec<String> = tmux
+                        .args
+                        .iter()
+                        .filter(|arg| *arg != "-w")
+                        .cloned()
+                        .collect();
+                    match run_helper(&tmux.program, &args, Some(text)) {
+                        Ok(()) => copied.via.push("the tmux buffer".to_string()),
+                        Err(_) => copied.failed.push(reason),
+                    }
+                }
                 Err(reason) => copied.failed.push(reason),
             }
         }
@@ -166,10 +189,23 @@ pub fn toast_text(copied: &Copied) -> (String, bool) {
         return (format!("Copy failed: {why}"), true);
     }
     let what = crate::text::count(copied.chars, "character", "characters");
-    (
-        format!("Copied {what} with {}", copied.via.join(" and ")),
-        false,
-    )
+    // OSC 52 goes out with no answer, so the toast says it was sent rather than that it landed.
+    let osc52 = copied.via.iter().any(|via| via == "OSC 52");
+    let tools: Vec<&str> = copied
+        .via
+        .iter()
+        .map(String::as_str)
+        .filter(|via| *via != "OSC 52")
+        .collect();
+    let text = match (tools.is_empty(), osc52) {
+        (true, _) => format!("Copied {what}, sent with OSC 52"),
+        (false, true) => format!(
+            "Copied {what} with {} and sent it with OSC 52",
+            tools.join(" and ")
+        ),
+        (false, false) => format!("Copied {what} with {}", tools.join(" and ")),
+    };
+    (text, false)
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -207,6 +243,61 @@ mod tests {
         let ssh = Clipboard::plan(env(&[("SSH_CONNECTION", "10.0.0.1 22 10.0.0.2 22")]), true);
         assert!(ssh.osc52);
         assert!(ssh.local.is_empty(), "over SSH no local tool copies");
+        // Inside tmux the buffer is loaded with -w, which tmux 3.2 and later send on to the
+        // terminal's clipboard itself, so the screen writes no OSC 52 that tmux would drop.
+        let local_tmux = Clipboard::plan(env(&[("TMUX", "/tmp/tmux-1/default,1,0")]), true);
+        assert_eq!(
+            local_tmux.tmux.map(|one| one.args),
+            Some(vec![
+                "load-buffer".to_string(),
+                "-w".to_string(),
+                "-".to_string()
+            ])
+        );
+        let ssh_tmux = Clipboard::plan(
+            env(&[
+                ("SSH_CONNECTION", "10.0.0.1 22 10.0.0.2 22"),
+                ("TMUX", "/tmp/tmux-1/default,1,0"),
+            ]),
+            false,
+        );
+        assert!(
+            !ssh_tmux.osc52,
+            "tmux drops an application's OSC 52 by default"
+        );
+        assert!(ssh_tmux.local.is_empty());
+        assert_eq!(
+            ssh_tmux.tmux.map(|one| one.label),
+            Some("tmux (set-clipboard on or external)".to_string())
+        );
+    }
+
+    /// OSC 52 is sent and never confirmed, so the toast says it was sent.
+    #[test]
+    fn tx_26_the_toast_says_osc52_was_sent() {
+        let sent = Copied {
+            chars: 5,
+            via: vec!["OSC 52".to_string()],
+            failed: Vec::new(),
+        };
+        assert_eq!(toast_text(&sent).0, "Copied 5 characters, sent with OSC 52");
+    }
+
+    /// A tmux older than 3.2 refuses -w, so the buffer is loaded without it and named as the tmux
+    /// buffer alone.
+    #[test]
+    fn tx_26_a_tmux_without_w_falls_back_to_the_buffer_alone() {
+        let clipboard = Clipboard {
+            local: Vec::new(),
+            tmux: Some(tool(
+                "tmux",
+                "sh",
+                &["-c", "test \"$1\" != -w", "sh", "-w", "-"],
+            )),
+            osc52: false,
+        };
+        let copied = clipboard.run_tools("abc", false);
+        assert_eq!(copied.via, vec!["the tmux buffer".to_string()]);
     }
 
     #[test]
