@@ -48,7 +48,7 @@ Frozen choices. Changing one is an amendment.
 | D2 | 020 waits for 016 with 006 and every 018 unit merged, except 008's before set. |
 | D3 | Key-changing rows wait for 001's approved key map. A struck row is dropped by amending this goal. |
 | D4 | One crate unit at a time: 019.003 (or escape clause), 020.010 cut 1, 020.009, 020.002 to 020.007, 020.010 cut 2, 020.011. |
-| D5 | DeepSeek Flash max workers, at most 4 at once, one change per brief. |
+| D5 | DeepSeek Flash max workers, at most 8 at once, one change per brief. |
 | D6 | One medium review per child, Opus 5.5 since Q127 (Fable before), a narrow re-review per fix. |
 | D7 | Each lift is pinned to one Codex or Orca commit, adds no dependency and is named in `THIRD_PARTY_NOTICES.md`. |
 | D8 | Each changed behaviour gets a pty or snapshot test, the crate gate stays green through `suite-lock.sh` and the playbook holds 88 (Q130). No row lets a bot start, queue, schedule or answer another bot. |
@@ -115,6 +115,7 @@ and findings belong here.
 | Child 008 added | Done | Q070 to Q074. The binding table names `008-screen-captures/goal.md`, criterion 2 now prints `8` then `28` and the objective names the screen captures. `goal.cjs packet` prints `packet_durable_chars=4000` and `packet_budget=ok` |
 | Children 009 and 010 added | Done | Q075 to Q078 and Q082 to Q085. The binding table names `009-visual-redesign/goal.md`. The coordinator added the row for `010-ui-architecture/goal.md` when that child merged, since strict validation refuses a row whose goal is not in the packet. Criterion 2 prints `10` then `28`, D4 holds the crate order and the objective names both children |
 | Child 011 added | Done | Q116, Q127 and Q130. The binding table names `011-desktop-grade-look/goal.md`, the objective names the eleventh child, D4 ends with 020.011, D6 names Opus 5.5 medium reviews since Q127, D8 reads 88 and criterion 2 prints `11` then `28`. `goal.cjs packet` prints `packet_durable_chars=4000` and `packet_budget=ok` |
+| Worker cap raised | Done | Q133: the operator asked for more DeepSeek parallelism, so D5 allows at most 8 workers at once (was 4). File-disjoint briefs only, full suites still through the suite lock |
 | Build | Pending | Nothing is built at `31e19203852` |
 
 ### Deviations and findings
