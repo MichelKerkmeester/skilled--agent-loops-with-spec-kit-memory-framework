@@ -5,7 +5,7 @@
 // Queued run: a drained request's own prompt reaches the run, and its run
 // record is written once, by the runner.
 
-import { readFileSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -229,6 +229,19 @@ describe('queued run', () => {
       ok: false,
       reason: 'request-field-invalid',
       detail: 'conversationId',
+    });
+  }, 120_000);
+
+  it('names a malformed request by its id without the file suffix', async () => {
+    const world = botWorld();
+    mkdirSync(queueOf(world).inbox, { recursive: true });
+    writeFileSync(join(queueOf(world).inbox, 'rq-0123456789abcdef0123456789abcdef.json'), 'not json');
+    const drained = await drain(world);
+    if (!drained.ok) throw new Error(drained.reason);
+    expect(drained.value.lines[0]).toMatchObject({
+      requestId: 'rq-0123456789abcdef0123456789abcdef',
+      outcome: 'quarantined',
+      reason: 'malformed-request',
     });
   }, 120_000);
 });

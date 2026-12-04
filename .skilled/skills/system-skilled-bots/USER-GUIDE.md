@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.3.0
+version: 1.2.4.0
 ---
 
 # Skilled Bots User Guide
@@ -2391,7 +2391,7 @@ bots: 1 request(s) remain in the watched folder for the next pass
 
 The first drain runs `triage` and queues the second step itself, so it exits 1 with one request left for the next pass. The second drain claims that request and runs `review`. The drain prints one line per request it claims and nothing for the step it queues, so the queueing adds no line of its own. The two older rows in `bots runs` are the by-hand runs that approved each definition. The chain run takes the id of the first step's run.
 
-Only a queued run starts a chain. A `bots run`, a scheduled fire and a chat message start none. An intake event and a commit start one, because both arrive as queued requests. The chain request's source is `chain`. `bots enqueue --source chain` is refused `bots: enqueue --source chain is written only by the drain` and exits 2.
+Only a queued run starts a chain. A `bots run`, a scheduled fire and a chat message start none. An intake event and a commit start one, because both arrive as queued requests. The chain request's source is `chain`. `bots enqueue --source chain` is refused `bots: enqueue --source chain is written only by the drain` and exits 2. The sources `answer` and `git-commit` are refused the same way, `bots: enqueue --source answer is written only by bots answer` and `bots: enqueue --source git-commit is written only by bots enqueue --git-commit`, because a resume and a commit request each have one producer.
 
 **Stops when:** the last step completes or the step cap stops it. One chain run starts at most 8 steps, the first step included, so a nine-step file is followed for its first 8 steps and the rest are refused. The checker says so before you run it: `INFO: workflow-chain: bots/<workflow-id>.workflow.yaml: the drain follows 8 of its 9 steps from <id> and refuses the rest, because the step cap is 8`. A file edited after you approved it stops the chain at that point and prints nothing, because the drain follows only the sha256 you approved. Run `bots workflow approve <workflow-id>` again to resume it. A step that parks at exit 5 waits. The resumed run never moves the chain, so the steps that need it are never queued in that chain run.
 

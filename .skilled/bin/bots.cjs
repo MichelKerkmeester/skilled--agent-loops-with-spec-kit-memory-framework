@@ -401,10 +401,14 @@ function checkEnqueue(options, ids) {
     if (ids.length > 0) return 'enqueue --git-commit takes no bot id';
     return null;
   }
-  if (ids.length !== 1) return 'enqueue needs a bot id';
+  if (ids.length === 0) return 'enqueue needs a bot id';
+  if (ids.length > 1) return `unexpected argument: ${ids[1]}`;
   if (options.source === undefined) return 'enqueue needs --source';
-  // Only the drain writes a chain request, so an operator's request cannot pose as a step of a workflow.
+  // Only their own producers write these three sources, so an operator's request cannot pose as a
+  // workflow step, a resume or a commit.
   if (options.source === 'chain') return 'enqueue --source chain is written only by the drain';
+  if (options.source === 'answer') return 'enqueue --source answer is written only by bots answer';
+  if (options.source === 'git-commit') return 'enqueue --source git-commit is written only by bots enqueue --git-commit';
   if (options['event-id'] === undefined && options.key === undefined) return 'enqueue needs --event-id or --key';
   return null;
 }
@@ -2469,7 +2473,6 @@ function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
     return rt.runner.EXIT_CODES.refused;
   }
   const id = identity.value.identity;
-  rt.stateRoot.ensureIdentityState(stateRoot, id);
   // The keychain program is looked up in the shell's environment, because the operator's PATH is
   // where the program lives and the job's PATH is the bare one launchd hands a fire.
   const storeOptions = { env: process.env };
@@ -2488,6 +2491,8 @@ function secretVerb(rt, parsed, checkoutRoot, resolveEnv) {
     }
     return 0;
   }
+  // The list is a read, so only set and forget make the state folders.
+  rt.stateRoot.ensureIdentityState(stateRoot, id);
   if (sub === 'set') {
     // The host is checked before the value is read, so a store that cannot exist costs no prompt.
     if (parsed.options.store === 'keychain' && rt.secrets.hostKeychainProgram(storeOptions) === null) {
@@ -2532,34 +2537,53 @@ function readSecretValue(name) {
   return readSecretFromPipe(name);
 }
 
+/**
+ * Read secret prompt bytes until Enter, end of input or an abort key.
+ *
+ * @param {() => number | null} nextByte - Reads the next byte or signals end of input.
+ * @returns {{ bytes: number[], stopped: boolean }} The bytes read and whether input aborted.
+ */
+function secretPromptBytes(nextByte) {
+  const bytes = [];
+  let stopped = false;
+  for (;;) {
+    const byte = nextByte();
+    if (byte === null) {
+      stopped = true;
+      break;
+    }
+    if (byte === 0x0d || byte === 0x0a) break;
+    if (byte === 0x7f || byte === 0x08) {
+      bytes.pop();
+      continue;
+    }
+    // Ctrl+C sends no signal in raw mode, so the byte is the only way out.
+    if (byte === 0x03 || byte === 0x04) {
+      stopped = true;
+      break;
+    }
+    bytes.push(byte);
+  }
+  return { bytes, stopped };
+}
+
 // A prompt with echo off, read one byte at a time so a backspace can drop a character the terminal
 // never shows. The mode is restored in a finally, so a failed read never leaves the terminal raw.
 function readSecretFromPrompt(name) {
   const fs = require('node:fs');
   process.stderr.write(`secret value for ${name}: `);
-  const bytes = [];
+  let bytes = [];
   let stopped = false;
   process.stdin.setRawMode(true);
   try {
     const one = Buffer.alloc(1);
-    for (;;) {
+    const nextByte = () => {
       const read = fs.readSync(0, one, 0, 1, null);
-      if (read === 0) {
-        stopped = true;
-        break;
-      }
-      const byte = one[0];
-      if (byte === 0x0d || byte === 0x0a) break;
-      if (byte === 0x7f || byte === 0x08) {
-        bytes.pop();
-        continue;
-      }
-      if ((byte === 0x03 || byte === 0x04) && bytes.length === 0) {
-        stopped = true;
-        break;
-      }
-      bytes.push(byte);
-    }
+      return read === 0 ? null : one[0];
+    };
+    const result = secretPromptBytes(nextByte);
+    bytes = result.bytes;
+    stopped = result.stopped;
   } finally {
     process.stdin.setRawMode(false);
     process.stderr.write('\n');
@@ -3527,4 +3551,4 @@ if (require.main === module) {
 // 14. EXPORTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-module.exports = { parseArgs, USAGE, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS };
+module.exports = { parseArgs, USAGE, runChannelVerb, runSetupVerb, uiBuildOffer, CHANNEL_TRANSPORTS, setupBarRefusal, confirmChange, runIntakeVerb, intakeBarRefusal, grantsBarRefusal, DEFAULT_INTAKE_PORT, INTAKE_PROVIDERS, secretPromptBytes };

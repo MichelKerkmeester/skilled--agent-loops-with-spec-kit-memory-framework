@@ -150,6 +150,14 @@ function malformed(path: string): Result<SetupRecord> {
   return { ok: false, reason: 'setup-record-malformed', detail: path };
 }
 
+/** --remove reads this field of a known undo kind to build its undo command, so a record without it must be refused. */
+const UNDO_FIELD_BY_KIND: Record<string, 'id' | 'channel' | 'name' | 'tool'> = {
+  job: 'id',
+  link: 'channel',
+  secret: 'name',
+  brew: 'tool',
+};
+
 /** A caller reads these fields without checking, so a wrong shape must be refused here rather than throw there. */
 function isScopeShape(scopes: Record<string, unknown>): boolean {
   const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -161,7 +169,14 @@ function isScopeShape(scopes: Record<string, unknown>): boolean {
       if (!isObject(entry)) return false;
       // Every entry carries its undo, null or a kind, because --remove reads undo.kind on each step setup did.
       if (!('undo' in entry)) return false;
-      if (entry.undo !== null && !(isObject(entry.undo) && typeof entry.undo.kind === 'string')) return false;
+      if (entry.undo !== null) {
+        if (!isObject(entry.undo) || typeof entry.undo.kind !== 'string') return false;
+        const field = UNDO_FIELD_BY_KIND[entry.undo.kind];
+        if (field !== undefined) {
+          const value: unknown = entry.undo[field];
+          if (typeof value !== 'string' || value === '') return false;
+        }
+      }
       if (entry.files === undefined) return true;
       if (!Array.isArray(entry.files)) return false;
       return entry.files.every(

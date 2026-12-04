@@ -408,4 +408,26 @@ describe('WF-10 approve', () => {
     expect(refused.status).toBe(2);
     expect(firstLine.startsWith('bots: enqueue --source chain is written only by the drain')).toBe(true);
   });
+
+  it('refuses bots enqueue --source answer and --source git-commit with exit 2', () => {
+    const world = botWorld();
+    const sources = [
+      ['answer', 'bots: enqueue --source answer is written only by bots answer'],
+      ['git-commit', 'bots: enqueue --source git-commit is written only by bots enqueue --git-commit'],
+    ];
+    for (const [source, text] of sources) {
+      const refused = runCli(world, ['enqueue', 'manual-ok', '--source', source, '--key', 'k']);
+      const firstLine = (refused.stderr + refused.stdout).trim().split(/\r?\n/)[0] ?? '';
+      expect(refused.status, source).toBe(2);
+      expect(firstLine.startsWith(text), source).toBe(true);
+    }
+  });
+
+  it('refuses bots enqueue with a second positional as an unexpected argument', () => {
+    const world = botWorld();
+    const refused = runCli(world, ['enqueue', 'manual-ok', 'extra', '--source', 'webhook', '--key', 'k']);
+    const firstLine = (refused.stderr + refused.stdout).trim().split(/\r?\n/)[0] ?? '';
+    expect(refused.status).toBe(2);
+    expect(firstLine).toBe('bots: unexpected argument: extra');
+  });
 });
