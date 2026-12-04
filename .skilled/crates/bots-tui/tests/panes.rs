@@ -28,10 +28,10 @@ mod dl_08;
 mod dl_09;
 #[path = "panes/dl_10.rs"]
 mod dl_10;
-#[path = "panes/dl_15.rs"]
-mod dl_15;
 #[path = "panes/dl_12.rs"]
 mod dl_12;
+#[path = "panes/dl_15.rs"]
+mod dl_15;
 #[path = "panes/filter.rs"]
 mod filter;
 #[path = "panes/first_run.rs"]
