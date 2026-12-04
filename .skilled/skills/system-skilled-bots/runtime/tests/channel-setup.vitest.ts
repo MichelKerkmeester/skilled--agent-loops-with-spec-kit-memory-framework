@@ -441,6 +441,23 @@ describe('CS-05 secrets walked through the vault', () => {
     expect(world.prompts).toEqual([]);
   });
 
+  it('names the rerun that supplies the operator name when none resolved', async () => {
+    const world = setupWorld('telegram', { actor: null });
+    world.answers.secrets = ['123:held'];
+    world.replies = {
+      '/deleteWebhook': fixture('telegram-delete-webhook'),
+      '/getMe': fixture('telegram-get-me'),
+    };
+
+    const outcome = await setupChannel(world.options);
+
+    expect(outcome).toMatchObject({
+      kind: 'failed',
+      step: 'roster',
+      detail: 'no operator name resolved; rerun bots channel setup telegram --as <name>',
+    });
+  });
+
   it('generates the WhatsApp verify token, stores it and shows it once', async () => {
     const verifyToken = 'ab'.repeat(32);
     const world = setupWorld('whatsapp', { tunnel: 'quick' });

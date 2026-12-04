@@ -411,7 +411,12 @@ function rosterStep(options: ChannelSetupOptions): SetupStep {
         ? { state: 'missing', detail: null }
         : { state: 'done', detail: null },
     apply: async () => {
-      if (options.actor === null) return { state: 'failed', detail: 'no operator name resolved' };
+      if (options.actor === null) {
+        return {
+          state: 'failed',
+          detail: `no operator name resolved; rerun bots channel setup ${options.channel} --as <name>`,
+        };
+      }
       if (!(await options.io.confirm([command()]))) return { state: 'waiting', detail: 'setup-waiting' };
       const added = rosterAdd(options.stateRoot, options.identity, options.actor, 'owner');
       if (!added.ok) return { state: 'failed', detail: added.reason };
