@@ -10,7 +10,7 @@
 
 use serde::{Deserialize, Deserializer};
 
-use crate::state::{BotId, EpochMs, ItemId};
+use crate::ids::{BotId, EpochMs, ItemId};
 
 // ───────────────────────────────────────────────────────────────────
 // 2. TYPES

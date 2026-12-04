@@ -19,6 +19,8 @@ pub mod data;
 pub mod event;
 /// The draft opened in the operator's editor, an adapted port of a Codex file under Apache-2.0.
 pub mod external_editor;
+/// The names every module shares.
+pub mod ids;
 /// The key table.
 pub mod keys;
 /// Where things go on the screen.

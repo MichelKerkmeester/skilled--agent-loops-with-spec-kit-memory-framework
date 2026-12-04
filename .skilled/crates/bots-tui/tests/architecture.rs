@@ -94,8 +94,6 @@ const RATATUI_TABLE: &[(&str, Option<&str>)] = &[
 /// Import breaches the crate carries today, one `<path> -> <module>` line each.
 /// A line lives here only until the table or the code that made it is fixed.
 const IMPORT_DEBT: &[&str] = &[
-    "keys.rs -> state",
-    "model.rs -> state",
     "state.rs -> clipboard",
     "state.rs -> components",
     "state.rs -> data",
@@ -104,7 +102,6 @@ const IMPORT_DEBT: &[&str] = &[
     "state.rs -> screens",
     "state.rs -> selection",
     "state.rs -> style",
-    "text/age.rs -> state",
 ];
 
 /// Look breaches the drawing files carry today, one `<path>: <word>` line each.
