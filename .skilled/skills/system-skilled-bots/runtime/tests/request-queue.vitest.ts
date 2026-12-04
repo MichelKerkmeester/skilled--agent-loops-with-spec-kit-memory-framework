@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { routeOutcome } from '../lib/request-drain.js';
 import { buildRequest, eventDigest } from '../lib/request-record.js';
 import {
   claimRequest,
@@ -27,6 +28,7 @@ import {
 } from '../lib/request-queue.js';
 import { REQUEST_FOLDERS } from '../lib/state-root.js';
 import { cleanupTemp, tempDir } from './support.js';
+import type { RunOutcome } from '../lib/runner.js';
 
 afterEach(cleanupTemp);
 
@@ -265,5 +267,20 @@ describe('the runtime library imports form no cycle', () => {
     };
     for (const module of [...edges.keys()].sort()) walk(module, []);
     expect(cycles).toEqual([]);
+  });
+});
+
+describe('routeOutcome', () => {
+  /** One refusal the runner closed, carrying the id of the run it opened, or null when it opened none. */
+  function refusal(runId: string | null): RunOutcome {
+    return { kind: 'refused', cause: 'identity-unknown', detail: 'no identity', runId, recordPath: null, itemId: null };
+  }
+
+  it('stops the pass on an environment refusal only when no run was recorded, and quarantines the same refusal once a run exists', () => {
+    // A refusal that carries a run id happened after that run was dispatched, so
+    // stopping the pass would put its request back and dispatch it a second time;
+    // only a refusal from before any run exists is a setup fault worth stopping for.
+    expect(routeOutcome(refusal(null))).toEqual({ kind: 'stop', detail: 'identity-unknown: no identity' });
+    expect(routeOutcome(refusal('run-1'))).toEqual({ kind: 'quarantine', reason: 'identity-unknown', detail: 'no identity' });
   });
 });
