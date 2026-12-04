@@ -37,6 +37,20 @@ pub struct StatusPayload {
     /// Each configured channel's listener, up since its lease start or down. Absent in an older payload.
     #[serde(default)]
     pub listeners: Vec<ListenerRow>,
+    /// The checkout the read was made from, its identity and the bots it defines. Absent in an
+    /// older payload, which leaves the screen to learn its identity from a bot row's path.
+    #[serde(default)]
+    pub checkout: Option<CheckoutScope>,
+}
+
+/// The checkout a status read was made from.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(default)]
+pub struct CheckoutScope {
+    /// The checkout's identity, absent while it has none.
+    pub identity: Option<String>,
+    /// The ids of the bots the checkout defines.
+    pub bots: Vec<String>,
 }
 
 /// One bot's row in the status payload.

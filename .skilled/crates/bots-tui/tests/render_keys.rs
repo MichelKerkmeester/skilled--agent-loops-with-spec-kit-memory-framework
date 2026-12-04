@@ -3826,3 +3826,86 @@ fn tx_03_on_a_short_body_a_panel_docks_above_the_chat_input() {
         }
     }
 }
+
+/// A status read that names the checkout keeps the screen to this repository: another
+/// repository's bot draws nowhere, Activity is empty, Chat shows the no-bot state and no
+/// transcript read is issued.
+#[test]
+fn tx_26_only_this_checkouts_bots_draw_and_chat() {
+    let mut state = State {
+        checkout: Some("/r/mine".to_string()),
+        active_tab: Tab::Chat,
+        ..shell(140, 30)
+    };
+    state.status = Default::default();
+    state.activity.generation = 1;
+    let foreign_run = ActivityGroup {
+        id: "today".to_string(),
+        title: "Today".to_string(),
+        rows: vec![ActivityRow {
+            bot_id: "hello".to_string(),
+            identity: "skilled-scratch/bots-live-consumer".to_string(),
+            state: RunState::Done,
+            run_id: Some("f1".to_string()),
+            at: "2026-11-25T21:00:00.000Z".to_string(),
+            ..ActivityRow::default()
+        }],
+    };
+    update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Activity,
+            generation: 1,
+            outcome: Ok(Read {
+                payload: Payload::Activity(vec![foreign_run]),
+                warning: None,
+            }),
+        },
+    );
+    let payload: StatusPayload = serde_json::from_str(
+        r#"{
+            "version": 1,
+            "updatedAt": "2026-11-25T21:13:52.000Z",
+            "rows": [{"kind": "bot", "identity": "skilled-scratch/bots-live-consumer",
+                      "botId": "hello", "path": "/gone/bots-live-consumer"}],
+            "checkout": {"identity": "own/mine", "bots": []}
+        }"#,
+    )
+    .expect("the status payload parses");
+    state.status.generation = 1;
+    let effects = update(
+        &mut state,
+        Msg::Fetched {
+            surface: Surface::Status,
+            generation: 1,
+            outcome: Ok(Read {
+                payload: Payload::Status(payload),
+                warning: None,
+            }),
+        },
+    );
+    assert!(
+        !effects.iter().any(|effect| matches!(
+            effect,
+            Effect::Fetch {
+                surface: Surface::Chat,
+                ..
+            }
+        )),
+        "a transcript read was issued: {effects:?}"
+    );
+    assert_eq!(state.chat_view.bot, None);
+    assert!(bots_tui::state::chat_bots(&state).is_empty());
+    let chat = draw(&state, 140, 30).join("\n");
+    assert!(chat.contains("No bots installed."), "{chat}");
+    assert!(
+        !chat.contains("hello"),
+        "another repository's bot drew:\n{chat}"
+    );
+    state.active_tab = Tab::Activity;
+    let activity = draw(&state, 140, 30).join("\n");
+    assert!(
+        !activity.contains("hello"),
+        "another repository's run drew:\n{activity}"
+    );
+}

@@ -2490,42 +2490,69 @@ pub fn own_identity(status: &StatusPayload, checkout: &str) -> Option<String> {
         .map(|row| row.identity.clone())
 }
 
+/// Whether the last status read named the checkout it was made from, so every row of another
+/// identity is dropped even while the checkout has no identity of its own.
+fn scoped(state: &State) -> bool {
+    state.status.rows.checkout.is_some()
+}
+
 /// Reads the own identity and the foreign items out of the status rows the last read stored.
+///
+/// A payload that names the checkout gives the identity outright. An older payload leaves it to the
+/// bot row whose path is the checkout.
 fn learn_identity(state: &mut State) {
-    let own = state
-        .checkout
-        .as_deref()
-        .and_then(|checkout| own_identity(&state.status.rows, checkout));
-    state.foreign_items = match &own {
-        Some(own) => state
+    let own = match &state.status.rows.checkout {
+        Some(scope) => scope.identity.clone(),
+        None => state
+            .checkout
+            .as_deref()
+            .and_then(|checkout| own_identity(&state.status.rows, checkout)),
+    };
+    state.foreign_items = if own.is_some() || scoped(state) {
+        state
             .status
             .rows
             .rows
             .iter()
-            .filter(|row| row.kind == "needs-you" && row.identity != *own)
+            .filter(|row| row.kind == "needs-you" && own.as_deref() != Some(row.identity.as_str()))
             .filter_map(|row| row.item_id.clone().map(ItemId))
-            .collect(),
-        None => Vec::new(),
+            .collect()
+    } else {
+        Vec::new()
     };
     state.own_identity = own;
 }
 
 /// Drops every row the last status read places under another identity, so no pane names one.
 fn keep_own_rows(state: &mut State) {
-    let Some(own) = state.own_identity.as_deref() else {
+    if state.own_identity.is_none() && !scoped(state) {
         return;
-    };
-    state.status.rows.rows.retain(|row| row.identity == own);
+    }
+    let own = state.own_identity.clone();
+    let mine = |identity: &str| own.as_deref() == Some(identity);
+    state.status.rows.rows.retain(|row| mine(&row.identity));
     for group in &mut state.activity.rows {
-        group.rows.retain(|row| row.identity == own);
+        group.rows.retain(|row| mine(&row.identity));
     }
     state.activity.rows.retain(|group| !group.rows.is_empty());
     let foreign = &state.foreign_items;
     state.inbox.rows.retain(|item| !foreign.contains(&item.id));
 }
 
-/// The bots the picker lists: every bot row of the last status read, sorted and without repeats.
+/// The bots the picker lists: the bots the checkout defines when the last status read names them,
+/// else every bot row of that read, sorted and without repeats.
 pub fn chat_bots(state: &State) -> Vec<BotId> {
+    if let Some(scope) = &state.status.rows.checkout {
+        let mut bots: Vec<BotId> = scope
+            .bots
+            .iter()
+            .filter(|bot| !bot.is_empty())
+            .map(|bot| BotId(bot.clone()))
+            .collect();
+        bots.sort();
+        bots.dedup();
+        return bots;
+    }
     let mut bots: Vec<BotId> = state
         .status
         .rows
