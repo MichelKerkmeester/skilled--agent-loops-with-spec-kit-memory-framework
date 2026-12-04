@@ -3128,6 +3128,47 @@ fn tx_06_a_failed_send_returns_the_queued_line_to_the_draft_after_the_failed_one
     assert_eq!(state.chat_view.draft, "hi later");
 }
 
+/// A first send that fails while the operator reads another bot or another conversation puts the
+/// queued line into no draft there, and the status row names it, so the line is neither sent
+/// nor lost without a word.
+#[test]
+fn tx_06_a_failed_send_names_a_queued_line_written_for_another_conversation() {
+    let refused = || ChatError {
+        kind: FailKind::Exit(2),
+        line: "bots: chat --message exited 2: nothing appended".to_string(),
+    };
+    for elsewhere in ["bot", "conversation"] {
+        let mut state = hello_sent();
+        type_text(&mut state, "later");
+        update(&mut state, Msg::Key(Key::Enter));
+        if elsewhere == "bot" {
+            state.chat_view.bot = Some(bots_tui::state::BotId("charlie".to_string()));
+        } else {
+            state.chat_view.conversation = Some("other".to_string());
+        }
+        update(
+            &mut state,
+            Msg::ChatSent {
+                bot: support::hello(),
+                text: "hi".to_string(),
+                outcome: Err(refused()),
+            },
+        );
+        assert_eq!(queued_text(&state), None);
+        assert!(
+            !state.chat_view.draft.contains("later"),
+            "another {elsewhere}'s draft took the queued line: {:?}",
+            state.chat_view.draft
+        );
+        let line = state.last_error.as_ref().expect("the status row speaks");
+        assert!(
+            line.text.contains("queued line to hello not sent"),
+            "{elsewhere}: {}",
+            line.text
+        );
+    }
+}
+
 /// A click on the queued line focuses the composer and leaves the line as typed, and with the
 /// queued line drawn under it the notice row's key label still takes its own click.
 #[test]

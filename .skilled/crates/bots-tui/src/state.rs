@@ -5277,10 +5277,13 @@ pub fn on_chat_sent(
         Ok(ok) => {
             // A run that failed after the message was appended puts the line back, so the
             // notice's resend key sends it again, as a refused send's line is put back below.
-            if !matches!(ok.code, 0 | 5) {
-                restore_queued_text(state);
+            let note = if matches!(ok.code, 0 | 5) {
+                None
+            } else {
+                let note = restore_queued_text(state);
                 restore_failed_text(state, &bot, text);
-            }
+                note
+            };
             match ok.warning {
                 Some(warning) => {
                     state.last_error = Some(StatusLine {
@@ -5297,6 +5300,9 @@ pub fn on_chat_sent(
                         state.last_error = None;
                     }
                 }
+            }
+            if let Some(note) = note {
+                add_send_note(state, note);
             }
             let mut effects: Vec<Effect> = if state.chat_view.bot.as_ref() == Some(&bot) {
                 issue_chat_fetch(state).into_iter().collect()
@@ -5319,12 +5325,15 @@ pub fn on_chat_sent(
             // Nothing was appended, so the text goes back to be edited and sent again, but only
             // into the conversation it was written for. A line queued behind it is not sent out
             // of order: it goes back too, after the failed one.
-            restore_queued_text(state);
+            let note = restore_queued_text(state);
             restore_failed_text(state, &bot, text);
             state.last_error = Some(StatusLine {
                 source: Source::ChatSend,
                 text: error.line,
             });
+            if let Some(note) = note {
+                add_send_note(state, note);
+            }
             Vec::new()
         }
     }
@@ -5549,10 +5558,30 @@ pub fn on_editor_done(state: &mut State, outcome: Result<String, String>) {
 
 /// Puts the queued line back in front of the draft instead of sending it, as a failed send's text
 /// is put back, so a failed first send never lets the line behind it go out of order.
-fn restore_queued_text(state: &mut State) {
-    if let Some(queued) = state.chat_view.queued.take() {
+///
+/// The line belongs to its bot and conversation, so while the operator reads another one it goes
+/// into no draft there, and the status note this returns names it instead.
+fn restore_queued_text(state: &mut State) -> Option<String> {
+    let queued = state.chat_view.queued.take()?;
+    if state.chat_view.bot.as_ref() == Some(&queued.bot)
+        && state.chat_view.conversation == queued.conversation
+    {
         restore_failed_text(state, &queued.bot, queued.text);
+        return None;
     }
+    Some(format!("queued line to {} not sent", queued.bot.0))
+}
+
+/// Adds `note` to the send's status line, or makes it the line when the send drew none.
+fn add_send_note(state: &mut State, note: String) {
+    let text = match &state.last_error {
+        Some(line) if line.source == Source::ChatSend => format!("{} · {note}", line.text),
+        _ => note,
+    };
+    state.last_error = Some(StatusLine {
+        source: Source::ChatSend,
+        text,
+    });
 }
 
 /// Reads the chosen bot's conversation list, once at a time.
