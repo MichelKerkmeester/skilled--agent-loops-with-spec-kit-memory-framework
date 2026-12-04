@@ -1367,6 +1367,106 @@ The design review (P1-2) found no frame of the operator's desktop window with fi
 
 ---
 
+<!-- ANCHOR:adr-015 -->
+## ADR-015: Synchronized output closes through a flag, and the draw holds its own handle
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted at build time, under Q116 |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit orchestrator at build time, after the operator approved the design as it stands and ratified its Q110 choices (Q116) |
+
+---
+
+<!-- ANCHOR:adr-015-context -->
+### Context
+
+Section 6 of the design puts each drawn frame between `CSI ? 2026 h` and `CSI ? 2026 l`, the synchronized-output row. Four ways out of a frame exist: a clean draw, a failed draw, a panic inside the draw and a stop or editor hand-off. The panic hook takes the guard's lock with `try_lock` and gives up when it is held, so a draw that held that lock for the length of a frame would leave a panic with no restore. Five pinned mode vectors in the terminal tests record the exact order in which a mode is turned on and off, and they must stay as they are.
+
+### Constraints
+
+- Section 6 of the design: the close is written on a failed draw too, and a return to the screen never begins a bracket.
+- REQ-010: the bracket reaches a terminal only, never a pipe or a file.
+<!-- /ANCHOR:adr-015-context -->
+
+---
+
+<!-- ANCHOR:adr-015-decision -->
+### Decision
+
+**We chose**: The guard hands out a `Bracket` that holds its own handle on the modes, and the app keeps it. The draw opens the bracket, draws and closes it whatever the draw returned, so it never holds the guard's lock. A process-wide flag records an open bracket. `leave_all` closes it first, before the mouse capture and the other modes, and only while the flag is set, so a clean exit writes no stray close and the five pinned vectors stay green. `enter_all` is unchanged, so a return from a stop or from the editor never reopens a bracket. The terminal check sits in the production modes, so a piped stdout gets no bracket bytes.
+
+**How it works**: `Bracket::begin` sets the flag and writes the open through its own handle. `Bracket::end` closes only while the flag is set. `leave_all`, which `suspend` and `run_outside` both call, closes an open bracket before any other mode. `CrosstermModes` writes neither sequence when stdout is not a terminal. `design/visual-spec.md` section 6 and DL-03 carry the rule.
+<!-- /ANCHOR:adr-015-decision -->
+
+---
+
+<!-- ANCHOR:adr-015-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **A bracket handle held by the app, with an open flag** | The panic hook keeps its lock, and a clean exit writes no stray close | One flag and one handle to keep in step | 8/10 |
+| The draw reads the modes through the guard's static | No new type to pass | A test that draws on a test terminal could write into another test's recording double, and the draw would take the lock the panic hook needs | 3/10 |
+| The bracket closes only after a draw that succeeded | The fewest closes | A failed draw would leave the terminal holding its screen | 2/10 |
+| The close always written in `leave_all` | No flag to keep | A stray close on every clean exit, and five pinned vectors to edit | 2/10 |
+
+**Why this one**: it keeps the panic hook's lock free and the pinned vectors untouched, and the flag is what tells a leave whether a frame still waits for its close.
+<!-- /ANCHOR:adr-015-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-015-consequences -->
+### Consequences
+
+**What improves**:
+- Each frame reaches the terminal whole, and every way out of a frame closes the bracket.
+
+**What it costs**:
+- Sixteen bytes on each drawn frame. The two sequences ride the frame's own output, so no frame and no wake is added.
+
+**Risks**:
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A terminal that does not know mode 2026 | L | It ignores both sequences, so the frame draws as it does today |
+<!-- /ANCHOR:adr-015-consequences -->
+
+---
+
+<!-- ANCHOR:adr-015-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | DL-03 and section 6 of the design name the bracket, and P2-10 of the design review names the panic case |
+| 2 | **Beyond Local Maxima?** | PASS | The three alternatives above were weighed |
+| 3 | **Sufficient?** | PASS | A clean draw, a failed draw, a panic and a hand-off each close the bracket |
+| 4 | **Fits Goal?** | PASS | Stage 4 of `spec.md` and REQ-004 |
+| 5 | **Open Horizons?** | PASS | A terminal without mode 2026 loses nothing |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-015-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-015-impl -->
+### Implementation
+
+**What changes**, all under `.skilled/crates/bots-tui/`:
+- `src/terminal.rs`: `Mode::SyncUpdate` with its terminal check, the `Bracket` handle, the open flag and `leave_all`'s first close.
+- `src/app.rs`: the app holds the bracket, which is absent on a test terminal, and opens and closes it around each draw.
+- `src/lib.rs`: the guard hands its bracket to the app's run.
+- `tests/pty_smoke.rs`: one check that each drawn frame sits inside the bracket and one that a piped stdout gets no bracket bytes.
+
+**How to roll back**: remove `Mode::SyncUpdate`, the `Bracket` handle and the flag, then delete the two pty checks. The order the other modes are set in stays as it is, so a revert touches no pinned vector.
+<!-- /ANCHOR:adr-015-impl -->
+<!-- /ANCHOR:adr-015 -->
+
+---
+
 <!-- ANCHOR:operator-decisions -->
 ## Operator Decisions
 

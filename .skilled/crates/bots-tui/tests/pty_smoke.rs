@@ -2964,3 +2964,121 @@ fn dl_02_a_late_reply_is_not_typed() {
     drop(quit_and_read(session));
     std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
 }
+
+/// Every frame the screen draws on a terminal sits inside the terminal's synchronized-output
+/// bracket, so the terminal shows the frame whole rather than half painted, and no frame opens
+/// inside another.
+#[test]
+fn dl_03_each_frame_sits_in_a_sync_bracket() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-dl03-tty-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let mut session = start_screen_with(&dir, COLS, ROWS, &[]);
+    // The Activity heading comes from the inbox read, so waiting for it beside the bar proves the
+    // first frame landed whole at this size.
+    wait_screen_from(
+        &session.output,
+        0,
+        COLS,
+        ROWS,
+        "the first frame with its top tab row drawn",
+        Duration::from_secs(15),
+        |rows| row_holds(rows, TOP_ROW, "Activity") && holds(rows, "Needs you"),
+    );
+    // The bracket key steps one tab right and draws a frame of its own, so the run holds a second
+    // pair after the pairs the start wrote.
+    press(&mut session.keys, b"]");
+    wait_top_tab(&session.output, "Inbox");
+    let bytes = quit_and_read(session);
+
+    let open: &[u8] = b"\x1b[?2026h";
+    let close: &[u8] = b"\x1b[?2026l";
+    let opens = count(&bytes, open);
+    let closes = count(&bytes, close);
+    assert!(
+        opens >= 2,
+        "the screen bracketed {opens} frames, so a run of one frame proves no pairing"
+    );
+    assert_eq!(
+        opens, closes,
+        "the screen opened {opens} brackets and closed {closes}"
+    );
+
+    // Walking the two kinds in byte order is what proves no frame opened inside another. A nesting
+    // would put two opens in a row, and the terminal would wait for a close that came too late.
+    let offsets = |needle: &[u8]| {
+        let mut found = Vec::new();
+        let mut from = 0usize;
+        while let Some(at) = find(&bytes[from..], needle) {
+            found.push(from + at);
+            from += at + needle.len();
+        }
+        found
+    };
+    let mut marks: Vec<(usize, bool)> = offsets(open)
+        .into_iter()
+        .map(|at| (at, true))
+        .chain(offsets(close).into_iter().map(|at| (at, false)))
+        .collect();
+    marks.sort_unstable();
+    assert_eq!(
+        marks.len(),
+        opens + closes,
+        "the walk found {} brackets where the counts found {}",
+        marks.len(),
+        opens + closes
+    );
+    assert!(
+        marks.first().is_some_and(|(_, is_open)| *is_open),
+        "the first bracket closed before it opened: {marks:?}"
+    );
+    for (index, pair) in marks.windows(2).enumerate() {
+        assert!(
+            pair[0].1 != pair[1].1,
+            "bracket {index} at {} and bracket {} at {} are both {}",
+            pair[0].0,
+            index + 1,
+            pair[1].0,
+            if pair[1].1 { "opens" } else { "closes" }
+        );
+    }
+
+    // The open is written before the frame it holds, so the first label the frame draws comes
+    // after the first open.
+    let first_open = find(&bytes, open).expect("the terminal wrote a frame");
+    let first_label = find(&bytes, b"Activity").expect("the first frame drew its top tab row");
+    assert!(
+        first_open < first_label,
+        "the first open came at {first_open}, after the frame's own text at {first_label}"
+    );
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}
+
+/// A screen whose stdout is a pipe writes no synchronized-output bracket at all, because the pipe
+/// feeds a file or a pager that would keep the escape as text where no terminal reads it.
+#[test]
+fn dl_03_a_piped_stdout_gets_no_bracket() {
+    let dir = std::env::temp_dir().join(format!("bots-tui-pty-dl03-piped-{}", std::process::id()));
+    if dir.exists() {
+        std::fs::remove_dir_all(&dir).expect("the old temp folder is removed");
+    }
+    std::fs::create_dir_all(&dir).expect("the temp folder is created");
+
+    let bytes = piped_screen_bytes(&dir, true);
+    assert!(
+        !bytes.is_empty(),
+        "the piped screen wrote nothing, so an empty run proves nothing"
+    );
+    for bracket in [b"\x1b[?2026h", b"\x1b[?2026l"] {
+        assert!(
+            find(&bytes, bracket).is_none(),
+            "the piped screen wrote a bracket the pipe cannot honour: {bracket:?}"
+        );
+    }
+
+    std::fs::remove_dir_all(&dir).expect("the temp folder is removed");
+}

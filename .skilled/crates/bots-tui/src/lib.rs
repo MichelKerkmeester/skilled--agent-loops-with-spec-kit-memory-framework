@@ -413,6 +413,7 @@ pub fn run(args: Args) -> i32 {
             ..args.options()
         },
         args.bell,
+        Some(guard.bracket()),
     );
 
     // A hung-up terminal fails ratatui's own cursor restore, and its drop would then report the
