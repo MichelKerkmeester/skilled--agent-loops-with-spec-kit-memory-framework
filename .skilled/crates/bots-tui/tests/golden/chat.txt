@@ -2720,10 +2720,9 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
 
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
+
+   ↑ 3 earlier messages · PgUp
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -2734,10 +2733,11 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
  ✗ failed: executor exited 1
    hello · 1m ago
 
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -2755,15 +2755,16 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
-style 7:1-23 fg=Reset bg=Reset mod=DIM
-style 10:1-17 fg=Reset bg=Reset mod=DIM
-style 13:1-22 fg=Reset bg=Reset mod=DIM
-style 15:1-2 fg=Red bg=Reset mod=NONE
-style 16:1-16 fg=Reset bg=Reset mod=DIM
+style 9:1-17 fg=Reset bg=Reset mod=DIM
+style 12:1-22 fg=Reset bg=Reset mod=DIM
+style 14:1-2 fg=Red bg=Reset mod=NONE
+style 15:1-16 fg=Reset bg=Reset mod=DIM
+style 17:1-2 fg=Red bg=Reset mod=NONE
+style 17:51-53 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Red bg=Reset mod=NONE
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -2801,11 +2802,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -2830,10 +2831,12 @@ style 14:1-17 fg=Reset bg=Reset mod=DIM
 style 17:1-22 fg=Reset bg=Reset mod=DIM
 style 19:1-2 fg=Red bg=Reset mod=NONE
 style 20:1-16 fg=Reset bg=Reset mod=DIM
+style 33:1-2 fg=Red bg=Reset mod=NONE
+style 33:51-53 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
-style 37:1-1 fg=Red bg=Reset mod=NONE
+style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -2865,10 +2868,9 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
 
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
+
+   ↑ 3 earlier messages · PgUp
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -2879,10 +2881,11 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
  ✗ failed: executor exited 1
    hello · 1m ago
 
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -2900,13 +2903,14 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
-style 7:1-23 fg=Reset bg=Reset mod=DIM
-style 10:1-17 fg=Reset bg=Reset mod=DIM
-style 13:1-22 fg=Reset bg=Reset mod=DIM
-style 16:1-16 fg=Reset bg=Reset mod=DIM
+style 9:1-17 fg=Reset bg=Reset mod=DIM
+style 12:1-22 fg=Reset bg=Reset mod=DIM
+style 15:1-16 fg=Reset bg=Reset mod=DIM
+style 17:51-53 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
+style 21:51-51 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -2915,10 +2919,9 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 6 messages
 
-   ^ 2 earlier messages - PgUp
 
- > @digest summarize the open review threads
-   ada > digest - 9m ago
+
+   ^ 3 earlier messages - PgUp
 
  + Two threads wait on you: the release notes and the cache key.
    digest - 9m ago
@@ -2929,10 +2932,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
  x failed: executor exited 1
    hello - 1m ago
 
+ x bots: chat --message exited 1: executor exited 1 - Enter type
  --------------------------------------------------------------------- hello --
  > Enter to type
  ------------------------------------------------------------------------------
- x bots: chat --message exited 1: executor exited 1
+                                                   ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -2950,15 +2954,16 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-18 fg=Reset bg=Reset mod=DIM
-style 7:1-23 fg=Reset bg=Reset mod=DIM
-style 10:1-17 fg=Reset bg=Reset mod=DIM
-style 13:1-22 fg=Reset bg=Reset mod=DIM
-style 15:1-2 fg=Red bg=Reset mod=NONE
-style 16:1-16 fg=Reset bg=Reset mod=DIM
+style 9:1-17 fg=Reset bg=Reset mod=DIM
+style 12:1-22 fg=Reset bg=Reset mod=DIM
+style 14:1-2 fg=Red bg=Reset mod=NONE
+style 15:1-16 fg=Reset bg=Reset mod=DIM
+style 17:1-2 fg=Red bg=Reset mod=NONE
+style 17:51-53 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Red bg=Reset mod=NONE
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -2996,11 +3001,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -3024,9 +3029,11 @@ style 11:1-23 fg=Reset bg=Reset mod=DIM
 style 14:1-17 fg=Reset bg=Reset mod=DIM
 style 17:1-22 fg=Reset bg=Reset mod=DIM
 style 20:1-16 fg=Reset bg=Reset mod=DIM
+style 33:51-53 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
+style 37:91-91 fg=Reset bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -3064,11 +3071,11 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-
+ x bots: chat --message exited 1: executor exited 1 - Enter type
  ------------------------------------------------------------------------------------------------------------- hello --
  > Enter to type
  ----------------------------------------------------------------------------------------------------------------------
- x bots: chat --message exited 1: executor exited 1
+                                                                                           ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -3093,10 +3100,12 @@ style 14:1-17 fg=Reset bg=Reset mod=DIM
 style 17:1-22 fg=Reset bg=Reset mod=DIM
 style 19:1-2 fg=Red bg=Reset mod=NONE
 style 20:1-16 fg=Reset bg=Reset mod=DIM
+style 33:1-2 fg=Red bg=Reset mod=NONE
+style 33:51-53 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
-style 37:1-1 fg=Red bg=Reset mod=NONE
+style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -3868,8 +3877,7 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages · stale 2m
 
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
+   ↑ 1 earlier message · PgUp
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -3882,10 +3890,11 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
    Messages from the last successful read stay on screen.
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -3903,14 +3912,15 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-29 fg=Reset bg=Reset mod=DIM
-style 5:1-23 fg=Reset bg=Reset mod=DIM
-style 8:1-17 fg=Reset bg=Reset mod=DIM
-style 11:1-23 fg=Reset bg=Reset mod=DIM
-style 14:1-17 fg=Reset bg=Reset mod=DIM
+style 7:1-17 fg=Reset bg=Reset mod=DIM
+style 10:1-23 fg=Reset bg=Reset mod=DIM
+style 13:1-17 fg=Reset bg=Reset mod=DIM
+style 17:1-2 fg=Red bg=Reset mod=NONE
+style 17:68-70 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Red bg=Reset mod=NONE
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -3948,11 +3958,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -3974,10 +3984,12 @@ style 5:1-23 fg=Reset bg=Reset mod=DIM
 style 8:1-17 fg=Reset bg=Reset mod=DIM
 style 11:1-23 fg=Reset bg=Reset mod=DIM
 style 14:1-17 fg=Reset bg=Reset mod=DIM
+style 33:1-2 fg=Red bg=Reset mod=NONE
+style 33:72-74 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
-style 37:1-1 fg=Red bg=Reset mod=NONE
+style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4008,8 +4020,7 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages · stale 2m
 
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
+   ↑ 1 earlier message · PgUp
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -4022,10 +4033,11 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
    Messages from the last successful read stay on screen.
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4043,13 +4055,14 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-29 fg=Reset bg=Reset mod=DIM
-style 5:1-23 fg=Reset bg=Reset mod=DIM
-style 8:1-17 fg=Reset bg=Reset mod=DIM
-style 11:1-23 fg=Reset bg=Reset mod=DIM
-style 14:1-17 fg=Reset bg=Reset mod=DIM
+style 7:1-17 fg=Reset bg=Reset mod=DIM
+style 10:1-23 fg=Reset bg=Reset mod=DIM
+style 13:1-17 fg=Reset bg=Reset mod=DIM
+style 17:68-70 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
+style 21:51-51 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4058,8 +4071,7 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 -----------------------------------------------========-------------------------
  hello - 4 messages - stale 2m
 
- > what changed on main since yesterday?
-   ada > hello - 11m ago
+   ^ 1 earlier message - PgUp
 
  + Three merges: the lint fix, the changelog and the CI cache bump.
    hello - 10m ago
@@ -4072,10 +4084,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
    Messages from the last successful read stay on screen.
 
+ x bots: chat --transcript --json exited 1: conversation file unr... - r retry
  --------------------------------------------------------------------- hello --
  > Enter to type
  ------------------------------------------------------------------------------
- x bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4093,14 +4106,15 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-29 fg=Reset bg=Reset mod=DIM
-style 5:1-23 fg=Reset bg=Reset mod=DIM
-style 8:1-17 fg=Reset bg=Reset mod=DIM
-style 11:1-23 fg=Reset bg=Reset mod=DIM
-style 14:1-17 fg=Reset bg=Reset mod=DIM
+style 7:1-17 fg=Reset bg=Reset mod=DIM
+style 10:1-23 fg=Reset bg=Reset mod=DIM
+style 13:1-17 fg=Reset bg=Reset mod=DIM
+style 17:1-2 fg=Red bg=Reset mod=NONE
+style 17:68-70 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Red bg=Reset mod=NONE
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4138,11 +4152,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4164,9 +4178,11 @@ style 5:1-23 fg=Reset bg=Reset mod=DIM
 style 8:1-17 fg=Reset bg=Reset mod=DIM
 style 11:1-23 fg=Reset bg=Reset mod=DIM
 style 14:1-17 fg=Reset bg=Reset mod=DIM
+style 33:72-74 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
+style 37:91-91 fg=Reset bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4204,11 +4220,11 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-
+ x bots: chat --transcript --json exited 1: conversation file unreadable - r retry
  ------------------------------------------------------------------------------------------------------------- hello --
  > Enter to type
  ----------------------------------------------------------------------------------------------------------------------
- x bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4230,10 +4246,12 @@ style 5:1-23 fg=Reset bg=Reset mod=DIM
 style 8:1-17 fg=Reset bg=Reset mod=DIM
 style 11:1-23 fg=Reset bg=Reset mod=DIM
 style 14:1-17 fg=Reset bg=Reset mod=DIM
+style 33:1-2 fg=Red bg=Reset mod=NONE
+style 33:72-74 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
-style 37:1-1 fg=Red bg=Reset mod=NONE
+style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4246,7 +4264,6 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-     bots: chat --transcript --json exited 1: conversation file unreadable
                      No messages yet. The last read failed.
 
                      Alt+1 2 3      Activity Inbox Routines
@@ -4256,10 +4273,11 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4277,15 +4295,16 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
-style 8:5-73 fg=Reset bg=Reset mod=DIM
-style 9:21-58 fg=Reset bg=Reset mod=DIM
-style 11:36-58 fg=Reset bg=Reset mod=DIM
-style 12:36-44 fg=Reset bg=Reset mod=DIM
-style 13:36-47 fg=Reset bg=Reset mod=DIM
+style 8:21-58 fg=Reset bg=Reset mod=DIM
+style 10:36-58 fg=Reset bg=Reset mod=DIM
+style 11:36-44 fg=Reset bg=Reset mod=DIM
+style 12:36-47 fg=Reset bg=Reset mod=DIM
+style 17:1-2 fg=Red bg=Reset mod=NONE
+style 17:68-70 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Red bg=Reset mod=NONE
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4306,7 +4325,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-                         bots: chat --transcript --json exited 1: conversation file unreadable
                                          No messages yet. The last read failed.
 
                                          Alt+1 2 3      Activity Inbox Routines
@@ -4324,10 +4342,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4345,15 +4364,16 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
-style 16:25-93 fg=Reset bg=Reset mod=DIM
-style 17:41-78 fg=Reset bg=Reset mod=DIM
-style 19:56-78 fg=Reset bg=Reset mod=DIM
-style 20:56-64 fg=Reset bg=Reset mod=DIM
-style 21:56-67 fg=Reset bg=Reset mod=DIM
+style 16:41-78 fg=Reset bg=Reset mod=DIM
+style 18:56-78 fg=Reset bg=Reset mod=DIM
+style 19:56-64 fg=Reset bg=Reset mod=DIM
+style 20:56-67 fg=Reset bg=Reset mod=DIM
+style 33:1-2 fg=Red bg=Reset mod=NONE
+style 33:72-74 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
-style 37:1-1 fg=Red bg=Reset mod=NONE
+style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4388,7 +4408,6 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
-     bots: chat --transcript --json exited 1: conversation file unreadable
                      No messages yet. The last read failed.
 
                      Alt+1 2 3      Activity Inbox Routines
@@ -4398,10 +4417,11 @@ style 7:1-23 fg=Reset bg=Reset mod=DIM
 
 
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4419,14 +4439,15 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
-style 8:5-73 fg=Reset bg=Reset mod=DIM
-style 9:21-58 fg=Reset bg=Reset mod=DIM
-style 11:36-58 fg=Reset bg=Reset mod=DIM
-style 12:36-44 fg=Reset bg=Reset mod=DIM
-style 13:36-47 fg=Reset bg=Reset mod=DIM
+style 8:21-58 fg=Reset bg=Reset mod=DIM
+style 10:36-58 fg=Reset bg=Reset mod=DIM
+style 11:36-44 fg=Reset bg=Reset mod=DIM
+style 12:36-47 fg=Reset bg=Reset mod=DIM
+style 17:68-70 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
+style 21:51-51 fg=Reset bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4439,7 +4460,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-     bots: chat --transcript --json exited 1: conversation file unreadable
                      No messages yet. The last read failed.
 
                      Alt+1 2 3      Activity Inbox Routines
@@ -4449,10 +4469,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+ x bots: chat --transcript --json exited 1: conversation file unr... - r retry
  --------------------------------------------------------------------- hello --
  > Enter to type
  ------------------------------------------------------------------------------
- x bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4470,15 +4491,16 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-79 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
-style 8:5-73 fg=Reset bg=Reset mod=DIM
-style 9:21-58 fg=Reset bg=Reset mod=DIM
-style 11:36-58 fg=Reset bg=Reset mod=DIM
-style 12:36-44 fg=Reset bg=Reset mod=DIM
-style 13:36-47 fg=Reset bg=Reset mod=DIM
+style 8:21-58 fg=Reset bg=Reset mod=DIM
+style 10:36-58 fg=Reset bg=Reset mod=DIM
+style 11:36-44 fg=Reset bg=Reset mod=DIM
+style 12:36-47 fg=Reset bg=Reset mod=DIM
+style 17:1-2 fg=Red bg=Reset mod=NONE
+style 17:68-70 fg=Reset bg=Reset mod=DIM
 style 18:1-78 fg=Reset bg=Reset mod=DIM
 style 19:1-15 fg=Reset bg=Reset mod=DIM
 style 20:1-78 fg=Reset bg=Reset mod=DIM
-style 21:1-1 fg=Red bg=Reset mod=NONE
+style 21:51-51 fg=Yellow bg=Reset mod=BOLD
 style 22:1-79 fg=Reset bg=Reset mod=DIM
 style 23:1-79 fg=Reset bg=Reset mod=DIM
 
@@ -4499,7 +4521,6 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
-                         bots: chat --transcript --json exited 1: conversation file unreadable
                                          No messages yet. The last read failed.
 
                                          Alt+1 2 3      Activity Inbox Routines
@@ -4517,10 +4538,11 @@ style 23:1-79 fg=Reset bg=Reset mod=DIM
 
 
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4538,14 +4560,15 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
-style 16:25-93 fg=Reset bg=Reset mod=DIM
-style 17:41-78 fg=Reset bg=Reset mod=DIM
-style 19:56-78 fg=Reset bg=Reset mod=DIM
-style 20:56-64 fg=Reset bg=Reset mod=DIM
-style 21:56-67 fg=Reset bg=Reset mod=DIM
+style 16:41-78 fg=Reset bg=Reset mod=DIM
+style 18:56-78 fg=Reset bg=Reset mod=DIM
+style 19:56-64 fg=Reset bg=Reset mod=DIM
+style 20:56-67 fg=Reset bg=Reset mod=DIM
+style 33:72-74 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
+style 37:91-91 fg=Reset bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 
@@ -4566,7 +4589,6 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
-                         bots: chat --transcript --json exited 1: conversation file unreadable
                                          No messages yet. The last read failed.
 
                                          Alt+1 2 3      Activity Inbox Routines
@@ -4584,10 +4606,11 @@ style 39:1-119 fg=Reset bg=Reset mod=DIM
 
 
 
+ x bots: chat --transcript --json exited 1: conversation file unreadable - r retry
  ------------------------------------------------------------------------------------------------------------- hello --
  > Enter to type
  ----------------------------------------------------------------------------------------------------------------------
- x bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ! 2 need you - Alt+2 > inbox
  Alt+1..4 tabs - [ ] cycle - ^v scroll - PgUp/PgDn page - Enter type
  / commands - ? help - b bot - Ctrl+C exit - Ctrl+D exit
 style 0:1-4 fg=Reset bg=Reset mod=BOLD
@@ -4605,15 +4628,16 @@ style 1:0-46 fg=Reset bg=Reset mod=DIM
 style 1:47-54 fg=Reset bg=Reset mod=BOLD
 style 1:55-119 fg=Reset bg=Reset mod=DIM
 style 2:1-5 fg=Reset bg=Reset mod=DIM
-style 16:25-93 fg=Reset bg=Reset mod=DIM
-style 17:41-78 fg=Reset bg=Reset mod=DIM
-style 19:56-78 fg=Reset bg=Reset mod=DIM
-style 20:56-64 fg=Reset bg=Reset mod=DIM
-style 21:56-67 fg=Reset bg=Reset mod=DIM
+style 16:41-78 fg=Reset bg=Reset mod=DIM
+style 18:56-78 fg=Reset bg=Reset mod=DIM
+style 19:56-64 fg=Reset bg=Reset mod=DIM
+style 20:56-67 fg=Reset bg=Reset mod=DIM
+style 33:1-2 fg=Red bg=Reset mod=NONE
+style 33:72-74 fg=Reset bg=Reset mod=DIM
 style 34:1-118 fg=Reset bg=Reset mod=DIM
 style 35:1-15 fg=Reset bg=Reset mod=DIM
 style 36:1-118 fg=Reset bg=Reset mod=DIM
-style 37:1-1 fg=Red bg=Reset mod=NONE
+style 37:91-91 fg=Yellow bg=Reset mod=BOLD
 style 38:1-119 fg=Reset bg=Reset mod=DIM
 style 39:1-119 fg=Reset bg=Reset mod=DIM
 

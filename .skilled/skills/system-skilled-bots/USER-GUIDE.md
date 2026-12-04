@@ -6,7 +6,7 @@ trigger_phrases:
   - "how do i use skilled bots"
   - "bots terminal app and messaging clients"
   - "bots loops and workflows"
-version: 1.2.27.0
+version: 1.2.28.0
 ---
 
 # Skilled Bots User Guide
@@ -1086,6 +1086,8 @@ Once the build has written the binary, `bots ui` finds it, checks that it speaks
 The screen opens on the Chat tab with the message line ready, so you can type and press `Enter` at once. It talks to the bot you last chatted with in this repository, else the only bot, else the first one. Every key you type there is text, a digit included, so a message may start with `1` to `4`.
 
 While the conversation has no message yet, a welcome block sits in the middle of the transcript space, above the message line. It names the bot, how many bots are ready and the bot's last run, then the main keys: `type + Enter` to send, `Alt+1 2 3` for the other tabs, `?` for every key, `Esc /` for the command menu and, while the screen holds the mouse, `click` for any tab, row or button. Each key line also takes a click. It says so instead when the conversation is still loading, when the read failed, or when the repository has no bot yet, where it names `/bots:create`. On a short window it drops lines from the bottom and then shows only `? help`. The empty message line reads `Message <bot>` while you type.
+
+A chat failure stands on its own row just above the message line: its mark, what went wrong and the key that acts on it, `Enter send again` for a refused send whose text is back in the line, or `r retry` (`Esc r retry` while you type) for a failed read. A click on that key does the same. The status row at the bottom keeps the notices about the whole screen. On a short window the failure moves to the status row. A click in the message line starts typing, and once you type it puts the caret on the character you clicked.
 
 The tab bar holds four tabs, and `Alt+1` to `Alt+4` picks one, also while you type a message. A terminal sends `Alt+1` as `Esc` then the digit, so `Esc` followed by `1` does the same:
 

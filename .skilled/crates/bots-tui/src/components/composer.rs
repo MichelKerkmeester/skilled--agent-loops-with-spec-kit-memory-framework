@@ -126,7 +126,7 @@ fn chat_composer(
 
 /// The first draft row the framed composer draws, so the caret's row is the last one the window
 /// shows and the rows around it are left for the two rules' counts.
-fn draft_start(state: &State, rows: &[String], drawn: usize) -> usize {
+pub fn draft_start(state: &State, rows: &[String], drawn: usize) -> usize {
     let (caret_row, _) = draft_caret(
         &state.chat_view.draft,
         chat_draft_width(state),

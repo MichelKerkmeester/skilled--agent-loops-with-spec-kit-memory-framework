@@ -678,8 +678,18 @@ fn ui_13_enter_removes_a_zero_width_space_and_names_the_count() {
             text: "Removed 1 hidden character before sending.".to_string(),
         })
     );
+    // The notice is the Chat pane's own, so it stands on the notice row above the composer's top
+    // rule and the status row keeps the screen-wide line.
     let frame = draw_frame(&state, 80, 24);
+    let rule = frame
+        .iter()
+        .rposition(|row| row.contains(" hello ─"))
+        .expect("the composer's top rule");
     assert_eq!(
+        frame[rule - 1].trim(),
+        "Removed 1 hidden character before sending."
+    );
+    assert_ne!(
         frame[21].trim(),
         "Removed 1 hidden character before sending."
     );
@@ -759,8 +769,12 @@ fn ui_13_enter_removes_a_zero_width_space_and_names_the_count() {
         })
     );
     let frame = draw_frame(&state, 80, 24);
+    let rule = frame
+        .iter()
+        .rposition(|row| row.contains(" hello ─"))
+        .expect("the composer's top rule");
     assert_eq!(
-        frame[21].trim(),
+        frame[rule - 1].trim(),
         "Removed 2 hidden characters before sending."
     );
 }

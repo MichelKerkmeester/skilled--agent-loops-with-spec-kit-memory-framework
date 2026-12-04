@@ -13,7 +13,7 @@ use ratatui::text::{Line, Span};
 
 use crate::components::banner;
 use crate::components::clip_spans;
-use crate::components::composer::chat_composer_block;
+use crate::components::composer::{chat_composer_block, draft_start};
 use crate::components::empty_state::{note_line, CHAT_ERROR_NOTE};
 use crate::components::pane_frame::{list_rect, row_at, Body, Composer};
 use crate::components::pane_title::chat_title;
@@ -24,9 +24,10 @@ use crate::components::welcome::{form_for_no_bot, welcome_rows, Form, Target};
 use crate::components::working_line;
 use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
-    chat_ask_item, chat_captioned, chat_composer_framed, chat_transcript_rows, chat_window,
-    chat_window_rows, picker_rows, refusal_of, refusal_words, BotId, ChatLine, ChatMode, PaneState,
-    PickerRow, State,
+    chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
+    chat_draft_width, chat_notice, chat_transcript_rows, chat_window, chat_window_rows,
+    draft_caret, draft_index_at, notice_key_label, picker_rows, refusal_of, refusal_words, BotId,
+    ChatLine, ChatMode, NoticeKey, PaneState, PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -212,14 +213,14 @@ fn welcome_form(state: &State) -> Option<Form> {
                 .as_deref()
                 .and_then(|line| line.lines().next())
                 .unwrap_or_default();
-            // A refusal is said once, in words, on the status row, so the block gives the next
-            // step in its place. Any other failure keeps its line here.
+            // The failure itself is said once, on the notice row or the status row, so the block
+            // gives the next step in its place.
             let lines = match refusal_of(first) {
                 Some((reason, detail)) => vec![refusal_words(&reason, &detail)
                     .1
                     .unwrap_or(CHAT_ERROR_NOTE)
                     .to_string()],
-                None => vec![printable(first), CHAT_ERROR_NOTE.to_string()],
+                None => vec![CHAT_ERROR_NOTE.to_string()],
             };
             Some(Form::Refused(lines))
         }
@@ -271,6 +272,115 @@ pub fn welcome_at(state: &State, look: &Look, area: Rect, column: u16, row: u16)
         .into_iter()
         .find(|(start, end, _)| cell >= *start && cell < *end)
         .map(|(_, _, target)| target)
+}
+
+/// The cells a notice's key label takes on its row, and the key it runs.
+type KeyCells = (usize, usize, NoticeKey);
+
+/// The notice row: the failure's mark, its first line clipped to leave room, then the key that
+/// acts on it, with the column range that key's label takes.
+fn notice_line(
+    state: &State,
+    look: &Look,
+    width: usize,
+) -> Option<(Line<'static>, Option<KeyCells>)> {
+    let (line, key) = chat_notice(state)?;
+    let ellipsis = look.glyph(|glyphs| glyphs.ellipsis);
+    let separator = look.glyph(|glyphs| glyphs.separator);
+    let label = key.map(|key| (notice_key_label(state, key), key));
+    let tail = label.map_or(0, |(label, _)| label.len() + 3 + separator.chars().count());
+    let first = line.text.lines().next().unwrap_or_default();
+    let mut spans: Vec<Span<'static>> = Vec::new();
+    let mut used = 0;
+    if key.is_some() {
+        let mark = look.glyph(|glyphs| glyphs.failed);
+        spans.push(Span::styled(
+            format!("{mark} "),
+            look.role(|roles| roles.mark_failed),
+        ));
+        used += mark.chars().count() + 1;
+    }
+    let text = clip(
+        &printable(first),
+        width.saturating_sub(used + tail),
+        ellipsis,
+    );
+    used += unicode_width::UnicodeWidthStr::width(text.as_str());
+    spans.push(Span::styled(text, look.role(|roles| roles.status_failed)));
+    let mut range = None;
+    if let Some((label, key)) = label {
+        spans.push(Span::styled(
+            format!(" {separator} "),
+            look.role(|roles| roles.row_meta),
+        ));
+        let start = used + 2 + separator.chars().count();
+        spans.push(Span::styled(label, look.role(|roles| roles.row)));
+        range = Some((start, start + label.len(), key));
+    }
+    Some((Line::from(spans), range))
+}
+
+/// The key a click on the notice row's key label runs, absent on every other cell.
+pub fn notice_at(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    column: u16,
+    row: u16,
+) -> Option<NoticeKey> {
+    let (body, _) = chat_pane(state, look, area);
+    let width = geometry(area, body.kind).width;
+    let (_, range) = notice_line(state, look, width)?;
+    let (start, end, key) = range?;
+    let mut keys: Vec<Option<()>> = vec![None; body.lines.len()];
+    *keys.last_mut()? = Some(());
+    row_at(area, &body, &keys, column, row)?;
+    let list = list_rect(area, body.kind, !body.title.spans.is_empty());
+    let cell = usize::from(column.checked_sub(list.x)?);
+    (cell >= start && cell < end).then_some(key)
+}
+
+/// The draft index a click on one composer cell puts the caret at, absent off the composer's own
+/// draft rows. The rows are found as the pane paints them: the last row of the body, less the
+/// bottom rule, holds the composer's last row, and each row shows the draft row its scroll reached.
+pub fn composer_index_at(
+    state: &State,
+    look: &Look,
+    area: Rect,
+    column: u16,
+    row: u16,
+) -> Option<usize> {
+    let (body, composer) = chat_pane(state, look, area);
+    let composer = composer?;
+    let framed = composer.top.is_some() && usize::from(area.height) >= composer.lines.len() + 2;
+    let height = composer
+        .lines
+        .len()
+        .clamp(1, usize::from(area.height).max(1));
+    let last = area
+        .y
+        .checked_add(area.height)?
+        .checked_sub(1 + u16::from(framed))?;
+    let first = last.checked_sub(u16::try_from(height - 1).ok()?)?;
+    if row < first || row > last {
+        return None;
+    }
+    let g = geometry(area, body.kind);
+    if column < g.list.x || column >= g.list.right() {
+        return None;
+    }
+    let draft = &state.chat_view.draft;
+    let width = chat_draft_width(state);
+    let rows = chat_draft_rows(state);
+    let start = if framed {
+        draft_start(state, &rows, chat_draft_drawn_rows(state))
+    } else {
+        draft_caret(draft, width, state.chat_view.caret).0
+    };
+    // The prompt and its space take the row's first two cells.
+    let cell = usize::from(column - g.list.x).saturating_sub(2);
+    let at = start + usize::from(row - first);
+    Some(draft_index_at(draft, width, at, cell))
 }
 
 /// Builds the chat pane's body for whichever state its remote derives, with the composer's rows.
@@ -357,6 +467,9 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             lines.resize(head + rows, Line::from(""));
             if let Some(ask) = chat_ask(state, look, bot, g.width) {
                 lines.push(ask);
+            }
+            if let Some(notice) = notice_line(state, look, g.width) {
+                lines.push(notice.0);
             }
         }
     } else {

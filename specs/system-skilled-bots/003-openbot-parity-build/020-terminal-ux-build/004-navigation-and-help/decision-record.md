@@ -1507,3 +1507,90 @@ Row 7 asks for a centred block while the transcript is empty, with key lines `1 
 **How to roll back**: revert the row 7 commit; the pane then draws its one-line empty notes again.
 <!-- /ANCHOR:adr-017-impl -->
 <!-- /ANCHOR:adr-017 -->
+
+<!-- ANCHOR:adr-018 -->
+## ADR-018: Chat failures take a notice row with their key, and a composer click focuses before it places
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| **Status** | Accepted |
+| **Date** | 2026-12-04 |
+| **Deciders** | The unit build agent of round 2A, under Q122 and Q125, unable to reach the operator; revisable by the operator |
+
+---
+
+<!-- ANCHOR:adr-018-context -->
+### Context
+
+Row 5 asks that a composer click focus it and place the caret at the clicked cell, that the docked fields panel's controls act as their keys, and that a queued line be editable by click once 020.007's queue exists. Plan row 5 moves chat failures to a notice row above the composer's top rule with the key that acts on it, the status row keeping screen-wide notices and folding the notice in at 92x12.
+
+### Constraints
+
+- A click runs exactly the key's path.
+- The composer is never covered (Q125).
+<!-- /ANCHOR:adr-018-context -->
+
+---
+
+<!-- ANCHOR:adr-018-decision -->
+### Decision
+
+**We chose**: the notice row holds a chat send's line (a refused send, or the hidden-character removal notice, which has no mark and no key) and a failed transcript read, drawn only while the composer is framed; the key is `Enter send again` (at rest `Enter type`) for a refused send and `r retry` (`Esc r retry` while typing, since `r` is text there) for a read, and a click on the label runs that key's action. A composer click at rest focuses it and keeps the caret, because the resting composer does not draw the draft; in a focused composer it puts the caret on the clicked cell through `draft_index_at`, so wide characters and wrapped rows map the way the arrows walk them. The fields panel draws no control of its own, so its keys are the footer's, which row 2 already made click targets; a test pins the close hint. 020.007's queue does not exist in this crate yet, so the queued-line click is left as this note for that unit.
+<!-- /ANCHOR:adr-018-decision -->
+
+---
+
+<!-- ANCHOR:adr-018-alternatives -->
+### Alternatives Considered
+
+| Option | Pros | Cons | Score |
+|--------|------|------|-------|
+| **Notice row with the key's label, click at rest focuses only (chosen)** | one place per failure, no stray caret | the removal notice moves off the status row | 8/10 |
+| Place the caret on a click at rest too | one click | the caret lands on a cell the operator did not see | 3/10 |
+| Keep chat failures on the status row | no layout change | plan row 5 asks otherwise | 1/10 |
+
+**Why this one**: each choice keeps a click equal to the key it names and says each failure once.
+<!-- /ANCHOR:adr-018-alternatives -->
+
+---
+
+<!-- ANCHOR:adr-018-consequences -->
+### Consequences
+
+**What improves**: a chat failure sits next to the line it affects, with the way out beside it.
+
+**What it costs**: one transcript row while a chat failure stands.
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| A long failure line is clipped | L | the key label is kept whole and the line ellipsed |
+<!-- /ANCHOR:adr-018-consequences -->
+
+---
+
+<!-- ANCHOR:adr-018-five-checks -->
+### Five Checks Evaluation
+
+| # | Check | Result | Evidence |
+|---|-------|--------|----------|
+| 1 | **Necessary?** | PASS | row 5 and plan row 5 name them |
+| 2 | **Beyond Local Maxima?** | PASS | the options above were weighed |
+| 3 | **Sufficient?** | PASS | `tx_26_a_chat_failure_draws_on_the_notice_row`, `tx_26_a_composer_click_places_the_caret` and `tx_26_the_fields_panel_closes_from_its_footer_hint` at 80 to 140 columns, and 92x12 for the fold |
+| 4 | **Fits Goal?** | PASS | it keeps the key's behaviour as the one truth |
+| 5 | **Open Horizons?** | PASS | the operator can reverse it |
+
+**Checks Summary**: 5/5 PASS
+<!-- /ANCHOR:adr-018-five-checks -->
+
+---
+
+<!-- ANCHOR:adr-018-impl -->
+### Implementation
+
+**What changes**: `src/state.rs`, `src/screens/chat.rs`, `src/components/status_line.rs`, `src/components/composer.rs`, tests, frames and the guide.
+
+**How to roll back**: revert the row 5 commit.
+<!-- /ANCHOR:adr-018-impl -->
+<!-- /ANCHOR:adr-018 -->

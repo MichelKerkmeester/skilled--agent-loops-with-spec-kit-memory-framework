@@ -1723,6 +1723,24 @@ fn click_chat(state: &mut State, column: u16, row: u16) -> Option<Vec<Effect>> {
             Target::Menu => on_shell_action(state, Action::OpenPalette),
         });
     }
+    // A click in the composer focuses it, as `Enter` at rest does, and in a focused composer puts
+    // the caret on the clicked cell, so a wide character or a wrapped row is reached the way the
+    // arrows reach it.
+    if let Some(index) = crate::screens::chat::composer_index_at(state, &look, area, column, row) {
+        // At rest the composer shows no draft, so the click focuses it and keeps the caret; a
+        // focused composer draws the draft, so the click puts the caret on the clicked cell.
+        if state.chat_view.mode != ChatMode::Typing {
+            return Some(update(state, Msg::Key(Key::Enter)));
+        }
+        state.chat_view.caret = index.min(state.chat_view.draft.chars().count());
+        return Some(Vec::new());
+    }
+    if let Some(key) = crate::screens::chat::notice_at(state, &look, area, column, row) {
+        return Some(match key {
+            NoticeKey::Resend => update(state, Msg::Key(Key::Enter)),
+            NoticeKey::Retry => apply(state, Action::Refresh),
+        });
+    }
     let earlier = crate::screens::chat::marker_at(state, &look, area, column, row)?;
     state.chat_view.scroll_from_bottom = if earlier { chat_max_scroll(state) } else { 0 };
     Some(Vec::new())
@@ -4701,7 +4719,47 @@ pub fn chat_ask_item(state: &State) -> Option<&InboxItem> {
 /// the folded ask takes.
 fn chat_head_rows(state: &State) -> usize {
     let caption = if chat_captioned(state) { 2 } else { 0 };
-    caption + usize::from(chat_ask_item(state).is_some())
+    caption
+        + usize::from(chat_ask_item(state).is_some())
+        + usize::from(chat_notice(state).is_some())
+}
+
+/// The key a chat notice names: a refused send's draft is back to send again, and a failed read
+/// is read again.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NoticeKey {
+    /// `Enter` sends the draft the refused send put back.
+    Resend,
+    /// The refresh key reads the conversation again.
+    Retry,
+}
+
+/// The chat failure the Chat pane draws on its notice row, directly above the composer's top rule,
+/// with the key that acts on it. The status row keeps every screen-wide notice. Absent where the
+/// composer draws no rules, as on a short body, where the status row carries the failure instead.
+pub fn chat_notice(state: &State) -> Option<(&StatusLine, Option<NoticeKey>)> {
+    if state.active_tab != Tab::Chat || !chat_composer_framed(state) {
+        return None;
+    }
+    let line = state.last_error.as_ref()?;
+    match line.source {
+        Source::ChatSend if is_notice(line) => Some((line, None)),
+        Source::ChatSend => Some((line, Some(NoticeKey::Resend))),
+        Source::Read(Surface::Chat) => Some((line, Some(NoticeKey::Retry))),
+        _ => None,
+    }
+}
+
+/// The label of a notice's key in the mode the chat is in: a typed line sends with `Enter` and
+/// reaches the refresh key only after `Esc`.
+pub fn notice_key_label(state: &State, key: NoticeKey) -> &'static str {
+    let typing = state.chat_view.mode == ChatMode::Typing;
+    match (key, typing) {
+        (NoticeKey::Resend, true) => "Enter send again",
+        (NoticeKey::Resend, false) => "Enter type",
+        (NoticeKey::Retry, true) => "Esc r retry",
+        (NoticeKey::Retry, false) => "r retry",
+    }
 }
 
 /// The rows the composer takes with a one-row draft: its two rules and the line between them, or

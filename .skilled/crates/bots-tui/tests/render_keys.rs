@@ -4394,3 +4394,172 @@ fn tx_26_a_click_on_a_welcome_key_line_runs_its_key() {
         );
     }
 }
+
+/// The frame row directly above the composer's top rule, the one the rule names the bot on.
+fn above_composer(frame: &[String]) -> usize {
+    let rule = frame
+        .iter()
+        .rposition(|row| row.contains(" hello ─"))
+        .unwrap_or_else(|| panic!("no composer rule:\n{}", frame.join("\n")));
+    rule - 1
+}
+
+/// A chat failure draws on its own notice row directly above the composer's top rule: its mark,
+/// its sentence and the key that acts on it, and the status row leaves it out. A click on the key
+/// runs it, a click on the sentence does nothing, and a short body folds the notice into the
+/// status row.
+#[test]
+fn tx_26_a_chat_failure_draws_on_the_notice_row() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut read = welcome_state(cols, 24);
+        read.last_error = Some(StatusLine {
+            source: Source::Read(Surface::Chat),
+            text: "bots-ui: index locked".to_string(),
+        });
+        let frame = draw(&read, cols, 24);
+        let notice = above_composer(&frame);
+        assert!(
+            frame[notice].contains("bots-ui: index locked")
+                && frame[notice].contains("Esc r retry"),
+            "{cols}:\n{}",
+            frame.join("\n")
+        );
+        let status: Vec<&String> = frame[notice + 4..].iter().collect();
+        assert!(
+            status.iter().all(|row| !row.contains("index locked")),
+            "{cols}: the status row repeats the failure"
+        );
+        let (column, row) = cell_of(&frame, notice, "index locked");
+        let mut quiet = read.clone();
+        assert!(
+            click(&mut quiet, column, row).is_empty(),
+            "{cols}: the sentence acted"
+        );
+        let (column, row) = cell_of(&frame, notice, "r retry");
+        let effects = click(&mut read, column + 1, row);
+        assert!(
+            effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Fetch { .. })),
+            "{cols}: retry read nothing: {effects:?}"
+        );
+
+        let mut send = welcome_state(cols, 24);
+        send.chat_view.draft = "hi".to_string();
+        send.chat_view.caret = 2;
+        send.last_error = Some(StatusLine {
+            source: Source::ChatSend,
+            text: "bots-ui: chat refused".to_string(),
+        });
+        let frame = draw(&send, cols, 24);
+        let notice = above_composer(&frame);
+        assert!(frame[notice].contains("Enter send again"), "{cols}");
+        let (column, row) = cell_of(&frame, notice, "Enter send again");
+        click(&mut send, column, row);
+        assert!(
+            send.chat_view.sending.is_some(),
+            "{cols}: the click sent nothing"
+        );
+    }
+    let mut short = welcome_state(92, 12);
+    short.last_error = Some(StatusLine {
+        source: Source::Read(Surface::Chat),
+        text: "bots-ui: index locked".to_string(),
+    });
+    let frame = draw(&short, 92, 12);
+    let at = frame
+        .iter()
+        .position(|row| row.contains("index locked"))
+        .expect("the short body says the failure");
+    assert!(
+        at >= 8,
+        "92x12: the failure is not on the status row:\n{}",
+        frame.join("\n")
+    );
+}
+
+/// A click in the composer focuses it and puts the caret on the clicked cell, wide characters and
+/// wrapped rows included; a click on its rule moves nothing.
+#[test]
+fn tx_26_a_composer_click_places_the_caret() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = welcome_state(cols, 24);
+        state.chat_view.mode = ChatMode::Main;
+        let words = "ab 世界 cd ".repeat(20);
+        state.chat_view.draft = words.trim_end().to_string();
+        state.chat_view.caret = 0;
+        let frame = draw(&state, cols, 24);
+        let (column, row) = cell_of(&frame, 2, "❯ Enter to type");
+        click(&mut state, column + 4, row);
+        assert_eq!(
+            state.chat_view.mode,
+            ChatMode::Typing,
+            "{cols}: the click left it at rest"
+        );
+        assert_eq!(
+            state.chat_view.caret, 0,
+            "{cols}: a click at rest moved the caret"
+        );
+        let frame = draw(&state, cols, 24);
+        let (column, row) = cell_of(&frame, 2, "❯ ab 世 界");
+        // The cell of 界: the prompt, its space, `ab `, then the two cells of 世.
+        click(&mut state, column + 7, row);
+        assert_eq!(state.chat_view.caret, 4, "{cols}: not on 界");
+
+        let frame = draw(&state, cols, 24);
+        let (column, first) = cell_of(&frame, 2, "❯ ab 世 界");
+        let second = &frame[usize::from(first) + 1];
+        assert!(
+            second.contains("ab 世 界"),
+            "{cols}: the draft did not wrap"
+        );
+        click(&mut state, column + 2, first + 1);
+        let width = bots_tui::state::chat_draft_width(&state);
+        let rows = bots_tui::state::wrap_draft(&state.chat_view.draft, width);
+        let start = rows[0].chars().count() + 1;
+        assert_eq!(
+            state.chat_view.caret, start,
+            "{cols}: not the second row's start"
+        );
+
+        let caret = state.chat_view.caret;
+        click(&mut state, column + 2, first - 1);
+        assert_eq!(
+            state.chat_view.caret, caret,
+            "{cols}: the rule moved the caret"
+        );
+    }
+}
+
+/// The docked chat fields panel draws no control of its own: its keys are the footer's, and a
+/// click on the footer's close hint closes it as `Esc` would, while a click on a blank row of the
+/// body leaves it open.
+#[test]
+fn tx_26_the_fields_panel_closes_from_its_footer_hint() {
+    for cols in [80u16, 100, 120, 140] {
+        let mut state = welcome_state(cols, 24);
+        state.chat_view.mode = ChatMode::Main;
+        press(&mut state, Key::Char('d'));
+        assert!(
+            bots_tui::state::chat_fields_open(&state),
+            "{cols}: d opened no fields"
+        );
+        let frame = draw(&state, cols, 24);
+        let rule = frame
+            .iter()
+            .rposition(|row| row.trim_start().starts_with('─'))
+            .expect("a rule");
+        let (column, row) = (4u16, rule as u16 + 1);
+        click(&mut state, column, row);
+        assert!(
+            bots_tui::state::chat_fields_open(&state),
+            "{cols}: a blank row closed it"
+        );
+        let (column, row) = cell_of(&frame, 20, "close");
+        click(&mut state, column, row);
+        assert!(
+            !bots_tui::state::chat_fields_open(&state),
+            "{cols}: the close hint did nothing"
+        );
+    }
+}

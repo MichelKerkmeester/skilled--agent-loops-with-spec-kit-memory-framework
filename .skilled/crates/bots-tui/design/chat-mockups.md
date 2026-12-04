@@ -630,10 +630,9 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 6 messages
 
-   ↑ 2 earlier messages · PgUp
 
- ❯ @digest summarize the open review threads
-   ada → digest · 9m ago
+
+   ↑ 3 earlier messages · PgUp
 
  • Two threads wait on you: the release notes and the cache key.
    digest · 9m ago
@@ -644,10 +643,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
  ✗ failed: executor exited 1
    hello · 1m ago
 
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -688,11 +688,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
+ ✗ bots: chat --message exited 1: executor exited 1 · Enter type
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --message exited 1: executor exited 1
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -858,8 +858,7 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 ───────────────────────────────────────────────━━━━━━━━─────────────────────────
  hello · 4 messages · stale 2m
 
- ❯ what changed on main since yesterday?
-   ada → hello · 11m ago
+   ↑ 1 earlier message · PgUp
 
  • Three merges: the lint fix, the changelog and the CI cache bump.
    hello · 10m ago
@@ -872,10 +871,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
    Messages from the last successful read stay on screen.
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -916,11 +916,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -938,7 +938,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-     bots: chat --transcript --json exited 1: conversation file unreadable
                      No messages yet. The last read failed.
 
                      Alt+1 2 3      Activity Inbox Routines
@@ -948,10 +947,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unrea… · r retry
  ───────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                   ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
@@ -975,7 +975,6 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
-                         bots: chat --transcript --json exited 1: conversation file unreadable
                                          No messages yet. The last read failed.
 
                                          Alt+1 2 3      Activity Inbox Routines
@@ -993,10 +992,11 @@ Each section names the state, then draws it at 80x24 and at 120x40.
 
 
 
+ ✗ bots: chat --transcript --json exited 1: conversation file unreadable · r retry
  ───────────────────────────────────────────────────────────────────────────────────────────────────────────── hello ──
  ❯ Enter to type
  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ✗ bots: chat --transcript --json exited 1: conversation file unreadable
+                                                                                           ● 2 need you · Alt+2 → inbox
  Alt+1..4 tabs · [ ] cycle · ↑↓ scroll · PgUp/PgDn page · Enter type
  / commands · ? help · b bot · Ctrl+C exit · Ctrl+D exit
 ```
