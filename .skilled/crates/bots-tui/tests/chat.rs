@@ -3294,13 +3294,10 @@ fn tx_16_a_tab_click_closes_the_search_and_the_viewer() {
         let column = column_of(&frame[0], "Activity");
         update(&mut state, Msg::Click { column, row: 0 });
         update(&mut state, Msg::Release);
-        if open == "history" {
-            // The focused composer refuses a tab click, so the history search stays where it is
-            // drawn and keeps its keys.
-            assert_eq!(state.active_tab, Tab::Chat);
-            assert!(state.history_search.is_some());
-            continue;
-        }
+        assert!(
+            state.history_search.is_none(),
+            "{open}: history search left open"
+        );
         assert_eq!(
             state.active_tab,
             Tab::Activity,
@@ -3318,6 +3315,28 @@ fn tx_16_a_tab_click_closes_the_search_and_the_viewer() {
             "{open}: the new tab's keys work"
         );
     }
+}
+
+/// A click on a tab label switches the tab while the composer is focused, as `Alt+1..4` does, and
+/// the unsent draft is there unchanged on the way back.
+#[test]
+fn tx_26_a_tab_click_from_the_focused_composer_switches_and_keeps_the_draft() {
+    let mut state = typing_text("half written");
+    state.mouse = true;
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    let frame = draw_frame(&state, 80, 24);
+    let column = column_of(&frame[0], "Activity");
+    update(&mut state, Msg::Click { column, row: 0 });
+    update(&mut state, Msg::Release);
+    assert_eq!(state.active_tab, Tab::Activity, "the click moves the tab");
+
+    let frame = draw_frame(&state, 80, 24);
+    let column = column_of(&frame[0], "Chat");
+    update(&mut state, Msg::Click { column, row: 0 });
+    update(&mut state, Msg::Release);
+    assert_eq!(state.active_tab, Tab::Chat);
+    assert_eq!(state.chat_view.draft, "half written", "the draft is kept");
+    assert_eq!(state.chat_view.caret, "half written".chars().count());
 }
 
 /// A drag over a viewer line copies that line at every width, the bots sidebar's included, and the

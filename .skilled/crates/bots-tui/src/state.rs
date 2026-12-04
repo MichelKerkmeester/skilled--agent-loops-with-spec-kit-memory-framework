@@ -1986,6 +1986,15 @@ fn on_click(state: &mut State, column: u16, row: u16) -> Vec<Effect> {
         }
     }
     let stack = context_stack(state);
+    // A focused composer keeps its draft across a tab change, as its `Alt` keys show, so the tab
+    // bar takes a click there too.
+    let typing = stack.first() == Some(&Context::Chat) && state.chat_view.mode == ChatMode::Typing;
+    if typing && row == 0 {
+        return match crate::components::tab_bar::tab_at(state, state.size.cols, column) {
+            Some(tab) => on_shell_action(state, Action::SelectTab(tab)),
+            None => Vec::new(),
+        };
+    }
     if !matches!(stack.first(), Some(Context::Main | Context::Inbox)) {
         return Vec::new();
     }
