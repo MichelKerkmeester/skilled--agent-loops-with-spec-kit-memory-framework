@@ -5,7 +5,8 @@
 //! The module layout, held by the crate's own sources.
 //! A module may name only the crate modules its row of the import table allows, and a file that
 //! draws may hold no look of its own. Both checks are plain scanners taking `(path, source)`, so
-//! the two scanner tests below drive the same code the two real checks do.
+//! the scanner tests below drive the same code the real checks do. A file its parent declares under
+//! `#[cfg(test)]` is test code whole, so neither check reads it.
 //!
 //! The scanners read text, not Rust, so four forms that good-faith code never writes pass them:
 //! a climb to the crate root inside a group (`use super::{super::x}`), a ratatui alias
@@ -389,12 +390,88 @@ fn file_name(path: &str) -> &str {
     path.rsplit('/').next().unwrap_or(path)
 }
 
+/// The folder a module's children live in, with its trailing `/`, or empty at the crate root where
+/// `lib.rs` names them.
+fn folder_of(path: &str) -> &str {
+    match path.rfind('/') {
+        Some(at) => &path[..=at],
+        None => "",
+    }
+}
+
 /// The import table row for a module, or `None` for a module the table does not hold yet.
 fn import_row(module: &str) -> Option<&'static [&'static str]> {
     IMPORT_TABLE
         .iter()
         .find(|(name, _)| *name == module)
         .map(|(_, allowed)| *allowed)
+}
+
+/// The files a parent module declares as test code, as `<dir>/<name>.rs` paths relative to `src/`.
+/// A file its parent puts behind `#[cfg(test)]` is test code whole, so its imports answer to no
+/// shipped module and the table binds only what ships.
+fn test_only_files(files: &[(String, String)]) -> Vec<String> {
+    let mut test_only = Vec::new();
+    for (path, source) in files {
+        if file_name(path) != "mod.rs" && path != "lib.rs" {
+            continue;
+        }
+        let dir = folder_of(path);
+        let lines = declaration_lines(source);
+        for (at, line) in lines.iter().enumerate() {
+            let Some(name) = declared_module(line) else {
+                continue;
+            };
+            if marked_test(&lines[..at]) {
+                test_only.push(format!("{dir}{name}.rs"));
+            }
+        }
+    }
+    test_only.sort();
+    test_only.dedup();
+    test_only
+}
+
+/// The lines of a parent module that carry code, with every comment dropped and every blank left
+/// out. A doc comment or a block comment sits between a declaration and the attribute that marks
+/// it, so the reader crosses both rather than let either one hide the attribute.
+fn declaration_lines(source: &str) -> Vec<String> {
+    let mut in_block = false;
+    let mut lines = Vec::new();
+    for line in source.lines() {
+        let stripped = strip_comments(line, &mut in_block);
+        if !stripped.trim().is_empty() {
+            lines.push(stripped);
+        }
+    }
+    lines
+}
+
+/// The module a `mod` declaration names, or `None` for any other line. A visibility before the
+/// keyword says who may reach the module and not which file it reads, so it is not parsed.
+fn declared_module(line: &str) -> Option<&str> {
+    let body = line.trim().strip_suffix(';')?;
+    let words: Vec<&str> = body.split_whitespace().collect();
+    match words.as_slice() {
+        [.., "mod", name] => Some(name),
+        _ => None,
+    }
+}
+
+/// Whether the nearest attribute above a declaration is `#[cfg(test)]`. A run of attributes
+/// belongs to the item below it, so the other attributes in the run are crossed to reach the one
+/// that decides.
+fn marked_test(above: &[String]) -> bool {
+    for line in above.iter().rev() {
+        let text = line.trim();
+        if text == "#[cfg(test)]" {
+            return true;
+        }
+        if !text.starts_with("#[") {
+            return false;
+        }
+    }
+    false
 }
 
 // ───────────────────────────────────────────────────────────────────
@@ -616,8 +693,15 @@ fn has_word(line: &str, word: &str) -> bool {
 /// Every module names only what its row of the import table allows.
 #[test]
 fn imports_follow_the_table() {
+    let sources = checked_sources();
+    // A file the crate ships only under `#[cfg(test)]` is test code whole, so the table binds what
+    // ships and a test file may name whatever its own tests need.
+    let test_only = test_only_files(&sources);
     let mut found = Vec::new();
-    for (path, source) in checked_sources() {
+    for (path, source) in sources {
+        if test_only.contains(&path) {
+            continue;
+        }
         found.extend(import_breaches(&path, &source));
     }
     found.sort();
@@ -634,8 +718,15 @@ fn imports_follow_the_table() {
 /// sheet's, so a file that draws takes them from there and never spells one itself.
 #[test]
 fn components_hold_no_look() {
+    let sources = checked_sources();
+    // A test file draws no shipped frame, so a look it spells is no look of drawing code and the
+    // style sheet owns nothing of it.
+    let test_only = test_only_files(&sources);
     let mut found = Vec::new();
-    for (path, source) in checked_sources() {
+    for (path, source) in sources {
+        if test_only.contains(&path) {
+            continue;
+        }
         // A sentence folder keeps its glyphs, so it is read for every look word and for neither
         // glyph rule.
         let glyphs = if draws(&path) {
@@ -696,6 +787,28 @@ fn assert_debt(found: &[String], debt: &[&str], hint: &str) {
 // ───────────────────────────────────────────────────────────────────
 // 7. THE SCANNER CHECKS
 // ───────────────────────────────────────────────────────────────────
+
+/// The file lister names the file a parent declares under `#[cfg(test)]` and leaves a declaration
+/// for a shipped module alone, so a test file never counts toward its module's row.
+#[test]
+fn test_only_files_are_found() {
+    let files = vec![
+        (
+            "keys/mod.rs".to_string(),
+            "#[cfg(test)]\nmod tests;\n".to_string(),
+        ),
+        (
+            "keys/tests.rs".to_string(),
+            "use crate::components;\n".to_string(),
+        ),
+        (
+            "update/mod.rs".to_string(),
+            "/// Shared.\npub mod lists;\n".to_string(),
+        ),
+    ];
+    let found = test_only_files(&files);
+    assert_eq!(found, ["keys/tests.rs"]);
+}
 
 /// The import scanner names a module outside the row, a grouped `use` line, a `super::` that
 /// leaves a folder, a `super::super` that reaches the crate root and a `crate as` alias, and it
