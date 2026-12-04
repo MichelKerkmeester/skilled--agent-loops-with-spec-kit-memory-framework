@@ -484,6 +484,8 @@ pub struct State {
     pub selection: Option<crate::selection::Selection>,
     /// The full-screen transcript viewer's first drawn line, absent while the viewer is closed.
     pub viewer: Option<usize>,
+    /// The reverse history search over the chat history, absent while it is closed.
+    pub history_search: Option<HistorySearch>,
     /// The body cell the left button went down on, which a drag selects from.
     pub press: Option<(u16, u16)>,
     /// The short line a copy leaves on the status row, until its time runs out.
@@ -551,6 +553,7 @@ impl Default for State {
             open_count: Default::default(),
             selection: None,
             viewer: None,
+            history_search: None,
             press: None,
             toast: None,
         }
@@ -977,6 +980,20 @@ pub struct TextLine {
     pub join: crate::text::markdown::Join,
 }
 
+/// The reverse history search: the text typed, how many older matches it has stepped past, and
+/// the draft and caret it set aside, which `Esc` puts back.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct HistorySearch {
+    /// The text typed into the search line.
+    pub query: String,
+    /// The matches stepped past, newest first.
+    pub skip: usize,
+    /// The draft as it stood when the search opened.
+    pub draft: String,
+    /// The caret as it stood when the search opened.
+    pub caret: usize,
+}
+
 /// One display line of the chat transcript, before the view styles it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ChatLine {
@@ -1169,6 +1186,12 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
             ) {
                 state.selection = None;
             }
+            // The history search line takes the keys it names while it is open.
+            if state.history_search.is_some() {
+                if let Some(effects) = history_search_key(state, key) {
+                    return effects;
+                }
+            }
             // The viewer is read-only and full screen, so it takes every key but the exit keys.
             if state.viewer.is_some() {
                 if let Some(effects) = viewer_key(state, key) {
@@ -1261,6 +1284,15 @@ pub fn update(state: &mut State, msg: Msg) -> Vec<Effect> {
         // A paste is one message and never a key, so it can only add text to a typed line.
         Msg::Paste(text) => {
             mark_touched(state);
+            if let Some(search) = state.history_search.as_mut() {
+                // A paste types its first line into the search text, never into the draft.
+                search
+                    .query
+                    .push_str(text.lines().next().unwrap_or_default());
+                search.skip = 0;
+                history_preview(state);
+                return Vec::new();
+            }
             overlay_on_paste(state, &text);
             palette_on_paste(state, &text);
             chat_on_paste(state, &text);
@@ -2565,6 +2597,17 @@ pub fn apply(state: &mut State, action: Action) -> Vec<Effect> {
     let chat = state.active_tab == Tab::Chat && state.overlay.is_none() && state.palette.is_none();
     match action {
         Action::Quit => vec![Effect::Quit { code: 0 }],
+        Action::HistorySearch => {
+            if state.chat_view.mode == ChatMode::Typing {
+                state.history_search = Some(HistorySearch {
+                    query: String::new(),
+                    skip: 0,
+                    draft: state.chat_view.draft.clone(),
+                    caret: state.chat_view.caret,
+                });
+            }
+            Vec::new()
+        }
         Action::OpenViewer => {
             if chat && state.chat_view.bot.is_some() {
                 state.selection = None;
@@ -3032,6 +3075,95 @@ pub fn start_state(checkout: Option<String>) -> State {
         start_on_chat: true,
         ..State::default()
     }
+}
+
+/// The history lines holding the search text, newest first, each once. An empty search text holds
+/// no match, so the draft stays as it was until something is typed.
+pub fn history_matches(state: &State) -> Vec<String> {
+    let Some(search) = &state.history_search else {
+        return Vec::new();
+    };
+    if search.query.is_empty() {
+        return Vec::new();
+    }
+    let needle = search.query.to_lowercase();
+    let mut found: Vec<String> = Vec::new();
+    for line in state.chat_view.history.iter().rev() {
+        if line.to_lowercase().contains(&needle) && !found.contains(line) {
+            found.push(line.clone());
+        }
+    }
+    found
+}
+
+/// Shows the search's current match in the draft, or the draft it set aside when nothing matches.
+fn history_preview(state: &mut State) {
+    let Some(search) = &state.history_search else {
+        return;
+    };
+    let shown = history_matches(state)
+        .get(search.skip)
+        .cloned()
+        .unwrap_or_else(|| search.draft.clone());
+    state.chat_view.caret = shown.chars().count();
+    state.chat_view.draft = shown;
+}
+
+/// A key while the history search is open: a character and Backspace edit the search text, `Ctrl+R`
+/// steps to the next older match, `Enter` keeps the match in the draft and `Esc` puts the draft
+/// back. The exit keys fall through to the shell; every other key does nothing.
+fn history_search_key(state: &mut State, key: Key) -> Option<Vec<Effect>> {
+    let search = state.history_search.as_mut()?;
+    match key {
+        Key::Ctrl('c') | Key::Ctrl('d') | Key::Ctrl('z') | Key::Ctrl('l') => return None,
+        Key::Char(c) => {
+            search.query.push(c);
+            search.skip = 0;
+        }
+        Key::Backspace => {
+            search.query.pop();
+            search.skip = 0;
+        }
+        Key::Ctrl('r') => {
+            let next = search.skip + 1;
+            if next < history_matches(state).len() {
+                if let Some(search) = state.history_search.as_mut() {
+                    search.skip = next;
+                }
+            }
+        }
+        Key::Enter => {
+            history_preview(state);
+            state.history_search = None;
+            state.chat_view.history_index = None;
+            return Some(Vec::new());
+        }
+        Key::Esc => {
+            if let Some(search) = state.history_search.take() {
+                state.chat_view.draft = search.draft;
+                state.chat_view.caret = search.caret;
+            }
+            return Some(Vec::new());
+        }
+        _ => return Some(Vec::new()),
+    }
+    history_preview(state);
+    Some(Vec::new())
+}
+
+/// The search line drawn above the composer while a search is open: the history search's text
+/// and keys.
+pub fn chat_search_line(state: &State) -> Option<String> {
+    let search = state.history_search.as_ref()?;
+    let found = if search.query.is_empty() || !history_matches(state).is_empty() {
+        ""
+    } else {
+        " (no match)"
+    };
+    Some(format!(
+        "history: {}{found} · Ctrl+R older · Enter use · Esc cancel",
+        crate::text::printable(&search.query)
+    ))
 }
 
 /// The display lines the transcript viewer reads, the whole transcript at the body's width.
@@ -5102,6 +5234,7 @@ fn chat_head_rows(state: &State) -> usize {
         + usize::from(chat_ask_item(state).is_some())
         + usize::from(chat_notice(state).is_some())
         + usize::from(chat_held_step(state).is_some())
+        + usize::from(chat_search_line(state).is_some())
 }
 
 /// The next step a held composer's refusal gives, while the composer is held.

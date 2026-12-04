@@ -2695,3 +2695,74 @@ fn tx_18_a_turn_taller_than_the_pane_is_read_whole_in_the_viewer() {
     }
     assert_eq!(seen.len(), 61, "{seen:?}");
 }
+
+/// A Chat state on `hello` with the composer focused, the draft `keep` and this history.
+fn typing_with_history(history: &[&str]) -> State {
+    let mut state = chat_at_rest(80, 24, fresh_transcript());
+    state.chat_view.history = history.iter().map(|line| line.to_string()).collect();
+    update(&mut state, Msg::Key(Key::Enter));
+    for c in "keep".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    state
+}
+
+/// `Ctrl+R` while typing searches the history newest first: typing narrows to the newest line
+/// holding the text, `Ctrl+R` again steps older, `Enter` puts the match in the draft and sends
+/// nothing, and `Esc` restores the draft. No match, or an empty history, leaves the draft alone.
+#[test]
+fn tx_05_ctrl_r_searches_the_history_newest_first() {
+    let mut state = typing_with_history(&["status", "run triage", "run digest"]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    for c in "run".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    assert_eq!(state.chat_view.draft, "run digest");
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("history: run"), "{text}");
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    assert_eq!(state.chat_view.draft, "run triage");
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    assert_eq!(
+        state.chat_view.draft, "run triage",
+        "no older match stays put"
+    );
+    assert!(
+        update(&mut state, Msg::Key(Key::Enter)).is_empty(),
+        "Enter sends nothing"
+    );
+    assert_eq!(state.chat_view.draft, "run triage");
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(!text.contains("history: "), "{text}");
+
+    let mut state = typing_with_history(&["status", "run triage", "run digest"]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    for c in "run".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    update(&mut state, Msg::Key(Key::Esc));
+    assert_eq!(state.chat_view.draft, "keep", "Esc restores the draft");
+    assert_eq!(state.chat_view.mode, ChatMode::Typing);
+
+    let mut state = typing_with_history(&["status"]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    for c in "zzz".chars() {
+        update(&mut state, Msg::Key(Key::Char(c)));
+    }
+    assert_eq!(state.chat_view.draft, "keep");
+    let text = frame_and_cursor(&state, 80, 24).0.join("\n");
+    assert!(text.contains("no match"), "{text}");
+    update(&mut state, Msg::Key(Key::Backspace));
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(state.chat_view.draft, "keep", "no match leaves the draft");
+
+    let mut state = typing_with_history(&[]);
+    update(&mut state, Msg::Key(Key::Ctrl('r')));
+    update(&mut state, Msg::Key(Key::Char('s')));
+    update(&mut state, Msg::Key(Key::Enter));
+    assert_eq!(
+        state.chat_view.draft, "keep",
+        "an empty history leaves the draft"
+    );
+}

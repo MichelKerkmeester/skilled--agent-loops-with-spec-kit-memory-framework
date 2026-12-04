@@ -26,9 +26,10 @@ use crate::layout::pane::{geometry, PaneKind};
 use crate::state::{
     chat_ask_item, chat_captioned, chat_composer_framed, chat_draft_drawn_rows, chat_draft_rows,
     chat_draft_width, chat_held, chat_held_step, chat_held_step_words, chat_notice,
-    chat_transcript_rows, chat_window, chat_window_rows, draft_caret, draft_index_at,
-    notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines, viewer_max,
-    viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState, PickerRow, State,
+    chat_search_line, chat_transcript_rows, chat_window, chat_window_rows, draft_caret,
+    draft_index_at, notice_key_label, picker_rows, refusal_of, refusal_words, viewer_lines,
+    viewer_max, viewer_rows, viewer_width, BotId, ChatLine, ChatMode, NoticeKey, PaneState,
+    PickerRow, State,
 };
 use crate::style::look::Look;
 use crate::text::{clip, printable};
@@ -543,6 +544,12 @@ pub fn chat_pane(state: &State, look: &Look, area: Rect) -> (Body, Option<Compos
             }
             if let Some(step) = chat_held_step(state) {
                 lines.push(note_line(look, &format!("  {step}"), g.width));
+            }
+            if let Some(search) = chat_search_line(state) {
+                lines.push(Line::styled(
+                    clip(&format!("  {search}"), g.width, ellipsis),
+                    look.role(|roles| roles.hint),
+                ));
             }
         }
     } else {

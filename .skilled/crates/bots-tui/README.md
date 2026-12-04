@@ -154,6 +154,7 @@ While it runs, the screen sets the terminal title to `bots`, or `! <n> waiting -
 | Chat tab | `Up` and `Down` | Scroll the transcript one line |
 | Chat tab | `PgUp` and `PgDn` | Scroll the transcript one window |
 | Chat tab | `Home` and `End` | Jump to the first message or to the newest, which follows new messages again |
+| Chat, typing | `Ctrl+R` | Search the history newest first; `Ctrl+R` again steps older, `Enter` keeps the match in the draft, `Esc` puts the draft back |
 | Chat tab, also typing | `Ctrl+O` | Open the transcript viewer, full screen and read-only; the arrows, `PgUp`, `PgDn`, `Home` and `End` scroll it and `Esc` or `Ctrl+O` closes it |
 | Chat tab | `Enter` | Start typing a message to the chosen bot |
 | Chat tab | `b` | Open the bot picker |

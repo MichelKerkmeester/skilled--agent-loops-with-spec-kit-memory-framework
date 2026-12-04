@@ -1206,6 +1206,15 @@ pub const CHAT_ROWS: &[Row] = &[
     },
     Row {
         context: Context::Chat,
+        key: KeyMatch::Exact(Key::Ctrl('r')),
+        when: &[When::Typing],
+        action: Action::HistorySearch,
+        label: "Ctrl+R search history",
+        description: "Search the lines sent before, newest first",
+        line: FooterLine::Help,
+    },
+    Row {
+        context: Context::Chat,
         key: KeyMatch::Exact(Key::Ctrl('o')),
         when: &[When::Typing],
         action: Action::OpenViewer,
@@ -1841,6 +1850,8 @@ pub enum Action {
     JumpToTop,
     /// Open the whole transcript full screen, read-only.
     OpenViewer,
+    /// Open the reverse search over the chat history.
+    HistorySearch,
     /// Set the chat draft aside, bring the set-aside draft back, or swap the two.
     ChatStash,
     /// Replace the backslash before the chat caret with a line feed.
@@ -2987,7 +2998,7 @@ mod tests {
     /// The chat rows add no palette entry, so the palette's frame is the same on every tab.
     #[test]
     fn chat_rows_keep_their_count() {
-        assert_eq!(CHAT_ROWS.len(), 48);
+        assert_eq!(CHAT_ROWS.len(), 49);
         assert_eq!(
             CHAT_ROWS
                 .iter()
@@ -3000,7 +3011,7 @@ mod tests {
                 .iter()
                 .filter(|row| row.context == Context::Chat)
                 .count(),
-            39
+            40
         );
         let listed: Vec<&'static str> = palette_entries().iter().map(|row| row.label).collect();
         let shell: Vec<&'static str> = SHELL_ROWS
