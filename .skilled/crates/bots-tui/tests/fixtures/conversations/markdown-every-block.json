@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T090000Z-3b71d9e4",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "@pb-chat give me the sprint 47 wrap-up before the retro",
+      "at": "2026-11-30T09:00:00.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T090004Z-8c42ea17",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "# Sprint 47 Digest\n\n## Highlights\n\nThe **release pipeline** stayed green all week, and the *flaky* auth suite finally settled after we pinned `vite@5.4.2` in the lockfile. Full notes live in the [team handbook](https://example.com/docs).\n\n> Retro theme of the sprint: fewer handoffs, smaller diffs.",
+      "at": "2026-11-30T09:00:04.000Z",
+      "runId": "20261130T090004Z-8c42ea17",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T090011Z-f0a53c6b",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "nice. how is the rollout of the new worker queue being tracked?",
+      "at": "2026-11-30T09:00:11.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T090015Z-2d97b4e0",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "### Worker Queue Rollout\n\nThe rollout runs in three passes, and each pass owns its own gate:\n\n- **Shadow traffic** mirrors real jobs with no side effects\n  - Compare queue depth against the legacy worker every hour\n- **Canary tenants** get the new queue behind `WORKER_QUEUE_V2`\n- **Full cutover** flips the default once canaries hold for 48h\n\nThe steps the on-call owns, in order:\n\n1. Watch the shadow-diff dashboard during peak hours\n2. Promote two canary tenants and confirm job latency\n3. Announce the cutover window in the ops channel\n\nChecklist for this week:\n\n- [x] Shadow mode enabled in staging\n- [x] Latency report reviewed by the platform team\n- [ ] Production canary tenants selected\n\nThe drain command the runbook ships is the one to use:\n\n```bash\nnode scripts/queue/drain.js --tenant canary --dry-run\n```",
+      "at": "2026-11-30T09:00:15.000Z",
+      "runId": "20261130T090015Z-2d97b4e0",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T090022Z-6e18a2f9",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "any numbers on queue latency from last week?",
+      "at": "2026-11-30T09:00:22.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T090027Z-a4c8f13d",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "Latency held steady while shadow mode ran beside the legacy worker:\n\n| Percentile | Legacy worker | Queue v2 |\n| --- | --- | --- |\n| p50 | 120 ms | 96 ms |\n| p95 | 410 ms | 350 ms |\n| p99 | 980 ms | 890 ms |\n\n---\n\nThese are staging shadows, so treat the p99 gap as noise until the canary week closes. I will post the canary table here once it fills in.",
+      "at": "2026-11-30T09:00:27.000Z",
+      "runId": "20261130T090027Z-a4c8f13d",
+      "by": "bot"
+    }
+  ]
+}

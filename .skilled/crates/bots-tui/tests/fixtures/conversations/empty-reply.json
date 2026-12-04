@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "conversationId": "pb-chat",
+  "messages": [
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091500Z-4b7e1c02",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "how did the release branch hold up overnight?",
+      "at": "2026-11-30T09:15:00.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091503Z-a91f3d64",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "Green. Two fixes merged, the flaky auth suite passed three runs straight, and staging deployed at 08:52.",
+      "at": "2026-11-30T09:15:03.000Z",
+      "runId": "20261130T091503Z-a91f3d64",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091510Z-2c60b8fe",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "which pull requests still need a reviewer?",
+      "at": "2026-11-30T09:15:10.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091514Z-7de40a19",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "",
+      "at": "2026-11-30T09:15:14.000Z",
+      "runId": "20261130T091514Z-7de40a19",
+      "by": "bot"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091521Z-c518e3a7",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "human",
+      "text": "any flaky tests left in the last CI run?",
+      "at": "2026-11-30T09:15:21.000Z",
+      "runId": null,
+      "by": "ada"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "msg-20261130T091524Z-9a2b5f06",
+      "conversationId": "pb-chat",
+      "botId": "pb-chat",
+      "role": "bot",
+      "text": "\n  \n",
+      "at": "2026-11-30T09:15:24.000Z",
+      "runId": "20261130T091524Z-9a2b5f06",
+      "by": "bot"
+    }
+  ]
+}
