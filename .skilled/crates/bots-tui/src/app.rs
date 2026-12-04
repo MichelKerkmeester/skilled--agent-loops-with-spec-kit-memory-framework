@@ -298,7 +298,14 @@ impl<'t, B: Backend> App<'t, B> {
                 self.burst.append_char_to_buffer(ch, now);
                 None
             }
-            None => self.handle(Msg::Key(Key::Char(ch))),
+            // A character the detector never holds lands at once, so a key it still holds goes
+            // first and the run keeps its order.
+            None => {
+                if let Some(code) = self.release_burst() {
+                    return Some(code);
+                }
+                self.handle(Msg::Key(Key::Char(ch)))
+            }
         }
     }
 
@@ -1067,6 +1074,31 @@ mod tests {
         assert_eq!(app.feed(Msg::Key(Key::Char('y')), t0), None);
         assert_eq!(app.flush_burst(t0 + Duration::from_millis(20)), None);
         assert!(app.state.palette.is_none(), "the single y confirmed");
+    }
+
+    /// Types a text at one instant into a fresh draft and returns the draft once the run is over.
+    fn burst_draft(name: &str, text: &str) -> String {
+        let mut terminal = test_terminal();
+        let mut app = typing_app(&mut terminal, name);
+        let t0 = Instant::now();
+        feed_burst(&mut app, text, t0);
+        assert_eq!(app.flush_burst(t0 + Duration::from_millis(200)), None);
+        app.state.chat_view.draft.clone()
+    }
+
+    /// A held key goes before a non-ASCII character that follows it, so a run with an accent in
+    /// its second place keeps its order.
+    #[test]
+    fn tx_10_a_non_ascii_second_character_keeps_the_order() {
+        assert_eq!(burst_draft("tx-10-fur", "für"), "für");
+        assert_eq!(burst_draft("tx-10-euro", "1€ deal"), "1€ deal");
+    }
+
+    /// Two non-ASCII characters after a held key lose nothing: the held key lands first and is
+    /// never overwritten by the next one.
+    #[test]
+    fn tx_10_a_held_key_before_two_non_ascii_characters_is_kept() {
+        assert_eq!(burst_draft("tx-10-aeeb", "aééb"), "aééb");
     }
 
     #[test]
