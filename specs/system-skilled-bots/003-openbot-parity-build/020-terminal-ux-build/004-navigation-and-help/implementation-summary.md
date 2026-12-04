@@ -9,17 +9,17 @@ contextType: "general"
 _memory:
   continuity:
     packet_pointer: "system-skilled-bots/003-openbot-parity-build/020-terminal-ux-build/004-navigation-and-help"
-    last_updated_at: "2026-12-04T11:30:00Z"
-    last_updated_by: "020-004-q118"
-    recent_action: "Rows 0 to 3 built; rows 4 to 7 held (ADR-015)"
-    next_safe_action: "Build row 0, plan row 3, then rows 1 to 7"
+    last_updated_at: "2026-12-04T18:00:00Z"
+    last_updated_by: "020-004-r2a"
+    recent_action: "Round 2A: rows 4 to 7 built (ADR-016 to ADR-019)"
+    next_safe_action: "Round 2B: text selection; then the Opus medium review"
     blockers: []
     key_files: []
     session_dedup:
       fingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
       session_id: "020-plan-004-summary"
       parent_session_id: null
-    completion_pct: 55
+    completion_pct: 85
     open_questions: []
     answered_questions: []
 ---
@@ -54,6 +54,8 @@ Built on 2026-12-04 from the base below, one commit per row, each with its red r
 The six rows are built, each with tests named after it. Under Q118 a click on a list row under `--mouse` selects that row through the row map each list screen now exports (ADR-006), and on the Chat tab `d` docks the conversation's fields under the transcript (ADR-010). `d` opens a list row's detail wherever no detail column is drawn (ADR-002), help draws one row per key with its description, the menu lists the opening context's keys and runs each as its key does (ADR-004), the letters a filter matches draw bold, `Esc` returns from a drill with a `from <Tab>` crumb (ADR-005) and `--mouse` turns on the wheel and the tab click, passed through by `bots ui --mouse`.
 
 Fix round 1 changed what the review found: the wheel and the click do nothing without `--mouse`, the crumb draws only where the tab bar still fits it, the detail context closes once its row is gone, the menu leaves the two exit keys out (ADR-009), eight paths gained a test each, and the fake CLI's fd probe retries so a stat race cannot read `open`.
+
+Round 2A (Q123, Q125, Q128) built the held rows. The screen opens on Chat with the composer focused on the bot last chatted with, which the runtime now records per repository and names as `checkout.lastBot` (`3970fb9b50b`, `66e0484765f`, ADR-016). An empty transcript centres a welcome block with a form per empty state and clickable key lines, and the focused composer reads `Message <bot>` (`12d0c438f4d`, ADR-017). Chat failures stand on a notice row above the composer with a clickable key, and a composer click focuses it and places the caret (`f038714b5d4`, ADR-018). An ask's choices take a click through `Enter`'s path (`b3856506fb5`, ADR-019). The surroundings test holds the welcome block and the notice row (`ccd2225ef38`). The unit stays In Progress for round 2B, text selection.
 
 ### Files Changed
 
@@ -148,6 +150,7 @@ The orchestrator wrote the crate rows in sequence in its own hands, one commit p
 - The Chat tab's `d` and the click on a list row were held for the operator (ADR-003, ADR-006) and are built under Q118 (ADR-010, ADR-006 resolved).
 - Q118 round: the orchestrator wrote the crate code, as ADR-001 records, and cli-pi workers wrote each guide sentence, one change per brief. The spec records were written by hand, because each is a judgement the brief would have had to spell out whole.
 - Q118 round: the key map labels both `d` keys `d detail`, and help and the menu read a description by label alone, so the Chat row first made Routines' menu describe its `d` as the chat fields. `keys::description_in` reads the row bound where the panel was opened (ADR-010).
+- Round 2A: the welcome block's tab and menu lines read `Alt+1 2 3` and `Esc /`, not the mockup's `1 2 3` and `/`, because Q128 makes a digit and `/` text in the focused composer (ADR-017). The queued-line click waits for 020.007's queue (ADR-018). The crate code was written by the build agent, as in earlier rounds.
 - The build started on the dispatch while 020.003 still had held rows, so the literal crate order check under Gates does not pass (ADR-008).
 - Fix round 1: P2-3's fix made `every_bound_label_is_drawn` red, because it opened the detail with no row. A separate commit, `1c8135f144f`, moves that case onto a selected row. `tx_24_the_crumb_draws_wide_and_narrow` read the crumb at 60 columns, which P2-2 removes on purpose, so its narrow case moved to 80.
 - Fix round 1: the fd probe stress left 1 false `open` in 4,500 after the fix, against 90 in 1,500 before. The close-up adds a 10 ms pause after a failed try so one burst cannot span the five tries. Its gain is argued, not measured: the review's 1,500-run stress gave 0 with and without it, so its commit carries no red run.
