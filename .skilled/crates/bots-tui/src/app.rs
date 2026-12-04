@@ -353,7 +353,19 @@ pub fn run<B: Backend>(
                 return code;
             }
         }
+        // A message handled just before a hang-up draws on the dead terminal, so a pending signal
+        // or the hang-up itself names the exit before the failed draw does.
         if app.try_draw().is_err() {
+            let ended = match crate::event::signal_message() {
+                Some(msg) => Some(msg),
+                None if watched && crate::terminal::hung_up() => Some(Msg::Terminate {
+                    signal: libc::SIGHUP,
+                }),
+                None => None,
+            };
+            if let Some(code) = ended.and_then(|msg| app.handle(msg)) {
+                return code;
+            }
             app.shutdown();
             return 1;
         }
