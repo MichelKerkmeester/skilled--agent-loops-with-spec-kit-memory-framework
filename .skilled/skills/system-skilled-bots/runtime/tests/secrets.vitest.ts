@@ -462,6 +462,15 @@ describe('index reader', () => {
     expect(set).toEqual({ ok: false, reason: 'secret-keychain-unavailable', detail: 'no keychain program on this host, use --store file' });
   });
 
+  it('does not advise storing a name the vault would refuse', () => {
+    const v = vault();
+    expect(resolveSecret(v.root, v.identity, 'Deploy_Key')).toEqual({
+      ok: false,
+      reason: 'secret-unknown',
+      detail: 'Deploy_Key is not a secret name (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)',
+    });
+  });
+
   it('names the index file in the not-JSON refusal', () => {
     const v = vault();
     const path = join(v.folder, 'index.json');

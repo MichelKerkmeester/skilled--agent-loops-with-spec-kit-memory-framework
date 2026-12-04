@@ -951,7 +951,14 @@ export function resolveSecret(
   name: string,
   options: SecretStoreOptions = {},
 ): Result<string> {
-  if (!isSecretName(name)) return unknownName(name);
+  // A name the vault refuses can never be stored, so telling the operator to set it would dead-end.
+  if (!isSecretName(name)) {
+    return {
+      ok: false,
+      reason: 'secret-unknown',
+      detail: `${name} is not a secret name (expected lowercase letters, digits and hyphens, starting with a letter or digit, at most 64 characters)`,
+    };
+  }
   const folder = secretsFolderOf(stateRoot, identity);
   const index = readSecretsIndex(folder);
   if (!index.ok) return index;
