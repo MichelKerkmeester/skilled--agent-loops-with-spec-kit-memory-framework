@@ -225,7 +225,7 @@
     ],
     "causal_summary": "Skilled bots already holds the hard half of a bot runtime: approved definitions, an atomic file queue, exact cron, worktree isolation, needs-you decisions, run records and a status index",
     "created_at": "2026-11-25T07:13:37Z",
-    "last_save_at": "2026-12-04T17:10:00.567Z",
+    "last_save_at": "2026-12-04T17:12:29.779Z",
     "save_lineage": "same_pass",
     "last_accessed_at": null,
     "source_docs": [
@@ -233,7 +233,7 @@
       "goal.md",
       "decision-record.md"
     ],
-    "source_fingerprint": "sha256:b56011552d15c5d73a2de0e51ac39cf41218cde9fae1a162aa9d0be5277cd120",
+    "source_fingerprint": "sha256:4f448fcfb9d5af2aba1fc92e255eeba38edec3e711ea9fe4f86526a437e35040",
     "source_fingerprint_docset": 3,
     "source_doc_hashes": {
       "spec.md": "3a51fb5685ef26f988b934977e7f10714ebe6165518b6e85f819b057f2a83614",

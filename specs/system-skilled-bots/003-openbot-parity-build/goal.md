@@ -99,7 +99,7 @@ string, not these files.
 - [ ] `for d in "" /018-improvements-build; do bash .skilled/skills/system-spec-kit/runtime/cli/spec/validate.sh specs/system-skilled-bots/003-openbot-parity-build$d --recursive --strict; done` prints `RESULT: PASSED` for the parent, every child and every child of 018.
 - [ ] `cd specs/system-skilled-bots/003-openbot-parity-build && ls -d [0-9][0-9][0-9]-*/ | rg -c . && rg -c '^\| [0-9]+ \| `[0-9]{3}-' spec.md && rg -c '^\| [0-9]{3} \| `cli-' spec.md && ls -d 018-*/[0-9][0-9][0-9]-*/ | rg -c .` prints 20 three times, then 19.
 - [ ] `cd .skilled/skills/system-skilled-bots/runtime && npm test` exits 0.
-- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=58` and `violations=0`.
+- [ ] `node .skilled/skills/sk-doc/sk-create-manual-testing-playbook/scripts/validate-playbook-package.cjs --package system-skilled-bots` prints `PASS` with `scenarios=88` and `violations=0`.
 - [ ] `rg -l '\| Unmet \|' -g acceptance-criteria.md specs/system-skilled-bots/003-openbot-parity-build | rg -c --include-zero .` prints `0`.
 - [ ] `cargo test --locked --manifest-path .skilled/crates/bots-tui/Cargo.toml` exits 0.
 <!-- /ANCHOR:completion -->
